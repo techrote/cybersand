@@ -1,126 +1,439 @@
 --- a/src/dynamics/ccd/sweeps.rs
 +++ b/src/dynamics/ccd/sweeps.rs
-@@ -160,6 +160,98 @@
+@@ -160,6 +160,258 @@
          }
      }
      Some(fixed)
 +}
 +
++// A per-call borrowed context; no persistent eligibility table or ownership cache.
++pub(super) type RelativeCcdContext<'a> = (
++    Vector,
++    &'a crate::dynamics::ImpulseJointSet,
++    &'a crate::dynamics::MultibodyJointSet,
++);
++
 +#[cfg(feature = "dim2")]
-+fn translated_pose(body: &RigidBody, dt: Real) -> Option<Pose> {
-+    if body.vels.angvel != 0.0 || body.ccd_vels.angvel != 0.0
-+        || body.forces.torque != 0.0 || body.forces.user_torque != 0.0 {
++fn translated_pose(
++    handle: RigidBodyHandle,
++    body: &RigidBody,
++    dt: Real,
++    context: RelativeCcdContext,
++) -> Option<Pose> {
++    // Shortening a semi-implicit step changes acceleration/damping integration.
++    // Only constant linear velocity is admitted by this correction. Forces from
++    // the previous solve and current user forces/gravity are checked separately.
++    // Position-based kinematics also change velocity when dt changes.
++    if body.is_sleeping()
++        || !body.is_enabled()
++        || body.body_type() == crate::dynamics::RigidBodyType::KinematicPositionBased
++        || body.linear_damping() != 0.0
++        || body.vels.angvel != 0.0
++        || body.ccd_vels.angvel != 0.0
++        || body.forces.torque != 0.0
++        || body.forces.user_torque != 0.0
++        || body.forces.force != Vector::ZERO
++        || body.forces.user_force != Vector::ZERO
++        || (body.is_dynamic() && context.0 * body.forces.gravity_scale != Vector::ZERO)
++        || body
++            .locked_axes()
++            .intersects(crate::dynamics::LockedAxes::TRANSLATION_LOCKED)
++        || context.1.attached_enabled_joints(handle).next().is_some()
++        || context.2.rigid_body_link(handle).is_some()
++    {
 +        return None;
 +    }
-+    let end = if body.body_type() == crate::dynamics::RigidBodyType::KinematicPositionBased {
-+        body.pos.next_position
-+    } else {
-+        body.pos.integrate_forces_and_velocities(dt, &body.forces, &body.vels, &body.mprops)
-+    };
++    let end = body
++        .pos
++        .integrate_forces_and_velocities(dt, &body.forces, &body.vels, &body.mprops);
 +    (end.rotation == body.pos.position.rotation && end.translation.is_finite()).then_some(end)
 +}
 +
-+/// Isolated translational moving-target predictor. Its private BVH never writes
-+/// swept bounds into the persistent broad phase. Only an actual separated convex
-+/// pair can consume an existing CCD substep; sensors and rotational paths remain
-+/// on the selected continuous solver.
++/// `Err` preserves the selected path. `Ok(None)` is an authenticated no-hit;
++/// `Ok(Some(t))` is a converged separated convex cast. All three users share
++/// this result contract, so eligibility alone never suppresses a legacy cast.
++#[cfg(feature = "dim2")]
++fn relative_convex_cast(
++    dispatcher: &dyn QueryDispatcher,
++    co1: &Collider,
++    rb1: &RigidBody,
++    start: &Pose,
++    end: &Pose,
++    co2: &Collider,
++    rb2: &RigidBody,
++    target_start: &Pose,
++    target_end: &Pose,
++    min_fraction: Real,
++    max_fraction: Real,
++) -> Result<Option<Real>, ()> {
++    if !is_bullet(rb1)
++        || rb2.is_fixed()
++        || is_bullet(rb2)
++        || co1.is_sensor()
++        || co2.is_sensor()
++        || start.rotation != end.rotation
++        || target_start.rotation != target_end.rotation
++        || target_start.translation == target_end.translation
++        || ToiProxy::from_shape(co1.shape.as_ref()).is_none()
++        || ToiProxy::from_shape(co2.shape.as_ref()).is_none()
++        || (!co1
++            .flags
++            .active_collision_types
++            .test(rb1.body_type(), rb2.body_type())
++            && !co2
++                .flags
++                .active_collision_types
++                .test(rb1.body_type(), rb2.body_type()))
++        || (co1.flags.active_hooks | co2.flags.active_hooks)
++            .intersects(ActiveHooks::MODIFY_SOLVER_CONTACTS | ActiveHooks::FILTER_CONTACT_PAIRS)
++    {
++        return Err(());
++    }
++    let relative_pose = target_start.inv_mul(start);
++    let relative_motion = target_start.inverse_transform_vector(
++        end.translation - start.translation - (target_end.translation - target_start.translation),
++    );
++    if !relative_motion.is_finite()
++        || !matches!(
++            dispatcher.contact(&relative_pose, co2.shape.as_ref(), co1.shape.as_ref(), 0.0),
++            Ok(None)
++        )
++    {
++        return Err(());
++    }
++    let options = parry::query::ShapeCastOptions {
++        max_time_of_impact: 1.0,
++        stop_at_penetration: false,
++        ..Default::default()
++    };
++    match dispatcher.cast_shapes(
++        &relative_pose,
++        relative_motion,
++        co2.shape.as_ref(),
++        co1.shape.as_ref(),
++        options,
++    ) {
++        Ok(None) => Ok(None),
++        Ok(Some(hit))
++            if hit.status == parry::query::ShapeCastStatus::Converged
++                && hit.time_of_impact.is_finite()
++                && hit.time_of_impact > 0.0
++                && hit.time_of_impact >= min_fraction
++                && hit.time_of_impact <= 1.0 - min_fraction =>
++        {
++            Ok((hit.time_of_impact <= max_fraction).then_some(hit.time_of_impact))
++        }
++        _ => Err(()),
++    }
++}
++
++/// A private swept-target BVH covers the moving targets omitted by ordinary
++/// broad-phase bounds, without modifying the persistent broad phase. Its census
++/// visits active bodies' colliders; static terrain is never scanned.
 +#[cfg(feature = "dim2")]
 +pub(super) fn first_relative_translational_impact(
 +    dt: Real,
++    min_ccd_dt: Real,
 +    islands: &crate::dynamics::IslandManager,
 +    bodies: &RigidBodySet,
 +    colliders: &ColliderSet,
 +    dispatcher: &dyn QueryDispatcher,
 +    hooks: &dyn PhysicsHooks,
++    context: RelativeCcdContext,
 +) -> Option<Real> {
-+    if dt <= 0.0 { return None; }
-+    let bullets: Vec<_> = islands.active_bodies().filter(|handle| {
-+        let rb = &bodies[*handle];
-+        is_bullet(rb) && rb.ccd.is_moving_fast(dt, &rb.vels, Some(&rb.forces), rb.mprops.max_extent())
-+    }).collect();
-+    if bullets.is_empty() { return None; }
++    if dt <= min_ccd_dt {
++        return None;
++    }
++    let bullets: Vec<_> = islands
++        .active_bodies()
++        .filter(|handle| {
++            let rb = &bodies[*handle];
++            is_bullet(rb)
++                && rb
++                    .ccd
++                    .is_moving_fast(dt, &rb.vels, Some(&rb.forces), rb.mprops.max_extent())
++                && translated_pose(*handle, rb, dt, context).is_some()
++        })
++        .collect();
++    if bullets.is_empty() {
++        return None;
++    }
 +    let mut targets = Vec::new();
 +    let mut bounds = Vec::new();
-+    for (ch, co) in colliders.iter_enabled() {
-+        if co.is_sensor() || ToiProxy::from_shape(co.shape.as_ref()).is_none() { continue; }
-+        let Some(parent) = co.parent.as_ref() else { continue; };
-+        let rb = &bodies[parent.handle];
-+        if rb.is_fixed() || is_bullet(rb) { continue; }
-+        let Some(end_body) = translated_pose(rb, dt) else { continue; };
-+        let start = rb.pos.position * parent.pos_wrt_parent;
-+        let end = end_body * parent.pos_wrt_parent;
-+        let movement = end.translation - start.translation;
-+        if movement == Vector::ZERO { continue; }
-+        targets.push((ch, co, parent.handle, start, movement));
-+        bounds.push(co.shape.compute_aabb(&start).merged(&co.shape.compute_aabb(&end)));
++    for handle in islands.active_bodies() {
++        let rb = &bodies[handle];
++        if rb.is_fixed() || is_bullet(rb) {
++            continue;
++        }
++        let Some(end_body) = translated_pose(handle, rb, dt, context) else {
++            continue;
++        };
++        for ch in &rb.colliders.0 {
++            let co = &colliders[*ch];
++            if !co.is_enabled()
++                || co.is_sensor()
++                || ToiProxy::from_shape(co.shape.as_ref()).is_none()
++            {
++                continue;
++            }
++            let Some(parent) = co.parent.as_ref() else {
++                continue;
++            };
++            let start = rb.pos.position * parent.pos_wrt_parent;
++            let end = end_body * parent.pos_wrt_parent;
++            if end.translation == start.translation {
++                continue;
++            }
++            targets.push((*ch, co, handle, start, end));
++            bounds.push(
++                co.shape
++                    .compute_aabb(&start)
++                    .merged(&co.shape.compute_aabb(&end)),
++            );
++        }
 +    }
-+    if targets.is_empty() { return None; }
++    if targets.is_empty() {
++        return None;
++    }
 +    let bvh = Bvh::from_leaves(parry::partitioning::BvhBuildStrategy::Binned, &bounds);
 +    let mut first: Real = 1.0;
 +    for handle in bullets {
 +        let rb = &bodies[handle];
-+        let Some(end_body) = translated_pose(rb, dt) else { continue; };
++        let Some(end_body) = translated_pose(handle, rb, dt, context) else {
++            continue;
++        };
 +        for ch in &rb.colliders.0 {
 +            let co = &colliders[*ch];
-+            if !co.is_enabled() || co.is_sensor() || ToiProxy::from_shape(co.shape.as_ref()).is_none() { continue; }
-+            let Some(parent) = co.parent.as_ref() else { continue; };
++            if !co.is_enabled()
++                || co.is_sensor()
++                || ToiProxy::from_shape(co.shape.as_ref()).is_none()
++            {
++                continue;
++            }
++            let Some(parent) = co.parent.as_ref() else {
++                continue;
++            };
 +            let start = rb.pos.position * parent.pos_wrt_parent;
 +            let end = end_body * parent.pos_wrt_parent;
-+            let movement = end.translation - start.translation;
-+            let swept = co.shape.compute_aabb(&start).merged(&co.shape.compute_aabb(&end));
++            let swept = co
++                .shape
++                .compute_aabb(&start)
++                .merged(&co.shape.compute_aabb(&end));
 +            for index in bvh.leaves(|node| node.aabb().intersects(&swept)) {
-+                let (ch2, co2, bh2, target_start, target_movement) = targets[index as usize];
++                let (ch2, co2, bh2, target_start, target_end) = targets[index as usize];
 +                if !co.flags.collision_groups.test(co2.flags.collision_groups)
 +                    || !co.flags.solver_groups.test(co2.flags.solver_groups)
-+                    || pair_filtered_out_by_hooks(hooks, bodies, colliders, co, co2, *ch, ch2, handle, Some(bh2)) {
++                    || pair_filtered_out_by_hooks(
++                        hooks,
++                        bodies,
++                        colliders,
++                        co,
++                        co2,
++                        *ch,
++                        ch2,
++                        handle,
++                        Some(bh2),
++                    )
++                {
 +                    continue;
 +                }
-+                let relative_pose = target_start.inv_mul(&start);
-+                let relative_motion = target_start.inverse_transform_vector(movement - target_movement);
-+                match dispatcher.contact(&relative_pose, co2.shape.as_ref(), co.shape.as_ref(), 0.0) {
-+                    Ok(None) => {},
-+                    _ => continue,
-+                }
-+                let options = parry::query::ShapeCastOptions {
-+                    max_time_of_impact: first, stop_at_penetration: false, ..Default::default()
-+                };
-+                if let Ok(Some(hit)) = dispatcher.cast_shapes(&relative_pose, relative_motion,
-+                    co2.shape.as_ref(), co.shape.as_ref(), options) {
-+                    if hit.status == parry::query::ShapeCastStatus::Converged
-+                        && hit.time_of_impact.is_finite() && hit.time_of_impact > 0.0
-+                        && hit.time_of_impact < first {
-+                        first = hit.time_of_impact;
-+                    }
++                if let Ok(Some(fraction)) = relative_convex_cast(
++                    dispatcher,
++                    co,
++                    rb,
++                    &start,
++                    &end,
++                    co2,
++                    &bodies[bh2],
++                    &target_start,
++                    &target_end,
++                    min_ccd_dt / dt,
++                    first,
++                ) {
++                    first = first.min(fraction);
 +                }
 +            }
 +        }
 +    }
 +    (first < 1.0).then_some(first * dt)
  }
- 
+
  /// A convex piece of the fast collider: its point-cloud proxy plus its own sweep (the
-@@ -572,6 +664,28 @@
+@@ -291,7 +543,40 @@
+     dt: Real,
+     linear_slop: Real,
+     is_pseudo: bool,
++    min_ccd_dt: Real,
++    relative_context: Option<RelativeCcdContext>,
+ ) -> Option<Real> {
++    #[cfg(feature = "dim2")]
++    if !is_pseudo
++        && is_bullet(fast.body)
++        && let Some(context) = relative_context
++        && let Some(parent1) = fast.collider.parent.as_ref()
++        && translated_pose(parent1.handle, fast.body, dt, context).is_some()
++        && let FastShapeKind::Convex(sub) = &fast.kind
++        && let Some(target_body) = rb2
++        && !target_body.is_fixed()
++        && !is_bullet(target_body)
++        && let Some(parent2) = co2.parent.as_ref()
++        && translated_pose(parent2.handle, target_body, dt, context).is_some()
++    {
++        let target_start = target_body.pos.position * parent2.pos_wrt_parent;
++        let target_end = target_body.pos.next_position * parent2.pos_wrt_parent;
++        if let Ok(result) = relative_convex_cast(
++            dispatcher,
++            fast.collider,
++            fast.body,
++            &sub.sweep.transform_at(0.0),
++            &sub.sweep.transform_at(1.0),
++            co2,
++            target_body,
++            &target_start,
++            &target_end,
++            min_ccd_dt / dt,
++            max_fraction,
++        ) {
++            return result;
++        }
++    }
+     let target_pose = target_collider_pose(co2, rb2);
+
+     let sub_shapes: &[FastSubShape] = match &fast.kind {
+@@ -348,6 +633,88 @@
+             max_fraction = fraction;
+         }
+     }
++    // CCD completion experiment: an exact translational cast is valid only for
++    // a constant-orientation convex mover against a fixed convex target.
++    // Rotation, moving targets, sensors, compounds and unsupported casts retain
++    // the selected proxy path. This does not change the substep budget.
++    #[cfg(feature = "dim2")]
++    if !is_pseudo
++        && is_fixed_target(rb2)
++        && matches!(target, TargetKind::Proxy(_))
++        && fast.body.ccd_vels.angvel == 0.0
++        && fast.body.vels.angvel == 0.0
++        && fast.body.forces.torque == 0.0
++        && fast.body.forces.user_torque == 0.0
++    {
++        if let FastShapeKind::Convex(sub) = &fast.kind {
++            if sub.sweep.q1 == sub.sweep.q2 {
++                let start = sub.sweep.transform_at(0.0);
++                let end = sub.sweep.transform_at(1.0);
++                let relative_pose = target_pose.inv_mul(&start);
++                let relative_motion =
++                    target_pose.inverse_transform_vector(end.translation - start.translation);
++                if let Ok(Some(contact)) =
++                    dispatcher.contact(&relative_pose, shape2, fast.collider.shape.as_ref(), 0.0)
++                {
++                    if contact.dist.is_finite() && contact.dist <= 0.0 {
++                        if best.is_none() && contact.dist < 0.0 {
++                            return best;
++                        }
++                        let approach = contact.normal1.dot(relative_motion);
++                        let roundoff = 16.0 * Real::EPSILON * relative_motion.length();
++                        if approach.is_finite() && approach < -roundoff {
++                            return Some(0.0);
++                        }
++                        return best;
++                    }
++                }
++                let options = parry::query::ShapeCastOptions {
++                    max_time_of_impact: best.unwrap_or(max_fraction),
++                    stop_at_penetration: false,
++                    ..Default::default()
++                };
++                if let Ok(Some(hit)) = dispatcher.cast_shapes(
++                    &relative_pose,
++                    relative_motion,
++                    shape2,
++                    fast.collider.shape.as_ref(),
++                    options,
++                ) {
++                    if hit.time_of_impact.is_finite()
++                        && hit.time_of_impact >= 0.0
++                        && hit.time_of_impact <= best.unwrap_or(max_fraction)
++                        && matches!(
++                            hit.status,
++                            parry::query::ShapeCastStatus::Converged
++                                | parry::query::ShapeCastStatus::PenetratingOrWithinTargetDist
++                        )
++                    {
++                        if hit.time_of_impact > 0.0 {
++                            return Some(hit.time_of_impact);
++                        }
++                        // A contact normal alone must not pin frictionless
++                        // tangential or departing motion at a zero-time hit.
++                        if let Ok(Some(contact)) = dispatcher.contact(
++                            &relative_pose,
++                            shape2,
++                            fast.collider.shape.as_ref(),
++                            0.0,
++                        ) {
++                            let approach = contact.normal1.dot(relative_motion);
++                            let roundoff = 16.0 * Real::EPSILON * relative_motion.length();
++                            if contact.dist.is_finite()
++                                && approach.is_finite()
++                                && approach < -roundoff
++                            {
++                                return Some(0.0);
++                            }
++                        }
++                    }
++                }
++            }
++        }
++    }
++
+     best
+ }
+
+@@ -515,6 +882,8 @@
+     dt: Real,
+     linear_slop: Real,
+     pseudo_mode: PseudoHitMode,
++    min_ccd_dt: Real,
++    relative_context: Option<RelativeCcdContext>,
+ ) -> BodyContinuousResult {
+     let rb1 = &bodies[handle];
+     let mut fraction: Real = 1.0;
+@@ -572,6 +941,42 @@
                  return;
              }
- 
-+            // The pre-solve moving-target predictor casts this separated,
-+            // purely translated convex pair in relative motion. Do not let a
-+            // frozen target endpoint consume its substep budget first.
+
++            // Suppress the frozen endpoint only when the exact same supported
++            // relative cast succeeds. Unsupported/error/too-early cases retain
++            // the selected solver and its original substep policy.
 +            #[cfg(feature = "dim2")]
-+            if pseudo_mode == PseudoHitMode::Ignore && is_bullet(rb1)
-+                && matches!(fast.kind, FastShapeKind::Convex(_))
-+                && ToiProxy::from_shape(co2.shape.as_ref()).is_some()
++            if pseudo_mode == PseudoHitMode::Ignore
++                && !is_pseudo
++                && let Some(context) = relative_context
 +                && let Some(target_body) = rb2
 +                && !target_body.is_fixed()
-+                && let Some(target_end_body) = translated_pose(target_body, dt)
-+                && translated_pose(rb1, dt).is_some()
++                && !is_bullet(target_body)
 +                && let Some(target_parent) = co2.parent.as_ref()
++                && translated_pose(handle, rb1, dt, context).is_some()
++                && let Some(target_end_body) =
++                    translated_pose(target_parent.handle, target_body, dt, context)
 +            {
 +                let target_start = target_body.pos.position * target_parent.pos_wrt_parent;
 +                let target_end = target_end_body * target_parent.pos_wrt_parent;
-+                if target_end.translation != target_start.translation
-+                    && matches!(dispatcher.contact(&target_start.inv_mul(&start),
-+                        co2.shape.as_ref(), co1.shape.as_ref(), 0.0), Ok(None)) {
++                if relative_convex_cast(
++                    dispatcher,
++                    co1,
++                    rb1,
++                    &start,
++                    &end,
++                    co2,
++                    target_body,
++                    &target_start,
++                    &target_end,
++                    min_ccd_dt / dt,
++                    1.0,
++                )
++                .is_ok()
++                {
 +                    return;
 +                }
 +            }
@@ -128,43 +441,238 @@
              if let Some(hit_fraction) = cast_collider_pair(
                  dispatcher,
                  &fast,
+@@ -581,6 +986,8 @@
+                 dt,
+                 linear_slop,
+                 is_pseudo,
++                min_ccd_dt,
++                relative_context,
+             ) {
+                 if is_pseudo {
+                     pseudo_hits.push(PseudoHit {
 --- a/src/dynamics/ccd/ccd_solver.rs
 +++ b/src/dynamics/ccd/ccd_solver.rs
-@@ -151,6 +151,15 @@
- 
+@@ -10,8 +10,8 @@
+ use parry::query::sweep_toi::Sweep;
+
+ use super::sweeps::{
+-    BodyContinuousResult, CcdTargets, PseudoHitMode, collect_fixed_targets, is_bullet,
+-    map_bodies_parallel, sweep_fast_body,
++    BodyContinuousResult, CcdTargets, PseudoHitMode, RelativeCcdContext, collect_fixed_targets,
++    is_bullet, map_bodies_parallel, sweep_fast_body,
+ };
+
+ /// Continuous Collision Detection solver preventing fast objects from tunneling:
+@@ -111,6 +111,32 @@
+         narrow_phase: &NarrowPhase,
+         hooks: &dyn PhysicsHooks,
+     ) -> Option<Real> {
++        self.find_first_impact_with_relative(
++            dt,
++            params,
++            islands,
++            bodies,
++            colliders,
++            broad_phase,
++            narrow_phase,
++            hooks,
++            None,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub(crate) fn find_first_impact_with_relative(
++        &mut self,
++        dt: Real, // NOTE: this doesn’t necessarily match the `params.dt`.
++        params: &IntegrationParameters,
++        islands: &IslandManager,
++        bodies: &RigidBodySet,
++        colliders: &ColliderSet,
++        broad_phase: &mut BroadPhaseBvh,
++        narrow_phase: &NarrowPhase,
++        hooks: &dyn PhysicsHooks,
++        relative_context: Option<RelativeCcdContext>,
++    ) -> Option<Real> {
+         // NOTE: broad-phase AABBs are NOT enlarged to the swept volumes: only the fast body's
+         // query box is swept (per collider, below); targets keep their regular fat AABBs.
+         // Swept AABBs written into the tree would leak into the next step (pair explosion).
+@@ -145,12 +171,38 @@
+                 dt,
+                 linear_slop,
+                 PseudoHitMode::Ignore,
++                params.min_ccd_dt,
++                relative_context,
+             )
+             .fraction
+         });
+
          let min_fraction = fractions.into_iter().fold(1.0, Real::min);
          (min_fraction < 1.0).then_some(min_fraction * dt)
 +    }
 +
 +    #[cfg(feature = "dim2")]
 +    pub(crate) fn find_first_relative_impact(
-+        &self, dt: Real, islands: &IslandManager, bodies: &RigidBodySet, colliders: &ColliderSet,
-+        narrow_phase: &NarrowPhase, hooks: &dyn PhysicsHooks,
++        &self,
++        dt: Real,
++        islands: &IslandManager,
++        bodies: &RigidBodySet,
++        colliders: &ColliderSet,
++        narrow_phase: &NarrowPhase,
++        hooks: &dyn PhysicsHooks,
++        min_ccd_dt: Real,
++        context: RelativeCcdContext,
 +    ) -> Option<Real> {
-+        super::sweeps::first_relative_translational_impact(dt, islands, bodies, colliders,
-+            narrow_phase.query_dispatcher(), hooks)
++        super::sweeps::first_relative_translational_impact(
++            dt,
++            min_ccd_dt,
++            islands,
++            bodies,
++            colliders,
++            narrow_phase.query_dispatcher(),
++            hooks,
++            context,
++        )
      }
- 
+
      /// Runs the continuous-collision pass on all fast bodies and clamps their `next_position`
+@@ -174,6 +226,37 @@
+         // user since the last step: the only ways a fixed target can appear,
+         // vanish or move, hence the fixed-target cache invalidation signal.
+         scene_changed: bool,
++    ) {
++        self.solve_continuous_with_relative(
++            params,
++            islands,
++            bodies,
++            colliders,
++            broad_phase,
++            narrow_phase,
++            hooks,
++            events,
++            scene_changed,
++            None,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub(crate) fn solve_continuous_with_relative(
++        &mut self,
++        params: &IntegrationParameters,
++        islands: &IslandManager,
++        bodies: &mut RigidBodySet,
++        colliders: &ColliderSet,
++        broad_phase: &mut BroadPhaseBvh,
++        narrow_phase: &NarrowPhase,
++        hooks: &dyn PhysicsHooks,
++        events: &dyn EventHandler,
++        // `true` when colliders/bodies were added, removed or modified by the
++        // user since the last step: the only ways a fixed target can appear,
++        // vanish or move, hence the fixed-target cache invalidation signal.
++        scene_changed: bool,
++        relative_context: Option<RelativeCcdContext>,
+     ) {
+         let dt = params.dt;
+         let linear_slop = params.allowed_linear_error();
+@@ -229,6 +312,8 @@
+                     dt,
+                     linear_slop,
+                     PseudoHitMode::Record,
++                    params.min_ccd_dt,
++                    relative_context,
+                 )
+             });
+             all_results.extend(results);
+@@ -258,6 +343,8 @@
+                         dt,
+                         linear_slop,
+                         PseudoHitMode::Record,
++                        params.min_ccd_dt,
++                        relative_context,
+                     )
+                 })
+             };
 --- a/src/pipeline/physics_pipeline/substep.rs
 +++ b/src/pipeline/physics_pipeline/substep.rs
-@@ -444,10 +444,18 @@
+@@ -63,11 +63,14 @@
+         hooks: &dyn PhysicsHooks,
+         events: &dyn EventHandler,
+         scene_changed: bool,
++        gravity: Vector,
++        impulse_joints: &ImpulseJointSet,
++        multibody_joints: &MultibodyJointSet,
+     ) {
+         self.counters.ccd.toi_computation_time.start();
+         // Handle CCD: sweep the fast bodies and clamp their `next_position` to their
+         // earliest time of impact (velocities are preserved).
+-        ccd_solver.solve_continuous(
++        ccd_solver.solve_continuous_with_relative(
+             integration_parameters,
+             islands,
+             bodies,
+@@ -77,6 +80,7 @@
+             hooks,
+             events,
+             scene_changed,
++            Some((gravity, impulse_joints, multibody_joints)),
+         );
+         self.counters.ccd.toi_computation_time.pause();
+     }
+@@ -430,7 +434,7 @@
+                     ccd_solver.update_ccd_active_flags(islands, bodies, remaining_time, true);
+                 self.join_deferred_bvh_optimize(broad_phase);
+                 let first_impact = if ccd_active {
+-                    ccd_solver.find_first_impact(
++                    ccd_solver.find_first_impact_with_relative(
+                         remaining_time,
+                         &integration_parameters,
+                         islands,
+@@ -439,15 +443,38 @@
+                         broad_phase,
+                         narrow_phase,
+                         hooks,
++                        Some((gravity, impulse_joints, multibody_joints)),
+                     )
+                 } else {
                      None
                  };
- 
+
 +                #[cfg(feature = "dim2")]
-+                let relative_impact = ccd_solver.find_first_relative_impact(remaining_time, islands, bodies, colliders, narrow_phase, hooks);
++                let relative_impact = ccd_solver.find_first_relative_impact(
++                    remaining_time,
++                    islands,
++                    bodies,
++                    colliders,
++                    narrow_phase,
++                    hooks,
++                    integration_parameters.min_ccd_dt,
++                    (gravity, impulse_joints, multibody_joints),
++                );
 +                #[cfg(not(feature = "dim2"))]
 +                let relative_impact: Option<Real> = None;
-+                let precise_split = relative_impact.is_some_and(|t| first_impact.is_none_or(|original| t < original));
-+                let first_impact = if precise_split { relative_impact } else { first_impact };
++                let precise_split = relative_impact
++                    .is_some_and(|t| first_impact.is_none_or(|original| t < original));
++                let first_impact = if precise_split {
++                    relative_impact
++                } else {
++                    first_impact
++                };
                  if let Some(toi) = first_impact {
                      let original_interval = remaining_time / (remaining_substeps as Real);
- 
+
 -                    if toi < original_interval {
 +                    if precise_split {
-+                        integration_parameters.dt = toi.max(integration_parameters.min_ccd_dt).min(remaining_time);
++                        integration_parameters.dt = toi;
 +                    } else if toi < original_interval {
                          integration_parameters.dt = original_interval;
                      } else {
                          integration_parameters.dt =
+@@ -518,6 +545,9 @@
+                         hooks,
+                         events,
+                         ccd_scene_changed,
++                        gravity,
++                        impulse_joints,
++                        multibody_joints,
+                     );
+                 }
+             }

@@ -12,7 +12,25 @@
     "experimental-rapier-0.35.1-relative-translational-ccd.patch"
   ],
   "patch_sha256": {
-    "experimental-rapier-0.35.1-relative-translational-ccd.patch": "618ce2243cafc4e6bc38a4225040efe66a480ca46eb620dbb6365ab34b4f0bfb"
+    "experimental-rapier-0.35.1-relative-translational-ccd.patch": "7eb14a511124438199c38c607bf66d4b93f05d5fd6e47b316d77bf8a78e9063a"
   },
-  "scope": "Isolated presolve relative translational moving-target CCD within existing substep budget. Convex 2D fast bullet versus translated nonbullet dynamic/kinematic target, initially separated. No selected runtime publication; actual-addon, negative-control, lifecycle and performance qualification pending."
+  "scope": "Isolated fixed-convex thin-wall refinement and relative translational moving-target CCD within the existing substep budget; authentic no-hit casts prevent frozen-endpoint false collisions. No selected runtime publication. Actual addon and clean hosted cost qualification mandatory before adoption.",
+  "core_result_sha256": {
+    "src/dynamics/ccd/sweeps.rs": "38f11adce6708738511bee43a94c70fbdd120234c02bdb5f45bf7e3e13881a2e",
+    "src/dynamics/ccd/ccd_solver.rs": "1168af257824c71471f99e73a11d4d12677d4a3d8d80191c1b0165637ad8eff9",
+    "src/pipeline/physics_pipeline/substep.rs": "864eb3f08d05e45fafa7110b8882e787575b6f37e895e9fbf97216f2658f1aaa"
+  },
+  "relative_supported_domain": [
+    "2D dynamic CCD bullet versus awake nonbullet dynamic or velocity-based kinematic body",
+    "separate convex colliders, initially separated, constant linear velocity",
+    "zero linear damping, angular velocity and torque; zero effective gravity and external force",
+    "no attached enabled impulse joint or multibody membership",
+    "ordinary collision and solver groups; no custom contact-filter or contact-modification hook",
+    "converged exact cast with enough time on both sides of min_ccd_dt"
+  ],
+  "preserved_domains": [
+    "rotating, accelerated, damped, sleeping, position-based kinematic, jointed or custom-contact bodies",
+    "other bullets, initial overlap, unsupported/composite casts and nonconverged casts",
+    "TOI below minimum CCD interval or leaving less than that interval"
+  ]
 }

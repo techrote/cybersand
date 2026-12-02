@@ -46,6 +46,24 @@ def main():
     if is_experimental != (args.baseline_manifest is not None):
         parser.error("Only the isolated CCD experiment requires --baseline-manifest")
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
+    build_source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    build_tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip()
+    boundary_inputs = json.loads((Path(__file__).parent / "patch-applicability.json").read_text())
+    production_inputs = json.loads((Path(__file__).parent / "production-applicability.json").read_text())
+    relative_inputs = json.loads((Path(__file__).parent / "relative-ccd-applicability.json").read_text())
+    input_paths = [LOCK, ROOT / lock["patch"], Path(__file__).resolve()]
+    input_paths += [Path(__file__).parent / name for name in (
+        "patch-applicability.json", "production-applicability.json", "relative-ccd-applicability.json", "core_boundary_probe.rs")]
+    input_paths += [Path(__file__).parent / "patches" / name for name in (
+        ["addon-0.35.2-shape-replacement-ownership.patch", "addon-0.35.2-retired-object-shape-owners.patch"]
+        + boundary_inputs["patches"] + production_inputs["patches"] + relative_inputs["patches"])]
+    frozen_inputs = {}
+    for path in input_paths:
+        relative = path.resolve().relative_to(ROOT).as_posix()
+        committed = subprocess.check_output(["git", "show", build_source + ":" + relative], cwd=ROOT)
+        if path.read_bytes() != committed:
+            raise RuntimeError("Uncommitted build input: " + relative)
+        frozen_inputs[relative] = digest(path)
     baseline = None
     if is_experimental:
         args.baseline_manifest = args.baseline_manifest.resolve(strict=True)
@@ -178,6 +196,9 @@ def main():
             candidate = apparatus / "patches" / name
             run(["git", "apply", "--check", candidate], crate)
             run(["git", "apply", candidate], crate)
+        for relative, expected in experimental_ccd["core_result_sha256"].items():
+            if digest(crate / relative) != expected:
+                raise RuntimeError("Experimental result differs from reviewed source: " + relative)
     patched = join.read_text(encoding="utf-8")
     # git apply follows checkout EOL policy; make candidate source identity
     # identical on Windows and Linux before hashing or compiling.
@@ -277,14 +298,19 @@ def main():
                                         if name.endswith((".so", ".dll"))},
         }
         shutil.copy2(args.baseline_manifest, output / "experimental-baseline-rapier-build.json")
-    manifest = {"schema_version": 1,
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip() != build_source:
+        raise RuntimeError("Repository source moved during the build")
+    for relative, expected in frozen_inputs.items():
+        if digest(ROOT / relative) != expected:
+            raise RuntimeError("Build input changed during compilation: " + relative)
+    manifest = {"schema_version": 1, "frozen_build_inputs": frozen_inputs,
                 "experimental_relative_ccd": experimental_record,
-                "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip(),
+                "source_tree": build_tree,
                 "production_patches_applied": base_variant == "production-repair",
                 "production_patch_sha256": {name: digest(apparatus / "patches" / name) for name in production["patches"]},
                 "production_addon_result_sha256": {path: digest(source / path) for path in production["addon_sources"]},
                 "production_applicability_sha256": digest(apparatus / "production-applicability.json"),
-                "core_probe_variant": core_probe_variant, "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                "core_probe_variant": core_probe_variant, "source_sha": build_source,
                 "core_probe_sha256": digest(apparatus / "core_boundary_probe.rs"),
                 "core_probe_exit": core_probe_exit,
                 "boundary_patches_applied": base_variant in ("boundary-repair", "production-repair"),
