@@ -450,20 +450,24 @@ func _contact(from: Vector2, to: Vector2, material_probe: Callable) -> Dictionar
 					chosen["velocity"] = Vector2.ZERO
 	if chosen.is_empty(): return chosen
 	chosen["normal"] = Vector2(chosen.normal).normalized()
-	if str(definition.track_architecture) == "raycast_virtual" and str(chosen.get("source", "")) == "cellular" and bool(chosen.get("displaceable", false)) and bool(definition.get("footprint_normals", true)):
-		_refine_soft_surface_frame(chosen, material_probe)
+	if str(definition.track_architecture) == "raycast_virtual" and str(chosen.get("source", "")) == "cellular" and (bool(chosen.get("displaceable", false)) or int(chosen.get("material_id", -1)) in [56, 103, 105, 109]) and bool(definition.get("footprint_normals", true)):
+		_refine_native_surface_frame(chosen, material_probe)
 	var friction: Variant = chosen.get("friction", 1.0)
 	chosen["friction"] = clampf(float(friction), 0.01, 2.0) if typeof(friction) in [TYPE_FLOAT, TYPE_INT] and is_finite(float(friction)) else 1.0
 	var support: Variant = chosen.get("support", 1.0)
 	chosen["support"] = clampf(float(support), 0.05, 1.0) if typeof(support) in [TYPE_FLOAT, TYPE_INT] and is_finite(float(support)) else 1.0
 	return chosen
 
-func _refine_soft_surface_frame(hit: Dictionary, material_probe: Callable) -> void:
+func _refine_native_surface_frame(hit: Dictionary, material_probe: Callable) -> void:
 	# The native single-cell gradient quantizes a gentle stepped slope to
 	# horizontal or 45-degree normals. A virtual track pad observes a finite
-	# footprint. Fit only its upward-facing soft surface from two bounded
+	# footprint. Fit only its upward-facing native soil surface from two bounded
 	# native support witnesses; walls, ceilings and missing shoulders retain
 	# their original normal and the model's gravity-frame rejection.
+	# Existing PackedEarth/RawClay/PackedSnow/RammedEarth are native soil
+	# profiles despite being ineligible for cargo excavation. Their geometry
+	# needs the same estimate after native pressure relocation; no material
+	# parameter or native ownership is changed here.
 	if Vector2(hit.normal).dot(Vector2.UP) < RaycastTrack.MIN_UP_DOT: return
 	var width: float = clampf(Vector2(definition.chassis_size).x * 0.72 / int(definition.wheel_count), 4.0, 12.0)
 	var point: Vector2 = hit.position

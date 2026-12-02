@@ -187,8 +187,11 @@ Scout stalled and pitched sharply despite real contacts, conservative soil
 transactions and adequate engine rating. The native hull-coupling impulse was
 zero in the inspected stalled state; increasing that coupling was not a remedy.
 
-For a raycast contact whose selected hit is native displaceable material, the
-vehicle now observes two neighboring support columns. Their spacing is the
+For a raycast contact whose selected hit is native displaceable material or
+one of the existing native hard-soil profiles, the vehicle observes two
+neighboring support columns. The additional profiles are PackedEarth (56),
+RawClay (103), PackedSnow (105) and RammedEarth (109), matching the frozen
+native classification. Cargo excavation eligibility remains unchanged. Their spacing is the
 station's finite authored footprint, bounded to 4–12 cells, and each vertical
 probe has twice that bounded length. Both shoulders must have actual finite,
 upward-facing support within that vertical range. Only then is their slope used
@@ -207,7 +210,7 @@ simulated belt. Native soil response still returns through actual geometry and
 material probing; the independent TerrainLab bearing/traction scalars are not
 silently applied as a second physical force.
 
-The actual 8192×1024 Expedition specimen starts at x160, settles for 90 turns,
+The original loose-soil-only 8192×1024 Expedition specimen starts at x160, settles for 90 turns,
 then holds full forward drive. It holds Pump only from x320 through x500 and
 releases after the far foot of the first bank. The old frame stalls at x398.06;
 the corrected frame reaches x1417.11 after 1,890 turns, with peak absolute pitch
@@ -226,6 +229,41 @@ change gravity or add an arbitrary propulsion impulse. The retained
 normal correction alone does not guarantee passage: low-drive and Brace-only
 approaches still pitch or stall; raising the ride height can overturn the
 Scout. Terrain preparation and recovery remain meaningful operating choices.
+
+The subsequent principal adapter admits all genuine native support to the
+native profile owner. This exposed hard-soil rut trapping at the departure
+works: without a finite normal for PackedEarth, both old contact variants
+stalled at x161.24 after 58 conservative relocations. The four-profile extension
+uses the same two shoulder probes and unchanged force/friction limits. In the
+same 1,890-turn route, the candidate reaches x1401.40 with 571 conservative
+relocations and peak pitch 0.810 radians. The original cell-gradient control
+remains stalled. This proof depends on the principal's all-native support
+submission; merely changing cargo eligibility was not sufficient.
+
+`test_mechanogenesis_soil_mobility.gd` exercises actual native two-cell
+PackedEarth, RawClay and RammedEarth layers over reinforced concrete, and a
+six-cell PackedSnow bed. Each advances over 20 cells in the measured two-second
+drive window and meets the final-second completed-pose speed threshold of
+0.15 cells/s after five seconds of finite braking. Native material relocation,
+exact native/Rapier/semantic turn counts, per-contact friction limits, empty
+contact force refusal and the twelve-query bound remain checked. Actual walls,
+shoulderless ledges and empty space are verified for each hard-soil identity.
+Rigid Ice retains zero excavation and its low traction; its longer braking
+distance is measured. Native hard steps retain the eight-cell traversal and
+twelve-cell refusal observed with the physical bevel.
+
+The loaded Sand case is explicitly a retained stopping negative. Five actual
+mass units traverse the deforming bed, then brake to less than two cells of net
+additional travel, but continue moving at approximately 0.60 cells/s in the
+final one-second pose window. Twenty seconds of braking still gives about
+0.24 cells/s. A tested per-contact load-cancellation feedforward alternative
+also missed the settled criterion and was rejected; the qualified controller
+is retained. The [original failures and experimental patch](soil-mobility-development-negatives.json)
+preserve exact results and source identities. The executable fixture reports
+`settled_stop_passed: false` for loaded Sand and bounds its residual movement;
+it does not relabel that case as fully settled. A stationary work operation on
+freshly disturbed loaded Sand may still require support deployment or firmer
+ground. Physical owner handling acceptance remains outstanding.
 
 `test_mechanogenesis_surface_frames.gd` additionally constructs actual native
 ramp, vertical wall, narrow ledge and empty-space observations. It verifies
@@ -265,6 +303,7 @@ godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltan
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_traversal.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_ballast.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_surface_frames.gd
+godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_soil_mobility.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_tracks.gd
 godot --headless --audio-driver Dummy --path godot --script res://track_lab/tests/test_raycast_track.gd
 ```
@@ -273,6 +312,7 @@ Set `CYBERSAND_MECHANOGENESIS_LOCOMOTION_REPORT` to retain the complete new rece
 Set `CYBERSAND_MECHANOGENESIS_TRAVERSAL_REPORT` for the traversal receipt.
 Set `CYBERSAND_MECHANOGENESIS_BALLAST_REPORT` for the finite-stock receipt.
 Set `CYBERSAND_MECHANOGENESIS_SURFACE_REPORT` for the native surface/route receipt.
+Set `CYBERSAND_MECHANOGENESIS_SOIL_MOBILITY_REPORT` for material-bed mobility and the explicit loaded-Sand stopping limit.
 The principal's final source-bound campaign owns platform and combined results.
 The surface-frame specimen establishes its bounded combined route and native
 relocations. Local component evidence does not establish native platform parity,
