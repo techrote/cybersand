@@ -1,6 +1,7 @@
 // MEGAFLORA-002: local paid cellular morphogenesis with bounded development.
 case RuleKernel::Megaflora: {
     namespace mf = megaflora;
+    CYBERSAND_BOTANICAL_COUNT(Visits,1);
     const auto& source_cell=cursor.chunk->cells[cursor.source.index];
     const auto bits = source_cell.state_b_value();
     const auto tissue = mf::role(bits);
@@ -68,6 +69,7 @@ case RuleKernel::Megaflora: {
     const bool aquatic=mf::is_aquatic(material);
     bool parent_masked=false;
     if(tissue!=mf::Role::Anchor) {
+        CYBERSAND_BOTANICAL_COUNT(DependencyChecks,1);
         const auto p=mf::parent(bits);
         parent_masked=transient_obstacle_at(x+mf::kDx[p],y+mf::kDy[p])!=0U;
         const auto pm=ctx.at(mf::kDx[p],mf::kDy[p]).material;
@@ -75,6 +77,7 @@ case RuleKernel::Megaflora: {
             if(tissue==mf::Role::Root && anchored && energy>=8U)
                 return write_kernel_cell(x,y,material,static_cast<std::uint16_t>(energy-8U),
                     mf::encode(mf::Role::Anchor,1,mf::phase(bits)),effects);
+            CYBERSAND_BOTANICAL_COUNT(UnsupportedRetirements,1);
             const bool timber=tissue==mf::Role::Stem||tissue==mf::Role::Branch||tissue==mf::Role::Twig;
             return write_kernel_cell(x,y,timber?Material::Wood:Material::Dust,timber?255U:0U,0,effects);
         }
@@ -94,9 +97,12 @@ case RuleKernel::Megaflora: {
     // wake their parents, so excavating all terrain cannot leave a root cycle
     // acting as a permanent floating anchor. Funded tips may explore first.
     if(tissue==mf::Role::Anchor&&!(anchored||rooted||(aquatic&&moist))) {
-        if(established) return write_kernel_cell(x,y,
-            mf::is_woody(material)?Material::Wood:Material::Dust,
-            mf::is_woody(material)?255U:0U,0,effects);
+        if(established) {
+            CYBERSAND_BOTANICAL_COUNT(UnsupportedRetirements,1);
+            return write_kernel_cell(x,y,
+                mf::is_woody(material)?Material::Wood:Material::Dust,
+                mf::is_woody(material)?255U:0U,0,effects);
+        }
         return false;
     }
     if(inhibited) return false;
@@ -105,14 +111,17 @@ case RuleKernel::Megaflora: {
     // retain their outlet/retirement check. A seed's establishment marker is
     // the only possible source write here; preserve it before resting.
     if(energy==0U&&tissue!=mf::Role::Root&&!resource_contact) {
+        CYBERSAND_BOTANICAL_COUNT(ZeroCreditNoDonor,1);
         return next_bits!=bits&&write_kernel_cell(x,y,material,raw_state,next_bits,effects);
     }
     // The establishment marker cannot alter a seed's morphology heading.
     ctx.state=tissue==mf::Role::Anchor?mf::encode(tissue,0,mf::phase(bits)):bits;
+    CYBERSAND_BOTANICAL_COUNT(PlannerCalls,1);
     mf::Plan plan;
     if(mf::is_woody(material)) plan=mf::woody_plan(ctx);
     else if(mf::is_colony(material)) plan=mf::colony_plan(ctx);
     else plan=mf::fungal_plan(ctx);
+    CYBERSAND_BOTANICAL_COUNT(ProposedBuds,plan.count);
     if(tissue==mf::Role::Root&&!anchored&&!rooted&&!(aquatic&&moist)) {
         // A nonempty plan can still be completely blocked. Retaining a funded
         // root merely because it proposes occupied ports creates a permanent
@@ -126,8 +135,10 @@ case RuleKernel::Megaflora: {
             const auto target=ctx.at(bud.dx,bud.dy).material;
             root_outlet=root_outlet||target==Material::Empty||mf::soil_credit(target)!=0U;
         }
-        if(energy<=8U||!root_outlet)
+        if(energy<=8U||!root_outlet) {
+            CYBERSAND_BOTANICAL_COUNT(UnsupportedRetirements,1);
             return write_kernel_cell(x,y,Material::Dust,0,0,effects);
+        }
     }
     bool changed=false;
     // Receiver-owned uptake respects local inhibition and exact donor debit.
@@ -138,16 +149,22 @@ case RuleKernel::Megaflora: {
         const auto donor_raw=mf::pack(donor.energy,donor.development);
         if(m==Material::NanoFeed) {
             if(write_kernel_cell(tx,ty,Material::NanoWaste,0,0,effects)) {
+                CYBERSAND_BOTANICAL_COUNT(NutrientUptakes,1);
+                CYBERSAND_BOTANICAL_COUNT(UptakeCredits,192U);
                 energy+=192U; changed=true; break;
             }
         } else if(m==Material::NutrientVein && donor_raw!=0U) {
             const auto amount=std::min<unsigned>(32U,donor_raw);
             if(write_kernel_cell(tx,ty,m,static_cast<std::uint16_t>(donor_raw-amount),donor.state,effects)) {
+                CYBERSAND_BOTANICAL_COUNT(NutrientUptakes,1);
+                CYBERSAND_BOTANICAL_COUNT(UptakeCredits,amount);
                 energy+=amount; changed=true; break;
             }
         } else if(fungus&&
                   (m==Material::Wood||m==Material::CharredTimber||m==Material::Driftwood)&&donor_raw!=255U) {
             if(write_kernel_cell(tx,ty,Material::NanoWaste,0,0,effects)) {
+                CYBERSAND_BOTANICAL_COUNT(NutrientUptakes,1);
+                CYBERSAND_BOTANICAL_COUNT(UptakeCredits,48U);
                 energy+=48U; changed=true; break;
             }
         }
@@ -157,6 +174,7 @@ case RuleKernel::Megaflora: {
         const auto& bud=plan.buds[i];
         if((bud.dx==0&&bud.dy==0)||bud.dx< -1||bud.dx>1||bud.dy< -1||bud.dy>1) continue;
         const auto tx=x+bud.dx,ty=y+bud.dy;
+        CYBERSAND_BOTANICAL_COUNT(GrowthAttempts,1);
         auto target_cell=read_neighbour(bud.dx,bud.dy);
         auto target=target_cell.material;
         const unsigned credit=bud.role==mf::Role::Root?mf::soil_credit(target):0U;
@@ -203,12 +221,16 @@ case RuleKernel::Megaflora: {
                (mf::is_colony(material)&&colony_terminal)))||
              (fungal_skeleton&&target_role==mf::Role::Foliage));
         const unsigned carried=own_young_canopy?target_cell.energy:0U;
-        if(target!=Material::Empty&&credit==0U&&!own_young_canopy) continue;
+        if(target!=Material::Empty&&credit==0U&&!own_young_canopy) {
+            CYBERSAND_BOTANICAL_COUNT(BlockedGrowth,1);
+            continue;
+        }
         const auto child=bud.species==Material::Empty?material:bud.species;
         if(!mf::is_flora(child)) continue;
         const auto bootstrap=bud.role==mf::Role::Root&&credit==0U?std::min<unsigned>(16U,energy-1U):0U;
         if(write_kernel_cell(tx,ty,child,mf::pack(credit+bootstrap+carried,bud.development),
             mf::encode(bud.role,mf::direction(-bud.dx,-bud.dy),bud.phase),effects)) {
+            CYBERSAND_BOTANICAL_COUNT(GrowthWrites,1);
             energy-=1U+bootstrap; changed=true;
             if(tissue==mf::Role::Anchor) next_bits=mf::encode(tissue,1,mf::phase(bits));
         }
@@ -239,6 +261,8 @@ case RuleKernel::Megaflora: {
         const auto amount=std::min({available-routed,16U,share,static_cast<unsigned>(bud.max_packet)});
         if(amount!=0U&&write_kernel_cell(tx,ty,target.material,
             mf::pack(old+amount,target.development),target.state,effects)) {
+            CYBERSAND_BOTANICAL_COUNT(RelayWrites,1);
+            CYBERSAND_BOTANICAL_COUNT(RelayCredits,amount);
             energy-=amount; routed+=amount; changed=true;
         }
     }
@@ -251,11 +275,14 @@ case RuleKernel::Megaflora: {
             const auto old=parent_cell.energy;
             const auto amount=std::min<unsigned>(energy-8U,old<96U?96U-old:0U);
             if(amount!=0U&&write_kernel_cell(px,py,pm,mf::pack(old+amount,parent_cell.development),parent_cell.state,effects)) {
+                CYBERSAND_BOTANICAL_COUNT(RelayWrites,1);
+                CYBERSAND_BOTANICAL_COUNT(RelayCredits,amount);
                 energy-=amount; changed=true;
             }
         }
     }
     if(energy!=mf::energy(source_cell.state_a_value())||next_bits!=bits) changed=write_kernel_cell(x,y,material,
         mf::pack(energy,development),next_bits,effects)||changed;
+    CYBERSAND_BOTANICAL_COUNT(PlannedNoOpCalls,!changed);
     return changed;
 }

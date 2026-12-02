@@ -1,5 +1,6 @@
 #pragma once
 #include "cybersand/material.hpp"
+#include "cybersand/megaflora_work_census.hpp"
 #include <array>
 #include <cstdint>
 namespace cybersand::megaflora {
