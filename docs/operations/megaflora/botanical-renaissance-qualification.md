@@ -15,14 +15,14 @@ related-documents: [botanical-renaissance-mission.md, botanical-renaissance-atla
 **Draft/HOLD.** [PR #862](https://github.com/techrote/cybersand/pull/862) contains
 the integrated implementation, the expanded catalogue and thirteen seed-authored
 landscapes. The hosted candidate is
-`e098bbf679189432328120f0b064029af3fe7bc0`; subsequent gallery, report, inspector-copy and
-experimental-probe commits do not replace that execution identity.
+`e098bbf679189432328120f0b064029af3fe7bc0`; subsequent gallery, report, inspector-copy,
+experimental-probe and package-guide commits do not replace that execution identity.
 
 The current [hosted run](https://github.com/techrote/cybersand/actions/runs/46812216516)
 has passed the integrated source regression, Windows native cross-compilation,
-all fifteen MSVC native test processes, and the registered performance job.
-Full pinned Linux botanical application qualification and downstream Windows
-evaluator qualification are still running or waiting. No portable owner ZIP is
+all fifteen MSVC native test processes, the registered performance job, and
+the pinned Linux graphical job. Windows graphical/evaluator qualification is
+running. No portable owner ZIP is
 claimed qualified until its original source-bound graphical and fresh-extraction
 receipts complete. Physical Windows acceptance remains with the owner.
 
@@ -80,6 +80,18 @@ tests with a literal older catalogue count now check the expanded valid range
 and an actually invalid trailing ID while retaining their semantic assertions.
 
 ## Actual application coverage
+
+The [clean pinned Linux e098 collection](evidence/hosted-candidate-e098/linux/README.md)
+completes all thirteen scenes with **1,976 checks and 26 original 1600×900
+before/after frames**, preserving every declared extent and growth target.
+Eighteen catalogue application processes and the complete 198-slot actual-pixel
+presentation also pass; all 1,577 recorded catalogue source inputs match e098.
+This single-source hosted result is separate from the earlier local batches below.
+
+The original [artifact 15576816185](https://github.com/techrote/cybersand/actions/runs/46812216516/artifacts/15576816185)
+is 48,780,767 bytes, SHA-256
+`7bfc91885cb21da966aca912ac4c3eb5ad2bb86ab992ef657d826a7fb0ea174f`.
+Its physical-owner-acceptance flag remains false. Windows execution is separate.
 
 The [thirteen-scene application audit](evidence/application-scene-audit/application-qualification.md)
 reconciles **26 full-resolution 1600×900 before/after screenshots**, native
@@ -142,6 +154,12 @@ Exact live-state continuation with **Wave Flow remains unqualified**. Native
 continuation tests retain their declared supported contract. They do not
 silently extend it to other modes.
 
+The later pinned Linux retained-state invocation records **28 checks** because
+the optional expected-runtime-hash environment assertion was not requested.
+Its observed hash is independently matched to the candidate; the same tuple
+hash and Water census are preserved. The local 29-check invocation retains its
+own source and environment scope.
+
 ## Performance and visual limits
 
 The [performance report](botanical-renaissance-performance.md) keeps registered
@@ -152,13 +170,14 @@ on an AMD runner. The inherited 94.3084% sparse-rest observation remains below
 its unchanged 95% criterion. The host difference is observed, not a proven
 explanation of the failure.
 
-The first [botanical cost campaign](evidence/botanical-costs/README.md), scoped
-to `a7927aad`, also fails: two large one-worker forests exceed their native-time
-budget, and the historical successor cut fixture refuses because it is not
-yet resting. The 8192×1024 four-worker forest does complete, with 812,661
-botanical cells and 11,522 consecutive final rest ticks. Both successful and
-incomplete windows remain available; changed population accompanies every
-predecessor timing claim.
+All three [botanical cost campaigns](evidence/botanical-costs/README.md) fail
+their full requirements. Current e098 completes 38/42 runtime windows and
+16/18 required one-worker extent/family windows. Its one-worker 8192×1024
+forest stops at 6,730/32,768 ticks under the unchanged 600-second native budget.
+The two- and four-worker versions complete with equal final content, 812,661
+botanical cells and 11,522 consecutive final rest ticks; four-worker active
+throughput is 47.59 ticks/second. Historical successor cut cases refuse before
+pre-cut rest. Changed populations accompany predecessor timing comparisons.
 
 The morphology atlas demonstrates much greater mass: the isolated Redwood
 reaches 744 cells with a 31-cell bole sample, and other trees develop substantial
@@ -180,6 +199,17 @@ damage experiments and wide-canvas limits. The portable machinery includes
 the engine, native extension, source and authoring dependencies and requires
 original Windows graphical execution followed by independent fresh extractions.
 Published-runtime authority remains false throughout this Draft/HOLD mission.
+
+The later package-guide correction writes a short root wrapper linking into
+`source/docs/operations/megaflora/`, preserving relative gallery links. Its
+[recovery-scoped focused run](evidence/owner-wrapper-recovery/receipt.json)
+passes 23 synthetic guards, including five new staged-link/source-mutation
+cases. It does not qualify Windows execution or change e098's earlier guide.
+
+The [delivery recovery record](evidence/delivery-recovery.json) distinguishes
+pre-interruption checks, exactly recovered originals and reconstructed reports.
+The repository publication gate still fails 32 source/runtime identity checks;
+no historical publication provenance was rewritten to promote this draft.
 
 The [read-only package audit](evidence/renaissance-regression-development/package-audit.md)
 passes all 18 existing custody/refusal guards and records two narrower evidence

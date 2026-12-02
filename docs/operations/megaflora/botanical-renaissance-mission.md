@@ -19,6 +19,9 @@ The [unified morphology atlas](botanical-renaissance-atlas.md) records all
 31 species with full native frames, measured extents, development windows,
 comparisons and source receipts. Its [machine-readable companion](botanical-renaissance-atlas.json)
 keeps measurements and their qualifications together.
+The [visual gallery](botanical-renaissance-gallery.md) provides seven contact
+sheets. The [six-scene owner tour](botanical-renaissance-owner.md#six-scene-exploration-tour)
+connects retained growth stages to ordinary Workbench controls.
 
 The reproducible predecessor is
 [`19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d`](https://github.com/techrote/cybersand/commit/19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d),
@@ -176,6 +179,11 @@ numeric and identity gates on its Intel runner, while the preceding
 `edb56fd8` campaign records a 93.3524% active-liquid result on an AMD runner
 using the same benchmark binary. That cross-run difference remains unresolved;
 the passing campaign does not erase either negative observation.
+All three separate botanical cost campaigns fail their full requirements.
+The current-source 8192×1024 forest completes with two and four workers, but
+exceeds its unchanged native-time budget with one worker. Historical successor
+cut cases refuse before pre-cut rest. The performance guide retains both
+completed and incomplete windows with their populations and active/rest costs.
 Exact live-state continuation with **Wave Flow remains unqualified**. Neither
 botanical dormancy nor hosted compilation resolves these limits or substitutes
 for physical Windows acceptance.

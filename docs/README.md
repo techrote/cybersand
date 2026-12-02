@@ -20,6 +20,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 [Botanical qualification and delivery](operations/megaflora/botanical-renaissance-qualification.md) reconciles native regression results, all thirteen local application scenes, persistence boundaries and the exact hosted candidate. The [performance report](operations/megaflora/botanical-renaissance-performance.md) retains all registered campaigns, including the earlier identical-binary failure.
 
+Start with the [Botanical Renaissance visual gallery](operations/megaflora/botanical-renaissance-gallery.md) for seven comparative contact sheets and the [six-scene owner tour](operations/megaflora/botanical-renaissance-owner.md#six-scene-exploration-tour) for the ordinary Workbench route. The pinned Linux candidate also completes all thirteen scenes; mature native specimens and shorter application windows retain their separate scopes.
+
 ## Material Renaissance 002 — experimental successor
 
 [Mission and dispositions](operations/material-renaissance-002/mission.md) · [Owner gallery tour](operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](operations/material-renaissance-002/performance-closure.md).

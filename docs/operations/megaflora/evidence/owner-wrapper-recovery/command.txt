@@ -1,0 +1,1 @@
+PYTHONDONTWRITEBYTECODE=1 python3 tools/megaflora002/test_qualification.py -v

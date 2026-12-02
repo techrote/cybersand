@@ -90,7 +90,47 @@ ticks, process peak RSS and physical tuple hashes for both sides of every
 comparison. Configured four-worker sparse rest may observe zero workers
 because the scheduler has no work; that is not four-worker speedup.
 
-## Botanical scale, maturity and memory
+## Current-source botanical costs
+
+**All three botanical campaigns fail their full requirements.** Each retains
+42 runtime windows and completes sixteen of eighteen required one-worker
+extent/family cases. The current [e098 source report](evidence/botanical-costs/run46812216516-e098bbf6/README.md)
+retains 38 complete windows, two native-budget stops and two pre-cut rest
+refusals. Full-window failures are not converted into successful partial runs.
+
+| Candidate | Complete / 42 | One-worker 4096×1024 forest | One-worker 8192×1024 forest | Two-worker 8192×1024 forest |
+| --- | ---: | ---: | ---: | ---: |
+| `a7927aad` | 37 | 15,221 / 32,768 ticks | 5,818 / 32,768 ticks | 17,002 / 32,768 ticks |
+| `edb56fd8` | 38 | 19,020 / 32,768 ticks | 6,302 / 32,768 ticks | Complete |
+| `e098bbf6` | 38 | 21,168 / 32,768 ticks | 6,730 / 32,768 ticks | Complete |
+
+Current two- and four-worker 8192×1024 forests finish with equal content:
+812,661 botanical cells and 11,522 consecutive final resting ticks. The
+four-worker active window averages **47.591 ticks/s**, with **44.342964 ms
+p95**. Rest p95 is **0.013621 ms**, but its maximum is **3.095618 ms**.
+The incomplete one-worker result prevents full one/two/four-worker parity or
+scaling for that scene. Complete 2048×1024 forest and 8192×1024 fungal cases
+match across all three worker counts, with four-worker active speedups of
+**2.096×** and **2.146×** respectively.
+
+Current equivalent-start historical wide-forest throughput rises from 23.27
+to 25.75 ticks/s with one worker and from 56.56 to 62.26 with four, while final
+population falls from 365,599 to 335,278. Conversely, grove population grows
+from 31,356 to 80,611 and one-worker active throughput falls from 317.40 to
+90.16 ticks/s. These are changed-workload observations, not equal-work kernel
+acceleration. All jointly complete windows retain equal recipes, horizons and
+content across the three source campaigns; timing differences are not assigned
+to a code improvement. The [full comparison](evidence/botanical-costs/README.md)
+keeps each runner and source separate.
+
+## First-source botanical scale, maturity and memory
+
+![Current e098 active growth, rest tails, observed populations and complete worker comparisons](evidence/botanical-costs/run46812216516-e098bbf6/costs.png)
+
+The chart above uses the current e098 source, marks incomplete forest endpoints,
+and includes only complete matching-content worker comparisons. It is a derived
+scientific timing chart. The following retained observations belong to the
+earlier a792 source and are not pooled with that chart.
 
 The first completed [botanical cost campaign](evidence/botanical-costs/README.md),
 at source `a7927aad`, **fails**. It retains 42 raw windows, 37 completed windows,

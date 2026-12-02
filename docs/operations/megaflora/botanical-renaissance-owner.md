@@ -57,6 +57,42 @@ not be reported as dormant botanical work. Dense fast-growing neighbors can
 occupy space before slower trees establish. Clear a local planting pocket to
 compare this competition without changing the species' resource laws.
 
+## Six-scene exploration tour
+
+Choose these six environments through **Materials Lab → Current scene →
+Demonstration scene**. For each, use **Play**, then **Pause** to pan and zoom;
+single-step when you want to inspect a small local change. Loading the next
+environment replaces the canvas with its authored start.
+
+The Workbench column gives the completed Play target and the actual paused
+screenshot tick. These are the retained [local application observations](evidence/application-scene-audit/application-qualification.md),
+with their own source and runtime identities. The longer native sequences are
+separate replays of the authored starts, available as gallery images; selecting
+a scene in the Workbench still starts with seeds. All six native sequences
+retain frames at **0, 64, 256 and 1,024 ticks**; the table lists their later
+frames. Elapsed time depends on your hardware, worker configuration and the
+amount of active growth or fluid work.
+
+| Environment | Native canvas | Verified Workbench target → paused frame | Later native frames | What to inspect |
+| --- | ---: | ---: | --- | --- |
+| [Giant Tree Sanctuary](images/megaflora002-principal/workbench/megaflora002-tree-sanctuary.png) | 1024×1024 | 4,096 → 4,097 ticks | 4,096; 8,192; 16,384; [32,768](images/megaflora002-woody/landscapes/tree-sanctuary/tick-32768.png) | Follow a substantial lower trunk through its reinforced junctions into the crown. Compare the filled lower branches with the still sparse upper leaders. |
+| [Prehistoric Understory](images/megaflora002-colonies/workbench/frames/megaflora002-prehistoric-understory.png) | 2048×1024 | 2,048 → 2,050 ticks | [16,384](images/megaflora002-colonies/habitats/understory/tick-16384.png) | Compare low fern fronds, taller bamboo canes and tree growth above the same finite terrain. Look for places where the understory occupies space before a slower tree fills its crown. |
+| [Overgrown Cloister](images/megaflora002-principal/workbench/megaflora002-overgrown-cloister.png) | 2048×1024 | 2,048 → 2,052 ticks | [8,192](images/megaflora002-colonies/habitats/cloister/tick-8192.png) | Trace climbing stems along actual walls, then inspect the hanging fans below humus-bearing lintels. The support and the nearby finite food perform different jobs. |
+| [Wetland Mosaic](images/megaflora002-colonies/workbench/frames/megaflora002-wetland-mosaic.png) | 2048×1024 | 2,048 → 2,049 ticks | [8,192](images/megaflora002-colonies/habitats/wetland/tick-8192.png) | Inspect the transition from rooted reed beds and wooded banks to lily pads and fern mats at open Water surfaces. The pads are stationary cellular growth, not drifting bodies. |
+| [Fungal Undercity](images/megaflora002-fungal/application/megaflora002-fungal-undercity.png) | 2048×1024 | 2,048 → 2,049 ticks | [8,192](images/megaflora002-fungal/landscapes/fungal-undercity/native-tick-8192.png) | Compare cap widths, thick stalks and overlapping fruiting bodies across the cavern levels. Follow their connections into the finite substrate. |
+| [Alien Biosphere](images/megaflora002-fungal/application/megaflora002-alien-biosphere.png) | 2048×1024 | 2,048 → 2,049 ticks | [8,192](images/megaflora002-fungal/landscapes/alien-biosphere/native-tick-8192.png) | Compare the different organ structures: filled prism bodies, porous lattices, hanging lanterns and coral forms. Occupied space and finite resources still constrain the exotic shapes. |
+
+These are growth-stage reference points, not universal maturity deadlines.
+The native Understory remains active at 16,384 ticks; the Sanctuary has a quiet
+final tick but activity earlier in its final measured quarter.
+
+For aquatic experiments, leave real Water and nearby Empty space available for
+conserved displacement. A fully packed neighborhood can refuse expansion. The
+separate **Shoreline Kelp Laboratory** exposes wet-front growth, finite runoff
+and a filled-pool refusal control; its retained water columns do not establish
+a natural, densely submerged kelp forest. Use the Wetland Mosaic first for the
+clearer surface and shoreline relationships.
+
 ## Wide-canvas limits
 
 The Botanical Megatransect uses the bounded wide Workbench route: each side is

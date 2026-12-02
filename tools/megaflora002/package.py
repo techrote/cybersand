@@ -23,6 +23,39 @@ import package_materials_lab_candidate as lab
 custody = botanical.custody
 MANIFEST = "material-audition-evaluator.json"
 OWNER_GUIDE = "docs/operations/megaflora/botanical-renaissance-owner.md"
+OWNER_WRAPPER = """# CyberSand Botanical Renaissance evaluation
+
+This evaluator remains **Draft/HOLD**. Physical Windows acceptance remains
+pending. Read the source and execution receipts included with this particular
+candidate before treating any qualification outcome as established.
+
+Start with the [Botanical Renaissance owner guide](source/docs/operations/megaflora/botanical-renaissance-owner.md).
+The guide remains in the preserved source tree so its gallery and evidence
+links resolve alongside the original documentation and images.
+
+Run **Open Workbench.cmd** to explore the authored botanical starts.
+"""
+
+
+def verify_owner_source(package, committed_source):
+    guide = package / "source" / OWNER_GUIDE
+    custody.require(guide.is_file() and not guide.is_symlink(),
+                    "Preserved owner guide is missing or is not a regular file")
+    custody.require(guide.read_bytes().replace(b"\r\n", b"\n") == committed_source,
+                    "Preserved owner guide differs from committed source")
+
+
+def prepare_owner_guide(package, committed_source):
+    verify_owner_source(package, committed_source)
+    (package / "Botanical-evaluation.md").write_text(OWNER_WRAPPER, encoding="utf-8", newline="\n")
+
+
+def verify_owner_guide(package, committed_source):
+    verify_owner_source(package, committed_source)
+    wrapper = package / "Botanical-evaluation.md"
+    custody.require(wrapper.is_file() and not wrapper.is_symlink() and
+                    wrapper.read_bytes() == OWNER_WRAPPER.encode("utf-8"),
+                    "Botanical evaluator owner wrapper changed")
 
 
 def predecessor(arguments):
@@ -49,6 +82,8 @@ def verify(package):
                     mission.get("scenes") == list(botanical.SCENES) and mission.get("owner_acceptance") == "PENDING" and
                     mission.get("runtime_publication_eligible") is False, "Botanical evaluator disposition changed")
     candidate = custody.verify(package / "source", package / "qualification/candidate", "windows")
+    committed_owner = custody.git(package / "source", "show", candidate["source_commit"] + ":" + OWNER_GUIDE)
+    verify_owner_guide(package, committed_owner)
     evidence = package / "qualification/botanical-source-execution"
     botanical.verify_execution(evidence, candidate, custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
     custody.require(mission.get("execution_sha256") == custody.sha(evidence / "execution.json") and
@@ -69,7 +104,7 @@ def build(args, inherited_arguments):
     guide = ROOT / OWNER_GUIDE
     custody.require(not guide.is_symlink() and custody.git(ROOT, "show", candidate["source_commit"] + ":" + OWNER_GUIDE)
                     == guide.read_bytes().replace(b"\r\n", b"\n"), "Owner guide differs from committed source")
-    shutil.copyfile(guide, package / "Botanical-evaluation.md")
+    prepare_owner_guide(package, guide.read_bytes().replace(b"\r\n", b"\n"))
     identity = json.loads((package / MANIFEST).read_text())
     readme = package / "README.txt"
     readme.write_text("CYBERSAND - MEGAFLORA-002 BOTANICAL RENAISSANCE\n\n"

@@ -2,13 +2,19 @@
 """Synthetic refusal fixtures for delivery custody, never graphical evidence."""
 import copy
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
+import re
 import struct
 import tempfile
 import unittest
 import zlib
 import qualification as q
+
+_package_spec = importlib.util.spec_from_file_location("botanical_package_under_test", Path(__file__).with_name("package.py"))
+package = importlib.util.module_from_spec(_package_spec)
+_package_spec.loader.exec_module(package)
 
 
 def png(variant):
@@ -143,6 +149,58 @@ class GraphicalRefusal(unittest.TestCase):
             with self.subTest(key=key):
                 self.value = copy.deepcopy(self.complete)
                 self.value["workbench_frame_observations"][0][key] = value; self.refuse()
+
+
+class OwnerGuidePackageGuards(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="botanical-owner-wrapper-")
+        self.addCleanup(self.temporary.cleanup)
+        self.directory = Path(self.temporary.name)
+        self.guide = self.directory / "source" / package.OWNER_GUIDE
+        self.guide.parent.mkdir(parents=True)
+        self.owner_bytes = b"# Owner guide\n\n[Gallery](botanical-renaissance-gallery.md)\n"
+        self.guide.write_bytes(self.owner_bytes)
+        self.gallery = self.guide.with_name("botanical-renaissance-gallery.md")
+        self.gallery.write_text("# Gallery\n\n![Retained specimen](images/specimen.png)\n")
+        image = self.guide.parent / "images/specimen.png"
+        image.parent.mkdir()
+        image.write_bytes(png(2))
+
+    def test_staged_wrapper_owner_and_gallery_links_resolve(self):
+        package.prepare_owner_guide(self.directory, self.owner_bytes)
+        package.verify_owner_guide(self.directory, self.owner_bytes)
+        wrapper = self.directory / "Botanical-evaluation.md"
+        for document in (wrapper, self.guide, self.gallery):
+            links = re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", document.read_text())
+            self.assertTrue(links, document)
+            for link in links:
+                self.assertTrue((document.parent / link).is_file(), (document, link))
+        self.assertEqual(self.guide.read_bytes(), self.owner_bytes)
+        self.assertNotEqual(wrapper.read_bytes(), self.owner_bytes)
+
+    def test_missing_preserved_owner_refused_before_wrapper_creation(self):
+        self.guide.unlink()
+        with self.assertRaises(ValueError):
+            package.prepare_owner_guide(self.directory, self.owner_bytes)
+        self.assertFalse((self.directory / "Botanical-evaluation.md").exists())
+
+    def test_mismatched_preserved_owner_refused_before_wrapper_creation(self):
+        self.guide.write_bytes(self.owner_bytes + b"changed\n")
+        with self.assertRaises(ValueError):
+            package.prepare_owner_guide(self.directory, self.owner_bytes)
+        self.assertFalse((self.directory / "Botanical-evaluation.md").exists())
+
+    def test_old_top_level_copy_cannot_replace_wrapper(self):
+        package.prepare_owner_guide(self.directory, self.owner_bytes)
+        (self.directory / "Botanical-evaluation.md").write_bytes(self.owner_bytes)
+        with self.assertRaises(ValueError):
+            package.verify_owner_guide(self.directory, self.owner_bytes)
+
+    def test_preserved_owner_mutation_after_preparation_refused(self):
+        package.prepare_owner_guide(self.directory, self.owner_bytes)
+        self.guide.write_bytes(self.owner_bytes + b"changed\n")
+        with self.assertRaises(ValueError):
+            package.verify_owner_guide(self.directory, self.owner_bytes)
 
 
 if __name__ == "__main__": unittest.main()

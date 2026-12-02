@@ -8,11 +8,13 @@ last-reviewed: 2026-12-02
 
 # Hosted botanical cost evidence
 
-**The first complete campaign failed.** It produced useful measurements at all
-six required extents, but the two largest one-worker forests exhausted their
-unchanged 600-second native-time budgets. The historical pre-cut sleep
-requirement also failed for the successor at both tested worker counts. These
-failures remain prominent even though other large worlds matured successfully.
+**All three hosted botanical cost campaigns failed, including the current
+`e098bbf6` source.** The current run completed 38 of 42 runtime windows and 16
+of 18 required one-worker extent/family windows. Its two largest one-worker
+forests exhausted their unchanged 600-second native-time budgets; the
+historical pre-cut sleep requirement also failed for the successor at both
+tested worker counts. These failures remain prominent even though other large
+worlds matured successfully.
 
 This evidence is separate from the registered Material Renaissance 95% gate.
 It neither relaxes that threshold nor replaces its workload, baseline or
@@ -23,8 +25,8 @@ disposition. It does not establish physical Windows acceptance.
 | Run | Exact candidate source | Botanical campaign |
 |---|---|---|
 | [46806734938](https://github.com/techrote/cybersand/actions/runs/46806734938) | `a7927aad8b0906006a44f928c56a4657d7662f69` | Failed; [full analysis](run46806734938-a7927aad/README.md), 42 raw windows, 37 complete |
-| [46809919736](https://github.com/techrote/cybersand/actions/runs/46809919736) | `edb56fd871d10da4a0917e08d587c856fd567101` | Running when this first report was assembled; no completion claim |
-| [46812216516](https://github.com/techrote/cybersand/actions/runs/46812216516) | `e098bbf679189432328120f0b064029af3fe7bc0` | Running when this first report was assembled; no completion claim |
+| [46809919736](https://github.com/techrote/cybersand/actions/runs/46809919736) | `edb56fd871d10da4a0917e08d587c856fd567101` | Failed; [full analysis](run46809919736-edb56fd8/README.md), 42 raw windows, 38 complete |
+| [46812216516](https://github.com/techrote/cybersand/actions/runs/46812216516) | `e098bbf679189432328120f0b064029af3fe7bc0` | Failed; [full analysis](run46812216516-e098bbf6/README.md), 42 raw windows, 38 complete |
 
 The first [complete hosted ZIP](https://github.com/techrote/cybersand/actions/runs/46806734938/artifacts/15573028546)
 is 14,153,492 bytes with SHA-256
@@ -34,6 +36,73 @@ per-window summaries, finite seed recipes and continuation receipts are retained
 in the source-specific folder. Raw intervals and census streams use verified
 lossless gzip. The complete ZIP retains native captures and build products;
 large duplicate PPMs and native object files are not copied into this folder.
+
+## Current-source findings and all-three comparison
+
+The current [complete hosted ZIP](https://github.com/techrote/cybersand/actions/runs/46812216516/artifacts/15575013836)
+is 14,086,594 bytes with SHA-256
+`7ae6ad911528c85f8c8b1b488398c9d8bcb7f05cd049ea785a7feb43fa23e560`.
+The second [complete hosted ZIP](https://github.com/techrote/cybersand/actions/runs/46809919736/artifacts/15573794041)
+is 14,016,680 bytes with SHA-256
+`bbdbc31cccd107b00855350f4a698ad9af12545ba236fff11f6925a8a897f0b1`.
+Each downloaded archive, its original process logs, candidate source inputs and
+per-window receipts were authenticated against its own source and artifact.
+
+| Source | Complete runtime windows | Required one-worker extent/family windows | 4096 forest, one worker | 8192 forest, one worker | 8192 forest, two workers | 8192 forest, four-worker active ticks/s |
+|---|---:|---:|---:|---:|---|---:|
+| `a7927aad` | 37/42 | 16/18 | 15,221/32,768; budget | 5,818/32,768; budget | 17,002/32,768; budget | 38.93 |
+| `edb56fd8` | 38/42 | 16/18 | 19,020/32,768; budget | 6,302/32,768; budget | Complete | 46.81 |
+| `e098bbf6` | 38/42 | 16/18 | 21,168/32,768; budget | 6,730/32,768; budget | Complete | 47.59 |
+
+All three four-worker 8192×1024 forests completed with the same 812,661-cell
+content hash and 11,522 consecutive final rest ticks. In the current run, the
+four-worker active p95 was 44.342964 ms; rest p95 was 0.013621 ms and the rest
+maximum was 3.095618 ms. The two-worker current run also completed, at 39.27
+active ticks/s. The incomplete one-worker result still prevents a complete
+one/two/four-worker parity or speedup claim for that full 32,768-tick scene.
+
+The current 2048×1024 forest and 8192×1024 fungal colony did complete with
+identical content across one, two and four workers. Their four-worker active
+speedups over one worker were 2.096× and 2.146×. Current one-worker 8192
+monumental and fungal windows reached 57,866 and 274,880 botanical cells,
+with 8,801 and 4,942 consecutive final rest ticks respectively. All six
+monumental and all six fungal extent windows completed.
+
+Under the unchanged predecessor wide-forest recipe and 2,048-tick window,
+current active throughput was 23.27→25.75 ticks/s with one worker and
+56.56→62.26 with four, approximately 10.64% and 10.08% higher. The successor
+contained 335,278 cells versus 365,599 in the predecessor. This is an
+equivalent-start comparison with less resulting tissue, not an equal-work
+kernel speedup. The current grove instead grew from 31,356 to 80,611 cells
+and slowed from 317.40 to 90.16 active ticks/s with one worker.
+
+Both historical pre-cut refusals recur in every campaign. The current longer
+damage fixture achieved 128 quiet pre-cut ticks, removed 2,670 cells before
+tick 32,768, recorded 8,764,763 visits over the next 128 ticks, and returned
+to 15,694 consecutive final rest ticks. The instrumented twin recorded 50
+direct edit block wakes and equal final content. This demonstrates local
+wakeup, processing and return to rest; those counts alone do not establish
+regeneration of the removed tissue.
+
+The [all-three comparison JSON](cross-source-comparison.json) and
+[compact CSV](cross-source-comparison.csv) retain input analysis hashes and
+source-separated results. Every window complete in both compared runs has
+equal recipe, requested/observed window and final content: 37 for the
+first/second pair, 37 for first/current, and 38 for second/current. Native
+timing varies across separately hosted executions with uncontrolled host
+scheduling. No timing is pooled or attributed to a code improvement across
+these runs. `compare.py` reproduces these comparisons from the source-specific
+analyses without altering their original receipts.
+
+For a narrower historical scaling observation, all worker configurations in
+the first and second campaigns reach the same first 4,096 ticks of the 8192
+forest, with 536,001 cells and equal recipe/content hashes at that boundary.
+The first run measures 10.76 / 21.01 / 25.31 active ticks/s for one / two / four
+workers; the second measures 11.78 / 24.82 / 30.69. Their respective
+four-worker prefix speedups are 2.35× and 2.61×. The
+[first](run46806734938-a7927aad/common-prefix-4096.json) and
+[second](run46809919736-edb56fd8/common-prefix-4096.json) receipts label that
+scope explicitly; neither replaces the failed complete 32,768-tick window.
 
 ## First-source findings
 
