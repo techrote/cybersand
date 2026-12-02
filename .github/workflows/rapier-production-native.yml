@@ -8,6 +8,7 @@ on:
       - 'native/**'
       - 'tools/rapier_production/native_runtime.py'
       - 'tools/rapier_production/run_msvc.py'
+      - 'build_windows_msvc.bat'
       - 'tools/build_native_extension*.sh'
       - '.github/workflows/rapier-production-native.yml'
   workflow_dispatch:
