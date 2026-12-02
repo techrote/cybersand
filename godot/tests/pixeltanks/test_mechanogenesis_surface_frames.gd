@@ -61,8 +61,17 @@ func _run()->void:
 		await process_frame
 	check(evidence.size()==3 and root.get_child_count()==original_children,"all surface specimens complete and retire")
 	var sources:Dictionary={}
-	for path:String in ["scripts/pixeltanks/pixeltanks_vehicle.gd","scripts/pixeltanks/pixeltanks_runtime.gd","scripts/pixeltanks/pixeltanks_expedition.gd","scripts/pixeltanks/pixeltanks_terrain.gd","scripts/pixeltanks/pixeltanks_vehicle_definition.gd","scripts/pixeltanks/pixeltanks_articulated_vehicle.gd","scripts/machinery_lab/machinery_runtime.gd","track_lab/models/raycast_track.gd","addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so","addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so","tests/pixeltanks/test_mechanogenesis_surface_frames.gd"]: sources[path]=FileAccess.get_sha256("res://"+path)
-	var report:Dictionary={"schema_version":1,"checks":checks,"failures":failures,"semantic_steps":ticks,"godot":Engine.get_version_info(),"source_files_sha256":sources,"observations":evidence,"physical_owner_acceptance":false}
+	for path:String in ["scripts/pixeltanks/pixeltanks_vehicle.gd","scripts/pixeltanks/pixeltanks_runtime.gd","scripts/pixeltanks/pixeltanks_expedition.gd","scripts/pixeltanks/pixeltanks_terrain.gd","scripts/pixeltanks/pixeltanks_vehicle_definition.gd","scripts/pixeltanks/pixeltanks_articulated_vehicle.gd","scripts/machinery_lab/machinery_runtime.gd","track_lab/models/raycast_track.gd","tests/pixeltanks/test_mechanogenesis_surface_frames.gd"]: sources[path]=FileAccess.get_sha256("res://"+path)
+	var binaries:Dictionary={}
+	var runtime_paths:Array[String]=[]
+	if OS.get_name()=="Windows":
+		runtime_paths=["addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll","addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"]
+	elif OS.get_name()=="Linux":
+		runtime_paths=["addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so","addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"]
+	for path:String in runtime_paths:
+		binaries[path]=FileAccess.get_sha256("res://"+path)
+		check(str(binaries[path]).length()==64,"actual platform runtime binary hash "+path)
+	var report:Dictionary={"schema_version":1,"checks":checks,"failures":failures,"semantic_steps":ticks,"godot":Engine.get_version_info(),"platform":OS.get_name(),"runtime_binaries_sha256":binaries,"source_files_sha256":sources,"observations":evidence,"physical_owner_acceptance":false}
 	var output:String=OS.get_environment("CYBERSAND_MECHANOGENESIS_SURFACE_REPORT")
 	if not output.is_empty():
 		var file:FileAccess=FileAccess.open(output,FileAccess.WRITE)
