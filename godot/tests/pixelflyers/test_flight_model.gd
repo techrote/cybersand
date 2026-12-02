@@ -224,6 +224,51 @@ func test_wind_lab_preflight() -> void:
 	measurements.wind_lab_preflight = {"cases":force_cases,"interpolated_wind":middle.wind}
 
 
+func test_actuator_continuation() -> void:
+	var flight = Flight.new()
+	check(flight.configure({"model": "surfaces", "thrust_response_seconds": 0.6, "assistance": "altitude"}),
+		"continuation fixture configures")
+	var state: Dictionary = motion(Vector2(100.0, 0.0), -0.1)
+	for tick: int in range(90):
+		check(flight.advance(state, {"thrust": 0.7, "torque": 0.3, "boost": tick >= 80, "target_altitude": 500.0}, air(), DT).valid,
+			"continuation warmup advances real actuator response")
+	var saved: Dictionary = flight.continuation_state()
+	check(saved.thrust_level > 0.5 and saved.boost_remaining > 0.0 and saved.boost_cooldown > saved.boost_remaining,
+		"snapshot retains nontrivial actuator response and cooldown")
+	check(saved.assist_mode == "altitude" and saved.assist_altitude == 500.0 and absf(float(saved.assist_angle) - float(state.angle)) > 0.1,
+		"snapshot retains accumulated attitude target and mode")
+	check(not saved.has("boost_held") and saved.size() == Flight.CONTINUATION_KEYS.size(), "continuation excludes all held inputs")
+	var restored = Flight.new()
+	check(restored.configure(flight.configuration()), "restored force model configures same profile")
+	var decoded: Dictionary = JSON.parse_string(JSON.stringify(saved, "", true, true))
+	check(Flight.validate_continuation(decoded, flight.configuration()).is_empty() and restored.restore_continuation(decoded),
+		"actual JSON encode/decode restores bounded actuator state")
+	for tick: int in range(30):
+		var original: Dictionary = flight.advance(state, {}, air(), DT)
+		var continued: Dictionary = restored.advance(state, {}, air(), DT)
+		check(original.total_force == continued.total_force and original.total_torque == continued.total_torque
+			and original.throttle == continued.throttle and original.boost_cooldown == continued.boost_cooldown,
+			"restored actuator targets reproduce released-input forces without replaying held commands")
+	var stable: Dictionary = restored.continuation_state()
+	for mutation: Dictionary in [{"version": true}, {"thrust_level": 1.1}, {"thrust_level": -0.9},
+		{"boost_remaining": -1.0}, {"boost_cooldown": 100.0}, {"assist_angle": INF},
+		{"assist_mode": "teleport"}, {"assist_altitude": 1.0e20}, {"boost_held": true}]:
+		var invalid: Dictionary = stable.duplicate(true)
+		invalid.merge(mutation, true)
+		check(not restored.restore_continuation(invalid) and restored.continuation_state() == stable,
+			"invalid continuation refuses atomically without changing accepted actuator state")
+	check(restored.restore_continuation(saved), "active boost state restores for cooldown check")
+	var fresh_press: Dictionary = restored.advance(state, {"boost": true}, air(), DT)
+	check(float(fresh_press.boost_remaining) < float(saved.boost_remaining), "fresh boost press cannot bypass restored cooldown")
+	restored.cancel()
+	var cancelled: Dictionary = restored.continuation_state()
+	check(cancelled.thrust_level == 0.0 and cancelled.boost_remaining == 0.0 and cancelled.boost_cooldown == 0.0
+		and cancelled.assist_mode == "manual" and cancelled.assist_angle == 0.0 and cancelled.assist_altitude == 0.0,
+		"ordinary cancel still clears response and controller targets")
+	measurements.actuator_continuation = {"saved": saved, "released_input_endpoint": stable,
+		"fresh_press_boost_remaining": fresh_press.boost_remaining, "cancelled": cancelled}
+
+
 func test_regional_control_and_drag() -> void:
 	var flight = Flight.new()
 	check(flight.configure({"model": "surfaces", "max_thrust": 0.0}), "functional-damage force profile")
@@ -374,6 +419,7 @@ func run() -> void:
 	test_controls()
 	test_atmosphere()
 	test_wind_lab_preflight()
+	test_actuator_continuation()
 	test_regional_control_and_drag()
 	test_surface_atmosphere()
 	test_bounded_stress()

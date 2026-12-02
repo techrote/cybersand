@@ -10,6 +10,7 @@ const VERSION: int = 1
 const MAX_SURFACES: int = 16
 const MODELS: Array[String] = ["thrust", "lumped", "surfaces"]
 const ASSISTANCE: Array[String] = ["manual", "attitude", "velocity", "hover", "altitude"]
+const CONTINUATION_KEYS: Array[String] = ["version", "thrust_level", "boost_remaining", "boost_cooldown", "assist_mode", "assist_angle", "assist_altitude"]
 const CONTROL_KEYS: Array[String] = ["thrust", "torque", "pump", "unweight", "brace", "boost", "airbrake", "flaps", "glide", "trim", "assistance", "target_velocity", "target_altitude", "powered"]
 const SURFACE_KEYS: Array[String] = ["id", "offset", "area", "incidence", "lift_slope", "camber", "drag_coefficient", "induced_drag", "stall_angle"]
 const LIMITS: Dictionary = {
@@ -89,6 +90,52 @@ func reset() -> void:
 func cancel() -> void:
 	# Pause/focus/menu/destruction calls this; no held control survives cancel.
 	reset()
+
+
+func continuation_state() -> Dictionary:
+	# Physical actuator response and controller targets, never held input or a
+	# solver handle. The application decides which reconstruction may retain it.
+	return {"version": 1, "thrust_level": _thrust_level,
+		"boost_remaining": _boost_remaining, "boost_cooldown": _boost_cooldown,
+		"assist_mode": _assist_mode, "assist_angle": _assist_angle, "assist_altitude": _assist_altitude}
+
+
+static func validate_continuation(value: Variant, profile: Dictionary) -> String:
+	if not value is Dictionary or value.size() != CONTINUATION_KEYS.size():
+		return "actuator continuation fields"
+	for key: Variant in value:
+		if key not in CONTINUATION_KEYS:
+			return "unknown actuator continuation field"
+	if not _number(value.get("version")) or float(value.version) != 1.0:
+		return "actuator continuation version"
+	if not validate(profile).is_empty():
+		return "actuator continuation requires a valid flight profile"
+	var limits: Dictionary = {"thrust_level": [-float(profile.reverse_ratio), 1.0],
+		"boost_remaining": [0.0, float(profile.boost_duration)],
+		"boost_cooldown": [0.0, float(profile.boost_cooldown) + float(profile.boost_duration)],
+		"assist_angle": [-PI, PI], "assist_altitude": [-1000000000.0, 1000000000.0]}
+	for key: String in limits:
+		if not _number(value.get(key)) or float(value[key]) < float(limits[key][0]) or float(value[key]) > float(limits[key][1]):
+			return "actuator continuation range: " + key
+	if float(value.boost_cooldown) < float(value.boost_remaining):
+		return "actuator cooldown precedes active boost"
+	if not value.get("assist_mode") is String or value.assist_mode not in ASSISTANCE:
+		return "actuator continuation assistance mode"
+	return ""
+
+
+func restore_continuation(value: Dictionary) -> bool:
+	last_error = validate_continuation(value, _profile)
+	if not last_error.is_empty():
+		return false
+	_thrust_level = float(value.thrust_level)
+	_boost_remaining = float(value.boost_remaining)
+	_boost_cooldown = float(value.boost_cooldown)
+	_assist_mode = str(value.assist_mode)
+	_assist_angle = float(value.assist_angle)
+	_assist_altitude = float(value.assist_altitude)
+	_boost_held = false
+	return true
 
 
 func sampling_points(motion: Dictionary, material: Dictionary = {}) -> Array:
@@ -352,7 +399,7 @@ func _assistance(motion: Dictionary, controls: Dictionary, weight: Vector2, dt: 
 	var angle: float = float(motion.angle)
 	var position: Vector2 = motion.position
 	if mode != _assist_mode:
-		_assist_angle = angle
+		_assist_angle = wrapf(angle, -PI, PI)
 		_assist_altitude = -position.y
 	_assist_mode = mode
 	if mode == "manual" or not powered:
@@ -365,8 +412,10 @@ func _assistance(motion: Dictionary, controls: Dictionary, weight: Vector2, dt: 
 	if mode in ["velocity", "hover", "altitude"]:
 		var target: Vector2 = Vector2(controls.get("target_velocity", Vector2.ZERO)) if mode == "velocity" else Vector2.ZERO
 		if mode == "altitude":
-			var target_altitude: float = float(controls.get("target_altitude", _assist_altitude))
-			target.y = clampf((-target_altitude - position.y) / float(_profile.assist_altitude_response), -80.0, 80.0)
+			# An explicit altitude command changes the retained controller target.
+			# Releasing input is not a command to return to the mode-entry height.
+			_assist_altitude = float(controls.get("target_altitude", _assist_altitude))
+			target.y = clampf((-_assist_altitude - position.y) / float(_profile.assist_altitude_response), -80.0, 80.0)
 			target.x = _limited(Vector2(motion.velocity), 10000.0).x
 		force = (target - _limited(Vector2(motion.velocity), 10000.0)) * float(motion.mass) / float(_profile.assist_velocity_response) - weight
 		# Assistance is an explicitly measured game force. It shares the final

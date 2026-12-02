@@ -178,9 +178,24 @@ Assistance can be `manual`, `attitude`, `velocity`, `hover`, or `altitude`.
 Attitude mode retains a target attitude and advances it through the same steering
 input. Velocity/hover modes apply bounded velocity feedback and local weight
 compensation. Altitude mode adds a bounded vertical target velocity from a retained
-or explicitly supplied altitude. All assistance uses forces or torque. Hover
+or explicitly supplied altitude. An explicit altitude command replaces the
+retained setpoint until the assistance mode changes or is cancelled; releasing
+that command does not silently return to the mode-entry altitude. All assistance uses forces or torque. Hover
 holds velocity, not position: wind and transients may cause finite accumulated
 drift, which the physical five-minute witness records rather than conceals.
+
+`continuation_state()` exports a versioned seven-field actuator value containing
+smoothed throttle, active boost duration, boost cooldown, assistance mode and
+the retained angle/altitude targets. `validate_continuation(value, profile)` and
+`restore_continuation(value)` reject unknown fields, nonfinite numbers, profile
+envelope violations and cooldown preceding active boost. A refused restore
+preserves all accepted actuator state. Held controls and solver internals are
+never exported; the boost edge detector starts released. Existing `cancel()`
+still clears all response/targets. The application decides which save or explicit
+structural reconstruction may retain continuation and which manual replacement
+starts fresh. The pure model's JSON-roundtrip witness establishes identical
+released-input force continuation; combined application persistence remains a
+separate qualification gate.
 
 ## Sparse analytic atmosphere
 
