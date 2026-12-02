@@ -335,3 +335,20 @@ The runner verifies the source-built backend manifest, all current build
 inputs, the exact Godot executable, and committed apparatus bytes. The Linux
 and Windows selected-backend workflow runs this additional gate without
 altering the original 162-observation oracle or its supplemental expectations.
+
+The corrective source `81aed514a61d370198828db8937bd23d234533c8` passed the same
+six valid isolation rows on local Linux with actual Godot 4.7. All foreign
+impulses became zero while every local analytical impact and read-only control
+remained valid. Its unchanged 162-row boundary oracle, 108 required supplemental
+observations, and 12 core ownership lifetimes also passed. The four exploratory
+transverse misses remain failed. `completion-contact-isolation-evidence.json`
+retains the baseline and corrected raw results, exact build manifests, and the
+separate failed lifetime invocation that omitted the existing cache argument.
+These are local Linux observations, not hosted Windows qualification.
+
+Independent review caught a Windows harness identity mismatch before hosted
+execution: the console launcher and the engine process are different files.
+The corrected reader binds both to the committed official Windows hashes and
+compares the in-process receipt with the engine executable. The Linux repeat
+at apparatus source `ae682a8af55bd1ac104f43be71b68611916a3ed6` passed without
+changing any physical oracle or the candidate runtime.
