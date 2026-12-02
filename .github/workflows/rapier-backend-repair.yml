@@ -40,6 +40,7 @@ jobs:
       - name: Build locked selected variant and exercise cooperative join
         run: python research/rapier-backend-repair-001/build.py --variant ${{ matrix.variant }} --workspace "$RUNNER_TEMP/rapier" --output build/rapier-repair --godot "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
       - name: Execute original and extended RID lifecycle fixtures
+        if: ${{ always() && !cancelled() && hashFiles('build/rapier-repair/rapier-build.json') != '' }}
         run: python research/rapier-backend-repair-001/run.py --godot "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --library build/rapier-repair/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --output build/rapier-repair-observations --label ${{ matrix.variant }} --library-origin source-build --expect ${{ matrix.variant }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -87,6 +88,7 @@ jobs:
       - name: Build locked selected variant and exercise cooperative join
         run: python research/rapier-backend-repair-001/build.py --variant ${{ matrix.variant }} --workspace "$RUNNER_TEMP/rapier" --output build/rapier-repair --godot "$GODOT_BIN"
       - name: Execute original and extended RID lifecycle fixtures
+        if: ${{ always() && !cancelled() && hashFiles('build/rapier-repair/rapier-build.json') != '' }}
         run: python research/rapier-backend-repair-001/run.py --godot "$GODOT_BIN" --library build/rapier-repair/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --output build/rapier-repair-observations --label ${{ matrix.variant }} --library-origin source-build --expect ${{ matrix.variant }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -97,3 +99,85 @@ jobs:
             build/rapier-repair-observations/
           retention-days: 90
           if-no-files-found: error
+
+  coupled-linux:
+    needs: linux
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    defaults:
+      run:
+        shell: bash
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 98e8bd06eca11b4ef47d6bad99cc9492c37f1d15
+          path: synthesis
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: rapier-repair-linux-*-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: build/backend-pair
+      - name: Materialize pinned donor native runtime
+        working-directory: synthesis
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source 98e8bd06eca11b4ef47d6bad99cc9492c37f1d15 --output "$RUNNER_TEMP/lfs-coupled" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 900 --output "$RUNNER_TEMP/godot-coupled.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+      - name: Same-host ABBA coupled comparison on unchanged synthesis source
+        run: python research/rapier-backend-repair-001/coupled.py --donor synthesis --godot-archive "$RUNNER_TEMP/godot-coupled.zip" --artifacts build/backend-pair --output build/coupled-qualification --expected-source "$SOURCE_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-coupled-linux-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: build/coupled-qualification/
+          if-no-files-found: warn
+          retention-days: 90
+
+  coupled-windows:
+    needs: windows
+    if: ${{ always() && !cancelled() }}
+    runs-on: windows-2022
+    timeout-minutes: 115
+    defaults:
+      run:
+        shell: bash
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 98e8bd06eca11b4ef47d6bad99cc9492c37f1d15
+          path: synthesis
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: rapier-repair-windows-*-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: build/backend-pair
+      - name: Materialize pinned donor native runtime
+        working-directory: synthesis
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source 98e8bd06eca11b4ef47d6bad99cc9492c37f1d15 --output "$RUNNER_TEMP/lfs-coupled" --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/tools/gentek_reciprocal.exe
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 900 --output "$RUNNER_TEMP/godot-coupled.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Same-host ABBA coupled comparison on unchanged synthesis source
+        run: python research/rapier-backend-repair-001/coupled.py --donor synthesis --godot-archive "$RUNNER_TEMP/godot-coupled.zip" --artifacts build/backend-pair --output build/coupled-qualification --expected-source "$SOURCE_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-coupled-windows-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: build/coupled-qualification/
+          if-no-files-found: warn
+          retention-days: 90

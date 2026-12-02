@@ -176,13 +176,18 @@ def main():
     run(["cargo", toolchain, "build", "--locked", "--release", "--features", ",".join(lock["features"])], source, env)
     if (source / "Cargo.lock").read_text(encoding="utf-8") != resolved_lock:
         raise RuntimeError("Addon dependency lock changed during compilation")
+    core_probe_exit = None
     if args.variant in ("selected-control", "boundary-repair"):
         # Use the same addon manifest, resolved graph, features, compiler and patched core.
         examples = source / "examples"
         examples.mkdir(exist_ok=True)
         shutil.copy2(apparatus / "core_boundary_probe.rs", examples / "cybersand_boundary_probe.rs")
         command = ["cargo", toolchain, "run", "--locked", "--release", "--features", ",".join(lock["features"]), "--example", "cybersand_boundary_probe", "--", args.variant, str(output / "core-boundary.json")]
-        run(command, source, env)
+        with (output / "core-boundary.log").open("wb") as log:
+            try:
+                core_probe_exit = subprocess.run(command, cwd=source, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=600).returncode
+            except subprocess.TimeoutExpired:
+                core_probe_exit = 124
         if (source / "Cargo.lock").read_text(encoding="utf-8") != resolved_lock:
             raise RuntimeError("Core probe changed the dependency lock")
     windows = sys.platform == "win32"
@@ -198,6 +203,7 @@ def main():
         shutil.copy2(apparatus / "patches" / name, output / name)
     manifest = {"schema_version": 1, "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "core_probe_sha256": digest(apparatus / "core_boundary_probe.rs"),
+                "core_probe_exit": core_probe_exit,
                 "boundary_patches_applied": args.variant == "boundary-repair",
                 "boundary_patch_sha256": {name: digest(apparatus / "patches" / name) for name in boundary["patches"]},
                 "boundary_addon_result_sha256": {path: digest(source / path) for path in boundary["addon_sources"]},
@@ -216,6 +222,8 @@ def main():
                 "join_regression_exit": regression.returncode,
                 "artifacts": {p.name: digest(p) for p in output.iterdir() if p.is_file()}}
     (output / "rapier-build.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    if core_probe_exit not in (None, 0):
+        raise RuntimeError("Raw core boundary witness failed; binary and negative log retained")
 
 
 if __name__ == "__main__":
