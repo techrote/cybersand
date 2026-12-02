@@ -685,3 +685,188 @@ The Files fixture, for example, records page exceptions but does not independent
 observe console errors. Performance, real browser zoom, platform screen readers
 and physical keyboard/touch ergonomics remain unqualified. Readable/docking
 remain **CANDIDATE**, touch remains **LAB**, and the programme remains Draft-HOLD.
+
+### Completed `d698dc5d` Compatibility routes — 2026-12-02
+
+The Linux Compatibility job `143180771544` subsequently completed successfully
+in the same run and attempt. Original
+[artifact 15566177859](https://github.com/techrote/cybersand/actions/runs/46798541098/artifacts/15566177859)
+has archive SHA-256
+`063b89006ce1131f114db5d2148d2d1c6cbda6468fd6ae8688096be45fa06e6f`.
+Both the isolated and plain-host routes pass **57/57** actual-application
+checks with Chromium **141.0.7390.37**. The plain host supplied no isolation
+response headers and the browser observed `crossOriginIsolated: false`.
+This is useful Compatibility-mode evidence on that static transport; it does
+not establish a general offline or request-isolation boundary.
+
+| Route | Original report SHA-256 |
+|---|---|
+| `browser-ux-chromium-compat/report.json` | `11071db975e7d213693ccc6951b15c1a53f7741554639fdbf187434926049261` |
+| `plain-host-chromium-compat/report.json` | `9df121c1135d61ea1531f67a32c4a12c2e43c874345db4f14d000c02c446c3e8` |
+
+Both routes retain the settled 1280 × 800 canvas at `(320, 164)` when tools
+are closed and `(136, 164)` with the wide dock open. Readable scrolling,
+native painting/cancellation, keyboard and fullscreen checks, and the trusted
+Chromium-protocol touch-anchor check all pass. Each report records exactly
+10 console messages, all `log`, with zero observed console errors, zero page
+exceptions, zero request failures and zero browser process events.
+
+The served input identity is
+`6b8df28a7e9312f21e1f92d3dcee195ced0b2e4970601ade0b8001c98befec25` and
+the native identity is
+`8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375`.
+The delivered manifest equals the original Compatibility evaluator artifact
+`15565457360` byte for byte. All eight harness hashes match the exact `d698dc5d`
+commit, and all twenty retained screenshot hashes match. The independent join
+is `continuation-20261202/hosted/46798541098/15566177859/application-source-join.json`,
+SHA-256 `a34423f9ad52bd8e5c7e22c1d81c76081c8df6a560056e81fb441052f9a38504`.
+
+Visual review of both routes' `ux-readable-960.png` and the isolated route's
+`ux-960-layout.png` confirms the same full-size text, deliberate scrolling and
+visible focus border seen in Threaded mode. The same small-Fit text, bottom
+Browser tools overlay and stale Workbench launch-copy caveats remain. The two
+Windows Firefox application cells did not run their native UX scenarios after
+the preview transport failure, so the completed first campaign is not an
+all-browser pass. New source `63bbcf0a` and run `46802097684` are a separate
+qualification attempt; none of these `d698dc5d` reports qualifies changed bytes.
+
+### Second continuation native evidence and Zoom correction — 2026-12-02
+
+[Run 46802097684, attempt 1](https://github.com/techrote/cybersand/actions/runs/46802097684)
+executed source `63bbcf0a77209a2a411672e87089a99714f04415`, tree
+`fcbd8dfa6b038815a7df7c7e6232b40434913c11`. The corrected Windows preview
+transport reached the actual Firefox application in both profiles. This
+campaign still does **not** pass the complete application matrix:
+
+| Application job | Original artifact | Actual result |
+|---|---|---|
+| Chromium Linux Compatibility, `143192780091` | [15568135774](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15568135774) | 58/58 isolated and 58/58 plain-host application checks. |
+| Chromium Linux Threaded, `143192780129` | [15567441486](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567441486) | 58/58 isolated application checks; 3/3 expected startup refusals on the plain host. |
+| Firefox Windows Compatibility, `143192780095` | [15567004115](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567004115) | 37 checks passed, then the native Zoom+ camera wait timed out after 30 seconds. Plain-host route skipped. |
+| Firefox Windows Threaded, `143192780110` | [15567386222](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567386222) | The same 37 checks passed, followed by the same Zoom+ timeout. Plain-host route skipped. |
+
+The Chromium browser version is **141.0.7390.37**; Firefox is **142.0.1**.
+Each cell's delivered evaluator manifest matches its original sealed package:
+Compatibility artifact `15567915521` and Threaded artifact `15565564618`.
+Compatibility application/native digests are
+`eb82f5cb837dc74b661ec58878692acf9cf083e3d84a1d525aa3e144d71d73fa` /
+`586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34`;
+Threaded digests are
+`cc5c4300aa07976d5112236a40528bbb31ccef6bf48863be1a0d0118cf992c8c` /
+`c4a52f31c6ad5538aed15d5e4e967a632bcf0dbe5d822ee55befd65c016d9ada`.
+All nine declared harness files in each report join to this exact Git source.
+Windows checkout hashes equal the Git LF bytes converted to CRLF; the retained
+Windows `served-build-info.json` has that same newline-only difference from the
+original package. These transformations are explicit in the derived joins;
+the reports and original package bytes are unchanged. All **49** referenced
+application/plain-host screenshot hashes were verified.
+
+| Retained original report | SHA-256 |
+|---|---|
+| Chromium Compatibility, isolated | `4e79d6caaee769f073dd6c35f04b8fb6c83db1169b4c473f5b4629905a90763e` |
+| Chromium Compatibility, plain | `23d403184b9971a4731812795e0ce6d1de9d79f85eee9a53983cc8d18ef5729a` |
+| Chromium Threaded, isolated | `7621183e27e3f3f550eccf223904e30a51cb2c5fcebbd7dede08289d695913d6` |
+| Chromium Threaded, plain refusal | `fc25d376fd59c3533dee74ddbdcd726ae02657bb4ebcb89543ebb23529154913` |
+| Firefox Compatibility, incomplete | `96f46a1351c60251f820a71d15ebeeef6388217d1bf7011aed38efde965d6468` |
+| Firefox Threaded, incomplete | `5211ec25fd242d9504dc206d3aad61725573f66a8a44c64b3bd0c3116b6a9805` |
+
+Each artifact directory under `continuation-20261202/hosted/46802097684/`
+contains its original ZIP, custody receipt and `application-source-join.json`.
+Those joins retain source, browser, host, geometry, input provenance, original
+report hashes and error-channel counts. Each successful Chromium native route
+records ten console messages, all `log`, no console errors or page exceptions,
+and **one** `index.pck` request failure with `net::ERR_ABORTED`. The request
+record has no phase, so this ledger does not assign it to reload. The Threaded
+plain-host refusal has its expected console error. Firefox Compatibility records
+five logs and three warnings; Threaded records five logs and 67 warnings, from
+WASM exception-instruction and renderer-info deprecation notices. Both Firefox
+reports contain zero console errors, page exceptions, request failures and
+browser process events. Their application timeout remains a failure despite
+those empty error arrays.
+
+The passing Chromium routes again establish settled 1280 × 800 canvas geometry
+at `(320, 164)` with tools closed and `(136, 164)` beside the 352-pixel dock.
+The Firefox routes reach those same geometry, readable scrolling, native paint
+cancellation, focus/keyboard and fullscreen gates before the Zoom failure.
+Visual review of the original Compatibility `ux-960-layout.png`, Threaded
+`ux-readable-960.png` and Firefox failure capture confirms context-aware
+**Workbench is ready** guidance, the visible clipped-viewport focus border,
+and preserved native controls behind deliberate readable scrolling. Small Fit
+text and the bottom Browser tools overlay remain ergonomic limits. Chromium
+uses trusted browser-protocol touch; Firefox's touch paint is explicitly
+synthetic adapter integration. Neither establishes physical touch or comfortable
+small-window authoring.
+
+#### Native cause and retained diagnostic attempts
+
+The pinned [Godot Web display source](https://github.com/godotengine/godot/blob/4.7-stable/platform/web/display_server_web.cpp)
+ignores unpressed pointer motion while its canvas hover flag is false and
+builds wheel events from the previously cached native mouse position. Its
+[input implementation](https://github.com/godotengine/godot/blob/4.7-stable/core/input/input.cpp)
+buffers accepted motion until a frame flush. The original adapter focused the
+canvas, sent motion, and immediately sent wheel from an external DOM button;
+neither hover admission nor processing of that motion was ensured.
+
+A bounded local diagnostic served the **unchanged sealed `63bbcf0a`
+Compatibility evaluator**. Its separately retained harness used ordinary
+native controls and trusted mouse motion, with explicitly synthetic touch only
+to establish the last-touch anchor. Moving the real mouse across native controls
+before clicking Zoom+ reproduced the unchanged camera. Synchronous borrowed
+hover plus motion/wheel still failed. Borrowed hover, motion, **two browser
+animation frames**, wheel, and restored hover succeeded: camera size decreased,
+the world anchor differed by less than 0.00001 cell, generation/revision stayed
+unchanged, and left/middle input remained released. The six diagnostic checks
+passed with zero page exceptions or console errors; all served file hashes
+remained unchanged. This is native diagnosis using an injected DOM sequence,
+not acceptance of the subsequently edited application module.
+
+The original attempts under `continuation-20261202/firefox-zoom-diagnosis/`
+are preserved with the exact harness used for each:
+
+| Attempt | Outcome and limit |
+|---|---|
+| `attempt1` | Linux Firefox could not create WebGL2; no native startup or checks. Host-limit report SHA `19191814fc0e99b8ec449857b5073e745a0498b123d700b20896844184a9bec8`. |
+| `chromium-attempt1` | Diagnostic launcher click preceded the owner's stable startup guard; it stayed in Launcher. No application defect inferred. |
+| `chromium-attempt2` | Diagnostic reached paused Workbench, then used the obsolete browser-panel selector. Harness setup failure retained. |
+| `chromium-attempt3` | Simplified original Zoom succeeded because the prior touch could leave the cached point at the wanted anchor; the assumed no-effect assertion failed. This attempt did not reproduce the Firefox boundary. |
+| `chromium-attempt4` | Trusted motion across native controls reproduced the no-effect boundary, but synchronous borrowed hover/motion/wheel still timed out. |
+| `chromium-attempt5` | Two-frame handoff confirmed the cause and passed all six checks. Report SHA `ede135c779cc6d534c1ed350a8a61ad660c1e637c339a142a69245deb86932e1`; harness SHA `5d55c7133e05fc1612308e1ab13f6f724a1b132a283da3de73246019669d12d5`. |
+
+#### Bounded adapter correction; fresh native qualification pending
+
+The adapter now borrows hover only when the real mouse is outside the canvas,
+forwards the translated pointer motion, yields one complete browser frame, then
+delivers wheel and retires the borrowed hover. It preserves genuine canvas
+hover. Existing blur, visibility, page exit, fullscreen, resize, viewport scroll,
+settings and destroy paths retire pending delivery; new pointer/key input does
+so too. Before delivery it rechecks focus, visibility, owned buffer and unchanged
+geometry. There is no continuous timer, native input hook, UA branch, synthetic
+paint press, camera command or simulation change.
+
+The real-browser display fixture now includes an explicitly synthetic model of
+the engine's hover guard and buffered pointer cache. The original 48 checks
+remain, and six additional checks exercise correct cached anchor delivery,
+outside-hover restoration, keyboard activation with genuine hover, and pending
+zoom cancellation on blur, geometry change and destruction. Chromium and
+Firefox both pass **54/54**, with zero recorded page exceptions or console
+errors; the pure display contracts pass **9/9**. Exact local receipts are
+`continuation-20261202/zoom-handoff-display/chromium-01/report.json` (SHA
+`7bfc4182d32ce52d9d6b100333f822616931f57683167c067ec410901cbe0346`) and
+`firefox-01/report.json` (SHA
+`180f6354421212e3763aa7550537df550f19ffd2fd5c5bf9499051896e3a1c2d`).
+Both bind module SHA
+`2ccc5248053e47779adb35ceef91aabd0452955941368228d84ac91673819a20`
+and fixture SHA
+`0a042d37a08e399ed33f008a9c801acd6e03a9be4a7768398c02b0ef52a0f2e0`.
+
+The native scenario keeps its 58 gates and strengthens the existing Zoom gate:
+it obtains a fresh post-dock observation and moves the trusted desktop pointer
+across the observed native controls before the DOM button. Chromium touch
+emulation is disabled for that mouse boundary and restored for the subsequent
+trusted touch-pan sequence. Harness SHA is
+`9ebd62132c171a62b1523a7b17f37c307aea7de740dfc96a1e4858864dd84c43`.
+Those changed product/harness bytes require their own hosted native campaign.
+The local diagnostic, synthetic model and earlier `63bbcf0a` reports do not
+convert the original Firefox failures into passes. Touch remains **LAB**;
+readable/docking remains **CANDIDATE**, with physical ergonomics, real browser
+zoom, Alt-Tab, platform screen readers and performance acceptance still open.

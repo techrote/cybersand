@@ -287,6 +287,19 @@ export async function runBrowserUXScenario({page,report,output,deadline,
     return s.ui.layout_mode==='docked'&&s.ui.viewport.width<1920&&
       s.display.viewport.width===document.getElementById('cybersand-ux-viewport').clientWidth;
   },null,limit());
+  await waitNewObservation((await state()).process_frames);
+  // A preceding touch can leave the native cached mouse position at exactly
+  // the wanted anchor, concealing a missing hover / buffered-motion handoff.
+  // Move the real desktop pointer across native controls before the DOM
+  // button. Disable Chromium's touch emulation only for this mouse boundary.
+  if (protocol) await protocol.send('Emulation.setTouchEmulationEnabled',{enabled:false});
+  const dockedState=await state(),dockedCanvas=await page.locator('canvas').boundingBox();
+  if(dockedState.world_view_rect[1]<=2)throw new Error('No observed native control area above World');
+  const controlPoint={x:dockedCanvas.x+200*dockedCanvas.width/dockedState.viewport[0],
+    y:dockedCanvas.y+dockedState.world_view_rect[1]*.5*dockedCanvas.height/dockedState.viewport[1]};
+  await page.mouse.move(controlPoint.x,controlPoint.y);
+  await page.waitForFunction(()=>document.querySelector('canvas').matches(':hover'),null,limit());
+  await waitNewObservation((await state()).process_frames);
   const zoomBefore = await state();
   const worldAnchor=s=>{
     const content=worldContent(s),x=touchAnchor.x*s.viewport[0]/touchAnchor.backing_width,
@@ -299,7 +312,10 @@ export async function runBrowserUXScenario({page,report,output,deadline,
   await page.waitForFunction(size => JSON.stringify(window.cybersand.camera?.size)!==JSON.stringify(size), zoomBefore.camera.size, limit());
   const zoomed = await snapshot('ux-native-touch-zoom');
   check('ux-touch-zoom-controls-move-real-application-camera-without-paint', sameNative(zoomBefore,zoomed) &&
-    zoomed.camera.size[0]<zoomBefore.camera.size[0], {before:zoomBefore.camera,after:zoomed.camera});
+    zoomed.camera.size[0]<zoomBefore.camera.size[0] && !zoomed.input_focus.left_pressed &&
+    !zoomed.input_focus.middle_pressed && !(await lab()).display.pending_zoom,
+    {before:zoomBefore.camera,after:zoomed.camera,
+      hover_boundary:{input:'Trusted mouse over native controls before DOM Zoom click',point:controlPoint}});
   const zoomAnchorAfter=worldAnchor(zoomed);
   check('ux-touch-zoom-keeps-native-world-anchor-after-browser-docking',
     Math.abs(zoomAnchorAfter.x-zoomAnchorBefore.x)<=1&&Math.abs(zoomAnchorAfter.y-zoomAnchorBefore.y)<=1,
@@ -310,6 +326,7 @@ export async function runBrowserUXScenario({page,report,output,deadline,
   await page.locator('#cybersand-ux-tab-display').click(limit());
   await page.locator('#cybersand-ux-touch').selectOption('pan', limit());
   await focus();
+  if (protocol) await protocol.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
   const panBefore = await state(), panPoint = await pointInWorld();
   await gesture(panPoint,{x:panPoint.x-60,y:panPoint.y-40});
   await page.waitForFunction(origin => JSON.stringify(window.cybersand.camera?.origin)!==JSON.stringify(origin), panBefore.camera.origin, limit());

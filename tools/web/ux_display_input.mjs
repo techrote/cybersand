@@ -75,7 +75,7 @@ export function mountDisplayInputLab({win = window, doc = document, canvas, host
   if (!canvas || !host || new URLSearchParams(win.location.search).get('web_ux') !== '1') return null;
   if (mounted.has(canvas)) return mounted.get(canvas);
   let settings = {view: 'standard', scale: 'fit', touch: 'off'};
-  let disposed = false, layout = null, active = null, lastPoint = null, cancelling = false;
+  let disposed = false, layout = null, active = null, lastPoint = null, cancelling = false, pendingZoom = null;
   let touchBlocked = false;
   const touchIds = new Set();
   const nativeTouchIds = new Set();
@@ -174,15 +174,26 @@ export function mountDisplayInputLab({win = window, doc = document, canvas, host
     try { if (canvas.hasPointerCapture?.(id)) canvas.releasePointerCapture(id); } catch { /* Retired pointer. */ }
   };
   const capture = id => { try { canvas.setPointerCapture?.(id); } catch { /* Blur/release still cancels. */ } };
+  function finishZoom() {
+    const pending = pendingZoom;
+    if (!pending) return;
+    pendingZoom = null;
+    win.cancelAnimationFrame(pending.frame);
+    // A real pointer may have entered during the handoff. Its hover belongs
+    // to the browser; retire only the temporary notification we introduced.
+    if (pending.borrowedHover && !canvas.matches(':hover'))
+      canvas.dispatchEvent(new win.MouseEvent('mouseleave', {...pending.point, bubbles: false}));
+  }
   function cancel(reason, blur = true) {
     if (cancelling) return;
     cancelling = true;
-    const previous = active;
+    const previous = active, zoomWasPending = !!pendingZoom;
+    finishZoom();
     active = null;
-    if (previous) {
+    if (previous || zoomWasPending) {
       metrics.cancellations++;
       lastCancellation = reason;
-      releaseCapture(previous.id);
+      if (previous) releaseCapture(previous.id);
       note(`Gesture cancelled: ${reason}. Start a new gesture to continue.`);
     }
     // #824's CyberWebPlatform handles this real canvas blur: it cancels the
@@ -277,6 +288,7 @@ export function mountDisplayInputLab({win = window, doc = document, canvas, host
   const consume = event => { if (event.cancelable) event.preventDefault(); event.stopImmediatePropagation(); };
   function pointerDown(event) {
     if (forwarded.has(event)) return;
+    if (pendingZoom) cancel('another pointer started', false);
     if (event.target !== canvas) { if (active) cancel('another control took focus'); return; }
     // The engine focuses its canvas on mousedown/touchstart. Focus first with
     // preventScroll so that an oversized readable canvas does not jump back
@@ -312,6 +324,7 @@ export function mountDisplayInputLab({win = window, doc = document, canvas, host
   }
   function pointerMove(event) {
     if (forwarded.has(event)) return;
+    if (pendingZoom) cancel('pointer moved during zoom', false);
     if (event.pointerType === 'touch' && (settings.touch !== 'off' || touchIds.has(event.pointerId))) {
       consume(event);
       if (!active?.touch || active.id !== event.pointerId) return;
@@ -415,6 +428,7 @@ export function mountDisplayInputLab({win = window, doc = document, canvas, host
   }
   for (const type of ['keydown', 'keyup']) {
     on(win, type, event => {
+      if (pendingZoom && type === 'keydown') cancel('keyboard input during zoom', false);
       const fullscreenEscape = event.key === 'Escape' && !!doc.fullscreenElement;
       if (event.target !== canvas || (!fullscreenEscape && !isBrowserShortcut(event))) return;
       if (type === 'keydown') { metrics.browser_shortcuts++; cancel('browser shortcut'); }
@@ -436,10 +450,34 @@ export function mountDisplayInputLab({win = window, doc = document, canvas, host
     if (!event || !inside(event)) { note('The last touched area is outside the viewport. Scroll back or touch the world again before zooming.'); return; }
     canvas.focus({preventScroll: true});
     if (doc.activeElement !== canvas) { note('Close Web tools and focus the canvas before zooming.'); return; }
+    const rect = canvas.getBoundingClientRect();
+    const pending = {point: event, borrowedHover: !canvas.matches(':hover'), frame: 0};
+    pendingZoom = pending;
+    if (pending.borrowedHover)
+      canvas.dispatchEvent(new win.MouseEvent('mouseover', {...event, bubbles: true}));
     moveMouse(event, 0);
-    canvas.dispatchEvent(new win.WheelEvent('wheel', {bubbles: true, cancelable: true,
-      clientX: client.x, clientY: client.y, deltaMode: 0, deltaY: direction * 100}));
-    metrics.wheel_requests++;
+    // Godot ignores unpressed motion outside its canvas, buffers accepted
+    // motion until a frame flush, and reads that cached position for wheel.
+    // Yield a complete browser frame before wheel delivery. This is bounded
+    // to this button action; ordinary input and lifecycle changes cancel it.
+    pending.frame = win.requestAnimationFrame(() => {
+      if (pendingZoom !== pending) return;
+      pending.frame = win.requestAnimationFrame(() => {
+        if (pendingZoom !== pending) return;
+        const current = canvas.getBoundingClientRect();
+        if (disposed || doc.hidden || doc.activeElement !== canvas || scrollViewport?.inert ||
+            !ownsGeometry() || !inside(event) ||
+            ['left', 'top', 'width', 'height'].some(key => current[key] !== rect[key])) {
+          cancel('zoom target changed', false);
+          return;
+        }
+        try {
+          canvas.dispatchEvent(new win.WheelEvent('wheel', {bubbles: true, cancelable: true,
+            clientX: client.x, clientY: client.y, deltaMode: 0, deltaY: direction * 100}));
+          metrics.wheel_requests++;
+        } finally { finishZoom(); }
+      });
+    });
   }
   on(zoomIn, 'click', () => zoom(-1));
   on(zoomOut, 'click', () => zoom(1));
@@ -509,6 +547,7 @@ export function mountDisplayInputLab({win = window, doc = document, canvas, host
           scroll_top: scrollViewport.scrollTop, scroll_width: scrollViewport.scrollWidth,
           scroll_height: scrollViewport.scrollHeight, visible_canvas: intersectRectangles(rect, area)} : null,
         active_gesture: active ? (active.touch ? settings.touch : 'native-pointer') : null,
+        pending_zoom: !!pendingZoom,
         tracked_touches: touchIds.size, native_touches: nativeTouchIds.size, touch_blocked: touchBlocked,
         last_cancellation: lastCancellation, metrics: {...metrics},
         scope: 'Browser CSS/input translation only; no native-state or physical-touch acceptance.'};

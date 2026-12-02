@@ -51,6 +51,25 @@ canvas.addEventListener('blur',()=>{sink.blurs++;sink.pressed=[]});
 canvas.addEventListener('wheel',e=>{const r=canvas.getBoundingClientRect();sink.wheels.push({deltaY:e.deltaY,x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height,move_x:sink.moves.at(-1)?.x,move_y:sink.moves.at(-1)?.y});e.preventDefault()});
 canvas.addEventListener('touchstart',()=>sink.touches++);
 canvas.addEventListener('keydown',e=>{sink.keys.push(e.key);e.preventDefault()});
+// Separate synthetic model of the pinned engine's hover guard, buffered
+// pointer motion and wheel-at-cached-position contract. Raw sink events above
+// remain independent, so this model cannot silently replace native evidence.
+window.hoverSink={inside:false,position:null,frame:0,pending:null,events:[],wheels:[]};
+canvas.addEventListener('mouseover',e=>{hoverSink.inside=true;hoverSink.events.push({type:'mouseover',trusted:e.isTrusted})});
+canvas.addEventListener('mouseleave',e=>{hoverSink.inside=false;hoverSink.events.push({type:'mouseleave',trusted:e.isTrusted})});
+window.addEventListener('pointermove',e=>{
+  if(!hoverSink.inside&&!sink.pressed.length)return;
+  const r=canvas.getBoundingClientRect();
+  hoverSink.pending={x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
+  hoverSink.events.push({type:'motion',trusted:e.isTrusted});
+  if(!hoverSink.frame)hoverSink.frame=requestAnimationFrame(()=>{
+    hoverSink.position=hoverSink.pending;hoverSink.frame=0;hoverSink.events.push({type:'frame-flush'});
+  });
+});
+canvas.addEventListener('wheel',()=>{
+  hoverSink.wheels.push({position:hoverSink.position&&{...hoverSink.position},inside:hoverSink.inside});
+  hoverSink.events.push({type:'wheel'});
+});
 document.getElementById('fullscreen').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()};
 </script><script type="module">
 import{mountDisplayInputLab}from'/input.mjs';
@@ -301,6 +320,7 @@ try {
   check('resize-cancels-in-flight-touch',await page.evaluate(()=>sink.pressed.length===0&&lab.snapshot().active_gesture===null));
   await touch('pointerup',54,point.x,point.y);
   await page.locator('#cybersand-ux-zoom-in').click();
+  await page.waitForFunction(()=>sink.wheels.length>0);
   check('zoom-uses-existing-wheel-path',await page.evaluate(()=>sink.wheels.at(-1)?.deltaY<0&&lab.snapshot().metrics.wheel_requests===1));
   if(await page.evaluate(()=>document.fullscreenEnabled)){
     await page.locator('#fullscreen').click();await page.waitForFunction(()=>!!document.fullscreenElement);
@@ -332,6 +352,7 @@ try {
     window.dispatchEvent(new CustomEvent('cybersand-ux-viewport-change'));
   });
   await page.locator('#cybersand-ux-zoom-in').click();
+  await page.waitForFunction(()=>sink.wheels.length>0);
   const anchorWheel=await page.evaluate(()=>sink.wheels.at(-1));
   const wheelCoordinateStep=await page.locator('canvas').evaluate(c=>{
     const r=c.getBoundingClientRect();return{x:c.width/r.width,y:c.height/r.height};
@@ -354,6 +375,7 @@ try {
     sink.wheels.length===count&&document.getElementById('cybersand-ux-input-note').textContent.includes('outside the viewport'),wheelsBeforeClip));
   await page.evaluate(()=>document.getElementById('cybersand-ux-viewport').scrollTo({left:500,top:0,behavior:'instant'}));
   await page.locator('#cybersand-ux-zoom-in').click();
+  await page.waitForFunction(count=>sink.wheels.length===count+1,wheelsBeforeClip);
   check('touch-zoom-restores-visible-anchor-without-scroll-jump',await page.evaluate(count=>{
     const wheel=sink.wheels.at(-1),v=document.getElementById('cybersand-ux-viewport');
     return sink.wheels.length===count+1&&Math.abs(wheel.x-640)<0.01&&Math.abs(wheel.y-400)<0.01&&
@@ -367,6 +389,60 @@ try {
     {input:'Synthetic touch sequence; actual scroll event and canvas blur'});
   await touch('pointerup',82,100,400);
   report.anchor_snapshot=await page.evaluate(()=>lab.snapshot());
+  await context.close();
+
+  // Desktop mouse hover remains real in this context. Touch only establishes
+  // the explicit synthetic anchor; it does not emulate a physical device.
+  context=await browser.newContext({viewport:{width:1600,height:1000},hasTouch:false});
+  page=observePage(await context.newPage());
+  await page.goto(url+'&viewport=1');await page.waitForFunction(()=>window.lab);
+  await page.locator('#cybersand-ux-touch').selectOption('paint');
+  const anchored=await page.locator('canvas').evaluate(c=>{
+    const r=c.getBoundingClientRect();return{x:r.left+640*r.width/c.width,y:r.top+400*r.height/c.height};
+  });
+  await touch('pointerdown',91,anchored.x,anchored.y);await touch('pointerup',91,anchored.x,anchored.y);
+  const toolbarPoint=await page.locator('canvas').evaluate(c=>{
+    const r=c.getBoundingClientRect();return{x:r.left+100*r.width/c.width,y:r.top+60*r.height/c.height};
+  });
+  await page.mouse.move(toolbarPoint.x,toolbarPoint.y);
+  await page.waitForFunction(()=>hoverSink.position&&Math.abs(hoverSink.position.y-60)<1);
+  await page.evaluate(()=>{hoverSink.events=[];});
+  await page.locator('#cybersand-ux-zoom-in').click();
+  await page.waitForFunction(()=>hoverSink.wheels.length===1&&!lab.snapshot().pending_zoom);
+  const hoverHandoff=await page.evaluate(()=>({wheel:hoverSink.wheels[0],events:hoverSink.events,
+    hover:document.querySelector('canvas').matches(':hover'),inside:hoverSink.inside,focused:document.activeElement.id}));
+  check('zoom-handoff-flushes-anchor-before-engine-shaped-wheel',
+    Math.abs(hoverHandoff.wheel.position.x-640)<.01&&Math.abs(hoverHandoff.wheel.position.y-400)<.01&&
+    hoverHandoff.events.findIndex(e=>e.type==='frame-flush')<hoverHandoff.events.findIndex(e=>e.type==='wheel'),
+    {input:'Trusted mouse leaves native-shaped toolbar for DOM Zoom; synthetic frame-buffered engine contract',handoff:hoverHandoff});
+  check('zoom-handoff-restores-outside-hover-without-losing-canvas-focus',
+    !hoverHandoff.hover&&!hoverHandoff.inside&&hoverHandoff.focused==='canvas'&&
+    hoverHandoff.events.some(e=>e.type==='mouseover'&&!e.trusted)&&
+    hoverHandoff.events.at(-1).type==='mouseleave'&&!hoverHandoff.events.at(-1).trusted);
+  await page.mouse.move(toolbarPoint.x,toolbarPoint.y);
+  await page.waitForFunction(()=>hoverSink.inside);
+  await page.locator('#cybersand-ux-zoom-in').focus();
+  await page.evaluate(()=>{hoverSink.events=[];});
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(()=>hoverSink.wheels.length===2&&!lab.snapshot().pending_zoom);
+  check('keyboard-zoom-preserves-real-canvas-hover',await page.evaluate(()=>
+    document.querySelector('canvas').matches(':hover')&&hoverSink.inside&&
+    !hoverSink.events.some(e=>['mouseover','mouseleave'].includes(e.type)&&!e.trusted)),
+    {input:'Trusted Enter activation with the real mouse still over the canvas'});
+  await page.mouse.move(4,4);
+  const cancelledZoom=async action=>page.evaluate(async action=>{
+    const before=hoverSink.wheels.length;
+    document.getElementById('cybersand-ux-zoom-in').click();
+    const pending=lab.snapshot().pending_zoom;
+    if(action==='blur')document.querySelector('canvas').blur();
+    else if(action==='geometry')window.dispatchEvent(new CustomEvent('cybersand-ux-viewport-change'));
+    else lab.destroy();
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    return pending&&!lab.snapshot().pending_zoom&&hoverSink.wheels.length===before&&!hoverSink.inside;
+  },action);
+  check('pending-zoom-cancels-on-canvas-blur',await cancelledZoom('blur'));
+  check('pending-zoom-cancels-on-geometry-change',await cancelledZoom('geometry'));
+  check('pending-zoom-cancels-on-destroy',await cancelledZoom('destroy'));
   await context.close();
 
   // High-DPI presentation is a separate real context, not a monkeypatched DPR.
