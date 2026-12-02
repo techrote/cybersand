@@ -161,7 +161,7 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		if not pose.is_finite() or not com.is_finite() or not direct.linear_velocity.is_finite() or not is_finite(direct.angular_velocity): return {}
 		if not is_finite(mass) or not is_finite(inertia) or not is_finite(gravity) or not is_finite(friction) or mass <= 0 or inertia <= 0: return {}
 		var member: Dictionary = _members[slot].duplicate()
-		member.merge({"gravity":gravity, "external_drive":drives[slot]})
+		member.merge({"gravity":gravity, "external_drive":drives[slot], "local_com":local_com})
 		bodies.append(member)
 		history.append({"pose":pose, "com":com, "mass":mass, "inertia":inertia, "gravity":gravity, "external_drive":drives[slot]})
 		var proxy_id: int = member.first_proxy

@@ -813,7 +813,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // Bind the actual tick-zero geometry, per-body context and routing,
             // independently of the legacy 11-field physical pose receipt.
             cybersand::setup::encoding::Writer identity;
-            identity.text("cybersand-workbench-physical-input-v1");
+            identity.text("cybersand-workbench-physical-input-v2");
             identity.integer(initial.session); identity.integer(initial.epoch);
             const PackedFloat64Array wire = packet["states"], geometry = packet["geometry"];
             for (const auto& array : {wire,geometry}) {
@@ -830,6 +830,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 identity.integer(std::bit_cast<std::uint64_t>(owner.budget));
                 identity.integer(std::bit_cast<std::uint64_t>(owner.gravity));
                 identity.integer(static_cast<std::uint8_t>(owner.external_drive));
+                identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.x)));
+                identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.y)));
             }
             pending->workbench_initial_digest=prepared_liquid_detail::digest(cybersand::Sha256::of(identity.bytes));
             pending->workbench->sample = initial;
@@ -856,14 +858,17 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 if (physical.valid!=present)
                     throw std::invalid_argument("Workbench physical input and hull roster differ");
                 if (!present) continue;
-                const auto& b=sample.proxies[sample.owners[slot].first];
-                // The legacy physical bridge samples float32. Its centre is the
-                // actual rigid origin, also COM for all admitted workbench rigs.
+                const auto& owner=sample.owners[slot];
+                const auto& b=sample.proxies[owner.first];
+                // The legacy physical bridge samples the actual rigid origin,
+                // which differs from a custom COM. Keep the origin agreement
+                // check, using the explicitly admitted body-local COM offset.
+                const auto origin=b.com-owner.local_com.rotated(static_cast<real_t>(b.rotation));
                 const auto near=[](double left,double right) {
                     const auto scale=std::max({1.,std::abs(left),std::abs(right)});
                     return std::abs(left-right)<=4.*std::numeric_limits<float>::epsilon()*scale;
                 };
-                if (!near(physical.center.x,b.com.x) || !near(physical.center.y,b.com.y) ||
+                if (!near(physical.center.x,origin.x) || !near(physical.center.y,origin.y) ||
                     !near(physical.rotation,b.rotation) || !near(physical.mass,b.mass) ||
                     !near(physical.angular_velocity,b.angular_velocity) ||
                     !near(physical.velocity.x,b.velocity.x) || !near(physical.velocity.y,b.velocity.y))

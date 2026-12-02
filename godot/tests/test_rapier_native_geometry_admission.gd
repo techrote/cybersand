@@ -38,7 +38,7 @@ func sample_for(angle: float, local_com: Vector2, count: int, topology: int) -> 
 		var offset: Vector2 = local_com if slot == 0 else Vector2(-local_com.y, local_com.x)
 		var com: Vector2 = origin + offset.rotated(rotation)
 		sample.bodies.append({"id":slot + 1, "instance_id":73 + slot, "generation":11,
-			"first_proxy":proxy, "count":centers.size(), "budget":20.0, "gravity":0.0, "external_drive":false})
+			"first_proxy":proxy, "count":centers.size(), "budget":20.0, "gravity":0.0, "external_drive":false,"local_com":offset})
 		for center: Vector2 in centers:
 			var size := Vector2(9, 9) if center == Vector2.ZERO else Vector2(3, 3)
 			var point: Vector2 = origin + center.rotated(rotation)
@@ -58,7 +58,7 @@ func relocate_proxy(sample: Dictionary, proxy: int, relative: Vector2) -> void:
 	sample.states[index + 2] = point.y
 
 func invalid_controls() -> void:
-	for treatment: String in ["overlap", "envelope", "local_bound", "size", "point", "owner", "duplicate_proxy", "motion", "sample", "epoch"]:
+	for treatment: String in ["overlap", "envelope", "local_bound", "size", "point", "owner", "duplicate_proxy", "motion", "sample", "epoch", "com_type", "com_bound", "com_nonfinite"]:
 		var sample: Dictionary = sample_for(0.7, Vector2(1.25, -0.75), 1, 3)
 		match treatment:
 			"overlap": relocate_proxy(sample, 1, Vector2(sample.geometry[0], sample.geometry[1]))
@@ -76,6 +76,9 @@ func invalid_controls() -> void:
 			"motion": sample.states[23] += 1.0
 			"sample": sample.states[27] += 1.0
 			"epoch": sample.epoch = 0
+			"com_type": sample.bodies[0].local_com = [1.25,-0.75]
+			"com_bound": sample.bodies[0].local_com = Vector2(129,0)
+			"com_nonfinite": sample.bodies[0].local_com = Vector2(INF,0)
 		var native: Object = world()
 		var before: String = native.get_physical_state_hash()
 		check(not admit(native, sample), treatment + ": malformed sample refuses")
@@ -102,10 +105,18 @@ func run() -> void:
 						relocate_proxy(changed, 0, Vector2(changed.geometry[0] + 0.125, changed.geometry[1]))
 						check(not admit(native, changed), label + ": admitted geometry remains immutable")
 						check(native.get_physical_state_hash() == before, label + ": refused mutation preserves cells")
+						changed = sample.duplicate(true)
+						for index: int in range(0, changed.states.size(), 17): changed.states[index + 10] += 1
+						changed.bodies[0].local_com += Vector2(0.125,0)
+						check(not admit(native,changed) and native.get_physical_state_hash() == before,
+							label + ": local COM revision requires new native admission")
 						for index: int in range(0, sample.states.size(), 17): sample.states[index + 10] += 1
 						check(admit(native, sample), label + ": valid original topology recovers")
 					check(native.get_tick_index() == 0 and not native.has_failed(), label + ": no hidden native integration")
 					records.append({"case":label, "accepted":accepted})
 	invalid_controls()
-	print("RAPIER_NATIVE_GEOMETRY_ADMISSION ", JSON.stringify({"ok":failures.is_empty(), "checks":checks, "failures":failures, "records":records}))
+	var legacy: Dictionary = sample_for(0.7,Vector2.ZERO,1,3)
+	legacy.bodies[0].erase("local_com")
+	check(admit(world(),legacy), "legacy zero-COM omission remains admitted")
+	print("RAPIER_NATIVE_GEOMETRY_ADMISSION ", JSON.stringify({"ok":failures.is_empty(),"checks":checks, "failures":failures, "records":records}))
 	quit(0 if failures.is_empty() else 1)

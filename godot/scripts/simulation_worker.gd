@@ -1955,8 +1955,17 @@ func _capture_workbench_result() -> void:
 			if actual.size() != sample.bodies.size() or not actual[int(row.id)-1] is Transform2D: return
 			pose = actual[int(row.id)-1]
 			var g: int = (int(member.first_proxy)-1)*4
+			var local_com: Variant = member.get("local_com", Vector2.ZERO)
+			if not local_com is Vector2 or not local_com.is_finite(): return
+			# Occupancy geometry is COM-relative; display poses retain the actual
+			# body origin. Rebase before projecting the proxy, and independently
+			# require the authored local COM to project to the sampled world COM.
+			var expected_proxy: Vector2 = pose * (Vector2(sample.geometry[g],sample.geometry[g+1]) + local_com)
+			var sampled_proxy := Vector2(states[offset+1],states[offset+2])
+			var tolerance: float = 4.0 * 0.00000011920928955078125 * maxf(128.0,maxf(absf(sampled_proxy.x),absf(sampled_proxy.y)))
 			if not pose.is_finite() or pose.get_rotation() != states[offset+3] \
-					or pose*Vector2(sample.geometry[g],sample.geometry[g+1]) != Vector2(states[offset+1],states[offset+2]) \
+					or absf(expected_proxy.x-sampled_proxy.x) > tolerance or absf(expected_proxy.y-sampled_proxy.y) > tolerance \
+					or pose * local_com != row.com \
 					or row.com != Vector2(states[offset+12],states[offset+13]): return
 		poses[int(row.instance_id)] = {"pose":pose,"sample":int(row.sample),"generation":int(row.generation)}
 	_workbench_display = {"session":int(packet.session),"epoch":int(packet.epoch),"sample_tick":int(packet.sample_tick),

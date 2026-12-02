@@ -284,6 +284,7 @@ private:
         std::int32_t first = 0, count = 0;
         double budget = 20, gravity = 0;
         bool external_drive = false;
+        Vector2 local_com{};
     };
     struct WorkbenchSample {
         BodyStates proxies{};

@@ -38,16 +38,23 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         const auto id = integer(row,"id"), first = integer(row,"first_proxy"), count = integer(row,"count");
         const auto instance = integer(row,"instance_id"), generation = integer(row,"generation");
         const double budget = number(row,"budget"), gravity = number(row,"gravity");
+        // Legacy samples describe bodies whose origin is their COM. New
+        // authored COM samples retain the body-local offset explicitly so
+        // preparation and publication can check the actual rigid origin.
+        const Variant local_com_value = row.get("local_com", Vector2());
+        if (local_com_value.get_type() != Variant::VECTOR2) return false;
+        const Vector2 local_com = local_com_value;
         if (id < 1 || id > static_cast<int>(kWorkbenchBodies) || next.owners[id].instance ||
             instance < 1 || generation < 1 || first < 1 || count < 1 || count > 8 ||
             first > proxy_count - count + 1 || !std::isfinite(budget) || budget < 5 || budget > 80 ||
             (retained.response == "RFT" && budget != 20) || !std::isfinite(gravity) || gravity < 0 ||
-            row.get("external_drive",Variant()).get_type() != Variant::BOOL) return false;
+            row.get("external_drive",Variant()).get_type() != Variant::BOOL ||
+            !local_com.is_finite() || std::abs(local_com.x) > 128 || std::abs(local_com.y) > 128) return false;
         for (const auto& owner : next.owners) if (owner.instance == instance) return false;
-        next.owners[id] = {instance,generation,static_cast<int>(first),static_cast<int>(count),budget,gravity,row["external_drive"]};
+        next.owners[id] = {instance,generation,static_cast<int>(first),static_cast<int>(count),budget,gravity,row["external_drive"],local_com};
         const auto& previous = old.owners[id];
         if (old.session && (previous.instance != instance || previous.generation != generation ||
-            previous.first != first || previous.count != count || previous.budget != budget)) return false;
+            previous.first != first || previous.count != count || previous.budget != budget || previous.local_com != local_com)) return false;
         for (auto proxy = first; proxy < first + count; ++proxy) {
             if (next.owner_of[proxy]) return false;
             next.owner_of[proxy] = static_cast<std::uint16_t>(id);
