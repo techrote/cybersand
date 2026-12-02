@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Source-bound native specimens, cloud qualification and offline visual inspection; Research/Draft-HOLD
 canonical-for: [terramechanics-evaluation]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [../systems/terramechanics-lab.md, local-build-and-validation.md, ../reference/validation-evidence.md, ../audits/2026-12-01-terramechanics-lab-001-cloud-qualification.md]
 ---
 
@@ -211,3 +211,51 @@ This is cloud software evidence and an offline visual laboratory. The owner has
 not physically evaluated this terrain response. There is no integrated tank,
 track or machinery implementation, no enabled Workbench feature, no source-built
 Godot runtime qualification and no automatic production/merge decision.
+
+## Mechanogenesis native fleet qualification
+
+The current Mechanogenesis source adds the paired raycast projection suite to the
+four retained laboratory suites. It retains the original specimen runner and
+adds an opt-in performance/custody probe:
+
+```sh
+python3 native/experiments/terramechanics/run.py --tests-only --fleet-performance --output /tmp/mechanogenesis-terrain-fleet --build-dir /tmp/terrain-build
+```
+
+The five suites must pass first. `fleet-performance.json` then reports one, two
+and four assemblies, each with six paired stations, on 512×256, 8192×1024 and
+4096×2048 native landscapes. Every case constructs the full native/thermal extent
+and performs 512 authored contact transactions across a closed native Sand bed.
+It independently repeats the case with reversed input rows, and requires exact
+normalized material/state/temperature positions, custody and work to agree across
+translated world sizes. The fixed global 24,576-examination / 48-relocation budget
+is identical for all fleet sizes. Existing output directories are refused.
+
+This probe advances **zero native material ticks, zero Rapier steps and zero
+rendered frames**. It measures contact projection, native soil work/local recovery
+and incremental history hashing separately; it cannot establish coupled physics
+throughput or rendering FPS. Construction, reservation and seeding have a separate
+setup timer; the first transaction is separately reported, and 32 initial turns
+are excluded from settled median/p95/p99 samples. Exact censuses and replay
+comparisons are outside the timed interval. Native owned-storage estimates are
+reported separately from the constructor-reserved soil history; neither is a
+process-RSS measurement. High-slip requests deliberately encounter work limits,
+and incomplete observations remain visible rather than being counted as complete
+traction estimates.
+
+The actual GDExtension seam has a separate source-bound specimen:
+
+```sh
+godot --headless --path godot --script res://tests/pixeltanks/test_terramechanics_fleet.gd
+```
+
+This advances ordinary native ticks between four-machine contacts, checks the
+single native-turn lease, rejected-batch atomicity, exact input-order parity,
+closed-bed material quantities, strict native-derived continuation, local
+recovery endpoint protection and both full-landscape far-edge footprints. It also
+transposes recorded Scout step geometry onto an actual native stepped bed to
+exercise overlapping station admission. It does not claim simultaneous Rapier
+locomotion or powered machinery. Those remain the ordinary combined application
+specimen's responsibility. Local/hosted results and any compiler/runtime drift
+must be recorded against their own exact source and binary identities; owner
+physical Windows acceptance remains outstanding.

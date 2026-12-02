@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-12-01",
+  "reviewed": "2026-12-02",
   "scope": "Additive authored development questions; original frozen set unchanged.",
   "questions": [
     {
@@ -38,7 +38,7 @@
         "systems/terramechanics-lab.md"
       ],
       "facts": [
-        "Contact locations and history probes have fixed budgets; prepared local storage and world bounds are reported separately.4096 columns and16 probes are hard limits; saturation is explicit and metrics can be incomplete."
+        "Contact work and history probes are bounded. Laboratory default is 4096 sparse columns; Mechanogenesis configures 16384 across a full finite8192 by1024 or4096 by2048 landscape. The16-probe limit remains; no road history is silently evicted, and saturation reports incomplete metrics."
       ],
       "sources": [
         "systems/terramechanics-lab.md"
@@ -56,6 +56,20 @@
       ],
       "sources": [
         "operations/terramechanics-lab-evaluation.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "TERRA-05",
+      "query": "How does Mechanogenesis share native terramechanics work across several machines and avoid recovering loaded ground?",
+      "canonical": [
+        "systems/terramechanics-lab.md"
+      ],
+      "facts": [
+        "Up to four assembly identities with six paired stations each share24576 examinations and48 moves per native turn. Duplicate station identities refuse; distinct overlapping stations execute in deterministic assembly/generation/station order. Local recovery protects current footprints and exposes exact endpoints; tools defer recovery."
+      ],
+      "sources": [
+        "systems/terramechanics-lab.md"
       ],
       "revision_sensitive": true
     }

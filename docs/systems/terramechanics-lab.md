@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Opt-in native contact, conservative terrain deformation, finite history and cloud qualification; Research/Draft-HOLD
 canonical-for: [terramechanics-contact-contract, terramechanics-material-response, terramechanics-bounded-work]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [../reference/status-and-roadmap.md, ../reference/invariants.md, ../architecture/rigid-body-and-cellular-coupling.md, ../operations/terramechanics-lab-evaluation.md]
 ---
 

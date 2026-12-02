@@ -123,7 +123,9 @@ def main() -> int:
     parser.add_argument("--sanitize", action="store_true",
                         help="Linux ASan/UBSan build at O1; errors fail the gate.")
     parser.add_argument("--tests-only", action="store_true",
-                        help="Run four suites without specimens, full-scale probe or viewer.")
+                        help="Run five suites without specimens, legacy full-scale probe or viewer.")
+    parser.add_argument("--fleet-performance", action="store_true",
+                        help="Also qualify terrain-only 1/2/4-machine scaling on both Mechanogenesis landscapes.")
     parser.add_argument("--long-ticks", type=int, default=10000)
     parser.add_argument("--case", help="One native specimen; suites and full-scale probe still run.")
     parser.add_argument("--compiler", default=os.environ.get("CXX", "g++"))
@@ -164,6 +166,7 @@ def main() -> int:
         "source_files": before, "compiler": version, "flags": flags, "optimization": optimization,
         "sanitizers": ["address", "undefined"] if args.sanitize else [],
         "tests_only": args.tests_only,
+        "fleet_performance_requested": args.fleet_performance,
         "timing_classification": "diagnostic only" if args.sanitize or optimization == "O0" else "optimized cloud reference",
         "platform": platform.platform(), "python": sys.version,
         "quick": args.quick, "single_case": args.case, "status": "running",
@@ -189,13 +192,15 @@ def main() -> int:
         records.append(run([*compiler, *flags, *includes, "-c", str(HERE / "lab.cpp"),
                             "-o", str(lab)], logs / "compile-lab.log"))
         binaries = {}
-        programs = TESTS if args.tests_only else [*TESTS, "experiment", "full_scale"]
+        programs = list(TESTS) if args.tests_only else [*TESTS, "experiment", "full_scale"]
+        if args.fleet_performance:
+            programs.append("fleet_performance")
         for name in programs:
             source = HERE / f"{name}.cpp"
             if not source.exists():
                 raise RuntimeError(f"required qualification source missing: {source}")
             target = build / (name + suffix)
-            shared = [*objects, str(lab)] if name in {"test_lab", "experiment", "full_scale"} else []
+            shared = [*objects, str(lab)] if name in {"test_lab", "experiment", "full_scale", "fleet_performance"} else []
             records.append(run([*compiler, *flags, *includes, str(source), *shared, "-o", str(target)],
                                logs / f"link-{name}.log"))
             binaries[name] = {"path": str(target), "sha256": sha256(target)}
@@ -203,6 +208,13 @@ def main() -> int:
                 records.append(run([str(target)], logs / f"{name}.log"))
         evidence["binaries"] = binaries
         evidence["binary_sha256"] = None if args.tests_only else binaries["experiment"]["sha256"]
+        if args.fleet_performance:
+            records.append(run([str(build / ("fleet_performance" + suffix)), "--output",
+                                str(output / "fleet-performance.json")],
+                               logs / "fleet-performance.log", timeout=900))
+            evidence["fleet_performance"] = json.loads((output / "fleet-performance.json").read_text())
+            if evidence["fleet_performance"].get("status") != "pass":
+                raise RuntimeError("fleet terrain performance probe did not report status=pass")
         report = None
         if not args.tests_only:
             command = [str(build / ("experiment" + suffix)), "--output", str(output),
@@ -242,7 +254,7 @@ def main() -> int:
             artifacts[path.relative_to(output).as_posix()] = {"sha256": sha256(path), "bytes": path.stat().st_size}
         write_json(output / "artifact_sha256.json", artifacts)
         if args.tests_only:
-            print("PASS: four native suites (tests-only; no specimen/report/viewer claim)")
+            print("PASS: five native suites (tests-only; no specimen/report/viewer claim)")
         else:
             print(f"PASS: {specimen_count} native specimens plus full-scale probe; viewer {output / 'index.html'}")
         return 0
