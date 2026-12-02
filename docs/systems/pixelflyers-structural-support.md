@@ -159,3 +159,32 @@ independent engine support, fragment clipping, reconstruction, invalid support
 and unchanged mass/collider properties. Actual flight forces, coupled physical
 motion and source-bound Linux/Windows packaging require their separate integrated
 gates. Draft/HOLD and owner physical acceptance remain unchanged.
+
+## Structural convergence handoff
+
+The ordinary host owns pause acknowledgement, physical generation, admission of
+every candidate body and retirement of the obsolete cohort. The native structure
+owns cells, authored support, geometry and material ledgers. The worker alone
+reads or changes World material. Breakup plans contain copied values; constructing
+or rejecting one does not transfer live material. The committed source signature
+is a stale-transaction fence, not a replacement for host physical preparation.
+
+| Remaining boundary | Current behaviour |
+|---|---|
+| Old aircraft saves | Version-one state keeps its original occupancy semantics. Newly authored supported catalogue aircraft use version two; restore never silently upgrades old construction. |
+| Tiny or excess disconnected components | Components below the coherent admission minimum, or beyond admitted capacity, remain source-owned with exact parent collision and mass. They do not become independent falling rigid bodies until admitted. Removed cells already enter the retained outbox. |
+| Complete impact erosion | The application caps contact removal below the final occupied cell so a material owner is not silently destroyed. Complete automatic retirement of a last-cell remnant is not implemented. |
+| Settled coherent fragments | They remain ordinary bounded actors; automatic settled-fragment conversion into native World matter is not implemented. Explicit scene teardown retires all physical owners. |
+| Structural failure law | Authored connectivity and measured-contact bounded removal are implemented. Elastic deflection, calibrated strength, fatigue and aerodynamic stress fracture are not implemented. |
+| Native return motion | Coherent children inherit translation, angular motion and local COM-point velocity. Tiny native placement carries material identity and position, not the parent's full momentum, kinetic energy or angular state; exact mechanical conservation is not claimed. |
+| Native chemistry | Only existing pair reactions that preserve the World source are admitted. Source-consuming reactions require a separate atomic two-owner transfer contract. |
+| Physical reconstruction cost | Geometry values are revision-cached, but ordinary damage reconstructs the admitted physical cohort through the retained-World boundary. Large-world impact latency needs its own measurement. |
+
+Local development evidence is retained in
+[`aerogenesis-002-native-support.json`](../research/pixelflyers/evidence/structures/aerogenesis-002-native-support.json)
+and
+[`aerogenesis-002-coupled-destruction-development.json`](../research/pixelflyers/evidence/structures/aerogenesis-002-coupled-destruction-development.json).
+The first binds the native/bridge and isolated two-impact witnesses; the second
+records the actual ordinary-host four-case campaign and retained fixture-negative
+results. Both identify the local compiler drift and require the final hosted
+source-bound package campaign. Neither is physical owner Windows acceptance.
