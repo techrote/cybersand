@@ -31,6 +31,19 @@ The value command interface additionally supports `impulse_at {body_id, impulse,
 
 Completed publication reuses the bridge’s linear/angular velocity and sleep samples taken after query flushing. It still reads every authoritative transform, including inactive bodies and poses changed by a query-flush callback, and publishes fresh detached value arrays. The production reduction removes three repeated server getter calls per body without changing observation frequency or the deep-copy boundary of `observe()`. `test_rapier_publication_frontier.gd` compares every published field with actual server state, exercises sleeping relocation and real contact-callback mutation, and verifies that returned or older observations cannot mutate later publication. Its unchanged 321-check witness passes before and after the reduction while recording two versus one dynamic refresh per turn; coupled timing remains a separate matched measurement.
 
+The completion successor additionally captures copied value arrays at every completed
+frontier and builds the ten-field-per-body `states` representation on the first
+`observe()` for that frontier. Subsequent reads copy the retained representation.
+No observation is read from live bodies later, and no completed step or generation
+is skipped. Both ordinary and packed arrays require explicit copies: GDScript
+assignment alone aliases the array. `test_rapier_observation_demand.gd` changes
+actual body state and refreshes bridge caches before the first delayed read,
+exercises 90 unobserved turns, command publication, mutation of returned values,
+retirement with an unread snapshot and generation reuse. `observation_statistics()`
+reports bounded materialization counters and the last flattening duration without
+forcing a read. A benchmark of this change must include the observation cost for
+its actual read cadence; moving work outside a timer is not a speed improvement.
+
 `capture_frontier()` refuses queued commands, active steps, retirement, uninstalled/failed terrain and incomplete publication. With no host record, the result explicitly covers only the physics session. Coupled capture requires an exact host attestation containing integer `generation`, `physics_step`, `native_tick` and boolean `native_pending`, `response_pending`, `material_pending`, `replacing`; mismatched identities or any pending flag refuse. This adapter cannot inspect a native worker through a boolean: the host must derive that attestation from its actual owner boundary. The API does not serialize solver caches or change existing save bytes.
 
 `initialize_compatibility`, `step_compatibility` and `shutdown_compatibility` delegate to the existing bridge without a second physics step. Both admission routes reserve the same exclusive scalar space lease and fresh generation. Owned/compatibility and compatibility/compatibility collisions refuse in either admission order; a refused claimant or repeated retired-owner shutdown cannot remove a successor's lease. A live owned session refuses compatibility stepping/retirement. A cleanup refusal retains the old lease until repeated shutdown closes every retained terrain resource. Plain historical base adapters do not participate in this seam and must not be attached to a leased space. Workbench integration owns the explicit opt-in selection and complete turn admission.

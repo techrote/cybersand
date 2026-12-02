@@ -20,6 +20,18 @@ var _queued_at_usec: int = 0
 var _stepping: bool = false
 var _retire_requested: bool = false
 var _publication: Dictionary = {}
+# A completed observation owns values even when nobody requests its flattened
+# representation. Every array is copied at the completed frontier, never on a
+# later read: GDScript assignment alone aliases even the packed-array values.
+var _completed_transforms: Array[Transform2D] = []
+var _completed_linear := PackedVector2Array()
+var _completed_angular := PackedFloat32Array()
+var _completed_masses := PackedFloat32Array()
+var _completed_sizes := PackedVector2Array()
+var _completed_sleeping: Array[bool] = []
+var _observation_pending: bool = false
+var _observation_materializations: int = 0
+var _last_observation_pack_usec: int = 0
 var _last_outcome: Dictionary = {}
 var _compatibility_mode: bool = false
 var _published_sequence: int = 0
@@ -131,6 +143,8 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 	_retire_requested = false
 	_compatibility_mode = false
 	_published_sequence = 0
+	_observation_materializations = 0
+	_last_observation_pack_usec = 0
 	_manual_step_count = 0
 	_sample_serial = 0
 	_last_result_snapshot_serial = -1
@@ -365,7 +379,19 @@ func observe() -> Dictionary:
 	if not _on_owner_thread():
 		return {}
 	# Reading never advances physics or spends coupling/sample authority.
+	# Packing reads only the immutable completed snapshot, not live bodies.
+	if _observation_pending:
+		_materialize_publication()
 	return _publication.duplicate(true)
+
+
+func observation_statistics() -> Dictionary:
+	if not _on_owner_thread():
+		return {}
+	return {"generation": _generation, "completed_step": _manual_step_count,
+		"flattened_reads": _observation_materializations,
+		"flattening_pending": _observation_pending,
+		"last_flattening_usec": _last_observation_pack_usec}
 
 
 func outcome() -> Dictionary:
@@ -390,6 +416,7 @@ func shutdown() -> void:
 	_release_space_lease_if_retired()
 	_logical_slots.clear()
 	_logical_ids = PackedInt64Array()
+	_clear_completed_values()
 	_publication = {"schema": 1, "generation": _generation, "step": _manual_step_count,
 		"retired": true, "body_ids": PackedInt64Array(), "states": PackedFloat64Array(),
 		"stride": OBSERVATION_STRIDE, "applied_sequence": _applied_sequence}
@@ -425,27 +452,54 @@ func _publish() -> void:
 	# sample instead of issuing three identical server reads per body again.
 	# Read every transform here: sleeping edits and query-flush callbacks can
 	# change poses after the base adapter's active-body transform batch.
-	var values := PackedFloat64Array()
-	values.resize(_body_rids.size() * OBSERVATION_STRIDE)
 	for slot: int in range(_body_rids.size()):
 		var pose: Transform2D = PhysicsServer2D.body_get_state(_body_rids[slot],PhysicsServer2D.BODY_STATE_TRANSFORM)
 		_transforms[slot] = pose
+	_completed_transforms = _transforms.duplicate()
+	_completed_linear = _linear_velocities.duplicate()
+	_completed_angular = _angular_velocities.duplicate()
+	_completed_masses = _body_masses.duplicate()
+	_completed_sizes = _body_sizes.duplicate()
+	_completed_sleeping = _sleeping.duplicate()
+	_observation_pending = true
+	_published_sequence = _applied_sequence
+	_publication = {"schema": 1, "generation": _generation, "step": _manual_step_count,
+		"retired": false, "body_ids": _logical_ids.duplicate(), "states": PackedFloat64Array(),
+		"stride": OBSERVATION_STRIDE, "fixed_delta": fixed_delta(),
+		"applied_sequence": _applied_sequence}
+
+
+func _materialize_publication() -> void:
+	var started: int = Time.get_ticks_usec()
+	var values := PackedFloat64Array()
+	values.resize(_completed_transforms.size() * OBSERVATION_STRIDE)
+	for slot: int in range(_completed_transforms.size()):
+		var pose: Transform2D = _completed_transforms[slot]
 		var offset: int = slot * OBSERVATION_STRIDE
 		values[offset] = pose.origin.x
 		values[offset + 1] = pose.origin.y
 		values[offset + 2] = pose.get_rotation()
-		values[offset + 3] = _linear_velocities[slot].x
-		values[offset + 4] = _linear_velocities[slot].y
-		values[offset + 5] = _angular_velocities[slot]
-		values[offset + 6] = _body_masses[slot]
-		values[offset + 7] = _body_sizes[slot].x
-		values[offset + 8] = _body_sizes[slot].y
-		values[offset + 9] = 1.0 if _sleeping[slot] else 0.0
-	_published_sequence = _applied_sequence
-	_publication = {"schema": 1, "generation": _generation, "step": _manual_step_count,
-		"retired": false, "body_ids": _logical_ids.duplicate(), "states": values,
-		"stride": OBSERVATION_STRIDE, "fixed_delta": fixed_delta(),
-		"applied_sequence": _applied_sequence}
+		values[offset + 3] = _completed_linear[slot].x
+		values[offset + 4] = _completed_linear[slot].y
+		values[offset + 5] = _completed_angular[slot]
+		values[offset + 6] = _completed_masses[slot]
+		values[offset + 7] = _completed_sizes[slot].x
+		values[offset + 8] = _completed_sizes[slot].y
+		values[offset + 9] = 1.0 if _completed_sleeping[slot] else 0.0
+	_publication["states"] = values
+	_observation_materializations += 1
+	_last_observation_pack_usec = Time.get_ticks_usec() - started
+	_clear_completed_values()
+
+
+func _clear_completed_values() -> void:
+	_completed_transforms = []
+	_completed_linear = PackedVector2Array()
+	_completed_angular = PackedFloat32Array()
+	_completed_masses = PackedFloat32Array()
+	_completed_sizes = PackedVector2Array()
+	_completed_sleeping = []
+	_observation_pending = false
 
 
 func _apply_command(command: Dictionary) -> void:

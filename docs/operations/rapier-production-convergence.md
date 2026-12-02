@@ -19,6 +19,18 @@ implements RAPIER-PRODUCTION-CONVERGENCE-002 under
 in ancestry. Physical Windows 11 / Ryzen 5 5600X / TITAN RTX acceptance is pending.
 Hosted passes and individual evaluator observations do not authorize merge or Ready.
 
+## Production completion successor
+
+RAPIER-PRODUCTION-COMPLETION-003 continues this same Draft branch and PR. Its
+first application correction retains every completed snapshot while constructing
+the flattened observation only when requested. The
+[owned-session contract](../architecture/rapier-owned-physics-sessions.md#production-convergence-successor--2-december-2026)
+defines the immutable boundary and additive delayed-read controls. Historical
+five-way measurements remain unchanged; paired measurements must include the
+actual observation cost at each tested cadence. Fresh cumulative Linux/Windows,
+runtime publication and extracted evaluator evidence are required for the final
+completion candidate; predecessor passes alone do not qualify later changes.
+
 ## Source selection
 
 | Input | Selected checkpoint | Adoption |
