@@ -196,6 +196,9 @@ func equipment_parts(actor_slot: int) -> Array:
 
 func pack_sample(drives: Array[bool]) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0 or drives.size() != _members.size(): return {}
+	# A Node can be reparented into another World between native boundaries.
+	# An old lease must neither sample its new space nor deliver into it.
+	if not _live_members(): return {}
 	var serial: int = (_serial + 1) % SAMPLE_SERIAL_LIMIT
 	var states := PackedFloat64Array()
 	var geometry := _geometry.duplicate()
@@ -280,6 +283,7 @@ func _refuse(reason: String) -> int:
 func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 	last_application = {"accepted":false, "refusal":"", "snapshot":snapshot_serial, "bodies":[]}
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0: return _refuse("retired")
+	if not _live_members(): return _refuse("retired_body")
 	if packet.get("epoch") != _epoch or packet.get("session") != _session or packet.get("response") != _response: return _refuse("owner_or_response")
 	if not packet.get("valid",false): return _refuse("native_refusal")
 	if snapshot_serial <= _last_snapshot: return _refuse("duplicate_snapshot")
