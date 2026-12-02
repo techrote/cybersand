@@ -27,6 +27,7 @@ var _accepted_samples := PackedInt64Array()
 var _last_snapshot: int = -1
 var last_application: Dictionary = {}
 var production_owned_requested: bool = false
+var _configuring_instances: bool = false
 
 
 func initialize(space: RID, bodies: Array[RigidBody2D], body_sizes: PackedVector2Array) -> Error:
@@ -49,40 +50,97 @@ func step() -> void:
 
 func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id(): return ERR_INVALID_DATA
+	if _configuring_instances: return ERR_BUSY
+	_configuring_instances = true
+	var result: Error = _prepare_instance_roster(definitions, rigs, epoch)
+	_configuring_instances = false
+	return result
+
+
+func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Error:
 	var owner: MainLoop = Engine.get_main_loop()
 	if owner == null: return ERR_INVALID_DATA
 	var previous_session: int = int(owner.get_meta(SESSION_META,0))
 	if not _initialized or definitions.size() != rigs.size() or rigs.is_empty() or rigs.size() > Capacity.MAX_ACTORS \
-		or _session != 0 or previous_session < 0 or previous_session >= MAX_SESSION: return ERR_INVALID_DATA
+		or _session != 0 or previous_session < 0 or previous_session >= MAX_SESSION \
+		or epoch < 1 or epoch > MAX_SESSION: return ERR_INVALID_DATA
+	# Prepare every roster value privately. A late refusal must not leave a
+	# prefix of members or consume the next global native-session identity.
+	var members: Array[Dictionary] = []
+	var rects: Array = []
+	var geometry := PackedFloat64Array()
+	var actor_offsets := PackedInt32Array()
+	var actor_counts := PackedInt32Array()
+	var actor_ids := PackedInt64Array()
+	var identities: Dictionary = {}
+	var response: String = ""
+	var prepared_definitions: Array = definitions.duplicate(true)
+	var prepared_rigs: Array = rigs.duplicate()
+	var prepared_generation: int = generation()
 	var first: int = 1
 	var body_index: int = 0
 	# Preserve the original single-body packet identities. Multipart sessions use
 	# private bounded body identities; the immutable session/epoch and explicit
 	# authored mapping disambiguate them from identities in every other session.
-	var legacy_identity: bool = rigs.size() == _body_rids.size()
-	for actor_slot: int in range(rigs.size()):
-		var rig_bodies: Array = rigs[actor_slot].bodies()
-		if rig_bodies.is_empty() or rig_bodies.size() > 8: return ERR_INVALID_DATA
-		var definition: Dictionary = definitions[actor_slot]
-		_actor_body_offsets.append(body_index)
-		_actor_body_counts.append(rig_bodies.size())
-		_actor_instance_ids.append(int(definition.instance_id))
+	var legacy_identity: bool = prepared_rigs.size() == _body_rids.size()
+	for actor_slot: int in range(prepared_rigs.size()):
+		if not prepared_definitions[actor_slot] is Dictionary: return ERR_INVALID_DATA
+		var definition: Dictionary = prepared_definitions[actor_slot]
+		if typeof(definition.get("instance_id")) != TYPE_INT or definition.instance_id < 1 \
+			or definition.instance_id > MAX_SESSION or identities.has(definition.instance_id) \
+			or not definition.get("workbench_options") is Dictionary: return ERR_INVALID_DATA
+		var options: Dictionary = definition.workbench_options
+		if not options.get("response") is String or options.response not in ["LA", "LA-EVENT-OFF", "LA-SELECTIVE", "RFT"] \
+			or typeof(options.get("budget")) not in [TYPE_INT, TYPE_FLOAT]: return ERR_INVALID_DATA
+		var budget: float = float(options.budget)
+		if not is_finite(budget) or budget < 5.0 or budget > 80.0 \
+			or (options.response == "RFT" and budget != 20.0) \
+			or (not response.is_empty() and response != options.response): return ERR_INVALID_DATA
+		response = options.response
+		var instance_id: int = definition.instance_id
+		identities[instance_id] = true
+		var rig: Variant = prepared_rigs[actor_slot]
+		if not rig is Object or not is_instance_valid(rig) or not rig.has_method("bodies") \
+			or not rig.has_method("collision_rects"): return ERR_INVALID_DATA
+		var supplied_bodies: Variant = rig.bodies()
+		if not supplied_bodies is Array or supplied_bodies.is_empty() or supplied_bodies.size() > 8: return ERR_INVALID_DATA
+		var rig_bodies: Array = supplied_bodies.duplicate()
+		actor_offsets.append(body_index)
+		actor_counts.append(rig_bodies.size())
+		actor_ids.append(instance_id)
 		for part: int in range(rig_bodies.size()):
-			var rectangles: Array = rigs[actor_slot].collision_rects(part)
-			if body_index >= _body_rids.size() or rig_bodies[part].get_rid() != _body_rids[body_index] \
-				or rectangles.is_empty() or rectangles.size() > 8 or first + rectangles.size() - 1 > Capacity.MAX_BODIES: return ERR_INVALID_DATA
-			_members.append({"id":body_index + 1,
-				"instance_id":int(definition.instance_id) if legacy_identity else body_index + 1,
-				"actor_instance_id":int(definition.instance_id), "actor_slot":actor_slot, "part_index":part,
+			var rectangles: Variant = rig.collision_rects(part)
+			if body_index >= _body_rids.size() or not rig_bodies[part] is RigidBody2D \
+				or not is_instance_valid(rig_bodies[part]) or rig_bodies[part].get_rid() != _body_rids[body_index] \
+				or not rectangles is Array or rectangles.is_empty() or rectangles.size() > 8 \
+				or first + rectangles.size() - 1 > Capacity.MAX_BODIES: return ERR_INVALID_DATA
+			for rect: Variant in rectangles:
+				if not rect is Dictionary or not rect.get("center") is Vector2 or not rect.get("size") is Vector2 \
+					or not rect.center.is_finite() or not rect.size.is_finite() \
+					or rect.size.x < 1.0 or rect.size.y < 1.0 or rect.size.x > 128.0 or rect.size.y > 128.0:
+					return ERR_INVALID_DATA
+			members.append({"id":body_index + 1,
+				"instance_id":instance_id if legacy_identity else body_index + 1,
+				"actor_instance_id":instance_id, "actor_slot":actor_slot, "part_index":part,
 				"generation":epoch, "first_proxy":first, "count":rectangles.size(),
-				"budget":float(definition.workbench_options.budget)})
-			_rects.append(rectangles)
+				"budget":budget})
+			rects.append(rectangles.duplicate(true))
 			for rect: Dictionary in rectangles:
-				_geometry.append_array(PackedFloat64Array([rect.center.x, rect.center.y, rect.size.x, rect.size.y]))
+				geometry.append_array(PackedFloat64Array([rect.center.x, rect.center.y, rect.size.x, rect.size.y]))
 			first += rectangles.size()
 			body_index += 1
-	if body_index != _body_rids.size(): return ERR_INVALID_DATA
-	_response = definitions[0].workbench_options.response
+	# Rig methods are application callouts. Their reentrant work cannot grant
+	# this stale preparation a replaced lease or reuse another allocated serial.
+	if body_index != _body_rids.size() or not _initialized or _session != 0 \
+		or generation() != prepared_generation or int(owner.get_meta(SESSION_META,0)) != previous_session \
+		or not _live_members(): return ERR_INVALID_DATA
+	_members = members
+	_rects = rects
+	_geometry = geometry
+	_actor_body_offsets = actor_offsets
+	_actor_body_counts = actor_counts
+	_actor_instance_ids = actor_ids
+	_response = response
 	_epoch = epoch
 	_session = previous_session + 1
 	owner.set_meta(SESSION_META,_session)
