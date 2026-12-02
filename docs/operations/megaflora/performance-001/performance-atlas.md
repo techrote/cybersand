@@ -13,7 +13,7 @@ related-documents: [README.md, independent-qualification.md, independent-qualifi
 **Draft/HOLD.** The implemented candidate reduces repeated local botanical work
 and periodic mature-world maintenance while retaining the original organisms.
 The selected v3 frontier has independently verified active-throughput gains of
-2.380–3.035× in five completed one-worker workload families. Its full campaign
+2.380–3.234× in six completed one-worker workload families. Its full campaign
 continues at
 `359ef65a8f754528cda3207ade903454ec6f436c`,
 [run 46850251237](https://github.com/techrote/cybersand/actions/runs/46850251237).
@@ -118,8 +118,9 @@ in correctness builds.
 
 ## Fresh frontier equal-work measurements
 
-The [independent frontier report](independent-frontier-qualification.md) reviews
-80 complete executions across five original workload families and four worker
+The [first independent frontier report](independent-frontier-qualification.md)
+and [large-world follow-up](independent-frontier-large-world.md) review
+96 complete executions across six original workload families and four worker
 settings. Each group is a complete within-host ABBA; no multiplier from an older
 host is applied to these direct control/candidate observations. GCC 13.3/O2
 builds have optional profiling and the expensive correctness oracles disabled.
@@ -130,6 +131,7 @@ native image matches; observed worker participation is retained separately.
 | --- | ---: | ---: | ---: |
 | Fungi 512×512 | 2.698× | 1.831× | 1.4533 → 0.5524 |
 | Forest 512×512 | 2.749× | 1.724× | 10.4239 → 3.9961 |
+| Forest 2048×1024 | 3.234× | 1.143× | 45.5701 → 17.7027 |
 | Monument 512×512 | 2.951× | 1.726× | 6.6075 → 2.0960 |
 | Rest-qualified cut 2048×1024 | 3.035× | 1.140× | 18.9000 → 6.5699 |
 | Fungi 8192×1024 | 2.380× | 2.196× | 36.5699 → 18.1185 |
@@ -149,6 +151,18 @@ not conceal: non-wrap rest throughput retains only 83.29%, 81.75%, 78.39% and
 1.089–1.140× and its worst rest tick falls, because the periodic full epoch
 clearing cost is removed. The slower ordinary-rest phase remains an open
 performance concern. No unmeasured hardware cause is assigned.
+
+The independent 2048×1024 forest on AMD EPYC 9V74 repeats that adverse ordinary
+rest pattern: retention is 83.92%, 84.55%, 79.15% and 78.72% at one/two/four/six
+workers. Its complete active gains are 3.234×, 3.174×, 3.192× and 3.038×. The
+candidate retains the same 20,311 active ticks, 1,460,884,769 scheduled visits,
+230,498 final botanical cells and start of continuous rest at tick 20,312.
+The two candidate one-worker totals are 149.220731 / 150.420843 native seconds;
+the paired controls take 479.058951 / 489.882645 seconds. Four configured
+workers provide about 2.124× the candidate's one-worker active throughput;
+six provide less throughput than four on this host's four available CPUs.
+
+![Fresh matched AMD large forest](atlas-frontier-forest2048/timing-0.png)
 
 The separate registered material gate compares accepted material source
 `2e8d81dd9510657e537e52a6e9e493e9576bf89c`, not botanical control `867b31f`.
@@ -250,6 +264,21 @@ longer rest-qualified cutting case and local repair case do not replace the
 historical early-cut failure. The fresh frontier faced the same requirements
 and retains that refusal even though its largest scale window now completes.
 
+The earlier A5+B1 [largest matched-forest packet](evidence/independent-old85-forest8192/README.md)
+also fails overall. Of sixteen attempted original ABBA windows, ten complete
+and six do not: all one-worker windows and both two-worker control windows hit
+the 600-second budget. No one/two-worker speed ratio is reported. The complete
+four/six-worker groups preserve recorded work and observations and improve
+active throughput 1.617251× / 1.613359×. This failed seventh shard is retained
+alongside the six fully completed earlier families.
+
+The selected source's [full original cost readback](independent-frontier-large-world.md)
+re-executes the original reducer, verifies all 47 process logs and all 431
+original members. That original sequential apparatus did not record its CPU
+model; it cannot supply a hardware-family attribution. The matched campaigns
+record their CPU model, affinity, compiler and per-process memory, and provide
+the supported within-host comparisons.
+
 The [original three failed campaigns](../evidence/botanical-costs/README.md),
 their raw archives and previous Intel/AMD retention failures remain available.
 For the original identical-binary AMD 7763 active-liquid observation, the three
@@ -276,6 +305,7 @@ based only on visual resemblance.
 | [Fresh frontier colony atlas](atlas-colony-frontier-ce75/README.md) | Hanging vegetation, wetlands, aquatic interactions and retained damage views. |
 | [Original matched landscape atlas](atlas-independent-first/README.md) | Dense forests, fungi, mixed specimens and damage with full raw timing/state routes. |
 | [Additional large forest atlas](atlas-independent-second/README.md) | Complete 2048×1024 matched forest and its original captures. |
+| [Fresh frontier large forest atlas](atlas-frontier-forest2048/README.md) | New 2048×1024 AMD comparison with original byte-equal captures and all raw phase distributions. |
 | [Local paid clipping](local-clipping.md) | Exact removal, root preservation, finite nutrient ledger, 4,096 response observations and independent verification. |
 
 The original long cutting fixture removes 2,670 living cells after 24,474
