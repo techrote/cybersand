@@ -28,6 +28,8 @@ CASES = [
     ('owned-contract', 'test_rapier_owned_session.gd', 'RAPIER_OWNED_SESSION_TEST', False),
     ('leases', 'test_rapier_production_leases.gd', 'RAPIER_PRODUCTION_LEASE_TEST', False),
     ('continuity-controls', 'test_rapier_production_continuity.gd', 'RAPIER_PRODUCTION_CONTINUITY_TEST', False),
+    ('reconstruction-frontiers', 'test_rapier_reconstruction_frontiers.gd', 'RAPIER_RECONSTRUCTION_FRONTIERS', False),
+    ('structural-transactions', 'test_rapier_structural_transactions.gd', 'RAPIER_STRUCTURAL_TRANSACTIONS', False),
     ('production-evaluator', 'test_rapier_production_evaluator.gd', 'RAPIER_PRODUCTION_EVALUATOR_TEST', False),
     ('native-application-points', 'test_rapier_native_application_points.gd', 'RAPIER_NATIVE_APPLICATION_POINTS', True),
     ('ownership', 'test_rapier_production_ownership.gd', 'RAPIER_PRODUCTION_OWNERSHIP_TEST', False),

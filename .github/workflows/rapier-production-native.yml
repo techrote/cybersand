@@ -30,6 +30,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         target: [linux, windows]
     steps:
@@ -106,7 +107,7 @@ jobs:
           set -euo pipefail
           library="$(python3 -c 'import json; print(json.load(open("build/rapier-production-native/native-candidate.json"))["artifact"])')"
           git lfs install --local
-          git lfs clean --filename="godot/addons/cybersand_native/bin/$library" < "build/rapier-production-native/$library" > build/rapier-production-native/candidate-lfs-pointer.txt
+          git lfs clean "godot/addons/cybersand_native/bin/$library" < "build/rapier-production-native/$library" > build/rapier-production-native/candidate-lfs-pointer.txt
           object="$(python3 -c 'import json; print(json.load(open("build/rapier-production-native/native-candidate.json"))["sha256"])')"
           git lfs push --object-id origin "$object"
       - name: Preserve original source build artifacts
@@ -123,6 +124,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         suite: [native-normal, asan-ubsan]
     env:
@@ -159,13 +161,8 @@ jobs:
           $installation = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
           if (-not $installation) { throw 'MSVC toolchain unavailable' }
           $developer = Join-Path $installation 'Common7\Tools\VsDevCmd.bat'
-          $versionCommand = '"' + $developer + '" -no_logo -arch=x64 && cl'
-          & cmd.exe /d /c $versionCommand *> build/rapier-production-msvc/compiler.txt
-          $buildCommand = '"' + $developer + '" -no_logo -arch=x64 && build_windows_msvc.bat'
-          python tools/ci/run_timed_command.py --policy-key native_suite_seconds --label native-msvc --output-dir build/rapier-production-msvc/original -- cmd.exe /d /c $buildCommand
+          python tools/rapier_production/run_msvc.py --developer-command $developer --output build/rapier-production-msvc/original
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Copy-Item build/tests.exe,build/benchmark.exe,build/cybersand.dll build/rapier-production-msvc/
-          python -c "import hashlib,json,os,pathlib; p=pathlib.Path('build/rapier-production-msvc'); (p/'source-and-binaries.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'files':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in p.iterdir() if f.is_file()}},indent=2))"
       - name: Preserve MSVC compiler, binaries and original execution
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
