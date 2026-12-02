@@ -1,10 +1,12 @@
 """Adversarial evidence tests; synthetic receipts never claim app execution."""
 from copy import deepcopy
 import hashlib
+import json
 from pathlib import Path
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import app
 
@@ -20,8 +22,9 @@ class ApplicationEvidence(unittest.TestCase):
         identity = {"source_sha": "a" * 40, "native_sha256": "b" * 64, "expected_native_sha256": "b" * 64,
                     "godot": "4.7-stable (official)", "display": "X11", "os": "Linux",
                     **{key: "c" * 64 for key in app.SCRIPT_INPUTS}}
-        def census(population):
-            counts = [0] * 198; counts[0] = 2048 * 1024 - population; counts[186] = population
+        def census(population, sand=0):
+            counts = [0] * 198; counts[0] = 2048 * 1024 - population - sand
+            counts[2] = sand; counts[186] = population
             return {"counts": counts, "extent": [2048, 1024], "megaflora_cells": population}
         def sample(phase, tick, visited=0):
             return {"phase": phase, "tick": tick, "visited_cells": visited, "scheduled_jobs": int(visited > 0),
@@ -38,11 +41,13 @@ class ApplicationEvidence(unittest.TestCase):
                                                           ("performance-authored-reopen", 2, 3))]
         performance = {"recipe": self.authored, "natural_shutdown": True, "generation": 2,
                        "seed_census": census(10), "mature_census": census(1000),
-                       "recovered_census": census(990), "reopened_census": census(10),
+                       "recovered_census": census(990), "live_edit_census": census(990, 13),
+                       "reopened_census": census(10, 13),
                        "cut_tick": 33025, "response_steps": 33, "local_wake_observed": True,
                        "cut_before_materials": [186] * 10 + [0] * 4598,
                        "cut_erased_materials": [0] * 4608, "cut_recovered_materials": [0] * 4608,
-                       "cut_cells": 10, "regrown_cut_cells": 0, "live_edit_tick": 33380}
+                       "cut_cells": 10, "regrown_cut_cells": 0, "live_edit_tick": 33380,
+                       "live_edit_before_materials": [0] * 25, "live_edit_cells": 13}
         frames = []
         for index, (name, generation, tick) in enumerate((
                 ("performance-settled", 2, 33025), ("performance-cut", 2, 33025),
@@ -117,6 +122,73 @@ class ApplicationEvidence(unittest.TestCase):
     def test_changed_frame_bytes_are_refused(self):
         (self.directory / "performance-cut.png").write_bytes(b"changed")
         with self.assertRaises(ValueError): self.validate()
+
+    def test_material_moves_cannot_be_counted_as_rest(self):
+        # Each window can contain no scanned cores yet still expose an invalid
+        # movement claim. All three rest predicates must reject it.
+        for phase in ("mature-before-cut", "damage-response", "mature-after-cut"):
+            value = deepcopy(self.value)
+            rows = [row for row in value["samples"] if row["phase"] == phase]
+            rows[-1]["moves"] = 1
+            with self.subTest(phase=phase), self.assertRaises(ValueError): self.validate(value)
+
+    def test_live_edit_must_change_materials_and_survive_authored_reopen(self):
+        for target, amount in (("live_edit_census", 0), ("live_edit_census", 12),
+                               ("live_edit_census", 14), ("reopened_census", 0),
+                               ("reopened_census", 12), ("reopened_census", 14)):
+            value = deepcopy(self.value)
+            counts = value["performance"][target]["counts"]
+            counts[0] += counts[2] - amount
+            counts[2] = amount
+            # A balanced, internally valid census must still fail the actual
+            # radius-two brush and authored-persistence material delta.
+            with self.subTest(target=target, amount=amount), self.assertRaises(ValueError): self.validate(value)
+        value = deepcopy(self.value)
+        del value["performance"]["live_edit_census"]
+        with self.assertRaises(ValueError): self.validate(value)
+
+    def test_live_brush_footprint_and_declared_cell_count_are_required(self):
+        for mutation in ("occupied", "truncated", "wrong_count"):
+            value = deepcopy(self.value)
+            if mutation == "occupied": value["performance"]["live_edit_before_materials"][0] = 2
+            elif mutation == "truncated": value["performance"]["live_edit_before_materials"].pop()
+            else: value["performance"]["live_edit_cells"] = 1
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.validate(value)
+
+    def test_original_recipe_cannot_rebind_its_own_path_or_checksum(self):
+        raw = app.custody.git(app.ROOT, "show", self.authored["original_recipe_repository_commit"] +
+                              ":" + self.authored["original_recipe_path"])
+        location = self.directory / "substituted source" / app.FIXTURE
+        location.parent.mkdir(parents=True)
+        for mutation in ("path", "checksum"):
+            authored = deepcopy(self.authored)
+            changed = raw
+            if mutation == "path":
+                authored["original_recipe_path"] = "different/valid-looking-recipe.rects"
+            else:
+                rows = [[int(number) for number in line.split()] for line in raw.decode().splitlines() if line.strip()]
+                rows[1][0] += 1
+                changed = ("\n".join(" ".join(map(str, row)) for row in rows) + "\n").encode()
+                authored["rectangles"] = rows[1:]
+                authored["original_recipe_sha256"] = hashlib.sha256(changed).hexdigest()
+            location.write_text(json.dumps(authored), encoding="utf-8")
+            with self.subTest(mutation=mutation), patch.object(app.custody, "git", return_value=changed), \
+                    self.assertRaises(ValueError):
+                app.fixture(self.directory / "substituted source")
+
+    def test_numeric_observations_require_integers_and_frame_chronology(self):
+        for mutation in ("sample_bool", "sample_float", "frame_tick_float", "frame_generation_float",
+                         "uploaded_revision_float", "regressed_revision", "regressed_render_serial"):
+            value = deepcopy(self.value)
+            if mutation == "sample_bool": value["samples"][1]["visited_cells"] = False
+            elif mutation == "sample_float": value["samples"][1]["tick"] = float(value["samples"][1]["tick"])
+            elif mutation == "frame_tick_float": value["frames"][2]["publication_witness"]["native_tick"] = 33315.0
+            elif mutation == "frame_generation_float": value["frames"][2]["publication_witness"]["uploaded_world_generation"] = 2.0
+            elif mutation == "uploaded_revision_float": value["frames"][2]["publication_witness"]["uploaded_revision"] = 22.0
+            elif mutation == "regressed_revision":
+                value["frames"][2]["publication_witness"].update(native_revision=1, uploaded_revision=1)
+            else: value["frames"][2]["publication_witness"]["render_serial"] = 1
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.validate(value)
 
 
 if __name__ == "__main__":
