@@ -29,6 +29,7 @@ CASES = [
     ('leases', 'test_rapier_production_leases.gd', 'RAPIER_PRODUCTION_LEASE_TEST', False),
     ('continuity-controls', 'test_rapier_production_continuity.gd', 'RAPIER_PRODUCTION_CONTINUITY_TEST', False),
     ('production-evaluator', 'test_rapier_production_evaluator.gd', 'RAPIER_PRODUCTION_EVALUATOR_TEST', False),
+    ('native-application-points', 'test_rapier_native_application_points.gd', 'RAPIER_NATIVE_APPLICATION_POINTS', True),
     ('ownership', 'test_rapier_production_ownership.gd', 'RAPIER_PRODUCTION_OWNERSHIP_TEST', False),
     ('actual-wrench', 'test_rapier_production_delivery.gd', 'PRODUCTION_DELIVERY', False),
     ('semantic', 'test_rapier_semantic_reconstruction.gd', 'RAPIER_SEMANTIC_RECONSTRUCTION_TEST', False),

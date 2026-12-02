@@ -19,12 +19,36 @@ def inputs(root, source):
     return {p: admission.sha(admission.blob(root, source, p)) for p in INPUTS}
 
 
+def verify_executable(library, target):
+    """Check platform and x86_64 machine bytes independently of manifest labels."""
+    admission.require(target in NAMES and library.is_file() and library.stat().st_size > 1024,
+                      'Native artifact is missing or incomplete')
+    with library.open('rb') as stream:
+        header = stream.read(64)
+        if target == 'linux':
+            valid = (header[:4] == b'\x7fELF' and header[4:6] == b'\x02\x01'
+                     and int.from_bytes(header[18:20], 'little') == 62)
+        else:
+            offset = int.from_bytes(header[60:64], 'little')
+            valid = header[:2] == b'MZ' and 64 <= offset <= library.stat().st_size - 6
+            if valid:
+                stream.seek(offset)
+                valid = stream.read(6) == b'PE\x00\x00\x64\x86'
+    admission.require(valid, 'Native executable format or architecture mismatch')
+
+
+def verify_toolchain(toolchain):
+    admission.require(isinstance(toolchain, dict) and isinstance(toolchain.get('compiler'), str)
+                      and bool(toolchain['compiler'].strip())
+                      and toolchain.get('godot_cpp_commit') == '101ae38034304346a46ea9ea84ae156d3e860496',
+                      'Native compiler/dependency identity absent')
+
+
 def create(root, library, target, toolchain):
     source, tree, sources = native_candidate_identity.source(root)
     admission.require(library.name == NAMES[target], 'Native filename/platform mismatch')
-    magic = library.read_bytes()[:4]
-    admission.require(magic == b'\x7fELF' if target == 'linux' else magic[:2] == b'MZ', 'Native executable format mismatch')
-    admission.require(isinstance(toolchain, dict) and toolchain.get('compiler') and toolchain.get('godot_cpp_commit') == '101ae38034304346a46ea9ea84ae156d3e860496', 'Native build toolchain identity missing')
+    verify_executable(library, target)
+    verify_toolchain(toolchain)
     return {'schema': 'cybersand.rapier-production.native-candidate.v1', 'platform': target,
             'source_commit': source, 'source_tree': tree, 'source_inputs': sources,
             'build_inputs': inputs(root, source), 'artifact': library.name,
@@ -48,8 +72,9 @@ def verify(root, manifest_path, target):
     admission.require(m.get('artifact') == NAMES[target], 'Unexpected native artifact name')
     library = manifest_path.parent / m['artifact']
     admission.require(admission.digest(library) == m.get('sha256') and library.stat().st_size == m.get('size') and library.stat().st_size > 1024, 'Native library hash/size mismatch')
+    verify_executable(library, target)
     toolchain = m.get('toolchain', {})
-    admission.require(isinstance(toolchain, dict) and toolchain.get('compiler') and toolchain.get('godot_cpp_commit') == '101ae38034304346a46ea9ea84ae156d3e860496', 'Native compiler/dependency identity absent')
+    verify_toolchain(toolchain)
     return {'manifest': m, 'manifest_sha256': admission.digest(manifest_path), 'library': str(library),
             'candidate_source': source, 'candidate_tree': tree, 'source_inputs_match': True,
             'runtime_path': 'addons/cybersand_native/bin/'+library.name,
