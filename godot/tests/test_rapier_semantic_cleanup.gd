@@ -80,5 +80,5 @@ func run() -> void:
 	# Preserve usable test shutdown even when running the uncorrected control.
 	fault.shutdown()
 	check((get_meta(&"_cybersand_physics_space_leases_v1", {}) as Dictionary).is_empty(), "all leases finally zero")
-	print("RAPIER_SEMANTIC_CLEANUP ", JSON.stringify({"checks":checks,"failures":failures,"receipts":receipts}))
+	print("RAPIER_SEMANTIC_CLEANUP ", JSON.stringify({"ok":failures.is_empty(),"checks":checks,"failures":failures,"receipts":receipts}))
 	quit(0 if failures.is_empty() else 1)

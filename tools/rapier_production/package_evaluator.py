@@ -47,6 +47,8 @@ For terrain removal, press **Remove support** and watch only the unsupported bod
 
 Open **Reconstruction bench**. Select free body, limited pin, motor pin or spring. Try an offset impulse and observe both translation and rotation. Pause, capture the completed state, then reconstruct it. Supported logical identities, geometry, motion, mass properties, sleep and constraint configuration should continue in a fresh generation. Move or step after capture and verify that the old capture is refused while the current assembly remains usable. Fresh assembly starts the chosen specimen again.
 
+Use **Split body** on the free-body specimen to prepare two fragments with explicit mass and momentum accounting. On a pinned specimen, try **Pin to spring**, then **Release joints**, and check the changed constraint response. Each structural replacement prepares a separate candidate and verifies that the old completed state still matches before activation. A refused operation must leave the current assembly usable.
+
 This bench reconstructs supported mechanical semantics. It does not serialize opaque solver caches, arbitrary joints, or a complete native material World. The ordinary save schema is unchanged. Material conservation checks and offset-response checks do not establish exact reciprocal momentum or energy conservation.
 
 ## Sustained evaluation and reports
