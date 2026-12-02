@@ -10,6 +10,10 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Material Renaissance cumulative convergence — 2026-12-02
+
+[Material Convergence 002](../operations/material-convergence-002/README.md) preserves the complete #864/#868 ancestry and accepted main while investigating exact botanical acceleration, derived storage and largest-world admission. The latest scout has corrected Windows checkout and passed actual MSVC; the earlier largest one-worker forest budget failure and AMD ordinary-rest observations remain open. Final source qualification and physical owner acceptance are separate gates.
+
 ## Botanical Renaissance — second-generation development
 
 [MEGAFLORA-PERFORMANCE-001](../operations/megaflora/performance-001/README.md), [Draft/HOLD PR #864](https://github.com/techrote/cybersand/pull/864), develops exact botanical and native scheduling optimisations over pinned #862 source. Original failed costs, 95% retention, portable delivery and physical owner acceptance remain independently qualified. Production integration stays with #839/#838.

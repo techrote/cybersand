@@ -20,6 +20,10 @@ item. Sampled rigs and the original physical hull trials remain reference choice
 
 New sandbox and Shared Workbench sessions start with Wave Flow, waterfall spill and ballistic release. Open **Water Lab** to tune the flat-ground surge or select an earlier Water law. [Water controls](docs/operations/workbench-water-lab.md)
 
+## Cumulative Material Renaissance — Draft/HOLD
+
+The [convergence candidate](docs/operations/material-convergence-002/README.md) preserves the complete 198-slot catalogue, 31 botanical species and 23 botanical landscapes. It qualifies botanical computation, mature-world costs, memory and ordinary Workbench delivery against the original gates. Earlier programme sections below retain their historical scope.
+
 ## Material Renaissance 002 — experimental successor
 
 [Mission and dispositions](docs/operations/material-renaissance-002/mission.md) · [Owner gallery tour](docs/operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](docs/operations/material-renaissance-002/performance-closure.md).

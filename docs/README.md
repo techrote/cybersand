@@ -24,6 +24,10 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 Start with the [Botanical Renaissance visual gallery](operations/megaflora/botanical-renaissance-gallery.md) for seven comparative contact sheets and the [six-scene owner tour](operations/megaflora/botanical-renaissance-owner.md#six-scene-exploration-tour) for the ordinary Workbench route. The pinned Linux candidate also completes all thirteen scenes; mature native specimens and shorter application windows retain their separate scopes.
 
+## Cumulative Material Renaissance
+
+[Material Convergence 002](operations/material-convergence-002/README.md) owns the cumulative 198-slot integration, source-bound admission register and final delivery decision under #839. Native state, original workloads and predecessor failures remain protected.
+
 ## Material Renaissance 002 — experimental successor
 
 [Mission and dispositions](operations/material-renaissance-002/mission.md) · [Owner gallery tour](operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](operations/material-renaissance-002/performance-closure.md).

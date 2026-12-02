@@ -1,0 +1,85 @@
+---
+title: Material Renaissance cumulative convergence 002
+status: Current
+document-kind: guide
+scope: Cumulative material integration, exact computational successors and source-bound admission
+canonical-for: [material-renaissance-convergence-002]
+last-reviewed: 2026-12-02
+related-documents: [../../reference/status-and-roadmap.md, ../megaflora/performance-001/integration-handover.md]
+---
+
+# MATERIAL-RENAISSANCE-CONVERGENCE-002
+
+**Draft/HOLD.** This is the cumulative integration lane for
+[Material Convergence #839](https://github.com/techrote/cybersand/issues/839).
+The branch is `integration/material-renaissance-convergence-002`.
+No mainline merge, Ready transition or physical owner acceptance is implied.
+
+## Source and retained contracts
+
+The intake source is scout #868 `ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c`,
+containing #864 `bb6134be20232ea3754ba0879decb312113aa7f5` and the complete
+#813/#823/#827/#843/#862 histories. Accepted main
+`7b991938a2b66e3d82e062873eac654eada02282` is already an ancestor. The cumulative
+catalogue remains schema 5, 198 slots, invalid ID 10, append-only IDs 132–197,
+31 botanical species and 23 established botanical landscapes. Native World owns
+material state; the eight-byte cell, finite nutrient budgets, radius-one planning,
+four-proposal limit, authored area and rectangle bounds remain unchanged.
+
+This mission compares the five kernel improvements plus conservative zero-epoch
+scheduling with the existing v3 frontier and independently reviewed successors.
+The selected final architecture must have its own exactness, memory, ordinary
+material, active-growth and ordinary-rest evidence. Isolated local diagnostics do
+not replace the original 32,768-tick, 600-native-second or 95% retention gates.
+
+## Authenticated intake and original failures
+
+The [intake register](intake/admission-register.json) is a time-stamped execution
+snapshot, not final admission. Its complete attempt-scoped API inputs are
+[original full campaign](intake/run-46967222608-attempt-1.json) and
+[checkout corrective campaign](intake/run-46968083509-attempt-1.json).
+
+At source `38803161df9737f52dbc1219b091d3258a597731`, both Windows jobs failed
+in checkout on sixteen retained evidence paths; neither compiler nor application
+executed. Scout `ccfc0dac` already contains scoped `core.longpaths` support.
+Its successor [run 46968083509](https://github.com/techrote/cybersand/actions/runs/46968083509)
+passed actual MSVC, native/source/exact/sanitizer, registered ordinary-material,
+Linux application and Windows cross-build jobs at the recorded intake. Windows
+application execution was still running. Botanical costs and matched timing were
+explicitly skipped in this repair campaign; their original failures are retained.
+
+The original largest one-worker forest has a distinct real failure:
+14,017/32,768 active ticks, 600.012493341 native seconds, 773,211 botanical cells.
+The authenticated [cost artifact 15657709233](https://github.com/techrote/cybersand/actions/runs/46967222608/artifacts/15657709233)
+has SHA-256 `6179a5137b8a3206650c06b527f05b20281afb3969a928dd3bea045418b8841e`.
+Its receipt does not identify the CPU model; AMD or Intel attribution would be an
+inference. Both historical early-cut refusals remain failures. No full-window
+speedup is inferred from an incomplete comparison.
+
+## Admission register
+
+[`tools/material_convergence/admission.py`](../../../tools/material_convergence/admission.py)
+keeps passed, failed, incomplete, skipped, invalid and unsupported states separate.
+Every hosted observation binds the full source, run, attempt, actual job, required
+executed steps and exact producer artifact names. Incomplete pagination, expired
+artifacts, skipped execution inside a green job and source/attempt mismatches
+cannot supply a pass. Retry success retains the earlier failure. Old-source
+observations are preserved without being promoted into current-source results.
+
+The reducer reports hosted execution gates. Raw timing replay, downloaded artifact
+bytes, runtime publication, AMD rest observations and physical owner assessment
+remain separately authenticated requirements. Its output never authorizes a merge.
+
+## Integration and delivery boundaries
+
+Rapier #863, ObjectShard #851, native-performance #815/#800, thermodynamics #859,
+vehicles and Web remain independent programmes. Their bulk writers must publish
+complete native mutation/wake bounds before botanical certificates can survive.
+Authored-start persistence and supported native Current/FreeMass reconstruction
+remain separate from unsupported exact Wave live-state continuation.
+
+The target evaluator is ordinary Workbench and Materials Lab on Windows 11,
+Ryzen 5 5600X, TITAN RTX, 1920×1080, Godot Compatibility renderer. Actual hosted
+Windows execution, independently downloaded extraction and final runtime identity
+must precede a physical owner evaluation recommendation. Earlier runtime artifacts
+retain their own source identities.
