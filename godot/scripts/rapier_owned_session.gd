@@ -73,7 +73,10 @@ func shutdown_compatibility() -> void:
 		return
 	super.shutdown()
 	_release_space_lease_if_retired()
-	_compatibility_mode = false
+	# Close integration immediately, but preserve the compatibility cleanup
+	# route until refused raw resources and their old lease actually retire.
+	# Derived Workbench shutdown continues to call this explicit delegate.
+	_compatibility_mode = _lease_space_id != 0
 	_retire_requested = false
 
 
