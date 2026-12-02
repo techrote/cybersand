@@ -108,6 +108,12 @@ struct FleetBatch {
     return out;
 }
 
+[[nodiscard]] inline RectI64 protected_footprint(const Contact& c, const LabConfig& config) noexcept {
+    return {c.left-1,c.surface_y-config.scan_up-1,
+        static_cast<std::int64_t>(c.width)+2,
+        static_cast<std::int64_t>(config.scan_up+config.scan_down)+3};
+}
+
 struct FleetObservation {
     FleetContact source{};
     ContactOutcome outcome = ContactOutcome::InvalidContact;
@@ -120,6 +126,7 @@ struct FleetResponse {
     bool ok=false, metrics_complete=false, work_limited=false, history_limited=false;
     bool recovery_applied=false;
     std::uint32_t examined_cells=0, removed_cells=0, deposited_cells=0, lost_cells=0;
+    std::uint32_t recovery_protection_violations=0;
     std::size_t count=0;
     std::array<FleetObservation,kFleetContacts> contacts{};
     RecoveryReport recovery{};
@@ -139,9 +146,7 @@ struct FleetResponse {
     for (std::size_t i=0;i<batch.count;++i) {
         const auto& request = batch.contacts[i];
         const auto& c = request.contact;
-        loaded[i] = {c.left-1,c.surface_y-lab.config().scan_up-1,
-            static_cast<std::int64_t>(c.width)+2,
-            static_cast<std::int64_t>(lab.config().scan_up+lab.config().scan_down)+3};
+        loaded[i] = protected_footprint(c,lab.config());
         const auto left = static_cast<std::uint32_t>(batch.count-i);
         const StepBudget quota{remaining.examinations/left,remaining.moves/left};
         const auto q = lab.apply(c,quota);
@@ -169,9 +174,22 @@ struct FleetResponse {
         out.lost_cells += out.recovery.lost_cells;
         out.work_limited = out.work_limited || out.recovery.work_limited;
     }
+    for (std::uint32_t i=0;i<out.recovery.move_count;++i) {
+        const auto& move=out.recovery.moves[i];
+        for (std::size_t j=0;j<batch.count;++j) {
+            const auto& region=loaded[j];
+            const auto inside=[&](std::int64_t x,std::int64_t y) {
+                return x>=region.x && x<region.x+region.width &&
+                    y>=region.y && y<region.y+region.height;
+            };
+            if (inside(move.sx,move.sy) || inside(move.dx,move.dy))
+                ++out.recovery_protection_violations;
+        }
+    }
     out.metrics_complete = out.metrics_complete && !out.work_limited && !out.history_limited;
     out.ok = out.removed_cells == out.deposited_cells && out.lost_cells == 0 &&
-        out.examined_cells <= kFleetBudget.examinations && out.removed_cells <= kFleetBudget.moves;
+        out.examined_cells <= kFleetBudget.examinations && out.removed_cells <= kFleetBudget.moves &&
+        out.recovery_protection_violations==0 && out.recovery.move_count==out.recovery.moved_cells;
     return out;
 }
 

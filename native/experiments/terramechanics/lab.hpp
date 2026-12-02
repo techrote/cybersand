@@ -71,6 +71,8 @@ struct RecoveryReport {
     std::uint32_t removed_cells = 0, deposited_cells = 0, lost_cells = 0;
     std::uint64_t deferred_ticks = 0;
     bool work_limited = false;
+    std::array<CellMove,128> moves{};
+    std::uint32_t move_count = 0;
 };
 
 class TerrainLab {

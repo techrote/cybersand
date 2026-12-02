@@ -279,3 +279,14 @@ witness. `history_hash_columns` reports actual refreshed entries. Checkpoint
 checksums still cover every serialized byte and the selected independently
 derived native binding. Local brush and implement invalidation probe only the edited x-columns,
 with the same 16-probe bound, instead of revisiting the entire explored road.
+
+Localized-recovery receipts expose the exact committed source/destination and
+material for every move (`recovery_moves`, packed stride 5), together with loaded
+protected rectangles (`recovery_protected_regions`, packed x/y/width/height).
+`recovery_moved_cells` must equal the receipt count; the aggregate refuses a
+protection violation. A combined caller can independently intersect every actual
+move with every loaded footprint instead of assuming that any recovery while a
+machine has contact is unsafe. Native regression also checks that the complete
+serialized record of a loaded column is byte-identical while an unloaded column
+recovers nearby. No elapsed-time or compaction relaxation is credited to the
+loaded column.

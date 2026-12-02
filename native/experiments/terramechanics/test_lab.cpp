@@ -982,6 +982,22 @@ void fleet_rejects_before_work() {
         "overlapping independent machine footprints retain ordered authoritative work");
 }
 
+std::vector<std::uint8_t> checkpoint_column(std::span<const std::uint8_t> bytes, std::int64_t x) {
+    const auto read=[&](std::size_t at,unsigned length) {
+        std::uint64_t value=0;
+        for (unsigned n=0;n<length;++n) value|=std::uint64_t{bytes[at+n]}<<(n*8);
+        return value;
+    };
+    const auto count=read(32,4);
+    require(bytes.size()==48+count*50,"known private companion record shape");
+    for (std::size_t i=0;i<count;++i) {
+        const auto at=40+i*50;
+        if (static_cast<std::int64_t>(read(at+2,8))==x)
+            return {bytes.begin()+static_cast<std::ptrdiff_t>(at),bytes.begin()+static_cast<std::ptrdiff_t>(at+50)};
+    }
+    throw std::runtime_error("expected retained column absent");
+}
+
 void recovery_protects_loaded_sources_and_destinations() {
     terrain::LabConfig config;
     World world(world_config());
@@ -992,16 +1008,25 @@ void recovery_protects_loaded_sources_and_destinations() {
     c.left=50; require(lab->apply(c).supported_columns==1,"register loaded island");
     c.left=100; require(lab->apply(c).supported_columns==1,"register unloaded island");
     const auto before=census(world,config.prepared_region);
+    const auto loaded_metadata=checkpoint_column(lab->save_state(),50);
     const std::array<RectI64,1> protected_region{{{49,32,3,80}}};
     std::uint32_t skipped=0,moves=0;
     for (unsigned i=0;i<4;++i) {
         const auto q=lab->recover_unloaded(1,64,protected_region,{4096,8});
         skipped+=q.loaded_columns; moves+=q.moved_cells;
+        require(q.move_count==q.moved_cells,"every recovery relocation has an endpoint receipt");
+        for (std::uint32_t m=0;m<q.move_count;++m) {
+            const auto& move=q.moves[m];
+            require(!inside(protected_region[0],move.sx,move.sy) &&
+                !inside(protected_region[0],move.dx,move.dy),"independent endpoints stay outside loaded footprint");
+        }
         require(q.examined_cells<=4096 && q.moved_cells<=8,"localized recovery respects shared remaining quota");
     }
     require(skipped>=4 && moves>0 && world.stored_material(50,64)==Material::Sand &&
         world.stored_material(100,64)==Material::Empty,"unloaded soil recovers while loaded soil stays protected");
     require(census(world,config.prepared_region)==before,"localized recovery conserves native tuples");
+    require(checkpoint_column(lab->save_state(),50)==loaded_metadata,
+        "loaded-column full metadata receives zero recovery ageing or relaxation");
 
     World edge(world_config());
     edge.set(49,64,Material::Sand); edge.set(49,65,Material::Wall); edge.set(48,64,Material::Wall);

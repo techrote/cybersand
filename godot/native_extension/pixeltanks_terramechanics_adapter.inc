@@ -149,6 +149,32 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     result["recovery_columns"]=static_cast<std::int64_t>(receipt.recovery.columns_visited);
     result["recovery_loaded_columns"]=static_cast<std::int64_t>(receipt.recovery.loaded_columns);
     result["recovery_deferred_ticks"]=static_cast<std::int64_t>(receipt.recovery.deferred_ticks);
+    result["tools_idle"]=tools_idle;
+    result["recovery_moved_cells"]=static_cast<std::int64_t>(receipt.recovery.moved_cells);
+    result["recovery_examined_cells"]=static_cast<std::int64_t>(receipt.recovery.examined_cells);
+    result["recovery_protection_violations"]=static_cast<std::int64_t>(receipt.recovery_protection_violations);
+    PackedInt32Array protected_regions, recovery_moves;
+    protected_regions.resize(static_cast<std::int64_t>(batch.count)*4);
+    for (std::size_t i=0;i<batch.count;++i) {
+        const auto region=tm::protected_footprint(batch.contacts[i].contact,terramechanics_->config());
+        const auto at=static_cast<std::int64_t>(i)*4;
+        protected_regions.set(at,static_cast<std::int32_t>(region.x));
+        protected_regions.set(at+1,static_cast<std::int32_t>(region.y));
+        protected_regions.set(at+2,static_cast<std::int32_t>(region.width));
+        protected_regions.set(at+3,static_cast<std::int32_t>(region.height));
+    }
+    recovery_moves.resize(static_cast<std::int64_t>(receipt.recovery.move_count)*5);
+    for (std::uint32_t i=0;i<receipt.recovery.move_count;++i) {
+        const auto& move=receipt.recovery.moves[i];
+        const auto at=static_cast<std::int64_t>(i)*5;
+        recovery_moves.set(at,static_cast<std::int32_t>(move.sx));
+        recovery_moves.set(at+1,static_cast<std::int32_t>(move.sy));
+        recovery_moves.set(at+2,static_cast<std::int32_t>(move.dx));
+        recovery_moves.set(at+3,static_cast<std::int32_t>(move.dy));
+        recovery_moves.set(at+4,static_cast<std::int32_t>(move.material));
+    }
+    result["recovery_protected_regions"]=protected_regions; // x,y,width,height
+    result["recovery_moves"]=recovery_moves; // source x,y,destination x,y,material
     result["load_scale"]=load_scale;
     result["contacts"]=observations;
     return result;

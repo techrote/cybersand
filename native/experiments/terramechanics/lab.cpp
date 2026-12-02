@@ -462,6 +462,7 @@ RecoveryReport TerrainLab::recover_unloaded(std::uint32_t elapsed_ticks,
             store.move(s.x, s.y, s.x + dx, s.y + 1)) {
             --budget.moves_remaining;
             ++report.moved_cells; ++report.removed_cells; ++report.deposited_cells;
+            report.moves[report.move_count++]={s.x,s.y,s.x+dx,s.y+1,s.material,false};
             Response ignored;
             if (auto* destination = history(s.x + dx, ignored)) {
                 if (!destination->soil.valid) destination->soil = initial_history(s.material, s.terrain,
