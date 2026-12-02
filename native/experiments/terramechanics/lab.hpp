@@ -97,6 +97,7 @@ public:
     [[nodiscard]] std::size_t history_storage_bytes() const noexcept;
     [[nodiscard]] const LabConfig& config() const noexcept { return config_; }
     [[nodiscard]] std::uint64_t state_hash() const noexcept;
+    [[nodiscard]] std::size_t hash_columns_last_call() const noexcept { return hash_columns_last_call_; }
     [[nodiscard]] std::vector<std::uint8_t> save_state() const;
     // Exact companion of a restored World physical checkpoint; wrong world,
     // config, version, malformed state or checksum is refused atomically.
@@ -110,12 +111,20 @@ private:
         std::uint16_t pressure_residual_q8 = 0;
         std::uint64_t last_contact = 0;
         bool occupied = false;
+        // Derived diagnostic cache; never serialized as authority.
+        mutable std::uint64_t digest = 0;
+        mutable bool digest_dirty = false;
     };
     World& world_;
     LabConfig config_;
     std::uint64_t world_identity_ = 0, sequence_ = 0;
     std::vector<History> histories_;
     std::vector<std::uint16_t> active_;
+    mutable std::vector<std::uint16_t> dirty_;
+    mutable std::uint64_t content_digest_ = 0;
+    std::uint64_t roster_digest_ = 14695981039346656037ULL;
+    mutable std::size_t hash_columns_last_call_ = 0;
+    void mark_dirty(History& entry);
     std::size_t history_count_ = 0, recovery_cursor_ = 0;
     [[nodiscard]] History* history(std::int64_t x, Response& result);
     [[nodiscard]] bool ready() const noexcept;

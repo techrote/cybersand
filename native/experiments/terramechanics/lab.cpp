@@ -165,6 +165,7 @@ TerrainLab::TerrainLab(World& world, LabConfig config) : world_(world), config_(
     }
     histories_.resize(config.history_capacity);
     active_.resize(config.history_capacity);
+    dirty_.reserve(config.history_capacity);
     world.reserve_region(config.prepared_region);
     world.reserve_temperature_region(config.prepared_region);
     world_identity_ = world.material_audition_world_id();
@@ -174,7 +175,14 @@ bool TerrainLab::ready() const noexcept {
            world_.material_audition_world_id() == world_identity_;
 }
 std::size_t TerrainLab::history_storage_bytes() const noexcept {
-    return histories_.capacity() * sizeof(History) + active_.capacity() * sizeof(std::uint16_t);
+    return histories_.capacity() * sizeof(History) +
+        (active_.capacity()+dirty_.capacity()) * sizeof(std::uint16_t);
+}
+void TerrainLab::mark_dirty(History& entry) {
+    if (entry.digest_dirty) return;
+    entry.digest_dirty = true;
+    // Constructor reserves one slot per possible history entry.
+    dirty_.push_back(static_cast<std::uint16_t>(&entry-histories_.data()));
 }
 TerrainLab::History* TerrainLab::history(std::int64_t x, Response& result) {
     const auto first = bucket(x, histories_.size());
@@ -182,12 +190,14 @@ TerrainLab::History* TerrainLab::history(std::int64_t x, Response& result) {
         ++result.history_probes;
         const auto index = (first + n) & (histories_.size() - 1U);
         auto& slot = histories_[index];
-        if (slot.occupied && slot.x == x) return &slot;
+        if (slot.occupied && slot.x == x) { mark_dirty(slot); return &slot; }
         if (!slot.occupied) {
             if (history_count_ == histories_.size()) break;
             slot.occupied = true;
             slot.x = x;
             active_[history_count_++] = static_cast<std::uint16_t>(index);
+            hash_number(roster_digest_,index,2);
+            mark_dirty(slot);
             return &slot;
         }
     }
@@ -404,6 +414,7 @@ RecoveryReport TerrainLab::recover_unloaded(std::uint32_t elapsed_ticks,
         auto s = surface(store, config_, h.x, h.soil.reference_y, budget);
         if (budget.examinations_remaining == 0) break;
         if (!s.found) continue;
+        mark_dirty(h);
         const auto old = h.soil.terrain;
         if (refresh_history(h.soil, s.material, s.terrain, s.y) || old != s.terrain) {
             h.shear = {}; h.pressure_residual_q8 = 0;
@@ -453,29 +464,51 @@ RecoveryReport TerrainLab::recover_unloaded(std::uint32_t elapsed_ticks,
 }
 void TerrainLab::invalidate_history(RectI64 region) {
     if (!valid_rect(region)) return;
-    for (std::size_t i = 0; i < history_count_; ++i) {
-        auto& h = histories_[active_[i]];
-        if (h.x >= region.x && h.x < region.x + region.width &&
-            h.soil.reference_y + config_.scan_down >= region.y &&
-            h.soil.reference_y - config_.scan_up < region.y + region.height) {
-            h.soil = {}; h.shear = {}; h.pressure_residual_q8 = 0; h.last_contact = 0;
+    // Brush/tool edits have a bounded x footprint. Probe those keys directly,
+    // rather than scanning every previously visited expedition column.
+    const auto left=std::max(region.x,config_.prepared_region.x);
+    const auto right=std::min(region.x+region.width,
+        config_.prepared_region.x+config_.prepared_region.width);
+    for (auto x=left;x<right;++x) {
+        const auto first=bucket(x,histories_.size());
+        for (std::size_t n=0;n<kHistoryProbeLimit;++n) {
+            auto& h=histories_[(first+n)&(histories_.size()-1U)];
+            if (!h.occupied) break;
+            if (h.x!=x) continue;
+            if (h.soil.reference_y+config_.scan_down>=region.y &&
+                h.soil.reference_y-config_.scan_up<region.y+region.height) {
+                mark_dirty(h);
+                h.soil={}; h.shear={}; h.pressure_residual_q8=0; h.last_contact=0;
+            }
+            break;
         }
     }
 }
 std::uint64_t TerrainLab::state_hash() const noexcept {
-    auto h = config_hash(config_);
-    hash_number(h, sequence_); hash_number(h, history_count_); hash_number(h, recovery_cursor_);
-    for (std::size_t i = 0; i < history_count_; ++i) {
-        const auto slot = active_[i]; const auto& e = histories_[slot];
-        hash_number(h, slot); hash_number(h, static_cast<std::uint64_t>(e.x));
-        hash_number(h, static_cast<std::uint64_t>(e.soil.reference_y));
-        hash_number(h, e.soil.compaction_q8); hash_number(h, e.soil.compaction_residual);
-        hash_number(h, e.soil.recovery_phase); hash_number(h, e.soil.moisture); hash_number(h, e.soil.cover);
-        hash_number(h, static_cast<std::uint8_t>(e.soil.native_material));
-        hash_number(h, static_cast<std::uint8_t>(e.soil.terrain)); hash_number(h, e.soil.valid);
-        hash_number(h, e.shear.fractional_dose_q24); hash_number(h, e.shear.resistance_identity);
-        hash_number(h, e.pressure_residual_q8); hash_number(h, e.last_contact);
+    // The exact diagnostic content hash updates only touched entries. The
+    // position-sensitive roster digest separately binds recovery visitation
+    // order; XOR combines independently slot-keyed entry digests, not native
+    // material authority. Checkpoint bytes retain their full checksum.
+    hash_columns_last_call_=dirty_.size();
+    for (const auto slot:dirty_) {
+        const auto& e=histories_[slot];
+        std::uint64_t next=14695981039346656037ULL;
+        hash_number(next,slot); hash_number(next,static_cast<std::uint64_t>(e.x));
+        hash_number(next,static_cast<std::uint64_t>(e.soil.reference_y));
+        hash_number(next,e.soil.compaction_q8); hash_number(next,e.soil.compaction_residual);
+        hash_number(next,e.soil.recovery_phase); hash_number(next,e.soil.moisture); hash_number(next,e.soil.cover);
+        hash_number(next,static_cast<std::uint8_t>(e.soil.native_material));
+        hash_number(next,static_cast<std::uint8_t>(e.soil.terrain)); hash_number(next,e.soil.valid);
+        hash_number(next,e.shear.fractional_dose_q24); hash_number(next,e.shear.resistance_identity);
+        hash_number(next,e.pressure_residual_q8); hash_number(next,e.last_contact);
+        content_digest_^=e.digest^next;
+        e.digest=next; e.digest_dirty=false;
     }
+    dirty_.clear();
+    auto h=config_hash(config_);
+    hash_number(h,2); // diagnostic aggregation scheme, not the save format
+    hash_number(h,sequence_); hash_number(h,history_count_); hash_number(h,recovery_cursor_);
+    hash_number(h,roster_digest_); hash_number(h,content_digest_);
     return h;
 }
 std::vector<std::uint8_t> TerrainLab::save_state() const {
@@ -567,7 +600,12 @@ bool TerrainLab::restore_state(std::span<const std::uint8_t> bytes, std::string&
         active[i] = static_cast<std::uint16_t>(index);
     }
     if (!reader.good || reader.at != bytes.size() - 8) return refuse("Truncated history");
-    histories_ = std::move(*candidate); active_ = active;
+    histories_ = std::move(*candidate); active_ = std::move(active);
+    content_digest_=0; roster_digest_=14695981039346656037ULL; dirty_.clear();
+    for (std::size_t i=0;i<count;++i) {
+        hash_number(roster_digest_,active_[i],2);
+        mark_dirty(histories_[active_[i]]);
+    }
     history_count_ = static_cast<std::size_t>(count); recovery_cursor_ = static_cast<std::size_t>(cursor); sequence_ = sequence;
     error.clear(); return true;
 }

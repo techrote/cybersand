@@ -891,13 +891,23 @@ void landscape_history_crosses_every_chunk_boundary() {
         require(q.outcome==terrain::ContactOutcome::Applied && q.supported_columns==128 &&
             !q.history_limited && q.metrics_complete,"full route crosses every former region/chunk boundary");
         check_receipt(q,config);
+        (void)lab->state_hash();
+        require(lab->hash_columns_last_call()<=128,"history telemetry hashes only the current footprint");
     }
     require(lab->history_count()==8192 && lab->history_storage_bytes()==storage &&
         world.chunk_count()==chunks,"complete expedition retains all visited columns without growth/eviction");
+    const auto stable_hash=lab->state_hash();
+    require(lab->hash_columns_last_call()==0 && lab->state_hash()==stable_hash,
+        "unchanged diagnostic reads never rescan the retained road");
     c.left=0;
     const auto revisited=lab->apply(c);
     require(!revisited.history_limited && lab->history_count()==8192,
         "return to the beginning reuses retained terrain history");
+    require(lab->state_hash()!=stable_hash && lab->hash_columns_last_call()==128,
+        "revisited contact hashes only changed history entries");
+    lab->invalidate_history({4094,60,4,8});
+    (void)lab->state_hash();
+    require(lab->hash_columns_last_call()==4,"local brush invalidation touches only its four retained columns");
 }
 
 std::array<terrain::FleetTrackRow,48> fleet_rows() {

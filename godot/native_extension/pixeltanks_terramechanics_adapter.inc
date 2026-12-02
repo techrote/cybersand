@@ -140,6 +140,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     result["history_capacity"]=static_cast<std::int64_t>(terramechanics_->config().history_capacity);
     result["history_storage_bytes"]=static_cast<std::int64_t>(terramechanics_->history_storage_bytes());
     result["history_hash"]=std::bit_cast<std::int64_t>(terramechanics_->state_hash());
+    result["history_hash_columns"]=static_cast<std::int64_t>(terramechanics_->hash_columns_last_call());
     result["metrics_complete"]=receipt.metrics_complete;
     result["work_limited"]=receipt.work_limited; result["history_limited"]=receipt.history_limited;
     result["recovery_applied"]=receipt.recovery_applied;

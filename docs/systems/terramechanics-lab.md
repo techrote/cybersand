@@ -264,3 +264,11 @@ four-machine input reordering and tuple conservation, complete-batch admission,
 overlap semantics and localized recovery endpoint protection. Component passes
 remain distinct from combined Godot, Windows package and owner physical evidence;
 the Mechanogenesis mission record owns those delivery outcomes.
+
+History telemetry is incremental: each entry caches a derived digest and joins
+a constructor-reserved dirty roster when touched. The next diagnostic read hashes
+only those entries; a separate ordered roster digest retains the recovery-order
+witness. `history_hash_columns` reports actual refreshed entries. Checkpoint
+checksums still cover every serialized byte and the exact native physical-state
+hash. Local brush and implement invalidation probe only the edited x-columns,
+with the same 16-probe bound, instead of revisiting the entire explored road.
