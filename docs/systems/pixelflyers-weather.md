@@ -156,3 +156,28 @@ compares those canonical spatial values with no numeric tolerance. The focused
 regression proves exact accepted snapshot equivalence and unchanged actual donor
 wind samples across 28 point/time pairs. This is representation repair, not a
 relaxed physical continuation gate.
+
+### Moving propulsion observations
+
+`flight_source_bridge.gd` translates eight copied fields (`id`, `position`,
+`point_velocity`, `wind`, `thrust`, `reference_thrust`, `propulsion_fraction`,
+`interval_ticks`) into acknowledged finite exhaust bursts. Its caller supplies
+actual applied thrust, actual application-point world velocity and one to fifteen
+elapsed shared 30 Hz weather ticks. The adapter owns no recurring emitter or
+clock. A new observation can use the same engine identity at a new location;
+there is no emission left running at an obsolete aircraft position.
+
+Plume transport already adds ambient wind. The adapter therefore supplies the
+residual `point_velocity - wind - thrust_direction * exhaust_speed`, with the
+explicit game exhaust speed bounded to 12–36 cells/s and the donor residual
+velocity capped at 320 cells/s. Receipts expose requested/admitted residuals and
+whether velocity was discarded. This is a visual suspended proxy approximation,
+not exhaust momentum conservation. Powered partial propulsion support adds smoke;
+zero applied thrust or zero propulsion support produces no powered emission.
+Admission may be partial and never rolls back already acknowledged puffs.
+
+The pinned-engine `test_flight_sources.gd` passes 82 assertions, including exact
+first-tick horizontal transport with wind counted once, moving source identity,
+finite emission after observations stop, invalid copied values and capacity-limited
+partial admission. Actual host cadence and application-point observations remain
+the ordinary session's responsibility.
