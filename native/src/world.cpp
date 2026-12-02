@@ -302,6 +302,11 @@ struct World::Address {
 
 // Read-only per-cell view of the source chunk. Pointers stay stable across a
 // phased job; cell values are deliberately NOT cached because kernels mutate them.
+struct World::BotanicalEvaluation {
+    bool write_attempted = false;
+    bool temporal_safe = false;
+};
+
 struct World::KernelReadCursor {
     const World& world;
     const Chunk* chunk;
@@ -3651,7 +3656,7 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                                std::int64_t x, std::int64_t y,
                                JobEffects* effects, const KernelReadCursor& cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-                               , bool* botanical_write_attempted
+                               , BotanicalEvaluation* botanical_evaluation
 #endif
                                ) {
     if (pressure_ != nullptr && source_material != Material::Water &&
@@ -4581,9 +4586,9 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     if (cache_resident && source_chunk->botanical_noop.contains(source_address.index) &&
         botanical_cache_clean(source_address, effects)) {
 #if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
-        bool attempted = false;
-        if (update_rule_kernel(definition.kernel, material, x, y, effects, cursor, &attempted) ||
-            attempted || !botanical_cacheable(cursor, material)) std::terminate();
+        BotanicalEvaluation observed;
+        if (update_rule_kernel(definition.kernel, material, x, y, effects, cursor, &observed) ||
+            observed.write_attempted || !botanical_cacheable(cursor, material)) std::terminate();
 #endif
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
         if (effects != nullptr) ++effects->botanical_cache_hits;
@@ -4592,16 +4597,25 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
         return false;
     }
     if (cache_resident) source_chunk->botanical_noop.reset(source_address.index);
-    bool botanical_write_attempted = false;
+    BotanicalEvaluation observed;
 #endif
     const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-        , botanical ? &botanical_write_attempted : nullptr
+        , botanical ? &observed : nullptr
 #endif
         );
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-    if (botanical && !changed && !botanical_write_attempted &&
-        !source_chunk->botanical_noop.allocation_refused() && botanical_cacheable(cursor, material)) {
+    // The kernel has already classified every radius-one contact. Its result
+    // remains fresh only when no botanical write was even attempted. Temporal
+    // and aquatic exclusions retain the original literal eligibility rule.
+    const bool cacheable = botanical && !changed && !observed.write_attempted &&
+        observed.temporal_safe && !megaflora::is_aquatic(material) &&
+        material != Material::MarshReed && !MaterialRules::has_pair_reactions(material);
+#if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
+    if (botanical && !changed && !observed.write_attempted &&
+        cacheable != botanical_cacheable(cursor, material)) std::terminate();
+#endif
+    if (cacheable && !source_chunk->botanical_noop.allocation_refused()) {
         if (cache_resident) source_chunk->botanical_noop.set(source_address.index);
         if (effects != nullptr) {
             effects->botanical_cache_created = true;

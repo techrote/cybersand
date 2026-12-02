@@ -101,6 +101,24 @@ correctness evidence only, because those scans intentionally remove the proposed
 performance benefit. Deadline, mask/coverage, restore and pressure/Wave wake
 tests remain necessary alongside botanical trajectory and worker comparisons.
 
+## No-write contact classification reuse
+
+The botanical kernel already reads all eight visible neighbours for terminal
+tissue and ordinary planning. A stack-local evaluation result carries its hot/
+chemical classification and the existing write-attempt witness back to the
+caller. Only an evaluation that reports no state change and no attempted write
+may reuse this classification to establish a certificate. All aquatic, Marsh
+Reed and registered pair-reaction exclusions remain literal. Every attempt to
+write botanical tissue invalidates eligibility even if the write makes no final
+change; fresh reads after mutation retain their existing implementation.
+
+The verification build retains the separate literal eight-neighbour classifier
+and compares it with inferred eligibility on every no-write miss. Certificate
+hits still reevaluate the full kernel and the independent classifier. Thus the
+normal-build saving is duplicate classification, not skipped biological work or
+a weaker temporal-hazard contract. This successor does not activate the rejected
+source-address experiment below.
+
 ## Rejected source-address variant
 
 `source-address-reuse.patch` is an unapplied successor experiment over the lazy
