@@ -52,6 +52,7 @@ func run() -> void:
 	var weather = Runtime.new()
 	var config: Dictionary = Air.default_config()
 	config.wind = [30.0,0.0]
+	config.transport = {"enabled":true}
 	check(weather.configure(config,Vector2(8192,1024),value.position),"source transport world configures")
 	var receipt: Dictionary = Sources.submit_engine(weather,value)
 	check(receipt.accepted and receipt.accepted_count==1 and receipt.native_material_writes==0,"actual source admission acknowledged")

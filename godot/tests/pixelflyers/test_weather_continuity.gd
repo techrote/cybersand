@@ -27,6 +27,7 @@ func close_particles(a: Array, b: Array) -> bool:
 
 func run() -> void:
 	spatial_configuration_round_trip()
+	transport_admission_round_trip()
 	var original = Runtime.new()
 	check(original.configure(Air.preset("thermal_frontier"),Vector2(8192,1024),Vector2(1200,500)),"live weather configures")
 	check(original.submit_event({"id":"fire:continuity","kind":"fire","position":Vector2(1200,500),"radius":24.0,"intensity":0.8,"duration_ticks":180}).complete,"live finite thermal and smoke admitted")
@@ -112,3 +113,71 @@ func spatial_configuration_round_trip() -> void:
 			var expected: Vector2 = reference.velocity(point,at_tick)
 			check(live.air.velocity(point,float(at_tick)/30.0)==expected,"canonical storage leaves actual donor vector samples unchanged")
 			check(restored.air.velocity(point,float(at_tick)/30.0)==expected,"reconstructed field matches actual spatial sampling exactly")
+
+func transport_admission_round_trip() -> void:
+	var config: Dictionary = Air.preset("gusts",Vector2(512,512))
+	config.seed = 713
+	var legacy = Runtime.new()
+	check(legacy.configure(config,Vector2(512,512),Vector2(240,200)),"legacy analytical runtime configures")
+	check(not legacy.transport_enabled,"fresh legacy configuration does not silently enable transported weather")
+	var initial_grid: Dictionary = legacy.grid.snapshot_state()
+	var initial_cloud_digest: String = legacy.clouds.state_digest()
+	for step: int in 24: check(legacy.advance(DT,Vector2(240+step,200)).accepted,"legacy common clock advances")
+	check(legacy.tick==12 and legacy.clouds.diagnostics().steps==0 \
+		and legacy.plumes.diagnostics().tick==0,"legacy shared time advances without cloud or plume work")
+	check(legacy.grid.snapshot_state()==initial_grid and legacy.clouds.state_digest()==initial_cloud_digest,"no hidden transport rebuild for analytical-only flight")
+	var disabled: Dictionary = legacy.snapshot()
+	check(disabled.configuration.transport.enabled==false,"new disabled snapshot states its admission explicitly")
+	var disabled_restore = Runtime.new()
+	check(disabled_restore.restore(JSON.parse_string(JSON.stringify(disabled,"",true,true))),"new disabled snapshot reconstructs")
+	check(not disabled_restore.transport_enabled and StateValues.equivalent(disabled,disabled_restore.snapshot()),"disabled continuation remains exact rather than migrating to enabled")
+	check(disabled.regional_state.seconds_ieee754.length()==16 \
+		and disabled.regional_state.seconds_ieee754.hex_decode().decode_double(0)==disabled.seconds,
+		"bounded eight-byte clock witness reproduces the actual accepted shared time")
+	var bad_clock: Array[Dictionary] = []
+	var clock_copy: Dictionary = disabled.duplicate(true)
+	clock_copy.regional_state.seconds_ieee754 = "0000000000000000";bad_clock.append(clock_copy)
+	clock_copy = disabled.duplicate(true);clock_copy.seconds += 0.000001;bad_clock.append(clock_copy)
+	clock_copy = disabled.duplicate(true);clock_copy.regional_state.seconds_ieee754 = "not hexadecimal!";bad_clock.append(clock_copy)
+	clock_copy = disabled.duplicate(true);clock_copy.regional_state.seconds_ieee754 = "000000000000f07f";bad_clock.append(clock_copy)
+	for bad_value: Dictionary in bad_clock:
+		check(not Runtime.validate_snapshot(bad_value).is_empty(),"invalid or inconsistent exact scalar clock is refused")
+		check(not disabled_restore.restore(bad_value) and StateValues.equivalent(disabled,disabled_restore.snapshot()),"clock rejection preserves accepted continuation exactly")
+
+	config.transport = {"enabled":true}
+	var active = Runtime.new()
+	check(active.configure(config,Vector2(512,512),Vector2(240,200)),"explicit legacy transport configures")
+	check(active.submit_event({"id":"historic-fire","kind":"fire","position":Vector2(240,200),"radius":12.0,"intensity":0.5,"duration_ticks":90}).complete,"historical active state has actual admitted smoke and finite lift")
+	for step: int in 11: check(active.advance(DT,Vector2(240+step,200)).accepted,"warm historical retained transport")
+	var expected: Dictionary = active.snapshot()
+	var historical: Dictionary = expected.duplicate(true)
+	historical.configuration.erase("transport")
+	historical.regional_state.erase("seconds_ieee754")
+	check(Runtime.validate_snapshot(historical).is_empty(),"prior v2 implicit-on envelope remains valid")
+	var migrated = Runtime.new()
+	check(migrated.restore(JSON.parse_string(JSON.stringify(historical,"",true,true))),"prior v2 implicit-on state reconstructs")
+	check(migrated.transport_enabled and StateValues.equivalent(expected,migrated.snapshot()),"prior v2 state preserves full retained physics and gains explicit enabled configuration")
+	for step: int in 36:
+		var focus := Vector2(251+step,200)
+		check(active.advance(DT,focus).accepted and migrated.advance(DT,focus).accepted,"matched migrated transport advances")
+		check(active.clouds.state_digest()==migrated.clouds.state_digest() \
+			and close_particles(active.plumes.snapshot_state().particles,migrated.plumes.snapshot_state().particles) \
+			and active.sample(focus).wind==migrated.sample(focus).wind,"historical migration preserves actual continued cloud, puff and air evolution")
+	var bad: Dictionary = historical.duplicate(true)
+	bad.regional_state.clouds.tick = 0
+	check(not Runtime.validate_snapshot(bad).is_empty(),"historical implicit-on state still enforces transport clock fences")
+	var current: Dictionary = migrated.snapshot()
+	var conflicting: Dictionary = historical.configuration.duplicate(true)
+	conflicting.transport = {"enabled":false}
+	check(not migrated.configure(conflicting,Vector2(512,512),Vector2(240,200),historical),"explicit disabled candidate cannot reinterpret prior implicit-on retained state")
+	check(StateValues.equivalent(current,migrated.snapshot()),"rejected historical reinterpretation preserves accepted owner")
+	var prior_v1: Dictionary = historical.duplicate(true)
+	prior_v1.version = 1
+	prior_v1.transient_policy = Runtime.RESTART_POLICY
+	prior_v1.erase("regional_state")
+	var restart = Runtime.new()
+	check(restart.restore(prior_v1) and restart.transport_enabled and restart.plumes.diagnostics().particle_count==0,"prior v1 implicit-on restart keeps its original transport meaning and explicit discard policy")
+	var at_seconds: float = migrated.seconds
+	check(migrated.reconfigure(Air.preset("gusts",Vector2(512,512))),"new legacy retuning is admitted")
+	check(not migrated.transport_enabled and migrated.seconds==at_seconds \
+		and migrated.snapshot().configuration.transport.enabled==false,"retuning uses new opt-in semantics without changing shared time")

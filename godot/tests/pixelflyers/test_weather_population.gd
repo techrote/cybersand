@@ -39,7 +39,7 @@ func population(capacity: int) -> void:
 		samples.append(int(result.get("update_usec",0)))
 	var saved: Dictionary = weather.snapshot()
 	var reopened = Runtime.new()
-	check(reopened.restore(JSON.parse_string(JSON.stringify(saved))),"dense full population reconstructs")
+	check(reopened.restore(JSON.parse_string(JSON.stringify(saved,"",true,true))),"dense full population reconstructs")
 	check(reopened.plumes.diagnostics().particle_count == weather.plumes.diagnostics().particle_count,"dense reconstruction retains every admitted puff")
 	check(weather.advance(DT,Vector2(7000,500)).accepted,"high-speed distant focus activation")
 	check(weather.plumes.diagnostics().particle_count == 0,"all off-window puffs retire, with no unbounded historical reservoir")
@@ -59,12 +59,14 @@ func population(capacity: int) -> void:
 
 func admission_budget() -> void:
 	var weather = Runtime.new()
-	check(weather.configure(Air.preset("clear"),Vector2(8192,1024),Vector2(500,500)),"budget configures")
+	var config: Dictionary = Air.preset("clear")
+	config.transport = {"enabled":true}
+	check(weather.configure(config,Vector2(8192,1024),Vector2(500,500)),"explicit transport budget configures")
 	var dose: Dictionary = {"kind":"humidity","position":Vector2(500,500),"radius":8.0,"amount":0.01}
 	for index: int in 64: check(weather.emit(dose).accepted,"within common semantic-tick source budget")
 	check(not weather.emit(dose).accepted,"sixty-fifth source attempt refused")
 	var restored = Runtime.new()
-	check(restored.restore(JSON.parse_string(JSON.stringify(weather.snapshot()))),"exhausted admission counter reconstructs")
+	check(restored.restore(JSON.parse_string(JSON.stringify(weather.snapshot(),"",true,true))),"exhausted admission counter reconstructs")
 	check(not restored.emit(dose).accepted,"reconstruction cannot silently replenish current-tick admission budget")
 	check(restored.advance(DT,Vector2(500,500)).accepted and not restored.emit(dose).accepted,"half transport step cannot replenish budget")
 	check(restored.advance(DT,Vector2(500,500)).accepted and restored.emit(dose).accepted,"next actual transport tick replenishes bounded budget")

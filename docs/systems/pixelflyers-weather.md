@@ -43,6 +43,15 @@ scalar cells at 32-cell pitch. Overlap survives local focus changes, entering
 cells use procedural background, and evicted dynamic state is counted/discarded.
 Analytical wind remains continuous beyond the active storage window.
 
+Transport is an explicit configuration choice. A fresh legacy aerodynamic
+configuration without a `transport` dictionary keeps its analytical field and
+shared clock but does not update clouds, puffs or their rendering buffers. The
+new expedition presets author that dictionary with `enabled: true`; existing
+explicit transport choices remain effective. Every newly captured shared-weather
+configuration records the effective choice. Earlier shared-weather v1/v2 saves
+without the dictionary retain their historical implicit-enabled meaning during
+reconstruction, so active retained clouds and puffs are not silently disabled.
+
 Ordinary puff capacity is 512, configurable up to 2,048. Bounds are 32 plume
 sources, 32 finite wind sources, 64 component source attempts per 30 Hz tick and
 sixteen copied events per host call. Source admission returns accepted/refused
@@ -94,6 +103,16 @@ checks. JSON integer-looking values and StringName keys are compared by their
 bounded numeric/string meaning; integer/range/capacity validation remains strict.
 A new owner is completely prepared before publication. Diagnostic counters restart
 at reconstruction; they are not part of physical weather continuation.
+
+New v2 regional snapshots also carry `seconds_ieee754`, exactly eight bytes
+encoded as sixteen lowercase hexadecimal characters, alongside the readable
+numeric seconds. The pinned engine can parse a full-precision decimal clock one
+float64 ULP away from its original value. Reconstruction uses the exact scalar;
+validation accepts the numeric field only if it equals the decoded scalar or
+that scalar's deterministic Godot JSON round-trip representation. Nonfinite,
+out-of-range, malformed or mismatched clock values are refused without replacing
+the accepted owner. There is no numeric tolerance. Earlier v1/v2 snapshots
+without this optional witness retain their existing numeric-clock admission.
 
 Version-1 snapshots remain supported with their declared
 `restart_local_procedural_state` policy. `reconfigure` preserves seconds/focus and
@@ -226,3 +245,21 @@ an owner-hardware frame-rate result or physical owner acceptance. The existing
 eight-capture flight gate remains separate and unchanged. Exact measurements,
 source scope and retained failed attempts are recorded in
 `../research/pixelflyers/evidence/weather/beta-rendered-2026-12-02.json`.
+
+### Legacy workload attribution
+
+The two hosted Windows checkpoints retained a mixed-workload regression from
+52.69 to 37.51 completed physical steps/s, while observed native means remained
+6.24 and 6.37 ms. Inspection found that the legacy `gusts` configuration silently
+enabled transported clouds through a default value. A focused 600-step pinned
+Linux specimen reproduced that admission and measured mean weather update and
+cloud presentation-preparation costs of 867 and 912 microseconds. Explicitly
+disabled transport took approximately 5 and 2 microseconds in the same specimen.
+The opt-in correction measured approximately 3 and 1 microseconds for the fresh
+legacy configuration, with exact analytical wind parity. These concurrent-host
+component measurements exclude native World, Rapier and GPU completion. They
+identify unintended work; they do not establish that it explains the whole
+Windows throughput difference or prove a final end-to-end performance recovery.
+
+The retained findings and post-correction semantic qualification are recorded in
+`../research/pixelflyers/evidence/weather/beta-transport-optin-2026-12-02.json`.

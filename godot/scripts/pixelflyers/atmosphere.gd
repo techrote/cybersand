@@ -173,7 +173,11 @@ static func validate(value: Dictionary) -> String:
 
 static func transport_config(value: Dictionary) -> Dictionary:
 	var result: Dictionary = TRANSPORT_DEFAULTS.duplicate(true)
-	if value.get("transport", {}) is Dictionary: result.merge(value.get("transport", {}), true)
+	# Existing v1 aerodynamic configurations did not request a transported
+	# environment. Keep their light analytical baseline; new expedition presets
+	# author this dictionary explicitly, and explicit enabled saves retain it.
+	if not value.has("transport"): result.enabled = false
+	elif value.transport is Dictionary: result.merge(value.transport, true)
 	return result
 
 

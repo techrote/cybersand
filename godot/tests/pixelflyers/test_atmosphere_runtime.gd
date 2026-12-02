@@ -20,6 +20,9 @@ func clock_and_configuration() -> void:
 	for preset: String in ["clear", "crosswind", "gusts", "thermals", "storm", "shear", "lab_clear", "lab_headwind", "lab_tailwind", "lab_crosswind", "lab_gust_damage", "expedition", "thermal_frontier", "canyon", "archipelago", "storm_front", "stratos"]:
 		var config: Dictionary = Air.preset(preset)
 		check(weather.configure(config, Vector2(8192,1024), Vector2(400,400)), preset + " shared weather configures: " + weather.last_error)
+		var enhanced: bool = preset in ["expedition", "thermal_frontier", "canyon", "archipelago", "storm_front", "stratos"]
+		check(weather.transport_enabled == enhanced, preset + " transport is explicit for enhanced presets only")
+		check(weather.snapshot().configuration.transport.enabled == enhanced, preset + " new shared snapshots record effective transport admission")
 		var reference = Air.new()
 		check(reference.configure(config), preset + " reference configures")
 		for step: int in 12:
@@ -47,7 +50,9 @@ func clock_and_configuration() -> void:
 
 func sources_and_residency() -> void:
 	var weather = Runtime.new()
-	check(weather.configure(Air.preset("lab_clear"), Vector2(8192,1024), Vector2(500,500)), "source setup")
+	var config: Dictionary = Air.preset("lab_clear")
+	config.transport = {"enabled":true}
+	check(weather.configure(config, Vector2(8192,1024), Vector2(500,500)), "explicit source-transport setup")
 	var baseline: Dictionary = weather.sample(Vector2(500,490))
 	var source: Dictionary = {"id":"engine:0", "kind":"fire", "position":Vector2(500,500), "radius":12.0, "intensity":0.8, "duration_ticks":30}
 	var receipt: Dictionary = weather.submit_event(source)

@@ -43,17 +43,27 @@ func configure(candidate: Dictionary, extent: Vector2 = Vector2(8192, 1024),
 		focus: Vector2 = Vector2.ZERO, restored: Dictionary = {}) -> bool:
 	if not _position(extent) or extent.x < 64.0 or extent.y < 64.0 or not _position(focus):
 		return _refuse("weather requires bounded world extent and finite focus")
-	var next_air = Air.new()
-	if not next_air.configure(candidate): return _refuse(next_air.last_error)
-	var accepted: Dictionary = next_air.configuration()
-	var options: Dictionary = Air.transport_config(accepted)
-	var next_seconds: float = 0.0
+	var prepared: Dictionary = candidate.duplicate(true)
 	if not restored.is_empty():
 		var problem: String = validate_snapshot(restored)
 		if not problem.is_empty(): return _refuse(problem)
-		if not StateValues.equivalent(Air.canonical_configuration(restored.configuration),accepted) or Vector2(float(restored.world_size[0]), float(restored.world_size[1])) != extent:
+		# Early shared-weather v1/v2 snapshots predate opt-in transport. Their
+		# absent dictionary meant enabled, so preserve that historical meaning.
+		# Fresh configurations without the dictionary now keep analytical flight.
+		if not restored.configuration.has("transport") and not prepared.has("transport"):
+			prepared["transport"] = Air.TRANSPORT_DEFAULTS.duplicate(true)
+	var next_air = Air.new()
+	if not next_air.configure(prepared): return _refuse(next_air.last_error)
+	var accepted: Dictionary = next_air.configuration()
+	# Every new shared snapshot records the effective decision explicitly,
+	# distinguishing a new analytical-only state from historical implicit-on.
+	accepted["transport"] = Air.transport_config(accepted)
+	var options: Dictionary = Air.transport_config(accepted)
+	var next_seconds: float = 0.0
+	if not restored.is_empty():
+		if not StateValues.equivalent(_saved_configuration(restored.configuration),accepted) or Vector2(float(restored.world_size[0]), float(restored.world_size[1])) != extent:
 			return _refuse("weather restore configuration or extent does not match prepared world")
-		next_seconds = float(restored.seconds)
+		next_seconds = _snapshot_seconds(restored)
 		focus = Vector2(float(restored.focus[0]), float(restored.focus[1]))
 	var next_tick: int = floori(next_seconds * HZ + 0.0000001)
 	var next_clouds = Clouds.new()
@@ -231,7 +241,8 @@ func snapshot() -> Dictionary:
 		"transient_policy": TRANSIENT_POLICY,
 		"regional_state": {"clouds":clouds.snapshot_state(),"plumes":plumes.snapshot_state(),
 			"source_wind":source_wind.snapshot_state(),"cache":grid.snapshot_state(),
-			"cache_dirty":_cache_dirty,"source_attempts":_source_attempts}}
+			"cache_dirty":_cache_dirty,"source_attempts":_source_attempts,
+			"seconds_ieee754":_encode_seconds(seconds)}}
 
 
 func restore(state: Dictionary) -> bool:
@@ -245,7 +256,9 @@ func reconfigure(candidate: Dictionary) -> bool:
 	if not configured or quarantined: return _refuse("weather reconfiguration requires an accepted live owner")
 	var next_air = Air.new()
 	if not next_air.configure(candidate): return _refuse(next_air.last_error)
-	var state: Dictionary = {"version":1,"configuration":next_air.configuration(),"seconds":seconds,
+	var accepted: Dictionary = next_air.configuration()
+	accepted["transport"] = Air.transport_config(accepted)
+	var state: Dictionary = {"version":1,"configuration":accepted,"seconds":seconds,
 		"world_size":[float(world_size.x),float(world_size.y)],
 		"focus":[float(focus_position.x),float(focus_position.y)],"transient_policy":RESTART_POLICY}
 	return configure(state.configuration, world_size, focus_position, state)
@@ -294,9 +307,23 @@ static func validate_snapshot(state: Variant) -> String:
 
 static func _validate_region(state: Dictionary) -> String:
 	var region: Variant = state.regional_state
-	if not region is Dictionary or region.size() != 6: return "weather regional state fields"
+	if not region is Dictionary: return "weather regional state fields"
+	if region.size() != 6 + int(region.has("seconds_ieee754")): return "weather regional state fields"
 	for key: String in ["clouds","plumes","source_wind","cache","cache_dirty","source_attempts"]:
 		if not region.has(key): return "weather regional state missing " + key
+	if region.has("seconds_ieee754"):
+		var encoded: Variant = region.seconds_ieee754
+		if not encoded is String or encoded.length()!=16: return "weather exact clock encoding"
+		for character: String in encoded:
+			if not character in "0123456789abcdef": return "weather exact clock encoding"
+		var exact: float = encoded.hex_decode().decode_double(0)
+		if not is_finite(exact) or exact<0.0 or exact>MAX_SECONDS: return "weather exact clock range"
+		# Godot 4.7 parses some full-precision decimal strings one float64 ULP
+		# away. Accept exactly the scalar or that deterministic representation;
+		# no epsilon admits a different clock, and restoration uses the bytes.
+		var round_trip: Variant = JSON.parse_string(JSON.stringify(exact,"",true,true))
+		if float(state.seconds)!=exact and float(state.seconds)!=float(round_trip):
+			return "weather numeric/exact clock mismatch"
 	if not region.cache_dirty is bool or not Air._number(region.source_attempts) \
 		or float(region.source_attempts) != floorf(float(region.source_attempts)) \
 		or float(region.source_attempts) < 0.0 or float(region.source_attempts) > MAX_SOURCES_PER_TICK+1:
@@ -310,14 +337,35 @@ static func _validate_region(state: Dictionary) -> String:
 	if not problem.is_empty(): return problem
 	problem = Grid.validate_state(region.cache,64.0,19,11)
 	if not problem.is_empty(): return problem
-	var at_tick: int = floori(float(state.seconds)*HZ+0.0000001)
+	var at_tick: int = floori(_snapshot_seconds(state)*HZ+0.0000001)
 	if int(region.source_wind.tick) != at_tick: return "weather source clock mismatch"
 	if int(region.cache.tick) > at_tick: return "weather cache clock is in the future"
-	if Air.transport_config(state.configuration).enabled:
+	if Air.transport_config(_saved_configuration(state.configuration)).enabled:
 		if int(region.clouds.tick) != at_tick-at_tick%Clouds.TICK_STRIDE or int(region.plumes.tick) != at_tick:
 			return "weather transport clock mismatch"
 		if not StateValues.equivalent(region.clouds.focus,state.focus) or not StateValues.equivalent(region.plumes.focus,state.focus): return "weather regional focus mismatch"
 	return ""
+
+
+static func _encode_seconds(value: float) -> String:
+	var bytes := PackedByteArray()
+	bytes.resize(8)
+	bytes.encode_double(0,value)
+	return bytes.hex_encode()
+
+
+static func _snapshot_seconds(state: Dictionary) -> float:
+	var encoded: String = state.get("regional_state",{}).get("seconds_ieee754","")
+	return encoded.hex_decode().decode_double(0) if not encoded.is_empty() else float(state.seconds)
+
+
+static func _saved_configuration(value: Dictionary) -> Dictionary:
+	var accepted: Dictionary = Air.canonical_configuration(value)
+	if not accepted.has("transport"):
+		accepted["transport"] = Air.TRANSPORT_DEFAULTS.duplicate(true)
+	else:
+		accepted["transport"] = Air.transport_config(accepted)
+	return accepted
 
 
 static func _cloud_configuration(value: Dictionary, extent: Vector2) -> Dictionary:
