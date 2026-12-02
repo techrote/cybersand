@@ -1,0 +1,247 @@
+{
+  "schema": "objectshard-mainline-workbench-local-evidence-v1",
+  "date": "2026-11-29",
+  "scope": "Actual local headless Godot and native/Rapier execution; exploratory uncommitted integration snapshots, not final committed-source or graphical qualification",
+  "toolchain_caveat": "Native diagnostic GDExtension uses GCC14.2/ld2.44 drift; exact hosted pinned build remains required",
+  "engine": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "native_sha256": "afe17109ece8bbefec857946663bda349b347a32a9d31684d2f4dcff5a27f55a",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "selected_environment": {
+    "CYBERSAND_MATERIAL_PUBLICATION": "full",
+    "CYBERSAND_DIAG_FULL_IMAGE_SLOTS": "2",
+    "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "early",
+    "CYBERSAND_DIAG_PRESENTATION": "coherent",
+    "CYBERSAND_DIAG_MATERIAL_TIMING": "measured",
+    "CYBERSAND_DIAG_RENDER_CADENCE": "repaired",
+    "CYBERSAND_DIAG_SAME_FRAME_CONTINUATION": "0",
+    "CYBERSAND_DIAG_NATIVE_RENDEZVOUS": "0",
+    "CYBERSAND_DIAG_MATERIAL_DEADLINE_HZ": "0",
+    "CYBERSAND_DIAG_MATERIAL_POOL_POLICY": "eager",
+    "CYBERSAND_MATERIAL_QUEUE_THREAD": "safe",
+    "CYBERSAND_PLAYABILITY_RENDER_THREAD": "safe",
+    "CYBERSAND_DIAG_WATER_COMPOSITION": "1",
+    "CYBERSAND_DIAG_ACTUAL_SUBMISSION": "0",
+    "CYBERSAND_ENGINE_RENDER_LOOKAHEAD": "0",
+    "CYBERSAND_DIAG_MATERIAL_STEP_INTERVAL": "0",
+    "CYBERSAND_DIAG_WORKBENCH_SAMPLE_IDLE": "0",
+    "CYBERSAND_PLAYABILITY_TASK_COMPLETION_BARRIER": "0",
+    "CYBERSAND_WORKBENCH_FLIGHT_PACING": "1",
+    "CYBERSAND_WORKBENCH_EMPTY_EFFECTS": "1",
+    "CYBERSAND_WORKBENCH_COUPLING_CLOCK": "1"
+  },
+  "final_equipment_diagnostic_source_sha256": {
+    "scripts/main.gd": "4cc3797844b383204e74e43253dc96768b18dbfc385e022debdbe607157b283b",
+    "scripts/simulation_worker.gd": "8327a1140d50b0f1690d3b068582e0481912b073b4e8be1f25af73acb2b9222d",
+    "scripts/shared_workbench.gd": "003c3dc11385588732e12cab7540676d9d0e8d1725a17a0ac46750328cd63b67",
+    "scripts/object_shard_m4_runtime.gd": "4f301bfca44ac6faa35fdb37a741d7975093d085e0696581bf1909021a90a1bc",
+    "scripts/depth/workbench_strata_controller.gd": "400eb8977e9cb7b9a2274dcfc1b3bac8f69c84a84c21e99a8aa10bb55d99776f",
+    "shaders/material_palette.gdshader": "3594ed50dee819728c66c60c033a474a127fc174c0ceba857160a61513966762",
+    "tests/test_object_shard_m4_equipment_completion.gd": "8fa83c53e0100da7a1dd62e8069f2dab211c78dc661f509a52a6d27e456a66ce"
+  },
+  "source_identity_limit": "Initial batches predate final equipment compatibility and accepted replacement cleanup; workshop retained input hashes bind its main and test. Final equipment hashes above bind only the final equipment replay, not earlier logs or later documentation/UI text edits. No application SHA is inferred from these dirty-worktree runs.",
+  "observations": [
+    {
+      "path": "actor-clock-first.log",
+      "sha256": "30e6d515f2762fe5a322ef0dee7309399e323eeaa23e717a7ac463fbc3a5b807",
+      "bytes": 7770,
+      "checks": 96,
+      "source_commit": "",
+      "failure_count": 0,
+      "failures": []
+    },
+    {
+      "path": "check-main.log",
+      "sha256": "07edf83a4d864df6711bab7aead0557db033a26452e17839df73f0254770b9be",
+      "bytes": 1439
+    },
+    {
+      "path": "debug-tap.log",
+      "sha256": "a503278edec8a44cde2eedbe1af6c92e69697e567057303b98b5b1b0fa8b74c6",
+      "bytes": 10601
+    },
+    {
+      "path": "equipment-early-mailbox-probe.log",
+      "sha256": "858ceaf71468cc1269164d6527a462ad8e491c8fa9af5ada8b29ac7d78502aca",
+      "bytes": 24370,
+      "checks": 50,
+      "source_commit": "",
+      "failure_count": 1,
+      "failures": [
+        "a new actual alternate edge remains queued behind its live material lease"
+      ]
+    },
+    {
+      "path": "import-initial.log",
+      "sha256": "a54fb13f435915a20d1a4b00050f007350916ec75ccffb73be90096115af36e0",
+      "bytes": 79984
+    },
+    {
+      "path": "live-input-first.log",
+      "sha256": "c386e4735a09223b6add7f9d5af5648fa2f14e89b924381f4dd77472bcff81f4",
+      "bytes": 110623,
+      "checks": 87,
+      "source_commit": "",
+      "failure_count": 1,
+      "failures": [
+        "actual pointer gesture receives a fresh bounded native admission"
+      ]
+    },
+    {
+      "path": "live-input-second.log",
+      "sha256": "20418ceb46f538539b815e341128a4de15ba6276dcc2b76f148d8ec8718ea576",
+      "bytes": 87148,
+      "checks": 105,
+      "source_commit": "",
+      "failure_count": 0,
+      "failures": []
+    },
+    {
+      "path": "test_object_shard_m4_actor_clock-selected-diagnostic.log",
+      "sha256": "5a636229fbfcde51de967e11fb2316eb0d00fa15ccde86c7a0be1226af24fdb8",
+      "bytes": 7771,
+      "checks": 96,
+      "source_commit": "",
+      "failure_count": 0,
+      "failures": []
+    },
+    {
+      "path": "test_object_shard_m4_camera_lifecycle-diagnostic.log",
+      "sha256": "5be9ad0fafe79893b19e87197aa43b5ea057bdefc2637a089a1de9ff1a155f34",
+      "bytes": 32071,
+      "checks": 224,
+      "source_commit": "",
+      "failure_count": 0,
+      "failures": []
+    },
+    {
+      "path": "test_object_shard_m4_completed_sample-diagnostic.log",
+      "sha256": "1543858c126645da0b90a1234e13ce5f9c49793df3412f0085c4712f70c232e8",
+      "bytes": 12597,
+      "checks": 104,
+      "source_commit": "",
+      "failure_count": 0,
+      "failures": []
+    },
+    {
+      "path": "test_object_shard_m4_completed_sample-selected-diagnostic.log",
+      "sha256": "ef671df070675560404a831877622c8c803113cc4decd076a55874b817037d06",
+      "bytes": 12597,
+      "checks": 104,
+      "source_commit": "",
+      "failure_count": 0,
+      "failures": []
+    },
+    {
+      "path": "test_object_shard_m4_equipment_completion-diagnostic.log",
+      "sha256": "776cd7b123c8c720215f9b1660629350a45310d50c8281657672cf2a50a9150f",
+      "bytes": 31573,
+      "checks": 95,
+      "source_commit": "",
+      "failure_count": 0,
+      "failures": []
+    },
+    {
+      "path": "test_object_shard_m4_equipment_completion-selected-diagnostic.log",
+      "sha256": "b834c441cc2e89ccfede7cb744bdbec01316a27076b4182800a19af05ba43d9b",
+      "bytes": 17814,
+      "checks": 50,
+      "source_commit": "",
+      "failure_count": 1,
+      "failures": [
+        "a new actual alternate edge remains queued behind its live material lease"
+      ]
+    },
+    {
+      "path": "test_object_shard_m4_equipment_completion-selected-fixed.log",
+      "sha256": "f569119f70c0e478a60a8df15221a113d68c37092ce8a8ce901f1dab4491843d",
+      "bytes": 31700,
+      "checks": 96,
+      "source_commit": "",
+      "failure_count": 0,
+      "failures": []
+    },
+    {
+      "path": "test_object_shard_m4_live_input-selected-diagnostic.log",
+      "sha256": "8e7fdc1c75eb7694f28076d153c3d198ed9f010c1111509b8e2f6c9c1c69939e",
+      "bytes": 87134,
+      "checks": 105,
+      "source_commit": "",
+      "failure_count": 0,
+      "failures": []
+    },
+    {
+      "path": "test_object_shard_m4_same_world_extension-diagnostic.log",
+      "sha256": "d20fca637d4c0f3d9560a53f6516dc44bc6192bda07509e59ebf82baf97b679b",
+      "bytes": 1934,
+      "checks": 76,
+      "failure_count": 3,
+      "failures": [
+        "new World permits one fresh native coordinator",
+        "new attachment cannot reuse either retired coordinator identity",
+        "fresh reset fixture coordinator retires cleanly"
+      ]
+    },
+    {
+      "path": "test_object_shard_m4_same_world_extension-selected-diagnostic.log",
+      "sha256": "3cc8a9b127a1cb112b79a8c9b8191e81c892d4383ec5f6237e3a01a9f08fd368",
+      "bytes": 411,
+      "checks": 77,
+      "failure_count": 0,
+      "failures": []
+    },
+    {
+      "path": "test_pubpres_playability_native_probe-diagnostic.log",
+      "sha256": "504b07bded049f7118965fda4e2e8c9d8a770770e4070dc192bdc7fefa24f89f",
+      "bytes": 264,
+      "checks": 222,
+      "failure_count": 0
+    },
+    {
+      "path": "test_workbench_running_workshop-diagnostic.log",
+      "sha256": "3c818881eaaa2d8364c2734687766f41de1d3c13380f77c061b9ceed2fc8adec",
+      "bytes": 1241,
+      "checks": 0,
+      "passed": false,
+      "source_revision": "",
+      "failure_count": 1,
+      "failures": [
+        "The shipped Workbench presentation and owner policies are required"
+      ],
+      "input_hashes": {
+        "res://scripts/main.gd": "a0f1d195e6e8d2ede49160d9fd8b054da08c37cd08652fe3adc7c60b0cd70790",
+        "res://tests/test_workbench_running_workshop.gd": "6bd78bf2d450bf8a4e7e5d1728150531c14802dc77f6f1264ed64a52b0077c53"
+      },
+      "selected_owner_readback": {
+        "coupling_clock": false,
+        "empty_effects": false,
+        "flight_pacing": false
+      }
+    },
+    {
+      "path": "test_workbench_running_workshop-selected-diagnostic.log",
+      "sha256": "e4c829b8700d00d08b1e5c5cbda77bafda8ab1109009824b74bde2b7c55fef83",
+      "bytes": 3590,
+      "checks": 18,
+      "passed": true,
+      "source_revision": "",
+      "failure_count": 0,
+      "failures": [],
+      "input_hashes": {
+        "res://scripts/main.gd": "a0f1d195e6e8d2ede49160d9fd8b054da08c37cd08652fe3adc7c60b0cd70790",
+        "res://tests/test_workbench_running_workshop.gd": "6bd78bf2d450bf8a4e7e5d1728150531c14802dc77f6f1264ed64a52b0077c53"
+      },
+      "selected_owner_readback": {
+        "coupling_clock": true,
+        "empty_effects": true,
+        "flight_pacing": true
+      }
+    }
+  ],
+  "physical_acceptance": false,
+  "graphical_qualification": false,
+  "raw_evidence_location": "/workspace/scratch/cec9ff291143/review-workbench",
+  "raw_evidence_policy": "Routine raw logs and diagnostic probe scripts remain outside the source repository; hashes and concise outcomes are retained here. Hosted source-bound artifacts independently retain final qualification evidence."
+}

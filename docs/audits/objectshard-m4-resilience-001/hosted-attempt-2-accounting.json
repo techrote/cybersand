@@ -1,0 +1,302 @@
+{
+  "schema": "objectshard-focused-hosted-attempt-accounting-v1",
+  "run_id": 46361405820,
+  "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+  "source_tree": "0096f3e78dcec1661d46cc156b6c61081c587bb8",
+  "overall_conclusion": "failure",
+  "jobs": [
+    {
+      "id": 141657155346,
+      "name": "Exact candidate runtime linux",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T05:42:41Z",
+      "completed_at": "2026-11-30T05:50:28Z",
+      "wall_seconds": 467.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "seconds": 20.0
+        },
+        {
+          "name": "Admit candidate and pinned build dependency",
+          "conclusion": "success",
+          "seconds": 5.0
+        },
+        {
+          "name": "Acquire pinned Windows cross compiler",
+          "conclusion": "skipped",
+          "seconds": 0.0
+        },
+        {
+          "name": "Build only the current candidate with complete source custody",
+          "conclusion": "success",
+          "seconds": 437.0
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "id": 141657155649,
+      "name": "Exact candidate runtime windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T05:42:42Z",
+      "completed_at": "2026-11-30T05:48:29Z",
+      "wall_seconds": 347.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "seconds": 21.0
+        },
+        {
+          "name": "Admit candidate and pinned build dependency",
+          "conclusion": "success",
+          "seconds": 7.0
+        },
+        {
+          "name": "Acquire pinned Windows cross compiler",
+          "conclusion": "success",
+          "seconds": 5.0
+        },
+        {
+          "name": "Build only the current candidate with complete source custody",
+          "conclusion": "success",
+          "seconds": 309.0
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "id": 141657155654,
+      "name": "Focused native contact displacement and sanitizers",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T05:42:42Z",
+      "completed_at": "2026-11-30T05:45:17Z",
+      "wall_seconds": 155.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "seconds": 23.0
+        },
+        {
+          "name": "Authenticate bounded campaign and execute focused native assertions",
+          "conclusion": "success",
+          "seconds": 118.0
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "conclusion": "success",
+          "seconds": 8.0
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "id": 141659858527,
+      "name": "Focused Windows physics and complete portable package",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-11-30T05:50:31Z",
+      "completed_at": "2026-11-30T05:56:24Z",
+      "wall_seconds": 353.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "seconds": 22.0
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Download exact preserved portable dependency substrate",
+          "conclusion": "success",
+          "seconds": 20.0
+        },
+        {
+          "name": "Acquire pinned engine, Rapier and complete native binding",
+          "conclusion": "success",
+          "seconds": 13.0
+        },
+        {
+          "name": "Execute scoped actual Windows Workbench assertions",
+          "conclusion": "success",
+          "seconds": 290.0
+        },
+        {
+          "name": "Authenticate original tools and construct new exact-source full evaluator",
+          "conclusion": "failure",
+          "seconds": 2.0
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "conclusion": "skipped",
+          "seconds": 0.0
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "skipped",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "id": 141659858583,
+      "name": "Focused actual Linux Workbench and Rapier",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T05:50:31Z",
+      "completed_at": "2026-11-30T05:55:24Z",
+      "wall_seconds": 293.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "seconds": 21.0
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Acquire exact engine and source-pinned Rapier",
+          "conclusion": "success",
+          "seconds": 7.0
+        },
+        {
+          "name": "Execute scoped genuine physical assertions",
+          "conclusion": "success",
+          "seconds": 259.0
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "id": 141661880964,
+      "name": "Independent extracted Windows evaluator",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-11-30T05:56:24Z",
+      "completed_at": "2026-11-30T05:56:24Z",
+      "wall_seconds": 0.0,
+      "steps": []
+    }
+  ],
+  "total_job_wall_seconds": 1615.0,
+  "wall_accounting_scope": "Sum of provider job started/completed durations. Jobs overlap; not elapsed campaign time or billed minutes.",
+  "provider_jobs_sha256": "482d93c253f9756c234442cfaaf1c210187190ec528993307cdee5521576db05",
+  "provider_artifacts_sha256": "fecb71d5748a826025921396f1f367e5c21f662e205b84266730b7a833fb70c0",
+  "native": "passed:128186 checks,0 failures; ASan/UBSan, LSan disabled;11 custody unit tests",
+  "runtime_linux": "passed:complete fresh source-bound build",
+  "runtime_windows": "passed:complete fresh source-bound build",
+  "focused_linux": "passed actual physical cases",
+  "focused_windows": "passed actual physical cases within subsequently failed packaging job",
+  "package": "failed:module-name collision in packager, no final portable artifact produced",
+  "extracted_evaluator": "skipped after upstream package failure",
+  "full_campaign": "deferred until owner acceptance",
+  "owner_acceptance": "not executed"
+}

@@ -1,0 +1,86 @@
+{
+  "accounting_scope": "Provider started/completed job durations, not billed minutes. Skipped downstream jobs executed no qualification. Native success remains attributed to this exact candidate; failure did not produce a usable runtime.",
+  "aggregate_job_wall_seconds": 919.0,
+  "jobs": [
+    {
+      "completed_at": "2026-11-30T05:26:55Z",
+      "conclusion": "failure",
+      "job_id": 141649637507,
+      "name": "Exact candidate runtime windows",
+      "provider_job_wall_seconds": 342.0,
+      "started_at": "2026-11-30T05:21:13Z"
+    },
+    {
+      "completed_at": "2026-11-30T05:28:21Z",
+      "conclusion": "failure",
+      "job_id": 141649637691,
+      "name": "Exact candidate runtime linux",
+      "provider_job_wall_seconds": 428.0,
+      "started_at": "2026-11-30T05:21:13Z"
+    },
+    {
+      "completed_at": "2026-11-30T05:23:42Z",
+      "conclusion": "success",
+      "job_id": 141649637720,
+      "name": "Focused native contact displacement and sanitizers",
+      "provider_job_wall_seconds": 149.0,
+      "started_at": "2026-11-30T05:21:13Z"
+    },
+    {
+      "completed_at": "2026-11-30T05:28:21Z",
+      "conclusion": "skipped",
+      "job_id": 141652166594,
+      "name": "Focused Windows physics and complete portable package",
+      "provider_job_wall_seconds": 0.0,
+      "started_at": "2026-11-30T05:28:21Z"
+    },
+    {
+      "completed_at": "2026-11-30T05:28:21Z",
+      "conclusion": "skipped",
+      "job_id": 141652166855,
+      "name": "Focused actual Linux Workbench and Rapier",
+      "provider_job_wall_seconds": 0.0,
+      "started_at": "2026-11-30T05:28:21Z"
+    },
+    {
+      "completed_at": "2026-11-30T05:28:21Z",
+      "conclusion": "skipped",
+      "job_id": 141652168093,
+      "name": "Independent extracted Windows evaluator",
+      "provider_job_wall_seconds": 0.0,
+      "started_at": "2026-11-30T05:28:21Z"
+    }
+  ],
+  "native_custody_tests_passed": 11,
+  "native_focused_checks_passed": 128186,
+  "retry_or_push_by_b": false,
+  "run_id": 46359003911,
+  "runtime_failures": [
+    {
+      "archive_sha256": "82c2b5d561efddbf7d4dd2d2cbec5ee801662a1a3ab84ad26b2afa15c615f3e4",
+      "artifact_id": 15349682395,
+      "dependency_log_sha256": "5590a1059666a30cdf5b3b0997a24905a45f0ca2bc631b56cc895e8d2847e041",
+      "error": "KeyError: 'PUBPRES_GODOT_CPP_BUILD_LOG'",
+      "native_application_compilation_executed": false,
+      "platform": "windows",
+      "receipt_sha256": "fd7d4524d3762f83978513b1b4b7b22293baaea8e88c5a167ebe5d3571adc935",
+      "runtime_produced": false,
+      "source_inputs_recorded": 127
+    },
+    {
+      "archive_sha256": "e0f4e12924e911615c9185f8101bf0f328498da7352e9339eea8df6b7fadf119",
+      "artifact_id": 15349573669,
+      "dependency_log_sha256": "84b29299f7deee5d25561c28550d2c0d8e590c24e2e14778eacb3060bbc24aeb",
+      "error": "KeyError: 'PUBPRES_GODOT_CPP_BUILD_LOG'",
+      "native_application_compilation_executed": false,
+      "platform": "linux",
+      "receipt_sha256": "fbd2c41dec640f4047168b68697512360e6bad8b6e84fbe69910dc201b0a91a5",
+      "runtime_produced": false,
+      "source_inputs_recorded": 127
+    }
+  ],
+  "schema": "objectshard-resilience-hosted-attempt-accounting-v1",
+  "source_commit": "27e4f4db851d5b970e2110047b1b9cfd26ddff16",
+  "source_tree": "7e1ed80425c25f83f9802a5057dca345e5b294fe",
+  "status": "failed"
+}

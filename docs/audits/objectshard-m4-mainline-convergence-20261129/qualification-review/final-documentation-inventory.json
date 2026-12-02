@@ -1,0 +1,362 @@
+{
+  "schema": "objectshard-final-qualification-documentation-inventory-v1",
+  "status": "software_qualification_complete_physical_HOLD",
+  "application": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "application_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+  "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "base_commit": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+  "base_tree": "67470853ca5e461f33072434adb7cb9360b5f75f",
+  "documentation_paths_excluding_this_index": [
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-checkpoint-20261130.md",
+      "bytes": 29099,
+      "sha256": "1e5e030ca4f61ddd026f1ef67bb0c1a78595083ab07d7115da840a3aac024bea",
+      "scope": "Final root checkpoint incorporating independent reviewer measurement corrections."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/README.md",
+      "bytes": 21345,
+      "sha256": "c3efbc41291dc3b749762255440c53c16a5ab1f1b9689d2b5c69a2fc948b1a20",
+      "scope": "Append one navigational section; preserve all earlier README bytes."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/supplemental-lsan-cloud-7c247eb/actual-outcome.json",
+      "blob": "df5c98c243c0bbeebdaac46b25b005762a9213df",
+      "bytes": 12723,
+      "sha256": "6f36e2767cce5680e07404110d7d7f86507fe04f08a15074afd2ff3d3fc41279",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/supplemental-lsan-cloud-7c247eb/static-review.json",
+      "blob": "d8ca0740b1fa48225d13de7505c7aee54b42f666",
+      "bytes": 5544,
+      "sha256": "603759effec438a96e3013a0c7abd67545ae23f3736f1a3a2193e8ea48d552b3",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/supplemental-lsan-cloud-7c247eb/terminal-original.json",
+      "blob": "a829005f89e1fe8dd5a925eb1154e5f1fa1262d1",
+      "bytes": 23702,
+      "sha256": "06240fbd4f7e735936b7283bdf061b7f7f039824557f9c444bf32c37c9b5a7e2",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/supplemental-lsan-cloud-7c247eb/job-original.log",
+      "blob": "cbbc3a98791c85805a06f96f6e64b0435b8ea25d",
+      "bytes": 170177,
+      "sha256": "7a2d283c9cf85282f3ca24ba70ad304d240222cf12c6e5f89768eb82af9c657f",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/native-final-acceptance-7c247eb.md",
+      "blob": "48faad8746f1cf04a6241e00daf8b61573955b07",
+      "bytes": 10418,
+      "sha256": "5c597d16485f6c06f8c2aea8f3a7a05bfb14e5346582e47cd77f3bb4e3d123c0",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/native-final-acceptance-7c247eb-inventory-erratum.json",
+      "blob": "86a77f0b9795ac67256b4e594821a2e8597b47b3",
+      "bytes": 2820,
+      "sha256": "5b905a1f21d0dc76c13472b0f7d758c12871fbee7441eb4a01c60607245d82ec",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/native-cold-cleanup-exception-scope-7c247eb.json",
+      "blob": "d6ece138d0d0de03d7d6f302e7f8e86815143b3d",
+      "bytes": 4043,
+      "sha256": "1ded92860013da636a52c708638f6d11f35433efefc457159ba387326a2e178d",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/native-current-module-independent-review-7c247eb.json",
+      "blob": "b4f01ef53ab5f2092ac51729b455ed511965f1af",
+      "bytes": 10379,
+      "sha256": "61b83414aaeafa3c62cc3180c95af6a779c81e276f9022e46d5b43d495c4b84d",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/C-lsan-source-approval.json",
+      "blob": "13ac0ee37e67cf350bed78e4006f02d942687756",
+      "bytes": 6225,
+      "sha256": "3ef8f72f561cb29877a3d448a10d0c9e8abc75e8540f9b5aaa84f6b21cfec6e8",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/C-lsan-actual-original-review.json",
+      "blob": "f01932ccad856090ad918445426abd7bdbb1714a",
+      "bytes": 4901,
+      "sha256": "2c26ce9108824713b2c9edf1b18b3111ca67f90728d4e1e5132fdf20edc5a82c",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/C-windows-job-log-scope.json",
+      "blob": "028c055bbbbef10afe6c3b63291694cb6fd143b3",
+      "bytes": 1268,
+      "sha256": "48633fefed8a6bedadfb5c0546135cd6de5e6abf78e02bb437cb76263a52b6bf",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/C-diagnostic-source-review.json",
+      "blob": "0682f0389a753c3707d33d40ea04217ac9cd2ce9",
+      "bytes": 4106,
+      "sha256": "571af2b2b3464b9e3b345d82ad2f878282a5f3a6f46ee7073e985f61d6d3aa33",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/C-transport-v1-review.json",
+      "blob": "b77aa111644d6140ab809e033c6db715a8310550",
+      "bytes": 9151,
+      "sha256": "ec2e2c5eb86f4591d50d6642b702ab962210877c242efa461368087ad05654c1",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/C-transport-v1-checkout-erratum.json",
+      "blob": "95d148e71f9dfc8544e1ee602e612dab04805c79",
+      "bytes": 1172,
+      "sha256": "0f782e8a09bf22502aa865a1f0811212754bb7f1bc5f3b691be056d5710a7005",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/C-transport-v2-sparse-review.json",
+      "blob": "8d8f1474a6ac0093369d0f6fac885ff9ade0ce2e",
+      "bytes": 3745,
+      "sha256": "c8fb85d040a8a607831df6995789d814448d50c54b2253e5487f3bb1b08092ec",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/C-checkpoint-draft-review.json",
+      "blob": "fbcbfdb0d7a6cb020b97e8c7a822f3f81c74a11f",
+      "bytes": 3656,
+      "sha256": "8b0848a2936eb571ce20f49d655090e58e6735ec2445fc799400b7072170e975",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/C-checkpoint-profile-population-addendum.json",
+      "blob": "979576a7410fc7e0239ea6560c4eab3d6bebc643",
+      "bytes": 2293,
+      "sha256": "888c55e5432dc82f899a8206084ef8b6d9967f263a9ac5062a72fb4a988cde7f",
+      "scope": "Unchanged separately sealed original/review; dated scope retained."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/original-records/observer-report.json",
+      "blob": "e92cfdc9c4878407ed7d1d04d1efd4a6dbb461c9",
+      "bytes": 37614,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/original-records/original-relay-selection.json",
+      "blob": "59032085d312a80ae47ba1ce568be8535d0b32ce",
+      "bytes": 36125,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/original-records/transport-manifest.json",
+      "blob": "bca33048ec15a4d6993eba87e78c647453dfcd04",
+      "bytes": 89793,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/capacity-three-state-originals.json",
+      "blob": "20471cc2b0c5fe5532beb5f6d1525fdcab1ea29c",
+      "bytes": 763,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/complete-original-byte-transport-admission.json",
+      "blob": "7194aad2329771f250c7c96bf0925ce1921f4720",
+      "bytes": 1131,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/final-original-qualification-review.json",
+      "blob": "914e6fcf3e42722d3e35e1ce62775b02d96aa947",
+      "bytes": 15285,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/input-reader-refinement.json",
+      "blob": "7dfbb99086e238f29038b2da61b4487331597212",
+      "bytes": 321,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/original-data-readers.js",
+      "blob": "5eb8d0d6d805a53324adf9ecd425b1a4d51a3ee1",
+      "bytes": 37099,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/original-decoded-file-identities.json",
+      "blob": "16fb3b0f0af288168ab9a6aa4465f4014a1d07e6",
+      "bytes": 33950,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/original-frame-identities.json",
+      "blob": "048df62c8e5737a54a45f1e6f322704e962a61fd",
+      "bytes": 23989,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/original-parser-scope-note.json",
+      "blob": "8a00d928b0b771115849dc747f1750abd0deb2a1",
+      "bytes": 347,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/paused-actor-and-input-identity.json",
+      "blob": "1d86c2acc41f677cea20c9edf7c3933925ccd5c5",
+      "bytes": 10904,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/ten-original-inventories.json",
+      "blob": "47498ff05d5fe01dac875069c1807fb66b851920",
+      "bytes": 26382,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-C/qualification-review/transport-reader-data-controls.json",
+      "blob": "56edee1549a27190fbb8da89cd845434f5a2cad0",
+      "bytes": 10518,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-B/review-workbench/fresh-7c-final-original-text/original-text-peer.json",
+      "blob": "9f90cb6faf64809400fb9c899331f2350fb420ff",
+      "bytes": 16658,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-B/review-workbench/fresh-7c-final-original-text/original-text-reader.js",
+      "blob": "2db2caffdbd86ac7a9138953c7564254f5f4bb4c",
+      "bytes": 17000,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-B/review-workbench/fresh-7c-final-original-text/originals/actor-publication.log",
+      "blob": "be74d456ba4154c5b20fd5575e6b481cbd4c4d69",
+      "bytes": 77489,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-B/review-workbench/fresh-7c-final-original-text/originals/input-identity-receipt.json",
+      "blob": "2fdcebfbc3fa25a26cb49efdc45d006d822402de",
+      "bytes": 102192,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-B/review-workbench/fresh-7c-final-original-text/reader-controls-and-safety-refusal.json",
+      "blob": "414010a5926903afe15ba9da4a8e7396414b2ece",
+      "bytes": 3077,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-B/review-workbench/fresh-7c-final-original-text/selection.json",
+      "blob": "d6cee879820cf8781c459ecd2fc3d1bab60c2cfe",
+      "bytes": 1908,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-B/review-workbench/fresh-7c-final-original-text/source-inputs.json",
+      "blob": "0396ff8745364bd8fec7034b9aad84c221f96d01",
+      "bytes": 1256,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-originals-B/review-workbench/fresh-7c-final-original-text/transport-provider-closure.json",
+      "blob": "0c817fb0ff22b57d00d4fe24cb711294030acdc9",
+      "bytes": 12790,
+      "scope": "Unchanged complete specialist final-review tree."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/original-runtime-modules.json",
+      "blob": "b1f748763f0df12d1e8a61a45f1194e836056b77",
+      "bytes": 21209,
+      "sha256": "c8acb0d4b27c749d135d2a362bbf4ddadcaf5c2f53625b88f662c68db7439562",
+      "scope": "Unchanged BOM-bearing fresh Windows module receipt."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/root-original-png-visual-review.json",
+      "bytes": 5329,
+      "sha256": "78049d346e10e9856bc8325fbf30b72b5f971c5611f4fdeb530d853acfde5bb5",
+      "scope": "Root direct visual review of all seven actual original PNGs."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/root-original-transport-admission.json",
+      "bytes": 6743,
+      "sha256": "28cadbf4575e64825b10bdc4765cc8960e5888674bdd4d0b17204d2045b3c755",
+      "scope": "Root's independently obtained transport identities and parser controls."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/original-observer-refusal-report.json",
+      "bytes": 4221,
+      "sha256": "561224a57b6924f8076380ccc93ed61fb2fc7617696524444ebcf76d48dcf4a2",
+      "scope": "Unchanged original failed0973 report; no semantic scope admitted."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/diagnostic-original-job.log",
+      "bytes": 30245,
+      "sha256": "8f94c170299e47acf093ee052c34c4fa6d9e7ea0fa6baf76fc57053ffa0ce6a1",
+      "scope": "Unchanged complete diagnostic job log."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/diagnostic-report-authenticated-reconstruction.json",
+      "bytes": 1573,
+      "sha256": "19dde2b275c812c8b2b82a820cd8b5a6cf6a4e20793d763dfe4713a3a4213cc1",
+      "scope": "Exact serialization reconstructed from logged fields and matched to reported complete original1573-byte report SHA256; not mislabeled as direct member extraction."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/pr797-body-observed-before-final-checkpoint.md",
+      "bytes": 65154,
+      "sha256": "d3d9c5a90cda90f9ca483ac47a255a890410f2e56856af9acc1d3e1ab4742310",
+      "scope": "Exact PR body snapshot before this final checkpoint, including concurrent external claims; not this mission's authority."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/root-final-checkpoint-facts.json",
+      "bytes": 12585,
+      "sha256": "bf59d55ed2672607621eb038d30cf99e5de0851d05e15ee5e3032d9ee3597ab2",
+      "scope": "Final structured source/run/artifact/performance facts; actual completed98c Art population included."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/unexecuted-receipt-v6/workflow.yml",
+      "blob": "bcd23b377f51a03de8a83eca594c82cf38e129da",
+      "scope": "Unpublished proposal, never executed; retained inherited erroneous eight-inventory expectation."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/unexecuted-receipt-v6/observer.py",
+      "blob": "9add6fed1fabde082dee88e5c7d7c57d72957c02",
+      "scope": "Unpublished proposal, never executed; retained inherited erroneous eight-inventory expectation."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-review/unexecuted-receipt-v6/request.json",
+      "blob": "e053c69e93c805cff202428111f83c827ee6ccb6",
+      "scope": "Unpublished proposal, never executed; retained inherited erroneous eight-inventory expectation."
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/native-final-checkpoint-review-20261130.json",
+      "blob": "6b0b4d22e0f77a016311bb8d7df3dd1e836865e2",
+      "bytes": 4188,
+      "sha256": "50967202a9b0abd941a9fbb05b768f2fb3356e65551b65f1eb50952a6fb6ad38",
+      "scope": "A byte-exact approval of final29099-byte root report native scope."
+    }
+  ],
+  "files_expected_modified": [
+    "docs/audits/objectshard-m4-mainline-convergence-20261129/README.md"
+  ],
+  "all_other_documentation_paths_expected_added": true,
+  "prior_pr_body": {
+    "updated_at": "2026-11-30T02:02:02Z",
+    "bytes": 65154,
+    "sha256": "d3d9c5a90cda90f9ca483ac47a255a890410f2e56856af9acc1d3e1ab4742310",
+    "scope": "Complete unchanged current description before final metadata update; concurrent external acceptance mandate is preserved as a historical claim, not adopted as this task's merge authority."
+  },
+  "rules": [
+    "Only this audit subtree may change.",
+    "No native/Godot implementation, runtime, feature default, workflow or qualification gate change.",
+    "Original reviewer/source/diagnostic records remain exact bytes; superseded/pending scope is interpreted at its original time.",
+    "No merge, no default enablement, no physical acceptance and no M5."
+  ],
+  "new_application_execution": false
+}

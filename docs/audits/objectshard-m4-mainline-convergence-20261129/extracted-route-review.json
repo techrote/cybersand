@@ -1,0 +1,82 @@
+{
+  "schema": "objectshard-extracted-route-corrective-source-review-v1",
+  "reviewed_utc": "2026-11-29T05:47:11.870422+00:00",
+  "base_source": "6e864373d2fd714dcc801749795374e3e962572c",
+  "request_sequence": 10,
+  "phase": "delivery",
+  "runtime_reuse": false,
+  "native_and_godot_changes": false,
+  "status": "Reader correction reviewed; following hosted delivery pending",
+  "original_reader_sha256": "67e8312fb4ad7508c23fb2fd370c435cf6a44135e8aa521b7b535bfd712bb626",
+  "corrected_reader_sha256": "6490f5f6dfe5bb15db88a275560a7e5297d899178a995f4daf50c6b3a0c7777f",
+  "corrected_test_sha256": "5b6a9e92c0b7f855e2efe09e544ffc0d93acc591f3553a56c9be362420d4db45",
+  "authentic_graphical_record": {
+    "source": "89c3507d6f2d588e49de85b4fa679bc96c10a472",
+    "cases": 70,
+    "display_cases": 38,
+    "headless_cases": 32,
+    "artifact_id": 15297228728,
+    "archive_sha256": "17cf3a0605a48e40337566eece4a7c5c53e53f01469d781f752b247d50f87f78",
+    "qualification_sha256": "b0694bc2e367ea9464bc7168eb7bf20053f4ebfe5d7ee62ca0d5b4636b5d8f09",
+    "old_reader_result": {
+      "result": "refused",
+      "error": "Extracted compound scenarios were not genuinely graphical",
+      "matched_cases": 4
+    },
+    "new_reader_result": {
+      "result": "accepted",
+      "compound_cases": [
+        "test_object_shard_mainline_actor_publication",
+        "test_object_shard_mainline_live_publication",
+        "test_object_shard_mainline_capacity"
+      ],
+      "controlled_cases": [
+        "test_object_shard_mainline_controlled_boundary"
+      ]
+    }
+  },
+  "reader_tests": {
+    "new_test_methods": 3,
+    "positive_route_control": 1,
+    "adversarial_variants": 19,
+    "mission_population_before": 26,
+    "mission_population_after": 29,
+    "scope": "Reader unit fixtures, not application or native/graphical evidence"
+  },
+  "actual_windows_receipt_preflight": {
+    "source": {
+      "source_commit": "89c3507d6f2d588e49de85b4fa679bc96c10a472",
+      "source_tree": "917cf885b0e078379d5ffd698b0e04e8a489b074"
+    },
+    "status": "passed",
+    "cases": 82,
+    "qualification_sha256": "2bba1019649a847337941c79c9b68298c63354f1fc821e4665547aa9ab20e633",
+    "package_reader_sha256": "01c642e2e4695348cd2cf0b4b9beaf0160f29d32abe7c399a7ff9cc0fdebc56b",
+    "script_inputs": 1933,
+    "native_inputs": 127,
+    "runtime_sha256": "f8ae4b42b48db5b9d55ec41222b9510274391d5919ae5aac015bbd2a0751e1b7",
+    "original_build_receipt_sha256": "245ea9f146797ae9222831a9d28beaf9149f07393289c597203382be2a66c69e",
+    "scope": "Pure offline application/source/native/process/log admission on authentic Windows82 receipt. No mocked checks, no Windows process execution, no package build claim."
+  },
+  "reviews": [
+    {
+      "path": "review-qualification/extracted-route-review/independent-review.json",
+      "sha256": "3c5ba2345697f76a8277d7d401c35f0315e498b0dadaa982d27721723dc3a6bb"
+    },
+    {
+      "path": "review-workbench/extracted-route-consumer-audit.json",
+      "sha256": "59a143c4b85357199e2f0c526909e805905776369f9767f475fd49ad21893134"
+    },
+    {
+      "path": "review-qualification/extracted-route-review/release-consumers-review.json",
+      "sha256": "9f242045e789a16e7b6ecfea466f8811a3652d8e9db052a5fa7c7e7e341a8f50"
+    },
+    {
+      "path": "review-qualification/extracted-route-review/package-gate-preflight.json",
+      "sha256": "002db79c1cc70a44423f905f17ccc7f95a460fb99799e2e4548cc9a4ac60ce23"
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "merge_authorized": false,
+  "default_activation_authorized": false
+}

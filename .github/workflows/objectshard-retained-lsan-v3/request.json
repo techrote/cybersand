@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "proposal": "objectshard-retained-lsan-cloud-v3",
+  "provenance": "New cloud-authored v3 contingency, review revision 2: checked control-marker flush and bounded sampled output hashes for unreaped invocations. Not a reconstruction or byte-equivalent copy of approved v2.",
+  "authorization": {
+    "state": "approved_after_original_publication",
+    "publisher_commit": "3c62b816b41e9591209ae2b19338832f46955ab4",
+    "publisher_tree": "de3e44be9625d2e4c9499ce6a802bd4f13409c4d",
+    "condition": "Root must first authenticate SUCCESS of original delivery, fresh extracted Windows and guarded four-path publisher; then approve this separate proposal and fill the exact resulting publisher commit/tree before publication."
+  },
+  "reviewed_files": {
+    "verifier_sha256": "e0debfac5236ad8028a7e3f62fdac51db3b045c8320325784a82467442050e1c",
+    "workflow_sha256": "bcd66991c4c811d1b48b1f51b9bd32fa86ca59fe16f2d91511d421784de85752"
+  },
+  "pins": {
+    "schema": 1,
+    "proposal": "objectshard-retained-lsan-cloud-v3",
+    "repository": "techrote/cybersand",
+    "branch": "integration/objectshard-m4-convergence-20261129",
+    "application_sha": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "application_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+    "original_run_id": 46302121611,
+    "original_run_attempt": 1,
+    "artifact_id": 15326858341,
+    "artifact_name": "objectshard-mainline-structural-native-7c247eb927c474c33d4fb7fd9e16697e3b959f67-46302121611-1",
+    "artifact_size": 139903084,
+    "artifact_sha256": "26582a80ab0fe7d07fcd3f3ce7f6be3feb25394623a6de075d8776ebf180e038",
+    "artifact_members": 336,
+    "artifact_prefix": "native/20261129T194146.381370Z-3eb5503def3c",
+    "input_sha256": "0fae8b24548f55851fef0cf8bc8723422ab376ffdc07c39b83dc784e9db1ec62",
+    "summary_sha256": "c803b00e3efb0c1945e7b92b390fecb22ff29aa116dd4e4c900b787561b9298a",
+    "input_digest": "3eb5503def3c99ad7b837b4bd8f697155aa5d19316c2c696511a89b93da41164",
+    "source_count": 134,
+    "structural_checks": 141169,
+    "world_cases": 192,
+    "case_seconds": 3600,
+    "aggregate_seconds": 7200,
+    "terminate_grace_seconds": 10,
+    "compiler": [
+      "g++-13"
+    ],
+    "compiler_first_line": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "flags": [
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED"
+    ],
+    "required_original_job_names": [
+      "structural-native",
+      "Complete portable structural Workbench evaluator",
+      "Independent extracted Windows application and authoring",
+      "Guarded four-path integration runtime publication"
+    ],
+    "suites": [
+      {
+        "name": "storage",
+        "checks": 13672,
+        "count_unit": "checks",
+        "bytes": 3437936,
+        "sha256": "27f3071bdc8e1a17de3c3fb4b0277afa00e666a3230cbae5a55bdc65e3f12602"
+      },
+      {
+        "name": "contact",
+        "checks": 81255,
+        "count_unit": "checks",
+        "bytes": 3260472,
+        "sha256": "767b905085d4010406b562d8a7679234f3786ef3f03bf4d6cf8d6e7111a4303d"
+      },
+      {
+        "name": "coordinator",
+        "checks": 9989,
+        "count_unit": "checks",
+        "bytes": 74371552,
+        "sha256": "9b88feee1d9f3408b7a6a2e74313ced6c87c336207930ece0edf7189647c11e4"
+      },
+      {
+        "name": "admission",
+        "checks": 28092,
+        "count_unit": "checks",
+        "bytes": 69142376,
+        "sha256": "a0991abc474dec963828b4d599d7159e07d3cfd8d5bd4865f49c0e933e15226a"
+      },
+      {
+        "name": "external_fire",
+        "checks": 3689,
+        "count_unit": "checks",
+        "bytes": 68521424,
+        "sha256": "6b583643cc12ece95a1a2b6254ffc05f1c4aab91117733065532f9666d94c18f"
+      },
+      {
+        "name": "chemistry",
+        "checks": 4472,
+        "count_unit": "checks",
+        "bytes": 55089632,
+        "sha256": "ed1e1608a0e2955d012715da502f8ed318a99d539f9d673752aaff51dcc163c9"
+      },
+      {
+        "name": "world",
+        "checks": 192,
+        "count_unit": "test_cases",
+        "bytes": 139681008,
+        "sha256": "95a88e84335608452f8086c7292449f1ef1605da17a8ffbee31a7c90d781b3d0"
+      }
+    ]
+  },
+  "expected_result": {
+    "structural_checks": 141169,
+    "structural_suites": 6,
+    "ordinary_world_test_cases": 192,
+    "genuine_controls": [
+      "clean/free 73 bytes: natural exit 0",
+      "unreachable 73-byte allocation: actual LSan report and natural exit 23"
+    ],
+    "original_hosted_structural_leak_sanitizer": false
+  },
+  "scope_limits": [
+    "This request is preparation only while authorization.state is prepare_only.",
+    "Only the two standalone control modes are newly compiled; no application/native source or target binary is rebuilt.",
+    "The observer-only process-double self-check is not native, compiler, leak or signal evidence.",
+    "No target watchdog is shortened. A full 3600-second allowance must remain within the 7200-second aggregate budget.",
+    "A failed/censored invocation is retained and remaining targets stay not_run.",
+    "Actual PID-prefixed dynamic-loader initialization must match admitted ASan/UBSan library bytes in every control and target.",
+    "Original target bytes remain recoverable from the pinned source artifact; this evidence upload excludes redundant copies of those binaries and the original ZIP.",
+    "No Godot, Rapier, rendered, Windows, physical owner-hardware or throughput qualification is claimed."
+  ]
+}

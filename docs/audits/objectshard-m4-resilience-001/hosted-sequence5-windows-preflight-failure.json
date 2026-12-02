@@ -1,0 +1,52 @@
+{
+  "actual_readonly_cleanup": {
+    "bounded_private_cleanup_completed": true,
+    "direct_readonly_unlink_raised_PermissionError": true,
+    "original_sentinel_unchanged": true,
+    "real_git_staging_cleanup_also_completed_before_failure": true,
+    "status": "executed and passed"
+  },
+  "command": "python -B tools/objectshard_resilience/test_evaluator_update.py --require-windows -v",
+  "disposition": "Draft/HOLD",
+  "errors": 1,
+  "failure": {
+    "message": "Portable source loose reference differs from qualified source",
+    "narrow_remedy": "Write the two anchor loops as exact ASCII bytes; preserve strict verifier.",
+    "required_existing_contract": "Both Git anchors must contain exactly (source_commit + LF).encode(ascii).",
+    "responsible_writer": "Both base and successor HEAD/PORTABLE_SOURCE_REF loops use Path.write_text with an LF string; Windows text translation emits CRLF.",
+    "stage": "stage_reusable_source -> lab.verify_source -> exact loose-reference bytes",
+    "test": "SuccessorHistory.test_standard_bundle_keeps_base_objects_and_complete_new_ancestry"
+  },
+  "job_completed_at": "2026-11-30T09:35:15Z",
+  "job_id": 141755848333,
+  "job_runner_seconds": 42,
+  "job_started_at": "2026-11-30T09:34:33Z",
+  "not_executed": [
+    "Windows engine/runtime acquisition",
+    "all ten Windows physical cases",
+    "full evaluator packaging",
+    "authenticated update packaging",
+    "independent extracted Windows execution"
+  ],
+  "physical_owner_accepted": false,
+  "platform": "windows-2022",
+  "prior_qualification": "All ten Windows physical cases at original ECC source remain passed and retained; this failed successor is not granted those execution credits.",
+  "provider_log": {
+    "decoded_utf8_lf_sha256": "3cf3316e2c3d63c9d0de60fdfb9ebaea1239bfd7fd525fad13083610b6fe3b1c",
+    "gzip_sha256": "ca523bf20a56b71371b77b3018accf072e9dc9d2e5c9c29357c0acbbfa5c8302",
+    "normalization": "Connector decoded provider log, CRLF normalized to LF before deterministic gzip.",
+    "path": "logs/hosted-sequence5-windows-provider-job.log.gz"
+  },
+  "python": "3.12.10",
+  "reader_guarantees_relaxed": false,
+  "run_id": 46391722977,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46391722977",
+  "schema": "objectshard-m4-hosted-sequence5-windows-preflight-v1",
+  "scope": "Actual Windows Python update/source-custody controls; no Godot, Rapier or World qualification occurred in this Windows job.",
+  "source_commit": "604fb0df48da7bd8923b9d7fef8beeeff34d586b",
+  "source_tree": "995fd9802bfcf01f783b2b1edd5f160f1e42174a",
+  "status": "executed and failed",
+  "test_seconds": 2.679,
+  "tests_executed": 9,
+  "tests_passed": 8
+}

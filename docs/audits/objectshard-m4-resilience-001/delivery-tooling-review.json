@@ -1,0 +1,45 @@
+{
+  "schema": "objectshard-resilience-delivery-repair-review-v1",
+  "date": "2026-11-30",
+  "local_integration_checkpoint": "cf9124462b256c826606c3ee1a86a650d251d9da",
+  "source_inputs_sha256": {
+    ".github/workflows/objectshard-m4-resilience.yml": "c564953f61fc0a1b6f5007b5ddbd74be9afdf013c73fb30615e39a1c06fe7dcd",
+    ".github/objectshard-resilience-run.json": "383789c55efbcb5fa28250a668d4527433ceda5e0421b74ae8b66e9eda2999b2",
+    "tools/objectshard_resilience/support.py": "6cb363f2d64b1a59b9f71d158ff3ae799b5406cbd5329229065a9eeffd95cea5",
+    "tools/objectshard_resilience/package.py": "1643c3953fd1987777dcf310adbe53769ae4da36bed8b70521ebc01fa87216f1",
+    "tools/objectshard_resilience/extracted.py": "a9e3edc107d3685c0b9e9fa53c0346b5441d4107fb1f2cec54ad35dc770f55cc",
+    "tools/objectshard_resilience/request.py": "c50adc99d602ed192f46f5196bbcb8cc9ad578bdde318b03488d98ee2db7a4ff",
+    "tools/objectshard_resilience/test_retained_request.py": "ff5087f64fa693855f4bf3acd10ae4d6418071e4d405d823ff523bdbedf703d3",
+    "tools/objectshard_resilience/test_custody.py": "685c1821259a32217c832874231942d0cb793a6bee8787a1a18825ad64affcd2"
+  },
+  "native_and_godot_trees_equal": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+  "scope": "Tooling-only import collision repair and explicitly pinned retained-runtime restoration. New application must execute fresh focused and extracted qualification; original receipts are not rewritten.",
+  "independent_reviews": [
+    "specialist-A source and native reuse semantics",
+    "specialist-B actual original ZIP restoration and135 complete native/build input bindings",
+    "principal integrated diff, original Windows physical receipts and15 focused Python controls"
+  ],
+  "validation": {
+    "focused_python_tests": {
+      "tests": 15,
+      "failures": 0,
+      "seconds": 0.952
+    },
+    "actionlint": "passed pinned1.7.12",
+    "provider_policy": "passed",
+    "scheduling_policy": "passed167 workflows",
+    "historical_m11": "passed18 records28 source hashes",
+    "documentation_local": "six unchanged missing companion-workspace source paths; no new link or metadata error",
+    "current_runtime_publication_check": "not passed; tracked production publication intentionally remains pre-correction. Exact focused builds/overlays are separately authenticated.",
+    "retained_binary_inputs": 135
+  },
+  "remaining_at_checkpoint": [
+    "Actual authenticated download under job-scoped GitHub token",
+    "Fresh focused execution at published tooling successor",
+    "Complete Windows archive construction",
+    "Independent extracted Windows commands, module proof and physical execution"
+  ],
+  "owner_accepted": false,
+  "full_admission": "deferred",
+  "merge_authorized": false
+}

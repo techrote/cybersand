@@ -1,0 +1,160 @@
+{
+  "schema": "objectshard-reservation-scratch-independent-review-v1",
+  "reviewed_commit": "f9e1931a9401c502e3b5aaae335f1c2c8d885d2e",
+  "reviewed_at_utc": "2026-12-02T08:42:42.691465+00:00",
+  "scope": "Independent source audit by chemistry specialist; dynamics specialist owns reproduction and correction. No fresh execution or corrected-runtime claim.",
+  "source": [
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "sha256": "ccbaa6b3085e3b3cd7fbd5b6a391ea738643abb67d7297cdaeddb51e44ad2c33",
+      "bytes": 189751,
+      "field_references": [
+        {
+          "line": 149,
+          "text": "    reserved_destinations_.resize(area);ingress_exclusion_.resize(area);"
+        },
+        {
+          "line": 227,
+          "text": "    reserved_destination_indices_.reserve(relocations_.capacity());"
+        },
+        {
+          "line": 228,
+          "text": "    ingress_exclusion_indices_.reserve(shard_occupancy_.capacity());"
+        },
+        {
+          "line": 932,
+          "text": "    std::fill(reserved_destinations_.begin(),reserved_destinations_.end(),std::uint8_t{0});"
+        },
+        {
+          "line": 943,
+          "text": "        if (reserved_destinations_[index] || immutable_occupied(x,y) ||"
+        },
+        {
+          "line": 949,
+          "text": "        reserved_destinations_[index]=1;"
+        },
+        {
+          "line": 970,
+          "text": "                    if (!reserved_destinations_[index]) continue;"
+        },
+        {
+          "line": 1700,
+          "text": "    clear_marks(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_);"
+        },
+        {
+          "line": 1701,
+          "text": "    clear_marks(ingress_exclusion_,ingress_exclusion_indices_,ingress_exclusion_dense_);"
+        },
+        {
+          "line": 1722,
+          "text": "                    mark(ingress_exclusion_,ingress_exclusion_indices_,ingress_exclusion_dense_,"
+        },
+        {
+          "line": 1757,
+          "text": "                    if (proposed_mask_[dest] || ingress_exclusion_[dest] || immutable_occupied(old.x,old.y) ||"
+        },
+        {
+          "line": 1778,
+          "text": "                proposed_mask_[dest] || reserved_destinations_[dest] || ingress_exclusion_[dest] ||"
+        },
+        {
+          "line": 1780,
+          "text": "            mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);"
+        },
+        {
+          "line": 1797,
+          "text": "                    if (reserved_destinations_[dest]) {++motion_diagnostic_.destination_reserved;continue;}"
+        },
+        {
+          "line": 1798,
+          "text": "                    if (ingress_exclusion_[dest]) {++motion_diagnostic_.destination_ingress;continue;}"
+        },
+        {
+          "line": 1801,
+          "text": "                    mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);"
+        },
+        {
+          "line": 2912,
+          "text": "        (proposed_indices_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+"
+        },
+        {
+          "line": 2921,
+          "text": "        reserved_destinations_.capacity()+ingress_exclusion_.capacity()+relocations_.capacity()*sizeof(Relocation)+"
+        }
+      ]
+    },
+    {
+      "path": "native/include/cybersand/object_shard_coordinator.hpp",
+      "sha256": "4cae072ea8edf3bfc4087708553ea0bafa29ecaffcfe862a6d71125668df64a2",
+      "bytes": 22682,
+      "field_references": [
+        {
+          "line": 337,
+          "text": "    std::vector<std::uint8_t> reserved_destinations_;"
+        },
+        {
+          "line": 338,
+          "text": "    std::vector<std::uint8_t> ingress_exclusion_;"
+        },
+        {
+          "line": 343,
+          "text": "    std::vector<std::uint32_t> reserved_destination_indices_;"
+        },
+        {
+          "line": 344,
+          "text": "    std::vector<std::uint32_t> ingress_exclusion_indices_;"
+        },
+        {
+          "line": 345,
+          "text": "    bool reserved_destinations_dense_{}, ingress_exclusion_dense_{};"
+        }
+      ]
+    }
+  ],
+  "finding": {
+    "status": "confirmed production defect pending correction",
+    "function": "Coordinator::prepare_reabsorption",
+    "detail": "Direct full reset and per-cell reservation writes bypass the sparse touched/dense tracking introduced in reconcile_overlap. A refusal after a partial plan or a successful preparation can leave untracked marks for the next sparse reconciliation.",
+    "required_boundary": "Set dense cleanup authority before any direct reservation write, including every early-refusal and exceptional path. Native runtime must be rebuilt and requalified."
+  },
+  "other_paths_reviewed": [
+    {
+      "path": "Constructor",
+      "assessment": "Both byte vectors are value-initialized to zero and dense flags default false; attached touched capacities are reserved before use."
+    },
+    {
+      "path": "reconcile_overlap mark helper",
+      "assessment": "Registers a zero-to-one mark before writing; if touched capacity is exhausted, sets dense=true before the write. Existing marks need no duplicate registration. uint32 indices cover the bounded maximum 1,048,576-cell region."
+    },
+    {
+      "path": "reconcile_overlap clear helper",
+      "assessment": "Clears dense arrays or every touched index before any subsequent reservation reads; then clears touched and dense flags. Standalone mode always clears densely."
+    },
+    {
+      "path": "Ingress exclusion",
+      "assessment": "Every production nonzero write uses the tracked mark helper. No direct writer elsewhere in native source was found."
+    },
+    {
+      "path": "Refused displacement plans",
+      "assessment": "Capacity, probe-budget and unavailable-destination returns preserve touched/dense state for the next reconciliation. Contact rollback does not discard reservation cleanup metadata."
+    },
+    {
+      "path": "Composition and relocation exceptions",
+      "assessment": "Reservation marks remain tracked after composition failure or caught relocation exception. The existing quarantine policy is unchanged; partial material commit is never treated as a safe precommit retry."
+    },
+    {
+      "path": "Reabsorption validation and cancellation",
+      "assessment": "The problematic direct writer is shared across successful, partial-refused and cancelled preparations. Setting cleanup authority before the loop covers all without relaxing destination validation."
+    },
+    {
+      "path": "Reset and World replacement",
+      "assessment": "In-place reset is unavailable for attached coordinators. Standalone reset uses dense clearing; attached replacement destroys the coordinator and its private arrays."
+    }
+  ],
+  "additional_untracked_production_writer_found": false,
+  "limits": [
+    "This is source inspection, not a complete proof of exception safety or dynamic resource retirement.",
+    "Historical runtime 95eba2fd and first hosted source 30757148 do not qualify the forthcoming scratch correction.",
+    "The RedBrick/Acid application experiment was not started because this concrete production defect took priority."
+  ]
+}

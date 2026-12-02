@@ -1,0 +1,164 @@
+{
+  "schema": "objectshard-m4-fixed-pair-negative-v1",
+  "status": "Executed and failed; no coupled physical recovery acceptance or evaluator delivery is claimed.",
+  "execution": {
+    "returncode": 1,
+    "seconds": 14.422639125999922,
+    "log_sha256": "62ee8f48e198da8e49e1678ffb88bbc209f04179848070741e22f4e2bec1116c"
+  },
+  "inputs": {
+    "scope": "One first joined trial of fixed paused-authored947/637 eroded components, actual native discovery and Main/Rapier motion. Requires a genuine acknowledged multi-body constraint; no fake poses/proof, no full candidate qualification.",
+    "files_sha256": {
+      "godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+      "godot/scripts/object_shard_m4_runtime.gd": "f42b3fa5369fb7c86e77397fe03a112d53ac42dcffe2b4d7a0218c7652eab52a",
+      "godot/scripts/simulation_worker.gd": "e87de544c5de3a85aa58c1c1d35cfb183ef67f8a453d58f2879b03464f0b7c2d",
+      "godot/scripts/object_shard_physics_bridge.gd": "a7cd94d4c908a7ca075cebd2a449b89c9e00a50fca0ba84c39c7596ec01e94d3",
+      "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+      "godot/tests/test_object_shard_m4_coupled_recovery.gd": "626921b67c2ba8c97bc7b9132ee9ffc9bdd3d1e4a8c5b8eb7300470111946bf5",
+      "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+      "godot/scripts/object_shard_constraint_geometry.gd": "311973c84580aa6d156cfe7574d4aaac51be76cbb6ce672022cf003c8235d34d"
+    },
+    "native_build_source": "ae263285",
+    "gdscript_source": "a6e26bd2",
+    "external_driver_sha256": "d54fffb86559a52747109b4ba7b380a0afdf5b3495b2a025b02de08e6edbfd45",
+    "recipe_sha256": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "fixed_recipe": {
+    "path": "fixtures/fixed-eroded-pair-recipe.json",
+    "sha256": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+    "description": "Paused ordinary Workbench apply authors the exact947/637 eroded Wood components, finite closed40,960-cell Water basin and independent2-cell body. Real native promotion yields3 owners; fresh crop may change local storage origin. No post-step pose, velocity, native refusal or success acknowledgement is supplied. This is a deterministic authored approximation, not the original physical snapshot replay."
+  },
+  "original_probe": {
+    "path": "fixtures/test_object_shard_m4_fixed_pair_first_probe.gd",
+    "sha256": "d54fffb86559a52747109b4ba7b380a0afdf5b3495b2a025b02de08e6edbfd45",
+    "portability": "Original bytes are retained unchanged, including the original absolute recipe path and one-iteration investigation limit. To execute elsewhere, bind that same retained recipe to the path or use the separately source-qualified portable successor fixture; do not call a rewritten script the original exact input.",
+    "oracle_limit": "Two inherited descriptions still refer to a held eraser; this driver replaces that gesture with fixed paused authoring. The recorded setup field states this explicitly, and no live-edit coverage is claimed for this run."
+  },
+  "observed": {
+    "checks": 59,
+    "failure_count": 1,
+    "semantic_tick": 127,
+    "held_reason": "PhysicalConstraintRefused",
+    "body_masses": [
+      947,
+      637,
+      2
+    ],
+    "successful_single_body_recoveries": 32,
+    "attempted_recoveries": 33,
+    "failed_recoveries": 1,
+    "group_owners": [
+      1,
+      2
+    ],
+    "unrelated_owner": 3,
+    "native_predicate": "no_destination_within_radius",
+    "native_source_cell": [
+      176,
+      421
+    ],
+    "physical_result": {
+      "certificate": {
+        "curvature_allowance": 1.82398090552227e-11,
+        "margin": -0.000316189290902545,
+        "ok": false,
+        "outcome": "SynchronizedPairNotSeparated",
+        "piece": 1,
+        "rounding_allowance": 1.53928080102554e-10
+      },
+      "certified_pairs": 1,
+      "ok": false,
+      "outcome": "MaterialConstraintGroupCollision",
+      "owners": [
+        1,
+        2
+      ],
+      "shapes": [
+        11,
+        13
+      ],
+      "visited_pairs": 245
+    },
+    "actual_completed_main_step_serial": 510,
+    "native_tick_after": 127,
+    "material_committed": false,
+    "occupancy_committed": false,
+    "contact_history_pending": true,
+    "ordinary_workbench_sample_already_applied": true
+  },
+  "exploratory_pair_analysis": {
+    "scope": "Exploratory independent double-precision SAT at201 synchronized COM-linear/angle-linear path samples. No finite sampling is claimed to prove continuous nonintersection, and no solver/native replay is claimed.",
+    "samples": 201,
+    "samples_with_overlap": 8,
+    "worst_sample": {
+      "t": 0.0,
+      "positive_pairs": 5,
+      "maximum_min_axis_overlap": 0.0003162161262935115,
+      "pair": [
+        11,
+        13
+      ]
+    },
+    "first": {
+      "t": 0.0,
+      "positive_pairs": 5,
+      "maximum_min_axis_overlap": 0.0003162161262935115,
+      "pair": [
+        11,
+        13
+      ]
+    },
+    "last": {
+      "t": 1.0,
+      "positive_pairs": 0,
+      "maximum_min_axis_overlap": -0.10757446288999972,
+      "pair": [
+        18,
+        20
+      ]
+    }
+  },
+  "independent_native_feasibility": {
+    "scope": "Native-only current fixed recipe failure capture127 geometry/poses in a conservative authored finite dense Water basin; original evolved Water payload not captured, no actual physics replay or continuous contact guard proof.",
+    "checks": 1631,
+    "failures": 0,
+    "returncode": 0,
+    "source_input_digest": "2bce0c19dc5704f4fb9797524e0679628213a19edc08ca607fdad1feffe64936",
+    "fixture_sha256": "17a4742c1a03ec8bb1c4cf7a44013c59fcabc3a4cb594d912edbc5f728a73782",
+    "capture_sha256": "fbe87076e732047bd7652fecc6cba252121335c2fcd5496acbdbc7c7888b2c9d",
+    "executable_sha256": "768d6cf9bc06d35d9885552ba1d036dbd331f86f12ecf0a49e1103bc2479a715",
+    "log_sha256": "57f6d768e68bec75d58d98a660d974909d09cf4ce0e63030bcc24157e80ea52c",
+    "water_quantity_before_after": 10027875,
+    "semantic_ticks_advanced": 0,
+    "limitation": "Fresh deliberately saturated basin refuses source(176,420), whereas evolved ordinary Workbench state refused(176,421). This proves native group continuation feasibility for captured poses, not exact evolved Water replay or physical collision clearance."
+  },
+  "retained": [
+    {
+      "path": "logs/fixed-pair-tick127-failed.log.gz",
+      "raw_bytes": 789823,
+      "raw_sha256": "62ee8f48e198da8e49e1678ffb88bbc209f04179848070741e22f4e2bec1116c",
+      "compressed_bytes": 43391,
+      "compressed_sha256": "375a0fee93e08e32c451c058b1e16b8c51a5c29fedd98ce6654cb3fc2a9e0743"
+    },
+    {
+      "path": "logs/fixed-pair-tick127-frame-physical-terrain.json.gz",
+      "raw_bytes": 959087,
+      "raw_sha256": "fbe87076e732047bd7652fecc6cba252121335c2fcd5496acbdbc7c7888b2c9d",
+      "compressed_bytes": 28420,
+      "compressed_sha256": "79e27edd5e51c721aa8ef524683c2387d7f1b4d999fe3631b13e5d46c62fa138"
+    }
+  ],
+  "classification": [
+    "The failed guard is not merely a floating-point enclosure false positive: independent scalar-double SAT confirms5 actual current overlapping rectangle pairs, with maximum minimum-axis overlap0.0003162161262935115 at shapes11/13.",
+    "Both prior target poses are clear, with minimum gap0.10757446288999972. Exploratory201 synchronized path samples overlap only near the starting contact; finite samples do not establish a continuous monotonicity certificate.",
+    "The current strict continuous group guard correctly refuses an unproven overlap. This candidate remains blocked until a sound bounded non-deepening actual-contact correction is independently witnessed in the unchanged ordinary recipe.",
+    "The original fixed recipe and its full failure remain unchanged. No path/trajectory tuning, relaxed epsilon, fabricated receipt, skipped actor interval or erased material is permitted."
+  ],
+  "qualification_limits": [
+    "Local group runtime was built from frozen ae263285 inputs with GCC14 development toolchain drift. This is actual pinned Godot4.7/Rapier execution, not pinned hosted runtime qualification or Windows evidence.",
+    "No owner acceptance, complete final admission, package delivery or merge is claimed."
+  ]
+}

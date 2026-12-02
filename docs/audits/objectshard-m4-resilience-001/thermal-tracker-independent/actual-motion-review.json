@@ -1,0 +1,194 @@
+{
+  "schema": "objectshard-m4-thermal-motion-independent-replay-v1",
+  "status": "passed",
+  "checks": 218,
+  "cases": [
+    {
+      "case": 1,
+      "before_tick": 23,
+      "after_tick": 644,
+      "support_open_tick": 154,
+      "reported_maximum_travel": 80.5304772337778,
+      "independently_calculated_endpoint_maximum": 79.50362229733612,
+      "tracks": [
+        {
+          "id": 7,
+          "anchor_tick": 154,
+          "last_tick": 643,
+          "observations": 523,
+          "endpoint_displacement": 78.59411341970689,
+          "downward_endpoint_displacement": 78.54415893554705,
+          "reported_maximum_travel": 79.0142944153587
+        },
+        {
+          "id": 8,
+          "anchor_tick": 155,
+          "last_tick": 643,
+          "observations": 521,
+          "endpoint_displacement": 79.24426000201062,
+          "downward_endpoint_displacement": 78.55313110351602,
+          "reported_maximum_travel": 79.3348195386264
+        },
+        {
+          "id": 9,
+          "anchor_tick": 156,
+          "last_tick": 643,
+          "observations": 520,
+          "endpoint_displacement": 78.85914917249424,
+          "downward_endpoint_displacement": 78.81967163085898,
+          "reported_maximum_travel": 80.5304772337778
+        },
+        {
+          "id": 11,
+          "anchor_tick": 158,
+          "last_tick": 643,
+          "observations": 517,
+          "endpoint_displacement": 75.46666583847818,
+          "downward_endpoint_displacement": 75.46652221679699,
+          "reported_maximum_travel": 75.7828241300684
+        },
+        {
+          "id": 12,
+          "anchor_tick": 159,
+          "last_tick": 643,
+          "observations": 516,
+          "endpoint_displacement": 79.2072758011509,
+          "downward_endpoint_displacement": 78.62774658203097,
+          "reported_maximum_travel": 79.3134609414653
+        },
+        {
+          "id": 13,
+          "anchor_tick": 160,
+          "last_tick": 643,
+          "observations": 515,
+          "endpoint_displacement": 79.50362229733612,
+          "downward_endpoint_displacement": 78.930419921875,
+          "reported_maximum_travel": 79.5426565181831
+        },
+        {
+          "id": 14,
+          "anchor_tick": 161,
+          "last_tick": 643,
+          "observations": 514,
+          "endpoint_displacement": 0.008286309248842622,
+          "downward_endpoint_displacement": 0.005554199219034217,
+          "reported_maximum_travel": 0.0614946237332779
+        },
+        {
+          "id": 15,
+          "anchor_tick": 172,
+          "last_tick": 643,
+          "observations": 502,
+          "endpoint_displacement": 74.69145722894125,
+          "downward_endpoint_displacement": 74.0009765625,
+          "reported_maximum_travel": 75.2304647912165
+        },
+        {
+          "id": 16,
+          "anchor_tick": 173,
+          "last_tick": 643,
+          "observations": 500,
+          "endpoint_displacement": 71.00045776367199,
+          "downward_endpoint_displacement": 71.00045776367199,
+          "reported_maximum_travel": 71.0004577636719
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "before_tick": 23,
+      "after_tick": 644,
+      "support_open_tick": 154,
+      "reported_maximum_travel": 80.593325137719,
+      "independently_calculated_endpoint_maximum": 79.50540994843735,
+      "tracks": [
+        {
+          "id": 7,
+          "anchor_tick": 154,
+          "last_tick": 643,
+          "observations": 533,
+          "endpoint_displacement": 78.59411341970689,
+          "downward_endpoint_displacement": 78.54415893554705,
+          "reported_maximum_travel": 79.0142944153587
+        },
+        {
+          "id": 8,
+          "anchor_tick": 155,
+          "last_tick": 643,
+          "observations": 531,
+          "endpoint_displacement": 79.24426000201062,
+          "downward_endpoint_displacement": 78.55313110351602,
+          "reported_maximum_travel": 79.3348195386264
+        },
+        {
+          "id": 9,
+          "anchor_tick": 156,
+          "last_tick": 643,
+          "observations": 530,
+          "endpoint_displacement": 78.90553637334332,
+          "downward_endpoint_displacement": 78.86267089843801,
+          "reported_maximum_travel": 80.593325137719
+        },
+        {
+          "id": 11,
+          "anchor_tick": 158,
+          "last_tick": 643,
+          "observations": 526,
+          "endpoint_displacement": 75.46666583847818,
+          "downward_endpoint_displacement": 75.46652221679699,
+          "reported_maximum_travel": 75.7828241300684
+        },
+        {
+          "id": 12,
+          "anchor_tick": 159,
+          "last_tick": 643,
+          "observations": 525,
+          "endpoint_displacement": 79.21307899858613,
+          "downward_endpoint_displacement": 78.63296508789097,
+          "reported_maximum_travel": 79.319981734779
+        },
+        {
+          "id": 13,
+          "anchor_tick": 160,
+          "last_tick": 643,
+          "observations": 523,
+          "endpoint_displacement": 79.50540994843735,
+          "downward_endpoint_displacement": 78.93200683593801,
+          "reported_maximum_travel": 79.5343778426404
+        },
+        {
+          "id": 14,
+          "anchor_tick": 161,
+          "last_tick": 643,
+          "observations": 521,
+          "endpoint_displacement": 0.008286309248842622,
+          "downward_endpoint_displacement": 0.005554199219034217,
+          "reported_maximum_travel": 0.0661373461590546
+        },
+        {
+          "id": 15,
+          "anchor_tick": 172,
+          "last_tick": 643,
+          "observations": 506,
+          "endpoint_displacement": 74.69145722894125,
+          "downward_endpoint_displacement": 74.0009765625,
+          "reported_maximum_travel": 75.2228434492086
+        },
+        {
+          "id": 16,
+          "anchor_tick": 173,
+          "last_tick": 643,
+          "observations": 504,
+          "endpoint_displacement": 71.00045776367199,
+          "downward_endpoint_displacement": 71.00045776367199,
+          "reported_maximum_travel": 71.0004577636719
+        }
+      ]
+    }
+  ],
+  "log_sha256": "eba4ecf2eb6ef745953b311d93a271f5c40d5bf13c5d0524f38c49ac2acb6278",
+  "semantic_receipt_sha256": "ad0a1a31a92856b4e68b7980c9b5eeb8e28ab51b008596abbf1a989224effb9e",
+  "run_receipt_sha256": "e7d919557d2eba1aa29899e1fdcf881b403595d964e638e86b219839314ba0f7",
+  "inputs_sha256": "3db6e0936c50dc5ebde50b33b4520db390a6d28e3309e2c0dc94e819ebd21ad1",
+  "scope": "Read-only replay of the original actual Linux single-fixture evidence. Identity, post-opening eligibility and retained physical endpoints are independently checked. The full trajectory maximum is an original bounded test observation; endpoint distance alone exceeds the unchanged 8px requirement. No new physics execution, Windows, full admission or owner acceptance."
+}

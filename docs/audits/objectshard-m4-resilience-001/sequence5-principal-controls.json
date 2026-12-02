@@ -1,0 +1,74 @@
+{
+  "schema": "objectshard-resilience-sequence5-principal-control-v1",
+  "completed_at": "2026-11-30T09:27:05.827746+00:00",
+  "scope": "Actual local27 custody/negative controls and workflow policies at explicit frozen cleanup/request inputs. Windows readonly unlink and package execution remain pending.",
+  "source_inputs_sha256": {
+    ".github/objectshard-resilience-run.json": "ecd0c22ac728745912bcf4bd4287cd081ff7635b95c5dbdd1ab139584f0b9e60",
+    ".github/workflows/objectshard-m4-resilience.yml": "e4f03f315c2639755c2ce598e5f6861383bb8378ebdab0bf87ed5e1224f54b56",
+    "tools/objectshard_resilience/evaluator_update.py": "0745594abee162f56ca605379f386fadaf0ed81cd274338fdd5191baca66e1fd",
+    "tools/objectshard_resilience/extracted.py": "28cfd9093b5e3aa843a484a68fe037b35cc04ea61ce162624a3e8c55e20036b3",
+    "tools/objectshard_resilience/launcher.py": "86175f4926bde40ad53cb1bfbe1561a1be1c971d6b8fe27183d6350b8be45566",
+    "tools/objectshard_resilience/package.py": "f5e0a9859b538cb79aeb9ef3c9e55dc2ead600cfdc6919b0da857d45856ee9b5",
+    "tools/objectshard_resilience/request.py": "c50adc99d602ed192f46f5196bbcb8cc9ad578bdde318b03488d98ee2db7a4ff",
+    "tools/objectshard_resilience/run_focus.py": "615e3858c47cbf470019c7a20bd99e35d735c0734d0dafda909d1999462d59f8",
+    "tools/objectshard_resilience/source_custody.py": "829a09467ebb9bd8792f04c78953f6748a94b49bfdfa44ff27df1f4030738d99",
+    "tools/objectshard_resilience/support.py": "8ad4d07ad7ba293843db04410095209c1912a003775c47facfed1b994eb955a7",
+    "tools/objectshard_resilience/test_custody.py": "685c1821259a32217c832874231942d0cb793a6bee8787a1a18825ad64affcd2",
+    "tools/objectshard_resilience/test_evaluator_update.py": "7a7f954b98acc188f7fb4859ea7f8c4fc24a5ee0119c31efc65b4b97bbbcbfe8",
+    "tools/objectshard_resilience/test_inventory_custody.py": "a3820e5da345e62b32eec09c6bbc60757e6aaaf9de24632641e78d28cd4bac50",
+    "tools/objectshard_resilience/test_retained_request.py": "ff5087f64fa693855f4bf3acd10ae4d6418071e4d405d823ff523bdbedf703d3",
+    "tools/objectshard_resilience/test_source_custody.py": "797f19edf5246a9388fd84ad00f937b96e227f3aefecc36d82d1cc905d2f3973"
+  },
+  "independently_reviewed_helper_test_workflow_bytes_unchanged": true,
+  "tests": 27,
+  "failures": 0,
+  "test_seconds": 1.468,
+  "logs": [
+    {
+      "name": "final-controls",
+      "exit_code": 0,
+      "original_sha256": "30fa006a6d659a0ef79c0bb4135f6ed0f93b9cf8f04540402eef251356aa3e5f",
+      "original_bytes": 5419,
+      "retained_log": "logs/principal-sequence5-final-controls.log.gz",
+      "retained_sha256": "b37e12a567d2c2e98721b5e127fe004475e646bd186b7a40339e0327608be53a"
+    },
+    {
+      "name": "actionlint",
+      "exit_code": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "retained_log": "logs/principal-sequence5-actionlint.log.gz",
+      "retained_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "name": "provider",
+      "exit_code": 0,
+      "original_sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f",
+      "original_bytes": 280,
+      "retained_log": "logs/principal-sequence5-provider.log.gz",
+      "retained_sha256": "22577ad3c0e5a670dde468a0f352ea10e69ec48ba539accb1520cba82610ae98"
+    },
+    {
+      "name": "scheduling",
+      "exit_code": 0,
+      "original_sha256": "f0b1d98470e40821a80eca693878dfab6b9d7fd2da3ea4ac83d880d0f83e6c7a",
+      "original_bytes": 491374,
+      "retained_log": "logs/principal-sequence5-scheduling.log.gz",
+      "retained_sha256": "c12271c36cfd88423ab690c2f1945a826be8f214763cb7ceb46e611bff6b6a1e"
+    }
+  ],
+  "unchanged_application_scope": [
+    "Complete native tree",
+    "Complete Godot tree",
+    "Native build drivers and pinned toolchain"
+  ],
+  "original_runtime_source": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "original_runtime_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45",
+  "physical_owner_accepted": false,
+  "pending": [
+    "Actual required Windows read-only cleanup control",
+    "Strict provider/input retained-runtime joins",
+    "Successor-source all-ten physical receipts",
+    "Full/update archives and independent actual updater/extracted execution"
+  ]
+}

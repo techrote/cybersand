@@ -1,0 +1,334 @@
+﻿{
+    "schema":  1,
+    "purpose":  "Actual copied-installation Windows module resolution",
+    "status":  "passed",
+    "requested_package":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench",
+    "package":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench",
+    "source_commit":  "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "source_tree":  "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+    "started_utc":  "2026-11-29T23:49:51.3360127Z",
+    "finished_utc":  "2026-11-29T23:49:54.9354139Z",
+    "startup_deadline_seconds":  60,
+    "elapsed_seconds":  3.602,
+    "pid":  7304,
+    "executable":  {
+                       "name":  "Godot_v4.7-stable_win64.exe",
+                       "relative_path":  "Godot_v4.7-stable_win64.exe",
+                       "expected_path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe",
+                       "expected_sha256":  "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+                       "packaged_sha256":  "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+                       "observed_path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe",
+                       "observed_sha256":  "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+                       "status":  "verified"
+                   },
+    "modules":  [
+                    {
+                        "name":  "vcruntime140.dll",
+                        "relative_path":  "vcruntime140.dll",
+                        "expected_path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\vcruntime140.dll",
+                        "expected_sha256":  "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+                        "packaged_sha256":  "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+                        "observed_path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\VCRUNTIME140.dll",
+                        "observed_sha256":  "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+                        "status":  "verified"
+                    },
+                    {
+                        "name":  "cybersand_native.windows.x86_64.dll",
+                        "relative_path":  "source/godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+                        "expected_path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+                        "expected_sha256":  "43867b3772f3095639f04a0ba6c803bcd071179bcaabfa6ee291c120b0e37ad2",
+                        "packaged_sha256":  "43867b3772f3095639f04a0ba6c803bcd071179bcaabfa6ee291c120b0e37ad2",
+                        "observed_path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+                        "observed_sha256":  "43867b3772f3095639f04a0ba6c803bcd071179bcaabfa6ee291c120b0e37ad2",
+                        "status":  "verified"
+                    },
+                    {
+                        "name":  "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+                        "relative_path":  "source/godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+                        "expected_path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+                        "expected_sha256":  "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+                        "packaged_sha256":  "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+                        "observed_path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+                        "observed_sha256":  "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+                        "status":  "verified"
+                    }
+                ],
+    "observed_module_inventory":  [
+                                      {
+                                          "name":  "Godot_v4.7-stable_win64.exe",
+                                          "path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe"
+                                      },
+                                      {
+                                          "name":  "ntdll.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\ntdll.dll"
+                                      },
+                                      {
+                                          "name":  "KERNEL32.DLL",
+                                          "path":  "C:\\Windows\\System32\\KERNEL32.DLL"
+                                      },
+                                      {
+                                          "name":  "KERNELBASE.dll",
+                                          "path":  "C:\\Windows\\System32\\KERNELBASE.dll"
+                                      },
+                                      {
+                                          "name":  "oleaut32.dll",
+                                          "path":  "C:\\Windows\\System32\\oleaut32.dll"
+                                      },
+                                      {
+                                          "name":  "msvcp_win.dll",
+                                          "path":  "C:\\Windows\\System32\\msvcp_win.dll"
+                                      },
+                                      {
+                                          "name":  "ucrtbase.dll",
+                                          "path":  "C:\\Windows\\System32\\ucrtbase.dll"
+                                      },
+                                      {
+                                          "name":  "combase.dll",
+                                          "path":  "C:\\Windows\\System32\\combase.dll"
+                                      },
+                                      {
+                                          "name":  "RPCRT4.dll",
+                                          "path":  "C:\\Windows\\System32\\RPCRT4.dll"
+                                      },
+                                      {
+                                          "name":  "user32.dll",
+                                          "path":  "C:\\Windows\\System32\\user32.dll"
+                                      },
+                                      {
+                                          "name":  "win32u.dll",
+                                          "path":  "C:\\Windows\\System32\\win32u.dll"
+                                      },
+                                      {
+                                          "name":  "uiautomationcore.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\uiautomationcore.dll"
+                                      },
+                                      {
+                                          "name":  "GDI32.dll",
+                                          "path":  "C:\\Windows\\System32\\GDI32.dll"
+                                      },
+                                      {
+                                          "name":  "gdi32full.dll",
+                                          "path":  "C:\\Windows\\System32\\gdi32full.dll"
+                                      },
+                                      {
+                                          "name":  "ADVAPI32.dll",
+                                          "path":  "C:\\Windows\\System32\\ADVAPI32.dll"
+                                      },
+                                      {
+                                          "name":  "msvcrt.dll",
+                                          "path":  "C:\\Windows\\System32\\msvcrt.dll"
+                                      },
+                                      {
+                                          "name":  "sechost.dll",
+                                          "path":  "C:\\Windows\\System32\\sechost.dll"
+                                      },
+                                      {
+                                          "name":  "bcrypt.dll",
+                                          "path":  "C:\\Windows\\System32\\bcrypt.dll"
+                                      },
+                                      {
+                                          "name":  "CRYPT32.dll",
+                                          "path":  "C:\\Windows\\System32\\CRYPT32.dll"
+                                      },
+                                      {
+                                          "name":  "AVRT.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\AVRT.dll"
+                                      },
+                                      {
+                                          "name":  "IMM32.dll",
+                                          "path":  "C:\\Windows\\System32\\IMM32.dll"
+                                      },
+                                      {
+                                          "name":  "ole32.dll",
+                                          "path":  "C:\\Windows\\System32\\ole32.dll"
+                                      },
+                                      {
+                                          "name":  "dbghelp.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\dbghelp.dll"
+                                      },
+                                      {
+                                          "name":  "dwmapi.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\dwmapi.dll"
+                                      },
+                                      {
+                                          "name":  "DWrite.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\DWrite.dll"
+                                      },
+                                      {
+                                          "name":  "SHCORE.dll",
+                                          "path":  "C:\\Windows\\System32\\SHCORE.dll"
+                                      },
+                                      {
+                                          "name":  "dxgi.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\dxgi.dll"
+                                      },
+                                      {
+                                          "name":  "HID.DLL",
+                                          "path":  "C:\\Windows\\SYSTEM32\\HID.DLL"
+                                      },
+                                      {
+                                          "name":  "IPHLPAPI.DLL",
+                                          "path":  "C:\\Windows\\SYSTEM32\\IPHLPAPI.DLL"
+                                      },
+                                      {
+                                          "name":  "SHELL32.dll",
+                                          "path":  "C:\\Windows\\System32\\SHELL32.dll"
+                                      },
+                                      {
+                                          "name":  "SHLWAPI.dll",
+                                          "path":  "C:\\Windows\\System32\\SHLWAPI.dll"
+                                      },
+                                      {
+                                          "name":  "WS2_32.dll",
+                                          "path":  "C:\\Windows\\System32\\WS2_32.dll"
+                                      },
+                                      {
+                                          "name":  "WINMM.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\WINMM.dll"
+                                      },
+                                      {
+                                          "name":  "WSOCK32.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\WSOCK32.dll"
+                                      },
+                                      {
+                                          "name":  "bcryptPrimitives.dll",
+                                          "path":  "C:\\Windows\\System32\\bcryptPrimitives.dll"
+                                      },
+                                      {
+                                          "name":  "dinput8.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\dinput8.dll"
+                                      },
+                                      {
+                                          "name":  "inputhost.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\inputhost.dll"
+                                      },
+                                      {
+                                          "name":  "CoreMessaging.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\CoreMessaging.dll"
+                                      },
+                                      {
+                                          "name":  "kernel.appcore.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\kernel.appcore.dll"
+                                      },
+                                      {
+                                          "name":  "uxtheme.dll",
+                                          "path":  "C:\\Windows\\system32\\uxtheme.dll"
+                                      },
+                                      {
+                                          "name":  "cybersand_native.windows.x86_64.dll",
+                                          "path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll"
+                                      },
+                                      {
+                                          "name":  "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+                                          "path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+                                      },
+                                      {
+                                          "name":  "VCRUNTIME140.dll",
+                                          "path":  "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\VCRUNTIME140.dll"
+                                      },
+                                      {
+                                          "name":  "clbcatq.dll",
+                                          "path":  "C:\\Windows\\System32\\clbcatq.dll"
+                                      },
+                                      {
+                                          "name":  "sxs.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\sxs.dll"
+                                      },
+                                      {
+                                          "name":  "MSCTF.dll",
+                                          "path":  "C:\\Windows\\System32\\MSCTF.dll"
+                                      },
+                                      {
+                                          "name":  "WinTypes.dll",
+                                          "path":  "C:\\Windows\\System32\\WinTypes.dll"
+                                      },
+                                      {
+                                          "name":  "Windows.Graphics.dll",
+                                          "path":  "C:\\Windows\\System32\\Windows.Graphics.dll"
+                                      },
+                                      {
+                                          "name":  "cfgmgr32.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\cfgmgr32.dll"
+                                      },
+                                      {
+                                          "name":  "PROPSYS.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\PROPSYS.dll"
+                                      },
+                                      {
+                                          "name":  "directxdatabasehelper.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\directxdatabasehelper.dll"
+                                      },
+                                      {
+                                          "name":  "d3d11.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\d3d11.dll"
+                                      },
+                                      {
+                                          "name":  "dcomp.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\dcomp.dll"
+                                      },
+                                      {
+                                          "name":  "d3d10warp.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\d3d10warp.dll"
+                                      },
+                                      {
+                                          "name":  "dxcore.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\dxcore.dll"
+                                      },
+                                      {
+                                          "name":  "XInput1_4.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\XInput1_4.dll"
+                                      },
+                                      {
+                                          "name":  "DEVOBJ.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\DEVOBJ.dll"
+                                      },
+                                      {
+                                          "name":  "SETUPAPI.DLL",
+                                          "path":  "C:\\Windows\\System32\\SETUPAPI.DLL"
+                                      },
+                                      {
+                                          "name":  "WINTRUST.dll",
+                                          "path":  "C:\\Windows\\System32\\WINTRUST.dll"
+                                      },
+                                      {
+                                          "name":  "MSASN1.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\MSASN1.dll"
+                                      },
+                                      {
+                                          "name":  "textinputframework.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\textinputframework.dll"
+                                      },
+                                      {
+                                          "name":  "d3dcompiler_47.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\d3dcompiler_47.dll"
+                                      },
+                                      {
+                                          "name":  "CRYPTSP.dll",
+                                          "path":  "C:\\Windows\\SYSTEM32\\CRYPTSP.dll"
+                                      }
+                                  ],
+    "arguments":  [
+                      "--audio-driver",
+                      "Dummy",
+                      "--rendering-method",
+                      "gl_compatibility",
+                      "--rendering-driver",
+                      "opengl3_angle",
+                      "--path",
+                      "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot",
+                      "--",
+                      "--workbench"
+                  ],
+    "stdout_path":  "D:\\a\\_temp\\mainline-extracted\\runtime-modules.stdout.log",
+    "stderr_path":  "D:\\a\\_temp\\mainline-extracted\\runtime-modules.stderr.log",
+    "userdata_directory":  "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-package-modules-beb12b453b09418fac46012a74e28094",
+    "enumeration_error_count":  0,
+    "last_enumeration_error":  null,
+    "error":  null,
+    "cleanup":  {
+                    "terminated_owned_process":  true,
+                    "exit_code":  null,
+                    "environment_restored":  true,
+                    "error":  null
+                }
+}

@@ -1,0 +1,31 @@
+{
+  "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "source_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+  "files": [
+    {
+      "path": "godot/tests/test_object_shard_mainline_actor_publication.gd",
+      "git_blob": "6d7bd5aa31dd113e67c8e79b97a411f2840107b0",
+      "bytes": 17302,
+      "sha256": "090a9bb4705363742f11081d3e764cdc6cd8b11e43972fcbae140d151cb3b6fc"
+    },
+    {
+      "path": "godot/tests/test_object_shard_mainline_input_identity.gd",
+      "git_blob": "a5bb156cf30dd5facb7cd1673f95151fe88eeefc",
+      "bytes": 10028,
+      "sha256": "23df19eaef66766e8f6c52906c4e0ec09ef08df70539154d91e8a389e42f0355"
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "git_blob": "9aaf317e33c27e2b89d95241be01fe51c4117b0b",
+      "bytes": 168650,
+      "sha256": "be5a5787e6b3cbaa1a9cbb735f1971757acc038f5ca884e3abfc872a7160c630"
+    },
+    {
+      "path": "godot/tests/support/object_shard_m4_live_input_fixture.gd",
+      "git_blob": "ab82e1e5be92758c2ca6d1971ae781f64c73b6c8",
+      "bytes": 11548,
+      "sha256": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007"
+    }
+  ],
+  "read_scope": "Exact source contract readback only; no application or native execution and no source changes."
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "objectshard-admission-pr-intake-v1",
+  "url": "https://github.com/techrote/cybersand/pull/851",
+  "number": 851,
+  "title": "CYBERSAND — OBJECTSHARD-M4-ADMISSION-001: isolated accepted-main convergence",
+  "body": "## Draft/HOLD — Shard C\n\nMechanical integration checkpoint `7f6563f821afbf6ed105e9247f4f20072dae4338` retains ObjectShard checkpoint `bd00a3f9565815027477b959856a250280bd449f` and accepted main `7b991938a2b66e3d82e062873eac654eada02282` as parents. #845 merged after preflight; exact recursive inventories identified 56 main changes, 1,717 shard changes, four overlaps and 52 disjoint main changes. All 9,151 merged leaf objects verified against intended tree `c4e153e89533939d5509c0403de5e4a5402cf278`. Prepared three-path reconciliation plus accepted #845 workflow and documentation custody changes applied. #848 and unfinished #838/#840 are excluded.\n\nFresh qualification request `3e4ef5cc20745ab0ae41e1276fba8185327bebce`: branch-specific focus campaign uses existing exact-source build and graphics custody, native focused sanitizer suites, material and accepted CI controls, eleven physical cases plus import on Linux and Windows (existing ten plus authored-save/reopen). Standard Native matrix requested separately. Historical frozen archive and binary provenance remain unchanged; no qualification transfer. Full ordinary GDExtension, fresh extracted delivery and owner physical acceptance remain outstanding. Do not mark Ready, merge, publish a production runtime, or import Shard A/B without explicit reviewed frozen handovers and owner authorization.\n\nFuture intake: pin exact donor heads, compare against the common checkpoint, review overlapping paths and transition ancestry, merge history on this isolated branch only after authorization, rebuild whenever any native/build inputs differ, and rerun all relevant fresh-source receipts. Respect #838/#840 World retirement/receipt ownership seams. The original #797 delivery branch remains unchanged.\n\nNo automated acceptance or owner evaluation claim.",
+  "draft": true,
+  "head": "integration/objectshard-m4-admission-001",
+  "head_sha": "3e4ef5cc20745ab0ae41e1276fba8185327bebce",
+  "base": "main",
+  "base_sha": "7b991938a2b66e3d82e062873eac654eada02282"
+}

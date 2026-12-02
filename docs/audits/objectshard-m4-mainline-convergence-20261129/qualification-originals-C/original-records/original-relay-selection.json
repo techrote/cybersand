@@ -1,0 +1,729 @@
+{
+  "admission": "Requires this observer's natural exit zero, successful terminal report and complete matching relay footer",
+  "bytes": 8935259,
+  "concatenated_original_sha256": "4478cba031b940913bb7052965f4c86ec9c724f8e78d420e45b2ba0319a19ae5",
+  "file_count": 101,
+  "files": [
+    {
+      "bytes": 87121,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/m4_workbench_tower_overview_render-artifacts/tower-overview.png",
+      "role": "original-rendered-PNG",
+      "sha256": "41198dff3bceb99366305f54f4646e1ae2317b1ef1b2071392de5f6729c360ff"
+    },
+    {
+      "bytes": 93174,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-editing_yard.png",
+      "role": "original-rendered-PNG",
+      "sha256": "5c9ea25c08b10a9871ed5f6f17a6d286bb647ef77d3081be442c782a08c7fadd"
+    },
+    {
+      "bytes": 93681,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-perforated.png",
+      "role": "original-rendered-PNG",
+      "sha256": "a021b436b8bed30fa30b03625283c55795bdf70d85f76de2ed574e2e9bdb8b54"
+    },
+    {
+      "bytes": 84931,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-weathered.png",
+      "role": "original-rendered-PNG",
+      "sha256": "fe9daa5c9397d2d90c27422f03b326f20d44df749a441546fab921220a6a1df8"
+    },
+    {
+      "bytes": 9800,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-000-owner-1-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "4a95e84ed736cd1d15d159726f826145949687da310cd1b58c706c5fabc0b9c1"
+    },
+    {
+      "bytes": 0,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-000-parcels-float64.bin",
+      "role": "original-parcel-float64-bytes",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524288,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-000-rendered-rg8.bin",
+      "role": "original-RG8-material-plane",
+      "sha256": "21128494a8a6784dc71d6742b17f8a518ab313791fa274e1420fa7a60d7616cf"
+    },
+    {
+      "bytes": 262144,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-000-stored-materials.bin",
+      "role": "original-stored-material-plane",
+      "sha256": "e2f18686731b10eb6a467df9bac9f7f355d97093f76876cee399ee6abd72c4c2"
+    },
+    {
+      "bytes": 9800,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-001-owner-1-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "1d22e1f8e018707a01f61951bfdf3b6e616501fc47ed85c035e70063405a4983"
+    },
+    {
+      "bytes": 0,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-001-parcels-float64.bin",
+      "role": "original-parcel-float64-bytes",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524288,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-001-rendered-rg8.bin",
+      "role": "original-RG8-material-plane",
+      "sha256": "21128494a8a6784dc71d6742b17f8a518ab313791fa274e1420fa7a60d7616cf"
+    },
+    {
+      "bytes": 262144,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-001-stored-materials.bin",
+      "role": "original-stored-material-plane",
+      "sha256": "e2f18686731b10eb6a467df9bac9f7f355d97093f76876cee399ee6abd72c4c2"
+    },
+    {
+      "bytes": 7056,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-002-owner-1-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "60a1db2c477625addc1cda92dc000c2222c98d9c1a8658c4d258c2c309dfe9b3"
+    },
+    {
+      "bytes": 0,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-002-parcels-float64.bin",
+      "role": "original-parcel-float64-bytes",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524288,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-002-rendered-rg8.bin",
+      "role": "original-RG8-material-plane",
+      "sha256": "13a3b119b841c54718f81300f7668005a0a3847700651d77d7dae69ad41c7a59"
+    },
+    {
+      "bytes": 262144,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-002-stored-materials.bin",
+      "role": "original-stored-material-plane",
+      "sha256": "6bacee36fcb9cdcac9632b788cb1aaba416f287458d56ed7dde3f929004a747d"
+    },
+    {
+      "bytes": 81105,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions.log",
+      "role": "original-case-log",
+      "sha256": "375a4e1972dd8aaeb380ff6b13bbfd3799c66805b4668dc4e81a9037ccf3638f"
+    },
+    {
+      "bytes": 88217,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/actor-collapse.png",
+      "role": "original-rendered-PNG",
+      "sha256": "89cb92a998ce11824b8c101f43c4c17e14b7c48e9a0c51da0e038c36bbc20695"
+    },
+    {
+      "bytes": 12446,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-1-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "c1ced8a4759927329db38d6408ffd1922b696e461b654c9447db6f157afcd3a9"
+    },
+    {
+      "bytes": 9,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-2-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "d1011b41944fcb0b06e88406ea65a8acfbe7dbb3e0b2f842798b4ba8d2169628"
+    },
+    {
+      "bytes": 9,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-3-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "d1011b41944fcb0b06e88406ea65a8acfbe7dbb3e0b2f842798b4ba8d2169628"
+    },
+    {
+      "bytes": 9,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-4-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "d1011b41944fcb0b06e88406ea65a8acfbe7dbb3e0b2f842798b4ba8d2169628"
+    },
+    {
+      "bytes": 9,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-5-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "d1011b41944fcb0b06e88406ea65a8acfbe7dbb3e0b2f842798b4ba8d2169628"
+    },
+    {
+      "bytes": 9,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-6-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "d1011b41944fcb0b06e88406ea65a8acfbe7dbb3e0b2f842798b4ba8d2169628"
+    },
+    {
+      "bytes": 0,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-parcels-float64.bin",
+      "role": "original-parcel-float64-bytes",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524288,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-rendered-rg8.bin",
+      "role": "original-RG8-material-plane",
+      "sha256": "338587f45612f9a7abbeae2789eead901a6c04532c8882a8d859fc5cb86dfe68"
+    },
+    {
+      "bytes": 262144,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-stored-materials.bin",
+      "role": "original-stored-material-plane",
+      "sha256": "475dac64af73e7ef86f5927cd26fc8b0e03c889c6372427ca83c3419d78060fa"
+    },
+    {
+      "bytes": 77489,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication.log",
+      "role": "original-case-log",
+      "sha256": "8bcb66c9d02326a8c1668266675833e204725daa9d5db37c905ce595218894c4"
+    },
+    {
+      "bytes": 78911,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/capacity-sixteen-and-actor.png",
+      "role": "original-rendered-PNG",
+      "sha256": "1305a63dd375754032a8ea48a797637a083e7a08e1e3b0ed40609a78ba2cf094"
+    },
+    {
+      "bytes": 190,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-1-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-10-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-11-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-12-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-13-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-14-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-15-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-16-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-2-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-3-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-4-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-5-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-6-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-7-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-8-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-9-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 0,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-parcels-float64.bin",
+      "role": "original-parcel-float64-bytes",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524288,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-rendered-rg8.bin",
+      "role": "original-RG8-material-plane",
+      "sha256": "aa0849730b744b88f589f7d213df876398f2f065d8ab1fa80f7d320cf427054c"
+    },
+    {
+      "bytes": 262144,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-stored-materials.bin",
+      "role": "original-stored-material-plane",
+      "sha256": "a97567dde2492fb907401b9af357e0358a351b2c3691670413f63e66a35afbe1"
+    },
+    {
+      "bytes": 190,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-1-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "1b63480c19530b634ee750412990472f682aaefc67430137535b63e5a5fb86d9"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-10-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-11-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-12-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-13-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-14-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-15-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-16-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-2-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-3-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-4-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-5-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-6-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-7-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-8-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-9-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 0,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-parcels-float64.bin",
+      "role": "original-parcel-float64-bytes",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524288,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-rendered-rg8.bin",
+      "role": "original-RG8-material-plane",
+      "sha256": "aa0849730b744b88f589f7d213df876398f2f065d8ab1fa80f7d320cf427054c"
+    },
+    {
+      "bytes": 262144,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-stored-materials.bin",
+      "role": "original-stored-material-plane",
+      "sha256": "a97567dde2492fb907401b9af357e0358a351b2c3691670413f63e66a35afbe1"
+    },
+    {
+      "bytes": 190,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-1-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "d89ac2e329f77a15b2d0cd00e5ee07a138166fe33f1d3a734a135ef6cf715095"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-10-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-11-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-12-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-13-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-14-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-15-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-16-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-17-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-3-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-4-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-5-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-6-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-7-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-8-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 100,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-9-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+    },
+    {
+      "bytes": 0,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-parcels-float64.bin",
+      "role": "original-parcel-float64-bytes",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524288,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-rendered-rg8.bin",
+      "role": "original-RG8-material-plane",
+      "sha256": "7a6c28cbabbfb558bbbea41a374b2ec5603c62922d918422432240edde8870c1"
+    },
+    {
+      "bytes": 262144,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-stored-materials.bin",
+      "role": "original-stored-material-plane",
+      "sha256": "e708c304f9517d55b6efc62d556dd57b0d5c3c0422554fe1838994b15a26c354"
+    },
+    {
+      "bytes": 83539,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity.log",
+      "role": "original-case-log",
+      "sha256": "581db25b4381fd591c615dfa15e685a1493f698d3162f384ee5fea803031fc82"
+    },
+    {
+      "bytes": 0,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-000-parcels-float64.bin",
+      "role": "original-parcel-float64-bytes",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524288,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-000-rendered-rg8.bin",
+      "role": "original-RG8-material-plane",
+      "sha256": "f810897a7b9ee41e9e58ff59cd85eb284c6aeaae29d7a3c58ded2b6f0465b3eb"
+    },
+    {
+      "bytes": 262144,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-000-stored-materials.bin",
+      "role": "original-stored-material-plane",
+      "sha256": "792404fcced23fcdc99b99e3cc1368ef29a86ce42db02cac8fb512424255a9c3"
+    },
+    {
+      "bytes": 0,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-001-parcels-float64.bin",
+      "role": "original-parcel-float64-bytes",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524288,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-001-rendered-rg8.bin",
+      "role": "original-RG8-material-plane",
+      "sha256": "96d407675c54793a739bb3f99e50e074eda011a889d6389779bfba2fb911d834"
+    },
+    {
+      "bytes": 262144,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-001-stored-materials.bin",
+      "role": "original-stored-material-plane",
+      "sha256": "e939e2cb84f497f703552a130b88bfb0cfc27991593e08607a40ca5c397dfb4e"
+    },
+    {
+      "bytes": 102192,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/receipt.json",
+      "role": "original-input-identity-receipt",
+      "sha256": "a6c31554c4b465d3a34d4d9186e79c2a3f654406279f7053a8ec2f6d9a0b2158"
+    },
+    {
+      "bytes": 750,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/inventory-000-owner-1-materials.bin",
+      "role": "original-owned-material-plane",
+      "sha256": "fd61fc9ca1788964796c3b7ca92551c98a1cc4450a056cb7f00092436a76d013"
+    },
+    {
+      "bytes": 0,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/inventory-000-parcels-float64.bin",
+      "role": "original-parcel-float64-bytes",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524288,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/inventory-000-rendered-rg8.bin",
+      "role": "original-RG8-material-plane",
+      "sha256": "c1286f3cc59c24cdd6d73a7f3759f69739bd6fe2242e3a2e7b4fc05a279170a7"
+    },
+    {
+      "bytes": 262144,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/inventory-000-stored-materials.bin",
+      "role": "original-stored-material-plane",
+      "sha256": "ec2fc205013a54202332976c3ca83b72fa6d48f9af7d7d1d8b76f022d039d368"
+    },
+    {
+      "bytes": 74824,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/live-sleeping-cuts.png",
+      "role": "original-rendered-PNG",
+      "sha256": "43692e5b89b7913a74bb2e7e015230ad4b0691a4ab539cc90402f235ec6748f9"
+    },
+    {
+      "bytes": 59579,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication.log",
+      "role": "original-case-log",
+      "sha256": "c697ff8da3ddb3270bf3b6abf53223813fe4b643424a358a9c90ad4387ae4fb5"
+    },
+    {
+      "bytes": 21209,
+      "origin": "unchanged original proof ZIP member",
+      "path": "mainline-extracted/runtime-modules.json",
+      "role": "original-Windows-module-observation",
+      "sha256": "c8acb0d4b27c749d135d2a362bbf4ddadcaf5c2f53625b88f662c68db7439562"
+    }
+  ],
+  "inventory_count": 10,
+  "kind": "observer-metadata",
+  "parcel_bound": "Exact recorded parcel_count times five float64 values; 1MiB transport cap only, not replay of the unavailable live maximum",
+  "proof_artifact": {
+    "bytes": 111981177,
+    "id": 15335229911,
+    "name": "objectshard-mainline-extracted-windows-46302121611-1",
+    "sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f"
+  },
+  "proof_member_inventory_sha256": "cdb4f5824bf0b7099126cea57ab075d3a24481f2327b985c2732e6393a310427",
+  "schema": "objectshard-original-relay-selection-v1",
+  "scope": "Whole unchanged original members for later independent review, not new application observations",
+  "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "source_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594"
+}

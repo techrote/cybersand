@@ -1,0 +1,78 @@
+{
+  "schema": "objectshard-m4-resilience-principal-review-v1",
+  "scope": "Development source comparison, independent native execution and cross-domain review; not full integrated CI or owner acceptance",
+  "integration_at_execution": "f6326af31bae6a1724b3d6e4223c642c0db96a74",
+  "native_independent_execution": {
+    "source_files_byte_matched": 102,
+    "source_digest": "a0e636be167cb23f8c7f982577fe592b7cdab4cc88558c82cfb0efe37bb12853",
+    "same_source_as_integrated_candidate": true,
+    "results": [
+      {
+        "suite": "coordinator",
+        "returncode": 0,
+        "seconds": 24.4887053919997,
+        "binary_sha256": "8a841125368dcbda693e22b5d7e8603d800d13291af1c0ab486a0a63827dd2c4",
+        "log_sha256": "127252cb171b8e293cfb9e9805be9faf24c3a98e9004620356e2f7a1c0f2e301",
+        "tail": [
+          "M4_CONTACT_EXCURSION_HISTORY {\"mode\":2,\"pending\":true,\"exposures\":1,\"predicate\":\"relocation_probe_budget\"}",
+          "M4_RESILIENCE_CONTACT_SEQUENCE {\"cycles\":12,\"distinct_constraints\":24,\"original_segments\":12,\"native_ticks_consumed\":0,\"stale_composition_continuation\":false}",
+          "ObjectShard coordinator: 11556 checks, 0 failures"
+        ]
+      },
+      {
+        "suite": "material_census",
+        "returncode": 0,
+        "seconds": 0.06452496599968072,
+        "binary_sha256": "a520076679cf4f858581c8abfcec3ace1ac4a7aa09759621719833b71b39904e",
+        "log_sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54",
+        "tail": [
+          "22 checks, 0 failures"
+        ]
+      }
+    ],
+    "leak_sanitizer": false
+  },
+  "native_checks": 11578,
+  "full_admission_deferred": true,
+  "owner_accepted": false,
+  "reviewed_recovery_properties": [
+    "Original Rapier interval is not replayed.",
+    "Dedicated native contact journal preserves actual excursion history and commits once.",
+    "Worker continuation carries no second ordinary actor sample.",
+    "Same lease and latest rejected control serial fence every continuation.",
+    "Genuine native applied-pose acknowledgement and actual RID echo precede clock release.",
+    "Post-mutation failure remains held with pending ownership fences."
+  ],
+  "independent_specialist_review": {
+    "motion": "Branch-only automatic campaign deferral reviewed; all Ready/non-Draft/manual/main full admission remains.",
+    "dense_material": "Current Main/worker/native serial, lease, full roster, contact history, actor-sample and hold behavior reviewed against native journal."
+  },
+  "scheduling_change": {
+    "baseline": "c1a10a50728e903f9ea595d71d58762308f15709",
+    "workflows": [
+      ".github/workflows/native.yml",
+      ".github/workflows/gdextension.yml"
+    ],
+    "removed_automatic_push_branch": "integration/objectshard-m4-convergence-20261129",
+    "parsed_comparison": "All jobs and all other triggers unchanged",
+    "original_mainline_request_unchanged": true
+  },
+  "known_development_limitations": [
+    "Local compiler permits documented toolchain drift; no portable Windows build claim.",
+    "LeakSanitizer disabled locally; no new leak pass."
+  ],
+  "resolved_development_failure": {
+    "original": "Ordinary dense Water reconstructed hold at native tick119; first correction exposed resting-rotation guard refusal at120.",
+    "correction": "b91674ce narrow monotone upward floor target with unchanged radial proof and limits",
+    "independent_combined_result": "4590 checks, zero failures, 1429 acknowledged recoveries, no final holds",
+    "physical_log_sha256": "a3c785d9f09fbe021e9b6d88419428f48e45cf619d1038bf880abe1a0359fa46",
+    "formal_windows_qualification": "pending"
+  },
+  "checks": {
+    "actionlint": "passed pinned1.7.12 across all workflows",
+    "ci_provider": "passed",
+    "ci_scheduling": "passed167 workflows",
+    "historical_m11": "passed18 records28 hashes",
+    "retrieval": "7 of7 canonical routes in topK;6 rank1; answer correctness reviewed separately"
+  }
+}

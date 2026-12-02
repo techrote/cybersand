@@ -1,0 +1,135 @@
+{
+  "schema": "objectshard-bounded-original-byte-transport-independent-source-review-v1",
+  "status": "source_approved_conditional_on_root_activation_and_complete_actual_transport",
+  "reviewer": "C /root/qualification",
+  "reviewed_tree": "a4240e0c1483a01e8021567b57c733280a9cd9ec",
+  "parent_commit": "f66bd850410eee1458d9af746b82f3245108603e",
+  "parent_tree": "83ede740ce815de8e56089ec3a7f3bd3293ac710",
+  "files": [
+    {
+      "name": "workflow",
+      "blob": "b84db11be9d61071dd3547bf2c616f9bbd8a0cf2",
+      "bytes": 5070,
+      "sha256": "f286b09607e0c81383782baaa7cdde41a2f69927468c36fe94ff4c67f745910b",
+      "valid": true
+    },
+    {
+      "name": "driver",
+      "blob": "141054110e251b3c119697e26644955969bab0d3",
+      "bytes": 42637,
+      "sha256": "db3ac75b833adbb71aed106aea7ccaff772291bbaf3b7b2b2ace6fce118bf1f6",
+      "valid": true
+    },
+    {
+      "name": "request",
+      "blob": "5f3b9879a815fd16ea25d1814259f57bd48a2590",
+      "bytes": 1365,
+      "sha256": "be296c2a7f9ea358f979312c3e14060aa68fb2352f7412e2f3cd8f15fa16f5fe",
+      "valid": true
+    }
+  ],
+  "tree_review": {
+    "complete_nontruncated_tree_entries": 9542,
+    "parent_entries": 9538,
+    "changed_or_added_blobs": [
+      {
+        "path": ".github/workflows/objectshard-original-byte-transport.yml",
+        "before": null,
+        "after": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b84db11be9d61071dd3547bf2c616f9bbd8a0cf2"
+        }
+      },
+      {
+        "path": ".github/workflows/objectshard-original-byte-transport/request.json",
+        "before": null,
+        "after": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5f3b9879a815fd16ea25d1814259f57bd48a2590"
+        }
+      },
+      {
+        "path": ".github/workflows/objectshard-original-byte-transport/transport.py",
+        "before": null,
+        "after": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "141054110e251b3c119697e26644955969bab0d3"
+        }
+      }
+    ],
+    "all_other_mode_type_oid_records_unchanged": true,
+    "concurrent_document_authority_not_adopted": true
+  },
+  "authority": {
+    "request_ready": false,
+    "root_owns_activation_and_live_branch_lease": true,
+    "no_C_commit_ref_or_dispatch": true,
+    "application_sha": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "application_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+    "application_source_unchanged": true
+  },
+  "original_target": {
+    "observer_source": "45bf21a220f4aeb3de8fb0d43ddec5214220118a",
+    "run_id": 46332659266,
+    "job_id": 141565813842,
+    "attempt": 1,
+    "artifact_id": 15339055645,
+    "artifact_bytes": 124752548,
+    "artifact_sha256": "214a3d9104f2ef372a39138da88535941ae3e512f4225e8536a3fe5e9ce06833",
+    "proof_artifact_id": 15335229911,
+    "proof_bytes": 111981177,
+    "proof_sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f"
+  },
+  "source_scope": {
+    "full_driver_lines_read": 733,
+    "imports": "Python standard library only. The sole subprocess helper invokes fixed Git argument arrays. No application checkout/import, original semantic-reader invocation, native/compiler execution, new witness or application requalification.",
+    "source_guards": "Exact push/repository/branch/GITHUB_SHA and executing script/request paths; sole requested parent; exactly three new paths; all three LF working-byte Git blob hashes; driver/workflow SHA pins; source/index/HEAD unchanged after transport.",
+    "provider_guards": "Exact original source/run/attempt/job success plus artifact name/id/size/digest/expiry/run/source; separate original proof metadata pinned to source7c/run46302121611. Token is not forwarded to storage. Whole outer and nested proof size/SHA are checked before selected bytes.",
+    "archive_guards": "Bounded member count, canonical relative paths, casefold duplicate/NUL/alias refusal, no encrypted/nonregular/symlink entries. Original report and selection are CRC-read within512KiB; nested proof is CRC-streamed at exact111981177 bytes and SHA. Every selected original is CRC-read at declared size/SHA.",
+    "original_record_guards": "Successful45bf report and unchanged input/archive flags, all eleven recorded passed scopes, exact application identity. Exact unchanged selection bytes bind report via both selection hash and canonical ordered-row hash. Selected concatenation is recomputed from original proof members.",
+    "selection_source_review": "Compared exact45bf relay writer and frozen fixture0717354b. Actor1/live1/capacity3/creative3/identity2 are ten complete source-defined inventories. Fixture writes zero-based inventory numbers before appending each witness. Four whole logs, identity JSON, module JSON, seven exact PNG paths, each stored/RG8/parcel plane and every originally selected owner plane are retained.",
+    "inventory_limits": "Stored262144B; RG8524288B; up to16 positive distinct owner names and262144B each; parcels multiple40B at most1MiB transport allowance. No claim to replay unavailable live maximum. Complete selected count43..200; total<=24MiB; no arbitrary subset or glob.",
+    "empty_files": "Every zero-byte selected original gets its own file_number, original hash/length/CRC, raw-v1 encoded hash/length0 and exact global offset. Original file population is manifest-defined independently of nonempty payload segment ranges."
+  },
+  "codec_review": {
+    "static_source": "Python uses zero octet plus positive uint32LE run; nonzero octets literal. Exact expected decoded size<=2MiB bounds every allocation, run0/truncation/overflow/short output refuse. Compression selected only when strictly shorter; equality/larger and empty files use raw-v1.",
+    "independent_C_controls": {
+      "controls": 27,
+      "passed": 27,
+      "sha256": "aca8ee8c14c84a62c0bc8467d5725212d5e3351b716276ad6fea2d2f555e859f",
+      "scope": "Pure JavaScript data encoder/decoder vectors and malformed-boundary controls; no Python proposal, application, native or hosted observer execution."
+    },
+    "hosted_controls_pending": "Reviewed eight roundtrip/fallback vectors, two LE identities and eight malformed-input refusals. Their future actual execution is not claimed here.",
+    "representation_only": "Every actual encoded length/hash and decoded original length/hash must still be independently checked. Codec controls do not admit original evidence."
+  },
+  "frame_review": {
+    "payload_segment_bytes": 262144,
+    "max_segment_count": 100,
+    "max_manifest_bytes": 196608,
+    "max_complete_ASCII_frame_bytes": 524288,
+    "decoded_chunk_bytes": 3072,
+    "max_all_original_bytes": 26214400,
+    "gates": "Every segment frame is preflighted before matrix outputs; canonical complete manifest and all raw segment files hash-bound. New prepared artifact is pinned by upload artifact-id/digest, exact current source/run/attempt/name and<=32MiB; every matrix job validates manifest source-file identities, complete file offsets, segment coverage and unique member population.",
+    "ordering": "Numbered manifest file table includes empty originals. File encoded offsets are contiguous; segment offsets cover the full encoded stream, only final segment may be partial. Frame begin/chunks/complete bind manifest/source/run/attempt/original artifact/proof and global offsets; each chunk has explicit byte count and SHA.",
+    "failure": "Transport errors save bounded original error type/text and exit1; no success frame on refusal. Reports are fsync-written before frame emission. Complete prepare and every declared segment natural0/provider success plus all global/file hashes remain required; partial logs cannot establish admission."
+  },
+  "dependencies": {
+    "python": "3.12",
+    "upload_action": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+    "upload_action_manifest_blob": "2a0ecf19e8d0087dd2e5d1785dcf764811e79fae",
+    "outputs_declared": true
+  },
+  "limits_and_preservation": [
+    "This is static source/data-helper approval only; no original selected payload or module/image/RID quantities admitted by this review.",
+    "The exact original successful report, selection and selected raw members will be transported unchanged. Eleven semantic scopes are original45bf outcomes, not a new semantic test.",
+    "The outer/nested whole hash binds unselected proof bytes; this transport independently reads selected members only. The original full inventory hash is preserved and bound, not recomputed over every proof member here.",
+    "Previously failed0973 override reader, successful189 diagnostic, unexecuted V6 and the earlier erroneous eight-inventory gate remain distinct and preserved.",
+    "Three unsuccessful full45bf log transports remain refusals with no decoded content. No more full-log retries are authorized by this approval.",
+    "Concurrent docs-only parent is preserved; its authority and unverified claimed101-file aggregate are not adopted as evidence.",
+    "Root must recheck the actual live lease before activating ready/authority fields. Any code/source or target-pin delta requires renewed review."
+  ],
+  "observed_workloads_executed_by_C": 0
+}

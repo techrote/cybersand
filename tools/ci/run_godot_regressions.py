@@ -32,7 +32,8 @@ DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
 # The Lab compiler and Art's local HTTP fixture run outside the Godot process.
 # Retain their exact inputs in addition to the existing Git/runtime identity.
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
-                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py")
+                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py",
+                "tools/ci/readonly_git.py")
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:
@@ -248,6 +249,39 @@ PERSISTENT_PROFILE_CASES = frozenset({
 })
 
 
+
+# Only these fixtures exercise the mounted optional Structures controls.
+# A bare Workbench and the direct adapter, port and worker tests retain their
+# normal defaults, including an unbound M4 port where the fixture requires it.
+OBJECTSHARD_WORKBENCH_CASES = frozenset({
+    "test_object_shard_mainline_controlled_boundary",
+    "test_object_shard_mainline_input_identity",
+    "test_object_shard_mainline_actor_publication",
+    "test_object_shard_mainline_live_publication",
+    "test_object_shard_mainline_capacity",
+    "test_object_shard_m4_camera_lifecycle", "test_object_shard_m4_remote_barrel",
+    "test_object_shard_m4_brush_revision",
+    "test_object_shard_m4_live_input", "test_object_shard_m4_live_tools",
+    "test_object_shard_m4_live_stress",
+    "test_object_shard_m4_creative_constructions",
+    "test_object_shard_m4_edit_preview_render",
+    "test_object_shard_m4_owner_authored",
+    "test_object_shard_m4_receipt_scheduling",
+    "test_object_shard_m4_workbench_completion", "test_object_shard_m4_material_only_workbench",
+    "test_object_shard_m4_fragment_reabsorption", "test_object_shard_m4_capacity_recovery", "test_object_shard_m4_lifecycle_adverse",
+    "test_object_shard_m4_lifecycle_fuzz", "test_object_shard_m4_completed_sample",
+    "test_object_shard_m4_equipment_completion", "test_object_shard_m4_actor_clock",
+    "test_object_shard_m4_long_burn",
+    "test_object_shard_m4_optional_diagnostics", "test_object_shard_m4_workbench_scene_refusal",
+})
+
+
+def script_case_flags(name: str) -> tuple[str, ...]:
+    flags = ("--script", "res://tests/" + name + ".gd")
+    if name in OBJECTSHARD_WORKBENCH_CASES:
+        flags += ("--", "--objectshard-m4-workbench")
+    return flags
+
 def _case_requires_display(name: str) -> bool:
     return name.endswith("_render") or name in architecture_context.GRAPHICAL_CASES
 
@@ -257,7 +291,7 @@ def discover_cases(root: Path = ROOT) -> list[Case]:
     cases = [
         Case(
             p.stem,
-            ("--script", "res://tests/" + p.name),
+            script_case_flags(p.stem),
             execution_policy.case_seconds(p.stem, _case_requires_display(p.stem),
                 complex_fixture="support/ci_execution_policy.gd" in p.read_text(encoding="utf-8")),
             _weight(p.stem, profile=profile, root=root),
@@ -804,7 +838,10 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
-    if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition"}
+    if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition",
+                     "test_object_shard_mainline_actor_publication", "test_object_shard_mainline_live_publication",
+                     "test_object_shard_mainline_capacity", "test_object_shard_mainline_controlled_boundary",
+                     "test_object_shard_mainline_input_identity"}
             or case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES):
         # These standalone scripts bypass the evaluator launcher. Admit the
         # registered owner settings and keep each process's own evidence.

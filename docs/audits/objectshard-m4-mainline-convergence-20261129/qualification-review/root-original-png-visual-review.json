@@ -1,0 +1,82 @@
+{
+  "schema": "objectshard-original-png-direct-review-v1",
+  "reviewer": "root",
+  "reviewed_at_utc": "2026-11-30T02:03:19Z",
+  "application_sha": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "fresh_execution_run": 46302121611,
+  "fresh_proof_artifact": 15335229911,
+  "transport_run": 46337130023,
+  "transport_source": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+  "selected_aggregate_sha256": "4478cba031b940913bb7052965f4c86ec9c724f8e78d420e45b2ba0319a19ae5",
+  "method": "Seven authenticated original PNG byte strings displayed individually after complete SHA-256/length/ZIP-CRC admission. The prior three-image batch was truncated and is not counted as visual inspection.",
+  "images": [
+    {
+      "path": "mainline-extracted/objectshard/m4_workbench_tower_overview_render-artifacts/tower-overview.png",
+      "bytes": 87121,
+      "sha256": "41198dff3bceb99366305f54f4646e1ae2317b1ef1b2071392de5f6729c360ff",
+      "width": 1028,
+      "height": 578,
+      "directly_displayed_and_reviewed": true,
+      "observation": "Ordinary Workbench controls and bounded viewport are visible. The orange timber tower is visibly tilted beside a low grey plinth, with a labelled passive reference actor on the ground to the right. HUD is paused and shows 1/16 structural bodies."
+    },
+    {
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-editing_yard.png",
+      "bytes": 93174,
+      "sha256": "5c9ea25c08b10a9871ed5f6f17a6d286bb647ef77d3081be442c782a08c7fadd",
+      "width": 1028,
+      "height": 578,
+      "directly_displayed_and_reviewed": true,
+      "observation": "The editing yard shows a brown masonry block with two circular openings at left and a tall two-level timber frame at right above the grey floor. The Workbench status text reports a presented structural erase. Static image does not establish which cells were debited."
+    },
+    {
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-perforated.png",
+      "bytes": 93681,
+      "sha256": "a021b436b8bed30fa30b03625283c55795bdf70d85f76de2ed574e2e9bdb8b54",
+      "width": 1028,
+      "height": 578,
+      "directly_displayed_and_reviewed": true,
+      "observation": "The perforated construction is visible as a brick panel with a regular array of circular openings; the surrounding Workbench and grey floor render. The Workbench status text reports a presented structural erase."
+    },
+    {
+      "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-weathered.png",
+      "bytes": 84931,
+      "sha256": "fe9daa5c9397d2d90c27422f03b326f20d44df749a441546fab921220a6a1df8",
+      "width": 1028,
+      "height": 578,
+      "directly_displayed_and_reviewed": true,
+      "observation": "The weathered construction is a brown timber frame with two columns and three open levels, small irregularities along members, and a passive reference actor at right. The Workbench status text reports a presented structural erase."
+    },
+    {
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/actor-collapse.png",
+      "bytes": 88217,
+      "sha256": "89cb92a998ce11824b8c101f43c4c17e14b7c48e9a0c51da0e038c36bbc20695",
+      "width": 1028,
+      "height": 578,
+      "directly_displayed_and_reviewed": true,
+      "observation": "A tilted timber tower, cyan labelled scripted runner near the floor, passive reference actor, and small airborne yellow material marks are visible together in the Workbench. HUD shows 6/16 structural bodies. A static image does not establish motion, contact, or timing."
+    },
+    {
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/capacity-sixteen-and-actor.png",
+      "bytes": 78911,
+      "sha256": "1305a63dd375754032a8ea48a797637a083e7a08e1e3b0ed40609a78ba2cf094",
+      "width": 1028,
+      "height": 578,
+      "directly_displayed_and_reviewed": true,
+      "observation": "Small separate brown shapes occupy the upper viewport while a cyan scripted runner is visible on the floor at right. HUD explicitly shows 16/16 and a full material-body budget. Shape count is not used as body identity evidence."
+    },
+    {
+      "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/live-sleeping-cuts.png",
+      "bytes": 74824,
+      "sha256": "43692e5b89b7913a74bb2e7e015230ad4b0691a4ab539cc90402f235ec6748f9",
+      "width": 1028,
+      "height": 578,
+      "directly_displayed_and_reviewed": true,
+      "observation": "A short brown fragment rests visually close to the grey floor in the otherwise clear viewport. HUD is paused, shows 1/16 bodies and a presented structural erase. The image alone does not prove sleeping or wake behaviour."
+    }
+  ],
+  "limits": [
+    "Static original frames provide presentation evidence; they do not prove motion, physics sleep, collision installation, native acknowledgement, pause completion, frame timing, or physical acceptance.",
+    "No generated, reconstructed, cropped, or edited images were used.",
+    "Small body details are limited by the original 1028x578 Windows capture. Raw receipts and independent inventory reductions provide the exact semantic checks."
+  ]
+}

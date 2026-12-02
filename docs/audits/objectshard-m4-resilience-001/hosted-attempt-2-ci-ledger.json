@@ -1,0 +1,340 @@
+{
+  "schema": "objectshard-resilience-ci-ledger-v1",
+  "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+  "scope": "All non-skipped workflows triggered by second mission publication, including automatic PR checks. Elapsed job seconds are wall time, not provider billing.",
+  "focused_seconds": 1615,
+  "automatic_pr_seconds": 4840,
+  "total_seconds": 6455,
+  "runs": [
+    {
+      "id": 46361413433,
+      "name": "Native source-scope advisory (report only)",
+      "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/46361413433",
+      "jobs": [
+        {
+          "id": 141657181136,
+          "name": "exact-source report-only Native scope",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:46Z",
+          "completed_at": "2026-11-30T05:43:14Z",
+          "elapsed_seconds": 28
+        }
+      ],
+      "elapsed_job_seconds": 28
+    },
+    {
+      "id": 46361413381,
+      "name": "Architectural Generator A+B source qualification",
+      "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/46361413381",
+      "jobs": [
+        {
+          "id": 141657180667,
+          "name": "GEN-007 fail-closed four-file publication guards",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:46Z",
+          "completed_at": "2026-11-30T05:43:13Z",
+          "elapsed_seconds": 27
+        },
+        {
+          "id": 141657182786,
+          "name": "Explicit SWARM-004 manual qualification route",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T05:42:44Z",
+          "completed_at": "2026-11-30T05:42:44Z",
+          "elapsed_seconds": 0
+        },
+        {
+          "id": 141657351120,
+          "name": "Windows graphical owner workflow and packaged re-execution",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T05:43:14Z",
+          "completed_at": "2026-11-30T05:43:13Z",
+          "elapsed_seconds": 0
+        },
+        {
+          "id": 141657351168,
+          "name": "Linux native GEN-007 and graphical Workbench",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T05:43:14Z",
+          "completed_at": "2026-11-30T05:43:13Z",
+          "elapsed_seconds": 0
+        },
+        {
+          "id": 141657351509,
+          "name": "Pinned source-matched Windows DLL",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T05:43:14Z",
+          "completed_at": "2026-11-30T05:43:13Z",
+          "elapsed_seconds": 0
+        },
+        {
+          "id": 141657351978,
+          "name": "Atomically retain only two qualified native libraries and two provenance records",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T05:43:14Z",
+          "completed_at": "2026-11-30T05:43:13Z",
+          "elapsed_seconds": 0
+        }
+      ],
+      "elapsed_job_seconds": 27
+    },
+    {
+      "id": 46361413482,
+      "name": "World-art integrated preview real GUI qualification",
+      "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/46361413482",
+      "jobs": [
+        {
+          "id": 141657182581,
+          "name": "windows-angle",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:47Z",
+          "completed_at": "2026-11-30T05:44:59Z",
+          "elapsed_seconds": 132
+        },
+        {
+          "id": 141657182870,
+          "name": "linux-opengl-llvmpipe",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:47Z",
+          "completed_at": "2026-11-30T05:44:19Z",
+          "elapsed_seconds": 92
+        }
+      ],
+      "elapsed_job_seconds": 224
+    },
+    {
+      "id": 46361413478,
+      "name": "Native",
+      "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/46361413478",
+      "jobs": [
+        {
+          "id": 141657181037,
+          "name": "candidate_asan",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:47Z",
+          "completed_at": "2026-11-30T05:43:45Z",
+          "elapsed_seconds": 58
+        },
+        {
+          "id": 141657181175,
+          "name": "windows_msvc",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:47Z",
+          "completed_at": "2026-11-30T05:44:06Z",
+          "elapsed_seconds": 79
+        },
+        {
+          "id": 141657181212,
+          "name": "baseline_original_ubsan",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:46Z",
+          "completed_at": "2026-11-30T05:43:49Z",
+          "elapsed_seconds": 63
+        },
+        {
+          "id": 141657181226,
+          "name": "candidate_ubsan",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:46Z",
+          "completed_at": "2026-11-30T05:43:45Z",
+          "elapsed_seconds": 59
+        }
+      ],
+      "elapsed_job_seconds": 259
+    },
+    {
+      "id": 46361413488,
+      "name": "Documentation and provenance",
+      "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/46361413488",
+      "jobs": [
+        {
+          "id": 141657181257,
+          "name": "consistency",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:47Z",
+          "completed_at": "2026-11-30T05:51:49Z",
+          "elapsed_seconds": 542
+        }
+      ],
+      "elapsed_job_seconds": 542
+    },
+    {
+      "id": 46361413293,
+      "name": "World-art integrated unattended capture qualification",
+      "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/46361413293",
+      "jobs": [
+        {
+          "id": 141657180621,
+          "name": "windows-angle",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:46Z",
+          "completed_at": "2026-11-30T05:53:59Z",
+          "elapsed_seconds": 673
+        },
+        {
+          "id": 141657180976,
+          "name": "linux-opengl-llvmpipe",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:47Z",
+          "completed_at": "2026-11-30T05:47:53Z",
+          "elapsed_seconds": 306
+        }
+      ],
+      "elapsed_job_seconds": 979
+    },
+    {
+      "id": 46361413402,
+      "name": "Art Workbench collaborative qualification",
+      "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/46361413402",
+      "jobs": [
+        {
+          "id": 141657218390,
+          "name": "Identify separately registered mergedown campaign",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:53Z",
+          "completed_at": "2026-11-30T05:43:24Z",
+          "elapsed_seconds": 31
+        },
+        {
+          "id": 141657409335,
+          "name": "Verify application qualification source",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:43:26Z",
+          "completed_at": "2026-11-30T05:43:58Z",
+          "elapsed_seconds": 32
+        },
+        {
+          "id": 141657601676,
+          "name": "Windows 4.7 collaborative Art and installed evaluator",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-11-30T05:44:00Z",
+          "completed_at": "2026-11-30T06:15:03Z",
+          "elapsed_seconds": 1863
+        },
+        {
+          "id": 141657601691,
+          "name": "Linux 4.7 native and displayed collaborative Art",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:44:01Z",
+          "completed_at": "2026-11-30T05:58:16Z",
+          "elapsed_seconds": 855
+        }
+      ],
+      "elapsed_job_seconds": 2781
+    },
+    {
+      "id": 46361405820,
+      "name": "ObjectShard M4 focused resilience and portable evaluator",
+      "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/46361405820",
+      "jobs": [
+        {
+          "id": 141657155346,
+          "name": "Exact candidate runtime linux",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:41Z",
+          "completed_at": "2026-11-30T05:50:28Z",
+          "elapsed_seconds": 467
+        },
+        {
+          "id": 141657155649,
+          "name": "Exact candidate runtime windows",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:42Z",
+          "completed_at": "2026-11-30T05:48:29Z",
+          "elapsed_seconds": 347
+        },
+        {
+          "id": 141657155654,
+          "name": "Focused native contact displacement and sanitizers",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:42:42Z",
+          "completed_at": "2026-11-30T05:45:17Z",
+          "elapsed_seconds": 155
+        },
+        {
+          "id": 141659858527,
+          "name": "Focused Windows physics and complete portable package",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-11-30T05:50:31Z",
+          "completed_at": "2026-11-30T05:56:24Z",
+          "elapsed_seconds": 353
+        },
+        {
+          "id": 141659858583,
+          "name": "Focused actual Linux Workbench and Rapier",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T05:50:31Z",
+          "completed_at": "2026-11-30T05:55:24Z",
+          "elapsed_seconds": 293
+        },
+        {
+          "id": 141661880964,
+          "name": "Independent extracted Windows evaluator",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T05:56:24Z",
+          "completed_at": "2026-11-30T05:56:24Z",
+          "elapsed_seconds": 0
+        }
+      ],
+      "elapsed_job_seconds": 1615
+    }
+  ]
+}

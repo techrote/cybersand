@@ -1,0 +1,335 @@
+{
+  "schema": "objectshard-m4-independent-returned-motion-review-v1",
+  "status": "passed local headless development replay",
+  "source_commit": "0ab94a4c0bf28f37d1c6935f74f003e0e4ff3c5f",
+  "source_tree": "ca0503004270f3f917a87e6c726ad56355b42b78",
+  "source_commit_after": "0ab94a4c0bf28f37d1c6935f74f003e0e4ff3c5f",
+  "native_build_source": "f8aa63de0c8c185d1e544b31f957e010d0505d00",
+  "native_sha256": "1ced4525833c794ad60ef96d735c5e5edbe5a5cc67b8a425a0826a7519818bc9",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "guarded_application_native_driver_inputs": 1761,
+  "separate_native_build_inputs_checked": 128,
+  "physical_owner_accepted": false,
+  "rendered": false,
+  "toolchain_drift_allowed": true,
+  "production_runtime_promotion": false,
+  "wall_seconds": 36.27884227600043,
+  "cases": [
+    {
+      "name": "test_object_shard_m4_fragment_reabsorption",
+      "checks": 149,
+      "failures": [],
+      "natural_completion": true,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 14.647632489000898,
+      "raw_files": 3,
+      "log_sha256": "ff6223512a4fa3ff471f20a91b637bd761c7b0de138d18110c800926a9406ac3"
+    },
+    {
+      "name": "test_object_shard_m4_capacity_recovery",
+      "checks": 394,
+      "failures": [],
+      "natural_completion": true,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 20.54894245200012,
+      "raw_files": 57,
+      "log_sha256": "11184d7043d9cbff8b72e3dc33312a6cb1310af4b968cbf5f031e14e81384565"
+    }
+  ],
+  "findings": [
+    "The mounted ordinary Settle tool completed same-World native credit, actual physical retirement and exact terrain acknowledgment for a 160-cell Wood plank after real falling and queried sleeping floor contact. Final body population was 0 and all 160 Wood cells were native.",
+    "The actual 16-body capacity witness retained a deferred split at saturation, returned one 64-cell settled donor to native ownership (body count 15), resumed play and admitted child 17 from parent 1 into the freed slot (body count 16). Total surviving Wood remained 1088 after one intentional erased cell.",
+    "After capacity reuse, ordinary authored World replacement advanced generation 4 to 5/session 2 to 3 with 0 pending operations. All 60 retained raw inventory files passed the unchanged strict inventory reader."
+  ],
+  "limits": [
+    "Local Linux headless execution does not establish graphical behavior or physical Windows feel.",
+    "The capacity receipt observes the new child immediately after actual admission (pose_serial 0); it does not independently establish an extended post-return trajectory for that new child. The native paired-world causal test separately exercises motion after successful return and re-promotion.",
+    "Native build uses explicitly allowed GCC 14.2 development drift. Pinned final hosted source builds and graphical 24-case qualification, extracted package execution and owner acceptance remain separate."
+  ],
+  "archive": {
+    "path": "originals.tar.gz",
+    "bytes": 155440,
+    "sha256": "6eb2ab1c818332cb6d15410e264de7a30a0c405a19ff256913a8ed352976445c",
+    "members": {
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-000-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "5aa684977ea9ee0e50711f3fd95ec09d944e15bb8e51b373cb72f47aa0081330"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-001-owner-1-materials.bin": {
+        "bytes": 190,
+        "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-002-owner-2-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-003-owner-3-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-004-owner-4-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-005-owner-5-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-006-owner-6-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-007-owner-7-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-008-owner-8-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-009-owner-9-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-010-owner-10-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-011-owner-11-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-012-owner-12-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-013-owner-13-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-014-owner-14-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-015-owner-15-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-016-owner-16-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-017-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-018-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "62fd217829d05151eee8bf5c658ded38ae5deda49a29242de01d91cdf33e75b4"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-019-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "5aa684977ea9ee0e50711f3fd95ec09d944e15bb8e51b373cb72f47aa0081330"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-020-owner-1-materials.bin": {
+        "bytes": 190,
+        "sha256": "1b63480c19530b634ee750412990472f682aaefc67430137535b63e5a5fb86d9"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-021-owner-2-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-022-owner-3-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-023-owner-4-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-024-owner-5-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-025-owner-6-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-026-owner-7-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-027-owner-8-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-028-owner-9-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-029-owner-10-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-030-owner-11-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-031-owner-12-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-032-owner-13-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-033-owner-14-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-034-owner-15-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-035-owner-16-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-036-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-037-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "62fd217829d05151eee8bf5c658ded38ae5deda49a29242de01d91cdf33e75b4"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-038-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "0f53f435610a3e9ef077d26ed6c7e55a4827c780525b0f7cfe0af64ebeff77ae"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-039-owner-1-materials.bin": {
+        "bytes": 190,
+        "sha256": "d89ac2e329f77a15b2d0cd00e5ee07a138166fe33f1d3a734a135ef6cf715095"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-040-owner-2-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-041-owner-3-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-042-owner-4-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-043-owner-5-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-044-owner-6-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-045-owner-7-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-046-owner-8-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-047-owner-9-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-048-owner-10-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-049-owner-11-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-050-owner-17-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-051-owner-13-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-052-owner-14-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-053-owner-15-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-054-owner-16-materials.bin": {
+        "bytes": 100,
+        "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-055-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run/inventory/test_object_shard_m4_capacity_recovery/inventory-056-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "855f5f828d00d0f8b2914795f8c9dfc300229335113ec35e114681dc2bca9aca"
+      },
+      "run/inventory/test_object_shard_m4_fragment_reabsorption/inventory-000-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "77b492d11f30208efc74c21be764c11d05bc8d34061a36baecd7b0878fc324ff"
+      },
+      "run/inventory/test_object_shard_m4_fragment_reabsorption/inventory-001-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run/inventory/test_object_shard_m4_fragment_reabsorption/inventory-002-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "5fa2763afcf4959eb37b4bfc46d517376c8c00e8ccef92078cb1e299c84e8793"
+      },
+      "run/review.json": {
+        "bytes": 510283,
+        "sha256": "a78088c862a31e4947ad2405417bcb9f34325ff52cdc44c75de70dc9cbc06142"
+      },
+      "run/runner-process-exit.json": {
+        "bytes": 439,
+        "sha256": "f17cb151872106be3a25f0216305309c9b9a074d10f2b5526ed764e3bea96814"
+      },
+      "run/test_object_shard_m4_capacity_recovery.log": {
+        "bytes": 89447,
+        "sha256": "11184d7043d9cbff8b72e3dc33312a6cb1310af4b968cbf5f031e14e81384565"
+      },
+      "run/test_object_shard_m4_fragment_reabsorption.log": {
+        "bytes": 41861,
+        "sha256": "ff6223512a4fa3ff471f20a91b637bd761c7b0de138d18110c800926a9406ac3"
+      },
+      "run/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+        "bytes": 89333,
+        "sha256": "c54c4f81cf28dbb60be7178d0ef4a05e563e1ecbe511035281e313f5883df517"
+      },
+      "run/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.53.31.log": {
+        "bytes": 41747,
+        "sha256": "3769a9a1d274e7c770360b3f5c256dab17f67d24a773c92be390d7a6d46c2701"
+      },
+      "run/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/objectshard-diagnostics/objectshard-2026-12-02-08-53-31-14150485.json": {
+        "bytes": 18273,
+        "sha256": "39463fc87c5b0299624152189dd57e0d5d36ee7456f33be270b97fe72e7d16f7"
+      },
+      "run_return_replays.py": {
+        "bytes": 4979,
+        "sha256": "abfeb6a6cd6647e4c2db93fc22e8e041a272bafacb87a6a388998a654ac7e747"
+      },
+      "runtime-custody.json": {
+        "bytes": 588,
+        "sha256": "b8c83c4fb4518e2c24d2ae49c7e18e99399db9f413e456615500038129982189"
+      }
+    }
+  }
+}

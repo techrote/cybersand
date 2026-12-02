@@ -4,15 +4,96 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-02
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
 
+## ObjectShard M4 cumulative admission closure — 2026-12-02
+
+The current [admission-closure candidate](../audits/objectshard-m4-admission-closure-001/README.md)
+continues #851, integrates qualified #850/#852 source ancestry and reconciles
+accepted main at the recorded intake. Native Acid remains authoritative;
+the narrow Lava event adapter restores existing ignition for detached Wood.
+Sparse overlap clearing preserves dense fallback and all occupancy decisions.
+Actual-engine scenes cover natural cuts, repeated geometry changes, Water,
+granular release and populations 0/1/3/6/12. The explicit campaign now requires
+complete current-source application gates and an independently extracted full
+Windows evaluator. Physical owner acceptance remains pending and separately
+mandatory. Preserve Draft/HOLD, the 32,768 rectangle cap, default-off Structures
+and all historical failed results. No Ready, main merge or runtime publication.
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.
+
+## ObjectShard M4 physical resilience — 2026-11-30
+
+The current [M4-RESILIENCE-001 correction](../operations/objectshard-m4-resilience.md)
+responds to issue #803's two actual owner motion holds. Small-fragment Fire
+validation, bounded dense-material relocation and explicit physical contact
+continuation are being qualified together. Original snapshots and source
+identities remain in the
+[handover](../audits/objectshard-m4-resilience-001/M4-RESILIENCE-001-HANDOVER.md).
+The focused evaluator does not grant full integrated CI or owner acceptance.
+The complete final campaign follows actual corrected-evaluator retesting and
+candidate stabilization. No Ready or merge during this mission; Draft/HOLD and
+Structures off by default remain mandatory. M5 and #800 are excluded.
+
+## ObjectShard M4 accepted-main convergence — 2026-11-29
+
+The [current dedicated integration](../operations/objectshard-mainline-convergence.md)
+joins accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c` with preserved
+M4 #754 `ccdfbfbe2ba12da2cdb6487efbf74bb3df303b0b`. Accepted PUBPRES publication
+and physical Actor Compose remain authoritative alongside structural material
+ownership. RAMCACHE and layered Strata keep explicit structural-owner refusal
+boundaries. The [integration ledger](../audits/objectshard-m4-mainline-convergence-20261129/README.md)
+records fresh source-specific qualification. Draft/HOLD, physical Windows
+acceptance and M5's separate successor scope remain unchanged.
+
+The [30 November acceptance-closure decision](../audits/objectshard-m4-mainline-convergence-20261129/acceptance-closure.md)
+records the three independent specialist dispositions for qualified application
+`7c247eb927c474c33d4fb7fd9e16697e3b959f67`. The 27-job delivery, source-matched
+runtimes, supplemental enabled structural LSan and corrected original-receipt
+observation are complete. Actual owner physical acceptance and applicable final
+admission checks remain required. Conditional merge authority is explicit;
+neither a merge nor mainline acceptance is claimed, and Structures stays off by
+default. The original #754 lineage and all failed evidence remain preserved.
+
+## ObjectShard M4 live structural editing — 2026-11-28
+
+The opt-in [M4 live-edit candidate](../research/objectshard-m4-workbench.md) is
+qualified at application `ba6d8de45bd4d38717d92bdece7153bff115c0f0`; PR #754 remains
+**Draft/HOLD**. The owner positively physically evaluated the frozen live-edit application; the reconciled mainline source is undergoing independent merge qualification.
+[Campaign 46125028803](https://github.com/techrote/cybersand/actions/runs/46125028803)
+passes exact-source native and ordinary Workbench gates on Linux/Windows, plus
+a fresh Windows execution of the actual uploaded evaluator. Guarded publication
+`302f982943c0e03c30968368da8264cfb3c431ce` installs the two validated runtimes and provenance files only.
+The [delivery ledger](../audits/objectshard-m4-live-edit-20261128/README.md) binds
+all source, package, native, publication and independent review identities.
+
+Bounded one-owner native batches now power the unified eraser, swept radius
+controls, precision cutting, Slice, Drill, seeded Weathering and Area ignition.
+Visible material remains editable through ordinary supports, collapse and
+sleeping fragments, while native World/worker authority and Main Rapier ownership
+are retained. The [owner guide](../operations/objectshard-workbench-playtest.md)
+covers nine authored starts and the twelve-step evaluation route. Saving is
+construction reconstruction, not a live rigid-body checkpoint.
+
+Native batching avoids repeated reconstruction, but the matched inactive-edit
+moving-tower medians are 4.60%/6.45% lower in this short Linux campaign; the
+[performance finding](../audits/objectshard-m4-live-edit-20261128/performance-results.md)
+remains unresolved. The owner has positively evaluated this frozen live-edit archive; that observation is recorded separately from acceptance of the reconciled source.
+
+Accepted RAMCACHE, Strata Theatre and portable-package work were that
+reconciliation baseline. Shared Workbench ownership boundaries are combined
+explicitly, including refusal of simultaneous layered-Strata and active
+ObjectShard structural ownership. The 29 November successor above adds accepted PUBPRES.
+Combined-source qualification and Windows delivery remain required before
+merger. Impact, repair, welding, stress/fatigue, M5 debris demotion and live
+body saves remain outside this mission. No Ready or default promotion is
+conferred by the candidate.
 
 ## GEN-006 persistent authored areas
 

@@ -1,0 +1,662 @@
+{
+  "author_focused_guard": {
+    "actual_collision_controls": "Two genuine solver intervals in each of three new cases: two exact tangential contacts at 240/480 and one rotating contact; all require actual group mutation/readback with zero extra elapsed solver steps.",
+    "checks": 710,
+    "failures": 0,
+    "negative_controls": [
+      "shallow current overlap first moving deeper before a clear endpoint",
+      "remaining endpoint penetration",
+      "competing/uncertain closest initial axis",
+      "clear crossing with reversed endpoint order",
+      "near-tangent inexact endpoint sum",
+      "all previous current-actor, stale-observation, geometry/shape, floor provenance, source and budget controls"
+    ],
+    "recorded_departure_certificates": [
+      {
+        "axis": [
+          0.999999999171752,
+          -4.07000661315904e-05
+        ],
+        "derivative_allowance": 1.88314925526506e-08,
+        "endpoint_separation_margin": 4.37813384158843e-06,
+        "initial_depth": 0.000316189118734655,
+        "initial_directed_gap": -0.000316189118734655,
+        "minimum_depth_axis": true,
+        "minimum_separating_derivative": 0.000320529987774296,
+        "new_contact": false,
+        "ok": true,
+        "order": 1,
+        "outcome": "ExistingActualPairSeparates",
+        "rounding_allowance": 1.53928080102554e-10,
+        "subdivisions_added": 0
+      },
+      {
+        "axis": [
+          0.999999999171752,
+          -4.07000661315904e-05
+        ],
+        "derivative_allowance": 2.01743896418602e-08,
+        "endpoint_separation_margin": 4.37813364263646e-06,
+        "initial_depth": 0.000255206852244783,
+        "initial_directed_gap": -0.000255206852244783,
+        "minimum_depth_axis": true,
+        "minimum_separating_derivative": 0.000259550256312846,
+        "new_contact": false,
+        "ok": true,
+        "order": 1,
+        "outcome": "ExistingActualPairSeparates",
+        "rounding_allowance": 1.54098610359136e-10,
+        "subdivisions_added": 0
+      },
+      {
+        "axis": [
+          0.999999999171752,
+          -4.07000661315904e-05
+        ],
+        "derivative_allowance": 2.15949816631499e-08,
+        "endpoint_separation_margin": 4.37813347210621e-06,
+        "initial_depth": 0.000194224585669645,
+        "initial_directed_gap": -0.000194224585669645,
+        "minimum_depth_axis": true,
+        "minimum_separating_derivative": 0.000198570450676951,
+        "new_contact": false,
+        "ok": true,
+        "order": 1,
+        "outcome": "ExistingActualPairSeparates",
+        "rounding_allowance": 1.54269140615719e-10,
+        "subdivisions_added": 0
+      },
+      {
+        "axis": [
+          0.999999999171752,
+          -4.07000661315904e-05
+        ],
+        "derivative_allowance": 2.30794013971889e-08,
+        "endpoint_separation_margin": 4.37813323263761e-06,
+        "initial_depth": 0.00013324231915135,
+        "initial_directed_gap": -0.00013324231915135,
+        "minimum_depth_axis": true,
+        "minimum_separating_derivative": 0.000137590581498272,
+        "new_contact": false,
+        "ok": true,
+        "order": 1,
+        "outcome": "ExistingActualPairSeparates",
+        "rounding_allowance": 1.54537030926348e-10,
+        "subdivisions_added": 0
+      },
+      {
+        "axis": [
+          0.999999999171752,
+          -4.07000661315904e-05
+        ],
+        "derivative_allowance": 2.38159952368586e-08,
+        "endpoint_separation_margin": 4.37813306210735e-06,
+        "initial_depth": 0.000102751806338119,
+        "initial_directed_gap": -0.000102751806338119,
+        "minimum_depth_axis": true,
+        "minimum_separating_derivative": 0.000107085645890715,
+        "new_contact": false,
+        "ok": true,
+        "order": 1,
+        "outcome": "ExistingActualPairSeparates",
+        "rounding_allowance": 1.5470756118293e-10,
+        "subdivisions_added": 0
+      }
+    ],
+    "scope": "Bridge-local actual Rapier controls plus mathematical certificates; synthetic native refusal values are clearly labelled in the test. Genuine native join is listed separately."
+  },
+  "ci_runs_triggered_by_specialist": 0,
+  "development_failures_preserved": {
+    "coverage_probe": "30 checks / 2 coverage failures expected actual positive overlap in two rotating box cases that instead ended separated. Final tests truthfully require their clear/tangent certificates; genuine positive-departure execution comes from C fixed recipe. These mutable scratch probes are not source-bound qualification claims.",
+    "tangency_probe": "12 checks / 2 failures exposed exact tangent pairs rejected by generic roundoff subtraction; retained as development evidence."
+  },
+  "durable_logs": {
+    "motion-contact-after-workbench.log.gz": {
+      "gzip_bytes": 89434,
+      "gzip_mtime": 0,
+      "gzip_sha256": "d5dc12fc0b62c2733b917349311a3e45016aa556ec255bda05197c0d6cd4b83c",
+      "path": "docs/audits/objectshard-m4-resilience-001/logs/motion-contact-after-workbench.log.gz",
+      "raw_bytes": 2020992,
+      "raw_sha256": "e0b8200857160417799becca3b57a661d5fc39fb2e9a76f1a6f612e27b1d9199",
+      "receipts": [
+        {
+          "checks": 116,
+          "failures": 0,
+          "schema": "objectshard-m4-coupled-recovery-v1"
+        }
+      ],
+      "source_preserved_at": "qualification-evidence/coupled-fixed-pair-departure-1/probe.log"
+    },
+    "motion-contact-before-workbench.log.gz": {
+      "gzip_bytes": 43391,
+      "gzip_mtime": 0,
+      "gzip_sha256": "375a0fee93e08e32c451c058b1e16b8c51a5c29fedd98ce6654cb3fc2a9e0743",
+      "path": "docs/audits/objectshard-m4-resilience-001/logs/motion-contact-before-workbench.log.gz",
+      "raw_bytes": 789823,
+      "raw_sha256": "62ee8f48e198da8e49e1678ffb88bbc209f04179848070741e22f4e2bec1116c",
+      "receipts": [
+        {
+          "checks": 59,
+          "failures": 1,
+          "schema": "objectshard-m4-coupled-recovery-v1"
+        }
+      ],
+      "source_preserved_at": "qualification-evidence/coupled-fixed-pair-after-1/probe.log"
+    },
+    "motion-contact-development-coverage-refusal.log.gz": {
+      "gzip_bytes": 3320,
+      "gzip_mtime": 0,
+      "gzip_sha256": "a406dc0cc676909c0867dfab45357de37b064da6935509e104eb5bddb95f3be1",
+      "path": "docs/audits/objectshard-m4-resilience-001/logs/motion-contact-development-coverage-refusal.log.gz",
+      "raw_bytes": 25649,
+      "raw_sha256": "0c139406bacd869a4ce626275a988c831e8e192d9de0b1c4477503a92a90397c",
+      "receipts": [
+        {
+          "checks": 30,
+          "failures": 2,
+          "schema": "objectshard-m4-constraint-bridge-v1"
+        }
+      ],
+      "source_preserved_at": "motion-evidence/departing-contact-probe-03.log"
+    },
+    "motion-contact-development-tangency-refusal.log.gz": {
+      "gzip_bytes": 2205,
+      "gzip_mtime": 0,
+      "gzip_sha256": "cba05a68932ea60e8984d9c27f031ddce4958f865ee8c92ab281c448b03882ec",
+      "path": "docs/audits/objectshard-m4-resilience-001/logs/motion-contact-development-tangency-refusal.log.gz",
+      "raw_bytes": 9933,
+      "raw_sha256": "aab2c01c3f7dbedddeaa49da2280efcea9de37f809450c7ea0fc6cba94f4609f",
+      "receipts": [
+        {
+          "checks": 12,
+          "failures": 2,
+          "schema": "objectshard-m4-constraint-bridge-v1"
+        }
+      ],
+      "source_preserved_at": "motion-evidence/departing-contact-probe-01.log"
+    },
+    "motion-contact-guard-710.log.gz": {
+      "gzip_bytes": 6662,
+      "gzip_mtime": 0,
+      "gzip_sha256": "30ff8aea6a30dd6e7220c8fc14d63175c5e5df4ee4044b8f41509d1c48d289b7",
+      "path": "docs/audits/objectshard-m4-resilience-001/logs/motion-contact-guard-710.log.gz",
+      "raw_bytes": 76133,
+      "raw_sha256": "6b74b652f48060ace92724ccebbca4d50a1392335a5da63ace44d25f5522a826",
+      "receipts": [
+        {
+          "checks": 710,
+          "failures": 0,
+          "schema": "objectshard-m4-constraint-bridge-v1"
+        }
+      ],
+      "source_preserved_at": "motion-evidence/departing-contact-full-01.log"
+    },
+    "motion-contact-guard-independent-710.log.gz": {
+      "gzip_bytes": 6662,
+      "gzip_mtime": 0,
+      "gzip_sha256": "2cbd13337f84424c41e13aa25b8cf1a1f94ace4ecfdc6d01616c8692ab37e965",
+      "path": "docs/audits/objectshard-m4-resilience-001/logs/motion-contact-guard-independent-710.log.gz",
+      "raw_bytes": 76133,
+      "raw_sha256": "e3132570486e6905bb04ecf9e138d5bb13dcbcbcf3b30d07be09c1734562d164",
+      "receipts": [
+        {
+          "checks": 710,
+          "failures": 0,
+          "schema": "objectshard-m4-constraint-bridge-v1"
+        }
+      ],
+      "source_preserved_at": "qualification-evidence/coupled-final-nine/test_object_shard_m4_constraint_bridge/engine.log"
+    },
+    "motion-contact-three-worlds-workbench.log.gz": {
+      "gzip_bytes": 291349,
+      "gzip_mtime": 0,
+      "gzip_sha256": "886cd9cce24703c31f7cfe440e0186889c9de44ebbfd21788cc66744db666bf5",
+      "path": "docs/audits/objectshard-m4-resilience-001/logs/motion-contact-three-worlds-workbench.log.gz",
+      "raw_bytes": 6899577,
+      "raw_sha256": "c2047cc2f2a80ab5fe9618a870bb46a889482636645b5540c848a7db2cfa70e0",
+      "receipts": [
+        {
+          "checks": 339,
+          "failures": 0,
+          "schema": "objectshard-m4-coupled-recovery-v1"
+        }
+      ],
+      "source_preserved_at": "qualification-evidence/coupled-fixed-pair-three-worlds-1/probe.log"
+    },
+    "motion-coupled-external-after.log.gz": {
+      "gzip_bytes": 1421,
+      "gzip_mtime": 0,
+      "gzip_sha256": "802f4eeab0e34fe0e91dbf06ffd9b03a5c778367a386a81e58d78a4475c9f640",
+      "path": "docs/audits/objectshard-m4-resilience-001/logs/motion-coupled-external-after.log.gz",
+      "raw_bytes": 4545,
+      "raw_sha256": "6a81c084042e02dca93b41191c7ce29a417c13d0df42f3b60550cae394ee0059",
+      "receipts": [
+        {
+          "checks": 11,
+          "failures": 0,
+          "schema": "objectshard-m4-constraint-bridge-v1"
+        }
+      ],
+      "source_preserved_at": "motion-evidence/coupled-external-after-final.log"
+    },
+    "motion-coupled-external-before.log.gz": {
+      "gzip_bytes": 1014,
+      "gzip_mtime": 0,
+      "gzip_sha256": "90bd0bc35374cb436fef97db65383fb402e39c80d0b84b23de6bb850b279e173",
+      "path": "docs/audits/objectshard-m4-resilience-001/logs/motion-coupled-external-before.log.gz",
+      "raw_bytes": 2025,
+      "raw_sha256": "1a085f78541fad027f5279a0bbf2dc24ab767452b3f7eb429459a610f4cd0590",
+      "receipts": [
+        {
+          "checks": 6,
+          "failures": 1,
+          "schema": "objectshard-m4-constraint-bridge-v1"
+        }
+      ],
+      "source_preserved_at": "motion-evidence/coupled-external-before.log"
+    },
+    "motion-coupled-guard-674.log.gz": {
+      "gzip_bytes": 5268,
+      "gzip_mtime": 0,
+      "gzip_sha256": "44c60b1e7db72a24707de552a0df7bf8cf7e0ed44d43e473b96be20641f1cd9d",
+      "path": "docs/audits/objectshard-m4-resilience-001/logs/motion-coupled-guard-674.log.gz",
+      "raw_bytes": 57833,
+      "raw_sha256": "192b5d26837fe05948257c9600805a5c3cf61961ae8154a220dedf2c2e53581b",
+      "receipts": [
+        {
+          "checks": 674,
+          "failures": 0,
+          "schema": "objectshard-m4-constraint-bridge-v1"
+        }
+      ],
+      "source_preserved_at": "motion-evidence/coupled-bridge-budget-final.log"
+    }
+  },
+  "files_sha256": {
+    "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+    "godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+    "godot/tests/test_object_shard_m4_constraint_bridge.gd": "07f86c8780cb56ce69cabe146a38e3eac9ce63dee00016cfb137145b511a4a65"
+  },
+  "implementation": {
+    "exact_tangency": "Only constant identical cardinal unit bases and pure translation. Every endpoint corner reconstruction, coordinate addition and support-gap subtraction must have zero Knuth TwoSum residual. One fixed axis and order must be nonnegative at both endpoints; the support gap is linear. No near-zero tolerance is used.",
+    "existing_contact_departure": "Verified positive initial overlap on every current SAT axis; choose a uniquely certified minimum-depth axis/order; require prior endpoint strictly separated on that same axis. Bound every ordered corner-pair midpoint derivative below by subtracting half the full-interval second-derivative bound and arithmetic allowance. Nonnegative derivatives make the ordered support gap nondecreasing, so existing actual contact cannot deepen.",
+    "preserved": [
+      "No new pair contact or general penetration tolerance.",
+      "Clear or uncertain initial pairs cannot use existing-contact departure.",
+      "No added subdivisions, body capacity, search budget, clocks or actor replay.",
+      "Existing complete current foreign collider guard, native material accounting, original excursion journal and exact group RID readback remain mandatory.",
+      "One aggregate 65,536 pair query/visit budget remains shared across the full attempt."
+    ]
+  },
+  "independent_final_compatibility": {
+    "all_nine_passed": true,
+    "author": "specialist C",
+    "cases": [
+      {
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_constraint_bridge.gd"
+        ],
+        "checks": 710,
+        "failures": [],
+        "log_sha256": "e3132570486e6905bb04ecf9e138d5bb13dcbcbcf3b30d07be09c1734562d164",
+        "name": "test_object_shard_m4_constraint_bridge",
+        "passed": true,
+        "returncode": 0,
+        "schema": "objectshard-m4-constraint-bridge-v1",
+        "seconds": 0.6676201190002757,
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_motion_recovery.gd"
+        ],
+        "checks": 97,
+        "failures": [],
+        "log_sha256": "7326dda15ba906f519753de49ddd004f97457e3852342039db7a2f4d3ed6aa03",
+        "name": "test_object_shard_m4_motion_recovery",
+        "passed": true,
+        "returncode": 0,
+        "schema": "objectshard-m4-motion-recovery-protocol-v1",
+        "seconds": 2.2718764259989257,
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_completed_sample.gd"
+        ],
+        "checks": 109,
+        "failures": [],
+        "log_sha256": "3ed7cc18df9dd51b53ed1627a0ec95b116a8f1d6d57a46329dd652137bca5992",
+        "name": "test_object_shard_m4_completed_sample",
+        "passed": true,
+        "returncode": 0,
+        "schema": "objectshard-m4-completed-sample-v1",
+        "seconds": 10.253305114998511,
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_resilience_fire.gd"
+        ],
+        "checks": 12805,
+        "failures": [],
+        "log_sha256": "221766adde959b9d9d20d92ac9dbddb0b530df6d2a8dd5aed5f58f9196181b1a",
+        "name": "test_object_shard_m4_resilience_fire",
+        "passed": true,
+        "returncode": 0,
+        "schema": "objectshard-m4-resilience-fire-v1",
+        "seconds": 12.554816719999508,
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_resilience.gd"
+        ],
+        "checks": 4685,
+        "failures": [],
+        "log_sha256": "24625dabfd2650561c7620dee7b6d8313e71c6e8332e08a5a98dc601864f6298",
+        "name": "test_object_shard_m4_resilience",
+        "passed": true,
+        "returncode": 0,
+        "schema": "objectshard-m4-resilience-workbench-v1",
+        "seconds": 108.48905212099999,
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_small_fragment_chain.gd"
+        ],
+        "checks": 8471,
+        "failures": [],
+        "log_sha256": "416b665900c8292d1dde0cf28ec9520f08fb555d808fd92862e77eecd4098dba",
+        "name": "test_object_shard_m4_small_fragment_chain",
+        "passed": true,
+        "returncode": 0,
+        "schema": "objectshard-m4-small-fragment-native-chain-v1",
+        "seconds": 10.06079956999929,
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_sparse_parent_motion.gd"
+        ],
+        "checks": 6223,
+        "failures": [],
+        "log_sha256": "52d1d000a2f8aabbac9ed5d06783eb8a9d8b8f391af9d0d76d5fe8588c1b366a",
+        "name": "test_object_shard_m4_sparse_parent_motion",
+        "passed": true,
+        "returncode": 0,
+        "schema": "objectshard-m4-sparse-parent-motion-v1",
+        "seconds": 6.53696897699956,
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_same_world_physical_chain.gd"
+        ],
+        "checks": 49,
+        "failures": [],
+        "log_sha256": "10502ade11695f0a109adb0fa1c80fbfebf5be067212286766980745f7007917",
+        "name": "test_object_shard_m4_same_world_physical_chain",
+        "passed": true,
+        "returncode": 0,
+        "schema": "objectshard-m4-sameworld-rapier-physical-chain-v1",
+        "seconds": 0.7666566640000383,
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_disabled_input.gd"
+        ],
+        "checks": 11,
+        "failures": [],
+        "log_sha256": "32deb2ab35917365beb05345f59dd5986bf6573f2ae28aa278e67151d26b103c",
+        "name": "test_object_shard_m4_disabled_input",
+        "passed": true,
+        "returncode": 0,
+        "schema": "objectshard-m4-disabled-input-v1",
+        "seconds": 9.156373284999063,
+        "timed_out": false
+      }
+    ],
+    "checks": 33160,
+    "failures": 0,
+    "inputs": {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "files_sha256": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+        "godot/scripts/object_shard_m4_runtime.gd": "f42b3fa5369fb7c86e77397fe03a112d53ac42dcffe2b4d7a0218c7652eab52a",
+        "godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+        "godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+        "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+        "godot/scripts/simulation_worker.gd": "e87de544c5de3a85aa58c1c1d35cfb183ef67f8a453d58f2879b03464f0b7c2d",
+        "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+        "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+        "godot/tests/test_object_shard_m4_completed_sample.gd": "43e88ce4002e98dbcfa1450b02ebce3073212bc26c1163aba225bf1de50d1272",
+        "godot/tests/test_object_shard_m4_constraint_bridge.gd": "07f86c8780cb56ce69cabe146a38e3eac9ce63dee00016cfb137145b511a4a65",
+        "godot/tests/test_object_shard_m4_disabled_input.gd": "3e708a0e83820bab798a71fb5d87edd259df2317d3480db9fa67822f96fd2786",
+        "godot/tests/test_object_shard_m4_motion_recovery.gd": "9cac5f0d9c504c7e4e75368f2fb26ad33faa6654cc6fe8968f956f2693c45733",
+        "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+        "godot/tests/test_object_shard_m4_resilience_fire.gd": "38d42243789c7276b28d3446d2155fe963ce55b10feeac7cb0eac53f7ed7d883",
+        "godot/tests/test_object_shard_m4_same_world_physical_chain.gd": "6221cb7f0a41cda8eea4fe0dc06a12b326f16cc9b3055b8d5b2398dc04d0e8c1",
+        "godot/tests/test_object_shard_m4_small_fragment_chain.gd": "5c5716689acc3c88af81f38936bc6c6d663be0d08f0da9c0a312094206925ef9",
+        "godot/tests/test_object_shard_m4_sparse_parent_motion.gd": "f526c3fad753550ccbbb936cb643960a48b84563ee185e8397dc77e9535dd18d"
+      },
+      "native_build_source": "ae263285",
+      "scope": "Nine original focused cases against final coupled recovery production bytes. Actual pinned Godot4.7/Rapier, GCC14 development native ae263285. Headless local compatibility, not Windows/displayed/final admission. Separate tenth fixed-pair test has its own339/0 exact prior diagnostic-wording input receipt.",
+      "started_unix": 1796026715.3814688
+    },
+    "inputs_sha256": "aeeb6064e977e2c4a774c0e311c0043231ab67991567d33892948480cc1651bf",
+    "inputs_unchanged": true,
+    "receipt_sha256": "48082dff966404c4a54f9e700a764d8c5cd5249fcc259f27186b5087af73599e",
+    "scope": "Pinned Linux Godot/Rapier with development GCC14 native runtime. Protocol case is value-only; actual physical/native cases are individually identified. This is focused development qualification, not Windows or full admission.",
+    "seconds": 161.19706086100086
+  },
+  "independent_join": {
+    "author": "specialist C",
+    "final_bridge_delta": "First and repeated C joined runs used b0e8ecee bridge and the identical final 9baaaeaa helper. Final 3e193718 bridge changes only success diagnostic wording to distinguish separating existing contacts from clear paths; C independently passed the exact final 710-check guard and original nine-case compatibility.",
+    "first_unchanged_external_driver": {
+      "after": "116 checks / 0 failures; 201 semantic ticks, 830 ACK recoveries and a group with 5 explicit departing pairs",
+      "before": "Failed genuine native/physical continuation at tick 127",
+      "external_driver_sha256": "d54fffb86559a52747109b4ba7b380a0afdf5b3495b2a025b02de08e6edbfd45",
+      "inherited_parent_sha256": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+      "recipe_sha256": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+      "source_caveat": "Driver extends unchanged test_object_shard_m4_resilience.gd directly and copies its own group validators/run/finish. Captured but unused future test_object_shard_m4_coupled_recovery.gd changed 626921b6 to c6725f2e while portable qualification was prepared. No complete working-tree identity claim."
+    },
+    "repeated_fixed_portable_fixture": {
+      "acknowledged_recoveries": 2490,
+      "actual_departure_events": 3,
+      "actual_group_events": 6,
+      "checks": 339,
+      "departing_pairs_per_event": 5,
+      "failures": 0,
+      "fresh_worlds": 3,
+      "scope": "Actual Main/Rapier/native execution, full Wood/Water census, actor/native clocks, exact outside-owner state and fresh restore. Development GCC14 native only; no Windows/source-matched hosted credit.",
+      "ticks_per_world": 201
+    }
+  },
+  "joined_input_inventories": {
+    "after": {
+      "argv": [
+        "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "/workspace/scratch/6a8f33b896e6/qualification-evidence/probe_fixed_pair.gd"
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "external_or_selected_driver_sha256": "d54fffb86559a52747109b4ba7b380a0afdf5b3495b2a025b02de08e6edbfd45",
+      "files_sha256": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "godot/main.tscn": "de1039e09ece8ca4bf6a22a995399b897cf8e080f3ac436f33ddd268402aabf1",
+        "godot/project.godot": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+        "godot/scripts/main.gd": "0933d97a85ce4f0b5ef899a8bae4136ecd835f1675de31ada9f8bf0def9abe51",
+        "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+        "godot/scripts/object_shard_m4_runtime.gd": "f42b3fa5369fb7c86e77397fe03a112d53ac42dcffe2b4d7a0218c7652eab52a",
+        "godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+        "godot/scripts/object_shard_physics_bridge.gd": "b0e8eceea9b70f9469c9de5a0f3e84200c1e98025d8fbb84bec5f50ced7c0c9a",
+        "godot/scripts/object_shard_workbench_scenes.gd": "06a1a7908edb180ba4736d64755f331ad062e39cbbf6b94b23bb3ad387468217",
+        "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+        "godot/scripts/simulation_worker.gd": "e87de544c5de3a85aa58c1c1d35cfb183ef67f8a453d58f2879b03464f0b7c2d",
+        "godot/scripts/workbench_setup.gd": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+        "godot/tests/fixtures/object_shard_m4_fixed_eroded_pair.json": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+        "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+        "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+        "godot/tests/test_object_shard_m4_coupled_recovery.gd": "c6725f2e982f17144ad54d57c190e97a8660b414a69f5e42f0c07f698c1a90c1",
+        "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9"
+      },
+      "git_head": "523beac16865ad2f3da8091942b63a07541e6807",
+      "native_build_source": "ae263285",
+      "original_external_recipe_sha256": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+      "original_inputs_sha256": "0e8f01d9cec8547f07f171ac33cc7b4aaa01d4d70f9c4958c44bb71ea70fa330",
+      "scope": "Investigative unchanged first fixed recipe and unchanged actual Main driver, now with frozen guarded monotone contact departure. No final candidate qualification until adversarial controls and repeated joined fixture pass.",
+      "script": "/workspace/scratch/6a8f33b896e6/qualification-evidence/probe_fixed_pair.gd",
+      "started_unix": 1796026337.7424037,
+      "toolchain_scope": "Local development GCC14 native runtime; pinned official Godot4.7 and pinned Rapier. Not formal hosted runtime qualification."
+    },
+    "before": {
+      "external_driver_sha256": "d54fffb86559a52747109b4ba7b380a0afdf5b3495b2a025b02de08e6edbfd45",
+      "files_sha256": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+        "godot/scripts/object_shard_constraint_geometry.gd": "311973c84580aa6d156cfe7574d4aaac51be76cbb6ce672022cf003c8235d34d",
+        "godot/scripts/object_shard_m4_runtime.gd": "f42b3fa5369fb7c86e77397fe03a112d53ac42dcffe2b4d7a0218c7652eab52a",
+        "godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+        "godot/scripts/object_shard_physics_bridge.gd": "a7cd94d4c908a7ca075cebd2a449b89c9e00a50fca0ba84c39c7596ec01e94d3",
+        "godot/scripts/simulation_worker.gd": "e87de544c5de3a85aa58c1c1d35cfb183ef67f8a453d58f2879b03464f0b7c2d",
+        "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+        "godot/tests/test_object_shard_m4_coupled_recovery.gd": "626921b67c2ba8c97bc7b9132ee9ffc9bdd3d1e4a8c5b8eb7300470111946bf5",
+        "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9"
+      },
+      "gdscript_source": "a6e26bd2",
+      "native_build_source": "ae263285",
+      "original_inputs_sha256": "9d6c64605e79cd2801d7a445677527a0db71f9e349f5eeecbe60911268e1635f",
+      "recipe_sha256": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+      "scope": "One first joined trial of fixed paused-authored947/637 eroded components, actual native discovery and Main/Rapier motion. Requires a genuine acknowledged multi-body constraint; no fake poses/proof, no full candidate qualification."
+    },
+    "three_worlds": {
+      "argv": [
+        "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/test_object_shard_m4_coupled_recovery.gd"
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "external_or_selected_driver_sha256": "a6f338bdf722a9de35e8907130b22384b8a1e9b56ba234924b07788611f07640",
+      "files_sha256": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "godot/main.tscn": "de1039e09ece8ca4bf6a22a995399b897cf8e080f3ac436f33ddd268402aabf1",
+        "godot/project.godot": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+        "godot/scripts/main.gd": "0933d97a85ce4f0b5ef899a8bae4136ecd835f1675de31ada9f8bf0def9abe51",
+        "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+        "godot/scripts/object_shard_m4_runtime.gd": "f42b3fa5369fb7c86e77397fe03a112d53ac42dcffe2b4d7a0218c7652eab52a",
+        "godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+        "godot/scripts/object_shard_physics_bridge.gd": "b0e8eceea9b70f9469c9de5a0f3e84200c1e98025d8fbb84bec5f50ced7c0c9a",
+        "godot/scripts/object_shard_workbench_scenes.gd": "06a1a7908edb180ba4736d64755f331ad062e39cbbf6b94b23bb3ad387468217",
+        "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+        "godot/scripts/simulation_worker.gd": "e87de544c5de3a85aa58c1c1d35cfb183ef67f8a453d58f2879b03464f0b7c2d",
+        "godot/scripts/workbench_setup.gd": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+        "godot/tests/fixtures/object_shard_m4_fixed_eroded_pair.json": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+        "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+        "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+        "godot/tests/test_object_shard_m4_coupled_recovery.gd": "a6f338bdf722a9de35e8907130b22384b8a1e9b56ba234924b07788611f07640",
+        "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9"
+      },
+      "git_head": "523beac16865ad2f3da8091942b63a07541e6807",
+      "native_build_source": "ae263285",
+      "original_external_recipe_sha256": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+      "original_inputs_sha256": "bd238e584680d50aa2b9ba5e136d125ec2c890295c26468ad9117af780ae1d75",
+      "scope": "Three fresh ordinary Workbench fixed eroded-pair recipes. Each requires genuine native group ACK with certified actual contact departure, complete independent inventory, exact clocks/outsider state and restore. Development GCC14 native, pinned Godot and Rapier; no final Windows or admission claim.",
+      "script": "res://tests/test_object_shard_m4_coupled_recovery.gd",
+      "started_unix": 1796026444.820131,
+      "toolchain_scope": "Local development GCC14 native runtime; pinned official Godot4.7 and pinned Rapier. Not formal hosted runtime qualification."
+    }
+  },
+  "original_failure": {
+    "limitation": "Original capture has exact scalar origins/angles and integer shapes but raw Transform2D basis serialized only as rounded text. Analytical reconstruction is not exact solver replay; production proof reads actual raw RID basis. Future C capture adds numeric bases.",
+    "maximum_observed_reconstructed_penetration": 0.0003162161262935115,
+    "prior_endpoint_minimum_separation": 0.10757446,
+    "scope": "Actual ordinary Main/worker/Rapier/native fixed947/637 recipe after genuine promotion. Tick127 native displacement exhaustion was followed by a strict internal sweep refusal. Five current rectangle pairs really overlapped; these were not only conservative envelope false positives.",
+    "sha256": "fbe87076e732047bd7652fecc6cba252121335c2fcd5496acbdbc7c7888b2c9d",
+    "source": "qualification-evidence/coupled-fixed-pair-after-1/failure-geometry.json"
+  },
+  "production_parent_commit": "ec9620e0b023822d17c6896939b2785bef82169f",
+  "remaining_gates": [
+    "Fresh pinned Linux/Windows native builds and complete selected focused/extracted evaluator campaign.",
+    "Actual owner physical acceptance and complete final admission campaign remain deferred; Draft/HOLD and no merge."
+  ],
+  "schema": "objectshard-m4-existing-contact-qualification-v1"
+}

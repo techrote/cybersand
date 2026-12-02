@@ -1,0 +1,92 @@
+{
+  "status": "passed_after_lossless_integer_guard",
+  "initial_refusal": {
+    "status": "reader_refused_before_numeric_decode",
+    "reason": "Signed 64-bit identity integers exceed JavaScript safe integer range; ordinary JSON.parse was not used",
+    "application_failure": false,
+    "original_bytes_unchanged": true
+  },
+  "control": {
+    "parsed": {
+      "negative": {
+        "$lossless_integer": "-9223372036854775808"
+      },
+      "positive": {
+        "$lossless_integer": "9223372036854775807"
+      },
+      "safe": 497,
+      "float": 0.5,
+      "literal": "9223372036854775807"
+    },
+    "numeric_audit": {
+      "integer_count": 3,
+      "float_count": 1,
+      "wide_integer_tokens": [
+        "-9223372036854775808",
+        "9223372036854775807"
+      ],
+      "encoding": "Safe integers remain numeric; unsafe integer lexemes retained exactly in tagged objects; original text preserved"
+    }
+  },
+  "actor_integer_audit": {
+    "integer_count": 2073,
+    "float_count": 148,
+    "wide_integer_tokens": [
+      "-9223371595077122522",
+      "-9223371943489567143",
+      "-9223371595077122522",
+      "-9223371943489567143",
+      "-9223371943489567143",
+      "-9223371482351000162",
+      "-9223371944093546938",
+      "-9223371482351000162",
+      "-9223371944093546938",
+      "-9223371482351000162",
+      "-9223371944093546938",
+      "-9223371482351000162",
+      "-9223371944093546938",
+      "-9223371482351000162",
+      "-9223371944093546938"
+    ],
+    "encoding": "Safe integers remain numeric; unsafe integer lexemes retained exactly in tagged objects; original text preserved"
+  },
+  "identity_integer_audit": {
+    "integer_count": 3442,
+    "float_count": 0,
+    "wide_integer_tokens": [
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944949185004",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944949185004",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944949185004",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944949185004",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944949185004",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944949185004",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944378759594",
+      "-9223371944949185004",
+      "-9223371944378759594",
+      "-9223371944378759594"
+    ],
+    "encoding": "Safe integers remain numeric; unsafe integer lexemes retained exactly in tagged objects; original text preserved"
+  },
+  "scope": "Reader-only numeric representation control. The initial safe-integer guard refused before ordinary JSON parsing. Original text bytes were preserved and then decoded using tagged exact signed-integer lexemes. No application assertion or process outcome changed."
+}

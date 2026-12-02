@@ -1,0 +1,1256 @@
+{
+  "base_application": "fca186a5ebbaae34889a4cb17e9fc6671e50c33e",
+  "base_tree": "9373bf00f95d266bcfef26c29d1ca1ab19a60dc6",
+  "cases": [
+    {
+      "after_tick": 206,
+      "before_tick": 25,
+      "clocks_after": {
+        "actor_tick": 204,
+        "intervals": 206,
+        "material_steps": 824,
+        "native_tick": 206,
+        "rapier_steps": 821
+      },
+      "clocks_at_pause": {
+        "actor_tick": 204,
+        "intervals": 205,
+        "material_steps": 821,
+        "native_tick": 205,
+        "rapier_steps": 818
+      },
+      "clocks_before": {
+        "actor_tick": 24,
+        "intervals": 25,
+        "material_steps": 100,
+        "native_tick": 25,
+        "rapier_steps": 97
+      },
+      "floor_open_tick": -1,
+      "held_reason": "",
+      "kind": "water",
+      "motion_recovery_failures": 0,
+      "physical_anchor_count": 0,
+      "small_fragment_travel": 0.0,
+      "thermal_fragment_count": 0
+    },
+    {
+      "after_tick": 206,
+      "before_tick": 25,
+      "clocks_after": {
+        "actor_tick": 204,
+        "intervals": 411,
+        "material_steps": 1644,
+        "native_tick": 206,
+        "rapier_steps": 821
+      },
+      "clocks_at_pause": {
+        "actor_tick": 204,
+        "intervals": 410,
+        "material_steps": 1642,
+        "native_tick": 205,
+        "rapier_steps": 819
+      },
+      "clocks_before": {
+        "actor_tick": 24,
+        "intervals": 230,
+        "material_steps": 920,
+        "native_tick": 25,
+        "rapier_steps": 97
+      },
+      "floor_open_tick": -1,
+      "held_reason": "",
+      "kind": "mixed",
+      "motion_recovery_failures": 0,
+      "physical_anchor_count": 0,
+      "small_fragment_travel": 0.0,
+      "thermal_fragment_count": 0
+    },
+    {
+      "after_tick": 50,
+      "before_tick": 25,
+      "clocks_after": {
+        "actor_tick": 49,
+        "intervals": 460,
+        "material_steps": 1840,
+        "native_tick": 50,
+        "rapier_steps": 197
+      },
+      "clocks_at_pause": {
+        "actor_tick": 49,
+        "intervals": 459,
+        "material_steps": 1837,
+        "native_tick": 49,
+        "rapier_steps": 194
+      },
+      "clocks_before": {
+        "actor_tick": 25,
+        "intervals": 435,
+        "material_steps": 1740,
+        "native_tick": 25,
+        "rapier_steps": 97
+      },
+      "floor_open_tick": -1,
+      "held_reason": "",
+      "kind": "exhausted",
+      "motion_recovery_failures": 0,
+      "physical_anchor_count": 0,
+      "small_fragment_travel": 0.0,
+      "thermal_fragment_count": 0
+    },
+    {
+      "after_tick": 52,
+      "before_tick": 27,
+      "clocks_after": {
+        "actor_tick": 50,
+        "intervals": 511,
+        "material_steps": 2044,
+        "native_tick": 52,
+        "rapier_steps": 204
+      },
+      "clocks_at_pause": {
+        "actor_tick": 50,
+        "intervals": 510,
+        "material_steps": 2041,
+        "native_tick": 51,
+        "rapier_steps": 201
+      },
+      "clocks_before": {
+        "actor_tick": 26,
+        "intervals": 486,
+        "material_steps": 1944,
+        "native_tick": 27,
+        "rapier_steps": 104
+      },
+      "floor_open_tick": -1,
+      "held_reason": "",
+      "kind": "exhausted_multiple",
+      "motion_recovery_failures": 0,
+      "physical_anchor_count": 0,
+      "small_fragment_travel": 0.0,
+      "thermal_fragment_count": 0
+    },
+    {
+      "after_tick": 206,
+      "before_tick": 25,
+      "clocks_after": {
+        "actor_tick": 204,
+        "intervals": 716,
+        "material_steps": 2864,
+        "native_tick": 206,
+        "rapier_steps": 821
+      },
+      "clocks_at_pause": {
+        "actor_tick": 204,
+        "intervals": 715,
+        "material_steps": 2861,
+        "native_tick": 205,
+        "rapier_steps": 818
+      },
+      "clocks_before": {
+        "actor_tick": 24,
+        "intervals": 535,
+        "material_steps": 2140,
+        "native_tick": 25,
+        "rapier_steps": 97
+      },
+      "floor_open_tick": -1,
+      "held_reason": "",
+      "kind": "water",
+      "motion_recovery_failures": 0,
+      "physical_anchor_count": 0,
+      "small_fragment_travel": 0.0,
+      "thermal_fragment_count": 0
+    },
+    {
+      "after_tick": 643,
+      "before_tick": 22,
+      "clocks_after": {
+        "actor_tick": 641,
+        "intervals": 1358,
+        "material_steps": 5436,
+        "native_tick": 643,
+        "rapier_steps": 2572
+      },
+      "clocks_at_pause": {
+        "actor_tick": 641,
+        "intervals": 1357,
+        "material_steps": 5433,
+        "native_tick": 642,
+        "rapier_steps": 2569
+      },
+      "clocks_before": {
+        "actor_tick": 21,
+        "intervals": 737,
+        "material_steps": 2948,
+        "native_tick": 22,
+        "rapier_steps": 84
+      },
+      "floor_open_tick": -1,
+      "held_reason": "",
+      "kind": "lava",
+      "motion_recovery_failures": 0,
+      "physical_anchor_count": 0,
+      "small_fragment_travel": 0.0,
+      "thermal_fragment_count": 7
+    },
+    {
+      "after_tick": 644,
+      "before_tick": 23,
+      "clocks_after": {
+        "actor_tick": 643,
+        "intervals": 2001,
+        "material_steps": 8008,
+        "native_tick": 644,
+        "rapier_steps": 2573
+      },
+      "clocks_at_pause": {
+        "actor_tick": 643,
+        "intervals": 2000,
+        "material_steps": 8005,
+        "native_tick": 643,
+        "rapier_steps": 2570
+      },
+      "clocks_before": {
+        "actor_tick": 23,
+        "intervals": 1380,
+        "material_steps": 5524,
+        "native_tick": 23,
+        "rapier_steps": 89
+      },
+      "floor_open_tick": 154,
+      "held_reason": "",
+      "kind": "combined",
+      "motion_recovery_failures": 0,
+      "physical_anchor_count": 9,
+      "retained_physical_tracks": {
+        "11": {
+          "anchor_native_tick": 158,
+          "anchor_x": 216.457061767578,
+          "anchor_y": 386.533966064453,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 11,
+          "last_native_tick": 643,
+          "last_x": 216.604293823242,
+          "last_y": 462.00048828125,
+          "maximum_travel": 75.7828241300684,
+          "observations": 517,
+          "source": "actual_rapier_diagnostics"
+        },
+        "12": {
+          "anchor_native_tick": 159,
+          "anchor_x": 251.117431640625,
+          "anchor_y": 386.372711181641,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 12,
+          "last_native_tick": 643,
+          "last_x": 241.553436279297,
+          "last_y": 465.000457763672,
+          "maximum_travel": 79.3134609414653,
+          "observations": 516,
+          "source": "actual_rapier_diagnostics"
+        },
+        "13": {
+          "anchor_native_tick": 160,
+          "anchor_x": 253.099197387695,
+          "anchor_y": 386.070037841797,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 13,
+          "last_native_tick": 643,
+          "last_x": 262.628875732422,
+          "last_y": 465.000457763672,
+          "maximum_travel": 79.5426565181831,
+          "observations": 515,
+          "source": "actual_rapier_diagnostics"
+        },
+        "14": {
+          "anchor_native_tick": 161,
+          "anchor_x": 147.035369873047,
+          "anchor_y": 390.000091552734,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 14,
+          "last_native_tick": 643,
+          "last_x": 147.029220581055,
+          "last_y": 390.005645751953,
+          "maximum_travel": 0.0614946237332779,
+          "observations": 514,
+          "source": "actual_rapier_diagnostics"
+        },
+        "15": {
+          "anchor_native_tick": 172,
+          "anchor_x": 252.0,
+          "anchor_y": 391.0,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "12221532024383670496",
+          "geometry_revision": 1,
+          "id": 15,
+          "last_native_tick": 643,
+          "last_x": 241.867416381836,
+          "last_y": 465.0009765625,
+          "maximum_travel": 75.2304647912165,
+          "observations": 502,
+          "source": "actual_rapier_diagnostics"
+        },
+        "16": {
+          "anchor_native_tick": 173,
+          "anchor_x": 157.0,
+          "anchor_y": 391.0,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 16,
+          "last_native_tick": 643,
+          "last_x": 157.0,
+          "last_y": 462.000457763672,
+          "maximum_travel": 71.0004577636719,
+          "observations": 500,
+          "source": "actual_rapier_diagnostics"
+        },
+        "7": {
+          "anchor_native_tick": 154,
+          "anchor_x": 148.747299194336,
+          "anchor_y": 386.456237792969,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "15734200264716542311",
+          "geometry_revision": 1,
+          "id": 7,
+          "last_native_tick": 643,
+          "last_x": 145.945556640625,
+          "last_y": 465.000396728516,
+          "maximum_travel": 79.0142944153587,
+          "observations": 523,
+          "source": "actual_rapier_diagnostics"
+        },
+        "8": {
+          "anchor_native_tick": 155,
+          "anchor_x": 150.676803588867,
+          "anchor_y": 386.447357177734,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 8,
+          "last_native_tick": 643,
+          "last_x": 140.233703613281,
+          "last_y": 465.00048828125,
+          "maximum_travel": 79.3348195386264,
+          "observations": 521,
+          "source": "actual_rapier_diagnostics"
+        },
+        "9": {
+          "anchor_native_tick": 156,
+          "anchor_x": 183.544006347656,
+          "anchor_y": 386.180816650391,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 9,
+          "last_native_tick": 643,
+          "last_x": 186.038955688477,
+          "last_y": 465.00048828125,
+          "maximum_travel": 80.5304772337778,
+          "observations": 520,
+          "source": "actual_rapier_diagnostics"
+        }
+      },
+      "small_fragment_travel": 80.5304772337778,
+      "thermal_fragment_count": 9
+    },
+    {
+      "after_tick": 644,
+      "before_tick": 23,
+      "clocks_after": {
+        "actor_tick": 643,
+        "intervals": 2644,
+        "material_steps": 10580,
+        "native_tick": 644,
+        "rapier_steps": 2573
+      },
+      "clocks_at_pause": {
+        "actor_tick": 643,
+        "intervals": 2643,
+        "material_steps": 10580,
+        "native_tick": 643,
+        "rapier_steps": 2573
+      },
+      "clocks_before": {
+        "actor_tick": 23,
+        "intervals": 2023,
+        "material_steps": 8096,
+        "native_tick": 23,
+        "rapier_steps": 89
+      },
+      "floor_open_tick": 154,
+      "held_reason": "",
+      "kind": "combined",
+      "motion_recovery_failures": 0,
+      "physical_anchor_count": 9,
+      "retained_physical_tracks": {
+        "11": {
+          "anchor_native_tick": 158,
+          "anchor_x": 216.457061767578,
+          "anchor_y": 386.533966064453,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 11,
+          "last_native_tick": 643,
+          "last_x": 216.604293823242,
+          "last_y": 462.00048828125,
+          "maximum_travel": 75.7828241300684,
+          "observations": 526,
+          "source": "actual_rapier_diagnostics"
+        },
+        "12": {
+          "anchor_native_tick": 159,
+          "anchor_x": 251.122589111328,
+          "anchor_y": 386.367492675781,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 12,
+          "last_native_tick": 643,
+          "last_x": 241.553436279297,
+          "last_y": 465.000457763672,
+          "maximum_travel": 79.319981734779,
+          "observations": 525,
+          "source": "actual_rapier_diagnostics"
+        },
+        "13": {
+          "anchor_native_tick": 160,
+          "anchor_x": 253.097427368164,
+          "anchor_y": 386.068450927734,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 13,
+          "last_native_tick": 643,
+          "last_x": 262.628875732422,
+          "last_y": 465.000457763672,
+          "maximum_travel": 79.5343778426404,
+          "observations": 523,
+          "source": "actual_rapier_diagnostics"
+        },
+        "14": {
+          "anchor_native_tick": 161,
+          "anchor_x": 147.035369873047,
+          "anchor_y": 390.000091552734,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 14,
+          "last_native_tick": 643,
+          "last_x": 147.029220581055,
+          "last_y": 390.005645751953,
+          "maximum_travel": 0.0661373461590546,
+          "observations": 521,
+          "source": "actual_rapier_diagnostics"
+        },
+        "15": {
+          "anchor_native_tick": 172,
+          "anchor_x": 252.0,
+          "anchor_y": 391.0,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "12221532024383670496",
+          "geometry_revision": 1,
+          "id": 15,
+          "last_native_tick": 643,
+          "last_x": 241.867416381836,
+          "last_y": 465.0009765625,
+          "maximum_travel": 75.2228434492086,
+          "observations": 506,
+          "source": "actual_rapier_diagnostics"
+        },
+        "16": {
+          "anchor_native_tick": 173,
+          "anchor_x": 157.0,
+          "anchor_y": 391.0,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 16,
+          "last_native_tick": 643,
+          "last_x": 157.0,
+          "last_y": 462.000457763672,
+          "maximum_travel": 71.0004577636719,
+          "observations": 504,
+          "source": "actual_rapier_diagnostics"
+        },
+        "7": {
+          "anchor_native_tick": 154,
+          "anchor_x": 148.747299194336,
+          "anchor_y": 386.456237792969,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "15734200264716542311",
+          "geometry_revision": 1,
+          "id": 7,
+          "last_native_tick": 643,
+          "last_x": 145.945556640625,
+          "last_y": 465.000396728516,
+          "maximum_travel": 79.0142944153587,
+          "observations": 533,
+          "source": "actual_rapier_diagnostics"
+        },
+        "8": {
+          "anchor_native_tick": 155,
+          "anchor_x": 150.676803588867,
+          "anchor_y": 386.447357177734,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 8,
+          "last_native_tick": 643,
+          "last_x": 140.233703613281,
+          "last_y": 465.00048828125,
+          "maximum_travel": 79.3348195386264,
+          "observations": 531,
+          "source": "actual_rapier_diagnostics"
+        },
+        "9": {
+          "anchor_native_tick": 156,
+          "anchor_x": 183.438415527344,
+          "anchor_y": 386.137817382812,
+          "body_generation": 1,
+          "generation": 1,
+          "geometry_digest": "16961580378882041190",
+          "geometry_revision": 1,
+          "id": 9,
+          "last_native_tick": 643,
+          "last_x": 186.038955688477,
+          "last_y": 465.00048828125,
+          "maximum_travel": 80.593325137719,
+          "observations": 530,
+          "source": "actual_rapier_diagnostics"
+        }
+      },
+      "small_fragment_travel": 80.593325137719,
+      "thermal_fragment_count": 9
+    }
+  ],
+  "cause_and_limit": "The old observer discovered thermal bodies in actual physics diagnostics but froze eligible travel IDs from a separately published native frame. A newly installed physical fragment could never enter that frozen set. Source6 preserves actual endpoint travel75.711910px with derived0 but does not retain the opening native-frame ID map; the precise missing-map pattern is separately proved by a labelled value-only negative control.",
+  "change": "Same actual physical roster supplies eligible anchors and observations after live support erosion; shard generation, body generation, geometry revision and digest are pinned. No physical pose, interval, material, native or actor behavior changes.",
+  "disposition": "Draft/HOLD; original source6 Windows qualification remains failed. This scoped Linux run does not substitute for fresh successor Windows and extracted qualification.",
+  "editing": {
+    "actual_interval_at_input": {
+      "admitted": true,
+      "motion_lease": 2676,
+      "native_tick": 32,
+      "pending_serial": 15182,
+      "phase": "RealRapierInterval",
+      "physical_steps": 10705,
+      "physics_ready": false,
+      "started_usec": 97831943
+    },
+    "after_generation": 13,
+    "before_generation": 12,
+    "latency_is_advisory": true,
+    "paint_to_paused_receipt_usec": 86711,
+    "pending": 0,
+    "physical_receipt_wait_observed": true
+  },
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "execution": {
+    "all_tracked_inputs_unchanged": true,
+    "argv": [
+      "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/6a8f33b896e6/cybersand-thermal-test/godot",
+      "--audio-driver",
+      "Dummy",
+      "--script",
+      "res://tests/test_object_shard_m4_resilience.gd"
+    ],
+    "checks": 4681,
+    "failures": [],
+    "input_count": 9086,
+    "log_sha256": "eba4ecf2eb6ef745953b311d93a271f5c40d5bf13c5d0524f38c49ac2acb6278",
+    "returncode": 0,
+    "seconds": 99.30837198299923,
+    "status": "passed",
+    "timed_out": false
+  },
+  "fixture_sha256": "9811d1698132a8ac5561abe3372894abaf45928630c9fb6dec90114ee720ee74",
+  "independent_value_controls": {
+    "agent": "A",
+    "checks": 20,
+    "commit": "ba8af69f7f7886d2153be088e39ddba7f264df50",
+    "failures": 0,
+    "scope": "Static helper invocation using captured physical endpoints and explicitly synthetic missing native-map/discovery identity where originals were unretained; no World/Main/Rapier execution."
+  },
+  "live_erosion": {
+    "actual_pointer_events": 26,
+    "input_timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+    "input_to_publication_usec": 266176,
+    "native_tick_after": 30,
+    "native_tick_before": 24,
+    "paused_verification_usec": 119758,
+    "removed_wood": 49,
+    "structural_removed": 49,
+    "structural_transactions": [
+      {
+        "geometry_revision": 2,
+        "removed": 1,
+        "source_pose_serial": 0,
+        "source_position": "(174, 232)",
+        "transaction": 2
+      },
+      {
+        "geometry_revision": 3,
+        "removed": 28,
+        "source_pose_serial": 12127,
+        "source_position": "(175, 233)",
+        "transaction": 5
+      },
+      {
+        "geometry_revision": 2,
+        "removed": 19,
+        "source_pose_serial": 12135,
+        "source_position": "(221, 264)",
+        "transaction": 8
+      },
+      {
+        "geometry_revision": 5,
+        "removed": 1,
+        "source_pose_serial": 12143,
+        "source_position": "(174, 234)",
+        "transaction": 9
+      }
+    ],
+    "terrain_removed": 106,
+    "terrain_transactions": 2,
+    "waiting_callbacks": {
+      "WaitingForDisplayedPublication": 7,
+      "WaitingForPhysicalReceipt": 17
+    }
+  },
+  "native_original_build": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "native_scope": "Original pinned hosted ECC Linux runtime, admitted through preserved runtime receipt and135unchanged native/build inputs; no local GCC14 runtime used.",
+  "native_sha256": "6e97fc072ef17ede87ee1db4974887c20e6742336e11b5927187cfec57cb0d11",
+  "not_executed": [
+    "Windows successor",
+    "all-ten local campaign",
+    "new full or update evaluator creation",
+    "independent extracted successor",
+    "owner physical acceptance",
+    "full final admission"
+  ],
+  "raw_custody": {
+    "all_referenced_bytes_authenticated": true,
+    "archive": "logs/thermal-motion-observer-local-evidence.zip",
+    "bytes": 1118658,
+    "files": 133,
+    "members": {
+      "driver.log": {
+        "bytes": 524,
+        "sha256": "135557afa53ab1b1eba0787bf403240c5341801cf5ef886673baaebc0401e4d3"
+      },
+      "engine.log": {
+        "bytes": 5239913,
+        "sha256": "eba4ecf2eb6ef745953b311d93a271f5c40d5bf13c5d0524f38c49ac2acb6278"
+      },
+      "import.log": {
+        "bytes": 77366,
+        "sha256": "76bba6dffe32b992b812560c526328100f3653b35e3cad80de740c0d0eac35ad"
+      },
+      "inputs.json": {
+        "bytes": 1287779,
+        "sha256": "3db6e0936c50dc5ebde50b33b4520db390a6d28e3309e2c0dc94e819ebd21ad1"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-000-owner-1-materials.bin": {
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-000-owner-2-materials.bin": {
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-000-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-000-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "5b4751be422d331c2419d65d32f23ca04d4b3175ab483135e283ab23ed393bbd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-000-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-001-owner-1-materials.bin": {
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-001-owner-2-materials.bin": {
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-001-parcels-float64.bin": {
+        "bytes": 3200,
+        "sha256": "aefab20878e25877a49fa904bffe8663d0d57ecdc8de71e351e978a7889f72e8"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-001-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "24a991949732e0c22d07dc440e8a25d930057cfe64e0e8814f1a6f0bfe9a6dcd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-001-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "5dd9b60e3eca6471bce266cda3b6eb262082853e20906b8bab522f4949dff5b9"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-002-owner-1-materials.bin": {
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-002-owner-2-materials.bin": {
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-002-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-002-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "9a5801eb8ea1d8e5698194b33b1a39900be3e973881182098ac57d849c526c6b"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-002-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "daf87433b296d479eb567803ef60df7d392dc3c0a45cd5dc53445d36c3345b67"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-003-owner-1-materials.bin": {
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-003-owner-2-materials.bin": {
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-003-parcels-float64.bin": {
+        "bytes": 6440,
+        "sha256": "b31d4eacfd3ed341a1908d8d4f43681abc2177f6af41f110b4657ed52072bb38"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-003-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "1c1fea66f4f3e6f4b1f011e0d4db46afa0d4a4257b1a98338b2c73c2077e725a"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-003-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "e517cfe5ab0005e13349ed6addb49bad25a30b372c9aa9b48294bf11a4d0ca5b"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-004-owner-1-materials.bin": {
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-004-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-004-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "3ad6863cd97fefde78b8de349ec42b5420a195d70d9a4c0e839d4245beba8e85"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-004-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "184152a33b029a3854893f59a0995cbdc32595cf8103d5443eb96ad20f2fc09e"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-005-owner-1-materials.bin": {
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-005-parcels-float64.bin": {
+        "bytes": 80,
+        "sha256": "d097563c9de32aec7c17ae97a789bf8b77de8fd4cba9bea829c26adb54e4a76f"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-005-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "5a5f5c9dd8f913bf5e3a3e760351189a333c288236a06b06b6a3773468d59b3d"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-005-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "643cf00e74ff3ba9057aea5438902cf729558499ecb892195e9cebc9ba8ff779"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-006-owner-1-materials.bin": {
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-006-owner-2-materials.bin": {
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-006-owner-3-materials.bin": {
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-006-parcels-float64.bin": {
+        "bytes": 960,
+        "sha256": "1f5f3e707f6c036a329f767cb5fd68386437649201e395e698d6af69292bf803"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-006-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "5cfe32220501affc16b94867ca9705a96103e2c7594f7f5815a1324ddbc5c338"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-006-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "f5f27cdd651848eb7571c56c7df7b7132f498b58d75405143d6c8d7680363f69"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-007-owner-1-materials.bin": {
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-007-owner-2-materials.bin": {
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-007-owner-3-materials.bin": {
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-007-parcels-float64.bin": {
+        "bytes": 40,
+        "sha256": "c2d1e7c1505505ae6962eb7a3ebb4208df0ad759b500e8e1513ef63a1a38f3d3"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-007-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "e96574c7c3bba67a0d8bf4f4d3200e9eb44c4872a2ed9d46ec526a2b200341ed"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-007-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "a7b7f6712dd5087a02c7e534f6b9dbe1979f4b435dacad29f45334a8877a739d"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-008-owner-1-materials.bin": {
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-008-owner-2-materials.bin": {
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-008-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-008-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "5b4751be422d331c2419d65d32f23ca04d4b3175ab483135e283ab23ed393bbd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-008-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-009-owner-1-materials.bin": {
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-009-owner-2-materials.bin": {
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-009-parcels-float64.bin": {
+        "bytes": 3200,
+        "sha256": "aefab20878e25877a49fa904bffe8663d0d57ecdc8de71e351e978a7889f72e8"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-009-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "24a991949732e0c22d07dc440e8a25d930057cfe64e0e8814f1a6f0bfe9a6dcd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-009-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "5dd9b60e3eca6471bce266cda3b6eb262082853e20906b8bab522f4949dff5b9"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-010-owner-1-materials.bin": {
+        "bytes": 98,
+        "sha256": "b5a051773476bb3b8397ebc0b8087045dcb0739189f91a81ebf594aadf9c7a77"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-010-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-010-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "9f0c1d95b289807ca18d58390371f52b383cfc2ef8428e7b14592fb5e5bb40a2"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-010-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "5f10d07966a659286d76aeaf56caebcade089e6e6d7967b81701cf499b994f54"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-1-materials.bin": {
+        "bytes": 98,
+        "sha256": "7e78ccbfb74bfc022a85cf50288df2aa691c28e1646771e2ffcc4fa8b2f7f1fd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-10-materials.bin": {
+        "bytes": 15,
+        "sha256": "526c6310d9ab29f36286e061e482e8148519f9cb40cf2c57c015fe25e3bbcc27"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-11-materials.bin": {
+        "bytes": 9,
+        "sha256": "73c705c1df1a62acaa0986303d488e85b49435f8f6db38b256dde0e674efa78c"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-12-materials.bin": {
+        "bytes": 16,
+        "sha256": "05af419cafc2334444fa6523c288e2cf84c6f24b9b45fccc9ea9668a93ccfeba"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-13-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-14-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-2-materials.bin": {
+        "bytes": 98,
+        "sha256": "c6fdb38ab90f34075c2f36df3415698f38484afcfa9b2f3c7ef3a57845f2ce62"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-3-materials.bin": {
+        "bytes": 98,
+        "sha256": "ca338e1d317243f654b16935d0f6c44e6eff735c89a7b7eb72b4670aa2478a65"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-4-materials.bin": {
+        "bytes": 98,
+        "sha256": "383947eb81bafd7205143785cc2354549568edb75537f5d816eeb1a9327eed0a"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-5-materials.bin": {
+        "bytes": 35,
+        "sha256": "099bd4bacdfaec54240e8e911bda5fef15ed51fb84285aa4c77ec74ad318f1c3"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-6-materials.bin": {
+        "bytes": 21,
+        "sha256": "25c5b80304e60152d1999f495610634ebd07b0635a36ed1f649893468693381c"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-7-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-8-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-owner-9-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "82d531dcf8f876e5495edc62e2c0005e2fbe0ce911d730b27e2982508d2f414c"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-011-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "bd33c843fa30b321ba88027a07e24fbb212efa7a47b472fddde5d13915dbefd1"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-012-owner-1-materials.bin": {
+        "bytes": 98,
+        "sha256": "b5a051773476bb3b8397ebc0b8087045dcb0739189f91a81ebf594aadf9c7a77"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-012-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-012-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "14aa39c4a4f6e762f0956dd766606eab6e32c2ba710d2676cc2b46a0fd5c7276"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-012-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "45100670e7b9cc2fe9189cc02d6ba08d268b247c37ffeb3f54cc2d16c063276c"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-1-materials.bin": {
+        "bytes": 98,
+        "sha256": "7e78ccbfb74bfc022a85cf50288df2aa691c28e1646771e2ffcc4fa8b2f7f1fd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-10-materials.bin": {
+        "bytes": 18,
+        "sha256": "520aa4b0cb0b91cc7f0565ca7b8c2bdbf5528ff8f197c0f6bf5594e52a497b94"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-11-materials.bin": {
+        "bytes": 12,
+        "sha256": "3dddb1eee9e3831a9e1c7fa6453eff50bdf0538f7eda65de06b83a57eb7ec2aa"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-12-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-13-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-14-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-15-materials.bin": {
+        "bytes": 12,
+        "sha256": "931f7161a22d42e4087a5e4c41fadc3d889bcfe19a2b33c943001b418a1839d6"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-16-materials.bin": {
+        "bytes": 9,
+        "sha256": "cdb032de4c6cb506da0606e0934e69ad1ae64773ffaa76f9d6e28192067c43cf"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-2-materials.bin": {
+        "bytes": 98,
+        "sha256": "c6fdb38ab90f34075c2f36df3415698f38484afcfa9b2f3c7ef3a57845f2ce62"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-3-materials.bin": {
+        "bytes": 98,
+        "sha256": "cacec8e07fd3737b5c1de0ef6e7d058f26d8364f238f98bf5baf59e32fcfb1ec"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-4-materials.bin": {
+        "bytes": 98,
+        "sha256": "383947eb81bafd7205143785cc2354549568edb75537f5d816eeb1a9327eed0a"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-5-materials.bin": {
+        "bytes": 35,
+        "sha256": "099bd4bacdfaec54240e8e911bda5fef15ed51fb84285aa4c77ec74ad318f1c3"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-6-materials.bin": {
+        "bytes": 21,
+        "sha256": "25c5b80304e60152d1999f495610634ebd07b0635a36ed1f649893468693381c"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-7-materials.bin": {
+        "bytes": 16,
+        "sha256": "29a6c835cad942b92e79e87d6c9cc0b857e1f960e537a5e36abdc3df411a1d95"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-8-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-owner-9-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "fb870c50b5be61d7d86641d9427e92217fd0206a872230cc02e641d4f0283511"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-013-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "99e20efba3e69caebd96bad6350a3b7ee452bd1ad422ee1916726c7d9b49e377"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-014-owner-1-materials.bin": {
+        "bytes": 98,
+        "sha256": "b5a051773476bb3b8397ebc0b8087045dcb0739189f91a81ebf594aadf9c7a77"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-014-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-014-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "14aa39c4a4f6e762f0956dd766606eab6e32c2ba710d2676cc2b46a0fd5c7276"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-014-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "45100670e7b9cc2fe9189cc02d6ba08d268b247c37ffeb3f54cc2d16c063276c"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-1-materials.bin": {
+        "bytes": 98,
+        "sha256": "7e78ccbfb74bfc022a85cf50288df2aa691c28e1646771e2ffcc4fa8b2f7f1fd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-10-materials.bin": {
+        "bytes": 18,
+        "sha256": "520aa4b0cb0b91cc7f0565ca7b8c2bdbf5528ff8f197c0f6bf5594e52a497b94"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-11-materials.bin": {
+        "bytes": 12,
+        "sha256": "3dddb1eee9e3831a9e1c7fa6453eff50bdf0538f7eda65de06b83a57eb7ec2aa"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-12-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-13-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-14-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-15-materials.bin": {
+        "bytes": 12,
+        "sha256": "931f7161a22d42e4087a5e4c41fadc3d889bcfe19a2b33c943001b418a1839d6"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-16-materials.bin": {
+        "bytes": 9,
+        "sha256": "cdb032de4c6cb506da0606e0934e69ad1ae64773ffaa76f9d6e28192067c43cf"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-2-materials.bin": {
+        "bytes": 98,
+        "sha256": "c6fdb38ab90f34075c2f36df3415698f38484afcfa9b2f3c7ef3a57845f2ce62"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-3-materials.bin": {
+        "bytes": 98,
+        "sha256": "cacec8e07fd3737b5c1de0ef6e7d058f26d8364f238f98bf5baf59e32fcfb1ec"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-4-materials.bin": {
+        "bytes": 98,
+        "sha256": "383947eb81bafd7205143785cc2354549568edb75537f5d816eeb1a9327eed0a"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-5-materials.bin": {
+        "bytes": 35,
+        "sha256": "099bd4bacdfaec54240e8e911bda5fef15ed51fb84285aa4c77ec74ad318f1c3"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-6-materials.bin": {
+        "bytes": 21,
+        "sha256": "25c5b80304e60152d1999f495610634ebd07b0635a36ed1f649893468693381c"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-7-materials.bin": {
+        "bytes": 16,
+        "sha256": "29a6c835cad942b92e79e87d6c9cc0b857e1f960e537a5e36abdc3df411a1d95"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-8-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-owner-9-materials.bin": {
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "fb870c50b5be61d7d86641d9427e92217fd0206a872230cc02e641d4f0283511"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-015-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "99e20efba3e69caebd96bad6350a3b7ee452bd1ad422ee1916726c7d9b49e377"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-016-owner-1-materials.bin": {
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-016-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-016-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "b765847077e5f87f2b755c3c16bb9dbe96de534806cdff380046f500043b45fe"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-016-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "0f439d73346d5b09a48c7acbe9a36bbf953f8ae2a069f6273cf2f4a0e1dc6f3d"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-017-owner-1-materials.bin": {
+        "bytes": 2300,
+        "sha256": "21e55f7f807bb235dd4a3f02f4b8a4623f3fb3ad309695e93d3fb31dfdaec5c9"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-017-owner-2-materials.bin": {
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-017-owner-3-materials.bin": {
+        "bytes": 1715,
+        "sha256": "b6f9327bd15d4ab5c30e4d3f729403edacbdd81b70e0367c3fb2e0742e1ddaed"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-017-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-017-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "d3f4de6f7bf0c8d1192fc82210122dee6e7b39511aaa7bed254bd55905a53771"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-017-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "4ad833be4eb7fa3737ec089129b970e42f7fa6e22983222d37b2bff172f9f9b4"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-018-owner-1-materials.bin": {
+        "bytes": 2300,
+        "sha256": "21e55f7f807bb235dd4a3f02f4b8a4623f3fb3ad309695e93d3fb31dfdaec5c9"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-018-owner-2-materials.bin": {
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-018-owner-3-materials.bin": {
+        "bytes": 1715,
+        "sha256": "b6f9327bd15d4ab5c30e4d3f729403edacbdd81b70e0367c3fb2e0742e1ddaed"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-018-parcels-float64.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-018-rendered-rg8.bin": {
+        "bytes": 524288,
+        "sha256": "65e7859a6dbd54646333b2a7de11b12303c3dc2b667b4f8e3c30fbe375e2f357"
+      },
+      "inventory/test_object_shard_m4_resilience/inventory-018-stored-materials.bin": {
+        "bytes": 262144,
+        "sha256": "81bbdb8e2a4f9ffeeb5fccceaee106e05a6200a1c3013fcd5e8c6f18ece7eb70"
+      },
+      "receipt.json": {
+        "bytes": 582,
+        "sha256": "e7d919557d2eba1aa29899e1fdcf881b403595d964e638e86b219839314ba0f7"
+      },
+      "runtime-binding.json": {
+        "bytes": 16182,
+        "sha256": "487cacc009d194ecb6ebd0148a2fbbb569714294230cf1313ff77294e14d3c14"
+      },
+      "semantic-receipt.json": {
+        "bytes": 10435483,
+        "sha256": "ad0a1a31a92856b4e68b7980c9b5eeb8e28ab51b008596abbf1a989224effb9e"
+      }
+    },
+    "remaining_files": "Otherwise-unreferenced final post-paint retained buffers are also bound by archive member hashes; no absent pressure/state scalar replay claimed.",
+    "semantic_referenced_unique_files": 127,
+    "sha256": "b034f40ae12b6c3d625497ddd1e0294401e3d03dd8f98e1ddcd79e5673982867"
+  },
+  "schema": "objectshard-thermal-motion-observer-local-v1",
+  "scope": "Single actual headless Main/World/Rapier resilience fixture, unchanged application production bytes at fca186a5 plus explicitly patched thermal observation test. Not Windows, all-ten, owner or full-admission qualification.",
+  "source_observation": {
+    "before_after_equal": true,
+    "full_inventory_member": "inputs.json",
+    "production_source_changes": [],
+    "runtime_binding_member": "runtime-binding.json",
+    "tracked_files": 9086
+  },
+  "status": "executed_and_passed",
+  "test_change_commit": "993064f98969508a57e96b34c1eb1edf88310108",
+  "unchanged_requirements": [
+    "eight adverse cases",
+    "two combined thermal/liquid intervals",
+    "actual thermal Wood destruction and new mass1/2 bodies",
+    "live support erosion",
+    "travel greater than8cells",
+    "at least120ticks after support opening",
+    "full resident/owned and Water quantity accounting",
+    "native/actor/Rapier clocks",
+    "four positive structural edits plus terrain editing",
+    "genuine in-flight Water paint receipt and pause/restore"
+  ]
+}

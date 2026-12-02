@@ -1,0 +1,63 @@
+{
+  "admission_error": "ValueError: Overlay is not the exact shipped payload: godot/override.cfg",
+  "admission_traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/cybersand/cybersand/observer/.github/workflows/objectshard-original-receipts/observer.py\", line 722, in main\n    overlay(\"godot/override.cfg\", common.OVERRIDE.encode(\"utf-8\"), \"Exact shipped safe-render override\")\n  File \"/home/runner/work/cybersand/cybersand/observer/.github/workflows/objectshard-original-receipts/observer.py\", line 701, in overlay\n    need(expected == hashlib.sha256(raw).hexdigest(), \"Overlay is not the exact shipped payload: \" + name)\n  File \"/home/runner/work/cybersand/cybersand/observer/.github/workflows/objectshard-original-receipts/observer.py\", line 46, in need\n    raise ValueError(message)\nValueError: Overlay is not the exact shipped payload: godot/override.cfg\n",
+  "application": {
+    "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "source_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594"
+  },
+  "initial_committed_blobs_verified": 8787,
+  "initial_git_identity_scope": "Exact cached HEAD attributes; separate raw hashes and declared-text CRLF canonical Git identities",
+  "new_application_execution": false,
+  "observer_commit": "0973a8103a671cdf716884f6b88fa296a1a740be",
+  "observer_host": "linux",
+  "observer_source_sha256": {
+    ".github/workflows/objectshard-original-receipt-observer.yml": "f921b168ec13ea3dd82a8e74a268348fa29a6de358e08c629bfc2d8b7b4fb5a8",
+    ".github/workflows/objectshard-original-receipts/observer.py": "1f5343ed666b00fd7b3d6240682691e0e48e3d65f8b1deb90ee55d703f8bff24",
+    ".github/workflows/objectshard-original-receipts/request.json": "046e45743246b1b57f5349d576c4df303a41b7446bad8f1477e925c5292db69c"
+  },
+  "original_archives_unchanged": true,
+  "original_inputs_unchanged": true,
+  "outstanding": [
+    "Human visual review of the original rendered images",
+    "Unavailable external B/C raw inventory, exact 12-scalar and seven-RID peer reducers",
+    "Independent loaded-module semantic replay beyond original receipt hash binding",
+    "Retrospective independent rehash of the unavailable old Windows post-run installation",
+    "Windows linker execution; only original successful provider/receipt custody is observed",
+    "Physical owner/NVIDIA acceptance, default enablement, merge and M5"
+  ],
+  "prior_lsan_conclusion": "success",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "requalification": false,
+  "schema": "objectshard-original-receipt-observer-v1",
+  "scopes": {},
+  "source_after": {
+    "declared_overlays": {
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+        "after_bytes": 7363584,
+        "after_sha256": "43867b3772f3095639f04a0ba6c803bcd071179bcaabfa6ee291c120b0e37ad2",
+        "before_sha256": "7a43dc316fa9606d10baf3b8878b08666823a9fba2adf06b41e4145fe0eff43f",
+        "reason": "Original source-bound scoped C native artifact"
+      },
+      "godot/addons/cybersand_native/runtime-provenance.json": {
+        "after_bytes": 33752,
+        "after_sha256": "8c48deb7cb940b24f222713827443095000bbeca0ed2e28b90220ce9a95769ec",
+        "before_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+        "reason": "Exact original derived qualification overlay"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+        "after_bytes": 9987072,
+        "after_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "before_sha256": "6672da180bcdc8d0380b1dbebe85e7deb05f6c764ffd0e9b26460766c9a82c5d",
+        "reason": "Exact source-pinned Rapier bytes; never loaded"
+      }
+    },
+    "index_sha256": "6234806b4dbf3d2e0dde515f2cedbe09b07c18128514063ad8125d8cc3bbe4fe",
+    "tracked_changed": [
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "godot/addons/cybersand_native/runtime-provenance.json",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+    ]
+  },
+  "status": "refused_or_partial",
+  "whole_evaluator_independently_requalified": false
+}

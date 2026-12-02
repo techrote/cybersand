@@ -1,0 +1,368 @@
+name: ObjectShard M4 cumulative admission closure
+'on':
+  push:
+    branches: [integration/objectshard-m4-admission-001]
+    paths: [.github/objectshard-admission-run.json]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: objectshard-admission-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+jobs:
+  native:
+    name: Complete ObjectShard native and sanitizer assertions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with: {persist-credentials: false, fetch-depth: 0}
+    - name: Authenticate bounded campaign and execute focused native assertions
+      run: |
+        set -euo pipefail
+        python3 tools/objectshard_resilience/admission_request.py
+        python3 tools/ci/check_ci_provider_policy.py
+        python3 -m unittest discover -s tools/objectshard_resilience -p 'test_*.py' -v
+        python3 tools/ci/test_strata3_cold_launcher.py
+        python3 tools/objectshard/run_native_tests.py --suite all --suite material_census --sanitize --verify-empty-derived --compiler g++-13 --jobs 2 --output build/resilience-native --timeout "$(python3 tools/ci/execution_policy.py seconds native_case_seconds)" --build-timeout "$(python3 tools/ci/execution_policy.py seconds native_compile_seconds)"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-admission-native-${{ github.run_id }}-${{ github.run_attempt }}
+        path: build/resilience-native/
+        retention-days: 90
+        if-no-files-found: warn
+  runtimes:
+    name: Exact candidate runtime ${{ matrix.platform }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {platform: [linux, windows]}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with: {persist-credentials: false, fetch-depth: 0}
+    - name: Admit exact runtime selection
+      id: runtime_request
+      run: python3 tools/objectshard_resilience/admission_request.py
+    - name: Acquire pinned build dependency
+      if: steps.runtime_request.outputs.phase == 'build'
+      run: |
+        set -euo pipefail
+        python3 -m venv "$RUNNER_TEMP/scons"
+        "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+        git init "$RUNNER_TEMP/godot-cpp"
+        git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+        git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+        git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+    - name: Acquire pinned Windows cross compiler
+      if: matrix.platform == 'windows' && steps.runtime_request.outputs.phase == 'build'
+      run: |
+        set -euo pipefail
+        curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+        echo "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+        mkdir "$RUNNER_TEMP/llvm-mingw"
+        tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+        ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+    - name: Build only the current candidate with complete source custody
+      if: steps.runtime_request.outputs.phase == 'build'
+      env:
+        PLATFORM: ${{ matrix.platform }}
+        GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+        SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+        SCONS_JOBS: '2'
+        CYBERSAND_REAL_CXX: /usr/bin/g++-13
+        LINUX_CXX: /usr/bin/g++-13
+        LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+        WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+        PUBPRES_GODOT_CPP_BUILD_LOG: build/resilience-build/godot-cpp.log
+      run: |
+        set -euo pipefail
+        mkdir -p build/resilience-build
+        tools/build_pinned_godot_cpp.sh "$PLATFORM" > build/resilience-build/godot-cpp.log 2>&1
+        python3 tools/pubpres_playability_build/build_runtime.py --platform "$PLATFORM" --source-root "$PWD" --source-sha "$GITHUB_SHA" --output-dir build/resilience-build/runtime
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-admission-runtime-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: build/resilience-build/
+        retention-days: 90
+        if-no-files-found: warn
+  linux:
+    name: Focused actual Linux Workbench and Rapier
+    needs: runtimes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env: {LIBGL_ALWAYS_SOFTWARE: '1', LP_NUM_THREADS: '2'}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with: {persist-credentials: false, fetch-depth: 0}
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: objectshard-admission-runtime-linux-${{ github.run_id }}-${{ github.run_attempt }}
+        path: runtimes
+    - name: Acquire exact engine and source-pinned Rapier
+      run: |
+        set -euo pipefail
+        python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/lfs.json" --allowance-seconds 600
+        chmod +x godot/tools/gentek_reciprocal
+        bash tools/ci/prepare_linux_display.sh
+        python3 tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-admission-run.json --runtime runtimes/runtime --output "$RUNNER_TEMP/resilience-graphics"
+    - name: Execute scoped genuine physical assertions
+      run: |
+        python3 tools/objectshard_resilience/test_source_custody.py --godot "$GODOT_EXE" --output "$RUNNER_TEMP/importer-custody.json"
+        xvfb-run -a -s '-screen 0 1920x1200x24 -nolisten tcp' python3 tools/objectshard_resilience/run_focus.py --admission-closure --source "$PWD" --runtime runtimes/runtime --engine "$GODOT_EXE" --output "$RUNNER_TEMP/resilience-focused" --render
+    - name: Measure complete matched population and environmental windows
+      run: |
+        xvfb-run -a -s '-screen 0 1920x1200x24 -nolisten tcp' python3 tools/objectshard_resilience/run_population.py --source "$PWD" --runtime runtimes/runtime --engine "$GODOT_EXE" --output "$RUNNER_TEMP/admission-population" --render
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-admission-linux-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/resilience-focused/
+          ${{ runner.temp }}/admission-population/
+          ${{ runner.temp }}/resilience-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/lfs.json
+          ${{ runner.temp }}/importer-custody.json
+        include-hidden-files: true
+        retention-days: 90
+        if-no-files-found: warn
+  windows:
+    name: Windows closure and complete portable evaluator
+    needs: runtimes
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults: {run: {shell: pwsh}}
+    outputs:
+      archive_sha256: ${{ steps.package.outputs.archive_sha256 }}
+      target_manifest_sha256: ${{ steps.package.outputs.target_manifest_sha256 }}
+      source_tree: ${{ steps.package.outputs.source_tree }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with: {persist-credentials: false, fetch-depth: 0}
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with: {python-version: '3.12'}
+    - name: Exercise actual Windows independent exceptional cleanup
+      run: |
+        python -B tools/ci/test_owned_cleanup_windows.py --require-windows -v
+        if ($LASTEXITCODE -ne 0) { throw 'Actual Windows owned-handle cleanup controls failed' }
+        python -B tools/objectshard_resilience/test_evaluator_update.py --require-windows -v
+        if ($LASTEXITCODE -ne 0) { throw 'Actual Windows readonly-pack custody controls failed' }
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: objectshard-admission-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+        path: runtimes
+    - name: Download exact preserved portable dependency substrate
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: '46302121611'
+        artifact-ids: '15329478878'
+        merge-multiple: true
+        path: ${{ runner.temp }}/base-archive
+    - name: Acquire pinned engine, Rapier and complete native binding
+      run: |
+        python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/lfs.json" --allowance-seconds 600
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned dependency acquisition failed' }
+        python tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-admission-run.json --runtime runtimes/runtime --output "$env:RUNNER_TEMP/resilience-graphics"
+        if ($LASTEXITCODE -ne 0) { throw 'Exact source/runtime/engine binding failed' }
+    - name: Execute scoped actual Windows Workbench assertions
+      run: |
+        python tools/objectshard_resilience/test_source_custody.py --godot $env:GODOT_CONSOLE --output "$env:RUNNER_TEMP/importer-custody.json"
+        if ($LASTEXITCODE -ne 0) { throw 'Actual importer custody control failed' }
+        python tools/objectshard_resilience/run_focus.py --admission-closure --source "$PWD" --runtime runtimes/runtime --engine $env:GODOT_CONSOLE --output "$env:RUNNER_TEMP/resilience-focused" --render
+        if ($LASTEXITCODE -ne 0) { throw 'Focused real physical assertion failed' }
+    - name: Measure complete matched population and environmental windows
+      run: |
+        python tools/objectshard_resilience/run_population.py --source "$PWD" --runtime runtimes/runtime --engine $env:GODOT_CONSOLE --output "$env:RUNNER_TEMP/admission-population" --render
+        if ($LASTEXITCODE -ne 0) { throw 'Source-bound population campaign failed' }
+    - name: Construct one complete source-bound Windows evaluator
+      id: package
+      run: |
+        $archives = @(Get-ChildItem "$env:RUNNER_TEMP/base-archive" -Filter '*.zip')
+        if ($archives.Count -ne 1) { throw 'Missing or ambiguous original dependency archive' }
+        $archive = "$env:RUNNER_TEMP/resilience-delivery/archive/CyberSand-M4-Admission-$($env:GITHUB_SHA.Substring(0,12)).zip"
+        python tools/objectshard_resilience/package.py build --admission-closure --source "$PWD" --runtime runtimes/runtime --qualification "$env:RUNNER_TEMP/resilience-focused" --base-archive $archives[0].FullName --output "$env:RUNNER_TEMP/resilience-delivery/evaluator" --archive $archive
+        if ($LASTEXITCODE -ne 0) { throw 'Complete admission evaluator custody failed' }
+        $receipt = Get-Content -Raw ($archive + '.json') | ConvertFrom-Json
+        if ($receipt.source_commit -ne $env:GITHUB_SHA -or $receipt.archive_sha256 -notmatch '^[a-f0-9]{64}$' -or $receipt.manifest_sha256 -notmatch '^[a-f0-9]{64}$' -or $receipt.source_tree -notmatch '^[a-f0-9]{40}$') { throw 'Package source/archive binding differs' }
+        "archive_sha256=$($receipt.archive_sha256)" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+        "target_manifest_sha256=$($receipt.manifest_sha256)" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+        "source_tree=$($receipt.source_tree)" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      id: upload
+      with:
+        name: objectshard-admission-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/resilience-delivery/archive/
+        compression-level: 0
+        retention-days: 90
+        if-no-files-found: error
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-admission-windows-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/resilience-focused/
+          ${{ runner.temp }}/admission-population/
+          ${{ runner.temp }}/resilience-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/resilience-delivery/evaluator/OBJECTSHARD-RESILIENCE-EVALUATOR.json
+          ${{ runner.temp }}/lfs.json
+          ${{ runner.temp }}/importer-custody.json
+        include-hidden-files: true
+        retention-days: 90
+        if-no-files-found: warn
+  source-gates:
+    name: Material compatibility, maintenance and provenance controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: workspace/source
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+        path: workspace
+        persist-credentials: false
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: workspace/source
+        persist-credentials: false
+        fetch-depth: 0
+    - name: Record exact integrated source and strict retained-runtime disposition
+      run: |
+        set -euo pipefail
+        mkdir -p build/admission-source
+        git rev-parse HEAD > build/admission-source/source.txt
+        git rev-parse HEAD^{tree} > build/admission-source/tree.txt
+        python3 tools/objectshard_resilience/admission_request.py > build/admission-source/request.json
+        set +e
+        python3 tools/ci/check_repository.py > build/admission-source/retained-production-provenance.json 2>&1
+        status=$?
+        set -e
+        echo "$status" > build/admission-source/retained-production-provenance.exit
+        # This is a diagnostic on committed historical binaries, not candidate credit.
+        # Candidate build/graphics custody is proved independently and publication is prohibited.
+    - name: Verify material, build inventory and accepted custody controls
+      env:
+        CC: gcc-13
+        CXX: g++-13
+      run: |
+        set -euo pipefail
+        bash -n tools/build_native_extension.sh tools/build_native_extension_windows.sh tools/build_pinned_godot_cpp.sh
+        python3 tools/ci/test_native_dependency_root.py > build/admission-source/dependency-root.log 2>&1
+        python3 tools/ci/test_portable_compiler_utf8.py > build/admission-source/compiler-wrapper.log 2>&1
+        python3 tools/ci/test_godot_attempt_custody.py > build/admission-source/rerun-custody.log 2>&1
+        python3 tools/ci/test_verify_linux_godot_shards.py > build/admission-source/linux-custody.log 2>&1
+        python3 tools/ci/test_verify_windows_godot_shards.py > build/admission-source/windows-custody.log 2>&1
+        python3 tools/ci/check_ci_provider_policy.py > build/admission-source/provider.json
+        python3 tools/material_catalogue/compatibility.py --check > build/admission-source/material-compatibility.json
+        python3 tools/material_catalogue/compiler.py --check > build/admission-source/material-compiler.json
+        python3 tools/material_catalogue/check_native_parity.py --output build/admission-source/native-parity.json > build/admission-source/native-parity.log 2>&1
+        git diff --check HEAD
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-admission-source-${{ github.run_id }}-${{ github.run_attempt }}
+        path: workspace/source/build/admission-source/
+        retention-days: 90
+        if-no-files-found: warn
+  extracted:
+    name: Independent extracted Windows evaluator
+    needs: [native, linux, windows]
+    runs-on: windows-2022
+    timeout-minutes: 75
+    defaults: {run: {shell: pwsh}}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with: {persist-credentials: false, fetch-depth: 0}
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with: {python-version: '3.12'}
+    - name: Authenticate exact provider artifact metadata
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ARTIFACT_ID: ${{ needs.windows.outputs.artifact_id }}
+        ARTIFACT_DIGEST: ${{ needs.windows.outputs.artifact_digest }}
+      run: |
+        $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+        $artifact = Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/techrote/cybersand/actions/artifacts/$env:ARTIFACT_ID"
+        if ($artifact.expired -or $artifact.digest -ne "sha256:$env:ARTIFACT_DIGEST" -or $artifact.workflow_run.id -ne [long]$env:GITHUB_RUN_ID -or $artifact.workflow_run.head_sha -ne $env:GITHUB_SHA) { throw 'Independent provider identity mismatch' }
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: ${{ needs.windows.outputs.artifact_id }}
+        merge-multiple: true
+        path: ${{ runner.temp }}/independent-archive
+    - name: Execute actual delivered commands and physical assertions from nested Unicode path
+      env:
+        ARCHIVE_SHA256: ${{ needs.windows.outputs.archive_sha256 }}
+        TARGET_MANIFEST_SHA256: ${{ needs.windows.outputs.target_manifest_sha256 }}
+        EXPECTED_SOURCE_TREE: ${{ needs.windows.outputs.source_tree }}
+      run: |
+        $archives = @(Get-ChildItem "$env:RUNNER_TEMP/independent-archive" -Filter '*.zip')
+        if ($archives.Count -ne 1) { throw 'Independent archive count differs' }
+        # Guard the Windows PowerShell host used by the unchanged package inspector.
+        $ErrorActionPreference = 'Stop'
+        $output = Join-Path $env:RUNNER_TEMP 'resilience-native-powershell-preflight'
+        New-Item -ItemType Directory -Path $output -ErrorAction Stop | Out-Null
+        $nativeHome = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0'
+        $nativeModules = Join-Path $nativeHome 'Modules'
+        if (-not (Test-Path -LiteralPath (Join-Path $nativeHome 'powershell.exe') -PathType Leaf) -or -not (Test-Path -LiteralPath (Join-Path $nativeModules 'Microsoft.PowerShell.Utility') -PathType Container)) { throw 'Native Windows PowerShell utility module unavailable' }
+        # The unchanged reader invokes Windows PowerShell, not this pwsh host.
+        # Avoid passing the PowerShell 7 module search path into Windows PowerShell.
+        # Set only process-local host configuration; do not mutate shipped bytes.
+        $env:PSModulePath = $nativeModules
+        $env:PATH = "$nativeHome;$env:PATH"
+        $env:CYBERSAND_DELIVERY_PREFLIGHT = $output
+        $probe = @'
+        import hashlib, json, os, pathlib, subprocess, sys
+        sys.path.insert(0, 'tools/objectshard_resilience')
+        from support import common, lab
+        root = pathlib.Path(os.environ['CYBERSAND_DELIVERY_PREFLIGHT'])
+        witness = root / 'sha256-control.txt'
+        payload = b'ObjectShard M4 delivery final native PowerShell SHA256 control\n'
+        witness.write_bytes(payload)
+        # Use exactly the same selected portable dependency environment and
+        # bare Windows PowerShell invocation as extracted.actual_modules.
+        env = common.selected_environment(lab.dependency_environment(root))
+        env.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1', CYBERSAND_PREFLIGHT_FILE=str(witness))
+        script = "$ErrorActionPreference='Stop'; $c=Get-Command Get-FileHash -ErrorAction Stop; if ($c.Source -ne 'Microsoft.PowerShell.Utility') { throw 'Unexpected hash cmdlet' }; (Get-FileHash -LiteralPath $env:CYBERSAND_PREFLIGHT_FILE -Algorithm SHA256).Hash"
+        args = ['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-Command',script]
+        completed = subprocess.run(args, cwd=root, env=env, capture_output=True, text=True, timeout=60)
+        expected = hashlib.sha256(payload).hexdigest()
+        receipt = {'argv': args, 'module_path': env.get('PSModulePath', env.get('PSMODULEPATH')), 'exit_code': completed.returncode, 'stdout': completed.stdout, 'stderr': completed.stderr, 'expected_sha256': expected}
+        receipt['status'] = 'passed' if completed.returncode == 0 and completed.stdout.strip().lower() == expected else 'failed'
+        (root / 'native-powershell-preflight.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
+        print(json.dumps(receipt))
+        if receipt['status'] != 'passed': raise SystemExit(1)
+        '@
+        $probe | python -
+        if ($LASTEXITCODE -ne 0) { throw 'Native Windows PowerShell preflight failed' }
+        python tools/objectshard_resilience/extracted.py --archive $archives[0].FullName --sha256 $env:ARCHIVE_SHA256 --expected-source $env:GITHUB_SHA --expected-tree $env:EXPECTED_SOURCE_TREE --target-manifest-sha256 $env:TARGET_MANIFEST_SHA256 --installation "$env:RUNNER_TEMP/Owner (Admission) Ω/CyberSand" --output "$env:RUNNER_TEMP/resilience-extracted"
+        if ($LASTEXITCODE -ne 0) { throw 'Independent actual shipped evaluator failed' }
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-admission-extracted-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/resilience-native-powershell-preflight/
+          ${{ runner.temp }}/resilience-extracted/
+          ${{ runner.temp }}/Owner (Admission) Ω/CyberSand/diagnostics/
+        include-hidden-files: true
+        retention-days: 90
+        if-no-files-found: warn

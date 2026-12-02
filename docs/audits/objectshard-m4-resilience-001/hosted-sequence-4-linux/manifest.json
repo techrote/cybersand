@@ -1,0 +1,28 @@
+{
+  "acceptance": "Focused Linux qualification only. Windows, final integrated admission and owner acceptance are not granted.",
+  "application": {
+    "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+    "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45"
+  },
+  "control_log": {
+    "gzip_mtime": 0,
+    "gzip_sha256": "1f3c21317f4608c74a65554c82c896520d3b314836c29a9ba30a8e6a58bbd95a",
+    "raw_sha256": "75b832865a111d0039682e76c2116c50d5d2feaf53265fe20f1735f97c43fab8"
+  },
+  "files_sha256": {
+    "frozen-inputs.json": "6b51d67bdacc693a650048137d65b9bfb39be2e82fbbf1e6edd10ab6170c0773",
+    "independent-review.json": "fdce4f371a3dabb53fb3ecf5618ffb595db7f1e7067033a490c7c4d176f3914e",
+    "independent-review.log.gz": "1f3c21317f4608c74a65554c82c896520d3b314836c29a9ba30a8e6a58bbd95a",
+    "original-provider-artifact.zip": "d5fdd02fd63a106ec29e34258fb30fb660e7d8f10fde5503d303fa2a342bb51f",
+    "provider-artifact.json": "f4f4fb96c424276027b20a7454be17c0df4374c7b1a0f0fecb6ef1dbbcab5a44",
+    "provider-runtime.json": "86f29e3fde82c73aa939d0074b9fb8308549a9fbd0604577b3fb186bec640774",
+    "review.py": "2ba3e3d458de754374264284bed61b7097098c545817e43e3b18fa52560f1c1f"
+  },
+  "provider_artifact": 15360868815,
+  "provider_run": 46385873527,
+  "replay_command": "python -B review.py --repo PATH_TO_REPOSITORY --archive original-provider-artifact.zip --provider provider-artifact.json --runtime PATH_TO_ORIGINAL_RUNTIME_DIRECTORY --frozen-inputs frozen-inputs.json --output replay.json",
+  "reviewer": "specialist A",
+  "runtime_artifact": 15361785197,
+  "schema": "objectshard-resilience-sequence4-linux-durable-evidence-v1",
+  "scope": "Independent original provider ZIP, complete immutable source inventory, actual runtime bytes, original logs/semantic receipts, all raw file hashes, raw grid/carrier/parcel/presentation replay, and actual native group/departure ACK/clock evidence. Native grid quantum and off-canvas state scan are the original bounded native observations, not a reconstructed checkpoint. The 97-check protocol case is value-only; the 710-check bridge case has genuine Rapier motion with fixture-native refusal values; the coupled and other native cases are distinct actual joins. No extra physics run, Windows claim, full admission or owner acceptance."
+}

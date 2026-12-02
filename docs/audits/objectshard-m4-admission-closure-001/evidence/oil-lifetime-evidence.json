@@ -1,0 +1,355 @@
+{
+  "archive": {
+    "bytes": 372401,
+    "independently_reread_members": 26,
+    "path": "oil-lifetime-originals.tar.gz",
+    "sha256": "8e7515dcd6eff0bd54200b3d0780eb2ce981921b2214d120ec8e82b66f9535b3"
+  },
+  "cases": [
+    {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "authored_oil_cells": 15040,
+      "checks": 112,
+      "command": [
+        "/workspace/scratch/d5e06bc3ea76/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/test_object_shard_m4_oil_contact.gd",
+        "--",
+        "--seconds=3"
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "failures": [],
+      "harness_sha256": "12d79dcdd2c552c68d19ad6e1deb56f75ac0963c9a12ecf91101a850b09b9cbf",
+      "loaded_modules": [
+        "/etc/ld.so.cache",
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcap.so.2.75",
+        "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+        "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.13.0",
+        "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.12.1",
+        "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.2",
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libpng16.so.16.48.0",
+        "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "/usr/lib/x86_64-linux-gnu/librt.so.1",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.40.0",
+        "/usr/lib/x86_64-linux-gnu/libudev.so.1.7.10",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+      ],
+      "log_sha256": "2b418b12b4515c05fab5857da4043e7f6cfbdcca47e29b2d6757f7c9c5ca4ed4",
+      "name": "oil-contact-lifetime-replay",
+      "native_source_commit": "143efa63636497039c700d6c4a7782abddd123c4",
+      "oil_displacement": {
+        "final_fire": 0,
+        "final_oil": 15040,
+        "measured_window_relocations": 627,
+        "relocated_cells": 627,
+        "semantic_tick": 655
+      },
+      "passed": true,
+      "profile_inputs_sha256": {
+        "res://scripts/workbench_setup.gd": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+        "res://tests/profile_object_shard_m4_dynamics_population.gd": "2fe8e1469ecde263f9e62b8c2a816ad8096ebfa81929d032327f5cc02d7990e8",
+        "res://tests/support/object_shard_m4_dynamics_cut.gd": "e04efaa0ab7d67ad0e323d547ae2c80ab9f649482ab22f72f5b4c7e880ca60ff",
+        "res://tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+        "res://tests/test_object_shard_m4_oil_contact.gd": "12d79dcdd2c552c68d19ad6e1deb56f75ac0963c9a12ecf91101a850b09b9cbf"
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "relocated_cells_before": 0,
+      "requested_bodies": 1,
+      "returncode": 0,
+      "runtime_sha256": "95eba2fd7d8e3ff609dfa920ef8d4cd0f0ee1f6b42a2404a3d7c64ed511d2081",
+      "settled_established": true,
+      "timed_out": false,
+      "wall_seconds": 23.381480867999926,
+      "warmup_ticks": 120,
+      "world_generation_before": 4
+    },
+    {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "authored_oil_cells": 15040,
+      "checks": 156,
+      "command": [
+        "/workspace/scratch/d5e06bc3ea76/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/test_object_shard_m4_oil_contact.gd",
+        "--",
+        "--seconds=3",
+        "--bodies=3"
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "failures": [],
+      "harness_sha256": "12d79dcdd2c552c68d19ad6e1deb56f75ac0963c9a12ecf91101a850b09b9cbf",
+      "loaded_modules": [
+        "/etc/ld.so.cache",
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcap.so.2.75",
+        "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+        "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.13.0",
+        "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.12.1",
+        "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.2",
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libpng16.so.16.48.0",
+        "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "/usr/lib/x86_64-linux-gnu/librt.so.1",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.40.0",
+        "/usr/lib/x86_64-linux-gnu/libudev.so.1.7.10",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+      ],
+      "log_sha256": "ba40935f04a5fcbcf0826e55c88987fd8408607abb50e5996b82f3eea0652e55",
+      "name": "oil-contact-three-lifetime-replay",
+      "native_source_commit": "143efa63636497039c700d6c4a7782abddd123c4",
+      "oil_displacement": {
+        "final_fire": 0,
+        "final_oil": 15040,
+        "measured_window_relocations": 1911,
+        "relocated_cells": 1911,
+        "semantic_tick": 587
+      },
+      "passed": true,
+      "profile_inputs_sha256": {
+        "res://scripts/workbench_setup.gd": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+        "res://tests/profile_object_shard_m4_dynamics_population.gd": "2fe8e1469ecde263f9e62b8c2a816ad8096ebfa81929d032327f5cc02d7990e8",
+        "res://tests/support/object_shard_m4_dynamics_cut.gd": "e04efaa0ab7d67ad0e323d547ae2c80ab9f649482ab22f72f5b4c7e880ca60ff",
+        "res://tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+        "res://tests/test_object_shard_m4_oil_contact.gd": "12d79dcdd2c552c68d19ad6e1deb56f75ac0963c9a12ecf91101a850b09b9cbf"
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "relocated_cells_before": 0,
+      "requested_bodies": 3,
+      "returncode": 0,
+      "runtime_sha256": "95eba2fd7d8e3ff609dfa920ef8d4cd0f0ee1f6b42a2404a3d7c64ed511d2081",
+      "settled_established": true,
+      "timed_out": false,
+      "wall_seconds": 23.99736841699996,
+      "warmup_ticks": 121,
+      "world_generation_before": 4
+    },
+    {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "authored_oil_cells": 15040,
+      "checks": 111,
+      "command": [
+        "/workspace/scratch/d5e06bc3ea76/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--max-fps",
+        "5",
+        "--path",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/test_object_shard_m4_oil_contact.gd",
+        "--",
+        "--seconds=3"
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "failures": [],
+      "harness_sha256": "12d79dcdd2c552c68d19ad6e1deb56f75ac0963c9a12ecf91101a850b09b9cbf",
+      "loaded_modules": [
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcap.so.2.75",
+        "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+        "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.13.0",
+        "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.12.1",
+        "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.2",
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libpng16.so.16.48.0",
+        "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "/usr/lib/x86_64-linux-gnu/librt.so.1",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.40.0",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+      ],
+      "log_sha256": "001b90e5e32f31a7b5620a89522758a561b48e395d7bdf0b37c234f8d3cccd72",
+      "name": "oil-contact-five-fps-replay",
+      "native_source_commit": "143efa63636497039c700d6c4a7782abddd123c4",
+      "oil_displacement": {
+        "final_fire": 0,
+        "final_oil": 15040,
+        "measured_window_relocations": 627,
+        "relocated_cells": 627,
+        "semantic_tick": 307
+      },
+      "passed": true,
+      "profile_inputs_sha256": {
+        "res://scripts/workbench_setup.gd": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+        "res://tests/profile_object_shard_m4_dynamics_population.gd": "2fe8e1469ecde263f9e62b8c2a816ad8096ebfa81929d032327f5cc02d7990e8",
+        "res://tests/support/object_shard_m4_dynamics_cut.gd": "e04efaa0ab7d67ad0e323d547ae2c80ab9f649482ab22f72f5b4c7e880ca60ff",
+        "res://tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+        "res://tests/test_object_shard_m4_oil_contact.gd": "12d79dcdd2c552c68d19ad6e1deb56f75ac0963c9a12ecf91101a850b09b9cbf"
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "relocated_cells_before": 0,
+      "requested_bodies": 1,
+      "returncode": 0,
+      "runtime_sha256": "95eba2fd7d8e3ff609dfa920ef8d4cd0f0ee1f6b42a2404a3d7c64ed511d2081",
+      "settled_established": true,
+      "timed_out": false,
+      "wall_seconds": 31.654964141000164,
+      "warmup_ticks": 122,
+      "world_generation_before": 4
+    }
+  ],
+  "harness_commit": "064ae786d",
+  "members": {
+    "oil-contact-five-fps-replay.log": {
+      "bytes": 64,
+      "sha256": "8e09c25a7b36a13633dd298c764f2dca3b6030b68192208b8944860eb6cf7a1d"
+    },
+    "oil-contact-five-fps-replay/driver.py": {
+      "bytes": 3286,
+      "sha256": "4872e8627bb518cb5dee2f42dd05ef8323a7146e12dd99e73ec642f2e9b8eb41"
+    },
+    "oil-contact-five-fps-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-1-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "oil-contact-five-fps-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-parcels-float64.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "oil-contact-five-fps-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "e2cc206a73361c45339bf8beb4ddf275196c19292e4aae7d6374f2cb8ad89c65"
+    },
+    "oil-contact-five-fps-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "e4927f2a873fa2e0716b6cb002dca7015e6d41f0dc147f6b3f70b745e23fcd48"
+    },
+    "oil-contact-five-fps-replay/test_object_shard_m4_oil_contact/output.log": {
+      "bytes": 285288,
+      "sha256": "001b90e5e32f31a7b5620a89522758a561b48e395d7bdf0b37c234f8d3cccd72"
+    },
+    "oil-contact-five-fps-replay/test_object_shard_m4_oil_contact/summary.json": {
+      "bytes": 1151483,
+      "sha256": "5acc3ce82edf7c08d280ec7634fe140c62dd22940f36be8342c903c79557f9f6"
+    },
+    "oil-contact-lifetime-replay.log": {
+      "bytes": 64,
+      "sha256": "15d52f9ead10702b22930b4779392caf2eda60ff23d69b5437c6dd7be204a361"
+    },
+    "oil-contact-lifetime-replay/driver.py": {
+      "bytes": 3270,
+      "sha256": "0c5dd2a174a4e81d75ab47be5121d58ed9be6ba78cea33c157b56220ce93ba44"
+    },
+    "oil-contact-lifetime-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-1-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "oil-contact-lifetime-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-parcels-float64.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "oil-contact-lifetime-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "31fc2e41cbf1fa04495736253c5d89820ae7aae828e405e9019e4d232fcd9077"
+    },
+    "oil-contact-lifetime-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "27ebd0911f2722b3a571677e6583377cea35193f66226d265312a18a40ac5705"
+    },
+    "oil-contact-lifetime-replay/test_object_shard_m4_oil_contact/output.log": {
+      "bytes": 306111,
+      "sha256": "2b418b12b4515c05fab5857da4043e7f6cfbdcca47e29b2d6757f7c9c5ca4ed4"
+    },
+    "oil-contact-lifetime-replay/test_object_shard_m4_oil_contact/summary.json": {
+      "bytes": 1209923,
+      "sha256": "df0f045eaf44ea795a9b307af8fcd3596dbebcfbab25a8f90a6d34a64b638b1b"
+    },
+    "oil-contact-three-lifetime-replay.log": {
+      "bytes": 63,
+      "sha256": "2f0531e096e5938b5845d55285e028d4a74088dde4c45e7324585e3f43b8fbc1"
+    },
+    "oil-contact-three-lifetime-replay/driver.py": {
+      "bytes": 3289,
+      "sha256": "878ccf14e3fefd153ba19b16bb5ae2c03db1476e25aa3e80845db37951a1c863"
+    },
+    "oil-contact-three-lifetime-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-1-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "oil-contact-three-lifetime-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-2-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "oil-contact-three-lifetime-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-3-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "oil-contact-three-lifetime-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-parcels-float64.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "oil-contact-three-lifetime-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "b1abcc0a5583df3f9443d2ffbf0b462394cd603c19f4fd4dd39567a533c74f5a"
+    },
+    "oil-contact-three-lifetime-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "340ee9c7058b5a70c8f600c7a1c1ccc2d18a7abfeed5eae451de53edaa6e5b4d"
+    },
+    "oil-contact-three-lifetime-replay/test_object_shard_m4_oil_contact/output.log": {
+      "bytes": 309048,
+      "sha256": "ba40935f04a5fcbcf0826e55c88987fd8408607abb50e5996b82f3eea0652e55"
+    },
+    "oil-contact-three-lifetime-replay/test_object_shard_m4_oil_contact/summary.json": {
+      "bytes": 1202386,
+      "sha256": "e3c7de7026702fb822509dc2d5c3c394fcdf6edcf6ced19681f0a792c4c5f9ad"
+    }
+  },
+  "portability_gap": "Measured windows did not include admission and warmup. A legitimate early displacement could therefore be omitted. The added low-FPS replay passes; it did not reproduce displacement confined to the omitted interval.",
+  "schema": "objectshard-oil-lifetime-evidence-v1",
+  "scope": "Frozen 95eba2fd development runtime. The application witness now checks same-World lifetime relocation, including admission/warmup, and separately retains measured-window totals. No production source or fixed twenty-case population change. Headless development evidence does not establish hosted graphical or owner physical acceptance."
+}

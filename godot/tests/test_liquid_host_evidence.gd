@@ -94,10 +94,25 @@ func run() -> void:
 		and listed.resource_script_observations[0].status == "observed"
 		and listed.resource_script_observations[0].matches_declared_git_text,
 		"a declared current script has its actual bounded file hash")
-	var native_only: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://addons/cybersand_native/runtime-provenance.linux.json"))
+	# Schema-only positive and mutation controls must not depend on which
+	# historical production manifest the checkout retains on either platform.
+	# Actual current manifest/path observations were independently checked above.
+	var native_source: String = "2".repeat(40)
+	var native_tree: String = "3".repeat(40)
+	var native_binary: String = "4".repeat(64)
+	var native_inputs: Dictionary = {"native/src/world.cpp":"5".repeat(64)}
+	var native_only: Dictionary = {"kind":"source-matched-pubpres-mainline-draft-runtime",
+		"schema_version":1,"source_commit":native_source,"source_tree":native_tree,
+		"build_commit":native_source,"sha256":native_binary,"source_inputs":native_inputs,
+		"native_input_binding":{"schema":"pubpres-native-identical-input-reuse-v1",
+			"binary_sha256":native_binary,"dependency_builder_commit":native_source,
+			"production_runtime_promotion":false,"original_manifest_sha256":"6".repeat(64),
+			"original_build":{"source_commit":native_source,"source_tree":native_tree},
+			"application":{"source_commit":native_source,"source_tree":native_tree},
+			"build_inputs_sha256":native_inputs.duplicate(true)}}
 	var absent: Dictionary = Evidence.resource_script_observations(native_only)
 	expect(absent.script_status == "not_declared_native_only" and absent.resource_script_observations.is_empty(),
-		"known internally source-bound native-only publication declares no script-file identity")
+		"internally consistent native-only schema control declares no script-file identity")
 	expect(Evidence.resource_script_observations({}).script_status == "missing_or_invalid_input_map",
 		"unknown publication cannot silently omit its promised input map")
 	var copied: Dictionary = {"kind":"source-matched-pubpres-mainline-draft-runtime","schema_version":1}

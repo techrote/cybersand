@@ -1,0 +1,281 @@
+{
+  "additional_post_paint_raw_census": {
+    "ballistic_parcel_quanta": 0,
+    "parcel_count": 0,
+    "raw_world_water_carriers": 40937,
+    "scope": "Six additional source-bound raw buffers from the final painting census. Its complete ledger assertions executed, but the semantic report omitted native state/pressure scalars; no separate replay of those missing scalar values is claimed.",
+    "stored_plus_owned_wood_cells": 1589
+  },
+  "adverse_material_cases": [
+    {
+      "completed_recovery_counter_delta": 345,
+      "kind": "water",
+      "native_ticks": 181,
+      "small_fragment_travel": 0.0,
+      "thermal_fragments": 0,
+      "water_quanta_after": 10444800,
+      "water_quanta_before": 10444800,
+      "wood_after": 1634,
+      "wood_before": 1634
+    },
+    {
+      "completed_recovery_counter_delta": 345,
+      "kind": "mixed",
+      "native_ticks": 181,
+      "small_fragment_travel": 0.0,
+      "thermal_fragments": 0,
+      "water_quanta_after": 7311360,
+      "water_quanta_before": 7311360,
+      "wood_after": 1634,
+      "wood_before": 1634
+    },
+    {
+      "completed_recovery_counter_delta": 100,
+      "kind": "exhausted",
+      "native_ticks": 25,
+      "small_fragment_travel": 0.0,
+      "thermal_fragments": 0,
+      "water_quanta_after": 51222615,
+      "water_quanta_before": 51222615,
+      "wood_after": 9,
+      "wood_before": 9
+    },
+    {
+      "completed_recovery_counter_delta": 300,
+      "kind": "exhausted_multiple",
+      "native_ticks": 25,
+      "small_fragment_travel": 0.0,
+      "thermal_fragments": 0,
+      "water_quanta_after": 51218025,
+      "water_quanta_before": 51218025,
+      "wood_after": 27,
+      "wood_before": 27
+    },
+    {
+      "completed_recovery_counter_delta": 357,
+      "kind": "water",
+      "native_ticks": 182,
+      "small_fragment_travel": 0.0,
+      "thermal_fragments": 0,
+      "water_quanta_after": 10444800,
+      "water_quanta_before": 10444800,
+      "wood_after": 1634,
+      "wood_before": 1634
+    },
+    {
+      "completed_recovery_counter_delta": 0,
+      "kind": "lava",
+      "native_ticks": 621,
+      "small_fragment_travel": 0.0,
+      "thermal_fragments": 7,
+      "water_quanta_after": 0,
+      "water_quanta_before": 0,
+      "wood_after": 42,
+      "wood_before": 96
+    },
+    {
+      "completed_recovery_counter_delta": 0,
+      "kind": "combined",
+      "native_ticks": 623,
+      "small_fragment_travel": 78.7758255004883,
+      "thermal_fragments": 9,
+      "water_quanta_after": 2098862,
+      "water_quanta_before": 2093040,
+      "wood_after": 42,
+      "wood_before": 96
+    },
+    {
+      "completed_recovery_counter_delta": 0,
+      "kind": "combined",
+      "native_ticks": 623,
+      "small_fragment_travel": 78.6814727783203,
+      "thermal_fragments": 9,
+      "water_quanta_after": 2098862,
+      "water_quanta_before": 2093040,
+      "wood_after": 42,
+      "wood_before": 96
+    }
+  ],
+  "complete_independent_report": {
+    "gzip_bytes": 7966,
+    "gzip_sha256": "282ec7540f6cd672b9175c0c830c8a59250d31c2414eb76c75203d9c262b9cb0",
+    "path": "logs/hosted4-windows-material-b-independent.json.gz",
+    "raw_bytes": 66679,
+    "raw_sha256": "8346b195b9b73c1c3d7986f562857c6ecd487c6e4143b6c27044a671853f722d"
+  },
+  "coupled_worlds": [
+    {
+      "completed_ack_counter_delta": 838,
+      "generation": 4,
+      "groups": [
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 5,
+          "motion_lease": 129,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 33
+        },
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 0,
+          "motion_lease": 131,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 42
+        }
+      ],
+      "observed_ack_recoveries": 832,
+      "session": 2,
+      "ticks": 201
+    },
+    {
+      "completed_ack_counter_delta": 846,
+      "generation": 6,
+      "groups": [
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 5,
+          "motion_lease": 357,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 871
+        },
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 0,
+          "motion_lease": 359,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 880
+        }
+      ],
+      "observed_ack_recoveries": 844,
+      "session": 4,
+      "ticks": 201
+    },
+    {
+      "completed_ack_counter_delta": 854,
+      "generation": 8,
+      "groups": [
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 5,
+          "motion_lease": 586,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 1717
+        },
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 0,
+          "motion_lease": 588,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 1726
+        }
+      ],
+      "observed_ack_recoveries": 846,
+      "session": 6,
+      "ticks": 202
+    }
+  ],
+  "custody_reference": "hosted-sequence4-windows-independent.json",
+  "disposition": "Draft/HOLD",
+  "focused_record_sha256": "e76c7450007217edc4aab5bb2bc59a859723f5d1c6bc1787a173eca5dc0dffba",
+  "independent_checks": 4235,
+  "live_editing": {
+    "gesture_to_publication_usec": 772727,
+    "paint_to_paused_receipt_usec": 220111,
+    "removed_water_carriers": 60,
+    "removed_wood_cells": 45,
+    "structural_positive_transactions": 4,
+    "structural_removed_carriers": 45,
+    "terrain_positive_transactions": 2,
+    "terrain_removed_carriers": 60
+  },
+  "log_sha256": {
+    "test_object_shard_m4_completed_sample": "911fb6c4ae3456f93643f6922cb348b62fac58e3f60c667501ef975e21225a68",
+    "test_object_shard_m4_constraint_bridge": "155dae7288da435268a9ae6e11988c33bc25737aa898f6e22365832d134242b8",
+    "test_object_shard_m4_coupled_recovery": "aadfea62504364c5624ebd6adbf4cfe184d76217232cdc49b9b11cc9a29a455f",
+    "test_object_shard_m4_disabled_input": "76d7ec9ac918fbb1a8626f14b0e41cc8348d4a4613fe30bbbdd98bb0367276bc",
+    "test_object_shard_m4_motion_recovery": "4d41e20be91a59bb6f31f59979235c72b9051cb129a2e7861eaac6b509ad5c54",
+    "test_object_shard_m4_resilience": "c06c818a70cc00209a2c6cf6c83d7d2f9eb26b23cd9a94f627eedf77eaaa8f88",
+    "test_object_shard_m4_resilience_fire": "976c6d74e660981ccf5d5e8b4010619cede56ea3f6a32f91c4961739b1bb425d",
+    "test_object_shard_m4_same_world_physical_chain": "afef63b65d2538ae38c58217cc05899e4ba51e230dab8aa6c819af5b3c401e8b",
+    "test_object_shard_m4_small_fragment_chain": "f67b48b0e37b0ba4b07571fa577f9a616996b0f57bb99cdfa9b9cc95a5e319d6",
+    "test_object_shard_m4_sparse_parent_motion": "c647084b44a9af44a7692e8f3de49630be337f56b61d8f870ee0aab54146b01f"
+  },
+  "new_engine_execution": false,
+  "original_cases": 10,
+  "original_provider_artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15361213811/zip",
+    "created_at": "2026-11-30T09:13:22Z",
+    "digest": "sha256:bfe8979e50fb78419e520b4a23ede2734bc2b61405e4fb0e01075b9d3b181d9a",
+    "expired": false,
+    "expires_at": "2027-02-28T08:55:39Z",
+    "id": 15361213811,
+    "name": "objectshard-resilience-windows-evidence-46385873527-1",
+    "size_in_bytes": 2443019,
+    "updated_at": "2026-11-30T09:13:22Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15361213811",
+    "workflow_run": {
+      "head_branch": "integration/objectshard-m4-convergence-20261129",
+      "head_repository_id": 1350077435,
+      "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+      "id": 46385873527,
+      "repository_id": 1350077435
+    }
+  },
+  "original_semantic_checks": 33534,
+  "physical_owner_accepted": false,
+  "raw_files_authenticated_and_recounted": 182,
+  "raw_inventory_snapshots": 25,
+  "reader": {
+    "command": "python3 -B fixtures/replay_hosted4_windows_material.py --evidence <authenticated-original-zip-extraction>/resilience-focused --output <review.json>",
+    "path": "fixtures/replay_hosted4_windows_material.py",
+    "portability_change": "Path/CLI and retained original receipt loading only; all assertion predicates and all4235 results equal the first scratch replay.",
+    "sha256": "443af09db73bd6f962d1fc5c4c004d692048b1f8d060696f180c595b300195b5"
+  },
+  "retained_original_zip": {
+    "bytes": 2443019,
+    "path": "logs/hosted-sequence4-windows-original-evidence.zip",
+    "provider_zip_byte_identical": true,
+    "sha256": "bfe8979e50fb78419e520b4a23ede2734bc2b61405e4fb0e01075b9d3b181d9a"
+  },
+  "reused_independent_group_predicates": {
+    "path": "fixtures/replay_coupled_three_worlds.py",
+    "sha256": "20002d1e87f421c39a755e9740a113d63fc20a4bae91cc343a9a8f84f15c8082"
+  },
+  "reviewer": "B native/material ownership lane, independent of original C physical fixture author",
+  "runtime_sha256": "b35a6104c413db8afea625600f93692c684cadca81fbec6e0157ff34282760d7",
+  "schema": "objectshard-sequence4-windows-material-independent-replay-v1",
+  "scope": "Read-only independent original Windows log/receipt/material recount, not a new engine campaign. All stored-material buffers, structural buffers, ballistic quantities and RG8 pixels were recounted. Off-canvas and Water state/pressure values remain explicit source-bound native scan records, not separately retained raw state bytes. Combined thermal cases may legitimately change material and Water totals; each snapshot closes full native source/sink quantum accounting. Water authored removal fields count carriers only, not erased quanta. All physical cases passed before the later packaging cleanup failure; no complete evaluator delivery or owner acceptance is claimed.",
+  "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45",
+  "status": "passed"
+}

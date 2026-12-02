@@ -52,10 +52,12 @@ class TimingTests(unittest.TestCase):
     def test_telemetry_source_reads_share_one_operation_allowance(self):
         subject.source_identity.cache_clear()
         with mock.patch.object(subject.time, 'monotonic', side_effect=[0,10,301,302]), \
-             mock.patch.object(subject.subprocess,'check_output',return_value=b'') as command:
+             mock.patch.object(subject.readonly_git,'diff_output',return_value=b'') as command, \
+             mock.patch.object(subject.subprocess,'check_output') as metadata:
             value = subject.source_identity(Path('/timing-control'))
         self.assertEqual(command.call_count, 1)
         self.assertEqual(command.call_args.kwargs['timeout'], 290)
+        metadata.assert_not_called()
         self.assertIsNone(value['commit'])
         self.assertIsNone(value['tree'])
         subject.source_identity.cache_clear()

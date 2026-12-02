@@ -236,6 +236,9 @@ def lifetime_reader(metrics):
         def __init__(self):
             super().__init__()
             self.held={}
+            self.pending_query_closures={}
+            self.rejected_queries=[]
+            self.rejected_query_count=0
             self.kernel.QueryFullProcessImageNameW.argtypes=[W.HANDLE,W.DWORD,W.LPWSTR,ctypes.POINTER(W.DWORD)]
             self.kernel.QueryFullProcessImageNameW.restype=W.BOOL
             self.kernel.GetExitCodeProcess.argtypes=[W.HANDLE,ctypes.POINTER(W.DWORD)]
@@ -259,10 +262,54 @@ def lifetime_reader(metrics):
                     if not self.kernel.QueryFullProcessImageNameW(handle,0,buffer,ctypes.byref(size)):
                         raise ctypes.WinError(ctypes.get_last_error())
                     self.held[key]=(handle,dict(result,image_path=buffer.value))
-                except BaseException:
-                    self.kernel.CloseHandle(handle)
+                except BaseException as observation_error:
+                    # A failed partial observation never becomes process
+                    # authority, but its opened query handle still needs exact
+                    # retirement if CloseHandle itself fails.
+                    self.pending_query_closures[handle]=key
+                    failures=self.close_pending_queries()
+                    if failures:
+                        raise RuntimeError('Lifetime observation failed: '
+                            +type(observation_error).__name__+': '+str(observation_error)
+                            +'; '+'; '.join(failures)) from observation_error
                     raise
             return dict(result,image_path=self.held[key][1]['image_path'])
+
+        def close_pending_queries(self):
+            failures=[]
+            for handle,key in tuple(self.pending_query_closures.items()):
+                try:
+                    require(self.kernel.CloseHandle(handle),'Rejected query handle closure failed')
+                    del self.pending_query_closures[handle]
+                except BaseException as error:
+                    failures.append('query-only pid='+str(key[0])+', start='+str(key[1])+': '
+                                    +type(error).__name__+': '+str(error))
+            return failures
+
+        def retire_unadmitted(self,identities):
+            # observe() precedes ProcessTree's parent/start checks. Query-only
+            # handles remain provisional until that exact identity enters
+            # latest; never query them for final times after a rejection.
+            # Failed handle closure retains only a separate retirement entry,
+            # never export, window-close or process-termination authority.
+            # Inventory/identity bounds remain the generic sampler's, with a
+            # separately bounded diagnostic list.
+            for key in tuple(self.held):
+                if key in identities: continue
+                handle,row=self.held.pop(key)
+                self.rejected_query_count+=1
+                if len(self.rejected_queries)<32:
+                    self.rejected_queries.append({name:row[name] for name in
+                        ('pid','parent_pid','start_id','image_path')})
+                self.pending_query_closures[handle]=key
+            failures=self.close_pending_queries()
+            if failures: raise RuntimeError('Rejected lifetime handle closure failed: '+'; '.join(failures))
+
+        def rejected_query_receipt(self):
+            return {'count':self.rejected_query_count,'maximum_retained_observations':32,
+                    'observations':list(self.rejected_queries),
+                    'unretired_query_handle_count':len(self.pending_query_closures),
+                    'semantics':'Query identities absent from ProcessTree.latest; no export, close-window or termination authority.'}
 
         def final_rows(self):
             rows=[]
@@ -281,29 +328,99 @@ def lifetime_reader(metrics):
             return rows
 
         def close(self):
-            for handle,_ in self.held.values(): self.kernel.CloseHandle(handle)
-            self.held.clear()
+            failures=[]
+            for key in tuple(self.held):
+                handle,_=self.held[key]
+                try:
+                    require(self.kernel.CloseHandle(handle),'Lifetime handle closure failed')
+                    del self.held[key]
+                except BaseException as error:
+                    # Preserve an unresolved handle's exact owner for explicit
+                    # retry/accounting; successful independent handles retire.
+                    failures.append('pid='+str(key[0])+', start='+str(key[1])+': '
+                                    +type(error).__name__+': '+str(error))
+            failures.extend(self.close_pending_queries())
+            if failures: raise RuntimeError('Lifetime handle closure failed: '+'; '.join(failures))
     return Reader()
 
 
-def kill_owned_tree(process,reader):
+def sample_lifetimes(tree,reader):
+    """Apply unchanged sampling gates before retaining query-handle authority."""
+    try:
+        tree.sample()
+    finally:
+        # Also drain queries if sampling fails after observe but before latest
+        # is updated. Previously admitted identities retain their exit handles.
+        reader.retire_unadmitted(tree.latest)
+
+
+def admitted_lifetime_rows(reader, tree):
+    """Return only held identities actually admitted by the sampled process tree."""
+    if reader is None or tree is None:
+        return []
+    identities = set(tree.latest)
+    return [row for row in reader.final_rows()
+            if (row.get('pid'), row.get('start_id')) in identities]
+
+
+def kill_owned_tree(process,reader,tree=None):
     """Only clean up this launch, never unrelated processes or a reused PID."""
-    if process.poll() is None:
-        subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],capture_output=True,timeout=20,check=False)
-    if reader is None:
+    errors=[]
+
+    def failed(stage,error,identity=None):
+        owner='root' if identity is None else 'pid='+str(identity[0])+', start='+str(identity[1])
+        errors.append(owner+' '+stage+': '+type(error).__name__+': '+str(error))
+
+    try:
+        if process.poll() is None:
+            # Popen holds the actual root process handle. Numeric taskkill /T can
+            # traverse a reused parent PID outside the sampled ownership boundary.
+            process.kill()
+    except BaseException as error:
+        failed('termination',error)
+    if reader is not None and tree is not None:
+        from ctypes import wintypes as W
+        reader.kernel.TerminateProcess.argtypes=[W.HANDLE,W.UINT]
+        reader.kernel.TerminateProcess.restype=W.BOOL
+        # final_rows() remains deliberately strict and all-or-nothing evidence.
+        # Cleanup instead visits each independently admitted held identity. One
+        # failed readback must not strand every later sibling/descendant.
+        for identity in sorted(tree.latest):
+            pid,start=identity
+            handle=None
+            try:
+                held,row=reader.held[identity]
+                require((row['pid'],row['start_id'])==identity,'Held cleanup identity differs')
+                require(reader.times(held)[0]==start,'Held process identity changed')
+                code=W.DWORD()
+                require(reader.kernel.GetExitCodeProcess(held,ctypes.byref(code)),
+                        'Held process exit readback failed')
+                if code.value!=259: continue
+                handle=reader.kernel.OpenProcess(0x1000|0x0001,False,pid)
+                if not handle:
+                    # The admitted process can exit between its held-handle
+                    # readback and OpenProcess. Only an observed exit excuses it.
+                    require(reader.kernel.GetExitCodeProcess(held,ctypes.byref(code)),
+                            'Exit-after-open-failure readback failed')
+                    require(code.value!=259,'Live admitted process could not be opened for cleanup')
+                    continue
+                # Never terminate a new incarnation at a reused numeric PID.
+                if reader.times(handle)[0]!=start: continue
+                require(reader.kernel.TerminateProcess(handle,124),'Owned process termination failed')
+            except BaseException as error:
+                failed('cleanup',error,identity)
+            finally:
+                if handle:
+                    try:
+                        require(reader.kernel.CloseHandle(handle),'Termination handle closure failed')
+                    except BaseException as error:
+                        failed('handle closure',error,identity)
+    try:
         if process.poll() is None: process.wait(timeout=10)
-        return
-    from ctypes import wintypes as W
-    reader.kernel.TerminateProcess.argtypes=[W.HANDLE,W.UINT]
-    reader.kernel.TerminateProcess.restype=W.BOOL
-    for row in reader.final_rows():
-        if row['exited']: continue
-        handle=reader.kernel.OpenProcess(0x1000|0x0001,False,row['pid'])
-        if not handle: continue
-        try:
-            if reader.times(handle)[0]==row['start_id']: reader.kernel.TerminateProcess(handle,124)
-        finally: reader.kernel.CloseHandle(handle)
-    if process.poll() is None: process.wait(timeout=10)
+    except BaseException as error:
+        failed('join',error)
+    if errors:
+        raise RuntimeError('Owned process cleanup failed: '+'; '.join(errors))
 
 
 def persistent_readiness(text):
@@ -321,11 +438,12 @@ def persistent_readiness(text):
     return {'value':value,'line_sha256':hashlib.sha256(lines[0].encode('utf-8')).hexdigest()}
 
 
-def close_persistent_window(folder,reader,ready,observed_unix):
+def close_persistent_window(folder,reader,tree,ready,observed_unix):
     """Post normal WM_CLOSE only to the live, held packaged engine's window."""
     from ctypes import wintypes as W
     engine=normalized(ntpath.join(str(folder),GUI))
-    live=[row for row in reader.final_rows() if not row['exited'] and normalized(row['image_path'])==engine]
+    live=[row for row in admitted_lifetime_rows(reader, tree)
+          if not row['exited'] and normalized(row['image_path'])==engine]
     require(len(live)<=1,'Ambiguous live packaged Godot engine')
     if not live: return None
     target=live[0]
@@ -355,7 +473,8 @@ def close_persistent_window(folder,reader,ready,observed_unix):
     hwnd=windows[0]
     # Re-read the held process and HWND owner immediately before the only
     # mutating UI operation. An exited/reused/unowned target is never closed.
-    current=[row for row in reader.final_rows() if row['pid']==target['pid'] and row['start_id']==target['start_id']]
+    current=[row for row in admitted_lifetime_rows(reader, tree)
+             if row['pid']==target['pid'] and row['start_id']==target['start_id']]
     require(len(current)==1 and not current[0]['exited'] and normalized(current[0]['image_path'])==engine,
             'Persistent engine exited before normal window close')
     owner=W.DWORD()
@@ -392,39 +511,42 @@ def execute_launcher(folder,output,metrics,*,persistent=False):
                                      stdout=log,stderr=subprocess.STDOUT,shell=False)
             tree=metrics.ProcessTree(process.pid,began);tree.reader=reader
             while True:
-                tree.sample()
+                sample_lifetimes(tree,reader)
                 if process.poll() is not None: break
                 if time.monotonic()-began>=180:
-                    timed_out=True;kill_owned_tree(process,reader);break
+                    timed_out=True;kill_owned_tree(process,reader,tree);break
                 if persistent and close_record is None:
                     ready=persistent_readiness((output/'process.log').read_text(encoding='utf-8',errors='replace'))
                     if ready is not None:
                         if ready_observed is None: ready_observed=time.time()
-                        close_record=close_persistent_window(folder,reader,ready,ready_observed)
+                        close_record=close_persistent_window(folder,reader,tree,ready,ready_observed)
                 time.sleep(min(metrics.SAMPLE_SECONDS,max(0.001,180-(time.monotonic()-began))))
             process.wait(timeout=10)
-            tree.sample()
+            sample_lifetimes(tree,reader)
     except BaseException as error:
         failure=type(error).__name__+': '+str(error)
         if process is not None:
-            try: kill_owned_tree(process,reader)
+            try: kill_owned_tree(process,reader,tree)
             except BaseException as cleanup: cleanup_errors.append(type(cleanup).__name__+': '+str(cleanup))
     finally:
         duration=time.monotonic()-began
-        resources={};rows=[]
+        resources={};rows=[];rejected_queries=None
         try:
             if tree is not None: resources=tree.receipt()
         except BaseException as error: cleanup_errors.append('Resource receipt: '+str(error))
         try:
-            if reader is not None: rows=reader.final_rows()
+            if reader is not None: rows=admitted_lifetime_rows(reader,tree)
         except BaseException as error: cleanup_errors.append('Process lifetimes: '+str(error))
         finally:
             if reader is not None:
                 try: reader.close()
                 except BaseException as error: cleanup_errors.append('Handle closure: '+str(error))
+                try: rejected_queries=reader.rejected_query_receipt()
+                except BaseException as error: cleanup_errors.append('Rejected query receipt: '+str(error))
         if cleanup_errors and failure is None: failure='Observer cleanup/receipt failure'
         write(output/'resources.json',resources)
         write(output/'lifetimes.json',{'schema':'strata3-cold-process-lifetimes-v1','rows':rows,
+            'rejected_queries':rejected_queries,
             'semantics':'Creation/exit times from held query-only Win32 process handles. Console stage lifetime includes startup, work and teardown; it is not pure import CPU time.'})
         receipt={'schema':'strata3-cold-process-v1','label':'launcher','command':command,'executable':comspec,
             'cwd':str(folder),'pid':process.pid if process else None,'platform':sys.platform,

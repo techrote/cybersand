@@ -1,0 +1,935 @@
+{
+  "schema": "objectshard-m4-live-edit-oracle-correction-v1",
+  "status": "Corrected test oracle; actual residual physical failure retained. Not a qualified delivery candidate.",
+  "application_production_reference": "bfebf8cd8c9d5bac6e472c7d3a3bed228f1d1379",
+  "original_hosted_failure_run": 46364970907,
+  "original_hosted_failure_unchanged": true,
+  "original_error": "A swept held cursor legitimately produces structural and ordinary-terrain owner transactions. The original oracle counted all Applied receipts toward four structural edits and mislabeled every removed carrier as Wood.",
+  "correction": [
+    "Require four distinct positive structural transactions plus a deliberate positive terrain transaction during the same held gesture.",
+    "Match requested samples and deduplicated owner/cell or terrain coordinates to native receipt counters; accepted zero-change transactions cannot satisfy positive goals.",
+    "Validate exact authored carrier debits for all receipt removals and exact Wood inventory via paused raw native census.",
+    "Keep Water carrier accounting distinct from quantum conservation: ordinary GCR ballistic transfers may precede the coordinator tick bracket. The complete stored/pressure/ballistic Water quantum ledger remains mandatory.",
+    "Measure the actual first pointer press through last edit publication drain separately from target acquisition and later paused inventory verification.",
+    "Resume after inventory pause and dispatch subsequent Water input inside an observed unfinished real physical/native interval."
+  ],
+  "test_script_sha256": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+  "external_driver": {
+    "path": "fixtures/test_object_shard_m4_mixed_edit_oracle.gd",
+    "sha256": "29d7896a29b4c58515020aeaedf66cc56843f8c48b2bb47e6b1fb84e702b2847",
+    "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --render-thread safe --audio-driver Dummy --script <absolute path to this external driver>",
+    "scope": "One normal callback and two 120ms callback editing/pause/restore iterations only; no claim of rerunning the eight destruction cases or Windows."
+  },
+  "experiments": [
+    {
+      "name": "editor-oracle-correction",
+      "input_binding": {
+        "scope": "Local targeted oracle correction; production scripts byte-identical to published bfebf8cd; actual unchanged hosted Linux native, private patched test/driver hashes below. No fresh full-campaign claim.",
+        "files_sha256": {
+          "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/scripts/object_shard_physics_bridge.gd": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+          "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+          "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+          "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+          "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+          "godot/tests/test_object_shard_m4_resilience.gd": "567970606f046e7411a5a4980154aec39630121123710136549dd2d7c759b6f4",
+          "godot/tests/_resilience_edit_oracle_probe.gd": "f9977aed1efa30bfeb93e491c4cf6ae0b018d7f9fc959ccfa1f96ea596ce7c57",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        }
+      },
+      "receipt": null,
+      "raw_log_sha256": "b4a3ad165e1260698bdd50fe19f2d988bd65ed7822bb923536ac15c74a3302a6",
+      "completed_iterations": [
+        {
+          "callback_delay_seconds": 0.0,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 0,
+          "structural_removed": 4,
+          "terrain_removed": 0,
+          "wood_removed": 4,
+          "authored_water_carrier_debit": 0,
+          "actual_pointer_events": 14,
+          "native_ticks": [
+            25,
+            32
+          ],
+          "gesture_usec": 266241,
+          "timing_scope": null,
+          "paint_to_paused_receipt_usec": 21659,
+          "physical_receipt_wait_observed": true,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 35,
+            "native_tick": 34,
+            "pending_serial": 183,
+            "phase": "RealRapierInterval",
+            "physical_steps": 137,
+            "physics_ready": false,
+            "started_usec": 11072718
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 0,
+          "structural_removed": 4,
+          "terrain_removed": 0,
+          "wood_removed": 4,
+          "authored_water_carrier_debit": 0,
+          "actual_pointer_events": 19,
+          "native_ticks": [
+            25,
+            48
+          ],
+          "gesture_usec": 562107,
+          "timing_scope": null,
+          "paint_to_paused_receipt_usec": 26119,
+          "physical_receipt_wait_observed": true,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 85,
+            "native_tick": 49,
+            "pending_serial": 445,
+            "phase": "RealRapierInterval",
+            "physical_steps": 337,
+            "physics_ready": false,
+            "started_usec": 13897271
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 0,
+          "structural_removed": 4,
+          "terrain_removed": 0,
+          "wood_removed": 4,
+          "authored_water_carrier_debit": 0,
+          "actual_pointer_events": 25,
+          "native_ticks": [
+            25,
+            55
+          ],
+          "gesture_usec": 670454,
+          "timing_scope": null,
+          "paint_to_paused_receipt_usec": 21206,
+          "physical_receipt_wait_observed": true,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 142,
+            "native_tick": 56,
+            "pending_serial": 742,
+            "phase": "RealRapierInterval",
+            "physical_steps": 565,
+            "physics_ready": false,
+            "started_usec": 16890196
+          }
+        }
+      ],
+      "checks": 431,
+      "failure_count": 0
+    },
+    {
+      "name": "editor-oracle-mixed-domain",
+      "input_binding": {
+        "scope": "Local targeted oracle correction; production scripts byte-identical to published bfebf8cd; actual unchanged hosted Linux native, private patched test/driver hashes below. No fresh full-campaign claim.",
+        "files_sha256": {
+          "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/scripts/object_shard_physics_bridge.gd": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+          "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+          "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+          "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+          "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+          "godot/tests/test_object_shard_m4_resilience.gd": "dfd93c894997908177b7a898472ebc66701072c6a643973fc4bf9c1d03c795a3",
+          "godot/tests/_resilience_edit_oracle_probe.gd": "f9977aed1efa30bfeb93e491c4cf6ae0b018d7f9fc959ccfa1f96ea596ce7c57",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        }
+      },
+      "receipt": null,
+      "raw_log_sha256": "a0216124235eeac147288994c10bf4ea000ff26f8f8d6ded260dacc20982a06b",
+      "completed_iterations": [
+        {
+          "callback_delay_seconds": 0.0,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 2,
+          "structural_removed": 60,
+          "terrain_removed": 106,
+          "wood_removed": 60,
+          "authored_water_carrier_debit": 106,
+          "actual_pointer_events": 26,
+          "native_ticks": [
+            25,
+            33
+          ],
+          "gesture_usec": 238551,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 64396,
+          "physical_receipt_wait_observed": true,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 35,
+            "native_tick": 34,
+            "pending_serial": 191,
+            "phase": "RealRapierInterval",
+            "physical_steps": 137,
+            "physics_ready": false,
+            "started_usec": 10341564
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 3,
+          "structural_removed": 60,
+          "terrain_removed": 108,
+          "wood_removed": 60,
+          "authored_water_carrier_debit": 108,
+          "actual_pointer_events": 31,
+          "native_ticks": [
+            24,
+            36
+          ],
+          "gesture_usec": 449056,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 54141,
+          "physical_receipt_wait_observed": true,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 72,
+            "native_tick": 37,
+            "pending_serial": 416,
+            "phase": "RealRapierInterval",
+            "physical_steps": 285,
+            "physics_ready": false,
+            "started_usec": 13243816
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 3,
+          "structural_removed": 34,
+          "terrain_removed": 108,
+          "wood_removed": 34,
+          "authored_water_carrier_debit": 108,
+          "actual_pointer_events": 36,
+          "native_ticks": [
+            25,
+            44
+          ],
+          "gesture_usec": 479762,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 36700,
+          "physical_receipt_wait_observed": true,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 118,
+            "native_tick": 45,
+            "pending_serial": 666,
+            "phase": "RealRapierInterval",
+            "physical_steps": 469,
+            "physics_ready": false,
+            "started_usec": 16218812
+          }
+        }
+      ],
+      "checks": 526,
+      "failure_count": 0,
+      "retained_log": {
+        "path": "logs/editor-oracle-mixed-domain.log.gz",
+        "gzip_sha256": "108937a0b69767b401ef083e43d8aebac3cf1447f9829149a43653f8a5a6a7d5",
+        "gzip_bytes": 22824,
+        "uncompressed_bytes": 269677
+      }
+    },
+    {
+      "name": "editor-oracle-final",
+      "input_binding": {
+        "scope": "Local targeted final mixed-domain oracle correction, normal callback then two bounded 120 ms callback variants; production scripts byte-identical to bfebf8cd; exact hosted pinned Linux native runtime. This is not a fresh full eight-scenario or Windows campaign.",
+        "files_sha256": {
+          "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/scripts/object_shard_physics_bridge.gd": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+          "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+          "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+          "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+          "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+          "godot/tests/test_object_shard_m4_resilience.gd": "b990c2fb534bc5790866efb85dd978521c41447910213cf28e3f22e96b3ebe6d",
+          "godot/tests/_resilience_edit_oracle_probe.gd": "f9977aed1efa30bfeb93e491c4cf6ae0b018d7f9fc959ccfa1f96ea596ce7c57",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        },
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "started_unix": 1796021117.384362
+      },
+      "receipt": {
+        "returncode": 1,
+        "elapsed_seconds": 17.16198029499901,
+        "log_sha256": "d4c4eb91de6cb32afd3045b0827aa5bd70b56a87ee791bf36a13dcfb7bb1a5d8",
+        "inputs_sha256": "b42d2cd651e7bb0c2655d690ec5acc1a7c3f1cf0ba60af2c0adc5d23c3acd454"
+      },
+      "raw_log_sha256": "d4c4eb91de6cb32afd3045b0827aa5bd70b56a87ee791bf36a13dcfb7bb1a5d8",
+      "completed_iterations": [
+        {
+          "callback_delay_seconds": 0.0,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 2,
+          "structural_removed": 59,
+          "terrain_removed": 106,
+          "wood_removed": 59,
+          "authored_water_carrier_debit": 106,
+          "actual_pointer_events": 26,
+          "native_ticks": [
+            25,
+            30
+          ],
+          "gesture_usec": 219497,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 45669,
+          "physical_receipt_wait_observed": true,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 31,
+            "native_tick": 30,
+            "pending_serial": 174,
+            "phase": "ReadyForNextSegment",
+            "physical_steps": 124,
+            "physics_ready": false,
+            "started_usec": 10643554
+          }
+        }
+      ],
+      "checks": 218,
+      "failure_count": 1,
+      "retained_log": {
+        "path": "logs/editor-oracle-final.log.gz",
+        "gzip_sha256": "ec7e2ae82ac51b23f2ab252432c01ba35be3d19b91eff6d2c1049419517298f3",
+        "gzip_bytes": 12646,
+        "uncompressed_bytes": 141211
+      },
+      "failure": "Second targeted 120ms iteration failed its four-positive-structural/actual-motion guard. At this revision no pre-guard failure context was saved; fewer edits, missing motion observation, timeout and physical hold cannot be distinguished from that log alone."
+    },
+    {
+      "name": "editor-oracle-final-detail",
+      "input_binding": {
+        "scope": "Local targeted final mixed-domain oracle correction, normal callback then two bounded 120 ms callback variants; production scripts byte-identical to bfebf8cd; exact hosted pinned Linux native runtime. This is not a fresh full eight-scenario or Windows campaign.",
+        "files_sha256": {
+          "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/scripts/object_shard_physics_bridge.gd": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+          "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+          "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+          "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+          "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+          "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+          "godot/tests/_resilience_edit_oracle_probe.gd": "f9977aed1efa30bfeb93e491c4cf6ae0b018d7f9fc959ccfa1f96ea596ce7c57",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        },
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "started_unix": 1796021209.483606
+      },
+      "receipt": {
+        "returncode": 1,
+        "elapsed_seconds": 19.730446175999532,
+        "log_sha256": "761ba52b4d73fa8f1d76f16d6891dd0c70de05002bff167d2902e749769e31d7",
+        "inputs_sha256": "f8880c33d855e841bbbfc0231764b51e47ddda03a2fb346fad61a2fd86e2a7b7"
+      },
+      "raw_log_sha256": "761ba52b4d73fa8f1d76f16d6891dd0c70de05002bff167d2902e749769e31d7",
+      "completed_iterations": [
+        {
+          "callback_delay_seconds": 0.0,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 2,
+          "structural_removed": 49,
+          "terrain_removed": 106,
+          "wood_removed": 49,
+          "authored_water_carrier_debit": 106,
+          "actual_pointer_events": 29,
+          "native_ticks": [
+            24,
+            30
+          ],
+          "gesture_usec": 227223,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 43011,
+          "physical_receipt_wait_observed": true,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 32,
+            "native_tick": 31,
+            "pending_serial": 172,
+            "phase": "RealRapierInterval",
+            "physical_steps": 125,
+            "physics_ready": false,
+            "started_usec": 10410638
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 3,
+          "structural_removed": 52,
+          "terrain_removed": 108,
+          "wood_removed": 52,
+          "authored_water_carrier_debit": 108,
+          "actual_pointer_events": 5,
+          "native_ticks": [
+            25,
+            43
+          ],
+          "gesture_usec": 484313,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 54396,
+          "physical_receipt_wait_observed": true,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 77,
+            "native_tick": 44,
+            "pending_serial": 416,
+            "phase": "ReadyForNextSegment",
+            "physical_steps": 308,
+            "physics_ready": false,
+            "started_usec": 13306362
+          }
+        }
+      ],
+      "checks": 361,
+      "failure_count": 1,
+      "retained_log": {
+        "path": "logs/editor-oracle-final-detail.log.gz",
+        "gzip_sha256": "a8c249445058be115f5a13e008374ecd5ee2df7d6ee10f1d6fb0b90b8ed442de",
+        "gzip_bytes": 39486,
+        "uncompressed_bytes": 423757
+      },
+      "last_attempt": {
+        "callback_delay_seconds": 0.12,
+        "elapsed_usec": 3947712,
+        "held_reason": "",
+        "last_target": {
+          "applied_physics_revision": 6,
+          "body_generation": 1,
+          "cell": 151,
+          "expected": {
+            "material": 7,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200
+          },
+          "generation": 1,
+          "geometry_revision": 6,
+          "incarnation": 2,
+          "material_revision": 2318,
+          "owner": 1,
+          "owner_epoch": 12,
+          "pose_serial": 808,
+          "position": "(174, 422)",
+          "publication_sequence": 463,
+          "session": 6,
+          "shard_session": 6,
+          "transport_generation": 12,
+          "world_incarnation": 6
+        },
+        "native_tick": 125,
+        "saw_motion": true,
+        "structural_positive_receipts": 4,
+        "terrain_positive_receipts": 65,
+        "terrain_sweep_sent": true
+      },
+      "failure": "Third targeted gesture achieved four positive structural edits; native motion then failed at semantic tick126 during pause/drain. Original local evidence is FAILED and requires a separately qualified physical correction.",
+      "native_rejection": {
+        "outcome": "DestinationUnavailable",
+        "predicate": "no_destination_within_radius",
+        "tick": 126,
+        "precommit": true,
+        "material_revision_unchanged": true,
+        "geometry_revision": 6,
+        "before": {
+          "x": 172.992706298828,
+          "y": 419.000061035156,
+          "rotation": 2.052979835e-05
+        },
+        "attempted": {
+          "x": 172.991882324219,
+          "y": 418.999969482422,
+          "rotation": -1.868553227e-05
+        }
+      },
+      "physical_rejection": {
+        "outcome": "MaterialConstraintCollision",
+        "upward_target_refusal": "NoExistingTopPlanePenetration",
+        "collider": 22047,
+        "shape": 0,
+        "piece": 1,
+        "rotation_margin": 0.00083840899224,
+        "recovery_successes": 0,
+        "recovery_failures": 1
+      }
+    },
+    {
+      "name": "editor-oracle-floor-capture",
+      "input_binding": {
+        "scope": "Local targeted final mixed-domain oracle correction, normal callback then two bounded 120 ms callback variants; production scripts byte-identical to bfebf8cd; exact hosted pinned Linux native runtime. This is not a fresh full eight-scenario or Windows campaign.",
+        "files_sha256": {
+          "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/scripts/object_shard_physics_bridge.gd": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+          "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+          "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+          "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+          "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+          "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+          "godot/tests/_resilience_edit_oracle_probe.gd": "29d7896a29b4c58515020aeaedf66cc56843f8c48b2bb47e6b1fb84e702b2847",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        },
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "started_unix": 1796021401.680671
+      },
+      "receipt": {
+        "returncode": 0,
+        "elapsed_seconds": 18.726046232000954,
+        "log_sha256": "18ddf8cf0236c31640eb7f167c3db92cca31120e8047707283c7905f5b4a7630",
+        "inputs_sha256": "1fa363e5d904e2bc904ae6ac1009a1227c7011d16dc4a59d0acb8252888a8d7a"
+      },
+      "raw_log_sha256": "18ddf8cf0236c31640eb7f167c3db92cca31120e8047707283c7905f5b4a7630",
+      "completed_iterations": [
+        {
+          "callback_delay_seconds": 0.0,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 2,
+          "structural_removed": 59,
+          "terrain_removed": 106,
+          "wood_removed": 59,
+          "authored_water_carrier_debit": 106,
+          "water_carrier_delta": {
+            "coordinator_accounted": -83,
+            "observed": -83,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            25,
+            33
+          ],
+          "gesture_usec": 239496,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 48938,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 34,
+            "native_tick": 34,
+            "pending_serial": 197,
+            "phase": "ReadyForNextSegment",
+            "physical_steps": 136,
+            "physics_ready": false,
+            "started_usec": 10990838
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 3,
+          "structural_removed": 52,
+          "terrain_removed": 108,
+          "wood_removed": 52,
+          "authored_water_carrier_debit": 108,
+          "water_carrier_delta": {
+            "coordinator_accounted": -81,
+            "observed": -81,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            25,
+            39
+          ],
+          "gesture_usec": 452274,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 59751,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 77,
+            "native_tick": 43,
+            "pending_serial": 429,
+            "phase": "RealRapierInterval",
+            "physical_steps": 305,
+            "physics_ready": false,
+            "started_usec": 13934151
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 3,
+          "structural_removed": 60,
+          "terrain_removed": 107,
+          "wood_removed": 60,
+          "authored_water_carrier_debit": 107,
+          "water_carrier_delta": {
+            "coordinator_accounted": -55,
+            "observed": -55,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            24,
+            60
+          ],
+          "gesture_usec": 1113556,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 58002,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 138,
+            "native_tick": 60,
+            "pending_serial": 802,
+            "phase": "RealRapierInterval",
+            "physical_steps": 549,
+            "physics_ready": false,
+            "started_usec": 17473903
+          }
+        }
+      ],
+      "checks": 598,
+      "failure_count": 0,
+      "qualification_limit": "Exact final oracle script passed; this unchanged-production non-reproduction does not resolve the retained near-floor physical hold.",
+      "retained_log": {
+        "path": "logs/editor-oracle-floor-capture.log.gz",
+        "gzip_sha256": "1e808a33f928873a6765b8291783597bbda5be8d11d9329e865967b5d1ef65d5",
+        "gzip_bytes": 29218,
+        "uncompressed_bytes": 364264
+      }
+    },
+    {
+      "name": "editor-oracle-floor-capture-2",
+      "input_binding": {
+        "scope": "Local targeted final mixed-domain oracle correction, normal callback then two bounded 120 ms callback variants; production scripts byte-identical to bfebf8cd; exact hosted pinned Linux native runtime. This is not a fresh full eight-scenario or Windows campaign.",
+        "files_sha256": {
+          "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/scripts/object_shard_physics_bridge.gd": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+          "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+          "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+          "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+          "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+          "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+          "godot/tests/_resilience_edit_oracle_probe.gd": "29d7896a29b4c58515020aeaedf66cc56843f8c48b2bb47e6b1fb84e702b2847",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        },
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "started_unix": 1796021475.6257331
+      },
+      "receipt": {
+        "returncode": 0,
+        "elapsed_seconds": 17.916216628000257,
+        "log_sha256": "b1a5fec8271f86463f119cd01799f933aa89be895c77b294c02074bc722442c2",
+        "inputs_sha256": "d7c9e68477cd2543b8e3a277a57763f825a95efa12396242273e43dc0e9d78cd"
+      },
+      "raw_log_sha256": "b1a5fec8271f86463f119cd01799f933aa89be895c77b294c02074bc722442c2",
+      "completed_iterations": [
+        {
+          "callback_delay_seconds": 0.0,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 2,
+          "structural_removed": 59,
+          "terrain_removed": 106,
+          "wood_removed": 59,
+          "authored_water_carrier_debit": 106,
+          "water_carrier_delta": {
+            "coordinator_accounted": -88,
+            "observed": -88,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            24,
+            31
+          ],
+          "gesture_usec": 231890,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 49458,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 32,
+            "native_tick": 31,
+            "pending_serial": 179,
+            "phase": "ReadyForNextSegment",
+            "physical_steps": 128,
+            "physics_ready": false,
+            "started_usec": 10767112
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 3,
+          "structural_removed": 60,
+          "terrain_removed": 108,
+          "wood_removed": 60,
+          "authored_water_carrier_debit": 108,
+          "water_carrier_delta": {
+            "coordinator_accounted": -77,
+            "observed": -77,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            25,
+            44
+          ],
+          "gesture_usec": 489229,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 62405,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 77,
+            "native_tick": 44,
+            "pending_serial": 425,
+            "phase": "RealRapierInterval",
+            "physical_steps": 305,
+            "physics_ready": false,
+            "started_usec": 13732817
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 3,
+          "structural_removed": 60,
+          "terrain_removed": 108,
+          "wood_removed": 60,
+          "authored_water_carrier_debit": 108,
+          "water_carrier_delta": {
+            "coordinator_accounted": -83,
+            "observed": -83,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            24,
+            38
+          ],
+          "gesture_usec": 463655,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 52865,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 116,
+            "native_tick": 38,
+            "pending_serial": 660,
+            "phase": "RealRapierInterval",
+            "physical_steps": 461,
+            "physics_ready": false,
+            "started_usec": 16631692
+          }
+        }
+      ],
+      "checks": 538,
+      "failure_count": 0,
+      "qualification_limit": "Exact final oracle script passed; this unchanged-production non-reproduction does not resolve the retained near-floor physical hold.",
+      "retained_log": {
+        "path": "logs/editor-oracle-floor-capture-2.log.gz",
+        "gzip_sha256": "081763d5d3b512fdc4f03e673e6bdcfa94e79ed4f0688f1c456ab33c2040c7ef",
+        "gzip_bytes": 28336,
+        "uncompressed_bytes": 347683
+      }
+    },
+    {
+      "name": "editor-oracle-floor-capture-3",
+      "input_binding": {
+        "scope": "Local targeted final mixed-domain oracle correction, normal callback then two bounded 120 ms callback variants; production scripts byte-identical to bfebf8cd; exact hosted pinned Linux native runtime. This is not a fresh full eight-scenario or Windows campaign.",
+        "files_sha256": {
+          "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/scripts/object_shard_physics_bridge.gd": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+          "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+          "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+          "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+          "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+          "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+          "godot/tests/_resilience_edit_oracle_probe.gd": "29d7896a29b4c58515020aeaedf66cc56843f8c48b2bb47e6b1fb84e702b2847",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        },
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "started_unix": 1796021493.5443654
+      },
+      "receipt": {
+        "returncode": 0,
+        "elapsed_seconds": 19.36898905399903,
+        "log_sha256": "5bebf0f2147409a2fdf43e7cce23e7215cd9ed70078f3ac2edd9aba5d70395fa",
+        "inputs_sha256": "9e32d950ca2c31413e82b6bc4b0377281a39d69cccfa777137b0f98b53bba149"
+      },
+      "raw_log_sha256": "5bebf0f2147409a2fdf43e7cce23e7215cd9ed70078f3ac2edd9aba5d70395fa",
+      "completed_iterations": [
+        {
+          "callback_delay_seconds": 0.0,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 2,
+          "structural_removed": 60,
+          "terrain_removed": 106,
+          "wood_removed": 60,
+          "authored_water_carrier_debit": 106,
+          "water_carrier_delta": {
+            "coordinator_accounted": -91,
+            "observed": -91,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            26,
+            32
+          ],
+          "gesture_usec": 214045,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 63158,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 32,
+            "native_tick": 32,
+            "pending_serial": 176,
+            "phase": "RealRapierInterval",
+            "physical_steps": 125,
+            "physics_ready": false,
+            "started_usec": 8713649
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 3,
+          "structural_removed": 48,
+          "terrain_removed": 109,
+          "wood_removed": 48,
+          "authored_water_carrier_debit": 109,
+          "water_carrier_delta": {
+            "coordinator_accounted": -79,
+            "observed": -79,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            25,
+            40
+          ],
+          "gesture_usec": 453344,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 59547,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 75,
+            "native_tick": 42,
+            "pending_serial": 407,
+            "phase": "RealRapierInterval",
+            "physical_steps": 297,
+            "physics_ready": false,
+            "started_usec": 11637113
+          }
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 65,
+          "structural_removed": 52,
+          "terrain_removed": 322,
+          "wood_removed": 52,
+          "authored_water_carrier_debit": 322,
+          "water_carrier_delta": {
+            "coordinator_accounted": -342,
+            "observed": -342,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            25,
+            124
+          ],
+          "gesture_usec": 3937904,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 59369,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 201,
+            "native_tick": 125,
+            "pending_serial": 1053,
+            "phase": "RealRapierInterval",
+            "physical_steps": 801,
+            "physics_ready": false,
+            "started_usec": 18039133
+          }
+        }
+      ],
+      "checks": 606,
+      "failure_count": 0,
+      "qualification_limit": "Exact final oracle script passed; this unchanged-production non-reproduction does not resolve the retained near-floor physical hold.",
+      "retained_log": {
+        "path": "logs/editor-oracle-floor-capture-3.log.gz",
+        "gzip_sha256": "c89115a3eec3312545b3c6659699e27173a81ea931fd20ca9cab94c9eb3d2e74",
+        "gzip_bytes": 47575,
+        "uncompressed_bytes": 640965
+      }
+    }
+  ],
+  "remaining": [
+    "Resolve and independently qualify the actual near-floor physical rejection observed by the final diagnostic probe.",
+    "Execute full focused cases and package/extracted Windows qualification at the eventual exact successor source.",
+    "Actual owner acceptance and full final admission remain deferred."
+  ],
+  "residual_floor_reconstruction": {
+    "initial_materials": {
+      "path": "fixtures/live-edit-floor-before-materials.bin",
+      "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd",
+      "bytes": 2300
+    },
+    "storage_width": 50,
+    "storage_height": 46,
+    "source": "third fresh baseline inventory-006 in retained failed detailed run",
+    "removed_cells_from_exact_receipts": [
+      51,
+      52,
+      53,
+      104,
+      155,
+      156,
+      207,
+      258,
+      309,
+      310,
+      361,
+      412,
+      413,
+      464,
+      515,
+      516,
+      567,
+      618,
+      619,
+      1287,
+      1338,
+      1339,
+      1390,
+      1441,
+      1442,
+      1493,
+      1544,
+      1545,
+      1596,
+      1647,
+      1698,
+      1595,
+      1492,
+      1389,
+      617,
+      566,
+      514,
+      463,
+      411,
+      360,
+      308,
+      257,
+      206,
+      205,
+      154,
+      103,
+      102,
+      101
+    ],
+    "scope": "Exact initial material bytes and acknowledged removed lattice cells support geometry reconstruction; this is not a complete live Rapier replay checkpoint."
+  }
+}

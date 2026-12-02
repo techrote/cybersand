@@ -1,0 +1,189 @@
+{
+  "archive": "material-boundary-originals.tar.gz",
+  "archive_bytes": 547545,
+  "archive_sha256": "e03bbd3f41dc38dc9ab988a3a12f8e703384e17442bb5d2161d5af1d5694a9ea",
+  "files": {
+    "acid-scan-profile/oil-contact-bound-replay.log": {
+      "bytes": 63,
+      "sha256": "23284cab3243a5a9a6970c09d7f64fbfcf717c1e3edfd2f79db026970b033b16"
+    },
+    "acid-scan-profile/oil-contact-bound-replay/driver.py": {
+      "bytes": 3267,
+      "sha256": "928a39df95671b2e2890c2bce154026b06e08713a7cc2a3d1b72e345678e93a5"
+    },
+    "acid-scan-profile/oil-contact-bound-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-1-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "acid-scan-profile/oil-contact-bound-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-parcels-float64.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "acid-scan-profile/oil-contact-bound-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "87d14cf24499f00f80c0957ba244a7f063bca5ad02ccc87447f2c0027811fdcd"
+    },
+    "acid-scan-profile/oil-contact-bound-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "92a6ddb2f50ee82fe8f801ba71efc0d0147cb19c6637ba88a2d80755958b18cf"
+    },
+    "acid-scan-profile/oil-contact-bound-replay/test_object_shard_m4_oil_contact/output.log": {
+      "bytes": 305526,
+      "sha256": "a5811383878ec97ae98eb35728f2f0a87a6baa95e82d8185d59a59da70a9589c"
+    },
+    "acid-scan-profile/oil-contact-bound-replay/test_object_shard_m4_oil_contact/summary.json": {
+      "bytes": 1208096,
+      "sha256": "eddf50aae9500789b4759de7e43e2569ff41810e10211499782d48975a5db8f2"
+    },
+    "acid-scan-profile/oil-contact-replay.log": {
+      "bytes": 64,
+      "sha256": "76ad6a02d84dfa16b7fe66e37b808a97992dbade93fa85ef81da1a66720e1413"
+    },
+    "acid-scan-profile/oil-contact-replay/driver.py": {
+      "bytes": 3261,
+      "sha256": "16ec79020022ea8796f7697b3880f8f723b550cd3698fc5757d86c53f0548276"
+    },
+    "acid-scan-profile/oil-contact-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-1-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "acid-scan-profile/oil-contact-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-parcels-float64.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "acid-scan-profile/oil-contact-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "ba20e2bb15e331ed3750414e1f35cea19c32749839ab528b3de13d24911dcfe0"
+    },
+    "acid-scan-profile/oil-contact-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "f7b88adf5ffd891acf66b701d140d48a608ffcd5845b5bb444516d0764f94dfa"
+    },
+    "acid-scan-profile/oil-contact-replay/test_object_shard_m4_oil_contact/output.log": {
+      "bytes": 305467,
+      "sha256": "c89dfd9fe256fcae4d518ab63b67468f98b69781c42a159afad5360ba2551bfd"
+    },
+    "acid-scan-profile/oil-contact-replay/test_object_shard_m4_oil_contact/summary.json": {
+      "bytes": 1209341,
+      "sha256": "ae470f81b7b132b8ad97b98e2ac926091ec16fc7368acf21923265408e1b04c6"
+    },
+    "acid-scan-profile/oil-contact-three-bound-replay.log": {
+      "bytes": 64,
+      "sha256": "31f2b696151b27c1baa6d83fc1f7767bb516a8e87946c3c97d5df2964700fcde"
+    },
+    "acid-scan-profile/oil-contact-three-bound-replay/driver.py": {
+      "bytes": 3286,
+      "sha256": "4dbe82ef80165b32cfcb5ddf8af7fc8c82da3cf72789d443e718fa3db3d9d32a"
+    },
+    "acid-scan-profile/oil-contact-three-bound-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-1-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "acid-scan-profile/oil-contact-three-bound-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-2-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "acid-scan-profile/oil-contact-three-bound-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-3-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "acid-scan-profile/oil-contact-three-bound-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-parcels-float64.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "acid-scan-profile/oil-contact-three-bound-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "665f001d9c8463757c81377383b497e5f6c2b0be5af63c59659de85a649349d2"
+    },
+    "acid-scan-profile/oil-contact-three-bound-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "0801bef554c978bc5e949d4500d33e03efc92a7924f6933e34d91964afe45d6c"
+    },
+    "acid-scan-profile/oil-contact-three-bound-replay/test_object_shard_m4_oil_contact/output.log": {
+      "bytes": 312227,
+      "sha256": "2a4f9f8a0db91d4bcafda7575b0b5b93a4cc60e67109bbf0af95348833799618"
+    },
+    "acid-scan-profile/oil-contact-three-bound-replay/test_object_shard_m4_oil_contact/summary.json": {
+      "bytes": 1211979,
+      "sha256": "973157d239f560a4545d06f05fa04fb0ab578dd860343bcab71b0966328a99cf"
+    },
+    "acid-scan-profile/oil-contact-three-replay.log": {
+      "bytes": 64,
+      "sha256": "8c26e5c183de5751f815224998b861c2d97f41b7ecb21fbf8abb4342946e29b3"
+    },
+    "acid-scan-profile/oil-contact-three-replay/driver.py": {
+      "bytes": 3280,
+      "sha256": "5abc815445df5e3c51e76982eef2bd0718fcb0a7227a8984329a9ce700690157"
+    },
+    "acid-scan-profile/oil-contact-three-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-1-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "acid-scan-profile/oil-contact-three-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-2-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "acid-scan-profile/oil-contact-three-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-owner-3-materials.bin": {
+      "bytes": 132,
+      "sha256": "d0153bfd0e24ad4804664aa1b5be2f59e499c819299ddba617c6d026dd371236"
+    },
+    "acid-scan-profile/oil-contact-three-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-parcels-float64.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "acid-scan-profile/oil-contact-three-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "574857cdca6260191cada122058c654c6011bc085703a95e7837cbadd2304786"
+    },
+    "acid-scan-profile/oil-contact-three-replay/test_object_shard_m4_oil_contact/inventory/inventory-000-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "9204adb3ca352a056ab33c7abe4be48a185c29a7685e73d07c462c194f7f6209"
+    },
+    "acid-scan-profile/oil-contact-three-replay/test_object_shard_m4_oil_contact/output.log": {
+      "bytes": 313014,
+      "sha256": "ef3831cb44bca1383ff116129b6054c528d3affeab23cd98eaec61fac481ad34"
+    },
+    "acid-scan-profile/oil-contact-three-replay/test_object_shard_m4_oil_contact/summary.json": {
+      "bytes": 1215578,
+      "sha256": "bd1b1b8d4460a4a1a08ad161f1e4c6b23bed31328257212b879bdbd625e0ec76"
+    },
+    "material-boundary-reference/actual-loader.log": {
+      "bytes": 5015,
+      "sha256": "4b691406781df7519e1a2b94a0b80f028296f56bfde9c040fd687788a919a691"
+    },
+    "material-boundary-reference/build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material-boundary-reference/confirmed-output.log": {
+      "bytes": 3021,
+      "sha256": "138c0582af97946527fa7f5d4aef72b49b9ad03abb4ab7853b2ab2e077f84b2b"
+    },
+    "material-boundary-reference/final-reference.cpp": {
+      "bytes": 16311,
+      "sha256": "858d91e5a0587ca30936b0daf8b6cb84428482c0285914674b1c67cf26a98e51"
+    },
+    "material-boundary-reference/invalid-water-fixture.cpp": {
+      "bytes": 15527,
+      "sha256": "1b5dc0d5f38a645b361ca6b82f5b724f44b7c588d0332f1aa0fc98472adab89d"
+    },
+    "material-boundary-reference/invalid-water-fixture.log": {
+      "bytes": 5882,
+      "sha256": "9ff72db02f283bee79270a54b444ae6cd8dfe9dc5f2ff38f4f1498cabdc86c34"
+    },
+    "material-boundary-reference/native-build-receipt.json": {
+      "bytes": 17303,
+      "sha256": "4e122e1c3f94cef08e356b73ebbdf7c963b9d27a900a810e97a0789fbba6610a"
+    },
+    "material-boundary-reference/output.log": {
+      "bytes": 3021,
+      "sha256": "138c0582af97946527fa7f5d4aef72b49b9ad03abb4ab7853b2ab2e077f84b2b"
+    },
+    "material-boundary-reference/receipt.json": {
+      "bytes": 12936,
+      "sha256": "4569c2fc5d93d99a523e26e760d9169d947f09aa72472057a1e1c8d50c325e78"
+    }
+  },
+  "schema": "objectshard-material-boundary-originals-v1",
+  "scope": "Original selected-runtime native and actual Godot/Rapier Oil evidence. Includes pre-metadata positive runs and the initially invalid Water-state apparatus failure. No runtime binaries or owner-machine claim."
+}

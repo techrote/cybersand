@@ -1,0 +1,623 @@
+{
+  "schema": "objectshard-m4-independent-admission-development-review-v1",
+  "scope": "Linux development evidence; hosted fresh-source, Windows delivery and physical owner acceptance remain separate",
+  "native": {
+    "sha256": "ace8bda8dd874ce2c0318e966f829af345ff83e7fd51b7eb94356056786f2fd8",
+    "source": "a7285e8a594f71c8efb3d3b89d418fbcdef1c134",
+    "inputs_checked": 128,
+    "mismatches": [],
+    "compiler": "GCC14.2",
+    "toolchain_drift_allowed": true
+  },
+  "test_commit": "6c794b737",
+  "script_sha256": "da344a9eba2476736863166695d5a8b3cf690dc48654ced8300f217e01a06209",
+  "checks": 229,
+  "failures": [],
+  "log_sha256": "137c6c690dfa003b88891ecdefd989190cce9cf8a4ecf7fb56c8b64a539ea78e",
+  "owned_wood": 128,
+  "held_clocks": {
+    "actor_tick": 22,
+    "main_steps": 88,
+    "native_tick": 23,
+    "physical_steps": 88
+  },
+  "refusal": {
+    "detail": {
+      "ok": false,
+      "outcome": "ShapeCapacity",
+      "session": 2
+    },
+    "ok": false,
+    "outcome": "RapierReservationRefused"
+  },
+  "backend_baseline": {
+    "active_spaces": 1,
+    "collision_objects": 0,
+    "fluids": 0,
+    "ids": 1,
+    "joints": 0,
+    "physics_engine_shapes": 0,
+    "physics_worlds": 1,
+    "shapes": 0,
+    "spaces": 1
+  },
+  "backend_closed": {
+    "active_spaces": 1,
+    "collision_objects": 0,
+    "fluids": 0,
+    "ids": 1,
+    "joints": 0,
+    "physics_engine_shapes": 0,
+    "physics_worlds": 1,
+    "shapes": 0,
+    "spaces": 1
+  },
+  "backend_negative_control": {
+    "cleaned": {
+      "active_spaces": 1,
+      "collision_objects": 0,
+      "fluids": 0,
+      "ids": 1,
+      "joints": 0,
+      "physics_engine_shapes": 0,
+      "physics_worlds": 1,
+      "shapes": 0,
+      "spaces": 1
+    },
+    "untracked_shape": {
+      "active_spaces": 1,
+      "collision_objects": 0,
+      "fluids": 0,
+      "ids": 2,
+      "joints": 0,
+      "physics_engine_shapes": 1,
+      "physics_worlds": 1,
+      "shapes": 1,
+      "spaces": 1
+    }
+  },
+  "stale_refusal": {
+    "ok": false,
+    "outcome": "VisiblePublicationChanged"
+  },
+  "owner_start_controls": [
+    {
+      "file": "ordinary-recording-0.json",
+      "sha256": "1b537ffdc231a551cc81ffed2ff5b25b4ccaaa847ed43c9330862393e70bd5d1",
+      "scene": "ordinary",
+      "paused": true,
+      "structural_enabled": false,
+      "gameplay_recording": false,
+      "structural_recording": false
+    },
+    {
+      "file": "ordinary-recording-1.json",
+      "sha256": "8e93bd7687ba34c51d7690b9d84785253c74ca8c0b8792fe5af8629846a1c78e",
+      "scene": "ordinary",
+      "paused": true,
+      "structural_enabled": false,
+      "gameplay_recording": true,
+      "structural_recording": false
+    },
+    {
+      "file": "tower-recording-0.json",
+      "sha256": "d5ae95cb7ad4be6f055f6d3b4fe2f59b418ef50c6837b903d19f54e9548f16cc",
+      "scene": "tower",
+      "paused": true,
+      "structural_enabled": true,
+      "gameplay_recording": false,
+      "structural_recording": false
+    },
+    {
+      "file": "tower-recording-1.json",
+      "sha256": "e888836d68fcbfa997a7beda01c92b38833fb8f9eed8fb51f111d3b0b7f64baf",
+      "scene": "tower",
+      "paused": true,
+      "structural_enabled": true,
+      "gameplay_recording": true,
+      "structural_recording": true
+    }
+  ],
+  "population_terminal_controls": [
+    {
+      "fault": "OwnershipFailure",
+      "status": "failed",
+      "failures": [
+        "OwnershipFailure: unretired owned process"
+      ]
+    },
+    {
+      "fault": "KeyboardInterrupt",
+      "status": "failed",
+      "failures": [
+        "KeyboardInterrupt: independent cancellation"
+      ]
+    }
+  ],
+  "prepared_import_reuse": {
+    "status": "passed",
+    "settings_count": 10,
+    "original_manifest_sha256": "f5229a7f1c7542853bd945dc6757dec97acf96f7b40a4c41cae41f196b034746",
+    "original_manifest_unchanged": true,
+    "fresh_import_exit": 0,
+    "fresh_import_timed_out": false,
+    "post_import_settings_match_original": true,
+    "scope": "prepared same-source reset/reimport retains original normalized importer custody; no qualification reattestation"
+  },
+  "windows_owned_cleanup": "pending hosted Windows; Linux skips explicitly",
+  "portable_extracted_execution": "pending published archive",
+  "physical_owner_accepted": false,
+  "merge_authorized": false,
+  "retained_apparatus_negatives": [
+    {
+      "file": "reconstruction-refusal-initial.log",
+      "sha256": "bc59f0aa0ca255dc2bc5fc88f73c38bf58ea75774104d98f38b9eed541721f8d",
+      "reason": "Initial control incorrectly waited for fragment discovery while still paused."
+    },
+    {
+      "file": "reconstruction-refusal.log",
+      "sha256": "e42ae9e6f1cfeca897daf7f68041736aac6f61ae18abba4ba034e5dcf41fe345",
+      "reason": "Actor-free clock dereference and generic fixture wait immediately rejected the expected held predecessor."
+    },
+    {
+      "file": "reconstruction-refusal-corrected.log",
+      "sha256": "e71f213f14309f62f369a93452617b3fb99d9790433fa5538d82f3f86cb0d7e3",
+      "reason": "Restore may reuse native adapter ObjectID; genuine lifetime boundaries are World generation/incarnation and structural session."
+    },
+    {
+      "file": "prepopulation-import-settings.json",
+      "sha256": "3e495105696883d6fa3fa159eab4a2040f96a2d23fe3340d266f3ad60fc63978",
+      "reason": "Exploratory import lacked mandatory prepare_imports; exact prepared repeated-import sequence subsequently passed unchanged strict verifier."
+    }
+  ],
+  "retained_files": [
+    {
+      "original": "cleanup-tests-final.log",
+      "stored": "cleanup-tests-final.log.gz",
+      "bytes": 135,
+      "sha256": "4be37b55f16548467a8220e2dbc2faf2e7b203e1a6cf22666bd04e22a7295f44",
+      "stored_bytes": 55,
+      "stored_sha256": "e7bf3b00d4bf3fca9a013f453f88180ba7d737077d55349d66bfd769be7439d2"
+    },
+    {
+      "original": "inspect-rapier-api.log",
+      "stored": "inspect-rapier-api.log.gz",
+      "bytes": 5952,
+      "sha256": "effc3b05c4373f0d88ab3d2c1c25aa0421d58a3e4de89b4da1562b58270edcc3",
+      "stored_bytes": 674,
+      "stored_sha256": "0574105952f7b527af980654015faf2802dc6b117b993ed0553473773316ea5c"
+    },
+    {
+      "original": "inspect-rapier-stats.log",
+      "stored": "inspect-rapier-stats.log.gz",
+      "bytes": 662,
+      "sha256": "d793dbb02522f3a675a8aea87cfa16b08180876c9637f51cb5709af5206fc620",
+      "stored_bytes": 296,
+      "stored_sha256": "9a80fabaa4c5a16a26dc1aead766d7f7e774ea3df93bd386a6b92d9260117ffc"
+    },
+    {
+      "original": "owner-start-controls/ordinary-recording-0.json",
+      "stored": "owner-start-controls/ordinary-recording-0.json",
+      "bytes": 2190,
+      "sha256": "1b537ffdc231a551cc81ffed2ff5b25b4ccaaa847ed43c9330862393e70bd5d1",
+      "stored_bytes": 2190,
+      "stored_sha256": "1b537ffdc231a551cc81ffed2ff5b25b4ccaaa847ed43c9330862393e70bd5d1"
+    },
+    {
+      "original": "owner-start-controls/ordinary-recording-0.log",
+      "stored": "owner-start-controls/ordinary-recording-0.log.gz",
+      "bytes": 2455,
+      "sha256": "0c7a6485e28ef039a10829b34ceebbfa36164075fd7d05de395d2b2946f7db8d",
+      "stored_bytes": 1401,
+      "stored_sha256": "908e8fd7dcbca65ff3c6a392291948cbc8155dce698fa5e58af022e993520b49"
+    },
+    {
+      "original": "owner-start-controls/ordinary-recording-1.json",
+      "stored": "owner-start-controls/ordinary-recording-1.json",
+      "bytes": 2191,
+      "sha256": "8e93bd7687ba34c51d7690b9d84785253c74ca8c0b8792fe5af8629846a1c78e",
+      "stored_bytes": 2191,
+      "stored_sha256": "8e93bd7687ba34c51d7690b9d84785253c74ca8c0b8792fe5af8629846a1c78e"
+    },
+    {
+      "original": "owner-start-controls/ordinary-recording-1.log",
+      "stored": "owner-start-controls/ordinary-recording-1.log.gz",
+      "bytes": 2456,
+      "sha256": "b9321cc0635724186e2597b7b0fb9573e60c2d6683eaf18175339858c0335d31",
+      "stored_bytes": 1404,
+      "stored_sha256": "54f8e82a4ea44a97235298393dc1c51c067c4a0a279a6100484d45f3a4dd9515"
+    },
+    {
+      "original": "owner-start-controls/tower-recording-0.json",
+      "stored": "owner-start-controls/tower-recording-0.json",
+      "bytes": 2184,
+      "sha256": "d5ae95cb7ad4be6f055f6d3b4fe2f59b418ef50c6837b903d19f54e9548f16cc",
+      "stored_bytes": 2184,
+      "stored_sha256": "d5ae95cb7ad4be6f055f6d3b4fe2f59b418ef50c6837b903d19f54e9548f16cc"
+    },
+    {
+      "original": "owner-start-controls/tower-recording-0.log",
+      "stored": "owner-start-controls/tower-recording-0.log.gz",
+      "bytes": 2198,
+      "sha256": "84e5d0da7db01b7b11000157ea85012f89ce6236454613af230241bb6591828c",
+      "stored_bytes": 1281,
+      "stored_sha256": "f054abac2625c4ff69bf7d60128cc47ba3e83f10cfd554d6c459c53856d7166f"
+    },
+    {
+      "original": "owner-start-controls/tower-recording-1.json",
+      "stored": "owner-start-controls/tower-recording-1.json",
+      "bytes": 2182,
+      "sha256": "e888836d68fcbfa997a7beda01c92b38833fb8f9eed8fb51f111d3b0b7f64baf",
+      "stored_bytes": 2182,
+      "stored_sha256": "e888836d68fcbfa997a7beda01c92b38833fb8f9eed8fb51f111d3b0b7f64baf"
+    },
+    {
+      "original": "owner-start-controls/tower-recording-1.log",
+      "stored": "owner-start-controls/tower-recording-1.log.gz",
+      "bytes": 2196,
+      "sha256": "5ca7dd622f3705d12ad158f04452405d0b2268000eb240e7876f6fd16c6f2e2a",
+      "stored_bytes": 1280,
+      "stored_sha256": "8a7bd96fcf2c5bd1a29bdea561324e598ad33815988a1a58320727a6e0ab0527"
+    },
+    {
+      "original": "population-reimport-control.json",
+      "stored": "population-reimport-control.json",
+      "bytes": 421,
+      "sha256": "affadd448e9e377ec04536d12488d10988e8e6bb66724e8dfc797de50bb9f786",
+      "stored_bytes": 421,
+      "stored_sha256": "affadd448e9e377ec04536d12488d10988e8e6bb66724e8dfc797de50bb9f786"
+    },
+    {
+      "original": "population-reimport.log",
+      "stored": "population-reimport.log.gz",
+      "bytes": 77772,
+      "sha256": "b96e6550f501a196428f65885f353fc3bcb4fb526fb7a19a2b5900c49911bbd6",
+      "stored_bytes": 2719,
+      "stored_sha256": "852bddbe3301b1628427fa28255179ffb944319fa2446f57493eeae7b00097c5"
+    },
+    {
+      "original": "population-terminal-negative-controls.json",
+      "stored": "population-terminal-negative-controls.json",
+      "bytes": 286,
+      "sha256": "28bb25311822d0297d26e7b825f17bac9b040472d7d3bcea4cda5a7a42626b23",
+      "stored_bytes": 286,
+      "stored_sha256": "28bb25311822d0297d26e7b825f17bac9b040472d7d3bcea4cda5a7a42626b23"
+    },
+    {
+      "original": "prepared-import-settings.json",
+      "stored": "prepared-import-settings.json",
+      "bytes": 1445,
+      "sha256": "f5229a7f1c7542853bd945dc6757dec97acf96f7b40a4c41cae41f196b034746",
+      "stored_bytes": 1445,
+      "stored_sha256": "f5229a7f1c7542853bd945dc6757dec97acf96f7b40a4c41cae41f196b034746"
+    },
+    {
+      "original": "prepared-population-reimport.log",
+      "stored": "prepared-population-reimport.log.gz",
+      "bytes": 77772,
+      "sha256": "b96e6550f501a196428f65885f353fc3bcb4fb526fb7a19a2b5900c49911bbd6",
+      "stored_bytes": 2719,
+      "stored_sha256": "852bddbe3301b1628427fa28255179ffb944319fa2446f57493eeae7b00097c5"
+    },
+    {
+      "original": "prepopulation-import-settings.json",
+      "stored": "prepopulation-import-settings.json",
+      "bytes": 1445,
+      "sha256": "3e495105696883d6fa3fa159eab4a2040f96a2d23fe3340d266f3ad60fc63978",
+      "stored_bytes": 1445,
+      "stored_sha256": "3e495105696883d6fa3fa159eab4a2040f96a2d23fe3340d266f3ad60fc63978"
+    },
+    {
+      "original": "reconstruction-refusal-backend.log",
+      "stored": "reconstruction-refusal-backend.log.gz",
+      "bytes": 53793,
+      "sha256": "42f33df7d918d1aeee3ce44bad1e19818e5af033d06189a48b9ebf6afc983de2",
+      "stored_bytes": 5686,
+      "stored_sha256": "111efac5e225dd65d298e1feeaa154c246d0d871dd2e57f401717db5b7651465"
+    },
+    {
+      "original": "reconstruction-refusal-corrected.log",
+      "stored": "reconstruction-refusal-corrected.log.gz",
+      "bytes": 50288,
+      "sha256": "e71f213f14309f62f369a93452617b3fb99d9790433fa5538d82f3f86cb0d7e3",
+      "stored_bytes": 5573,
+      "stored_sha256": "6b5af4856e5382a16a4fbfe0c01b710ae97eb413ae1270c7b875641c47ed4599"
+    },
+    {
+      "original": "reconstruction-refusal-final.log",
+      "stored": "reconstruction-refusal-final.log.gz",
+      "bytes": 49988,
+      "sha256": "3bbe2109aae6374e157da05826eabd3217f6c5cec4a2e60e3348337a6c2a6d7a",
+      "stored_bytes": 5410,
+      "stored_sha256": "4629832a4ddaa418690344d17d23d5f5caa17e3549c176ec5ba36900886db55d"
+    },
+    {
+      "original": "reconstruction-refusal-initial.log",
+      "stored": "reconstruction-refusal-initial.log.gz",
+      "bytes": 4063,
+      "sha256": "bc59f0aa0ca255dc2bc5fc88f73c38bf58ea75774104d98f38b9eed541721f8d",
+      "stored_bytes": 1333,
+      "stored_sha256": "bade8b62bf81c1cfe406f35ec6ccc8a4db93b8ef332570e7e60a0bd94ee73835"
+    },
+    {
+      "original": "reconstruction-refusal-qualified.log",
+      "stored": "reconstruction-refusal-qualified.log.gz",
+      "bytes": 55898,
+      "sha256": "137c6c690dfa003b88891ecdefd989190cce9cf8a4ecf7fb56c8b64a539ea78e",
+      "stored_bytes": 5791,
+      "stored_sha256": "006f807ad91a41814fc75a5c49589ea4a3595a36305256b2c9df45f270eef04f"
+    },
+    {
+      "original": "reconstruction-refusal.log",
+      "stored": "reconstruction-refusal.log.gz",
+      "bytes": 44369,
+      "sha256": "e42ae9e6f1cfeca897daf7f68041736aac6f61ae18abba4ba034e5dcf41fe345",
+      "stored_bytes": 7913,
+      "stored_sha256": "cd9bbb16750d66c9a09eb3e9218cdb6b3a1c1daf526bcda39c8530c40460a88a"
+    },
+    {
+      "original": "refusal-backend-inventory/inventory-000-owner-1-materials.bin",
+      "stored": "refusal-backend-inventory/inventory-000-owner-1-materials.bin.gz",
+      "bytes": 190,
+      "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4",
+      "stored_bytes": 37,
+      "stored_sha256": "9021b5713fbbf989982580bc691f49a4b16c6c8cafef3c63e22dd4813c71a995"
+    },
+    {
+      "original": "refusal-backend-inventory/inventory-000-parcels-float64.bin",
+      "stored": "refusal-backend-inventory/inventory-000-parcels-float64.bin.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "original": "refusal-backend-inventory/inventory-000-rendered-rg8.bin",
+      "stored": "refusal-backend-inventory/inventory-000-rendered-rg8.bin.gz",
+      "bytes": 524288,
+      "sha256": "62fd217829d05151eee8bf5c658ded38ae5deda49a29242de01d91cdf33e75b4",
+      "stored_bytes": 1118,
+      "stored_sha256": "9670594719890ddf43974d6fc632105c4b99e43ccc0e80ced28c1cbadb8fdf2c"
+    },
+    {
+      "original": "refusal-backend-inventory/inventory-000-stored-materials.bin",
+      "stored": "refusal-backend-inventory/inventory-000-stored-materials.bin.gz",
+      "bytes": 262144,
+      "sha256": "5aa684977ea9ee0e50711f3fd95ec09d944e15bb8e51b373cb72f47aa0081330",
+      "stored_bytes": 771,
+      "stored_sha256": "80046b696199eabe46414f43ff19deb465f54427e880e169078c9b0386e358fa"
+    },
+    {
+      "original": "refusal-backend-inventory/inventory-001-owner-1-materials.bin",
+      "stored": "refusal-backend-inventory/inventory-001-owner-1-materials.bin.gz",
+      "bytes": 190,
+      "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4",
+      "stored_bytes": 37,
+      "stored_sha256": "9021b5713fbbf989982580bc691f49a4b16c6c8cafef3c63e22dd4813c71a995"
+    },
+    {
+      "original": "refusal-backend-inventory/inventory-001-parcels-float64.bin",
+      "stored": "refusal-backend-inventory/inventory-001-parcels-float64.bin.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "original": "refusal-backend-inventory/inventory-001-rendered-rg8.bin",
+      "stored": "refusal-backend-inventory/inventory-001-rendered-rg8.bin.gz",
+      "bytes": 524288,
+      "sha256": "62fd217829d05151eee8bf5c658ded38ae5deda49a29242de01d91cdf33e75b4",
+      "stored_bytes": 1118,
+      "stored_sha256": "9670594719890ddf43974d6fc632105c4b99e43ccc0e80ced28c1cbadb8fdf2c"
+    },
+    {
+      "original": "refusal-backend-inventory/inventory-001-stored-materials.bin",
+      "stored": "refusal-backend-inventory/inventory-001-stored-materials.bin.gz",
+      "bytes": 262144,
+      "sha256": "5aa684977ea9ee0e50711f3fd95ec09d944e15bb8e51b373cb72f47aa0081330",
+      "stored_bytes": 771,
+      "stored_sha256": "80046b696199eabe46414f43ff19deb465f54427e880e169078c9b0386e358fa"
+    },
+    {
+      "original": "refusal-corrected-inventory/inventory-000-owner-1-materials.bin",
+      "stored": "refusal-corrected-inventory/inventory-000-owner-1-materials.bin.gz",
+      "bytes": 190,
+      "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4",
+      "stored_bytes": 37,
+      "stored_sha256": "9021b5713fbbf989982580bc691f49a4b16c6c8cafef3c63e22dd4813c71a995"
+    },
+    {
+      "original": "refusal-corrected-inventory/inventory-000-parcels-float64.bin",
+      "stored": "refusal-corrected-inventory/inventory-000-parcels-float64.bin.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "original": "refusal-corrected-inventory/inventory-000-rendered-rg8.bin",
+      "stored": "refusal-corrected-inventory/inventory-000-rendered-rg8.bin.gz",
+      "bytes": 524288,
+      "sha256": "62fd217829d05151eee8bf5c658ded38ae5deda49a29242de01d91cdf33e75b4",
+      "stored_bytes": 1118,
+      "stored_sha256": "9670594719890ddf43974d6fc632105c4b99e43ccc0e80ced28c1cbadb8fdf2c"
+    },
+    {
+      "original": "refusal-corrected-inventory/inventory-000-stored-materials.bin",
+      "stored": "refusal-corrected-inventory/inventory-000-stored-materials.bin.gz",
+      "bytes": 262144,
+      "sha256": "5aa684977ea9ee0e50711f3fd95ec09d944e15bb8e51b373cb72f47aa0081330",
+      "stored_bytes": 771,
+      "stored_sha256": "80046b696199eabe46414f43ff19deb465f54427e880e169078c9b0386e358fa"
+    },
+    {
+      "original": "refusal-corrected-inventory/inventory-001-owner-1-materials.bin",
+      "stored": "refusal-corrected-inventory/inventory-001-owner-1-materials.bin.gz",
+      "bytes": 190,
+      "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4",
+      "stored_bytes": 37,
+      "stored_sha256": "9021b5713fbbf989982580bc691f49a4b16c6c8cafef3c63e22dd4813c71a995"
+    },
+    {
+      "original": "refusal-corrected-inventory/inventory-001-parcels-float64.bin",
+      "stored": "refusal-corrected-inventory/inventory-001-parcels-float64.bin.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "original": "refusal-corrected-inventory/inventory-001-rendered-rg8.bin",
+      "stored": "refusal-corrected-inventory/inventory-001-rendered-rg8.bin.gz",
+      "bytes": 524288,
+      "sha256": "62fd217829d05151eee8bf5c658ded38ae5deda49a29242de01d91cdf33e75b4",
+      "stored_bytes": 1118,
+      "stored_sha256": "9670594719890ddf43974d6fc632105c4b99e43ccc0e80ced28c1cbadb8fdf2c"
+    },
+    {
+      "original": "refusal-corrected-inventory/inventory-001-stored-materials.bin",
+      "stored": "refusal-corrected-inventory/inventory-001-stored-materials.bin.gz",
+      "bytes": 262144,
+      "sha256": "5aa684977ea9ee0e50711f3fd95ec09d944e15bb8e51b373cb72f47aa0081330",
+      "stored_bytes": 771,
+      "stored_sha256": "80046b696199eabe46414f43ff19deb465f54427e880e169078c9b0386e358fa"
+    },
+    {
+      "original": "refusal-final-inventory/inventory-000-owner-1-materials.bin",
+      "stored": "refusal-final-inventory/inventory-000-owner-1-materials.bin.gz",
+      "bytes": 190,
+      "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4",
+      "stored_bytes": 37,
+      "stored_sha256": "9021b5713fbbf989982580bc691f49a4b16c6c8cafef3c63e22dd4813c71a995"
+    },
+    {
+      "original": "refusal-final-inventory/inventory-000-parcels-float64.bin",
+      "stored": "refusal-final-inventory/inventory-000-parcels-float64.bin.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "original": "refusal-final-inventory/inventory-000-rendered-rg8.bin",
+      "stored": "refusal-final-inventory/inventory-000-rendered-rg8.bin.gz",
+      "bytes": 524288,
+      "sha256": "62fd217829d05151eee8bf5c658ded38ae5deda49a29242de01d91cdf33e75b4",
+      "stored_bytes": 1118,
+      "stored_sha256": "9670594719890ddf43974d6fc632105c4b99e43ccc0e80ced28c1cbadb8fdf2c"
+    },
+    {
+      "original": "refusal-final-inventory/inventory-000-stored-materials.bin",
+      "stored": "refusal-final-inventory/inventory-000-stored-materials.bin.gz",
+      "bytes": 262144,
+      "sha256": "5aa684977ea9ee0e50711f3fd95ec09d944e15bb8e51b373cb72f47aa0081330",
+      "stored_bytes": 771,
+      "stored_sha256": "80046b696199eabe46414f43ff19deb465f54427e880e169078c9b0386e358fa"
+    },
+    {
+      "original": "refusal-final-inventory/inventory-001-owner-1-materials.bin",
+      "stored": "refusal-final-inventory/inventory-001-owner-1-materials.bin.gz",
+      "bytes": 190,
+      "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4",
+      "stored_bytes": 37,
+      "stored_sha256": "9021b5713fbbf989982580bc691f49a4b16c6c8cafef3c63e22dd4813c71a995"
+    },
+    {
+      "original": "refusal-final-inventory/inventory-001-parcels-float64.bin",
+      "stored": "refusal-final-inventory/inventory-001-parcels-float64.bin.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "original": "refusal-final-inventory/inventory-001-rendered-rg8.bin",
+      "stored": "refusal-final-inventory/inventory-001-rendered-rg8.bin.gz",
+      "bytes": 524288,
+      "sha256": "62fd217829d05151eee8bf5c658ded38ae5deda49a29242de01d91cdf33e75b4",
+      "stored_bytes": 1118,
+      "stored_sha256": "9670594719890ddf43974d6fc632105c4b99e43ccc0e80ced28c1cbadb8fdf2c"
+    },
+    {
+      "original": "refusal-final-inventory/inventory-001-stored-materials.bin",
+      "stored": "refusal-final-inventory/inventory-001-stored-materials.bin.gz",
+      "bytes": 262144,
+      "sha256": "5aa684977ea9ee0e50711f3fd95ec09d944e15bb8e51b373cb72f47aa0081330",
+      "stored_bytes": 771,
+      "stored_sha256": "80046b696199eabe46414f43ff19deb465f54427e880e169078c9b0386e358fa"
+    },
+    {
+      "original": "refusal-qualified-inventory/inventory-000-owner-1-materials.bin",
+      "stored": "refusal-qualified-inventory/inventory-000-owner-1-materials.bin.gz",
+      "bytes": 190,
+      "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4",
+      "stored_bytes": 37,
+      "stored_sha256": "9021b5713fbbf989982580bc691f49a4b16c6c8cafef3c63e22dd4813c71a995"
+    },
+    {
+      "original": "refusal-qualified-inventory/inventory-000-parcels-float64.bin",
+      "stored": "refusal-qualified-inventory/inventory-000-parcels-float64.bin.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "original": "refusal-qualified-inventory/inventory-000-rendered-rg8.bin",
+      "stored": "refusal-qualified-inventory/inventory-000-rendered-rg8.bin.gz",
+      "bytes": 524288,
+      "sha256": "62fd217829d05151eee8bf5c658ded38ae5deda49a29242de01d91cdf33e75b4",
+      "stored_bytes": 1118,
+      "stored_sha256": "9670594719890ddf43974d6fc632105c4b99e43ccc0e80ced28c1cbadb8fdf2c"
+    },
+    {
+      "original": "refusal-qualified-inventory/inventory-000-stored-materials.bin",
+      "stored": "refusal-qualified-inventory/inventory-000-stored-materials.bin.gz",
+      "bytes": 262144,
+      "sha256": "5aa684977ea9ee0e50711f3fd95ec09d944e15bb8e51b373cb72f47aa0081330",
+      "stored_bytes": 771,
+      "stored_sha256": "80046b696199eabe46414f43ff19deb465f54427e880e169078c9b0386e358fa"
+    },
+    {
+      "original": "refusal-qualified-inventory/inventory-001-owner-1-materials.bin",
+      "stored": "refusal-qualified-inventory/inventory-001-owner-1-materials.bin.gz",
+      "bytes": 190,
+      "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4",
+      "stored_bytes": 37,
+      "stored_sha256": "9021b5713fbbf989982580bc691f49a4b16c6c8cafef3c63e22dd4813c71a995"
+    },
+    {
+      "original": "refusal-qualified-inventory/inventory-001-parcels-float64.bin",
+      "stored": "refusal-qualified-inventory/inventory-001-parcels-float64.bin.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "original": "refusal-qualified-inventory/inventory-001-rendered-rg8.bin",
+      "stored": "refusal-qualified-inventory/inventory-001-rendered-rg8.bin.gz",
+      "bytes": 524288,
+      "sha256": "62fd217829d05151eee8bf5c658ded38ae5deda49a29242de01d91cdf33e75b4",
+      "stored_bytes": 1118,
+      "stored_sha256": "9670594719890ddf43974d6fc632105c4b99e43ccc0e80ced28c1cbadb8fdf2c"
+    },
+    {
+      "original": "refusal-qualified-inventory/inventory-001-stored-materials.bin",
+      "stored": "refusal-qualified-inventory/inventory-001-stored-materials.bin.gz",
+      "bytes": 262144,
+      "sha256": "5aa684977ea9ee0e50711f3fd95ec09d944e15bb8e51b373cb72f47aa0081330",
+      "stored_bytes": 771,
+      "stored_sha256": "80046b696199eabe46414f43ff19deb465f54427e880e169078c9b0386e358fa"
+    }
+  ],
+  "cleanup_unit_tests": {
+    "checks": 36,
+    "status": "passed",
+    "original": "cleanup-tests-final.log",
+    "scope": "mocked lifetime/API boundaries, separate from actual hosted Windows control"
+  },
+  "source_identity_note": "Short development commit identities resolve within the preserved local specialist history; test/script and original log SHA256 bind exact bytes. Root cherry-picks preserve the same changes under integration commit identities.",
+  "local_build_manifest_sha256": "939672c881c593c338f45e336b8d84f911dfa15fa85ba6f7a725e3bb94d3b476"
+}

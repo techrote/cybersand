@@ -617,6 +617,44 @@ REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "issue": 717, "pr": 767},)
 
 
+# OBJECTSHARD-M4-MAINLINE-CONVERGENCE-001: reviewed integration of the
+# accepted publication/World authority and preserved structural owner. The
+# frozen catalogue/identity lock remains unchanged; both parents are retained.
+REVIEWED_TRANSITIONS += ({'path': 'native/src/world.cpp', 'from_lf_sha256': '9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10', 'to_lf_sha256': 'cac855c750df5cc1c6e7e00692f6b60183303ffdd6074ad98f7740066d02ea52', 'source_commit': 'ba1c448aeb9cc0a9b67c988adb1821b3eec78ac7', 'record': 'docs/audits/objectshard-m4-mainline-convergence-20261129/material-transition.md', 'issue': 797, 'pr': 797},
+ {'path': 'godot/shaders/material_palette.gdshader', 'from_lf_sha256': '57053b4c0aab9b9c7a811c017e0df752bfd1388319d5f7dfd49ff65677330f36', 'to_lf_sha256': '3594ed50dee819728c66c60c033a474a127fc174c0ceba857160a61513966762', 'source_commit': 'ba1c448aeb9cc0a9b67c988adb1821b3eec78ac7', 'record': 'docs/audits/objectshard-m4-mainline-convergence-20261129/material-transition.md', 'issue': 797, 'pr': 797},)
+
+
+# M4-RESILIENCE-001 adds a bounded read-only resident census. Removing that
+# single definition reconstructs the complete prior quantity implementation.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world_quantity.inc",
+    "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+    "to_lf_sha256": "2fdc75a0e4d03c5c2d0212a8c241cf6dca59ebc4b18f0900110a3b67ae3da6b5",
+    "source_commit": "27e4f4db851d5b970e2110047b1b9cfd26ddff16",
+    "record": "docs/audits/objectshard-m4-resilience-001/material-census-transition.md",
+    "issue": 803, "pr": 797},)
+
+
+# OBJECTSHARD-M4-CHEMISTRY-001: owner-authorized scoped source review. Bind
+# the actual published Acid correction and wake/fencing source, not a lock refresh.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "cac855c750df5cc1c6e7e00692f6b60183303ffdd6074ad98f7740066d02ea52",
+    "to_lf_sha256": "3a0042d9022424880e1d15d30dfb8cda91696cd089cbfe48c90e2d3454cb571a",
+    "source_commit": "111bea586d51bd6eaba57d783e731f55e97929a4",
+    "record": "docs/audits/objectshard-m4-chemistry-001/MATERIAL-SOURCE-TRANSITION.md",
+    "issue": 797, "pr": 850},)
+
+
+# OBJECTSHARD-M4-ADMISSION-CLOSURE-001: the native Lava kernel records only
+# its already-selected ignition opportunity for an installed mutable owner.
+# The original catalogue lock and every prior reviewed edge remain unchanged.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "3a0042d9022424880e1d15d30dfb8cda91696cd089cbfe48c90e2d3454cb571a",
+    "to_lf_sha256": "e1fb45acdacad861800e66efb2b37a6a10396823c99ad23fe80d5e13716938bf",
+    "source_commit": "343e9dd9f0aec44680214abbf9a2197076da9ab7",
+    "record": "docs/audits/objectshard-m4-admission-closure-001/MATERIAL-SOURCE-TRANSITION.md",
+    "issue": 840, "pr": 851},)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 

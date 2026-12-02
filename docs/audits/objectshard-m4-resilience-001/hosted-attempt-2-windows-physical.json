@@ -1,0 +1,95 @@
+{
+  "schema": "objectshard-resilience-principal-hosted-windows-review-v1",
+  "source": {
+    "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+    "source_tree": "0096f3e78dcec1661d46cc156b6c61081c587bb8"
+  },
+  "provider_run": 46361405820,
+  "provider_job": 141659858527,
+  "provider_artifact": 15350802954,
+  "provider_archive_sha256": "52a49cffed3e8d552ae2748762fe8c69ecffe8919809e5d935f21ceb39c45d6d",
+  "original_record_sha256": "34ea129e63a2773b5c226540e709ea0205698212bd9884b55c59dc4e9dbb4e9a",
+  "status": "passed",
+  "platform": "windows",
+  "rendered": true,
+  "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+  "native_sha256": "1dd758aab7e8e7fbcd19417df2a00240faf5cd95967113be160b140cc2496071",
+  "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+  "committed_file_count": 8900,
+  "committed_inventory_sha256": "cb2c2a8461b800687f8d387859b45e468a95c87df39b02b4eb75c654e439c68a",
+  "native_source_files_compared_with_git": 127,
+  "script_inputs_compared_with_git": {
+    "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+    "godot/tests/test_object_shard_m4_completed_sample.gd": "43e88ce4002e98dbcfa1450b02ebce3073212bc26c1163aba225bf1de50d1272",
+    "godot/tests/test_object_shard_m4_constraint_bridge.gd": "14b1da90f23d6a7a102a771f56c81c03cdd5a8a9b00f03503c04b94f9c708b7e",
+    "godot/tests/test_object_shard_m4_disabled_input.gd": "3e708a0e83820bab798a71fb5d87edd259df2317d3480db9fa67822f96fd2786",
+    "godot/tests/test_object_shard_m4_motion_recovery.gd": "aef70b9fd4c4e523d9ed8610afc573388297bda8f4219865e2c8d60243bc26ac",
+    "godot/tests/test_object_shard_m4_resilience.gd": "b29a4cc6b6689ecbbdbf4cd9fe41151e6d5975865b089b59718e0f9556ac6b53",
+    "godot/tests/test_object_shard_m4_resilience_fire.gd": "38d42243789c7276b28d3446d2155fe963ce55b10feeac7cb0eac53f7ed7d883",
+    "godot/tests/test_object_shard_m4_same_world_physical_chain.gd": "6221cb7f0a41cda8eea4fe0dc06a12b326f16cc9b3055b8d5b2398dc04d0e8c1",
+    "godot/tests/test_object_shard_m4_small_fragment_chain.gd": "5c5716689acc3c88af81f38936bc6c6d663be0d08f0da9c0a312094206925ef9",
+    "godot/tests/test_object_shard_m4_sparse_parent_motion.gd": "f526c3fad753550ccbbb936cb643960a48b84563ee185e8397dc77e9535dd18d",
+    "tools/objectshard_resilience/run_focus.py": "b67f130acd616ef11c7efd82dfdc67962d3b49f5c56b761f1fd3151cdcbb7961",
+    "tools/objectshard_resilience/source_custody.py": "829a09467ebb9bd8792f04c78953f6748a94b49bfdfa44ff27df1f4030738d99",
+    "tools/objectshard_resilience/support.py": "e5ac2cfdd5b70b10802578c04462a0ed26eb565aed53c4125905f9796ef5442f"
+  },
+  "cases": [
+    {
+      "name": "test_object_shard_m4_constraint_bridge",
+      "checks": 544,
+      "wall_seconds": 2.156000000000006,
+      "log_sha256": "d654c5ca90382e787a856b10a888e1ea6be0512f564c18cfb5972ca0e547b56d"
+    },
+    {
+      "name": "test_object_shard_m4_motion_recovery",
+      "checks": 58,
+      "wall_seconds": 1.625,
+      "log_sha256": "138d296129486b864f29d762f5e10253ac454cdde6e1687781477cb3a4676365"
+    },
+    {
+      "name": "test_object_shard_m4_completed_sample",
+      "checks": 110,
+      "wall_seconds": 65.98499999999996,
+      "log_sha256": "3a4516f4ce8950321ebdd85bed4915dc019dd24e9e0f615e120e5b6d8154a5a8"
+    },
+    {
+      "name": "test_object_shard_m4_resilience_fire",
+      "checks": 12805,
+      "wall_seconds": 5.187000000000012,
+      "log_sha256": "6e769296b6d73eaeb40c1f9b724da781f513dab2029c14cc40870581663d665e"
+    },
+    {
+      "name": "test_object_shard_m4_resilience",
+      "checks": 4603,
+      "wall_seconds": 143.094,
+      "log_sha256": "13c4317eff3618982519f3701484f72d30b99e49138dec038403ec48f50d12da"
+    },
+    {
+      "name": "test_object_shard_m4_small_fragment_chain",
+      "checks": 8471,
+      "wall_seconds": 4.171999999999969,
+      "log_sha256": "7c21e2b708b3a595569aa8a9e7725a5f7534d32522fb0e47370ed1f107dc6e15"
+    },
+    {
+      "name": "test_object_shard_m4_sparse_parent_motion",
+      "checks": 6223,
+      "wall_seconds": 2.875,
+      "log_sha256": "2942605ca3717eeb4b09abb0d44dadc05eb3bac84e9d132b8e85aa13c074e76b"
+    },
+    {
+      "name": "test_object_shard_m4_same_world_physical_chain",
+      "checks": 49,
+      "wall_seconds": 0.5470000000000255,
+      "log_sha256": "afef63b65d2538ae38c58217cc05899e4ba51e230dab8aa6c819af5b3c401e8b"
+    },
+    {
+      "name": "test_object_shard_m4_disabled_input",
+      "checks": 11,
+      "wall_seconds": 6.8279999999999745,
+      "log_sha256": "76d7ec9ac918fbb1a8626f14b0e41cc8348d4a4613fe30bbbdd98bb0367276bc"
+    }
+  ],
+  "assertions_total": 32874,
+  "wall_seconds": 249.89,
+  "scope": "Principal independent provider-artifact, original logs/semantic receipts and immutable Git input comparison. Actual execution was hosted Windows, not another local Windows rerun. Packaging subsequently failed; independent extraction did not execute. No full CI or owner acceptance."
+}

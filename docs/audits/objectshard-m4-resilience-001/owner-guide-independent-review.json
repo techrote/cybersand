@@ -1,0 +1,95 @@
+{
+  "schema": "objectshard-m4-resilience-owner-guide-independent-review-v1",
+  "status": "passed_with_documentation_clarifications",
+  "source_commit": "fca186a5ebbaae34889a4cb17e9fc6671e50c33e",
+  "source_tree": "9373bf00f95d266bcfef26c29d1ca1ab19a60dc6",
+  "scope": "Read-only source inspection; no launch, physical execution or owner acceptance is claimed.",
+  "frozen_inputs": [
+    {
+      "path": "tools/objectshard_resilience/package.py",
+      "sha256": "f5e0a9859b538cb79aeb9ef3c9e55dc2ead600cfdc6919b0da857d45856ee9b5",
+      "bytes": 19277
+    },
+    {
+      "path": "tools/objectshard_resilience/launcher.py",
+      "sha256": "86175f4926bde40ad53cb1bfbe1561a1be1c971d6b8fe27183d6350b8be45566",
+      "bytes": 6491
+    },
+    {
+      "path": "tools/objectshard_resilience/owner_start.gd",
+      "sha256": "4eee17201ea5dc5596b3ec0e10e7d56d87d0464a20bbd493fe760b31a3f59dbe",
+      "bytes": 4119
+    },
+    {
+      "path": "tools/objectshard_resilience/extracted.py",
+      "sha256": "28cfd9093b5e3aa843a484a68fe037b35cc04ea61ce162624a3e8c55e20036b3",
+      "bytes": 13539
+    },
+    {
+      "path": "tools/objectshard_mainline/launcher.py",
+      "sha256": "5c28eea83d4d5a42e349bc0a654f68da6c14393322b8c9543c6cf294ed41719f",
+      "bytes": 12091
+    },
+    {
+      "path": "godot/scripts/object_shard_workbench_scenes.gd",
+      "sha256": "06a1a7908edb180ba4736d64755f331ad062e39cbbf6b94b23bb3ad387468217",
+      "bytes": 8393
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "sha256": "be5a5787e6b3cbaa1a9cbb735f1971757acc038f5ca884e3abfc872a7160c630",
+      "bytes": 168650
+    },
+    {
+      "path": "godot/scripts/workbench_setup.gd",
+      "sha256": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+      "bytes": 41354
+    },
+    {
+      "path": "godot/data/objectshard_owner_tower2_authored_start.json",
+      "sha256": "ad00c753b10c0a1372f2a12ef0e81300ad335ca6d5cdb81290586e13f1dad19a",
+      "bytes": 4207
+    }
+  ],
+  "pending_documentation_delta": [
+    {
+      "path": "tools/objectshard_resilience/package.py",
+      "sha256": "de0348a5037a1203f6857cf9dcdc488d3164019720bd846ca88d3850e7b9ef79",
+      "scope": "Principal pending guide-only clarification: first import precedes the five-minute play pass; Save diagnostics first to enable folder navigation."
+    }
+  ],
+  "findings": [
+    {
+      "kind": "passed",
+      "finding": "All seven named CMD launchers map to the allowed ordinary/tower/owner_tower/resilience_lava/resilience_water/mixed/editing_yard scene IDs."
+    },
+    {
+      "kind": "passed",
+      "finding": "Lava recipe authors thin Wood links, Lava sources and asymmetric ledges. Dense-Water recipe authors a hollow Wood carrier and two-cell body above a bounded filled Water basin. Native play creates actual bodies; no pose is authored."
+    },
+    {
+      "kind": "passed",
+      "finding": "Multi-storey tower is a generated intact recipe; Owner Tower loads the original already-eroded authored JSON without substituting a live save or physical checkpoint."
+    },
+    {
+      "kind": "passed",
+      "finding": "Restore start reapplies the acknowledged current authored setup, while each named demonstration button invokes a fresh recipe. Save start uses user://workbench/setup-<name>.json."
+    },
+    {
+      "kind": "passed",
+      "finding": "Owner launchers bind source/runtime and redirect APPDATA, LOCALAPPDATA and XDG data to the new evaluator. Ordinary launcher omits the explicit structural-enable route."
+    },
+    {
+      "kind": "clarification",
+      "finding": "Open diagnostics folder is disabled until the folder exists. Saved-start navigation should first use Structures -> Save diagnostics, then Open diagnostics folder -> parent -> workbench. Principal pending guide delta now does this."
+    },
+    {
+      "kind": "clarification",
+      "finding": "The five-minute duration describes the physical owner check; exact verification and first import precede it and can require additional time. Principal pending guide delta now states this."
+    },
+    {
+      "kind": "scope",
+      "finding": "The five named startup smoke paths exit after two paused ready observations. They establish authored admission, dependency hashes and startup only. The extracted all-ten physical execution and actual owner acceptance are distinct gates."
+    }
+  ]
+}

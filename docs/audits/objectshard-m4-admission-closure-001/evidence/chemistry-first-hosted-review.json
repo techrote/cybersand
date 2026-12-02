@@ -1,0 +1,654 @@
+{
+  "archive": {
+    "bytes": 1771987,
+    "independently_reread_members": 34,
+    "path": "chemistry-first-hosted-originals.tar.gz",
+    "sha256": "1ab94dad353c287cdbde5705372966991603018150826d56db0e93e968910d43"
+  },
+  "cases": [
+    {
+      "captures": [
+        {
+          "archive_member": "inventory/test_object_shard_m4_lava_continuity/lava-grounded-native-structure.png",
+          "body_count": 0,
+          "bytes": 144711,
+          "height": 1080,
+          "label": "lava-grounded-native-structure",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 12,
+          "sha256": "8f49cc83d990cb66ce85bab6b886125fe1e62c2e447ade537577fb93eba824fd",
+          "tick": 7,
+          "width": 1920,
+          "world_generation": 4
+        },
+        {
+          "archive_member": "inventory/test_object_shard_m4_lava_continuity/lava-released-body-before-exposure.png",
+          "body_count": 1,
+          "bytes": 146764,
+          "height": 1080,
+          "label": "lava-released-body-before-exposure",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 297,
+          "sha256": "4e7358576365dc9edede08127db343077cf45edf308fb5e417ee873f22f30281",
+          "tick": 168,
+          "width": 1920,
+          "world_generation": 4
+        },
+        {
+          "archive_member": "inventory/test_object_shard_m4_lava_continuity/lava-first-native-detached-ignition.png",
+          "body_count": 1,
+          "bytes": 147602,
+          "height": 1080,
+          "label": "lava-first-native-detached-ignition",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 381,
+          "sha256": "b0b002e02a392faec75084fa230053d906ad8eb1d30b050179ccd67b87778fc2",
+          "tick": 208,
+          "width": 1920,
+          "world_generation": 4
+        },
+        {
+          "archive_member": "inventory/test_object_shard_m4_lava_continuity/lava-continued-native-combustion.png",
+          "body_count": 1,
+          "bytes": 147784,
+          "height": 1080,
+          "label": "lava-continued-native-combustion",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 477,
+          "sha256": "331ed5a93a6802fc9655728c7d4d17877f0801055746e2faef0c14e865f353ce",
+          "tick": 256,
+          "width": 1920,
+          "world_generation": 4
+        }
+      ],
+      "checks": 1386,
+      "display": {
+        "between_callback_observations": 541,
+        "draw_observations": 540,
+        "foreign_draw_callbacks": 0,
+        "incoherent_observations": 0,
+        "scope": "actual uploaded World and displayed native shard publication identity at every observed callback; frame_post_draw is renderer submission, not physical monitor presentation"
+      },
+      "failures": [],
+      "final": {
+        "body_count": 1,
+        "held_reason": "",
+        "native_tick": 256,
+        "physical_steps": 1036,
+        "publication_sequence": 477,
+        "world_generation": 4
+      },
+      "inventory_independent_review": [
+        {
+          "independent_nonempty_material_counts": {
+            "1": 27936,
+            "4": 1,
+            "6": 3,
+            "7": 275,
+            "8": 3
+          },
+          "phase": "after",
+          "projection_mismatches": [],
+          "raw_and_owned_counts_match": true,
+          "tick": 256
+        },
+        {
+          "independent_nonempty_material_counts": {
+            "1": 27936,
+            "7": 276
+          },
+          "phase": "before",
+          "projection_mismatches": [],
+          "raw_and_owned_counts_match": true,
+          "tick": 7
+        }
+      ],
+      "lava_exposure": {
+        "admitted": 3,
+        "attempts": 14,
+        "authored_wood_debit_after": 0,
+        "authored_wood_debit_before": 0,
+        "external_ignitions_after": 1,
+        "external_ignitions_before": 0,
+        "first_ignition": [
+          {
+            "body_generation": 1,
+            "burn": 64,
+            "cell": 216,
+            "generation": 1,
+            "geometry_revision": 1,
+            "incarnation": 2,
+            "owner": 1,
+            "state_a": 0,
+            "temperature": 200
+          }
+        ],
+        "lava_inventory": 3,
+        "tick": 208
+      },
+      "log_sha256": "2e598653336090620234a73970875b53c5072b293aed886b1cecddd2337757cf",
+      "name": "test_object_shard_m4_lava_continuity",
+      "natural_completion": true,
+      "post_lava": {
+        "burning": [
+          {
+            "body_generation": 1,
+            "burn": 54,
+            "cell": 216,
+            "generation": 1,
+            "geometry_revision": 1,
+            "incarnation": 2,
+            "owner": 1,
+            "state_a": 0,
+            "temperature": 200
+          },
+          {
+            "body_generation": 1,
+            "burn": 64,
+            "cell": 248,
+            "generation": 1,
+            "geometry_revision": 1,
+            "incarnation": 2,
+            "owner": 1,
+            "state_a": 0,
+            "temperature": 200
+          },
+          {
+            "body_generation": 1,
+            "burn": 46,
+            "cell": 282,
+            "generation": 1,
+            "geometry_revision": 1,
+            "incarnation": 2,
+            "owner": 1,
+            "state_a": 0,
+            "temperature": 200
+          }
+        ],
+        "lava_inventory": 3,
+        "original_owned_burn_progressed": true,
+        "physical_steps": 192,
+        "ticks": 48
+      },
+      "returncode": 0,
+      "schema": "objectshard-m4-lava-continuity-v1",
+      "terrain_contact": true,
+      "timed_out": false,
+      "travel_by_exact_geometry": {
+        "4:1:1:1:1": 25.6921634674072
+      },
+      "wall_seconds": 76.36159132
+    },
+    {
+      "captures": [
+        {
+          "archive_member": "inventory/test_object_shard_m4_repeated_corrosion/acid-initial-connected-structures.png",
+          "body_count": 0,
+          "bytes": 144711,
+          "height": 1080,
+          "label": "acid-initial-connected-structures",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 13,
+          "sha256": "8f49cc83d990cb66ce85bab6b886125fe1e62c2e447ade537577fb93eba824fd",
+          "tick": 7,
+          "width": 1920,
+          "world_generation": 4
+        },
+        {
+          "archive_member": "inventory/test_object_shard_m4_repeated_corrosion/acid-two-naturally-released-bodies.png",
+          "body_count": 2,
+          "bytes": 147257,
+          "height": 1080,
+          "label": "acid-two-naturally-released-bodies",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 468,
+          "sha256": "fb2fd8a7c1d53ebed13c53a2cb2cbff8c5967349daff8f56d63a1e33d592112e",
+          "tick": 251,
+          "width": 1920,
+          "world_generation": 4
+        },
+        {
+          "archive_member": "inventory/test_object_shard_m4_repeated_corrosion/acid-round-1-first-damage.png",
+          "body_count": 2,
+          "bytes": 147253,
+          "height": 1080,
+          "label": "acid-round-1-first-damage",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 484,
+          "sha256": "85111c2192dce987f438e9bb26a231659b82c04af86d15a2c0bf587789d5819d",
+          "tick": 258,
+          "width": 1920,
+          "world_generation": 4
+        },
+        {
+          "archive_member": "inventory/test_object_shard_m4_repeated_corrosion/acid-round-1-continued-contact.png",
+          "body_count": 2,
+          "bytes": 147257,
+          "height": 1080,
+          "label": "acid-round-1-continued-contact",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 580,
+          "sha256": "4d9824b0ef902330b6426267a7f1682283905fbda496e92a54f7893af398916e",
+          "tick": 306,
+          "width": 1920,
+          "world_generation": 4
+        },
+        {
+          "archive_member": "inventory/test_object_shard_m4_repeated_corrosion/acid-round-2-first-damage.png",
+          "body_count": 2,
+          "bytes": 147281,
+          "height": 1080,
+          "label": "acid-round-2-first-damage",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 687,
+          "sha256": "7df14543ce833f2f587fdf984791d27daeb69621e904597e3077c795ad54fc91",
+          "tick": 357,
+          "width": 1920,
+          "world_generation": 4
+        },
+        {
+          "archive_member": "inventory/test_object_shard_m4_repeated_corrosion/acid-round-2-continued-contact.png",
+          "body_count": 5,
+          "bytes": 146507,
+          "height": 1080,
+          "label": "acid-round-2-continued-contact",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 801,
+          "sha256": "7a235b21c2a2f99e340195a41706ebf59db786503ad8ba38540d3c16b0fc8f7f",
+          "tick": 405,
+          "width": 1920,
+          "world_generation": 4
+        },
+        {
+          "archive_member": "inventory/test_object_shard_m4_repeated_corrosion/acid-round-3-first-damage.png",
+          "body_count": 6,
+          "bytes": 146370,
+          "height": 1080,
+          "label": "acid-round-3-first-damage",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 811,
+          "sha256": "5a719717c9a072beccb48202bf50d86ae8a5c2cc224f80619d384ad9812def55",
+          "tick": 407,
+          "width": 1920,
+          "world_generation": 4
+        },
+        {
+          "archive_member": "inventory/test_object_shard_m4_repeated_corrosion/acid-round-3-continued-contact.png",
+          "body_count": 7,
+          "bytes": 146265,
+          "height": 1080,
+          "label": "acid-round-3-continued-contact",
+          "original_viewed_and_byte_matched": true,
+          "publication_sequence": 922,
+          "sha256": "c1484493023fa4001c036b7c1ea3c9d7014435afd8171696900b700e23e2de6c",
+          "tick": 455,
+          "width": 1920,
+          "world_generation": 4
+        }
+      ],
+      "checks": 3280,
+      "display": {
+        "between_callback_observations": 964,
+        "draw_observations": 963,
+        "foreign_draw_callbacks": 0,
+        "incoherent_observations": 0,
+        "scope": "actual uploaded World and displayed native shard publication identity at every observed callback; frame_post_draw is renderer submission, not physical monitor presentation"
+      },
+      "failures": [],
+      "final": {
+        "body_count": 7,
+        "held_reason": "",
+        "native_tick": 455,
+        "physical_steps": 1836,
+        "publication_sequence": 922,
+        "world_generation": 4
+      },
+      "inventory_independent_review": [
+        {
+          "independent_nonempty_material_counts": {
+            "1": 27936,
+            "12": 8,
+            "7": 258
+          },
+          "phase": "after",
+          "projection_mismatches": [],
+          "raw_and_owned_counts_match": true,
+          "tick": 455
+        },
+        {
+          "independent_nonempty_material_counts": {
+            "1": 27936,
+            "7": 276
+          },
+          "phase": "before",
+          "projection_mismatches": [],
+          "raw_and_owned_counts_match": true,
+          "tick": 7
+        }
+      ],
+      "log_sha256": "46e833a21f04cd61b5a51a03932b99f0308bb51cd74d21538b4dc65d4266b25a",
+      "name": "test_object_shard_m4_repeated_corrosion",
+      "natural_completion": true,
+      "returncode": 0,
+      "rounds": [
+        {
+          "admitted_sources": 1,
+          "attempts": 3,
+          "authored_after": 0,
+          "authored_before": 0,
+          "continued_contact": true,
+          "destroyed_after": 1,
+          "destroyed_before": 0,
+          "final_tick": 306,
+          "first_damage_tick": 258,
+          "geometry_changed": true,
+          "physical_steps": 220,
+          "round": 1,
+          "semantic_ticks": 55,
+          "tick_before": 251,
+          "wood_after": 273,
+          "wood_before": 274
+        },
+        {
+          "admitted_sources": 4,
+          "attempts": 22,
+          "authored_after": 0,
+          "authored_before": 0,
+          "continued_contact": true,
+          "destroyed_after": 2,
+          "destroyed_before": 1,
+          "final_tick": 405,
+          "first_damage_tick": 357,
+          "geometry_changed": true,
+          "physical_steps": 396,
+          "round": 2,
+          "semantic_ticks": 99,
+          "tick_before": 306,
+          "wood_after": 272,
+          "wood_before": 273
+        },
+        {
+          "admitted_sources": 1,
+          "attempts": 1,
+          "authored_after": 0,
+          "authored_before": 0,
+          "continued_contact": true,
+          "destroyed_after": 9,
+          "destroyed_before": 8,
+          "final_tick": 455,
+          "first_damage_tick": 407,
+          "geometry_changed": true,
+          "physical_steps": 200,
+          "round": 3,
+          "semantic_ticks": 50,
+          "tick_before": 405,
+          "wood_after": 265,
+          "wood_before": 266
+        }
+      ],
+      "schema": "objectshard-m4-repeated-corrosion-v1",
+      "shard_contact": true,
+      "terrain_contact": true,
+      "timed_out": false,
+      "travel_by_exact_geometry": {
+        "4:1:1:1:1": 25.6921634674072,
+        "4:1:1:1:2": 0.000183740150532685,
+        "4:1:1:1:3": 0.0,
+        "4:1:1:1:4": 1.13429975509644,
+        "4:1:1:1:5": 1.22476124763489,
+        "4:1:1:1:6": 2.91076326370239,
+        "4:2:1:1:1": 28.1370182037354,
+        "4:2:1:1:2": 0.0,
+        "4:2:1:1:3": 32.3365135192871,
+        "4:2:1:1:4": 0.0204465277493,
+        "4:2:1:1:5": 0.070218451321125,
+        "4:2:1:1:6": 0.340067207813263,
+        "4:2:1:1:7": 0.0726058334112167,
+        "4:3:1:1:1": 14.567850112915,
+        "4:4:1:1:1": 17.4318714141846,
+        "4:4:1:1:2": 0.0,
+        "4:4:1:1:3": 0.930183291435242,
+        "4:4:1:1:4": 0.00338855083100498,
+        "4:4:1:1:5": 16.3088836669922,
+        "4:4:1:1:6": 0.0,
+        "4:4:1:1:7": 0.0,
+        "4:4:1:1:8": 1.77229011058807,
+        "4:5:1:1:1": 0.941786348819733,
+        "4:5:1:1:2": 0.0,
+        "4:5:1:1:3": 15.013614654541,
+        "4:6:1:1:1": 12.8886938095093,
+        "4:7:1:1:1": 0.403026014566422,
+        "4:7:1:1:2": 2.072101354599,
+        "4:8:2:2:1": 0.404672563076019
+      },
+      "wall_seconds": 133.9903657760001
+    }
+  ],
+  "disposition": "Draft/HOLD; original focused campaign remains failed by strict retained-output custody, despite these two natural semantic successes. This independent review does not change that status.",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "members": {
+    "inventory/test_object_shard_m4_lava_continuity/inventory-000-parcels-float64.bin": {
+      "bytes": 0,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/inventory-000-parcels-float64.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory/test_object_shard_m4_lava_continuity/inventory-000-rendered-rg8.bin": {
+      "bytes": 524288,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/inventory-000-rendered-rg8.bin",
+      "sha256": "b49e385c70a8a2cc83dfcbf021f6bc161e92bbbe7c21c5c64aa7b10210636b69"
+    },
+    "inventory/test_object_shard_m4_lava_continuity/inventory-000-stored-materials.bin": {
+      "bytes": 262144,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/inventory-000-stored-materials.bin",
+      "sha256": "cc3e5dc74b97efadeccd62e0809b8a0ac665c18f0ab875bdadb324ea95a7c120"
+    },
+    "inventory/test_object_shard_m4_lava_continuity/inventory-001-owner-1-materials.bin": {
+      "bytes": 320,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/inventory-001-owner-1-materials.bin",
+      "sha256": "f2396137da10695f8ae5cc5d26f98fcb7a4827c70825b00761cb57906786c650"
+    },
+    "inventory/test_object_shard_m4_lava_continuity/inventory-001-parcels-float64.bin": {
+      "bytes": 0,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/inventory-001-parcels-float64.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory/test_object_shard_m4_lava_continuity/inventory-001-rendered-rg8.bin": {
+      "bytes": 524288,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/inventory-001-rendered-rg8.bin",
+      "sha256": "da68245aa611b1b902203770d3edd515dbaeb6e0224f8fd2ef7c886b6046e308"
+    },
+    "inventory/test_object_shard_m4_lava_continuity/inventory-001-stored-materials.bin": {
+      "bytes": 262144,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/inventory-001-stored-materials.bin",
+      "sha256": "59ac5fbad126e08f849b75552e8f89d1495908dfb58a12b2e837c38aae497b52"
+    },
+    "inventory/test_object_shard_m4_lava_continuity/lava-continued-native-combustion.png": {
+      "bytes": 147784,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/lava-continued-native-combustion.png",
+      "sha256": "331ed5a93a6802fc9655728c7d4d17877f0801055746e2faef0c14e865f353ce"
+    },
+    "inventory/test_object_shard_m4_lava_continuity/lava-first-native-detached-ignition.png": {
+      "bytes": 147602,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/lava-first-native-detached-ignition.png",
+      "sha256": "b0b002e02a392faec75084fa230053d906ad8eb1d30b050179ccd67b87778fc2"
+    },
+    "inventory/test_object_shard_m4_lava_continuity/lava-grounded-native-structure.png": {
+      "bytes": 144711,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/lava-grounded-native-structure.png",
+      "sha256": "8f49cc83d990cb66ce85bab6b886125fe1e62c2e447ade537577fb93eba824fd"
+    },
+    "inventory/test_object_shard_m4_lava_continuity/lava-released-body-before-exposure.png": {
+      "bytes": 146764,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_lava_continuity/lava-released-body-before-exposure.png",
+      "sha256": "4e7358576365dc9edede08127db343077cf45edf308fb5e417ee873f22f30281"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/acid-initial-connected-structures.png": {
+      "bytes": 144711,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/acid-initial-connected-structures.png",
+      "sha256": "8f49cc83d990cb66ce85bab6b886125fe1e62c2e447ade537577fb93eba824fd"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/acid-round-1-continued-contact.png": {
+      "bytes": 147257,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/acid-round-1-continued-contact.png",
+      "sha256": "4d9824b0ef902330b6426267a7f1682283905fbda496e92a54f7893af398916e"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/acid-round-1-first-damage.png": {
+      "bytes": 147253,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/acid-round-1-first-damage.png",
+      "sha256": "85111c2192dce987f438e9bb26a231659b82c04af86d15a2c0bf587789d5819d"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/acid-round-2-continued-contact.png": {
+      "bytes": 146507,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/acid-round-2-continued-contact.png",
+      "sha256": "7a235b21c2a2f99e340195a41706ebf59db786503ad8ba38540d3c16b0fc8f7f"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/acid-round-2-first-damage.png": {
+      "bytes": 147281,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/acid-round-2-first-damage.png",
+      "sha256": "7df14543ce833f2f587fdf984791d27daeb69621e904597e3077c795ad54fc91"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/acid-round-3-continued-contact.png": {
+      "bytes": 146265,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/acid-round-3-continued-contact.png",
+      "sha256": "c1484493023fa4001c036b7c1ea3c9d7014435afd8171696900b700e23e2de6c"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/acid-round-3-first-damage.png": {
+      "bytes": 146370,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/acid-round-3-first-damage.png",
+      "sha256": "5a719717c9a072beccb48202bf50d86ae8a5c2cc224f80619d384ad9812def55"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/acid-two-naturally-released-bodies.png": {
+      "bytes": 147257,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/acid-two-naturally-released-bodies.png",
+      "sha256": "fb2fd8a7c1d53ebed13c53a2cb2cbff8c5967349daff8f56d63a1e33d592112e"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-000-parcels-float64.bin": {
+      "bytes": 0,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-000-parcels-float64.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-000-rendered-rg8.bin": {
+      "bytes": 524288,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-000-rendered-rg8.bin",
+      "sha256": "b49e385c70a8a2cc83dfcbf021f6bc161e92bbbe7c21c5c64aa7b10210636b69"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-000-stored-materials.bin": {
+      "bytes": 262144,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-000-stored-materials.bin",
+      "sha256": "cc3e5dc74b97efadeccd62e0809b8a0ac665c18f0ab875bdadb324ea95a7c120"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-1-materials.bin": {
+      "bytes": 320,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-1-materials.bin",
+      "sha256": "9969a4e3ede15f91547cb482c218984ca2645f3c7e7328e6923c7f4e4bd8d4f4"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-2-materials.bin": {
+      "bytes": 240,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-2-materials.bin",
+      "sha256": "21ccbdafae82ede891c836c7e92f400307d6fe6ac88206e4bee65398236f05fb"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-3-materials.bin": {
+      "bytes": 18,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-3-materials.bin",
+      "sha256": "167086f99ac6e96aa96f87ce09f6c83965fc1e5e05fbb0bfcfbe220992df48f4"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-4-materials.bin": {
+      "bytes": 48,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-4-materials.bin",
+      "sha256": "adaf53a3d36279b2a51e91fe29a28a0fe64d6bb06dfeda70aa2b9f03b8dd8756"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-5-materials.bin": {
+      "bytes": 21,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-5-materials.bin",
+      "sha256": "954649bb49dbfef9ba44b0fe873fb96ad89674a44c8ae15d45e18bb6d4dbc7da"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-6-materials.bin": {
+      "bytes": 9,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-6-materials.bin",
+      "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-8-materials.bin": {
+      "bytes": 9,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-001-owner-8-materials.bin",
+      "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-001-parcels-float64.bin": {
+      "bytes": 0,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-001-parcels-float64.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-001-rendered-rg8.bin": {
+      "bytes": 524288,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-001-rendered-rg8.bin",
+      "sha256": "8d5858487144717e5d9d2affdc744a335f63f13d6db8d9c22a4e31ce146399ab"
+    },
+    "inventory/test_object_shard_m4_repeated_corrosion/inventory-001-stored-materials.bin": {
+      "bytes": 262144,
+      "provider_member": "resilience-focused/inventory/test_object_shard_m4_repeated_corrosion/inventory-001-stored-materials.bin",
+      "sha256": "7a80633a87a5d4671942238f1fc09ad648c1b05595cf6f9f1fb1dd69ff931fee"
+    },
+    "test_object_shard_m4_lava_continuity.log": {
+      "bytes": 326772,
+      "provider_member": "resilience-focused/test_object_shard_m4_lava_continuity.log",
+      "sha256": "2e598653336090620234a73970875b53c5072b293aed886b1cecddd2337757cf"
+    },
+    "test_object_shard_m4_repeated_corrosion.log": {
+      "bytes": 1215738,
+      "provider_member": "resilience-focused/test_object_shard_m4_repeated_corrosion.log",
+      "sha256": "46e833a21f04cd61b5a51a03932b99f0308bb51cd74d21538b4dc65d4266b25a"
+    }
+  },
+  "original_focused_report": {
+    "failures": [
+      "Unexpected case inventory entry",
+      "Unexpected case inventory entry",
+      "Conflicting retained raw evidence",
+      "Unexpected case inventory entry"
+    ],
+    "sha256": "daac6a65b8f41ab5fe8196a301eed291cc86688b076b0401ba3c3971cabb34e1",
+    "status": "failed"
+  },
+  "platform": "linux",
+  "provider_archive": {
+    "bytes": 13086406,
+    "local_name": "hosted-linux-46835976224.zip",
+    "sha256": "e91ed36ba8fe8ff4834413c9ec9fee480e307df224a9fa77dce84f13887ee836"
+  },
+  "rendered": true,
+  "run_id": 46835976224,
+  "runtime": {
+    "cybersand_runtime": {
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "02229c974fb57b21a4ddeef15ac95c80469fe9578f0ef4f9ae29089af6932205",
+      "size": 6259672
+    },
+    "rapier_runtime": {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "size": 117275416
+    },
+    "runtime_build_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+    "runtime_provenance": {
+      "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "sha256": "f37cef319388c109b8551c3d90c9dc599b12750cb87c0d8d2cd4ecb1e9a60a00"
+    },
+    "runtime_source_commit": "30757148f417b980800f2e5015972afe88c5c2fc"
+  },
+  "schema": "objectshard-chemistry-first-hosted-visual-review-v1",
+  "source": {
+    "source_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+    "source_tree": "dae31463bec356fa20f1923bd8f021f7efa314ce"
+  },
+  "visual_limits": [
+    "Full-World framing makes the specimen small. Lava ignition cells and exact collider edges are not visually distinguishable enough to certify from these PNGs alone.",
+    "Static screenshots cannot establish motion smoothness, transient flicker, frame-time stalls, collision correctness between captures, or physical monitor presentation.",
+    "Hosted rendering does not establish performance or feel on the owner Windows 11 Ryzen 5600X/TITAN RTX machine.",
+    "The original capture filenames violate the strict inventory namespace; these originals remain failed-campaign evidence and are not relabelled as a passing campaign."
+  ],
+  "visual_observations": [
+    "All twelve original 1920x1080 PNGs were viewed, then byte-compared to the provider archive and their source-bound capture hashes.",
+    "The grounded Wood recipe is visible between two true Wall supports. The released lower Wood body rotates diagonally and reaches the floor/support corner; it remains visibly present through the Lava sequence.",
+    "Repeated corrosion progresses from two angled released bodies to a changed pile of smaller Wood pieces. The on-screen population progresses from two through five and six to seven in the late frames, agreeing with capture metadata.",
+    "No gross absent object or persistent image at the original upper Wood location was visible in these frames. Precise individual-cell reaction and collider attribution relies on raw inventory/geometry/contact records, not screenshot appearance."
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "current_qualification": {
+    "checks": 128186,
+    "command": [
+      "python3",
+      "tools/objectshard/run_native_tests.py",
+      "--suite",
+      "coordinator",
+      "--suite",
+      "external_fire",
+      "--suite",
+      "contact",
+      "--suite",
+      "admission",
+      "--suite",
+      "material_census",
+      "--jobs",
+      "2",
+      "--sanitize",
+      "--output",
+      "/workspace/scratch/6a8f33b896e6/dense-journal-qualified-native",
+      "--timeout",
+      "600",
+      "--build-timeout",
+      "600"
+    ],
+    "contact_continuation": {
+      "authority": "Ordinary accept_motion, edits, immutable occupancy replacement and semantic admission stay fenced while history is pending. Only the dedicated native constrain_motion continuation can resolve it. Nonrecoverable continuation retains a blocked journal; no clock is released.",
+      "budgets": "Exposure and ingress capacities unchanged; at most16 distinct constrained bodies, with an original actual segment plus at most16 corrective segments. All buffers preallocated; no expanded material radius or search budget.",
+      "excursion_fixture": "native/tests/test_object_shard_coordinator.cpp::m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure",
+      "excursion_observation": "Two separate dense bodies each refuse and are explicitly constrained while a third single-cell body remains at its actual moving endpoint. Both original and final contact endpoints are negative. One real excursion-only Water or Fire fact remains private across both refusals, commits once after the second correction, increments exposure serial once and is consumed once by canonical chemistry.",
+      "implementation": "Private preallocated journal stores provisional exposure delta, Fire claims represented by exposures, ingress fences and complete actual pose roster. Explicit constrained continuation reinstalls history once, samples last actual attempted pose to newly corrected actual pose, and commits contacts only with successful final occupancy/material transaction.",
+      "negative_controls": [
+        "Ordinary accept_motion cannot consume pending contact continuation",
+        "Semantic tick and editing admission refuse while pending",
+        "Duplicate completed constraint has no current contact authority",
+        "Forced exposure-capacity failure leaves pending/blocked state and no public exposure or material commit",
+        "Stale composition fails closed",
+        "Original and final endpoints independently exclude the retained contact fact"
+      ],
+      "original_problem": "A projected endpoint alone would discard real Fire/Water/pocket contacts captured during the completed refused Rapier excursion.",
+      "policies": [
+        "previous_native_pose",
+        "static_terrain_monotone_upward"
+      ],
+      "policy_limit": "Native validates bounded target coordinates, fresh complete pose serials, unchanged unrelated bodies, zero target velocities, World/tick/composition identity and normal motion envelopes. Main remains responsible for genuine RID reads and physical collision proof; native tests do not substitute for that proof.",
+      "sequential_fixture": "native/tests/test_object_shard_coordinator.cpp::m4_sequential_constraints_keep_exact_responsible_body_and_one_history",
+      "sequential_observation": {
+        "actual_original_segments": 12,
+        "checks": [
+          "New refusal selects the other still-moving body",
+          "First constrained actual body remains unchanged through second continuation",
+          "One origin pose serial binds all three contact paths",
+          "Exact material population and Water quantity",
+          "Following integer movement remains possible",
+          "Stale composition cannot resolve pending history"
+        ],
+        "cycles": 12,
+        "distinct_body_constraints": 24,
+        "semantic_ticks_consumed": 0
+      }
+    },
+    "custody": {
+      "build_commands_sha256": "e4eecdbe40dc9a998a7fd5d1649caef38a17ac7dfa43abddb2a7ed78672b508f",
+      "retained": "Frozen complete native source inputs, per-file SHA256, compiler commands, object files, executable hashes and unedited logs. No generated logs committed.",
+      "session_run_directory": "/workspace/scratch/6a8f33b896e6/dense-journal-qualified-native/20261130T045000.882309Z-a0e636be167c",
+      "source_manifest_sha256": "f0f3d03fe2d0d2c571c83c9d3f3d31a1d8951127941658a4c9df3c3e40d4dc8b",
+      "summary_sha256": "4d334047da4a33a196fa01dddb1939cebab75701cdf52cadad1fe2a9d2904ac0"
+    },
+    "elapsed_seconds_including_build": 167.87640772299983,
+    "facade_scope": "Godot facade bindings are present in the source commit but are not compiled by this native-only runner. Principal source-matched runtime build and specialistC actual Rapier/Windows evidence qualify those separately.",
+    "failures": 0,
+    "git_head": "ac4ee56d6545e1a44701e872b3e20407766721ba",
+    "input_digest": "a0e636be167cb23f8c7f982577fe592b7cdab4cc88558c82cfb0efe37bb12853",
+    "material_census": "22 corrected checks pass for bounded raw resident material counts including cells outside the presented region, budget refusal and invalid-region handling. This reader changes no material law.",
+    "retained_dense_regressions": "All earlier36 Water/Sand/Mixed exhaustion cycles now call explicit constrain_motion. Vacancy pool8segments/256 conserved Water moves, unchanged10000probe budget and64/65 radius controls pass again in this current source.",
+    "source_changes": {
+      "census_integration": "d8368702 (root48cf214b),26a44b2a (rootd36bdcb6),ec1d225f (root8558c751)",
+      "final_excursion_fixture": "ac4ee56d6545e1a44701e872b3e20407766721ba",
+      "motion_contact_journal": "3f9f11d0387b7312fcae4de72c056e7a1271c742"
+    },
+    "source_hashes": {
+      "native/include/cybersand/object_shard_coordinator.hpp": "22151227ac7563e0e799fe0a317fd655ca4375ccf9cca2165900925b1ce26cff",
+      "native/include/cybersand/world.hpp": "d0d86e04c424bfb5c6d0b25fc1fe1f149fa429d5a1626cb371fde8821f45aa05",
+      "native/src/object_shard_coordinator.cpp": "f24e74876d2acf250bd1d0067b43fe9fecc3bf6d8c29aa4f2d079db0037e8df6",
+      "native/src/object_shard_fire.inc": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20",
+      "native/src/world_quantity.inc": "2fdc75a0e4d03c5c2d0212a8c241cf6dca59ebc4b18f0900110a3b67ae3da6b5",
+      "native/tests/test_object_shard_coordinator.cpp": "3d25d1b7ec836cc8be5f6ac862911f7a013d75f971cb593c506a3989b13577e0",
+      "native/tests/test_object_shard_external_fire.cpp": "49f2dc416e541f3dd23907d5ecf1189fb4fc23a55bc53c0dfd8f4489a443e192",
+      "native/tests/test_object_shard_material_census.cpp": "750aec80b5929b964f36281f72374297e180671e0a163825b6fa0f518b72c449",
+      "tools/objectshard/run_native_tests.py": "f1ec5053cd13f10d6d21eac33148e137198bcd711fe97b75cacc596a725e1387"
+    },
+    "status": "executed_and_passed",
+    "suites": {
+      "admission": {
+        "checks": 28092,
+        "elapsed_seconds": 2.1626061399997525,
+        "executable": "test_object_shard_admission",
+        "executable_sha256": "be92f636cf90cad650ae70e00ef1a9579c610b616b76e2b3a6671721742881b8",
+        "exit_code": 0,
+        "failures": 0,
+        "log": "logs/test-admission.log",
+        "log_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb",
+        "status": "executed_and_passed"
+      },
+      "contact": {
+        "checks": 81255,
+        "elapsed_seconds": 0.02240381100000377,
+        "executable": "test_object_shard_contact",
+        "executable_sha256": "a9ca80c620e51509ec0f2ff6dacd45c8a439368cef7425bc05b6bc73841ad905",
+        "exit_code": 0,
+        "failures": 0,
+        "log": "logs/test-contact.log",
+        "log_sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7",
+        "status": "executed_and_passed"
+      },
+      "coordinator": {
+        "checks": 11556,
+        "elapsed_seconds": 23.913968013999693,
+        "executable": "test_object_shard_coordinator",
+        "executable_sha256": "8a841125368dcbda693e22b5d7e8603d800d13291af1c0ab486a0a63827dd2c4",
+        "exit_code": 0,
+        "failures": 0,
+        "log": "logs/test-coordinator.log",
+        "log_sha256": "71a5b6fd96fcd69e07b0f55f75a5f628cae6ef845b41aa89f5b7b66dd1c47b54",
+        "status": "executed_and_passed"
+      },
+      "external_fire": {
+        "checks": 7261,
+        "elapsed_seconds": 1.8961456330002875,
+        "executable": "test_object_shard_external_fire",
+        "executable_sha256": "5bb5b07774265edace50ccbc38efc54d51dbe0908b205d13d0e6342ac56a38e2",
+        "exit_code": 0,
+        "failures": 0,
+        "log": "logs/test-external_fire.log",
+        "log_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f",
+        "status": "executed_and_passed"
+      },
+      "material_census": {
+        "checks": 22,
+        "elapsed_seconds": 0.07400740999992195,
+        "executable": "test_object_shard_material_census",
+        "executable_sha256": "a520076679cf4f858581c8abfcec3ace1ac4a7aa09759621719833b71b39904e",
+        "exit_code": 0,
+        "failures": 0,
+        "log": "logs/test-material_census.log",
+        "log_sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54",
+        "status": "executed_and_passed"
+      }
+    },
+    "toolchain": {
+      "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c++20",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer"
+      ],
+      "leak_sanitizer": false,
+      "limitation": "No LeakSanitizer pass; host ptrace limitation and failed explicit attempt preserved in earlier qualification.",
+      "platform": "linux"
+    },
+    "worktree_clean_at_capture": true
+  },
+  "deferred_until_owner_acceptance": [
+    "Comprehensive final integrated admission campaign"
+  ],
+  "disposition": "Draft/HOLD; native qualification does not grant owner acceptance or full integrated admission.",
+  "earlier_pool_qualification": {
+    "original_record_commit": "f612bd35",
+    "original_record_sha256": "ec3bb311f69429f8ccc5c7e50a8005d7a44fa24f413aee60636e79046e3c8539",
+    "record": {
+      "custody": {
+        "build_commands_sha256": "63f4dc2b82c25dcd1db439a1629a8616de858e8d745facbabae616a4b47784a8",
+        "full_summary_sha256": "da72fe674f1ae4d6ab116009166b203ac5320f4dbf9ad835cf236a12aaec9057",
+        "retained_outputs": "Frozen source tree, per-file source hashes, compile/link commands, object files, four executables and unedited logs retained in the run directory. Only this compact custody record is committed.",
+        "session_run_directory": "/workspace/scratch/6a8f33b896e6/dense-qualified-native/20261130T041613.140792Z-5afe3273e91e"
+      },
+      "deferred_until_owner_acceptance": [
+        "Comprehensive final integrated admission campaign"
+      ],
+      "dense_pool_control": {
+        "after": {
+          "checks": "All Water population/quanta, structural inventory, vacated-cell payloads, zero semantic ticks, and per-segment probe bounds checked.",
+          "probe_budget_per_segment": 10000,
+          "relocated_water_cells": 256,
+          "segments": 8,
+          "status": "executed_and_passed",
+          "unchanged_chebyshev_radius": 64
+        },
+        "before": {
+          "build_description": "New fixture compiled in a one-function wrapper against the frozen pre-pool sanitizer objects. This is a targeted negative control, not the unmodified complete baseline suite.",
+          "checks": 16,
+          "executable": "dense-pool-before",
+          "executable_sha256": "4bc365daa4872fcadaac504f71e10016377737480677586f103e9ae5e39406e3",
+          "exit_code": 1,
+          "failures": 2,
+          "first_segment": 0,
+          "implementation_git_head": "3ac26ac6fe6c5417c665f33602188e94bedd2751",
+          "implementation_input_digest": "27ea2034f0805b163b2b1b229150ea18fce5bdd7e0130e6e06f649d552d2fb4e",
+          "log": "dense-pool-before-no-lsan.log",
+          "log_sha256": "7983642bfc401298207e2060f2858c4c9232137abd7efeed22d5b6cea4bed5e4",
+          "outcome": "Capacity",
+          "predicate": "relocation_probe_budget",
+          "probes": 10000,
+          "separate_lsan_attempt_log_sha256": "8d544c424c74db40f3167f53f9cbf56b19254eb66bdc4dc2d87f386fe89f5c44",
+          "status": "executed_and_failed_as_expected",
+          "wrapper_sha256": "1f4e7ec7c6bac18287b947de5ebb57261d244a7f87c0a36e9560671892878918"
+        },
+        "change": "Preallocated previous-mask vacancy pool; at most 64 candidate attempts per source; all old-mask visits and candidate probes charged to the original global budget. Full plan before any composition/material commit.",
+        "fixture": "native/tests/test_object_shard_coordinator.cpp::m4_dense_displacement_reuses_vacated_cells_within_the_same_budget",
+        "setup": "128x96 fully Water-filled domain; immersed 32x16 Wood slab. One-cell vertical movement frees 32 trailing cells, 16 cells from newly overlapped Water. Eight alternating moves."
+      },
+      "disposition": "Draft/HOLD; no owner acceptance or full integrated admission claimed",
+      "earlier_executed_runs": [
+        {
+          "checks": 9989,
+          "elapsed_seconds": 35.725741510000034,
+          "failures": 0,
+          "git_head": "c1a10a50728e903f9ea595d71d58762308f15709",
+          "input_digest": "731f62ffb49b14c5a3a6ebf0b4d4fd02a3d12e91b86b37decd4db5c141d66991",
+          "label": "original_c1a10a50_baseline",
+          "qualification_limit": "Not the final 6c5c2dae native qualification.",
+          "status": "executed_and_passed",
+          "summary_sha256": "333cbe68dcfc0376440ddd011271f828cc1e34cc810c6f93d83465135345420e"
+        },
+        {
+          "checks": 99230,
+          "elapsed_seconds": 155.81052110899986,
+          "failures": 0,
+          "git_head": "3ac26ac6fe6c5417c665f33602188e94bedd2751",
+          "input_digest": "27ea2034f0805b163b2b1b229150ea18fce5bdd7e0130e6e06f649d552d2fb4e",
+          "label": "diagnostic_boundary_and_fire_correction_before_vacancy_pool",
+          "qualification_limit": "Not the final 6c5c2dae native qualification.",
+          "status": "executed_and_passed",
+          "summary_sha256": "b77bd99f314ffefbb489376a16579ce8c3116dd1b7f6efe421148759a3bb940a"
+        },
+        {
+          "checks": 127641,
+          "elapsed_seconds": 161.25782593899999,
+          "failures": 0,
+          "git_head": "3ac26ac6fe6c5417c665f33602188e94bedd2751",
+          "input_digest": "0830fad2e2e70f74efd55865cc9a6ac532b27ea459eecf00e41c37f526d508c9",
+          "label": "intermediate_pool_before_final_predicate_and_radius_controls",
+          "qualification_limit": "Not the final 6c5c2dae native qualification.",
+          "status": "executed_and_passed",
+          "summary_sha256": "80c60d7362c950dc35df7167c4db5641b9ba95d91e3a81f3e5366a3e5388721d"
+        }
+      ],
+      "expenditure": {
+        "ci_runs_started_by_lane": 0,
+        "limit": "Sum covers the four recorded runner campaigns; standalone negative-control execution and review time are not timed.",
+        "recorded_local_campaign_elapsed_seconds": 512.7317025589998
+      },
+      "invocation": {
+        "asan_options": "detect_leaks=0:strict_string_checks=1",
+        "command": [
+          "python3",
+          "tools/objectshard/run_native_tests.py",
+          "--suite",
+          "coordinator",
+          "--suite",
+          "external_fire",
+          "--suite",
+          "contact",
+          "--suite",
+          "admission",
+          "--jobs",
+          "2",
+          "--sanitize",
+          "--output",
+          "/workspace/scratch/6a8f33b896e6/dense-qualified-native",
+          "--timeout",
+          "600",
+          "--build-timeout",
+          "600"
+        ],
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "flags": [
+          "-std=c++20",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer"
+        ],
+        "leak_sanitizer": false,
+        "leak_sanitizer_limitation": "An explicit detect_leaks=1 negative-control attempt failed because LeakSanitizer cannot operate under ptrace in this host. No LeakSanitizer pass is claimed.",
+        "platform": "linux",
+        "sanitizers": [
+          "AddressSanitizer",
+          "UndefinedBehaviorSanitizer"
+        ],
+        "ubsan_options": "halt_on_error=1:print_stacktrace=1"
+      },
+      "lane": "B: dense-material native correction; includes combined A Fire/contact source",
+      "mission": "M4-RESILIENCE-001",
+      "negative_controls": [
+        {
+          "name": "radius_boundary",
+          "observation": "Vacancy exactly64 cells away accepted with3 conserved moves;65 cells away refused with no committed state.",
+          "status": "executed_and_passed"
+        },
+        {
+          "name": "one_probe_budget",
+          "observation": "Capacity refusal names relocation_probe_budget and stays at configured one-probe limit.",
+          "status": "executed_and_passed"
+        },
+        {
+          "name": "fully_saturated_fractional_raster_growth",
+          "observation": "Explicit no_destination_within_radius refusal retained. No widened search, lost material, fake success, or native tick advancement.",
+          "status": "executed_and_passed"
+        },
+        {
+          "name": "stale_composition_receipt",
+          "observation": "Same planner refusal is precommit but recoverable=false when the prior occupancy receipt was invalidated.",
+          "status": "executed_and_passed"
+        },
+        {
+          "name": "proof_scope_review",
+          "observation": "Native recoverable conjunction requires exact displacement stage/predicate, contact and pose rollback, unchanged current occupancy and material/tick identities, and no composition/material commit. Inventory capacity, composition conflicts, quarantine, and motion-domain refusals remain fail-closed.",
+          "status": "reviewed_in_source"
+        }
+      ],
+      "not_established_by_this_record": [
+        "Actual Rapier motion",
+        "Windows runtime or presentation",
+        "Owner physical acceptance",
+        "Full integrated CI",
+        "Ready admission or merge"
+      ],
+      "qualification_scope": "Native C++ on Linux only. Supplied pose samples are native transaction tests, not actual Rapier motion or exact owner replay.",
+      "repeated_native_recovery_boundaries": {
+        "checks": [
+          "Exact original material populations and Water quanta",
+          "Native before/attempted responsible identity",
+          "Unchanged World material revision and current composition receipt",
+          "Restored body pose and pose serial after refusal",
+          "Queued exposure count and sequence rollback (Water contacts exercised)",
+          "No material or occupancy commit before refusal",
+          "Continued bounded relocation after explicit new sample"
+        ],
+        "cycles_per_population": 12,
+        "cycles_total": 36,
+        "fixture": "native/tests/test_object_shard_coordinator.cpp::m4_dense_refusal_boundary_is_repeatable_and_conservative",
+        "limitation": "Native-only endpoint sample tests do not authorize physical replay and do not establish the Main collision guard or actor-clock correctness.",
+        "populations": [
+          "Water",
+          "Sand",
+          "Mixed"
+        ],
+        "semantic_ticks_consumed": 0,
+        "sequence": "Fractional move (.25,.25) deliberately exhausts all destinations, proves atomic refusal, then separately supplies a newer-serial corrected pose followed by successful integer motion."
+      },
+      "result": {
+        "checks": 127685,
+        "elapsed_seconds_including_build": 159.93761400099993,
+        "failures": 0,
+        "status": "executed_and_passed",
+        "suites": {
+          "admission": {
+            "checks": 28092,
+            "elapsed_seconds": 2.0517157260001113,
+            "executable": "test_object_shard_admission",
+            "executable_sha256": "993544b4863d4c44b301966acaa9471e2517b14d2913a26b8d13f4e4edd1421d",
+            "exit_code": 0,
+            "failures": 0,
+            "log": "logs/test-admission.log",
+            "log_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb",
+            "status": "executed_and_passed"
+          },
+          "contact": {
+            "checks": 81255,
+            "elapsed_seconds": 0.024611569000171585,
+            "executable": "test_object_shard_contact",
+            "executable_sha256": "be67f1940f0a271affc09be6336e4497e7031243fa8111c6d06e01426aa651ee",
+            "exit_code": 0,
+            "failures": 0,
+            "log": "logs/test-contact.log",
+            "log_sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7",
+            "status": "executed_and_passed"
+          },
+          "coordinator": {
+            "checks": 11077,
+            "elapsed_seconds": 23.097999298000104,
+            "executable": "test_object_shard_coordinator",
+            "executable_sha256": "46d14e9084dbc1a5dd2464908ae8cb47abc8d68eca7d16727e4de9c488551059",
+            "exit_code": 0,
+            "failures": 0,
+            "log": "logs/test-coordinator.log",
+            "log_sha256": "ea781941518f57a7109b915c673fa2eb5fab49a885084a98e80cc9dc2dcfb376",
+            "status": "executed_and_passed"
+          },
+          "external_fire": {
+            "checks": 7261,
+            "elapsed_seconds": 1.9147101940000084,
+            "executable": "test_object_shard_external_fire",
+            "executable_sha256": "2a934c4d59c6f8c60cc3533556cfe40b15b5aa473842f0f9d2f67b1e3e73ddf0",
+            "exit_code": 0,
+            "failures": 0,
+            "log": "logs/test-external_fire.log",
+            "log_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f",
+            "status": "executed_and_passed"
+          }
+        }
+      },
+      "schema": "objectshard-m4-resilience-native-qualification-v1",
+      "source": {
+        "digest_manifest_sha256": "25f1375508db2cc6588c391f8df43fab2277aa156bdc7008f4499a70af5c31c2",
+        "frozen_source_directory": "source",
+        "git_head": "6c5c2daed2d53d7e876c56c7432e67bf6bf739d6",
+        "git_worktree_clean_at_capture": true,
+        "input_digest": "5afe3273e91e011c1fdc004bab3f4bf2b817cca604c37e0e5a0c97ef39178637",
+        "input_manifest": "inputs.json",
+        "source_hashes": {
+          "native/include/cybersand/object_shard_coordinator.hpp": "c8a54f72a52432480a1eea2dacd1228a061603d71a81ee8be5cab3b14d404950",
+          "native/src/object_shard_coordinator.cpp": "dc187c67cea8dabb43a9630f53416d85f1cdcfeb4af5d5d3c51a51bb8750caf1",
+          "native/src/object_shard_fire.inc": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20",
+          "native/tests/test_object_shard_coordinator.cpp": "8fdc5fe4b962a2b08e4aa600af5f1767168d729c5436afae3a28c28885a96f5b",
+          "native/tests/test_object_shard_external_fire.cpp": "49f2dc416e541f3dd23907d5ecf1189fb4fc23a55bc53c0dfd8f4489a443e192",
+          "tools/objectshard/run_native_tests.py": "d08d93445cdd928968976c548325688ba47c6043da26ed50851c2da31ada001b"
+        }
+      },
+      "witness_limit": "Issue803 records DestinationUnavailable after successful reservation, but contains no exact predicate or deterministic replay checkpoint. Reproductions establish foreseeable saturation and bounded-search failure modes without asserting which predicate occurred in the original Water run."
+    },
+    "role": "Historical qualification of older6c5c native source, before actual-contact continuation. Its127685checks are not the current candidate total."
+  },
+  "expenditure": {
+    "ci_runs_started_by_lane": 0,
+    "limit": "Sum of recorded native runner campaigns. Standalone compiler relinks and review wall time are not timed; no full integrated CI was launched by this lane.",
+    "recorded_local_campaign_elapsed_seconds": 822.7560551449994
+  },
+  "mission": "M4-RESILIENCE-001",
+  "not_established_by_this_record": [
+    "Actual Rapier runtime",
+    "Windows runtime or presentation",
+    "Owner physical acceptance",
+    "Full integrated qualification",
+    "Ready or merge admission"
+  ],
+  "qualification_scope": "Linux native C++ only. Supplied endpoint samples test native transactions, not actual Rapier execution or exact issue803 replay.",
+  "schema": "objectshard-m4-resilience-native-qualification-v2",
+  "superseded_developmental_attempts": [
+    {
+      "causes": [
+        "Coordinator fixture compile failed -Werror=range-loop-construct; test changed to const reference.",
+        "Census test used wrong material numeric slot; root fixed assertions to named Material::Fire enum. Native reader already counted actual slots correctly."
+      ],
+      "census_execution_log_sha256": "cf4f580ca7aeca28f1f14a0adebaceb5097b8bc7cc148a6d487951ee66573af7",
+      "coordinator_compile_log_sha256": "cf6e1630bb6765a302f364a3f6ac22d919bdc49e941a4fb6fcf4739533680d12",
+      "elapsed_seconds_including_build": 142.1479448629998,
+      "git_head": "d8368702b6a9009d38a0f70c939dd2b4c87e6638",
+      "input_digest": "a6d37bccdd0d56e476a17eba2bc00109fbdbd49d836ee5440240e97f0917c709",
+      "label": "initial_contact_journal_frozen_runner",
+      "status": "executed_and_failed",
+      "suites": {
+        "admission": {
+          "checks": 28092,
+          "failures": 0,
+          "status": "passed"
+        },
+        "contact": {
+          "checks": 81255,
+          "failures": 0,
+          "status": "passed"
+        },
+        "coordinator": {
+          "checks": null,
+          "failures": null,
+          "status": "build_failed"
+        },
+        "external_fire": {
+          "checks": 7261,
+          "failures": 0,
+          "status": "passed"
+        },
+        "material_census": {
+          "checks": 22,
+          "failures": 2,
+          "status": "failed"
+        }
+      },
+      "summary_sha256": "0e1269444661b627ad037234634d8d0ef3020a8603682ba62e2d85f2f2cb4417",
+      "worktree_capture": "Frozen native input manifest includes uncommitted journal source at this development stage."
+    },
+    {
+      "cause": "Test assumed unpadded local bounds and chose a Fire target blocked by another structural cell. Corrected to a single-cell excursion and a vertical external Fire source, with negative endpoints verified. Production journal source unchanged.",
+      "checks": 11522,
+      "executable_sha256": "646d1d1fb0ad31e91fd80c91f4aec7e4ed7ad760497e95d256cb394b90f04a3a",
+      "execution_log_sha256": "b138747e53a010809880f93b2dfce272b5fcf84a6d08493703db783588663b69",
+      "failures": 6,
+      "label": "first_relinked_contact_fixture",
+      "status": "executed_and_failed"
+    },
+    {
+      "checks": 196,
+      "executable_sha256": "954c56c613e1b1e891a09bf21a4008952327b86a990d1c854bd804e5cdf2ec4b",
+      "execution_log_sha256": "d3a31283d90f3c89efd2ba0e2f2bf391fd3bf985d814200f6c888874cd17e022",
+      "failures": 0,
+      "label": "focused_corrected_three_body_contact_control",
+      "scope": "Quick development feedback relinked against the first frozen sanitizer objects; superseded by the complete current source-matched five-suite run above.",
+      "status": "executed_and_passed"
+    }
+  ]
+}

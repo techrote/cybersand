@@ -1,0 +1,93 @@
+{
+  "schema": "objectshard-physical-pixel-addressability-review-v1",
+  "reviewed_utc": "2026-11-29T05:19:40.484338+00:00",
+  "status": "Fixture correction independently reviewed; following hosted delivery pending",
+  "base_source_commit": "89c3507d6f2d588e49de85b4fa679bc96c10a472",
+  "base_source_tree": "917cf885b0e078379d5ffd698b0e04e8a489b074",
+  "request_sequence": 9,
+  "phase": "delivery",
+  "native_and_production_godot_changes": false,
+  "historical_windows": {
+    "source": "3b2808d86cb7ee147a1ad5d456d3f42a887099ac",
+    "run": 46221080068,
+    "artifact": 15295479827,
+    "archive_sha256": "5fc9da8c070eddcf82a4d0d0acb724e834e75442f6e4cfe390030da5bb3c9d81",
+    "cases": 69,
+    "passed": 68,
+    "failed": [
+      "test_object_shard_m4_disabled_input"
+    ]
+  },
+  "independent_review": {
+    "path": "review-qualification/disabled-input-addressability/independent-review.json",
+    "sha256": "393e49d1290ee7f89ce1886174084959dc050e33486f98848c77c3144c1ae3e8"
+  },
+  "original_fixture_sha256": "cdb10f3b50ae0c9004e577d69dd42b0dc25debcb226776b090fce74277c28f0b",
+  "corrected_fixture_sha256": "3e708a0e83820bab798a71fb5d87edd259df2317d3480db9fa67822f96fd2786",
+  "native_sha256": "9e1d895197132a4c9ab440e57c866380e1289a2c8f43aacf367b31ec21ba5f56",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "verified_committed_inputs": 1574,
+  "original_assertions_preserved": true,
+  "diff_lines_added": 19,
+  "diff_lines_removed": 0,
+  "scope": "Local controls are real headless geometry/native/GUI-signal executions. DISPLAY/Xvfb unavailable. The retained original Windows ANGLE failure is graphical; corrected Windows execution remains a fresh hosted requirement.",
+  "controls": [
+    {
+      "label": "original-1028x749",
+      "returncode": 1,
+      "seconds": 3.9766498819990375,
+      "checks": 6,
+      "failures": [
+        "ordinary injected pointer independently addresses the requested shader cell"
+      ],
+      "censored": false,
+      "original_file_hashes": {
+        "process.json": "7a6136e536b26a4dc88b0bd22abe63da2c2cecbd52a9fea5bbbeaaebe2716c2f",
+        "receipt.json": "624bd6b47f4adbd0836c989ced32f574eff66d2b62102e53a56aacc2f6f697e5",
+        "original.log": "7f0460aa8f0ce482e21bd00f48e1869c3aafbe61c9b4589e44db10103a987b6a"
+      }
+    },
+    {
+      "label": "original-1920x1080",
+      "returncode": 0,
+      "seconds": 4.173600847998387,
+      "checks": 10,
+      "failures": [],
+      "censored": false,
+      "original_file_hashes": {
+        "process.json": "1ba2b3c296b70dbfec4124609391ec86dfa31544aac568a21fb9c684732ed624",
+        "receipt.json": "15a02daeb810c8c91c916e433ab5f02f292c95244de7c06dbab058dbd687dbff",
+        "original.log": "b0cf8c619157bdf36b1cfc8b16527dca797e6f35282d83b336a9eb393e8996b5"
+      }
+    },
+    {
+      "label": "corrected-1028x749",
+      "returncode": 0,
+      "seconds": 5.124321284998587,
+      "checks": 11,
+      "failures": [],
+      "censored": false,
+      "original_file_hashes": {
+        "process.json": "e241607f470ac718d30eed4b6d64538bcbce2da9684c86798283480d80447e49",
+        "receipt.json": "d86ed75d4b3e6e179be31dac0179073e8d50213add95e20c42e18cf68dd37338",
+        "original.log": "22ef5834e5d795f352f0949ec92b2ea9254d65e3c91ca029a99c67fb4607314d"
+      }
+    },
+    {
+      "label": "corrected-1920x1080",
+      "returncode": 0,
+      "seconds": 4.477885242999037,
+      "checks": 11,
+      "failures": [],
+      "censored": false,
+      "original_file_hashes": {
+        "process.json": "75230cc9ef4a762417b44e501cf811ac9d4a10df3072895710ee1360418ba548",
+        "receipt.json": "7fe5de2457c1cc229da41efa77fa0f57bd6ed6dff1f60c3517a026ce0a65eb86",
+        "original.log": "32deb2ab35917365beb05345f59dd5986bf6573f2ae28aa278e67151d26b103c"
+      }
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "merge_authorized": false,
+  "default_activation_authorized": false
+}

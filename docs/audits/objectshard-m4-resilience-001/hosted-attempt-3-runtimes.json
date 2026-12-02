@@ -1,0 +1,58 @@
+{
+  "schema": "objectshard-resilience-retained-runtime-independent-summary-v1",
+  "run_id": 46364970907,
+  "status": "passed",
+  "application": {
+    "source_commit": "bfebf8cd8c9d5bac6e472c7d3a3bed228f1d1379",
+    "source_tree": "960bdd44d9d21aee2d06fa22c6545a255ffb43cf"
+  },
+  "original_build_source": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+  "platforms": [
+    {
+      "platform": "linux",
+      "status": "passed",
+      "job_id": 141668457756,
+      "job_wall_seconds": 28.0,
+      "artifact_id": 15351951652,
+      "archive_sha256": "22b029777775f2b3ffc9e75441434f151e6d41cc242c40a1f1064aee47861bfe",
+      "original_build": {
+        "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+        "source_tree": "0096f3e78dcec1661d46cc156b6c61081c587bb8"
+      },
+      "application": {
+        "source_commit": "bfebf8cd8c9d5bac6e472c7d3a3bed228f1d1379",
+        "source_tree": "960bdd44d9d21aee2d06fa22c6545a255ffb43cf"
+      },
+      "runtime_sha256": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+      "runtime_bytes": 6242376,
+      "source_input_count": 127,
+      "complete_binding_input_count": 135,
+      "report": "runtime-linux-independent-replay.json",
+      "report_sha256": "0d72638eec23491da5484f9295aba60b7143fa6a709e64d8d2939893c3cfe377"
+    },
+    {
+      "platform": "windows",
+      "status": "passed",
+      "job_id": 141668457774,
+      "job_wall_seconds": 39.0,
+      "artifact_id": 15352460494,
+      "archive_sha256": "5d3e2f177abe5f8c8dec6abb24f8e79451b79a7762074db0c42d019e851556ae",
+      "original_build": {
+        "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+        "source_tree": "0096f3e78dcec1661d46cc156b6c61081c587bb8"
+      },
+      "application": {
+        "source_commit": "bfebf8cd8c9d5bac6e472c7d3a3bed228f1d1379",
+        "source_tree": "960bdd44d9d21aee2d06fa22c6545a255ffb43cf"
+      },
+      "runtime_sha256": "1dd758aab7e8e7fbcd19417df2a00240faf5cd95967113be160b140cc2496071",
+      "runtime_bytes": 7410688,
+      "source_input_count": 127,
+      "complete_binding_input_count": 135,
+      "report": "runtime-windows-independent-replay.json",
+      "report_sha256": "dff051d2af8380cc70645c8de8cf041c94f4116014a69208ff4ab8aaab3147dd"
+    }
+  ],
+  "no_native_rebuild": true,
+  "no_new_gameplay_credit": true
+}

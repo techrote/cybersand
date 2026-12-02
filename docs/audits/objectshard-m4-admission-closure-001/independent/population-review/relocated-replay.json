@@ -1,0 +1,14 @@
+{
+  "schema": "objectshard-relocated-development-matrix-replay-v1",
+  "status": "passed",
+  "returncode": 0,
+  "archive_sha256": "aa29f99457bc58b9fb8d67ac24cce6f41f797ea7aadcd2b51ebe45d4281dc148",
+  "installation_path_contains_spaces": true,
+  "unrelated_working_directory": "/",
+  "original_receipts_modified": false,
+  "cases": 20,
+  "checks": 3929,
+  "raw_inventory_files": 148,
+  "negative_controls": 25,
+  "scope": "Extracted Linux development evidence replay; not the owner Windows evaluator execution."
+}

@@ -17,6 +17,7 @@ import subprocess
 import time
 
 import execution_policy
+import readonly_git
 
 SCHEMA = "execution-performance-v1"
 
@@ -35,10 +36,13 @@ def source_identity(root: Path) -> dict:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 return None
+            if args[0] == "diff":
+                return readonly_git.diff_output(root, *args[1:], timeout=remaining,
+                    stderr=subprocess.DEVNULL).decode().strip()
             return subprocess.check_output(["git", "-C", str(root), *args],
                 timeout=remaining,
                 stderr=subprocess.DEVNULL).decode().strip()
-        except (OSError, subprocess.SubprocessError):
+        except (OSError, subprocess.SubprocessError, readonly_git.IndexIsolationError):
             return None
     diff = git("diff", "--binary", "HEAD")
     return {"commit": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),

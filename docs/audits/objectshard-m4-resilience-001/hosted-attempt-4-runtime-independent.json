@@ -1,0 +1,904 @@
+{
+  "schema": "objectshard-resilience-independent-runtime-custody-v1",
+  "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45",
+  "run_id": 46385873527,
+  "run_attempt": 1,
+  "status": "passed",
+  "scope": "Both fresh original native runtime build receipts and all source/dependency/toolchain inputs independently replayed. This is runtime byte/source custody, not Windows execution or owner acceptance.",
+  "platforms": {
+    "linux": {
+      "job_id": 141735928798,
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "job_started_at": "2026-11-30T08:55:42Z",
+      "job_completed_at": "2026-11-30T09:02:57Z",
+      "job_wall_seconds": 435.0,
+      "artifact_id": 15361785197,
+      "archive_bytes": 2508398,
+      "archive_sha256": "0d8a482d7b11c337ddfa1e7873433d3ce77836629b7aeff04256f509f6dee22f",
+      "source_input_count": 127,
+      "runtime_bytes": 6246952,
+      "runtime_sha256": "6e97fc072ef17ede87ee1db4974887c20e6742336e11b5927187cfec57cb0d11",
+      "original_receipt_sha256": "5cfabcbe68100f9049b9bec74b27f55e5d708dbd4458cf6880c01e0da2f1d2c4",
+      "compiler_command": "/usr/bin/g++-13",
+      "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "toolchain": {
+        "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+        "godot_cpp_dependency_sha256": "735aba242ed2627d9e1e740385ade1c045c6e36e965c1c930262a31d97f7105e",
+        "compiler_command": "/usr/bin/g++-13",
+        "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        "toolchain_drift_allowed": false
+      },
+      "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+      "dependency_builder_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+      "independent_replay_sha256": "cc308761ceb7bbe41eb0f189a3ab54acfa3d7562f94e7be88980db54a9fe4050",
+      "original_files_sha256": {
+        "GODOT-CPP-BUILD.log": "be72d539b585fb072e230aeaf27fe423136b000a783b3fbe872d2119e68179d4",
+        "GODOT-CPP-BUILD.sh": "72552f5aa59e418b4fd84b21e27d3e35c0217603ba0d553d58bdeb70c49520ea",
+        "GODOT-CPP-CXX.sh": "eda84507126d2e657dfd20386a0da6eecc5ebe8d650102075f5b539da8334b09",
+        "GODOT-CPP-DEPENDENCY.json": "735aba242ed2627d9e1e740385ade1c045c6e36e965c1c930262a31d97f7105e",
+        "PUBPRES-RUNTIME.json": "5cfabcbe68100f9049b9bec74b27f55e5d708dbd4458cf6880c01e0da2f1d2c4",
+        "build.log": "5b768a9282c33d5a7bc05826ca7edef67ecc26566fc466615ecef86cb01b93eb",
+        "libcybersand_native.linux.x86_64.so": "6e97fc072ef17ede87ee1db4974887c20e6742336e11b5927187cfec57cb0d11"
+      },
+      "provider_job_log_sha256": "cdc315f4934f140be6c6dcb972f55c61707509fe9d07bacbe385d816750c581c",
+      "provider_artifact": {
+        "id": 15361785197,
+        "node_id": "MDg6QXJ0aWZhY3QxNTM2MTc4NTE5Nw==",
+        "name": "objectshard-resilience-runtime-linux-46385873527-1",
+        "size_in_bytes": 2508398,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15361785197",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15361785197/zip",
+        "expired": false,
+        "digest": "sha256:0d8a482d7b11c337ddfa1e7873433d3ce77836629b7aeff04256f509f6dee22f",
+        "created_at": "2026-11-30T09:02:55Z",
+        "updated_at": "2026-11-30T09:02:55Z",
+        "expires_at": "2027-02-28T08:55:39Z",
+        "workflow_run": {
+          "id": 46385873527,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db"
+        }
+      },
+      "retained_originals": [
+        {
+          "path": "logs/hosted4-runtime-linux-job.log.gz",
+          "raw_bytes": 145729,
+          "raw_sha256": "cdc315f4934f140be6c6dcb972f55c61707509fe9d07bacbe385d816750c581c",
+          "gzip_bytes": 25220,
+          "gzip_sha256": "6174151591bc8ce57c1bf43b523d135c04c5ad192ade6ff66d92cb21e6a53ed2",
+          "mtime": 0
+        },
+        {
+          "path": "logs/hosted4-linux-PUBPRES-RUNTIME.json.gz",
+          "raw_bytes": 17216,
+          "raw_sha256": "5cfabcbe68100f9049b9bec74b27f55e5d708dbd4458cf6880c01e0da2f1d2c4",
+          "gzip_bytes": 7434,
+          "gzip_sha256": "3bb52dc8bde2fec94f05bfe5d51b22a806b045f569ac1cc7b94ff40d10e4ad8e",
+          "mtime": 0
+        },
+        {
+          "path": "logs/hosted4-linux-GODOT-CPP-DEPENDENCY.json.gz",
+          "raw_bytes": 277405,
+          "raw_sha256": "735aba242ed2627d9e1e740385ade1c045c6e36e965c1c930262a31d97f7105e",
+          "gzip_bytes": 107549,
+          "gzip_sha256": "e3e6f58365fe0e7c6ebd01ed4c80682373e8c0680e198e7708c02192a65eac4a",
+          "mtime": 0
+        },
+        {
+          "path": "logs/hosted4-linux-GODOT-CPP-BUILD.log.gz",
+          "raw_bytes": 59960,
+          "raw_sha256": "be72d539b585fb072e230aeaf27fe423136b000a783b3fbe872d2119e68179d4",
+          "gzip_bytes": 7381,
+          "gzip_sha256": "696119c570d7098eafcc50a296fc594c0caecd104c46b8bf0e88a647ebb77e16",
+          "mtime": 0
+        },
+        {
+          "path": "logs/hosted4-linux-build.log.gz",
+          "raw_bytes": 22785,
+          "raw_sha256": "5b768a9282c33d5a7bc05826ca7edef67ecc26566fc466615ecef86cb01b93eb",
+          "gzip_bytes": 2700,
+          "gzip_sha256": "13e321391f201112e0f4b5c0bfc042746b9b2bc8775fe1ba387088cca778deb1",
+          "mtime": 0
+        }
+      ],
+      "original_build_receipt_summary": {
+        "build_script": "tools/build_native_extension.sh",
+        "build_script_sha256": "6d0375ecbab1cdcf9e20269f24e3d1fc27d10b6c13288d0f26b1ab9df948bab9",
+        "compiler_command": "/usr/bin/g++-13",
+        "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        "completed_at": "2026-11-30T09:02:52.890390+00:00",
+        "driver_inputs_sha256": {
+          "build_runtime.py": "4d060035fce21ff0d17e72bc8ebc69cb2228fa6ec0a282055db4b68170245483",
+          "dependency_custody.py": "ed8c842262d74b3fa1a8f1305baa21197d2387dfe46494513cc9753424e94681",
+          "process_owner.py": "55590c18d86807d3d2afc640cf90dad380525e97adb67e9290c77823d34a5b8a"
+        },
+        "driver_sha256": "4d060035fce21ff0d17e72bc8ebc69cb2228fa6ec0a282055db4b68170245483",
+        "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "godot_cpp_dependency_sha256": "735aba242ed2627d9e1e740385ade1c045c6e36e965c1c930262a31d97f7105e",
+        "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+        "log_sha256": "5b768a9282c33d5a7bc05826ca7edef67ecc26566fc466615ecef86cb01b93eb",
+        "platform": "linux",
+        "production_runtime_promotion": false,
+        "returncode": 0,
+        "runtime_bytes": 6246952,
+        "runtime_file": "libcybersand_native.linux.x86_64.so",
+        "runtime_sha256": "6e97fc072ef17ede87ee1db4974887c20e6742336e11b5927187cfec57cb0d11",
+        "schema": "pubpres-playability-native-build-v1",
+        "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45",
+        "started_at": "2026-11-30T09:01:11.560738+00:00",
+        "timed_out": false,
+        "toolchain_drift_allowed": false,
+        "source_input_count": 127,
+        "source_inputs_sha256_canonical_digest": "167cd4c3b7e85d3ee1978fb3e3ed613cf27bc578f62d203fcfa7e42848aa59f2"
+      },
+      "dependency_receipt_summary": {
+        "build_log_sha256": "be72d539b585fb072e230aeaf27fe423136b000a783b3fbe872d2119e68179d4",
+        "build_script_sha256": "72552f5aa59e418b4fd84b21e27d3e35c0217603ba0d553d58bdeb70c49520ea",
+        "builder_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "builder_inputs_sha256": {
+          "tools/build_pinned_godot_cpp.sh": "72552f5aa59e418b4fd84b21e27d3e35c0217603ba0d553d58bdeb70c49520ea",
+          "tools/toolchains/g++": "eda84507126d2e657dfd20386a0da6eecc5ebe8d650102075f5b539da8334b09"
+        },
+        "command": "Pinned godot-cpp linux build command: /home/runner/work/_temp/scons/bin/python -m SCons -C /home/runner/work/_temp/godot-cpp platform=linux arch=x86_64 target=template_debug api_version=4.7 debug_symbols=no -j2",
+        "configuration": {
+          "CYBERSAND_ALLOW_TOOLCHAIN_DRIFT": null,
+          "CYBERSAND_REAL_CXX": "/usr/bin/g++-13",
+          "LINUX_CXX": "/usr/bin/g++-13",
+          "LLVM_MINGW_ROOT": "/home/runner/work/_temp/llvm-mingw",
+          "SCONS_JOBS": "2",
+          "SCONS_PYTHON": "/home/runner/work/_temp/scons/bin/python",
+          "WINDOWS_CXX": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-g++"
+        },
+        "library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+        "platform": "linux",
+        "schema": "pubpres-godot-cpp-dependency-v1",
+        "source_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "source_tree": "1a7d1ea86a686531bde1db3538dda04b609fcc59",
+        "source_input_count": 2259,
+        "source_inputs_sha256_canonical_digest": "959bf34beb68bc7095e86ce5defb5c910bdd75a75f01531f832c7a1dc70a57e0"
+      },
+      "independent_checked_summary": {
+        "manifest_path": "/workspace/scratch/6a8f33b896e6/dense-hosted-46385873527/runtime-linux/runtime/PUBPRES-RUNTIME.json",
+        "manifest_sha256": "5cfabcbe68100f9049b9bec74b27f55e5d708dbd4458cf6880c01e0da2f1d2c4",
+        "binary_sha256": "6e97fc072ef17ede87ee1db4974887c20e6742336e11b5927187cfec57cb0d11",
+        "binary_path": "/workspace/scratch/6a8f33b896e6/dense-hosted-46385873527/runtime-linux/runtime/libcybersand_native.linux.x86_64.so",
+        "staged_relative_path": "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "checked_source_files": 127,
+        "build_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "source_inputs_sha256": "167cd4c3b7e85d3ee1978fb3e3ed613cf27bc578f62d203fcfa7e42848aa59f2",
+        "dependency_builder_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "toolchain": {
+          "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+          "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+          "godot_cpp_dependency_sha256": "735aba242ed2627d9e1e740385ade1c045c6e36e965c1c930262a31d97f7105e",
+          "compiler_command": "/usr/bin/g++-13",
+          "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+          "toolchain_drift_allowed": false
+        },
+        "experimental_build": true
+      },
+      "complete_input_binding_keys": [
+        "schema",
+        "application",
+        "original_build",
+        "platform",
+        "original_manifest_sha256",
+        "binary_sha256",
+        "build_inputs_sha256",
+        "dependency_builder_commit",
+        "scope",
+        "production_runtime_promotion"
+      ],
+      "complete_input_binding_canonical_sha256": "b545608fa08596469f2fba137a37f2507133bcf6f2df57544efaaf7584822b3d",
+      "receipt_retention": "The summaries omit repetitive full source maps. Exact original build/dependency JSON bytes and their SHA256 are retained in the listed gzip files; no receipt was rewritten."
+    },
+    "windows": {
+      "job_id": 141735929152,
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "job_started_at": "2026-11-30T08:55:41Z",
+      "job_completed_at": "2026-11-30T08:59:53Z",
+      "job_wall_seconds": 252.0,
+      "artifact_id": 15360338588,
+      "archive_bytes": 2825275,
+      "archive_sha256": "1782ca345ec100bf0d2f270e4622fb3c9684de9243dcee79ba23737b7721b1f2",
+      "source_input_count": 127,
+      "runtime_bytes": 7416832,
+      "runtime_sha256": "b35a6104c413db8afea625600f93692c684cadca81fbec6e0157ff34282760d7",
+      "original_receipt_sha256": "fc8a1f6a4a1844c1cc57f38e01c0ba2c899414bb79108bb7aee49d799d889395",
+      "compiler_command": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-g++",
+      "compiler_version": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg",
+      "toolchain": {
+        "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "godot_cpp_library_sha256": "e0fbf90dedef8401957d0e505025799911c79e5ae3e1ca17dcf780e318531274",
+        "godot_cpp_dependency_sha256": "6d7384516266ea4151b07cbb43246ea2abe376c200282c596687f69ab11af2e8",
+        "compiler_command": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-g++",
+        "compiler_version": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg",
+        "toolchain_drift_allowed": false
+      },
+      "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+      "dependency_builder_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+      "independent_replay_sha256": "0ffb038db99f6c208a3520da5293cd465144ad5dc1e18d6c91ed812abec07ec4",
+      "original_files_sha256": {
+        "GODOT-CPP-BUILD.log": "d0bc7be3fba8645aed4aa9c873357b7ef2feafb146411f64dd55cf165eab8aeb",
+        "GODOT-CPP-BUILD.sh": "72552f5aa59e418b4fd84b21e27d3e35c0217603ba0d553d58bdeb70c49520ea",
+        "GODOT-CPP-CXX.sh": "eda84507126d2e657dfd20386a0da6eecc5ebe8d650102075f5b539da8334b09",
+        "GODOT-CPP-DEPENDENCY.json": "6d7384516266ea4151b07cbb43246ea2abe376c200282c596687f69ab11af2e8",
+        "PUBPRES-RUNTIME.json": "fc8a1f6a4a1844c1cc57f38e01c0ba2c899414bb79108bb7aee49d799d889395",
+        "build.log": "33bd9231a2eb5c117fd86f233135e646f9f5820053dbfa8ac8a626506e07234e",
+        "cybersand_native.windows.x86_64.dll": "b35a6104c413db8afea625600f93692c684cadca81fbec6e0157ff34282760d7"
+      },
+      "provider_job_log_sha256": "da89c859d0c54695a91d4693daf4cbad43789479504d85a296a27c9ecb8aff6d",
+      "provider_artifact": {
+        "id": 15360338588,
+        "node_id": "MDg6QXJ0aWZhY3QxNTM2MDMzODU4OA==",
+        "name": "objectshard-resilience-runtime-windows-46385873527-1",
+        "size_in_bytes": 2825275,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15360338588",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15360338588/zip",
+        "expired": false,
+        "digest": "sha256:1782ca345ec100bf0d2f270e4622fb3c9684de9243dcee79ba23737b7721b1f2",
+        "created_at": "2026-11-30T08:59:51Z",
+        "updated_at": "2026-11-30T08:59:51Z",
+        "expires_at": "2027-02-28T08:55:39Z",
+        "workflow_run": {
+          "id": 46385873527,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db"
+        }
+      },
+      "retained_originals": [
+        {
+          "path": "logs/hosted4-runtime-windows-job.log.gz",
+          "raw_bytes": 147731,
+          "raw_sha256": "da89c859d0c54695a91d4693daf4cbad43789479504d85a296a27c9ecb8aff6d",
+          "gzip_bytes": 25578,
+          "gzip_sha256": "039951f4f00c9eae7f3caff032f2cf18cffdaa1f7ad37f3c7326a52355c039c8",
+          "mtime": 0
+        },
+        {
+          "path": "logs/hosted4-windows-PUBPRES-RUNTIME.json.gz",
+          "raw_bytes": 17320,
+          "raw_sha256": "fc8a1f6a4a1844c1cc57f38e01c0ba2c899414bb79108bb7aee49d799d889395",
+          "gzip_bytes": 7387,
+          "gzip_sha256": "9635d6ffbe85590cf0afa0343bcbb4a4836f98ddd6c25bf3ef7b78418d1b419e",
+          "mtime": 0
+        },
+        {
+          "path": "logs/hosted4-windows-GODOT-CPP-DEPENDENCY.json.gz",
+          "raw_bytes": 277485,
+          "raw_sha256": "6d7384516266ea4151b07cbb43246ea2abe376c200282c596687f69ab11af2e8",
+          "gzip_bytes": 107581,
+          "gzip_sha256": "83d10f70c1fd778a473fb6eb14928171a5ca3f98a6b794fc69906e048adf16da",
+          "mtime": 0
+        },
+        {
+          "path": "logs/hosted4-windows-GODOT-CPP-BUILD.log.gz",
+          "raw_bytes": 60046,
+          "raw_sha256": "d0bc7be3fba8645aed4aa9c873357b7ef2feafb146411f64dd55cf165eab8aeb",
+          "gzip_bytes": 7440,
+          "gzip_sha256": "605a583de71309bd14c4730a10f8ec2129359b770c1e7335d090d50a3fe7a8b7",
+          "mtime": 0
+        },
+        {
+          "path": "logs/hosted4-windows-build.log.gz",
+          "raw_bytes": 2275,
+          "raw_sha256": "33bd9231a2eb5c117fd86f233135e646f9f5820053dbfa8ac8a626506e07234e",
+          "gzip_bytes": 556,
+          "gzip_sha256": "46e4cdf42c94d5c97a44d37d6dc4bb8eca5f9e5cdaca56d3c0b7279066110b15",
+          "mtime": 0
+        }
+      ],
+      "original_build_receipt_summary": {
+        "build_script": "tools/build_native_extension_windows.sh",
+        "build_script_sha256": "4b9a38e0a2f583339c19241ae5ce945a3cebdcafe438a60c8918757abc9f912f",
+        "compiler_command": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-g++",
+        "compiler_version": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg",
+        "completed_at": "2026-11-30T08:59:49.539784+00:00",
+        "driver_inputs_sha256": {
+          "build_runtime.py": "4d060035fce21ff0d17e72bc8ebc69cb2228fa6ec0a282055db4b68170245483",
+          "dependency_custody.py": "ed8c842262d74b3fa1a8f1305baa21197d2387dfe46494513cc9753424e94681",
+          "process_owner.py": "55590c18d86807d3d2afc640cf90dad380525e97adb67e9290c77823d34a5b8a"
+        },
+        "driver_sha256": "4d060035fce21ff0d17e72bc8ebc69cb2228fa6ec0a282055db4b68170245483",
+        "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "godot_cpp_dependency_sha256": "6d7384516266ea4151b07cbb43246ea2abe376c200282c596687f69ab11af2e8",
+        "godot_cpp_library_sha256": "e0fbf90dedef8401957d0e505025799911c79e5ae3e1ca17dcf780e318531274",
+        "log_sha256": "33bd9231a2eb5c117fd86f233135e646f9f5820053dbfa8ac8a626506e07234e",
+        "platform": "windows",
+        "production_runtime_promotion": false,
+        "returncode": 0,
+        "runtime_bytes": 7416832,
+        "runtime_file": "cybersand_native.windows.x86_64.dll",
+        "runtime_sha256": "b35a6104c413db8afea625600f93692c684cadca81fbec6e0157ff34282760d7",
+        "schema": "pubpres-playability-native-build-v1",
+        "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45",
+        "started_at": "2026-11-30T08:58:56.698285+00:00",
+        "timed_out": false,
+        "toolchain_drift_allowed": false,
+        "source_input_count": 127,
+        "source_inputs_sha256_canonical_digest": "167cd4c3b7e85d3ee1978fb3e3ed613cf27bc578f62d203fcfa7e42848aa59f2"
+      },
+      "dependency_receipt_summary": {
+        "build_log_sha256": "d0bc7be3fba8645aed4aa9c873357b7ef2feafb146411f64dd55cf165eab8aeb",
+        "build_script_sha256": "72552f5aa59e418b4fd84b21e27d3e35c0217603ba0d553d58bdeb70c49520ea",
+        "builder_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "builder_inputs_sha256": {
+          "tools/build_pinned_godot_cpp.sh": "72552f5aa59e418b4fd84b21e27d3e35c0217603ba0d553d58bdeb70c49520ea",
+          "tools/toolchains/g++": "eda84507126d2e657dfd20386a0da6eecc5ebe8d650102075f5b539da8334b09"
+        },
+        "command": "Pinned godot-cpp windows build command: /home/runner/work/_temp/scons/bin/python -m SCons -C /home/runner/work/_temp/godot-cpp platform=windows arch=x86_64 target=template_debug api_version=4.7 debug_symbols=no -j2 use_mingw=yes use_llvm=no mingw_prefix=/home/runner/work/_temp/llvm-mingw",
+        "configuration": {
+          "CYBERSAND_ALLOW_TOOLCHAIN_DRIFT": null,
+          "CYBERSAND_REAL_CXX": "/usr/bin/g++-13",
+          "LINUX_CXX": "/usr/bin/g++-13",
+          "LLVM_MINGW_ROOT": "/home/runner/work/_temp/llvm-mingw",
+          "SCONS_JOBS": "2",
+          "SCONS_PYTHON": "/home/runner/work/_temp/scons/bin/python",
+          "WINDOWS_CXX": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-g++"
+        },
+        "library_sha256": "e0fbf90dedef8401957d0e505025799911c79e5ae3e1ca17dcf780e318531274",
+        "platform": "windows",
+        "schema": "pubpres-godot-cpp-dependency-v1",
+        "source_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "source_tree": "1a7d1ea86a686531bde1db3538dda04b609fcc59",
+        "source_input_count": 2259,
+        "source_inputs_sha256_canonical_digest": "959bf34beb68bc7095e86ce5defb5c910bdd75a75f01531f832c7a1dc70a57e0"
+      },
+      "independent_checked_summary": {
+        "manifest_path": "/workspace/scratch/6a8f33b896e6/dense-hosted-46385873527/runtime-windows/runtime/PUBPRES-RUNTIME.json",
+        "manifest_sha256": "fc8a1f6a4a1844c1cc57f38e01c0ba2c899414bb79108bb7aee49d799d889395",
+        "binary_sha256": "b35a6104c413db8afea625600f93692c684cadca81fbec6e0157ff34282760d7",
+        "binary_path": "/workspace/scratch/6a8f33b896e6/dense-hosted-46385873527/runtime-windows/runtime/cybersand_native.windows.x86_64.dll",
+        "staged_relative_path": "addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "checked_source_files": 127,
+        "build_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "source_inputs_sha256": "167cd4c3b7e85d3ee1978fb3e3ed613cf27bc578f62d203fcfa7e42848aa59f2",
+        "dependency_builder_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "toolchain": {
+          "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+          "godot_cpp_library_sha256": "e0fbf90dedef8401957d0e505025799911c79e5ae3e1ca17dcf780e318531274",
+          "godot_cpp_dependency_sha256": "6d7384516266ea4151b07cbb43246ea2abe376c200282c596687f69ab11af2e8",
+          "compiler_command": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-g++",
+          "compiler_version": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg",
+          "toolchain_drift_allowed": false
+        },
+        "experimental_build": true
+      },
+      "complete_input_binding_keys": [
+        "schema",
+        "application",
+        "original_build",
+        "platform",
+        "original_manifest_sha256",
+        "binary_sha256",
+        "build_inputs_sha256",
+        "dependency_builder_commit",
+        "scope",
+        "production_runtime_promotion"
+      ],
+      "complete_input_binding_canonical_sha256": "a0f65b048e36fddb3b51d32ff83b86e41f543e9d8fb459e859befca971f683cd",
+      "receipt_retention": "The summaries omit repetitive full source maps. Exact original build/dependency JSON bytes and their SHA256 are retained in the listed gzip files; no receipt was rewritten."
+    }
+  },
+  "provider_job_timing_snapshot": {
+    "total_count": 5,
+    "jobs": [
+      {
+        "id": 141735928798,
+        "run_id": 46385873527,
+        "workflow_name": "ObjectShard M4 focused resilience and portable evaluator",
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385873527",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAhAB6j3g",
+        "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735928798",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46385873527/job/141735928798",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-30T08:55:39Z",
+        "started_at": "2026-11-30T08:55:42Z",
+        "completed_at": "2026-11-30T09:02:57Z",
+        "name": "Exact candidate runtime linux",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-30T08:55:43Z",
+            "completed_at": "2026-11-30T08:55:45Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-30T08:55:45Z",
+            "completed_at": "2026-11-30T08:56:18Z"
+          },
+          {
+            "name": "Admit exact runtime selection",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-30T08:56:18Z",
+            "completed_at": "2026-11-30T08:56:19Z"
+          },
+          {
+            "name": "Acquire pinned build dependency",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-30T08:56:19Z",
+            "completed_at": "2026-11-30T08:56:25Z"
+          },
+          {
+            "name": "Acquire pinned Windows cross compiler",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5,
+            "started_at": "2026-11-30T08:56:25Z",
+            "completed_at": "2026-11-30T08:56:25Z"
+          },
+          {
+            "name": "Build only the current candidate with complete source custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-30T08:56:25Z",
+            "completed_at": "2026-11-30T09:02:52Z"
+          },
+          {
+            "name": "Authenticate retained original bytes and identical native inputs",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-11-30T09:02:52Z",
+            "completed_at": "2026-11-30T09:02:52Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-30T09:02:52Z",
+            "completed_at": "2026-11-30T09:02:55Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-11-30T09:02:55Z",
+            "completed_at": "2026-11-30T09:02:55Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-11-30T09:02:55Z",
+            "completed_at": "2026-11-30T09:02:55Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735928798",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000168788,
+        "runner_name": "GitHub Actions 1000168788",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141735929101,
+        "run_id": 46385873527,
+        "workflow_name": "ObjectShard M4 focused resilience and portable evaluator",
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385873527",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAhAB6lDQ",
+        "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735929101",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46385873527/job/141735929101",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-30T08:55:39Z",
+        "started_at": "2026-11-30T08:55:41Z",
+        "completed_at": "2026-11-30T08:58:15Z",
+        "name": "Focused native contact displacement and sanitizers",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-30T08:55:42Z",
+            "completed_at": "2026-11-30T08:55:42Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-30T08:55:42Z",
+            "completed_at": "2026-11-30T08:56:03Z"
+          },
+          {
+            "name": "Authenticate bounded campaign and execute focused native assertions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-30T08:56:03Z",
+            "completed_at": "2026-11-30T08:58:06Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-30T08:58:06Z",
+            "completed_at": "2026-11-30T08:58:14Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-30T08:58:14Z",
+            "completed_at": "2026-11-30T08:58:14Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-30T08:58:14Z",
+            "completed_at": "2026-11-30T08:58:14Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735929101",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000168789,
+        "runner_name": "GitHub Actions 1000168789",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141735929152,
+        "run_id": 46385873527,
+        "workflow_name": "ObjectShard M4 focused resilience and portable evaluator",
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385873527",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAhAB6lQA",
+        "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735929152",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46385873527/job/141735929152",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-30T08:55:39Z",
+        "started_at": "2026-11-30T08:55:41Z",
+        "completed_at": "2026-11-30T08:59:53Z",
+        "name": "Exact candidate runtime windows",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-30T08:55:42Z",
+            "completed_at": "2026-11-30T08:55:43Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-30T08:55:43Z",
+            "completed_at": "2026-11-30T08:56:02Z"
+          },
+          {
+            "name": "Admit exact runtime selection",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-30T08:56:02Z",
+            "completed_at": "2026-11-30T08:56:03Z"
+          },
+          {
+            "name": "Acquire pinned build dependency",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-30T08:56:03Z",
+            "completed_at": "2026-11-30T08:56:07Z"
+          },
+          {
+            "name": "Acquire pinned Windows cross compiler",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-30T08:56:07Z",
+            "completed_at": "2026-11-30T08:56:11Z"
+          },
+          {
+            "name": "Build only the current candidate with complete source custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-30T08:56:11Z",
+            "completed_at": "2026-11-30T08:59:49Z"
+          },
+          {
+            "name": "Authenticate retained original bytes and identical native inputs",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-11-30T08:59:49Z",
+            "completed_at": "2026-11-30T08:59:49Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-30T08:59:49Z",
+            "completed_at": "2026-11-30T08:59:51Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-11-30T08:59:51Z",
+            "completed_at": "2026-11-30T08:59:51Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-11-30T08:59:51Z",
+            "completed_at": "2026-11-30T08:59:51Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735929152",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000168790,
+        "runner_name": "GitHub Actions 1000168790",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141739487835,
+        "run_id": 46385873527,
+        "workflow_name": "ObjectShard M4 focused resilience and portable evaluator",
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385873527",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAhAFTyWw",
+        "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141739487835",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46385873527/job/141739487835",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-11-30T09:02:57Z",
+        "started_at": "2026-11-30T09:03:00Z",
+        "completed_at": null,
+        "name": "Focused actual Linux Workbench and Rapier",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-30T09:03:01Z",
+            "completed_at": "2026-11-30T09:03:02Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2,
+            "started_at": "2026-11-30T09:03:02Z",
+            "completed_at": null
+          },
+          {
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Acquire exact engine and source-pinned Rapier",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Execute scoped genuine physical assertions",
+            "status": "pending",
+            "conclusion": null,
+            "number": 5,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141739487835",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000168819,
+        "runner_name": "GitHub Actions 1000168819",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141739487977,
+        "run_id": 46385873527,
+        "workflow_name": "ObjectShard M4 focused resilience and portable evaluator",
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385873527",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAhAFTy6Q",
+        "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141739487977",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46385873527/job/141739487977",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-11-30T09:02:58Z",
+        "started_at": "2026-11-30T09:03:00Z",
+        "completed_at": null,
+        "name": "Focused Windows physics and complete portable package",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-30T09:03:01Z",
+            "completed_at": "2026-11-30T09:03:02Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2,
+            "started_at": "2026-11-30T09:03:02Z",
+            "completed_at": null
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Download exact preserved portable dependency substrate",
+            "status": "pending",
+            "conclusion": null,
+            "number": 5,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Acquire pinned engine, Rapier and complete native binding",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Execute scoped actual Windows Workbench assertions",
+            "status": "pending",
+            "conclusion": null,
+            "number": 7,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Authenticate original tools and construct new exact-source full evaluator",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null,
+            "number": 22,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141739487977",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000168820,
+        "runner_name": "GitHub Actions 1000168820",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "reviewer": "Specialist B independent read-only review",
+  "source_runtime_binding": "Fresh build source and dependency-builder source are both ecc9ed6f. This sequence did not reuse prior ebbdb88c binaries.",
+  "native_job_wall_seconds": 154.0,
+  "completed_native_and_runtime_job_seconds_only": 841.0,
+  "timing_limit": "841 job-seconds cover the native and two runtime jobs only. Physical/package/extracted and automatically scheduled repository workflows are still in progress and are not included in this partial subtotal.",
+  "gates": "No World/Rapier/Windows physical execution credit from this byte and source replay. Actual focused physical, packaged update/extracted execution, owner acceptance and full final admission are separate gates. Draft/HOLD; no merge."
+}

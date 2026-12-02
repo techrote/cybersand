@@ -1,0 +1,46 @@
+{
+  "adverse_controls": {
+    "failures": 0,
+    "seconds": 7.216,
+    "selection": [
+      "test_compatibility.ReviewedTransitionGuards",
+      "test_parity_tools"
+    ],
+    "test_methods": 32
+  },
+  "catalogue_compiler_check": "passed",
+  "compatibility": "passed",
+  "compatibility_lock_sha256": "8b4d3351cbe4380e976655d10dc34c4bf9e81d95442719a53770b62d219183dc",
+  "evidence": {
+    "dense-quantity-compiler.log": {
+      "path": "/workspace/scratch/6a8f33b896e6/dense-quantity-compiler.log",
+      "sha256": "bc00bbaa8af2e9783c6242fdca6a311bfd422d439248b0952bf8c94199f76acc"
+    },
+    "dense-quantity-native-parity.json": {
+      "path": "/workspace/scratch/6a8f33b896e6/dense-quantity-native-parity.json",
+      "sha256": "8967ea357dd032c9a64f6339796dec1fcef228c380eb134dd4c407eb50772a84"
+    },
+    "dense-quantity-transition-before.log": {
+      "path": "/workspace/scratch/6a8f33b896e6/dense-quantity-transition-before.log",
+      "sha256": "e2ba8b013ccfcb596099a531dc0168b16cc47538ac7fb956af51cdb253261689"
+    },
+    "dense-quantity-transition-check.log": {
+      "path": "/workspace/scratch/6a8f33b896e6/dense-quantity-transition-check.log",
+      "sha256": "13220e9dab9f7f6cd760afc284f21e41863b929ec3964331b734a7fedeaf908f"
+    },
+    "dense-quantity-transition-controls.log": {
+      "path": "/workspace/scratch/6a8f33b896e6/dense-quantity-transition-controls.log",
+      "sha256": "7868c3ae3655bb104778b0ba332f5c988e9b0a8199d2ebf19f76f2045228b8b0"
+    },
+    "dense-quantity-transition-equivalence.json": {
+      "path": "/workspace/scratch/6a8f33b896e6/dense-quantity-transition-equivalence.json",
+      "sha256": "95b3b09cfeeafae2bf478e2f9dfe7ec1041711c5ec3de717780f47d30eaacd47"
+    }
+  },
+  "identity_inputs_unchanged": 12,
+  "native_metadata_parity": "passed",
+  "schema": "objectshard-census-reviewed-transition-qualification-v1",
+  "scope": "Source admission and compiled native-versus-shadow material metadata only; no additional World, Rapier or owner acceptance claim",
+  "source_commit": "5edeee73c7aab8fcb36fea9cfd15fc2bc266cdaf",
+  "source_parent": "27e4f4db851d5b970e2110047b1b9cfd26ddff16"
+}

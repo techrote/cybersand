@@ -1,0 +1,40 @@
+{
+  "application_execution": false,
+  "application_requalification": false,
+  "binding": {
+    "archive_member_count": 24,
+    "artifact": {
+      "bytes": 124740958,
+      "id": 15337557066,
+      "name": "objectshard-original-receipt-observer-46329468674-1",
+      "sha256": "8402772d7740b7e18b0e2fcb6e81893ab37665364bfd130fa51685a031713607"
+    },
+    "bytes": 4221,
+    "job_id": 141555696007,
+    "member": "records/observer-report.json",
+    "run_id": 46329468674,
+    "sha256": "561224a57b6924f8076380ccc93ed61fb2fc7617696524444ebcf76d48dcf4a2",
+    "source_observer": "0973a8103a671cdf716884f6b88fa296a1a740be",
+    "zip_crc32": 1268792569
+  },
+  "diagnostic_commit": "18915270fbc9288f5596ce7a373cb56ad71e8b82",
+  "failed_job": 141555696007,
+  "failed_run": 46329468674,
+  "failed_source": "0973a8103a671cdf716884f6b88fa296a1a740be",
+  "original_artifact": {
+    "bytes": 124740958,
+    "id": 15337557066,
+    "name": "objectshard-original-receipt-observer-46329468674-1",
+    "sha256": "8402772d7740b7e18b0e2fcb6e81893ab37665364bfd130fa51685a031713607"
+  },
+  "original_error_fields_present": [
+    "admission_error"
+  ],
+  "original_member": "records/observer-report.json",
+  "original_observer_repaired": false,
+  "original_status": "refused_or_partial",
+  "schema": "objectshard-original-observer-diagnostic-v1",
+  "scope": "Exact original refusal-report custody only; no original application readers executed",
+  "source_index_sha256": "0a8c64639797976049822ee4ea54cefe39a8ed6076f87ab02875a8b23bc314fc",
+  "status": "original_failed_observer_report_relayed"
+}

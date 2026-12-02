@@ -2,8 +2,9 @@ name: GDExtension build and current Godot regression
 
 on:
   push:
-    # Owner-authorized complete qualification while the integration stays Draft.
-    branches: [main, codex/wb-art-paint-integrated-20261111]
+    # The cumulative M4 admission branch also requires the complete ordinary
+    # application inventory while its PR remains Draft pending physical review.
+    branches: [main, codex/wb-art-paint-integrated-20261111, integration/objectshard-m4-admission-001]
     paths-ignore:
       - '.github/workflows/**'
       - 'docs/**'

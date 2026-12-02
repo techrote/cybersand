@@ -1,0 +1,20 @@
+{
+  "schema": "objectshard-original-observer-diagnostic-request-v1",
+  "ready_for_execution": true,
+  "diagnostic_parent_sha": "0973a8103a671cdf716884f6b88fa296a1a740be",
+  "failed_run_id": 46329468674,
+  "failed_job_id": 141555696007,
+  "failed_observer_source": "0973a8103a671cdf716884f6b88fa296a1a740be",
+  "artifact": {
+    "id": 15337557066,
+    "name": "objectshard-original-receipt-observer-46329468674-1",
+    "bytes": 124740958,
+    "sha256": "8402772d7740b7e18b0e2fcb6e81893ab37665364bfd130fa51685a031713607"
+  },
+  "member": "records/observer-report.json",
+  "source_sha256": {
+    ".github/workflows/objectshard-original-receipt-observer.yml": "073cf7ba0151e9ac413c4af1295233454212e76c8b52b8a0d1b22ec66a8562e8",
+    ".github/workflows/objectshard-original-receipts/observer.py": "ba1b68350419131e64a4068eeb293cc30140b0761dd15507ebbba5096c63a4c1"
+  },
+  "authority": "Approved diagnostic-only execution after independent source review. Authenticate and relay the unchanged original refusal report; no application reader or workload executes."
+}

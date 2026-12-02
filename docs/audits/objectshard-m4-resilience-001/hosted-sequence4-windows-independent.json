@@ -1,0 +1,380 @@
+{
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15361213811/zip",
+    "created_at": "2026-11-30T09:13:22Z",
+    "digest": "sha256:bfe8979e50fb78419e520b4a23ede2734bc2b61405e4fb0e01075b9d3b181d9a",
+    "expired": false,
+    "expires_at": "2027-02-28T08:55:39Z",
+    "id": 15361213811,
+    "name": "objectshard-resilience-windows-evidence-46385873527-1",
+    "size_in_bytes": 2443019,
+    "updated_at": "2026-11-30T09:13:22Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15361213811",
+    "workflow_run": {
+      "head_branch": "integration/objectshard-m4-convergence-20261129",
+      "head_repository_id": 1350077435,
+      "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+      "id": 46385873527,
+      "repository_id": 1350077435
+    }
+  },
+  "coupled_cases": [
+    {
+      "actual_contact_departure_events": 1,
+      "attempt": 0,
+      "completed_recoveries_including_pause_drain": 838,
+      "coupled_events": 2,
+      "final_running_tick": 228,
+      "held_reason": "",
+      "initial_tick": 28,
+      "motion_recovery_failures": 0,
+      "paused_native_tick": 229,
+      "running_window_unique_acknowledgements": 832
+    },
+    {
+      "actual_contact_departure_events": 1,
+      "attempt": 1,
+      "completed_recoveries_including_pause_drain": 846,
+      "coupled_events": 2,
+      "final_running_tick": 229,
+      "held_reason": "",
+      "initial_tick": 29,
+      "motion_recovery_failures": 0,
+      "paused_native_tick": 230,
+      "running_window_unique_acknowledgements": 844
+    },
+    {
+      "actual_contact_departure_events": 1,
+      "attempt": 2,
+      "completed_recoveries_including_pause_drain": 854,
+      "coupled_events": 2,
+      "final_running_tick": 230,
+      "held_reason": "",
+      "initial_tick": 29,
+      "motion_recovery_failures": 0,
+      "paused_native_tick": 231,
+      "running_window_unique_acknowledgements": 846
+    }
+  ],
+  "delivery_failure": {
+    "application_physics_changes_to_fix_this_failure": false,
+    "diagnosis_scope": "Deletion error and path are directly observed; read-only Git pack attributes are the supported cause hypothesis, because the host attribute itself was not exported.",
+    "error": "PermissionError [WinError 5] Access is denied on pack-106efd33dc957f579de7b9294140c7e2d6e0db50.idx",
+    "full_evaluator_archive_produced": false,
+    "independent_extracted_execution": "not executed; provider dependency skip",
+    "observed_source_line": 288,
+    "operation": "shutil.rmtree(destination / .git/objects)",
+    "stage": "evaluator_update.stage_reusable_source; replacement of newly staged private Git object database",
+    "status": "executed and failed",
+    "update_archive_produced": false
+  },
+  "disposition": "Draft/HOLD",
+  "editing": {
+    "held_pointer_events": 7,
+    "live_water_paint_to_pause_drain_microseconds": 220111,
+    "pending_at_end": 0,
+    "physical_receipt_wait_observed": true,
+    "pointer_timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+    "pointer_to_publication_microseconds": 772727,
+    "removed_wood_carriers": 45,
+    "structural_positive_transactions": 4,
+    "terrain_positive_transactions": 2,
+    "terrain_removed_carriers": 60
+  },
+  "focused_job_cost_ledger": [
+    {
+      "completed_at": "2026-11-30T09:02:57Z",
+      "conclusion": "success",
+      "id": 141735928798,
+      "name": "Exact candidate runtime linux",
+      "runner_seconds": 435.0,
+      "started_at": "2026-11-30T08:55:42Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:15Z",
+      "conclusion": "success",
+      "id": 141735929101,
+      "name": "Focused native contact displacement and sanitizers",
+      "runner_seconds": 154.0,
+      "started_at": "2026-11-30T08:55:41Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:59:53Z",
+      "conclusion": "success",
+      "id": 141735929152,
+      "name": "Exact candidate runtime windows",
+      "runner_seconds": 252.0,
+      "started_at": "2026-11-30T08:55:41Z"
+    },
+    {
+      "completed_at": "2026-11-30T09:09:18Z",
+      "conclusion": "success",
+      "id": 141739487835,
+      "name": "Focused actual Linux Workbench and Rapier",
+      "runner_seconds": 378.0,
+      "started_at": "2026-11-30T09:03:00Z"
+    },
+    {
+      "completed_at": "2026-11-30T09:13:27Z",
+      "conclusion": "failure",
+      "id": 141739487977,
+      "name": "Focused Windows physics and complete portable package",
+      "runner_seconds": 627.0,
+      "started_at": "2026-11-30T09:03:00Z"
+    },
+    {
+      "completed_at": "2026-11-30T09:13:27Z",
+      "conclusion": "skipped",
+      "id": 141744767385,
+      "name": "Independent extracted Windows evaluator",
+      "runner_seconds": 0.0,
+      "started_at": "2026-11-30T09:13:27Z"
+    }
+  ],
+  "focused_runner_seconds": 1846.0,
+  "full_admission": "deferred until actual owner physical acceptance and final required qualification",
+  "independent_review": {
+    "cases": [
+      {
+        "log_sha256": "91f9536f019b9fc5edd8a6ac49b1dd90e2010da6eb0c9c352c44d99e408d8e3b",
+        "name": "import",
+        "returncode": 0,
+        "wall_seconds": 8.375
+      },
+      {
+        "checks": 710,
+        "explicitly_referenced_raw_files": 0,
+        "failures": 0,
+        "log_sha256": "155dae7288da435268a9ae6e11988c33bc25737aa898f6e22365832d134242b8",
+        "name": "test_object_shard_m4_constraint_bridge",
+        "raw_bytes": 0,
+        "raw_files": 0,
+        "returncode": 0,
+        "wall_seconds": 2.968999999999994
+      },
+      {
+        "checks": 97,
+        "explicitly_referenced_raw_files": 0,
+        "failures": 0,
+        "log_sha256": "4d41e20be91a59bb6f31f59979235c72b9051cb129a2e7861eaac6b509ad5c54",
+        "name": "test_object_shard_m4_motion_recovery",
+        "raw_bytes": 0,
+        "raw_files": 0,
+        "returncode": 0,
+        "wall_seconds": 1.8440000000000225
+      },
+      {
+        "checks": 110,
+        "explicitly_referenced_raw_files": 4,
+        "failures": 0,
+        "log_sha256": "911fb6c4ae3456f93643f6922cb348b62fac58e3f60c667501ef975e21225a68",
+        "name": "test_object_shard_m4_completed_sample",
+        "raw_bytes": 798682,
+        "raw_files": 4,
+        "returncode": 0,
+        "wall_seconds": 87.56299999999999
+      },
+      {
+        "checks": 12805,
+        "explicitly_referenced_raw_files": 0,
+        "failures": 0,
+        "log_sha256": "976c6d74e660981ccf5d5e8b4010619cede56ea3f6a32f91c4961739b1bb425d",
+        "name": "test_object_shard_m4_resilience_fire",
+        "raw_bytes": 0,
+        "raw_files": 0,
+        "returncode": 0,
+        "wall_seconds": 6.7029999999999745
+      },
+      {
+        "checks": 4718,
+        "explicitly_referenced_raw_files": 136,
+        "failures": 0,
+        "log_sha256": "c06c818a70cc00209a2c6cf6c83d7d2f9eb26b23cd9a94f627eedf77eaaa8f88",
+        "name": "test_object_shard_m4_resilience",
+        "raw_bytes": 14983131,
+        "raw_files": 142,
+        "returncode": 0,
+        "wall_seconds": 179.10900000000004
+      },
+      {
+        "checks": 340,
+        "explicitly_referenced_raw_files": 36,
+        "failures": 0,
+        "log_sha256": "aadfea62504364c5624ebd6adbf4cfe184d76217232cdc49b9b11cc9a29a455f",
+        "name": "test_object_shard_m4_coupled_recovery",
+        "raw_bytes": 4778252,
+        "raw_files": 36,
+        "returncode": 0,
+        "wall_seconds": 76.18800000000005
+      },
+      {
+        "checks": 8471,
+        "explicitly_referenced_raw_files": 0,
+        "failures": 0,
+        "log_sha256": "f67b48b0e37b0ba4b07571fa577f9a616996b0f57bb99cdfa9b9cc95a5e319d6",
+        "name": "test_object_shard_m4_small_fragment_chain",
+        "raw_bytes": 0,
+        "raw_files": 0,
+        "returncode": 0,
+        "wall_seconds": 5.093999999999937
+      },
+      {
+        "checks": 6223,
+        "explicitly_referenced_raw_files": 0,
+        "failures": 0,
+        "log_sha256": "c647084b44a9af44a7692e8f3de49630be337f56b61d8f870ee0aab54146b01f",
+        "name": "test_object_shard_m4_sparse_parent_motion",
+        "raw_bytes": 0,
+        "raw_files": 0,
+        "returncode": 0,
+        "wall_seconds": 3.5149999999999864
+      },
+      {
+        "checks": 49,
+        "explicitly_referenced_raw_files": 0,
+        "failures": 0,
+        "log_sha256": "afef63b65d2538ae38c58217cc05899e4ba51e230dab8aa6c819af5b3c401e8b",
+        "name": "test_object_shard_m4_same_world_physical_chain",
+        "raw_bytes": 0,
+        "raw_files": 0,
+        "returncode": 0,
+        "wall_seconds": 0.7350000000000136
+      },
+      {
+        "checks": 11,
+        "explicitly_referenced_raw_files": 0,
+        "failures": 0,
+        "log_sha256": "76d7ec9ac918fbb1a8626f14b0e41cc8348d4a4613fe30bbbdd98bb0367276bc",
+        "name": "test_object_shard_m4_disabled_input",
+        "raw_bytes": 0,
+        "raw_files": 0,
+        "returncode": 0,
+        "wall_seconds": 8.014999999999986
+      }
+    ],
+    "checks_in_original_executions": 33534,
+    "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "focused_manifest_sha256": "e76c7450007217edc4aab5bb2bc59a859723f5d1c6bc1787a173eca5dc0dffba",
+    "native_input_count": 127,
+    "original_wall_seconds": 392.125,
+    "physical_owner_accepted": false,
+    "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+    "raw_file_count": 182,
+    "reader_sha256": "7e5509ad9756579dd91b385ca0cb92764d357aa60ebee8e9d02714cbcba15b21",
+    "runtime_sha256": "b35a6104c413db8afea625600f93692c684cadca81fbec6e0157ff34282760d7",
+    "schema": "objectshard-resilience-independent-hosted-focus-replay-v1",
+    "scope": "Read-only independent replay of provider-retained execution evidence; no new engine execution or owner acceptance",
+    "script_input_count": 14,
+    "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+    "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45",
+    "status": "passed",
+    "tracked_source_files": 9018
+  },
+  "ordinary_combined_cases": [
+    {
+      "after_tick": 206,
+      "before_tick": 25,
+      "held_reason": "",
+      "kind": "water",
+      "maximum_body_travel": 203.000915527344,
+      "motion_recovery_failures": 0,
+      "recoveries_including_pause_drain": 345,
+      "small_thermal_fragments": 0
+    },
+    {
+      "after_tick": 206,
+      "before_tick": 25,
+      "held_reason": "",
+      "kind": "mixed",
+      "maximum_body_travel": 203.000915527344,
+      "motion_recovery_failures": 0,
+      "recoveries_including_pause_drain": 345,
+      "small_thermal_fragments": 0
+    },
+    {
+      "after_tick": 51,
+      "before_tick": 26,
+      "held_reason": "",
+      "kind": "exhausted",
+      "maximum_body_travel": 0.0,
+      "motion_recovery_failures": 0,
+      "recoveries_including_pause_drain": 100,
+      "small_thermal_fragments": 0
+    },
+    {
+      "after_tick": 53,
+      "before_tick": 28,
+      "held_reason": "",
+      "kind": "exhausted_multiple",
+      "maximum_body_travel": 0.0,
+      "motion_recovery_failures": 0,
+      "recoveries_including_pause_drain": 300,
+      "small_thermal_fragments": 0
+    },
+    {
+      "after_tick": 209,
+      "before_tick": 27,
+      "held_reason": "",
+      "kind": "water",
+      "maximum_body_travel": 202.91162109375,
+      "motion_recovery_failures": 0,
+      "recoveries_including_pause_drain": 357,
+      "small_thermal_fragments": 0
+    },
+    {
+      "after_tick": 646,
+      "before_tick": 25,
+      "held_reason": "",
+      "kind": "lava",
+      "maximum_body_travel": 242.630035400391,
+      "motion_recovery_failures": 0,
+      "recoveries_including_pause_drain": 0,
+      "small_thermal_fragments": 7
+    },
+    {
+      "after_tick": 649,
+      "before_tick": 26,
+      "held_reason": "",
+      "kind": "combined",
+      "maximum_body_travel": 235.658538818359,
+      "motion_recovery_failures": 0,
+      "recoveries_including_pause_drain": 0,
+      "small_thermal_fragments": 9
+    },
+    {
+      "after_tick": 648,
+      "before_tick": 25,
+      "held_reason": "",
+      "kind": "combined",
+      "maximum_body_travel": 228.269332885742,
+      "motion_recovery_failures": 0,
+      "recoveries_including_pause_drain": 0,
+      "small_thermal_fragments": 9
+    }
+  ],
+  "physical_owner_accepted": false,
+  "provider_job_log": {
+    "decoded_utf8_lf_sha256": "0b2df066855c6f314496ec527471065e6c3ea3e64eb624ab0cba4c614ff8454a",
+    "gzip_sha256": "5b5ca4fdd28a37a742092533c393fc7c108337ba0fa37fae5942115771ed9cea",
+    "normalization": "GitHub connector decoded text, CRLF normalized to LF before deterministic gzip; original case log bytes remain unchanged inside provider ZIP",
+    "path": "logs/hosted-sequence4-windows-provider-job.log.gz"
+  },
+  "reader": {
+    "command": "python3 -B fixtures/read_hosted_sequence4_windows.py <extracted>/resilience-focused <review.json> --repository <checkout containing ecc9ed6f>",
+    "path": "fixtures/read_hosted_sequence4_windows.py",
+    "sha256": "7e5509ad9756579dd91b385ca0cb92764d357aa60ebee8e9d02714cbcba15b21"
+  },
+  "retained_original_zip": {
+    "bytes": 2443019,
+    "path": "logs/hosted-sequence4-windows-original-evidence.zip",
+    "provider_zip_byte_identical": true,
+    "sha256": "bfe8979e50fb78419e520b4a23ede2734bc2b61405e4fb0e01075b9d3b181d9a"
+  },
+  "run_id": 46385873527,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46385873527",
+  "schema": "objectshard-m4-sequence4-windows-independent-qualification-v1",
+  "scope": "Independent replay of original Windows hosted execution and raw evidence; this reader does not rerun the engine or grant owner/full-admission acceptance.",
+  "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45",
+  "windows_job_id": 141739487977
+}

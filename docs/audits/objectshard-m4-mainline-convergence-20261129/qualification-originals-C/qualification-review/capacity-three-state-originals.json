@@ -1,0 +1,28 @@
+{
+  "schema": "objectshard-fresh-capacity-three-state-raw-peer-v1",
+  "status": "passed",
+  "checks": 339,
+  "initial_owned": 16,
+  "saturated_owned": 16,
+  "intermediate_reabsorbed_owned": 15,
+  "recovered_owned": 16,
+  "wood_totals": [
+    1089,
+    1088,
+    1088
+  ],
+  "exact_changed_owner_cell": {
+    "cell": 85,
+    "before": 7,
+    "after": 0
+  },
+  "unrelated_owners_unchanged": 15,
+  "donor_id": 2,
+  "donor_wood_to_world": 64,
+  "new_fragment_id": 17,
+  "new_generation": 2,
+  "new_body_generation": 2,
+  "original_split_deferral_observed": true,
+  "full_three_state_raw_inventory": true,
+  "scope": "Source-bound original three-state material and lifetime readback; no new simulation, unrecorded intermediate state or physical display acceptance."
+}

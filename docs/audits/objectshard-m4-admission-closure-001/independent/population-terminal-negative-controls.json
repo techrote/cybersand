@@ -1,0 +1,16 @@
+[
+  {
+    "fault": "OwnershipFailure",
+    "status": "failed",
+    "failures": [
+      "OwnershipFailure: unretired owned process"
+    ]
+  },
+  {
+    "fault": "KeyboardInterrupt",
+    "status": "failed",
+    "failures": [
+      "KeyboardInterrupt: independent cancellation"
+    ]
+  }
+]

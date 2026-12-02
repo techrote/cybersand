@@ -11,6 +11,7 @@ import unittest
 from unittest import mock
 import zipfile
 import strata3_cold_launcher as cold
+import strata_process_metrics as process_metrics
 
 
 def request():
@@ -54,6 +55,316 @@ def execution():
     log=header+'Import completed\n'+header+'OpenGL API OpenGL ES 3.0 (ANGLE) - Compatibility - Using Device: Microsoft Basic Render Driver\n'
     log+='STRATA_WORKBENCH_LAUNCH_ADMITTED '+json.dumps(admission)+'\n'
     return process,{'schema':'strata3-cold-process-lifetimes-v1','rows':rows},resources,log
+
+
+class HeldQueryHarness:
+    """Fake Win32 queries with the real lifetime reader and ProcessTree gates.
+
+    No child, native runtime or Windows API is executed by these unit controls.
+    Handles retain their opened identity even when the inventory PID is reused.
+    """
+    def __init__(self, rows):
+        self.rows={row['pid']:dict(row) for row in rows}
+        self.handles={};self.closed=[];self.terminated=[];self.bad_queries=set()
+        self.maximum_open=0
+        self.kernel=types.SimpleNamespace(
+            OpenProcess=mock.Mock(side_effect=self.open),
+            CloseHandle=mock.Mock(side_effect=self.close),
+            QueryFullProcessImageNameW=mock.Mock(side_effect=self.image),
+            GetExitCodeProcess=mock.Mock(side_effect=self.exit_code),
+            TerminateProcess=mock.Mock(side_effect=self.terminate))
+        harness=self
+        class WindowsReader:
+            def __init__(self):self.kernel=harness.kernel
+            def inventory(self):return {pid:dict(row) for pid,row in harness.rows.items()}
+            def observe(self,row):return dict(row,cpu_seconds=0.125,rss_bytes=1024,os_peak_rss_bytes=1024)
+        self.reader=cold.lifetime_reader(types.SimpleNamespace(WindowsReader=WindowsReader))
+        self.reader.times=self.times
+        with mock.patch.object(process_metrics,'WindowsReader',return_value=self.reader),\
+             mock.patch.object(process_metrics,'LinuxReader',return_value=self.reader):
+            self.tree=process_metrics.ProcessTree(rows[0]['pid'],cold.time.monotonic())
+
+    @staticmethod
+    def row(pid,parent,start,*,code=259,name=None):
+        return {'pid':pid,'parent_pid':parent,'start_id':start,
+                'image_path':name or 'process-'+str(pid)+'.exe','exit_code':code}
+
+    def open(self,access,inherit,pid):
+        handle=len(self.handles)+1
+        self.handles[handle]=dict(self.rows[pid])
+        self.maximum_open=max(self.maximum_open,len(self.handles)-len(self.closed))
+        return handle
+
+    def close(self,handle):
+        if handle in self.closed:raise AssertionError('Handle closed twice')
+        self.closed.append(handle)
+        return True
+
+    def image(self,handle,flags,buffer,size):
+        buffer.value=self.handles[handle]['image_path']
+        return True
+
+    def exit_code(self,handle,code):
+        code._obj.value=self.handles[handle]['exit_code']
+        return True
+
+    def times(self,handle):
+        row=self.handles[handle]
+        if (row['pid'],row['start_id']) in self.bad_queries:
+            raise OSError('Unadmitted query handle is no longer readable')
+        return [row['start_id'],0 if row['exit_code']==259 else row['start_id']+100,0,1250000]
+
+    def terminate(self,handle,code):
+        row=self.handles[handle]
+        self.terminated.append((row['pid'],row['start_id'],code))
+        return True
+
+    def sample(self,tree=None):
+        # The fallback permits the same controls to challenge the unmodified
+        # predecessor, whose execute_launcher called tree.sample directly.
+        target=self.tree if tree is None else tree
+        if hasattr(cold,'sample_lifetimes'):cold.sample_lifetimes(target,self.reader)
+        else:target.sample()
+
+    def finish(self):
+        self.reader.close()
+        if set(self.handles)!=set(self.closed):raise AssertionError('Query handle leaked')
+
+
+class LifetimeAdmissionControls(unittest.TestCase):
+    def harness(self,rows):
+        value=HeldQueryHarness(rows);self.addCleanup(value.finish);return value
+
+    def test_actual_older_parent_chronology_retires_before_foreign_readback(self):
+        root=HeldQueryHarness.row(1988,1,134404518191759526,code=0)
+        parent=HeldQueryHarness.row(6296,1988,134404518347728309,code=0)
+        foreign=HeldQueryHarness.row(6356,6296,134404505875929079)
+        value=self.harness([root,parent,foreign]);value.sample()
+        self.assertIn('older_process_cannot_be_descendant:6356',value.tree.errors)
+        value.bad_queries.add((foreign['pid'],foreign['start_id']))
+        # An excluded query must not be touched before the ownership filter.
+        rows=cold.admitted_lifetime_rows(value.reader,value.tree)
+        self.assertEqual({(row['pid'],row['start_id']) for row in rows},set(value.tree.latest))
+        self.assertNotIn((foreign['pid'],foreign['start_id']),value.reader.held)
+        process=mock.Mock();process.poll.return_value=0
+        cold.kill_owned_tree(process,value.reader,value.tree)
+        self.assertFalse(value.terminated)
+
+    def test_rejected_queries_do_not_accumulate_across_bounded_samples(self):
+        root=HeldQueryHarness.row(10,1,2000)
+        child=HeldQueryHarness.row(11,10,2100)
+        value=self.harness([root,child]);value.sample()
+        for batch in range(5):
+            value.rows={10:root,11:child}
+            value.rows.update({1000+128*batch+i:HeldQueryHarness.row(1000+128*batch+i,11,1000)
+                               for i in range(128)})
+            value.sample()
+        self.assertEqual(set(value.reader.held),{(10,2000),(11,2100)})
+        self.assertLessEqual(value.maximum_open,130)
+        self.assertEqual(value.reader.rejected_query_count,640)
+        self.assertEqual(len(value.reader.rejected_queries),32)
+
+    def test_pid_reuse_keeps_old_admitted_handle_and_refuses_new_target(self):
+        root=HeldQueryHarness.row(10,1,2000,code=0)
+        child=HeldQueryHarness.row(11,10,2100)
+        value=self.harness([root,child]);value.sample()
+        value.rows[11]=HeldQueryHarness.row(11,10,3000)
+        value.sample()
+        self.assertIn('pid_reuse_rejected:11',value.tree.errors)
+        self.assertEqual(set(value.reader.held),{(10,2000),(11,2100)})
+        process=mock.Mock();process.poll.return_value=0
+        cold.kill_owned_tree(process,value.reader,value.tree)
+        self.assertFalse(value.terminated)
+        self.assertTrue(any(call.args==(0x1001,False,11) for call in value.kernel.OpenProcess.call_args_list))
+
+    def test_sample_exception_retires_only_queries_not_admitted_before_exception(self):
+        root=HeldQueryHarness.row(10,1,2000)
+        value=self.harness([root]);value.sample()
+        foreign=HeldQueryHarness.row(20,10,1000);value.rows[20]=foreign
+        def interrupted_sample():
+            value.reader.observe(foreign)
+            raise LookupError('after query, before admission')
+        interrupted=types.SimpleNamespace(latest=value.tree.latest,sample=interrupted_sample)
+        with self.assertRaisesRegex(LookupError,'before admission'):value.sample(interrupted)
+        self.assertEqual(set(value.reader.held),{(10,2000)})
+
+    def test_live_root_cleanup_uses_owned_handle_and_only_current_admitted_children(self):
+        root=HeldQueryHarness.row(10,1,2000,code=0)
+        child=HeldQueryHarness.row(11,10,2100)
+        foreign=HeldQueryHarness.row(20,11,1000)
+        value=self.harness([root,child,foreign]);value.sample()
+        process=mock.Mock(pid=10);process.poll.return_value=None
+        process.kill.side_effect=lambda:setattr(process.poll,'return_value',0)
+        with mock.patch.object(cold.subprocess,'run') as numeric_tree_kill:
+            cold.kill_owned_tree(process,value.reader,value.tree)
+        process.kill.assert_called_once_with()
+        numeric_tree_kill.assert_not_called()
+        self.assertEqual(value.terminated,[(11,2100,124)])
+
+    def test_unreadable_admitted_child_does_not_strand_later_children(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0),
+              HeldQueryHarness.row(11,10,2100),HeldQueryHarness.row(12,10,2200)]
+        value=self.harness(rows);value.sample()
+        value.bad_queries.add((11,2100))
+        process=mock.Mock();process.poll.return_value=0
+        with self.assertRaisesRegex(RuntimeError,'pid=11, start=2100'):
+            cold.kill_owned_tree(process,value.reader,value.tree)
+        self.assertEqual(value.terminated,[(12,2200,124)])
+        # Independent cleanup is not permission to omit a failed lifetime row.
+        with self.assertRaises(OSError):value.reader.final_rows()
+
+    def test_multiple_readback_failures_are_aggregated_after_other_children(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0),
+              *[HeldQueryHarness.row(pid,10,1000+pid*100) for pid in (11,12,13)]]
+        value=self.harness(rows);value.sample()
+        value.bad_queries.update({(11,2100),(12,2200)})
+        process=mock.Mock();process.poll.return_value=0
+        with self.assertRaises(RuntimeError) as caught:
+            cold.kill_owned_tree(process,value.reader,value.tree)
+        self.assertIn('pid=11, start=2100',str(caught.exception))
+        self.assertIn('pid=12, start=2200',str(caught.exception))
+        self.assertEqual(value.terminated,[(13,2300,124)])
+
+    def test_root_termination_and_join_failures_do_not_skip_admitted_children(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0),HeldQueryHarness.row(11,10,2100)]
+        value=self.harness(rows);value.sample()
+        process=mock.Mock();process.poll.return_value=None
+        process.kill.side_effect=OSError('root kill failure')
+        process.wait.side_effect=TimeoutError('root join failure')
+        with self.assertRaises(RuntimeError) as caught:
+            cold.kill_owned_tree(process,value.reader,value.tree)
+        self.assertIn('root termination: OSError: root kill failure',str(caught.exception))
+        self.assertIn('root join: TimeoutError: root join failure',str(caught.exception))
+        self.assertEqual(value.terminated,[(11,2100,124)])
+        process.wait.assert_called_once_with(timeout=10)
+
+    def test_termination_and_closure_failures_do_not_skip_remaining_children(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0),
+              HeldQueryHarness.row(11,10,2100),HeldQueryHarness.row(12,10,2200)]
+        value=self.harness(rows);value.sample()
+        held_first=value.reader.held[(11,2100)][0]
+        def terminate(handle,code):
+            return False if value.handles[handle]['pid']==11 else value.terminate(handle,code)
+        def close(handle):
+            result=value.close(handle)
+            return False if value.handles[handle]['pid']==11 and handle!=held_first else result
+        value.kernel.TerminateProcess.side_effect=terminate
+        value.kernel.CloseHandle.side_effect=close
+        process=mock.Mock();process.poll.return_value=0
+        with self.assertRaises(RuntimeError) as caught:
+            cold.kill_owned_tree(process,value.reader,value.tree)
+        self.assertIn('Owned process termination failed',str(caught.exception))
+        self.assertIn('Termination handle closure failed',str(caught.exception))
+        self.assertEqual(value.terminated,[(12,2200,124)])
+
+    def test_live_open_failure_is_reported_but_observed_exit_race_is_allowed(self):
+        for exited in (False,True):
+            with self.subTest(exited=exited):
+                rows=[HeldQueryHarness.row(10,1,2000,code=0),
+                      HeldQueryHarness.row(11,10,2100),HeldQueryHarness.row(12,10,2200)]
+                value=self.harness(rows);value.sample()
+                held_first=value.reader.held[(11,2100)][0]
+                def open_process(access,inherit,pid):
+                    if access==0x1001 and pid==11:
+                        if exited:value.handles[held_first]['exit_code']=0
+                        return 0
+                    return value.open(access,inherit,pid)
+                value.kernel.OpenProcess.side_effect=open_process
+                process=mock.Mock();process.poll.return_value=0
+                if exited:
+                    cold.kill_owned_tree(process,value.reader,value.tree)
+                else:
+                    with self.assertRaisesRegex(RuntimeError,'Live admitted process could not be opened'):
+                        cold.kill_owned_tree(process,value.reader,value.tree)
+                self.assertEqual(value.terminated,[(12,2200,124)])
+
+    def test_failed_query_handle_closures_retain_exact_owners_and_aggregate(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0),
+              HeldQueryHarness.row(11,10,2100),HeldQueryHarness.row(12,10,2200)]
+        value=self.harness(rows);value.sample()
+        failed={(10,2000),(11,2100)}
+        failed_handles={value.reader.held[key][0] for key in failed}
+        value.kernel.CloseHandle.side_effect=lambda handle:False if handle in failed_handles else value.close(handle)
+        with self.assertRaises(RuntimeError) as caught:value.reader.close()
+        self.assertIn('pid=10, start=2000',str(caught.exception))
+        self.assertIn('pid=11, start=2100',str(caught.exception))
+        self.assertEqual(set(value.reader.held),failed)
+        value.kernel.CloseHandle.side_effect=value.close
+        value.reader.close()
+        self.assertFalse(value.reader.held)
+
+    def test_rejected_query_closure_failures_retain_no_process_authority(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0),HeldQueryHarness.row(11,10,2100),
+              *[HeldQueryHarness.row(pid,11,1000+pid) for pid in (20,21,22)]]
+        value=self.harness(rows)
+        value.kernel.CloseHandle.side_effect=lambda handle:False if value.handles[handle]['pid'] in (20,21) else value.close(handle)
+        try:
+            with self.assertRaises(RuntimeError) as caught:value.sample()
+            self.assertIn('pid=20, start=1020',str(caught.exception))
+            self.assertIn('pid=21, start=1021',str(caught.exception))
+            self.assertEqual(set(value.reader.held),{(10,2000),(11,2100)})
+            self.assertEqual(set(value.reader.pending_query_closures.values()),{(20,1020),(21,1021)})
+            self.assertEqual(value.reader.rejected_query_receipt()['unretired_query_handle_count'],2)
+            self.assertEqual({row['pid'] for row in value.reader.final_rows()},{10,11})
+            self.assertTrue(any(value.handles[handle]['pid']==22 for handle in value.closed))
+            process=mock.Mock();process.poll.return_value=0
+            cold.kill_owned_tree(process,value.reader,value.tree)
+            self.assertEqual(value.terminated,[(11,2100,124)])
+            with self.assertRaises(RuntimeError):value.reader.retire_unadmitted(value.tree.latest)
+            self.assertEqual(value.reader.rejected_query_count,3)
+        finally:
+            value.kernel.CloseHandle.side_effect=value.close
+        value.reader.close()
+        self.assertFalse(value.reader.pending_query_closures)
+        self.assertEqual(value.reader.rejected_query_receipt()['unretired_query_handle_count'],0)
+
+    def test_rejected_and_admitted_closure_failures_are_independently_aggregated(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0),HeldQueryHarness.row(11,10,2100),
+              HeldQueryHarness.row(20,11,1000)]
+        value=self.harness(rows)
+        value.kernel.CloseHandle.side_effect=lambda handle:False if value.handles[handle]['pid']==20 else value.close(handle)
+        try:
+            with self.assertRaises(RuntimeError):value.sample()
+            value.kernel.CloseHandle.side_effect=lambda handle:False if value.handles[handle]['pid'] in (10,20) else value.close(handle)
+            with self.assertRaises(RuntimeError) as caught:value.reader.close()
+            self.assertIn('pid=10, start=2000',str(caught.exception))
+            self.assertIn('pid=20, start=1000',str(caught.exception))
+            self.assertEqual(set(value.reader.held),{(10,2000)})
+            self.assertEqual(set(value.reader.pending_query_closures.values()),{(20,1000)})
+            self.assertTrue(any(value.handles[handle]['pid']==11 for handle in value.closed))
+        finally:
+            value.kernel.CloseHandle.side_effect=value.close
+        value.reader.close()
+        self.assertFalse(value.reader.held)
+        self.assertFalse(value.reader.pending_query_closures)
+
+    def test_failed_partial_observation_retains_failed_handle_closure(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0)]
+        value=self.harness(rows);value.sample()
+        foreign=HeldQueryHarness.row(20,10,1000);value.rows[20]=foreign
+        value.kernel.QueryFullProcessImageNameW.side_effect=OSError('image observation failed')
+        value.kernel.CloseHandle.side_effect=lambda handle:False if value.handles[handle]['pid']==20 else value.close(handle)
+        try:
+            with self.assertRaises(RuntimeError) as caught:value.reader.observe(foreign)
+            self.assertIn('image observation failed',str(caught.exception))
+            self.assertIn('pid=20, start=1000',str(caught.exception))
+            self.assertEqual(set(value.reader.held),{(10,2000)})
+            self.assertEqual(set(value.reader.pending_query_closures.values()),{(20,1000)})
+        finally:
+            value.kernel.CloseHandle.side_effect=value.close
+        value.reader.close()
+        self.assertFalse(value.reader.pending_query_closures)
+
+    def test_admitted_live_or_failed_children_remain_visible_and_strictly_refused(self):
+        for field,value in [('exited',False),('exit_code',1)]:
+            with self.subTest(field=field):
+                process,lifetimes,resources,log=execution()
+                lifetimes['rows'][-1][field]=value
+                reader=types.SimpleNamespace(final_rows=lambda:lifetimes['rows'])
+                tree=types.SimpleNamespace(latest={(row['pid'],row['start_id']):row for row in lifetimes['rows']})
+                self.assertEqual(cold.admitted_lifetime_rows(reader,tree),lifetimes['rows'])
+                with self.assertRaisesRegex(RuntimeError,'still live, failed'):
+                    cold.validate_execution(process,lifetimes,resources,log)
 
 
 class ColdControls(unittest.TestCase):
@@ -205,6 +516,7 @@ class ColdControls(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder=Path(tmp);exe=folder/'cmd.exe';exe.write_bytes(b'placeholder')
             reader=mock.Mock();reader.final_rows.return_value=[]
+            reader.rejected_query_receipt.return_value={'count':0,'observations':[]}
             process=mock.Mock(pid=123,returncode=None)
             metrics=mock.Mock();metrics.ProcessTree.side_effect=RuntimeError('tree constructor failed')
             with mock.patch.object(cold.sys,'platform','win32'),mock.patch.dict(cold.os.environ,{'ComSpec':str(exe)}),\
@@ -212,12 +524,36 @@ class ColdControls(unittest.TestCase):
                  mock.patch.object(cold.subprocess,'Popen',return_value=process),\
                  mock.patch.object(cold,'kill_owned_tree',side_effect=RuntimeError('cleanup failed')) as cleanup:
                 self.reject(lambda:cold.execute_launcher(folder,folder/'evidence',metrics))
-                cleanup.assert_called_once_with(process,reader);reader.close.assert_called_once()
+                cleanup.assert_called_once_with(process,reader,None);reader.close.assert_called_once()
             receipt=json.loads((folder/'evidence/process.json').read_text())
             self.assertIn('tree constructor failed',receipt['failure'])
             self.assertEqual(receipt['cleanup_errors'],['RuntimeError: cleanup failed'])
             self.assertTrue((folder/'evidence/resources.json').is_file())
 
+
+    def test_rejected_pid_reuse_handle_is_not_owned_or_cleaned_up(self):
+        admitted={'pid':6296,'parent_pid':2032,'start_id':2000,'image_path':'git.exe',
+                  'exited':True,'exit_code':0,'creation_filetime_100ns':2000,
+                  'exit_filetime_100ns':2100,'lifetime_seconds':0.00001,'final_cpu_seconds':0.01}
+        # This mirrors the retained sequence-14 refusal: the system process was
+        # older than the later git.exe whose numeric PID appeared as its parent.
+        rejected={'pid':6356,'parent_pid':6296,'start_id':1000,'image_path':r'C:\\Windows\\System32\\winlogon.exe',
+                  'exited':False,'exit_code':259,'creation_filetime_100ns':1000,
+                  'exit_filetime_100ns':None,'lifetime_seconds':None,'final_cpu_seconds':0.125}
+        reader=mock.Mock();reader.final_rows.return_value=[admitted,rejected];reader.kernel=mock.Mock()
+        reader.held={(admitted['pid'],admitted['start_id']):(1,dict(admitted)),
+                     (rejected['pid'],rejected['start_id']):(2,dict(rejected))}
+        reader.times.side_effect=lambda handle:[2000,2100,0,0] if handle==1 else (_ for _ in ()).throw(
+            AssertionError('Unadmitted handle must not be read for cleanup'))
+        def read_exit(handle,code):
+            self.assertEqual(handle,1);code._obj.value=0;return True
+        reader.kernel.GetExitCodeProcess.side_effect=read_exit
+        tree=types.SimpleNamespace(latest={(admitted['pid'],admitted['start_id']):dict(admitted)})
+        self.assertEqual(cold.admitted_lifetime_rows(reader,tree),[admitted])
+        self.assertEqual(cold.admitted_lifetime_rows(reader,None),[])
+        process=mock.Mock();process.poll.return_value=0
+        cold.kill_owned_tree(process,reader,tree)
+        reader.kernel.OpenProcess.assert_not_called()
 
     def test_dynamic_package_load_enters_required_source_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,278 @@
+{
+  "archive": {
+    "bytes": 120565,
+    "path": "readback-negative.tar.gz",
+    "sha256": "238ee3ab4a5e5fa8f16f279a27602a35fde06b8e034b18439de314ea4b79878a"
+  },
+  "cases": [
+    {
+      "awake_body_samples": 0,
+      "baseline_usec": {
+        "p50": 4,
+        "p95": 6,
+        "p99": 8,
+        "samples": 1024,
+        "worst": 63
+      },
+      "bodies": 0,
+      "candidate_usec": {
+        "p50": 4,
+        "p95": 6,
+        "p99": 9,
+        "samples": 1024,
+        "worst": 200
+      },
+      "cohort": "sleeping",
+      "warmup_steps": 256
+    },
+    {
+      "awake_body_samples": 0,
+      "baseline_usec": {
+        "p50": 4,
+        "p95": 5,
+        "p99": 7,
+        "samples": 1024,
+        "worst": 32
+      },
+      "bodies": 0,
+      "candidate_usec": {
+        "p50": 4,
+        "p95": 6,
+        "p99": 9,
+        "samples": 1024,
+        "worst": 36
+      },
+      "cohort": "woken",
+      "warmup_steps": 256
+    },
+    {
+      "awake_body_samples": 0,
+      "baseline_usec": {
+        "p50": 24,
+        "p95": 32,
+        "p99": 60,
+        "samples": 1024,
+        "worst": 352
+      },
+      "bodies": 1,
+      "candidate_usec": {
+        "p50": 24,
+        "p95": 29,
+        "p99": 53,
+        "samples": 1024,
+        "worst": 127
+      },
+      "cohort": "sleeping",
+      "warmup_steps": 256
+    },
+    {
+      "awake_body_samples": 1024,
+      "baseline_usec": {
+        "p50": 25,
+        "p95": 29,
+        "p99": 52,
+        "samples": 1024,
+        "worst": 59
+      },
+      "bodies": 1,
+      "candidate_usec": {
+        "p50": 25,
+        "p95": 31,
+        "p99": 55,
+        "samples": 1024,
+        "worst": 79
+      },
+      "cohort": "woken",
+      "warmup_steps": 256
+    },
+    {
+      "awake_body_samples": 0,
+      "baseline_usec": {
+        "p50": 42,
+        "p95": 83,
+        "p99": 120,
+        "samples": 1024,
+        "worst": 495
+      },
+      "bodies": 3,
+      "candidate_usec": {
+        "p50": 42,
+        "p95": 75,
+        "p99": 111,
+        "samples": 1024,
+        "worst": 202
+      },
+      "cohort": "sleeping",
+      "warmup_steps": 256
+    },
+    {
+      "awake_body_samples": 3072,
+      "baseline_usec": {
+        "p50": 46,
+        "p95": 108,
+        "p99": 165,
+        "samples": 1024,
+        "worst": 451
+      },
+      "bodies": 3,
+      "candidate_usec": {
+        "p50": 45,
+        "p95": 107,
+        "p99": 169,
+        "samples": 1024,
+        "worst": 444
+      },
+      "cohort": "woken",
+      "warmup_steps": 256
+    },
+    {
+      "awake_body_samples": 0,
+      "baseline_usec": {
+        "p50": 85,
+        "p95": 134,
+        "p99": 165,
+        "samples": 1024,
+        "worst": 716
+      },
+      "bodies": 6,
+      "candidate_usec": {
+        "p50": 84,
+        "p95": 138,
+        "p99": 175,
+        "samples": 1024,
+        "worst": 378
+      },
+      "cohort": "sleeping",
+      "warmup_steps": 256
+    },
+    {
+      "awake_body_samples": 6144,
+      "baseline_usec": {
+        "p50": 84,
+        "p95": 157,
+        "p99": 209,
+        "samples": 1024,
+        "worst": 7708
+      },
+      "bodies": 6,
+      "candidate_usec": {
+        "p50": 83,
+        "p95": 155,
+        "p99": 271,
+        "samples": 1024,
+        "worst": 1225
+      },
+      "cohort": "woken",
+      "warmup_steps": 256
+    },
+    {
+      "awake_body_samples": 0,
+      "baseline_usec": {
+        "p50": 185,
+        "p95": 308,
+        "p99": 427,
+        "samples": 1024,
+        "worst": 1288
+      },
+      "bodies": 12,
+      "candidate_usec": {
+        "p50": 186,
+        "p95": 302,
+        "p99": 408,
+        "samples": 1024,
+        "worst": 762
+      },
+      "cohort": "sleeping",
+      "warmup_steps": 256
+    },
+    {
+      "awake_body_samples": 12288,
+      "baseline_usec": {
+        "p50": 193,
+        "p95": 328,
+        "p99": 515,
+        "samples": 1024,
+        "worst": 3701
+      },
+      "bodies": 12,
+      "candidate_usec": {
+        "p50": 194,
+        "p95": 339,
+        "p99": 514,
+        "samples": 1024,
+        "worst": 19866
+      },
+      "cohort": "woken",
+      "warmup_steps": 256
+    }
+  ],
+  "checks": 350805,
+  "disposition": "Not adopted: no credible median benefit; original production capture restored unchanged.",
+  "historical_source_commit": "32cc19d41",
+  "members": [
+    {
+      "bytes": 91834,
+      "name": "readback-baseline.gd",
+      "sha256": "99415ca1715f9e58b7b2abf7fdd2e18301b8a687cf0056407ab9da10f0cd1457"
+    },
+    {
+      "bytes": 91875,
+      "name": "readback-baseline.original.gd",
+      "sha256": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec"
+    },
+    {
+      "bytes": 6353,
+      "name": "readback-comparison/compare.gd",
+      "sha256": "3f8cf4bd13c151908420a2a41be918dde81548369ce85fdde820d6a5877fe5e7"
+    },
+    {
+      "bytes": 65775,
+      "name": "readback-comparison/comparison-complete.log",
+      "sha256": "4183b9fda977e464547e46ed9f7502c8891d7b117fe0fa5f620ce7187088f99e"
+    },
+    {
+      "bytes": 1970,
+      "name": "readback-comparison/initial-capacity-refusal.json",
+      "sha256": "18fe76e79da69fb6b140d1bd7586c6b724e9179c60e9fbfbb4f63a4ea2706108"
+    },
+    {
+      "bytes": 43221,
+      "name": "readback-comparison/initial-capacity-refusal.log",
+      "sha256": "a7472fce3d12b3cbccae1f4fbc56099dfeea770831862ff5e7048c73a8c711af"
+    },
+    {
+      "bytes": 512,
+      "name": "readback-comparison/initial-class-alias-error.json",
+      "sha256": "8d4cfc1dd1f3d0bdc6c4ab05fbe32764d78fb9fbdf9544bad011abda92967088"
+    },
+    {
+      "bytes": 1270,
+      "name": "readback-comparison/initial-class-alias-error.log",
+      "sha256": "66f69a910b3c08536772e320a4c17ff09a59de12a0e6cbb8d9b4a6f25474a972"
+    },
+    {
+      "bytes": 295271,
+      "name": "readback-comparison/process.json",
+      "sha256": "ad5c2b528a04154f0953a5a3e306cb9f58938c4aed532017e4002f02810a998b"
+    },
+    {
+      "bytes": 1912,
+      "name": "readback-comparison/run.py",
+      "sha256": "f8ee1de1b0ac48c15d93f2cec7d4a8dbb7a90873fb264c4b25765c590a186ee7"
+    },
+    {
+      "bytes": 92722,
+      "name": "readback-comparison/unadopted-candidate.gd",
+      "sha256": "fae940b204b98321e47f98ca939b6e01d9b5f6206b9fa61c8201823924d19c4a"
+    },
+    {
+      "bytes": 8105,
+      "name": "readback-comparison/unadopted-candidate.patch",
+      "sha256": "de971212c02d336cc14122cc0b2b44dce04582e3740704ba1f58d48cd9b932fe"
+    }
+  ],
+  "natural_completion": true,
+  "returncode": 0,
+  "schema": "objectshard-m4-rejected-readback-optimization-v1",
+  "scope": "Two readback adapters sample the same actual stepped RIDs in balanced call order. The historical script changes only its global class declaration to avoid a name collision. This is component timing, no native semantic simulation, graphics or application throughput claim."
+}

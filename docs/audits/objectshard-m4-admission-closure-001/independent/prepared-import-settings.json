@@ -1,0 +1,15 @@
+{
+  "schema": "objectshard-resilience-import-settings-v1",
+  "files_sha256": {
+    "godot/addons/godot-rapier2d/Radial2D.svg.import": "4b32cc7278d1824cf67a688d66859209867b6ef67e6760207bdb10fb192ea076",
+    "godot/addons/godot-rapier2d/icons/Fluid2D.svg.import": "cea963fb7e9e4a9d37d8c122d7ff67c625440dd66a107ff28783d82f8b7b90be",
+    "godot/addons/godot-rapier2d/icons/StateManager2D.svg.import": "2aa487dbe2bff3a90df7ff8de993b678ecad490b58fbf7781970f8236075d756",
+    "godot/addons/godot-rapier2d/logo_square_2d.png.import": "ad14e115c49d65ea4a06ae6dd22e5d45a9625a7bcb934fbe5aed21dfea70a48e",
+    "godot/data/strata2/imports/alpha-cutout.png.import": "6074d60dcef7aa0fdb516ea5c066f6e9461bb91050df914ff6a8ec6f8bea84ca",
+    "godot/data/strata2/imports/left-half-mask.png.import": "dd1701e17ec289d6d48eaf9f5eb6c954b77d4a8a360d62f8abddcab984f3bcb0",
+    "godot/data/strata2/reference-imports/asteroid-service-gallery.mask.png.import": "7f36b8d083d197f0c0b763e2e320c7ad9e349fa9039c2f00df1bfa7e3ceac9b3",
+    "godot/data/strata2/reference-imports/asteroid-service-gallery.png.import": "875044c9cdf1f43588ea2370f37581cabdf70a0b8f3a295057f3cdde60026723",
+    "godot/data/strata2/reference-imports/rocket-hangar-frame.mask.png.import": "bba27421022ad864094d9eac12556c5927dddc098751ae4d05943cad68b2fd4d",
+    "godot/data/strata2/reference-imports/rocket-hangar-frame.png.import": "7dd63be9ec02eb55c40d329ce8bb43d1f84488429fc674157bd40ebd389fc805"
+  }
+}

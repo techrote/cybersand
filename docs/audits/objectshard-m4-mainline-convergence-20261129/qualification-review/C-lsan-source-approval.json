@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "independent_cloud_source_review",
+  "proposal": "retained-lsan-v3-review-revision-2",
+  "reviewed_at": "2026-11-30T00:08:48Z",
+  "review_tree": "29b25171a81be8d9da56115b9ad3e93b58ae9dbd",
+  "status": "source_approved_pending_actual_hosted_execution",
+  "files": [
+    {
+      "label": "verifier",
+      "bytes": 55699,
+      "sha256": "e0debfac5236ad8028a7e3f62fdac51db3b045c8320325784a82467442050e1c",
+      "ascii": true,
+      "cr": false,
+      "final_lf": true
+    },
+    {
+      "label": "request",
+      "bytes": 5508,
+      "sha256": "0270245d4453969fe2854e9d1a21101dd84c856d5e0b088066e4e7c9b82c2df7",
+      "ascii": true,
+      "cr": false,
+      "final_lf": true
+    },
+    {
+      "label": "workflow",
+      "git_blob": "d388cc433da14b02a648d47f653c91231485e15c",
+      "bytes": 5409,
+      "sha256": "bcd66991c4c811d1b48b1f51b9bd32fa86ca59fe16f2d91511d421784de85752"
+    }
+  ],
+  "reviewed_boundaries": [
+    "prepare-only request refuses until explicit original-success publisher authorization",
+    "observer sole parent must be exact successful four-path runtime publisher; application/source/run/artifact exact",
+    "unchanged original compiler/version/flags, 134 source inputs, 336 ZIP members and seven exact retained executables",
+    "actual compiler sanitizer paths, readelf/ldd admission and PID-prefixed LD_DEBUG actual loaded library identities match real clean/free and 73-byte leak controls",
+    "each target receives full 3600 seconds; aggregate 7200 seconds refuses next launch without full allowance; original target counts mandatory",
+    "timeout/launch/cleanup errors cannot become natural success; unreaped invocation stops remaining targets with explicit not_run",
+    "unconditional process receipt finalization; exact bounded prefix output hash labelled sampled_when_unreaped; failed-reap test is observer-only process double",
+    "original archive, inputs, binaries, sanitizer libraries, observer source and Git index protected after execution"
+  ],
+  "root_findings_closed": [
+    "checked fflush of genuine control terminal",
+    "bounded sampled hash scope for unreaped writer"
+  ],
+  "driver_readback": {
+    "git_blob": "2cfc5d91a91624bd4d8690fc62433b749360e273",
+    "world_link_flags": "original lines263-264 link all suites with full flags including -Werror; only World compile flags omit it"
+  },
+  "exact_revision_delta": [
+    {
+      "old_start": 170,
+      "new_start": 170,
+      "removed": [],
+      "added": [
+        "    if (std::fflush(stdout) != 0) return 6;"
+      ]
+    },
+    {
+      "old_start": 196,
+      "new_start": 197,
+      "removed": [],
+      "added": [
+        "def output_snapshot(path: Path, reaped: bool) -> dict[str, object]:",
+        "    \"\"\"Hash exactly the observed prefix; an unreaped writer may still append.\"\"\"",
+        "    h = hashlib.sha256()",
+        "    sampled_unix_ns = time.time_ns()",
+        "    with path.open(\"rb\") as stream:",
+        "        before = os.fstat(stream.fileno())",
+        "        limit, remaining = before.st_size, before.st_size",
+        "        while remaining:",
+        "            block = stream.read(min(1024 * 1024, remaining))",
+        "            require(bool(block), \"output shrank during bounded hash: \" + str(path))",
+        "            h.update(block)",
+        "            remaining -= len(block)",
+        "        after = os.fstat(stream.fileno())",
+        "    return {",
+        "        \"path\": str(path), \"bytes\": limit, \"sha256\": h.hexdigest(),",
+        "        \"hash_scope\": \"bounded_after_process_reap\" if reaped else \"sampled_when_unreaped\",",
+        "        \"hash_prefix_bytes\": limit, \"stat_bytes_before_hash\": before.st_size,",
+        "        \"stat_bytes_after_hash\": after.st_size, \"sampled_unix_ns\": sampled_unix_ns,",
+        "    }",
+        "",
+        ""
+      ]
+    },
+    {
+      "old_start": 313,
+      "new_start": 335,
+      "removed": [
+        "                record[name] = {\"path\": str(path), \"bytes\": path.stat().st_size,",
+        "                                \"sha256\": file_hash(path)}"
+      ],
+      "added": [
+        "                record[name] = output_snapshot(path, bool(record[\"cleanup_complete\"]))"
+      ]
+    },
+    {
+      "old_start": 756,
+      "new_start": 777,
+      "removed": [
+        "    with patch.object(subprocess, \"Popen\", return_value=fake), \\"
+      ],
+      "added": [
+        "    stdout_witness = b\"OBSERVER_ONLY stdout before failed reap\\n\"",
+        "    stderr_witness = b\"OBSERVER_ONLY stderr before failed reap\\n\"",
+        "",
+        "    def start_double(*arguments, **keywords):",
+        "        keywords[\"stdout\"].write(stdout_witness)",
+        "        keywords[\"stderr\"].write(stderr_witness)",
+        "        return fake",
+        "",
+        "    with patch.object(subprocess, \"Popen\", side_effect=start_double), \\"
+      ]
+    },
+    {
+      "old_start": 772,
+      "new_start": 801,
+      "removed": [],
+      "added": [
+        "    for name, expected in ((\"stdout\", stdout_witness), (\"stderr\", stderr_witness)):",
+        "        retained = record[name]",
+        "        require(retained[\"hash_scope\"] == \"sampled_when_unreaped\"",
+        "                and retained[\"bytes\"] == retained[\"hash_prefix_bytes\"] == len(expected)",
+        "                and retained[\"stat_bytes_before_hash\"] == len(expected)",
+        "                and retained[\"stat_bytes_after_hash\"] == len(expected)",
+        "                and retained[\"sha256\"] == digest(expected),",
+        "                \"unreaped output hash lost its sampled scope or byte boundary\")"
+      ]
+    }
+  ],
+  "limitations": [
+    "No Python syntax/import, observer self-check, compiler, native binary or hosted workflow was executed by this review.",
+    "All real controls and seven retained target processes remain mandatory actual hosted outcomes.",
+    "No original producer-host loader identity equivalence is claimed; current controls and actual current target loaders must match each other.",
+    "This is a new v3 observer, not a recovered byte-equivalent v2 verifier."
+  ],
+  "findings_remaining": []
+}

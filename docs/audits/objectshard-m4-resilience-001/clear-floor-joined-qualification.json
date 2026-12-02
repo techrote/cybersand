@@ -1,0 +1,358 @@
+{
+  "schema": "objectshard-m4-clear-floor-joined-qualification-v1",
+  "disposition": "PASS for the two exactly bound local runs; owner acceptance and hosted successor delivery remain pending.",
+  "date": "2026-11-30",
+  "original_failure": "The mixed eraser replay previously held at native tick126 after four structural edits because an actual already-clear body could not use the monotone upward path away from its existing floor. Its failed log remains in live-edit-oracle-correction.json.",
+  "production_reference": "bfebf8cd8c9d5bac6e472c7d3a3bed228f1d1379",
+  "local_production_delta": {
+    "path": "godot/scripts/object_shard_physics_bridge.gd",
+    "sha256": "7ca00b5a6589e931b7838728435da831a414f20a8cfc1667e858de2593dffe41",
+    "change": "Keep the existing qualified floor, complete plane, outward-point monotonicity, target clearance, native envelope and other-collider constraints; permit that same proof when the actual starting pose is already clear of the floor."
+  },
+  "test_delta": {
+    "commit": "3b4afad8",
+    "path": "godot/tests/test_object_shard_m4_resilience.gd",
+    "sha256": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9"
+  },
+  "native_runtime": {
+    "original_build_source": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+    "original_run": 46361405820,
+    "artifact": 15351345671,
+    "sha256": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+    "scope": "Unchanged exact hosted pinned Linux runtime, already authenticated independently. No native source/binary correction for this guard change."
+  },
+  "independent_geometry_reconstruction": {
+    "scope": "Analytical geometry reconstruction from exact baseline and acknowledged Wood target removals. No live backend state or replay claim.",
+    "initial_wood": 1632,
+    "eroded_wood": 1584,
+    "removed_wood": 48,
+    "before": {
+      "min_x": 173.99178245769158,
+      "max_x": 221.9926857587036,
+      "min_y": 420.0001431541387,
+      "max_y": 464.00106698579197,
+      "floor_464_signed_penetration": 0.0010669857919651804
+    },
+    "attempted": {
+      "min_x": 173.99193838064124,
+      "max_x": 221.99272316461693,
+      "min_y": 419.9990538911662,
+      "max_y": 463.99995078903385,
+      "floor_464_signed_penetration": -4.9210966153623303e-05
+    }
+  },
+  "runs": [
+    {
+      "name": "editor-oracle-clear-floor-fixed",
+      "receipt": {
+        "returncode": 0,
+        "elapsed_seconds": 18.272438436999437,
+        "log_sha256": "c8f0f5a7dbabdda1451b02539eabbf7443bb31c733f6b77c1395fd19b9cfccc3",
+        "inputs_sha256": "e319e7ebbe0fcbc260bba7360106166841008870f18aba53a7faefa8c6ed81ee"
+      },
+      "input_binding": {
+        "scope": "Independent actual joined Main/Rapier/native qualification with reviewed clear-floor guard local delta, corrected live-edit oracle, exact pinned Godot/Rapier and unchanged hosted native542414aa. Production scripts otherwise match bfebf8cd. No Windows or full integrated admission claim.",
+        "files_sha256": {
+          "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/scripts/object_shard_physics_bridge.gd": "7ca00b5a6589e931b7838728435da831a414f20a8cfc1667e858de2593dffe41",
+          "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+          "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+          "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+          "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+          "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+          "godot/tests/_resilience_edit_oracle_probe.gd": "29d7896a29b4c58515020aeaedf66cc56843f8c48b2bb47e6b1fb84e702b2847",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        },
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "started_unix": 1796021975.7970092,
+        "script": "res://tests/_resilience_edit_oracle_probe.gd"
+      },
+      "checks": 490,
+      "failures": [],
+      "retained_log": {
+        "path": "logs/editor-oracle-clear-floor-fixed.log.gz",
+        "gzip_sha256": "17f4672a126829751b30a38b8b1dceec66c5fc8856fee2e237985f4a14024065",
+        "gzip_bytes": 27661,
+        "uncompressed_sha256": "c8f0f5a7dbabdda1451b02539eabbf7443bb31c733f6b77c1395fd19b9cfccc3",
+        "uncompressed_bytes": 327972
+      },
+      "iterations": [
+        {
+          "callback_delay_seconds": 0.0,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 2,
+          "wood_debit": 59,
+          "terrain_carrier_debit": 106,
+          "water_authored_carrier_debit": 106,
+          "water_carrier_delta": {
+            "coordinator_accounted": -89,
+            "observed": -89,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            25,
+            32
+          ],
+          "gesture_usec": 240471,
+          "resume_to_first_pointer_usec": 768,
+          "paused_verification_usec": 139438,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 49520,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 33,
+            "native_tick": 32,
+            "pending_serial": 188,
+            "phase": "ReadyForNextSegment",
+            "physical_steps": 132,
+            "physics_ready": false,
+            "started_usec": 10734006
+          },
+          "pending_after_drain": 0
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 3,
+          "wood_debit": 52,
+          "terrain_carrier_debit": 108,
+          "water_authored_carrier_debit": 108,
+          "water_carrier_delta": {
+            "coordinator_accounted": -74,
+            "observed": -74,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            25,
+            57
+          ],
+          "gesture_usec": 867995,
+          "resume_to_first_pointer_usec": 919,
+          "paused_verification_usec": 96338,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 41377,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 92,
+            "native_tick": 58,
+            "pending_serial": 500,
+            "phase": "RealRapierInterval",
+            "physical_steps": 365,
+            "physics_ready": false,
+            "started_usec": 14155983
+          },
+          "pending_after_drain": 0
+        },
+        {
+          "callback_delay_seconds": 0.12,
+          "positive_structural_transactions": 4,
+          "positive_terrain_transactions": 3,
+          "wood_debit": 52,
+          "terrain_carrier_debit": 108,
+          "water_authored_carrier_debit": 108,
+          "water_carrier_delta": {
+            "coordinator_accounted": -73,
+            "observed": -73,
+            "scope": "carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"
+          },
+          "native_ticks": [
+            24,
+            42
+          ],
+          "gesture_usec": 491954,
+          "resume_to_first_pointer_usec": 879,
+          "paused_verification_usec": 103494,
+          "timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+          "paint_to_paused_receipt_usec": 63206,
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 135,
+            "native_tick": 42,
+            "pending_serial": 731,
+            "phase": "RealRapierInterval",
+            "physical_steps": 537,
+            "physics_ready": false,
+            "started_usec": 17043200
+          },
+          "pending_after_drain": 0
+        }
+      ]
+    },
+    {
+      "name": "combined-clear-floor-fixed",
+      "receipt": {
+        "returncode": 0,
+        "elapsed_seconds": 86.53204708699923,
+        "log_sha256": "3daf1a9aa7522cecc2e107f456d19a1fb33b79aa6f1e88df1b7878565bd365c5",
+        "inputs_sha256": "31d92c4df8a160fdd424f2c5aecc6bcf4ce11989df93478138b5c7ff92e4aed6"
+      },
+      "input_binding": {
+        "scope": "Independent actual joined Main/Rapier/native qualification with reviewed clear-floor guard local delta, corrected live-edit oracle, exact pinned Godot/Rapier and unchanged hosted native542414aa. Production scripts otherwise match bfebf8cd. No Windows or full integrated admission claim.",
+        "files_sha256": {
+          "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/scripts/object_shard_physics_bridge.gd": "7ca00b5a6589e931b7838728435da831a414f20a8cfc1667e858de2593dffe41",
+          "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+          "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+          "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+          "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+          "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+          "godot/tests/_resilience_edit_oracle_probe.gd": "29d7896a29b4c58515020aeaedf66cc56843f8c48b2bb47e6b1fb84e702b2847",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        },
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "started_unix": 1796021994.242184,
+        "script": "res://tests/test_object_shard_m4_resilience.gd"
+      },
+      "checks": 4689,
+      "failures": [],
+      "retained_log": {
+        "path": "logs/combined-clear-floor-fixed.log.gz",
+        "gzip_sha256": "7d0b9c34e5ed01a9304936d7208ccce97fd5d097cb91095ae312b6f89bbbc03b",
+        "gzip_bytes": 173859,
+        "uncompressed_sha256": "3daf1a9aa7522cecc2e107f456d19a1fb33b79aa6f1e88df1b7878565bd365c5",
+        "uncompressed_bytes": 3927593
+      },
+      "combined_review": {
+        "checks": 4689,
+        "failures": [],
+        "recovery_delta_sum": 1437,
+        "cases": [
+          {
+            "case": "water",
+            "ticks": [
+              25,
+              206
+            ],
+            "recoveries": 346,
+            "recovery_failures": 0,
+            "held_reason": "",
+            "body_travel": 203.000915527344,
+            "thermal_fragments": 0
+          },
+          {
+            "case": "mixed",
+            "ticks": [
+              25,
+              206
+            ],
+            "recoveries": 345,
+            "recovery_failures": 0,
+            "held_reason": "",
+            "body_travel": 203.000915527344,
+            "thermal_fragments": 0
+          },
+          {
+            "case": "exhausted",
+            "ticks": [
+              25,
+              50
+            ],
+            "recoveries": 100,
+            "recovery_failures": 0,
+            "held_reason": "",
+            "body_travel": 0.0,
+            "thermal_fragments": 0
+          },
+          {
+            "case": "exhausted_multiple",
+            "ticks": [
+              28,
+              53
+            ],
+            "recoveries": 300,
+            "recovery_failures": 0,
+            "held_reason": "",
+            "body_travel": 0.0,
+            "thermal_fragments": 0
+          },
+          {
+            "case": "water",
+            "ticks": [
+              25,
+              206
+            ],
+            "recoveries": 346,
+            "recovery_failures": 0,
+            "held_reason": "",
+            "body_travel": 203.000915527344,
+            "thermal_fragments": 0
+          },
+          {
+            "case": "lava",
+            "ticks": [
+              23,
+              644
+            ],
+            "recoveries": 0,
+            "recovery_failures": 0,
+            "held_reason": "",
+            "body_travel": 244.275894165039,
+            "thermal_fragments": 7
+          },
+          {
+            "case": "combined",
+            "ticks": [
+              23,
+              644
+            ],
+            "recoveries": 0,
+            "recovery_failures": 0,
+            "held_reason": "",
+            "body_travel": 214.476547241211,
+            "thermal_fragments": 9
+          },
+          {
+            "case": "combined",
+            "ticks": [
+              24,
+              645
+            ],
+            "recoveries": 0,
+            "recovery_failures": 0,
+            "held_reason": "",
+            "body_travel": 226.052459716797,
+            "thermal_fragments": 9
+          }
+        ],
+        "new_clear_floor_guard_events": 0,
+        "live_erosion": {
+          "structural": 4,
+          "terrain": 2,
+          "wood_removed": 49,
+          "terrain_removed": 106,
+          "gesture_usec": 232770
+        },
+        "editing": {
+          "actual_interval_at_input": {
+            "admitted": true,
+            "motion_lease": 2677,
+            "native_tick": 30,
+            "pending_serial": 15204,
+            "phase": "ReadyForNextSegment",
+            "physical_steps": 10712,
+            "physics_ready": false,
+            "started_usec": 84939455
+          },
+          "after_generation": 13,
+          "before_generation": 12,
+          "latency_is_advisory": true,
+          "paint_to_paused_receipt_usec": 55135,
+          "pending": 0,
+          "physical_receipt_wait_observed": true
+        },
+        "first_clear_floor_event": null
+      }
+    }
+  ],
+  "scope_limits": [
+    "Both runs execute actual ordinary Main/Rapier/native Workbench paths and independent raw/material/Water-quantum inventory checks. They are Linux headless qualification, not Windows presentation, owner physical acceptance or comprehensive final admission.",
+    "The targeted driver executes three held mixed-owner eraser gestures and real live Water input/pause/restore. The full fixture executes all eight destruction/material cases plus the same mixed-owner editing and restore path.",
+    "No actual_plane_clear=true event appears in the bounded latest recovery histories of the full combined run. The specific new guard branch is witnessed separately by specialist A and independently by B using a genuine Rapier step plus explicitly labelled native-proof fixture; no native material-join claim is inferred from that direct guard test.",
+    "The original tick126 evidence supplies exact material cells and native/actual poses, but is not a complete deterministic physics replay. Subsequent unchanged-source non-reproductions do not rewrite that failure.",
+    "No new hosted CI expenditure was incurred by these local runs. Existing failed hosted runs retain their original source identities and conclusions."
+  ]
+}

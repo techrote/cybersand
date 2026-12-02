@@ -1,0 +1,170 @@
+name: ObjectShard M4 Chemistry 001 - coupled continuity
+on:
+  push:
+    branches: [fix/objectshard-m4-chemistry-001]
+    paths:
+      - '.github/workflows/objectshard-m4-chemistry-001-coupled.yml'
+      - '.github/objectshard-chemistry-001-run.json'
+      - 'tools/objectshard_chemistry/**'
+      - 'godot/tests/test_object_shard_m4_acid_severance.gd'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: objectshard-chemistry-coupled-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  CYBERSAND_EXPECT_ACID_OWNERSHIP_CONTINUITY: '1'
+jobs:
+  runtimes:
+    name: Authenticate retained candidate runtime ${{ matrix.platform }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - platform: linux
+            artifact_id: 15556655103
+            build_job: 143107159219
+            digest: ea64435808c17c5ba6664f58e367fbfdc6cd2fcacc29135512fc9261594949a9
+          - platform: windows
+            artifact_id: 15554548789
+            build_job: 143107159712
+            digest: e9a1443218afb3a7d6b269b16aaf56d400952700672a4df57a098fb02c7bd6b5
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with: {persist-credentials: false, fetch-depth: 0}
+    - name: Authenticate original build job and artifact metadata
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PLATFORM: ${{ matrix.platform }}
+        ARTIFACT_ID: ${{ matrix.artifact_id }}
+        JOB_ID: ${{ matrix.build_job }}
+        ARTIFACT_SHA256: ${{ matrix.digest }}
+      run: |
+        set -euo pipefail
+        mkdir -p build/chemistry-provider
+        gh api "repos/techrote/cybersand/actions/artifacts/$ARTIFACT_ID" > build/chemistry-provider/artifact.json
+        gh api "repos/techrote/cybersand/actions/jobs/$JOB_ID" > build/chemistry-provider/job.json
+        python3 - <<'PY'
+        import json, os, pathlib
+        e=os.environ
+        a=json.loads(pathlib.Path("build/chemistry-provider/artifact.json").read_text())
+        j=json.loads(pathlib.Path("build/chemistry-provider/job.json").read_text())
+        source="bcca91ead26649a9121eb2e888f9343066d1bd8d"
+        assert a["id"]==int(e["ARTIFACT_ID"]) and a["expired"] is False
+        assert a["name"]=="objectshard-chemistry-runtime-"+e["PLATFORM"]+"-46777621374-1"
+        assert a["digest"]=="sha256:"+e["ARTIFACT_SHA256"]
+        assert a["workflow_run"]["id"]==46777621374 and a["workflow_run"]["head_sha"]==source
+        assert j["id"]==int(e["JOB_ID"]) and j["run_id"]==46777621374 and j["run_attempt"]==1
+        assert j["head_sha"]==source and j["status"]=="completed" and j["conclusion"]=="success"
+        assert j["name"]=="Exact candidate runtime "+e["PLATFORM"]
+        PY
+        git merge-base --is-ancestor bcca91ead26649a9121eb2e888f9343066d1bd8d "$GITHUB_SHA"
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: '46777621374'
+        artifact-ids: ${{ matrix.artifact_id }}
+        path: build/chemistry-build
+        merge-multiple: true
+    - name: Verify original runtime and full native input equivalence
+      env:
+        PLATFORM: ${{ matrix.platform }}
+      run: |
+        set -euo pipefail
+        python3 -B tools/pubpres_final_recovery/retained_runtime.py --source "$PWD" --runtime build/chemistry-build/runtime --output "$RUNNER_TEMP/chemistry-binding" --platform "$PLATFORM"
+        cp "$RUNNER_TEMP/chemistry-binding/PUBPRES-NATIVE-INPUT-REUSE.json" build/chemistry-provider/
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: objectshard-chemistry-runtime-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: build/chemistry-build/
+        retention-days: 90
+        if-no-files-found: error
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-chemistry-provider-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: build/chemistry-provider/
+        retention-days: 90
+        if-no-files-found: error
+  linux:
+    name: Focused actual Linux Workbench and Rapier
+    needs: runtimes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: {LIBGL_ALWAYS_SOFTWARE: '1', LP_NUM_THREADS: '2'}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with: {persist-credentials: false, fetch-depth: 0}
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: objectshard-chemistry-runtime-linux-${{ github.run_id }}-${{ github.run_attempt }}
+        path: runtimes
+    - name: Acquire exact engine and source-pinned Rapier
+      run: |
+        set -euo pipefail
+        python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/lfs.json" --allowance-seconds 600
+        chmod +x godot/tools/gentek_reciprocal
+        bash tools/ci/prepare_linux_display.sh
+        python3 tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-chemistry-001-run.json --runtime runtimes/runtime --output "$RUNNER_TEMP/chemistry-graphics"
+    - name: Execute scoped genuine physical assertions
+      run: |
+        xvfb-run -a -s '-screen 0 1920x1200x24 -nolisten tcp' python3 tools/objectshard_chemistry/run_coupled.py --source "$PWD" --runtime runtimes/runtime --engine "$GODOT_EXE" --output "$RUNNER_TEMP/chemistry-focused" --render
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-chemistry-linux-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/chemistry-focused/
+          ${{ runner.temp }}/chemistry-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/lfs.json
+        include-hidden-files: true
+        retention-days: 90
+        if-no-files-found: warn
+  windows:
+    name: Focused Windows Acid ownership continuity
+    needs: runtimes
+    runs-on: windows-2022
+    timeout-minutes: 75
+    defaults: {run: {shell: pwsh}}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with: {persist-credentials: false, fetch-depth: 0}
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with: {python-version: '3.12'}
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: objectshard-chemistry-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+        path: runtimes
+    - name: Acquire pinned engine, Rapier and complete native binding
+      run: |
+        python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/lfs.json" --allowance-seconds 600
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned dependency acquisition failed' }
+        python tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-chemistry-001-run.json --runtime runtimes/runtime --output "$env:RUNNER_TEMP/chemistry-graphics"
+        if ($LASTEXITCODE -ne 0) { throw 'Exact source/runtime/engine binding failed' }
+    - name: Execute only the coupled Acid continuity regression
+      run: |
+        python -B tools/objectshard_chemistry/run_coupled.py --source "$PWD" --runtime runtimes/runtime --engine $env:GODOT_CONSOLE --output "$env:RUNNER_TEMP/chemistry-focused" --render
+        if ($LASTEXITCODE -ne 0) { throw 'Coupled Acid continuity not qualified' }
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-chemistry-windows-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/chemistry-focused/
+          ${{ runner.temp }}/chemistry-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/lfs.json
+        retention-days: 90
+        if-no-files-found: warn

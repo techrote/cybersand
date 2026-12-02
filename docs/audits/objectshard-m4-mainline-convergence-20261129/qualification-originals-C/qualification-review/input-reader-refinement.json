@@ -1,0 +1,6 @@
+{
+  "scope": "Independent data reader refinement only",
+  "change": "Remove unnecessary inequality of differently shaped raw-source/publication objects; positively compare every retained common publication field and exact native instance instead.",
+  "original_reader_preserved": true,
+  "application_execution": false
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "objectshard-independent-query-cleanup-review-v1",
+  "scope": "Actual lifetime reader and ProcessTree with fake Win32 APIs; hosted real Windows process control remains separate",
+  "predecessor": "0a55d5b7e",
+  "reproduced_controls": 3,
+  "predecessor_expected_result": {
+    "tests": 3,
+    "failures": 5,
+    "errors": 1,
+    "explanation": "Three intended controls expose missing closure identities/partial observation handling; the strict handle-inventory cleanup oracle additionally reports every leaked rejected handle."
+  },
+  "corrected_result": {
+    "tests": 39,
+    "failures": 0,
+    "errors": 0
+  },
+  "final_rows_unchanged": true,
+  "final_rows_source_sha256": "bc21916d5974361f545d088daf8928253280bd58947a347e847e455290685443",
+  "implementation_sha256": "498dd33e875846e52e6ae0042b3db4b4f11a4563c704d65ce72c86a3def99ef8",
+  "test_sha256": "8b94f6b96622e810d3ceb7c7bf3c5eee8400d9f230f285efc9d094483b291052",
+  "files": [
+    {
+      "original": "provisional-query-cleanup-before.log",
+      "stored": "provisional-query-cleanup-before.log.gz",
+      "original_sha256": "0c60b6a73dee05200ab6defb4933985abfbe269a60dc79e2266cf3acd9fa1e30",
+      "stored_sha256": "7a344fbe90e8f880d6a29a9bc7905101d4c0f395fce117e00b5e5427f0e63fa7",
+      "original_bytes": 6533,
+      "stored_bytes": 875
+    },
+    {
+      "original": "provisional-query-cleanup-after.log",
+      "stored": "provisional-query-cleanup-after.log.gz",
+      "original_sha256": "4bb27551f5375e32fbd0abe6ea224d46450d994110c1b9367f6dc8c1e7e129be",
+      "stored_sha256": "a745adcff98aa282e4551e6ae72979c1845e82ebcccdbc36d161e98858fabd00",
+      "original_bytes": 6395,
+      "stored_bytes": 1163
+    }
+  ],
+  "physical_owner_accepted": false
+}

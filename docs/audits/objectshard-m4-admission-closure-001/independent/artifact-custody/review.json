@@ -1,0 +1,314 @@
+{
+  "schema": "objectshard-independent-artifact-custody-repair-v1",
+  "provider_run": 46835976224,
+  "original_campaigns": [
+    {
+      "platform": "linux",
+      "artifact_id": 15584281066,
+      "artifact_sha256": "e91ed36ba8fe8ff4834413c9ec9fee480e307df224a9fa77dce84f13887ee836",
+      "artifact_bytes": 13086406,
+      "source": {
+        "source_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+        "source_tree": "dae31463bec356fa20f1923bd8f021f7efa314ce"
+      },
+      "status": "failed",
+      "failures": [
+        "Unexpected case inventory entry",
+        "Unexpected case inventory entry",
+        "Conflicting retained raw evidence",
+        "Unexpected case inventory entry"
+      ],
+      "natural_engine_completions": 18,
+      "semantic_checks": 46594
+    },
+    {
+      "platform": "windows",
+      "artifact_id": 15584088010,
+      "artifact_sha256": "672bb74f4974ff1853382c11a8b9c1000ebde59d29506438248dc5498d50d13f",
+      "artifact_bytes": 9158294,
+      "source": {
+        "source_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+        "source_tree": "dae31463bec356fa20f1923bd8f021f7efa314ce"
+      },
+      "status": "failed",
+      "failures": [
+        "Unexpected case inventory entry",
+        "Unexpected case inventory entry",
+        "Conflicting retained raw evidence",
+        "Unexpected case inventory entry"
+      ],
+      "natural_engine_completions": 18,
+      "semantic_checks": 46779
+    }
+  ],
+  "correction_commit": "92ff455d6a7b9d74c3a70edfa3256ee463870bb9",
+  "diagnosis": [
+    "Three capture producers emitted PNG names outside the strict inventory-NNN- contract.",
+    "Ten admission-scene Fixture instances reused raw names and overwrote earlier bytes; original conflicting hashes correctly refused."
+  ],
+  "correction": [
+    "Monotonic per-process retained-file allocation across Fixture lifetimes.",
+    "Refuse existing files/directories before opening for write.",
+    "PNG captures use the same original encoded byte path, size and hash receipt."
+  ],
+  "reader_inventory_files_unchanged_from": "30757148f417b980800f2e5015972afe88c5c2fc",
+  "reader_function_sha256": "00555615d155fc1268158eda575219619cab55de41ebcb2148a96574a94c0ba6",
+  "validation": {
+    "actual_godot_writer_checks": 9,
+    "failures": [],
+    "natural_exit": 0,
+    "expected_refusal_errors": 2,
+    "predecessor_v2_failed_assertions": 5,
+    "predecessor_collision_bytes": [
+      0
+    ],
+    "corrected_collision_bytes": [
+      31,
+      41,
+      59
+    ],
+    "reader_negative_controls": [
+      "unscoped PNG",
+      "conflicting identity",
+      "modified bytes"
+    ],
+    "custody_unit_tests": 19,
+    "custody_unit_failures": 0,
+    "both_capture_scripts_actual_godot_parse_exit": 0
+  },
+  "archive": {
+    "path": "originals.tar.gz",
+    "bytes": 2080423,
+    "sha256": "cf33576659db4c9535d8734f2038f8e3f408d0cf44e07a8d0a5750c25cbd5f2b",
+    "members": [
+      {
+        "path": "controls/artifact-writer-final/control.log",
+        "bytes": 4129,
+        "sha256": "4867c03e0a34d5cff6e5e496085160ca86af0ae818e55026c146b781dab8ab47"
+      },
+      {
+        "path": "controls/artifact-writer-final/inventory/writer/inventory-000-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81"
+      },
+      {
+        "path": "controls/artifact-writer-final/inventory/writer/inventory-001-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472"
+      },
+      {
+        "path": "controls/artifact-writer-final/inventory/writer/inventory-002-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e"
+      },
+      {
+        "path": "controls/artifact-writer-final/inventory/writer/inventory-003-capture-control.png",
+        "bytes": 90,
+        "sha256": "af4cef30aee7ee894014f115093d487a8996a30b7493b06b9bfe7e4d283d19c5"
+      },
+      {
+        "path": "controls/artifact-writer-final/negative/inventory-000-collision.bin",
+        "bytes": 3,
+        "sha256": "0bf9bbdf1e20d3b811efe83e62ab49ce4f1ee3815a01de4d6a89920f6f466092"
+      },
+      {
+        "path": "controls/artifact-writer-final/negative/inventory-004-collision.bin",
+        "bytes": 3,
+        "sha256": "0bf9bbdf1e20d3b811efe83e62ab49ce4f1ee3815a01de4d6a89920f6f466092"
+      },
+      {
+        "path": "controls/artifact-writer-final/process-exit.json",
+        "bytes": 1454,
+        "sha256": "41bf43f1625defcb614c40d07891f1786e7c3ac9ae691e1122d15a7b9a5f12c1"
+      },
+      {
+        "path": "controls/artifact-writer-fixed-v2/control.log",
+        "bytes": 4147,
+        "sha256": "44d314b6fddfb0482a683678ee21c86c334036f32e6f64c0ac595dced5149680"
+      },
+      {
+        "path": "controls/artifact-writer-fixed-v2/inventory/writer/inventory-000-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81"
+      },
+      {
+        "path": "controls/artifact-writer-fixed-v2/inventory/writer/inventory-001-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472"
+      },
+      {
+        "path": "controls/artifact-writer-fixed-v2/inventory/writer/inventory-002-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e"
+      },
+      {
+        "path": "controls/artifact-writer-fixed-v2/inventory/writer/inventory-003-capture-control.png",
+        "bytes": 90,
+        "sha256": "af4cef30aee7ee894014f115093d487a8996a30b7493b06b9bfe7e4d283d19c5"
+      },
+      {
+        "path": "controls/artifact-writer-fixed-v2/negative/inventory-000-collision.bin",
+        "bytes": 3,
+        "sha256": "0bf9bbdf1e20d3b811efe83e62ab49ce4f1ee3815a01de4d6a89920f6f466092"
+      },
+      {
+        "path": "controls/artifact-writer-fixed-v2/negative/inventory-004-collision.bin",
+        "bytes": 3,
+        "sha256": "0bf9bbdf1e20d3b811efe83e62ab49ce4f1ee3815a01de4d6a89920f6f466092"
+      },
+      {
+        "path": "controls/artifact-writer-fixed/control.log",
+        "bytes": 4129,
+        "sha256": "9e8f0bd12fe9fba3a623a07f377185a7e9f4a184dcf39e92f2535d6348c05e0c"
+      },
+      {
+        "path": "controls/artifact-writer-fixed/inventory/writer/inventory-000-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81"
+      },
+      {
+        "path": "controls/artifact-writer-fixed/inventory/writer/inventory-001-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472"
+      },
+      {
+        "path": "controls/artifact-writer-fixed/inventory/writer/inventory-002-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e"
+      },
+      {
+        "path": "controls/artifact-writer-fixed/inventory/writer/inventory-003-capture-control.png",
+        "bytes": 90,
+        "sha256": "af4cef30aee7ee894014f115093d487a8996a30b7493b06b9bfe7e4d283d19c5"
+      },
+      {
+        "path": "controls/artifact-writer-fixed/negative/inventory-004-collision.bin",
+        "bytes": 3,
+        "sha256": "0bf9bbdf1e20d3b811efe83e62ab49ce4f1ee3815a01de4d6a89920f6f466092"
+      },
+      {
+        "path": "controls/artifact-writer-fixed/reader-replay.json",
+        "bytes": 1336,
+        "sha256": "91f18b8e56c711fda78b74dc8d6c2afd48fda838d07b6e0105f5e97e461a9d97"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor-v2/control.log",
+        "bytes": 3717,
+        "sha256": "d952444b4691e6eb5a569757cdbce097d70ee64e26f63c4801b54c3af6faa739"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor-v2/inventory/writer/inventory-000-capture-control.png",
+        "bytes": 90,
+        "sha256": "af4cef30aee7ee894014f115093d487a8996a30b7493b06b9bfe7e4d283d19c5"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor-v2/inventory/writer/inventory-000-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor-v2/negative/inventory-000-collision.bin",
+        "bytes": 1,
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor-v2/negative/inventory-001-collision.bin",
+        "bytes": 3,
+        "sha256": "0bf9bbdf1e20d3b811efe83e62ab49ce4f1ee3815a01de4d6a89920f6f466092"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor/control.log",
+        "bytes": 3375,
+        "sha256": "c80246339ba9c70c5a497231e5fc47501e6fb397285b1862ee0e1740d09753bd"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor/inventory/writer/inventory-000-capture-control.png",
+        "bytes": 90,
+        "sha256": "af4cef30aee7ee894014f115093d487a8996a30b7493b06b9bfe7e4d283d19c5"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor/inventory/writer/inventory-000-stored-materials.bin",
+        "bytes": 3,
+        "sha256": "66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor/negative/inventory-000-collision.bin",
+        "bytes": 1,
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor/negative/inventory-000-directory.bin",
+        "bytes": 1,
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      {
+        "path": "controls/artifact-writer-predecessor/negative/inventory-001-collision.bin",
+        "bytes": 3,
+        "sha256": "0bf9bbdf1e20d3b811efe83e62ab49ce4f1ee3815a01de4d6a89920f6f466092"
+      },
+      {
+        "path": "linux/provider-job.json",
+        "bytes": 175501,
+        "sha256": "cf973cb27378a98dab9e384faa01c273d54c601ddb4bb9af3313fafd7d8acf82"
+      },
+      {
+        "path": "linux/resilience-focused/FOCUSED-QUALIFICATION.json",
+        "bytes": 28958568,
+        "sha256": "daac6a65b8f41ab5fe8196a301eed291cc86688b076b0401ba3c3971cabb34e1"
+      },
+      {
+        "path": "linux/resilience-focused/test_object_shard_m4_admission_scenes.log",
+        "bytes": 624385,
+        "sha256": "e7e3ddbdca31afdb9109a72280defc4371a34a565e43ea24d43c8ed1d0285a2a"
+      },
+      {
+        "path": "linux/resilience-focused/test_object_shard_m4_lava_continuity.log",
+        "bytes": 326772,
+        "sha256": "2e598653336090620234a73970875b53c5072b293aed886b1cecddd2337757cf"
+      },
+      {
+        "path": "linux/resilience-focused/test_object_shard_m4_obstruction_release.log",
+        "bytes": 349461,
+        "sha256": "d93538770b066e4b54a368a6770317c01c189508749858ea0b751b35d8f21f14"
+      },
+      {
+        "path": "linux/resilience-focused/test_object_shard_m4_repeated_corrosion.log",
+        "bytes": 1215738,
+        "sha256": "46e833a21f04cd61b5a51a03932b99f0308bb51cd74d21538b4dc65d4266b25a"
+      },
+      {
+        "path": "windows/provider-job.json",
+        "bytes": 196111,
+        "sha256": "f0a4ccc968b67f21e8bb85e530d8c085c4eb903c9e4438f45074d1b9397db337"
+      },
+      {
+        "path": "windows/resilience-focused/FOCUSED-QUALIFICATION.json",
+        "bytes": 28915760,
+        "sha256": "2a226bf2657b64b58bb8c92a15f8cc368bbd957952c165a5651f1933c405f688"
+      },
+      {
+        "path": "windows/resilience-focused/test_object_shard_m4_admission_scenes.log",
+        "bytes": 643544,
+        "sha256": "5a532b314e4d9a3cc514fa71a8e1b11eb2832cb02d80997f79848d6963cfd9b0"
+      },
+      {
+        "path": "windows/resilience-focused/test_object_shard_m4_lava_continuity.log",
+        "bytes": 331694,
+        "sha256": "24569392e9bdd8bb31bcb50a94b6e6bebbcaa849c0e3056b39a9180338093f1d"
+      },
+      {
+        "path": "windows/resilience-focused/test_object_shard_m4_obstruction_release.log",
+        "bytes": 350056,
+        "sha256": "6a56da38033f5031822c3effadc5132c84cb37d6cdab3a059141db1ff34611a9"
+      },
+      {
+        "path": "windows/resilience-focused/test_object_shard_m4_repeated_corrosion.log",
+        "bytes": 1274458,
+        "sha256": "e9a5cb4be792a6aa9443a931a58c1e333bcdb844c10cb2fd434063fb719e4eeb"
+      }
+    ]
+  },
+  "scope": "Original failed manifests, four affected logs per platform, provider log text, and writer controls. Additional complete provider raw payloads remain identified by ZIP digest; chemistry and dynamics audits preserve their separately inspected graphical/inventory originals. Synthetic control PNG is only a byte-writer test.",
+  "disposition": "Both source307 campaigns remain FAILED. Population/package/extracted stages did not execute. Corrected complete fresh-source qualification is required.",
+  "physical_owner_accepted": false
+}

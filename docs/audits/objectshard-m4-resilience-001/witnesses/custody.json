@@ -1,0 +1,32 @@
+{
+  "schema": "objectshard-m4-resilience-owner-witness-custody-v1",
+  "records": [
+    {
+      "name": "lava",
+      "file": "lava-issue803-text.json",
+      "source_issue": "https://github.com/techrote/cybersand/issues/803",
+      "captured_utc": "2026-11-30T03:05:54Z",
+      "original_upload_sha256": "9383f0b6fbf36c1f7de28f27d77c31b3bd73dd721d5e2bafaf26b0605ce07d63",
+      "original_upload_bytes": 15780,
+      "extracted_text_sha256": "9383f0b6fbf36c1f7de28f27d77c31b3bd73dd721d5e2bafaf26b0605ce07d63",
+      "extracted_text_bytes": 15780,
+      "byte_identity_to_upload_claimed": false,
+      "exact_replay_checkpoint": false,
+      "matches_reported_original_hash_and_size": true
+    },
+    {
+      "name": "water",
+      "file": "water-issue803-text.json",
+      "source_issue": "https://github.com/techrote/cybersand/issues/803",
+      "captured_utc": "2026-11-30T03:45:04Z",
+      "original_upload_sha256": "cae6e2936babd43a98bc916f1e4a13d313db47cb4972db3cb98e00f1ad9985b5",
+      "original_upload_bytes": 18522,
+      "extracted_text_sha256": "cae6e2936babd43a98bc916f1e4a13d313db47cb4972db3cb98e00f1ad9985b5",
+      "extracted_text_bytes": 18522,
+      "byte_identity_to_upload_claimed": false,
+      "exact_replay_checkpoint": false,
+      "matches_reported_original_hash_and_size": true
+    }
+  ],
+  "scope": "Fenced JSON text reconstructed from authenticated issue body, preserving number literals and final LF. Each reconstructed byte sequence exactly matches its reported original upload SHA-256 and size. No separate original-attachment download or complete replay checkpoint was supplied."
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "objectshard-native-cold-cleanup-exception-review-v1",
+  "application": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "status": "confirmed source-level exceptional cleanup limitation; no new runtime reproduction",
+  "source": {
+    "implementation": {
+      "path": "tools/ci/strata3_cold_launcher.py",
+      "blob": "f3b4f5454b639350c24cd9f5989c5771a8c76045",
+      "sha256": "0a40b8c862885c8f7395a089699ca1badda44758a1a13cacd2152b701a6f7a2e",
+      "bytes": 48573
+    },
+    "controls": {
+      "path": "tools/ci/test_strata3_cold_launcher.py",
+      "blob": "a131df4bd0a5be601e1609160bc19a03c90e82ce",
+      "sha256": "d68eb4d5318afd9c56c2361458659b9d9f0eb0f833230ba0828e92544465126a",
+      "bytes": 26785
+    }
+  },
+  "finding": [
+    "kill_owned_tree first calls process.kill() through the held Popen root if it is still running (343-346).",
+    "Before its per-child loop begins, admitted_lifetime_rows invokes reader.final_rows and materializes the complete list (332-338,353).",
+    "Reader.final_rows raises on GetProcessTimes failure, GetExitCodeProcess failure or a held-identity mismatch; it does not return a partial list (246-250,294-308).",
+    "Therefore one unreadable retained admitted lifetime can prevent every per-child termination attempt in that cleanup invocation, and skip that invocation's final root wait (353-360).",
+    "A later cleanup attempt can succeed if the read error is transient. There is no guaranteed best-effort continuation to other admitted children when that error persists."
+  ],
+  "retained_authority": [
+    "The root uses its held Popen process authority, not a numeric taskkill tree traversal.",
+    "The intended child population remains the identities in ProcessTree.latest; each reached child termination rechecks creation time on the newly opened handle.",
+    "Rejected provisional handles are retired after sampling; the identified issue concerns a read failure on an admitted retained identity, not renewed authority over rejected or recycled processes.",
+    "No native World, material inventory, geometry, Rapier ownership, application code or M4 policy is changed by this finding."
+  ],
+  "failure_and_green_scope": [
+    "execute_launcher catches the failure and attempts cleanup; cleanup exceptions are recorded (463-467).",
+    "Its finally block attempts resource/lifetime receipts and all held query-handle closures, recording errors rather than treating them as success (469-496). Handle closure is attempted; universal successful closure is not inferred.",
+    "The terminal gate requires no failure, no timeout and exit zero (497). validate_execution additionally requires an empty cleanup_errors list and every admitted lifetime naturally exited zero (551-571).",
+    "This source path does not convert an admitted lifetime read error into a green qualification. Existing successful observations remain evidence for the paths actually reached, not proof of complete exceptional cleanup.",
+    "The current original module/launcher receipt bytes remain separately pending independent admission; provider success is not substituted for those bytes."
+  ],
+  "control_scope": [
+    "Exact committed controls cover rejected older/PID-reuse handles, post-sample provisional retirement, normal admitted live-root/child cleanup, strict refusal of admitted live/nonzero children, and a mocked cleanup error during tree-constructor failure.",
+    "No committed control in this inspected file injects a final-read error on one admitted held handle and proves subsequent admitted-child termination.",
+    "No actual admitted-final-read-error injection was executed in this thread; this finding is read-only control-flow analysis of the exact committed sources.",
+    "No external P2 severity, claimed external experiment, frequency, historical failure attribution or new passing execution is adopted."
+  ],
+  "disposition": "Retain this bounded cleanup limitation with Draft/HOLD and no merge. No source edit, execution, new test, commit or ref mutation was performed."
+}
