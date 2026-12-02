@@ -772,6 +772,9 @@ func refresh_observation() -> Dictionary:
 		"motor_torque": _motor_torque, "kick_active": _kick_time > 0.0, "track_speed": _belt_omega * float(definition.wheel_radius),
 		"chassis_speed": velocity.dot(pose.x), "slip_ratio": slip / float(maxi(1, contacts)),
 		"contact_count": contacts, "normal_load_estimate": load, "traction_force_model": _applied_traction,
+		# Reconstructed poses do not fabricate a controller contact sample.
+		# This describes the last completed turn, not a fresh paused-world ray.
+		"contact_observation_valid": _completed_tick > 0 and _completed_tick == _tick,
 		"body_count": _physical_body_count(), "joint_count": _joints.size() + (_linked_track.joint_count() if _linked_track != null else 0),
 		"track_lab": _linked_track.observation() if _linked_track != null else (_raycast_track.diagnostics() if _raycast_track != null else {}),
 		"ray_queries": _ray_queries, "mechanics_usec": _last_step_usec,

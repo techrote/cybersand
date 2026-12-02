@@ -432,3 +432,20 @@ The surface-frame specimen establishes its bounded combined route and native
 relocations. Local component evidence does not establish native platform parity,
 actual cargo conservation, full large-world traversal, owner handling quality
 or GPU pacing.
+
+### Completed contact observation validity
+
+The vehicle observation now distinguishes unmeasured contact caches from a real
+completed turn with zero contacts. `contact_observation_valid` is false after
+construction or semantic reconstruction and whenever a requested controller turn
+has not completed its Rapier step; it becomes true only when the completed and
+requested tick counters agree and at least one turn has completed. Centipede
+requires both section observations to be valid. Paused refreshes neither cast
+new rays nor mark the cached sample measured.
+
+The focused `test_mechanogenesis_observation.gd` fixture passes 26 checks and four
+actual Rapier turns for Scout and Centipede. It covers constructor and restored
+paused frames, requests preceding completion, genuine airborne zero traction,
+renewal on the next completed turn, rear-only reconstruction invalidating the
+Centipede aggregate, and full retirement. This is an observation contract;
+mechanical forces and semantic pose reconstruction are unchanged.
