@@ -100,18 +100,25 @@ func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Er
 		var instance_id: int = definition.instance_id
 		identities[instance_id] = true
 		var rig: Variant = prepared_rigs[actor_slot]
-		if not rig is Object or not is_instance_valid(rig) or not rig.has_method("bodies") \
+		if typeof(rig) != TYPE_OBJECT or not is_instance_valid(rig) or rig.is_queued_for_deletion() or not rig.has_method("bodies") \
 			or not rig.has_method("collision_rects"): return ERR_INVALID_DATA
 		var supplied_bodies: Variant = rig.bodies()
-		if not supplied_bodies is Array or supplied_bodies.is_empty() or supplied_bodies.size() > 8: return ERR_INVALID_DATA
+		if not is_instance_valid(rig) or rig.is_queued_for_deletion() or not supplied_bodies is Array \
+			or supplied_bodies.is_empty() or supplied_bodies.size() > 8: return ERR_INVALID_DATA
 		var rig_bodies: Array = supplied_bodies.duplicate()
 		actor_offsets.append(body_index)
 		actor_counts.append(rig_bodies.size())
 		actor_ids.append(instance_id)
 		for part: int in range(rig_bodies.size()):
+			# A provider may retire another provider or registered part from a
+			# callback. Validate lifetime before type tests and every callout:
+			# GDScript's type test on a freed Object raises instead of returning false.
+			if not is_instance_valid(rig) or rig.is_queued_for_deletion() or body_index >= _body_rids.size() \
+				or not is_instance_valid(rig_bodies[part]) or not rig_bodies[part] is RigidBody2D \
+				or rig_bodies[part].is_queued_for_deletion() or rig_bodies[part].get_rid() != _body_rids[body_index]: return ERR_INVALID_DATA
 			var rectangles: Variant = rig.collision_rects(part)
-			if body_index >= _body_rids.size() or not rig_bodies[part] is RigidBody2D \
-				or not is_instance_valid(rig_bodies[part]) or rig_bodies[part].get_rid() != _body_rids[body_index] \
+			if not is_instance_valid(rig) or rig.is_queued_for_deletion() or not is_instance_valid(rig_bodies[part]) \
+				or rig_bodies[part].is_queued_for_deletion() or rig_bodies[part].get_rid() != _body_rids[body_index] \
 				or not rectangles is Array or rectangles.is_empty() or rectangles.size() > 8 \
 				or first + rectangles.size() - 1 > Capacity.MAX_BODIES: return ERR_INVALID_DATA
 			for rect: Variant in rectangles:
