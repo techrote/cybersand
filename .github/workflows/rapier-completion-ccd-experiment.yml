@@ -1,0 +1,95 @@
+name: Rapier completion guarded CCD experiment
+
+on:
+  push:
+    branches: [research/rapier-completion-003-relative-ccd-experiment]
+    paths:
+      - 'research/rapier-backend-repair-001/**'
+      - '.github/workflows/rapier-completion-ccd-experiment.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rapier-completion-ccd-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux
+            library: libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          - os: windows-2022
+            platform: windows
+            library: libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare locked compiler and verified engine
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.98.0 --profile minimal
+          if [ '${{ matrix.platform }}' = linux ]; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends --yes libclang-dev clang
+            curl --fail --location --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          else
+            curl --fail --location --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          fi
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/rapier-ccd-completion')
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a') as stream:
+              stream.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Build unchanged selected repaired control from this source
+        id: baseline
+        run: python research/rapier-backend-repair-001/build.py --variant production-repair --workspace "$RUNNER_TEMP/rapier-baseline" --output build/rapier-ccd-completion/baseline --godot "$GODOT_BIN" --target-cache "$RUNNER_TEMP/rapier-target-cache"
+      - name: Build isolated guarded CCD successor from the same source
+        id: candidate
+        run: python research/rapier-backend-repair-001/build_relative_ccd_experimental.py --variant experimental-relative-ccd --workspace "$RUNNER_TEMP/rapier-candidate" --output build/rapier-ccd-completion/candidate --godot "$GODOT_BIN" --target-cache "$RUNNER_TEMP/rapier-target-cache" --baseline-manifest build/rapier-ccd-completion/baseline/rapier-build.json
+      - name: Verify actual-addon crossings, thin walls, negative controls and retirement
+        if: always() && steps.candidate.outcome == 'success'
+        run: python research/rapier-backend-repair-001/ccd_completion.py --godot "$GODOT_BIN" --baseline build/rapier-ccd-completion/baseline --candidate build/rapier-ccd-completion/candidate --baseline-source "$GITHUB_SHA" --candidate-source "$GITHUB_SHA" --output build/rapier-ccd-completion/addon-differential
+      - name: Run unchanged 162-observation backend boundary oracle
+        if: always() && steps.candidate.outcome == 'success'
+        run: python research/rapier-backend-repair-001/run.py --godot "$GODOT_BIN" --library "build/rapier-ccd-completion/candidate/${{ matrix.library }}" --output build/rapier-ccd-completion/original-162 --label guarded-ccd-experiment --library-origin source-build --expect boundary-repair
+      - name: Qualify raw-core historical and excluded-domain controls
+        if: always() && steps.candidate.outcome == 'success'
+        run: python research/rapier-backend-repair-001/ccd_completion_core.py --godot "$GODOT_BIN" --baseline build/rapier-ccd-completion/baseline --candidate build/rapier-ccd-completion/candidate --baseline-source "$GITHUB_SHA" --candidate-source "$GITHUB_SHA" --baseline-workspace "$RUNNER_TEMP/rapier-baseline" --candidate-workspace "$RUNNER_TEMP/rapier-candidate" --target-cache "$RUNNER_TEMP/rapier-target-cache" --output build/rapier-ccd-completion/core-differential
+      - name: Measure fresh-process ABBA costs with raw timings retained
+        if: always() && steps.candidate.outcome == 'success'
+        run: python research/rapier-backend-repair-001/ccd_completion_cost.py --godot "$GODOT_BIN" --baseline build/rapier-ccd-completion/baseline --candidate build/rapier-ccd-completion/candidate --baseline-source "$GITHUB_SHA" --candidate-source "$GITHUB_SHA" --output build/rapier-ccd-completion/cost
+      - name: Retain exact experiment builds, failures, raw observations and timing samples
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-completion-ccd-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-ccd-completion/
+          retention-days: 90
+          if-no-files-found: error
