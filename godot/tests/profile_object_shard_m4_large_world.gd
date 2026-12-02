@@ -67,6 +67,43 @@ func _settle(label: String) -> bool:
 	return f.expect(ticks>=120 and ticks<=481 and actual=={"owned":requested,"awake":0},
 		"large-World population naturally sleeps within the declared opportunity")
 
+func _settled_window(label: String) -> bool:
+	if not await _window(label): return false
+	return f.expect(result[label].cohorts.size()==1 and result[label].cohorts.has("%d/0"%requested) \
+		and _actual_counts()=={"owned":requested,"awake":0},
+		"complete large-World settled window retains natural sleeping population")
+
+func _physical_poses() -> Dictionary:
+	# Explicit boundary observations stay outside all timed windows.
+	var poses: Dictionary={}
+	for id: int in f.runtime().bridge.bodies:
+		var body: Dictionary=f.runtime().bridge.bodies[id]
+		var actual: Transform2D=PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+		poses[id]={"rid":body.rid.get_id(),"geometry_revision":body.geometry_revision,
+			"x":actual.origin.x,"y":actual.origin.y,"rotation":actual.get_rotation(),
+			"sleeping":bool(PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_SLEEPING))}
+	return poses
+
+func _mixed_motion(before: Dictionary, after: Dictionary, old_sleepers: Dictionary) -> bool:
+	var falling: int=0
+	var retained: int=0
+	for id: int in before:
+		if not f.expect(after.has(id) and before[id].rid==after[id].rid \
+			and before[id].geometry_revision==after[id].geometry_revision,
+			"large-World mixed motion preserves actual RID and installed geometry"): return false
+		if old_sleepers.has(id):
+			retained+=1
+			if not f.expect(before[id].sleeping and after[id].sleeping \
+				and old_sleepers[id].rid==after[id].rid,
+				"prior natural sleeper remains physically owned beside released fragments"): return false
+		else:
+			falling+=1
+			if not f.expect(float(after[id].y)-float(before[id].y)>4.0,
+				"newly detached high fragment actually falls in the shared physical World"): return false
+	result["mixed_physical_response"]={"before":before,"after":after,"prior_sleepers":old_sleepers,
+		"falling_fragments":falling,"retained_sleepers":retained}
+	return f.expect(falling==6 and retained==6,"mixed physical witness includes all twelve actual owners")
+
 func _exercise() -> bool:
 	if not await _install(): return false
 	result["recipe_sha256"]=JSON.stringify(Array(Setup.rectangles(f.bench.applied).runs)).sha256_text()
@@ -83,19 +120,23 @@ func _exercise() -> bool:
 	requested=6
 	if not await _release(0,6): return false
 	if not await _window("six_active"): return false
+	if not f.expect(result.six_active.cohorts.has("6/6"),"six-body active window actually observes all six awake"): return false
 	if not await _settle("six_sleep_opportunity"): return false
-	if not await _window("six_settled"): return false
+	if not await _settled_window("six_settled"): return false
 	result["six_inventory"]=await f.validate_quantity_ledger()
+	var old_sleepers: Dictionary=_physical_poses()
 	requested=12
 	if not await _release(6,12): return false
 	result["mixed_actual_before"]=_actual_counts()
+	var mixed_before: Dictionary=_physical_poses()
 	if not f.expect(result.mixed_actual_before=={"owned":12,"awake":6},
 		"six newly released actual bodies coexist with six natural sleepers"): return false
 	if not await _window("twelve_mixed_release"): return false
 	if not f.expect(result.twelve_mixed_release.cohorts.has("12/6"),
 		"measured native publications include the mixed awake and sleeping population"): return false
+	if not _mixed_motion(mixed_before,_physical_poses(),old_sleepers): return false
 	if not await _settle("twelve_sleep_opportunity"): return false
-	if not await _window("twelve_settled"): return false
+	if not await _settled_window("twelve_settled"): return false
 	if not await _mutate_population(): return false
 	if not await _window("twelve_post_mutation"): return false
 	f.validate_physics()
