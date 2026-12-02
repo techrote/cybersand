@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {launchSummary, storageBadge, profileStorageBadge} from './ux_lab.mjs';
+import {launchSummary, storageBadge, profileStorageBadge, STARTUP_NOTICE_DELAY_MS} from './ux_lab.mjs';
 
 test('launch status never infers a native runtime or persistence acknowledgement', () => {
   assert.equal(launchSummary({profile:'compat'}, null).kind, 'loading');
@@ -17,6 +17,18 @@ test('storage availability, protection and checkpoint saves remain distinct', ()
   assert.equal(storageBadge({capabilities:{...caps,web_locks:false}}), 'Storage: downloads available');
   assert.equal(storageBadge({capabilities:{...caps,storage:{available:false}}}), 'Storage: unavailable');
   assert.equal(storageBadge({capabilities:{...caps,storage:{available:true,persisted:true}}}), 'Storage: protected');
+});
+
+test('a delayed launch stays pending and cannot override observed readiness or refusal', () => {
+  assert.equal(STARTUP_NOTICE_DELAY_MS, 30000);
+  const delayed = launchSummary({}, null, {}, true);
+  assert.equal(delayed.kind, 'loading');
+  assert.equal(delayed.heading, 'Waiting for CyberSand');
+  assert.match(delayed.detail, /About.*No profile save/);
+  assert.equal(launchSummary({}, {}, {}, true).kind, 'starting');
+  assert.equal(launchSummary({}, {capabilities:{native_available:true}}, {}, true).kind, 'ready');
+  assert.equal(launchSummary({}, {capabilities:{native_available:false}}, {}, true).kind, 'refused');
+  assert.equal(launchSummary({}, null, {refusal:'Controlled cache'}, true).detail, 'Controlled cache');
 });
 
 test('launch guidance follows observed application context without inferring a profile save', () => {

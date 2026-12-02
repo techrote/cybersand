@@ -54,6 +54,15 @@ Persistent areas instead direct the user to the existing profile status and
 **Save & Menu**. Unknown scenes retain general focus instructions. These messages
 use the existing observer and never infer a profile save from native readiness.
 
+If initial readiness is still unreported after 30 seconds, one polite notice
+points to **Web tools → About** and the original runtime diagnostics. It leaves
+the existing loading progress visible, opens no dialog and performs no reload.
+The deadline is informational; it neither declares an engine failure nor claims
+that loading is continuing. Observed readiness clears only this notice and
+preserves a separate download notice. An observed refusal retains its existing
+priority and explains the failure. Either observation or destruction cancels
+the pending deadline.
+
 Web tools has keyboard-reachable **Display**, **Files**, **Share** and **About**
 sections. On a sufficiently wide window it docks beside the canvas. Smaller
 windows use an explicitly opened, named dialog; background painting is inactive

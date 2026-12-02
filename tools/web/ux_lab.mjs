@@ -1,12 +1,17 @@
 // WEB-UX-EXPERIMENTS-001: opt-in browser presentation, never a simulation owner.
 export const LAB_SCHEMA = 'cybersand-web-ux-lab-v1';
+export const STARTUP_NOTICE_DELAY_MS = 30000;
+const STARTUP_NOTICE = 'CyberSand has not reported that it is ready. Check its startup message, or open Web tools → About for runtime details.';
 
-export function launchSummary(identity, state, bootstrap = {}) {
+export function launchSummary(identity, state, bootstrap = {}, startupDelayed = false) {
   const profile = identity?.profile === 'threaded' ? 'Threaded' : 'Compatibility';
   if (bootstrap.refusal) return {kind: 'refused', profile, heading: 'This version could not start',
     detail: bootstrap.refusal};
-  if (!state) return {kind: 'loading', profile, heading: 'Loading CyberSand',
-    detail: 'The application shows its loading progress below. Your browser profile has not acknowledged a save.'};
+  if (!state) return {kind: 'loading', profile,
+    heading: startupDelayed ? 'Waiting for CyberSand' : 'Loading CyberSand',
+    detail: startupDelayed
+      ? 'Check the application’s startup message below. Open About for runtime details if needed. No profile save has been acknowledged.'
+      : 'The application shows its loading progress below. Your browser profile has not acknowledged a save.'};
   if (state.capabilities?.native_available === false) return {kind: 'refused', profile,
     heading: 'The simulation is unavailable',
     detail: 'Re-extract the complete matching evaluator and use its launcher. Open Browser tools for runtime details.'};
@@ -21,10 +26,12 @@ export function launchSummary(identity, state, bootstrap = {}) {
     heading: 'Workbench is ready',
     detail: 'Click the canvas to use the current tool. P pauses; F2 returns to the launcher. Use Download start for a portable authored start.'};
   return {kind: ready ? 'ready' : 'starting', profile,
-    heading: ready ? 'CyberSand is ready' : 'Starting the simulation',
+    heading: ready ? 'CyberSand is ready' : startupDelayed ? 'Waiting for simulation readiness' : 'Starting the simulation',
     detail: ready
       ? 'Click the simulation for keyboard control. P pauses; F2 returns to the launcher.'
-      : 'Waiting for the application to report its capabilities. Loading does not imply that a profile is saved.'};
+      : startupDelayed
+        ? 'The application has not reported readiness. Check its startup message and open About for runtime details if needed. Loading does not imply that a profile is saved.'
+        : 'Waiting for the application to report its capabilities. Loading does not imply that a profile is saved.'};
 }
 
 export function storageBadge(state) {
@@ -137,6 +144,7 @@ export function mountUXLab({win = window, doc = document, mounts}) {
   let display, files, share;
   let activeSection = 'display', layoutMode = 'closed', lastGeometry = '';
   let viewportRect = null, pendingLayout = 0, barObserver = null;
+  let startupTimer = 0, startupDelayed = false;
   const notify = text => setText(find('#cybersand-ux-notice'), text);
   const findBrowserTools = () => {
     if (browserTools?.isConnected) return browserTools;
@@ -251,7 +259,14 @@ export function mountUXLab({win = window, doc = document, mounts}) {
     observations++;
     // Retain no observer history. No World, filenames or transcript is copied.
     lastState = state;
-    const summary = launchSummary(identity, state, bootstrap);
+    const summary = launchSummary(identity, state, bootstrap, startupDelayed);
+    if (summary.kind === 'ready' || summary.kind === 'refused') {
+      if (startupTimer) win.clearTimeout(startupTimer);
+      startupTimer = 0;
+      startupDelayed = false;
+      // Retire only this notice; a later download or refusal owns its own copy.
+      if (find('#cybersand-ux-notice').textContent === STARTUP_NOTICE) notify('');
+    }
     const badge = profileStorageBadge(state, files?.snapshot?.().recovery?.code);
     const signature = JSON.stringify([summary, badge]);
     if (signature === lastSignature) return;
@@ -326,7 +341,8 @@ export function mountUXLab({win = window, doc = document, mounts}) {
   const api = Object.freeze({schema: LAB_SCHEMA, observe,
     snapshot: () => ({schema: LAB_SCHEMA, enabled: true,
       application_source: identity.source_commit, profile: identity.profile,
-      launch: launchSummary(identity, lastState, bootstrap).kind,
+      launch: launchSummary(identity, lastState, bootstrap, startupDelayed).kind,
+      startup_delayed: startupDelayed,
       panel_open: !panel.hidden, observations, semantic_renders: rendered,
       ui: {active_section: activeSection, layout_mode: layoutMode, viewport: viewportRect},
       display: display?.snapshot?.() || null, files: files?.snapshot?.() || null,
@@ -336,6 +352,9 @@ export function mountUXLab({win = window, doc = document, mounts}) {
       if (destroyed) return;
       destroyed = true;
       if (pendingLayout) win.cancelAnimationFrame(pendingLayout);
+      if (startupTimer) win.clearTimeout(startupTimer);
+      startupTimer = 0;
+      startupDelayed = false;
       barObserver?.disconnect();
       share?.destroy?.(); files?.destroy?.(); display?.destroy?.();
       for (const remove of listeners) remove();
@@ -360,6 +379,16 @@ export function mountUXLab({win = window, doc = document, mounts}) {
     root.dataset.experimentError = String(error?.name || 'Error');
   }
   observe(lastState);
+  if (['loading', 'starting'].includes(root.dataset.launch)) {
+    // One informational deadline, not a readiness poll or engine timeout.
+    startupTimer = win.setTimeout(() => {
+      startupTimer = 0;
+      if (destroyed) return;
+      startupDelayed = true;
+      observe(lastState);
+      if (startupDelayed && !find('#cybersand-ux-notice').textContent) notify(STARTUP_NOTICE);
+    }, STARTUP_NOTICE_DELAY_MS);
+  }
   updateFullscreen();
   on(win, 'pagehide', event => { if (!event.persisted) api.destroy(); });
   return api;

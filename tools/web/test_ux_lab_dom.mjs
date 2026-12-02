@@ -123,6 +123,57 @@ try {
   check('default-route-retains-original-policy-and-controls',await page.evaluate(()=>engineFixture.config.canvasResizePolicy===2&&engineFixture.start_calls===1&&
     !window.CyberSandUXBootstrap&&!window.CyberSandUX&&!window.CyberSandUXFiles&&!document.getElementById('cybersand-ux-lab')&&!!document.getElementById('cybersand-browser-tools')));
   check('default-route-does-not-fetch-ux-modules-or-styles',!requests.some(path=>/\/ux_/.test(path)),{requests:[...requests]});
+  // A separate context owns the controlled clock. The Engine remains the same
+  // labelled fixture; these checks qualify notice lifecycle, not native speed.
+  const startupContext=await browser.newContext({viewport:{width:1600,height:1000}});
+  try {
+    const startupPage=await startupContext.newPage();
+    errors(startupPage);
+    await startupPage.clock.install();
+    const loadPending=async()=>{
+      await startupPage.goto(origin+'/?web_ux=1');
+      await startupPage.waitForFunction(()=>window.CyberSandUX?.snapshot().sharing);
+    };
+    await loadPending();
+    await startupPage.clock.fastForward(31000);
+    check('delayed-startup-is-informational-without-a-forced-dialog',
+      await startupPage.locator('#cybersand-ux-notice').isVisible()&&await startupPage.evaluate(()=>
+        CyberSandUX.snapshot().startup_delayed&&CyberSandUX.snapshot().launch==='loading'&&
+        !CyberSandUX.snapshot().panel_open&&/has not reported.*startup message.*About/.test(document.getElementById('cybersand-ux-notice').textContent)),
+      {scope:'Controlled browser clock and explicit no-runtime startup fixture'});
+    await startupPage.evaluate(()=>fixturePublish());
+    check('observed-ready-retires-the-owned-startup-notice',await startupPage.evaluate(()=>
+      !CyberSandUX.snapshot().startup_delayed&&CyberSandUX.snapshot().launch==='ready'&&
+      document.getElementById('cybersand-ux-notice').textContent===''));
+    await loadPending();
+    await startupPage.evaluate(()=>fixturePublish());
+    await startupPage.clock.fastForward(31000);
+    check('early-ready-cancels-the-pending-startup-deadline',await startupPage.evaluate(()=>
+      !CyberSandUX.snapshot().startup_delayed&&CyberSandUX.snapshot().launch==='ready'&&
+      document.getElementById('cybersand-ux-notice').textContent===''));
+    await loadPending();
+    await startupPage.evaluate(()=>document.getElementById('cybersand-ux-lab').dispatchEvent(new CustomEvent('cybersand-ux-download-requested')));
+    await startupPage.clock.fastForward(31000);
+    await startupPage.evaluate(()=>fixturePublish());
+    check('startup-deadline-and-ready-preserve-a-separate-download-notice',await startupPage.evaluate(()=>
+      /Download requested/.test(document.getElementById('cybersand-ux-notice').textContent)&&
+      !CyberSandUX.snapshot().startup_delayed&&CyberSandUX.snapshot().launch==='ready'));
+    await loadPending();
+    await startupPage.evaluate(()=>{
+      document.getElementById('cybersand-ux-lab').dispatchEvent(new CustomEvent('cybersand-ux-download-requested'));
+      CyberSandPlatform.publish(JSON.stringify({capabilities:{native_available:false}}));
+    });
+    await startupPage.clock.fastForward(31000);
+    check('observed-native-refusal-keeps-priority-over-a-download-notice',await startupPage.evaluate(()=>
+      !CyberSandUX.snapshot().startup_delayed&&CyberSandUX.snapshot().launch==='refused'&&CyberSandUX.snapshot().panel_open&&
+      /Re-extract the complete matching evaluator/.test(document.getElementById('cybersand-ux-notice').textContent)&&
+      !/Download requested/.test(document.getElementById('cybersand-ux-notice').textContent)));
+    await loadPending();
+    await startupPage.evaluate(()=>{window.retiredUX=CyberSandUX;retiredUX.destroy();});
+    await startupPage.clock.fastForward(31000);
+    check('destroy-cancels-a-pending-startup-notice',await startupPage.evaluate(()=>
+      !window.CyberSandUX&&!document.getElementById('cybersand-ux-lab')&&!retiredUX.snapshot().startup_delayed));
+  } finally {await startupContext.close();}
   await page.goto(origin+'/?web_ux=1');
   await page.waitForFunction(()=>window.CyberSandUX?.snapshot().display&&window.CyberSandUX?.snapshot().files&&window.CyberSandUX?.snapshot().sharing);
   check('generated-opt-in-config-precedes-engine',await page.evaluate(()=>engineFixture.config.canvasResizePolicy===0&&engineFixture.start_calls===1&&
