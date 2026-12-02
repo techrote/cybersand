@@ -1,0 +1,349 @@
+{
+  "schema": "objectshard-independent-first-hosted-custody-v1",
+  "source_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+  "source_tree": "dae31463bec356fa20f1923bd8f021f7efa314ce",
+  "workflow_run": 46835976224,
+  "scope": "Original source and Windows fresh build custody; independent static portable command inspection. Subsequent corrected live timing and 19-case source require separate fresh qualification.",
+  "provider_artifacts": [
+    {
+      "artifact_id": 15581859508,
+      "downloaded_zip_sha256": "76a327e43b4b9d2118e2a1da4bd94a51a5df7ee2e45b2b1d59418501399d0433",
+      "downloaded_zip_bytes": 29848,
+      "crc": "passed",
+      "members": [
+        {
+          "path": "compiler-wrapper.log",
+          "bytes": 118,
+          "sha256": "4368fdb066ecbfcd64bff04903b6a5375c6cf07c9cabf3b88d0340d71238c5a9",
+          "retained_in_audit": true
+        },
+        {
+          "path": "linux-custody.log",
+          "bytes": 115,
+          "sha256": "aeb1e9274688bc90d272232e737f6bc2a0b8c7e9afc8da2d9c6d35490260944e",
+          "retained_in_audit": true
+        },
+        {
+          "path": "dependency-root.log",
+          "bytes": 105,
+          "sha256": "2a29496bffe04f6f1461395b786f69281e1aeda071794b2febf7d8c1b4927915",
+          "retained_in_audit": true
+        },
+        {
+          "path": "material-compatibility.json",
+          "bytes": 28596,
+          "sha256": "462f6ff2953d7a4efa454dc944570ae2b09086ec9c8330521f8c214423f3afa4",
+          "retained_in_audit": true
+        },
+        {
+          "path": "material-compiler.json",
+          "bytes": 82,
+          "sha256": "bc00bbaa8af2e9783c6242fdca6a311bfd422d439248b0952bf8c94199f76acc",
+          "retained_in_audit": true
+        },
+        {
+          "path": "native-parity.log",
+          "bytes": 40965,
+          "sha256": "9f8180401ebcf2d2c8969e649945dae9a8daad17404885b93042baa5cd812c70",
+          "retained_in_audit": true
+        },
+        {
+          "path": "native-parity.json",
+          "bytes": 40965,
+          "sha256": "9f8180401ebcf2d2c8969e649945dae9a8daad17404885b93042baa5cd812c70",
+          "retained_in_audit": true
+        },
+        {
+          "path": "provider.json",
+          "bytes": 280,
+          "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f",
+          "retained_in_audit": true
+        },
+        {
+          "path": "request.json",
+          "bytes": 1112,
+          "sha256": "351b926a466f0d968e599b8a5192cb0baf6a65c7a622877c78c67aea34ffba09",
+          "retained_in_audit": true
+        },
+        {
+          "path": "rerun-custody.log",
+          "bytes": 109,
+          "sha256": "05c37d405adca48ae5617af0a04449e46b33cf3d0d72b3de25a810a6bf81361c",
+          "retained_in_audit": true
+        },
+        {
+          "path": "retained-production-provenance.exit",
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "retained_in_audit": true
+        },
+        {
+          "path": "retained-production-provenance.json",
+          "bytes": 6244,
+          "sha256": "f8bb217ef9a92d9e90337180876fe72f746a0a4e1f605840e3e74743e68a9c18",
+          "retained_in_audit": true
+        },
+        {
+          "path": "source.txt",
+          "bytes": 41,
+          "sha256": "344c14d81106d236833d6919fe8a08d1d8a86bd8eef48a9ac63d3061d3a9353e",
+          "retained_in_audit": true
+        },
+        {
+          "path": "tree.txt",
+          "bytes": 41,
+          "sha256": "03f919393cc47bb13c026717534b31a997c5b4b7ad6f2f10d2654d3042102017",
+          "retained_in_audit": true
+        },
+        {
+          "path": "windows-custody.log",
+          "bytes": 149,
+          "sha256": "1b052dcb7738d1aec9a5e7e0823f097da208310e01009099eb48c0d2db8b7b03",
+          "retained_in_audit": true
+        }
+      ]
+    },
+    {
+      "artifact_id": 15583210652,
+      "downloaded_zip_sha256": "0f87781cc609425789dee4cf5f90ebf432768335abbadcefae95216550d3df90",
+      "downloaded_zip_bytes": 2832525,
+      "crc": "passed",
+      "members": [
+        {
+          "path": "godot-cpp.log",
+          "bytes": 60046,
+          "sha256": "ec7dbddd6e0213ebdf1aff310c8a66de21d2c4444f97ff00ecfa757cc6ea9ee1",
+          "retained_in_audit": true
+        },
+        {
+          "path": "runtime/GODOT-CPP-BUILD.log",
+          "bytes": 60046,
+          "sha256": "ec7dbddd6e0213ebdf1aff310c8a66de21d2c4444f97ff00ecfa757cc6ea9ee1",
+          "retained_in_audit": true
+        },
+        {
+          "path": "runtime/GODOT-CPP-BUILD.sh",
+          "bytes": 6957,
+          "sha256": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+          "retained_in_audit": true
+        },
+        {
+          "path": "runtime/GODOT-CPP-CXX.sh",
+          "bytes": 770,
+          "sha256": "6f0fe037fbff10470be5f6861f5a1e06b9e37ea4638839ed9bc326c440ef4bd2",
+          "retained_in_audit": true
+        },
+        {
+          "path": "runtime/GODOT-CPP-DEPENDENCY.json",
+          "bytes": 277485,
+          "sha256": "c3243a7f172e6a366a2ce7d8329e01a82658f23fb299d7087bc10c32b87232c2",
+          "retained_in_audit": true
+        },
+        {
+          "path": "runtime/PUBPRES-RUNTIME.json",
+          "bytes": 17428,
+          "sha256": "be9220b97ca248d6319cb8a2809ec2efbb4db90818566fc3cef8da1b5e48b95d",
+          "retained_in_audit": true
+        },
+        {
+          "path": "runtime/build.log",
+          "bytes": 2275,
+          "sha256": "3b77b9cf689f8dc8e2ebb704c00ea47b81a32db83f0a297e17cbfaab6311a2ef",
+          "retained_in_audit": true
+        },
+        {
+          "path": "runtime/cybersand_native.windows.x86_64.dll",
+          "bytes": 7435264,
+          "sha256": "ca00a0cd612e08895de888f9a4104edccbb7033a358ac1b414d5299f0524f400",
+          "retained_in_audit": false
+        }
+      ]
+    }
+  ],
+  "windows_build_replay": {
+    "schema": "objectshard-independent-hosted-native-custody-v1",
+    "run_id": 46835976224,
+    "artifact_id": 15583210652,
+    "artifact_sha256": "0f87781cc609425789dee4cf5f90ebf432768335abbadcefae95216550d3df90",
+    "source_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+    "source_tree": "dae31463bec356fa20f1923bd8f021f7efa314ce",
+    "runtime_sha256": "ca00a0cd612e08895de888f9a4104edccbb7033a358ac1b414d5299f0524f400",
+    "runtime_bytes": 7435264,
+    "source_input_count": 128,
+    "source_input_mismatches": [],
+    "build_log_verified": true,
+    "toolchain_drift_allowed": false,
+    "production_runtime_promotion": false,
+    "scope": "Independent original Windows build ZIP and source-input verification; actual loaded module and graphical execution remain separate pending gates."
+  },
+  "retained_production_guard": {
+    "status": "failed",
+    "exit_code": 1,
+    "error_count": 24,
+    "changed_inputs_per_platform": 12,
+    "errors": [
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_native_cell_world.cpp",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_native_cell_world.hpp",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_object_shard_lab.cpp",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_object_shard_lab.hpp",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/include/cybersand/material_lifecycle.hpp",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/include/cybersand/object_shard_coordinator.hpp",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/include/cybersand/object_shard_mutation.hpp",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/include/cybersand/world.hpp",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/object_shard_coordinator.cpp",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/object_shard_fire.inc",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/world.cpp",
+      "Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/world_quantity.inc",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_native_cell_world.cpp",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_native_cell_world.hpp",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_object_shard_lab.cpp",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_object_shard_lab.hpp",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/include/cybersand/material_lifecycle.hpp",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/include/cybersand/object_shard_coordinator.hpp",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/include/cybersand/object_shard_mutation.hpp",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/include/cybersand/world.hpp",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/object_shard_coordinator.cpp",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/object_shard_fire.inc",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/world.cpp",
+      "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/world_quantity.inc"
+    ],
+    "disposition": "Preserved strict production publication refusal; fresh candidate overlays are independently built and do not promote committed runtime pointers."
+  },
+  "portable_commands": {
+    "classification": "static source review; actual Windows execution remains separate",
+    "source_inputs_sha256": {
+      "tools/objectshard_resilience/package.py": "b99d2831b84d9807fd0072700b59c54f95803f5fa8d7ab5b91d9ccf98a9c4dd2",
+      "tools/objectshard_resilience/launcher.py": "94de6a9760c5cb5347555311047e53d975bdad15b576d89caa156f5c91f62114",
+      "tools/objectshard_resilience/extracted.py": "c3a9c7c28eafe85845d93238902a0cddcfc198031ad6915c6a233d493bf31093",
+      "tools/objectshard_mainline/launcher.py": "5c28eea83d4d5a42e349bc0a654f68da6c14393322b8c9543c6cf294ed41719f",
+      "tools/ci/ramcache_strata_lab_package.py": "9be6ede7f93c3a54d89b003a6590a17ef2dc6548ec043cc59b4a33f6b9fdfad8",
+      "tools/package_materials_lab_candidate.py": "8ea2b2c4994b2f473e1cc1b85c4ba19f8c953ea6f53d75b7a13d5170d46db2a9"
+    },
+    "findings": [
+      "All owner launch, Verify Evaluator and Collect Results commands explicitly invoke package-relative dependencies/python/python.exe.",
+      "Launcher PATH selects bundled Python/Git/compiler and Windows system directories; inherited authoring and Git overrides are removed.",
+      "Collector uses the bundled Python standard library and only bounded explicit local diagnostic files.",
+      "No previous evaluator or installed Python/compiler/SDK is required after complete ZIP extraction.",
+      "CI Python bootstraps the independent reader. Actual shipped commands and the subsequent full focused replay explicitly use the shipped interpreter."
+    ]
+  },
+  "archive": {
+    "path": "originals.tar.gz",
+    "sha256": "d0ccbec557e0ad1831766f0d7acb9a3538f9d0490f3fc13c33e08fb1c004bb77",
+    "bytes": 160462,
+    "members": [
+      {
+        "path": "source/compiler-wrapper.log",
+        "bytes": 118,
+        "sha256": "4368fdb066ecbfcd64bff04903b6a5375c6cf07c9cabf3b88d0340d71238c5a9"
+      },
+      {
+        "path": "source/dependency-root.log",
+        "bytes": 105,
+        "sha256": "2a29496bffe04f6f1461395b786f69281e1aeda071794b2febf7d8c1b4927915"
+      },
+      {
+        "path": "source/linux-custody.log",
+        "bytes": 115,
+        "sha256": "aeb1e9274688bc90d272232e737f6bc2a0b8c7e9afc8da2d9c6d35490260944e"
+      },
+      {
+        "path": "source/material-compatibility.json",
+        "bytes": 28596,
+        "sha256": "462f6ff2953d7a4efa454dc944570ae2b09086ec9c8330521f8c214423f3afa4"
+      },
+      {
+        "path": "source/material-compiler.json",
+        "bytes": 82,
+        "sha256": "bc00bbaa8af2e9783c6242fdca6a311bfd422d439248b0952bf8c94199f76acc"
+      },
+      {
+        "path": "source/native-parity.json",
+        "bytes": 40965,
+        "sha256": "9f8180401ebcf2d2c8969e649945dae9a8daad17404885b93042baa5cd812c70"
+      },
+      {
+        "path": "source/native-parity.log",
+        "bytes": 40965,
+        "sha256": "9f8180401ebcf2d2c8969e649945dae9a8daad17404885b93042baa5cd812c70"
+      },
+      {
+        "path": "source/provider.json",
+        "bytes": 280,
+        "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+      },
+      {
+        "path": "source/request.json",
+        "bytes": 1112,
+        "sha256": "351b926a466f0d968e599b8a5192cb0baf6a65c7a622877c78c67aea34ffba09"
+      },
+      {
+        "path": "source/rerun-custody.log",
+        "bytes": 109,
+        "sha256": "05c37d405adca48ae5617af0a04449e46b33cf3d0d72b3de25a810a6bf81361c"
+      },
+      {
+        "path": "source/retained-production-provenance.exit",
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "path": "source/retained-production-provenance.json",
+        "bytes": 6244,
+        "sha256": "f8bb217ef9a92d9e90337180876fe72f746a0a4e1f605840e3e74743e68a9c18"
+      },
+      {
+        "path": "source/source.txt",
+        "bytes": 41,
+        "sha256": "344c14d81106d236833d6919fe8a08d1d8a86bd8eef48a9ac63d3061d3a9353e"
+      },
+      {
+        "path": "source/tree.txt",
+        "bytes": 41,
+        "sha256": "03f919393cc47bb13c026717534b31a997c5b4b7ad6f2f10d2654d3042102017"
+      },
+      {
+        "path": "source/windows-custody.log",
+        "bytes": 149,
+        "sha256": "1b052dcb7738d1aec9a5e7e0823f097da208310e01009099eb48c0d2db8b7b03"
+      },
+      {
+        "path": "windows-runtime/godot-cpp.log",
+        "bytes": 60046,
+        "sha256": "ec7dbddd6e0213ebdf1aff310c8a66de21d2c4444f97ff00ecfa757cc6ea9ee1"
+      },
+      {
+        "path": "windows-runtime/runtime/GODOT-CPP-BUILD.log",
+        "bytes": 60046,
+        "sha256": "ec7dbddd6e0213ebdf1aff310c8a66de21d2c4444f97ff00ecfa757cc6ea9ee1"
+      },
+      {
+        "path": "windows-runtime/runtime/GODOT-CPP-BUILD.sh",
+        "bytes": 6957,
+        "sha256": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1"
+      },
+      {
+        "path": "windows-runtime/runtime/GODOT-CPP-CXX.sh",
+        "bytes": 770,
+        "sha256": "6f0fe037fbff10470be5f6861f5a1e06b9e37ea4638839ed9bc326c440ef4bd2"
+      },
+      {
+        "path": "windows-runtime/runtime/GODOT-CPP-DEPENDENCY.json",
+        "bytes": 277485,
+        "sha256": "c3243a7f172e6a366a2ce7d8329e01a82658f23fb299d7087bc10c32b87232c2"
+      },
+      {
+        "path": "windows-runtime/runtime/PUBPRES-RUNTIME.json",
+        "bytes": 17428,
+        "sha256": "be9220b97ca248d6319cb8a2809ec2efbb4db90818566fc3cef8da1b5e48b95d"
+      },
+      {
+        "path": "windows-runtime/runtime/build.log",
+        "bytes": 2275,
+        "sha256": "3b77b9cf689f8dc8e2ebb704c00ea47b81a32db83f0a297e17cbfaab6311a2ef"
+      }
+    ]
+  },
+  "physical_owner_accepted": false,
+  "mainline_merge_authorized": false
+}

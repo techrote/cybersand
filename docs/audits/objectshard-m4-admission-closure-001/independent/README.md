@@ -1,6 +1,8 @@
 # Independent admission development evidence
 
-This directory retains original Linux development observations from Specialist C.
+This directory retains independent observations from Specialist C. The original
+development corpus below uses Linux; separately identified hosted build evidence
+is retained under `hosted-first/`.
 It does not qualify the final hosted Windows package or grant physical owner
 acceptance. `review.json` identifies each original file, its stored representation,
 both SHA256 digests and its byte counts. Gzip transport is deterministic and
@@ -98,3 +100,33 @@ are rebound by specimen and original basename, so the archive can be inspected
 from a fresh directory without editing its original receipts. The short
 `matrix-deadline-control.gd` additionally exercises expired and pending bounds
 in actual Godot while preserving the ordinary 300-second operation allowance.
+
+## First hosted source and Windows build custody
+
+The first hosted campaign uses exact source
+`30757148f417b980800f2e5015972afe88c5c2fc`. Independent downloads of source artifact
+15581859508 and Windows build artifact 15583210652 match the provider digests and
+pass ZIP CRC checks. All 128 native build inputs match that committed source;
+the actual 7,435,264-byte DLL and original build log match their recorded hashes.
+The pinned toolchain allows no drift. This is build custody, with graphical and
+extracted application execution separately required.
+
+The strict retained-production provenance guard still fails on twelve changed
+inputs per platform. Its original exit status, all 24 errors and source records
+are preserved without reinterpretation. The separately built candidate runtime
+does not update or qualify the committed production runtime pointers.
+
+Static inspection confirms the complete package's launch, verification and
+collection commands explicitly invoke its bundled Python and restrict tool
+lookup to its own dependencies and Windows system paths. The diagnostic
+collector needs only that bundled standard library. CI's installed Python
+bootstraps the independent reader; shipped commands and its focused replay use
+the packaged interpreter. Actual extracted execution remains a separate gate.
+
+`hosted-first/originals.tar.gz` retains the exact source and build receipt/log
+members, with independent byte identities and scope in its adjacent review.
+The runtime DLL is identified there and remains in the provider runtime archive
+and eventual owner package instead of being duplicated in this evidence corpus.
+The later corrected live timing panel and nineteenth diagnostics case require
+their own fresh source qualification; these first-campaign records are retained
+as their original 18-case-source evidence.
