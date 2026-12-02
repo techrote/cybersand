@@ -279,6 +279,50 @@ leaves cells unchanged and respects the query bound. Its full route uses the
 ordinary integrated runtime with native terrain conservation and semantic
 progress checks, rather than replacing the bank with a rigid test plane.
 
+## Ordinary vehicle family qualification
+
+`test_mechanogenesis_catalogue.gd` constructs every catalogue entry through the
+ordinary Machinery runtime, including actual implements, stowed support feet,
+stock and the two-section Centipede. It uses the original Mechanical Proving
+Ground apron. Each machine receives six seconds of preparation, three seconds
+at half forward drive, three seconds of finite braking, the matching reverse
+command and another three seconds of braking. The Excavator receives the same
+bounded compact Carry target as the ordinary operator control. No body pose,
+material or mass is changed during the physical sequence.
+
+A frozen-source development sample completed 8,640 coupled turns and 85 checks.
+Its [complete phase summaries and source identities](catalogue-control-development.json)
+precede the optional Excavator rear-counterweight and dry-carrier catalogue
+profile. They establish mechanically distinct ordinary machines, rather than
+calling bare-chassis component results a family qualification:
+
+| Vehicle | Actual assembly mass | Forward distance in three seconds | Reverse distance | Mean pose speed during final second of first brake |
+| --- | ---: | ---: | ---: | ---: |
+| Scout | 3.00 | 64.91 | −64.91 | 0.014 |
+| Mammoth | 16.00 | 38.87 | −38.88 | 0.085 |
+| Terraformer | 7.98 | 32.81 | −32.74 | 0.009 |
+| Excavator | 13.50 | 26.66 | −26.52 | 0.644 |
+| Atlas | 24.00 | 28.21 | −24.77 | 0.276 |
+| Proteus | 6.50 | 53.58 | −53.60 | 0.136 |
+| Centipede | 6.60 | 47.64 | −47.64 | 0.0002 |
+| Amphibian | 5.00 | 50.12 | −50.12 | 0.012 |
+
+Distances are cells, speed is cells/s and mass is authored model mass. The
+fixture checks forward/reverse progress against each machine's finite rated
+speed, preserves fitted/equipment mass, enforces native work and per-contact
+friction limits, and confirms absent contacts cannot provide traction. It
+retires the actual rigid bodies, joints and native World, checks source files
+remain unchanged for the whole run, and records platform-selected runtime
+binary hashes. The Centipede keeps the eighteen-query six-station bound.
+
+Stopping is qualified as bounded progress, not universal complete quiescence:
+all machines remain below one cell/s in the measured final braking window and
+move less than six additional cells. Separate `fully_settled_stop` fields use
+the stricter 0.15 cells/s criterion. Excavator and Atlas retain an unsettled first
+braking window in this sample; Excavator also misses the strict final reverse
+stop. Powered implement reaction remains present. This fixture makes no cargo
+transport, slope-capacity, aquatic handling or owner-GPU performance claim.
+
 ## Executable qualification
 
 `godot/tests/pixeltanks/test_mechanogenesis_locomotion.gd` requires the selected
@@ -314,6 +358,7 @@ godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltan
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_ballast.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_surface_frames.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_soil_mobility.gd
+godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_catalogue.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_tracks.gd
 godot --headless --audio-driver Dummy --path godot --script res://track_lab/tests/test_raycast_track.gd
 ```
@@ -323,6 +368,7 @@ Set `CYBERSAND_MECHANOGENESIS_TRAVERSAL_REPORT` for the traversal receipt.
 Set `CYBERSAND_MECHANOGENESIS_BALLAST_REPORT` for the finite-stock receipt.
 Set `CYBERSAND_MECHANOGENESIS_SURFACE_REPORT` for the native surface/route receipt.
 Set `CYBERSAND_MECHANOGENESIS_SOIL_MOBILITY_REPORT` for material-bed mobility and the explicit loaded-Sand stopping limit.
+Set `CYBERSAND_MECHANOGENESIS_CATALOGUE_REPORT` for the actual ordinary vehicle-family fixture.
 The principal's final source-bound campaign owns platform and combined results.
 The surface-frame specimen establishes its bounded combined route and native
 relocations. Local component evidence does not establish native platform parity,
