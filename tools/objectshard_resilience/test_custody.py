@@ -58,6 +58,8 @@ class FocusedEvidence(unittest.TestCase):
         self.assertEqual(run_focus.qualification_profile(run_focus.CLOSURE_CASES), 'admission-closure')
         self.assertEqual(run_focus.CLOSURE_CASES['test_object_shard_m4_admission_scenes'],
                          'objectshard-m4-admission-scenes-v1')
+        self.assertEqual(run_focus.CLOSURE_CASES['test_object_shard_m4_reconstruction_refusal'],
+                         'objectshard-m4-reconstruction-refusal-v1')
         incomplete = dict(run_focus.CLOSURE_CASES)
         incomplete.pop('test_object_shard_m4_acid_severance')
         with self.assertRaisesRegex(Exception, 'Unknown qualification selection'):

@@ -50,6 +50,7 @@ CLOSURE_CASES = {
     'test_object_shard_m4_obstruction_release': 'objectshard-m4-obstruction-release-v1',
     'test_object_shard_m4_lava_continuity': 'objectshard-m4-lava-continuity-v1',
     'test_object_shard_m4_admission_scenes': 'objectshard-m4-admission-scenes-v1',
+    'test_object_shard_m4_reconstruction_refusal': 'objectshard-m4-reconstruction-refusal-v1',
 }
 PROFILES = {'resilience': CASES, 'admission-save': ADMISSION_CASES,
             'admission-closure': CLOSURE_CASES}
