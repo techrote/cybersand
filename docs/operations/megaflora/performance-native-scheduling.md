@@ -181,3 +181,14 @@ filename before this diagnostic copy was separated. That historical source hash
 is retained unchanged. The follow-up restores the ordinary acceptance driver
 exactly and moves the identical measurement logic into the explicitly guarded
 profile driver; no historical result is relabelled as an acceptance run.
+
+## Source-address reuse experiments
+
+The separate [source-admission packet](../../../tools/megaflora_performance/experiments/source-admission/README.md)
+retains two exact coordinate-reuse patches, oracle results and complete raw
+exploratory measurements. Passing source-address and trajectory checks did not
+establish performance suitability: the first variant observed **88.571%**
+heavy-growth retention and **97.643%** full 32,768-tick botanical-forest retention.
+A cursor-based variant had modest positive short samples but remains unselected
+pending complete-work qualification against the stronger A5 kernel. Neither
+patch is part of the ordinary candidate.
