@@ -6,6 +6,7 @@ import json
 import re
 
 import execution_telemetry
+import godot_attempt_custody
 
 
 def sha(value: str) -> str:
@@ -65,17 +66,12 @@ def collect(repository: str, run_id: str, attempt: str, records: list, client) -
         raise ValueError("invalid repository")
     if not re.fullmatch(r"[1-9][0-9]*", run_id or "") or not re.fullmatch(r"[1-9][0-9]*", attempt or ""):
         raise ValueError("invalid run/attempt")
-    jobs = []
-    for page in range(1, 11):
-        payload = client.json(f"/repos/{repository}/actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100&page={page}")
-        batch = payload.get("jobs")
-        if not isinstance(batch, list):
-            raise ValueError("invalid job response")
-        jobs.extend(batch)
-        if len(batch) < 100:
-            break
-    else:
-        raise ValueError("job inventory exceeds bounded collection")
-    rows, unavailable = observations(jobs, records, run_id, attempt)
+    jobs = godot_attempt_custody.actual_jobs(
+        godot_attempt_custody.inventory(client, repository, run_id, "jobs"), run_id, int(attempt))
+    rows, unavailable = [], []
+    for job in jobs:
+        observed, missing = observations([job], records, run_id, str(job["run_attempt"]))
+        rows.extend(observed)
+        unavailable.extend(missing)
     return rows, {"status": "observed", "job_count": len(jobs), "completed_observations": len(rows),
                   "unavailable": unavailable, "limitation": "Currently running collector jobs have no final duration yet."}

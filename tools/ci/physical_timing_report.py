@@ -54,8 +54,8 @@ def rows_from_json(path: Path, run_id: str, attempt: str) -> list[dict]:
         if row.get("role") != "case" or not row.get("name", "").startswith(PREFIXES):
             continue
         result.append({
-            "run_id": payload.get("run_id") or run_id,
-            "run_attempt": payload.get("run_attempt") or attempt,
+            "run_id": identity.get("run_id") or payload.get("run_id") or run_id,
+            "run_attempt": identity.get("run_attempt") or payload.get("run_attempt") or attempt,
             "source_sha": source, "platform": platform, "mode": mode,
             "batch": payload.get("batch", ""),
             "repetition": row.get("repetition", ""),
@@ -180,6 +180,7 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--run-id", default="")
     parser.add_argument("--attempt", default="")
+    parser.add_argument("--source-sha", default="", help="Verify original shard identity against its artifact directory")
     parser.add_argument("--job-log", action="append", type=Path, default=[])
     parser.add_argument("--log-platform", choices=("linux", "windows"))
     args = parser.parse_args()
@@ -188,7 +189,19 @@ def main() -> int:
     files = sorted({p for filename in ("timings.json", "windows-execution.json", "stress-summary.json")
                     for p in args.root.rglob(filename)})
     rows = []
+    identity_errors = []
     for path in files:
+        if args.source_sha:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            identity = payload.get("identity", {}) if path.name == "timings.json" else payload
+            platform_prefix = "linux-godot-shard" if path.name == "timings.json" else "windows-godot-headless"
+            match = re.fullmatch(fr"{platform_prefix}-(\d+)-{re.escape(args.run_id)}-([1-9]\d*)", path.relative_to(args.root).parts[0])
+            source = identity.get("source_sha", identity.get("source_commit"))
+            if (not match or str(identity.get("run_id")) != args.run_id or
+                    str(identity.get("run_attempt")) != match[2] or int(match[2]) > int(args.attempt) or
+                    identity.get("shard_index") != int(match[1]) or source != args.source_sha):
+                identity_errors.append({"path": str(path), "reason": "foreign_shard_identity"})
+                continue
         rows.extend(rows_from_json(path, args.run_id, args.attempt))
     for path in args.job_log:
         rows.extend(historical_log_rows(path, args.log_platform, args.run_id, args.attempt))
@@ -198,11 +211,11 @@ def main() -> int:
     emit(args.output / "physical-timing-distributions.csv", DISTRIBUTION_FIELDS, summary)
     (args.output / "summary.json").write_text(
         json.dumps({"sources": [str(p) for p in files], "count": len(rows),
-                    "distributions": summary}, indent=2, sort_keys=True) + "\n",
+                    "distributions": summary, "identity_errors": identity_errors}, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     print(f"Physical timing: {len(rows)} observations from {len(files)} JSON sources")
-    return int(not rows)
+    return int(not rows or bool(identity_errors))
 
 
 if __name__ == "__main__":
