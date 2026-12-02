@@ -70,6 +70,35 @@ class TimingAdmission(unittest.TestCase):
         self.assertEqual(result["p50_ms"], .002)
 
 
+class DamagePhaseEvidence(unittest.TestCase):
+    def rows(self):
+        return [dict(tick=str(tick), native_ns="1000", visited_cells="1" if tick in (1, 5, 7) else "0",
+                     active_blocks_after="1" if tick in (1, 5, 7) else "0", active_chunks_after="1",
+                     scheduled_cores="1", observed_workers="1") for tick in range(1, 10)]
+
+    def event(self):
+        return dict(kind="cut", before_tick=5, changed_flora_cells=3,
+                    rect=[2, 2, 3, 1], direct_edit_block_wakes=None)
+
+    def test_damage_phase_keeps_quiet_gap_until_final_return_to_rest(self):
+        value = timing.damage_analysis(self.rows(), [self.event()])
+        self.assertEqual(value["consecutive_pre_cut_rest_ticks"], 3)
+        self.assertEqual(value["return_to_final_rest_tick"], 8)
+        self.assertEqual(value["phases"]["response_until_final_rest"]["ticks"], 3)
+        self.assertEqual(value["phases"]["active_response"]["ticks"], 2)
+        self.assertEqual(value["phases"]["final_post_cut_rest"]["ticks"], 2)
+        self.assertIsNone(value["direct_edit_block_wakes"])
+
+    def test_no_cut_has_no_invented_damage_result(self):
+        self.assertIsNone(timing.damage_analysis(self.rows(), []))
+
+    def test_unsettled_final_tick_cannot_claim_return_to_rest(self):
+        rows = self.rows(); rows[-1]["visited_cells"] = "1"
+        value = timing.damage_analysis(rows, [self.event()])
+        self.assertIsNone(value["return_to_final_rest_tick"])
+        self.assertEqual(value["phases"]["final_post_cut_rest"]["ticks"], 0)
+
+
 class PortableRuntimeCustody(unittest.TestCase):
     def bundle(self, root):
         sources = dict(apparatus_path=timing.APPARATUS.as_posix(), apparatus_sha256="same apparatus")

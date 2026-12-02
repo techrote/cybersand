@@ -93,7 +93,7 @@ remain the responsibility of `compare.py`, and the original 95% material gate
 and complete inherited botanical campaign remain independently mandatory.
 
 Every build exports `portable-native/manifest.json` and the exact control and
-candidate binaries. `--build-only --compiler cl` creates this source-bound
+candidate binaries. `--build-only --compiler cl --static-runtime` creates this source-bound
 Windows bundle without claiming runtime qualification. A sealed evaluator may
 ship those files, these two Python modules and its existing Python runtime:
 
@@ -112,3 +112,37 @@ campaign files and cross-checks fresh GitHub artifact metadata. It explicitly
 lists original archive-only binaries/captures that were not downloaded again.
 Its hardware analysis keeps the three registered jobs separate, preserves the
 AMD failure, and does not infer cache misses, frequency or hosted contention.
+
+The damage analysis separates growth before the recorded cut, the complete
+post-cut interval, active response, the entire response through the last active
+tick, and the final settled tail. Quiet gaps before later activity remain inside
+the response interval. It records consecutive pre-cut rest, actual removed
+cells, return-to-rest tick and peak simultaneous active chunk/block counts. Those
+counts are not a unique touched-region census or a measured activation radius.
+Windows process RSS is reported unavailable; Unix runs retain each child
+process's OS peak RSS separately from native storage estimates.
+
+## Independent delivery admission and scientific figures
+
+`delivery_contract.py` authenticates the Windows exact report and portable pair
+against their retained Git source, complete case/worker coverage, original
+successful process receipts, committed apparatus, exact MSVC flags and binary
+format/hashes. Matching labels, repeated placeholder cases or a passing Linux
+report cannot supply Windows qualification. Source admission does not substitute
+for executing the downloaded archive or physical owner acceptance.
+
+`atlas.py` rereads lossless tick ledgers before plotting matched phase throughput
+and p99 latency. It retains incomplete cases without manufacturing ratios. Its
+diagnostic contact sheet independently rechecks actual physical and canonical
+snapshot bytes, uses the original native pixels and retains the PPM originals.
+It is explicitly separate from the monumental morphology and graphical atlas.
+Historical figures preserve original AMD failure and epoch-reset tail evidence.
+
+```sh
+python3 tools/megaflora_performance/atlas.py \
+  --timing evidence/matched/report.json --exact evidence/exact/report.json \
+  --historical evidence/historical-recheck.json --output evidence/atlas
+```
+
+Matplotlib and Pillow are required only to render research figures. Neither is
+needed to launch the owner application or execute its bundled native comparison.

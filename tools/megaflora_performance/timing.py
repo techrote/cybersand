@@ -238,6 +238,39 @@ def text(path: Path) -> str:
         return stream.read()
 
 
+def damage_analysis(rows: list[dict], events: list[dict]) -> dict | None:
+    cuts = [event for event in events if event.get("kind") == "cut"]
+    if not cuts:
+        return None
+    if len(cuts) != 1:
+        raise ValueError("Original scale workload must contain at most one recorded cut")
+    cut = cuts[0]
+    tick = cut["before_tick"]
+    before = [row for row in rows if int(row["tick"]) < tick]
+    after = [row for row in rows if int(row["tick"]) >= tick]
+    def active(row):
+        return int(row["visited_cells"]) != 0 or int(row["active_blocks_after"]) != 0
+    quiet_before = 0
+    for row in reversed(before):
+        if active(row):
+            break
+        quiet_before += 1
+    growing = [row for row in after if active(row)]
+    last_active = max((int(row["tick"]) for row in growing), default=tick - 1)
+    response = [row for row in after if int(row["tick"]) <= last_active]
+    settled = [row for row in after if int(row["tick"]) > last_active]
+    return {"cut_tick": tick, "changed_flora_cells": cut["changed_flora_cells"],
+            "cut_rect": cut["rect"], "direct_edit_block_wakes": cut["direct_edit_block_wakes"],
+            "consecutive_pre_cut_rest_ticks": quiet_before,
+            "return_to_final_rest_tick": int(settled[0]["tick"]) if settled else None,
+            "post_cut_peak_active_chunks": max((int(row["active_chunks_after"]) for row in after), default=0),
+            "post_cut_peak_active_blocks": max((int(row["active_blocks_after"]) for row in after), default=0),
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius",
+            "phases": {"pre_cut": window(before), "post_cut": window(after),
+                       "response_until_final_rest": window(response), "active_response": window(growing),
+                       "final_post_cut_rest": window(settled)}}
+
+
 def analyze(directory: Path) -> dict:
     summary_path = directory / "summary.json"
     if not summary_path.is_file():
@@ -271,6 +304,7 @@ def analyze(directory: Path) -> dict:
             "semantic_census": semantic_census, "events": events,
             "all": window(rows), "active": window(active), "rest": window(rest),
             "rest_epoch_wraps": window(wraps), "rest_nonwrap": window(nonwrap),
+            "damage": damage_analysis(rows, events),
             "consecutive_final_rest_ticks": quiet_tail,
             "final_rest_start_tick": len(rows) - quiet_tail + 1 if quiet_tail else None,
             "memory": {key: summary[key] for key in ("pre_growth_owned_storage_estimate_bytes",
@@ -300,26 +334,30 @@ def compare_group(runs: list[dict]) -> dict:
         return result
     result["qualified_comparison"] = True
     result["equal_visited_work"] = len({row["result"]["summary"]["visited_cells"] for row in runs}) == 1
-    for phase in ("all", "active", "rest", "rest_epoch_wraps", "rest_nonwrap"):
-        samples = {role: [row[phase]["ticks_per_second"] for row in values] for role, values in roles.items()}
+    def phase_comparison(select):
+        samples = {role: [select(row)["ticks_per_second"] for row in values] for role, values in roles.items()}
         if any(value is None for values in samples.values() for value in values):
-            result["speedups"][phase] = None
-            continue
+            return None
         # Every phase needs the same observed tick population before timing ratios.
-        same_ticks = len({row["result"][phase]["ticks"] for row in runs}) == 1
+        same_ticks = len({select(row["result"])["ticks"] for row in runs}) == 1
         if not same_ticks:
-            result["speedups"][phase] = {"comparable": False, "reason": "Different active/rest classification"}
-            continue
-        result["speedups"][phase] = {
+            return {"comparable": False, "reason": "Different semantic phase classification"}
+        return {
             "comparable": True,
             "candidate_over_control": statistics.median(samples["candidate"]) / statistics.median(samples["control"]),
             "control_ticks_per_second": samples["control"], "candidate_ticks_per_second": samples["candidate"],
-            "control_p95_ms": [row[phase]["p95_ms"] for row in roles["control"]],
-            "candidate_p95_ms": [row[phase]["p95_ms"] for row in roles["candidate"]],
-            "control_p99_ms": [row[phase]["p99_ms"] for row in roles["control"]],
-            "candidate_p99_ms": [row[phase]["p99_ms"] for row in roles["candidate"]],
-            "control_max_ms": [row[phase]["maximum_ms"] for row in roles["control"]],
-            "candidate_max_ms": [row[phase]["maximum_ms"] for row in roles["candidate"]]}
+            "control_p95_ms": [select(row)["p95_ms"] for row in roles["control"]],
+            "candidate_p95_ms": [select(row)["p95_ms"] for row in roles["candidate"]],
+            "control_p99_ms": [select(row)["p99_ms"] for row in roles["control"]],
+            "candidate_p99_ms": [select(row)["p99_ms"] for row in roles["candidate"]],
+            "control_max_ms": [select(row)["maximum_ms"] for row in roles["control"]],
+            "candidate_max_ms": [select(row)["maximum_ms"] for row in roles["candidate"]]}
+    for phase in ("all", "active", "rest", "rest_epoch_wraps", "rest_nonwrap"):
+        result["speedups"][phase] = phase_comparison(lambda row: row[phase])
+    result["damage_speedups"] = {}
+    if all(row["result"].get("damage") is not None for row in runs):
+        for phase in expected["damage"]["phases"]:
+            result["damage_speedups"][phase] = phase_comparison(lambda row: row["damage"]["phases"][phase])
     return result
 
 
