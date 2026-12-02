@@ -39,7 +39,7 @@ def main():
     sha, write = workloads.sha, workloads.write
     deadline = time.monotonic() + args.wall_budget
     report = {"schema": "cybersand-selected-rapier-coupled-abba/v1",
-              "candidate_source": args.expected_source, "donor": DONOR,
+              "candidate_source": args.expected_source, "apparatus_source": subprocess.check_output(["git","rev-parse","HEAD"],cwd=Path(__file__).resolve().parents[2],text=True).strip(), "donor": DONOR,
               "order": ORDER, "rows": [], "pairs": {}, "complete": False,
               "owner_physical_acceptance": False, "actual_browser_execution": False,
               "scope": "Same-host headless owned session and legacy controls, not graphical frame rate or solver-thread occupancy"}

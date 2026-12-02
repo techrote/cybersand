@@ -668,7 +668,7 @@ func query_scale() -> Dictionary:
 	var points: Array[Vector2] = []
 	var create_start := Time.get_ticks_usec()
 	for i in range(count):
-		var point := Vector2(float(i % 32) * 32.0, float(floori(i / 32.0)) * 32.0)
+		var point := Vector2(float(i % 32) * 32.0, float(floori(i / 32.0)) * 80.0)
 		points.append(point)
 		objects.append(body(shape, point, false))
 	var create_us := Time.get_ticks_usec() - create_start
