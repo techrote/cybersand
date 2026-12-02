@@ -12,6 +12,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import platform
 import shutil
 import statistics
 import subprocess
@@ -100,15 +101,18 @@ def stage(source, candidate, destination, repaired, build):
             "probe_sha256": admission.digest(probe), "inputs": project_inventory(destination)}
 
 
-def summarize(records, profiles):
+def summarize(records, profiles, configurations=CONFIGURATIONS, repetitions=2):
     pairs = {}
     for profile in profiles:
         key = "w%d-%s" % (profile["workers"], profile["id"])
-        groups = {name: [r for r in records if r["configuration"] == name and r["profile_key"] == key] for name in CONFIGURATIONS}
-        valid = all(len(rows) == 2 and all(r["status"] == "pass" for r in rows) for rows in groups.values())
-        pair = {"all_pass": valid, "configurations": {}, "comparisons": {}}
+        groups = {name: [r for r in records if r["configuration"] == name and r["profile_key"] == key] for name in configurations}
+        valid = all(len(rows) == repetitions and {r["attempt"] for r in rows} == set(range(repetitions))
+                    and all(r["status"] == "pass" for r in rows) for rows in groups.values())
+        combined = [row for rows in groups.values() for row in rows]
+        exact = valid and all(bool(row.get("trace_sha256")) for row in combined) and len({row.get("trace_sha256") for row in combined}) == 1
+        pair = {"all_pass": valid, "all_traces_exact": exact, "configurations": {}, "comparisons": {}}
         for name, rows in groups.items():
-            if len(rows) != 2 or any(r["status"] != "pass" for r in rows):
+            if len(rows) != repetitions or any(r["status"] != "pass" for r in rows):
                 continue
             pair["configurations"][name] = {"semantic_ticks_s": statistics.median(r["transaction_steps_per_second"] for r in rows),
                 "setup_us": [r["setup_us"] for r in rows], "retirement_us": [r["teardown_us"] for r in rows],
@@ -117,15 +121,51 @@ def summarize(records, profiles):
         for a, b, label in ((CONFIGURATIONS[0], CONFIGURATIONS[1], "backend_on_legacy"),
                              (CONFIGURATIONS[0], CONFIGURATIONS[2], "owned_on_selected"),
                              (CONFIGURATIONS[1], CONFIGURATIONS[3], "owned_on_repaired"),
+                             (CONFIGURATIONS[0], CONFIGURATIONS[3], "cumulative"),
                              (CONFIGURATIONS[2], CONFIGURATIONS[3], "backend_on_owned")):
+            if a not in groups or b not in groups:
+                continue
             rows = groups[a] + groups[b]
-            comparable = len(rows) == 4 and all(r["status"] == "pass" and bool(r.get("trace_sha256")) for r in rows) and len({r.get("trace_sha256") for r in rows}) == 1
+            comparable = valid and len(rows) == 2 * repetitions and all(r["status"] == "pass" and bool(r.get("trace_sha256")) for r in rows) and len({r.get("trace_sha256") for r in rows}) == 1
             comparison = {"physical_trace_exact": comparable, "timing_comparable": comparable, "control": a, "candidate": b}
             if comparable:
                 comparison["semantic_throughput_ratio"] = pair["configurations"][b]["semantic_ticks_s"] / pair["configurations"][a]["semantic_ticks_s"]
+                controls = {row["attempt"]: row for row in groups[a]}
+                candidates = {row["attempt"]: row for row in groups[b]}
+                ratios = [candidates[index]["transaction_steps_per_second"] / controls[index]["transaction_steps_per_second"] for index in range(repetitions)]
+                comparison["paired_semantic_ratios"] = ratios
+                comparison["paired_ratio_median"] = statistics.median(ratios)
+                comparison["paired_ratio_range"] = [min(ratios), max(ratios)]
             pair["comparisons"][label] = comparison
         pairs[key] = pair
     return pairs
+
+
+def schedule(profiles, configurations, repetitions, ordering):
+    if ordering == "interleaved":
+        for index, profile in enumerate(profiles):
+            for repeat in range(repetitions):
+                order = configurations if repeat % 2 == 0 else tuple(reversed(configurations))
+                for name in order:
+                    yield index * repetitions + repeat, name, profile, repeat
+    else:
+        for repeat in range(repetitions):
+            order = configurations if repeat % 2 == 0 else tuple(reversed(configurations))
+            for index, name in enumerate(order):
+                for profile in profiles if repeat % 2 == 0 else list(reversed(profiles)):
+                    yield repeat * len(configurations) + index, name, profile, repeat
+
+
+def host_context():
+    result = {"platform": platform.platform(), "cpu_count": os.cpu_count(), "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    if hasattr(os, "sched_getaffinity"):
+        result["cpu_affinity"] = sorted(os.sched_getaffinity(0))
+    if hasattr(os, "getloadavg"):
+        result["load_average"] = os.getloadavg()
+    pressure = Path("/proc/pressure/cpu")
+    if pressure.is_file():
+        result["cpu_pressure"] = pressure.read_text()
+    return result
 
 
 def main(argv=None):
@@ -139,10 +179,16 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--profile-set", choices=("smoke", "full"), default="smoke")
     parser.add_argument("--cases", nargs="+", help="Exact registered profile IDs, overriding profile-set")
+    parser.add_argument("--configurations", choices=CONFIGURATIONS, nargs="+", default=list(CONFIGURATIONS))
+    parser.add_argument("--repetitions", type=int, choices=range(2, 13), default=2)
+    parser.add_argument("--ordering", choices=("blocked", "interleaved"), default="blocked")
+    parser.add_argument("--steps", type=int, help="Measured semantic ticks; registered warmup remains unchanged")
     parser.add_argument("--workers", type=int, nargs="+", default=[1, 4])
     parser.add_argument("--wall-budget", type=float, default=5400)
     args = parser.parse_args(argv)
     admission.require(bool(args.workers) and len(args.workers) == len(set(args.workers)) and all(1 <= w <= 32 for w in args.workers), "Invalid native worker set")
+    admission.require(len(set(args.configurations)) == len(args.configurations) and len(args.configurations) >= 2, "At least two distinct configurations required")
+    admission.require(args.steps is None or 30 <= args.steps <= 3600, "Measured steps outside 30..3600")
     root, baseline, output = args.target_root.resolve(), args.baseline_root.resolve(), args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     engine = Path(shutil.which(args.godot) or args.godot).resolve()
@@ -157,11 +203,16 @@ def main(argv=None):
         admission.require(isinstance(extent, list) and len(extent) == 2
                           and all(type(value) is int and 64 <= value <= 2048 for value in extent),
                           "Profile exceeds the native diagnostic_reset extent contract: " + case["id"])
+        if args.steps is not None:
+            case["steps"] = args.steps
     profiles = [dict(case, workers=workers) for workers in args.workers for case in cases]
-    report = {"schema": "cybersand.rapier-production.coupled-matrix.v1", "source": {}, "order": ORDER,
+    configurations = tuple(args.configurations)
+    report = {"schema": "cybersand.rapier-production.coupled-matrix.v1", "source": {}, "configurations": configurations,
+              "ordering": args.ordering, "repetitions": args.repetitions, "host_before": host_context(),
+              "order": [name for repeat in range(args.repetitions) for name in (configurations if repeat % 2 == 0 else tuple(reversed(configurations)))],
               "profiles": profiles, "rows": [], "pairs": {}, "complete": False, "ok": False,
               "scope": manifest["scope"], "owner_physical_acceptance": False, "host_contention_controlled": False,
-              "historical_timing_pooling": False, "expected_processes": len(ORDER) * len(profiles)}
+              "historical_timing_pooling": False, "expected_processes": len(configurations) * args.repetitions * len(profiles)}
     summary = output / "summary.json"
     deadline = time.monotonic() + args.wall_budget
     workloads = load_module(ROOT / "tools/rapier_synthesis/run_workloads.py", "production_matrix_workloads")
@@ -184,7 +235,7 @@ def main(argv=None):
         with tempfile.TemporaryDirectory(prefix="cybersand-production-matrix-") as temp:
             stages = {}
             report["staging"] = {}
-            for name in CONFIGURATIONS:
+            for name in configurations:
                 destination = Path(temp) / name
                 source = baseline if name.startswith("main-") else root
                 report["staging"][name] = stage(source, root, destination, name.endswith("repaired"), build)
@@ -194,33 +245,30 @@ def main(argv=None):
                     result = subprocess.run([str(engine), "--headless", "--audio-driver", "Dummy", "--path", str(destination / "godot"), "--editor", "--quit"], stdout=stream, stderr=subprocess.STDOUT, timeout=600)
                 text = log.read_text(errors="replace")
                 admission.require(result.returncode == 0 and "SCRIPT ERROR:" not in text and "ERROR:" not in text, "Staged project import failed: " + name)
-            attempts = dict.fromkeys(CONFIGURATIONS, 0)
-            for block, name in enumerate(ORDER):
-                current = profiles if block < len(CONFIGURATIONS) else list(reversed(profiles))
-                for profile in current:
-                    remaining = deadline - time.monotonic()
-                    admission.require(remaining > 0, "Campaign wall budget exhausted")
-                    key = "w%d-%s" % (profile["workers"], profile["id"])
-                    directory = output / ("block-%02d-%s" % (block, name)) / ("w%d" % profile["workers"])
-                    directory.mkdir(parents=True, exist_ok=True)
-                    config = dict(profile, backend="legacy" if name.startswith("main-") else "owned")
-                    row = workloads.run(stages[name], engine, directory, config, attempts[name], min(180, remaining))
-                    row.update(configuration=name, profile_key=key, block=block, phase=profile["phase"])
-                    report["rows"].append(row)
-                    write(summary, report)
-                    print(name, key, row["status"], flush=True)
-                attempts[name] += 1
+            for block, name, profile, repeat in schedule(profiles, configurations, args.repetitions, args.ordering):
+                remaining = deadline - time.monotonic()
+                admission.require(remaining > 0, "Campaign wall budget exhausted")
+                key = "w%d-%s" % (profile["workers"], profile["id"])
+                directory = output / ("block-%02d-%s" % (block, name)) / ("w%d" % profile["workers"])
+                directory.mkdir(parents=True, exist_ok=True)
+                config = dict(profile, backend="legacy" if name.startswith("main-") else "owned")
+                row = workloads.run(stages[name], engine, directory, config, repeat, min(180, remaining))
+                row.update(configuration=name, profile_key=key, block=block, phase=profile["phase"], execution_ordinal=len(report["rows"]))
+                report["rows"].append(row)
+                write(summary, report)
+                print(name, key, row["status"], flush=True)
             drift = {}
             for name, initial in report["staging"].items():
                 final = project_inventory(stages[name])
                 drift[name] = sorted(p for p in set(initial["inputs"]) | set(final) if initial["inputs"].get(p) != final.get(p))
             report["source_drift"] = drift
-            report["pairs"] = summarize(report["rows"], profiles)
+            report["pairs"] = summarize(report["rows"], profiles, configurations, args.repetitions)
             report["complete"] = len(report["rows"]) == report["expected_processes"] and not any(drift.values())
-            report["ok"] = report["complete"] and all(p["all_pass"] and all(c["physical_trace_exact"] for c in p["comparisons"].values()) for p in report["pairs"].values())
+            report["ok"] = report["complete"] and all(p["all_pass"] and p["all_traces_exact"] for p in report["pairs"].values())
     except (Exception, SystemExit) as error:
         report["error"] = type(error).__name__ + ": " + str(error)
     finally:
+        report["host_after"] = host_context()
         write(summary, report)
     return 0 if report["ok"] else 1
 
