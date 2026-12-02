@@ -21,9 +21,16 @@ func _run() -> void:
 	f.bench.open_object_shard_controls()
 	var toggle: CheckButton = f.bench._object_shard_recording
 	f.expect(toggle != null and toggle.button_pressed == cli_recording,"ordinary Structures checkbox reflects the actual recording state")
+	f.bench._refresh_object_shard_live_status(Time.get_ticks_msec())
+	var live_text: String = f.bench._object_shard_live_label.text
+	f.expect(live_text.contains("Native ") and live_text.contains("ticks/s") and live_text.contains("substeps/s") \
+		and live_text.contains("Bodies %d"%f.body_count()),"visible Structures status distinguishes actual native and physical counters")
 	# Toggle through the real control's normal signal, without touching the probe.
 	toggle.button_pressed = false
 	f.bench._object_shard_window.hide()
+	var hidden_origin: Dictionary = f.bench._object_shard_live_origin.duplicate(true)
+	f.bench._refresh_object_shard_live_status(Time.get_ticks_msec()+2000)
+	f.expect(f.bench._object_shard_live_origin==hidden_origin,"hidden Structures panel performs no diagnostic sampling")
 	var original_worker: int = f.host.simulation_worker.get_instance_id()
 	var original_native: int = int(f.diagnostics().native_instance_id)
 	var original_generation: int = int(f.frame().world_generation)

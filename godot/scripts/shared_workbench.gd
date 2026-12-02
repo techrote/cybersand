@@ -2309,6 +2309,10 @@ func _refresh_object_shard_live_status(now_ms: int) -> void:
 	# No deep diagnostics, native calls, physics queries or disk writes run here.
 	if _object_shard_window == null or not _object_shard_window.visible or _object_shard_live_label == null:
 		return
+	if not object_shard_m4_port.enabled:
+		_object_shard_live_origin.clear()
+		_object_shard_live_label.text = "Structures are off. Enable on the current canvas or load a start to observe structural physics."
+		return
 	if not _object_shard_live_origin.is_empty() and now_ms-int(_object_shard_live_origin.at)<1000:
 		return
 	var runtime: RefCounted = host.object_shard_m4_runtime
@@ -2346,7 +2350,7 @@ func _refresh_object_shard_live_status(now_ms: int) -> void:
 		awake += int(not shard.get("sleeping",true))
 		rectangles += shard.get("rectangles",PackedInt32Array()).size()/4
 		revision = maxi(revision,int(shard.get("geometry_revision",0)))
-	_object_shard_live_label.text = "Native %.1f ticks/s · physics %.1f substeps/s\nBodies %d · published awake %d / asleep %d · rectangles %d · latest geometry revision %d\nRecent average: native %.2f ms/tick · occupancy %.2f ms/tick · geometry %.2f ms/tick\nRecoveries +%d (%d total) · recovery failures %d · %s" % [
+	_object_shard_live_label.text = "Native %.1f ticks/s · physics %.1f substeps/s\nBodies %d · published awake %d / asleep %d · rectangles %d · max geometry revision %d\nRecent average: native %.2f ms/tick · occupancy %.2f ms/tick · geometry %.2f ms/tick\nRecoveries +%d (%d total) · recovery failures %d · %s" % [
 		native_rate,physics_rate,bodies,awake,bodies-awake,rectangles,revision,native_ms,occupancy_ms,geometry_ms,
 		recovery_delta,runtime.motion_recoveries,runtime.motion_recovery_failures,object_shard_user_status()]
 	_object_shard_live_label.tooltip_text = "One-second observations of completed native publications and actual physical step counters. Costs have different scopes and must not be added. These rates are separate from renderer FPS. Record timings and Save diagnostics for bounded percentiles and exact counters."
