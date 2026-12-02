@@ -26,8 +26,9 @@ jobs:
           mkdir -p build/thermal-archaeology
           git rev-parse HEAD > build/thermal-archaeology/checkout.txt
           node --version > build/thermal-archaeology/node-version.txt
-          sha256sum tools/thermal_archaeology/lab.cjs > build/thermal-archaeology/source.sha256
+          sha256sum tools/thermal_archaeology/lab.cjs tools/thermal_archaeology/extended.cjs > build/thermal-archaeology/source.sha256
           node tools/thermal_archaeology/lab.cjs build/thermal-archaeology
+          node tools/thermal_archaeology/extended.cjs > build/thermal-archaeology/extended-receipt.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -61,6 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           timeout 300 build/thermal-native/probe > build/thermal-native/probe.jsonl 2> build/thermal-native/probe.stderr
+          tail -n 1 build/thermal-native/probe.jsonl
       - name: Execute inherited ownership continuity controls
         if: always()
         run: |
