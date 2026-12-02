@@ -19,10 +19,10 @@ reported as its actual scope, never a complete default-matrix pass.
 
 The frozen native World, physical build, movement checks and retirement recipe
 are inherited. Independent server samples remain outside the timer on both
-variants. They check exact trajectory agreement; every delivered observation is
+variants. They check exact sampled completed-state agreement; every delivered observation is
 also checked against the completed free/sleeping physical state. The campaign
 retains each invocation schedule, payload digest, original process receipt and
-full raw latency sample. Changing demand must preserve the physical trajectory.
+full raw latency sample. Changing demand must preserve sampled physical states and the final completed state. This does not claim observation of every internal solver state.
 
 Deliberate omission and stale-publication controls must fail their physical
 witnesses. An apparatus control deliberately excludes consumer cost from a
@@ -39,7 +39,7 @@ acceptance; a lower publication time does not itself establish a throughput win.
 
 ## Hosted scope and independent readback
 
-The isolated `rapier-production-observation-cost.yml` workflow freezes source
+The first hosted request in `rapier-production-observation-cost.yml` froze source
 `d95db7c36ece51126450d808ea800e7fa751ff2f` against observation-only successor
 `d40027c191358c13080caf7b11c3943c4d307a88`. Both use the exact original
 `8ff43e35fb03c53ec469dced2e7cd9b66a006e41` backend/native archives selected at
@@ -62,3 +62,21 @@ float representation; the corrected reader accepts those configuration values
 without accepting fractional, Boolean or nonfinite schedules. The first run
 remains failed apparatus evidence. This small shared-host run establishes
 measurement execution only; it does not establish a performance improvement.
+
+## Separate batch-transform comparison
+
+The first frozen request remains run `46965942922`, source
+`0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8`, comparing `d95db7c` to `d40027c`.
+Its original archives and ratios are retained separately. The next workflow
+request compares cumulative ownership source
+`0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8` to isolated batch-transform source
+`aef3d52754a73673a754662e26eda14c81bce71a`. Both frozen sources retain the
+same exact `8ff43e35fb03c53ec469dced2e7cd9b66a006e41` runtime inputs. The
+768-process desktop scope, four repetitions, ABBA ordering, thresholds and
+inclusive observation timer are unchanged. This isolates the batching change
+after the mechanical property fences; it does not measure a later backend
+selection or claim final cumulative performance.
+
+Independent readback additionally hashes all final body states and requires
+exact agreement across both sources, all repeats and every observer cadence.
+This uses already-retained results and adds no work to the measured clock.

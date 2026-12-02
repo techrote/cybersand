@@ -63,7 +63,7 @@ def inspect_campaign(root, reference, candidate, apparatus=None):
     actual = [(row['block'],row['configuration'],row['profile_key'],row['attempt']) for row in rows]
     admission.require(actual == expected and len(set(actual)) == len(actual) == report['expected_processes'],
         'Missing, reordered or duplicate observation process')
-    trajectories = {}
+    trajectories, final_states = {}, {}
     checked_ticks = 0
     for row in rows:
         case = row['config']
@@ -73,10 +73,17 @@ def inspect_campaign(root, reference, candidate, apparatus=None):
         admission.require(row['status'] == 'pass' and checked == row['observation_cost'],
             'Observer timing claim differs from original samples')
         trajectories.setdefault((row['configuration'],case['workers'],case['phase'],case['bodies']),set()).add(row['trace_sha256'])
+        final_hash = admission.sha(json.dumps(result['final_bodies'],sort_keys=True,separators=(',',':'),allow_nan=False).encode())
+        # Source variants, independent repeats and all observer cadences must
+        # agree on the final completed state as well as the original sampled
+        # trajectory. This does not claim observation of every solver step.
+        final_states.setdefault((case['workers'],case['phase'],case['bodies']),set()).add(final_hash)
         checked_ticks += case['steps']
     admission.require(all(len(values) == 1 and None not in values for values in trajectories.values())
         and report.get('observer_demand_preserves_trajectory') is True,
         'Observer demand changed the physical trajectory')
+    admission.require(all(len(values) == 1 for values in final_states.values()),
+        'Observer demand or source changed the final completed body state')
     controls = report['negative_controls']
     wanted = {(name,control) for name in original.NAMES
         for control in ('omit_observe','exclude_observe_cost','stale_observe','timed_delay')}
@@ -110,6 +117,8 @@ def inspect_campaign(root, reference, candidate, apparatus=None):
         'apparatus':report['apparatus']['head'],'engine_sha256':report['engine_sha256'],
         'processes':len(rows),'measured_ticks':checked_ticks,'controls_detected':len(controls),
         'profiles':len(profiles),'observer_demand_preserves_trajectory':True,
+        'physical_exactness_scope':'Original sampled completed states plus final completed state; not every internal step',
+        'final_completed_states_exact':True,
         'comparisons':pairs,'owner_physical_acceptance':False,'performance_equivalence_claim':False}
 
 
