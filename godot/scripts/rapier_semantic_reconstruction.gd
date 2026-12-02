@@ -29,6 +29,8 @@ var _retire_requested: bool = false
 var _retirement: Dictionary = {}
 var _retiring_body_ids := PackedInt64Array()
 var _retiring_view_id: int = 0
+var _replacement_witness: Dictionary = {}
+var _transaction_changes: Dictionary = {}
 
 static func _main_thread() -> bool:
 	return OS.get_thread_caller_id() == OS.get_main_thread_id()
@@ -276,6 +278,60 @@ func stage(tree: SceneTree, value: Dictionary) -> Dictionary:
 		"source_generation": copy.source_generation, "source_step": copy.source_step,
 		"executed_steps": _owner.manual_step_count(), "resources": resources()}
 
+static func _changed_ids(before: Array, after: Array) -> Dictionary:
+	var original: Dictionary = {}
+	var proposed: Dictionary = {}
+	for row: Dictionary in before:
+		original[row.id] = row
+	for row: Dictionary in after:
+		proposed[row.id] = row
+	var added := PackedInt64Array()
+	var removed := PackedInt64Array()
+	var changed := PackedInt64Array()
+	for id: int in proposed:
+		if not original.has(id):
+			added.append(id)
+		elif original[id] != proposed[id]:
+			changed.append(id)
+	for id: int in original:
+		if not proposed.has(id):
+			removed.append(id)
+	added.sort()
+	removed.sort()
+	changed.sort()
+	return {"added": added, "removed": removed, "changed": changed}
+
+func stage_transaction(tree: SceneTree, expected: Dictionary, replacement: Dictionary) -> Dictionary:
+	# This is explicit authored structural replacement, not a weakened replay
+	# comparison. The old completed witness and new physical description retain
+	# separate detached authority throughout preparation and activation.
+	if not _main_thread() or _retired or _view != null or tree == null:
+		return {"ok": false, "reason": "lifecycle"}
+	var reason: String = validate(expected)
+	if not reason.is_empty():
+		return {"ok": false, "reason": "witness_" + reason}
+	if int(expected.source_generation) <= 0:
+		return {"ok": false, "reason": "witness_generation"}
+	reason = validate(replacement)
+	if not reason.is_empty():
+		return {"ok": false, "reason": reason}
+	if replacement.source_generation != expected.source_generation or replacement.source_step != expected.source_step or replacement.fixed_delta != expected.fixed_delta:
+		return {"ok": false, "reason": "transaction_source_identity"}
+	var witness: Dictionary = expected.duplicate(true)
+	var result: Dictionary = stage(tree, replacement)
+	if not result.get("ok", false):
+		return result
+	_replacement_witness = witness
+	var bodies: Dictionary = _changed_ids(witness.bodies, _spec.bodies)
+	var joints: Dictionary = _changed_ids(witness.joints, _spec.joints)
+	_transaction_changes = {"added_bodies": bodies.added, "removed_bodies": bodies.removed,
+		"changed_bodies": bodies.changed, "added_joints": joints.added,
+		"removed_joints": joints.removed, "changed_joints": joints.changed}
+	result["replacement_kind"] = "structural"
+	result["changes"] = _transaction_changes.duplicate(true)
+	result["scope"] = "authored mechanical replacement; no native material transfer or conservation proof"
+	return result
+
 func generation() -> int:
 	return _owner.generation() if _main_thread() and _owner != null and not _retired else 0
 
@@ -319,6 +375,8 @@ func advance() -> Dictionary:
 func activate(previous: RefCounted = null, host_boundary: Dictionary = {}) -> Dictionary:
 	if not _main_thread() or _active or _retired or _view == null or _owner == null:
 		return {"ok": false, "reason": "lifecycle"}
+	if not _replacement_witness.is_empty() and previous == null:
+		return {"ok": false, "reason": "previous_required"}
 	var reason: String = _verify_configuration()
 	if reason.is_empty():
 		reason = _verify_prepared_motion()
@@ -330,7 +388,8 @@ func activate(previous: RefCounted = null, host_boundary: Dictionary = {}) -> Di
 			return {"ok": false, "reason": "previous_capture_refused", "detail": prior.get("reason", "")}
 		# Same-step edits are meaningful too. Generation/step equality alone
 		# must never overwrite newly changed velocity, pose, or sleep state.
-		if prior.state != _spec:
+		var expected: Dictionary = _spec if _replacement_witness.is_empty() else _replacement_witness
+		if prior.state != expected:
 			return {"ok": false, "reason": "stale_replacement"}
 	_active = true
 	var previous_retirement: Dictionary = {}
@@ -338,7 +397,9 @@ func activate(previous: RefCounted = null, host_boundary: Dictionary = {}) -> Di
 		previous_retirement = previous.retire()
 	return {"ok": true, "reason": "activated", "generation": generation(),
 		"executed_steps": _owner.manual_step_count(), "previous_retired": previous != null,
-		"previous_retirement": previous_retirement}
+		"previous_retirement": previous_retirement,
+		"replacement_kind": "reconstruction" if _replacement_witness.is_empty() else "structural",
+		"changes": _transaction_changes.duplicate(true)}
 
 static func _same_float32(actual: float, expected: float) -> bool:
 	if actual == expected:
@@ -505,6 +566,8 @@ func retire() -> Dictionary:
 		"terrain": _owner.terrain_resource_accounting() if _owner != null else {},
 		"scope": "owned resource retirement; external memory evidence is separate"}
 	_spec.clear()
+	_replacement_witness.clear()
+	_transaction_changes.clear()
 	_owner = null
 	return _retirement_receipt()
 
