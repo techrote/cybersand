@@ -168,6 +168,8 @@ canonical snapshot bytes through A5 with the local-read oracle enabled.
 | Forest 512×512, 32,768 ticks | 111.691 | 57.786 | **1.9328×** | 111.717 | 57.817 |
 | Fungal 512×512, 8,192 ticks | 2.8776 | 1.6879 | **1.7048×** | 2.8843 | 1.7271 |
 
+![Direct original-to-A5 active computation](evidence/botanical-development/final-direct-active.svg)
+
 Forest active p95 ranges from 21.318–25.403 ms in the two original runs and
 11.702–12.594 ms in A5; active p99 ranges are 26.118–44.701 ms and
 13.839–14.678 ms. Fungal active p95 ranges are 2.271–2.759 ms and
@@ -183,6 +185,8 @@ explained away as cloud noise. They remain in whole-window times, distributions
 and the raw data. The separate B1 native mechanism in the first combined hosted
 checkpoint targets epoch clearing; these A5-only runs cannot establish its
 effect or claim mature-tail closure.
+
+![Complete zero-visit latency tails](evidence/botanical-development/final-direct-rest-tails.svg)
 
 ## Qualification and remaining work
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scientific development figures from the retained matched raw receipts."""
 from pathlib import Path
-import json,statistics
+import csv,gzip,hashlib,json,statistics
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -55,8 +55,74 @@ ax.spines[['top','right']].set_visible(False)
 fig.supxlabel('The unfunded path may preserve an Anchor establishment marker; it is not an unconditional no-write count.',fontsize=9)
 fig.savefig(out/'botanical-work-census.svg',metadata={'Date':None})
 fig.savefig(out/'botanical-work-census.png',dpi=180)
+plt.close(fig)
+
+# Direct original-to-final comparison is a distinct campaign. Do not multiply
+# the independent incremental ratios above into a fabricated cumulative claim.
+direct=out/'campaigns/a5-original-development-abba'
+rows=json.loads((direct/'results.json').read_text())
+cases=[('botanical-forest-512x512','Forest 512×512',47847,32768),
+       ('botanical-fungal-512x512','Fungal 512×512',8323,8192)]
+colors={'original':'#7d536e','a5':'#176b9d'}
+fig,axes=plt.subplots(1,2,figsize=(10.5,5),layout='constrained')
+for ax,(case,label,population,ticks) in zip(axes,cases):
+ selected=[row for row in rows if row['case']==case]
+ values={variant:[row['summary']['active_native_seconds'] for row in selected
+                  if row['variant']==variant] for variant in colors}
+ means={variant:statistics.mean(times) for variant,times in values.items()}
+ for x,(variant,times) in enumerate(values.items()):
+  ax.bar(x,means[variant],color=colors[variant],width=.6,alpha=.83)
+  ax.plot([x-.09,x+.09],times,'o',color='#202020',markersize=5,zorder=3)
+  ax.text(x,max(times)+max(means.values())*.06,f'{means[variant]:.3f} s',ha='center',fontsize=11)
+ ax.set_xticks([0,1],['Original','A5 kernel'])
+ ax.set_ylim(0,max(max(v) for v in values.values())*1.23)
+ ax.set_title(f'{label} — {means["original"]/means["a5"]:.3f}×\n{population:,} botanical cells; {ticks:,} ticks',loc='left',fontsize=11)
+ ax.set_ylabel('Active native seconds, mean of two runs')
+ ax.spines[['top','right']].set_visible(False);ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
+fig.suptitle('Direct original → A5: same observed biological work',x=.02,ha='left',fontweight='bold')
+fig.supxlabel('One-worker ABBA, shared development host. Dots are individual runs, not confidence intervals.\nCounters off; this A5-only comparison excludes the separate B1 epoch-clear mechanism.',fontsize=9)
+fig.savefig(out/'final-direct-active.svg',metadata={'Date':None})
+fig.savefig(out/'final-direct-active.png',dpi=180)
+plt.close(fig)
+
+# Tail curves include every zero-visit tick, including expensive epoch wraps.
+# The complementary empirical distribution keeps rare retained spikes visible.
+fig,axes=plt.subplots(1,2,figsize=(10.5,5.3),layout='constrained')
+for ax,(case,label,population,ticks) in zip(axes,cases):
+ maxima=[]
+ for variant in colors:
+  paths=sorted(direct.glob(case+'-*'+variant+'/'+case+'/ticks.csv.gz'))
+  for repeat,path in enumerate(paths,1):
+   with gzip.open(path,'rt',newline='') as stream:
+    rest=[row for row in csv.DictReader(stream) if int(row['visited_cells'])==0]
+   values=sorted(int(row['native_ns'])/1e6 for row in rest)
+   fractions=[(len(values)-i)/len(values) for i in range(len(values))]
+   ax.plot(values,fractions,color=colors[variant],linestyle='-' if repeat==1 else '--',
+           linewidth=1.4,label=f'{"Original" if variant=="original" else "A5"} run {repeat}')
+   if variant=='a5':
+    maxima.append(max(rest,key=lambda row:int(row['native_ns'])))
+ ax.set_xscale('log');ax.set_yscale('log')
+ ax.set_xlabel('Native duration per zero-visit tick (ms)')
+ ax.set_ylabel('Fraction of rest ticks at or above duration')
+ ax.set_title(label,loc='left',fontweight='bold')
+ ax.spines[['top','right']].set_visible(False);ax.grid(alpha=.2)
+ worst=max(maxima,key=lambda row:int(row['native_ns']))
+ ax.text(.04,.05,f'A5 maximum: {int(worst["native_ns"])/1e6:.3f} ms\ntick {int(worst["tick"]):,}; {worst["scheduled_cores"]} scheduled cores',
+         transform=ax.transAxes,fontsize=9,bbox=dict(facecolor='white',edgecolor='#cccccc',alpha=.9))
+axes[1].legend(loc='upper right',frameon=False,fontsize=9)
+fig.suptitle('Mature-rest tails remain in the A5-only development comparison',x=.02,ha='left',fontweight='bold')
+fig.supxlabel('All zero-visit ticks retained. The worst A5 ticks share tick % 255 == 1 with epoch clearing.\nCadence is observed; magnitude is not explained away as cloud noise. No mature-tail closure is claimed.',fontsize=9)
+fig.savefig(out/'final-direct-rest-tails.svg',metadata={'Date':None})
+fig.savefig(out/'final-direct-rest-tails.png',dpi=180)
+plt.close(fig)
 print('saved figures',out)
 
 # Matplotlib emits trailing blanks inside path data; normalize generated SVG text.
 for svg in out.glob('*.svg'):
     svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
+
+artifacts={p.name:{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+           for p in sorted(out.iterdir()) if p.suffix in ('.svg','.png') or p.name=='render_figures.py'}
+(out/'derived-figures.json').write_text(json.dumps({'schema':'cybersand.megaflora-performance.development-figures.v1',
+ 'scope':'Derived figures only; raw campaign evidence is separately immutable',
+ 'artifacts':artifacts},indent=2,sort_keys=True)+'\n')
