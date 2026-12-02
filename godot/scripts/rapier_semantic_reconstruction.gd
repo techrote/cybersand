@@ -32,6 +32,7 @@ var _retiring_view_id: int = 0
 var _replacement_witness: Dictionary = {}
 var _transaction_changes: Dictionary = {}
 var _retained_terrain_accounting: Dictionary = {}
+var _retiring_world: World2D
 
 static func _main_thread() -> bool:
 	return OS.get_thread_caller_id() == OS.get_main_thread_id()
@@ -351,11 +352,12 @@ func resources() -> Dictionary:
 	var view_count: int = pending_view + int(is_instance_valid(_view))
 	var terrain: Dictionary = _owner.terrain_resource_accounting() if _owner != null else _retained_terrain_accounting
 	var terrain_rids: int = int(terrain.get("registered_bodies", 0)) + int(terrain.get("registered_shapes", 0)) + terrain.get("unreleased", []).size()
+	var retained_worlds: int = int(_retiring_world != null)
 	return {"body_nodes": body_nodes, "joint_rids": _joints.size(), "viewport": view_count,
-		"terrain_rids": terrain_rids,
+		"terrain_rids": terrain_rids, "retained_worlds": retained_worlds,
 		"owner_initialized": _owner != null and _owner.is_initialized(), "active": _active, "retired": _retired,
 		"pending_body_nodes": pending_bodies, "pending_viewports": pending_view,
-		"retirement_complete": _retired and body_nodes == 0 and view_count == 0 and _joints.is_empty() and terrain_rids == 0}
+		"retirement_complete": _retired and body_nodes == 0 and view_count == 0 and _joints.is_empty() and terrain_rids == 0 and retained_worlds == 0}
 
 func observe() -> Dictionary:
 	return _owner.observe() if _main_thread() and _owner != null and not _retired else {}
@@ -544,6 +546,11 @@ func retire() -> Dictionary:
 		_retire_owner_resources()
 		return _retirement_receipt()
 	var before: Dictionary = resources()
+	# Raw terrain RIDs belong to this exact physics space. A refused release
+	# must not let viewport destruction retire the space before those RIDs.
+	# Retain only the World2D resource so unrelated scene nodes still retire.
+	if _view != null:
+		_retiring_world = _view.world_2d
 	_retire_owner_resources()
 	if _view != null:
 		PhysicsServer2D.space_set_active(_view.world_2d.space, false)
@@ -576,6 +583,7 @@ func retire() -> Dictionary:
 
 func _retire_owner_resources() -> void:
 	if _owner == null:
+		_retiring_world = null
 		return
 	_owner.shutdown()
 	_retained_terrain_accounting = _owner.terrain_resource_accounting()
@@ -586,6 +594,7 @@ func _retire_owner_resources() -> void:
 			and int(_retained_terrain_accounting.registered_bodies) == 0 \
 			and int(_retained_terrain_accounting.registered_shapes) == 0:
 		_owner = null
+		_retiring_world = null
 
 func _retirement_receipt() -> Dictionary:
 	var after: Dictionary = resources()
