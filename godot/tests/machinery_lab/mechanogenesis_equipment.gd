@@ -5,6 +5,7 @@ extends SceneTree
 const Equipment = preload("res://scripts/machinery_lab/equipment.gd")
 const Runtime = preload("res://scripts/machinery_lab/machinery_runtime.gd")
 const Bridge = preload("res://scripts/rapier_physics_bridge.gd")
+const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
 const DT: float = 1.0 / 60.0
 var checks: int = 0
 var failures: Array[String] = []
@@ -29,6 +30,7 @@ func _run() -> void:
 		await _hook_case()
 		await _grade_case()
 		await _beveled_mount_case()
+		await _dry_carrier_mass_case()
 	var result: Dictionary = {"suite":"mechanogenesis-equipment-v1", "checks":checks,
 		"failures":failures, "rows":rows, "wall_ms":(Time.get_ticks_usec()-start)/1000.0,
 		"godot":Engine.get_version_info().string, "owner_physically_qualified":false}
@@ -38,6 +40,63 @@ func _run() -> void:
 			var output := FileAccess.open(argument.trim_prefix("--pixeltanks-output="),FileAccess.WRITE)
 			if output != null: output.store_string(JSON.stringify(result)+"\n")
 	quit(0 if failures.is_empty() else 1)
+
+func _dry_carrier_mass_case() -> void:
+	var plain_definition: Dictionary = Definitions.entry("excavator","raycast_virtual")
+	plain_definition.erase("initial_ballast_mass")
+	plain_definition.erase("initial_ballast_offset_x")
+	plain_definition.equipment["carrier_dry_mass"] = plain_definition.chassis_mass
+	var stocked_definition: Dictionary = plain_definition.duplicate(true)
+	stocked_definition.initial_ballast_mass = 4.0
+	stocked_definition.initial_ballast_offset_x = -18.0
+	var equipment_masses: Array[float] = []
+	var assembly_masses: Array[float] = []
+	for definition: Dictionary in [plain_definition,stocked_definition]:
+		var runtime := Runtime.new()
+		root.add_child(runtime)
+		_check(runtime.configure({"definition":definition,"environment":"articulation",
+			"extent":Vector2i(512,512),"workers":1}),"dry carrier: actual matched equipment assembly admitted")
+		if not runtime.active():
+			runtime.free()
+			continue
+		for index: int in range(90): runtime.step({"brake":true},true)
+		_check(not runtime.failed and runtime.tick==90,"dry carrier: complete native and Rapier operation")
+		var mass: float = 0.0
+		for body: RigidBody2D in runtime.equipment.bodies(): mass += body.mass
+		equipment_masses.append(mass)
+		assembly_masses.append(float(runtime.vehicle.refresh_observation().mass))
+		if definition.has("initial_ballast_mass"):
+			var saved: Dictionary = runtime.capture_state()
+			var prior: Object = runtime.world
+			var broken: Dictionary = saved.duplicate(true)
+			broken.equipment.carrier_dry_mass = float(definition.chassis_mass)+4.0
+			_check(not runtime.restore_state(broken) and runtime.world==prior,
+				"dry carrier: contradictory equipment mass rating refuses before live replacement")
+			_check(runtime.restore_state(saved),"dry carrier: loaded fixed-stock assembly reconstructs")
+			var before_mass: float = 0.0
+			for body: RigidBody2D in runtime._bodies: before_mass += body.mass
+			_check(runtime.vehicle.release_ballast(),"dry carrier: fitted stock releases an actual independent body")
+			runtime.step({"brake":true},true)
+			var after_mass: float = 0.0
+			for body: RigidBody2D in runtime._bodies: after_mass += body.mass
+			var after_equipment: float = 0.0
+			for body: RigidBody2D in runtime.equipment.bodies(): after_equipment += body.mass
+			_check(not runtime.failed and is_equal_approx(before_mass,after_mass)
+				and is_equal_approx(after_equipment,mass),"dry carrier: physical release preserves equipment rating and complete owned mass")
+			var released: Dictionary = runtime.capture_state()
+			_check(runtime.restore_state(released),"dry carrier: released stock and original implement masses reconstruct together")
+			rows.append({"case":"fixed_stock_equipment_rating","dry_carrier_mass":definition.chassis_mass,
+				"fitted_stock_mass":4.0,"fitted_stock_mount_x":-18.0,"equipment_mass":mass,
+				"total_before_release":before_mass,"total_after_release":after_mass,"native_ticks":runtime.tick})
+		runtime.close()
+		runtime.free()
+		await process_frame
+	_check(equipment_masses.size()==2 and is_equal_approx(equipment_masses[0],equipment_masses[1]),
+		"dry carrier: fitting counterweight does not manufacture heavier implements")
+	_check(assembly_masses.size()==2 and is_equal_approx(assembly_masses[1]-assembly_masses[0],4.0),
+		"dry carrier: matched assembly mass differs only by its actual fitted stock")
+	_check(not Equipment.validate_spec({"kind":"excavator","carrier_dry_mass":NAN}).is_empty(),
+		"dry carrier: nonfinite authored construction rating refuses")
 
 func _beveled_mount_case() -> void:
 	var runtime := Runtime.new()
@@ -60,6 +119,9 @@ func _beveled_mount_case() -> void:
 	var stowed: Dictionary = runtime.equipment.refresh_observation()
 	_check(float(stowed.outriggers[0].extension)<-7.0 and float(stowed.outriggers[1].extension)<-7.0,
 		"mount geometry: finite actual support stroke stows both feet above their mounts")
+	_check(runtime.equipment.configure(runtime.vehicle.chassis_body(),{"kind":"excavator","support_stow_retraction":0.0})==ERR_ALREADY_IN_USE
+		and is_equal_approx(float(runtime.equipment.operation_descriptor().support_stow_retraction),8.0),
+		"mount geometry: refused reconfiguration cannot change an operating support rating")
 	var saved: Dictionary = runtime.capture_state()
 	var prior: Object = runtime.world
 	var broken: Dictionary = saved.duplicate(true)

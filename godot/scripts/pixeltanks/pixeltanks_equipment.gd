@@ -44,6 +44,7 @@ var _grapple_targets: Dictionary = {}
 var _last_tether_reason: String = "not_deployed"
 var _gravity: float = 156.0
 var _half_width: float = 12.0
+var _carrier_dry_mass: float = 1.0
 var _shutting_down: bool = false
 
 
@@ -67,7 +68,8 @@ static func validate_spec(specification: Dictionary) -> String:
 		"max_torque": Vector2(1.0, 100000.0), "actuator_stiffness": Vector2(1.0, 200.0),
 		"actuator_damping": Vector2(0.1, 50.0), "actuator_speed": Vector2(0.1, 3.0),
 		"tether_max_force": Vector2(1.0, 50000.0), "tether_break_force": Vector2(1.0, 100000.0),
-		"gravity": Vector2(0.0, 500.0), "outrigger_mount_outset": Vector2(-2.0, 20.0)}
+		"gravity": Vector2(0.0, 500.0), "outrigger_mount_outset": Vector2(-2.0, 20.0),
+		"carrier_dry_mass": Vector2(0.1,100.0)}
 	for key: String in bounds:
 		if specification.has(key):
 			var value: Variant = specification[key]
@@ -105,6 +107,9 @@ func configure(chassis: RigidBody2D, specification: Dictionary, space: RID = RID
 	_bucket_id = bucket_id
 	_gravity = float(_spec.gravity)
 	_half_width = _chassis_half_extent()
+	# Fixed equipment geometry uses its authored carrier rating. Constructor
+	# ballast changes the physical chassis; it must not grow a heavier boom.
+	_carrier_dry_mass = float(_spec.get("carrier_dry_mass",chassis.mass))
 	_excluded.append(chassis.get_rid())
 	var origin: Transform2D = _pose(chassis)
 	match str(_spec.kind):
@@ -112,7 +117,7 @@ func configure(chassis: RigidBody2D, specification: Dictionary, space: RID = RID
 			var pivot: Vector2 = origin * Vector2(_half_width - 2.0, 1.0)
 			var angle: float = origin.get_rotation()
 			var blade: RigidBody2D = _make_part("blade", pivot + Vector2(8.0, 3.0).rotated(angle),
-				angle, Vector2(3.0, 14.0), maxf(0.25, chassis.mass * 0.14))
+				angle, Vector2(3.0, 14.0), maxf(0.25, _carrier_dry_mass * 0.14))
 			_make_pin("blade", chassis, blade, pivot, Vector2(-1.0, 0.5), 0.0)
 		"excavator", "crane":
 			_build_arm(origin, str(_spec.kind) == "crane")
@@ -190,18 +195,18 @@ func _build_arm(origin: Transform2D, crane: bool) -> void:
 	var boom_length: float = 24.0 if crane else 20.0
 	var boom_end: Vector2 = pivot + Vector2.RIGHT.rotated(boom_angle) * boom_length
 	var boom: RigidBody2D = _make_part("boom", (pivot + boom_end) * 0.5, boom_angle,
-		Vector2(boom_length, 4.0), maxf(0.3, _chassis.mass * 0.16))
+		Vector2(boom_length, 4.0), maxf(0.3, _carrier_dry_mass * 0.16))
 	_make_pin("boom", _chassis, boom, pivot, Vector2(-1.55, 0.25), -0.65)
 	var stick_angle: float = chassis_angle + 0.65
 	var stick_length: float = 20.0 if crane else 18.0
 	var stick_end: Vector2 = boom_end + Vector2.RIGHT.rotated(stick_angle) * stick_length
 	var stick: RigidBody2D = _make_part("jib" if crane else "stick", (boom_end + stick_end) * 0.5,
-		stick_angle, Vector2(stick_length, 3.0), maxf(0.25, _chassis.mass * 0.12))
+		stick_angle, Vector2(stick_length, 3.0), maxf(0.25, _carrier_dry_mass * 0.12))
 	_make_pin("jib" if crane else "stick", boom, stick, boom_end, Vector2(-0.1, 2.5), 1.3)
 	var bucket_angle: float = chassis_angle + 0.2
 	var bucket: RigidBody2D = _make_part("hook" if crane else "bucket",
 		stick_end + Vector2(3.0, 2.0).rotated(bucket_angle), bucket_angle,
-		Vector2(5.0, 6.0) if crane else Vector2(9.0, 7.0), maxf(0.2, _chassis.mass * 0.10))
+		Vector2(5.0, 6.0) if crane else Vector2(9.0, 7.0), maxf(0.2, _carrier_dry_mass * 0.10))
 	_make_pin("hook" if crane else "bucket", stick, bucket, stick_end, Vector2(-1.8, 1.4), -0.45)
 	_bucket_index = _parts.size() - 1
 
@@ -251,7 +256,7 @@ func _build_outriggers(origin: Transform2D) -> void:
 		var local_mount := Vector2(side * (_half_width + float(_spec.outrigger_mount_outset)), 6.0)
 		var pivot: Vector2 = origin * local_mount
 		var foot: RigidBody2D = _make_part("left_foot" if side < 0.0 else "right_foot", pivot,
-			origin.get_rotation(), Vector2(7.0, 2.0), maxf(0.15, _chassis.mass * 0.06))
+			origin.get_rotation(), Vector2(7.0, 2.0), maxf(0.15, _carrier_dry_mass * 0.06))
 		for spacing: float in [-1.0, 1.0]:
 			var groove := GrooveJoint2D.new()
 			groove.position = to_local(pivot + Vector2(spacing, -2.0-retraction).rotated(origin.get_rotation()))
@@ -810,6 +815,7 @@ func export_state() -> Dictionary:
 			"velocity": [velocity.x, velocity.y], "angular_velocity": _omega(body)})
 	return {"version": VERSION, "kind": str(_spec.get("kind", "none")), "parts": parts,
 		"chassis_mount_half_extent": _half_width,
+		"carrier_dry_mass": _carrier_dry_mass,
 		"targets": targets, "leg_targets": leg_targets, "outriggers_deployed": _outriggers_deployed,
 		"outrigger_mount_outset": float(_spec.get("outrigger_mount_outset", 8.0)),
 		"bucket_id": _bucket_id, "bucket_cells": _bucket_count, "bucket_mass": _bucket_mass,
@@ -818,6 +824,9 @@ func export_state() -> Dictionary:
 
 func restore_state(state: Dictionary) -> Error:
 	if not configured or state.get("version") != VERSION or state.get("kind") != _spec.kind:
+		return ERR_INVALID_DATA
+	if state.has("carrier_dry_mass") and (not _finite_number(state.carrier_dry_mass)
+		or not is_equal_approx(float(state.carrier_dry_mass),_carrier_dry_mass)):
 		return ERR_INVALID_DATA
 	if state.has("chassis_mount_half_extent") and (not _finite_number(state.chassis_mount_half_extent)
 		or not is_equal_approx(float(state.chassis_mount_half_extent),_half_width)):

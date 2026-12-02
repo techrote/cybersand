@@ -257,6 +257,19 @@ initial receiving target at x100 also met the existing depot shed; x130 clears
 its physical roof and supports while retaining the greater-than-200-cell haul
 requirement. Neither obstacle was erased or bypassed by a body-pose edit.
 
+An optional `equipment.carrier_dry_mass` rates the fixed blade, arm and support
+construction masses independently of fitted stock. It is bounded to 0.1–100
+model mass units and defaults to the inherited current chassis mass. New
+catalogue definitions can author it alongside finite stock; saved definitions
+then preserve that choice without changing older unannotated assemblies. The
+[dry carrier qualification](../research/pixeltanks-mechanogenesis-001/gamma-dry-carrier-qualification.json)
+compares actual otherwise-identical excavators with zero and four units of
+fitted rear stock: implement mass remains 4.5 and total assembly mass differs
+by exactly four. Actual stock release and reconstruction preserve all 17.5
+owned mass units. Contradictory reconstruction ratings and reconfiguration of
+an already operating support are rejected before changing the live settings.
+This construction contract alone does not qualify a counterweight for a slope.
+
 ## Attachments and unusual manoeuvres
 
 The small socket contract requires sockets within two cells, a live independent

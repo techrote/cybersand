@@ -17,6 +17,8 @@ var _support_work: Dictionary = {}
 
 func configure(chassis: RigidBody2D, specification: Dictionary,
 		space: RID = RID(), bucket_id: int = 1) -> Error:
+	if configured: return ERR_ALREADY_IN_USE
+	if _shutting_down: return ERR_UNAVAILABLE
 	var stow: Variant = specification.get("support_stow_retraction",8.0)
 	if not _finite_number(stow) or float(stow)<0.0 or float(stow)>12.0: return ERR_INVALID_PARAMETER
 	_support_stow_retraction = float(stow)
@@ -89,6 +91,7 @@ func operation_descriptor() -> Dictionary:
 		"focus": tool_focus_point(), "max_actuator_power": _actuator_max_power,
 		"max_support_force": _support_max_force, "max_support_power": _support_max_power,
 		"support_stow_retraction": _support_stow_retraction,
+		"carrier_dry_mass": _carrier_dry_mass,
 		"hook_max_mass": _hook_max_mass, "power_units": "model energy / second; not SI"}
 
 func retirement_refusal() -> String:
