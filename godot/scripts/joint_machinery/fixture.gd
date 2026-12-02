@@ -21,24 +21,29 @@ var released: bool = false
 var last: Dictionary = {}
 var durations := PackedFloat64Array()
 var _closed: bool = false
+var load_scale_value: float = 1.0
+var gravity_scale_value: float = 1.0
+var restored_tick_offset: int = 0
+var guides: Array[Dictionary] = []
+
+func supported_kinds() -> Array[String]:
+	return KINDS
+
+func _build_extra(_gravity: float, _load: float) -> bool:
+	return false
+
+func _advance_extra(_command: Dictionary) -> Dictionary:
+	return Act._refusal("unknown_specimen")
 
 func setup(parent: Node, which: String, load_scale: float = 1.0, gravity_scale: float = 1.0) -> Error:
-	if viewport != null or _closed or which not in KINDS:
+	if viewport != null or _closed or which not in supported_kinds():
 		return ERR_INVALID_PARAMETER
 	if not Act._number(load_scale, 0.25, 4.0) or not Act._number(gravity_scale, 0.0, 2.0):
 		return ERR_INVALID_PARAMETER
 	kind = which
-	viewport = SubViewport.new()
-	viewport.size = Vector2i(960, 540)
-	viewport.world_2d = World2D.new()
-	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	parent.add_child(viewport)
-	scene = Node2D.new()
-	viewport.add_child(scene)
-	camera = Camera2D.new()
-	camera.position = Vector2(0.0, 15.0)
-	camera.zoom = Vector2(3.0, 3.0)
-	scene.add_child(camera)
+	load_scale_value = load_scale
+	gravity_scale_value = gravity_scale
+	_begin_space(parent)
 	var g: float = 156.0 * gravity_scale
 	match kind:
 		"loaded_hinge":
@@ -79,6 +84,26 @@ func setup(parent: Node, which: String, load_scale: float = 1.0, gravity_scale: 
 				rail.length = 95.0
 				rail.initial_offset = 20.0
 				_add_joint(rail, frame, load_body)
+		_:
+			if not _build_extra(g, load_scale):
+				shutdown()
+				return ERR_INVALID_PARAMETER
+	return _admit_space()
+
+func _begin_space(parent: Node) -> void:
+	viewport = SubViewport.new()
+	viewport.size = Vector2i(960, 540)
+	viewport.world_2d = World2D.new()
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	parent.add_child(viewport)
+	scene = Node2D.new()
+	viewport.add_child(scene)
+	camera = Camera2D.new()
+	camera.position = Vector2(0.0, 15.0)
+	camera.zoom = Vector2(3.0, 3.0)
+	scene.add_child(camera)
+
+func _admit_space() -> Error:
 	line = Line2D.new()
 	line.width = 1.0
 	line.default_color = Color("e9ba68")
@@ -136,6 +161,14 @@ func _add_joint(joint: Joint2D, a: RigidBody2D, b: RigidBody2D) -> void:
 	joint.node_a = joint.get_path_to(a)
 	joint.node_b = joint.get_path_to(b)
 	joints.append(joint)
+	if joint is GrooveJoint2D:
+		var groove: GrooveJoint2D = joint
+		var origin: Vector2 = groove.global_position
+		var axis: Vector2 = Vector2.DOWN.rotated(groove.global_rotation)
+		var frame_a: Transform2D = Body.pose(a)
+		guides.append({"a": a, "b": b, "start": frame_a.affine_inverse() * origin,
+			"axis": axis.rotated(-frame_a.get_rotation()), "length": groove.length,
+			"lb": Body.pose(b).affine_inverse() * (origin + axis * groove.initial_offset)})
 
 func _pin(a: RigidBody2D, b: RigidBody2D, anchor: Vector2) -> PinJoint2D:
 	var joint := PinJoint2D.new()
@@ -153,6 +186,7 @@ func release() -> void:
 		j.free()
 	joints.clear()
 	pins.clear()
+	guides.clear()
 
 func step(command: Dictionary = {}) -> Dictionary:
 	if _closed or bridge == null or not fault.is_empty():
@@ -167,12 +201,14 @@ func step(command: Dictionary = {}) -> Dictionary:
 		last = Act.rotary(bodies[0], bodies[1], mode, float(command.get("target", default_target)), 3.0,
 			float(command.get("damping", 8000.0 if kind == "loaded_hinge" else 1800.0)), 1.5,
 			float(command.get("effort", 12000.0)), float(command.get("power", 40000.0)), DT)
-	else:
+	elif kind in ["oscillator", "tether", "guided_suspension"]:
 		var rest: float = 90.0 if kind == "tether" else (45.0 if kind == "guided_suspension" else 48.0)
 		var spring: float = 60.0 if kind in ["tether", "guided_suspension"] else 12.0
 		last = Act.axial(bodies[0], bodies[1], Vector2.ZERO, Vector2.ZERO, float(command.get("target", rest)),
-			float(command.get("stiffness", spring)), float(command.get("damping", 12.0 if kind != "oscillator" else 6.0)),
-			float(command.get("effort", 2000.0)), float(command.get("power", 10000.0)), kind == "tether", DT)
+			float(command.get("stiffness", spring)), float(command.get("damping", 40.0 if kind == "tether" else (12.0 if kind != "oscillator" else 6.0))),
+			float(command.get("effort", 2000.0)), float(command.get("power", 100000.0 if kind == "tether" else 10000.0)), kind == "tether", DT)
+	else:
+		last = _advance_extra(command)
 	if not bool(last.get("admitted", false)):
 		fault = str(last.get("reason", "controller_refused"))
 		return observation()
@@ -209,6 +245,7 @@ func observation() -> Dictionary:
 		error = maxf(error, ((Body.pose(pin.a) * Vector2(pin.la)) - (Body.pose(pin.b) * Vector2(pin.lb))).length())
 	var rel_angle: float = wrapf(Body.pose(bodies[1]).get_rotation() - Body.pose(bodies[0]).get_rotation(), -PI, PI)
 	return {"kind": kind, "ticks": ticks, "actual_steps": bridge.manual_step_count() if bridge != null else 0,
+		"restored_tick_offset": restored_tick_offset,
 		"finite": finite, "body_count": bodies.size(), "joint_count": joints.size(), "pin_error": error,
 		"relative_angle": rel_angle, "relative_omega": Body.omega(bodies[1]) - Body.omega(bodies[0]),
 		"length": Body.pose(bodies[0]).origin.distance_to(Body.pose(bodies[1]).origin),
