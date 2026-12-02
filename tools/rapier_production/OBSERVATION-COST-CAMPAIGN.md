@@ -36,3 +36,29 @@ result records p50/p95/p99/worst latency, publication cost, inclusive throughput
 paired ratios, host context and source drift. Local shared-host timing remains
 potentially contended. No headless result is graphical FPS or owner-machine
 acceptance; a lower publication time does not itself establish a throughput win.
+
+## Hosted scope and independent readback
+
+The isolated `rapier-production-observation-cost.yml` workflow freezes source
+`d95db7c36ece51126450d808ea800e7fa751ff2f` against observation-only successor
+`d40027c191358c13080caf7b11c3943c4d307a88`. Both use the exact original
+`8ff43e35fb03c53ec469dced2e7cd9b66a006e41` backend/native archives selected at
+`d95db7c`. A detached input checkout prevents later cumulative backend or native
+edits from silently changing these controls. The newer apparatus checkout has
+its own source identity.
+
+Each desktop job requests 768 measured processes: four worker counts,
+four populations, two physical phases, three observer cadences, two sources and
+four repetitions. Eight additional timing/delivery controls execute first.
+Sources alternate in ABBA order within each profile. The retained readback
+reopens every configuration, attempt, output and timing sample, verifies all
+hashes and terminal claims, checks the actual traversal, and recomputes paired
+inclusive costs. Unfinished or refused work cannot become a completed campaign.
+
+The local commissioning run covered 12 processes at 16 active bodies and one
+worker, with all eight controls detected and exact trajectories under all three
+observer demands. Its first apparatus run exposed Godot's exact-integral JSON
+float representation; the corrected reader accepts those configuration values
+without accepting fractional, Boolean or nonfinite schedules. The first run
+remains failed apparatus evidence. This small shared-host run establishes
+measurement execution only; it does not establish a performance improvement.
