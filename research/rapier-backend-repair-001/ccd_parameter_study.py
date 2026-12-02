@@ -56,7 +56,7 @@ def main():
     report = {"schema": "rapier-ccd-parameter-study/v1", "apparatus_ok": False,
               "started_utc": datetime.now(timezone.utc).isoformat(),
               "apparatus_source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-              "source_sha256": {str(x.relative_to(ROOT)): sha(x) for x in (Path(__file__).resolve(), script, reader_path)},
+              "source_sha256": {x.relative_to(ROOT).as_posix(): sha(x) for x in (Path(__file__).resolve(), script, reader_path)},
               "build_source": manifest["source_sha"], "build_manifest_sha256": sha(backend / "rapier-build.json"),
               "engine_sha256": sha(godot), "library_sha256": sha(library), "rows": [],
               "scope": "Isolated actual Godot diagnostic. Frozen #854 flight geometry, speed, 12-step trajectory oracle and controls unchanged. One named project setting is varied; no production repair or parameter adoption is claimed."}
