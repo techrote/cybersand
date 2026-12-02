@@ -154,7 +154,11 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 	_sample_serial = 0
 	_last_result_snapshot_serial = -1
 	_last_outcome = {"accepted": true, "reason": "initialized", "generation": _generation}
-	_publish()
+	if not _publish():
+		shutdown()
+		_last_outcome = {"accepted":false, "reason":"publication_incomplete", "generation":_generation,
+			"step":0, "advanced":false, "retired":true}
+		return ERR_INVALID_DATA
 	return OK
 
 
@@ -320,7 +324,11 @@ func advance() -> Dictionary:
 			"generation": _generation, "step": completed_step, "retired": true}
 		return _last_outcome.duplicate(true)
 	var publication_start: int = Time.get_ticks_usec()
-	_publish()
+	if not _publish():
+		shutdown()
+		_last_outcome = {"accepted":false, "reason":"publication_incomplete", "generation":_generation,
+			"step":completed_step, "advanced":true, "retired":true}
+		return _last_outcome.duplicate(true)
 	_last_outcome = {"accepted": true, "reason": "stepped", "generation": _generation,
 		"step": completed_step, "command_count": count, "command_latency_usec": latency_usec,
 		"publication_usec": Time.get_ticks_usec() - publication_start,
@@ -451,15 +459,24 @@ func _release_space_lease_if_retired() -> void:
 	_lease_space_id = 0
 
 
-func _publish() -> void:
+func _read_completed_transforms() -> Array:
+	# The selected addon preserves supplied RID order and returns the same
+	# transform field as body_get_state, including sleeping and static bodies.
+	# Its space parameter does not fence membership; initialize/advance do.
+	return ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_get_bodies_transform", _space, _body_rids)
+
+
+func _publish() -> bool:
 	# Base initialize()/step() already refreshes every body's dynamic state,
 	# after query flushing on a completed turn. Reuse that exact completed
 	# sample instead of issuing three identical server reads per body again.
-	# Read every transform here: sleeping edits and query-flush callbacks can
-	# change poses after the base adapter's active-body transform batch.
-	for slot: int in range(_body_rids.size()):
-		var pose: Transform2D = PhysicsServer2D.body_get_state(_body_rids[slot],PhysicsServer2D.BODY_STATE_TRANSFORM)
-		_transforms[slot] = pose
+	# Read the complete cohort after flushing: sleeping edits and callbacks
+	# can change poses after the base adapter's earlier active-only batch.
+	var poses: Array = _read_completed_transforms()
+	if poses.size() != _body_rids.size(): return false
+	for pose: Variant in poses:
+		if typeof(pose) != TYPE_TRANSFORM2D or not pose.is_finite(): return false
+	_transforms.assign(poses)
 	_completed_transforms = _transforms.duplicate()
 	_completed_linear = _linear_velocities.duplicate()
 	_completed_angular = _angular_velocities.duplicate()
@@ -472,6 +489,7 @@ func _publish() -> void:
 		"retired": false, "body_ids": _logical_ids.duplicate(), "states": PackedFloat64Array(),
 		"stride": OBSERVATION_STRIDE, "fixed_delta": fixed_delta(),
 		"applied_sequence": _applied_sequence}
+	return true
 
 
 func _materialize_publication() -> void:

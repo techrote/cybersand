@@ -1,0 +1,49 @@
+{
+  "schema": "cybersand.rapier-production.batch-observation-development.v1",
+  "scope": "Local exact Godot4.7, retained selected Linux runtime. Functional comparison; no clean performance or Windows claim.",
+  "baseline_source": "0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8",
+  "source_sha256": {
+    "godot/scripts/rapier_owned_session.gd": "68233901c85f25e0105a955e887ce09b97d76314eb8b943c833f25f2a7013ac6",
+    "godot/tests/test_rapier_batch_publication.gd": "7cc8810f3412dfcfef754a4580ba10eb0885de9a21de7207315de473a6c311c4"
+  },
+  "rows": [
+    {
+      "case": "batch_publication",
+      "sha256": "9f45342f646c99bf762a1e580c97efd9c12f676024ed4a52b7e87a105fbffba4",
+      "terminal_lines": [
+        "RAPIER_BATCH_PUBLICATION {\"checks\":52,\"failures\":[],\"ok\":true,\"scope\":\"actual ordered batch oracle; incomplete/invalid delivery before and after integration; retirement and continuation\"}"
+      ],
+      "engine_error_lines": []
+    },
+    {
+      "case": "observation_demand",
+      "sha256": "937fa8ee2309df7813d025aef650e823d477eb7bd75b096e313b702bc8022620",
+      "terminal_lines": [
+        "RAPIER_OBSERVATION_DEMAND {\"checks\":236,\"failures\":[],\"ok\":true,\"scope\":\"completed snapshots, delayed observation, cache mutation, dispatch and generation retirement\"}"
+      ],
+      "engine_error_lines": []
+    },
+    {
+      "case": "publication_frontier",
+      "sha256": "d5d7b9abf983ef926d577aec12f24b5b0f05d1101ed16b1fa11ab4037c8479f4",
+      "terminal_lines": [
+        "RAPIER_PUBLICATION_FRONTIER {\"callback_count\":1,\"checks\":321,\"dynamic_refreshes_per_step\":[1,1,1,1,1,1,1,1],\"failures\":[],\"ok\":true,\"scope\":\"actual completed server state, sleeping edits, query-flush mutation and detached observations\"}"
+      ],
+      "engine_error_lines": []
+    },
+    {
+      "case": "mass_publication",
+      "sha256": "f541ea76e1cf8b900b011a6fd4a7025cfa797030d8a5d0ab62eed7c5b7c662f7",
+      "terminal_lines": [
+        "RAPIER_PUBLICATION_FRONTIER {\"callback_count\":1,\"checks\":329,\"dynamic_refreshes_per_step\":[1,1,1,1,1,1,1,1],\"failures\":[],\"ok\":true,\"scope\":\"actual completed server state, sleeping edits, query-flush mutation and detached observations\"}",
+        "RAPIER_MASS_PUBLICATION {\"checks\":330,\"failures\":[],\"mass_callback_revisions\":1,\"mass_revisions\":8,\"ok\":true,\"scope\":\"authoritative completed mass observation; raw changes do not grant native response authority\"}"
+      ],
+      "engine_error_lines": []
+    }
+  ],
+  "rejected_test_apparatus": {
+    "cause": "Injecting a Vector2 into the returned typed Transform2D array was rejected by Godot before reaching the owner validator. Corrected fixture returns a fresh untyped array to exercise the boundary. Original process exceeded its60-second watchdog after a diagnostic assertion access.",
+    "log_sha256": "0476aa1c5799c5fb81796ff480d0ca6bc911e161d01c72cd5c13c2ce931be479",
+    "original_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nERROR: Attempted to set a variable of type 'Vector2' into a TypedArray of type 'Transform2D'.\n   at: _internal_validate (./core/variant/container_type_validate.h:73)\n   GDScript backtrace (most recent call first):\n       [0] _read_completed_transforms (res://tests/test_rapier_batch_publication.gd:10)\n       [1] _publish (res://scripts/rapier_owned_session.gd:475)\n       [2] initialize_owned (res://scripts/rapier_owned_session.gd:157)\n       [3] run (res://tests/test_rapier_batch_publication.gd:46)\nERROR: Condition \"!_p->typed.validate(value, \"set\")\" is true.\n   at: set (core/variant/array.cpp:520)\n   GDScript backtrace (most recent call first):\n       [0] _read_completed_transforms (res://tests/test_rapier_batch_publication.gd:10)\n       [1] _publish (res://scripts/rapier_owned_session.gd:475)\n       [2] initialize_owned (res://scripts/rapier_owned_session.gd:157)\n       [3] run (res://tests/test_rapier_batch_publication.gd:46)\nERROR: BATCH_PUBLICATION: wrong_type initial incomplete publication refuses\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/test_rapier_batch_publication.gd:20)\n       [1] run (res://tests/test_rapier_batch_publication.gd:46)\nERROR: BATCH_PUBLICATION: wrong_type failed initial owner retires\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/test_rapier_batch_publication.gd:20)\n       [1] run (res://tests/test_rapier_batch_publication.gd:47)\nSCRIPT ERROR: Invalid access to property or key 'advanced' on a base object of type 'Dictionary'.\n          at: run (res://tests/test_rapier_batch_publication.gd:48)\n          GDScript backtrace (most recent call first):\n              [0] run (res://tests/test_rapier_batch_publication.gd:48)\n"
+  }
+}
