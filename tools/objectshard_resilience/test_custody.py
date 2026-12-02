@@ -25,8 +25,14 @@ class FocusedEvidence(unittest.TestCase):
         self.assertEqual(run_focus.qualification_profile(run_focus.CASES), 'resilience')
         self.assertEqual(run_focus.qualification_profile(run_focus.ADMISSION_CASES), 'admission-save')
         self.assertEqual(run_focus.qualification_profile(run_focus.CLOSURE_CASES), 'admission-closure')
+        self.assertEqual(run_focus.CLOSURE_CASES['test_object_shard_m4_admission_scenes'],
+                         'objectshard-m4-admission-scenes-v1')
         incomplete = dict(run_focus.CLOSURE_CASES)
         incomplete.pop('test_object_shard_m4_acid_severance')
+        with self.assertRaisesRegex(Exception, 'Unknown qualification selection'):
+            run_focus.qualification_profile(incomplete)
+        incomplete = dict(run_focus.CLOSURE_CASES)
+        incomplete.pop('test_object_shard_m4_admission_scenes')
         with self.assertRaisesRegex(Exception, 'Unknown qualification selection'):
             run_focus.qualification_profile(incomplete)
         self.assertEqual(run_focus.case_overrides(run_focus.CLOSURE_CASES, 'test_object_shard_m4_acid_severance'),
