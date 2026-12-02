@@ -5,13 +5,17 @@ name: Rapier adversarial laboratory (research only)
 # Failed physical specimens remain failing steps; independent evidence continues.
 on:
   push:
-    branches: [research/rapier-adversarial-lab-001]
+    branches: [research/rapier-adversarial-lab-001, fix/rapier-adversarial-closure-001]
     paths:
       - .github/workflows/rapier-adversarial-lab.yml
       - godot/qualification/rapier_adversarial/**
       - tools/ci/run_rapier_adversarial.py
       - tools/ci/test_rapier_adversarial.py
       - tools/ci/test_rapier_adversarial_artifacts.py
+      - tools/ci/compare_rapier_adversarial_closure.py
+      - tools/ci/input_delivery_evidence.py
+      - tools/ci/test_rapier_adversarial_input_evidence.py
+      - tools/ci/test_rapier_adversarial_closure.py
       - tools/ci/package_rapier_adversarial.py
       - tools/ci/probe_rapier_artifact_writes.py
       - tools/ci/rapier_child_memory.py
@@ -25,9 +29,9 @@ on:
   workflow_dispatch:
     inputs:
       coverage:
-        description: Smoke only, or smoke plus full corpus, pathological matrix and soak
+        description: Focused closure, smoke only, or full corpus, matrix and soak
         type: choice
-        options: [full, smoke]
+        options: [full, smoke, focused]
         default: full
         required: true
       adapter:
@@ -55,7 +59,7 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
   PYTHONUNBUFFERED: '1'
   PYTHONDONTWRITEBYTECODE: '1'
-  RAPIER_COVERAGE: ${{ inputs.coverage || 'full' }}
+  RAPIER_COVERAGE: ${{ inputs.coverage || (github.ref_name == 'fix/rapier-adversarial-closure-001' && !contains(github.event.head_commit.message, '[closure-full]') && 'focused' || 'full') }}
   RAPIER_TARGET_COMMIT: ${{ inputs.target_commit || '98e8bd06eca11b4ef47d6bad99cc9492c37f1d15' }}
 
 jobs:
@@ -187,10 +191,18 @@ jobs:
         id: smoke
         timeout-minutes: 10
         run: |
-          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
-            --target-root ../target --adapter "$RAPIER_ADAPTER" \
-            --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
-            --output build/rapier-adversarial/smoke
+          if [ "$RAPIER_COVERAGE" = focused ]; then
+            python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+              --target-root ../target --adapter "$RAPIER_ADAPTER" \
+              --cases wrench_direct_reference,wrench_owned_reference,wrench_owned_omit_control,wrench_owned_refuse_control,wrench_owned_wrong_body_control,wrench_owned_late_control,wrench_owned_stale_control,wrench_direct_offset_reference,wrench_owned_dropped_control,owned_sleep_false_reference,owned_sleep_false_omitted_control,input_cold_direct_auto_com_central,input_cold_direct_custom_central,input_cold_direct_auto_com_offset,input_cold_direct_custom_offset,input_cold_direct_auto_com_force,input_cold_direct_custom_force,input_cold_owned_auto_com_central,input_cold_owned_custom_central,input_queue_reference,input_queue_sham,input_queue_caller_mutation,input_queue_drop_linear,input_queue_drop_torque,input_queue_drop_both,input_queue_skip_sham,input_queue_skip_call,input_cold_direct_post_attach_central,input_cold_direct_post_attach_offset,input_cold_direct_post_attach_force,input_cold_owned_post_attach_central,input_cold_direct_custom_velocity,input_cold_owned_custom_velocity \
+              --bodies 2 --seed 1701 --repeat 2 --timeout 180 \
+              --output build/rapier-adversarial/smoke
+          else
+            python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+              --target-root ../target --adapter "$RAPIER_ADAPTER" \
+              --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
+              --output build/rapier-adversarial/smoke
+          fi
       # A physical FAIL must stay a failing step, while the remaining independent
       # workloads still run. Do not add continue-on-error or mask the exit code.
       - name: Actual partial-write sensitivity
@@ -218,6 +230,33 @@ jobs:
             --target-root ../target --adapter "$RAPIER_ADAPTER" \
             --suite matrix --bodies 32 --seed 1701 --repeat 1 --timeout 180 \
             --output build/rapier-adversarial/matrix
+      - name: Mechanical service 64 requested bodies (fragment reconstruction, machinery, hulls, hydromechanics, CCD)
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 20
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --cases destruction_coherent_breakup,destruction_rapid_shape_replacement,machinery_suspension,machinery_tracked_approximation,compound_hull_impacts,landing_gear,control_surface_breakup,buoyancy_wrench,thin_wall_ccd_fast \
+            --bodies 64 --seed 1701 --repeat 2 --timeout 180 \
+            --output build/rapier-adversarial/service-64
+      - name: Mechanical service 128 requested bodies (sleeping debris, maintained sleep, compound load and lifetime churn)
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 20
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --cases destruction_settle_sleep_wake,sleep_ratio_90,mixed_load_live_witness,destruction_create_destroy_churn \
+            --bodies 128 --seed 1701 --repeat 2 --timeout 180 \
+            --output build/rapier-adversarial/service-128
+      - name: Mechanical service 256 requested bodies (maintained sleep and compound-contact pressure)
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 20
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --cases sleep_ratio_90,mixed_load_live_witness \
+            --bodies 256 --seed 1701 --repeat 2 --timeout 180 \
+            --output build/rapier-adversarial/service-256
       - name: Long world-replacement soak at 128 bodies
         id: soak
         if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
@@ -245,6 +284,14 @@ jobs:
             --godot "$GODOT_BIN" --godot-sha256 "$VERIFIED_GODOT_SHA" \
             --target-root ../target --suite all \
             --output build/rapier-adversarial/machinery-diagnostics
+      - name: Verify campaign custody and historical comparison
+        if: ${{ always() && steps.ready.outcome == 'success' }}
+        timeout-minutes: 8
+        run: |
+          python tools/ci/compare_rapier_adversarial_closure.py \
+            --root build/rapier-adversarial --platform linux --adapter "$RAPIER_ADAPTER" \
+            --lab-source "$GITHUB_SHA" --target-source "$RAPIER_TARGET_COMMIT" \
+            --coverage "$RAPIER_COVERAGE" --output build/rapier-adversarial/closure-comparison.json
       - name: Preserve original receipts, failures and partial process evidence
         if: always()
         timeout-minutes: 8
@@ -374,10 +421,18 @@ jobs:
         id: smoke
         timeout-minutes: 10
         run: |
-          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
-            --target-root ../target --adapter "$RAPIER_ADAPTER" \
-            --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
-            --output build/rapier-adversarial/smoke
+          if [ "$RAPIER_COVERAGE" = focused ]; then
+            python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+              --target-root ../target --adapter "$RAPIER_ADAPTER" \
+              --cases wrench_direct_reference,wrench_owned_reference,wrench_owned_omit_control,wrench_owned_refuse_control,wrench_owned_wrong_body_control,wrench_owned_late_control,wrench_owned_stale_control,wrench_direct_offset_reference,wrench_owned_dropped_control,owned_sleep_false_reference,owned_sleep_false_omitted_control,input_cold_direct_auto_com_central,input_cold_direct_custom_central,input_cold_direct_auto_com_offset,input_cold_direct_custom_offset,input_cold_direct_auto_com_force,input_cold_direct_custom_force,input_cold_owned_auto_com_central,input_cold_owned_custom_central,input_queue_reference,input_queue_sham,input_queue_caller_mutation,input_queue_drop_linear,input_queue_drop_torque,input_queue_drop_both,input_queue_skip_sham,input_queue_skip_call,input_cold_direct_post_attach_central,input_cold_direct_post_attach_offset,input_cold_direct_post_attach_force,input_cold_owned_post_attach_central,input_cold_direct_custom_velocity,input_cold_owned_custom_velocity \
+              --bodies 2 --seed 1701 --repeat 2 --timeout 180 \
+              --output build/rapier-adversarial/smoke
+          else
+            python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+              --target-root ../target --adapter "$RAPIER_ADAPTER" \
+              --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
+              --output build/rapier-adversarial/smoke
+          fi
       - name: Actual Windows child-memory sensitivity
         if: ${{ always() && steps.ready.outcome == 'success' && matrix.adapter == 'direct' }}
         timeout-minutes: 2
@@ -404,6 +459,33 @@ jobs:
             --target-root ../target --adapter "$RAPIER_ADAPTER" \
             --suite matrix --bodies 32 --seed 1701 --repeat 1 --timeout 180 \
             --output build/rapier-adversarial/matrix
+      - name: Mechanical service 64 requested bodies (fragment reconstruction, machinery, hulls, hydromechanics, CCD)
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 20
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --cases destruction_coherent_breakup,destruction_rapid_shape_replacement,machinery_suspension,machinery_tracked_approximation,compound_hull_impacts,landing_gear,control_surface_breakup,buoyancy_wrench,thin_wall_ccd_fast \
+            --bodies 64 --seed 1701 --repeat 2 --timeout 180 \
+            --output build/rapier-adversarial/service-64
+      - name: Mechanical service 128 requested bodies (sleeping debris, maintained sleep, compound load and lifetime churn)
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 20
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --cases destruction_settle_sleep_wake,sleep_ratio_90,mixed_load_live_witness,destruction_create_destroy_churn \
+            --bodies 128 --seed 1701 --repeat 2 --timeout 180 \
+            --output build/rapier-adversarial/service-128
+      - name: Mechanical service 256 requested bodies (maintained sleep and compound-contact pressure)
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 20
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --cases sleep_ratio_90,mixed_load_live_witness \
+            --bodies 256 --seed 1701 --repeat 2 --timeout 180 \
+            --output build/rapier-adversarial/service-256
       - name: Long world-replacement soak at 128 bodies
         id: soak
         if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
@@ -431,6 +513,14 @@ jobs:
             --godot "$GODOT_BIN" --godot-sha256 "$VERIFIED_GODOT_SHA" \
             --target-root ../target --suite all \
             --output build/rapier-adversarial/machinery-diagnostics
+      - name: Verify campaign custody and historical comparison
+        if: ${{ always() && steps.ready.outcome == 'success' }}
+        timeout-minutes: 8
+        run: |
+          python tools/ci/compare_rapier_adversarial_closure.py \
+            --root build/rapier-adversarial --platform windows --adapter "$RAPIER_ADAPTER" \
+            --lab-source "$GITHUB_SHA" --target-source "$RAPIER_TARGET_COMMIT" \
+            --coverage "$RAPIER_COVERAGE" --output build/rapier-adversarial/closure-comparison.json
       - name: Preserve original receipts, failures and partial process evidence
         if: always()
         timeout-minutes: 8
