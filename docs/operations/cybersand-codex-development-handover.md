@@ -4,15 +4,29 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-02
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
 
+## ObjectShard M4 admission closure — 2026-12-02
+
+**OBJECTSHARD-M4-ADMISSION-CLOSURE-001 is the current cumulative instruction.**
+Continue existing Draft PR #851 and branch `integration/objectshard-m4-admission-001`;
+do not create a competing admission branch or alter the original #797 evaluator.
+The [current ledger](../audits/objectshard-m4-admission-closure-001/README.md)
+records accepted main, all three exact donors, bounded implementation changes,
+source/runtime identity and remaining gates. Source changes require fresh native
+builds; preserved predecessor runtime bytes only qualify their original inputs.
+The explicit admission request executes full current-source ordinary application
+qualification as well as chemistry, physical continuity, lifecycle, population
+and independent portable-package controls. Keep the PR Draft/HOLD after hosted
+success until explicit physical Windows acceptance. No automatic merge.
+
 ## ObjectShard M4 physical resilience — 2026-11-30
 
-**M4-RESILIENCE-001 is the current instruction for #797.** The owner supplied
+**M4-RESILIENCE-001 is the preserved predecessor instruction for #797.** The owner supplied
 actual lava-fragmentation and moving dense-Water failures in issue #803 after
 the closure checkpoint below. Read the
 [resilience runbook](objectshard-m4-resilience.md) and

@@ -766,6 +766,15 @@ and routed to their real physics owner instead of being hidden in interaction ru
 
 ## ObjectShard ordinary Workbench candidate and retained laboratories
 
+The [2 December admission-closure ledger](audits/objectshard-m4-admission-closure-001/README.md)
+is the current cumulative #851 candidate: preserved chemistry/admission/dynamics
+donors, native Lava ownership, sparse overlap clearing, independent exceptional
+cleanup, twenty editable starts and complete source-bound qualification.
+Use the [current owner controls](operations/objectshard-workbench-playtest.md)
+for the six evaluation routes. Current-source gates and independent extracted
+Windows execution do not establish physical owner acceptance. Draft/HOLD,
+Structures disabled by default and no automatic merge remain explicit.
+
 The [current M4 resilience mission](operations/objectshard-m4-resilience.md)
 responds to the actual owner failure report #803 with bounded motion/contact
 continuation and focused Windows evaluation. Its
@@ -792,7 +801,7 @@ The [M4 ordinary Workbench contract](research/objectshard-m4-workbench.md) owns
 the Draft/HOLD same-World integration, Main-space physics, occupancy composition,
 structural material bounds, exact and bounded multi-cell editing, visible-owner
 selection and separate performance evidence rules. Use the [ordinary Workbench evaluator guide](operations/objectshard-workbench-playtest.md)
-for nine authored demonstration starts, creative editing, pause/reset, scoped
+for twenty authored demonstration starts, creative editing, pause/reset, scoped
 authored saves and the
 reconciled-source Windows/NVIDIA confirmation; the owner positively evaluated the frozen live-edit application. The
 [24 November source recovery](audits/2026-11-24-objectshard-m4-source-recovery.md)

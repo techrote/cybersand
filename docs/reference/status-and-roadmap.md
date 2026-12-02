@@ -4,11 +4,25 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-02
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## ObjectShard M4 cumulative admission closure — 2026-12-02
+
+The current [admission-closure candidate](../audits/objectshard-m4-admission-closure-001/README.md)
+continues #851, integrates qualified #850/#852 source ancestry and reconciles
+accepted main at the recorded intake. Native Acid remains authoritative;
+the narrow Lava event adapter restores existing ignition for detached Wood.
+Sparse overlap clearing preserves dense fallback and all occupancy decisions.
+Actual-engine scenes cover natural cuts, repeated geometry changes, Water,
+granular release and populations 0/1/3/6/12. The explicit campaign now requires
+complete current-source application gates and an independently extracted full
+Windows evaluator. Physical owner acceptance remains pending and separately
+mandatory. Preserve Draft/HOLD, the 32,768 rectangle cap, default-off Structures
+and all historical failed results. No Ready, main merge or runtime publication.
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

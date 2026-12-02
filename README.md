@@ -127,8 +127,16 @@ It adds bounded, material-conserving continuation and a focused evaluator route.
 The corrected candidate remains Draft/HOLD; actual physical retesting precedes
 the full final admission campaign. No merge is authorized during this mission.
 
+The [2 December cumulative admission candidate](docs/audits/objectshard-m4-admission-closure-001/README.md)
+continues PR #851 with the preserved #850 chemistry and #852 dynamics histories.
+It adds native Lava ownership continuity, bounded overlap scratch clearing,
+independent cleanup failure handling and six practical owner evaluation routes.
+Its current-source Linux/Windows, complete application and extracted-package
+gates are recorded separately. Draft/HOLD and explicit physical owner acceptance
+remain mandatory; no merge is authorized.
+
 The opt-in [ordinary Workbench candidate](docs/operations/objectshard-workbench-playtest.md)
-adds a Structures panel, eleven authored demonstration starts and unified erasing
+adds a Structures panel, twenty authored demonstration starts and unified erasing
 through terrain, collapse and sleeping fragments. Bounded native batches support
 precision cuts, adjustable swept erasing, slices, drilling, seeded weathering and
 area ignition through the ordinary World, worker and Main Rapier space. Its

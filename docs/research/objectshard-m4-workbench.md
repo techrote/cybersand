@@ -372,6 +372,10 @@ post-edit revisions. Geometry changes must be installed before more motion.
 
 ## Bounded native structural transactions
 
+A large structural brush batches removed cells for each owner, avoiding an
+independent collision-geometry rebuild for every cell. Admission validates all
+targets before mutation and reconstructs the changed owner's geometry once.
+
 The worker's existing `object_shard_workbench_action` boundary accepts either an
 exact precision `target`, or `targets` containing 1–4,096 copied exact cell
 witnesses for one owner. The batch repeats the original target as `target` for

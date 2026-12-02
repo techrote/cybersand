@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "purpose": "Additive M4 ordinary Workbench questions; frozen M0–M3 fixtures unchanged, implementation distinct from source-bound qualification and physical owner acceptance.",
+  "purpose": "Additive M4 ordinary Workbench questions; frozen M0\u2013M3 fixtures unchanged, implementation distinct from source-bound qualification and physical owner acceptance.",
   "questions": [
     {
       "id": "OBJECTSHARDM4WORLD",
@@ -25,7 +25,7 @@
         "research/objectshard-m4-workbench.md"
       ],
       "facts": [
-        "Immutable GCR IDs 1–4080 and mutable shard IDs 4081–4096 are composed from staged inputs before the transient mask is published.",
+        "Immutable GCR IDs 1\u20134080 and mutable shard IDs 4081\u20134096 are composed from staged inputs before the transient mask is published.",
         "The adapter resolves derived overlap with immutable GCR priority without transferring inventory; strict native composition rejects overlapping domains.",
         "Capacity and stale-revision refusal preserve prior occupancy; genuine partial failure quarantines the owner."
       ],
@@ -211,6 +211,38 @@
         "../../godot/scripts/shared_workbench.gd",
         "../../native/src/object_shard_coordinator.cpp",
         "../../godot/scripts/object_shard_live_edit_diagnostics.gd"
+      ]
+    },
+    {
+      "id": "OBJECTSHARDM4CLOSURECHEMISTRY",
+      "query": "How does ObjectShard preserve native Acid and Lava interaction after structural separation without a thermal solver?",
+      "canonical": [
+        "research/objectshard-m4-workbench.md"
+      ],
+      "facts": [
+        "The native World records its actual selected reaction opportunity; the structural owner validates installed ownership and geometry.",
+        "Lava ignition precedes movement, retains Lava quantity, and uses existing Wood ignition law.",
+        "Material quantity conservation does not establish energy or momentum conservation."
+      ],
+      "sources": [
+        "../../native/src/object_shard_lava.inc",
+        "../../native/src/object_shard_coordinator.cpp"
+      ]
+    },
+    {
+      "id": "OBJECTSHARDM4CLOSURESCENES",
+      "query": "Which editable ObjectShard admission scenes cover natural Acid cuts, fragment interaction, Water, granular release and body populations?",
+      "canonical": [
+        "operations/objectshard-workbench-playtest.md"
+      ],
+      "facts": [
+        "Six routes use ordinary paused editable starts; twenty menu starts retain the earlier eleven.",
+        "Population 0, 1, 3, 6 and 12 starts share a twelve-plank layout and native World dimensions.",
+        "Ordinary launch keeps Structures disabled and physical owner acceptance remains separate."
+      ],
+      "sources": [
+        "../../godot/scripts/object_shard_workbench_scenes.gd",
+        "../../godot/tests/test_object_shard_m4_admission_scenes.gd"
       ]
     }
   ]

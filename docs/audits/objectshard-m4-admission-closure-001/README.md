@@ -1,0 +1,78 @@
+---
+title: ObjectShard M4 cumulative admission closure
+status: Current
+document-kind: audit
+scope: Cumulative chemistry, mechanics, lifecycle and portable Windows qualification; Draft/HOLD
+canonical-for: []
+last-reviewed: 2026-12-02
+related-documents: [CHEMISTRY-IMPLEMENTATION.md, MATERIAL-SOURCE-TRANSITION.md, ../../research/objectshard-m4-workbench.md, ../../operations/objectshard-workbench-playtest.md]
+---
+
+# OBJECTSHARD-M4-ADMISSION-CLOSURE-001
+
+**Principal Draft/HOLD PR: [#851](https://github.com/techrote/cybersand/pull/851). Physical Windows owner acceptance remains mandatory. No automatic merge or runtime publication.** Continue existing branch `integration/objectshard-m4-admission-001`; preserve the original [#797](https://github.com/techrote/cybersand/pull/797) evaluator and historical failures.
+
+Current source qualification and independent extracted-package execution are in progress. Pending gates are not admission credit. The [chemistry implementation](CHEMISTRY-IMPLEMENTATION.md), [protected material source transition](MATERIAL-SOURCE-TRANSITION.md) and [ordinary owner controls](../../operations/objectshard-workbench-playtest.md) describe the bounded candidate.
+
+## Source custody
+
+| Authority | Exact intake checkpoint | Disposition |
+| --- | --- | --- |
+| Accepted main | 7b991938a2b66e3d82e062873eac654eada02282 | Accepted maintenance and production history retained. |
+| Admission #851 | 3e4ef5cc20745ab0ae41e1276fba8185327bebce | Existing principal branch continued. |
+| Chemistry [#850](https://github.com/techrote/cybersand/pull/850) | 58fd48665d9af24c09a448087f8ab44a20047f3c | Merged with original history. |
+| Dynamics [#852](https://github.com/techrote/cybersand/pull/852) | 9698891ebf902cbacf8adff538f3752b347084d0 | Merged with original evidence. |
+| Historical common anchor | bd00a3f9565815027477b959856a250280bd449f | Complete changed-file sets reviewed; donor sets had no overlap. |
+| Combined donor baseline | 591a2f5a46cf7eb5e3942278434dad27cb781c71 | Both donor histories retained through explicit integration merges. |
+
+The selected backend remains under [#825](https://github.com/techrote/cybersand/pull/825) authority. [#856](https://github.com/techrote/cybersand/pull/856), [#854](https://github.com/techrote/cybersand/pull/854) and [#859](https://github.com/techrote/cybersand/pull/859) were inspected; their feature branches are not absorbed. New native inputs require fresh builds.
+
+## Verified predecessor campaigns
+
+| Original run | Verified result | Limitation |
+| --- | --- | --- |
+| Chemistry [46780232782](https://github.com/techrote/cybersand/actions/runs/46780232782) | All four jobs passed, including Linux/Windows application execution. Exact-head Native [46780240738](https://github.com/techrote/cybersand/actions/runs/46780240738) and documentation [46780240671](https://github.com/techrote/cybersand/actions/runs/46780240671) passed. | Donor source inputs only. |
+| Admission [46773704729](https://github.com/techrote/cybersand/actions/runs/46773704729) | Fresh Linux/Windows focused gates; independent downloaded receipt and log-hash review passed. Full Native [46773704495](https://github.com/techrote/cybersand/actions/runs/46773704495) passed. | Earlier focused inventory. |
+| Admission Art [46773765673](https://github.com/techrote/cybersand/actions/runs/46773765673) | Actual rendered assertions passed before packaging. | Package correctly refused nine stale native inputs; failure retained. |
+| Dynamics [46775524332](https://github.com/techrote/cybersand/actions/runs/46775524332) | Lifecycle 3,308 checks and populations 0/1/3/6/12 passed. | Frozen runtime; descriptive throughput. |
+| Frozen M4 [46766368863](https://github.com/techrote/cybersand/actions/runs/46766368863) | Original complete evaluator preserved. | Application 86294ac0de4c20865a9faea40289db3f21e92c1e cannot qualify new source. |
+
+## Implementation and development qualification
+
+Native Acid remains authoritative. The Lava adapter transports only the actual selected native ignition event, with current owner/generation/revision/pose fencing. Same-cell and same-owner mixed Lava/Acid tests preserve exact Acid debit and surviving Wood burn state. Material catalogue ordinals, true Wall and protected locks remain unchanged; numerical temperature and energy remain separate boundaries.
+
+Overlap scratch clearing now tracks touched slots with the original dense fallback on exhaustion. It preserves decisions and refusal order, verified against sparse, forced-dense and zero-tracking-capacity controls. Repeated recovery is not disabled. Four actual-engine obstruction specimens include collider mutation followed by ordinary terrain erasure and motion of the same physical identities.
+
+Exceptional process cleanup independently attempts every admitted resource, aggregates errors and retains unresolved handles for explicit retry. The exact `final_rows()` evidence contract is preserved. Closure launchers keep expensive recording off by default, provide explicit opt-in, and preserve the legacy profile unchanged.
+
+| Development gate | Executed result / scope |
+| --- | --- |
+| Lava native baseline | Eight detached failures reproduced with passing grounded controls. |
+| Chemistry ordinary and ASan/UBSan | Six-suite 149,223 checks passed before added mixed-source cases; LeakSanitizer exclusion remains explicit. |
+| Mixed Lava/Acid native | Expanded coordinator 16,205 checks passed; serial/phased, grounded/detached, same/distinct target controls. |
+| Fresh combined local runtime | Source a7285e8a594f71c8efb3d3b89d418fbcdef1c134; SHA-256 ace8bda8dd874ce2c0318e966f829af345ff83e7fd51b7eb94356056786f2fd8. GCC14.2 drift recorded; pinned Godot4.7, godot-cpp and Rapier. |
+| Combined actual Lava | 1,401 checks passed; natural Acid release, terrain contact, detached ignition, continuing combustion and retained Lava quantity. |
+| Combined actual obstruction | 1,356 checks passed; four specimens, six bodies travel about 48.68 cells after removal, zero further recoveries. |
+| Combined editable scenes | 1,602 checks passed across ten actual Workbench scenes, including matched 0/1/3/6/12 populations and continued post-release geometry edits. Headless local scope. |
+
+These local source/runtime overlays are development evidence. The final campaign rebuilds exact committed source with the pinned hosted toolchains and repeats actual rendered Linux and Windows assertions. Population comparison uses separate same-compiler baseline/sparse-only binaries to avoid attributing chemistry or compiler changes to scratch performance.
+
+## Admission gates and downstream boundaries
+
+The current request requires complete fresh Linux/Windows native and graphical closure, the full ordinary application regression inventory, matched population measurements, one complete portable ZIP and independent extracted Windows execution. These hosted gates remain pending at this source checkpoint. The request cannot authorize a merge or production native publication; historical runtime mismatches remain visible through the unchanged strict provenance reader.
+
+| Issue or downstream owner | Disposition and handoff |
+| --- | --- |
+| Natural post-cut interaction | Actual repeated native Acid witness passes 3,258 checks: three damage rounds, 204 native ticks, 816 physical substeps, continued terrain and body-to-body contacts, installed fragments and exact Wood debits. Final hosted source qualification remains separate. |
+| Refused reconstruction | Actual negative witness passes 229 checks: parent retains surviving inventory, prepared child owns none, no child collider appears, clocks hold, ordinary Restore retires old resources. Backend census independently detects a deliberate untracked shape and returns to the exact baseline after explicit cleanup. |
+| Dense obstruction | Repeated recovery can be necessary when native capacity is exhausted. Preserve corrections and the terrain-removal release witness; do not force sleep for benchmark figures. |
+| Rapier production convergence | Preserve shared Main-space ownership, exact installed shapes and query/step contracts. Escalate only reproducible backend failures; no backend replacement here. |
+| Thermodynamics Renaissance | Native numerical temperature transport and general energy authority remain incomplete. Consume exact ownership/state tests; material quantity is not energy conservation. |
+| Material Renaissance | Preserve catalogue ordinals, true Wall, save identities and exact reviewed source transitions. Use the explicit interaction matrix for no-reaction and unsupported boundaries. |
+| PixelTanks / Pixelboats | Retain shared physical clocks and immutable/mutable occupancy contracts. Vehicle, hull and buoyancy development remain separate. |
+| PixelFlyers | Preserve the existing fixed-step flight versus structural subdivision refusal; coordinate flight integration separately. |
+| Small-fragment demotion | Preserve parent/child inventory under refusal and the 32,768 rectangle cap. No silent material disposal. |
+| Mainline performance | Separate World, occupancy, geometry, chemistry, Rapier, copying, observers and waits. Preserve cold, settled and mutation tails and unfavourable paired measurements. |
+| Physical owner evaluation | Pending explicit Windows 11 / Ryzen 5600X / TITAN RTX acceptance at 1920×1080. Hosted graphics do not establish physical feel or throughput. |
+
+The definitive delivered archive and exact final campaign identities are recorded after independent verification. Preserve original failures and historical evaluator custody throughout.
