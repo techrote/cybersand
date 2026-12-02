@@ -241,6 +241,11 @@ struct World::Chunk {
     std::size_t non_empty_cell_count = 0;
     bool active = false;
     bool changed_this_tick = false;
+    // Conservative derived certificate: false proves that every stored epoch
+    // is zero. Fresh/restored chunks start uncertified. Owner-side tick entry
+    // harvests the existing serialized mutation witness; workers never write
+    // this shared header. The certificate changes no cell/hash/save bytes.
+    bool epochs_may_be_nonzero = true;
     std::uint32_t quiet_ticks = 0;
     bool dirty = false;
     std::int32_t dirty_min_x = 0;
@@ -4454,10 +4459,23 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 void World::begin_tick(TickStats& stats) {
     ++tick_index_;
     update_epoch_ = static_cast<std::uint8_t>(update_epoch_ + 1U);
-    if (update_epoch_ == 0) {
+    const bool epoch_wrapped = update_epoch_ == 0;
+    if (epoch_wrapped) {
         for (auto& [coord, chunk] : chunks_) {
             (void)coord;
-            for (auto& cell : chunk->cells) cell.set_epoch(0);
+            // A chunk that has stayed untouched since its last full reset is
+            // already canonical. Include between-tick edits and the preceding
+            // tick's worker/Wave writes before clearing their change witness.
+            if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick) {
+                for (auto& cell : chunk->cells) cell.set_epoch(0);
+                chunk->epochs_may_be_nonzero = false;
+            }
+#if defined(CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE)
+            // Qualification-only oracle: no skipped nonzero stamp may survive
+            // a wrap, including on Empty or excluded-region cells.
+            for (const auto& cell : chunk->cells)
+                if (cell.epoch_value() != 0U) std::terminate();
+#endif
         }
         update_epoch_ = 1;
     }
@@ -4483,6 +4501,12 @@ void World::begin_tick(TickStats& stats) {
     // Reuse the existing metadata pass, with no cell scan or region-sized
     // allocation. Coalesced/equivalent windows do not repeatedly wake blocks.
     for (auto& [coord, chunk] : chunks_) {
+        // All admitted epoch-writing paths publish changed_this_tick directly
+        // or through their phase barrier. Harvest it before reset, including
+        // ordinary authoring performed while simulation was paused. On the
+        // wrap tick the earlier sweep has already consumed this witness.
+        if (!epoch_wrapped && chunk->changed_this_tick)
+            chunk->epochs_may_be_nonzero = true;
         chunk->changed_this_tick = false;
         for (std::size_t index = 0; index < chunk->activity_blocks.size(); ++index) {
             auto& block = chunk->activity_blocks[index];
