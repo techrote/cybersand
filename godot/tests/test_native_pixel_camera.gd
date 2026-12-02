@@ -5,6 +5,7 @@ extends SceneTree
 ## inferred from a rendered colour. No provider request is made.
 const Camera = preload("res://scripts/pixel_camera_transform.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Watchdogs = preload("res://tests/support/ci_execution_policy.gd")
 const ROTATING_FOLLOW_INITIAL_SPEED: float = 28.0
 const ROTATING_FOLLOW_MIN_SPEED: float = 14.0
 
@@ -23,11 +24,16 @@ var editor: Control
 var native_receipts: Array[Dictionary] = []
 var moving_follow_receipts: Array[Dictionary] = []
 var root_stretch_receipts: Array[Dictionary] = []
+var geometry_receipts: Array[Dictionary] = []
+var pointer_boundary_receipts: Array[Dictionary] = []
 var mounted_bounds_receipt: Dictionary = {}
 var moving_follow_invalid := false
 var rotating_follow_enabled: bool = OS.get_environment("CYBERSAND_TEST_ROTATING_FOLLOW") == "1"
 var fast_rotation_samples: int = 0
 var verified_rotating_overlay_samples: int = 0
+var execution_watchdogs: Dictionary = {}
+var main_ack_limit_ms: int = 0
+var wait_observations: Array[Dictionary] = []
 
 
 func _initialize() -> void:
@@ -193,7 +199,46 @@ func physical_sample_mapping() -> void:
 		Transform2D.IDENTITY,maximum)
 	check(one_bound.origin.x == roundf(one_bound.origin.x) and one_bound.origin.y == fitted.position.y,
 		"clamping one axis preserves the other axis's physical pixel phase")
+	fractional_pointer_boundaries()
 	physical_sample_bounds()
+
+
+func fractional_pointer_boundaries() -> void:
+	# Retain the two exact boundaries observed in the hosted native-window
+	# layout. Reconstructing an inverse camera origin rounds their coordinates
+	# up to 27/39, while the fragment shader's subtract-then-multiply arithmetic
+	# remains below those integers. Expected cells are fixed independently.
+	var content := Rect2(0,4.25,1400,787.5)
+	var screen := Transform2D(0,Vector2(20,188))
+	var view := Vector2i(240,135)
+	var requested := Vector2(24.75,20.75)
+	var physical_size := content.size*Vector2(screen.x.x,screen.y.y)
+	var pixels_per_cell := physical_size/Vector2(view)
+	var phase := (screen*content.position-requested*pixels_per_cell).round()
+	var reciprocal := Vector2.ONE/pixels_per_cell
+	var reconstructed_origin := (screen*content.position-phase)*reciprocal
+	var mapping: Transform2D = Camera.presentation_screen_transform(requested,view,content,screen)
+	for witness: Dictionary in [
+			{"index":10,"expected":Vector2i(31,26),"legacy":Vector2i(31,27)},
+			{"index":28,"expected":Vector2i(38,30),"legacy":Vector2i(39,30)}]:
+		var index: int = witness.index
+		var pointer := content.position+Vector2(17.13+index*2.371,24.77+index*1.117)
+		var sample := (screen*pointer).floor()+Vector2(0.5,0.5)
+		var fragment_world := (sample-phase)*reciprocal
+		var reconstructed_world := reconstructed_origin \
+			+(screen.affine_inverse()*sample-content.position)*Vector2(view)/content.size
+		var expected: Vector2i = witness.expected
+		check(Vector2i(fragment_world.floor()) == expected,
+			"independent fragment arithmetic retains recorded boundary "+str(index))
+		check(Camera.screen_to_cell(screen*pointer,mapping) == expected,
+			"physical mapping selects the exact recorded boundary cell "+str(index))
+		check(Vector2i(reconstructed_world.floor()) == witness.legacy and witness.legacy != expected,
+			"inverse-camera rounding is a discriminating negative control "+str(index))
+		pointer_boundary_receipts.append({"index":index,"sample":[sample.x,sample.y],
+			"phase":[phase.x,phase.y],"pixels_per_cell":[pixels_per_cell.x,pixels_per_cell.y],
+			"fragment_world":[fragment_world.x,fragment_world.y],
+			"reconstructed_world":[reconstructed_world.x,reconstructed_world.y],
+			"expected_cell":[expected.x,expected.y],"legacy_cell":[witness.legacy.x,witness.legacy.y]})
 
 
 func physical_sample_bounds() -> void:
@@ -224,13 +269,68 @@ func physical_sample_bounds() -> void:
 		"physical clipping rejects samples in the adjacent letterbox pixels")
 
 
-func until(predicate: Callable, label: String, limit_ms: int = 30000) -> bool:
-	var deadline := Time.get_ticks_msec()+limit_ms
+func readiness_observation() -> Dictionary:
+	# Boundary-only diagnostics. Read accepted/cached state; never ask for a
+	# native edit, worker reset or alternative startup route.
+	if not is_instance_valid(host): return {"host_valid":false}
+	var paint: Dictionary = host.simulation_worker.paint_state()
+	var snapshot: Variant = host.latest_snapshot
+	return {"host_valid":true,"applied":not bench.applied.is_empty(),
+		"workbench_busy":bench.busy(),"editor_busy":editor.busy(),
+		"pending_apply":not host.pending_microscenario_apply.is_empty(),
+		"pending_serial":int(host.pending_microscenario_apply.get("serial",-1)),
+		"pending_route":str(host.pending_microscenario_apply.get("route","")),
+		"paint_busy":bool(paint.get("busy",false)),"native_generation":int(paint.get("generation",-1)),
+		"native_revision":int(paint.get("revision",-1)),"native_tick":int(paint.get("tick",-1)),
+		"native_failed":host.simulation_worker.has_failed(),
+		"snapshot_failed":bool(snapshot.simulation_failed) if snapshot != null else false,
+		"snapshot_tick_error":str(snapshot.last_tick_error) if snapshot != null else "",
+		"owner_refusal":str(host.tower_context.get("workbench_refusal","")),
+		"microscenario_error":str(host.microscenario_error),
+		"physical_frame_error":str(host._workbench_frame_error),"workbench_message":str(bench.message)}
+
+
+func record_wait(row: Dictionary, started: int, completed: bool, stop_reason: String) -> void:
+	row["elapsed_ms"] = Time.get_ticks_msec()-started
+	row["completed"] = completed
+	row["stop_reason"] = stop_reason
+	row["readiness_after"] = readiness_observation()
+	wait_observations.append(row)
+
+
+func until(predicate: Callable, label: String, limit_ms: int = 30000,
+		watchdog: String = "fixed_fixture_30000_ms") -> bool:
+	var started := Time.get_ticks_msec()
+	var deadline := started+limit_ms
+	var row := {"operation":label,"watchdog":watchdog,"limit_ms":limit_ms,
+		"readiness_before":readiness_observation()}
+	var stop_reason := "deadline"
 	while Time.get_ticks_msec() < deadline:
-		if predicate.call(): return true
-		if host != null and host.simulation_worker.has_failed(): break
+		if predicate.call():
+			record_wait(row,started,true,"predicate")
+			return true
+		if host != null and host.simulation_worker.has_failed():
+			stop_reason = "native_failure"
+			break
 		await process_frame
+	record_wait(row,started,false,stop_reason)
 	return check(false,label)
+
+
+func wait_receipts_valid() -> bool:
+	var cold_admissions := 0
+	for row: Dictionary in wait_observations:
+		if not row.has_all(["operation","watchdog","limit_ms","elapsed_ms","completed",
+				"stop_reason","readiness_before","readiness_after"]): return false
+		if int(row.elapsed_ms) < 0 or bool(row.completed) != (row.stop_reason == "predicate"): return false
+		if row.stop_reason not in ["predicate","native_failure","deadline"]: return false
+		if row.stop_reason == "native_failure" and not bool(row.readiness_after.get("native_failed",false)): return false
+		if row.operation == "ordinary Workbench ready":
+			cold_admissions += 1
+			if row.watchdog != "main_ack_seconds" or int(row.limit_ms) != main_ack_limit_ms: return false
+		elif row.watchdog != "fixed_fixture_30000_ms" or int(row.limit_ms) != 30000:
+			return false
+	return cold_admissions == 1 and main_ack_limit_ms > 0
 
 
 func ready() -> bool:
@@ -243,11 +343,54 @@ func local(cell: Vector2i) -> Vector2:
 		host.current_view_size,host.view_content_rect())
 
 
+func presented_geometry_current() -> bool:
+	var frame: Dictionary = host.workbench_presentation_frame
+	return frame.has_all(["camera_requested","view_size","content_rect","screen_transform"]) \
+		and frame.camera_requested == host.camera_origin and frame.view_size == host.current_view_size \
+		and frame.content_rect == host.view_content_rect() \
+		and frame.screen_transform.is_equal_approx(renderer_screen_transform())
+
+
+func await_presented_geometry(label: String) -> bool:
+	# Setup changes can queue both Container layout and a new presentation.
+	# A process_frame resumes before those nodes run. Wait for a real rendered
+	# frame whose submitted geometry matches the coordinates this fixture will
+	# generate; never combine an old presented camera with a newer live rect.
+	var deadline := Time.get_ticks_msec()+10000
+	var graphical: bool = DisplayServer.get_name() != "headless"
+	var draws: Array[int] = [0]
+	var observe_draw := func() -> void: draws[0] += 1
+	if graphical: RenderingServer.frame_post_draw.connect(observe_draw)
+	var inspected_draw := 0
+	var coherent := false
+	while Time.get_ticks_msec() < deadline:
+		# A withheld render still lets this process-frame deadline progress.
+		# Inspect each actual draw at most once; a stale draw cannot qualify
+		# geometry that the renderer has not subsequently submitted.
+		await process_frame
+		if graphical and draws[0] == inspected_draw: continue
+		inspected_draw = draws[0]
+		if presented_geometry_current():
+			var frame: Dictionary = host.workbench_presentation_frame
+			geometry_receipts.append({"case":label,"draws_waited":draws[0],"graphical":graphical,
+				"window":[root.size.x,root.size.y],"root_scale_size":[root.content_scale_size.x,root.content_scale_size.y],
+				"requested_camera":str(host.camera_origin),"submitted_camera_request":str(frame.camera_requested),
+				"current_view":str(host.current_view_size),"submitted_view":str(frame.view_size),
+				"current_content":str(host.view_content_rect()),"submitted_content":str(frame.content_rect),
+				"current_screen":str(renderer_screen_transform()),"submitted_screen":str(frame.screen_transform)})
+			coherent = true
+			break
+		if host.simulation_worker.has_failed(): break
+	if graphical: RenderingServer.frame_post_draw.disconnect(observe_draw)
+	return check(coherent,label+" receives coherent presented camera and layout within its bound")
+
+
 func gesture(tool: String, first: Vector2i, last: Vector2i, material_id: int = 58,
 		button: int = MOUSE_BUTTON_LEFT) -> void:
 	editor.select_tool(tool)
 	editor.select_material(material_id)
 	bench._tool.select(0)
+	if not await await_presented_geometry(tool+" target setup"): return
 	var press := InputEventMouseButton.new()
 	press.button_index = button
 	press.pressed = true
@@ -291,7 +434,7 @@ func mounted() -> void:
 	root.size = Vector2i(1440,1000)
 	bench = host.shared_workbench
 	editor = bench.paint_editor
-	if not await until(ready,"ordinary Workbench ready",60000): return
+	if not await until(ready,"ordinary Workbench ready",main_ack_limit_ms,"main_ack_seconds"): return
 	var fresh: Dictionary = Setup.fresh(PackedInt32Array(bench.applied.liquid_policy),Vector2i(512,512))
 	if not check(bench.apply(fresh),"blank native 512 World admitted"): return
 	if not await until(ready,"blank native World installed"): return
@@ -299,7 +442,7 @@ func mounted() -> void:
 	host.camera_follow_enabled = false
 	bench._zoom = 1
 	bench._set_view(Vector2(24.75,20.5),Vector2i(480,270))
-	await process_frame
+	if not await await_presented_geometry("initial mounted camera"): return
 	var area: Rect2 = host.view_content_rect()
 	var anchor_local: Vector2 = area.position + area.size*Vector2(0.73,0.31)
 	var anchor_before: Vector2 = Camera.local_to_world(anchor_local,host.camera_origin,host.current_view_size,area)
@@ -337,7 +480,12 @@ func mounted() -> void:
 	await mounted_sample_bounds()
 
 	bench._set_view(Vector2(24.75,20.75),Vector2i(240,135))
-	await process_frame
+	check(not presented_geometry_current(),"geometry fence rejects an unsubmitted camera request")
+	if not await await_presented_geometry("restored fractional camera"): return
+	var ready_size: Vector2 = host.world_view.size
+	host.world_view.size = ready_size-Vector2(7,5)
+	check(not presented_geometry_current(),"geometry fence rejects live layout changed after the last submitted frame")
+	host.world_view.size = ready_size
 	check(not host.presentation_camera_origin().is_equal_approx(host.presentation_camera_origin().floor()),
 		"mounted camera retains a fractional presented origin")
 	# Test the actual physical pixel addressed by the mouse, including the
@@ -346,9 +494,9 @@ func mounted() -> void:
 	screen = renderer_screen_transform()
 	for index: int in range(32):
 		var pointer: Vector2 = area.position + Vector2(17.13+index*2.371,24.77+index*1.117)
-		var pixel_centre: Vector2 = screen.affine_inverse()*((screen*pointer).floor()+Vector2(0.5,0.5))
-		var expected: Vector2i = Vector2i((host.presentation_camera_origin()
-			+(pixel_centre-area.position)*Vector2(host.current_view_size)/area.size).floor())
+		# Derive the fragment sample independently from the renderer's integer
+		# screen phase. Inverting a camera float first changes boundary cells.
+		var expected: Vector2i = rendered_interior_cell(screen*pointer)
 		check(host.world_cell_from_local_point(pointer) == expected,"Main pointer uses displayed pixel " + str(index))
 		check(editor.local_to_cell(pointer) == expected,"PAINT pointer uses same displayed pixel " + str(index))
 	check(host.world_cell_from_local_point(area.position-Vector2.ONE) == Vector2i(-1,-1),
@@ -407,9 +555,12 @@ func mounted() -> void:
 	var press := InputEventMouseButton.new()
 	press.button_index = MOUSE_BUTTON_MIDDLE
 	press.pressed = true
+	press.button_mask = MOUSE_BUTTON_MASK_MIDDLE
 	press.position = area.get_center()
 	bench._world_input(press)
 	var drag := InputEventMouseMotion.new()
+	# Mirror a real held middle drag; a zero mask means the button was released.
+	drag.button_mask = MOUSE_BUTTON_MASK_MIDDLE
 	drag.position = press.position
 	drag.relative = Vector2(1.0/screen.x.length(),0)
 	bench._world_input(drag)
@@ -421,6 +572,7 @@ func mounted() -> void:
 	check(near((host.presentation_camera_origin()-shown_pre_pan)*pixels_per_cell,Vector2(-1,0),0.002),
 		"one physical drag pixel moves displayed world by one physical pixel")
 	press.pressed = false
+	press.button_mask = 0
 	bench._world_input(press)
 	bench._set_view(Vector2(-100,-100),Vector2i(240,135))
 	check(host.camera_origin == Vector2.ZERO,"negative camera clamps to World origin")
@@ -554,22 +706,28 @@ func mounted_sample_bounds() -> void:
 	host.world_view.position = saved_position
 	host.world_view.size = saved_size
 	root.size = saved_window
-	await process_frame
-	await process_frame
+	await await_presented_geometry("restored native-window layout after inverse-clipping probe")
 
 
 func root_canvas_stretch() -> void:
-	# Resize the actual project Window; scaling a child Control alone misses
-	# canvas_items root stretch. Keep the configured 1920x1080 logical canvas
-	# and use its renderer transform as an independent physical-pixel oracle.
+	# The production Workbench now reflows at native window size. Retain the
+	# historical camera stretch regression as an explicit, isolated oracle:
+	# scaling a child Control alone misses the Window's canvas_items transform.
 	var saved_window: Vector2i = root.size
+	var saved_scale_size: Vector2i = root.content_scale_size
+	var saved_scale_mode: Window.ContentScaleMode = root.content_scale_mode
 	var saved_origin: Vector2 = host.camera_origin
 	var saved_view: Vector2i = host.current_view_size
 	var native_before: Dictionary = host.simulation_worker.paint_state()
 	var windows: Array[Vector2i] = [Vector2i(960,720),Vector2i(1280,960),Vector2i(1920,1080)]
+	check(saved_scale_size == Vector2i.ZERO, "production Workbench uses native window reflow before the explicit stretch oracle")
+	root.content_scale_size = Vector2i(1920,1080)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	await process_frame
+	await process_frame
 	check(root.content_scale_size == Vector2i(1920,1080)
 		and root.content_scale_mode == Window.CONTENT_SCALE_MODE_CANVAS_ITEMS,
-		"mounted root uses the actual default 1920x1080 canvas_items configuration")
+		"isolated root oracle explicitly exercises historical 1920x1080 canvas_items stretch")
 	var shared_content := Rect2()
 	for index: int in range(windows.size()):
 		root.size = windows[index]
@@ -669,9 +827,13 @@ func root_canvas_stretch() -> void:
 	host.world_view.mouse_exited.emit()
 	root.gui_disable_input = input_was_disabled
 	check(root.gui_disable_input == input_was_disabled,"root viewport input is restored after the fixed hover probe")
+	root.content_scale_size = saved_scale_size
+	root.content_scale_mode = saved_scale_mode
 	root.size = saved_window
 	await process_frame
 	await process_frame
+	check(root.content_scale_size == saved_scale_size and root.content_scale_mode == saved_scale_mode,
+		"production Workbench reflow is restored after the explicit root-stretch oracle")
 	bench._set_view(saved_origin,saved_view)
 	check(host.simulation_worker.paint_state().revision == native_before.revision,
 		"actual root resize and stationary hover do not mutate native cells")
@@ -803,12 +965,21 @@ func follow_moving_actor() -> void:
 
 
 func run() -> void:
+	execution_watchdogs = Watchdogs.identity()
+	var policy_admitted: bool = bool(execution_watchdogs.get("ok",false)) \
+		and float(execution_watchdogs.get("watchdogs",{}).get("main_ack_seconds",0.0)) \
+			== 600.0*float(execution_watchdogs.get("scale",0.0)) \
+		and not str(execution_watchdogs.get("sha256","")).is_empty()
+	if policy_admitted:
+		main_ack_limit_ms = ceili(float(execution_watchdogs.watchdogs.main_ack_seconds)*1000.0)
+	check(policy_admitted,"cold Main acknowledgement uses the admitted execution policy")
 	transforms()
-	await mounted()
+	if policy_admitted: await mounted()
 	# A script error in an awaited helper must not leave a successful-looking
 	# footer after only the early camera algebra/paint assertions executed.
 	check(root_stretch_receipts.size() == 6,"all root-stretch and stationary-hover phases completed")
 	check(moving_follow_receipts.size() == 12,"all genuine moving-Follow observations completed")
+	check(wait_receipts_valid(),"wait receipts retain the admitted cold bound and unchanged later bounds")
 	if rotating_follow_enabled:
 		check(fast_rotation_samples >= 3,"Follow observed at least three fast completed Rapier rotations")
 		check(verified_rotating_overlay_samples >= 3,"Follow verified at least three rapidly rotating overlays")
@@ -817,7 +988,8 @@ func run() -> void:
 		await process_frame
 		await process_frame
 	var source_hashes: Dictionary = {}
-	for path: String in ["res://tests/test_native_pixel_camera.gd","res://scripts/main.gd",
+	for path: String in ["res://tests/test_native_pixel_camera.gd",
+			"res://tests/support/ci_execution_policy.gd","res://tests/support/ci_execution_policy.json","res://scripts/main.gd",
 			"res://scripts/pixel_camera_transform.gd","res://scripts/shared_workbench.gd",
 			"res://scripts/workbench_paint_editor_controller.gd","res://scripts/workbench_paint_editor_overlay.gd",
 			"res://shaders/material_palette.gdshader"]:
@@ -826,12 +998,15 @@ func run() -> void:
 		"cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so")
 	var result := {"schema":"native-pixel-camera-v1","checks":checks,"failures":failures,
 		"platform":OS.get_name(),"engine":Engine.get_version_info(),
+		"display_server":DisplayServer.get_name(),"headless":DisplayServer.get_name()=="headless",
 		"engine_sha256":FileAccess.get_sha256(OS.get_executable_path()),
 		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"transform_sha256":FileAccess.get_sha256("res://scripts/pixel_camera_transform.gd"),
 		"source_hashes":source_hashes,"native_runtime_sha256":FileAccess.get_sha256(native_path),
 		"native_receipts":native_receipts,"moving_follow_receipts":moving_follow_receipts,
-		"root_stretch_receipts":root_stretch_receipts,"mounted_bounds_receipt":mounted_bounds_receipt}
+		"root_stretch_receipts":root_stretch_receipts,"mounted_bounds_receipt":mounted_bounds_receipt,
+		"geometry_receipts":geometry_receipts,"pointer_boundary_receipts":pointer_boundary_receipts,
+		"wait_observations":wait_observations,"execution_watchdogs":execution_watchdogs}
 	if rotating_follow_enabled:
 		result["rotating_follow"] = {"initial_speed_radians_per_second":ROTATING_FOLLOW_INITIAL_SPEED,
 			"threshold_radians_per_second":ROTATING_FOLLOW_MIN_SPEED,"fast_steps":fast_rotation_samples,
