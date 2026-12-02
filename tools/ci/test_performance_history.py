@@ -312,6 +312,19 @@ class HistoryTransportControls(unittest.TestCase):
             self.assertEqual(receipt["status"], "unavailable")
             self.assertEqual(len(receipt["unavailable"]), 1)
 
+    def test_history_keeps_sanitized_retry_observations_on_success_and_failure(self):
+        for failed in (False, True):
+            with self.subTest(failed=failed):
+                api = self.client()
+                api.read_retries = [{"reason": "HTTP 503", "delay_seconds": 1.0}]
+                if failed:
+                    api.json.side_effect = urllib.error.HTTPError("https://secret.invalid/?sig=private",
+                                                                 503, "fixture-secret", {}, None)
+                _, receipt = subject.collect_history("owner/repo", None, 10, token="test", client=api)
+                self.assertEqual(receipt["read_retries"], api.read_retries)
+                self.assertNotIn("private", json.dumps(receipt))
+                self.assertNotIn("fixture-secret", json.dumps(receipt))
+
     def test_last_ten_matching_artifacts_are_selected_without_crediting_unrelated_names(self):
         api = mock.Mock()
         def row(run):
@@ -463,6 +476,27 @@ class ReadRetryControls(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             self.api.request(self.path)
         self.api.opener.open.assert_not_called()
+        self.sleep_mock.assert_not_called()
+
+    def test_read_returning_data_or_eof_at_deadline_never_succeeds(self):
+        for final_chunk in (b"late", b""):
+            with self.subTest(final_chunk=final_chunk):
+                self.now = 100
+                self.api.opener.open.reset_mock()
+                response = self.response()
+                calls = []
+                def read(_):
+                    calls.append(True)
+                    if len(calls) == 1:
+                        return b"earlier"
+                    self.now = self.api.until
+                    return final_chunk
+                response.read.side_effect = read
+                self.api.opener.open.side_effect = [response]
+                with self.assertRaisesRegex(TimeoutError, "allowance exhausted"):
+                    self.api.request(self.path)
+                self.assertEqual(self.api.opener.open.call_count, 1)
+                response.__exit__.assert_called_once()
         self.sleep_mock.assert_not_called()
 
     def test_partial_response_is_discarded_before_exact_get_restarts(self):

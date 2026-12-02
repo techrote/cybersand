@@ -352,6 +352,10 @@ class GitHub:
                     if time.monotonic() >= self.until:
                         raise TimeoutError("history collection allowance exhausted")
                     chunk = response.read(min(65536, limit + 1 - size))
+                    # A blocked read can finish after the operation allowance,
+                    # including its final EOF. Never admit those late bytes.
+                    if time.monotonic() >= self.until:
+                        raise TimeoutError("history collection allowance exhausted")
                     if not chunk:
                         if expected is not None and size < expected:
                             raise http.client.IncompleteRead(b"", expected - size)
@@ -452,6 +456,9 @@ def collect_history(repository: str, branch: str | None, limit: int, *, token: s
             receipt["status"] = "partial"
     receipt["distinct_artifact_runs"] = len({item["run_id"] for item in receipt["artifacts"]})
     receipt["window_unit"] = "artifacts; multiple shard artifacts may belong to one workflow run"
+    retries = getattr(api, "read_retries", None)
+    if isinstance(retries, list):
+        receipt["read_retries"] = list(retries)
     return deduplicate(entries), receipt
 
 

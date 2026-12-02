@@ -113,7 +113,7 @@ Local tooling controls on Linux x86_64, Python 3.12.16:
 | `python3 tools/ci/test_godot_attempt_custody.py` | 18 tests passed |
 | `python3 tools/ci/test_verify_linux_godot_shards.py` | 17 tests passed |
 | `python3 tools/ci/test_verify_windows_godot_shards.py` | 54 tests passed |
-| `python3 tools/ci/test_performance_history.py` | 45 tests passed |
+| `python3 tools/ci/test_performance_history.py` | 47 tests passed |
 | `python3 tools/ci/test_job_performance.py` | 6 tests passed |
 | `python3 tools/ci/check_ci_provider_policy.py` | Passed |
 | `git diff --check` | Passed |
@@ -123,7 +123,7 @@ source, failed producers, sanitized transport failure, invalid shard counts,
 interruption, failed/duplicate custody, failed atomic writes, contradictory
 process results, nonfinite JSON, successful unchanged selection, positive
 coverage, missing Windows candidate, and a claimed pass followed by exit 19.
-The 140 tests include all retained relevant controls, not 140 newly added tests.
+The 142 tests include all retained relevant controls, not 142 newly added tests.
 
 The separate mandatory documentation/repository checks were attempted in this
 sparse lane and **did not pass**: `check_docs.py` and `check_repository.py` each

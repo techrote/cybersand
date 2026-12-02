@@ -156,5 +156,20 @@
       "status": "environment_limited",
       "detail": "three excluded research documents unavailable"
     }
-  ]
+  ],
+  "independent_review_followup": {
+    "finding": "A blocked read could return EOF at/after deadline and be accepted; sanitized retries were not retained in history receipt.",
+    "change": "Reject every read result at/after original deadline, and retain sanitized retry reason/delay on available or failed history.",
+    "source_parent": "29171fa88936dbd8acfc510cfd76c8ea2ce1fd3e",
+    "command": "python3 tools/ci/test_performance_history.py",
+    "exit_code": 0,
+    "tests": 47,
+    "unittest_elapsed_seconds": 11.405,
+    "log_sha256": "1f55ecf7cbe7e2d86b425623f2b313c925ce729b5df42f77d16d50ebc0fb9fac",
+    "tested_file_sha256": {
+      "tools/ci/performance_history.py": "719e5331f8d8255ff62de4b182b87e5c8243ce318e53d338e2d1e802321c63ee",
+      "tools/ci/test_performance_history.py": "3425f68d12a974caf232f180a756047bb3ecc7cbf24e3dee0c45f27e88f79b65"
+    },
+    "residual_limit": "An already blocking read retains the existing at-most-30-second socket timeout, but no late result is accepted. Outer hosted timeout unchanged."
+  }
 }

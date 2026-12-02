@@ -20,6 +20,11 @@ or an incomplete response. Backoff is one then two seconds unless a valid
 `Retry-After` requests a delay of at most thirty seconds. A longer or malformed
 server backoff is not ignored: the read fails. Every read, redirect, page and
 retry shares the original operation deadline; no retry creates a new allowance.
+Principal review added a post-read deadline check: a blocked read returning
+bytes or EOF at/after that deadline is refused. The existing socket operation
+timeout remains at most thirty seconds; an in-flight read may take that bound
+to return before refusal. The result is never accepted late, and the hosted
+outer timeout is unchanged.
 
 Each retry starts from the original API GET, discarding all partial response
 bytes and reacquiring any signed storage redirect. Repository authorization is
@@ -41,7 +46,7 @@ The implementation and controls are in `tools/ci/performance_history.py` and
 
 | Command | Actual result | Scope |
 |---|---|---|
-| `python3 tools/ci/test_performance_history.py` | 45 tests passed, 12.746 s | 31 retained history controls plus 14 added transport controls |
+| `python3 tools/ci/test_performance_history.py` | 47 tests passed, 11.405 s | 31 retained controls plus 16 added transport/observation controls |
 | `python3 tools/ci/test_job_performance.py` | 6 tests passed | Accepted retained-execution timing attribution |
 | `python3 tools/ci/check_ci_provider_policy.py` | Passed | Provider and runner routing unchanged |
 | `git diff --check` | Passed | Patch whitespace |
