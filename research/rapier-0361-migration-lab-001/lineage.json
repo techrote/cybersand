@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "disposition": "experimental-draft-hold",
+  "control": {
+    "source": "7b991938a2b66e3d82e062873eac654eada02282",
+    "addon": "0.35.2",
+    "core": "0.35.1",
+    "linux": {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+    },
+    "windows": {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+    }
+  },
+  "upstream": {
+    "repository": "https://github.com/appsinacup/godot-rapier-physics.git",
+    "commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "cargo_lock_sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+    "core_commit": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+    "core_crate_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+    "core_join_blob": "a6f3cfae454f163272a66671c14b771f66bcb165",
+    "versions": {
+      "godot": "0.5.5",
+      "rapier2d": "0.36.1",
+      "parry2d": "0.31.1",
+      "salva2d": "0.11.0",
+      "rayon": "1.12.0"
+    }
+  },
+  "donors": {
+    "r03": "ac8cd18ce40d0a55d238e76f3324a5166b0066e5",
+    "forensics": "fa3236fffa1688b6f087eba8373586bc7341ea79",
+    "synthesis": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+    "adversarial": "2527391887398b44346f02ca399ce6850a69c232",
+    "coupling": "396396da9728e91a994d0881b568bd3eb600d3b8",
+    "original_join_patch_blob": "463ed3511949d6cd95ec0fed8ce72254f87ab3b0",
+    "zero_dt_patch_blob": "b20d9ee3667b226ceeffddb49908b413d6f356a9",
+    "compound_patch_blob": "0f8a15385e516ab3955c52ecfe0b07a6248adb53",
+    "rid_probe_blob": "746042aa2af41dd389e3f18905430c483c0d2a8c"
+  },
+  "toolchain": {
+    "rust": "1.98.0",
+    "godot": "4.7.stable.official.5b4e0cb0f"
+  },
+  "godot": {
+    "linux": {
+      "archive": "Godot_v4.7-stable_linux.x86_64.zip",
+      "sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+      "console": "Godot_v4.7-stable_linux.x86_64",
+      "members": {
+        "Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+      }
+    },
+    "windows": {
+      "archive": "Godot_v4.7-stable_win64.exe.zip",
+      "sha256": "02a5312236f4e0209c78bcb2f52135b1963e6b8888c873c9cee81459e60bcd71",
+      "console": "Godot_v4.7-stable_win64_console.exe",
+      "members": {
+        "Godot_v4.7-stable_win64.exe": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "Godot_v4.7-stable_win64_console.exe": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+      }
+    }
+  }
+}
