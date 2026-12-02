@@ -19,21 +19,7 @@ import bounded_campaign_process as owner
 import execution_policy
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--developer-command', type=Path, required=True)
-    p.add_argument('--output', type=Path, required=True)
-    a = p.parse_args()
-    if os.name != 'nt' or not a.developer_command.is_file():
-        raise ValueError('Actual Windows and installed MSVC developer command required')
-    out = a.output.resolve(); out.mkdir(parents=True, exist_ok=False)
-    log = out/'command.log'
-    compiler = out/'compiler.txt'
-    script = out/'execute-msvc.cmd'
-    script.write_text('@echo off\nset VSCMD_SKIP_SENDTELEMETRY=1\ncall "'+str(a.developer_command)+'" -no_logo -arch=x64 > "'+str(out/'environment-setup.log')+'" 2>&1\n'
-        'if errorlevel 1 exit /b 1\ncl > "'+str(compiler)+'" 2>&1\n'
-        'call build_windows_msvc.bat >> "'+str(log)+'" 2>&1\nexit /b %errorlevel%\n',
-        encoding='utf-8', newline='\r\n')
+def windows_job_with_diagnostics(out, grace_seconds=30):
     original_job = owner._WindowsJob
     class DiagnosticJob(original_job):
         drained = False
@@ -49,12 +35,12 @@ def main():
                 # incomplete lifetime-handle coverage as unproven.
                 self._retain_members()
                 began = time.monotonic()
-                deadline = began + 30
+                deadline = began + grace_seconds
                 while active and time.monotonic() < deadline:
                     time.sleep(0.05)
                     active = super().active()
                 (out/'natural-descendant-drain.json').write_text(json.dumps({
-                    'seconds':time.monotonic()-began, 'maximum_seconds':30,
+                    'seconds':time.monotonic()-began, 'maximum_seconds':grace_seconds,
                     'active_after':len(active), 'retained_pids':sorted(self.retained),
                     'scope':'Exact owned Job; no process-name exclusion or termination'},indent=2)+'\n')
             return active
@@ -74,7 +60,26 @@ def main():
                              'query_error':None if known else ctypes.get_last_error(),
                              'wait_status':self.api.WaitForSingleObject(handle, 0)})
             (out/'retained-process-images.json').write_text(json.dumps(rows,indent=2)+'\n')
-    owner._WindowsJob = DiagnosticJob
+    return DiagnosticJob
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--developer-command', type=Path, required=True)
+    p.add_argument('--output', type=Path, required=True)
+    a = p.parse_args()
+    if os.name != 'nt' or not a.developer_command.is_file():
+        raise ValueError('Actual Windows and installed MSVC developer command required')
+    out = a.output.resolve(); out.mkdir(parents=True, exist_ok=False)
+    log = out/'command.log'
+    compiler = out/'compiler.txt'
+    script = out/'execute-msvc.cmd'
+    script.write_text('@echo off\nset VSCMD_SKIP_SENDTELEMETRY=1\ncall "'+str(a.developer_command)+'" -no_logo -arch=x64 > "'+str(out/'environment-setup.log')+'" 2>&1\n'
+        'if errorlevel 1 exit /b 1\ncl > "'+str(compiler)+'" 2>&1\n'
+        'call build_windows_msvc.bat >> "'+str(log)+'" 2>&1\nexit /b %errorlevel%\n',
+        encoding='utf-8', newline='\r\n')
+    original_job = owner._WindowsJob
+    owner._WindowsJob = windows_job_with_diagnostics(out)
     try:
         result = owner.run_campaign([os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(script)],
             cwd=ROOT, timeout=execution_policy.watchdog_seconds('native_suite_seconds'),
