@@ -2,38 +2,38 @@
   "schema": "cybersand.rapier-production.runtime-selection.v1",
   "disposition": "Draft/HOLD",
   "owner_physical_acceptance": false,
-  "scope": "Exact hosted cumulative production backend and native COM/origin publication builds. Both desktop backend artifacts independently pass original162, required108 and core lifetime gates; native extensions build on both platforms with exact compiled inputs. Separate MSVC core-suite stack exhaustion remains a failed original run pending the test-storage correction. Experimental CCD is excluded; physical owner acceptance remains false.",
+  "scope": "Completion candidate: source-exact selected backend with cross-World pair-contact identity fencing, independently audited on Linux and Windows against original162, required108, 12 core lifetimes/six held-owner controls and six cross-World collision lifetimes. Native extensions are fresh actual-source86499 builds with unchanged compiled native inputs; Linux native-normal and ASan/UBSan and Windows192-test MSVC suite plus16 process controls pass. Current exact non-breakaway Job retirement is verified; exhaustive historical retained-handle coverage remains separately incomplete. Four exploratory transverse CCD failures remain explicit. No experimental CCD or batch-observation backend is selected. Draft/HOLD; no physical owner acceptance.",
   "platforms": {
     "linux": {
       "backend": {
-        "source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
-        "run_id": 46845567488,
-        "artifact_id": 15587745069,
-        "zip_sha256": "f9ce5f0fdd9b24e632eccb955ae6c132519916e5c6fa3ec71d855d219aedd86a",
-        "artifact_name": "rapier-production-backend-linux-46845567488-1"
+        "source": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+        "run_id": 46967366206,
+        "artifact_id": 15653768496,
+        "zip_sha256": "973cc71c7d5b045b8b6072d41c28fae5939c962fb2ecec2e727505f0acc56f83",
+        "artifact_name": "rapier-production-backend-linux-46967366206-1"
       },
       "native": {
-        "source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
-        "run_id": 46845567622,
-        "artifact_id": 15587138164,
-        "zip_sha256": "c3f42fea18a4baee57ffb395aca3c09a66be51b26dbc923f939f742b3f52202d",
-        "artifact_name": "rapier-production-native-linux-46845567622-1"
+        "source": "86499bdab5bb281b8eae8b338675f9d3fcb87b26",
+        "run_id": 46963575232,
+        "artifact_id": 15652740239,
+        "zip_sha256": "b85f60de4431649affd732ef433aaa05ae6250e1debfbb439204bf04be252277",
+        "artifact_name": "rapier-production-native-linux-46963575232-1"
       }
     },
     "windows": {
       "backend": {
-        "source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
-        "run_id": 46845567488,
-        "artifact_id": 15587047656,
-        "zip_sha256": "1891c2bd08d0a03aff6aeb7cb55f45f2e0be02be73b322a5843b5015bfdbc002",
-        "artifact_name": "rapier-production-backend-windows-46845567488-1"
+        "source": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+        "run_id": 46967366206,
+        "artifact_id": 15654532401,
+        "zip_sha256": "66edb798ff9c95e671be5ea1d55d3213695cc189bff4349eb1a92653e728294f",
+        "artifact_name": "rapier-production-backend-windows-46967366206-1"
       },
       "native": {
-        "source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
-        "run_id": 46845567622,
-        "artifact_id": 15587066648,
-        "zip_sha256": "95a4091abcb985c9d198635bbaa48480b516b5d56713e24981ef3f893dc77cb9",
-        "artifact_name": "rapier-production-native-windows-46845567622-1"
+        "source": "86499bdab5bb281b8eae8b338675f9d3fcb87b26",
+        "run_id": 46963575232,
+        "artifact_id": 15650381284,
+        "zip_sha256": "85fb931a14e839246e5288aad7e6e538b43528c71e72f9ee2b46fc7495db6129",
+        "artifact_name": "rapier-production-native-windows-46963575232-1"
       }
     }
   }
