@@ -254,23 +254,29 @@ func hud() -> String:
 	if not str(observation.get("fault","")).is_empty(): flags.append("STOPPED · "+str(observation.fault))
 	var entry: Dictionary = Aircraft.record(str(observation.get("model","")))
 	var energy := "unlimited" if bool(aircraft.get("unlimited_energy",true)) else "%.0f%%" % float(aircraft.get("energy",0.0))
-	var text := "%s · %s / %s · speed %.1f cells/s · altitude %.0f above bottom · mass %.2f · cargo %d/%d · energy %s · structure %d cells" % [
-		str(entry.get("name",observation.get("model","Aircraft"))),str(aircraft.get("flight_model","")),str(aircraft.get("assistance","manual")),
-		velocity.length(),float(workbench.host.world_extent.y)-position.y,float(aircraft.get("mass",0.0)),
-		int(cargo.get("stock",0)),int(cargo.get("capacity",0)),energy,int(structure.get("occupied_cells",0))]
 	var forces: Dictionary = aircraft.get("forces",{})
-	if forces.has("airspeed"): text += " · airspeed %.1f" % float(forces.airspeed)
+	var airspeed := "%.1f" % float(forces.airspeed) if forces.has("airspeed") else "unavailable"
+	var throttle := "%.0f%%" % (100.0*float(forces.throttle)) if forces.has("throttle") else "unavailable"
+	var text := "%s · %s / %s · ground %.1f · air %s cells/s · altitude %.0f · climb %+.1f · pitch %+.0f° · throttle %s · trim %+.2f" % [
+		str(entry.get("name",observation.get("model","Aircraft"))),str(aircraft.get("flight_model","")),str(aircraft.get("assistance","manual")),
+		velocity.length(),airspeed,float(workbench.host.world_extent.y)-position.y,-velocity.y,
+		rad_to_deg(wrapf(-float(body.rotation),-PI,PI)),throttle,float(aircraft.get("trim",0.0))]
+	text += "\nMass %.2f · cargo %d/%d · energy %s · structure %d cells" % [float(aircraft.get("mass",0.0)),
+		int(cargo.get("stock",0)),int(cargo.get("capacity",0)),energy,int(structure.get("occupied_cells",0))]
 	var air: Dictionary = aircraft.get("atmosphere",{})
 	if air.has("velocity"):
 		text += " · wind %.1f / %.1f · weather %.1fs" % [Vector2(air.velocity).x,Vector2(air.velocity).y,float(air.get("weather_seconds",0.0))]
-	text += " · control %.0f%% · engine %.0f%%" % [100.0*float(structure.get("control_authority",1.0)),100.0*float(structure.get("propulsion_fraction",1.0))]
+	text += " · control %.0f%%" % (100.0*float(structure.get("control_authority",1.0)))
+	text += " · engine %.0f%%" % (100.0*float(structure.get("propulsion_fraction",1.0))) if float(aircraft.get("installed_max_thrust",0.0))>0.0 else " · unpowered"
 	var extent: Vector2i = workbench.host.world_extent
 	if position.x<0.0 or position.y<0.0 or position.x>=extent.x or position.y>=extent.y:
 		flags.append("OUTSIDE CANVAS · Reset selected to recover")
 	if not workbench.host.paused and bool(forces.get("boost_active",false)): flags.append("BOOST")
 	if forces.has("gravity_multiplier"): text += " · weight ×%.2f" % float(forces.gravity_multiplier)
 	if not flags.is_empty(): text += " · "+" / ".join(flags)
-	if workbench.host.paused: text += "\nP to fly · W/S thrust · A/D rotate · Ctrl Pump · Space Unweight · Flight Physics Lab for aircraft, worlds and experiments."
+	if workbench.host.paused: text += " · PAUSED [P to fly]"
+	if workbench.message.begins_with("Refused"):
+		text += "\n"+workbench.message
 	return text
 
 func snapshot() -> Dictionary:
@@ -544,6 +550,8 @@ func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 	return result
 
 func _reserve_breakup(candidate: Dictionary, actor: Dictionary, material: RefCounted, state: Dictionary) -> String:
+	if workbench.host.physical_actor_session==null:
+		return "Breakup requires an active physical generation; material retained unchanged."
 	var used: Dictionary = Setup.ActorCatalog.resource_usage(candidate.actors)
 	var available: int = mini(8,int(candidate.sandbox_capacity.logical_limit)-candidate.actors.size())
 	available = mini(available,int((int(candidate.sandbox_capacity.proxy_limit)-int(used.proxies))/128))

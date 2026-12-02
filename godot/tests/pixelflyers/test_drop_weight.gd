@@ -17,6 +17,10 @@ class RecorderHost extends RefCounted:
 	var paused := true
 
 class RecorderPhysicalSpace extends Node2D:
+	# This planner fixture owns one actual Rapier space incarnation. It stops
+	# at the retained-World apply fence; full host generation/adoption is
+	# independently exercised by test_airframe_coupled_destruction.gd.
+	var epoch := 1
 	func capture_aircraft_state(_id: int) -> Dictionary:
 		return {}
 
@@ -113,7 +117,7 @@ func fixture(model: String, mass: float, offset: Vector2, angle: float,
 		return {}
 	var bench := RecorderWorkbench.new()
 	bench.host = RecorderHost.new()
-	if isolated: bench.host.physical_actor_session = physical_owner
+	bench.host.physical_actor_session = physical_owner
 	scene_owner.add_child(bench)
 	bench.applied = Setup.fresh(policy,Vector2i(512,512))
 	var actor: Dictionary = Setup.instance(model,1,position)
@@ -283,6 +287,11 @@ func tiny_fragment_case() -> void:
 	if f.is_empty(): return
 	var bench: Control = f.bench
 	var before := observe(f.rig.bodies()[0])
+	var physical_session: Node = bench.host.physical_actor_session
+	bench.host.physical_actor_session = null
+	check(not f.flight._commit_edit("fragment",{},false) and bench.proposed.is_empty(),
+		"missing physical generation refuses breakup without changing material custody")
+	bench.host.physical_actor_session = physical_session
 	if not check(f.flight._commit_edit("fragment",{},false),"production extraction admits a four-cell material fragment / "+bench.message):
 		dispose(f)
 		return
@@ -428,7 +437,7 @@ func run() -> void:
 		finish(started)
 		return
 	policy = bridge.call(&"default_liquid_policy")
-	scene_owner = Node2D.new()
+	scene_owner = RecorderPhysicalSpace.new()
 	root.add_child(scene_owner)
 	check(Structure.ballast_mass_properties(-1.0,Vector2.ZERO).is_empty(),"negative ballast refuses")
 	check(Structure.ballast_mass_properties(INF,Vector2.ZERO).is_empty(),"nonfinite ballast refuses")

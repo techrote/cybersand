@@ -4,11 +4,11 @@ status: Current
 document-kind: guide
 scope: AEROGENESIS implementation scope, independent programme roadmap and owner evaluation boundary
 canonical-for: [pixelflyers-programme]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [../systems/pixelflyers.md, ../reference/status-and-roadmap.md, pubpres-mainline-convergence.md]
 ---
 
-# PixelFlyers — AEROGENESIS-001
+# PixelFlyers — Aerogenesis programme
 
 **Disposition: Draft/HOLD.** The owner commissioned an integrated aerial mechanical
 discipline on 30 November 2026, with a principal engineer and exactly three
@@ -16,6 +16,19 @@ concurrent engineering agents. No mainline merge or physical Windows acceptance
 is authorized by automated qualification.
 
 ## Mission and inheritance
+
+**Current successor:** [Aerogenesis II / issue #842](https://github.com/techrote/cybersand/issues/842)
+uses branch `integration/pixelflyers-aerogenesis-002` and
+[Draft/HOLD PR #861](https://github.com/techrote/cybersand/pull/861). Its
+[integration record](../research/pixelflyers/aerogenesis-002.md) binds the #820,
+#828, #833 and #844 donors, accepted-main maintenance, actual combined evidence
+and remaining limits. The current [owner guide](pixelflyers-evaluation.md)
+describes eleven environments, shared transported weather, topological damage,
+coherent continuing fragments and direct expedition launchers. The original
+implementation and qualification below remain historical foundation evidence;
+they do not automatically qualify the successor.
+
+### Aerogenesis I foundation
 
 The starting main is `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. The principal
 branch is `integration/pixelflyers-aerogenesis-001`. Preserve the existing Workbench

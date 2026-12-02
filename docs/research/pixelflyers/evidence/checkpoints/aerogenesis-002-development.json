@@ -1,0 +1,1046 @@
+{
+  "schema": "aerogenesis-002-development-checkpoints-v1",
+  "scope": "Exact hosted checkpoint receipts; incomplete campaigns remain failures. Local runs use explicit compiler drift. Physical Windows acceptance is outstanding.",
+  "checkpoints": [
+    {
+      "label": "checkpoint-01",
+      "source": "8b7cffc59b75fc0762b307fc533416f07dae29a3",
+      "workflow_run": 46793470684,
+      "workflow_url": "https://github.com/techrote/cybersand/actions/runs/46793470684",
+      "qualification": {
+        "schema": "pixelflyers-executed-gates-v1",
+        "source_commit": "8b7cffc59b75fc0762b307fc533416f07dae29a3",
+        "native_sha256": "88a98b8bc2d10ed47a150c9f9ce68fc844053a2acf8a044aa2142a3cf744586b",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "platform": "nt",
+        "scope": "actual Godot/Rapier/native tests; workflow records extracted-package custody; no physical Windows acceptance",
+        "cases": [
+          {
+            "suite": "pixelflyers/test_flight_model.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 0.844,
+            "test_sha256": "84017257eb9306226e40dcd53008ecc211ec791505587cadf42d92b8a14bdb5a",
+            "log_sha256": "d88c46c5953e81e1b316f749d964c9d7b2b7e29a0b42bd3cf5f7861d2eade5eb",
+            "executed_assertions": 7466
+          },
+          {
+            "suite": "pixelflyers/test_flight_physics.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 12.297,
+            "test_sha256": "55a337fb77da40a03274ce67a0ccb6a586d20e683be39681929cae8b98207bc0",
+            "log_sha256": "710ad76a3eff824bb8789cf6d6c752eea7e7f699befc674d2334da4726f4c968",
+            "executed_assertions": 96512
+          },
+          {
+            "suite": "pixelflyers/test_catalogue_flight.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 7.625,
+            "test_sha256": "c5f737024e631b4ec91eab25fd7781b642b1260fb07f5d5b35ceb9a3d4c4aba9",
+            "log_sha256": "7da74cf258fad69f84ab5aa45a6a205539e3939fec843f50804203585175482c",
+            "executed_assertions": 55364
+          },
+          {
+            "suite": "pixelflyers/test_aircraft_structure.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 0.656,
+            "test_sha256": "06069403e9260a3998116600e629aeb328077646775763f011dcc743c835dac2",
+            "log_sha256": "4af522b3fc55aab60bdedf16152a0283c4a13f6f1bf57b22558116e071fbc01b",
+            "executed_assertions": 190
+          },
+          {
+            "suite": "pixelflyers/test_aircraft_native_coupling.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.047,
+            "test_sha256": "851f2d8c7be31258c0f767cbff380da68b02f6c642f46b519d9a6d120cdba765",
+            "log_sha256": "ecf2e59a0b54b8c1ff6667fb2b27b409cee318de4ccdf751b5cbc1ecdc135332",
+            "executed_assertions": 58
+          },
+          {
+            "suite": "pixelflyers/test_flight_mass_transition.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.219,
+            "test_sha256": "3f05b2e920324df1aefb7865396359e50a2632b726a4ae316c807fe6d96f19c0",
+            "log_sha256": "af2ec95e2bdc634afaed9f08a85267aa7d2ab71b77983568f00b8552278cc690",
+            "executed_assertions": 1606
+          },
+          {
+            "suite": "pixelflyers/test_drop_weight.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.594,
+            "test_sha256": "16a1aea02fbb59aabdc8dfbaac627c2787c59f4275402b6dc27952d9757bc419",
+            "log_sha256": "4c9775f3e2b14d14680ec8f28325230635208f5aa3eb873594132f50f3abe0c2",
+            "executed_assertions": 270
+          },
+          {
+            "suite": "pixelflyers/test_world_persistence.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 2.156,
+            "test_sha256": "9808f4c6cdc2626ee21644b6bf1d2f2d774fc83644aa0577bb1dc736f2a3988c",
+            "log_sha256": "0ff42856ff97dae419435ae9fed61a6bf15b574ac7f7e80b48f5b68aa3d50823",
+            "executed_assertions": 34
+          },
+          {
+            "suite": "pixelflyers/test_flight_routes.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.953,
+            "test_sha256": "8e62368832452ae2c206ea1f56cfa1c3f734afac956661f9a496511b3bcdfd05",
+            "log_sha256": "1721013568a1c9cbc81aece8b19bdd33d7288ec0c3332ec6f654f400f258b138",
+            "executed_assertions": 5113
+          },
+          {
+            "suite": "pixelflyers/test_aircraft_hydromechanics.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 34.969,
+            "test_sha256": "61da43c9c2f3726781c9a697acf926743f4b5fa53efe5a0656365ce30a1e3093",
+            "log_sha256": "e0cf7ef74f09235d066295385469a0d710d9e3f26145228c9df6a52ff55013e5",
+            "executed_assertions": 31702
+          },
+          {
+            "suite": "pixelflyers/test_material_flight.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.953,
+            "test_sha256": "081a8596941a583fb42a4c3c7b858c94329926129e8a330f94fd989a00fcf534",
+            "log_sha256": "d4d9191ec38ace0dbb332f1b7d861382d15d2b3bf143f1cb9300c9d7ae578ef9",
+            "executed_assertions": 17864
+          },
+          {
+            "suite": "pixelflyers/test_payload_environment.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 2.64,
+            "test_sha256": "9eeaa52099db32afca901a45310d38eac6d1f442177fc7f9cf1e20c91ab537ee",
+            "log_sha256": "4f829581bf3c58dd2ae2bb9d7c8e5da865f9214c6d58f62f54e851538021283e",
+            "executed_assertions": 2852
+          },
+          {
+            "suite": "pixelflyers/test_lab_apparatus.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 0.938,
+            "test_sha256": "903543e1bc8371742af77994a1585abd9f048aa532c56202f6cae4ecd27720d0",
+            "log_sha256": "ee5a73b8efb4df2e1c9ce0baf946ef2a96fafcf910fd1fb035cd90d80410fc56",
+            "executed_assertions": 1839
+          },
+          {
+            "suite": "pixelflyers/test_flight_lab_panel.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 5.437,
+            "test_sha256": "75465ac2f6afd6f186923a3a32861bdf025cec4a1422ec374f546ebc8e0ad2c1",
+            "log_sha256": "fbe6de49fe87c1d08fb0b7256f02efd76692b33501d33dd823a845bdffaedf10",
+            "executed_assertions": 66
+          },
+          {
+            "suite": "pixelflyers/test_aircraft_integration.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 4.094,
+            "test_sha256": "107149684862f505ec0e1e0e2e29dbc3556d5037e431c8eb2e72cb9cf9ce976f",
+            "log_sha256": "75e09472249fd8a995ad13e941065aa6cf7056fe473db7e6bedcee80a860116b",
+            "executed_assertions": 227
+          },
+          {
+            "suite": "test_workbench_fleet_session.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.547,
+            "test_sha256": "3ed803fdf728b2dea9880e54a5ecef9a13b827cb4b849428b3e0fe4badb788f2",
+            "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
+            "executed_assertions": 88
+          },
+          {
+            "suite": "test_workbench_presentation_coherence.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 0.39,
+            "test_sha256": "67528fb7c0755118a8b5f9227a25747332f677e51de151e4c5d79249847525a0",
+            "log_sha256": "f25d7439a324abc50d0e6a5483eda6c3b19c7df672c24b013594f3ad0575b064",
+            "executed_assertions": 43
+          },
+          {
+            "suite": "test_physical_flight_physics.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.985,
+            "test_sha256": "3e8fe465dab0a65024357fb027ced96bfb49cc240cd3d3e1f79e1e3b0fad2e67",
+            "log_sha256": "ff71d161b93c7d09271db5e8e50ed3f9d28df8df27037fe0903ee66c4916fd36",
+            "executed_assertions": 9892
+          },
+          {
+            "suite": "pixelflyers/test_flight_workbench.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 256.984,
+            "test_sha256": "bf51ab02d9df304a3701c08baaa5f54fb1a9163530bc41926c6ddb4b33673c59",
+            "log_sha256": "06e0e3b4f5c4e8effe27ed0553bde7dc6b3b2a9af6739548173e3738a5994dba",
+            "executed_assertions": 263
+          }
+        ],
+        "passed": true
+      },
+      "host_checks": 263,
+      "host_failures": [],
+      "host_log_sha256": "06e0e3b4f5c4e8effe27ed0553bde7dc6b3b2a9af6739548173e3738a5994dba",
+      "workloads": [
+        {
+          "stage": "integrated_mixed_operation",
+          "extent": [
+            512,
+            512
+          ],
+          "physical_steps": 6000,
+          "native_steps": 6001,
+          "wall_seconds": 113.882632,
+          "semantic_steps_per_wall_second": 52.6858213111899,
+          "timings": {
+            "rapier_step_ms": {
+              "maximum": 0.334,
+              "p50": 0.114,
+              "p95": 0.158,
+              "p99": 0.186,
+              "samples": 5997
+            },
+            "worker_step_ms": {
+              "maximum": 11.727,
+              "p50": 6.773,
+              "p95": 7.797,
+              "p99": 8.419,
+              "samples": 5997
+            }
+          },
+          "minimum_body_count": 5,
+          "maximum_body_count": 5,
+          "godot_tracked_static_initial_bytes": 151397518,
+          "godot_tracked_static_final_bytes": 155138234,
+          "godot_tracked_static_peak_bytes": 155110060,
+          "native_timing_profile": {
+            "accepted_native_samples": 4189,
+            "mean_native_usec": 6235.20329434231,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 6000.0,
+              "rank": 2095,
+              "upper_inclusive": true,
+              "upper_usec": 6250.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 6750.0,
+              "rank": 3980,
+              "upper_inclusive": true,
+              "upper_usec": 7000.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 7250.0,
+              "rank": 4148,
+              "upper_inclusive": true,
+              "upper_usec": 7500.0
+            },
+            "maximum_native_usec": 10253.4,
+            "coverage_complete": false,
+            "missing_native_ticks": 1810
+          },
+          "later_native_timing_profile": {
+            "accepted_native_samples": 4124,
+            "mean_native_usec": 6216.92984966052,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 6000.0,
+              "rank": 2062,
+              "upper_inclusive": true,
+              "upper_usec": 6250.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 6750.0,
+              "rank": 3918,
+              "upper_inclusive": true,
+              "upper_usec": 7000.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 7000.0,
+              "rank": 4083,
+              "upper_inclusive": true,
+              "upper_usec": 7250.0
+            },
+            "maximum_native_usec": 10253.4,
+            "coverage_complete": false,
+            "missing_native_ticks": 1787
+          }
+        },
+        {
+          "stage": "principal_world_traversal",
+          "case": "skyline_horizontal",
+          "extent": [
+            8192,
+            1024
+          ],
+          "physical_steps": 1812,
+          "native_steps": 1813,
+          "wall_seconds": 64.948475,
+          "semantic_steps_per_wall_second": 27.8990384300786,
+          "native_timing_profile": {
+            "accepted_native_samples": 1370,
+            "mean_native_usec": 22794.4542335766,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 17500.0,
+              "rank": 685,
+              "upper_inclusive": true,
+              "upper_usec": 17750.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 23250.0,
+              "rank": 1302,
+              "upper_inclusive": true,
+              "upper_usec": 23500.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 128000.0,
+              "rank": 1357,
+              "upper_inclusive": true,
+              "upper_usec": 256000.0
+            },
+            "maximum_native_usec": 137264.4,
+            "coverage_complete": false,
+            "missing_native_ticks": 441
+          },
+          "later_native_timing_profile": {
+            "accepted_native_samples": 1301,
+            "mean_native_usec": 17172.7338970023,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 17500.0,
+              "rank": 651,
+              "upper_inclusive": true,
+              "upper_usec": 17750.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 20500.0,
+              "rank": 1236,
+              "upper_inclusive": true,
+              "upper_usec": 20750.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 21750.0,
+              "rank": 1288,
+              "upper_inclusive": true,
+              "upper_usec": 22000.0
+            },
+            "maximum_native_usec": 23455.7,
+            "coverage_complete": false,
+            "missing_native_ticks": 421
+          }
+        },
+        {
+          "stage": "principal_world_traversal",
+          "case": "skyline_stock_high_speed",
+          "extent": [
+            8192,
+            1024
+          ],
+          "physical_steps": 561,
+          "native_steps": 561,
+          "wall_seconds": 25.9064,
+          "semantic_steps_per_wall_second": 21.6548806472532,
+          "native_timing_profile": {
+            "accepted_native_samples": 410,
+            "mean_native_usec": 35204.8065853658,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 16000.0,
+              "rank": 205,
+              "upper_inclusive": true,
+              "upper_usec": 16250.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 128000.0,
+              "rank": 390,
+              "upper_inclusive": true,
+              "upper_usec": 256000.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 128000.0,
+              "rank": 406,
+              "upper_inclusive": true,
+              "upper_usec": 256000.0
+            },
+            "maximum_native_usec": 134645.5,
+            "coverage_complete": false,
+            "missing_native_ticks": 148
+          },
+          "later_native_timing_profile": {
+            "accepted_native_samples": 338,
+            "mean_native_usec": 15364.5044378698,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 15250.0,
+              "rank": 169,
+              "upper_inclusive": true,
+              "upper_usec": 15500.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 19500.0,
+              "rank": 322,
+              "upper_inclusive": true,
+              "upper_usec": 19750.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 20500.0,
+              "rank": 335,
+              "upper_inclusive": true,
+              "upper_usec": 20750.0
+            },
+            "maximum_native_usec": 21678.7,
+            "coverage_complete": false,
+            "missing_native_ticks": 132
+          }
+        },
+        {
+          "stage": "principal_world_traversal",
+          "case": "stratos_vertical",
+          "extent": [
+            4096,
+            2048
+          ],
+          "physical_steps": 270,
+          "native_steps": 270,
+          "wall_seconds": 16.262539,
+          "semantic_steps_per_wall_second": 16.6025735587782,
+          "native_timing_profile": {
+            "accepted_native_samples": 186,
+            "mean_native_usec": 55576.1456989247,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 12750.0,
+              "rank": 93,
+              "upper_inclusive": true,
+              "upper_usec": 13000.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 128000.0,
+              "rank": 177,
+              "upper_inclusive": true,
+              "upper_usec": 256000.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 128000.0,
+              "rank": 185,
+              "upper_inclusive": true,
+              "upper_usec": 256000.0
+            },
+            "maximum_native_usec": 135115.6,
+            "coverage_complete": false,
+            "missing_native_ticks": 82
+          },
+          "later_native_timing_profile": {
+            "accepted_native_samples": 116,
+            "mean_native_usec": 10509.2724137931,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 9500.0,
+              "rank": 58,
+              "upper_inclusive": true,
+              "upper_usec": 9750.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 15000.0,
+              "rank": 111,
+              "upper_inclusive": true,
+              "upper_usec": 15250.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 16500.0,
+              "rank": 115,
+              "upper_inclusive": true,
+              "upper_usec": 16750.0
+            },
+            "maximum_native_usec": 19166.5,
+            "coverage_complete": false,
+            "missing_native_ticks": 64
+          }
+        }
+      ],
+      "scope": "Module checkpoint before ordinary shared-weather host adoption"
+    },
+    {
+      "label": "checkpoint-02",
+      "source": "e674930620a5dd132f3c5e01f5320dd4db44dedf",
+      "workflow_run": 46796566725,
+      "workflow_url": "https://github.com/techrote/cybersand/actions/runs/46796566725",
+      "qualification": {
+        "schema": "pixelflyers-executed-gates-v1",
+        "source_commit": "e674930620a5dd132f3c5e01f5320dd4db44dedf",
+        "native_sha256": "6745676e101d11bf4cf9b517127a99c77e9cd510e8f8d38f69b673658891d2e3",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "platform": "nt",
+        "scope": "actual Godot/Rapier/native tests; workflow records extracted-package custody; no physical Windows acceptance",
+        "cases": [
+          {
+            "suite": "pixelflyers/test_airframe_coupled_destruction.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 12.953,
+            "test_sha256": "afb3d48ecbc1f9d89aac84ce2f29e9df65f33b502c55cd972a30e6c7cc6704b8",
+            "log_sha256": "f40d7f3c00bfa9f552a44eb8d427942ae4a01483a3b4921f7e7f6bbba6b7c6c0",
+            "executed_assertions": 72
+          },
+          {
+            "suite": "pixelflyers/test_weather_population.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 2.047,
+            "test_sha256": "bb31976b15ad8fb68da0dbac475689956d327968513f3dc663cb2d0f0cbf3f62",
+            "log_sha256": "46a12d19c941b3f62468535924a708ad03d7660b8e37e9d4a852b123d60f5395",
+            "executed_assertions": 1086
+          },
+          {
+            "suite": "pixelflyers/test_aerogenesis_continuity.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 12.125,
+            "test_sha256": "3c7f8a730521f364548c9040dff4b0c446da21073fae31f05f7615bf69bb9c9a",
+            "log_sha256": "42d01fd1a57bd9f07d1134aa83256d685f8ff330610247ad3997e097f6a5e759",
+            "executed_assertions": 42
+          },
+          {
+            "suite": "pixelflyers/test_atmosphere_runtime.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.797,
+            "test_sha256": "4dcb8f4e666e0ddee305469f16ae26ff6ab8855babcc830e02d95353fc0c60af",
+            "log_sha256": "af4bcb32add1fe3f699ffadb17d416df5c2c91a3e308c51b6d0258e85201dedf",
+            "executed_assertions": 1789
+          },
+          {
+            "suite": "pixelflyers/test_weather_continuity.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.594,
+            "test_sha256": "1362a326ee2800565eab188d0768178f0a103d732ba71be4d125b8cf591eb1d7",
+            "log_sha256": "1ab20185635a6808c0c5c417ea6c63c1dcae544af9dd1acf7074c1a4b4a9f85d",
+            "executed_assertions": 1074
+          },
+          {
+            "suite": "pixelflyers/test_weather_view.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 0.5,
+            "test_sha256": "81b1c354e689e5f856b7171c28e424238662cd9a14dfb02bdcf17fd68a989f77",
+            "log_sha256": "4a44f32021ce56fd4d279ab8f133312c5cc3b6e06287285bf249bf4c3beacc10",
+            "executed_assertions": 82
+          },
+          {
+            "suite": "pixelflyers/test_flight_model.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 0.859,
+            "test_sha256": "d03bf7ccd91645bc6033e03fd1382db0585b2dd780a2adb3cb73bc476af25875",
+            "log_sha256": "4e9cb8e2d974e0f25e076e96f6caacd565df90aafeb6fc5e78a05bc92800a373",
+            "executed_assertions": 7515
+          },
+          {
+            "suite": "pixelflyers/test_flight_physics.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 12.937,
+            "test_sha256": "6a35dcd4029ab4c8b2e8e0a5898ee3059448a7aff3308d313a49786653562a34",
+            "log_sha256": "86fc98bc02240d3c3078b296d04bc698c8a45a635b6ca477e2e7a92b88ecc418",
+            "executed_assertions": 103726
+          },
+          {
+            "suite": "pixelflyers/test_catalogue_flight.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 7.453,
+            "test_sha256": "c5f737024e631b4ec91eab25fd7781b642b1260fb07f5d5b35ceb9a3d4c4aba9",
+            "log_sha256": "0513d1c98f91d399001a5100f89c1cab41659fa1742d525d1139b883495421db",
+            "executed_assertions": 55364
+          },
+          {
+            "suite": "pixelflyers/test_aircraft_structure.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.031,
+            "test_sha256": "6ad07ca691103a750df8c9a00725f404655c41f85746cd0491bf3eb3b6b0badb",
+            "log_sha256": "4d65312830c20fce1f47e4e74df18029e4eae74b73b0c83d5f27150f1dc0b6c6",
+            "executed_assertions": 216
+          },
+          {
+            "suite": "pixelflyers/test_aircraft_native_coupling.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.141,
+            "test_sha256": "851f2d8c7be31258c0f767cbff380da68b02f6c642f46b519d9a6d120cdba765",
+            "log_sha256": "e3b6d287d4ed036289c0b7982b7faf72d1f81303f28fbe78f29ab1682bd70777",
+            "executed_assertions": 58
+          },
+          {
+            "suite": "pixelflyers/test_flight_mass_transition.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.312,
+            "test_sha256": "3f05b2e920324df1aefb7865396359e50a2632b726a4ae316c807fe6d96f19c0",
+            "log_sha256": "9c2fbe4d04afb52bbe0ba32c86e67e7aa154f6200eeadd7c82c0bbf393f53597",
+            "executed_assertions": 1606
+          },
+          {
+            "suite": "pixelflyers/test_drop_weight.gd",
+            "passed": false,
+            "exit_code": 1,
+            "wall_seconds": 1.781,
+            "test_sha256": "16a1aea02fbb59aabdc8dfbaac627c2787c59f4275402b6dc27952d9757bc419",
+            "log_sha256": "75c31aa0a5c900270405524bbc255512bc3c1af7c0ab3fdd451a920f62b91d89",
+            "reason": "Execution log contains a Godot load or script error"
+          },
+          {
+            "suite": "pixelflyers/test_world_persistence.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 2.25,
+            "test_sha256": "9808f4c6cdc2626ee21644b6bf1d2f2d774fc83644aa0577bb1dc736f2a3988c",
+            "log_sha256": "4d12a1409f03884f6a1b7942420ee95950f93c45763d23db51d2a896204f422a",
+            "executed_assertions": 34
+          },
+          {
+            "suite": "pixelflyers/test_flight_routes.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 2.156,
+            "test_sha256": "8e62368832452ae2c206ea1f56cfa1c3f734afac956661f9a496511b3bcdfd05",
+            "log_sha256": "849f22005ccfb878498e2a42607000e52aef3a1357b4608b99cb732d38de2264",
+            "executed_assertions": 5113
+          },
+          {
+            "suite": "pixelflyers/test_aircraft_hydromechanics.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 35.219,
+            "test_sha256": "61da43c9c2f3726781c9a697acf926743f4b5fa53efe5a0656365ce30a1e3093",
+            "log_sha256": "966ad8c8799eeab41e1e5e98eaa5b0b76f01daa3049101ef289c296df54f39f7",
+            "executed_assertions": 31702
+          },
+          {
+            "suite": "pixelflyers/test_material_flight.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 2.985,
+            "test_sha256": "6a77c8be816effbb0eeaafae64dab96e30db7e37dbad72084b0c22e720135592",
+            "log_sha256": "0089c6ac0dbf3e206278750c9f1e6fbb936d4ddcb50588fca22dff89df3f4c41",
+            "executed_assertions": 27491
+          },
+          {
+            "suite": "pixelflyers/test_payload_environment.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 3.032,
+            "test_sha256": "9eeaa52099db32afca901a45310d38eac6d1f442177fc7f9cf1e20c91ab537ee",
+            "log_sha256": "0dbfd3de2c1441322ee3b7bf9c3147ee69be4281d2ebbc7156cf4dd93acfa30b",
+            "executed_assertions": 10252
+          },
+          {
+            "suite": "pixelflyers/test_lab_apparatus.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 0.937,
+            "test_sha256": "903543e1bc8371742af77994a1585abd9f048aa532c56202f6cae4ecd27720d0",
+            "log_sha256": "ee5a73b8efb4df2e1c9ce0baf946ef2a96fafcf910fd1fb035cd90d80410fc56",
+            "executed_assertions": 1839
+          },
+          {
+            "suite": "pixelflyers/test_flight_lab_panel.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 5.813,
+            "test_sha256": "37bea7ac67511c97e2dd4a5489efb1c2a96298a0830b952545dcb0c3617d880b",
+            "log_sha256": "b7b0a29c11be71cce9c8cc54e302629e0f387809084961e6a15af45ce2ef21d5",
+            "executed_assertions": 67
+          },
+          {
+            "suite": "pixelflyers/test_aircraft_integration.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 4.297,
+            "test_sha256": "107149684862f505ec0e1e0e2e29dbc3556d5037e431c8eb2e72cb9cf9ce976f",
+            "log_sha256": "75e09472249fd8a995ad13e941065aa6cf7056fe473db7e6bedcee80a860116b",
+            "executed_assertions": 227
+          },
+          {
+            "suite": "test_workbench_fleet_session.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.5,
+            "test_sha256": "3ed803fdf728b2dea9880e54a5ecef9a13b827cb4b849428b3e0fe4badb788f2",
+            "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
+            "executed_assertions": 88
+          },
+          {
+            "suite": "test_workbench_presentation_coherence.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 0.391,
+            "test_sha256": "67528fb7c0755118a8b5f9227a25747332f677e51de151e4c5d79249847525a0",
+            "log_sha256": "f25d7439a324abc50d0e6a5483eda6c3b19c7df672c24b013594f3ad0575b064",
+            "executed_assertions": 43
+          },
+          {
+            "suite": "test_physical_flight_physics.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 1.688,
+            "test_sha256": "3e8fe465dab0a65024357fb027ced96bfb49cc240cd3d3e1f79e1e3b0fad2e67",
+            "log_sha256": "ff71d161b93c7d09271db5e8e50ed3f9d28df8df27037fe0903ee66c4916fd36",
+            "executed_assertions": 9892
+          },
+          {
+            "suite": "pixelflyers/test_flight_workbench.gd",
+            "passed": true,
+            "exit_code": 0,
+            "wall_seconds": 302.5,
+            "test_sha256": "ff8482b5ec5e3f230a3854cc101431c0251ac82904dc6a40fa729c8c3013cfaa",
+            "log_sha256": "1674abc79eb278a4bc22a55272ad20653a3b92b017b5a849cb464eb5f75fd173",
+            "executed_assertions": 266
+          }
+        ],
+        "passed": false
+      },
+      "host_checks": 266,
+      "host_failures": [],
+      "host_log_sha256": "1674abc79eb278a4bc22a55272ad20653a3b92b017b5a849cb464eb5f75fd173",
+      "workloads": [
+        {
+          "stage": "integrated_mixed_operation",
+          "extent": [
+            512,
+            512
+          ],
+          "physical_steps": 6000,
+          "native_steps": 6001,
+          "wall_seconds": 159.974436,
+          "semantic_steps_per_wall_second": 37.5059925199549,
+          "timings": {
+            "rapier_step_ms": {
+              "maximum": 1.089,
+              "p50": 0.158,
+              "p95": 0.209,
+              "p99": 0.423,
+              "samples": 5997
+            },
+            "worker_step_ms": {
+              "maximum": 11.572,
+              "p50": 7.489,
+              "p95": 8.29,
+              "p99": 8.685,
+              "samples": 5997
+            }
+          },
+          "minimum_body_count": 5,
+          "maximum_body_count": 5,
+          "godot_tracked_static_initial_bytes": 153632159,
+          "godot_tracked_static_final_bytes": 157464607,
+          "godot_tracked_static_peak_bytes": 157454501,
+          "native_timing_profile": {
+            "accepted_native_samples": 4614,
+            "mean_native_usec": 6366.21911573471,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 6250.0,
+              "rank": 2307,
+              "upper_inclusive": true,
+              "upper_usec": 6500.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 6750.0,
+              "rank": 4384,
+              "upper_inclusive": true,
+              "upper_usec": 7000.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 7000.0,
+              "rank": 4568,
+              "upper_inclusive": true,
+              "upper_usec": 7250.0
+            },
+            "maximum_native_usec": 12012.0,
+            "coverage_complete": false,
+            "missing_native_ticks": 1384
+          },
+          "later_native_timing_profile": {
+            "accepted_native_samples": 4546,
+            "mean_native_usec": 6358.74210294764,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 6250.0,
+              "rank": 2273,
+              "upper_inclusive": true,
+              "upper_usec": 6500.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 6500.0,
+              "rank": 4319,
+              "upper_inclusive": true,
+              "upper_usec": 6750.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 7000.0,
+              "rank": 4501,
+              "upper_inclusive": true,
+              "upper_usec": 7250.0
+            },
+            "maximum_native_usec": 12012.0,
+            "coverage_complete": false,
+            "missing_native_ticks": 1365
+          }
+        },
+        {
+          "stage": "principal_world_traversal",
+          "case": "skyline_horizontal",
+          "extent": [
+            8192,
+            1024
+          ],
+          "physical_steps": 1812,
+          "native_steps": 1813,
+          "wall_seconds": 64.920405,
+          "semantic_steps_per_wall_second": 27.9111012939614,
+          "native_timing_profile": {
+            "accepted_native_samples": 1320,
+            "mean_native_usec": 21889.0834090909,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 16750.0,
+              "rank": 660,
+              "upper_inclusive": true,
+              "upper_usec": 17000.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 64000.0,
+              "rank": 1254,
+              "upper_inclusive": true,
+              "upper_usec": 128000.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 64000.0,
+              "rank": 1307,
+              "upper_inclusive": true,
+              "upper_usec": 128000.0
+            },
+            "maximum_native_usec": 130381.8,
+            "coverage_complete": false,
+            "missing_native_ticks": 491
+          },
+          "later_native_timing_profile": {
+            "accepted_native_samples": 1250,
+            "mean_native_usec": 16479.33608,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 16500.0,
+              "rank": 625,
+              "upper_inclusive": true,
+              "upper_usec": 16750.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 20500.0,
+              "rank": 1188,
+              "upper_inclusive": true,
+              "upper_usec": 20750.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 21750.0,
+              "rank": 1238,
+              "upper_inclusive": true,
+              "upper_usec": 22000.0
+            },
+            "maximum_native_usec": 27287.4,
+            "coverage_complete": false,
+            "missing_native_ticks": 473
+          }
+        },
+        {
+          "stage": "principal_world_traversal",
+          "case": "skyline_stock_high_speed",
+          "extent": [
+            8192,
+            1024
+          ],
+          "physical_steps": 561,
+          "native_steps": 562,
+          "wall_seconds": 25.186301,
+          "semantic_steps_per_wall_second": 22.2740131629492,
+          "native_timing_profile": {
+            "accepted_native_samples": 428,
+            "mean_native_usec": 31060.3439252336,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 15250.0,
+              "rank": 214,
+              "upper_inclusive": true,
+              "upper_usec": 15500.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 64000.0,
+              "rank": 407,
+              "upper_inclusive": true,
+              "upper_usec": 128000.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 64000.0,
+              "rank": 424,
+              "upper_inclusive": true,
+              "upper_usec": 128000.0
+            },
+            "maximum_native_usec": 125014.3,
+            "coverage_complete": false,
+            "missing_native_ticks": 132
+          },
+          "later_native_timing_profile": {
+            "accepted_native_samples": 359,
+            "mean_native_usec": 14275.1515320334,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 14500.0,
+              "rank": 180,
+              "upper_inclusive": true,
+              "upper_usec": 14750.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 18000.0,
+              "rank": 342,
+              "upper_inclusive": true,
+              "upper_usec": 18250.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 20000.0,
+              "rank": 356,
+              "upper_inclusive": true,
+              "upper_usec": 20250.0
+            },
+            "maximum_native_usec": 24452.8,
+            "coverage_complete": false,
+            "missing_native_ticks": 113
+          }
+        },
+        {
+          "stage": "principal_world_traversal",
+          "case": "stratos_vertical",
+          "extent": [
+            4096,
+            2048
+          ],
+          "physical_steps": 270,
+          "native_steps": 271,
+          "wall_seconds": 15.65977,
+          "semantic_steps_per_wall_second": 17.2416325399415,
+          "native_timing_profile": {
+            "accepted_native_samples": 208,
+            "mean_native_usec": 47496.6697115384,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 11000.0,
+              "rank": 104,
+              "upper_inclusive": true,
+              "upper_usec": 11250.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 64000.0,
+              "rank": 198,
+              "upper_inclusive": true,
+              "upper_usec": 128000.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 64000.0,
+              "rank": 206,
+              "upper_inclusive": true,
+              "upper_usec": 128000.0
+            },
+            "maximum_native_usec": 127931.1,
+            "coverage_complete": false,
+            "missing_native_ticks": 61
+          },
+          "later_native_timing_profile": {
+            "accepted_native_samples": 137,
+            "mean_native_usec": 9633.38686131387,
+            "p50_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 8750.0,
+              "rank": 69,
+              "upper_inclusive": true,
+              "upper_usec": 9000.0
+            },
+            "p95_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 14000.0,
+              "rank": 131,
+              "upper_inclusive": true,
+              "upper_usec": 14250.0
+            },
+            "p99_native_usec_bounds": {
+              "lower_inclusive": false,
+              "lower_usec": 15750.0,
+              "rank": 136,
+              "upper_inclusive": true,
+              "upper_usec": 16000.0
+            },
+            "maximum_native_usec": 20324.5,
+            "coverage_complete": false,
+            "missing_native_ticks": 44
+          }
+        }
+      ],
+      "scope": "Integrated host checkpoint; Drop Weight planning fixture failed missing physical generation, so rendered/package delivery downstream is not a pass"
+    }
+  ],
+  "negative_results": [
+    {
+      "id": "checkpoint-02-drop-weight",
+      "reason": "Older planner harness supplied null physical_actor_session; generation-bound breakup correctly required an owner but production path lacked clean refusal. Added fail-closed owner check and a single-incarnation actual Rapier-space planner harness; retained separate full ordinary-host custody suite. Corrected local Drop Weight:271 checks,0 failures."
+    },
+    {
+      "id": "mixed-throughput",
+      "reason": "Windows mixed workload52.69\u219237.51 completed steps/s between module and integrated checkpoints. Native mean6.235\u21926.366ms; observed native p95 both6.75\u20137ms, incomplete sampling explicitly retained. No owner hardware or causal subsystem claim. Principal world workloads did not show the same regression."
+    },
+    {
+      "id": "local-hydromechanics-source-race",
+      "reason": "Development combined-local-04 correctly rejected an aircraft_rig.gd edit during its run. No physical Water assertion failed. Frozen rerun is required."
+    }
+  ]
+}

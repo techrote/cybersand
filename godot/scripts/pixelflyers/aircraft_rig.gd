@@ -232,6 +232,7 @@ func _publish_observation() -> void:
 	_observation.pixelflyers["leaking"] = compartment_leaking()
 	_observation.pixelflyers["environment_damage"] = bool(_aircraft_state.get("environment_damage",false))
 	_observation.pixelflyers["assistance"] = str(_aircraft_state.get("assistance","manual"))
+	_observation.pixelflyers["installed_max_thrust"] = float(_aircraft_state.get("flight",{}).get("max_thrust",0.0))
 	_observation.pixelflyers["airbrake"] = bool(_aircraft_state.get("airbrake",false)) or bool(_held.get("airbrake",false))
 	_observation.pixelflyers["flaps"] = bool(_aircraft_state.get("flaps",false)) or bool(_held.get("flaps",false))
 

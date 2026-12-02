@@ -20,7 +20,8 @@ records qualify only their recorded source, engine, runtime and workload.
 | Owner | Responsibility |
 |---|---|
 | Workbench / native worker | Mutable World, cellular reactions, actual material transfer and immutable publications |
-| Physical actor session | Rapier bodies, existing semantic step, input leases and teardown |
+| Physical actor session | Rapier bodies, existing semantic step, shared weather advancement, input leases and teardown |
+| Shared weather object | Continuous local field samples, bounded transported cloud/plume state; no native material ownership |
 | Aircraft rig | Bounded forces, aircraft resources, accepted material receipts and published observation |
 | Native aircraft structure | Local material cells, exact occupancy, connectivity, mass properties, collider decomposition and removed-material outbox |
 | Aircraft catalogue | Versioned immutable archetype defaults and validated persistent state |
@@ -36,8 +37,13 @@ native body masks, camera mapping and material presentation boundary.
 Thrust, lumped aerodynamics and distributed surfaces share one force evaluator.
 Units are authored game mass, cells and seconds. Atmospheric density is an
 effective aerodynamic scalar independent of inertial mass. The current sparse
-analytic fields support density falloff, regional wind, shear, seeded gusts and
-thermals without allocating a dense atmospheric field across the World.
+analytic fields support density falloff, regional wind, shear, seeded gusts,
+thermals and donor terrain-flow approximations without allocating a dense
+atmospheric field across the World. Ordinary flight uses one
+[shared weather owner](pixelflyers-weather.md), advanced only after completed
+coupled physical steps. Distributed surfaces sample at their actual world
+application points, with angular point velocity relative to the current COM.
+Spatial wind is applied once through air-relative force evaluation.
 
 The physical owner applies force and torque for the existing Rapier step. Pump
 and Unweight add a bounded effective-gravity correction; they do not change global
@@ -125,13 +131,13 @@ wheels, resolved flooding and sloshing remain separate future qualifications.
 
 ## Worlds, controls and measurements
 
-Seven authored environments and eight selectable canvas sizes use actual
+Eleven authored environments and eight selectable canvas sizes use actual
 Workbench material edits. User-facing dimensions are height by width; native
 extent vectors are width by height. Principal worlds are 1,024 high by 8,192 wide
 and 2,048 high by 4,096 wide. The 2,048 by 8,192 stretch canvas is not a performance
 guarantee. Physics relevance remains independent of camera visibility.
 
-Flight Lab exposes the runtime configuration, material actions and sixteen
+Flight Lab exposes the runtime configuration, material actions and bounded
 reproducible experiment presets. Presets are apparatus, not claims that an
 experiment succeeded. Measured observations include kinematics, forces, geometry,
 mass, payload, accepted Water components, existing bridge/native durations,
@@ -143,13 +149,21 @@ Recording is explicit and bounded to 1,024 observations and a four-megabyte expo
 Session replacement stops a segment. Missing measurements stay missing; no
 invented sample fills a gap. A sparse overlay and velocity-aware camera use the
 same accepted physical and material publications as ordinary Workbench.
+Compact Flight view keeps ordinary flying controls, instruments and the Lab
+available while hiding painting/composition rows. Workbench view restores those
+rows. Direct evaluator launchers select substantial expeditions in this same
+application. Thermal Frontier's navigation markers derive from its admitted
+thermal/downdraft primitives, not unrelated decoration.
 
 ## Persistence and lifecycle
 
 Ordinary Workbench save retains authored-start semantics. The Lab's flight
 snapshot waits for native pause acknowledgement, captures evolved material IDs,
 then persists aircraft configuration, local cells, ledgers, cargo, atmosphere,
-rigid motion and relevant resources. Transient held controls are excluded.
+rigid motion and relevant resources. Aerogenesis II also preserves authored
+support topology, bounded actuator targets, shared semantic weather time and the
+supported active cloud/plume region. Retired distant weather state is not saved.
+Transient held controls are excluded.
 The inherited World file stores material identities, not fractional fluid
 quantity, overfill, airborne parcels, cell velocity, pressure, temperature,
 reaction timers or solver history. Water IDs restart at the selected policy's

@@ -427,7 +427,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_status)
 	_flight_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_flight_status.max_lines_visible = 2
+	_flight_status.max_lines_visible = 3
 	_flight_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	_flight_status.add_theme_color_override("font_color",Color("a8e6ef"))
 	_flight_status.tooltip_text = "Aircraft measurements update from the physical owner. Altitude is above the canvas bottom, not terrain clearance. W/S thrust · A/D torque · Ctrl Pump · Space Unweight · Shift Brace · F Boost · Q/E trim · R airbrake · T flaps · V dispense · C collect · B ballast · G drop · P pause."
