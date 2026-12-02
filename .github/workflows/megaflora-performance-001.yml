@@ -113,6 +113,8 @@ jobs:
           make -j2 CXX=g++-13 native-work-profile-test > evidence/native-work-profile.log 2>&1
           make -j2 CXX=g++-13 epoch-clear-certificate-test > evidence/epoch-certificate.log 2>&1
           make -j2 CXX=g++-13 epoch-clear-certificate-sanitize > evidence/epoch-certificate-sanitized.log 2>&1
+          g++-13 -std=c++20 -O1 -g1 -pthread -fsanitize=address,undefined -fno-omit-frame-pointer -Inative/include native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/tests/test_botanical_cache_residency.cpp -o build/botanical-residency-sanitized > evidence/botanical-residency-sanitized-build.log 2>&1
+          ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 ./build/botanical-residency-sanitized > evidence/botanical-residency-sanitized.log 2>&1
           python3 tools/megaflora002/qualify.py --compiler g++-13 --verify-local-reads --output build/botanical-native --evidence evidence/botanical-native
       - name: Retain all native build and execution evidence
         if: always()
@@ -702,7 +704,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/megaflora_performance/compare.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output evidence/exact --compiler g++-13 --full
+          python3 tools/megaflora_performance/compare.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output evidence/exact --compiler g++-13 --full --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE --define CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE --define CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE
       - name: Run independent ASan and UBSan trajectory campaign
         shell: bash
         env:
@@ -710,7 +712,7 @@ jobs:
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
         run: |
           set -euo pipefail
-          python3 tools/megaflora_performance/compare.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output evidence/sanitized --compiler g++-13 --quick --sanitizers --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE --define CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE
+          python3 tools/megaflora_performance/compare.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output evidence/sanitized --compiler g++-13 --quick --sanitizers --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE --define CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE --define CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE
       - name: Retain complete exact and rejected observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
