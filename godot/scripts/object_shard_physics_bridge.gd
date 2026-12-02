@@ -242,15 +242,29 @@ func activate(shard: Dictionary) -> Dictionary:
 	PhysicsServer2D.body_set_state(body.rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,inherited_velocity)
 	PhysicsServer2D.body_set_state(body.rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,inherited_angular)
 	PhysicsServer2D.body_set_state(body.rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
-	body["active"] = true
 	PhysicsServer2D.body_set_max_contacts_reported(body.rid, 32)
-	_event("BodyActivated", int(shard.id), {"geometry_revision": body.geometry_revision})
 	var result: Dictionary = _body_receipt(shard, body)
 	result["activated"] = PhysicsServer2D.body_get_mode(body.rid) == PhysicsServer2D.BODY_MODE_RIGID \
+		and PhysicsServer2D.body_get_space(body.rid) == space \
+		and PhysicsServer2D.body_get_collision_layer(body.rid) == 1 \
+		and PhysicsServer2D.body_get_collision_mask(body.rid) == 1 \
+		and _readback_shapes(body.rid, shard.rectangles) \
 		and _readback_mass(body.rid, float(shard.mass), Vector2(float(shard.com_x), float(shard.com_y)), float(shard.inertia)) \
 		and Vector2(PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)).is_equal_approx(inherited_velocity) \
 		and is_equal_approx(float(PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)),inherited_angular)
 	result["ok"] = result.activated
+	if not result.activated:
+		# Backend state may already be changed. Retain the RID for diagnosis and
+		# whole-owner shutdown, but never mint an idempotent success or step it.
+		# Ordinary Main also holds its native activation barrier on this receipt.
+		var held: Dictionary = _motion_hold("ActivationReadbackFailed", {
+			"id": int(shard.id), "body_generation": int(shard.body_generation),
+			"geometry_revision": int(shard.geometry_revision), "rid": body.rid.get_id(),
+			"receipt": result})
+		held["quarantine"] = true
+		return held
+	body["active"] = true
+	_event("BodyActivated", int(shard.id), {"geometry_revision": body.geometry_revision})
 	return result
 
 
