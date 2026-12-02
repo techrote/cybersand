@@ -1,5 +1,6 @@
 #include "cybersand/world.hpp"
 #include "cybersand/precision_storage.hpp"
+#include "cybersand/botanical_noop_cache.hpp"
 #include "cybersand/water_normalization.hpp"
 #include <exception>
 
@@ -273,26 +274,18 @@ struct World::Chunk {
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     // Keep optional botanical storage after the ordinary scheduling metadata:
     // dormant/ordinary Worlds should not fetch additional cache-header lines.
-    // Bytes permit independent same-phase source writes without packed-word
-    // read/modify/write races. This storage remains derived and disposable.
-    std::vector<std::uint8_t> botanical_noop;
+    // Packed source bytes are used only when source-core alignment proves
+    // exclusive ownership; custom geometries retain one byte per source cell.
+    detail::BotanicalNoopCache botanical_noop;
     bool botanical_cache_populated = false;
     bool botanical_cache_requested = false;
-    bool botanical_cache_allocation_refused = false;
 
     // Coordinator-only best-effort preparation. A missing cache is always a
     // literal kernel evaluation, never a certificate. Do not allocate in the
     // noexcept worker task or turn optional acceleration into a failed World.
-    bool prepare_botanical_cache() noexcept {
+    bool prepare_botanical_cache(bool packed) noexcept {
         botanical_cache_requested = false;
-        if (botanical_noop.empty() && !botanical_cache_allocation_refused) {
-            try {
-                botanical_noop.resize(cells.size(), 0);
-            } catch (const std::bad_alloc&) {
-                botanical_cache_allocation_refused = true;
-            }
-        }
-        return !botanical_noop.empty();
+        return botanical_noop.prepare(cells.size(), packed);
     }
 #endif
 };
@@ -4519,7 +4512,7 @@ void World::invalidate_botanical_noops(std::int64_t min_x, std::int64_t min_y,
                 const auto begin = static_cast<std::size_t>(y) * static_cast<std::size_t>(config_.chunk_size) +
                     static_cast<std::size_t>(left);
                 const auto count = static_cast<std::size_t>(right - left + 1);
-                std::fill_n(chunk->botanical_noop.begin() + static_cast<std::ptrdiff_t>(begin), count, 0);
+                chunk->botanical_noop.invalidate(begin, count);
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
                 botanical_cache_invalidated_slots_ += count;
 #endif
@@ -4581,7 +4574,7 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     const bool botanical = definition.kernel == RuleKernel::Megaflora;
     const bool cache_resident = botanical && !source_chunk->botanical_noop.empty();
-    if (cache_resident && source_chunk->botanical_noop[source_address.index] != 0 &&
+    if (cache_resident && source_chunk->botanical_noop.contains(source_address.index) &&
         botanical_cache_clean(source_address, effects)) {
 #if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
         bool attempted = false;
@@ -4594,7 +4587,7 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 #endif
         return false;
     }
-    if (cache_resident) source_chunk->botanical_noop[source_address.index] = 0;
+    if (cache_resident) source_chunk->botanical_noop.reset(source_address.index);
     bool botanical_write_attempted = false;
 #endif
     const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor
@@ -4604,8 +4597,8 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
         );
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     if (botanical && !changed && !botanical_write_attempted &&
-        !source_chunk->botanical_cache_allocation_refused && botanical_cacheable(cursor, material)) {
-        if (cache_resident) source_chunk->botanical_noop[source_address.index] = 1;
+        !source_chunk->botanical_noop.allocation_refused() && botanical_cacheable(cursor, material)) {
+        if (cache_resident) source_chunk->botanical_noop.set(source_address.index);
         if (effects != nullptr) {
             effects->botanical_cache_created = true;
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
@@ -4686,9 +4679,9 @@ void World::begin_tick(TickStats& stats) {
         for (auto& [coord, chunk] : chunks_) {
             (void)coord;
             if (!chunk->botanical_cache_populated) continue;
-            std::fill(chunk->botanical_noop.begin(), chunk->botanical_noop.end(), 0);
+            chunk->botanical_noop.invalidate_all();
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
-            botanical_cache_invalidated_slots_ += chunk->botanical_noop.size();
+            botanical_cache_invalidated_slots_ += chunk->cells.size();
 #endif
             chunk->botanical_cache_populated = false;
         }
@@ -4828,9 +4821,11 @@ void World::finish_tick(TickStats& stats) {
     // Serial requests alone need this cold-header walk. In particular, ordinary
     // and phased dormant Worlds do not read every chunk's optional cache tail.
     if (botanical_serial_cache_requested_) {
+        const bool packed = detail::BotanicalNoopCache::packed_geometry(
+            config_.chunk_size, config_.scheduling_core_size, config_.worker_threads);
         for (auto& [coord, chunk] : chunks_) {
             (void)coord;
-            if (chunk->botanical_cache_requested) (void)chunk->prepare_botanical_cache();
+            if (chunk->botanical_cache_requested) (void)chunk->prepare_botanical_cache(packed);
         }
         botanical_serial_cache_requested_ = false;
     }
@@ -5471,6 +5466,8 @@ TickStats World::tick_phased() {
         const auto merge_started = NativeProfileClock::now();
 #endif
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        const bool packed = detail::BotanicalNoopCache::packed_geometry(
+            config_.chunk_size, config_.scheduling_core_size, config_.worker_threads);
         // Prepare and publish EVERY source chunk with new flags or storage
         // requests before any job's invalidation. Workers own existing source
         // bytes, never vector allocation or these shared summaries. A missing
@@ -5483,7 +5480,7 @@ TickStats World::tick_phased() {
             for (auto cy = first.chunk.y; cy <= last.chunk.y; ++cy)
                 for (auto cx = first.chunk.x; cx <= last.chunk.x; ++cx)
                     if (auto* chunk = find_chunk({cx, cy});
-                        chunk != nullptr && chunk->prepare_botanical_cache()) {
+                        chunk != nullptr && chunk->prepare_botanical_cache(packed)) {
                         botanical_cache_ever_populated_ = true;
                         chunk->botanical_cache_populated = true;
                     }
@@ -5633,6 +5630,11 @@ std::size_t World::current_resident_reservation_bytes() const noexcept {
     const auto cells=static_cast<std::size_t>(config_.chunk_size)*static_cast<std::size_t>(config_.chunk_size);
     const auto activity_axis=(config_.chunk_size+config_.activity_block_size-1)/config_.activity_block_size;
     const auto activity=static_cast<std::size_t>(activity_axis)*static_cast<std::size_t>(activity_axis);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    const auto botanical_bytes = detail::BotanicalNoopCache::reservation_bytes(cells,
+        detail::BotanicalNoopCache::packed_geometry(
+            config_.chunk_size, config_.scheduling_core_size, config_.worker_threads));
+#endif
     // Reserve all optional admitted cell arrays even when a particular area's
     // initial temperature field or granular witness has not allocated them.
     for (const auto& [coord,chunk]:chunks_) {
@@ -5642,7 +5644,7 @@ std::size_t World::current_resident_reservation_bytes() const noexcept {
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
         // Lazy residency changes actual owned bytes, not worst-case admission.
         // Account for a future botanical cache in every currently empty slot.
-        if (chunk->botanical_noop.empty()) result += cells;
+        if (chunk->botanical_noop.empty()) result += botanical_bytes;
 #endif
     }
     const auto missing=config_.maximum_chunk_count>chunks_.size()?config_.maximum_chunk_count-chunks_.size():0;
@@ -5650,8 +5652,8 @@ std::size_t World::current_resident_reservation_bytes() const noexcept {
         activity*sizeof(Chunk::ActivityBlock)+2*sizeof(std::vector<std::uint8_t>)+
         sizeof(decltype(chunks_)::value_type)+6*sizeof(void*));
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-    // Missing chunks also reserve their bounded one-byte-per-cell cache.
-    result += missing * cells;
+    // Include the same bounded representation for every missing chunk.
+    result += missing * botanical_bytes;
 #endif
     // Growth headroom for finite-area coordinate/hash indexing and allocator
     // size rounding is explicit. Thread stacks and host values remain separate.

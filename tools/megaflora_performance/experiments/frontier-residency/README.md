@@ -38,7 +38,7 @@ computation. Serial execution defers its requests until the owner-side finish
 boundary. A World-level request flag prevents ordinary rested chunks from
 reading the optional header merely to discover there is no request.
 
-There is at most one certificate byte-array allocation per eligible source
+There is at most one certificate allocation per eligible source
 chunk, not an allocation per cell or organism. In custom single-worker geometry
 a core can intersect several chunks, so the conservative request may prepare
 nearby nonbotanical source chunks. Ordinary Worlds that never request botanical
@@ -57,3 +57,42 @@ rest medians, approximately 22.6–22.9 microseconds for 512 resident chunks. Th
 observation does not establish the cause or resolution of the historical AMD
 mature-rest regression. Full source-bound trajectory, worker, allocation-failure,
 registered performance and target-platform qualification remain separate gates.
+
+## Compact representation candidate
+
+The next separately qualified representation stores one bit per resident entry
+when execution is sequential or both chunk and source-core sizes are multiples
+of eight. In admitted multiworker geometry, chunk size is also divisible by core
+size. Consequently every row and source-core x boundary is byte-aligned, including
+negative coordinates; distinct source cores own disjoint bytes. Only the source
+owner performs bit read/modify/write. Invalidation and allocation remain behind
+the coordinator barrier. Unaligned parallel geometry retains independent bytes.
+Representation is fixed for the chunk lifetime.
+
+The interval oracle exhausts all spans through 65 logical entries against a
+literal Boolean array, including partial endpoint bytes. A separate geometry
+oracle enumerates byte ownership across signed chunk/core seams, and the ordinary
+test injects real allocation failure. `make botanical-noop-storage-test` reports
+15,574,246 checks. The ASan/UBSan binary separately passes 15,574,238 checks with
+local LeakSanitizer disabled: the original LeakSanitizer-enabled execution failed
+at shutdown because this execution host uses ptrace. That original refusal is not
+a leak-check pass; target-host LeakSanitizer remains required.
+
+The first local invocation of the added test target also exposed an absolute
+`BUILD_DIR` launcher-prefix error. The target now quotes the actual executable
+path; no native assertion or workload changed. Full integrated cache mutation,
+trajectory, worker, memory and timing comparisons remain source-specific.
+
+## Rejected source-address variant
+
+`source-address-reuse.patch` is an unapplied successor experiment over the lazy
+byte checkpoint. It passes the source address/chunk already known in scanning
+to `update_cell`, retaining all live reads. Eight original 512-square forest
+windows (ABBA/BAAB, 32,768 ticks each) on the Intel Xeon Platinum 8573C completed
+with identical rich observations and visited work. Active throughput retained
+95.3854%, non-wrap rest 98.1967%, and wrap rest 48.7200% versus the eager v3
+control on this shared development host. The combined variant supplies no
+established benefit and is not selected. These observations do not isolate the
+address change from lazy byte residency. The earlier independently rejected
+[source-admission experiments](../source-admission/README.md) retain their own
+negative outcomes and scope.

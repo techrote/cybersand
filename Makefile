@@ -65,6 +65,21 @@ epoch-clear-certificate-test: $(BUILD_DIR)/test_epoch_clear_certificate
 epoch-clear-certificate-sanitize: $(BUILD_DIR)/test_epoch_clear_certificate_sanitized
 	./$(BUILD_DIR)/test_epoch_clear_certificate_sanitized
 
+# Exact endpoint-bit invalidation, packed-byte ownership and optional allocation
+# refusal. The runtime mutation/trajectory oracles qualify integration separately.
+$(BUILD_DIR)/test_botanical_noop_cache: native/include/cybersand/botanical_noop_cache.hpp native/tests/test_botanical_noop_cache.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g native/tests/test_botanical_noop_cache.cpp -o $@
+
+$(BUILD_DIR)/test_botanical_noop_cache_sanitized: native/include/cybersand/botanical_noop_cache.hpp native/tests/test_botanical_noop_cache.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined native/tests/test_botanical_noop_cache.cpp -o $@
+
+.PHONY: botanical-noop-storage-test botanical-noop-storage-sanitize
+botanical-noop-storage-test: $(BUILD_DIR)/test_botanical_noop_cache
+	"$(BUILD_DIR)/test_botanical_noop_cache"
+
+botanical-noop-storage-sanitize: $(BUILD_DIR)/test_botanical_noop_cache_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 "$(BUILD_DIR)/test_botanical_noop_cache_sanitized"
+
 # Optional native phase/work observations; never enabled by ordinary builds.
 # Every translation unit uses the same define because TickStats gains fields.
 $(BUILD_DIR)/megaflora_work_profile: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/megaflora_scale_profile.cpp | $(BUILD_DIR)
