@@ -101,6 +101,7 @@ func initialize(
 		var candidate: RigidBody2D = bodies[index]
 		if not is_instance_valid(candidate) or not candidate.is_inside_tree() \
 			or not candidate.get_rid().is_valid() or unique_bodies.has(candidate.get_rid()) \
+			or PhysicsServer2D.body_get_space(candidate.get_rid()) != space \
 			or not body_sizes[index].is_finite() or body_sizes[index].x <= 0.0 or body_sizes[index].y <= 0.0 \
 			or not is_finite(candidate.mass) or candidate.mass <= 0.0:
 			return ERR_INVALID_DATA
@@ -1115,6 +1116,11 @@ func refresh_dynamic_states() -> void:
 		return
 	for body_index: int in range(_body_rids.size()):
 		var body_rid: RID = _body_rids[body_index]
+		# Completed observations report server authority, not the RigidBody2D
+		# property's creation-time cache. Mass can change before this step or in
+		# its query-flush callbacks, including on a sleeping body.
+		_body_masses[body_index] = float(PhysicsServer2D.body_get_param(
+			body_rid, PhysicsServer2D.BODY_PARAM_MASS))
 		_linear_velocities[body_index] = PhysicsServer2D.body_get_state(
 			body_rid,
 			PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY

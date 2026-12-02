@@ -67,6 +67,11 @@ func step_compatibility() -> Dictionary:
 		return {"accepted": false, "reason": "owner_thread"}
 	if not _compatibility_mode or not _initialized or _stepping:
 		return {"accepted": false, "reason": "compatibility_route"}
+	# Compatibility retains the original integration route, but the same
+	# exclusive lease cannot authorize bodies moved into another World.
+	if not _live_members():
+		shutdown_compatibility()
+		return {"accepted": false, "reason": "retired_body"}
 	_stepping = true
 	super.step()
 	_stepping = false

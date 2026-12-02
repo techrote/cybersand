@@ -163,7 +163,12 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		var member: Dictionary = _members[slot].duplicate()
 		member.merge({"gravity":gravity, "external_drive":drives[slot], "local_com":local_com})
 		bodies.append(member)
-		history.append({"pose":pose, "com":com, "mass":mass, "inertia":inertia, "gravity":gravity, "external_drive":drives[slot]})
+		# Retain effective backend properties, including static/frozen state.
+		# Authored mass alone cannot distinguish a body changed after sampling;
+		# local COM also changes the native occupancy origin and moment arm.
+		history.append({"pose":pose, "com":com, "mass":mass, "inertia":inertia, "gravity":gravity, "external_drive":drives[slot],
+			"local_com":local_com,"inverse_mass":direct.inverse_mass,"inverse_inertia":direct.inverse_inertia,
+			"mode":PhysicsServer2D.body_get_mode(rid)})
 		var proxy_id: int = member.first_proxy
 		for rectangle: Dictionary in _rects[slot]:
 			var center: Vector2 = pose * Vector2(rectangle.center)
@@ -250,6 +255,14 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		if sample.com != row.com or sample.gravity != row.get("gravity") or sample.external_drive != row.get("external_drive") or not is_equal_approx(sample.mass, float(row.get("mass",-1))) or not is_equal_approx(sample.inertia,float(row.get("inertia",-1))): return _refuse("sample_properties")
 		var direct := PhysicsServer2D.body_get_direct_state(_body_rids[slot])
 		if direct == null: return _refuse("retired")
+		if (direct.inverse_mass != sample.inverse_mass or direct.inverse_inertia != sample.inverse_inertia
+				or direct.center_of_mass_local != sample.local_com
+				or PhysicsServer2D.body_get_mode(_body_rids[slot]) != sample.mode):
+			# Refuse only this body's stale authority, as for age/geometry. The
+			# complete batch remains validated before any valid peer is applied,
+			# and the refused body does not spend its retained sample identity.
+			actions.append({"id":row.id, "sample":serial, "refusal":"mass_properties"})
+			continue
 		var pose: Transform2D = direct.transform
 		if not pose.is_finite(): return _refuse("nonfinite_pose")
 		if not _within_sample_geometry(slot, sample.pose, pose):
