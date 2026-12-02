@@ -168,6 +168,53 @@ Existing admitted CyberSand save bytes require **no migration for this owner pro
 
 A capture-only control exposed an existing defect: native level copying cleared a completed cellular response before the next physics turn consumed it. The candidate host fix retains response values at capture, fenced by native object/generation, bridge object, native tick and completed Rapier step. The next ordinary owner turn consumes it once; repeated saves preserve the first retained copy, and replacement/exit retires it. No response is applied early during save. The original negative matrix, focused repair results and any full final-source campaign are reported separately. An interrupted campaign is incomplete.
 
+## Contact observations and completed impulse accounting
+
+The selected addon exposes `RapierPhysicsServer2D.body_get_total_contact_impulse`,
+`bodies_get_contact_impulse`, `body_get_max_contact_impulse` and
+`body_get_total_friction_impulse`. These read the final narrow-phase solver
+manifolds; they are not an admitted ledger of every impulse delivered during a
+completed step containing CCD substeps. The `contact_impulse_frontier` reduction
+at apparatus commit `7ba8200d3b50306b4216ee49c7f109620588f4f5` preserves four
+aggregate/pair failures on the selected production Linux runtime from
+`8ff43e35fb03c53ec469dced2e7cd9b66a006e41`. A gravity/friction-free box striking
+a fixed wall at 12,000 length units per second changes momentum by 12,000 or
+24,000 mass-length units per second for masses one and two, while both getters
+miss that completed-step change. Matched 120-unit-per-second controls pass.
+Changing reported-contact capacity from zero to 32 leaves the physical and
+aggregate traces identical; reporting does not repair the aggregate contract.
+
+Current production consumers do not call these four getters. The owned
+publication contains authoritative pose, velocity, mass, dimensions and sleep
+state. `WorkbenchBridge.pack_sample` samples those body properties and authored
+COM/geometry; `apply_packet` consumes independently computed native World
+reactions. Native `transient_contact_impulse_x/y` belong to the cellular
+occupancy/contact accumulator and are not the similarly named Rapier getter.
+Physical actor support sensing reads capped contact counts, collider identities,
+normals and positions; the workshop displays capped contact counts. The
+adversarial machinery diagnostic's `_pair_impulses()` does call the pair getter,
+so those diagnostic values cannot independently certify completed CCD impulse
+delivery. The source audit covers the combined production tree, not unmerged
+application branches.
+
+ObjectShard collision damage, articulated load limits, vehicle impact damage
+and future branch stress must therefore qualify their own completed-step load
+observation before adopting these APIs. Do not interpret a zero aggregate as
+absence of impact, use it as a complete momentum ledger, or add a reported
+collision impulse to the native response: authoritative physical motion already
+includes collision resolution. The reporting-enabled reduced fixture retains
+the expected **per-contact impulse magnitude**, but does not establish vector
+sign, reciprocal vector sums, arbitrary multi-contact completeness or uncapped
+coverage. Its isolated momentum witness is valid because no other force, joint,
+gravity or velocity edit acts during the measured step; the same subtraction
+cannot attribute individual contacts in an ordinary driven assembly.
+
+Keep contact reporting bounded and enabled only for a consumer that needs it.
+A complete CCD-substep aggregate contract requires a separately qualified
+backend observation correction and an exact runtime identity. This limitation
+does not authorize another physics step, a reporting-wide performance policy,
+or a change to native matter ownership.
+
 ## Workload and programme handoff
 
 | Workload | Owner/handoff |
