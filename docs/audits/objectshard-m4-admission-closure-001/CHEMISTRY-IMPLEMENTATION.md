@@ -63,8 +63,9 @@ Population/application cost still needs source-matched measurement.
 | --- | --- | --- |
 | Acid / ordinary or grounded Wood | Ordinary native broad corrosion and exact strength debit | `acid_wood_ownership_continuity`, serial/phased missed-lane deadline control |
 | Acid / detached Wood | Same source debit, exact structural removal, native quantity ledger | `acid_attached_owner_cuts_and_fragment_handoff`: source ABA, three cuts, two actual native fragment owners; coupled `test_object_shard_m4_acid_severance.gd` uses Main Rapier |
+| Acid / RedBrick | Susceptible under the existing broad Acid law; no protected-Wall alias | Source audit of `structural_material_supported` and shared `acid_susceptible`; a dedicated actual-engine RedBrick/Acid witness is not yet established by this matrix |
 | Lava / grounded or detached Wood | Ordinary non-consuming ignition at burn 64, followed by existing combustion | `lava_wood_ownership_continuity`: sixteen paired native cases; new `test_object_shard_m4_lava_continuity.gd` requires actual detached ignition and physical continuation |
-| Lava / inert RedBrick | Mechanical exclusion; no ignition under existing laws | `lava_observation_fences_and_inert_controls`, both native execution backends |
+| Lava / RedBrick | Mechanical exclusion; no Lava ignition under existing laws | `lava_observation_fences_and_inert_controls`, both native execution backends; this resistance does not imply resistance to Acid |
 | Fire / detached Wood | Existing selected non-consuming external Fire ignition; real products | Existing `test_object_shard_external_fire` and Workbench combustion cases remain required |
 | Water / burning detached Wood | Existing contact history and native extinction; displacement remains mechanically owned | Existing coordinator/contact and Workbench Water suites remain required; no buoyancy law added |
 | Sand / coherent structures | Existing bounded mechanical exclusion and eligible pocket ingress | Existing coordinator/contact/admission suites; no silent quantity discard |
@@ -74,6 +75,40 @@ Population/application cost still needs source-matched measurement.
 This matrix names behavior and executable witnesses. A native value-pose test
 does not by itself establish rendered contact, energy conservation or momentum
 conservation. The actual coupled gate remains mandatory for owner delivery.
+
+### Structural identity and historical contact audit
+
+The explicit structural admission list contains fourteen identities: Wood,
+true Wall, RedBrick, Concrete, GraniteBlock, IndustrialBrick,
+ReinforcedConcrete, SteelPlate, PaintedSteel, CorrugatedSteel, SteelGrating,
+CeramicTile, ChemicalGlass and DarkGlass. Among them only Wood has the native
+combustible kernel. The other thirteen have no autonomous material kernel or
+explicit pair-reaction input. True Wall is protected from broad Acid; the
+remaining twelve, including RedBrick, are susceptible to the existing broad
+Acid law. The shared Acid predicate excludes Empty, Wall and Acid. Admission
+does not infer new reactions from a material's visual theme or its name.
+
+The retained Water-history regression deliberately permits a recorded touch
+to survive an unrelated geometry revision and subsequent physical motion:
+the historical fact belongs to the surviving material incarnation. It rejects
+a replacement cell and refuses to replay an already consumed extinction.
+`historical_water_exposure_survives_geometry_and_rejects_replacement` and
+`water_departure_keeps_pending_fire_extinction_fact` exercise those boundaries.
+The external Fire suite also retires the target before consumption, rejects
+stale physical motion and verifies one opportunity after source relocation.
+Registry lookup requires the exact session, ID and generation; a reused slot
+does not revive the old target. Fragment transfer remaps a historical event
+only to the matching surviving cell incarnation. The added Lava observation
+uses the complete body/material/geometry/pose roster fence and rejects its
+explicit ABA, changed-generation and recomposed-mask controls.
+
+This source review found no additional material-law broadening or supported
+owner-sequence retirement/reuse defect. It is not fresh execution evidence,
+and the rendered chemistry witnesses remain Wood specimens. A contemplated
+RedBrick application probe was paused before execution when independent review
+found a separate sparse reservation cleanup defect; no additional passing case
+is claimed here. The historical native-input continuity receipt at `e29f2e541`
+must not be reused to qualify the forthcoming reservation correction.
 
 ## Current native development result
 
