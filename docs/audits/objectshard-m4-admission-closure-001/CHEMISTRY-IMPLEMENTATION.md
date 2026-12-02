@@ -203,8 +203,39 @@ execution, and only actual graphical runs can qualify the resulting captures.
 
 The later order-preserving Acid scan investigation is recorded in
 [ACID-SCAN-PERFORMANCE.md](ACID-SCAN-PERFORMANCE.md). Its native component timing
-is separate from the earlier actual application witnesses above. A new runtime
-must be built before using those witnesses to qualify this later source change.
+is separate from the earlier actual application witnesses above.
+
+## Fresh bounded-runtime application replay
+
+After the Acid scan change, principal source
+`143efa63636497039c700d6c4a7782abddd123c4` was freshly rebuilt to native SHA-256
+`95eba2fd7d8e3ff609dfa920ef8d4cd0f0ee1f6b42a2404a3d7c64ed511d2081`.
+Both chemistry witnesses were rerun with the same selected Godot and Rapier.
+Each process's actual loaded native and Rapier mappings were independently
+observed; both processes exited naturally with zero failures.
+
+Lava continuity passes 1,401 checks. The ordinary release, target ignition,
+source quantity, continued combustion and physical-contact assertions remain
+successful. Original output SHA-256:
+`888d8748f00a423116aefb0698d407ba37c43da50bc90d14490aadaae42482d5`.
+
+Repeated detached native corrosion passes 3,408 checks. Its first damage ticks
+are 258, 357 and 406; all three rounds then retain 48 more native ticks of actual
+physical contact and geometry continuity. The rounds total 203 semantic ticks
+and 812 physical substeps. Natural continued corrosion produces ten surviving
+owners by tick 454, with terrain and body-to-body contact and exact material
+accounting. This result is retained separately from `ace8`'s earlier six-owner,
+tick-455 outcome; these coupled motion runs are not presented as deterministic
+bit-identical trajectories. Original output SHA-256:
+`1461ffb30c0f7be7be41ff24820d766bf8314dc7cebcd74bdaf00a497fe334f0`.
+
+Complete original logs, raw inventories, module observations and replay-driver
+sources are in
+[acid-application-originals.tar.gz](evidence/acid-application-originals.tar.gz),
+with hashes in
+[acid-application-originals.json](evidence/acid-application-originals.json).
+These are headless Linux/GCC 14.2 development results. They do not establish
+rendered usability, pinned hosted acceptance or physical Windows feel.
 
 ## Thermodynamics handoff
 
