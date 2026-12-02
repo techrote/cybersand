@@ -36,6 +36,7 @@ func run() -> void:
 		"replacement_resource": result = replacement_resource()
 		"owner_retirement": result = owner_retirement()
 		"immediate_query": result = immediate_query()
+		"query_scale": result = query_scale()
 		"pending_capture": result = pending_capture()
 		"sleeping_mass": result = sleeping_mass()
 		"ccd_addon": result = ccd_addon()
@@ -399,6 +400,9 @@ func owner_retirement() -> Dictionary:
 			PhysicsServer2D.area_set_space(subject, RID())
 		else:
 			PhysicsServer2D.body_set_space(subject, RID())
+		# Full JSON export cannot encode some transient collider-removal keys.
+		# Observe ownership after a normal detached step, not a fabricated zero step.
+		step(1.0 / 60.0)
 		var detached := retained_owner_map(manager)
 		if area:
 			PhysicsServer2D.area_set_space(subject, space)
@@ -534,18 +538,34 @@ func pending_capture() -> Dictionary:
 	PhysicsServer2D.joint_make_pin(joint, Vector2(15.0, 0.0), a, b)
 	resources.append(joint)
 	var pending_insert: Variant = manager.call("export_state", space, "RustBincode")
+	manager.call("cache_state", space, "pending-insert")
+	var cached_insert: Variant = manager.call("export_state_from_cache", -1, "RustBincode")
 	var poses_insert: Array = [state_of(a), state_of(b)]
 	step(1.0 / 60.0)
 	var completed_insert: PackedByteArray = export_bytes(manager)
+	var cached_insert_after_step: Variant = manager.call("export_state_from_cache", -1, "RustBincode")
+	manager.call("cache_state", space, "complete-insert")
+	var cached_complete_insert: Variant = manager.call("export_state_from_cache", -1, "RustBincode")
+	manager.call("clear_cache")
 	PhysicsServer2D.free_rid(joint)
 	resources.erase(joint)
 	var pending_remove: Variant = manager.call("export_state", space, "RustBincode")
+	manager.call("cache_state", space, "pending-remove")
+	var cached_remove: Variant = manager.call("export_state_from_cache", -1, "RustBincode")
 	var poses_remove: Array = [state_of(a), state_of(b)]
 	step(1.0 / 60.0)
 	var completed_remove: PackedByteArray = export_bytes(manager)
+	var cached_remove_after_step: Variant = manager.call("export_state_from_cache", -1, "RustBincode")
+	manager.call("cache_state", space, "complete-remove")
+	var cached_complete_remove: Variant = manager.call("export_state_from_cache", -1, "RustBincode")
+	manager.call("clear_cache")
 	manager.get_parent().free()
 	return {"before_size":before.size(),"insert_refused":pending_insert == null,
 		"remove_refused":pending_remove == null,"completed_insert_size":completed_insert.size(),
+		"cached_insert_refused":cached_insert == null,"cached_insert_still_refused":cached_insert_after_step == null,
+		"cached_remove_refused":cached_remove == null,"cached_remove_still_refused":cached_remove_after_step == null,
+		"cached_complete_insert_matches":cached_complete_insert is PackedByteArray and cached_complete_insert == completed_insert,
+		"cached_complete_remove_matches":cached_complete_remove is PackedByteArray and cached_complete_remove == completed_remove,
 		"completed_remove_size":completed_remove.size(),"poses_insert":poses_insert,"poses_remove":poses_remove}
 
 func mass_sample(rid: RID) -> Array:
@@ -585,7 +605,17 @@ func sleeping_mass() -> Dictionary:
 			"remove":
 				PhysicsServer2D.body_remove_shape(subject, 1)
 		var woke := not bool(PhysicsServer2D.body_get_state(subject, PhysicsServer2D.BODY_STATE_SLEEPING))
+		# The public SLEEPING report uses cached active state. Record it separately
+		# from the mass oracle; verify force_mass_update before an ordinary step.
+		var immediate: Array = []
+		var immediate_omega := 0.0
+		if bool(config.get("impulse_before_step", false)):
+			PhysicsServer2D.body_apply_torque_impulse(subject, 10.0)
+			immediate_omega = float(PhysicsServer2D.body_get_state(subject, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
+			immediate = mass_sample(subject)
+			PhysicsServer2D.body_set_state(subject, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.0)
 		step(1.0 / 60.0)
+		var woke_after_step := not bool(PhysicsServer2D.body_get_state(subject, PhysicsServer2D.BODY_STATE_SLEEPING))
 		var actual := mass_sample(subject)
 		var reference := body(left, Vector2(0.0, 200.0), true, 4.0)
 		PhysicsServer2D.body_set_collision_layer(reference, 0)
@@ -606,7 +636,8 @@ func sleeping_mass() -> Dictionary:
 		PhysicsServer2D.free_rid(reference)
 		resources.erase(reference)
 		rows.append({"phase":phase,"was_asleep":was_asleep,"woke":woke,"actual":actual,
-			"fresh":expected,"omega":omega_a,"fresh_omega":omega_b})
+			"fresh":expected,"omega":omega_a,"fresh_omega":omega_b,
+			"woke_after_step":woke_after_step,"immediate_mass":immediate,"immediate_omega":immediate_omega})
 	return {"initial":initial,"rows":rows}
 
 func ccd_addon() -> Dictionary:
@@ -626,3 +657,69 @@ func ccd_addon() -> Dictionary:
 	var final_state := state_of(moving)
 	return {"warm":warm,"gap":gap,"final":final_state,"target_x":target.x,
 		"blocked":float(final_state[0]) < target.x}
+
+# Separate cost of a query-only refresh from the authoritative step. The
+# same positions and queries are sampled in both control and candidate.
+func query_scale() -> Dictionary:
+	make_space(0.0)
+	var count := int(config["count"])
+	var shape := rectangle(Vector2(4.0, 4.0))
+	var objects: Array[RID] = []
+	var points: Array[Vector2] = []
+	var create_start := Time.get_ticks_usec()
+	for i in range(count):
+		var point := Vector2(float(i % 32) * 32.0, float(floori(i / 32.0)) * 32.0)
+		points.append(point)
+		objects.append(body(shape, point, false))
+	var create_us := Time.get_ticks_usec() - create_start
+	step(1.0 / 60.0)
+	var available := ClassDB.class_has_method(SERVER, &"space_update_queries")
+	var point_query := PhysicsPointQueryParameters2D.new()
+	var ray_query := PhysicsRayQueryParameters2D.new()
+	var shape_query := PhysicsShapeQueryParameters2D.new()
+	var probe_shape := CircleShape2D.new()
+	probe_shape.radius = 1.0
+	shape_query.shape = probe_shape
+	var rows: Array = []
+	var static_before := OS.get_static_memory_usage()
+	for iteration in range(12):
+		var displacement := Vector2(0.0, 14.0 if iteration % 2 == 0 else 0.0)
+		var start := Time.get_ticks_usec()
+		for i in range(count):
+			PhysicsServer2D.body_set_state(objects[i], PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, points[i] + displacement))
+		var mutation_us := Time.get_ticks_usec() - start
+		start = Time.get_ticks_usec()
+		var refreshed := false
+		if available:
+			refreshed = bool(ClassDB.class_call_static(SERVER, &"space_update_queries", space))
+		var refresh_us := Time.get_ticks_usec() - start
+		start = Time.get_ticks_usec()
+		var immediate_hits := 0
+		var samples := 0
+		for i in range(0, count, maxi(1, int(count / 32.0))):
+			var hits := current_query(objects[i], points[i] + displacement, point_query, ray_query, shape_query)
+			if hits == [[0], [0], [0]]:
+				immediate_hits += 1
+			samples += 1
+		var immediate_query_us := Time.get_ticks_usec() - start
+		var step_us := step(1.0 / 60.0)
+		start = Time.get_ticks_usec()
+		var integrated_hits := 0
+		for i in range(0, count, maxi(1, int(count / 32.0))):
+			var hits := current_query(objects[i], points[i] + displacement, point_query, ray_query, shape_query)
+			if hits == [[0], [0], [0]]:
+				integrated_hits += 1
+		var integrated_query_us := Time.get_ticks_usec() - start
+		rows.append({"iteration":iteration,"samples":samples,"refreshed":refreshed,"immediate_hits":immediate_hits,
+			"integrated_hits":integrated_hits,"mutation_us":mutation_us,"refresh_us":refresh_us,
+			"immediate_query_us":immediate_query_us,"step_us":step_us,"integrated_query_us":integrated_query_us,
+			"godot_static_memory_bytes":OS.get_static_memory_usage()})
+	var start := Time.get_ticks_usec()
+	for rid in objects:
+		PhysicsServer2D.free_rid(rid)
+		resources.erase(rid)
+	var free_us := Time.get_ticks_usec() - start
+	step(1.0 / 60.0)
+	return {"count":count,"available":available,"rows":rows,"create_us":create_us,"free_us":free_us,
+		"godot_static_memory_before":static_before,"godot_static_memory_after_free":OS.get_static_memory_usage(),
+		"godot_static_memory_peak":OS.get_static_memory_peak_usage()}

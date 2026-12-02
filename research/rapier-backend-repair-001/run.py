@@ -57,7 +57,9 @@ def cases():
                  ("query-dynamic", {"case": "immediate_query", "dynamic": True}, "query-boundary"),
                  ("pending-capture", {"case": "pending_capture"}, "pending-boundary"),
                  ("sleeping-mass", {"case": "sleeping_mass"}, "mass-boundary"),
+                 ("sleeping-mass-immediate-impulse", {"case": "sleeping_mass", "impulse_before_step": True}, "mass-boundary"),
                  ("ccd-constant-setting", {"case": "ccd_addon"}, "ccd-applicability")])
+    rows.extend((f"query-scale-{n}", {"case":"query_scale","count":n}, "query-boundary") for n in (32,256,1024))
     return rows
 
 
@@ -79,21 +81,48 @@ def product_oracle(config, result):
             raise ValueError("Query control or authoritative snapshot/step mismatch")
         return result["available"] and all(row["refreshed"] and row["hits"] == hits(e)
                                            for row,e in zip(rows,expected))
+    if kind == "query_scale":
+        rows = result["rows"]
+        if result["count"] != config["count"] or [r["iteration"] for r in rows] != list(range(12)):
+            raise ValueError("Incomplete scaled query census")
+        if not all(r["samples"] == 32 and r["integrated_hits"] == 32 for r in rows):
+            raise ValueError("Scaled integrated query control failed")
+        return result["available"] and all(r["refreshed"] and r["immediate_hits"] == r["samples"] for r in rows)
     if kind == "pending_capture":
         if min(result["before_size"], result["completed_insert_size"], result["completed_remove_size"]) <= 0:
             raise ValueError("Completed-state capture failed")
-        return result["insert_refused"] and result["remove_refused"]
+        if not result["cached_complete_insert_matches"] or not result["cached_complete_remove_matches"]:
+            raise ValueError("Completed cached and direct snapshots differ")
+        return all(result[k] for k in ("insert_refused","remove_refused","cached_insert_refused",
+                   "cached_insert_still_refused","cached_remove_refused","cached_remove_still_refused"))
     if kind == "sleeping_mass":
         def close(a,b):
             return len(a) == len(b) and all(math.isfinite(x) and math.isclose(x,y,rel_tol=0.002,abs_tol=0.00001) for x,y in zip(a,b))
         rows = result["rows"]
         if [r["phase"] for r in rows] != ["resize", "move", "disable", "enable", "replace", "remove"]:
             raise ValueError("Incomplete sleeping mass observations")
-        if not math.isclose(result["initial"][0],0.25,rel_tol=0.002) or not math.isclose(result["initial"][2],20,abs_tol=0.02):
-            raise ValueError("Initial mass/COM precondition failed")
-        return all(r["was_asleep"] and r["woke"] and close(r["actual"],r["fresh"])
-                   and r["actual"][1]>0 and close([r["omega"]],[r["fresh_omega"]])
-                   and abs(r["omega"])>0 for r in rows)
+        # Equal-density rectangles; total requested mass is 4. The parallel-axis
+        # theorem gives the independent inertia, not a reference-engine assumption.
+        def analytic(width, offset):
+            shapes = [(10.0,10.0,0.0)] + ([(width,10.0,offset)] if width else [])
+            area = sum(w*h for w,h,x in shapes)
+            com = sum(w*h*x for w,h,x in shapes)/area
+            inertia = sum(4*w*h/area*((w*w+h*h)/12+(x-com)**2) for w,h,x in shapes)
+            return [0.25,1/inertia,com,0.0]
+        if not close(result["initial"],analytic(10,40)):
+            raise ValueError("Initial analytical mass/COM/inertia precondition failed")
+        geometries = [(20,40),(20,60),(0,0),(20,60),(30,60),(0,0)]
+        for r,(width,offset) in zip(rows,geometries):
+            expected = analytic(width,offset)
+            if not r["was_asleep"]:
+                raise ValueError("Sleeping-body precondition failed")
+            if not (close(r["actual"],expected) and close(r["fresh"],expected)
+                    and close([r["omega"]],[10*expected[1]]) and close([r["fresh_omega"]],[10*expected[1]])):
+                return False
+            if config.get("impulse_before_step") and not (close(r["immediate_mass"],expected)
+                    and close([r["immediate_omega"]],[10*expected[1]])):
+                return False
+        return True
     if kind == "ccd_addon":
         # Applicability is an observation, not a pre-registered selected-addon failure.
         if abs(result["warm"][0]+500)>5 or abs(result["gap"][0]-result["warm"][0]-0.5)>2:
@@ -103,15 +132,21 @@ def product_oracle(config, result):
         anchor = result["anchor_id"]
         records = result["records"]
         if result["initial"] != {anchor: 1} or len(records) != 32:
-            return False
+            raise ValueError("Invalid initial owner map or incomplete retirement census")
         ids = {r["id"] for r in records}
         if anchor in ids or len(ids) != 32:
-            return False
+            raise ValueError("Owner ID census invalid")
+        previous = {anchor: 1}
+        correct = True
         for i, record in enumerate(records):
-            live = {anchor: 1, record["id"]: 2}
-            if record["area"] != bool(i % 2) or any(record[p] != live for p in ("live", "detached", "reattached")) or record["retired"] != {anchor: 1}:
-                return False
-        return True
+            live = previous | {record["id"]: 2}
+            if record["area"] != bool(i % 2) or any(record[p] != live for p in ("live", "detached", "reattached")):
+                raise ValueError("Live/detached/reattached owner reference mismatch")
+            if record["retired"] not in ({anchor: 1}, live):
+                raise ValueError("Unexpected retirement failure signature")
+            correct &= record["retired"] == {anchor: 1}
+            previous = record["retired"]
+        return correct
     if kind == "replacement_resource":
         phases = result["snapshots"]
         def identities(queries):

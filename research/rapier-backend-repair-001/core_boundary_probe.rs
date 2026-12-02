@@ -62,7 +62,7 @@ fn main() {
     }
     let ok = rows.iter().all(|r| {
         let expected = candidate || r["mode"]=="unchanged";
-        r["live_blocked"]==expected && r["restored_blocked"]==true
+        r["live_blocked"]==expected && r["restored_blocked"]==true && r["snapshot_continuation_equal"]==expected
     });
     let report=json!({"schema":1,"scope":"selected core, real raw physics; not a Godot addon reproduction","variant":args[1],"ok":ok,"rows":rows});
     fs::write(&args[2],serde_json::to_vec_pretty(&report).unwrap()).unwrap();
