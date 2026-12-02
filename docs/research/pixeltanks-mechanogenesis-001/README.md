@@ -14,6 +14,8 @@ related-documents: [../../operations/pixeltanks-mechanogenesis-evaluation.md, lo
 
 The product is the ordinary PixelTanks Workshop, launched with `godot --path godot res://pixeltanks.tscn -- --pixeltanks-mechanogenesis`. The [operator guide](../../operations/pixeltanks-mechanogenesis-evaluation.md) gives controls, landscapes and the first environmental job. Specialist laboratories remain available for comparison. They do not replace the combined application.
 
+The [frozen application delivery record](delivery.md) gives the final `a75947578d2f3127b1eef6538b440aa7ae5d13aa` package, source-bound campaign results, complete comparison scope and retained operating limits. The checkpoint observations below retain their original source identities; later delivery documentation does not rebuild or relabel that application.
+
 ## Starting source and retained ownership
 
 The integration starts at the exact [preflight #847](https://github.com/techrote/cybersand/pull/847) checkpoint `182035d6b43b223b7824e23790f9999cfe5f4a95`. Its reconciled donor histories are retained; this mission does not reconstruct their union. Accepted CI artifact-custody maintenance from `7b991938a2b66e3d82e062873eac654eada02282` is an explicit merge parent.
@@ -50,7 +52,7 @@ The Workshop exposes drive/equipment modes, finite braking in both modes, Pump, 
 
 The full finite landscape is admitted once. Terrain operations remain local and bounded: four assembly identities, six paired stations per assembly, 24,576 cell examinations and 48 relocations shared across a turn. The fixed sparse soil store admits 16,384 column records rather than allocating a World per machine. Dirty edits invalidate intersecting history; incremental hashes inspect changed records instead of rescanning all retained history each turn.
 
-Distinct overlapping station footprints contribute in deterministic identity order. Duplicate station identities, wrong generations, stale native turns and invalid complete batches are refused before mutation. Receipts distinguish relocation, native cargo transfer, rejected work and incomplete budget-limited metrics. Significant transfer retains material/state/temperature custody.
+Distinct overlapping station footprints contribute in deterministic identity order. Duplicate/conflicting identities or generations within a submitted batch, stale native ticks and invalid batches are refused before mutation. The native soil layer does not maintain an independent cross-turn generation registry; the ordinary World adapter owns live fleet generations. Receipts distinguish relocation, native cargo transfer, rejected work and incomplete budget-limited metrics. Significant transfer retains material/state/temperature custody.
 
 Recovery protects loaded source and destination regions and records every moved endpoint. Active tool requests conservatively defer recovery for that turn. The actual loaded-column record remains unchanged while a separate unloaded island recovers. The independent native and binding witnesses are described in the [specialist audit](../../audits/2026-12-02-mechanogenesis-terramechanics-specialist.md).
 

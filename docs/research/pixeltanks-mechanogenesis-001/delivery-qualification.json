@@ -1,0 +1,1223 @@
+{
+  "schema": "mechanogenesis-final-delivery-qualification-v1",
+  "status": "complete hosted qualification; owner acceptance pending",
+  "disposition": "Draft/HOLD",
+  "owner_physically_qualified": false,
+  "source_commit": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+  "source_tree": "e9fed09123dfc41311de6ec38ca45f69a53b9e84",
+  "required_preflight": "182035d6b43b223b7824e23790f9999cfe5f4a95",
+  "pull_request": "https://github.com/techrote/cybersand/pull/860",
+  "campaign": {
+    "id": 46815591088,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46815591088",
+    "owner": "hosted qualification only",
+    "all_seven_jobs_passed": true,
+    "artifact_index_sha256": "fa107806069d4aacf5bde5bf62975ceb6ff2f8b42588d19a86ed7a57fc6ea88b"
+  },
+  "native_configurations": {
+    "status": "passed",
+    "configurations": [
+      "linux-optimized",
+      "linux-sanitized",
+      "windows-optimized"
+    ],
+    "scope": "component assertions plus nine extent/fleet probes in each configuration",
+    "parity_review_sha256": "fce46a3b4e5b2c3484b1829427cd07db628afcae55d7be3687dac67785cd0546",
+    "fixed_history_storage_bytes": 1507328,
+    "closed_material_tuple_cells": 49280
+  },
+  "linux": {
+    "status": "passed",
+    "processes_including_import": 48,
+    "source_commit": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+    "report_sha256": "916f43dc93ea82b6054d63063c15be9d2d5801e7cf7c1a1541c814617b2d2324",
+    "artifact_id": 15573599611,
+    "runtime": {
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "native_sha256": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+    },
+    "cases": [
+      {
+        "name": "import",
+        "checks": null,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "de1f1d84f98121a011e4a99dbec6b082683c00d1cda6fba1c3223db58e2c88ea"
+      },
+      {
+        "name": "pixeltanks_tracks",
+        "checks": 406,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "951d7ad700702c0631b39590588df05105c309fb6adaa2ff1e6abb129bfc789d"
+      },
+      {
+        "name": "pixeltanks_equipment",
+        "checks": 126,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "89f3a4bb162f5714601e686975a1d0860d567be22357d1a4749e04bf8901b155"
+      },
+      {
+        "name": "pixeltanks_terrain",
+        "checks": 123,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "ab91c0574dafc259c34f3c97437fe32a163678b3fffc09979c76cb2b4c2a593e"
+      },
+      {
+        "name": "pixeltanks_runtime",
+        "checks": 190,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "52b4c52a64e7b83c06c1e98cf713dfaea894c3bc5ad02950b8aa26673e5f0c81"
+      },
+      {
+        "name": "pixeltanks_workshop",
+        "checks": 39,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "c23b0ed010c4028edb8d47d70bac3c1ea430e42a206be01f40fff33476a6d2f4"
+      },
+      {
+        "name": "pixeltanks_equipment_native",
+        "checks": 53,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "0369b3db5745e7497e9f3f9f6d26f3aa2f15a4b54c9b9ab8d4ea90671c830d08"
+      },
+      {
+        "name": "pixeltanks_equipment_loaded",
+        "checks": 50,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "0020ae3be682ed14b48a6c96ca775e42bc1cc7c3c3483614042c013c013910bc"
+      },
+      {
+        "name": "pixeltanks_recovery",
+        "checks": 71,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "5bcf6b58e9717b92843071e5b05fa6faeb24836e67ed9e6fb08d621af90aa282"
+      },
+      {
+        "name": "pixeltanks_population",
+        "checks": 44,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "9417038f70d7cc5a15e9e36641a750a12af0a20da7fde59893e50fa80aa380d1"
+      },
+      {
+        "name": "pixeltanks_outriggers",
+        "checks": 47,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "6437049108f486499875dce06b7f0d947d5944276453dfcafa22ee3550319552"
+      },
+      {
+        "name": "pixeltanks_excavation",
+        "checks": 14,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "24676eb7895948c42739d03e285fbc42d6b52dd9c9691d72f50f3e41f5ad0ed8"
+      },
+      {
+        "name": "pixeltanks_fleet",
+        "checks": 49,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "79f8c14072bd87ba88758c9e67b6b8311f4c97f83ecded2aea0e0e7e82b1e8a5"
+      },
+      {
+        "name": "pixeltanks_experiments",
+        "checks": 81,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "8682c65d221159875d7ba1f21ce0cd4ca22e2374e834f9a4a8c22ec6707bb017"
+      },
+      {
+        "name": "pixeltanks_amphibian",
+        "checks": 33,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "edf62aeab6671d732fa055cd8b20e817121618d175f33aa87f188f987802593a"
+      },
+      {
+        "name": "pixeltanks_crane",
+        "checks": 19,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "047a9cbfc70e910119a307c5fe88e7ca16ae184ec916088e05658207acbcdbad"
+      },
+      {
+        "name": "pixeltanks_fleet_cargo",
+        "checks": 74,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "544208a8d5abefc2628b0f6e0c8f4587d762a96ed41a33a2a709380a9d5d3a8b"
+      },
+      {
+        "name": "pixeltanks_terramechanics",
+        "checks": 81,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "ae4070b074e621a38dc227c610c0517988e2843e553f298a36c6c621c5987097"
+      },
+      {
+        "name": "pixeltanks_presentation",
+        "checks": 17,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "56a7f6f053bbd002899e03f20496e065a6835759b351ceb265a7deb37aacbda7"
+      },
+      {
+        "name": "pixeltanks_longrun",
+        "checks": 400,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "8c7f849e1bcb97d0258bcd329c7f1a04f45cd3af250adb608687b22e4eac090a"
+      },
+      {
+        "name": "pixeltanks_workers",
+        "checks": 29,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "5b8d1fb75d21f54159e13e8f2d2d2f2d362bba5e9f80861c19e9da3fa6e69dd1"
+      },
+      {
+        "name": "mechanogenesis_observation",
+        "checks": 26,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "7cc741233b36d4f6cd30d7abfbab5d60011867bb2bfe3ff80c6edd6e0a114343"
+      },
+      {
+        "name": "mechanogenesis_implements",
+        "checks": 68,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "434da6579e52fc78b3b15b2933669e3f53c68739d4fb420307e3e595e0491669"
+      },
+      {
+        "name": "mechanogenesis_journey",
+        "checks": 28,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "af3a30b97a1f8550d53df35f444ee45b855feeff1e7a9a054440ec59b6585fbe"
+      },
+      {
+        "name": "mechanogenesis_frame_restore",
+        "checks": 537,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "3621e62ffba9c3708a95d17d085d6d20ca73ba2246cec3d3944329ae0d1e0ee1"
+      },
+      {
+        "name": "mechanogenesis_catalogue",
+        "checks": 84,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "0f680b27a73b3ea8384c032e35dc655e1e2997326bb1589a4c886ba8486aa462"
+      },
+      {
+        "name": "mechanogenesis_quarry_recovery",
+        "checks": 49,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "900d6d32da3a78f8737a7729c8f680f62e20b935bba777b8a43d1fc3987e7d16"
+      },
+      {
+        "name": "mechanogenesis_quarry",
+        "checks": 42,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "a73c4764370b8b61f7e94ff8d41e098492aa3e2773efa7757b6f1e950dc2a908"
+      },
+      {
+        "name": "mechanogenesis_workshop_job",
+        "checks": 36,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "5900ebbecf6b2f7069a8193b0ab2adc176e29528fdbbce67a439de638e9c7d7e"
+      },
+      {
+        "name": "mechanogenesis_workshop_atlas",
+        "checks": 17,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "b6f87b1fcb13e0e9bf8bf7b27757e77d201e40e3bd4fa6f6b5443b17a3225a50"
+      },
+      {
+        "name": "mechanogenesis_ballast",
+        "checks": 241,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "25e5d75b567af90295891d91fd70ce1d8379e02570eb202db38e86ac92881e84"
+      },
+      {
+        "name": "mechanogenesis_fleet",
+        "checks": 120,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "a79c1a99275bbe88c2c39147208d8371d2019f48403cafa0aaefa648d66a8ff4"
+      },
+      {
+        "name": "mechanogenesis_combined",
+        "checks": 26,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "649d967aff26ff2bbda03c56cdd8eeb42225ef3506a08da22bcdf9cd49ad5590"
+      },
+      {
+        "name": "mechanogenesis_soil_mobility",
+        "checks": 150,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "d8086bec7b35e0216ffd3c4c4e0f8fc77c71d0f7fa217229e77d6d7da81dc9ca"
+      },
+      {
+        "name": "mechanogenesis_surface_frames",
+        "checks": 70,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "82d04a035685a47e2bba5877d8a7dd8466c0ff853a738bdb5a0e40fd3034ca86"
+      },
+      {
+        "name": "mechanogenesis_traversal",
+        "checks": 88,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "1a246670cb441d508df53209a3ff84dc4d0e2cb82256e919f6be72c8d84a21b9"
+      },
+      {
+        "name": "mechanogenesis_locomotion",
+        "checks": 128,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "a046b509ce146ad4b5486e2467e0dfa041d4228c3e21aa0043c9330341a43645"
+      },
+      {
+        "name": "mechanogenesis_terrain_fleet",
+        "checks": 888,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "e81cbd7643f2cb1087b49d85eaddaaf85511c7ab4791ee624a285f7b0e7cc720"
+      },
+      {
+        "name": "mechanogenesis_equipment",
+        "checks": 69,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "b951a37e6730b466be42401387dae64176b7b0df6d775fcfb728c572cc47cd09"
+      },
+      {
+        "name": "mechanogenesis_supports",
+        "checks": 47,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "3dfeb345df01d94a8ee708f7317432a6e66bfa2a8540a4d206a13f9781e68f1f"
+      },
+      {
+        "name": "mechanogenesis_landscapes",
+        "checks": 72,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "098bff215dccc73eed34681c162432579379e957800338da1bf4b33fa0b54181"
+      },
+      {
+        "name": "mechanogenesis_expedition",
+        "checks": 35,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "fe0e90d4279e031ae73b093ee188b56aaf7999567a39fa2a8d94fe4c913adf3a"
+      },
+      {
+        "name": "mechanogenesis_workshop",
+        "checks": 25,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "51d285621d7cb56ae9f0f8970eac99507f0e5a28ff4f6d081560dafc863b912c"
+      },
+      {
+        "name": "test_workbench_actor_catalog",
+        "checks": null,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "86feccb14d4268f2c4f648e1ccc98a50e0dea2cb4a5856d4996a8aff8d1b1901"
+      },
+      {
+        "name": "test_workbench_input",
+        "checks": null,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "e7d95d3fbb96484481b3bab60be22963c31832d9a67713e071fc0666ab440c1f"
+      },
+      {
+        "name": "test_workbench_physics_play",
+        "checks": null,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "386a110a6bd67305f4026d86abdba759d49296696fa15086d3b03335d6ccc7cf"
+      },
+      {
+        "name": "test_workbench_actor_composition_native",
+        "checks": null,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "242329e599bf229dcdf3231c6158ce1b49068ea56b17159e3045e948b7e2056e"
+      },
+      {
+        "name": "test_transport_profile_reuse",
+        "checks": 22,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "9e7a005eb2ecc81cb09a2f4c09fa249d2500931e796ea426297dbdb85907fb48"
+      }
+    ]
+  },
+  "windows": {
+    "status": "passed",
+    "processes_including_import": 48,
+    "source_commit": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+    "report_sha256": "4abebe5e096616609e3f2a4d805416d63b7bad13b3a5ae5c1194983fdc9b11aa",
+    "artifact_id": 15574518393,
+    "runtime": {
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "native_sha256": "68aad3a88743968969432740745dc38f7bf39c3716e76d4505d859fe34fe06cb",
+      "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+    },
+    "cases": [
+      {
+        "name": "import",
+        "checks": null,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      {
+        "name": "pixeltanks_tracks",
+        "checks": 406,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "5801484918692803339aa5c85c3d41870d6e97b24bb7ffb6d6fd98afcbcdb9ab"
+      },
+      {
+        "name": "pixeltanks_equipment",
+        "checks": 126,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "e71369f71d30729a7eb8d582160bc72bc6487135a2401383562d9990e34c4cee"
+      },
+      {
+        "name": "pixeltanks_terrain",
+        "checks": 123,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "7b651212e4eb53dca4181c0f6e017a238db7bfaad5ceac3bb39c0d8eb17312ef"
+      },
+      {
+        "name": "pixeltanks_runtime",
+        "checks": 190,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "68d581e56fd4cb31c2b0187c2e5060bbb63d52958936ea8b0e4b451c86629694"
+      },
+      {
+        "name": "pixeltanks_workshop",
+        "checks": 39,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "3b64597464900fc4caaf707e0a99b49f62b1567769e257035eaee5ab7aef0593"
+      },
+      {
+        "name": "pixeltanks_equipment_native",
+        "checks": 53,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "43a221b66d93867a0c702ee5d6638a20b3fb85e203cad4620fd9e7dcdeb182b0"
+      },
+      {
+        "name": "pixeltanks_equipment_loaded",
+        "checks": 50,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "d6e64f043dceaef29e13d9ac77432766e4050fd326e5b918e88fce8475db7a26"
+      },
+      {
+        "name": "pixeltanks_recovery",
+        "checks": 71,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "dd614e258a2df5d0886e8adab6b6f3dd1189fb11696eeefb61aa4f1082979f6d"
+      },
+      {
+        "name": "pixeltanks_population",
+        "checks": 44,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "2e4a051b60dafacf2a0bf09fd6343eca293a669e86b10f07c33cfa38e4c13213"
+      },
+      {
+        "name": "pixeltanks_outriggers",
+        "checks": 47,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "2afa0aa5accddd7008ae367325a6b9ad77eb03f62b2c198e063a7c0f1063387e"
+      },
+      {
+        "name": "pixeltanks_excavation",
+        "checks": 14,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "553f3c550b043e6d1d2e479d023050234587a110279ea260ed9de47bacf4cf64"
+      },
+      {
+        "name": "pixeltanks_fleet",
+        "checks": 49,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "cba74ed804fe599425b6b22cb52cb80aad0f81b08a06055a76974758d1ff83af"
+      },
+      {
+        "name": "pixeltanks_experiments",
+        "checks": 81,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "1cdbc16028a42fbfa4ab9cdc9eb665bbb36aa2bcef9a8259ef3ff82469fe8aeb"
+      },
+      {
+        "name": "pixeltanks_amphibian",
+        "checks": 33,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "5fd23c2bd9656464650c9c87b51f357f479b50a9925310332b4e8b88416e75bc"
+      },
+      {
+        "name": "pixeltanks_crane",
+        "checks": 19,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "29dabc8ac4bf1567ff7a300ecdd12daccb56a6238ffd0c0b74902a2c91e43af9"
+      },
+      {
+        "name": "pixeltanks_fleet_cargo",
+        "checks": 74,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "ffa215d6f44ac42da4dcca9a403189a52a08184ceedb91d58de289555aad1ae5"
+      },
+      {
+        "name": "pixeltanks_terramechanics",
+        "checks": 81,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "61ad60c82e503aef85e645d5e51549df6d8bffdb252c00bd4e4c8154715dd821"
+      },
+      {
+        "name": "pixeltanks_presentation",
+        "checks": 17,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "15e5f46406d7895c3a540d9a948fd539651bb14042178a8e30d1d784d94c8ade"
+      },
+      {
+        "name": "pixeltanks_longrun",
+        "checks": 400,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "b16ea6712bfe368495aeed51f203778b6deee1d76449f2b9b57c8c3c00e97231"
+      },
+      {
+        "name": "pixeltanks_workers",
+        "checks": 29,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "02d12649e756514bb0c2e35986c5cf681eb5c98f511d98af0c6145516b9a44a6"
+      },
+      {
+        "name": "mechanogenesis_observation",
+        "checks": 26,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "c67f6e6bd021dd141b0f0601895271929a979ba705c38f4c71e927d44fef8411"
+      },
+      {
+        "name": "mechanogenesis_implements",
+        "checks": 68,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "6d9a4dfb9e38f64255b05915fe5c6fcd6a0f8ffa5e70e485b28c326b3a4aab85"
+      },
+      {
+        "name": "mechanogenesis_journey",
+        "checks": 25,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "037da007c9eab4c3cf2a946b80ea782fd805dbe3d557e1bbbe5817147c793add"
+      },
+      {
+        "name": "mechanogenesis_frame_restore",
+        "checks": 537,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "5a48e37490a062143b694c4a44cf2114a11d4ad86e209d0e65235aee4201856c"
+      },
+      {
+        "name": "mechanogenesis_catalogue",
+        "checks": 84,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "54d21ff880e1fdb159718a217ae5eb7dd2c95bded20220da5cb67df69033edf8"
+      },
+      {
+        "name": "mechanogenesis_quarry_recovery",
+        "checks": 49,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "fe6c9825244aeb1cfce9de4a0e1b8d72f9a04e8aa8fd4f1eb87790630c3fdbd3"
+      },
+      {
+        "name": "mechanogenesis_quarry",
+        "checks": 42,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "2bc0adae8f8df3f47acc2c0152d1dca9c69193ff19c4c7b5d430b72198252c63"
+      },
+      {
+        "name": "mechanogenesis_workshop_job",
+        "checks": 36,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "b6b66993f19c47df0b137cf030163a29cfc6cffde8351b58207ebc1b844f5cd1"
+      },
+      {
+        "name": "mechanogenesis_workshop_atlas",
+        "checks": 17,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "775531303f0daed9d6c7be0867adfaaa52ebcc47c07b796a4e1f15c4c5412927"
+      },
+      {
+        "name": "mechanogenesis_ballast",
+        "checks": 241,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "2894c5f7b0399251b6e074568a5f23c174db8de78d8fa2237e4a0c6fac36d3a1"
+      },
+      {
+        "name": "mechanogenesis_fleet",
+        "checks": 120,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "555c97f41861b8bb4ec1b32a2d291aee4653362d2367c4279782948cddc84e30"
+      },
+      {
+        "name": "mechanogenesis_combined",
+        "checks": 26,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "570332fd318944334c955617a0a46d2080549bcc97bfef50a32a366f0d3413bb"
+      },
+      {
+        "name": "mechanogenesis_soil_mobility",
+        "checks": 150,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "51ef3cd386beee75bc2255b8cacffb7f5040a0b63a551354e96907092497599a"
+      },
+      {
+        "name": "mechanogenesis_surface_frames",
+        "checks": 70,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "120612d1dbfa7fa2aff0667b39589987b67be5e20e65b43b8f8402fdf216757c"
+      },
+      {
+        "name": "mechanogenesis_traversal",
+        "checks": 88,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "c52d4b96c54e8a5f342222cc5b93d4aa1023e4ba3f4b256229ce95ae89a360f0"
+      },
+      {
+        "name": "mechanogenesis_locomotion",
+        "checks": 128,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "489ca70d6af5e46e812135b7ed971e4223c35b986cbe639c9fd37a1134d014a6"
+      },
+      {
+        "name": "mechanogenesis_terrain_fleet",
+        "checks": 888,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "dc0a247d254834aeb4b84771f13aa64e55640f173c0c7d7b8c4154df2b745342"
+      },
+      {
+        "name": "mechanogenesis_equipment",
+        "checks": 69,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "3d8208cc4c1e64a4ff00a632a264cc1102625489d749e7da56ea2af4f3cc9363"
+      },
+      {
+        "name": "mechanogenesis_supports",
+        "checks": 47,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "410fde210b13921fa30c9d69e73baeeae43135bcbb60cf54ba71e611ac2751c8"
+      },
+      {
+        "name": "mechanogenesis_landscapes",
+        "checks": 72,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "d574911ef3987b3e4e47d15a9d8c9c163e9970aace8a50f20cd00dae49ae2c9e"
+      },
+      {
+        "name": "mechanogenesis_expedition",
+        "checks": 35,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "d9522e66ed3ed77b3a6476143d20c3e4a574174cbd99df59b94c7e03e216e33c"
+      },
+      {
+        "name": "mechanogenesis_workshop",
+        "checks": 25,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "4b1b091f74c4d21857a464668a6fdbfa2f4ff7a42b5c61f29aceab66cbb90ed6"
+      },
+      {
+        "name": "test_workbench_actor_catalog",
+        "checks": null,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "60c439e4288679f1d01c6e6837149481a65f180a839ef686a2e4676e866251ea"
+      },
+      {
+        "name": "test_workbench_input",
+        "checks": null,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "226c1c87af96cc75763b9ccbfe0996d1eebe1f2b7e13ca1c8663d52e7318f7f8"
+      },
+      {
+        "name": "test_workbench_physics_play",
+        "checks": null,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "30a22af6964070170470dbaea875d2948621d5349336a2247bf651d86e461c16"
+      },
+      {
+        "name": "test_workbench_actor_composition_native",
+        "checks": null,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "26f48c39da53638a18b91dd139603d5c8d60c2d08517fcf1ca322f3c53c8e3ad"
+      },
+      {
+        "name": "test_transport_profile_reuse",
+        "checks": 22,
+        "natural_completion": true,
+        "returncode": 0,
+        "original_log_sha256": "37d2391f8ecf5b44a4b646f1bd4e5cdea6900b766220d940fa2eba92f1be0191"
+      }
+    ]
+  },
+  "windows_extra_retirement_repeats": [
+    {
+      "repeat": 1,
+      "report_sha256": "08ffe04f5be55a3d5726723f98f7a9533580f6595007f61e5a8cbe5bc309483e",
+      "cases_including_import": 2,
+      "fixture_checks": 537,
+      "semantic_steps": 872,
+      "native_sha256": "68aad3a88743968969432740745dc38f7bf39c3716e76d4505d859fe34fe06cb"
+    },
+    {
+      "repeat": 2,
+      "report_sha256": "e8274675a5cf809af9cde46cbe5ac76724dd4df813e2a926794c90a313e36752",
+      "cases_including_import": 2,
+      "fixture_checks": 537,
+      "semantic_steps": 872,
+      "native_sha256": "68aad3a88743968969432740745dc38f7bf39c3716e76d4505d859fe34fe06cb"
+    }
+  ],
+  "windows_extracted": {
+    "schema": "mechanogenesis-extracted-independent-review-v1",
+    "status": "passed",
+    "source_commit": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+    "source_tree": "e9fed09123dfc41311de6ec38ca45f69a53b9e84",
+    "owner_physically_qualified": false,
+    "original_artifact": 15575947735,
+    "original_artifact_sha256": "980b65071c88a8e5a734fe798efd6167cdba5822040722d945931f8051ee20a5",
+    "original_report_sha256": "df9d50ac096f3d65f6075380156a587d16b54408974d2638c9c86948fdc79348",
+    "original_builder_receipt_sha256": "05950c6e10df30ea11413d5509209202785b7830d79310cfc2306dc090b7a9bc",
+    "original_package_sha256": "7b2535673ab1ee2611a6996c446e6960d680682827e31f5869b5fa79d6e79a88",
+    "manifest_sha256": "f8d61e85e03224631eb939f9352613f42db9db10ac4cc9a236e31d045c42bbf8",
+    "required_processes_including_import": 48,
+    "graphical_cases_verified": true,
+    "runtime": {
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "native_sha256": "68aad3a88743968969432740745dc38f7bf39c3716e76d4505d859fe34fe06cb",
+      "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+    },
+    "extraction": {
+      "status": "verified",
+      "source_commit": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+      "archive_sha256": "7b2535673ab1ee2611a6996c446e6960d680682827e31f5869b5fa79d6e79a88",
+      "path": "D:\\a\\_temp\\PixelTanks Extracted"
+    },
+    "actual_owner_entries": {
+      "owner-launch-1.log": "f3edc95ce1ae9cbc740d5a692db2e5b28d8d688882581f2f63f65536abe49d9e",
+      "owner-launch-2.log": "0490a95a7ab40509fe13fb48e21f7488aab073a8ee6cba037bfbe9b794cc8c73",
+      "Open-Quarry-Works.log": "f01babdda7dfb868d735b1f406fabc6b5e5b53af76976c8162d6830d63b01533",
+      "Open-Track-Lab.log": "6498b0c4a7f1629a111dd0fd42dad2612dd37ac0ef32d405bb82229934526c88",
+      "Open-Machinery-Lab.log": "8c52fe266a6861c5b8de15652b63283ad3655fb69b3542077ed786ff3c22a32c"
+    },
+    "cold_create_reopen": {
+      "create": {
+        "body_count": 6,
+        "native_sha256": "e906810ffa6df778c078e5e9b076685ba93ba9f0981595dc2c325299fd5aea4d",
+        "payload_sha256": "ba364622a979b7c5d985cf0408be68fa3c424f5feca4c8611684e196d5aa4c81",
+        "position": [
+          164.792587280273,
+          723.429748535156
+        ],
+        "source": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+        "tick": 120,
+        "user_data": "C:/Users/runneradmin/AppData/Local/CyberSand-PixelTanks-a75947578d2f/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox"
+      },
+      "reopen": {
+        "body_count": 6.0,
+        "native_sha256": "e906810ffa6df778c078e5e9b076685ba93ba9f0981595dc2c325299fd5aea4d",
+        "payload_sha256": "ba364622a979b7c5d985cf0408be68fa3c424f5feca4c8611684e196d5aa4c81",
+        "position": [
+          164.792587280273,
+          723.429748535156
+        ],
+        "source": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+        "tick": 120.0,
+        "user_data": "C:/Users/runneradmin/AppData/Local/CyberSand-PixelTanks-a75947578d2f/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox"
+      }
+    },
+    "cold_scope": "Default Excavator semantic continuity; articulated body count alone is not independent-object custody proof. Separate frame/fleet/Atlas fixtures cover independent objects.",
+    "runtime_module_report_sha256": "3d92d99f3d30ca19ca0ce6359157099ebea86466ea2ae20ac39087ee67ea0716",
+    "verified_loaded_files": 4,
+    "module_probe_cleanup": {
+      "terminated_owned_process": true,
+      "exit_code": -1,
+      "environment_restored": true,
+      "error": null
+    },
+    "altered_source_refused": true,
+    "restored_source_verified": true,
+    "cases": [
+      {
+        "name": "import",
+        "checks": null,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "6fed73583cfba9fd74b24e30ee0fb98c11a168080e75271928ebc28ede203152"
+      },
+      {
+        "name": "pixeltanks_tracks",
+        "checks": 406,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "56aacab3c0093575b4256cabea9dc2fd9a737713216bd571ccb85fc55a0cb161"
+      },
+      {
+        "name": "pixeltanks_equipment",
+        "checks": 126,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "e11ca4cb931d70180b42f53a578cd109a0946e6315eef7c6db044ab6cbc463f2"
+      },
+      {
+        "name": "pixeltanks_terrain",
+        "checks": 123,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "f39194b56c8d3251be8f3ee6dc5f5572ede6a770092c87fc1651190dc8bbb99e"
+      },
+      {
+        "name": "pixeltanks_runtime",
+        "checks": 190,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "b420944096a9e1d53e2f644a72b11af220f8e213cf1e19cb33cdb028cc82797c"
+      },
+      {
+        "name": "pixeltanks_workshop",
+        "checks": 39,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "93bd0d2e95742a58bd20327a2b65f20290d8cccbb0c769c627fe20d73796f216"
+      },
+      {
+        "name": "pixeltanks_equipment_native",
+        "checks": 53,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "43a221b66d93867a0c702ee5d6638a20b3fb85e203cad4620fd9e7dcdeb182b0"
+      },
+      {
+        "name": "pixeltanks_equipment_loaded",
+        "checks": 50,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "0172c2fe85ef2121440257eba0c95c9ed9aa3e7be7f4e8e18bf0ac5b14363d36"
+      },
+      {
+        "name": "pixeltanks_recovery",
+        "checks": 71,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "37cb9d2fa8fbc403f45d77bd24a140f2507d44618c95a13d6a23ba9d9100d4d3"
+      },
+      {
+        "name": "pixeltanks_population",
+        "checks": 44,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "9fd19438636425bc42b813691b6eb0394aa83baefd8633c08f6d3297bf293df3"
+      },
+      {
+        "name": "pixeltanks_outriggers",
+        "checks": 47,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "79a552947cc7e8f8b42d3ea153140b68454bf2253cf984fa4a4f027d73bc277d"
+      },
+      {
+        "name": "pixeltanks_excavation",
+        "checks": 14,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "1231da07b901c384a6be68192fc078cc480ce270cf45b8f936190be0b26e33c8"
+      },
+      {
+        "name": "pixeltanks_fleet",
+        "checks": 49,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "5af0f4ae9ae3d96698efdbb72ac35956f4fc30ee10f3e54e3b3b4b79ff6657e7"
+      },
+      {
+        "name": "pixeltanks_experiments",
+        "checks": 81,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "c09e6c994bb391bd7d121f374f9f5797066d483ccb742e93f445ef70597e80e7"
+      },
+      {
+        "name": "pixeltanks_amphibian",
+        "checks": 33,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "9fca6f7f5791f006197a0c2ad304177ab31412406b48036135ea0057be05fbd0"
+      },
+      {
+        "name": "pixeltanks_crane",
+        "checks": 19,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "804bd3488605e63fcc566de5d471235dad2fe30bad8b5d67d20a2d5a072e94b9"
+      },
+      {
+        "name": "pixeltanks_fleet_cargo",
+        "checks": 74,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "d60dec28d5e96e975172df3f340447cdce172761dcf247d498402ac048d9c0bd"
+      },
+      {
+        "name": "pixeltanks_terramechanics",
+        "checks": 81,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "bfaac5495b8f2a956b90c8024528f3a4f2b32503635269adb6778e52f3d09ac3"
+      },
+      {
+        "name": "pixeltanks_presentation",
+        "checks": 17,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "f98f8f6b0950123f6ae2beddbc70f3781e7540ddc4d4a648cd18f36344339857"
+      },
+      {
+        "name": "pixeltanks_longrun",
+        "checks": 400,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "311d2c8ed89db55f222a29902812d7ded70e8c4b4458a93dea348664dac52758"
+      },
+      {
+        "name": "pixeltanks_workers",
+        "checks": 29,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "2eeec9d73f4920a60c33a126fbf2d8c09724aaa3b8c75728ae5cb1a25206ccd5"
+      },
+      {
+        "name": "mechanogenesis_observation",
+        "checks": 26,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "c67f6e6bd021dd141b0f0601895271929a979ba705c38f4c71e927d44fef8411"
+      },
+      {
+        "name": "mechanogenesis_implements",
+        "checks": 68,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "671f509ca4e6e2cbdfeb15498c6bf7c0e668b17125ad3b074b26dd0b8d6f6fa2"
+      },
+      {
+        "name": "mechanogenesis_journey",
+        "checks": 25,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "037da007c9eab4c3cf2a946b80ea782fd805dbe3d557e1bbbe5817147c793add"
+      },
+      {
+        "name": "mechanogenesis_frame_restore",
+        "checks": 537,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "146e477f49f445038f34e78a779d867049af1ffb5174dde4df70a9f7bb74bfb8"
+      },
+      {
+        "name": "mechanogenesis_catalogue",
+        "checks": 84,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "21aa46ed0cc5c62a7429ccf6c188e57e2fa4a1f4023c3bd538c44d5f3aa71768"
+      },
+      {
+        "name": "mechanogenesis_quarry_recovery",
+        "checks": 49,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "96bca8935c99cfa87f919809ab06262044f6172a730f0c7ae67b505f0a1adbbb"
+      },
+      {
+        "name": "mechanogenesis_quarry",
+        "checks": 42,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "b4a1a1c027747e796830d52979d069c9385fd5ee5cb67ff66657ff8a7c657b8b"
+      },
+      {
+        "name": "mechanogenesis_workshop_job",
+        "checks": 36,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "4fa1e4371e3c04b13f739d3a5389e6d100424228256cf857cb06e79f0cc324bf"
+      },
+      {
+        "name": "mechanogenesis_workshop_atlas",
+        "checks": 17,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "680d68685e4d9b4611f309e14b63cd45b9da52674c92ad1895e702bab93dc92d"
+      },
+      {
+        "name": "mechanogenesis_ballast",
+        "checks": 241,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "2894c5f7b0399251b6e074568a5f23c174db8de78d8fa2237e4a0c6fac36d3a1"
+      },
+      {
+        "name": "mechanogenesis_fleet",
+        "checks": 120,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "783ef812f803f5bac1abea34ba0729328253778132d58472a52b13f972171fb0"
+      },
+      {
+        "name": "mechanogenesis_combined",
+        "checks": 26,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "2f29fff0780cf5f0a7add004054eb8536ae88b99f0065f215f203db527679d83"
+      },
+      {
+        "name": "mechanogenesis_soil_mobility",
+        "checks": 150,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "04566f97f33521b4fbf2e72fa4f2357ed2d7182a3364128f0aa30380f3d612ad"
+      },
+      {
+        "name": "mechanogenesis_surface_frames",
+        "checks": 70,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "120612d1dbfa7fa2aff0667b39589987b67be5e20e65b43b8f8402fdf216757c"
+      },
+      {
+        "name": "mechanogenesis_traversal",
+        "checks": 88,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "c52d4b96c54e8a5f342222cc5b93d4aa1023e4ba3f4b256229ce95ae89a360f0"
+      },
+      {
+        "name": "mechanogenesis_locomotion",
+        "checks": 128,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "489ca70d6af5e46e812135b7ed971e4223c35b986cbe639c9fd37a1134d014a6"
+      },
+      {
+        "name": "mechanogenesis_terrain_fleet",
+        "checks": 888,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "df5e130e421ffa282a224eb064efd9bfe18e594bdbf5fa085b352b4469f0914b"
+      },
+      {
+        "name": "mechanogenesis_equipment",
+        "checks": 69,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "4e5f6af20e2d20ce2c9258d5d7678bf8e4dd7786f8f93f5e03dc35bfb9ee0597"
+      },
+      {
+        "name": "mechanogenesis_supports",
+        "checks": 47,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "9df0edc9624412738e7d5737fe4facc1bcbc181f5b79981604022ef17f512b4f"
+      },
+      {
+        "name": "mechanogenesis_landscapes",
+        "checks": 72,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "0790f598a739d1aec1d8526783edbddda33c147eafa839713fadd6d5f6a07e5e"
+      },
+      {
+        "name": "mechanogenesis_expedition",
+        "checks": 35,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "4fd3b9289864545a20428df65941284705959d677225a0d2edc2fd4bc1331665"
+      },
+      {
+        "name": "mechanogenesis_workshop",
+        "checks": 25,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "4fceae06996fa23fd4b97b1afb1e485b11945311ed8a364a5d98f2af2def51df"
+      },
+      {
+        "name": "test_workbench_actor_catalog",
+        "checks": null,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "60c439e4288679f1d01c6e6837149481a65f180a839ef686a2e4676e866251ea"
+      },
+      {
+        "name": "test_workbench_input",
+        "checks": null,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "87faa6d28ea9a29ee65b469a9a2aaf56c937c5bd5293f2b37768e2afec32a85a"
+      },
+      {
+        "name": "test_workbench_physics_play",
+        "checks": null,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "4cdbe57bff318573dcf64f279bbea8d001bd49d4b306a8685aa605bd0d694b3c"
+      },
+      {
+        "name": "test_workbench_actor_composition_native",
+        "checks": null,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "26f48c39da53638a18b91dd139603d5c8d60c2d08517fcf1ca322f3c53c8e3ad"
+      },
+      {
+        "name": "test_transport_profile_reuse",
+        "checks": 22,
+        "returncode": 0,
+        "natural_completion": true,
+        "log_sha256": "37d2391f8ecf5b44a4b646f1bd4e5cdea6900b766220d940fa2eba92f1be0191"
+      }
+    ],
+    "job_id": 143253079948,
+    "review_sha256": "bd6f784a101eb3e8ae3c5101046512e17f4ece52e6228e8e4dce0b2536c1f601"
+  },
+  "package": {
+    "archive": "CyberSand-Mechanogenesis-Windows.zip",
+    "archive_bytes": 97476251,
+    "archive_sha256": "7b2535673ab1ee2611a6996c446e6960d680682827e31f5869b5fa79d6e79a88",
+    "extracted_execution": "pending",
+    "manifest_sha256": "f8d61e85e03224631eb939f9352613f42db9db10ac4cc9a236e31d045c42bbf8",
+    "native_sha256": "68aad3a88743968969432740745dc38f7bf39c3716e76d4505d859fe34fe06cb",
+    "owner_accepted": false,
+    "qualification_sha256": "4abebe5e096616609e3f2a4d805416d63b7bad13b3a5ae5c1194983fdc9b11aa",
+    "schema": "cybersand-pixeltanks-package-v1",
+    "source_commit": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+    "source_tree": "e9fed09123dfc41311de6ec38ca45f69a53b9e84",
+    "builder_receipt_sha256": "05950c6e10df30ea11413d5509209202785b7830d79310cfc2306dc090b7a9bc",
+    "builder_receipt_is_immutable": true,
+    "inventory_review_sha256": "68a1893242865cff94d2ec37c593f7f142ea118378422da18f3c01dcc36a00cc",
+    "outer_artifact_id": 15574932799,
+    "outer_artifact_sha256": "5d953eef053ce9a01850939ffa693ceb6e9ebe71704ff4defcd02c359c4e9408",
+    "download": "https://chatgpt.com/library?file_id=libfile_5111dbe429b08191a7938c74b0b52974&account_id=personal"
+  },
+  "documentation": {
+    "status": "passed",
+    "source_commit": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+    "run_id": 46815598145,
+    "material_catalogue_tests": 239,
+    "decoded_job_log_sha256": "47c650b0fc1348e05eb9f6194db7164ea5c26dc2b28dda872891fe7e4cf76ed9",
+    "log_encoding_note": "Decoded connector job text retained with LF newlines; original workflow remains available"
+  },
+  "comparison": {
+    "source_commit": "0da9c864a8b51aef532a738d501648b9a62cd65e",
+    "baseline_source": "0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8",
+    "primary_pairs": 27,
+    "primary_processes": 54,
+    "completed_turns_per_separately_counted_stage_across_both_generations": 43740,
+    "measured_turns_per_separately_counted_stage_across_both_generations": 32400,
+    "completed_turns_per_generation": 21870,
+    "measured_turns_per_generation": 16200,
+    "compact_matrix_sha256": "1b6e931a9ca47dbf9cc1e85a1813895f26a153dd2b09f02220f61b5d01fc3d9e",
+    "scope": "headless ordinary runtime, one controlled machine with unattended fleet, one native worker, periodic 512x288 crop; not renderer FPS or owner GPU evidence",
+    "source_delta": "Final candidate changes only MainLoop scalar lifetime among ordinary product files; earlier performance source remains 0da"
+  },
+  "retained_limits": [
+    "physical owner Windows acceptance outstanding",
+    "no end-to-end 8192-cell traversal witness",
+    "strict settling misses on some heavy machines and unassisted loaded Quarry grade failure",
+    "nearby native surface edits can transiently release a geometric anchor",
+    "dropped ballast remains origin-owned and blocks retirement",
+    "finite resident World, one soil surface band per x-column, bounded sparse history, tool-active recovery deferral",
+    "semantic state continuity only; live hooks/tethers release; no exact future Rapier solver trajectory",
+    "advanced amphibious equipment and every proposed implement class remain experimental",
+    "hosted scheduling variability prevents stable performance ranking and owner GPU claims"
+  ],
+  "historical_receipts": "Original failed C2/C3/C4 artifacts and original build-time pending extraction receipt remain unmodified; later qualification is additive",
+  "evidence_scope_notes": [
+    "Selected locomotion 10,326 physical turns use authored rigid supports; they do not count native World progress.",
+    "The final hosted long journey uses semantic capture/restore; file Save/Reopen is separately exercised by frame and graphical fixtures.",
+    "The actual far-route .pxt and ordinary Workshop reopen are retained as predecessor source 0da9c864a8b51aef532a738d501648b9a62cd65e evidence.",
+    "Native replay and conservation are deterministic within their defined contracts; platform-specific Rapier trajectories are not assumed bitwise identical."
+  ],
+  "evidence_downloads": {
+    "extracted_original": "https://chatgpt.com/library?file_id=libfile_6d1346509c8081919aa22e334bb548e2&account_id=personal",
+    "windows_original": "https://chatgpt.com/library?file_id=libfile_9e01ec9fdab88191ab35961a123da181&account_id=personal",
+    "linux_original": "https://chatgpt.com/library?file_id=libfile_5f1324bb18048191b0990de879b14598&account_id=personal"
+  }
+}

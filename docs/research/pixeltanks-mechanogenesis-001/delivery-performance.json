@@ -1,0 +1,2257 @@
+{
+  "schema": "mechanogenesis-delivery-performance-v1",
+  "measurement_source": "0da9c864a8b51aef532a738d501648b9a62cd65e",
+  "measurement_source_tree": "9afa284ba58430c56fa6fec1123919198fbf24ea",
+  "original_genesis_source": "0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8",
+  "delivered_candidate": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+  "applicability": "The delivered candidate changes only MachineryRuntime scalar lifetime among product files. No native implementation or per-turn physical law changed. These measurements retain their predecessor source and are not represented as fresh a759 timing runs.",
+  "primary_processes": 54,
+  "pairs": 27,
+  "completed_turns_per_variant": 21870,
+  "measured_turns_per_variant": 16200,
+  "primary_matrix_sha256": "05ccb7ec38f435fbaaaef137452a2b38f2ff68d59e647b1e5f787dec79d3eb61",
+  "analysis_sha256": "54eee5b6b37287a5cd5e40d215de29c3dcf54ea4f0723eeb813e83d88f54d525",
+  "timing_uncertainty_sha256": "dc7ee877e617cea1dfb58bb502380109c0687614c49eee92535af266777dc741",
+  "raw_evidence_archive_sha256": "682fe2639bfcf018920dad2a16e5cbb275390ad41d2d4231e22d349cd485c160",
+  "limitations": [
+    "Single primary sample per paired case; all gains and regressions retained.",
+    "Four targeted repeat processes retained identical sampled physical/material traces but changed timing rankings substantially.",
+    "Measured scheduling waits affected repeat spans; primary runs had no scheduling counters, so primary spikes cannot be causally assigned.",
+    "This is completed coupled progress, not renderer FPS or owner TITAN RTX performance.",
+    "The two generations perform different physical work and reach different poses. Fleet traffic and finite support can stop or tip machines.",
+    "Cold construction, first calls and teardown are separate from settled measurement.",
+    "One native worker is an explicit comparison control; the product large-world default is up to four."
+  ],
+  "rows": [
+    {
+      "scene": "flat",
+      "machines": 1,
+      "mode": "idle",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "flat-1-idle-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.7879999999999998,
+          "p95": 10.571,
+          "p99": 18.25,
+          "max": 115.697
+        },
+        "completed_progress_per_second": {
+          "native": 264.5310195686822,
+          "rapier": 264.5310195686822,
+          "semantic": 264.5310195686822
+        },
+        "rss_peak_bytes": 206802944,
+        "motion": {
+          "end": [
+            84.0,
+            345.531921386719
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.531921386719
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 216.571,
+          "first_semantic_call_ms": 22.82,
+          "fixture_authoring_ms": 54.549,
+          "fixture_fingerprint_ms": 27.935,
+          "fleet_spawn_ms": 0.174,
+          "teardown_ms": 14.287
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "flat-1-idle-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.5875,
+          "p95": 9.211,
+          "p99": 13.52,
+          "max": 28.066
+        },
+        "completed_progress_per_second": {
+          "native": 328.7442462908061,
+          "rapier": 328.7442462908061,
+          "semantic": 328.7442462908061
+        },
+        "rss_peak_bytes": 214151168,
+        "motion": {
+          "end": [
+            84.0,
+            345.671112060547
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.671112060547
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 75.829,
+          "first_semantic_call_ms": 6.793,
+          "fixture_authoring_ms": 11.276,
+          "fixture_fingerprint_ms": 7.006,
+          "fleet_spawn_ms": 0.127,
+          "teardown_ms": 16.777
+        }
+      }
+    },
+    {
+      "scene": "flat",
+      "machines": 1,
+      "mode": "drive",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "flat-1-drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 7.9535,
+          "p95": 24.962,
+          "p99": 42.682,
+          "max": 159.535
+        },
+        "completed_progress_per_second": {
+          "native": 86.2222951598971,
+          "rapier": 86.2222951598971,
+          "semantic": 86.2222951598971
+        },
+        "rss_peak_bytes": 214298624,
+        "motion": {
+          "end": [
+            386.18603515625,
+            345.671142578125
+          ],
+          "last_60_steps_x": 29.3388671875,
+          "net_x": 298.052307128906,
+          "one_controlled_machine": true,
+          "start": [
+            88.1337280273438,
+            345.695770263672
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 155.331,
+          "first_semantic_call_ms": 24.827,
+          "fixture_authoring_ms": 118.505,
+          "fixture_fingerprint_ms": 27.758,
+          "fleet_spawn_ms": 23.047,
+          "teardown_ms": 11.113
+        }
+      },
+      "genesis": {
+        "source_case": "flat-1-drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.0925000000000002,
+          "p95": 14.32,
+          "p99": 24.918,
+          "max": 89.927
+        },
+        "completed_progress_per_second": {
+          "native": 204.59109230843197,
+          "rapier": 204.59109230843197,
+          "semantic": 204.59109230843197
+        },
+        "rss_peak_bytes": 206520320,
+        "motion": {
+          "end": [
+            384.928161621094,
+            345.531890869141
+          ],
+          "last_60_steps_x": 29.1326904296875,
+          "net_x": 295.175994873047,
+          "one_controlled_machine": true,
+          "start": [
+            89.7521667480469,
+            345.568572998047
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 131.068,
+          "first_semantic_call_ms": 17.757,
+          "fixture_authoring_ms": 19.197,
+          "fixture_fingerprint_ms": 11.6,
+          "fleet_spawn_ms": 0.153,
+          "teardown_ms": 7.071
+        }
+      }
+    },
+    {
+      "scene": "flat",
+      "machines": 1,
+      "mode": "loaded_drive",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "flat-1-loaded_drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.964,
+          "p95": 12.0,
+          "p99": 18.003,
+          "max": 147.411
+        },
+        "completed_progress_per_second": {
+          "native": 197.046405742195,
+          "rapier": 197.046405742195,
+          "semantic": 197.046405742195
+        },
+        "rss_peak_bytes": 206954496,
+        "motion": {
+          "end": [
+            379.423004150391,
+            346.645965576172
+          ],
+          "last_60_steps_x": 29.01025390625,
+          "net_x": 291.13916015625,
+          "one_controlled_machine": true,
+          "start": [
+            88.2838439941406,
+            346.723510742188
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 391.894,
+          "first_semantic_call_ms": 4.172,
+          "fixture_authoring_ms": 28.319,
+          "fixture_fingerprint_ms": 13.167,
+          "fleet_spawn_ms": 0.153,
+          "teardown_ms": 11.528
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "flat-1-loaded_drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.0195,
+          "p95": 9.743,
+          "p99": 16.059,
+          "max": 64.575
+        },
+        "completed_progress_per_second": {
+          "native": 253.49227862519308,
+          "rapier": 253.49227862519308,
+          "semantic": 253.49227862519308
+        },
+        "rss_peak_bytes": 213950464,
+        "motion": {
+          "end": [
+            386.082092285156,
+            346.785247802734
+          ],
+          "last_60_steps_x": 29.3387451171875,
+          "net_x": 298.211982727051,
+          "one_controlled_machine": true,
+          "start": [
+            87.8701095581055,
+            346.836456298828
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 97.396,
+          "first_semantic_call_ms": 4.471,
+          "fixture_authoring_ms": 9.482,
+          "fixture_fingerprint_ms": 6.129,
+          "fleet_spawn_ms": 0.097,
+          "teardown_ms": 23.363
+        }
+      }
+    },
+    {
+      "scene": "flat",
+      "machines": 2,
+      "mode": "idle",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "flat-2-idle-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.5515,
+          "p95": 11.225,
+          "p99": 17.485,
+          "max": 166.881
+        },
+        "completed_progress_per_second": {
+          "native": 223.73375087023106,
+          "rapier": 223.73375087023106,
+          "semantic": 223.73375087023106
+        },
+        "rss_peak_bytes": 214016000,
+        "motion": {
+          "end": [
+            84.0,
+            345.671112060547
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.671112060547
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 88.512,
+          "first_semantic_call_ms": 7.198,
+          "fixture_authoring_ms": 18.066,
+          "fixture_fingerprint_ms": 8.425,
+          "fleet_spawn_ms": 13.606,
+          "teardown_ms": 9.541
+        }
+      },
+      "genesis": {
+        "source_case": "flat-2-idle-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.5735000000000001,
+          "p95": 5.931,
+          "p99": 8.664,
+          "max": 15.313
+        },
+        "completed_progress_per_second": {
+          "native": 429.4665595863378,
+          "rapier": 429.4665595863378,
+          "semantic": 429.4665595863378
+        },
+        "rss_peak_bytes": 206884864,
+        "motion": {
+          "end": [
+            84.0,
+            345.531921386719
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.531921386719
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 72.555,
+          "first_semantic_call_ms": 5.87,
+          "fixture_authoring_ms": 9.906,
+          "fixture_fingerprint_ms": 6.12,
+          "fleet_spawn_ms": 2.513,
+          "teardown_ms": 18.267
+        }
+      }
+    },
+    {
+      "scene": "flat",
+      "machines": 2,
+      "mode": "drive",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "flat-2-drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.4589999999999996,
+          "p95": 10.789,
+          "p99": 15.574,
+          "max": 58.13
+        },
+        "completed_progress_per_second": {
+          "native": 231.0735368423647,
+          "rapier": 231.0735368423647,
+          "semantic": 231.0735368423647
+        },
+        "rss_peak_bytes": 207200256,
+        "motion": {
+          "end": [
+            374.432189941406,
+            345.528594970703
+          ],
+          "last_60_steps_x": 28.8099670410156,
+          "net_x": 284.680023193359,
+          "one_controlled_machine": true,
+          "start": [
+            89.7521667480469,
+            345.568572998047
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 110.358,
+          "first_semantic_call_ms": 8.787,
+          "fixture_authoring_ms": 18.475,
+          "fixture_fingerprint_ms": 6.327,
+          "fleet_spawn_ms": 9.134,
+          "teardown_ms": 13.405
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "flat-2-drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 3.034,
+          "p95": 9.195,
+          "p99": 15.102,
+          "max": 211.587
+        },
+        "completed_progress_per_second": {
+          "native": 208.2749006528724,
+          "rapier": 208.2749006528724,
+          "semantic": 208.2749006528724
+        },
+        "rss_peak_bytes": 213929984,
+        "motion": {
+          "end": [
+            383.223876953125,
+            345.670745849609
+          ],
+          "last_60_steps_x": 29.2164916992188,
+          "net_x": 295.090148925781,
+          "one_controlled_machine": true,
+          "start": [
+            88.1337280273438,
+            345.695770263672
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 108.367,
+          "first_semantic_call_ms": 12.347,
+          "fixture_authoring_ms": 12.179,
+          "fixture_fingerprint_ms": 6.451,
+          "fleet_spawn_ms": 3.305,
+          "teardown_ms": 13.415
+        }
+      }
+    },
+    {
+      "scene": "flat",
+      "machines": 2,
+      "mode": "loaded_drive",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "flat-2-loaded_drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 4.353,
+          "p95": 13.039,
+          "p99": 20.007,
+          "max": 72.655
+        },
+        "completed_progress_per_second": {
+          "native": 153.83420211198975,
+          "rapier": 153.83420211198975,
+          "semantic": 153.83420211198975
+        },
+        "rss_peak_bytes": 214192128,
+        "motion": {
+          "end": [
+            382.108093261719,
+            346.791107177734
+          ],
+          "last_60_steps_x": 29.2442016601562,
+          "net_x": 294.237983703613,
+          "one_controlled_machine": true,
+          "start": [
+            87.8701095581055,
+            346.836456298828
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 173.426,
+          "first_semantic_call_ms": 11.266,
+          "fixture_authoring_ms": 15.679,
+          "fixture_fingerprint_ms": 6.513,
+          "fleet_spawn_ms": 3.023,
+          "teardown_ms": 8.3
+        }
+      },
+      "genesis": {
+        "source_case": "flat-2-loaded_drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.4555,
+          "p95": 4.872,
+          "p99": 8.186,
+          "max": 129.006
+        },
+        "completed_progress_per_second": {
+          "native": 381.87931722523945,
+          "rapier": 381.87931722523945,
+          "semantic": 381.87931722523945
+        },
+        "rss_peak_bytes": 206270464,
+        "motion": {
+          "end": [
+            364.430450439453,
+            346.641082763672
+          ],
+          "last_60_steps_x": 28.4114074707031,
+          "net_x": 276.146606445312,
+          "one_controlled_machine": true,
+          "start": [
+            88.2838439941406,
+            346.723510742188
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 44.298,
+          "first_semantic_call_ms": 12.91,
+          "fixture_authoring_ms": 9.75,
+          "fixture_fingerprint_ms": 8.087,
+          "fleet_spawn_ms": 5.658,
+          "teardown_ms": 6.031
+        }
+      }
+    },
+    {
+      "scene": "flat",
+      "machines": 4,
+      "mode": "idle",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "flat-4-idle-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.2184999999999997,
+          "p95": 4.981,
+          "p99": 7.342,
+          "max": 12.083
+        },
+        "completed_progress_per_second": {
+          "native": 358.6328914179149,
+          "rapier": 358.6328914179149,
+          "semantic": 358.6328914179149
+        },
+        "rss_peak_bytes": 206405632,
+        "motion": {
+          "end": [
+            84.0,
+            345.531921386719
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.531921386719
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 45.362,
+          "first_semantic_call_ms": 4.949,
+          "fixture_authoring_ms": 9.195,
+          "fixture_fingerprint_ms": 5.798,
+          "fleet_spawn_ms": 5.009,
+          "teardown_ms": 6.731
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "flat-4-idle-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 4.3870000000000005,
+          "p95": 10.404,
+          "p99": 15.004,
+          "max": 182.189
+        },
+        "completed_progress_per_second": {
+          "native": 166.42294950283917,
+          "rapier": 166.42294950283917,
+          "semantic": 166.42294950283917
+        },
+        "rss_peak_bytes": 213880832,
+        "motion": {
+          "end": [
+            84.0,
+            345.671112060547
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.671112060547
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 77.168,
+          "first_semantic_call_ms": 6.709,
+          "fixture_authoring_ms": 9.984,
+          "fixture_fingerprint_ms": 6.178,
+          "fleet_spawn_ms": 5.269,
+          "teardown_ms": 9.257
+        }
+      }
+    },
+    {
+      "scene": "flat",
+      "machines": 4,
+      "mode": "drive",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "flat-4-drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 5.6795,
+          "p95": 10.319,
+          "p99": 16.85,
+          "max": 131.895
+        },
+        "completed_progress_per_second": {
+          "native": 139.7058121576189,
+          "rapier": 139.7058121576189,
+          "semantic": 139.7058121576189
+        },
+        "rss_peak_bytes": 214089728,
+        "motion": {
+          "end": [
+            383.223876953125,
+            345.670745849609
+          ],
+          "last_60_steps_x": 29.2164916992188,
+          "net_x": 295.090148925781,
+          "one_controlled_machine": true,
+          "start": [
+            88.1337280273438,
+            345.695770263672
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 74.072,
+          "first_semantic_call_ms": 9.854,
+          "fixture_authoring_ms": 10.797,
+          "fixture_fingerprint_ms": 6.162,
+          "fleet_spawn_ms": 5.895,
+          "teardown_ms": 11.971
+        }
+      },
+      "genesis": {
+        "source_case": "flat-4-drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 3.4365,
+          "p95": 9.359,
+          "p99": 12.619,
+          "max": 165.941
+        },
+        "completed_progress_per_second": {
+          "native": 202.45756489439813,
+          "rapier": 202.45756489439813,
+          "semantic": 202.45756489439813
+        },
+        "rss_peak_bytes": 206966784,
+        "motion": {
+          "end": [
+            374.432189941406,
+            345.528594970703
+          ],
+          "last_60_steps_x": 28.8099670410156,
+          "net_x": 284.680023193359,
+          "one_controlled_machine": true,
+          "start": [
+            89.7521667480469,
+            345.568572998047
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 96.318,
+          "first_semantic_call_ms": 6.369,
+          "fixture_authoring_ms": 18.374,
+          "fixture_fingerprint_ms": 7.041,
+          "fleet_spawn_ms": 8.871,
+          "teardown_ms": 7.697
+        }
+      }
+    },
+    {
+      "scene": "flat",
+      "machines": 4,
+      "mode": "loaded_drive",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "flat-4-loaded_drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.926,
+          "p95": 7.767,
+          "p99": 11.271,
+          "max": 15.104
+        },
+        "completed_progress_per_second": {
+          "native": 259.01837217313823,
+          "rapier": 259.01837217313823,
+          "semantic": 259.01837217313823
+        },
+        "rss_peak_bytes": 206028800,
+        "motion": {
+          "end": [
+            364.430450439453,
+            346.641082763672
+          ],
+          "last_60_steps_x": 28.4114074707031,
+          "net_x": 276.146606445312,
+          "one_controlled_machine": true,
+          "start": [
+            88.2838439941406,
+            346.723510742188
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 109.595,
+          "first_semantic_call_ms": 6.792,
+          "fixture_authoring_ms": 17.644,
+          "fixture_fingerprint_ms": 8.752,
+          "fleet_spawn_ms": 5.562,
+          "teardown_ms": 6.892
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "flat-4-loaded_drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 5.9055,
+          "p95": 12.435,
+          "p99": 19.612,
+          "max": 137.354
+        },
+        "completed_progress_per_second": {
+          "native": 131.67949737057992,
+          "rapier": 131.67949737057992,
+          "semantic": 131.67949737057992
+        },
+        "rss_peak_bytes": 214196224,
+        "motion": {
+          "end": [
+            382.108093261719,
+            346.791107177734
+          ],
+          "last_60_steps_x": 29.2442016601562,
+          "net_x": 294.237983703613,
+          "one_controlled_machine": true,
+          "start": [
+            87.8701095581055,
+            346.836456298828
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 66.82,
+          "first_semantic_call_ms": 8.326,
+          "fixture_authoring_ms": 10.96,
+          "fixture_fingerprint_ms": 10.151,
+          "fleet_spawn_ms": 8.65,
+          "teardown_ms": 39.646
+        }
+      }
+    },
+    {
+      "scene": "proving",
+      "machines": 1,
+      "mode": "idle",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "proving-1-idle-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.904,
+          "p95": 5.506,
+          "p99": 7.798,
+          "max": 68.143
+        },
+        "completed_progress_per_second": {
+          "native": 393.3603397059894,
+          "rapier": 393.3603397059894,
+          "semantic": 393.3603397059894
+        },
+        "rss_peak_bytes": 214687744,
+        "motion": {
+          "end": [
+            84.0,
+            345.671112060547
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.671112060547
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 91.055,
+          "first_semantic_call_ms": 11.223,
+          "fixture_authoring_ms": 0.002,
+          "fixture_fingerprint_ms": 11.261,
+          "fleet_spawn_ms": 0.149,
+          "teardown_ms": 7.337
+        }
+      },
+      "genesis": {
+        "source_case": "proving-1-idle-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.279,
+          "p95": 3.421,
+          "p99": 7.261,
+          "max": 8.677
+        },
+        "completed_progress_per_second": {
+          "native": 629.9430846423026,
+          "rapier": 629.9430846423026,
+          "semantic": 629.9430846423026
+        },
+        "rss_peak_bytes": 205848576,
+        "motion": {
+          "end": [
+            84.0,
+            345.531921386719
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.531921386719
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 53.998,
+          "first_semantic_call_ms": 3.941,
+          "fixture_authoring_ms": 0.002,
+          "fixture_fingerprint_ms": 6.305,
+          "fleet_spawn_ms": 0.059,
+          "teardown_ms": 5.963
+        }
+      }
+    },
+    {
+      "scene": "proving",
+      "machines": 1,
+      "mode": "drive",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "proving-1-drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.1764999999999999,
+          "p95": 3.912,
+          "p99": 6.943,
+          "max": 10.115
+        },
+        "completed_progress_per_second": {
+          "native": 528.1559961550244,
+          "rapier": 528.1559961550244,
+          "semantic": 528.1559961550244
+        },
+        "rss_peak_bytes": 206270464,
+        "motion": {
+          "end": [
+            319.130828857422,
+            319.994720458984
+          ],
+          "last_60_steps_x": 19.0399169921875,
+          "net_x": 229.378662109375,
+          "one_controlled_machine": true,
+          "start": [
+            89.7521667480469,
+            345.568572998047
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 75.995,
+          "first_semantic_call_ms": 4.191,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 9.175,
+          "fleet_spawn_ms": 0.09,
+          "teardown_ms": 7.005
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "proving-1-drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.8639999999999999,
+          "p95": 7.955,
+          "p99": 17.147,
+          "max": 149.717
+        },
+        "completed_progress_per_second": {
+          "native": 280.6500228729769,
+          "rapier": 280.6500228729769,
+          "semantic": 280.6500228729769
+        },
+        "rss_peak_bytes": 215207936,
+        "motion": {
+          "end": [
+            380.845611572266,
+            340.953369140625
+          ],
+          "last_60_steps_x": 29.6388244628906,
+          "net_x": 292.711883544922,
+          "one_controlled_machine": true,
+          "start": [
+            88.1337280273438,
+            345.695770263672
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 49.531,
+          "first_semantic_call_ms": 13.054,
+          "fixture_authoring_ms": 0.002,
+          "fixture_fingerprint_ms": 6.433,
+          "fleet_spawn_ms": 0.811,
+          "teardown_ms": 9.566
+        }
+      }
+    },
+    {
+      "scene": "proving",
+      "machines": 1,
+      "mode": "loaded_drive",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "proving-1-loaded_drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.6564999999999999,
+          "p95": 4.134,
+          "p99": 23.181,
+          "max": 157.744
+        },
+        "completed_progress_per_second": {
+          "native": 304.56450828567745,
+          "rapier": 304.56450828567745,
+          "semantic": 304.56450828567745
+        },
+        "rss_peak_bytes": 213741568,
+        "motion": {
+          "end": [
+            375.402191162109,
+            338.010833740234
+          ],
+          "last_60_steps_x": 34.6768188476562,
+          "net_x": 287.532081604004,
+          "one_controlled_machine": true,
+          "start": [
+            87.8701095581055,
+            346.836456298828
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 64.288,
+          "first_semantic_call_ms": 5.146,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 6.514,
+          "fleet_spawn_ms": 0.096,
+          "teardown_ms": 6.006
+        }
+      },
+      "genesis": {
+        "source_case": "proving-1-loaded_drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.094,
+          "p95": 2.659,
+          "p99": 4.98,
+          "max": 8.871
+        },
+        "completed_progress_per_second": {
+          "native": 604.3927263350029,
+          "rapier": 604.3927263350029,
+          "semantic": 604.3927263350029
+        },
+        "rss_peak_bytes": 207036416,
+        "motion": {
+          "end": [
+            307.12109375,
+            323.97802734375
+          ],
+          "last_60_steps_x": 18.468017578125,
+          "net_x": 218.837249755859,
+          "one_controlled_machine": true,
+          "start": [
+            88.2838439941406,
+            346.723510742188
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 113.896,
+          "first_semantic_call_ms": 237.357,
+          "fixture_authoring_ms": 0.009,
+          "fixture_fingerprint_ms": 52.773,
+          "fleet_spawn_ms": 13.815,
+          "teardown_ms": 5.841
+        }
+      }
+    },
+    {
+      "scene": "proving",
+      "machines": 2,
+      "mode": "idle",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "proving-2-idle-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.625,
+          "p95": 3.089,
+          "p99": 4.619,
+          "max": 6.746
+        },
+        "completed_progress_per_second": {
+          "native": 522.8243318958569,
+          "rapier": 522.8243318958569,
+          "semantic": 522.8243318958569
+        },
+        "rss_peak_bytes": 206856192,
+        "motion": {
+          "end": [
+            84.0,
+            345.531921386719
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.531921386719
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 228.268,
+          "first_semantic_call_ms": 177.198,
+          "fixture_authoring_ms": 1.301,
+          "fixture_fingerprint_ms": 128.763,
+          "fleet_spawn_ms": 69.847,
+          "teardown_ms": 5.824
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "proving-2-idle-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.6365,
+          "p95": 4.65,
+          "p99": 10.473,
+          "max": 200.153
+        },
+        "completed_progress_per_second": {
+          "native": 254.79589574771128,
+          "rapier": 254.79589574771128,
+          "semantic": 254.79589574771128
+        },
+        "rss_peak_bytes": 213839872,
+        "motion": {
+          "end": [
+            84.0,
+            345.698181152344
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.671112060547
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 59.137,
+          "first_semantic_call_ms": 6.077,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 6.597,
+          "fleet_spawn_ms": 3.129,
+          "teardown_ms": 8.611
+        }
+      }
+    },
+    {
+      "scene": "proving",
+      "machines": 2,
+      "mode": "drive",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "proving-2-drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.7910000000000004,
+          "p95": 5.002,
+          "p99": 8.28,
+          "max": 296.539
+        },
+        "completed_progress_per_second": {
+          "native": 229.92002998157193,
+          "rapier": 229.92002998157193,
+          "semantic": 229.92002998157193
+        },
+        "rss_peak_bytes": 214392832,
+        "motion": {
+          "end": [
+            370.265075683594,
+            333.983093261719
+          ],
+          "last_60_steps_x": 36.3856201171875,
+          "net_x": 282.13134765625,
+          "one_controlled_machine": true,
+          "start": [
+            88.1337280273438,
+            345.695770263672
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 59.387,
+          "first_semantic_call_ms": 6.927,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 6.933,
+          "fleet_spawn_ms": 3.315,
+          "teardown_ms": 6.242
+        }
+      },
+      "genesis": {
+        "source_case": "proving-2-drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.415,
+          "p95": 2.342,
+          "p99": 6.134,
+          "max": 185.691
+        },
+        "completed_progress_per_second": {
+          "native": 377.02556987414886,
+          "rapier": 377.02556987414886,
+          "semantic": 377.02556987414886
+        },
+        "rss_peak_bytes": 207253504,
+        "motion": {
+          "end": [
+            287.960144042969,
+            325.692657470703
+          ],
+          "last_60_steps_x": 13.5752868652344,
+          "net_x": 198.207977294922,
+          "one_controlled_machine": true,
+          "start": [
+            89.7521667480469,
+            345.568572998047
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 74.788,
+          "first_semantic_call_ms": 9.097,
+          "fixture_authoring_ms": 0.004,
+          "fixture_fingerprint_ms": 6.27,
+          "fleet_spawn_ms": 2.811,
+          "teardown_ms": 7.276
+        }
+      }
+    },
+    {
+      "scene": "proving",
+      "machines": 2,
+      "mode": "loaded_drive",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "proving-2-loaded_drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 1.3735,
+          "p95": 2.469,
+          "p99": 10.396,
+          "max": 75.402
+        },
+        "completed_progress_per_second": {
+          "native": 463.69750847600403,
+          "rapier": 463.69750847600403,
+          "semantic": 463.69750847600403
+        },
+        "rss_peak_bytes": 206467072,
+        "motion": {
+          "end": [
+            213.539566040039,
+            340.098083496094
+          ],
+          "last_60_steps_x": -0.0190582275390625,
+          "net_x": 125.255722045898,
+          "one_controlled_machine": true,
+          "start": [
+            88.2838439941406,
+            346.723510742188
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 55.128,
+          "first_semantic_call_ms": 5.174,
+          "fixture_authoring_ms": 0.004,
+          "fixture_fingerprint_ms": 6.033,
+          "fleet_spawn_ms": 2.395,
+          "teardown_ms": 5.992
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "proving-2-loaded_drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.7385,
+          "p95": 5.29,
+          "p99": 10.394,
+          "max": 206.291
+        },
+        "completed_progress_per_second": {
+          "native": 253.63394027935243,
+          "rapier": 253.63394027935243,
+          "semantic": 253.63394027935243
+        },
+        "rss_peak_bytes": 215048192,
+        "motion": {
+          "end": [
+            214.870452880859,
+            339.820678710938
+          ],
+          "last_60_steps_x": -0.08837890625,
+          "net_x": 127.000343322754,
+          "one_controlled_machine": true,
+          "start": [
+            87.8701095581055,
+            346.836456298828
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 47.434,
+          "first_semantic_call_ms": 5.344,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 6.211,
+          "fleet_spawn_ms": 2.828,
+          "teardown_ms": 7.378
+        }
+      }
+    },
+    {
+      "scene": "proving",
+      "machines": 4,
+      "mode": "idle",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "proving-4-idle-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 5.0,
+          "p95": 8.476,
+          "p99": 37.293,
+          "max": 119.573
+        },
+        "completed_progress_per_second": {
+          "native": 157.45159347573082,
+          "rapier": 157.45159347573082,
+          "semantic": 157.45159347573082
+        },
+        "rss_peak_bytes": 215019520,
+        "motion": {
+          "end": [
+            84.0,
+            345.698181152344
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.671112060547
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 53.705,
+          "first_semantic_call_ms": 7.509,
+          "fixture_authoring_ms": 0.004,
+          "fixture_fingerprint_ms": 6.125,
+          "fleet_spawn_ms": 5.993,
+          "teardown_ms": 8.175
+        }
+      },
+      "genesis": {
+        "source_case": "proving-4-idle-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.3875,
+          "p95": 4.859,
+          "p99": 12.356,
+          "max": 91.734
+        },
+        "completed_progress_per_second": {
+          "native": 312.81004036813573,
+          "rapier": 312.81004036813573,
+          "semantic": 312.81004036813573
+        },
+        "rss_peak_bytes": 206102528,
+        "motion": {
+          "end": [
+            84.0,
+            345.531921386719
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            84.0,
+            345.531921386719
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 43.751,
+          "first_semantic_call_ms": 7.686,
+          "fixture_authoring_ms": 0.002,
+          "fixture_fingerprint_ms": 5.807,
+          "fleet_spawn_ms": 4.946,
+          "teardown_ms": 10.3
+        }
+      }
+    },
+    {
+      "scene": "proving",
+      "machines": 4,
+      "mode": "drive",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "proving-4-drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 2.2675,
+          "p95": 3.852,
+          "p99": 5.839,
+          "max": 51.722
+        },
+        "completed_progress_per_second": {
+          "native": 337.9354509495141,
+          "rapier": 337.9354509495141,
+          "semantic": 337.9354509495141
+        },
+        "rss_peak_bytes": 206639104,
+        "motion": {
+          "end": [
+            287.960144042969,
+            325.692657470703
+          ],
+          "last_60_steps_x": 13.5752868652344,
+          "net_x": 198.207977294922,
+          "one_controlled_machine": true,
+          "start": [
+            89.7521667480469,
+            345.568572998047
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 48.784,
+          "first_semantic_call_ms": 4.848,
+          "fixture_authoring_ms": 0.002,
+          "fixture_fingerprint_ms": 5.946,
+          "fleet_spawn_ms": 5.553,
+          "teardown_ms": 7.111
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "proving-4-drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 4.368,
+          "p95": 7.276,
+          "p99": 10.215,
+          "max": 21.735
+        },
+        "completed_progress_per_second": {
+          "native": 190.8886311185374,
+          "rapier": 190.8886311185374,
+          "semantic": 190.8886311185374
+        },
+        "rss_peak_bytes": 214544384,
+        "motion": {
+          "end": [
+            370.265075683594,
+            333.983093261719
+          ],
+          "last_60_steps_x": 36.3856201171875,
+          "net_x": 282.13134765625,
+          "one_controlled_machine": true,
+          "start": [
+            88.1337280273438,
+            345.695770263672
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 75.953,
+          "first_semantic_call_ms": 7.85,
+          "fixture_authoring_ms": 0.002,
+          "fixture_fingerprint_ms": 6.86,
+          "fleet_spawn_ms": 9.808,
+          "teardown_ms": 9.948
+        }
+      }
+    },
+    {
+      "scene": "proving",
+      "machines": 4,
+      "mode": "loaded_drive",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "proving-4-loaded_drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 5.2655,
+          "p95": 9.285,
+          "p99": 20.031,
+          "max": 155.35
+        },
+        "completed_progress_per_second": {
+          "native": 147.51097358717678,
+          "rapier": 147.51097358717678,
+          "semantic": 147.51097358717678
+        },
+        "rss_peak_bytes": 213749760,
+        "motion": {
+          "end": [
+            214.870452880859,
+            339.820678710938
+          ],
+          "last_60_steps_x": -0.08837890625,
+          "net_x": 127.000343322754,
+          "one_controlled_machine": true,
+          "start": [
+            87.8701095581055,
+            346.836456298828
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 51.559,
+          "first_semantic_call_ms": 6.887,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 6.58,
+          "fleet_spawn_ms": 7.034,
+          "teardown_ms": 9.766
+        }
+      },
+      "genesis": {
+        "source_case": "proving-4-loaded_drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 3.0199999999999996,
+          "p95": 5.853,
+          "p99": 8.107,
+          "max": 11.592
+        },
+        "completed_progress_per_second": {
+          "native": 278.4924461244759,
+          "rapier": 278.4924461244759,
+          "semantic": 278.4924461244759
+        },
+        "rss_peak_bytes": 207159296,
+        "motion": {
+          "end": [
+            213.539566040039,
+            340.098083496094
+          ],
+          "last_60_steps_x": -0.0190582275390625,
+          "net_x": 125.255722045898,
+          "one_controlled_machine": true,
+          "start": [
+            88.2838439941406,
+            346.723510742188
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 168.99,
+          "first_semantic_call_ms": 5.475,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 5.834,
+          "fleet_spawn_ms": 5.73,
+          "teardown_ms": 11.354
+        }
+      }
+    },
+    {
+      "scene": "traverse",
+      "machines": 1,
+      "mode": "idle",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "traverse-1-idle-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 13.8445,
+          "p95": 22.643,
+          "p99": 29.397,
+          "max": 167.258
+        },
+        "completed_progress_per_second": {
+          "native": 62.94543071774786,
+          "rapier": 62.94543071774786,
+          "semantic": 62.94543071774786
+        },
+        "rss_peak_bytes": 369262592,
+        "motion": {
+          "end": [
+            955.733337402344,
+            684.127685546875
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            955.733337402344,
+            684.127685546875
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 828.754,
+          "first_semantic_call_ms": 64.207,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 108.362,
+          "fleet_spawn_ms": 11.893,
+          "teardown_ms": 24.306
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "traverse-1-idle-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 15.2875,
+          "p95": 24.374,
+          "p99": 37.667,
+          "max": 138.813
+        },
+        "completed_progress_per_second": {
+          "native": 56.66807581281854,
+          "rapier": 56.66807581281854,
+          "semantic": 56.66807581281854
+        },
+        "rss_peak_bytes": 379289600,
+        "motion": {
+          "end": [
+            957.582946777344,
+            686.827697753906
+          ],
+          "last_60_steps_x": -0.008544921875,
+          "net_x": 0.734619140625,
+          "one_controlled_machine": true,
+          "start": [
+            956.848327636719,
+            686.963806152344
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 532.108,
+          "first_semantic_call_ms": 59.562,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 118.606,
+          "fleet_spawn_ms": 10.172,
+          "teardown_ms": 25.202
+        }
+      }
+    },
+    {
+      "scene": "traverse",
+      "machines": 1,
+      "mode": "drive",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "traverse-1-drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 14.6735,
+          "p95": 19.013,
+          "p99": 26.652,
+          "max": 109.859
+        },
+        "completed_progress_per_second": {
+          "native": 61.70056632893147,
+          "rapier": 61.70056632893147,
+          "semantic": 61.70056632893147
+        },
+        "rss_peak_bytes": 378462208,
+        "motion": {
+          "end": [
+            1233.04089355469,
+            697.164184570312
+          ],
+          "last_60_steps_x": 30.7490234375,
+          "net_x": 273.893249511719,
+          "one_controlled_machine": true,
+          "start": [
+            959.147644042969,
+            686.863830566406
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 362.954,
+          "first_semantic_call_ms": 57.207,
+          "fixture_authoring_ms": 0.002,
+          "fixture_fingerprint_ms": 108.207,
+          "fleet_spawn_ms": 8.411,
+          "teardown_ms": 27.717
+        }
+      },
+      "genesis": {
+        "source_case": "traverse-1-drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 14.298,
+          "p95": 23.99,
+          "p99": 29.576,
+          "max": 118.083
+        },
+        "completed_progress_per_second": {
+          "native": 60.071268553011286,
+          "rapier": 60.071268553011286,
+          "semantic": 60.071268553011286
+        },
+        "rss_peak_bytes": 369930240,
+        "motion": {
+          "end": [
+            1259.29553222656,
+            702.272521972656
+          ],
+          "last_60_steps_x": 30.0863037109375,
+          "net_x": 299.370788574219,
+          "one_controlled_machine": true,
+          "start": [
+            959.924743652344,
+            683.924621582031
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 352.634,
+          "first_semantic_call_ms": 52.496,
+          "fixture_authoring_ms": 0.004,
+          "fixture_fingerprint_ms": 93.728,
+          "fleet_spawn_ms": 8.984,
+          "teardown_ms": 26.978
+        }
+      }
+    },
+    {
+      "scene": "traverse",
+      "machines": 1,
+      "mode": "loaded_drive",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "traverse-1-loaded_drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 14.549,
+          "p95": 24.039,
+          "p99": 30.03,
+          "max": 77.832
+        },
+        "completed_progress_per_second": {
+          "native": 59.440180492089404,
+          "rapier": 59.440180492089404,
+          "semantic": 59.440180492089404
+        },
+        "rss_peak_bytes": 370569216,
+        "motion": {
+          "end": [
+            1254.27795410156,
+            701.791564941406
+          ],
+          "last_60_steps_x": 36.460205078125,
+          "net_x": 295.806823730469,
+          "one_controlled_machine": true,
+          "start": [
+            958.471130371094,
+            685.584106445312
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 418.842,
+          "first_semantic_call_ms": 53.428,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 92.244,
+          "fleet_spawn_ms": 8.371,
+          "teardown_ms": 27.838
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "traverse-1-loaded_drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 16.371000000000002,
+          "p95": 27.634,
+          "p99": 96.018,
+          "max": 265.912
+        },
+        "completed_progress_per_second": {
+          "native": 47.37528672905308,
+          "rapier": 47.37528672905308,
+          "semantic": 47.37528672905308
+        },
+        "rss_peak_bytes": 378404864,
+        "motion": {
+          "end": [
+            1120.20227050781,
+            686.948120117188
+          ],
+          "last_60_steps_x": 12.199462890625,
+          "net_x": 162.070129394531,
+          "one_controlled_machine": true,
+          "start": [
+            958.132141113281,
+            687.609191894531
+          ],
+          "unattended_machines": 0
+        },
+        "cold_costs_ms": {
+          "configure_ms": 346.622,
+          "first_semantic_call_ms": 63.253,
+          "fixture_authoring_ms": 0.002,
+          "fixture_fingerprint_ms": 110.215,
+          "fleet_spawn_ms": 9.647,
+          "teardown_ms": 24.583
+        }
+      }
+    },
+    {
+      "scene": "traverse",
+      "machines": 2,
+      "mode": "idle",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "traverse-2-idle-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 16.561,
+          "p95": 27.035,
+          "p99": 57.846,
+          "max": 180.914
+        },
+        "completed_progress_per_second": {
+          "native": 52.40073989844737,
+          "rapier": 52.40073989844737,
+          "semantic": 52.40073989844737
+        },
+        "rss_peak_bytes": 378839040,
+        "motion": {
+          "end": [
+            957.570739746094,
+            687.184020996094
+          ],
+          "last_60_steps_x": -0.007568359375,
+          "net_x": 0.59130859375,
+          "one_controlled_machine": true,
+          "start": [
+            956.979431152344,
+            687.200378417969
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 321.622,
+          "first_semantic_call_ms": 50.128,
+          "fixture_authoring_ms": 0.002,
+          "fixture_fingerprint_ms": 97.528,
+          "fleet_spawn_ms": 19.933,
+          "teardown_ms": 27.952
+        }
+      },
+      "genesis": {
+        "source_case": "traverse-2-idle-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 14.123,
+          "p95": 21.924,
+          "p99": 27.751,
+          "max": 101.69
+        },
+        "completed_progress_per_second": {
+          "native": 63.10101747235623,
+          "rapier": 63.10101747235623,
+          "semantic": 63.10101747235623
+        },
+        "rss_peak_bytes": 369913856,
+        "motion": {
+          "end": [
+            955.733337402344,
+            684.127685546875
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            955.733337402344,
+            684.127685546875
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 287.125,
+          "first_semantic_call_ms": 46.825,
+          "fixture_authoring_ms": 0.004,
+          "fixture_fingerprint_ms": 94.162,
+          "fleet_spawn_ms": 19.894,
+          "teardown_ms": 26.065
+        }
+      }
+    },
+    {
+      "scene": "traverse",
+      "machines": 2,
+      "mode": "drive",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "traverse-2-drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 21.845,
+          "p95": 52.93,
+          "p99": 67.209,
+          "max": 87.575
+        },
+        "completed_progress_per_second": {
+          "native": 38.07315808089455,
+          "rapier": 38.07315808089455,
+          "semantic": 38.07315808089455
+        },
+        "rss_peak_bytes": 370188288,
+        "motion": {
+          "end": [
+            1259.29553222656,
+            702.272521972656
+          ],
+          "last_60_steps_x": 30.0863037109375,
+          "net_x": 299.370788574219,
+          "one_controlled_machine": true,
+          "start": [
+            959.924743652344,
+            683.924621582031
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 738.55,
+          "first_semantic_call_ms": 60.081,
+          "fixture_authoring_ms": 0.004,
+          "fixture_fingerprint_ms": 107.674,
+          "fleet_spawn_ms": 26.476,
+          "teardown_ms": 19.086
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "traverse-2-drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 35.1335,
+          "p95": 72.327,
+          "p99": 154.77,
+          "max": 880.498
+        },
+        "completed_progress_per_second": {
+          "native": 23.809104315781102,
+          "rapier": 23.809104315781102,
+          "semantic": 23.809104315781102
+        },
+        "rss_peak_bytes": 378748928,
+        "motion": {
+          "end": [
+            1240.27807617188,
+            699.939331054688
+          ],
+          "last_60_steps_x": 31.05224609375,
+          "net_x": 281.113342285156,
+          "one_controlled_machine": true,
+          "start": [
+            959.164733886719,
+            687.114868164062
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 377.445,
+          "first_semantic_call_ms": 56.181,
+          "fixture_authoring_ms": 0.002,
+          "fixture_fingerprint_ms": 133.851,
+          "fleet_spawn_ms": 25.868,
+          "teardown_ms": 28.704
+        }
+      }
+    },
+    {
+      "scene": "traverse",
+      "machines": 2,
+      "mode": "loaded_drive",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "traverse-2-loaded_drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 26.0695,
+          "p95": 58.778,
+          "p99": 79.792,
+          "max": 260.067
+        },
+        "completed_progress_per_second": {
+          "native": 32.5505857803417,
+          "rapier": 32.5505857803417,
+          "semantic": 32.5505857803417
+        },
+        "rss_peak_bytes": 378761216,
+        "motion": {
+          "end": [
+            1116.78210449219,
+            686.848876953125
+          ],
+          "last_60_steps_x": 10.8304443359375,
+          "net_x": 158.649963378906,
+          "one_controlled_machine": true,
+          "start": [
+            958.132141113281,
+            687.609191894531
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 590.694,
+          "first_semantic_call_ms": 84.733,
+          "fixture_authoring_ms": 0.004,
+          "fixture_fingerprint_ms": 175.477,
+          "fleet_spawn_ms": 54.026,
+          "teardown_ms": 42.095
+        }
+      },
+      "genesis": {
+        "source_case": "traverse-2-loaded_drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 31.641,
+          "p95": 61.694,
+          "p99": 115.527,
+          "max": 203.523
+        },
+        "completed_progress_per_second": {
+          "native": 28.209602802680458,
+          "rapier": 28.209602802680458,
+          "semantic": 28.209602802680458
+        },
+        "rss_peak_bytes": 370077696,
+        "motion": {
+          "end": [
+            1254.27795410156,
+            701.791564941406
+          ],
+          "last_60_steps_x": 36.460205078125,
+          "net_x": 295.806823730469,
+          "one_controlled_machine": true,
+          "start": [
+            958.471130371094,
+            685.584106445312
+          ],
+          "unattended_machines": 1
+        },
+        "cold_costs_ms": {
+          "configure_ms": 366.677,
+          "first_semantic_call_ms": 78.26,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 129.923,
+          "fleet_spawn_ms": 29.372,
+          "teardown_ms": 47.42
+        }
+      }
+    },
+    {
+      "scene": "traverse",
+      "machines": 4,
+      "mode": "idle",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "traverse-4-idle-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 35.066,
+          "p95": 69.264,
+          "p99": 92.716,
+          "max": 128.941
+        },
+        "completed_progress_per_second": {
+          "native": 25.87030508937026,
+          "rapier": 25.87030508937026,
+          "semantic": 25.87030508937026
+        },
+        "rss_peak_bytes": 369700864,
+        "motion": {
+          "end": [
+            955.733337402344,
+            684.127746582031
+          ],
+          "last_60_steps_x": 0.0,
+          "net_x": 0.0,
+          "one_controlled_machine": true,
+          "start": [
+            955.733337402344,
+            684.127746582031
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 708.954,
+          "first_semantic_call_ms": 104.922,
+          "fixture_authoring_ms": 0.005,
+          "fixture_fingerprint_ms": 160.148,
+          "fleet_spawn_ms": 120.064,
+          "teardown_ms": 77.484
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "traverse-4-idle-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 30.252499999999998,
+          "p95": 75.979,
+          "p99": 96.193,
+          "max": 130.617
+        },
+        "completed_progress_per_second": {
+          "native": 27.925255447437756,
+          "rapier": 27.925255447437756,
+          "semantic": 27.925255447437756
+        },
+        "rss_peak_bytes": 378822656,
+        "motion": {
+          "end": [
+            956.735778808594,
+            686.928344726562
+          ],
+          "last_60_steps_x": 0.005615234375,
+          "net_x": 0.53125,
+          "one_controlled_machine": true,
+          "start": [
+            956.204528808594,
+            687.095031738281
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 662.849,
+          "first_semantic_call_ms": 67.744,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 166.685,
+          "fleet_spawn_ms": 86.829,
+          "teardown_ms": 37.166
+        }
+      }
+    },
+    {
+      "scene": "traverse",
+      "machines": 4,
+      "mode": "drive",
+      "native_workers": 1,
+      "mechanogenesis": {
+        "source_case": "traverse-4-drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 37.111999999999995,
+          "p95": 78.218,
+          "p99": 133.531,
+          "max": 227.51
+        },
+        "completed_progress_per_second": {
+          "native": 22.820788688739164,
+          "rapier": 22.820788688739164,
+          "semantic": 22.820788688739164
+        },
+        "rss_peak_bytes": 379158528,
+        "motion": {
+          "end": [
+            1251.06665039062,
+            701.174865722656
+          ],
+          "last_60_steps_x": 29.84912109375,
+          "net_x": 292.187561035156,
+          "one_controlled_machine": true,
+          "start": [
+            958.879089355469,
+            686.697326660156
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 1407.81,
+          "first_semantic_call_ms": 113.871,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 205.39,
+          "fleet_spawn_ms": 82.762,
+          "teardown_ms": 52.126
+        }
+      },
+      "genesis": {
+        "source_case": "traverse-4-drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 34.186,
+          "p95": 76.343,
+          "p99": 134.776,
+          "max": 240.37
+        },
+        "completed_progress_per_second": {
+          "native": 25.339301696145284,
+          "rapier": 25.339301696145284,
+          "semantic": 25.339301696145284
+        },
+        "rss_peak_bytes": 369922048,
+        "motion": {
+          "end": [
+            1259.24011230469,
+            702.358642578125
+          ],
+          "last_60_steps_x": 30.0308837890625,
+          "net_x": 299.315368652344,
+          "one_controlled_machine": true,
+          "start": [
+            959.924743652344,
+            683.924621582031
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 766.719,
+          "first_semantic_call_ms": 67.471,
+          "fixture_authoring_ms": 0.003,
+          "fixture_fingerprint_ms": 104.309,
+          "fleet_spawn_ms": 70.978,
+          "teardown_ms": 65.249
+        }
+      }
+    },
+    {
+      "scene": "traverse",
+      "machines": 4,
+      "mode": "loaded_drive",
+      "native_workers": 1,
+      "genesis": {
+        "source_case": "traverse-4-loaded_drive-r1-genesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 30.006,
+          "p95": 65.069,
+          "p99": 99.868,
+          "max": 138.02
+        },
+        "completed_progress_per_second": {
+          "native": 28.60843699044202,
+          "rapier": 28.60843699044202,
+          "semantic": 28.60843699044202
+        },
+        "rss_peak_bytes": 370298880,
+        "motion": {
+          "end": [
+            1254.27795410156,
+            701.791564941406
+          ],
+          "last_60_steps_x": 36.460205078125,
+          "net_x": 295.806823730469,
+          "one_controlled_machine": true,
+          "start": [
+            958.471130371094,
+            685.584106445312
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 1812.094,
+          "first_semantic_call_ms": 104.492,
+          "fixture_authoring_ms": 0.006,
+          "fixture_fingerprint_ms": 166.392,
+          "fleet_spawn_ms": 116.486,
+          "teardown_ms": 40.261
+        }
+      },
+      "mechanogenesis": {
+        "source_case": "traverse-4-loaded_drive-r1-mechanogenesis",
+        "full_coupled_call_ms": {
+          "count": 600,
+          "median": 34.6305,
+          "p95": 72.095,
+          "p99": 88.042,
+          "max": 107.746
+        },
+        "completed_progress_per_second": {
+          "native": 24.846839937485353,
+          "rapier": 24.846839937485353,
+          "semantic": 24.846839937485353
+        },
+        "rss_peak_bytes": 378904576,
+        "motion": {
+          "end": [
+            1149.42907714844,
+            686.839172363281
+          ],
+          "last_60_steps_x": 14.050537109375,
+          "net_x": 191.297180175781,
+          "one_controlled_machine": true,
+          "start": [
+            958.131896972656,
+            687.609252929688
+          ],
+          "unattended_machines": 3
+        },
+        "cold_costs_ms": {
+          "configure_ms": 981.405,
+          "first_semantic_call_ms": 88.108,
+          "fixture_authoring_ms": 0.004,
+          "fixture_fingerprint_ms": 295.322,
+          "fleet_spawn_ms": 121.169,
+          "teardown_ms": 58.009
+        }
+      }
+    }
+  ],
+  "owner_accepted": false,
+  "completed_turns_total_each_counter": 43740,
+  "measured_turns_total_each_counter": 32400,
+  "counter_scope": "Native ticks, Rapier steps and coupled turns are separate counters. Totals aggregate 54 processes across both generations; 27 processes belong to each generation.",
+  "observer_scope": {
+    "headless": true,
+    "controlled_machines": 1,
+    "other_machines": "physically present unattended fleet",
+    "crop_extent": [
+      512,
+      288
+    ],
+    "crop_every_measured_turns": 4,
+    "periodic_process_frame_service": true,
+    "renderer_fps_measured": false
+  }
+}

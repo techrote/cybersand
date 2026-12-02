@@ -14,6 +14,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 [Ordinary machinery, landscapes and operator controls](operations/pixeltanks-mechanogenesis-evaluation.md) advance the exact preflight into one Workshop: finite raycast traction, shared native soil, powered equipment and full landscape canvases. [Integration and qualification](research/pixeltanks-mechanogenesis-001/README.md) records source ownership, evidence and residual work. [Locomotion evidence](research/pixeltanks-mechanogenesis-001/locomotion.md) retains physical limits and negative cases. Hosted source qualification and the portable evaluator are separate from physical owner acceptance.
 
+The [frozen application delivery](research/pixeltanks-mechanogenesis-001/delivery.md) provides the portable Windows evaluator, final source and archive identities, hosted qualification and remaining owner acceptance work.
+
 ## Cellular terramechanics laboratory · Research / Draft-HOLD
 
 [TERRAMECHANICS-LAB-001 contact, material and bounded-work contract](systems/terramechanics-lab.md) and [native specimen/evaluation guide](operations/terramechanics-lab-evaluation.md) cover ground pressure, conservative ruts/berms, slip, compaction and local recovery. This opt-in native laboratory changes no production defaults and is not a vehicle or physically accepted Windows feature.
