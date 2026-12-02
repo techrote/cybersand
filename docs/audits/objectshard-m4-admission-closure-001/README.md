@@ -77,6 +77,36 @@ The current request requires complete fresh Linux/Windows native and graphical c
 
 The definitive delivered archive and exact final campaign identities are recorded after independent verification. Preserve original failures and historical evaluator custody throughout.
 
+## Current hosted checkpoint
+
+The cumulative source `30757148f417b980800f2e5015972afe88c5c2fc`, tree
+`dae31463bec356fa20f1923bd8f021f7efa314ce`, is executing admission campaign
+[46835976224](https://github.com/techrote/cybersand/actions/runs/46835976224),
+complete ordinary Godot campaign
+[46835976262](https://github.com/techrote/cybersand/actions/runs/46835976262),
+and full Native campaign
+[46835976225](https://github.com/techrote/cybersand/actions/runs/46835976225).
+The focused native job passed 154,452 checks across seven suites with ASan/UBSan
+and empty-derived verification enabled. The independently downloaded original
+archive, 105 source input hashes, all seven executable hashes and natural
+successful executions are recorded in the
+[native review](independent/hosted-native-46835976224/review.json).
+LeakSanitizer is excluded; no rendered or physical acceptance follows from this
+native result. Material compatibility and maintenance controls also passed.
+
+The unchanged strict repository-runtime reader rejects twelve changed native
+inputs per platform in historical committed production binaries. That failure
+remains explicit: candidate applications use freshly built source-bound
+runtimes, and this mission does not publish production runtime replacements.
+Graphical, population, package, independent extracted and full-application
+results remain pending at this checkpoint.
+
+The independent [dynamics findings](DYNAMICS.md) retain mixed throughput and
+callback stalls, and identify the active shared-backend successor
+[#863](https://github.com/techrote/cybersand/pull/863) at
+`e9d07e8960217bf9c86a793fdc944d5b341af649`. Its qualification was pending when
+inspected; its backend changes are not adopted by this candidate.
+
 ## Publication identity
 
 The connected repository API published the ordered implementation history with provider commit metadata. The [publication map](publication-map.json) records every original local commit, published commit, identical tree and ordered parent. It retains both original donor parents. Local execution receipts keep their original source IDs; final hosted builds use the exact published source. Only new admission and Lava-transition ancestry pins are bound to published IDs. No historical qualified checkpoint or old receipt was rewritten.
