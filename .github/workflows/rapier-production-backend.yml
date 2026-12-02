@@ -64,6 +64,9 @@ jobs:
       - name: Verify compound geometry ownership beyond registered handles
         if: always() && steps.build.outcome == 'success'
         run: python research/rapier-backend-repair-001/core_lifetime.py --workspace "$RUNNER_TEMP/rapier" --backend build/rapier-production/backend --godot "$GODOT_BIN" --output build/rapier-production/core-lifetime
+      - name: Verify pair-contact World identity and read-only observation
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/cross_space_contact.py --godot "$GODOT_BIN" --backend build/rapier-production/backend --expected-build-source "$GITHUB_SHA" --output build/rapier-production/contact-space-isolation
       - name: Store qualified runtime content without moving any Git branch
         run: |
           python - <<'PYOBJECT'
@@ -136,6 +139,9 @@ jobs:
       - name: Verify compound geometry ownership beyond registered handles
         if: always() && steps.build.outcome == 'success'
         run: python research/rapier-backend-repair-001/core_lifetime.py --workspace "$RUNNER_TEMP/rapier" --backend build/rapier-production/backend --godot "$GODOT_BIN" --output build/rapier-production/core-lifetime
+      - name: Verify pair-contact World identity and read-only observation
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/cross_space_contact.py --godot "$GODOT_BIN" --backend build/rapier-production/backend --expected-build-source "$GITHUB_SHA" --output build/rapier-production/contact-space-isolation
       - name: Store qualified runtime content without moving any Git branch
         run: |
           python - <<'PYOBJECT'

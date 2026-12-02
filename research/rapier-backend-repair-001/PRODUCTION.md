@@ -300,3 +300,38 @@ misses, 12 passing core lifetimes, and six detected held-owner controls. The
 actual core executable is now archived and its digest verified on both hosts.
 `production-hosted-evidence.json` retains both the earlier failed apparatus
 disposition and these successful successor identities; no receipt is replaced.
+
+## Pair-contact World identity
+
+Rapier body handles are local to a World. Two different Worlds may allocate the
+same slot and generation, so comparing or looking up only the handles does not
+identify a physical pair. The addon pair-impulse getter previously used the
+first body's World with the second body's bare handle. A foreign body could
+therefore return the impulse of an unrelated local contact. The production
+patch `addon-0.35.2-contact-world-identity.patch` requires both bodies to belong
+to the same World before reading pair impulses. Refused foreign pairs retain
+the getter's existing zero result. This does not change contact solving or
+establish a complete impulse ledger across CCD substeps.
+
+`cross_space_contact.py` runs six repeated two-World lifetimes with overlapping
+handle slots, distinct masses and velocities, and a physical impact in each
+World. It independently compares same-World impulses with mass times observed
+velocity change, then requires all cross-World pair results to be zero. It also
+checks repeated reads, binary snapshots, detached/reinserted membership,
+exactly one explicit step per World, and complete resource retirement. A
+failure of those positive controls invalidates the fixture rather than being
+reported as a passing isolation result. The source-exact baseline at
+`69b0e6474198f6c62c149c2676c0b1cb83b85937` produced six valid failing rows;
+every cross-World read aliased a real local contact. That negative receipt is
+retained separately from corrective qualification.
+
+```sh
+python3 research/rapier-backend-repair-001/cross_space_contact.py \
+  --godot GODOT --backend BACKEND_DIRECTORY \
+  --expected-build-source SOURCE_SHA --output NEW_EVIDENCE_DIRECTORY
+```
+
+The runner verifies the source-built backend manifest, all current build
+inputs, the exact Godot executable, and committed apparatus bytes. The Linux
+and Windows selected-backend workflow runs this additional gate without
+altering the original 162-observation oracle or its supplemental expectations.
