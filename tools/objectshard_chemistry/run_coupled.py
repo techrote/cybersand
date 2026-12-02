@@ -6,7 +6,11 @@ import sys
 sys.dont_write_bytecode = True
 root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / "tools/objectshard_resilience"))
-import run_focus
+from support import focused_driver
+
+# Load under its explicit unique module name. The resilience support module
+# itself loads a historical reader whose run_focus must remain independent.
+run_focus = focused_driver()
 
 run_focus.CASES = {
     "test_object_shard_m4_acid_severance": "objectshard-m4-acid-severance-investigation-v1",

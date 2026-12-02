@@ -134,7 +134,7 @@ func _step(label: String) -> bool:
 	if not f.expect(f.bench.step_once(),"ordinary paused Step admitted"): return false
 	if not await f.until(func(): return f.tick()>=target,"real native and Main physics interval completes"): return false
 	if not await f.pause(): return false
-	if not f.expect(f.tick()==target,"one completed semantic tick, no skipped or synthetic progression"): return false
+	if not f.expect(f.tick()==target,"exactly one completed semantic tick with genuine native progression"): return false
 	_sample(label)
 	return f.failures.is_empty()
 

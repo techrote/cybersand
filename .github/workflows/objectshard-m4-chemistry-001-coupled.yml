@@ -21,57 +21,78 @@ env:
   CYBERSAND_EXPECT_ACID_OWNERSHIP_CONTINUITY: '1'
 jobs:
   runtimes:
-    name: Exact candidate runtime ${{ matrix.platform }}
+    name: Authenticate retained candidate runtime ${{ matrix.platform }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 15
     strategy:
       fail-fast: false
-      max-parallel: 2
-      matrix: {platform: [linux, windows]}
+      matrix:
+        include:
+          - platform: linux
+            artifact_id: 15556655103
+            build_job: 143107159219
+            digest: ea64435808c17c5ba6664f58e367fbfdc6cd2fcacc29135512fc9261594949a9
+          - platform: windows
+            artifact_id: 15554548789
+            build_job: 143107159712
+            digest: e9a1443218afb3a7d6b269b16aaf56d400952700672a4df57a098fb02c7bd6b5
     steps:
     - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with: {persist-credentials: false, fetch-depth: 0}
-    - name: Acquire pinned build dependency
+    - name: Authenticate original build job and artifact metadata
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PLATFORM: ${{ matrix.platform }}
+        ARTIFACT_ID: ${{ matrix.artifact_id }}
+        JOB_ID: ${{ matrix.build_job }}
+        ARTIFACT_SHA256: ${{ matrix.digest }}
       run: |
         set -euo pipefail
-        python3 -m venv "$RUNNER_TEMP/scons"
-        "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
-        git init "$RUNNER_TEMP/godot-cpp"
-        git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
-        git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
-        git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
-    - name: Acquire pinned Windows cross compiler
-      if: matrix.platform == 'windows'
-      run: |
-        set -euo pipefail
-        curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
-        echo "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
-        mkdir "$RUNNER_TEMP/llvm-mingw"
-        tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
-        ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
-    - name: Build only the current candidate with complete source custody
+        mkdir -p build/chemistry-provider
+        gh api "repos/techrote/cybersand/actions/artifacts/$ARTIFACT_ID" > build/chemistry-provider/artifact.json
+        gh api "repos/techrote/cybersand/actions/jobs/$JOB_ID" > build/chemistry-provider/job.json
+        python3 - <<'PY'
+        import json, os, pathlib
+        e=os.environ
+        a=json.loads(pathlib.Path("build/chemistry-provider/artifact.json").read_text())
+        j=json.loads(pathlib.Path("build/chemistry-provider/job.json").read_text())
+        source="bcca91ead26649a9121eb2e888f9343066d1bd8d"
+        assert a["id"]==int(e["ARTIFACT_ID"]) and a["expired"] is False
+        assert a["name"]=="objectshard-chemistry-runtime-"+e["PLATFORM"]+"-46777621374-1"
+        assert a["digest"]=="sha256:"+e["ARTIFACT_SHA256"]
+        assert a["workflow_run"]["id"]==46777621374 and a["workflow_run"]["head_sha"]==source
+        assert j["id"]==int(e["JOB_ID"]) and j["run_id"]==46777621374 and j["run_attempt"]==1
+        assert j["head_sha"]==source and j["status"]=="completed" and j["conclusion"]=="success"
+        assert j["name"]=="Exact candidate runtime "+e["PLATFORM"]
+        PY
+        git merge-base --is-ancestor bcca91ead26649a9121eb2e888f9343066d1bd8d "$GITHUB_SHA"
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: '46777621374'
+        artifact-ids: ${{ matrix.artifact_id }}
+        path: build/chemistry-build
+        merge-multiple: true
+    - name: Verify original runtime and full native input equivalence
       env:
         PLATFORM: ${{ matrix.platform }}
-        GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
-        SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
-        SCONS_JOBS: '2'
-        CYBERSAND_REAL_CXX: /usr/bin/g++-13
-        LINUX_CXX: /usr/bin/g++-13
-        LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
-        WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
-        PUBPRES_GODOT_CPP_BUILD_LOG: build/chemistry-build/godot-cpp.log
       run: |
         set -euo pipefail
-        mkdir -p build/chemistry-build
-        tools/build_pinned_godot_cpp.sh "$PLATFORM" > build/chemistry-build/godot-cpp.log 2>&1
-        python3 tools/pubpres_playability_build/build_runtime.py --platform "$PLATFORM" --source-root "$PWD" --source-sha "$GITHUB_SHA" --output-dir build/chemistry-build/runtime
+        python3 -B tools/pubpres_final_recovery/retained_runtime.py --source "$PWD" --runtime build/chemistry-build/runtime --output "$RUNNER_TEMP/chemistry-binding" --platform "$PLATFORM"
+        cp "$RUNNER_TEMP/chemistry-binding/PUBPRES-NATIVE-INPUT-REUSE.json" build/chemistry-provider/
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: always()
       with:
         name: objectshard-chemistry-runtime-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
         path: build/chemistry-build/
         retention-days: 90
-        if-no-files-found: warn
+        if-no-files-found: error
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-chemistry-provider-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: build/chemistry-provider/
+        retention-days: 90
+        if-no-files-found: error
   linux:
     name: Focused actual Linux Workbench and Rapier
     needs: runtimes
