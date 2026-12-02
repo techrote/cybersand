@@ -41,6 +41,21 @@ describes repaired shape ownership, query views, capture and fixed-target CCD,
 plus effective-mass and query-reuse corrections. Actual force, impulse and torque
 response is required; getters and consumed queue entries alone are insufficient.
 
+The current exact hosted backend/native build checkpoint is
+`8ff43e35fb03c53ec469dced2e7cd9b66a006e41`, tree
+`f8eacf2d23da53dbe12a66c1996602acea505a00`. The
+[backend run](https://github.com/techrote/cybersand/actions/runs/46845567488)
+passes all 162 retained observations, 108 required supplemental observations and
+12 core lifetime rows with six held-owner controls on each desktop platform.
+Its 128-row supplemental census also retains 16 exploratory clamps and four
+transverse CCD failures. The
+[native run](https://github.com/techrote/cybersand/actions/runs/46845567622)
+builds both extensions. Its separate MSVC core test process reproduced stack
+exhaustion, not a successful full suite; that failed binary/log remains available.
+The test-only heap-storage correction and signed batch-status propagation require
+their own fresh MSVC result. Exact artifact IDs and hashes are recorded in
+[runtime selection](../../tools/rapier_production/runtime-selection.json).
+
 ## Ownership and ordinary Workbench
 
 The [owned session contract](../architecture/rapier-owned-physics-sessions.md)
@@ -69,6 +84,29 @@ Partial allocation failure retains prior terrain and explicit backlog. Cleanup
 attempts each resource independently and records unresolved retirement. The
 **32,768 rectangle cap** is unchanged.
 
+Ordinary replacement retains a small cleanup owner and the exact dependent
+World2D when a raw resource refuses release. The existing Main process retries
+each independent retirement; it performs no hidden physical integration. The
+same custody applies to provisional candidates and internal preparation failure.
+Unrelated scene nodes retire promptly, an existing playable owner survives failed
+preparation, and unresolved shutdown rows remain explicit. Compatibility cleanup
+retains its route and space lease until the refused resource actually retires.
+
+## Native material and mechanical exchange
+
+Native samples distinguish the body origin from its authored centre of mass.
+Prepared geometry derives the origin from world COM and the rotated local COM;
+the completed native receipt binds that local COM before the worker accepts a
+publication. Conservative float32 cancellation bounds use the actual operands.
+Paired origin/COM substitution, stale samples and duplicate consumption refuse.
+
+Native granular reactions use their actual source-cell application point, giving
+both linear impulse and the corresponding moment about COM. Cell quantity and
+supported state bytes, including temperature, remain exact across the admitted
+native replacement fixtures. These are explicit bounded exchange rules; neither
+their material ledger nor their torque witness establishes exact reciprocal
+energy conservation or a complete boat/aircraft constitutive model.
+
 ## Capture and reconstruction
 
 The [semantic helper](../../godot/scripts/rapier_semantic_reconstruction.gd)
@@ -96,13 +134,31 @@ tracked source, executes real consumers and checks immutable inputs afterwards.
 Positive terminal receipts are required. Failures remain in their original logs;
 a case subset cannot qualify a distributable package.
 
-[Four-way coupled measurement](../../tools/rapier_production/run_coupled_matrix.py)
+[Five-way coupled measurement](../../tools/rapier_production/run_coupled_matrix.py)
 compares accepted-main legacy and current owned sources with selected and repaired
-backends. The [frozen matrix](../../tools/rapier_production/workload_matrix.json)
+backends, plus the cumulative native candidate. The [frozen matrix](../../tools/rapier_production/workload_matrix.json)
 includes populations, cold/active/settled phases, articulation, native computation
 and geometry mutation. These headless application-shaped fixtures are not graphical
 application FPS. Physical trace comparison and full latency distributions accompany
 throughput; mismatched traces cannot establish a speedup.
+
+The independently re-read
+[first hosted Linux campaign](../../tools/rapier_production/HOSTED-LINUX-46840525706.md)
+contains 760 passing coupled processes, 136,800 measured ticks and exact physical
+traces across all five configurations in 38 profiles. At that exact earlier
+source, repaired/selected backend median ratios are 0.997456 (legacy) and 0.999265
+(owned), while owned/legacy on the repaired backend is 0.962160. The complete
+candidate/main median is 0.960684, with a worst profile of 0.897734. These adverse
+results are retained. They predate the later COM publication and cleanup changes.
+Per-profile p50/p95/p99/worst latency and all raw repetitions accompany the report.
+
+Phase evidence identifies redundant completed dynamic-state reads in publication.
+The implementation now reuses the base step's refreshed velocity/sleep arrays,
+while still reading every authoritative transform and making detached copies.
+The unchanged 321-check publication fixture verifies active/sleeping bodies,
+contact-callback edits and immutable old observations before and after this change.
+Its performance effect requires fresh matched measurement; no observation or
+physical step is omitted.
 
 Retained #856 evidence remains 336 valid coupled processes, 84 paired checks and
 60,480 measured ticks, Windows median throughput ratio approximately 1.006 and
@@ -140,6 +196,26 @@ builds exact selected sources on Linux and Windows and runs the retained
 compiler identities and runtime hashes are preserved. The principal PR records
 actual completed run IDs, package hashes, extracted execution and unresolved
 failures. In-progress and unexecuted jobs are not acceptance evidence.
+
+The [runtime-publication verifier](../../tools/rapier_production/PUBLICATION.md)
+prepares reviewable desktop provenance from original application and nested build
+archives. It verifies the complete historical process registry, raw logs, terminal
+receipts, source/tree/patch maps and actual runtime bytes. Partial suites and forged
+success summaries cannot publish. Preparation permits only the four library and
+four provenance paths after qualification; later application development remains
+possible without inheriting the old execution claim. The legacy BVH verifier is
+preserved separately. Every production record remains Draft/HOLD with physical
+owner acceptance false.
+
+The first
+[portable evaluator run](https://github.com/techrote/cybersand/actions/runs/46842140931)
+at source `a43211a8bedc57095aebe1c4ec1a6deeab1521e8` passed its full application
+registry, hosted graphical checks, package-integrity controls and an independent
+fresh Windows extraction/launch. Its inner archive SHA-256 is
+`1ee174a368d8968071bd90a2d62001ad3d8ffe26b280fd30b01179dfe0a46d99`.
+This is a retained intermediate evaluator, not acceptance of later source changes.
+The principal PR identifies the final owner download and its separately qualified
+source. No hosted result substitutes for the requested physical Windows evaluation.
 
 Owner evaluation covers ordinary Workbench progression/input, structural mutation,
 collision/CCD, sleep/wake, articulation, material coupling, bounded reconstruction,
