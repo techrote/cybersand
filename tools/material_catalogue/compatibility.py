@@ -625,6 +625,17 @@ REVIEWED_TRANSITIONS += (
 )
 
 
+# Retain WB800's independent quantity-hash transition. Its divergent World and
+# pressure histories remain in the donor ancestry; the cumulative successor
+# reviews their join from the active #815 chain rather than concatenating forks.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world_quantity.inc",
+    "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+    "to_lf_sha256": "7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97",
+    "source_commit": "6fedc4f448fa4bd11c0ff5a3ba445af3d133c2ab",
+    "record": "docs/audits/2026-11-30-world-physical-hash-zero-run-transition.md",
+    "issue": 717, "pr": 800},)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 

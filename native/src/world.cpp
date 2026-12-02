@@ -1,4 +1,6 @@
 #include "cybersand/world.hpp"
+#include "cybersand/bit_rows.hpp"
+#include "cybersand/fnv_zero_run.hpp"
 #include "cybersand/precision_storage.hpp"
 #include "cybersand/water_normalization.hpp"
 #include <exception>
@@ -19,6 +21,8 @@
 #include <chrono>
 #include <condition_variable>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <limits>
 #include <mutex>
 #include <stdexcept>
@@ -104,6 +108,20 @@ void hash_integer(std::uint64_t& hash, Integer value) noexcept {
         bits = static_cast<Unsigned>(bits >> 8U);
     }
 }
+
+// The physical-state stream (World::physical_state_hash_impl) is written once
+// against either sink: std::uint64_t, the original serial per-byte evaluation
+// retained as the regression oracle, or ZeroRunFnv1a, the exact batched
+// evaluation used in production. Both consume the identical byte stream.
+void hash_byte(ZeroRunFnv1a& hash, std::uint8_t byte) noexcept { hash.byte(byte); }
+
+template <typename Integer>
+void hash_integer(ZeroRunFnv1a& hash, Integer value) noexcept {
+    hash.integer(value);
+}
+
+[[nodiscard]] std::uint64_t hash_value(std::uint64_t hash) noexcept { return hash; }
+[[nodiscard]] std::uint64_t hash_value(ZeroRunFnv1a& hash) noexcept { return hash.value(); }
 
 struct RelativeCell {
     std::int8_t x;
@@ -5757,8 +5775,20 @@ void World::copy_material_cells(RectI64 region, std::span<std::uint8_t> destinat
 void World::copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> destination) const {
     if (region.width <= 0 || region.height <= 0 || region.width % 64 != 0)
         throw std::invalid_argument("Hard-surface bit region must be a positive multiple of 64 wide");
+    // As for the other copies, the last included coordinate must be
+    // representable; the exclusive endpoint need not be (bounded traversal).
+    if (region.x > std::numeric_limits<std::int64_t>::max() - (region.width - 1) ||
+        region.y > std::numeric_limits<std::int64_t>::max() - (region.height - 1))
+        throw std::overflow_error("Hard-surface bit region exceeds signed coordinate range");
+    // Word count and height must be exact size_t values (32-bit/WASM hosts),
+    // and their product must fit the destination, before any word is written.
+    constexpr auto kSizeMaximum = static_cast<std::uint64_t>(std::numeric_limits<std::size_t>::max());
+    if (static_cast<std::uint64_t>(region.width / 64) > kSizeMaximum ||
+        static_cast<std::uint64_t>(region.height) > kSizeMaximum)
+        throw std::length_error("Hard-surface bit region is not representable on this host");
     const auto words = static_cast<std::size_t>(region.width / 64);
-    if (destination.size() / words < static_cast<std::size_t>(region.height))
+    const auto height = static_cast<std::size_t>(region.height);
+    if (destination.size() / words < height)
         throw std::invalid_argument("Hard-surface bit destination is too small");
     static const auto hard = [] {
         std::array<bool, 256> table{};
@@ -5766,26 +5796,67 @@ void World::copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> dest
             table[id] = MaterialRules::is_hard_surface(static_cast<Material>(id));
         return table;
     }();
-    const auto end_x = region.x + region.width;
-    for (std::int64_t row = 0; row < region.height; ++row) {
-        auto* output = destination.data() + static_cast<std::size_t>(row) * words;
+    for (std::size_t row = 0; row < height; ++row) {
+        auto* output = destination.data() + row * words;
         std::fill(output, output + words, std::uint64_t{0});
-        const auto world_y = region.y + row;
-        auto world_x = region.x;
-        while (world_x < end_x) {
-            const auto first = address(world_x, world_y);
+        const auto world_y = region.y + static_cast<std::int64_t>(row);
+        std::int64_t processed = 0;
+        while (processed < region.width) {
+            const auto first = address(region.x + processed, world_y);
             const auto* chunk = find_chunk(first.chunk);
             const auto run = std::min<std::int64_t>(
-                end_x - world_x, static_cast<std::int64_t>(config_.chunk_size - first.local_x));
+                region.width - processed, static_cast<std::int64_t>(config_.chunk_size - first.local_x));
             if (chunk != nullptr) {
                 for (std::int64_t offset = 0; offset < run; ++offset) {
                     const auto material = chunk->cells[first.index + static_cast<std::size_t>(offset)].material_value();
                     if (!hard[static_cast<std::uint8_t>(material)]) continue;
-                    const auto bit = static_cast<std::size_t>(world_x - region.x + offset);
-                    output[bit / 64U] |= std::uint64_t{1} << (bit % 64U);
+                    const auto at = bit_rows::position(processed + offset);
+                    output[at.word] |= std::uint64_t{1} << at.bit;
                 }
             }
-            world_x += run;
+            processed += run;
+        }
+    }
+}
+
+void World::copy_stored_cells(RectI64 region, std::span<StoredCellValue> destination) const {
+    if (region.width < 0 || region.height < 0)
+        throw std::invalid_argument("stored cell region must be non-negative");
+    if (region.width == 0 || region.height == 0) return;
+    if (region.x > std::numeric_limits<std::int64_t>::max() - (region.width - 1) ||
+        region.y > std::numeric_limits<std::int64_t>::max() - (region.height - 1))
+        throw std::overflow_error("stored cell region exceeds signed coordinate range");
+    // Both positive extents must be exact size_t values (32-bit/WASM hosts)
+    // and their product must fit the destination, before any cell is written.
+    constexpr auto kSizeMaximum = static_cast<std::uint64_t>(std::numeric_limits<std::size_t>::max());
+    if (static_cast<std::uint64_t>(region.width) > kSizeMaximum ||
+        static_cast<std::uint64_t>(region.height) > kSizeMaximum)
+        throw std::length_error("stored cell region is not representable on this host");
+    const auto width = static_cast<std::size_t>(region.width);
+    const auto height = static_cast<std::size_t>(region.height);
+    if (destination.size() / width < height)
+        throw std::invalid_argument("stored cell destination is too small");
+    for (std::size_t row = 0; row < height; ++row) {
+        auto* output = destination.data() + row * width;
+        const auto world_y = region.y + static_cast<std::int64_t>(row);
+        std::int64_t processed = 0;
+        while (processed < region.width) {
+            const auto first = address(region.x + processed, world_y);
+            const auto* chunk = find_chunk(first.chunk);
+            const auto run = std::min<std::int64_t>(
+                region.width - processed, static_cast<std::int64_t>(config_.chunk_size - first.local_x));
+            auto* out = output + static_cast<std::size_t>(processed);
+            for (std::int64_t offset = 0; offset < run; ++offset) {
+                if (chunk == nullptr) {
+                    out[offset] = {Material::Empty, 0, 0, config_.ambient_temperature};
+                    continue;
+                }
+                const auto index = first.index + static_cast<std::size_t>(offset);
+                const auto& cell = chunk->cells[index];
+                out[offset] = {cell.material_value(), cell.state_a_value(), cell.state_b_value(),
+                               chunk->temperatures == nullptr ? config_.ambient_temperature : (*chunk->temperatures)[index]};
+            }
+            processed += run;
         }
     }
 }

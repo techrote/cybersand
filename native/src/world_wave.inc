@@ -212,7 +212,8 @@ namespace {
 
 // Wave Worlds already refuse physical serialization. Bind the new law and its
 // live flight countdowns in both Wave hashes, without changing historical streams.
-void hash_wave_discharge(std::uint64_t& hash, const WaveSpillConfig& spill,
+template <class Sink>
+void hash_wave_discharge(Sink& hash, const WaveSpillConfig& spill,
                          std::span<const BallisticParcel> parcels) {
     if (spill.deep_draw != 0) {
         for (const char c : std::string_view{"wave-deep-draw"}) hash_byte(hash, static_cast<std::uint8_t>(c));

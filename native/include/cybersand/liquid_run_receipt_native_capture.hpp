@@ -3,25 +3,45 @@
 #include "cybersand/liquid_run_receipt.hpp"
 
 namespace cybersand::receipt {
-inline NativeFacts capture_native_facts(const World& world, const SetupDescriptor& setup) {
+// The exact canonical final-cell payload digest of a healthy completed
+// boundary, with the same preconditions as a full facts capture. Callers that
+// need only the payload binding avoid the whole-World physical hash.
+inline Digest capture_native_payload(const World& world, const SetupDescriptor& setup) {
     validate_setup_descriptor(setup);
     if (world.has_failed() || world.tick_index() != world.completed_tick_index())
         throw std::invalid_argument("native receipt capture requires a healthy completed boundary");
     const auto& config = world.config();
-    std::vector<normalization::FinalSetupCell> cells;
+    // Two bounded passes over exact stored rows (one chunk lookup per run):
+    // count the canonical non-ambient cells for the payload header, then
+    // stream the identical row-major cell bytes. No whole-World tuple list.
     const auto& d = setup.domain;
-    cells.reserve(static_cast<std::size_t>(d.width) * d.height);
-    for (std::uint32_t dy = 0; dy < d.height; ++dy) for (std::uint32_t dx = 0; dx < d.width; ++dx) {
-        const auto x = d.x + dx, y = d.y + dy;
-        const auto material = world.stored_material(x, y);
-        const auto temperature = world.stored_temperature(x, y);
-        if (material == Material::Empty && temperature == config.ambient_temperature) continue;
-        cells.push_back({x, y, material, world.stored_state_a(x, y), world.stored_state_b(x, y), temperature});
+    std::vector<World::StoredCellValue> row(d.width);
+    const auto canonical = [&](const World::StoredCellValue& value) noexcept {
+        return value.material != Material::Empty || value.temperature != config.ambient_temperature;
+    };
+    std::uint64_t count = 0;
+    for (std::uint32_t dy = 0; dy < d.height; ++dy) {
+        world.copy_stored_cells({d.x, d.y + dy, static_cast<std::int64_t>(d.width), 1}, row);
+        for (const auto& value : row) count += canonical(value) ? 1U : 0U;
     }
+    normalization::detail::PayloadHashWriter out(config.water_experiment_policy.mass_bits(),
+        config.ambient_temperature, d, count);
+    for (std::uint32_t dy = 0; dy < d.height; ++dy) {
+        const auto y = d.y + dy;
+        world.copy_stored_cells({d.x, y, static_cast<std::int64_t>(d.width), 1}, row);
+        for (std::uint32_t dx = 0; dx < d.width; ++dx) {
+            const auto& value = row[dx];
+            if (canonical(value))
+                out.cell(d.x + dx, y, value.material, value.state_a, value.state_b, value.temperature);
+        }
+    }
+    return out.finish();
+}
+
+inline NativeFacts capture_native_facts(const World& world, const SetupDescriptor& setup) {
     NativeFactValues value;
-    value.config = config; value.setup = setup;
-    value.prepared_native_payload = normalization::native_payload_digest(config.water_experiment_policy.mass_bits(),
-        config.ambient_temperature, d, cells);
+    value.prepared_native_payload = capture_native_payload(world, setup);
+    value.config = world.config(); value.setup = setup;
     value.selected_region = world.simulation_region(); value.adhesion = world.liquid_surface_adhesion_enabled();
     value.selected_cores = world.selected_simulation_cores();
     value.applied_cores = world.applied_simulation_cores();

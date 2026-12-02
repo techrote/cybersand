@@ -204,6 +204,13 @@ struct PlayerMaterialFieldResult {
 };
 
 class PrecisionProbe;
+class PhysicalStateHashOracle;
+
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
+// Test builds only: count of production physical/liquid comparison hashes that
+// were compared with the per-byte oracle (any difference aborts).
+[[nodiscard]] std::uint64_t physical_state_hash_oracle_checks() noexcept;
+#endif
 
 class World {
     friend class PrecisionProbe;
@@ -521,6 +528,8 @@ public:
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
              : inertial_enabled_ ? 3U : 2U;
     }
+    // Exact FNV-1a with zero bytes batched (WB800-06A): the digest equals the
+    // original serial per-byte evaluation of the same stream.
     [[nodiscard]] std::uint64_t physical_state_hash() const;
 
     // Explicit diagnostic domains. Same-tick equivalence normalizes only the
@@ -568,12 +577,36 @@ public:
     // region.width must be a positive multiple of 64; non-resident cells are
     // Empty. The display dithering and parcel overlay of copy_material_cells
     // only exchange Water and Empty, neither of which is a hard surface, so
-    // this mask equals is_hard_surface of that projection cell by cell.
+    // this mask equals is_hard_surface of that projection cell by cell. The
+    // last included coordinate must be representable (the exclusive end need
+    // not be); host-unrepresentable or undersized requests throw before any
+    // destination word is written.
     void copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> destination) const;
+    // Exact stored lanes, row-major, as stored_material/stored_state_a/
+    // stored_state_b/stored_temperature return them cell by cell (non-resident
+    // cells read Empty with zero state at ambient temperature), but with one
+    // chunk lookup per row run. Construction-time capture only. Negative,
+    // coordinate-overflowing, host-unrepresentable or undersized requests
+    // throw before any destination cell is written.
+    struct StoredCellValue {
+        Material material = Material::Empty;
+        std::uint16_t state_a = 0;
+        std::uint8_t state_b = 0;
+        std::int16_t temperature = 0;
+    };
+    void copy_stored_cells(RectI64 region, std::span<StoredCellValue> destination) const;
 
 private:
+    // Writes the canonical physical-state byte stream into Sink (see
+    // world_pressure.inc). Production uses the exact zero-run accumulator.
+    template <class Sink>
     [[nodiscard]] std::uint64_t physical_state_hash_impl(
+        Sink hash, std::optional<LiquidStateProjection> projection) const;
+    // Regression oracle only: the same stream evaluated by the original serial
+    // per-byte FNV-1a. Never a production decision input.
+    [[nodiscard]] std::uint64_t physical_state_hash_oracle(
         std::optional<LiquidStateProjection> projection) const;
+    friend class PhysicalStateHashOracle;
     friend class PreparedWorldBuilder;
     friend class RenderSnapshotExchange;
 
