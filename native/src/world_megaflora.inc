@@ -15,25 +15,39 @@ case RuleKernel::Megaflora: {
     ctx.species=material; ctx.x=static_cast<int>(x); ctx.y=static_cast<int>(y);
     ctx.energy=static_cast<std::uint8_t>(energy); ctx.development=development;
     ctx.cells[4]={material,static_cast<std::uint8_t>(energy),bits,development};
-    // One read-only local tuple per neighbour serves both support and planning.
-    // Interior reads reuse the already admitted cursor chunk. Masked cells and
-    // boundary fallbacks retain the ordinary World's visible-state semantics.
-    // All reads precede mutations; later relay reads must observe fresh writes.
+    // Read current tuples through the source pointer, never a stale snapshot.
+    // The admitted source and its storage geometry remain stable throughout a
+    // kernel call, so an interior stencil needs no repeated bounds discovery.
+    // Cross-chunk reads perform one address lookup for the complete tuple.
+    const auto width=config_.chunk_size;
+    const bool interior=cursor.source.local_x>0&&cursor.source.local_y>0&&
+        cursor.source.local_x<width-1&&cursor.source.local_y<width-1;
+    const bool has_masks=!transient_obstacles_->occupied_indices.empty();
+    const auto tuple=[](const auto& cell) -> mf::Neighbour {
+        const auto raw=cell.state_a_value();
+        return {cell.material_value(),mf::energy(raw),cell.state_b_value(),mf::development(raw)};
+    };
+    const auto boundary_tuple=[&](int dx,int dy) -> mf::Neighbour {
+        const auto lx=cursor.source.local_x+dx,ly=cursor.source.local_y+dy;
+        if(lx>=0&&ly>=0&&lx<width&&ly<width)
+            return tuple(cursor.chunk->cells[static_cast<std::size_t>(ly)*
+                static_cast<std::size_t>(width)+static_cast<std::size_t>(lx)]);
+        const auto target=address(x+dx,y+dy);
+        const auto* chunk=find_chunk(target.chunk);
+        return chunk!=nullptr?tuple(chunk->cells[target.index]):mf::Neighbour{};
+    };
     const auto read_neighbour=[&](int dx,int dy) -> mf::Neighbour {
         const auto nx=x+dx,ny=y+dy;
-        if(transient_obstacle_at(nx,ny)!=0U) return {Material::Wall,0,0};
-        const auto lx=cursor.source.local_x+dx,ly=cursor.source.local_y+dy;
-        if(cursor.chunk!=nullptr&&lx>=0&&ly>=0&&lx<config_.chunk_size&&ly<config_.chunk_size) {
-            const auto& cell=cursor.chunk->cells[static_cast<std::size_t>(ly)*
-                static_cast<std::size_t>(config_.chunk_size)+static_cast<std::size_t>(lx)];
-            const mf::Neighbour result{cell.material_value(),mf::energy(cell.state_a_value()),cell.state_b_value(),mf::development(cell.state_a_value())};
+        if(has_masks&&transient_obstacle_at(nx,ny)!=0U) return {Material::Wall,0,0};
+        const auto result=interior?
+            tuple(*(&source_cell+static_cast<std::ptrdiff_t>(dy)*width+dx)):
+            boundary_tuple(dx,dy);
 #if defined(CYBERSAND_VERIFY_LOCAL_NEIGHBOUR)
-            if(result.material!=cursor.visible(nx,ny)||result.energy!=mf::energy(state_a(nx,ny))||result.development!=mf::development(state_a(nx,ny))||
-               result.state!=state_b(nx,ny)) std::terminate();
+        if(result.material!=cursor.visible(nx,ny)||result.energy!=mf::energy(state_a(nx,ny))||
+           result.development!=mf::development(state_a(nx,ny))||result.state!=state_b(nx,ny))
+            std::terminate();
 #endif
-            return result;
-        }
-        return {cursor.visible(nx,ny),mf::energy(state_a(nx,ny)),state_b(nx,ny),mf::development(state_a(nx,ny))};
+        return result;
     };
     const bool needs_attachment=tissue==mf::Role::Anchor||tissue==mf::Role::Root;
     const bool fungus=mf::is_fungus(material);
@@ -75,7 +89,7 @@ case RuleKernel::Megaflora: {
     if(tissue!=mf::Role::Anchor) {
         CYBERSAND_BOTANICAL_COUNT(DependencyChecks,1);
         const auto p=mf::parent(bits);
-        parent_masked=transient_obstacle_at(x+mf::kDx[p],y+mf::kDy[p])!=0U;
+        parent_masked=has_masks&&transient_obstacle_at(x+mf::kDx[p],y+mf::kDy[p])!=0U;
         const auto pm=ctx.at(mf::kDx[p],mf::kDy[p]).material;
         if(!parent_masked&&!mf::is_flora(pm)) {
             if(tissue==mf::Role::Root && anchored && energy>=8U)
