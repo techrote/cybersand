@@ -22,7 +22,7 @@ env:
   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
 jobs:
   dynamics:
-    name: Frozen Windows evaluator - independent lifecycle, recovery and population probes
+    name: Frozen Windows evaluator - exact terrain-cut lifecycle and population replay
     runs-on: windows-2022
     timeout-minutes: 100
     defaults: {run: {shell: pwsh}}
@@ -42,7 +42,7 @@ jobs:
         $source = '86294ac0de4c20865a9faea40289db3f21e92c1e'
         $tree = 'e3f4ce2461317cbad89a30b7f14e20b412dc0a64'
         if ((git rev-parse HEAD) -ne $source -or (git rev-parse 'HEAD^{tree}') -ne $tree) { throw 'Frozen source differs' }
-        git merge-base --is-ancestor c1f6f4e0915a466f8f8c204cc9722112c3429752 $env:GITHUB_SHA
+        git merge-base --is-ancestor 8f9cdde0d421911fe8ca5d1e8300b781969806ed $env:GITHUB_SHA
         if ($LASTEXITCODE -ne 0) { throw 'Probe commit not in campaign ancestry' }
         $output = Join-Path $env:RUNNER_TEMP 'objectshard-dynamics-evidence'
         New-Item -ItemType Directory -Path $output | Out-Null
@@ -86,21 +86,22 @@ jobs:
         folder = temp / 'Dynamics investigation disposable copy'
         source = folder / 'source'
         runtime = folder / 'provenance/windows'
-        probe_commit = 'c1f6f4e0915a466f8f8c204cc9722112c3429752'
+        probe_commit = '8f9cdde0d421911fe8ca5d1e8300b781969806ed'
         frozen = '86294ac0de4c20865a9faea40289db3f21e92c1e'
         tree = 'e3f4ce2461317cbad89a30b7f14e20b412dc0a64'
         archive_hash = 'd1f07d319eb61896a89d34d1cfdd9749807c6afaaa69cf24bfa3fd699648384c'
         manifest_hash = 'b5eefcdd7b40c394356cc7bca429aab93df0ec5d6e505c4ce8617015e8ec7714'
         archives = list((temp / 'dynamics-archive').glob('*.zip'))
         new_probes = ['godot/tests/test_object_shard_m4_dynamics.gd',
-                      'godot/tests/profile_object_shard_m4_dynamics_population.gd']
+                      'godot/tests/profile_object_shard_m4_dynamics_population.gd',
+                      'godot/tests/support/object_shard_m4_dynamics_cut.gd']
         specs = [('lifecycle',new_probes[0],[], 'objectshard-m4-dynamics-investigation-v1')]
         specs += [(f'population-{n}',new_probes[1],['--',f'--bodies={n}'],
                    'objectshard-m4-dynamics-population-v1') for n in (0,1,3,6,12)]
-        # Targeted existing controls cover actual bounded recovery, dense Water
-        # and Lava; not a repeat of the standalone delivery campaign.
-        specs += [('coupled-recovery','godot/tests/test_object_shard_m4_coupled_recovery.gd',[],None),
-                  ('water-lava-resilience','godot/tests/test_object_shard_m4_resilience.gd',[],None)]
+        # Run 46773781559 separately authenticated the unchanged coupled-recovery
+        # (339 checks) and Water/Lava resilience (4685 checks). Repeat only new
+        # lifecycle and population probes; zero-body is the matched control.
+        # Retain both campaign identities rather than transferring pass credit.
         report = {'schema':'objectshard-m4-dynamics-campaign-v1',
                   'source_commit':frozen,'source_tree':tree,'probe_commit':probe_commit,
                   'archive_sha256':archive_hash,'manifest_sha256':manifest_hash,
