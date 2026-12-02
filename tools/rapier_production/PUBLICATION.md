@@ -46,6 +46,14 @@ in `PUBLICATION_FILES`. Other tracked or untracked application/qualification
 changes require fresh application execution. All outputs retain `Draft/HOLD`,
 `owner_physical_acceptance: false` and `mainline_promotion: false`.
 
+New native envelopes also emit the existing consumer label
+`status: validated-development-runtime`. This records hosted development
+qualification and keeps ordinary consumers compatible; it never grants physical
+owner acceptance. The strict source, runtime, archive and full-registry evidence
+remains mandatory. Earlier envelopes without that compatibility label remain
+verifiable under their existing schema, while a present conflicting status is
+refused. Frozen original manifests are not rewritten to add the label.
+
 ## Repository validation API
 
 ```python

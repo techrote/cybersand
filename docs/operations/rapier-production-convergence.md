@@ -44,6 +44,15 @@ describes repaired shape ownership, query views, capture and fixed-target CCD,
 plus effective-mass and query-reuse corrections. Actual force, impulse and torque
 response is required; getters and consumed queue entries alone are insufficient.
 
+The added [completed-contact reduction](../../research/rapier-backend-repair-001/contact_impulse_frontier.py)
+exposes a remaining addon API limitation: `body_get_total_contact_impulse` and
+`bodies_get_contact_impulse` can omit an earlier CCD substep's impulse even when
+the completed velocity change and enabled per-contact reports demonstrate the
+collision. This is reproduced with contact reporting both disabled and enabled,
+at masses one and two. These aggregate extensions are not qualified as complete
+step-wide momentum ledgers. Their correction remains separate from the selected
+runtime; current native coupling does not gain authority from a plausible getter.
+
 The current exact hosted backend/native build checkpoint is
 `8ff43e35fb03c53ec469dced2e7cd9b66a006e41`, tree
 `f8eacf2d23da53dbe12a66c1996602acea505a00`. The
@@ -60,7 +69,14 @@ correction preserves assertions and the default stack limit. The fresh
 the Linux normal and ASan/UBSan suites. Its MSVC log completes all 192 tests with
 `CYBERSAND_MSVC_TEST_EXIT=0`, but the strict process owner still refuses a compiler
 service descendant after a 30-second natural-exit allowance. Test completion and
-that unresolved process-lifecycle gate are distinct. Exact artifact IDs and hashes are recorded in
+that process-lifecycle failure are distinct and remain retained. The later
+[compiler-custody audit](../../tools/rapier_production/MSVC-CUSTODY-46855503663.md)
+verifies all 14 Windows process controls and 192 native tests after each compiler invocation is placed in a separate
+non-breakaway Job. Compiler-service retirement is explicit and confined to that
+Job; native test descendants remain subject to the unchanged strict outer owner.
+No process-name exception or global process termination is used. Current Job
+membership is empty; complete observation of every historical process handle
+remains unproven and is not relabeled as successful lifetime census. Exact artifact IDs and hashes are recorded in
 [runtime selection](../../tools/rapier_production/runtime-selection.json).
 
 ## Ownership and ordinary Workbench
@@ -98,6 +114,17 @@ same custody applies to provisional candidates and internal preparation failure.
 Unrelated scene nodes retire promptly, an existing playable owner survives failed
 preparation, and unresolved shutdown rows remain explicit. Compatibility cleanup
 retains its route and space lease until the refused resource actually retires.
+
+Both graphical workshops use the same retained cleanup contract. The synthesis
+workshop preserves the actual World2D after an independent terrain-release refusal;
+the reconstruction bench retains retired semantic candidates until their raw
+resources and deferred nodes are gone. Scene navigation transfers remaining
+custody through the existing SceneTree handoff. The
+[actual-scene fixture](../../godot/tests/test_rapier_evaluator_retirement.gd)
+reproduced 26 failed checks and six leaked-body errors before the correction, then
+passed 105 checks with no engine diagnostics. It exercises fresh assembly,
+reconstruction, structural split and both scene-handoff directions. Nonzero
+retirement rows remain explicit and block an ordinary PASS observation.
 
 ## Native material and mechanical exchange
 
@@ -159,6 +186,18 @@ candidate/main median is 0.960684, with a worst profile of 0.897734. These adver
 results are retained. They predate the later COM publication and cleanup changes.
 Per-profile p50/p95/p99/worst latency and all raw repetitions accompany the report.
 
+The later [matched Linux and Windows campaign](../../tools/rapier_production/HOSTED-DESKTOP-46849176823.md)
+at `42d238f01da84b87838061343f34aecb57c8c981` independently verifies **760 valid
+processes and 136,800 measured ticks per platform**, with all 38 physical profiles
+matching across five configurations. Cumulative/main median throughput is
+**0.965732 on Linux** and **0.928132 on Windows**. The worst sampled ratios are
+0.889085 for Linux settled fragments and 0.851236 for Windows breakup. On the
+repaired backend, owned/legacy medians are 0.966113 and 0.924332 respectively.
+These measurements show remaining application ownership/publication cost; they
+do not establish performance equivalence. Phase distributions and original
+archives are retained with the report. They qualify that exact measured source,
+not subsequent GUI cleanup or packaging edits.
+
 Phase evidence identifies redundant completed dynamic-state reads in publication.
 The implementation now reuses the base step's refreshed velocity/sleep arrays,
 while still reading every authoritative transform and making detached copies.
@@ -180,8 +219,28 @@ is not useful solver parallelism.
 Original #835 totals remain **620 executions, 26 FAIL, 7 DEGRADED and 42
 CONTROL_INVALID**. New observations provide additive dispositions of identified
 failures. The complete #854 successor remains even where narrower controls pass.
+The [per-original-execution ledger](../../tools/rapier_production/HISTORICAL-DISPOSITIONS-42D.md)
+independently rereads all 1,542 executions from 12 original archives and retains
+all 200 originally nonpassing rows. Its exact seed, fixture, oracle, population,
+duration and engine matching identifies 44 freshly qualified corrections,
+36 newly detected controls, eight reproduced physical failures, eight unresolved
+degradations, 48 retained apparatus limitations and 56 original scopes not
+reexecuted. A passing current cold case at population 32 does not close an
+original request at population two. Original verdicts remain unchanged.
 Dynamic transverse-target and thin-wall CCD require separate applicability and
 failure records; fixed-target correction does not close all CCD.
+
+An isolated translation-only CCD refinement is retained on
+`integration/rapier-production-convergence-002-ccd-experiment`. It is not selected
+by the production build or runtime manifest. The raw required census improves
+from 432 to 555 passing observations out of 758, leaving 201 failures; rotating
+and initial-overlap controls retain their original behavior. Independent full
+trajectories explain why a flag-off fixed-wall arm changes: the selected backend
+already has an automatic fixed-target CCD path. Its frozen invalid/missed-control
+statuses are preserved. Mixed contact-cost results, including a 128-box total
+p95 increase from 5704.5 to 6143 microseconds, preclude a performance-equivalence
+claim. Hosted completion and narrower successful fixtures do not close the
+remaining CCD contract.
 
 ## Downstream adoption
 
