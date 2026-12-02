@@ -5,7 +5,7 @@ document-kind: contract
 canonical-for: [rapier-synthesis-owner-candidate]
 scope: Draft/HOLD synthesis decision, opt-in physics owner interface and qualification boundaries
 keywords: [Rapier, physics, generation, concurrency, reconstruction, ObjectShard, vehicles]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [../decisions/ADR-009-rapier-2d-rigid-body-backend.md, ../reference/level-saves-and-replay.md]
 ---
 
@@ -19,7 +19,25 @@ related-documents: [../decisions/ADR-009-rapier-2d-rigid-body-backend.md, ../ref
 
 R01 reproduced real scheduler dependency cycles that structured joins and unique task ownership alone did not eliminate. R03 established a plausible cross-platform 0.36.1 substitution, but not owner Windows desktop acceptance. R001 found an actual compound-shape removal collision defect in that candidate lineage. R02 established reconstruction contracts independent of opaque solver snapshots, while disproving exact continuation from pose/velocity/sleep alone. Together these findings favor improving the accepted ownership boundary.
 
-The opt-in `CyberRapierOwnedSession` derives from the current physics bridge and uses real PhysicsServer2D/Rapier spaces and scene bodies. The base adapter and selected native/Rapier binaries remain unchanged. Existing consumers do not automatically switch. A separate save-capture correction repairs a demonstrated host-boundary defect on this candidate branch.
+The opt-in `CyberRapierOwnedSession` derives from the current physics bridge and uses real PhysicsServer2D/Rapier spaces and scene bodies. The production-convergence successor preserves the selected backend line, adds the shared command and terrain-lifetime corrections below, and keeps ordinary consumers on an explicit compatibility route unless enabled. A separate save-capture correction preserves completed native response values across level copying.
+
+## Production convergence successor — 2 December 2026
+
+`can_advance()` supplies read-only admission before a host applies native responses or changes actor controls. It checks owner thread, initialization, live body membership, terrain completion, failed terrain installation and retirement. It neither consumes commands nor changes a physical or publication counter. The caller still owns the complete native/actor turn: a successful preflight alone does not mean an integration occurred.
+
+The value command interface additionally supports `impulse_at {body_id, impulse, offset}`, `force {body_id, force, torque}`, `force_at {body_id, force, offset}` and `torque {body_id, torque}`. Each record also carries its exact `kind`. Forces and torque apply for one fixed integration; producers resubmit sustained loads at each admitted turn. Offsets use world axes relative to body origin, matching PhysicsServer2D; they are neither absolute world points nor displacements from the centre of mass. Backend COM handling must therefore not be subtracted a second time. Existing `impulse`, `velocity` and `sleep` records retain their schemas. Complete validation and detached copying precede admission.
+
+`command_status()` separately reports accepted sequence, retained record count, dispatched sequence, completed step and published sequence/step. The legacy `applied_sequence` name continues to mean that the application call was dispatched. It is not a claim that the intended mechanical response occurred. Analytical direct-server witnesses and deliberate omitted/wrong-body/duplicate/linear-loss/angular-loss treatments qualify physical delivery independently.
+
+`capture_frontier()` refuses queued commands, active steps, retirement, uninstalled/failed terrain and incomplete publication. With no host record, the result explicitly covers only the physics session. Coupled capture requires an exact host attestation containing integer `generation`, `physics_step`, `native_tick` and boolean `native_pending`, `response_pending`, `material_pending`, `replacing`; mismatched identities or any pending flag refuse. This adapter cannot inspect a native worker through a boolean: the host must derive that attestation from its actual owner boundary. The API does not serialize solver caches or change existing save bytes.
+
+`initialize_compatibility`, `step_compatibility` and `shutdown_compatibility` delegate to the existing bridge without a second physics step. A compatibility initializer refuses an existing owned lease; a live owned session refuses compatibility stepping/retirement. Workbench integration owns the explicit opt-in selection and complete turn admission.
+
+Adapter initialization preserves pre-existing authoritative sleeping state after registering friction/CCD policy; it does not run a warm-up step. Terrain replacement allocates the changed shape set before detaching prior shapes. A partial shape/body allocation refuses while retaining old geometry, pending installation and any queued command. The caller can retry the same packet. Invalid rectangle dimensions and packets above 32,768 rectangles refuse. Exact unchanged rectangle identities remain reusable.
+
+`terrain_resource_accounting()` reports allocation and release-call counts, remaining registered resources, and unresolved per-resource release refusals. Release processing continues independently; repeated shutdown retries unresolved resources, and their presence prevents reinitialization. The executable refusal fixture demonstrates this contract without hiding failed resources. These records describe adapter custody and release calls; backend memory reclamation is a separate external measurement.
+
+Focused actual-engine regression is `godot/tests/test_rapier_production_ownership.gd`; it covers sleeping acquisition, compatibility exclusivity, observational preflight, pending native/command capture refusal, staged allocation recovery, exact physical impulse delivery after recovery, the rectangle cap and independent cleanup. Fresh source/platform receipts, the selected repaired backend and full application admission remain separate qualification gates. Original synthesis results below retain their original source scope.
 
 ## Evidence and alternatives
 

@@ -21,6 +21,51 @@ var _stepping: bool = false
 var _retire_requested: bool = false
 var _publication: Dictionary = {}
 var _last_outcome: Dictionary = {}
+var _compatibility_mode: bool = false
+var _published_sequence: int = 0
+
+
+# Existing Workbench consumers can retain the accepted bridge route while one
+# derived adapter adds opt-in ownership. These delegates never acquire a second
+# owner or call advance() implicitly. A live owned session cannot use them.
+func initialize_compatibility(space: RID, bodies: Array[RigidBody2D], body_sizes: PackedVector2Array) -> Error:
+	if not _on_owner_thread():
+		return ERR_UNAUTHORIZED
+	if _initialized or _stepping:
+		return ERR_ALREADY_IN_USE
+	var loop: MainLoop = Engine.get_main_loop()
+	if loop != null and (loop.get_meta(LEASES_META, {}) as Dictionary).has(space.get_id()):
+		return ERR_ALREADY_IN_USE
+	var error: Error = super.initialize(space, bodies, body_sizes)
+	if error == OK:
+		_compatibility_mode = true
+	return error
+
+
+func step_compatibility() -> Dictionary:
+	if not _on_owner_thread():
+		return {"accepted": false, "reason": "owner_thread"}
+	if not _compatibility_mode or not _initialized or _stepping:
+		return {"accepted": false, "reason": "compatibility_route"}
+	_stepping = true
+	super.step()
+	_stepping = false
+	if _retire_requested:
+		var completed_step: int = _manual_step_count
+		shutdown_compatibility()
+		return {"accepted": true, "reason": "retired_after_step", "step": completed_step, "retired": true}
+	return {"accepted": true, "reason": "stepped", "step": _manual_step_count}
+
+
+func shutdown_compatibility() -> void:
+	if not _on_owner_thread() or not _compatibility_mode:
+		return
+	if _stepping:
+		_retire_requested = true
+		return
+	super.shutdown()
+	_compatibility_mode = false
+	_retire_requested = false
 
 
 func initialize(space: RID, bodies: Array[RigidBody2D], body_sizes: PackedVector2Array) -> Error:
@@ -76,6 +121,8 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 	_applied_sequence = 0
 	_queued_at_usec = 0
 	_retire_requested = false
+	_compatibility_mode = false
+	_published_sequence = 0
 	_manual_step_count = 0
 	_sample_serial = 0
 	_last_result_snapshot_serial = -1
@@ -99,6 +146,8 @@ func submit_commands(envelope: Dictionary) -> Dictionary:
 		return {"accepted": false, "reason": "owner_thread"}
 	if not _initialized:
 		return _refuse_command("retired")
+	if _compatibility_mode:
+		return _refuse_command("compatibility_route")
 	if _stepping:
 		return _refuse_command("step_in_progress")
 	if not _live_members():
@@ -139,6 +188,32 @@ func submit_commands(envelope: Dictionary) -> Dictionary:
 					return _refuse_command("impulse")
 				admitted.append({"kind": "impulse", "slot": slot,
 					"impulse": Vector2(command.impulse), "torque": float(command.torque)})
+			"impulse_at":
+				if (not _exact_keys(command, ["kind", "body_id", "impulse", "offset"])
+						or not _bounded_vector(command.get("impulse"))
+						or not _bounded_vector(command.get("offset"))):
+					return _refuse_command("impulse_at")
+				admitted.append({"kind": "impulse_at", "slot": slot,
+					"impulse": Vector2(command.impulse), "offset": Vector2(command.offset)})
+			"force":
+				if (not _exact_keys(command, ["kind", "body_id", "force", "torque"])
+						or not _bounded_vector(command.get("force"))
+						or not _bounded_scalar(command.get("torque"))):
+					return _refuse_command("force")
+				admitted.append({"kind": "force", "slot": slot,
+					"force": Vector2(command.force), "torque": float(command.torque)})
+			"force_at":
+				if (not _exact_keys(command, ["kind", "body_id", "force", "offset"])
+						or not _bounded_vector(command.get("force"))
+						or not _bounded_vector(command.get("offset"))):
+					return _refuse_command("force_at")
+				admitted.append({"kind": "force_at", "slot": slot,
+					"force": Vector2(command.force), "offset": Vector2(command.offset)})
+			"torque":
+				if (not _exact_keys(command, ["kind", "body_id", "torque"])
+						or not _bounded_scalar(command.get("torque"))):
+					return _refuse_command("torque")
+				admitted.append({"kind": "torque", "slot": slot, "torque": float(command.torque)})
 			"velocity":
 				if (not _exact_keys(command, ["kind", "body_id", "linear", "angular"])
 						or not _bounded_vector(command.get("linear"))
@@ -166,20 +241,38 @@ func step() -> void:
 	advance()
 
 
-func advance() -> Dictionary:
+func can_advance() -> Dictionary:
+	# Read-only transaction preflight: a host must call this before applying a
+	# native response or changing actor controls. It neither retires members nor
+	# consumes command, native-response or completed-step authority.
 	if not _on_owner_thread():
 		return {"accepted": false, "reason": "owner_thread"}
 	if not _initialized:
 		return _refuse_command("retired")
+	if _compatibility_mode:
+		return _refuse_command("compatibility_route")
 	if _stepping:
 		return _refuse_command("step_in_progress")
 	if not _live_members():
-		shutdown()
 		return _refuse_command("retired_body")
 	# New consumers admit a complete terrain generation before commands/steps.
 	# This is a refusal, not a wait; the owner drains its bounded install budget.
 	if pending_hard_surface_chunks() > 0:
 		return _refuse_command("terrain_pending")
+	if not hard_surface_install_failure().is_empty():
+		return _refuse_command("terrain_install_failed")
+	if _retire_requested:
+		return _refuse_command("retirement_pending")
+	return {"accepted": true, "reason": "ready", "generation": _generation,
+		"target_step": _manual_step_count + 1, "command_count": _queued_commands.size()}
+
+
+func advance() -> Dictionary:
+	var admission: Dictionary = can_advance()
+	if not admission.get("accepted", false):
+		if admission.get("reason", "") == "retired_body":
+			shutdown()
+		return admission
 	_stepping = true
 	var latency_usec: int = 0
 	var count: int = _queued_commands.size()
@@ -204,8 +297,60 @@ func advance() -> Dictionary:
 	_last_outcome = {"accepted": true, "reason": "stepped", "generation": _generation,
 		"step": completed_step, "command_count": count, "command_latency_usec": latency_usec,
 		"publication_usec": Time.get_ticks_usec() - publication_start,
-		"applied_sequence": _applied_sequence}
+		"applied_sequence": _applied_sequence, "published_sequence": _published_sequence}
 	return _last_outcome.duplicate(true)
+
+
+func command_status() -> Dictionary:
+	if not _on_owner_thread():
+		return {}
+	return {"generation": _generation, "accepted_sequence": _accepted_sequence,
+		"retained_count": _queued_commands.size(), "dispatched_sequence": _applied_sequence,
+		"published_sequence": _published_sequence, "completed_step": _manual_step_count,
+		"published_step": int(_publication.get("step", -1)), "retired": not _initialized,
+		"effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness"}
+
+
+func capture_frontier(host_boundary: Dictionary = {}) -> Dictionary:
+	# This reports the authority that this adapter actually owns. A coupled host
+	# must supply its live native/material boundary; an omitted record never
+	# certifies the native World or pending contact-response state.
+	if not _on_owner_thread():
+		return {"ok": false, "reason": "owner_thread"}
+	var result: Dictionary = {"ok": false, "reason": "", "generation": _generation,
+		"physics_step": _manual_step_count, "published_step": int(_publication.get("step", -1)),
+		"commands_pending": not _queued_commands.is_empty(),
+		"terrain_pending": pending_hard_surface_chunks() > 0,
+		"scope": "physics_session_only" if host_boundary.is_empty() else "coupled_host_attestation"}
+	var admission: Dictionary = can_advance()
+	if not admission.get("accepted", false):
+		result.reason = admission.get("reason", "unavailable")
+	elif result.commands_pending:
+		result.reason = "commands_pending"
+	elif int(result.published_step) != _manual_step_count or _published_sequence != _applied_sequence:
+		result.reason = "publication_pending"
+	elif not host_boundary.is_empty():
+		var required: Array = ["generation", "physics_step", "native_tick", "native_pending",
+			"response_pending", "material_pending", "replacing"]
+		if not _exact_keys(host_boundary, required):
+			result.reason = "host_boundary_schema"
+		else:
+			for key: String in ["generation", "physics_step", "native_tick"]:
+				if typeof(host_boundary[key]) != TYPE_INT or int(host_boundary[key]) < 0:
+					result.reason = "host_boundary_counter"
+			if result.reason == "" and (host_boundary.generation != _generation
+					or host_boundary.physics_step != _manual_step_count):
+				result.reason = "stale_host_boundary"
+			for key: String in ["native_pending", "response_pending", "material_pending", "replacing"]:
+				if result.reason != "":
+					break
+				if typeof(host_boundary[key]) != TYPE_BOOL:
+					result.reason = "host_boundary_flag"
+				elif host_boundary[key]:
+					result.reason = key
+			result["host_boundary"] = host_boundary.duplicate(true)
+	result.ok = result.reason == ""
+	return result
 
 
 func observe() -> Dictionary:
@@ -221,6 +366,9 @@ func outcome() -> Dictionary:
 
 func shutdown() -> void:
 	if not _on_owner_thread():
+		return
+	if _compatibility_mode:
+		shutdown_compatibility()
 		return
 	if _stepping:
 		# Query-flush signals can request teardown. Retire in this owner turn
@@ -262,6 +410,7 @@ func _publish() -> void:
 		values[offset + 7] = _body_sizes[slot].x
 		values[offset + 8] = _body_sizes[slot].y
 		values[offset + 9] = 1.0 if _sleeping[slot] else 0.0
+	_published_sequence = _applied_sequence
 	_publication = {"schema": 1, "generation": _generation, "step": _manual_step_count,
 		"retired": false, "body_ids": _logical_ids.duplicate(), "states": values,
 		"stride": OBSERVATION_STRIDE, "fixed_delta": fixed_delta(),
@@ -275,6 +424,25 @@ func _apply_command(command: Dictionary) -> void:
 			PhysicsServer2D.body_apply_central_impulse(rid, command.impulse)
 			PhysicsServer2D.body_apply_torque_impulse(rid, command.torque)
 			if command.impulse != Vector2.ZERO or command.torque != 0.0:
+				PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
+		"impulse_at":
+			# Godot's offset uses world axes relative to the body origin. The
+			# backend accounts for COM; callers must not subtract COM twice.
+			PhysicsServer2D.body_apply_impulse(rid, command.impulse, command.offset)
+			if command.impulse != Vector2.ZERO:
+				PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
+		"force":
+			PhysicsServer2D.body_apply_central_force(rid, command.force)
+			PhysicsServer2D.body_apply_torque(rid, command.torque)
+			if command.force != Vector2.ZERO or command.torque != 0.0:
+				PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
+		"force_at":
+			PhysicsServer2D.body_apply_force(rid, command.force, command.offset)
+			if command.force != Vector2.ZERO:
+				PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
+		"torque":
+			PhysicsServer2D.body_apply_torque(rid, command.torque)
+			if command.torque != 0.0:
 				PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
 		"velocity":
 			PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, command.linear)
