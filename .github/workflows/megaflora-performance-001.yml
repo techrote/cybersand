@@ -17,7 +17,9 @@ concurrency:
 # Draft/HOLD evaluator only. Source gates and target builds may run concurrently.
 # Owner artifacts still require successful source gates, actual target-OS and
 # delivered-ZIP graphical execution; a failed gate cannot be bypassed by a build.
-# Experimental gallery only: no runtime publisher, Ready promotion or main merge.
+# Historical research/scouting lanes remain evaluator-only. The cumulative
+# integration publisher requires all gates, explicit request and source lease.
+# No Ready promotion or main merge is performed.
 # A failed performance gate remains visible in the independently extracted ZIP.
 env:
   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
@@ -32,6 +34,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
+      publish_runtimes: ${{ steps.publication_request.outputs.enabled }}
       run_native_timing: ${{ steps.registration.outputs.run_native_timing }}
       artifact_attempt: ${{ steps.registration.outputs.attempt }}
     steps:
@@ -40,6 +43,10 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Read explicit cumulative runtime publication request
+        if: github.ref == 'refs/heads/integration/material-renaissance-convergence-002'
+        id: publication_request
+        run: python3 tools/material_convergence/publication.py request-enabled --source-sha "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
       - name: Bind execution source separately from delivery source
         id: registration
         run: |
@@ -841,5 +848,263 @@ jobs:
         with:
           name: material-convergence-002-admission-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/admission/
+          if-no-files-found: error
+          retention-days: 90
+
+  material-runtime-publication:
+    name: Publish qualified cumulative development runtimes under source lease
+    needs: [registration, material-admission-register]
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/integration/material-renaissance-convergence-002' &&
+      needs.registration.outputs.publish_runtimes == 'true' &&
+      needs.material-admission-register.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+      - name: Authenticate publication scope and repeat all current-source admission checks
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/material_convergence/publication.py check-source --source-sha "$GITHUB_SHA"
+          python3 -m unittest discover -s tools/material_convergence -p 'test_*.py' -q
+          python3 tools/material_convergence/collect.py --output evidence/runtime-publication/admission --enforce
+          git lfs install --local
+      - name: Select immutable artifact IDs from authenticated producer attempts
+        id: artifacts
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path('tools/material_convergence').resolve()))
+          import publication
+          root = Path('evidence/runtime-publication/admission')
+          snapshots = sorted(root.glob('attempt-*.json'), key=lambda p: int(p.stem.split('-')[1]))
+          register = publication.verify_admission(publication.read(root / 'admission-register.json'),
+              os.environ['GITHUB_SHA'], [publication.read(p) for p in snapshots], [])
+          selected = {row['id']: row['selected_observation'] for row in register['requirements']
+                      if row.get('selected_observation') is not None}
+          mapping = {
+              'source': ('native-materials', 'source'),
+              'performance': ('material-retention', 'performance'),
+              'linux': ('linux-application', 'linux'),
+              'windows_build': ('windows-build', 'windows-build'),
+              'windows_application': ('windows-application', 'windows-application'),
+              'owner_windows': ('windows-assembly', 'owner-windows'),
+              'windows_evidence': ('windows-assembly', 'windows-evidence'),
+              'independent_windows': ('windows-independent-extraction', 'independent-windows'),
+          }
+          rows = {}
+          for output, (gate, kind) in mapping.items():
+              observation = selected[gate]
+              name = (f"megaflora-performance-001-{kind}-{os.environ['GITHUB_SHA']}-"
+                      f"{os.environ['GITHUB_RUN_ID']}-{observation['run_attempt']}")
+              found = [item for item in observation['artifacts'] if item['name'] == name]
+              publication.custody.require(len(found) == 1, 'Ambiguous selected artifact: ' + name)
+              rows[output] = found[0]
+          matched = [row['artifacts'][0] for key, row in selected.items() if key.startswith('matched-')]
+          publication.custody.require(len(matched) == 7, 'Missing complete matched family inventory')
+          all_rows = list(rows.values()) + matched
+          publication.custody.require(len({row['id'] for row in all_rows}) == len(all_rows), 'Artifact ID alias')
+          Path('evidence/runtime-publication/selected-artifacts.json').write_text(
+              json.dumps({'source_commit': os.environ['GITHUB_SHA'], 'run_id': os.environ['GITHUB_RUN_ID'],
+                          'consumer_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                          'artifacts': rows, 'matched': matched}, indent=2, sort_keys=True) + '\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              for key, row in rows.items():
+                  output.write(f"{key}_id={row['id']}\n")
+              output.write('matched_ids=' + ','.join(str(row['id']) for row in matched) + '\n')
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.source_id }}
+          path: build/publication/source
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.performance_id }}
+          path: build/publication/performance
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.linux_id }}
+          path: build/publication/linux
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.windows_build_id }}
+          path: build/publication/windows-build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.windows_application_id }}
+          path: build/publication/windows-application
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.owner_windows_id }}
+          path: build/publication/owner-windows
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.windows_evidence_id }}
+          path: build/publication/windows-evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.independent_windows_id }}
+          path: build/publication/independent-windows
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.matched_ids }}
+          path: build/publication/matched
+          merge-multiple: false
+      - name: Revalidate complete downloaded evidence and stage only four qualified runtime paths
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, subprocess, sys
+          from pathlib import Path
+          base = Path('build/publication')
+          admission = Path('evidence/runtime-publication/admission')
+          command = [sys.executable, 'tools/material_convergence/publication.py', 'stage',
+              '--source-sha', os.environ['GITHUB_SHA'],
+              '--source-bundle', str(base / 'source'), '--performance', str(base / 'performance'),
+              '--linux-bundle', str(base / 'linux'), '--windows-candidate', str(base / 'windows-build'),
+              '--windows-evidence', str(base / 'windows-application'),
+              '--windows-archive', str(base / 'owner-windows/CyberSand-Megaflora-Performance-001-Windows.zip'),
+              '--relocated-evidence', str(base / 'windows-evidence/relocated-package'),
+              '--independent-evidence', str(base / 'independent-windows/evidence/independent-windows'),
+              '--admission', str(admission / 'admission-register.json')]
+          for path in sorted(admission.glob('attempt-*.json'), key=lambda p: int(p.stem.split('-')[1])):
+              command += ['--snapshot', str(path)]
+          reports = sorted((base / 'matched').glob('*/report.json'))
+          if len(reports) != 7:
+              raise ValueError('Expected seven separate selected matched artifacts')
+          for path in reports:
+              command += ['--matched', str(path)]
+          subprocess.run(command, check=True)
+          PY
+          git add -- \
+            godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            godot/addons/cybersand_native/runtime-provenance.linux.json \
+            godot/addons/cybersand_native/runtime-provenance.json
+          python3 tools/material_convergence/publication.py check-index --source-sha "$GITHUB_SHA"
+          git diff --cached --check
+          git diff --exit-code
+      - name: Commit and publish under the unchanged qualified-source lease
+        id: publish
+        run: |
+          set -euo pipefail
+          python3 tools/material_convergence/publication.py check-source --source-sha "$GITHUB_SHA"
+          python3 tools/material_convergence/publication.py check-index --source-sha "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build(materials): publish qualified cumulative development runtimes'
+          publication_commit=$(git rev-parse HEAD)
+          test "$(git rev-list --parents -n 1 HEAD)" = "$publication_commit $GITHUB_SHA"
+          git push --force-with-lease="refs/heads/integration/material-renaissance-convergence-002:$GITHUB_SHA" \
+            origin HEAD:refs/heads/integration/material-renaissance-convergence-002
+          echo "published_commit=$publication_commit" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          published = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          Path('evidence/runtime-publication/published-commit.json').write_text(json.dumps({
+              'qualified_source': os.environ['GITHUB_SHA'], 'published_commit': published,
+              'disposition': 'Draft/HOLD', 'physical_owner_acceptance': 'PENDING'
+          }, indent=2) + '\n')
+          PY
+      - name: Independently check out the exact published commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.publish.outputs.published_commit }}
+          fetch-depth: 0
+          path: build/publication/fresh
+          lfs: false
+      - name: Materialize the exact published native objects with retained acquisition receipts
+        env:
+          PUBLISHED_COMMIT: ${{ steps.publish.outputs.published_commit }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYLFS'
+          import os, subprocess, sys
+          from pathlib import Path
+          fresh = Path('build/publication/fresh').resolve()
+          sys.path.insert(0, str(fresh / 'tools/ci'))
+          from check_swarm_runtime import ARTIFACTS
+          tracked = subprocess.check_output(['git', '-C', str(fresh), 'ls-files', '-z', 'godot/addons', 'godot/tools']).decode().split('\0')
+          paths = [path for path in tracked if path.endswith(('.dll', '.so', '.dylib', '.wasm')) or
+                   '.framework/libgodot_rapier.' in path or path in ARTIFACTS.values()]
+          if not paths:
+              raise ValueError('Fresh repository has no required runtime inventory')
+          command = [sys.executable, str(fresh / 'tools/ci/materialize_lfs.py'), '--root', str(fresh),
+                     '--expected-source', os.environ['PUBLISHED_COMMIT'], '--output', 'evidence/runtime-publication/fresh-lfs']
+          for path in paths:
+              command += ['--include', path]
+          subprocess.run(command, check=True)
+          PYLFS
+      - name: Authenticate fresh published bytes, full build inputs and provenance
+        working-directory: build/publication/fresh
+        env:
+          PUBLISHED_COMMIT: ${{ steps.publish.outputs.published_commit }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path('tools/material_convergence').resolve()))
+          import publication as p
+          source, published = os.environ['GITHUB_SHA'], os.environ['PUBLISHED_COMMIT']
+          git = p.engine.git
+          p.custody.require(git('rev-parse', 'HEAD').decode().strip() == published, 'Fresh checkout differs')
+          p.custody.require(git('rev-list', '--parents', '-n', '1', published).decode().strip() == published + ' ' + source,
+                            'Published commit is not the single qualified-source child')
+          allowed = set(p.engine.RUNTIMES.values()) | set(p.engine.MANIFESTS.values())
+          changed = set(git('diff-tree', '--no-commit-id', '--name-only', '-r', published).decode().splitlines())
+          p.custody.require(changed.issubset(allowed) and set(p.engine.MANIFESTS.values()).issubset(changed),
+                            'Published commit modified other paths')
+          ledgers = p.input_ledgers(source)
+          runtimes = {}
+          for platform, relative in p.engine.RUNTIMES.items():
+              manifest_path = p.ROOT / p.engine.MANIFESTS[platform]
+              manifest = p.read(manifest_path)
+              identity = p.engine.runtime_identity(p.ROOT / relative, platform)
+              pointer = git('show', published + ':' + relative)
+              match = re.fullmatch(rb'version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n', pointer)
+              p.custody.require(match is not None and match[1].decode() == identity['sha256'] and
+                                int(match[2]) == identity['size'], 'Fresh LFS bytes differ from committed pointer')
+              p.custody.require(all(manifest.get(key) == value for key, value in (identity | ledgers).items()) and
+                                manifest.get('source_commit') == source and manifest.get('build_commit') == source and
+                                manifest.get('source_tree') == git('rev-parse', source + '^{tree}').decode().strip() and
+                                manifest.get('status') == 'validated-development-runtime', 'Fresh runtime provenance differs')
+              p.custody.require(git('show', published + ':' + p.engine.MANIFESTS[platform]) == manifest_path.read_bytes(),
+                                'Fresh provenance differs from committed manifest')
+              runtimes[platform] = identity | {'manifest_sha256': p.custody.sha(manifest_path)}
+          receipt = {'schema': 'cybersand.material-convergence.fresh-publication.v1', 'status': 'passed',
+                     'source_commit': source, 'published_commit': published, 'runtimes': runtimes,
+                     'source_input_count': len(ledgers['source_inputs']), 'build_input_count': len(ledgers['build_inputs']),
+                     'disposition': 'Draft/HOLD', 'physical_owner_acceptance': 'PENDING'}
+          destination = Path(os.environ['GITHUB_WORKSPACE']) / 'evidence/runtime-publication/fresh-verification.json'
+          destination.write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+          print(json.dumps(receipt, sort_keys=True))
+          PY
+          git diff --exit-code HEAD
+      - name: Validate the fully materialized repository identity without scope reduction
+        run: |
+          set -euo pipefail
+          python3 build/publication/fresh/tools/ci/check_repository.py --root build/publication/fresh --require-materialized > evidence/runtime-publication/fresh-repository-identity.json
+      - name: Retain the complete publication and fresh-materialization receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-convergence-002-publication-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/runtime-publication/
           if-no-files-found: error
           retention-days: 90
