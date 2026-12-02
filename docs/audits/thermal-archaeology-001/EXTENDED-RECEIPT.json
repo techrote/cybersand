@@ -1,0 +1,189 @@
+{
+  "schema": "thermal-extended-v1",
+  "scope": "isolated experimental laws, not native",
+  "checks": [
+    {
+      "name": "remainder custody resolves two-quantum stall",
+      "pass": true,
+      "with_remainder": [
+        100,
+        100
+      ],
+      "without_remainder": [
+        101,
+        99
+      ],
+      "residual": 0
+    },
+    {
+      "name": "rod continuum convergence",
+      "pass": true,
+      "convergence": [
+        {
+          "n": 16,
+          "steps": 41,
+          "time": 0.02001953125,
+          "rmse": 0.009251951518178718
+        },
+        {
+          "n": 32,
+          "steps": 164,
+          "time": 0.02001953125,
+          "rmse": 0.0023050696404014444
+        },
+        {
+          "n": 64,
+          "steps": 655,
+          "time": 0.019989013671875,
+          "rmse": 0.0005750686600592622
+        },
+        {
+          "n": 128,
+          "steps": 2621,
+          "time": 0.01999664306640625,
+          "rmse": 0.0001437803591754645
+        }
+      ]
+    },
+    {
+      "name": "staggered disjoint edges conserve",
+      "pass": true,
+      "face_ratio": 0.25,
+      "rmse": 0.3046790129237221,
+      "max_x_reflection_error": 1.9091796875
+    },
+    {
+      "name": "tile sparse exact halo and dense parity",
+      "pass": true,
+      "tiles": 6,
+      "faces": 134144,
+      "payload_bytes": 12288
+    },
+    {
+      "name": "sparse tile crossover parity 0.01",
+      "pass": true,
+      "actual_initial_active": 625
+    },
+    {
+      "name": "sparse tile crossover parity 0.1",
+      "pass": true,
+      "actual_initial_active": 6400
+    },
+    {
+      "name": "sparse tile crossover parity 0.5",
+      "pass": true,
+      "actual_initial_active": 32761
+    },
+    {
+      "name": "sparse tile crossover parity 1",
+      "pass": true,
+      "actual_initial_active": 65536
+    },
+    {
+      "name": "conductive latent heat repeated cycling exact ledger",
+      "pass": true,
+      "phase": [
+        {
+          "cycle": 0,
+          "bath": 800,
+          "liquid_equiv": 9.53828125,
+          "temperature": 757.123046875,
+          "ledger_residual": 0
+        },
+        {
+          "cycle": 0,
+          "bath": 100,
+          "liquid_equiv": 0,
+          "temperature": 122.1572265625,
+          "ledger_residual": 0
+        },
+        {
+          "cycle": 1,
+          "bath": 800,
+          "liquid_equiv": 11.223271484375,
+          "temperature": 761.791015625,
+          "ledger_residual": 0
+        },
+        {
+          "cycle": 1,
+          "bath": 100,
+          "liquid_equiv": 0.4365592447916667,
+          "temperature": 128.72265625,
+          "ledger_residual": 0
+        },
+        {
+          "cycle": 2,
+          "bath": 800,
+          "liquid_equiv": 12.5955078125,
+          "temperature": 764.7509765625,
+          "ledger_residual": 0
+        },
+        {
+          "cycle": 2,
+          "bath": 100,
+          "liquid_equiv": 2.8769140625,
+          "temperature": 129.0166015625,
+          "ledger_residual": 0
+        }
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "fraction": 0.01,
+      "initial_active": 625,
+      "dense_ms": 66,
+      "tile_ms": 4,
+      "dense_faces": 391680,
+      "tile_faces": 6144,
+      "allocated_tiles_after": 4,
+      "tile_value_payload_bytes": 8192
+    },
+    {
+      "fraction": 0.1,
+      "initial_active": 6400,
+      "dense_ms": 67,
+      "tile_ms": 32,
+      "dense_faces": 391680,
+      "tile_faces": 49152,
+      "allocated_tiles_after": 36,
+      "tile_value_payload_bytes": 73728
+    },
+    {
+      "fraction": 0.5,
+      "initial_active": 32761,
+      "dense_ms": 68,
+      "tile_ms": 172,
+      "dense_faces": 391680,
+      "tile_faces": 221184,
+      "allocated_tiles_after": 144,
+      "tile_value_payload_bytes": 294912
+    },
+    {
+      "fraction": 1,
+      "initial_active": 65536,
+      "dense_ms": 69,
+      "tile_ms": 263,
+      "dense_faces": 391680,
+      "tile_faces": 391680,
+      "allocated_tiles_after": 256,
+      "tile_value_payload_bytes": 524288
+    }
+  ],
+  "negative": [
+    {
+      "name": "truncation can permanently pin small gradients",
+      "difference": 2,
+      "scope": "single-face demonstration; no graph-wide rounding qualification"
+    },
+    {
+      "name": "staggered split introduces orientation/phase error",
+      "max_reflection_error": 1.9091796875
+    }
+  ],
+  "totals": {
+    "checks": 9,
+    "failures": 0
+  },
+  "execution_environment": "JavaScript isolate, millisecond wall time; not native runtime"
+}

@@ -1,0 +1,77 @@
+name: Thermal archaeology — isolated research
+on:
+  push:
+    branches: [research/thermal-archaeology-001]
+    paths:
+      - 'tools/thermal_archaeology/**'
+      - '.github/workflows/thermal-archaeology-001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: thermal-archaeology-001-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  numerical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Run numerical candidates and preserve actual plots
+        run: |
+          set -euo pipefail
+          mkdir -p build/thermal-archaeology
+          git rev-parse HEAD > build/thermal-archaeology/checkout.txt
+          node --version > build/thermal-archaeology/node-version.txt
+          sha256sum tools/thermal_archaeology/lab.cjs tools/thermal_archaeology/extended.cjs > build/thermal-archaeology/source.sha256
+          node tools/thermal_archaeology/lab.cjs build/thermal-archaeology
+          node tools/thermal_archaeology/extended.cjs > build/thermal-archaeology/extended-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: thermal-numerical-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/thermal-archaeology/
+          if-no-files-found: error
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Compile source-matched native probe and existing coordinator suite
+        run: |
+          set -euo pipefail
+          out=build/thermal-native
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/checkout.txt"
+          git ls-files -z native/include native/src tools/thermal_archaeology/native_probe.cpp native/tests/test_object_shard_coordinator.cpp | xargs -0 sha256sum > "$out/sources.sha256"
+          g++-13 --version > "$out/compiler.txt"
+          flags=(-std=c++20 -O1 -g -pthread -Wall -Wextra -Wpedantic -I native/include)
+          objects=()
+          for unit in world material_rules scheduler_geometry settled_world_discovery object_shard object_shard_coordinator; do
+            g++-13 "${flags[@]}" -c "native/src/$unit.cpp" -o "$out/$unit.o" 2>&1 | tee "$out/build-$unit.log"
+            objects+=("$out/$unit.o")
+          done
+          g++-13 "${flags[@]}" tools/thermal_archaeology/native_probe.cpp "${objects[@]}" -o "$out/probe" 2>&1 | tee "$out/build-probe.log"
+          g++-13 "${flags[@]}" native/tests/test_object_shard_coordinator.cpp "${objects[@]}" -o "$out/coordinator" 2>&1 | tee "$out/build-coordinator.log"
+          sha256sum "$out/probe" "$out/coordinator" > "$out/binaries.sha256"
+      - name: Observe actual World and coordinator thermal tuples
+        run: |
+          set -euo pipefail
+          timeout 300 build/thermal-native/probe > build/thermal-native/probe.jsonl 2> build/thermal-native/probe.stderr
+          tail -n 1 build/thermal-native/probe.jsonl
+      - name: Execute inherited ownership continuity controls
+        if: always()
+        run: |
+          set -euo pipefail
+          test -x build/thermal-native/coordinator
+          timeout 300 build/thermal-native/coordinator 2>&1 | tee build/thermal-native/coordinator.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: thermal-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/thermal-native/
+          if-no-files-found: error
