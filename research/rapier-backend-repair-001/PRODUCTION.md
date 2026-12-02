@@ -51,6 +51,25 @@ Retirement must invalidate the view and remove the retired object from queries.
 Raw microsecond samples are retained; correctness has no performance threshold.
 Timing from concurrent correctness campaigns is not an isolated comparison.
 
+The subsequent isolated ABBA comparison used four processes per backend at
+each population, 576 first refreshes and 4,608 unchanged refreshes in total.
+Every physical and snapshot-byte oracle passed. The retained distributions in
+`production-query-evidence.json` compare cumulative donor library `0ef754be…`
+with production library `902f32a5…` under the same pinned engine and fixture:
+
+| Colliders | Unchanged p50, donor → production (µs) | Unchanged p95 (µs) | Unchanged p99 (µs) | First refresh p50 (µs) |
+| --- | --- | --- | --- | --- |
+| 32 | 6 → 1 | 7 → 1 | 30 → 2 | 8 → 9 |
+| 256 | 48 → 1 | 84 → 1 | 140 → 2 | 61 → 63 |
+| 1,024 | 234 → 1 | 364 → 2 | 440 → 4 | 270.5 → 287 |
+
+These are explicit query-refresh costs, not coupled throughput or rendering
+FPS. Samples below the timer's one-microsecond resolution are retained as zero;
+they do not establish zero execution cost. The remaining first-refresh cost
+still scales with collider population. Reproduce with `query_reuse_compare.py`
+using `--godot`, `--baseline`, `--candidate` (the build-artifact directory), and
+a new `--output` directory.
+
 ## Publishing completed solved contacts
 
 The retained adversarial machinery reduction distinguishes physical impact from
@@ -88,6 +107,25 @@ cast alone would not repair conservative candidate discovery or ensure a
 reciprocal contact response after the target finishes its step. This limitation
 is retained in the failure ledger; no speed cap, enlarged geometry, or extra
 solver substeps are introduced to hide it.
+
+An additional parameter study executes the frozen #854 flight script and
+reader unchanged: 20 specimens per process, two repeats at six allowed-error
+treatments, for 240 observations and 2,880 manual integration steps. The actual
+registered setting is read back, every other solver setting must stay equal,
+and the default/explicit-default physical traces must match. All apparatus
+checks passed; every missing-barrier and disabled-CCD control was detected.
+The original-size fixed/kinematic/dynamic penetration failures remained at
+every treatment. Reducing normalized allowed error to 0.001 additionally broke
+the previously passing tiny-shape cases. Both-bullet exclusion remained
+visible. This rejects a global error-setting adjustment as a closure claim.
+`production-ccd-parameter-evidence.json` records source/runtime identities,
+individual dispositions and exact raw-receipt hashes. The source-level cause
+of each trajectory remains a separate question from this parameter result.
+
+```sh
+python3 research/rapier-backend-repair-001/ccd_parameter_study.py \
+  --godot GODOT --backend BACKEND --output CCD_STUDY
+```
 
 An earlier local apparatus attempted 60,000 units/second, above the runtime's
 40,000 cap, and did not reach its intended target in the one-step horizon. Its
@@ -168,7 +206,18 @@ python3 research/rapier-backend-repair-001/core_lifetime.py \
 Pass the same `--target-cache PATH` if the original build used one. The runner
 checks exact source and dependency identities before compilation, requires a
 complete positive/retained-owner census, and verifies that the probe did not
-change the runtime library or lock. This executable is not shipped as Godot.
+change the runtime library or lock. The admitted source and actual executable
+are retained with the receipt for independent archive verification. This
+executable is not shipped as Godot.
+
+Hosted run 46833415254 exposed an apparatus admission error on Windows: default
+Git checkout converted this directory's Rust fixture to CRLF, so its strict
+comparison to the committed LF blob refused before compilation. The failed
+receipt remains failed and contains no lifetime observations. A scoped
+`.gitattributes` rule now preserves exact LF Rust bytes on Windows; the byte
+comparison was not relaxed. The corresponding Linux lifetime witness passed.
+Backend construction and the 162/128 actual-engine campaigns had completed on
+both hosts before the Windows apparatus refusal.
 
 `tools/rapier_backend_resource/production_churn.py` runs the original #856
 `churn.gd` and `monitor.py` unchanged against the qualified cumulative backend
@@ -193,7 +242,52 @@ possible explanations. The worker argument preserves a request label, not a
 supported selected-addon setting. Present threads or sampled CPU progress do
 not establish useful solver participation.
 
+The first local campaign passed all eight processes. A subsequent 96-cycle,
+1,024-body ABBA completed all 384 physical World lifetimes but failed resource
+admission because one control's live phase had only one sampled observation;
+the frozen reader requires two. Its complete raw output remains retained.
+The full ABBA was repeated with a 25 ms external sampler instead of 50 ms,
+without changing physical work, observation holds, or the required phase census.
+That separate repeat passed: 384 Worlds and 393,216 admitted body lifetimes.
+
+Across the valid long repeat, every retired-phase median returned to 13
+threads. Sixteen-cycle retained-RSS medians rose by 2.99/3.69 MB for the two
+donor processes and 5.44/2.82 MB for the two production processes from the first
+to final block. Changes between the final two blocks were 0.006/0.268 MB for
+the donor and 0.539/0.238 MB for production. The larger first production repeat
+is retained. These finite-lifetime observations show slowing growth, without
+proving either an allocation leak or universal reclamation. The raw-core weak
+ownership witness supplies a different, scoped payload-release measurement.
+`production-resource-evidence.json` keeps the complete process identities,
+summary hashes, sampled retention summaries and failed-campaign disposition.
+
+Use `--counts 1024 --cycles 96 --sample-seconds 0.025` to reproduce the long
+resource campaign. Changing external sample cadence cannot turn an already
+invalid historical process into a valid one.
+
 `resource-donor-consumption.json` records the intact completed Linux and Windows
 donor resource campaigns from run 46792623677. Each had 112 instrumented coupled
 processes, 28 paired profiles and 192 additional World lifetimes. Those original
 runtime identities remain distinct from subsequent production repairs.
+
+## Independent hosted archive admission
+
+`audit_hosted.py` reads a retained original ZIP without replacing its bytes. It
+checks the pinned archive digest and member CRCs, exact Git source/tree, selected
+build lock and patch identities, all archived runtime/log hashes, compiler and
+engine attribution. It then recomputes all 162 original and 128 supplemental
+physical oracles from raw stdout with source-matched readers. Exploratory CCD
+failures remain separate from the 108 required mass/query passes. Core lifetime
+results, negative controls and any archived executable are checked independently.
+
+```sh
+python3 research/rapier-backend-repair-001/audit_hosted.py \
+  --archive ORIGINAL_ZIP --archive-sha256 ARTIFACT_DIGEST \
+  --expected-source SOURCE_SHA --platform windows --run-id RUN \
+  --artifact-id ARTIFACT --output NEW_AUDIT_JSON
+```
+
+The a8949036 Linux archive passed this audit. Its Windows counterpart correctly
+refused the unexecuted lifetime gate described above; a deliberate wrong-digest
+control also refused. An archive audit is distinct from fresh engine execution
+and from the owner's physical graphical acceptance.
