@@ -62,6 +62,24 @@ class ComparativeAdmission(unittest.TestCase):
             self.assertTrue(all(pair[0][3] == pair[1][3] for pair in pairs))
             self.assertTrue(all({row[1] for row in pair} == set(self.configurations) for pair in pairs))
 
+    def test_native_change_cannot_invalidate_or_manufacture_unrelated_backend_pair(self):
+        rows = copy.deepcopy(self.rows)
+        cumulative = [dict(row, configuration=matrix.CUMULATIVE_CONFIGURATION,
+                           trace_sha256="corrected native torque", transaction_steps_per_second=999999.0)
+                      for row in self.rows if row["configuration"] == self.configurations[-1]]
+        configurations = self.configurations + (matrix.CUMULATIVE_CONFIGURATION,)
+        result = matrix.summarize(rows + cumulative, self.profiles, configurations, 8)["w1-witness"]
+        self.assertTrue(result["all_pass"])
+        self.assertFalse(result["all_traces_exact"])
+        self.assertEqual(result["comparisons"]["backend_on_owned"]["paired_semantic_ratios"], [1.0] * 8)
+        self.assertFalse(result["comparisons"]["native_on_owned_repaired"]["timing_comparable"])
+        self.assertNotIn("semantic_throughput_ratio", result["comparisons"]["native_on_owned_repaired"])
+        cumulative[-1]["status"] = "fail"
+        result = matrix.summarize(rows + cumulative, self.profiles, configurations, 8)["w1-witness"]
+        self.assertFalse(result["all_pass"])
+        self.assertTrue(result["comparisons"]["backend_on_owned"]["timing_comparable"])
+        self.assertFalse(result["comparisons"]["native_on_owned_repaired"]["physical_results_pass"])
+
 
 if __name__ == "__main__":
     unittest.main()

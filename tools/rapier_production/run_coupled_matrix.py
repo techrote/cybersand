@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Source-bound four-way native/Rapier comparison with full latency distributions.
+"""Source-bound native/Rapier comparisons with full latency distributions.
 
 The unchanged synthesis probe exercises accepted-main legacy and candidate owned
-sources with both selected and authenticated repaired libraries. Each profile
-runs in two independent processes per configuration in opposite traversal order.
+sources with selected and repaired libraries, plus an optional cumulative native
+candidate. Repeated processes use balanced blocked or interleaved traversal.
 These are headless application-shaped proxies, never graphical application FPS.
 """
 from __future__ import annotations
@@ -24,6 +24,8 @@ import run_candidate_adversarial as admission
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGURATIONS = ("main-legacy-selected", "main-legacy-repaired", "candidate-owned-selected", "candidate-owned-repaired")
+CUMULATIVE_CONFIGURATION = "candidate-owned-cumulative"
+AVAILABLE_CONFIGURATIONS = CONFIGURATIONS + (CUMULATIVE_CONFIGURATION,)
 ORDER = CONFIGURATIONS + tuple(reversed(CONFIGURATIONS))
 
 
@@ -60,7 +62,7 @@ def project_inventory(root):
             if p.is_file() and ".godot" not in p.relative_to(root).parts and p.suffix in (".gd", ".gdextension", ".godot", ".json", ".so", ".dll")}
 
 
-def stage(source, candidate, destination, repaired, build):
+def stage(source, candidate, destination, repaired, build, native_build=None):
     project = destination / "godot"
     def ignore(directory, names):
         return [".godot"] if ".godot" in names else []
@@ -97,6 +99,11 @@ def stage(source, candidate, destination, repaired, build):
         binary.unlink()  # May be hardlinked to selected source bytes.
         shutil.copy2(build["library"], binary)
         admission.require(admission.digest(binary) == build["runtime_sha256"], "Staged backend mismatch")
+    if native_build is not None:
+        binary = project / native_build["runtime_path"]
+        binary.unlink()
+        shutil.copy2(native_build["library"], binary)
+        admission.require(admission.digest(binary) == native_build["runtime_sha256"], "Staged native candidate mismatch")
     return {"source": admission.git(source, "rev-parse", "HEAD"), "parser_overlays": overlays,
             "probe_sha256": admission.digest(probe), "inputs": project_inventory(destination)}
 
@@ -106,13 +113,14 @@ def summarize(records, profiles, configurations=CONFIGURATIONS, repetitions=2):
     for profile in profiles:
         key = "w%d-%s" % (profile["workers"], profile["id"])
         groups = {name: [r for r in records if r["configuration"] == name and r["profile_key"] == key] for name in configurations}
-        valid = all(len(rows) == repetitions and {r["attempt"] for r in rows} == set(range(repetitions))
-                    and all(r["status"] == "pass" for r in rows) for rows in groups.values())
+        group_valid = {name: len(rows) == repetitions and {r["attempt"] for r in rows} == set(range(repetitions))
+                       and all(r["status"] == "pass" for r in rows) for name, rows in groups.items()}
+        valid = all(group_valid.values())
         combined = [row for rows in groups.values() for row in rows]
         exact = valid and all(bool(row.get("trace_sha256")) for row in combined) and len({row.get("trace_sha256") for row in combined}) == 1
         pair = {"all_pass": valid, "all_traces_exact": exact, "configurations": {}, "comparisons": {}}
         for name, rows in groups.items():
-            if len(rows) != repetitions or any(r["status"] != "pass" for r in rows):
+            if not group_valid[name]:
                 continue
             pair["configurations"][name] = {"semantic_ticks_s": statistics.median(r["transaction_steps_per_second"] for r in rows),
                 "setup_us": [r["setup_us"] for r in rows], "retirement_us": [r["teardown_us"] for r in rows],
@@ -121,13 +129,17 @@ def summarize(records, profiles, configurations=CONFIGURATIONS, repetitions=2):
         for a, b, label in ((CONFIGURATIONS[0], CONFIGURATIONS[1], "backend_on_legacy"),
                              (CONFIGURATIONS[0], CONFIGURATIONS[2], "owned_on_selected"),
                              (CONFIGURATIONS[1], CONFIGURATIONS[3], "owned_on_repaired"),
-                             (CONFIGURATIONS[0], CONFIGURATIONS[3], "cumulative"),
-                             (CONFIGURATIONS[2], CONFIGURATIONS[3], "backend_on_owned")):
+                             (CONFIGURATIONS[0], CONFIGURATIONS[3], "ownership_and_backend"),
+                             (CONFIGURATIONS[2], CONFIGURATIONS[3], "backend_on_owned"),
+                             (CONFIGURATIONS[3], CUMULATIVE_CONFIGURATION, "native_on_owned_repaired"),
+                             (CONFIGURATIONS[2], CUMULATIVE_CONFIGURATION, "cumulative_on_owned"),
+                             (CONFIGURATIONS[0], CUMULATIVE_CONFIGURATION, "production_cumulative")):
             if a not in groups or b not in groups:
                 continue
             rows = groups[a] + groups[b]
-            comparable = valid and len(rows) == 2 * repetitions and all(r["status"] == "pass" and bool(r.get("trace_sha256")) for r in rows) and len({r.get("trace_sha256") for r in rows}) == 1
-            comparison = {"physical_trace_exact": comparable, "timing_comparable": comparable, "control": a, "candidate": b}
+            comparable = group_valid[a] and group_valid[b] and all(bool(r.get("trace_sha256")) for r in rows) and len({r.get("trace_sha256") for r in rows}) == 1
+            comparison = {"physical_results_pass": group_valid[a] and group_valid[b],
+                          "physical_trace_exact": comparable, "timing_comparable": comparable, "control": a, "candidate": b}
             if comparable:
                 comparison["semantic_throughput_ratio"] = pair["configurations"][b]["semantic_ticks_s"] / pair["configurations"][a]["semantic_ticks_s"]
                 controls = {row["attempt"]: row for row in groups[a]}
@@ -175,17 +187,22 @@ def main(argv=None):
     parser.add_argument("--expected-baseline", required=True)
     parser.add_argument("--rapier-build", type=Path, required=True)
     parser.add_argument("--expected-build-source", required=True)
+    parser.add_argument("--native-build", type=Path, help="Source-exact native overlay for the additional cumulative configuration")
     parser.add_argument("--godot", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--profile-set", choices=("smoke", "full"), default="smoke")
     parser.add_argument("--cases", nargs="+", help="Exact registered profile IDs, overriding profile-set")
-    parser.add_argument("--configurations", choices=CONFIGURATIONS, nargs="+", default=list(CONFIGURATIONS))
+    parser.add_argument("--configurations", choices=AVAILABLE_CONFIGURATIONS, nargs="+")
     parser.add_argument("--repetitions", type=int, choices=range(2, 13), default=2)
     parser.add_argument("--ordering", choices=("blocked", "interleaved"), default="blocked")
     parser.add_argument("--steps", type=int, help="Measured semantic ticks; registered warmup remains unchanged")
     parser.add_argument("--workers", type=int, nargs="+", default=[1, 4])
     parser.add_argument("--wall-budget", type=float, default=5400)
     args = parser.parse_args(argv)
+    if args.configurations is None:
+        args.configurations = list(AVAILABLE_CONFIGURATIONS if args.native_build else CONFIGURATIONS)
+    admission.require((CUMULATIVE_CONFIGURATION in args.configurations) == (args.native_build is not None),
+                      "Cumulative configuration requires its explicit native candidate, and the overlay must be used")
     admission.require(bool(args.workers) and len(args.workers) == len(set(args.workers)) and all(1 <= w <= 32 for w in args.workers), "Invalid native worker set")
     admission.require(len(set(args.configurations)) == len(args.configurations) and len(args.configurations) >= 2, "At least two distinct configurations required")
     admission.require(args.steps is None or 30 <= args.steps <= 3600, "Measured steps outside 30..3600")
@@ -223,6 +240,11 @@ def main(argv=None):
                             "runner_sha256": admission.digest(Path(__file__)), "probe_sha256": admission.digest(ROOT / "tools/rapier_synthesis/workload_probe.gd")}
         build = admission.verify_build(root, args.rapier_build, args.expected_build_source, engine)
         report["runtime_admission"] = {k: v for k, v in build.items() if k != "library"}
+        native_build = None
+        if args.native_build is not None:
+            import native_runtime
+            native_build = native_runtime.verify(root, args.native_build.resolve(strict=True), build["platform"])
+            report["native_runtime_admission"] = {k: v for k, v in native_build.items() if k != "library"}
         version = subprocess.check_output([str(engine), "--version"], text=True, timeout=30).strip()
         admission.require(version == "4.7.stable.official.5b4e0cb0f", "Engine mismatch")
         report["engine"] = {"version": version, "sha256": admission.digest(engine)}
@@ -232,13 +254,23 @@ def main(argv=None):
         baseline_selected = original.verify_lfs(baseline, baseline / "godot", args.expected_baseline)
         admission.require(selected == baseline_selected, "Native or selected backend differs across source roots; causal comparison refused")
         report["selected_runtimes"] = selected
+        native_path = next(path for path in selected if "cybersand_native" in path)
+        report["configuration_identity"] = {name: {
+            "application_source": report["source"]["baseline" if name.startswith("main-") else "candidate"]["head"],
+            "application_scope": "accepted-main legacy bridge" if name.startswith("main-") else "candidate owned-session source",
+            "backend_sha256": build["runtime_sha256"] if name.endswith("repaired") or name == CUMULATIVE_CONFIGURATION else selected[build["runtime_path"]]["sha256"],
+            "native_sha256": native_build["runtime_sha256"] if name == CUMULATIVE_CONFIGURATION else selected[native_path]["sha256"],
+            "native_scope": "source-exact candidate" if name == CUMULATIVE_CONFIGURATION else "retained selected-runtime control"}
+            for name in configurations}
         with tempfile.TemporaryDirectory(prefix="cybersand-production-matrix-") as temp:
             stages = {}
             report["staging"] = {}
             for name in configurations:
                 destination = Path(temp) / name
                 source = baseline if name.startswith("main-") else root
-                report["staging"][name] = stage(source, root, destination, name.endswith("repaired"), build)
+                cumulative = name == CUMULATIVE_CONFIGURATION
+                report["staging"][name] = stage(source, root, destination, name.endswith("repaired") or cumulative,
+                                               build, native_build if cumulative else None)
                 stages[name] = destination
                 log = output / (name + "-import.log")
                 with log.open("wb") as stream:
