@@ -1,0 +1,68 @@
+{
+  "schema": "cumulative-runtime-lifecycle-review-v1",
+  "base": "7b991938a2b66e3d82e062873eac654eada02282",
+  "base_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+  "overlay": "4bc71dfce50a696b3d88512ce6b575a79245baa4",
+  "run_id": 46778250155,
+  "attempt": 1,
+  "arms": [
+    {
+      "arm": "baseline",
+      "artifact": 15555983769,
+      "job": 143109287950,
+      "archive_sha256": "99755c71056894f447a940a36c799251c100fae86975a225c9330e11e62a83f0",
+      "processes": 12,
+      "passes": 10,
+      "crash_indices": [
+        9,
+        12
+      ]
+    },
+    {
+      "arm": "candidate",
+      "artifact": 15556430831,
+      "job": 143109287445,
+      "archive_sha256": "85f15579b9bf2cfacee27b985f92bf1a08a1554b029773eb6822b332e3bd8cab",
+      "processes": 12,
+      "passes": 10,
+      "crash_indices": [
+        9,
+        10
+      ]
+    }
+  ],
+  "assertion_footer": [
+    86,
+    0
+  ],
+  "natural_access_violation": "0xC0000005",
+  "godot": "4.7.stable.official.5b4e0cb0f",
+  "godot_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+  "native_sha256": "65a029481b1c1938c9cfd6a60b53e4790bf27c282500ffbafb2aea218366a0bc",
+  "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+  "original_producer_run": 46772438207,
+  "original_producer_attempt": 1,
+  "matched_input_count": 1621,
+  "changed_input": "godot/tests/test_liquid_desktop_default_host.gd",
+  "historical_equipment": {
+    "processes": 72,
+    "passes": 66,
+    "access_violations": 6,
+    "debugger_record": "c21987d0b760114c1759b78ccc303a63d556b7f5",
+    "matching_nearest_export_offsets": [
+      65125265,
+      65125549,
+      5523163,
+      65184984,
+      381601,
+      325743,
+      325902
+    ]
+  },
+  "new_runtime_processes": 0,
+  "readback_test_count": 12,
+  "readback_test_passes": 12,
+  "strict_admission_exit": 1,
+  "owner_accepted": false,
+  "disposition": "HOLD"
+}

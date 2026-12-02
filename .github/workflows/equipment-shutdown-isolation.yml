@@ -1,0 +1,71 @@
+name: Reduced equipment shutdown isolation matrix
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/equipment-shutdown-isolation.yml'
+      - 'tools/ci/run_equipment_shutdown_matrix.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Historical Windows script and extension shutdown isolation
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'review/cumulative-runtime-lifecycle-001'
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+    steps:
+      - name: Check out diagnostic donor
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: donor
+          persist-credentials: false
+          lfs: false
+      - name: Check out exact original historical application
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b1d33a18549adf03db7ae3b49a0c4180aa4e5382
+          path: history
+          lfs: false
+      - name: Check out exact archived reduced fixture
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c21987d0b760114c1759b78ccc303a63d556b7f5
+          path: archive
+          persist-credentials: false
+          lfs: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Offline sensitivity controls
+        run: python donor/tools/ci/run_equipment_shutdown_matrix.py --self-test
+      - name: Materialize only the historical Windows runtime libraries
+        run: |
+          set -euo pipefail
+          git -C history lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' --exclude=''
+      - name: Acquire official pinned engine
+        run: curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_URL"
+      - name: Execute the complete registered matrix
+        run: |
+          python donor/tools/ci/run_equipment_shutdown_matrix.py \
+            --history history --archive archive \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" --output evidence
+      - name: Retain original per-process logs and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: equipment-shutdown-isolation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
