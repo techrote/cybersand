@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the selected cooperative-join backend, with or without the isolated addon ownership repair.
+"""Build selected-source cooperative-join controls and cumulative production corrections.
 Derived from tools/ci/build_rapier_bvh_candidate.py at 7b991938a2b66e3d82e062873eac654eada02282.
 Never install, replace or publish an application runtime.
 """
@@ -32,7 +32,7 @@ def run(args, cwd, env=None, timeout=2400):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=("selected-control", "shape-repair", "ownership-repair", "boundary-repair"), required=True)
+    parser.add_argument("--variant", choices=("selected-control", "shape-repair", "ownership-repair", "boundary-repair", "production-repair"), required=True)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--godot", type=Path, required=True)
@@ -86,21 +86,33 @@ def main():
             raise RuntimeError("Unexpected pinned file identity: " + relative)
     for relative, blob in boundary["addon_sources"].items():
         verify_blob(source, relative, blob)
+    production = json.loads((apparatus / "production-applicability.json").read_text(encoding="utf-8"))
+    for relative, blob in production["addon_sources"].items():
+        verify_blob(source, relative, blob)
+    for name, expected in production["patch_sha256"].items():
+        if digest(apparatus / "patches" / name) != expected:
+            raise RuntimeError("Production patch differs from its reviewed applicability record: " + name)
     expected_changed = []
-    if args.variant in ("shape-repair", "ownership-repair", "boundary-repair"):
+    if args.variant in ("shape-repair", "ownership-repair", "boundary-repair", "production-repair"):
         run(["git", "apply", "--check", addon_patch], source)
         run(["git", "apply", addon_patch], source)
         expected_changed.append("src/bodies/rapier_collision_object_impl.rs")
-    if args.variant in ("ownership-repair", "boundary-repair"):
+    if args.variant in ("ownership-repair", "boundary-repair", "production-repair"):
         run(["git", "apply", "--check", retirement_patch], source)
         run(["git", "apply", retirement_patch], source)
         expected_changed.append("src/servers/rapier_physics_server_impl.rs")
-    if args.variant == "boundary-repair":
+    if args.variant in ("boundary-repair", "production-repair"):
         for name in ("addon-0.35.2-query-view.patch", "addon-0.35.2-pending-capture-guard.patch"):
             candidate = apparatus / "patches" / name
             run(["git", "apply", "--check", candidate], source)
             run(["git", "apply", candidate], source)
         expected_changed.extend(boundary["addon_sources"])
+    if args.variant == "production-repair":
+        for name in production["patches"]:
+            candidate = apparatus / "patches" / name
+            run(["git", "apply", "--check", candidate], source)
+            run(["git", "apply", candidate], source)
+        expected_changed.extend(production["addon_sources"])
     run(["git", "diff", "--check"], source)
     changed = subprocess.check_output(["git", "diff", "--name-only"], cwd=source, text=True).splitlines()
     if sorted(changed) != sorted(set(expected_changed)):
@@ -123,7 +135,7 @@ def main():
     run(["git", "apply", patch], crate)
     for relative, blob in boundary["core_tag_sources"].items():
         verify_blob(crate, relative, blob)
-    if args.variant == "boundary-repair":
+    if args.variant in ("boundary-repair", "production-repair"):
         for name in ("rapier-0.35.1-ccd-invalidation.patch", "rapier-0.35.1-pending-island-guard.patch"):
             candidate = apparatus / "patches" / name
             run(["git", "apply", "--check", candidate], crate)
@@ -177,12 +189,13 @@ def main():
     if (source / "Cargo.lock").read_text(encoding="utf-8") != resolved_lock:
         raise RuntimeError("Addon dependency lock changed during compilation")
     core_probe_exit = None
-    if args.variant in ("selected-control", "boundary-repair"):
+    core_probe_variant = "boundary-repair" if args.variant == "production-repair" else args.variant
+    if args.variant in ("selected-control", "boundary-repair", "production-repair"):
         # Use the same addon manifest, resolved graph, features, compiler and patched core.
         examples = source / "examples"
         examples.mkdir(exist_ok=True)
         shutil.copy2(apparatus / "core_boundary_probe.rs", examples / "cybersand_boundary_probe.rs")
-        command = ["cargo", toolchain, "run", "--locked", "--release", "--features", ",".join(lock["features"]), "--example", "cybersand_boundary_probe", "--", args.variant, str(output / "core-boundary.json")]
+        command = ["cargo", toolchain, "run", "--locked", "--release", "--features", ",".join(lock["features"]), "--example", "cybersand_boundary_probe", "--", core_probe_variant, str(output / "core-boundary.json")]
         with (output / "core-boundary.log").open("wb") as log:
             try:
                 core_probe_exit = subprocess.run(command, cwd=source, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=600).returncode
@@ -201,18 +214,26 @@ def main():
     shutil.copy2(retirement_patch, output / retirement_patch.name)
     for name in boundary["patches"]:
         shutil.copy2(apparatus / "patches" / name, output / name)
-    manifest = {"schema_version": 1, "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+    for name in production["patches"]:
+        shutil.copy2(apparatus / "patches" / name, output / name)
+    manifest = {"schema_version": 1,
+                "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip(),
+                "production_patches_applied": args.variant == "production-repair",
+                "production_patch_sha256": {name: digest(apparatus / "patches" / name) for name in production["patches"]},
+                "production_addon_result_sha256": {path: digest(source / path) for path in production["addon_sources"]},
+                "production_applicability_sha256": digest(apparatus / "production-applicability.json"),
+                "core_probe_variant": core_probe_variant, "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "core_probe_sha256": digest(apparatus / "core_boundary_probe.rs"),
                 "core_probe_exit": core_probe_exit,
-                "boundary_patches_applied": args.variant == "boundary-repair",
+                "boundary_patches_applied": args.variant in ("boundary-repair", "production-repair"),
                 "boundary_patch_sha256": {name: digest(apparatus / "patches" / name) for name in boundary["patches"]},
                 "boundary_addon_result_sha256": {path: digest(source / path) for path in boundary["addon_sources"]},
                 "boundary_core_result_sha256": {path: digest(crate / path) for path in boundary["core_tag_sources"]},
                 "variant": args.variant, "platform": "windows" if windows else "linux", "build_inputs": lock,
                 "addon_patch_blob": patch_blob, "addon_patch_sha256": digest(addon_patch),
-                "addon_patch_applied": args.variant in ("shape-repair", "ownership-repair", "boundary-repair"),
+                "addon_patch_applied": args.variant in ("shape-repair", "ownership-repair", "boundary-repair", "production-repair"),
                 "retirement_patch_blob": retirement_blob, "retirement_patch_sha256": digest(retirement_patch),
-                "retirement_patch_applied": args.variant in ("ownership-repair", "boundary-repair"),
+                "retirement_patch_applied": args.variant in ("ownership-repair", "boundary-repair", "production-repair"),
                 "retirement_base_source_blob": retirement_source_blob, "retirement_result_source_sha256": retirement_source_sha,
                 "addon_base_source_blob": source_blob, "addon_result_source_sha256": shape_source_sha,
                 "build_lock_sha256": digest(LOCK), "upstream_cargo_lock_sha256": hashlib.sha256(upstream_lock.encode()).hexdigest(),

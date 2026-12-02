@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "addon_base": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+  "core_version": "0.35.1",
+  "requires_variant": "boundary-repair",
+  "addon_sources": {
+    "src/bodies/rapier_body.rs": "379758b5aed667990c6248af92cb0b81bcf57310",
+    "src/rapier_wrapper/physics_world.rs": "9f87c45dd24d67a5d8c1f97c89e9c134710226a2"
+  },
+  "patches": [
+    "addon-0.35.2-authored-mass-readiness.patch",
+    "addon-0.35.2-query-view-reuse.patch"
+  ],
+  "patch_sha256": {
+    "addon-0.35.2-authored-mass-readiness.patch": "5fa4dc716a5b76adfe8fee55728d433c47a347cedf3003eed7957f3ce3a53491",
+    "addon-0.35.2-query-view-reuse.patch": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e"
+  },
+  "scope": "Production convergence candidate; fully authored mass publication and unchanged query-view reuse. Exact-source runtime qualification required; Draft/HOLD."
+}
