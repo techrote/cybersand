@@ -1,12 +1,17 @@
 {
-  "schema": "objectshard-m4-resilience-campaign-v1",
-  "request_sequence": 1,
+  "schema": "objectshard-m4-admission-closure-campaign-v1",
+  "request_sequence": 2,
   "phase": "build",
   "runtime_source": null,
   "retained_runtime": null,
-  "full_integrated_qualification": "deferred until owner physical retest",
+  "full_integrated_qualification": "separate current-source gates required; physical owner acceptance pending",
   "runtime_publication": false,
   "merge_authorized": false,
-  "integrated_source": "7f6563f821afbf6ed105e9247f4f20072dae4338",
-  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282"
+  "integrated_source": "6c98b1d57f7838319f9abc2add14682c443174ce",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "donors": {
+    "admission": "3e4ef5cc20745ab0ae41e1276fba8185327bebce",
+    "chemistry": "58fd48665d9af24c09a448087f8ab44a20047f3c",
+    "dynamics": "9698891ebf902cbacf8adff538f3752b347084d0"
+  }
 }
