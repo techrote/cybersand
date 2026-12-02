@@ -12,7 +12,7 @@ separate source/runtime custody.
 Attached coherent-body motion previously cleared two full-World scratch arrays
 on every overlap reconciliation, including zero-body and sleeping intervals.
 The correction records touched indices and clears those entries on the next
-transaction. Registration precedes each write. Exhausted tracking storage takes
+transaction. Registration precedes each motion scratch write. Exhausted tracking storage takes
 the original dense reset, and standalone simulation retains its original path.
 The rectangle cap, search order, relocation budget, native ownership, refusals,
 four-segment baseline and pose acknowledgements are unchanged. The bounded
@@ -21,7 +21,7 @@ index storage adds approximately 2 MiB at the ordinary capacity.
 The native oracle compares sparse clearing, forced dense clearing and exhausted
 tracking through actual occupancy transactions and repeated displacement
 refusals. Complete World payloads, occupancy and material accounting match.
-The final native campaign passed **41,887 checks**; ASan/UBSan passed **13,795**.
+The initial native campaign passed **41,887 checks**; ASan/UBSan passed **13,795**.
 LeakSanitizer was disabled. The initial test compilation failure and its
 correction remain in the originals. GCC 14.2 development builds are declared;
 these are not the selected production compiler's qualification receipts.
@@ -37,6 +37,34 @@ Ordinary terrain erasure then makes room below the bodies. All six bodies move
 colliders and identities, and exact material accounting. This establishes
 release after capacity becomes available; it does not justify disabling valid
 recovery in completely occupied carriers.
+
+## Shared authoring scratch correction
+
+A final all-writer review found one additional user of the destination array:
+explicit reabsorption to native matter. Its existing dense authoring plan wrote
+marks outside the motion tracking helper. Refused, cancelled, and even completed
+return/re-promotion could therefore leave marks that changed the next Sand
+relocation. Exact total quantity stayed correct, so the earlier conservation
+checks did not expose this placement error.
+
+The expanded paired-world oracle reproduces all three paths against the former
+full-clear behavior. Before repair, every path sends three real Sand payloads to
+different native cells and uses 25 probes instead of 12. The same final test has
+**14,080 checks and 15 failures** on the original native objects. One assignment
+now marks the existing authoring scratch use as requiring a dense reset before
+its first possible mark or early exit. The next normal reconciliation clears
+all marks and tracking metadata. This preserves ordinary sparse motion and
+covers refused, cancelled, successful, and exceptional authoring exits.
+
+The fresh repaired coordinator and admission suites passed **42,172 checks**,
+including exact whole-World payload/occupancy equality, canonical Sand state and
+temperature destinations, equal 12-probe work, and exact native/coherent quantity
+after all three paths. The source correction is `4e67bd7af`; cumulative production
+qualification uses root's exact integrated source and fresh runtime.
+[The repair audit and original controls](REABSORPTION-SCRATCH.md) retain the old
+failures and subsequent sanitizer disposition. Earlier ABBA, population and
+stall measurements below remain evidence for their original recorded runtimes;
+they are not silently reassigned to the corrected final runtime.
 
 ## Matched native and coupled comparisons
 
