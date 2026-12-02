@@ -530,48 +530,65 @@ Godot/Rapier execution. Hosted execution remains the principal campaign's gate.
 Fractional-position probes still retain some stopping and loaded-Sand traversal
 limits; interpolation is not a universal stopped-ground or all-load guarantee.
 
-### Current Expedition departure procedure and retained regression
+### Rejected geometry-only departure envelope
 
-The changed cell-scale support geometry changes the operating envelope at the
-disturbed departure apron. **Full drive from the initial depot tips the Scout**
-in the retained candidate execution (maximum x about 182.4, then a rear-supported
-pitch near -1.25 radians). This is a real regression from the preceding source's
-qualified full-demand departure and remains in the evidence. It is not recast as
-a successful traversal or hidden by a new speed threshold.
+The initial support-height candidate retained the old Scout demand slew of 92
+cells/s². Its native stopping and component gates passed, but full drive from
+the initial depot tipped the Scout (maximum x about 182.4, followed by a
+rear-supported pitch near -1.25 radians). A real Precision-controlled route
+reached x3600, and its material custody and continuation evidence remain valid
+for that execution. However, replacing the existing required full-demand route
+assertion with that slower procedure was **rejected by principal review** as
+weakening qualification. The rejected fixture revision and its full-demand
+failure remain in the source history and curated evidence. They are not final
+route acceptance.
 
-The usable ordinary procedure is to select the existing **25% Precision drive**
-while leaving the depot, then select full drive after x300. Hold **Ctrl+D (Pump)**
-through the first borrow mound from x320 to x500, use ordinary full drive beyond
-it, and retain the previously demonstrated Pump/winch procedure in the lower
-basin and rocky return. The owner's controls already provide these commands;
-no fixture-only force, pose edit, painted approach or changed landscape is used.
-A development execution reached x3600.119 with 7,374 conservative relocations,
-two actual recovery winches, and then restored the exact native/soil state,
-survived a scene frame, and continued approximately 64.99 cells under ordinary
-drive. The exact final fixture qualifies that same procedure.
+### Final bounded drivetrain correction and restored original gates
 
-The matched surface fixture applies the same Precision procedure to both the
-original cell-normal control and the corrected finite-pad candidate. Its declared
-2,490-turn window includes the slower departure, while retaining the original
-1,150-cell progress and 0.9-radian peak-pitch criteria. It also executes the
-original 1,890-turn full-drive departure and publishes whether that original
-envelope passed, without requiring an observed failure to persist in future
-builds. The extensive journey keeps the original 3,440-cell progress, conservative
-native work, actual recovery, strict semantic restoration and retirement gates.
-The final report must distinguish this demonstrated operator-controlled route
-from the retained full-demand departure failure.
+The final Scout profile uses the existing finite `drive_slew` parameter at
+**46 cells/s²**, giving a one-second rise from zero to the 46 cells/s full-speed
+target. The previous 92 setting reached that target in half a second. The
+existing target state remains part of semantic continuation. This changes the
+rate of drivetrain demand, not requested user input or physical maximum torque,
+power, traction, normal force, suspension travel, damping, or gravity. Braking
+retains its original direct finite brake law. No coordinate-dependent control,
+fixture-only assistance or additional force owner is introduced.
 
-The final local correction receipts are source-hashed in the retained evidence:
-151 native-bed checks / 5,580 coupled turns; 129 locomotion checks / 10,326
-Rapier turns; 75 surface-geometry and matched-route checks / 6,870 coupled turns;
-26 extensive-journey checks / 6,643 coupled turns; and 85 catalogue checks /
-8,640 coupled turns. All these scoped gates pass. The corrected surface route
-finishes at x1397.252 with peak pitch 0.50646 and at most 20 native probes; its
-full-drive observation finishes at x175.710 with peak pitch 1.33936 and explicitly
-fails the original full-drive envelope. The journey restores matching native
-and soil bytes with zero pose/motion error across the next scene frame, then
-resumes 64.989 cells. Its final source remains stable throughout execution.
+Matched full-demand tests qualify both a one-second rise and an independent
+two-second rise (23 cells/s²) under the unchanged 1,890-turn, greater-than-1,150
+cell endpoint and below-0.9-radian peak-pitch criteria. They finish at x1387.674
+and x1381.303 respectively, with peak pitch 0.70524 and 0.70979. The less intrusive
+one-second setting is selected. The half-second setting's tip remains a genuine
+rejected profile result. This is a finite drivetrain operating-range correction,
+not a lower pass threshold or removal of an existing requirement.
+
+The original full-demand surface and extensive-journey inputs and assertions
+are restored as mandatory gates. The operator can hold D to leave the depot,
+then use the original **Ctrl+D (Pump)** approach from x320 to x500. Precision
+remains a useful optional low-speed control for positioning and equipment work;
+it is not required to substitute for this driving gate. The original Pump and
+actual terrain-winch recovery procedure remains necessary in the later basin
+and escarpment. Full map completion is not claimed.
+
+Final local source-hashed receipts, all with the selected native/Rapier owners:
+
+| Specimen | Checks | Actual turns | Result |
+| --- | ---: | ---: | --- |
+| Native material beds and hard steps | 151 | 5,580 coupled | Original 0.15 cells/s 2D stopping gates pass |
+| Locomotion, slopes, moving supports and manoeuvres | 129 | 10,326 Rapier | Original 0.05 cells/s grade stops and finite-force negatives pass |
+| Loaded traversal and suspension impacts | 89 | 11,700 Rapier | Original loaded braking, obstacle and impact requirements pass |
+| Native geometry and original full-D matched route | 71 | 3,780 coupled | Original 1,890-turn route gate passes at x1387.674 |
+| Original full-D extensive journey and restoration | 26 | 6,163 coupled | Reaches x3600.484, resumes to x3670.126 |
+| Ordinary vehicle catalogue | 85 | 8,640 coupled | Differentiation, reverse/braking, ownership and retirement pass |
+
+The final native stopping means are approximately 0.02646 cells/s for each
+thin hard-soil bed, 0.08768 for PackedSnow, 0.07220 for loaded Sand and 0.00275
+for Ice. All use the original two-dimensional completed-pose measurement. The
+extensive journey retains exactly matching native and soil bytes, zero
+pose/motion reconstruction error across the next scene frame, and 62.083 cells
+of actual resumed driving. The source remains stable throughout that execution.
 The separate 26-check observation-validity fixture also passes four real turns.
-These are local Linux component/application receipts in the cloud engineering
-environment, not hosted platform qualification, physical owner Windows
-acceptance or owner GPU pacing.
+These local Linux receipts in the cloud engineering environment do not replace
+hosted Linux/Windows qualification, owner physical acceptance or owner GPU
+pacing. The earlier fractional-position limits remain experimental evidence;
+no universal stopped-ground guarantee is inferred from the mandatory cases.

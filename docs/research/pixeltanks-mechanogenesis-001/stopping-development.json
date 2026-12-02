@@ -2648,7 +2648,13 @@
     "spring_jump_approximate": 70,
     "interpretation": "Actual one-cell point-height switching sustains a vertical/roll limit cycle. Other causes or arbitrary-position robustness are not excluded."
   },
-  "final_local_qualification": [
+  "source_runtime_identity": {
+    "native_sha256": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "base_root_snapshot": "ba30caa8ef3dabe0792f20afed63d0058f63e6b2",
+    "scope": "Current root dependency snapshot with this specialist correction; source files are explicitly hashed. Hosted tests and owner physical acceptance remain separate."
+  },
+  "superseded_geometry_only_qualification": [
     {
       "specimen": "native_beds",
       "receipt_sha256": "f9eb9fecc2ae3f751ccf934b5f4b33be3a69ed8585a7cab61874f7ddcc028ce1",
@@ -2979,10 +2985,487 @@
       "all_scene_owners_retired": true
     }
   ],
-  "source_runtime_identity": {
-    "native_sha256": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
-    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
-    "base_root_snapshot": "ba30caa8ef3dabe0792f20afed63d0058f63e6b2",
-    "scope": "Current root dependency snapshot with this specialist correction; source files are explicitly hashed. Hosted tests and owner physical acceptance remain separate."
-  }
+  "principal_review": {
+    "rejected_premise": "Precision departure replaced the existing mandatory full-demand route assertion in the geometry-only candidate. This was rejected as weakening qualification despite a real Precision-controlled route.",
+    "required_correction": "Restore original1890turns, greater-than1150progress, below0.9pitch and full-demand journey inputs. Existing Scout drive_slew changes92to46, with unchanged controller gain, torque, power, friction, spring and damping limits.",
+    "independent_root_profile_commit": "5dc6606ca",
+    "profile_change": "One-second full-speed target demand rise instead of half-second; semantic drive-target continuity already exists."
+  },
+  "final_local_qualification": [
+    {
+      "specimen": "native_beds",
+      "receipt_sha256": "c449d97190d2c7e69a0b86e7936d40acdfaebc673f710c5156f34264caccd6d7",
+      "checks": 151,
+      "failures": [],
+      "steps": 5580,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "d2417932ef90b7c7eeb08d9d6800b16ff5b81d79d338a4a9fb2a2683baa18e0b",
+        "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "b9bffa4c9785014d011149ee2d08c562c800bbb22da2cd5a75b093cd538a2a0d",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "stopping": [
+        {
+          "case": {
+            "depth": 2,
+            "material": 56,
+            "name": "thin_packed_earth"
+          },
+          "drive_distance": 35.6786193847656,
+          "stop_tail_2d_speed": 0.0264611997117754,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 103,
+            "name": "thin_raw_clay"
+          },
+          "drive_distance": 35.6786193847656,
+          "stop_tail_2d_speed": 0.0264611997117754,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 6,
+            "material": 105,
+            "name": "packed_snow"
+          },
+          "drive_distance": 26.4484100341797,
+          "stop_tail_2d_speed": 0.0876780598191544,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 109,
+            "name": "thin_rammed_earth"
+          },
+          "drive_distance": 35.6786193847656,
+          "stop_tail_2d_speed": 0.0264611997117754,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 35.7062072753906,
+          "stop_tail_2d_speed": 0.072197654255433,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 8,
+            "material": 9,
+            "name": "rigid_ice"
+          },
+          "drive_distance": 34.8217163085938,
+          "stop_tail_2d_speed": 0.00275378625519807,
+          "strict_stop_passed": true
+        }
+      ]
+    },
+    {
+      "specimen": "controller_regression",
+      "receipt_sha256": "920757ed1753f1c89d54ef98159a14e2b0e67f1106cbd7b66af4858527b42e4b",
+      "checks": 129,
+      "failures": [],
+      "steps": 10326,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "tests/pixeltanks/test_mechanogenesis_locomotion.gd": "c45eaede3d8d2fc156f7517416f9e7c49bdf01bce3449c82945c5468ad868799",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      }
+    },
+    {
+      "specimen": "loaded_obstacle_impact",
+      "receipt_sha256": "66024a9d005b3144eb29e622bfe0b036183b4493735b9f9f167b8903a9fb6f14",
+      "checks": 89,
+      "failures": [],
+      "steps": 11700,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "tests/pixeltanks/test_mechanogenesis_locomotion.gd": "c45eaede3d8d2fc156f7517416f9e7c49bdf01bce3449c82945c5468ad868799",
+        "tests/pixeltanks/test_mechanogenesis_traversal.gd": "9096a5a610a583715ebfee4e0ae58f86441a833383e1eb2c8f0b14f9322d9551",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      }
+    },
+    {
+      "specimen": "original_full_d_surface",
+      "receipt_sha256": "f41966cb64f6f799fc43522fd57655efd328b5188be27c03ae086e7c0ee06672",
+      "checks": 71,
+      "failures": [],
+      "steps": 3780,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "d9afd79ae693ad653a6a14b11b2269d8ef12cd07e9cbc25502292a4476cfb229",
+        "scripts/pixeltanks/pixeltanks_expedition.gd": "83c159710147e420559005498d9edcb008f58f6967e25a1e70202ff6d7b46407",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "d2417932ef90b7c7eeb08d9d6800b16ff5b81d79d338a4a9fb2a2683baa18e0b",
+        "tests/pixeltanks/test_mechanogenesis_surface_frames.gd": "b774da22cc4f22cb5a2aabb773a407ee5190c7a3d16455fd452dfbce53d59afe",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "routes": [
+        {
+          "case": "cell_corner_negative",
+          "conservative": true,
+          "controls": "90 braked turns;full drive;Pump x320..500; one-second finite Scout demand ramp; no paint or teleport",
+          "finish": "(161.2337, 726.7684)",
+          "fitted_frames": 0,
+          "maximum_examined": 16497,
+          "maximum_queries": 4,
+          "maximum_x": 161.734512329102,
+          "moved": 50,
+          "peak_pitch": 0.111225314438343,
+          "ticks": 1890
+        },
+        {
+          "case": "finite_footprint",
+          "conservative": true,
+          "controls": "90 braked turns;full drive;Pump x320..500; one-second finite Scout demand ramp; no paint or teleport",
+          "finish": "(1387.674, 600.545)",
+          "fitted_frames": 4517,
+          "maximum_examined": 16491,
+          "maximum_queries": 20,
+          "maximum_x": 1387.67419433594,
+          "moved": 545,
+          "peak_pitch": 0.705242037773132,
+          "ticks": 1890
+        }
+      ]
+    },
+    {
+      "specimen": "original_full_d_journey",
+      "receipt_sha256": "74699eec4fe535f4bc17f7dd7ea67f238c8e25a0352a73340917d9b4de88ea38",
+      "checks": 26,
+      "failures": [],
+      "steps": 6163,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+        "scripts/pixeltanks/pixeltanks_expedition.gd": "83c159710147e420559005498d9edcb008f58f6967e25a1e70202ff6d7b46407",
+        "scripts/pixeltanks/pixeltanks_metrics.gd": "9a2cc2010e3b0d8ff8e08f0482d91491553d0de2f04b8b0f4e3ee81853df9e32",
+        "scripts/pixeltanks/pixeltanks_persistence.gd": "d2904742b9a73aa5f80e3981158e2bf65ef624d4cffcab6e6c7cda95d1752c53",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "d2417932ef90b7c7eeb08d9d6800b16ff5b81d79d338a4a9fb2a2683baa18e0b",
+        "scripts/pixeltanks/pixeltanks_worlds.gd": "db0558ae29816c50c86308a35e8840154ec29b67e64a4582d48c8c80dc8d02cd",
+        "tests/pixeltanks/test_mechanogenesis_journey.gd": "404345377758650b10aaec7e7c25bc0b6e4957caa8bc01902721f299477208c2",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "arrival": {
+        "furthest_x": 3600.48364257812,
+        "position": "(3600.484, 641.7218)",
+        "tick": 5803
+      },
+      "finish": "(3670.126, 646.678)",
+      "relocated_cells": 6519,
+      "maximum_queries": 20,
+      "maximum_examined": 16491,
+      "maximum_pitch": 0.88556843996048,
+      "recoveries": [
+        {
+          "aim": "(1.0, -0.25)",
+          "anchor": "(2884.0, 741.707)",
+          "finish_position": "(2849.385, 747.0154)",
+          "finish_tick": 4519,
+          "initial_length": 118.833976745605,
+          "limits": {
+            "break_force": 18000.0,
+            "damping": 8.0,
+            "max_force": 12000.0,
+            "max_motor_power": 60000.0,
+            "overload_steps": 3,
+            "reel_speed": 16.0,
+            "stiffness": 45.0,
+            "version": 1
+          },
+          "peak_force": 128.551773245685,
+          "peak_motor_power": 2056.82837193096,
+          "released": true,
+          "start_position": "(2762.517, 780.9971)",
+          "start_tick": 4157,
+          "turns": 363
+        },
+        {
+          "aim": "(1.0, -0.25)",
+          "anchor": "(2964.0, 711.9136)",
+          "finish_position": "(2930.162, 715.4269)",
+          "finish_tick": 4895,
+          "initial_length": 112.678260803223,
+          "limits": {
+            "break_force": 18000.0,
+            "damping": 8.0,
+            "max_force": 12000.0,
+            "max_motor_power": 60000.0,
+            "overload_steps": 3,
+            "reel_speed": 16.0,
+            "stiffness": 45.0,
+            "version": 1
+          },
+          "peak_force": 215.972681479424,
+          "peak_motor_power": 3455.56290367077,
+          "released": true,
+          "start_position": "(2848.325, 749.6124)",
+          "start_tick": 4663,
+          "turns": 233
+        }
+      ],
+      "continuity": {
+        "attempted": true,
+        "first_step_distance": 0.00459509994834661,
+        "native_bytes": 67232388,
+        "native_equal": true,
+        "position_error": 0.0,
+        "post_frame_position_error": 0.0,
+        "post_frame_velocity_error": 0.0,
+        "restored": true,
+        "resumed_distance": 62.0830078125,
+        "saved_tick": 5983,
+        "soil_bytes": 174848,
+        "soil_equal": true,
+        "velocity_error": 0.0
+      },
+      "source_stable": true
+    },
+    {
+      "specimen": "catalogue",
+      "receipt_sha256": "fa619d5f5d76959cd96187477ba81825e4f23a645e5a4d49e7537d124ed2e484",
+      "checks": 85,
+      "failures": [],
+      "steps": 8640,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "d9afd79ae693ad653a6a14b11b2269d8ef12cd07e9cbc25502292a4476cfb229",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "d2417932ef90b7c7eeb08d9d6800b16ff5b81d79d338a4a9fb2a2683baa18e0b",
+        "tests/pixeltanks/test_mechanogenesis_catalogue.gd": "75298de7ed0cb4c0b5dd9d52d99500dbbc1308f367bda51090bd30fc9f09226f",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "source_stable": true,
+      "all_scene_owners_retired": true,
+      "scout": {
+        "final_stop": {
+          "distance": -1.5078125,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0140991200925782,
+          "peak_normal_load": 476.695281863213,
+          "peak_pitch": 0.0876641795039177,
+          "pose_speeds": [
+            -20.7128887176514,
+            2.72827124595642,
+            0.168457016348839,
+            -0.205078110098839,
+            0.0476074181497097,
+            0.0
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "forward": {
+          "distance": 62.0402221679688,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 22.9591655731201,
+          "peak_normal_load": 471.999497115612,
+          "peak_pitch": 0.0649481266736984,
+          "pose_speeds": [
+            0.179443344473839,
+            19.6874980926514,
+            24.4885234832764,
+            22.7600078582764,
+            22.9101543426514,
+            22.9724102020264
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "prepare": {
+          "distance": 0.0,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0,
+          "peak_normal_load": 2030.07934570312,
+          "peak_pitch": 7.82310838332023e-09,
+          "pose_speeds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 360,
+          "supported_turns": 332,
+          "valid": true
+        },
+        "reverse": {
+          "distance": -62.0415649414062,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 22.9591655731201,
+          "peak_normal_load": 471.783055961132,
+          "peak_pitch": 0.0648446828126907,
+          "pose_speeds": [
+            -0.175781235098839,
+            -19.6911602020264,
+            -24.4848613739014,
+            -22.7600078582764,
+            -22.9101543426514,
+            -22.9724102020264
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "stop": {
+          "distance": 1.5078125,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0140991200925782,
+          "peak_normal_load": 476.769513189793,
+          "peak_pitch": 0.0876649841666222,
+          "pose_speeds": [
+            20.7128887176514,
+            -2.73559546470642,
+            -0.164794906973839,
+            0.205078110098839,
+            -0.0476074181497097,
+            0.0
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        }
+      }
+    }
+  ],
+  "authored_slew_range": [
+    {
+      "slew": 46,
+      "receipt_sha256": "34a7bdaaf74925e2844e6665b52594b6e8afd35d83cf812919ea231ff0a14c0a",
+      "route": {
+        "authored_drive_slew": 46.0,
+        "case": "full_drive_slew_46.0",
+        "conservative": true,
+        "controls": "90 braked turns;full drive;Pump x320..500; authored finite demand slew",
+        "finish": "(1387.674, 600.545)",
+        "fitted_frames": 4517,
+        "maximum_examined": 16491,
+        "maximum_queries": 20,
+        "maximum_x": 1387.67419433594,
+        "moved": 545,
+        "original_full_drive_envelope_passed": true,
+        "peak_pitch": 0.705242037773132,
+        "ticks": 1890
+      }
+    },
+    {
+      "slew": 23,
+      "receipt_sha256": "212a82fc4d10de53cb0cf4ee467fbdbdb97d484aaa982933ab9ca09083d6cf87",
+      "route": {
+        "authored_drive_slew": 23.0,
+        "case": "full_drive_slew_23.0",
+        "conservative": true,
+        "controls": "90 braked turns;full drive;Pump x320..500; authored finite demand slew",
+        "finish": "(1381.303, 599.736)",
+        "fitted_frames": 4498,
+        "maximum_examined": 16491,
+        "maximum_queries": 20,
+        "maximum_x": 1381.30334472656,
+        "moved": 663,
+        "original_full_drive_envelope_passed": true,
+        "peak_pitch": 0.709794998168945,
+        "ticks": 1890
+      }
+    }
+  ]
 }

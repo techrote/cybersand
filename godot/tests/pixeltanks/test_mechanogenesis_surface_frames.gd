@@ -6,7 +6,7 @@ func _initialize()->void: call_deferred("_run")
 func _run()->void:
 	var original_children:int=root.get_child_count()
 	await _native_frame_admission()
-	var cases:Array=[{"name":"cell_corner_negative","footprint":false,"drive":1.0,"precision":true,"steps":2490},{"name":"finite_footprint","footprint":true,"drive":1.0,"precision":true,"steps":2490},{"name":"full_drive_departure_observation","footprint":true,"drive":1.0,"precision":false,"steps":1890}]
+	var cases:Array=[{"name":"cell_corner_negative","footprint":false,"drive":1.0},{"name":"finite_footprint","footprint":true,"drive":1.0}]
 	for trial:Dictionary in cases:
 		var runtime:Node=Runtime.new()
 		root.add_child(runtime)
@@ -23,12 +23,11 @@ func _run()->void:
 		var peak:float=0.0
 		var moved:int=0
 		var max_x:float=0.0
-		for i:int in range(int(trial.steps)):
+		for i:int in range(1890):
 			var cmd:Dictionary=trial.duplicate()
 			cmd.drive=trial.drive if i>=90 else 0.0
 			cmd.brake=i<90
 			var position:Vector2=runtime.observation().position
-			if bool(trial.precision) and position.x<300.0: cmd.drive*=0.25
 			cmd["pump"]=position.x>=320.0 and position.x<500.0
 			var previous_tick:int=runtime.tick
 			var state:Dictionary=runtime.step(cmd,true)
@@ -49,14 +48,10 @@ func _run()->void:
 				print("CONTROL_PROGRESS "+JSON.stringify({"case":trial.name,"tick":runtime.tick,"position":state.position,"rotation":state.vehicle.rotation}))
 				await process_frame
 		var finish:Vector2=runtime.observation().position
-		check(valid and not runtime.failed and runtime.tick==int(trial.steps),"complete conserved bounded native/Rapier route with constant gravity")
+		check(valid and not runtime.failed and runtime.tick==1890,"complete conserved bounded native/Rapier route with constant gravity")
 		check(maximum_queries<=int(definition.wheel_count)*5 and moved>0,"bounded geometry queries and actual material displacement")
-		var original_envelope:bool=finish.x>1150.0 and peak<0.9 and fitted>0
-		if bool(trial.precision):
-			check(original_envelope if trial.footprint else (finish.x<480.0 and fitted==0),"matched actual controlled route outcome "+str(trial.name))
-		# Preserve the full-drive result without requiring a historical failure
-		# to recur; its original envelope pass/fail remains explicit evidence.
-		evidence.append({"case":trial.name,"finish":finish,"ticks":runtime.tick,"peak_pitch":peak,"maximum_x":max_x,"moved":moved,"conservative":valid,"maximum_queries":maximum_queries,"maximum_examined":maximum_examined,"fitted_frames":fitted,"original_full_drive_envelope_passed":original_envelope,"controls":"90 braked turns;25% Precision through x300 then full drive; Pump x320..500" if bool(trial.precision) else "90 braked turns;full drive;Pump x320..500; retained departure observation"})
+		check((finish.x>1150.0 and peak<0.9 and fitted>0) if trial.footprint else (finish.x<480.0 and fitted==0),"matched actual route outcome "+str(trial.name))
+		evidence.append({"case":trial.name,"finish":finish,"ticks":runtime.tick,"peak_pitch":peak,"maximum_x":max_x,"moved":moved,"conservative":valid,"maximum_queries":maximum_queries,"maximum_examined":maximum_examined,"fitted_frames":fitted,"controls":"90 braked turns;full drive;Pump x320..500; one-second finite Scout demand ramp; no paint or teleport"})
 		var identities:Array[int]=[]
 		for body:RigidBody2D in runtime.vehicle.bodies(): identities.append(body.get_instance_id())
 		runtime.close()
@@ -64,7 +59,7 @@ func _run()->void:
 		runtime.free()
 		for identity:int in identities: check(not is_instance_id_valid(identity),"actual route body retires")
 		await process_frame
-	check(evidence.size()==4 and root.get_child_count()==original_children,"all surface specimens complete and retire")
+	check(evidence.size()==3 and root.get_child_count()==original_children,"all surface specimens complete and retire")
 	var sources:Dictionary={}
 	for path:String in ["scripts/pixeltanks/pixeltanks_vehicle.gd","scripts/pixeltanks/pixeltanks_runtime.gd","scripts/pixeltanks/pixeltanks_expedition.gd","scripts/pixeltanks/pixeltanks_terrain.gd","scripts/pixeltanks/pixeltanks_vehicle_definition.gd","scripts/pixeltanks/pixeltanks_articulated_vehicle.gd","scripts/machinery_lab/machinery_runtime.gd","track_lab/models/raycast_track.gd","tests/pixeltanks/test_mechanogenesis_surface_frames.gd"]: sources[path]=FileAccess.get_sha256("res://"+path)
 	var binaries:Dictionary={}
