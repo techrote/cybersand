@@ -56,6 +56,8 @@ CLOSURE_CASES = {
     'test_object_shard_m4_oil_contact': 'objectshard-m4-oil-contact-v1',
     'test_object_shard_m4_large_world_water': 'objectshard-m4-large-world-water-v1',
     'test_object_shard_m4_large_world_sand': 'objectshard-m4-large-world-sand-v1',
+    'test_object_shard_m4_fragment_reabsorption': 'objectshard-m4-fragment-reabsorption-v1',
+    'test_object_shard_m4_capacity_recovery': 'objectshard-m4-capacity-recovery-v1',
 }
 PROFILES = {'resilience': CASES, 'admission-save': ADMISSION_CASES,
             'admission-closure': CLOSURE_CASES}

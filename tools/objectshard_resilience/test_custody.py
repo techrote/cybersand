@@ -113,6 +113,11 @@ class FocusedEvidence(unittest.TestCase):
         incomplete.pop('test_object_shard_m4_optional_diagnostics')
         with self.assertRaisesRegex(Exception, 'Unknown qualification selection'):
             run_focus.qualification_profile(incomplete)
+        for name in ('test_object_shard_m4_fragment_reabsorption', 'test_object_shard_m4_capacity_recovery'):
+            incomplete = dict(run_focus.CLOSURE_CASES)
+            incomplete.pop(name)
+            with self.assertRaisesRegex(Exception, 'Unknown qualification selection'):
+                run_focus.qualification_profile(incomplete)
         self.assertEqual(run_focus.case_overrides(run_focus.CLOSURE_CASES, 'test_object_shard_m4_acid_severance'),
                          {'CYBERSAND_EXPECT_ACID_OWNERSHIP_CONTINUITY': '1'})
         self.assertNotEqual(run_focus.admission_scope(run_focus.CLOSURE_CASES),
