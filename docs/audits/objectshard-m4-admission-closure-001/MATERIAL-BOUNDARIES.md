@@ -21,7 +21,7 @@ or three ordinary support cuts then admit actual Main Rapier bodies.
 | 1 | 112 | 15,040 | 627 | Natural sleep, continued geometry change and exact inventory |
 | 3 | 156 | 15,040 | 1,911 | Natural sleep, continued geometry changes and exact inventory |
 
-Both final runs have zero failures and exit naturally. The relocation counters
+Both initial source-bound runs have zero failures and exit naturally. The relocation counters
 count committed cell moves, not necessarily distinct Oil cells. All Oil remains
 in native World custody, no Fire appears, and the independent raw resident
 census agrees with the material ledger and displayed geometry. Each body's
@@ -31,15 +31,43 @@ window retains the exact requested population.
 
 The process observer records the actual loaded native and selected Rapier
 modules. Each witness also records its own script, parent apparatus, fixture,
-cut helper and Workbench setup hashes. The one-body final original log is
+cut helper and Workbench setup hashes. The initial one-body original log is
 `a5811383878ec97ae98eb35728f2f0a87a6baa95e82d8185d59a59da70a9589c`;
-the three-body final log is
+the initial three-body log is
 `2a4f9f8a0db91d4bcafda7575b0b5b93a4cc60e67109bbf0af95348833799618`.
 
 This demonstrates exclusion/displacement, continued physical integration,
 sleep/wake and geometry continuity. It does not add or qualify buoyancy,
 Oil-to-structural chemical exchange, general heat transport, energy conservation
 or momentum conservation.
+
+### Lifetime accounting follow-up
+
+Review found a portability gap in the witness: summing only the measured cold,
+settled and post-mutation windows excluded body admission and the warmup between
+windows. Legitimate Oil displacement during those intervals could be omitted.
+The follow-up records the native cumulative relocation counter immediately
+after Oil authoring, requires the same World generation at completion, and
+checks the complete lifetime difference. It retains the measured-window total
+and requires that it does not exceed the lifetime total. Production behavior,
+the fixed twenty-case matrix and the inventory oracle are unchanged.
+
+The updated witness passes 112 checks for one body and 156 for three bodies,
+with zero failures, natural exit and exactly 15,040 native Oil cells. Lifetime
+relocations are 627 and 1,911 respectively. A separate one-body run limited to
+five graphical frames per second passes 111 checks, retaining 627 lifetime
+relocations and the same Oil quantity. This is a headless scheduling control,
+not a graphical performance measurement. All three runs happen to retain their
+displacement inside the measured windows; the low-frame-rate run did not
+reproduce displacement confined to the previously omitted interval.
+
+The source-bound harness SHA-256 is
+`12d79dcdd2c552c68d19ad6e1deb56f75ac0963c9a12ecf91101a850b09b9cbf`.
+The exact commands, loaded module paths, log hashes, unchanged runtime identity
+and 26 independently verified original archive members are retained in
+[oil-lifetime-evidence.json](evidence/oil-lifetime-evidence.json) and
+[oil-lifetime-originals.tar.gz](evidence/oil-lifetime-originals.tar.gz).
+The preceding runs and their original hashes remain preserved separately.
 
 ## Exact native state and protected-law controls
 
