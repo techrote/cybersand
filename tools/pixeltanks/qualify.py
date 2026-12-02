@@ -19,7 +19,8 @@ import windows_observation
 FOCUSED = ("pixeltanks_tracks", "pixeltanks_equipment", "pixeltanks_terrain",
            "pixeltanks_runtime", "pixeltanks_workshop", "pixeltanks_equipment_native", "pixeltanks_equipment_loaded", "pixeltanks_recovery", "pixeltanks_population", "pixeltanks_outriggers", "pixeltanks_excavation", "pixeltanks_fleet", "pixeltanks_experiments", "pixeltanks_amphibian", "pixeltanks_crane", "pixeltanks_fleet_cargo", "pixeltanks_terramechanics", "pixeltanks_presentation", "pixeltanks_longrun", "pixeltanks_workers")
 REGRESSIONS = ("test_workbench_actor_catalog", "test_workbench_input",
-               "test_workbench_physics_play", "test_workbench_actor_composition_native")
+               "test_workbench_physics_play", "test_workbench_actor_composition_native",
+               "test_transport_profile_reuse")
 SCRIPTS = dict(zip(FOCUSED, ("test_tracks.gd", "equipment_mechanics.gd", "test_terrain.gd",
                            "test_runtime.gd", "test_workshop.gd", "equipment_native_terrain.gd", "equipment_loaded.gd", "equipment_recovery.gd", "test_population.gd", "equipment_outriggers.gd", "equipment_runtime_excavation.gd", "test_fleet.gd", "test_experiments.gd", "test_amphibian.gd", "equipment_runtime_crane.gd", "test_fleet_cargo.gd", "test_terramechanics.gd", "test_presentation.gd", "test_longrun.gd", "test_workers.gd")))
 MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
@@ -46,20 +47,28 @@ MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
 # The ordinary Genesis corpus remains mandatory. Integrated cases add stronger
 # product evidence instead of substituting component-only success.
 MECHANOGENESIS = {
+    "mechanogenesis_frame_restore": ("pixeltanks/test_mechanogenesis_frame_restore.gd", "MECHANOGENESIS_FRAME_RESTORE "),
+    "mechanogenesis_catalogue": ("pixeltanks/test_mechanogenesis_catalogue.gd", "MECHANOGENESIS_CATALOGUE "),
+    "mechanogenesis_quarry": ("machinery_lab/mechanogenesis_quarry.gd", "MECHANOGENESIS_QUARRY_RESULT "),
+    "mechanogenesis_workshop_job": ("pixeltanks/test_mechanogenesis_workshop_job.gd", "MECHANOGENESIS_WORKSHOP_JOB "),
     "mechanogenesis_ballast": ("pixeltanks/test_mechanogenesis_ballast.gd", "MECHANOGENESIS_BALLAST "),
     "mechanogenesis_fleet": ("machinery_lab/mechanogenesis_fleet.gd", "MECHANOGENESIS_FLEET_RESULT "),
     "mechanogenesis_combined": ("pixeltanks/test_mechanogenesis.gd", "PIXELTANKS_MECHANOGENESIS "),
+    "mechanogenesis_soil_mobility": ("pixeltanks/test_mechanogenesis_soil_mobility.gd", "MECHANOGENESIS_SOIL_MOBILITY "),
+    "mechanogenesis_surface_frames": ("pixeltanks/test_mechanogenesis_surface_frames.gd", "MECHANOGENESIS_SURFACE_FRAMES "),
     "mechanogenesis_traversal": ("pixeltanks/test_mechanogenesis_traversal.gd", "MECHANOGENESIS_TRAVERSAL "),
     "mechanogenesis_locomotion": ("pixeltanks/test_mechanogenesis_locomotion.gd", "MECHANOGENESIS_LOCOMOTION "),
     "mechanogenesis_terrain_fleet": ("pixeltanks/test_terramechanics_fleet.gd", "MECHANOGENESIS_TERRAIN_FLEET_RESULT "),
     "mechanogenesis_equipment": ("machinery_lab/mechanogenesis_equipment.gd", "MECHANOGENESIS_EQUIPMENT "),
     "mechanogenesis_supports": ("machinery_lab/mechanogenesis_supports.gd", "PIXELTANKS_EQUIPMENT_OUTRIGGERS_RESULT "),
+    "mechanogenesis_landscapes": ("pixeltanks/test_mechanogenesis_landscapes.gd", "MECHANOGENESIS_LANDSCAPES "),
     "mechanogenesis_expedition": ("pixeltanks/test_mechanogenesis_expedition.gd", "PIXELTANKS_MECHANOGENESIS_EXPEDITION "),
     "mechanogenesis_workshop": ("pixeltanks/test_mechanogenesis_workshop.gd", "PIXELTANKS_MECHANOGENESIS_WORKSHOP "),
 }
 FOCUSED += tuple(MECHANOGENESIS)
 SCRIPTS.update({name: "res://tests/" + row[0] for name, row in MECHANOGENESIS.items()})
 MARKERS.update({name: row[1] for name, row in MECHANOGENESIS.items()})
+MARKERS["test_transport_profile_reuse"] = "PUBPRES_TRANSPORT_REUSE_RESULT "
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -101,7 +110,7 @@ def verify_report(path: Path, *, require_graphical: bool = False,
         if completion(row["name"], output) != row.get("completion", {}):
             raise ValueError("Assertion receipt differs from original log")
     if require_graphical:
-        for name in ("pixeltanks_workshop", "mechanogenesis_workshop"):
+        for name in ("pixeltanks_workshop", "mechanogenesis_workshop", "mechanogenesis_workshop_job"):
             gui = next((row for row in report["results"] if row["name"] == name), {})
             if not gui.get("requires_display") or "--headless" in gui.get("command", []) or gui.get("completion", {}).get("headless") is not False:
                 raise ValueError("Actual graphical Workshop qualification is missing: " + name)
@@ -142,13 +151,14 @@ def main() -> int:
     cases = [runner.Case("import", ("--editor", "--quit"), 240, 3)]
     for name in requested:
         if name in SCRIPTS:
-            graphical = name in ("pixeltanks_workshop", "pixeltanks_presentation", "mechanogenesis_workshop") and args.graphical
+            graphical = name in ("pixeltanks_workshop", "pixeltanks_presentation", "mechanogenesis_workshop", "mechanogenesis_workshop_job") and args.graphical
             script = SCRIPTS[name] if SCRIPTS[name].startswith("res://") else "res://tests/pixeltanks/" + SCRIPTS[name]
             flags = ("--script", script)
             if graphical and platform == "windows":
                 flags += ("--rendering-driver", "opengl3_angle")
-            if name == "mechanogenesis_workshop":
+            if name in ("mechanogenesis_workshop", "mechanogenesis_workshop_job"):
                 flags += ("--", "--pixeltanks-mechanogenesis")
+                if name == "mechanogenesis_workshop_job": flags += ("--pixeltanks-world=quarry_works",)
             cases.append(runner.Case(name, flags, 1500 if name == "pixeltanks_runtime" else 600, 1, graphical))
         else:
             cases.append(available[name])
