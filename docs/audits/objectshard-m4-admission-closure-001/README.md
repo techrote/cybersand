@@ -12,7 +12,7 @@ related-documents: [CHEMISTRY-IMPLEMENTATION.md, MATERIAL-SOURCE-TRANSITION.md, 
 
 **Principal Draft/HOLD PR: [#851](https://github.com/techrote/cybersand/pull/851). Physical Windows owner acceptance remains mandatory. No automatic merge or runtime publication.** Continue existing branch `integration/objectshard-m4-admission-001`; preserve the original [#797](https://github.com/techrote/cybersand/pull/797) evaluator and historical failures.
 
-Current source qualification and independent extracted-package execution are in progress. Pending gates are not admission credit. The [chemistry implementation](CHEMISTRY-IMPLEMENTATION.md), [protected material source transition](MATERIAL-SOURCE-TRANSITION.md) and [ordinary owner controls](../../operations/objectshard-workbench-playtest.md) describe the bounded candidate.
+Current source qualification and independent extracted-package execution are in progress. Pending gates are not admission credit. The [issue and downstream admission ledger](ADMISSION-LEDGER.md), [chemistry implementation](CHEMISTRY-IMPLEMENTATION.md), [protected material source transition](MATERIAL-SOURCE-TRANSITION.md) and [ordinary owner controls](../../operations/objectshard-workbench-playtest.md) describe the bounded candidate.
 
 ## Source custody
 
@@ -98,8 +98,20 @@ The unchanged strict repository-runtime reader rejects twelve changed native
 inputs per platform in historical committed production binaries. That failure
 remains explicit: candidate applications use freshly built source-bound
 runtimes, and this mission does not publish production runtime replacements.
-Graphical, population, package, independent extracted and full-application
-results remain pending at this checkpoint.
+Full Native campaign 46835976225 subsequently passed every required family,
+including thread, world-generation, normal/sanitizer and soliding assertions.
+Both graphical closure jobs reached natural successful exits for all eighteen
+actual application cases, then failed strict final evidence custody. Three
+capture producers used nonconforming names, and successive admission-scene
+fixtures overwrote raw inventory names. These are failed campaigns, with all
+original logs and captures retained. Packaging was correctly withheld and the
+independent extracted job skipped. Producer corrections retain the strict
+unknown-file and conflicting-byte predicates. The successor expands closure to
+twenty-two fixed cases and repeats fresh builds and actual execution.
+
+The ordinary Windows regression campaign also exposed a prefetch-concurrency
+assertion in shard 25; its investigation and disposition are explicit in the
+admission ledger. A passing focused apparatus does not replace that gate.
 
 The independent [dynamics findings](DYNAMICS.md) retain mixed throughput and
 callback stalls, and identify the active shared-backend successor

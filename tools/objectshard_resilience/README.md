@@ -6,8 +6,12 @@
 Its fixed inventory includes the original resilience cases, authored save/reopen,
 native Acid severance and repeated detached corrosion, reconstructed-fragment
 dynamics, obstruction release and
-detached Lava continuity, all ten shipped admission specimens, and an actual
-refused child-reconstruction plus backend resource-retirement control. The exact
+detached Lava continuity, all ten shipped admission specimens, an actual
+refused child-reconstruction plus backend resource-retirement control, optional
+diagnostic/default controls, Oil contact, and separate 1024-square Water/Sand
+mixed-population specimens. The complete successor inventory has twenty-two
+cases; the first cumulative source ran eighteen and retains that exact scope.
+The separate fixed twenty-case performance matrix is unchanged. The exact
 selected inventory, required Acid continuity expectation, runtime, original logs
 and all source inputs remain bound together.
 A subset cannot be relabeled as this profile. The original resilience and

@@ -34,8 +34,10 @@ The Structures menu contains twenty starts, retaining the earlier eleven.
 The panel's bounded live readout samples copied state once a second only while
 the panel is open. It distinguishes native semantic ticks/s from actual physical
 substeps/s and reports body sleep, rectangles, revisions and recovery activity.
-Its native, occupancy and geometry costs have different scopes and must not be
-added. Renderer FPS is a separate observation. Enable **Record timings** only
+The native and snapshot publication costs describe the latest copied tick in
+the current World; Rapier cost averages actual shared-space step/flush calls.
+Occupancy and geometry costs have different scopes and must not be added to
+those values. Renderer FPS is a separate observation. Enable **Record timings** only
 for a diagnostic comparison; saved bounded timing summaries include p50, p95,
 p99 and worst costs. Compare cold preparation, active, settled and post-mutation
 windows separately and retain any stutters.
