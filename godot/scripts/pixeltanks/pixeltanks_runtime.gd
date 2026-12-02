@@ -403,7 +403,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		if not str(equipment_view.get("fault","")).is_empty(): _fail(str(equipment_view.fault))
 		if not str(member.vehicle.fault).is_empty(): _fail(str(member.vehicle.fault))
 	_last_step_usec = Time.get_ticks_usec()-started
-	var state: Dictionary = observation()
+	var state: Dictionary = observation(false)
 	var compression: float = 0.0
 	var suspension_samples: int = 0
 	for wheel: Dictionary in state.vehicle.get("wheels",[]):
@@ -431,7 +431,11 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 			"rapier":bridge.last_step_time_ms(),"machinery":_last_machinery_usec/1000.0,"contacts":_last_projection_usec/1000.0,
 			"geometry":_last_collider_usec/1000.0,"crop":_last_render_usec/1000.0})
 	state["step_ms"]=_last_step_usec/1000.0
-	state["metrics"]=metrics.report()
+	var completed_metrics: Dictionary=metrics.report()
+	state["metrics"]=completed_metrics
+	state["semantic_steps_per_second"]=float(completed_metrics.get("coupled_steps_per_second",0.0))
+	state["native_ticks_per_second"]=float(completed_metrics.get("native_ticks_per_second",0.0))
+	state["rapier_steps_per_second"]=float(completed_metrics.get("rapier_steps_per_second",0.0))
 	history[-1]["step_ms"]=_last_step_usec/1000.0
 	return state
 
@@ -466,8 +470,8 @@ func _sync_terrain() -> bool:
 	_last_collider_usec = Time.get_ticks_usec()-started
 	return true
 
-func observation() -> Dictionary:
-	var measured: Dictionary=metrics.report()
+func observation(include_metrics: bool = true) -> Dictionary:
+	var measured: Dictionary=metrics.report() if include_metrics else {}
 	var vehicle_view: Dictionary = vehicle.refresh_observation() if is_instance_valid(vehicle) else {}
 	var equipment_view: Dictionary = equipment.refresh_observation() if is_instance_valid(equipment) else {}
 	var position: Vector2 = vehicle_view.get("position",Vector2.ZERO)
@@ -973,6 +977,29 @@ func restore_state(state: Dictionary) -> bool:
 		candidate.close()
 		candidate.free()
 		return _refuse("Continuation refused at "+stage+"; running workshop retained.")
+	# Publish validated reconstruction to scene nodes before their next tree
+	# flush can overwrite backend poses with stale construction transforms.
+	# This is reconstruction only, never physical actuation.
+	for body: RigidBody2D in candidate._bodies:
+		var rid: RID=body.get_rid()
+		var restored_pose: Transform2D=PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var restored_velocity: Vector2=PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		var restored_omega: float=PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+		var restored_sleep: bool=PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING)
+		# Semantic saves preserve motion, not the solver's sleep cache. A newly
+		# constructed part can still carry its default sleeping flag; applying
+		# that flag after nonzero restored motion would erase the motion.
+		if restored_velocity.length_squared()>0.0 or restored_omega!=0.0: restored_sleep=false
+		body.global_transform=restored_pose
+		body.force_update_transform()
+		body.reset_physics_interpolation()
+		body.linear_velocity=restored_velocity
+		body.angular_velocity=restored_omega
+		body.sleeping=restored_sleep
+		PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM,restored_pose)
+		PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,restored_velocity)
+		PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,restored_omega)
+		PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING,restored_sleep)
 	candidate.bridge.refresh_all_states()
 	candidate.terrain.configure(candidate.world,state.extent)
 	if not candidate._bind_fleet_material_owners():

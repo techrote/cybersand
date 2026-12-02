@@ -54,6 +54,7 @@ func report() -> Dictionary:
 		"rapier_steps_per_second":(rapier_steps-int(base.rapier))/seconds,
 		"coupled_steps_per_second":(coupled_steps-int(base.coupled))/seconds,
 		"window_seconds":seconds,"activation_ms":activation_ms,"samples":_count,"capacity":CAPACITY,
+		"distribution_as_of_coupled_step":coupled_steps,
 		"rates":"completed stages per recent wall-clock second; separate from rendered FPS",
 		"distribution_scope":"last at most 600 completed coupled steps; milliseconds"}
 	for key: String in _samples:
