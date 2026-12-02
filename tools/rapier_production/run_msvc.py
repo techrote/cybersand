@@ -2,6 +2,7 @@
 """Run the existing synchronous MSVC build inside the Windows campaign owner."""
 from __future__ import annotations
 import argparse
+import ctypes
 import hashlib
 import json
 import os
@@ -32,9 +33,33 @@ def main():
         'if errorlevel 1 exit /b 1\ncl > "'+str(compiler)+'" 2>&1\n'
         'call build_windows_msvc.bat >> "'+str(log)+'" 2>&1\nexit /b %errorlevel%\n',
         encoding='utf-8', newline='\r\n')
-    result = owner.run_campaign([os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(script)],
-        cwd=ROOT, timeout=execution_policy.watchdog_seconds('native_suite_seconds'),
-        record_path=out/'process-owner.json')
+    original_job = owner._WindowsJob
+    class DiagnosticJob(original_job):
+        def _retain_members(self):
+            super()._retain_members()
+            from ctypes import wintypes as w
+            query = self.api.QueryFullProcessImageNameW
+            query.argtypes = [w.HANDLE, w.DWORD, w.LPWSTR, ctypes.POINTER(w.DWORD)]
+            query.restype = w.BOOL
+            rows = []
+            for pid, handle in self.retained.items():
+                buffer = ctypes.create_unicode_buffer(32768)
+                length = w.DWORD(len(buffer))
+                known = bool(query(handle, 0, buffer, ctypes.byref(length)))
+                rows.append({'pid':pid, 'image':buffer.value if known else None,
+                             'query_error':None if known else ctypes.get_last_error(),
+                             'wait_status':self.api.WaitForSingleObject(handle, 0)})
+            (out/'retained-process-images.json').write_text(json.dumps(rows,indent=2)+'\n')
+    owner._WindowsJob = DiagnosticJob
+    try:
+        result = owner.run_campaign([os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(script)],
+            cwd=ROOT, timeout=execution_policy.watchdog_seconds('native_suite_seconds'),
+            record_path=out/'process-owner.json')
+    except BaseException:
+        if log.exists(): print(log.read_text(errors='replace'), end='')
+        raise
+    finally:
+        owner._WindowsJob = original_job
     text = log.read_text(errors='replace')
     print(text, end='')
     passed = re.findall(r'^([0-9]+) tests passed\s*$',text,re.M)
