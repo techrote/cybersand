@@ -1,9 +1,14 @@
 #include "cybersand/world.hpp"
 #include "cybersand/megaflora.hpp"
+#include "cybersand/megaflora_woody.hpp"
+#include "cybersand/megaflora_colonies.hpp"
+#include "cybersand/megaflora_fungal.hpp"
+#include "cybersand/material_rules.hpp"
 #include "cybersand/precision_storage.hpp"
 #include <array>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <vector>
 
@@ -19,6 +24,31 @@ unsigned count(const World&w,Material m){unsigned n=0;for(int y=0;y<256;++y)for(
 
 void representation_and_admission(){
  static_assert(sizeof(detail::PrecisionStorage)==8);
+ for(unsigned id=0;id<256;++id){
+  const auto m=static_cast<Material>(id);
+  const auto flags=mf::contact_flags(m);
+  const auto state=MaterialRules::descriptor(m).state;
+  require(((flags&mf::kContactHot)!=0U)==(m==Material::Fire||m==Material::Lava||m==Material::Spark||m==Material::MoltenGlass),"contact heat projection changed");
+  require(((flags&mf::kContactChemical)!=0U)==(m==Material::Acid||m==Material::ToxicSludge),"contact chemical projection changed");
+  require(((flags&mf::kContactWet)!=0U)==mf::wet(m),"contact wet projection changed");
+  require(((flags&mf::kContactInhibited)!=0U)==(m==Material::InhibitorCell),"contact inhibitor projection changed");
+  require(((flags&mf::kContactSupport)!=0U)==(!mf::is_flora(m)&&m!=Material::Empty&&m!=Material::Dust&&
+   (state==MaterialState::Solid||state==MaterialState::Powder)),"contact attachment descriptor projection changed");
+  require(((flags&mf::kContactFlora)!=0U)==mf::is_flora(m),"contact flora projection changed");
+  require(((flags&mf::kContactWoody)!=0U)==mf::is_woody(m),"contact woody projection changed");
+ }
+ // Exact direction mapping includes the historical zero return for invalid
+ // offsets; signed endpoints must not overflow the compact lookup index.
+ for(int dy=-4;dy<=4;++dy)for(int dx=-4;dx<=4;++dx){
+  unsigned expected=0;
+  for(unsigned d=0;d<8;++d)if(mf::kDx[d]==dx&&mf::kDy[d]==dy)expected=d;
+  require(mf::direction(dx,dy)==expected,"compact direction mapping changed");
+ }
+ for(int outside:{std::numeric_limits<int>::min(),std::numeric_limits<int>::max()})
+  for(int other:{-1,0,1}){
+   require(mf::direction(outside,other)==0,"invalid direction x escaped fallback");
+   require(mf::direction(other,outside)==0,"invalid direction y escaped fallback");
+  }
  for(unsigned credit:{0U,1U,16U,127U,255U})for(unsigned development:{0U,1U,127U,255U}){
   require(mf::energy(mf::pack(credit,development))==credit,"development contaminated nutrient byte");
   require(mf::development(mf::pack(credit,development))==development,"nutrient contaminated development byte");
@@ -38,6 +68,45 @@ void representation_and_admission(){
  auto restored=World::restore_physical_state(config(),w.save_physical_state());
  require(restored->content_hash()==before,"full botanical register lost in physical snapshot");
  for(unsigned i=0;i<32;++i){(void)w.tick();(void)restored->tick();require(w.content_hash()==restored->content_hash(),"development physical continuation diverged");}
+}
+
+void terminal_plan_projection(){
+ // Every state byte and all species, with varying extent, energy, coordinates
+ // and neighbourhoods. Classification is allowed only when the authoritative
+ // planner cannot make a proposal and no independent root/anchor path exists.
+ constexpr std::array<Material,12> neighbours{Material::Empty,Material::Wall,
+  Material::PackedEarth,Material::Water,Material::Acid,Material::Fire,
+  Material::NanoFeed,Material::NutrientVein,Material::Wood,Material::BroadOak,
+  Material::MycoNetwork,Material::HangingEpiphyte};
+ unsigned terminal_cases=0;
+ for(unsigned id=167;id<=197;++id)for(unsigned bits=0;bits<256;++bits)
+ for(unsigned extent:{0U,1U,31U,127U,255U})for(unsigned sample=0;sample<4;++sample){
+  mf::Context c;
+  c.species=static_cast<Material>(id);c.state=static_cast<std::uint8_t>(bits);
+  c.development=static_cast<std::uint8_t>(extent);c.energy=static_cast<std::uint8_t>(sample*85U);
+  c.x=static_cast<int>(mf::hash(id,bits,extent+sample)%8192U)-4096;
+  c.y=static_cast<int>(mf::hash(bits,extent,id+sample)%8192U)-4096;
+  for(unsigned i=0;i<c.cells.size();++i){
+   const auto h=mf::hash(c.x+i,c.y,101U+sample);
+   c.cells[i]={neighbours[h%neighbours.size()],static_cast<std::uint8_t>(h),
+    static_cast<std::uint8_t>(h>>8U),static_cast<std::uint8_t>(h>>16U)};
+  }
+  c.cells[4]={c.species,c.energy,c.state,c.development};
+  if(!mf::has_terminal_growth_plan(c.species,c.state,c.development))continue;
+  ++terminal_cases;
+  require(mf::role(c.state)!=mf::Role::Root&&mf::role(c.state)!=mf::Role::Anchor,
+   "terminal projection skipped independent attachment or root work");
+  const auto plan=mf::is_woody(c.species)?mf::woody_plan(c):
+   mf::is_colony(c.species)?mf::colony_plan(c):mf::fungal_plan(c);
+  require(plan.count==0,"terminal projection lost an authoritative planner proposal");
+ }
+ require(terminal_cases>0,"terminal projection fixture exercised no terminal cases");
+ for(const auto m:{Material::Empty,Material::Wood,Material::Water,Material::Wall})
+  require(!mf::has_terminal_growth_plan(m,255U,0U),"nonbotanical material classified terminal");
+ require(!mf::has_terminal_growth_plan(Material::BambooReed,mf::encode(mf::Role::Foliage,0,3),1),
+  "phase-three developing colony foliage must remain active");
+ require(!mf::has_terminal_growth_plan(Material::BroadOak,mf::encode(mf::Role::Branch,0,3),1),
+  "positive-extent cambium must remain active");
 }
 
 void development_is_not_food(){
@@ -91,6 +160,6 @@ void generated_dependency_paths(){
 }
 }
 int main(){try{
- representation_and_admission();development_is_not_food();host_support_and_loss();generated_dependency_paths();
+ representation_and_admission();terminal_plan_projection();development_is_not_food();host_support_and_loss();generated_dependency_paths();
  std::cout<<"MEGAFLORA002_STATE PASS checks="<<checks<<" cell_bytes="<<sizeof(detail::PrecisionStorage)<<" added_bytes=0\n";return 0;
 }catch(const std::exception&e){std::cerr<<"MEGAFLORA002_STATE FAIL checks="<<checks<<" reason="<<e.what()<<'\n';return 1;}}

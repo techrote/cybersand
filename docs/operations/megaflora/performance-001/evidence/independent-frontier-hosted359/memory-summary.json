@@ -1,0 +1,128 @@
+{
+  "schema": "cybersand.megaflora-performance.independent-memory.v1",
+  "unit_in_markdown": "MiB = 1048576 bytes",
+  "execution_source": "359ef65a8f754528cda3207ade903454ec6f436c",
+  "scope": "OS wait4 peak RSS of each native child; no Windows, graphical application or GPU measurement",
+  "rows": [
+    {
+      "case": "botanical-fungal-512x512",
+      "workers": 1,
+      "roles": {
+        "control": {
+          "peak_process_rss_bytes": [
+            96681984,
+            96583680
+          ],
+          "owned_storage_estimate_bytes": 90459560,
+          "pre_growth_owned_storage_estimate_bytes": 90196328,
+          "resident_cell_bytes": 2363904
+        },
+        "candidate": {
+          "peak_process_rss_bytes": [
+            96985088,
+            96952320
+          ],
+          "owned_storage_estimate_bytes": 90820584,
+          "pre_growth_owned_storage_estimate_bytes": 90524520,
+          "resident_cell_bytes": 2363904
+        }
+      }
+    },
+    {
+      "case": "botanical-forest-512x512",
+      "workers": 1,
+      "roles": {
+        "control": {
+          "peak_process_rss_bytes": [
+            97660928,
+            97751040
+          ],
+          "owned_storage_estimate_bytes": 90722632,
+          "pre_growth_owned_storage_estimate_bytes": 90196328,
+          "resident_cell_bytes": 2626560
+        },
+        "candidate": {
+          "peak_process_rss_bytes": [
+            97968128,
+            98017280
+          ],
+          "owned_storage_estimate_bytes": 91116488,
+          "pre_growth_owned_storage_estimate_bytes": 90524520,
+          "resident_cell_bytes": 2626560
+        }
+      }
+    },
+    {
+      "case": "botanical-monument-512x512",
+      "workers": 1,
+      "roles": {
+        "control": {
+          "peak_process_rss_bytes": [
+            97341440,
+            97554432
+          ],
+          "owned_storage_estimate_bytes": 90459560,
+          "pre_growth_owned_storage_estimate_bytes": 90196328,
+          "resident_cell_bytes": 2363904
+        },
+        "candidate": {
+          "peak_process_rss_bytes": [
+            97738752,
+            97624064
+          ],
+          "owned_storage_estimate_bytes": 90820584,
+          "pre_growth_owned_storage_estimate_bytes": 90524520,
+          "resident_cell_bytes": 2363904
+        }
+      }
+    },
+    {
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "workers": 1,
+      "roles": {
+        "control": {
+          "peak_process_rss_bytes": [
+            229675008,
+            229711872
+          ],
+          "owned_storage_estimate_bytes": 105193544,
+          "pre_growth_owned_storage_estimate_bytes": 104930472,
+          "resident_cell_bytes": 17072640
+        },
+        "candidate": {
+          "peak_process_rss_bytes": [
+            233701376,
+            233861120
+          ],
+          "owned_storage_estimate_bytes": 107393160,
+          "pre_growth_owned_storage_estimate_bytes": 107097256,
+          "resident_cell_bytes": 17072640
+        }
+      }
+    },
+    {
+      "case": "botanical-fungal-8192x1024",
+      "workers": 1,
+      "roles": {
+        "control": {
+          "peak_process_rss_bytes": [
+            196042752,
+            196022272
+          ],
+          "owned_storage_estimate_bytes": 155578904,
+          "pre_growth_owned_storage_estimate_bytes": 155447368,
+          "resident_cell_bytes": 67371264
+        },
+        "candidate": {
+          "peak_process_rss_bytes": [
+            203825152,
+            203833344
+          ],
+          "owned_storage_estimate_bytes": 164065848,
+          "pre_growth_owned_storage_estimate_bytes": 163917896,
+          "resident_cell_bytes": 67371264
+        }
+      }
+    }
+  ]
+}

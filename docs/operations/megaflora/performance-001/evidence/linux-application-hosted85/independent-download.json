@@ -1,0 +1,2366 @@
+{
+  "artifact": {
+    "id": 15586954411,
+    "name": "megaflora-performance-001-linux-85fcad8363c90688d9049eb90000575bf8e6ecbc-46837479025-1",
+    "size_in_bytes": 48785152,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15586954411",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15586954411/zip",
+    "expired": false,
+    "created_at": "2026-12-02T09:16:51Z",
+    "expires_at": "2027-03-02T08:00:58Z",
+    "updated_at": "2026-12-02T09:16:51Z",
+    "digest": "sha256:f556488f4c21cfd722b2875f324dd43f00976499c3fbaf2c24136b56bf7d2ca9",
+    "workflow_run": {
+      "id": 46837479025,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "research/megaflora-performance-001",
+      "head_sha": "85fcad8363c90688d9049eb90000575bf8e6ecbc"
+    }
+  },
+  "archive_sha256": "f556488f4c21cfd722b2875f324dd43f00976499c3fbaf2c24136b56bf7d2ca9",
+  "status": "downloaded-and-byte-verified",
+  "members": [
+    {
+      "path": "build/renaissance-linux/libcybersand_native.linux.x86_64.so",
+      "bytes": 5761744,
+      "sha256": "c1027f1ab73189fa44cfd1b9df0db157f512a87550c0ce700fe6cdce2fbc8c28"
+    },
+    {
+      "path": "build/renaissance-linux/material-audition-candidate.json",
+      "bytes": 359883,
+      "sha256": "25f929e1a2b6445e44b14ec49c480f606aaac290973d3def39c283367f5bb0b1"
+    },
+    {
+      "path": "build/renaissance-linux/toolchain.txt",
+      "bytes": 677,
+      "sha256": "2b1bd368392c9fc676520fa1be428d6662261ea97526df121f732960d8d09331"
+    },
+    {
+      "path": "evidence/botanical/app.log",
+      "bytes": 161872,
+      "sha256": "24d638e85bfdfad6288e4fb8a69e7ac4454fe610f723cce195ffb24cfc9f026d"
+    },
+    {
+      "path": "evidence/botanical/app.receipt.json",
+      "bytes": 119264,
+      "sha256": "2c7a60db5288caa288ff03871998e2b81dd2590814591e9d489d8990f8586f41"
+    },
+    {
+      "path": "evidence/botanical/execution.json",
+      "bytes": 269775,
+      "sha256": "c5dc8808bd229416d5eb77cf727f7c468cd94174bfde19c74c85ef5f181dc99e"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora-app-readback.json",
+      "bytes": 74556,
+      "sha256": "a086a2e292fc702315e34d3a45b202dedfdb569c5134fe9506ffa9bd6b203182"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-alien-biosphere-before.png",
+      "bytes": 506435,
+      "sha256": "31f429bdade2a207a9321a7a72da5c79dc6958a41dcc8de8f9f8bed965203f57"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-alien-biosphere.png",
+      "bytes": 669066,
+      "sha256": "5866fa5a941e3e127be81dae215cfb454326c68244cfe2e006db0902d522cfc8"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-fungal-undercity-before.png",
+      "bytes": 629706,
+      "sha256": "14c262a47cbe7100c69406dba093ac6868d1a286a569d983e7346ff60961ca19"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-fungal-undercity.png",
+      "bytes": 791161,
+      "sha256": "fa6315eac217ff0e62938757797a83dd7f2fc3dab1db03e0850bc867f915b651"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-lantern-grotto-before.png",
+      "bytes": 325967,
+      "sha256": "154970d5e2e52646a086464874d5188c09cb902e44c7dbd57c47c01cb19a5af6"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-lantern-grotto.png",
+      "bytes": 504652,
+      "sha256": "f3d93c24ebed04b5326a29b0e24d1fb44bf50e7ca4a90f60977532df7c55b8f7"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-megatransect-before.png",
+      "bytes": 201756,
+      "sha256": "da77108d77f9b74053b6a971cc79f817a938705659d477da567c3a4bf894f971"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-megatransect.png",
+      "bytes": 232211,
+      "sha256": "b2a0f20118723780f72ddb02afdd2e3d537f4b268d99a1c290fd29450288fd69"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-overgrown-cloister-before.png",
+      "bytes": 433809,
+      "sha256": "568ac8cf006035d27b2f8e334ecf9072b6379a5f26495bcf8463bc15202b7691"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-overgrown-cloister.png",
+      "bytes": 579510,
+      "sha256": "4f1921fb4a2884de901fd96824d0fc82cad67a39768851e2dc6f068a5569dbcf"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-prehistoric-understory-before.png",
+      "bytes": 436646,
+      "sha256": "b5ee0c60663a28643088447abe0375976520c9d3624432ac9be9d1a5baed87e9"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-prehistoric-understory.png",
+      "bytes": 515457,
+      "sha256": "913f87ff00afff61b69eccf05b1ea7a71dac55b3b5d0d239b601a72bd004760b"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-recovery-nursery-before.png",
+      "bytes": 445274,
+      "sha256": "99e6d8537de9927a6be49dba00f19b8bdd7a0c8d7ac37a1368ee438c21efc1a1"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-recovery-nursery.png",
+      "bytes": 503422,
+      "sha256": "5b38dfb74a5d98b378c78efe5de69ed4d965fa95bbb0ff9200d5d963923569b2"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-redwood-forest-before.png",
+      "bytes": 346002,
+      "sha256": "6642c51a14e0097573a96e06fca144f69b2e85ffbe59ef98807ae37ca51e95be"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-redwood-forest.png",
+      "bytes": 476284,
+      "sha256": "588dbbb31ee75c2d9712f2d41a968b3172d0ba5b8a4a382b9f3b636b1008fbed"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-shoreline-kelp-before.png",
+      "bytes": 456357,
+      "sha256": "0627cd05c6be42bd53974fa399c3126ccf04c1f8463a1e02b51480ae98f5aed1"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-shoreline-kelp.png",
+      "bytes": 486674,
+      "sha256": "eaaa624f691cf154d227c257d2765edee52b4e809c0e8ac98c076406fa4a7975"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-temperate-woodland-before.png",
+      "bytes": 318950,
+      "sha256": "7d4fdc299a9ee6b11f14f25041b70a0d4b618ce7c720792e082df7b281b13550"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-temperate-woodland.png",
+      "bytes": 388996,
+      "sha256": "266218c408447ca634e6807e805fb3a29e3f00f23848214760a43460cd25fec2"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-tree-sanctuary-before.png",
+      "bytes": 234351,
+      "sha256": "f561c5c20763d2def49b4b14e9bf2092c96f74fc9850d48e60bb7f01feddefa5"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-tree-sanctuary.png",
+      "bytes": 286955,
+      "sha256": "81d24d16a8428613b680720dd6dd862839f95606e207dd2e262c18b4ee3b47bd"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-tropical-megaforest-before.png",
+      "bytes": 532261,
+      "sha256": "3ea4ef2c0aa78f148ef1f988d406e5a2879275ba02ac512aee5cd5d7a3db0ad4"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-tropical-megaforest.png",
+      "bytes": 722629,
+      "sha256": "174216e86372369697364360d703ee35d16bb9039c2442ff4a6d5b1b3f6ef48b"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-wetland-mosaic-before.png",
+      "bytes": 589190,
+      "sha256": "11136c558e92b074e56b21d549d38e516b9d1ffc8f3e42a2a0425f18660879c7"
+    },
+    {
+      "path": "evidence/botanical/frames/megaflora002-wetland-mosaic.png",
+      "bytes": 668019,
+      "sha256": "355a44d7279ef89153777f2431e18488c99564c76c56d1ab42c4f68fd5a37141"
+    },
+    {
+      "path": "evidence/botanical/import.log",
+      "bytes": 1165,
+      "sha256": "d64b8bd889158289d89c05759cea5df8218e69d87797ed7cb0883be2fe4a3b51"
+    },
+    {
+      "path": "evidence/botanical/import.receipt.json",
+      "bytes": 470,
+      "sha256": "5c19de3e6d8ab9d8e17fa7f9f814e6e077a90f0216bbcd4e43a8989eec291781"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/art-traffic/32a4f0ce0785a56b4bbfb569b7a703e3.jsonl",
+      "bytes": 2654,
+      "sha256": "1b90e733b6c202cededbd6c23fd2673dd921904f57d58f11a5f9b11b15e3e483"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 161756,
+      "sha256": "a9d19e45e710c759b3c4ab06ec98e2b96a8ef4d61fef531c79ed59e7fa49566d"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/2395022ee5f3fc3c6c6acc113d8575723353a833.cache",
+      "bytes": 22213,
+      "sha256": "bf75d29ac70813c8a5170f9f6f65fddbdda304fee32bcad2e1d2d3dd06a4bd30"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/3c9c7a8ec7eaaed0f1d963cd8e5fc25fa166ac49.cache",
+      "bytes": 1087945,
+      "sha256": "6aaf08e17457b8b584682ff05eee0da1d695030267fd41c3753343a3aa823f9b"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/3fdaf437c8ade06faaa7a5b15616dd4d92189261.cache",
+      "bytes": 112293,
+      "sha256": "f30034c0ea8ff04e9e89860849c784ce9ea789c0e23cffa33e2153985c713d0c"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/5047ad6d28b628311cbab8a308e7b6fa1c82f03e.cache",
+      "bytes": 22853,
+      "sha256": "d503996e2a79a275303567db7fa5df6faeff9276ccb3b1272e1c5b90b86ced9b"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 53563,
+      "sha256": "9bd4d8dac6aa2991b7eeeb8c9466aac404ba32c4e9ad1fafb62898e6e818e0fd"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/c61c1e2b7909db02c4b7b25ff3294684e43f73ff4374af4bff555b18693dbd58/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 71439,
+      "sha256": "6fedf723d8129a2870d38bb37bf89701d3b062d084952a7b5889f743bae14c1a"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/09534a64d7fe1e979a2a280542077431701b9a581fdd63c46a80b36ece9a9fc4/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 4613,
+      "sha256": "28e8c1648b40b7e9d846db9bd513ba3e79dbab5dd4aa4b4744824281bfd0b982"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/c81652a848d16d963cd6f9cadfcc331f0e46d67cd3504f3578e3239c4c1ed69d/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 10125,
+      "sha256": "6af63dbdb59f1afa04368c284014f44d463753faa391f6142d59a392f186a071"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/520d1ef7291d07a857caf242274b396cc54d9e5b292af3175de4c7e873aeec00/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 864032,
+      "sha256": "462fbb099aa6d25c4e4c7ec44db1ae4b34ec977a50f95faa13ebfe23201181bf"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-megaflora-native-authored-start.json",
+      "bytes": 1029,
+      "sha256": "30928e134059473e9bd69f4c394d8a11836a32d51eae7ecef92806b5cc61268f"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/editor_settings-4.7.tres",
+      "bytes": 17744,
+      "sha256": "ce47e0038849d5fb5709819de19e4e13825c352c038b91c39425025e855d8d5d"
+    },
+    {
+      "path": "evidence/botanical/userdata/godot/keystores/debug.keystore",
+      "bytes": 2714,
+      "sha256": "6d0ab3a5155732696707d94c94705b368ea0e91d22d58e2b1d3b27f958684cbe"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-alien-biosphere.json",
+      "bytes": 5715,
+      "sha256": "72735b402a23c262cd5375735578b0c9d26fce9873b90d3bc23c47f1e72c1269"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-alien-biosphere.rects",
+      "bytes": 1922,
+      "sha256": "5827cb25ceb6409595c8524ca36fa571afb7078d51524e83fb784a30197c5df2"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-fungal-undercity.json",
+      "bytes": 13089,
+      "sha256": "e42f784cf7f60999fdcf5435b6155794579c198ce25255d94731dac2849d0329"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-fungal-undercity.rects",
+      "bytes": 4732,
+      "sha256": "83c67548bb6ab7a992dd63e3d73e9deeb6f7f67ea01a2cb91713d574f617eeba"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-lantern-grotto.json",
+      "bytes": 7219,
+      "sha256": "8e301a88f992f04ee78a44c7879dc8c24b415a79616de6bdf8d2636bf8b7a0f3"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-lantern-grotto.rects",
+      "bytes": 2390,
+      "sha256": "2a4fce99ae94fd964cdc1c444561cb8fbf805bd3b610c62d3867c7e2360e79ea"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-megatransect.json",
+      "bytes": 6280,
+      "sha256": "6438633e5b5a41bc4977b1672b70a22ea2b00c7730d42c4b58aae56e1406a93f"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-megatransect.rects",
+      "bytes": 2123,
+      "sha256": "e963036df2f5445f87f2ede6534aaf84223465d2bab06dc9dabb394d257af5f9"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-overgrown-cloister.json",
+      "bytes": 10136,
+      "sha256": "fc49e1fcf173782a172e7d5a4ed3005ac6da46bfba24c6703a63634aa024fb94"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-overgrown-cloister.rects",
+      "bytes": 3515,
+      "sha256": "8bcc22c8ff9fc6ec8115962f8df5fc58682aa17408d82aa4336a0cc945f249d4"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-prehistoric-understory.json",
+      "bytes": 6611,
+      "sha256": "9d77a1ceff0f828687216bbc93353c3ea2c7a0c6dd77ca4839f48269aaebad4c"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-prehistoric-understory.rects",
+      "bytes": 2202,
+      "sha256": "2ccc448cc51080c7e3cbee8e39cb8ba702feddae82f190ebcfdd601e7cd97c6c"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-recovery-nursery.json",
+      "bytes": 1722,
+      "sha256": "9dfb077c1a286471860284c2451279065068fd22800f26bbb112e799741561d5"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-recovery-nursery.rects",
+      "bytes": 364,
+      "sha256": "694dcc1aae4a90f0bd58220f680d7597dba2d8ee8f69221d4066340da49ef2c0"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-redwood-forest.json",
+      "bytes": 3680,
+      "sha256": "966448a35baab6832cbb88a83d5098d6144d24678dfdd44b03ab53d723a3d6c7"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-redwood-forest.rects",
+      "bytes": 1118,
+      "sha256": "815bacf9a2d46e9626ce9682d683554f527efc2459e5ca6bb1cc808bd97910cd"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-shoreline-kelp.json",
+      "bytes": 4118,
+      "sha256": "ade724be3de3f0064f97f3b0a8ea1793e6de33d7ae729f4079bb7da1aafb83d3"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-shoreline-kelp.rects",
+      "bytes": 1248,
+      "sha256": "ec0bd3b7415d9e3c6f3f9fee92ff4402d161ddb02ba6d3d176238740c678c843"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-temperate-woodland.json",
+      "bytes": 2533,
+      "sha256": "77a0eb9b048287d11039fca187582671f1b8ee6353c75ee56bfd815636b9b7df"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-temperate-woodland.rects",
+      "bytes": 671,
+      "sha256": "66fae9b75a1667f92561919eafe3c612bfb945a3307b3babd406b75258744927"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-tree-sanctuary.json",
+      "bytes": 1500,
+      "sha256": "69c7486dd8247ff278f98f4ae8276a18f8e66026efd168f1cd61f070d93e3f55"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-tree-sanctuary.rects",
+      "bytes": 282,
+      "sha256": "1e7a8876bb5448fa1bdac880e72fe3c14e705af30e2fa7efa4bb257b07d4defb"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-tropical-megaforest.json",
+      "bytes": 4218,
+      "sha256": "a1f567f873b12f8d3669bc709ecb45f39dbc8327a3d574294938b54bbe6698b2"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-tropical-megaforest.rects",
+      "bytes": 1320,
+      "sha256": "82ab6b7e5a450d663794c883bd3143b41e624a8d583c08cd653920222b999343"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-wetland-mosaic.json",
+      "bytes": 11760,
+      "sha256": "7283af670538f10a6d5a74eb9c567cb7bc5cfb301db266362f8fd2b1c28a378a"
+    },
+    {
+      "path": "evidence/botanical-recipes/megaflora002-wetland-mosaic.rects",
+      "bytes": 4103,
+      "sha256": "47aaf36ed301caaf1d676ca0e5dad150be8a7981cea1ea5f386ebb2187d6a28a"
+    },
+    {
+      "path": "evidence/botanical-recipes.log",
+      "bytes": 1445,
+      "sha256": "008a41097e725cd0f23ff7c2f060fddb271a5fd5deaf33eb85b28120122e6147"
+    },
+    {
+      "path": "evidence/botanical-retained/retained-botany.json",
+      "bytes": 17563,
+      "sha256": "ff941f3ba7da7aa8a602b6c5f370b7b2021ef225bc8f16835b8dd79a9d3db289"
+    },
+    {
+      "path": "evidence/botanical-retained.log",
+      "bytes": 8476,
+      "sha256": "09754fa23cf64b15c44ab302a4dde2789adefbe6f5e88fb07913afe5894afdfa"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-boundary-atelier-before.png",
+      "bytes": 102885,
+      "sha256": "866b1c5055e6d0a4ae15399e054537a531866fe2dd2ed40619b2770acc1c7cba"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-boundary-atelier.png",
+      "bytes": 103828,
+      "sha256": "3b25c2759da97b64594445808be2ccd876444b6c9f42d4bb16d3c98e7527b432"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-capillary-orchard-before.png",
+      "bytes": 188544,
+      "sha256": "61e5ade8f4de194648a16b0281eedc045ef1b73c6c79ac4349693bcbb10cf7b7"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-capillary-orchard.png",
+      "bytes": 188921,
+      "sha256": "bc0c2b3c288c75e82c7322ea0c12ae708e055651812f13125f39071c71d4e708"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-crystal-garden-before.png",
+      "bytes": 334761,
+      "sha256": "ce4b3063daced00311c89aeaa4c28c25311ca760c5bc327a2d5ed24e6cfc6ca0"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-crystal-garden.png",
+      "bytes": 389817,
+      "sha256": "b50f786b6461454151bdc9ddb79ccbc62dca5169cfd55842e58440c07330fb40"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-foam-foundry-before.png",
+      "bytes": 193163,
+      "sha256": "b1b8dc6f5cf33140a2b7671710c7c9ad202e6fc741d0848c112d613bc0e976d1"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-foam-foundry.png",
+      "bytes": 207698,
+      "sha256": "7db52fca3f0973c1573ea5bf896dbdedca2e14349837ba93a31ca32df06f2a80"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-nutrient-conservatory-before.png",
+      "bytes": 83581,
+      "sha256": "b06c353f4411a1dc5f08a9c50ebe77e8dd3cfc5c40560086a78a80004b701a82"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-nutrient-conservatory.png",
+      "bytes": 89503,
+      "sha256": "42a83c168d453072c054cb82381c9b2ae085d021c5fbd2127ab2b3f06a8ba926"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-remembering-arbor-before.png",
+      "bytes": 83292,
+      "sha256": "56fc2e397153f75c74e3f14c1be5e9395d3bba8454422a47934433b9d61adeee"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/mr002-remembering-arbor.png",
+      "bytes": 81435,
+      "sha256": "7239cc6abd590c877b34c1ac9206a362ec5af9b746d271384f19103943e15afc"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_002_test/readback.json",
+      "bytes": 17097,
+      "sha256": "8124e2696ff167b6cc2bc75b07b1137ed589e3349a827ff07158f91dee9c2a2c"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-industrial-bench-before.png",
+      "bytes": 387947,
+      "sha256": "da5cafb25e69eb230c6bf9d3df9f12aad33435dffced4b6358feb08f2f287295"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-industrial-bench.png",
+      "bytes": 383747,
+      "sha256": "1f449fbb02d30fcbfda9cf584d7d51f6f278c27a51ba8bf187157ff32f421e24"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-living-terrarium-before.png",
+      "bytes": 289217,
+      "sha256": "82818a00cddf6660c20151f63ac9e8c8e8fcd3bbb9d4a3091712102f16b44406"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-living-terrarium-bloom-detail.png",
+      "bytes": 88628,
+      "sha256": "17c2ac01100771f0d243e2878775981bd2674edd66b1e44695bf5f34bf4371eb"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-living-terrarium-fungal-detail.png",
+      "bytes": 120881,
+      "sha256": "7a17574dd2b2e4caf776fbb6856701ea40f2969bd708cc0c840a95d7d9b84453"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-living-terrarium.png",
+      "bytes": 319272,
+      "sha256": "fa2ab726ef118fb9ced699082db98ed9c163246fcb55f6223694c0d6a8c0d51d"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-mixed-playground-before.png",
+      "bytes": 372789,
+      "sha256": "c474f85b7564468b10c2693a0d33de088d32783712f68d9ed719d61a904bd3ff"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-mixed-playground.png",
+      "bytes": 401823,
+      "sha256": "1de0faea19d09b28f967eb795c562562b886ac1dae01515b6212368e3d1c9f4e"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-programmable-garden-before.png",
+      "bytes": 253433,
+      "sha256": "8586d42946ed31676d32b8866e4b743ce0c003eccaa4094fb8be8e6426c25641"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-programmable-garden-circuit-detail.png",
+      "bytes": 96947,
+      "sha256": "0eea793b2487f6cc6e02aca0c5422b5d582c61d598575c867d283206b6bd238f"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/material-programmable-garden.png",
+      "bytes": 266472,
+      "sha256": "8f6c3d8e18fa837767751bdef2886b14268966641c79f41072c080c54cb07eef"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/material_renaissance_test/readback.json",
+      "bytes": 24468,
+      "sha256": "035add3c25fddde4120e29ff389b37c01d0e1d4c767b49709316ce38878595b2"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/profiles/renaissance-viscosity-0.json",
+      "bytes": 961,
+      "sha256": "13745b989372d4386c2a9f07efbf1bc0bdd09c306633ce80dc4c8cbb3e5d48f9"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/profiles/renaissance-viscosity-128.json",
+      "bytes": 973,
+      "sha256": "a0ff918a34837a299ba96414a1cac718de43e9f0fbd9b094f1ec5fc6b8c53e52"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/profiles/renaissance-viscosity-255.json",
+      "bytes": 973,
+      "sha256": "c1e19cb409eef64ee8ac98a4ef4913432d5d63041c1f39e3cb154045a5d8a81d"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/test_material_lab_diagnostics/09-native-contact-inspector.png",
+      "bytes": 349842,
+      "sha256": "62ad0d895efefd8cfe820bcd64c54f47c4d9f91227fb75143be9ee3427653c48"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/test_material_lab_diagnostics/contact-capture-manifest.json",
+      "bytes": 1929,
+      "sha256": "0efab31c6c1dac376330085c35d7358d6ecc1a0ff5bb25617138fd5f9ec889cc"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/test_material_lab_diagnostics/contact-readback.json",
+      "bytes": 190627,
+      "sha256": "e83828e295e9039ff1f75595f058aac7119e14135b4ab65845fbd54416941a7d"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/test_material_lab_ui/08-kept-salt-world.png",
+      "bytes": 171760,
+      "sha256": "f3fb0f77ca53444dba8b42762679209c8c2f5252fd1cdfaa1f833db3a1615a10"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/test_material_lab_ui/effects-ui-capture-manifest.json",
+      "bytes": 17801,
+      "sha256": "f471f83199db527f4bd511737ad31151552a6ceacc8a0f02f78883f50ca7b9e8"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/test_material_lab_ui/effects-ui-world-receipt.json",
+      "bytes": 321224,
+      "sha256": "855cc1c2d34fc3936c68408f64a29c709d7576f8eccfdcb6aff41e83123ac836"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/test_material_lab_world/07-candidate-world-density.png",
+      "bytes": 224243,
+      "sha256": "691949fd8744db93619d820c2c87fa5cdec0ced3b690a330c91d621238a25893"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/test_material_lab_world/world-capture-manifest.json",
+      "bytes": 16674,
+      "sha256": "26c8b960afd984b9eb1b569552be9763c702d0f99f197e7b945c9a91de2aed82"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/test_material_lab_world/world-ui-receipt.json",
+      "bytes": 315647,
+      "sha256": "816a1bd4bb9aa086201dcb3c47af92f6c7cdf1bf6b2d5816ca699733521a0cbe"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/workbench-1-author/mat-workbench-isolated-comparison-lab.png",
+      "bytes": 206009,
+      "sha256": "a55e30efa54aa73ef8fc1898bacbfdbb5309afa36b8e7309359fe7fec08b3f7e"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/workbench-1-author/mat-workbench-isolated-comparison-workbench.png",
+      "bytes": 57482,
+      "sha256": "7d29f426af798f2714878a1cf2f068d07a7eab0f0dd78711fd8e6b18f5fb378b"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/workbench-1-author/mat-workbench-saved-workbench.png",
+      "bytes": 57036,
+      "sha256": "6d4f5734808b75a58e3d0786659972290e385c92eda1b088662a7c8cb093976a"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/workbench-1-reopen/mat-workbench-reopened-workbench.png",
+      "bytes": 56575,
+      "sha256": "0476a7a14f5d64d769df9b4f72350c31ad25e77eb9e2057327e106bcf139dc72"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/workbench-4-author/mat-workbench-isolated-comparison-lab.png",
+      "bytes": 206132,
+      "sha256": "1b609d882600821c66dc03dba3c75e11874b3441a05ca09384cb0fbe0ffab2cf"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/workbench-4-author/mat-workbench-isolated-comparison-workbench.png",
+      "bytes": 57482,
+      "sha256": "7d29f426af798f2714878a1cf2f068d07a7eab0f0dd78711fd8e6b18f5fb378b"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/workbench-4-author/mat-workbench-saved-workbench.png",
+      "bytes": 57036,
+      "sha256": "6d4f5734808b75a58e3d0786659972290e385c92eda1b088662a7c8cb093976a"
+    },
+    {
+      "path": "evidence/catalogue-app/artifacts/workbench-4-reopen/mat-workbench-reopened-workbench.png",
+      "bytes": 56575,
+      "sha256": "0476a7a14f5d64d769df9b4f72350c31ad25e77eb9e2057327e106bcf139dc72"
+    },
+    {
+      "path": "evidence/catalogue-app/material_renaissance_002_test.result.json",
+      "bytes": 25374,
+      "sha256": "d7e2b2022633cee831cfbf93180c3218db20cdaf2be4d5144cb7662c32f719d4"
+    },
+    {
+      "path": "evidence/catalogue-app/material_renaissance_test.result.json",
+      "bytes": 42326,
+      "sha256": "6941e77984f7e1f31302cad6b78a6b2a3ab8c58d324bb3abdc96cb4d3e26231f"
+    },
+    {
+      "path": "evidence/catalogue-app/paint-history-author.result.json",
+      "bytes": 3555,
+      "sha256": "f8aba866fa86032554e1b35091249980c7e34e66b547384df33f97ec9562c25d"
+    },
+    {
+      "path": "evidence/catalogue-app/paint-history-reopen.result.json",
+      "bytes": 3557,
+      "sha256": "de25b5708e2a65a03f698a3a818fbd8641744dbfb0a34b04bf970e10ebd3ab9d"
+    },
+    {
+      "path": "evidence/catalogue-app/paint-native-1.result.json",
+      "bytes": 10577,
+      "sha256": "f28fe4614ab5b1d0fd38696b0d2ae9ba7eb303cd306cdf25527c2becbe26ebe2"
+    },
+    {
+      "path": "evidence/catalogue-app/paint-native-4.result.json",
+      "bytes": 10577,
+      "sha256": "647d3a71a7bdb8a868dc1b8ed51ddfd850765ec05c70eca67ffca45212003a59"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/material_renaissance_002_test/command.log",
+      "bytes": 30654,
+      "sha256": "b47d947947ca6840e4d14c6ac14f6365d39ca7d9d6fa22a076e48b42ed44d8e6"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/material_renaissance_002_test/performance.jsonl",
+      "bytes": 9851,
+      "sha256": "d4327ffbaaddb95fdff33de0c3bd2f8f20fabfed4334c4eaafda3cc149e11fa8"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/material_renaissance_002_test/receipt.json",
+      "bytes": 2467,
+      "sha256": "baf5c1115ead39b100924371141627c3597fa65b7e97a6ff1b634fc09de9f457"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/material_renaissance_test/command.log",
+      "bytes": 26684,
+      "sha256": "8a4f239311f520b2aa2d02f96d072c95bcd1d0e5ab8ed501ee068c66443c2f34"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/material_renaissance_test/performance.jsonl",
+      "bytes": 6054,
+      "sha256": "e748cac967cfd8d4ffe697cc820d867c039efa43fd78f6258ba9ad099706a537"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/material_renaissance_test/receipt.json",
+      "bytes": 2448,
+      "sha256": "d6674219b5ff22ef353d791cd581ad9ccbe8a353df9f13c4f172a4ee82dd49fe"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-history-author/command.log",
+      "bytes": 640,
+      "sha256": "f77b0805c5b73e438fb14e90c1a340ac0b7c5ab8217ef28d20602508016ce556"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-history-author/performance.jsonl",
+      "bytes": 2796,
+      "sha256": "3b5f689ee27c7b5bd995eff2ecf6032d5668a52885b115ac5003cab5a5fd897d"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-history-author/receipt.json",
+      "bytes": 2450,
+      "sha256": "769af5aa8d061d28ae2eb62716c8feaf6b8884c732c845b7fff18821829c77b9"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-history-reopen/command.log",
+      "bytes": 581,
+      "sha256": "6117ee431a58913c99b24fb46cf1c51f8ce60012ab1266ecd08aafd4257d85f5"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-history-reopen/performance.jsonl",
+      "bytes": 2798,
+      "sha256": "95f6bb203582c56700ca970c26a79a7f927dbdc4fe90ba68d5f98bc3d905aa37"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-history-reopen/receipt.json",
+      "bytes": 2452,
+      "sha256": "efe607081a324ab197b39532036195c6bf67aea08827d80d005e06b00cb78893"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-native-1/command.log",
+      "bytes": 6761,
+      "sha256": "2fa67f5916dfdb3d892c08aac72d88780d033cef4b784c710613873ad596ac8d"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-native-1/performance.jsonl",
+      "bytes": 12348,
+      "sha256": "68915bdcdf24cea14452d9d90aea5eae0f6bc4fca62d326df50a3815854f346c"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-native-1/receipt.json",
+      "bytes": 2445,
+      "sha256": "d663c583cda1cb4ff715090cd6e73999346ca15f458a346c415ae49be33db085"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-native-4/command.log",
+      "bytes": 6761,
+      "sha256": "c77fe9bd40e06a3450945e0d09c5ea548a17060435f775b6335274799bd1d7a8"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-native-4/performance.jsonl",
+      "bytes": 12348,
+      "sha256": "8c43f2d0f6ccab747fafeb6137005f640c8e51e9f957f16fe74c2f724e88ead5"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/paint-native-4/receipt.json",
+      "bytes": 2445,
+      "sha256": "bf06b447458199a85ea172e5c0694c07c8072da1cf5499c168d238026177b4cb"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_appearance_lut/command.log",
+      "bytes": 627,
+      "sha256": "51ae3031f22ffe0e5fba27932534fce60a4f6e089cf9281729a1d405d9b2dbf1"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_appearance_lut/performance.jsonl",
+      "bytes": 2869,
+      "sha256": "1119afc85b48a5e25d4a9180c54232f82ea0eb53a1791c3708d9bfe05fe5c11e"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_appearance_lut/receipt.json",
+      "bytes": 2464,
+      "sha256": "d66c424141a30b7f4f91ed6c4321d00ac635f039e2c1b4007bc6f6c7875e8143"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_audition_profile/command.log",
+      "bytes": 606,
+      "sha256": "37a248692b717e9b03cfe697dd34aa9de5c2252f9e2d389902a3859cebd9f142"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_audition_profile/performance.jsonl",
+      "bytes": 2864,
+      "sha256": "09a681a253c2e67ea205ba5ff39fb78e17f50d08e6f92d805817273a58443e3b"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_audition_profile/receipt.json",
+      "bytes": 2461,
+      "sha256": "fd6372c62792bfa35711066f61131a3c4a44f58469152eb7591dee22eac9bc09"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_catalogue/command.log",
+      "bytes": 632,
+      "sha256": "ee501279995e9c11b5bde32e8506fff242fa8281f33a5bcb14b5584032db8d6f"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_catalogue/performance.jsonl",
+      "bytes": 2867,
+      "sha256": "eea44ee1efa71a2311b96e220cd7953b8e2e689b786692d188833010def4cb1b"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_catalogue/receipt.json",
+      "bytes": 2461,
+      "sha256": "929024868a675b62a36876c241ac0ef7c27bab4aa1f98c03a2c1c2befb5eebd3"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_diagnostics/command.log",
+      "bytes": 576,
+      "sha256": "0085879c32ce5714f5139405209658ac9faf7a184d1feb0b943a95ad3904f155"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_diagnostics/performance.jsonl",
+      "bytes": 2863,
+      "sha256": "3c72a1789a7601ff4462cba39b88fd6bedb7d4985c171396ea37a564591108ce"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_diagnostics/receipt.json",
+      "bytes": 2594,
+      "sha256": "1501a317102dda7a593e3e91a864dbab5b64b651fc3967efee7d8ba285569049"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_experiment/command.log",
+      "bytes": 575,
+      "sha256": "1bcc0bcce92b1111b3649aff86fc6a52a1d7d31b8ce10bb476233358050d4da6"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_experiment/performance.jsonl",
+      "bytes": 2867,
+      "sha256": "ef032eda01e4412f26333b4ec6d40bea2b56923ec39956a2ecdc9cd0846b9d6d"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_experiment/receipt.json",
+      "bytes": 2462,
+      "sha256": "f87031c7df7a95f1aa10691604f436c2063aa7bd71981d34de697ef4ed076255"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_ui/command.log",
+      "bytes": 9170,
+      "sha256": "a0abfa222724dddd8532b0a12d10ab2ff060b874c951d2126cd6712b2e937b43"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_ui/performance.jsonl",
+      "bytes": 4606,
+      "sha256": "e9e054d4c5dd32ed680e023da1274cc5d43b0311e62ec5400274173b7a227bb3"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_ui/receipt.json",
+      "bytes": 2565,
+      "sha256": "8f2d35265571bcafc8a6de22e37858a6ed632ef5481df1134f3e15cf36e81470"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_world/command.log",
+      "bytes": 766,
+      "sha256": "ae164b9e4c494815eefc35643f4c6388330f95bbedc0f0824cf3fc4b77276be1"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_world/performance.jsonl",
+      "bytes": 2865,
+      "sha256": "9299cbc8dde61bd76a86fda49b47cb84541314fe64633612cdb26119e908d1a6"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_material_lab_world/receipt.json",
+      "bytes": 2584,
+      "sha256": "b707ccf676bb0b0fa108fea0346111bfe99b381c0fd26bfdb076c6d73cd4ce24"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_paint_editor_shapes/command.log",
+      "bytes": 1234,
+      "sha256": "cacf0a3cd3e1b733a460b15d0df23392ebd406fd1c33ee8784a91b06e1be6e09"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_paint_editor_shapes/performance.jsonl",
+      "bytes": 2858,
+      "sha256": "572a41e1a08fe684c0471bbe6332479608d70a34748c65feb1dfb3706d6e05b2"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/test_paint_editor_shapes/receipt.json",
+      "bytes": 2449,
+      "sha256": "ee8d5c869060e90916b8e41af11767a5de65ae042185e5c2a857efe7cd05a2da"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-1-author/command.log",
+      "bytes": 162023,
+      "sha256": "de2b27e5e0bba5acbce8edcfab7df717940a75dccc7748b4d7d694e19819921b"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-1-author/performance.jsonl",
+      "bytes": 13925,
+      "sha256": "75cf6fb7030b9d3841d92a9f4bf906add668f35d2cd1f012af19ba90c10ece03"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-1-author/receipt.json",
+      "bytes": 2490,
+      "sha256": "45760baec7f99d20639bb4d5f46ea6ead606ae208b8242adf706a43ade3cfa2f"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-1-reopen/command.log",
+      "bytes": 5259,
+      "sha256": "cf553aa772b49bdcd2d4c9ec6cb976cfa3e577e60bb579ea814647a4b3c2916c"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-1-reopen/performance.jsonl",
+      "bytes": 2824,
+      "sha256": "549b1ca0c8fbc09ea452872f14ec3a4b60bcd5d4cf1bca89b1b7c61b1c11bc8e"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-1-reopen/receipt.json",
+      "bytes": 2490,
+      "sha256": "42c998e5f7bb9f571dada106add663d83938c9d695af5d8dcb66ade287cad8fe"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-4-author/command.log",
+      "bytes": 162023,
+      "sha256": "536a064e42c9b44983d5b42b1c1a3b26044ede1c5b9c9b6b359c02a6d255528b"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-4-author/performance.jsonl",
+      "bytes": 13919,
+      "sha256": "0ac65560c2ed90c53389110ab0cd571a3931760a4287d31c51168c509ec61bf9"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-4-author/receipt.json",
+      "bytes": 2484,
+      "sha256": "c3f191bc764113e02da13c901acec9629665177d4d8b26140e9abddc7c72100a"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-4-reopen/command.log",
+      "bytes": 5259,
+      "sha256": "7c9333c9fc6931a7be96accad449072c8911c9a90a92418bf3a618aa4533d1f6"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-4-reopen/performance.jsonl",
+      "bytes": 2825,
+      "sha256": "0071bc1daf155adcb26ce88c5bc9002cefaa0060d9c0b8108a61c3619def8f1c"
+    },
+    {
+      "path": "evidence/catalogue-app/processes/workbench-4-reopen/receipt.json",
+      "bytes": 2491,
+      "sha256": "f7d8681647571c5ce6a6a6d701cb3ce7e45362a7c4d5fc2e376299ea7e04c4e0"
+    },
+    {
+      "path": "evidence/catalogue-app/receipt.json",
+      "bytes": 1726185,
+      "sha256": "9b27dce4c5d27fb1ef236c019ab3f2de718b911d61cdd43360c880ab96fbd2a0"
+    },
+    {
+      "path": "evidence/catalogue-app/results.json",
+      "bytes": 1401198,
+      "sha256": "406455a849ee20ed3d2bbb228cdc1c8c94e0759e23f89dc690c7ee51f3457757"
+    },
+    {
+      "path": "evidence/catalogue-app/test_material_appearance_lut.result.json",
+      "bytes": 3879,
+      "sha256": "faf49ca683261bae79fdc8378a9bcd6c0f7bfb7bf92af7a3ad13e4351bdfa8f0"
+    },
+    {
+      "path": "evidence/catalogue-app/test_material_audition_profile.result.json",
+      "bytes": 3654,
+      "sha256": "b70f8ef99014e734031b569a5452a05e47be7c6e4842d8b0793bcffc96dd102b"
+    },
+    {
+      "path": "evidence/catalogue-app/test_material_lab_catalogue.result.json",
+      "bytes": 3627,
+      "sha256": "eadca48b93fd16d62b03f24f81ea7ce5e0d3c55c5ab01440dd63250c910b3556"
+    },
+    {
+      "path": "evidence/catalogue-app/test_material_lab_diagnostics.result.json",
+      "bytes": 3785,
+      "sha256": "b6a83d3d9fca2f547f32375756f14e5085dd225dc5957ca558236f496e2b8001"
+    },
+    {
+      "path": "evidence/catalogue-app/test_material_lab_experiment.result.json",
+      "bytes": 3638,
+      "sha256": "6af6573a14accc95ccc50522abf6ad4ba5409dc6487fee38f371c8e191a87b41"
+    },
+    {
+      "path": "evidence/catalogue-app/test_material_lab_ui.result.json",
+      "bytes": 3657,
+      "sha256": "63366336b2da6143e988c4f38823c220820a4afbf18221cf1d4229501e8c850f"
+    },
+    {
+      "path": "evidence/catalogue-app/test_material_lab_world.result.json",
+      "bytes": 3713,
+      "sha256": "efdc3c52a0f7fb6471e4842603d9456382512bb5c2b82c1739472569de091cfd"
+    },
+    {
+      "path": "evidence/catalogue-app/test_paint_editor_shapes.result.json",
+      "bytes": 3991,
+      "sha256": "f7f863a332c3d4c95848415d88d5f8a9eb507342f41b9c4f71d6798ea20eb837"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/material_renaissance_002_test.tar.gz",
+      "bytes": 556465,
+      "sha256": "529d36a847d5a5f6296c2f4d57bc874a668e4efbd77294de8bed01066bfd61eb"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/material_renaissance_test.tar.gz",
+      "bytes": 556171,
+      "sha256": "ec639c0299570de143ff752acba423fd190e633e299a6b770953808d824a8779"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/paint-history.tar.gz",
+      "bytes": 172212,
+      "sha256": "a25520a714b42f8c18a73e2f0aea13eed63172cd63d43c5574278530911b8e5e"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/paint-native-1.tar.gz",
+      "bytes": 551191,
+      "sha256": "771eb09eca2c165e90ae0c60b4484c8684f13c8a3c19385058b662b23dfc805c"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/paint-native-4.tar.gz",
+      "bytes": 551177,
+      "sha256": "3ef93f8f1f5960a2ca76f4be98294e4bd91cb0d0160eeda7d07fabb8b23fc00b"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/test_material_appearance_lut.tar.gz",
+      "bytes": 144366,
+      "sha256": "4ac05c2e335c844715524edf3db342b4b5e041e1ac0116c8c7c1b07441bc083e"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/test_material_audition_profile.tar.gz",
+      "bytes": 144437,
+      "sha256": "3c738fd781dc78a8aaae4c3145214e44bfd372cc94116b65dead3b1551e92719"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/test_material_lab_catalogue.tar.gz",
+      "bytes": 144398,
+      "sha256": "3eadb01689cfff176943bccd22c27a40ad74bd234a9e5d6368d0527c527507d8"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/test_material_lab_diagnostics.tar.gz",
+      "bytes": 151968,
+      "sha256": "6c65cbd4ec5674362bab425239d2a90c226a86689676f4b37e6f28e2a349d584"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/test_material_lab_experiment.tar.gz",
+      "bytes": 144316,
+      "sha256": "d25acb7949cfc390bfa6f49c939897639ba65eaea0bbc86e2a3409b2701dd793"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/test_material_lab_ui.tar.gz",
+      "bytes": 770888,
+      "sha256": "aea4e06d7dd7d32461f943dd9ad37ce7b6acbc59b2b26404cea08d57a76cd41a"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/test_material_lab_world.tar.gz",
+      "bytes": 1343095,
+      "sha256": "fd2c9869f297ef351c9b6488e1f33e7991867f983ca5f58279e6e20dbaf80e10"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/test_paint_editor_shapes.tar.gz",
+      "bytes": 144790,
+      "sha256": "8b1a13ef875ffbb1fe3cbcdc78b473b5d673607c0c39d22873a5db456c2172cf"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/workbench-1.tar.gz",
+      "bytes": 608042,
+      "sha256": "4fa90c832018fad10fa34a79d3ab68637327f774122179d9840e4c5078582ec5"
+    },
+    {
+      "path": "evidence/catalogue-app/userdata/workbench-4.tar.gz",
+      "bytes": 608075,
+      "sha256": "3156600f70f580297ebe263a8dddbcf137e97759ceec13f6db4995253b4fcb08"
+    },
+    {
+      "path": "evidence/catalogue-app/workbench-1-author.result.json",
+      "bytes": 569941,
+      "sha256": "d433d82aa648095e4d99a36b7083a721b6d51afb29428575ff31c420b9520ea9"
+    },
+    {
+      "path": "evidence/catalogue-app/workbench-1-reopen.result.json",
+      "bytes": 6314,
+      "sha256": "aea587f36d91f088a35bdc2238953ce7d86f11d4de37ddaa558d3efbb0a14b8b"
+    },
+    {
+      "path": "evidence/catalogue-app/workbench-4-author.result.json",
+      "bytes": 569935,
+      "sha256": "b5804203f01b13efecce729b9a29f37bf1ba2289e9de4be44ff5ffd607d276ad"
+    },
+    {
+      "path": "evidence/catalogue-app/workbench-4-reopen.result.json",
+      "bytes": 6315,
+      "sha256": "cd0344d4b4eae13972f171db4207f4fcd9f08961fb8a4d0a28d34cc1fc71a053"
+    },
+    {
+      "path": "evidence/evidence-guards.log",
+      "bytes": 135,
+      "sha256": "151dca1ac32eb6f1d30e153f40453be75a33c8cc59a7e485e129f6177f1d8084"
+    },
+    {
+      "path": "evidence/extension-linux.log",
+      "bytes": 22448,
+      "sha256": "56482807c23e80cedc5a5d6ab5ac1deea509944b557de4bafb6248c4d6a4dd9d"
+    },
+    {
+      "path": "evidence/godot-cpp-linux.log",
+      "bytes": 59960,
+      "sha256": "734d36001d625e9e5bbda1a5c0df53e03109000396f1864284653695291cba41"
+    },
+    {
+      "path": "evidence/graphical/audition/authored-scenes/authored-scene-readback.json",
+      "bytes": 30127,
+      "sha256": "f4e430bc0c7a1c4ce67103353ca9f528d1a4a9924c71ace844b519c0bd00dca6"
+    },
+    {
+      "path": "evidence/graphical/audition/execution.json",
+      "bytes": 38392,
+      "sha256": "13b99ea874512901996f8ddaa4df9b460a2b98c1dc75c154dadf8b9bea1ddb4a"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/current-scene-1000x650.png",
+      "bytes": 168527,
+      "sha256": "18910f8e05ab8ba4d30473f11b9e4672283ef13336a67e95eaec960dc7e64445"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/current-scene-1280x720.png",
+      "bytes": 200580,
+      "sha256": "73cc3a0b37e4a6a6f4c08989d65864a3da662619ba917c4d21cde47d515668d2"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/current-scene-density.png",
+      "bytes": 239953,
+      "sha256": "784438a6529217403e15f631d9767c8984740cec16529e81bda60f5c01337261"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/density-sorter.png",
+      "bytes": 348204,
+      "sha256": "b84437d339a8632f6dd2edae4124677bee87dd846c22f406c67fb3f4680f1803"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/industrial-loop.png",
+      "bytes": 603862,
+      "sha256": "9501959a00b2b65e993442d4e41728c442af86352402122395d543a9a5c4f29f"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/material-industrial-bench.png",
+      "bytes": 398914,
+      "sha256": "3b15ac9d44d08fb5191b8b2353419ba1025e4a5f2f3ee85ce756a662214b66c9"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/material-living-terrarium.png",
+      "bytes": 295063,
+      "sha256": "fd8b6a75935f0fdb73c64fb64baf881832995da6734c7e6f553f751d624ca7bb"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/material-mixed-playground.png",
+      "bytes": 380003,
+      "sha256": "db8367bca642a6b8ecd2795888cbafd72b5ce196f3e5149df5a70205969396c7"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/material-programmable-garden.png",
+      "bytes": 256272,
+      "sha256": "628754f48e6f716f49fcd89880c51be29c6cede1cef7ea2c6a8eb8d36c852147"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora-alien-garden.png",
+      "bytes": 170688,
+      "sha256": "d2a136697c8c0b3c4e0f5ed75d0a07d61f3aa05929614c337c7adc8375f0a1a1"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora-burned-landscape.png",
+      "bytes": 204960,
+      "sha256": "5d96b2281c3ef4fd358853d72b9c6a310814139dc2c91720dd2a9cf6d703638f"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora-forest-succession.png",
+      "bytes": 470476,
+      "sha256": "a8f2df2e1602a32f28e4b56e7e916d988510ce292e0da927e9fc2fe9065c1b15"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora-fungal-cavern.png",
+      "bytes": 258038,
+      "sha256": "8f51bfe59f7a863d90a7529cda7f8ef40044ed1aa65923e365169fb5ad91d7ad"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora-kelp-forest.png",
+      "bytes": 406970,
+      "sha256": "0d7efd52fbc5c7074eca4328611ddb784b9c3ffd6724190317b58a9bd9d8853e"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora-mangrove-bank.png",
+      "bytes": 299512,
+      "sha256": "b063b1180217dec08e4d3bf4bb61fc3915f3562d4605027fedf4d1a74be5f23a"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora-recovering-landscape.png",
+      "bytes": 193214,
+      "sha256": "2dc6fc497a0e93ccc9b02e90bed665273762f5afce66e611420a8db15978b627"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora-reed-marsh.png",
+      "bytes": 325220,
+      "sha256": "160918466931f92e23eafb276e924b49dc7f1814b6c5ea517ce8730f82916184"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora-scrubland.png",
+      "bytes": 163487,
+      "sha256": "2ce407e281aaf112175833e548ff82cfb7cfb6f369f66924a9ae28710f65aafe"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora-young-woodland.png",
+      "bytes": 284651,
+      "sha256": "92c0d9fbc3a8eb5469ebc1b93d2b8da0f179d3c6a47c7e8facb7d426c321f409"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-alien-biosphere.png",
+      "bytes": 514490,
+      "sha256": "b6f56a34ce54aef6e9d5ff5648bdc042ecca1463908f2738c742eaf6f431f01d"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-fungal-undercity.png",
+      "bytes": 638413,
+      "sha256": "f98c7ecd0972882d848812a5e6966286af1f4d9e2b6da58c692fd79aea9e190d"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-lantern-grotto.png",
+      "bytes": 334223,
+      "sha256": "15fe24bd9740b1420caf08de836ea1dd14a497a301bced3b4bcea4a40000e966"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-megatransect.png",
+      "bytes": 202901,
+      "sha256": "a6ad1bf69fe3fd93969c105d0eb1e22ce100a9984a6fdcf420bfdc16ea493360"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-overgrown-cloister.png",
+      "bytes": 438898,
+      "sha256": "1882195ac3a5c9d81fd29c8a19e68266fe046135525e9cc722ac77eeb3093096"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-prehistoric-understory.png",
+      "bytes": 445358,
+      "sha256": "4acc4458b9a8c51abf33eba88dc75380202ca25165ea619d01f236d298e22f5d"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-recovery-nursery.png",
+      "bytes": 449063,
+      "sha256": "5bcf577a90b8f7c1c6593881e6f391a3295a302eaa8c01b722636d8ba1059381"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-redwood-forest.png",
+      "bytes": 350751,
+      "sha256": "b733f78f684d4d65ccc824fb7e36339aab34c0a61f7ff899269a529400f40384"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-shoreline-kelp.png",
+      "bytes": 457863,
+      "sha256": "067f77d352f468584a46d19a01cd44a8a204b7f7287652ae235a34b6cdc9ac21"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-temperate-woodland.png",
+      "bytes": 322072,
+      "sha256": "d93d483f5d4100c165bda62189c70ff536019157559a7058ac9c94f3d0f8895c"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-tree-sanctuary.png",
+      "bytes": 235854,
+      "sha256": "7e9d2b57f4da326e8e2f65490d8a439376380968cdb1eba5b030a95cfc6a8aac"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-tropical-megaforest.png",
+      "bytes": 539281,
+      "sha256": "99d93c33a06562a191dfd9c22a6a9fbf8189237b4da37fb9a6044401377bb1d8"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/megaflora002-wetland-mosaic.png",
+      "bytes": 600739,
+      "sha256": "aba082d2700fe691a9e60f72460cac34438c480f38b61f33a6cc10041424430b"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/mr002-boundary-atelier.png",
+      "bytes": 104238,
+      "sha256": "d7c9b9b870be09706ddce5cd3c374e780b2fad6ffdcbed47dd768302ffe61268"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/mr002-capillary-orchard.png",
+      "bytes": 189536,
+      "sha256": "4f5cb76a46bd5a7c08e2f79e75cc373e9339b945b467756f21de467c5a3f9cd1"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/mr002-crystal-garden.png",
+      "bytes": 334611,
+      "sha256": "25b2cb871289275b007ae9f8978b9ba7cc78fe80e8d70780d6d49445e68f74e2"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/mr002-foam-foundry.png",
+      "bytes": 212884,
+      "sha256": "375153ff55f458b919f7ceaa2a474ddbe59b5eb335589ec1989d81937209c5b8"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/mr002-nutrient-conservatory.png",
+      "bytes": 85294,
+      "sha256": "99b0f8fc1e247beca50e20aa89a86cf11d246bd64bc5e8b21edaae77f098e9d6"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/mr002-remembering-arbor.png",
+      "bytes": 84356,
+      "sha256": "eaa0e6d47d63aa272bbd9bba8bf3903778a522f0a5605dac585631de6c905dc8"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/native-readback.json",
+      "bytes": 17083,
+      "sha256": "8dbb6945a7aa51eed37cdde3a1885af9b23b116a2eef09ae7b0d53ea16e5e30f"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/reaction-contact.png",
+      "bytes": 324009,
+      "sha256": "b009c442fe4205a2122c5f75865813ea9152212b2dff19db620bdebcd6bd8be3"
+    },
+    {
+      "path": "evidence/graphical/audition/frames/viscosity-channel.png",
+      "bytes": 226700,
+      "sha256": "5bf0d46565a0fadc72fef7eaf975886b61b399bd7cf8a2e4dfcb3bbc2bd77db9"
+    },
+    {
+      "path": "evidence/graphical/audition/import.log",
+      "bytes": 1165,
+      "sha256": "d64b8bd889158289d89c05759cea5df8218e69d87797ed7cb0883be2fe4a3b51"
+    },
+    {
+      "path": "evidence/graphical/audition/import.receipt.json",
+      "bytes": 454,
+      "sha256": "08e99b506b3e3d85f69d0ae2e214f0da8a628c26b1471e1603fcb890037b0d26"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_audition.log",
+      "bytes": 14307,
+      "sha256": "31eaf89bf2b66020a3620270f4f0987ee02e497ff2c2be506a9a7e1c4e16f23b"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_audition.receipt.json",
+      "bytes": 21381,
+      "sha256": "eeb3068ec6ca67261831da7b04f64fa8dc6e12b28f6bde106be91cbe47f896d3"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_audition_authored_scenes.log",
+      "bytes": 18479,
+      "sha256": "ace0c6b1e1c454a570dce1de31773c0d8b34a614be39063528f5d8c3227cb9bb"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_audition_authored_scenes.receipt.json",
+      "bytes": 673,
+      "sha256": "42e4315afa905ad641e24a98b29e624e1b4b3713d008ef544e0a6c5cae91e94f"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_audition_layout.log",
+      "bytes": 312,
+      "sha256": "45860ece2e05b56abe215f9e77d2b1942e94af31824b923bf288725dc2e41ae1"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_audition_layout.receipt.json",
+      "bytes": 552,
+      "sha256": "8c2aea6c9f7276622c92abbedf924ce93694d48f8e020a440321a531d91a3f0a"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_audition_profile.log",
+      "bytes": 304,
+      "sha256": "46d1438e8285504e8c7868b0a07a7d818126cf4ee917cce944df898b5aa3d9fd"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_audition_profile.receipt.json",
+      "bytes": 553,
+      "sha256": "612f8aa21a275febef4d249175dd80b485b8e1ff4b170d9b41e37b140582f500"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_audition_ui_contract.log",
+      "bytes": 301,
+      "sha256": "4360054b01609c91ac547b7d40ac76b6fe377d5c8769aece5707b830574cf9ff"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_audition_ui_contract.receipt.json",
+      "bytes": 558,
+      "sha256": "b2083d606d3a794a2e4576ce669d7776889f9a5059289789c1a31abd21dc9dc9"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_lab_catalogue.log",
+      "bytes": 330,
+      "sha256": "dbd0987ef65841359f156da49c4f0be479d40426a0766fd874d9851f3c4a591b"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_lab_catalogue.receipt.json",
+      "bytes": 552,
+      "sha256": "9067e3a9aca27c6279421493111571766169f50bda4bdf85c68dab89572f5c28"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_lab_diagnostics.log",
+      "bytes": 274,
+      "sha256": "6330d9aa3e705c99cba696d35dda27194223e5d68c9ec1ea35fdfa42cc50f1cd"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_lab_diagnostics.receipt.json",
+      "bytes": 553,
+      "sha256": "8c1b5f29a35f2c22b11bfa161b6c239169c3f7ba9a9fb0252b38b713ef368ba5"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_lab_experiment.log",
+      "bytes": 273,
+      "sha256": "c31bd8c47acb0a5fd28dc9c19044fbcc9da437f37d5a4da07a600813181320ab"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_lab_experiment.receipt.json",
+      "bytes": 551,
+      "sha256": "a7c6cf32b4a0626cc1b4913ebe86fa174adc5a9e8eba0e4910e7747a61042034"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_lab_ui.log",
+      "bytes": 6911,
+      "sha256": "e5531a8d8939cb32ca9a85fde17a4cf3bcf6616554d263eb76443440e01a73e2"
+    },
+    {
+      "path": "evidence/graphical/audition/test_material_lab_ui.receipt.json",
+      "bytes": 582,
+      "sha256": "0c03d6b500466f6e100fae3714e209bc355786c91bbc1165d1e60678f2f38dbe"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 160,
+      "sha256": "c73557f3c5d2f6e543f4def85d1abfaceb2c2575956e4b3bb7d5d4a262d2e2d4"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.25.07.log",
+      "bytes": 198,
+      "sha256": "7011f4d52483f3683da2bce6a416572d10f2b77a3f4b7e124887dbc9e0c31c40"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.25.13.log",
+      "bytes": 6797,
+      "sha256": "ee25dbc46fee6451da47794866ef7ba9d3a31651b6797642e5e1f2413c9b7326"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.25.14.log",
+      "bytes": 216,
+      "sha256": "783c3068bf37f898125025f3f9deab23c9deb1dc6b41e8056393463eb223b27e"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.25.22.log",
+      "bytes": 159,
+      "sha256": "08d7164fc211a6f567a860d61c1883ec48b945a5b126c24b1bf3975c6ea0e4e6"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/2395022ee5f3fc3c6c6acc113d8575723353a833.cache",
+      "bytes": 22213,
+      "sha256": "bf75d29ac70813c8a5170f9f6f65fddbdda304fee32bcad2e1d2d3dd06a4bd30"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/3c9c7a8ec7eaaed0f1d963cd8e5fc25fa166ac49.cache",
+      "bytes": 1087945,
+      "sha256": "6aaf08e17457b8b584682ff05eee0da1d695030267fd41c3753343a3aa823f9b"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/3fdaf437c8ade06faaa7a5b15616dd4d92189261.cache",
+      "bytes": 112293,
+      "sha256": "f30034c0ea8ff04e9e89860849c784ce9ea789c0e23cffa33e2153985c713d0c"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/5047ad6d28b628311cbab8a308e7b6fa1c82f03e.cache",
+      "bytes": 22853,
+      "sha256": "d503996e2a79a275303567db7fa5df6faeff9276ccb3b1272e1c5b90b86ced9b"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 53563,
+      "sha256": "9bd4d8dac6aa2991b7eeeb8c9466aac404ba32c4e9ad1fafb62898e6e818e0fd"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/c61c1e2b7909db02c4b7b25ff3294684e43f73ff4374af4bff555b18693dbd58/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 71439,
+      "sha256": "6fedf723d8129a2870d38bb37bf89701d3b062d084952a7b5889f743bae14c1a"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/09534a64d7fe1e979a2a280542077431701b9a581fdd63c46a80b36ece9a9fc4/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 4613,
+      "sha256": "28e8c1648b40b7e9d846db9bd513ba3e79dbab5dd4aa4b4744824281bfd0b982"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/c81652a848d16d963cd6f9cadfcc331f0e46d67cd3504f3578e3239c4c1ed69d/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 10125,
+      "sha256": "6af63dbdb59f1afa04368c284014f44d463753faa391f6142d59a392f186a071"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/520d1ef7291d07a857caf242274b396cc54d9e5b292af3175de4c7e873aeec00/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 864032,
+      "sha256": "462fbb099aa6d25c4e4c7ec44db1ae4b34ec977a50f95faa13ebfe23201181bf"
+    },
+    {
+      "path": "evidence/graphical/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-audition-qualification-start.json",
+      "bytes": 593,
+      "sha256": "c140956759882468dc0cdd2a35abe5f0874fb604bfe0db35373d20491882859d"
+    },
+    {
+      "path": "evidence/graphical/presentation/frames/material-id-slots-000-197.png",
+      "bytes": 462049,
+      "sha256": "ac3d829a29f256d0c06f46e9d4b14d9c323eef106df0c8395f1d2c44e56d3c12"
+    },
+    {
+      "path": "evidence/graphical/presentation/material-presentation.log",
+      "bytes": 2531,
+      "sha256": "baeae33480bfec74d4d43f5ee5e6f1c7a2932ac9f8a0c603738ef20c85c16c80"
+    },
+    {
+      "path": "evidence/graphical/presentation/material-presentation.receipt.json",
+      "bytes": 556,
+      "sha256": "81b122e1632612d9840955dd32b05f72d967c13320a99be5c91066751b1d0825"
+    },
+    {
+      "path": "evidence/graphical/presentation/presentation.json",
+      "bytes": 1712,
+      "sha256": "7fe93b090ff75d9570c0ebf07565148be7f5a1e6286bd6f843659c6596153603"
+    },
+    {
+      "path": "evidence/graphical/presentation/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 2415,
+      "sha256": "25588f98af47fd102d70b19166e1a188812ceec198bf65c2ad0dfce7912bfc71"
+    },
+    {
+      "path": "evidence/graphical/presentation/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/3c9c7a8ec7eaaed0f1d963cd8e5fc25fa166ac49.cache",
+      "bytes": 1087945,
+      "sha256": "6aaf08e17457b8b584682ff05eee0da1d695030267fd41c3753343a3aa823f9b"
+    },
+    {
+      "path": "evidence/graphical/presentation/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/3fdaf437c8ade06faaa7a5b15616dd4d92189261.cache",
+      "bytes": 112293,
+      "sha256": "f30034c0ea8ff04e9e89860849c784ce9ea789c0e23cffa33e2153985c713d0c"
+    },
+    {
+      "path": "evidence/graphical/presentation/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/5047ad6d28b628311cbab8a308e7b6fa1c82f03e.cache",
+      "bytes": 22853,
+      "sha256": "d503996e2a79a275303567db7fa5df6faeff9276ccb3b1272e1c5b90b86ced9b"
+    },
+    {
+      "path": "evidence/graphical/presentation/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/c61c1e2b7909db02c4b7b25ff3294684e43f73ff4374af4bff555b18693dbd58/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 71439,
+      "sha256": "6fedf723d8129a2870d38bb37bf89701d3b062d084952a7b5889f743bae14c1a"
+    },
+    {
+      "path": "evidence/graphical/presentation/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/09534a64d7fe1e979a2a280542077431701b9a581fdd63c46a80b36ece9a9fc4/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 4613,
+      "sha256": "28e8c1648b40b7e9d846db9bd513ba3e79dbab5dd4aa4b4744824281bfd0b982"
+    },
+    {
+      "path": "evidence/graphical/presentation/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/c81652a848d16d963cd6f9cadfcc331f0e46d67cd3504f3578e3239c4c1ed69d/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 10125,
+      "sha256": "6af63dbdb59f1afa04368c284014f44d463753faa391f6142d59a392f186a071"
+    },
+    {
+      "path": "evidence/graphical/presentation/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/520d1ef7291d07a857caf242274b396cc54d9e5b292af3175de4c7e873aeec00/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 864032,
+      "sha256": "462fbb099aa6d25c4e4c7ec44db1ae4b34ec977a50f95faa13ebfe23201181bf"
+    },
+    {
+      "path": "evidence/graphical/qualification.json",
+      "bytes": 354,
+      "sha256": "fbded26424a7f50b31f21c93e1702fbb36f2a802830ceb24d05bcc90b2992cd3"
+    },
+    {
+      "path": "evidence/graphical/renaissance/execution.json",
+      "bytes": 86397,
+      "sha256": "23de313bf87415eec969ec2ee173b4a68d57eccc7ec584d60aa8c47307b507b2"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-industrial-bench-before.png",
+      "bytes": 387993,
+      "sha256": "f8fe2218d6c8d178737fd516de556dcfb73d3f3ab07b46fd22372aded992a087"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-industrial-bench.png",
+      "bytes": 383521,
+      "sha256": "abe04c238d544f43db898c4f09183ff65122d85917430da746f1de653e282494"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-living-terrarium-before.png",
+      "bytes": 289322,
+      "sha256": "0511880043b27d9e03150f64a743fe33d1897ff133e51531e442c45d7255b8dc"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-living-terrarium-bloom-detail.png",
+      "bytes": 88733,
+      "sha256": "830bc9a1555ab9ed4761fc17af092d3234a649dffcb7ef76a23045d4ba7a3a96"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-living-terrarium-fungal-detail.png",
+      "bytes": 121127,
+      "sha256": "1abda070d797c97260eb6e9e87e9aeea779e563c5f0d54ba6d34ab60f0723fbc"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-living-terrarium.png",
+      "bytes": 318920,
+      "sha256": "8b0f75b3e0cd241da3f98157de0493952cef03751fbe3a79e78ce79510f8a9f9"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-mixed-playground-before.png",
+      "bytes": 371751,
+      "sha256": "881d8ed1c3cb562341b1c4887c9c045d7045076189e785413872a772558bdcd0"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-mixed-playground.png",
+      "bytes": 402054,
+      "sha256": "598c38d7a325daffc72c9c859cb78905d5ea1c2c17b1f96ee9c7e0a2a41a5051"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-programmable-garden-before.png",
+      "bytes": 253580,
+      "sha256": "340b63b4750f5dc1d9bb60051516b86e5e6d37b9cd796d3aaffd727f52904ad5"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-programmable-garden-circuit-detail.png",
+      "bytes": 91158,
+      "sha256": "af686203bde5a52ba660d3cb8cdd7809a86a0bae4419b0c7f891000d6e85c3fe"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/material-programmable-garden.png",
+      "bytes": 267243,
+      "sha256": "6a735645f16401ceb4c95a63513c77736e86958886f7c25909f610a6f65bac26"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/ramcache/profile-72f26beda6c60d598f0392758c257c05/area-a-3dee48a92ec2a94590e61088d81adf77.cypa",
+      "bytes": 4904902,
+      "sha256": "fd0521bf2090020e2af6c1027a044b08fb3a47bac29420489e8c5415f1140ad7"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/ramcache/profile-72f26beda6c60d598f0392758c257c05/area-a-af35d0d7828eef1b2a4321d68d46f5a4.cypa",
+      "bytes": 4904870,
+      "sha256": "51ed0cff71143d8d42c84e17dec0fda021e1a124b9c357b72e31d1635d494cce"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/ramcache/profile-72f26beda6c60d598f0392758c257c05/area-b-2d270fccb235f89eeaca24a8eb2fe05a.cypa",
+      "bytes": 4904870,
+      "sha256": "6d92074d8e2998c5213b1fd953d15b69e7d9bcb6e4f3edeae4d937fabefae38d"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/ramcache/profile-72f26beda6c60d598f0392758c257c05/area-c-268bff52a8622f172293c23d8b23681c.cypa",
+      "bytes": 4904870,
+      "sha256": "6b6c49d420ad8e0b1fdbea37971834308c8e299d1ae3f1401f67d3d02cfc0b79"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/ramcache/profile-72f26beda6c60d598f0392758c257c05/current.cypm",
+      "bytes": 2986,
+      "sha256": "2b6e4250165fb5d47e4a378dd8df11c705946f38e3bf090f61f3cb93c65a492f"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/ramcache/profile-72f26beda6c60d598f0392758c257c05/previous.cypm",
+      "bytes": 2981,
+      "sha256": "b2c62b603a4f04738aa959e2101f880218f00d97c09a68b0cb6d4f0ea0e10e0b"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/ramcache/profile-72f26beda6c60d598f0392758c257c05/profile.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/ramcache/readback.json",
+      "bytes": 19416,
+      "sha256": "cfebdaf3f6fcd7edacee1807cd29d68704552bfee9b5837e739f4e4c928c16fd"
+    },
+    {
+      "path": "evidence/graphical/renaissance/frames/readback.json",
+      "bytes": 24470,
+      "sha256": "b4da8e8db241cbfdaea4631513d4d318f377cc661538bf1baf82fc3abdc8a625"
+    },
+    {
+      "path": "evidence/graphical/renaissance/import.log",
+      "bytes": 1165,
+      "sha256": "d64b8bd889158289d89c05759cea5df8218e69d87797ed7cb0883be2fe4a3b51"
+    },
+    {
+      "path": "evidence/graphical/renaissance/import.receipt.json",
+      "bytes": 452,
+      "sha256": "39c6823dbe189be9dfc5dee54b8e594c0b850f7acb88b6ec0a08bcbaa29ab51a"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/execution.json",
+      "bytes": 27714,
+      "sha256": "ac5a5f41b3134ffd5a74f18e14e448eb26f37c192f633483f18d50cca0065c71"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-boundary-atelier-before.png",
+      "bytes": 102631,
+      "sha256": "03602e71123affa8eff72879eb9f6af72d19263579156347d0fa1413d68a5ffb"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-boundary-atelier.png",
+      "bytes": 103802,
+      "sha256": "533769ef8c9da944502950c6b7d8ae8cb864f8ca8c0101f15ace40f34e81f6b9"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-capillary-orchard-before.png",
+      "bytes": 188707,
+      "sha256": "d086c59019a8e5d65d5ed515de2b05bf5cf30ab23d3df794f5919795fc572dd2"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-capillary-orchard.png",
+      "bytes": 188721,
+      "sha256": "5007b97de931c7a974cfe24389f2e2d558095a32b1d3d967041f4dff40aa0e1f"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-crystal-garden-before.png",
+      "bytes": 334749,
+      "sha256": "3c511e597fe4819a12b2d2cf662c52cc3941556c3fc7190707d5fe25f590b7ea"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-crystal-garden.png",
+      "bytes": 389961,
+      "sha256": "3f5d65883450fd9e06c25a5854a745bb264b70f46651d1af292936a7428b46a1"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-foam-foundry-before.png",
+      "bytes": 193906,
+      "sha256": "afca3024f0edc351aa7045a19aea6e1ba086e633cf405da5988010547817d0e4"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-foam-foundry.png",
+      "bytes": 207647,
+      "sha256": "f16a73ccbdcbe7840ca620591c269416c9043debdf6e993982d9b185dac0e9e7"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-nutrient-conservatory-before.png",
+      "bytes": 83561,
+      "sha256": "55a1b8bf6bff2394812c4938430f8411fcff103fc22956c9791394a85ed8b2d8"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-nutrient-conservatory.png",
+      "bytes": 89478,
+      "sha256": "b87654d81aedfbe21bb26fa166f531088e7866486f7ec31f02682b26e7caad1e"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-remembering-arbor-before.png",
+      "bytes": 83176,
+      "sha256": "a52a7e69415c6a0366481ac3ce36eba8ec5638e4b2409145b6d99becf6468a49"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/mr002-remembering-arbor.png",
+      "bytes": 81466,
+      "sha256": "7bf7068798ea93df2f7fe505ec48ab75593ab14989917008c00341d88536f104"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/frames/readback.json",
+      "bytes": 17096,
+      "sha256": "d1e292b7980545aedcd4cdef6b1f737a382d10a4b305453323d6a5d5134e3e23"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/gallery.log",
+      "bytes": 30653,
+      "sha256": "a4d7c00d8439b833dcba8f0d5820d551f9d31e3421637e6332556b6410b041b4"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/gallery.receipt.json",
+      "bytes": 22176,
+      "sha256": "16f95c8d6b222834caa0a1e69b2cb1494efad7f8ec86e57daa2b8621a630ad25"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/execution.json",
+      "bytes": 18863,
+      "sha256": "14675d03dc3bf102b881db8eadd4108a17919a0ed72400572f0af0d45145aaa0"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/profile-77f5676a4bae3dfce415590cd3b9e75b/area-a-6efe25cf88af06f0b5b2cf5d1308d113.cypa",
+      "bytes": 4897802,
+      "sha256": "6d3a2890e8560cca5ea080d0dd267a1bb908cf8d61e404335b98aca9bc46b32a"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/profile-77f5676a4bae3dfce415590cd3b9e75b/area-a-8f242fe1e0fc9f92b0b11949ef6918a7.cypa",
+      "bytes": 4897834,
+      "sha256": "73325b45d0176a456eb95e97ba8c4a1e8ea9288119f52c1c755c509c55b261dc"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/profile-77f5676a4bae3dfce415590cd3b9e75b/area-b-5c6f2eb2195d1c91265ba79e7ea1fc52.cypa",
+      "bytes": 4897802,
+      "sha256": "1b852b9efe18ef6f27a1447f7b233e1638611ea5d9710dc22b4143f390c10269"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/profile-77f5676a4bae3dfce415590cd3b9e75b/area-c-490b71010f80fdcd15331c19f9da768a.cypa",
+      "bytes": 4897802,
+      "sha256": "46c037af826073f3d547cd2edb6097d604639847e0f4c4d9d69b23772e7d3bc8"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/profile-77f5676a4bae3dfce415590cd3b9e75b/current.cypm",
+      "bytes": 2990,
+      "sha256": "faff7d960ad6239fb550d6bacd5f9fb4938c69b585b2898c6d34d21859f14e40"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/profile-77f5676a4bae3dfce415590cd3b9e75b/previous.cypm",
+      "bytes": 2985,
+      "sha256": "877bf0b49688947c251ef670863a5c8675551a35527c4888303ea6c08a1b023e"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/profile-77f5676a4bae3dfce415590cd3b9e75b/profile.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/ramcache.log",
+      "bytes": 9874,
+      "sha256": "82a02e52d99648837b0e0de340bcfe4b5f6cc53721031cea98bdd39b0b92a933"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/ramcache.receipt.json",
+      "bytes": 15886,
+      "sha256": "e56882dad67b20c821b4f5081af0b03cf2eeda11787fe5bb943f5964c86647ac"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/readback.json",
+      "bytes": 12447,
+      "sha256": "2282e4f56cfb5464aaa5108669f8601e767bedb7af6c6ef7e7b18f8e19823006"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 9760,
+      "sha256": "871adfc16227777c870b2431518cef540ee623f178d7cbaa0329864b5fb86573"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/art-traffic/2093e5d76f81e4bfdea673d0db682c8e.jsonl",
+      "bytes": 1830,
+      "sha256": "7e6224f6173fb0a2d43c367a90ab7d07303b26c4be2a83f8d145ce8b6658ab4b"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 30537,
+      "sha256": "a6a0022104ac86b20154748ba67589445728ae7f8315be2eac662453c7996b70"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/2395022ee5f3fc3c6c6acc113d8575723353a833.cache",
+      "bytes": 22213,
+      "sha256": "bf75d29ac70813c8a5170f9f6f65fddbdda304fee32bcad2e1d2d3dd06a4bd30"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/3c9c7a8ec7eaaed0f1d963cd8e5fc25fa166ac49.cache",
+      "bytes": 1087945,
+      "sha256": "6aaf08e17457b8b584682ff05eee0da1d695030267fd41c3753343a3aa823f9b"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/3fdaf437c8ade06faaa7a5b15616dd4d92189261.cache",
+      "bytes": 112293,
+      "sha256": "f30034c0ea8ff04e9e89860849c784ce9ea789c0e23cffa33e2153985c713d0c"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/5047ad6d28b628311cbab8a308e7b6fa1c82f03e.cache",
+      "bytes": 22853,
+      "sha256": "d503996e2a79a275303567db7fa5df6faeff9276ccb3b1272e1c5b90b86ced9b"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 53563,
+      "sha256": "9bd4d8dac6aa2991b7eeeb8c9466aac404ba32c4e9ad1fafb62898e6e818e0fd"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/c61c1e2b7909db02c4b7b25ff3294684e43f73ff4374af4bff555b18693dbd58/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 71439,
+      "sha256": "6fedf723d8129a2870d38bb37bf89701d3b062d084952a7b5889f743bae14c1a"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/09534a64d7fe1e979a2a280542077431701b9a581fdd63c46a80b36ece9a9fc4/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 4613,
+      "sha256": "28e8c1648b40b7e9d846db9bd513ba3e79dbab5dd4aa4b4744824281bfd0b982"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/c81652a848d16d963cd6f9cadfcc331f0e46d67cd3504f3578e3239c4c1ed69d/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 10125,
+      "sha256": "6af63dbdb59f1afa04368c284014f44d463753faa391f6142d59a392f186a071"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/520d1ef7291d07a857caf242274b396cc54d9e5b292af3175de4c7e873aeec00/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 864032,
+      "sha256": "462fbb099aa6d25c4e4c7ec44db1ae4b34ec977a50f95faa13ebfe23201181bf"
+    },
+    {
+      "path": "evidence/graphical/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-material-renaissance-002-native-start.json",
+      "bytes": 612,
+      "sha256": "8bc97868453ee6c6cc4d477a17731e87b860c25365446990f3030f5ac3184553"
+    },
+    {
+      "path": "evidence/graphical/renaissance/material_renaissance_ramcache_test.log",
+      "bytes": 14400,
+      "sha256": "77e53f03f7b9ccf29e207c4b8f48fa3916dd891462a60048c43d70f6a364dcb8"
+    },
+    {
+      "path": "evidence/graphical/renaissance/material_renaissance_ramcache_test.receipt.json",
+      "bytes": 25365,
+      "sha256": "8e5f0ff0a4f9c5eb32a786dfed6cd0a4a29d11c50f898568cab44beab9aa4523"
+    },
+    {
+      "path": "evidence/graphical/renaissance/material_renaissance_test.log",
+      "bytes": 26686,
+      "sha256": "c71b319a2bb7942d8cd3da10cdfabee9f9429043f9ca40f45648252f484e4e3f"
+    },
+    {
+      "path": "evidence/graphical/renaissance/material_renaissance_test.receipt.json",
+      "bytes": 39197,
+      "sha256": "c22cb1de34d2645fe24c441dac6b071aa0ed774afd1d23b787b4a2a2827b5e19"
+    },
+    {
+      "path": "evidence/graphical/renaissance/profiles/renaissance-viscosity-0.json",
+      "bytes": 961,
+      "sha256": "13745b989372d4386c2a9f07efbf1bc0bdd09c306633ce80dc4c8cbb3e5d48f9"
+    },
+    {
+      "path": "evidence/graphical/renaissance/profiles/renaissance-viscosity-128.json",
+      "bytes": 973,
+      "sha256": "a0ff918a34837a299ba96414a1cac718de43e9f0fbd9b094f1ec5fc6b8c53e52"
+    },
+    {
+      "path": "evidence/graphical/renaissance/profiles/renaissance-viscosity-255.json",
+      "bytes": 973,
+      "sha256": "c1e19cb409eef64ee8ac98a4ef4913432d5d63041c1f39e3cb154045a5d8a81d"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/art-traffic/ea9c72414bd18215faca86f4c5d694a4.jsonl",
+      "bytes": 1802,
+      "sha256": "bc35124329826b511d889909314d94a144abb6de1ba56db6d1ad1b5841481661"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 26570,
+      "sha256": "a8697631676c34b4288542ef4e51dc15b4a79b113bb404a1c1bb23e1db4b8194"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.25.34.log",
+      "bytes": 14286,
+      "sha256": "cb0be52f551feb3934958e30aeb566d6dc06ddd1bd549745bfdd7f8d50046c3d"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/2395022ee5f3fc3c6c6acc113d8575723353a833.cache",
+      "bytes": 22213,
+      "sha256": "bf75d29ac70813c8a5170f9f6f65fddbdda304fee32bcad2e1d2d3dd06a4bd30"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/3c9c7a8ec7eaaed0f1d963cd8e5fc25fa166ac49.cache",
+      "bytes": 1087945,
+      "sha256": "6aaf08e17457b8b584682ff05eee0da1d695030267fd41c3753343a3aa823f9b"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/3fdaf437c8ade06faaa7a5b15616dd4d92189261.cache",
+      "bytes": 112293,
+      "sha256": "f30034c0ea8ff04e9e89860849c784ce9ea789c0e23cffa33e2153985c713d0c"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/5047ad6d28b628311cbab8a308e7b6fa1c82f03e.cache",
+      "bytes": 22853,
+      "sha256": "d503996e2a79a275303567db7fa5df6faeff9276ccb3b1272e1c5b90b86ced9b"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/f1684ecccaf155c3c5f9ec5803a88b53b2e3da6cfe467e7b26340536e7cac7bc/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 53563,
+      "sha256": "9bd4d8dac6aa2991b7eeeb8c9466aac404ba32c4e9ad1fafb62898e6e818e0fd"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/c61c1e2b7909db02c4b7b25ff3294684e43f73ff4374af4bff555b18693dbd58/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 71439,
+      "sha256": "6fedf723d8129a2870d38bb37bf89701d3b062d084952a7b5889f743bae14c1a"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/09534a64d7fe1e979a2a280542077431701b9a581fdd63c46a80b36ece9a9fc4/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 4613,
+      "sha256": "28e8c1648b40b7e9d846db9bd513ba3e79dbab5dd4aa4b4744824281bfd0b982"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/c81652a848d16d963cd6f9cadfcc331f0e46d67cd3504f3578e3239c4c1ed69d/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 10125,
+      "sha256": "6af63dbdb59f1afa04368c284014f44d463753faa391f6142d59a392f186a071"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/520d1ef7291d07a857caf242274b396cc54d9e5b292af3175de4c7e873aeec00/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 864032,
+      "sha256": "462fbb099aa6d25c4e4c7ec44db1ae4b34ec977a50f95faa13ebfe23201181bf"
+    },
+    {
+      "path": "evidence/graphical/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-material-renaissance-native-start.json",
+      "bytes": 992,
+      "sha256": "f56329d4531049b0c35b52e5d181cc9843ec15add2889a2b1f2ee24817db30ac"
+    },
+    {
+      "path": "evidence/headless/audition/authored-scenes/authored-scene-readback.json",
+      "bytes": 30127,
+      "sha256": "f4e430bc0c7a1c4ce67103353ca9f528d1a4a9924c71ace844b519c0bd00dca6"
+    },
+    {
+      "path": "evidence/headless/audition/execution.json",
+      "bytes": 23076,
+      "sha256": "82c1b40afdf462921f9a80f98ee3965956c54eeffd5fc8a792e1496b0bbf17d5"
+    },
+    {
+      "path": "evidence/headless/audition/frames/native-readback.json",
+      "bytes": 8745,
+      "sha256": "d2c144e57d5144cfb49e61092183184176a8a188e662d5ea92b7f40c27c2eec8"
+    },
+    {
+      "path": "evidence/headless/audition/import.log",
+      "bytes": 71927,
+      "sha256": "2046f84929a9354c82974effc616bf7468b77d72dca1b922aab354560827f899"
+    },
+    {
+      "path": "evidence/headless/audition/import.receipt.json",
+      "bytes": 452,
+      "sha256": "f03a5c1f0f16bd60524f47a475fdb3afc0d618352922ca238e258c7f2a1cebe7"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_audition.log",
+      "bytes": 6909,
+      "sha256": "ed9383c7238542b6205d8e4f9e7bdb6e415a1b95859b0c2c4d4b1b1b87bf7624"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_audition.receipt.json",
+      "bytes": 11661,
+      "sha256": "41743087a7efa77d56d5b348704b5e0b2bf525fde26cc6c5cd6d6f40542529dd"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_audition_authored_scenes.log",
+      "bytes": 18479,
+      "sha256": "ace0c6b1e1c454a570dce1de31773c0d8b34a614be39063528f5d8c3227cb9bb"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_audition_authored_scenes.receipt.json",
+      "bytes": 673,
+      "sha256": "a9a7d3b63954441e802883290f156e684bce6dbd5969f28bcf123de1fabebf79"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_audition_layout.log",
+      "bytes": 312,
+      "sha256": "45860ece2e05b56abe215f9e77d2b1942e94af31824b923bf288725dc2e41ae1"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_audition_layout.receipt.json",
+      "bytes": 551,
+      "sha256": "32fdc89b31558e74acaf8f65f90711e1156da040d6b564e276ad0e876a83bbc8"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_audition_profile.log",
+      "bytes": 304,
+      "sha256": "46d1438e8285504e8c7868b0a07a7d818126cf4ee917cce944df898b5aa3d9fd"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_audition_profile.receipt.json",
+      "bytes": 552,
+      "sha256": "297bb6fc046d53e2a505af9f5615f018877cd7ba2bdb65769fa46886e0be8ad7"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_audition_ui_contract.log",
+      "bytes": 301,
+      "sha256": "4360054b01609c91ac547b7d40ac76b6fe377d5c8769aece5707b830574cf9ff"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_audition_ui_contract.receipt.json",
+      "bytes": 557,
+      "sha256": "f16468820bd0266cec65a9a5c3b7c4497a28ab8d47462f2196d2108dbfef8a68"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_lab_catalogue.log",
+      "bytes": 330,
+      "sha256": "dbd0987ef65841359f156da49c4f0be479d40426a0766fd874d9851f3c4a591b"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_lab_catalogue.receipt.json",
+      "bytes": 551,
+      "sha256": "03825c062d3fc6ebf7f8676f8f6bb5dbcddbb15b7ea5ec9e18a4f18d0f43fbff"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_lab_diagnostics.log",
+      "bytes": 274,
+      "sha256": "6330d9aa3e705c99cba696d35dda27194223e5d68c9ec1ea35fdfa42cc50f1cd"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_lab_diagnostics.receipt.json",
+      "bytes": 553,
+      "sha256": "6abf58eabe394b10f15470ce00227e092ebd4f00dbc9ba09c43d29a6b946b4cc"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_lab_experiment.log",
+      "bytes": 273,
+      "sha256": "c31bd8c47acb0a5fd28dc9c19044fbcc9da437f37d5a4da07a600813181320ab"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_lab_experiment.receipt.json",
+      "bytes": 550,
+      "sha256": "d0773a058bc51cad39cc27af3997e4d559993edcd645e4696a5677a2051c2830"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_lab_ui.log",
+      "bytes": 6911,
+      "sha256": "e5531a8d8939cb32ca9a85fde17a4cf3bcf6616554d263eb76443440e01a73e2"
+    },
+    {
+      "path": "evidence/headless/audition/test_material_lab_ui.receipt.json",
+      "bytes": 581,
+      "sha256": "544998f7c43aa5fb6ead0d533aa65a4d2e7b3557e3d60d34558a0cbf61076730"
+    },
+    {
+      "path": "evidence/headless/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 160,
+      "sha256": "c73557f3c5d2f6e543f4def85d1abfaceb2c2575956e4b3bb7d5d4a262d2e2d4"
+    },
+    {
+      "path": "evidence/headless/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.18.54.log",
+      "bytes": 198,
+      "sha256": "7011f4d52483f3683da2bce6a416572d10f2b77a3f4b7e124887dbc9e0c31c40"
+    },
+    {
+      "path": "evidence/headless/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.18.59.log",
+      "bytes": 6797,
+      "sha256": "ee25dbc46fee6451da47794866ef7ba9d3a31651b6797642e5e1f2413c9b7326"
+    },
+    {
+      "path": "evidence/headless/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.19.00.log",
+      "bytes": 216,
+      "sha256": "783c3068bf37f898125025f3f9deab23c9deb1dc6b41e8056393463eb223b27e"
+    },
+    {
+      "path": "evidence/headless/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.19.08.log",
+      "bytes": 159,
+      "sha256": "08d7164fc211a6f567a860d61c1883ec48b945a5b126c24b1bf3975c6ea0e4e6"
+    },
+    {
+      "path": "evidence/headless/audition/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-audition-qualification-start.json",
+      "bytes": 593,
+      "sha256": "c140956759882468dc0cdd2a35abe5f0874fb604bfe0db35373d20491882859d"
+    },
+    {
+      "path": "evidence/headless/audition/userdata/godot/keystores/debug.keystore",
+      "bytes": 2714,
+      "sha256": "a96003ca7ddcae065817e73d1f304787bafa1176463f6d019ea16dbc399e6cfd"
+    },
+    {
+      "path": "evidence/headless/qualification.json",
+      "bytes": 355,
+      "sha256": "3d122ac070d407169661ea1265f42ec0631ced05d566fd5d6d2b441aa720e738"
+    },
+    {
+      "path": "evidence/headless/renaissance/execution.json",
+      "bytes": 80382,
+      "sha256": "3b12093dbad357ee1a099be3d395dd398d794d133deb7a0135fea8f3b5892b1e"
+    },
+    {
+      "path": "evidence/headless/renaissance/frames/ramcache/profile-3d4d26f6807074c0f9558e04afcaa172/area-a-118240dec307e6793d8fa02d1a29f951.cypa",
+      "bytes": 4904902,
+      "sha256": "1d8c707c7aa66eab7f530737cfbb16a4b40972fc6055bc90b4d9dba13e3b5323"
+    },
+    {
+      "path": "evidence/headless/renaissance/frames/ramcache/profile-3d4d26f6807074c0f9558e04afcaa172/area-a-4e1afd80691e693d674fb147fec052b3.cypa",
+      "bytes": 4904870,
+      "sha256": "70d3da889bc16f57e3778b4a01da232570f4568b4c3a94fb0c0f99a1ee0d2f46"
+    },
+    {
+      "path": "evidence/headless/renaissance/frames/ramcache/profile-3d4d26f6807074c0f9558e04afcaa172/area-b-08c77ac7de09e945df9895eacb5262e3.cypa",
+      "bytes": 4904870,
+      "sha256": "fbc051ac10761b637c1e1c53e344c7f334131d69c02c9fba9f0ce3a80e20a32f"
+    },
+    {
+      "path": "evidence/headless/renaissance/frames/ramcache/profile-3d4d26f6807074c0f9558e04afcaa172/area-c-ad41300707028b00f4e71a5e65fece5b.cypa",
+      "bytes": 4904870,
+      "sha256": "1b68fbd14e7c1c15d019bc4045ded04954d43b4be5eca547a255772ed4afb330"
+    },
+    {
+      "path": "evidence/headless/renaissance/frames/ramcache/profile-3d4d26f6807074c0f9558e04afcaa172/current.cypm",
+      "bytes": 2986,
+      "sha256": "b333b53fa733e8ceae0fef03fba077be5e7ee9e8b68aff4fadef179ab8bcf7e7"
+    },
+    {
+      "path": "evidence/headless/renaissance/frames/ramcache/profile-3d4d26f6807074c0f9558e04afcaa172/previous.cypm",
+      "bytes": 2981,
+      "sha256": "40ecc3c4e1a45e95547c9bf8b0258fbe740824d3aaeb3d2696bd2947fe16e9db"
+    },
+    {
+      "path": "evidence/headless/renaissance/frames/ramcache/profile-3d4d26f6807074c0f9558e04afcaa172/profile.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/headless/renaissance/frames/ramcache/readback.json",
+      "bytes": 19415,
+      "sha256": "ebef683785180bd75db8e0193fb5719efda200d407c56ff268ae006bfe0eb342"
+    },
+    {
+      "path": "evidence/headless/renaissance/frames/readback.json",
+      "bytes": 22009,
+      "sha256": "83ab49de84cfe9756e82d5e3af05b67d724c1e1f52593d8b0d810c69d1352539"
+    },
+    {
+      "path": "evidence/headless/renaissance/import.log",
+      "bytes": 1165,
+      "sha256": "d64b8bd889158289d89c05759cea5df8218e69d87797ed7cb0883be2fe4a3b51"
+    },
+    {
+      "path": "evidence/headless/renaissance/import.receipt.json",
+      "bytes": 454,
+      "sha256": "902fcbc62db70669523650082690fd3c3d570dfe42bba13d09b364d583293518"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/execution.json",
+      "bytes": 19999,
+      "sha256": "5b1f1be30ff3e964b3fc980ffca9aba1d3874695a893270d701f69d691ce8efb"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/frames/readback.json",
+      "bytes": 12115,
+      "sha256": "b92cf426c88025143b374b52799a3caee943ef45fed55ff097d5e37cb736fab5"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/gallery.log",
+      "bytes": 22258,
+      "sha256": "7c7fc2d60f5809d0cf5946bf2969443024554f34d8d54f3a8490c057f4ebc779"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/gallery.receipt.json",
+      "bytes": 16182,
+      "sha256": "38033f2c3ae13bc4713298cadb186691050e478de1e37a83594037ef8274a2b6"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/execution.json",
+      "bytes": 18861,
+      "sha256": "56a74044c23b5d3c324b312d58eb55a767b5c63e6d8a359175d6fe804d737d3f"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/profile-8143d42e01d8fde9897fd615f5cede05/area-a-a89871c0a02b9a84f64899e06dd6a84c.cypa",
+      "bytes": 4897834,
+      "sha256": "0f5c48b54d80911d4fff7f9bb9cc1ce0234ad927eeeea21559eea1a962dd9122"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/profile-8143d42e01d8fde9897fd615f5cede05/area-a-fea9f6c244358fb7a9ebe2e5ecde58f6.cypa",
+      "bytes": 4897802,
+      "sha256": "708a9d6ed053f328f950ed8110b5a835fe31e47164420fce5c32efbd95a22c0e"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/profile-8143d42e01d8fde9897fd615f5cede05/area-b-d4bbf83d8bf6ccaa11ce4f034197cf2d.cypa",
+      "bytes": 4897802,
+      "sha256": "598da35da77cbf87c41dff6444d6aba44d7c1857b639cae2aef6f880d8c290be"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/profile-8143d42e01d8fde9897fd615f5cede05/area-c-0a6dc5500bdd3a2dc408ff237859374f.cypa",
+      "bytes": 4897802,
+      "sha256": "eb9cb80cedf783816cc1eee251c4f193c9d4b3d3f82747cb52a10b232f0cf858"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/profile-8143d42e01d8fde9897fd615f5cede05/current.cypm",
+      "bytes": 2990,
+      "sha256": "1906b36d6b5975b773dbcf36b4ae2a787807202f33ee68e7f4e7f3d39f41058d"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/profile-8143d42e01d8fde9897fd615f5cede05/previous.cypm",
+      "bytes": 2985,
+      "sha256": "7a91308ae0ff6cbb9888732677bea0048b442d3461fcabc5e928d6d3b996370e"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/profile-8143d42e01d8fde9897fd615f5cede05/profile.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/ramcache.log",
+      "bytes": 9873,
+      "sha256": "5cd6c73ccbd39ff5e24215b8e5edf5fdc69412c45e2d2b5ab54548e8b70e7a98"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/ramcache.receipt.json",
+      "bytes": 15884,
+      "sha256": "24fb835f374e68b18fe42059fd8b3c113e2fa046c1f6f01d70b5e536d4086dcb"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/readback.json",
+      "bytes": 12446,
+      "sha256": "8ce16e34b7d500a90995e93b8352eaec093fae24c16814b3b2e6e610936f0416"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 9759,
+      "sha256": "438fb930696afd346e962058d605ddec3b2c7fe8a351efa645ca92ead1638782"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/art-traffic/bc69f45e0482427c963e7009d09276a5.jsonl",
+      "bytes": 1830,
+      "sha256": "89613cad8d9e1f944daacd70736b546362be9db7ecd156e1030e5ec79f85142b"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 22144,
+      "sha256": "a4674ab69ab8e9a5be525338ece21cefd5dbda9e2be44a0b059d9fbb47c0cabe"
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-material-renaissance-002-native-start.json",
+      "bytes": 612,
+      "sha256": "8bc97868453ee6c6cc4d477a17731e87b860c25365446990f3030f5ac3184553"
+    },
+    {
+      "path": "evidence/headless/renaissance/material_renaissance_ramcache_test.log",
+      "bytes": 14399,
+      "sha256": "9e9c7fe2da698374aacfe3c7feef9d42ff53a00374eec30181ef6b8affd04789"
+    },
+    {
+      "path": "evidence/headless/renaissance/material_renaissance_ramcache_test.receipt.json",
+      "bytes": 25364,
+      "sha256": "e7ed79df2ce4638548afedab29e112040d44b7b3bfaa8a19946f71b096183035"
+    },
+    {
+      "path": "evidence/headless/renaissance/material_renaissance_test.log",
+      "bytes": 22449,
+      "sha256": "893245b92afffe5df691dc77f429b5972eb66816b0b095dadd5c03f10d83614a"
+    },
+    {
+      "path": "evidence/headless/renaissance/material_renaissance_test.receipt.json",
+      "bytes": 36303,
+      "sha256": "d60ed25adf1d62a489b3be6c0c5a455f2f62ac3d051bf09acea6019c245c22c3"
+    },
+    {
+      "path": "evidence/headless/renaissance/profiles/renaissance-viscosity-0.json",
+      "bytes": 961,
+      "sha256": "13745b989372d4386c2a9f07efbf1bc0bdd09c306633ce80dc4c8cbb3e5d48f9"
+    },
+    {
+      "path": "evidence/headless/renaissance/profiles/renaissance-viscosity-128.json",
+      "bytes": 973,
+      "sha256": "a0ff918a34837a299ba96414a1cac718de43e9f0fbd9b094f1ec5fc6b8c53e52"
+    },
+    {
+      "path": "evidence/headless/renaissance/profiles/renaissance-viscosity-255.json",
+      "bytes": 973,
+      "sha256": "c1e19cb409eef64ee8ac98a4ef4913432d5d63041c1f39e3cb154045a5d8a81d"
+    },
+    {
+      "path": "evidence/headless/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/art-traffic/ee2dff55f1df39d2be50cdf46d9baa75.jsonl",
+      "bytes": 1802,
+      "sha256": "a8d859125d98e4e78c86dfbc8a3592e9a99ac6fb2b53d2a9bc4234bee329696e"
+    },
+    {
+      "path": "evidence/headless/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 22335,
+      "sha256": "f81f53cf191e1fe9aa4e6ff37422e37025f1bc674535eca14690510b3f38980e"
+    },
+    {
+      "path": "evidence/headless/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T08.19.20.log",
+      "bytes": 14285,
+      "sha256": "ce50f4fc0a991cf179c3bb2d3782fdba0335947c6df234282cd8667793be3c0a"
+    },
+    {
+      "path": "evidence/headless/renaissance/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-material-renaissance-native-start.json",
+      "bytes": 992,
+      "sha256": "f56329d4531049b0c35b52e5d181cc9843ec15add2889a2b1f2ee24817db30ac"
+    },
+    {
+      "path": "evidence/linux-runtime-floor.log",
+      "bytes": 120,
+      "sha256": "4ffe4701650ea55c729c88d89ed92ef01dfb620c95d2c70bec295b457c2d2d3e"
+    },
+    {
+      "path": "evidence/linux-toolchain.txt",
+      "bytes": 677,
+      "sha256": "2b1bd368392c9fc676520fa1be428d6662261ea97526df121f732960d8d09331"
+    },
+    {
+      "path": "evidence/native-profile-sanitized.log",
+      "bytes": 11333,
+      "sha256": "bda58625a4a46e514d1d6663b4f278692fe5f1c98c6213244d0c33d37128d1b6"
+    },
+    {
+      "path": "evidence/native-profile.log",
+      "bytes": 9896,
+      "sha256": "879739c0cb718d9e09cba2243ac8d7f61b631d9faa585c1455acf88ed654d52b"
+    },
+    {
+      "path": "evidence/provider-policy.json",
+      "bytes": 280,
+      "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+    },
+    {
+      "path": "evidence/publication-guards.log",
+      "bytes": 109,
+      "sha256": "85bdb3d23316195a7aad16b696a688d839cd6f3a8ddf856daed46f675b993098"
+    }
+  ],
+  "executed": false
+}

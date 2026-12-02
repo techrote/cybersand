@@ -95,15 +95,15 @@ inline void anchor_roots(Builder& b,unsigned reach,Material species=Material::Em
     using namespace fungal_detail;
     Builder b;b.plan.aquatic=is_aquatic(c.species);
     const auto r=role(c.state);const unsigned f=phase(c.state),d=c.development;
+    if(r==Role::Dead||r==Role::Dormant||r==Role::Foliage)return b.plan;
     const int px=kDx[parent(c.state)],py=kDy[parent(c.state)];
     const int heading=px==0?((hash(c.x,c.y,180U)&1U)?1:-1):-px;
-    const auto variation=hash(c.x,c.y,static_cast<unsigned>(c.species)*17U);
-    if(r==Role::Dead||r==Role::Dormant||r==Role::Foliage)return b.plan;
     if(r==Role::Root) {
         if(c.species==Material::ShelfFungus&&f==3U)shelf_surface(b,c);
         else roots(b,c,heading,c.species==Material::MycoNetwork);
         return b.plan;
     }
+    const auto variation=hash(c.x,c.y,static_cast<unsigned>(c.species)*17U);
     switch(c.species) {
     case Material::MycoNetwork:
         if(r==Role::Anchor) {

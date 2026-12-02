@@ -1,0 +1,187 @@
+"""Adversarial custody tests for exact botanical optimisation transitions."""
+from __future__ import annotations
+
+import copy
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import compatibility as guard
+import botanical_optimizations as optimization
+
+
+class OptimizationCustody(unittest.TestCase):
+    def git(self, *args):
+        return subprocess.check_output(["git", "-c", "user.name=fixture", "-c",
+            "user.email=fixture@example.invalid", *args], cwd=self.root,
+            stderr=subprocess.STDOUT, text=True).strip()
+
+    def write(self, name, data):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+    def commit(self, message):
+        self.git("add", ".")
+        self.git("commit", "--quiet", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="botanical-optimization-guard-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.git("init", "--quiet")
+        self.path = "native/src/world.cpp"
+        self.header = "native/include/cybersand/world.hpp"
+        self.storage = "native/include/cybersand/precision_storage.hpp"
+        self.catalogue = "materials/catalogue/catalogue.json"
+        self.wave = "native/src/world_wave.inc"
+        self.before = {self.path: b"original scheduling\n", self.header: b"original World metadata\n",
+                       self.storage: b"eight-byte cell\n", self.catalogue: b"unchanged descriptor rows\n",
+                       self.wave: b"original Wave laws\n"}
+        for name, data in self.before.items():
+            self.write(name, data)
+        self.base = self.commit("frozen botanical control")
+        self.route = {"source_commit": self.base,
+                      "inputs_lf_sha256": {name: guard.sha(data) for name, data in self.before.items()
+                                           if name != self.header}}
+        patched = patch.object(optimization, "BASE_SOURCE", self.base)
+        patched.start()
+        self.addCleanup(patched.stop)
+        self.write(self.path, b"reviewed equivalent scheduling\n")
+        self.source = self.commit("exact scheduling candidate")
+        self.entry = {"path": self.path, "source_commit": self.source,
+                      "from_lf_sha256": guard.sha(self.before[self.path]),
+                      "to_lf_sha256": guard.sha((self.root / self.path).read_bytes()),
+                      "record": "docs/audits/fixture-optimization.md", "mission": optimization.MISSION}
+        self.write(self.entry["record"], ("\n".join([optimization.MISSION, "Draft/HOLD", self.base,
+            self.path, self.entry["from_lf_sha256"], self.entry["to_lf_sha256"], self.source]) + "\n").encode())
+        self.commit("reviewed exact source registration")
+
+    def check(self, entries=None):
+        return optimization.admitted(self.root, self.root, self.route, guard,
+                                     transitions=[self.entry] if entries is None else entries)
+
+    def refuse(self, entries=None):
+        with self.assertRaises(guard.CompatibilityError):
+            self.check(entries)
+
+    def test_authenticates_exact_committed_chain_without_execution_claim(self):
+        result = self.check()
+        self.assertEqual(result["source_commit"], self.source)
+        self.assertEqual(result["input_count"], len(self.before))
+        self.assertFalse(result["runtime_execution"])
+
+    def test_no_transition_cannot_accept_changed_source(self):
+        self.refuse([])
+
+    def test_uncommitted_candidate_drift_refused(self):
+        self.write(self.path, b"same filename, different source\n")
+        self.refuse()
+
+    def test_storage_and_catalogue_are_immutable(self):
+        for name in (self.storage, self.catalogue, self.wave):
+            with self.subTest(name=name):
+                self.write(name, b"unapproved identity or carrier change\n")
+                self.refuse()
+                self.write(name, self.before[name])
+
+    def test_header_metadata_cannot_escape_registration(self):
+        self.write(self.header, b"different persistent data layout\n")
+        self.refuse()
+
+    def test_illegal_transition_paths_refused(self):
+        for name in (self.storage, self.catalogue, "native/src/world_wave.inc", "../world.cpp"):
+            with self.subTest(name=name):
+                entry = {**self.entry, "path": name}
+                self.refuse([entry])
+
+    def test_wrong_from_digest_or_forged_target_refused(self):
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            self.refuse([{**self.entry, field: "0" * 64}])
+
+    def test_abbreviated_commit_and_nonancestor_refused(self):
+        self.refuse([{**self.entry, "source_commit": self.source[:12]}])
+        self.refuse([{**self.entry, "source_commit": self.base}])
+
+    def test_uncommitted_or_incomplete_review_refused(self):
+        self.refuse([{**self.entry, "record": "docs/audits/missing-review.md"}])
+        self.write(self.entry["record"], b"This review omits the exact implementation.\n")
+        self.commit("incomplete review")
+        self.refuse()
+
+    def test_mission_and_field_inventory_are_closed(self):
+        self.refuse([{**self.entry, "mission": "different programme"}])
+        self.refuse([{**self.entry, "automatic_accept": True}])
+        entry = copy.deepcopy(self.entry)
+        del entry["record"]
+        self.refuse([entry])
+
+    def test_regular_input_required(self):
+        path = self.root / self.path
+        original = path.with_name("copy.cpp")
+        path.rename(original)
+        path.symlink_to(original.name)
+        self.refuse()
+
+    def test_repeated_or_disconnected_chain_refused(self):
+        self.refuse([self.entry, self.entry])
+
+    def added_header(self):
+        name = "native/include/cybersand/megaflora_work_census.hpp"
+        self.write(name, b"optional bounded diagnostic counters\n")
+        commit = self.commit("new optional instrumentation input")
+        entry = {**self.entry, "path": name, "source_commit": commit,
+                 "from_lf_sha256": optimization.ABSENT,
+                 "to_lf_sha256": guard.sha((self.root / name).read_bytes()),
+                 "record": "docs/audits/fixture-added-input.md"}
+        self.write(entry["record"], ("\n".join([optimization.MISSION, "Draft/HOLD", self.base,
+            name, entry["from_lf_sha256"], entry["to_lf_sha256"], commit]) + "\n").encode())
+        self.commit("bind new instrumentation input")
+        return entry
+
+    def test_added_header_requires_explicit_committed_admission(self):
+        entry = self.added_header()
+        self.refuse()
+        result = self.check([self.entry, entry])
+        self.assertEqual(result["input_count"], len(self.before) + 1)
+        self.assertIn(entry["path"], result["sources"])
+
+    def test_added_header_only_drift_is_refused(self):
+        entry = self.added_header()
+        self.write(entry["path"], b"unreviewed replacement of included diagnostic header\n")
+        self.refuse([self.entry, entry])
+
+    def test_added_header_wrong_absence_or_repeated_addition_is_refused(self):
+        entry = self.added_header()
+        self.refuse([self.entry, {**entry, "from_lf_sha256": "1" * 64}])
+        self.refuse([self.entry, entry, entry])
+
+
+class WavePublicationBoundary(unittest.TestCase):
+    def setUp(self):
+        root = Path(__file__).resolve().parents[2]
+        name = "native/src/world_wave.inc"
+        self.original = subprocess.check_output(["git", "show", optimization.BASE_SOURCE + ":" + name], cwd=root)
+        self.candidate = (root / name).read_bytes()
+
+    def test_only_reviewed_coordinator_invalidation_is_admitted(self):
+        self.assertTrue(optimization.wave_invalidation_only(self.original, self.candidate))
+        self.assertTrue(optimization.wave_invalidation_only(self.original, self.candidate.replace(b"\n", b"\r\n")))
+
+    def test_unrelated_law_byte_or_unguarded_invalidation_is_refused(self):
+        for candidate in (self.candidate + b"\n// unrelated Wave change\n",
+                          self.candidate.replace(b"invalidate_botanical_noops(", b"different_operation(", 1),
+                          self.candidate.replace(b"#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)\n", b"", 1)):
+            with self.subTest(candidate=candidate[-40:]):
+                self.assertFalse(optimization.wave_invalidation_only(self.original, candidate))
+
+    def test_missing_or_ambiguous_original_publication_site_is_refused(self):
+        self.assertFalse(optimization.wave_invalidation_only(self.original + self.original, self.candidate))
+        self.assertFalse(optimization.wave_invalidation_only(b"another Wave implementation", self.candidate))
+
+
+if __name__ == "__main__":
+    unittest.main()

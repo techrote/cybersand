@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 import compatibility as guard
 import botanical_successor as botanical
+import botanical_optimizations
 
 
 class BotanicalFacts(unittest.TestCase):
@@ -19,9 +20,13 @@ class BotanicalFacts(unittest.TestCase):
     def setUpClass(cls):
         cls.before = {name: subprocess.check_output(["git", "show", botanical.PREDECESSOR + ":" + name], cwd=guard.ROOT)
                       for name in guard.MEGAFLORA_INPUTS}
-        cls.current = {name: (guard.ROOT / name).read_bytes() for name in guard.MEGAFLORA_INPUTS}
+        # This fixture owns the original schema-5 transition. Later exact native
+        # optimisations have their own authenticated source/negative tests and
+        # cannot rewrite these historical identity and law-boundary witnesses.
+        cls.current = {name: subprocess.check_output(["git", "show", botanical.SUCCESSOR["source_commit"] + ":" + name], cwd=guard.ROOT)
+                       for name in guard.MEGAFLORA_INPUTS}
 
-    def test_current_append_only_semantics(self):
+    def test_frozen_schema5_append_only_semantics(self):
         value = botanical.facts(self.before, self.current, guard)
         self.assertEqual(value["retained_material_rows"], 186)
         self.assertEqual(value["appended_ids"], list(range(186, 198)))
@@ -80,7 +85,8 @@ class BotanicalSourceBoundary(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory(prefix="botanical-guard-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        for name in guard.MEGAFLORA_INPUTS | {str(guard.LOCK)}:
+        for name in (guard.MEGAFLORA_INPUTS | {str(guard.LOCK), "native/include/cybersand/world.hpp", "native/src/world_wave.inc"}
+                     | botanical_optimizations.ADDED_PATHS):
             target = self.root / name; target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((guard.ROOT / name).read_bytes())
         self.route = copy.deepcopy(botanical.SUCCESSOR)

@@ -1,0 +1,131 @@
+{
+  "schema": "cybersand.megaflora-performance.independent-local-clipping-review.v1",
+  "status": "passed",
+  "files": [
+    {
+      "path": "after-removal.cells",
+      "bytes": 294925,
+      "sha256": "5993f4ce57e17d32ea2e9a6e363f3a9ad97dae3c6b072fd191e0c462658cf406",
+      "equal": true
+    },
+    {
+      "path": "after-removal.cyps",
+      "bytes": 425369,
+      "sha256": "4559aa21b0be48c21c39aedb0a009a6fb6a932c6feb7ede548ce5fdf2163991f",
+      "equal": true
+    },
+    {
+      "path": "before-clip.cells",
+      "bytes": 294925,
+      "sha256": "77892563ccebac7bcbada9abaeb1c9c7e74fb3beca316a3e8316367a20b05ed1",
+      "equal": true
+    },
+    {
+      "path": "before-clip.cyps",
+      "bytes": 425369,
+      "sha256": "cf956522942def0f651c2156b100c02e1db3e0c19eca79e20665255d4583e9c7",
+      "equal": true
+    },
+    {
+      "path": "response-1.cells",
+      "bytes": 294925,
+      "sha256": "b94f9fc6f3d36d10ce81eb6e2de41f5ae8b5e8c6e3fbe683f45ee5fbf7b778e2",
+      "equal": true
+    },
+    {
+      "path": "response-1.cyps",
+      "bytes": 425369,
+      "sha256": "6ed27e5a9d3bce967d228b775460c36638e952e871985d4d91714ea4eff1f584",
+      "equal": true
+    },
+    {
+      "path": "response-1024.cells",
+      "bytes": 294925,
+      "sha256": "a39c6c5b49193bb2db4c937a5ab46e048d246bce512bf8cd31564ce39fb72057",
+      "equal": true
+    },
+    {
+      "path": "response-1024.cyps",
+      "bytes": 425369,
+      "sha256": "306a06196b0bfa46e5ba7af29380e3e7de7ee20db21fcbe761949f1ff3f6d1fb",
+      "equal": true
+    },
+    {
+      "path": "response-16.cells",
+      "bytes": 294925,
+      "sha256": "fee05f478a386362d225414d37c60498e59d796c32d76e430bb638b170142f13",
+      "equal": true
+    },
+    {
+      "path": "response-16.cyps",
+      "bytes": 425369,
+      "sha256": "cf76dfbd3616535c4ca6ed9a223bc7205cb342f49bb8944113810252084833a4",
+      "equal": true
+    },
+    {
+      "path": "response-2.cells",
+      "bytes": 294925,
+      "sha256": "20d51a33b2a9359d81b89973bfff9edcd81501c339240a1fe79b5492e88f60e0",
+      "equal": true
+    },
+    {
+      "path": "response-2.cyps",
+      "bytes": 425369,
+      "sha256": "3e795ab38fdbdf936857833025399341212322d363a1248cf3d5b067c0fc3362",
+      "equal": true
+    },
+    {
+      "path": "response-256.cells",
+      "bytes": 294925,
+      "sha256": "a39c6c5b49193bb2db4c937a5ab46e048d246bce512bf8cd31564ce39fb72057",
+      "equal": true
+    },
+    {
+      "path": "response-256.cyps",
+      "bytes": 425369,
+      "sha256": "0b5b69cc3ade7b63267d202a0886fe8fa4f1f0cc46e465e1f51ebc47d4d3cda8",
+      "equal": true
+    },
+    {
+      "path": "response-4096.cells",
+      "bytes": 294925,
+      "sha256": "a39c6c5b49193bb2db4c937a5ab46e048d246bce512bf8cd31564ce39fb72057",
+      "equal": true
+    },
+    {
+      "path": "response-4096.cyps",
+      "bytes": 425369,
+      "sha256": "6c31af7d4ac0a4e83d05e9cb10ebe53ef451eecb717d0ff5c4512b84336ae8b7",
+      "equal": true
+    },
+    {
+      "path": "response-64.cells",
+      "bytes": 294925,
+      "sha256": "a39c6c5b49193bb2db4c937a5ab46e048d246bce512bf8cd31564ce39fb72057",
+      "equal": true
+    },
+    {
+      "path": "response-64.cyps",
+      "bytes": 425369,
+      "sha256": "f69ce9c6d78db95d4eb60b97488d43e6f62f5bf091f6e410e59d7589a7a49d8c",
+      "equal": true
+    },
+    {
+      "path": "response.csv",
+      "bytes": 109658,
+      "sha256": "ceca62757ee6933f85961e97718359090fd5a75a852c90d463f09b9e37060830",
+      "equal": true
+    }
+  ],
+  "ticks": 4096,
+  "observed_repair_tick": 1,
+  "response_visits": 47615,
+  "peak_concurrent_active_blocks": 12,
+  "final_consecutive_rest_start": 29,
+  "energy_before": 29420,
+  "removed_credit": 16,
+  "energy_after": 29403,
+  "net_remaining_credit_spent": 1,
+  "all_root_structure_equal": true,
+  "scope": "Independent byte equality across9physicalCYPS+9canonicalstreams+4096response rows; roots and finite credit decoded independently. Separate single aerial clip; not replacement for broad registered cut."
+}

@@ -1,0 +1,4 @@
+*.svg -diff -text
+*.png -diff -text
+*.gz -diff -text
+atlas.json -diff -text

@@ -62,6 +62,13 @@ SOURCE_FILES = tuple(dict.fromkeys((
     "native/include/cybersand/material_rules.hpp",
     "native/include/cybersand/material_capabilities.hpp",
     "native/include/cybersand/interaction_rules.hpp",
+    # These are independently admitted computation inputs beyond the original
+    # frozen botanical catalogue inventory. Keep copied-source validation and
+    # the before/after authoring custody check complete as that seam expands.
+    "native/include/cybersand/world.hpp",
+    "native/include/cybersand/megaflora_work_census.hpp",
+    "native/include/cybersand/native_work_profile.hpp",
+    "native/src/world_wave.inc",
     "native/src/material_rules.cpp",
     "tools/material_catalogue/compiler.py",
     "tools/material_catalogue/native_capabilities.py",

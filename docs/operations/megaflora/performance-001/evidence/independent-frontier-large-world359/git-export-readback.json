@@ -1,0 +1,195 @@
+{
+  "schema": "cybersand.megaflora-performance.indexed-large-world-readback.v1",
+  "indexed_tree": "777f17f1488eca717ab9b6c88f2218eb9c7cc7d0",
+  "flat_archives_present": false,
+  "all_indexed_file_bytes_equal_worktree": true,
+  "verifier_stdout": "PASS: 2 original artifacts; 621 decoded original members; no native execution claim\n",
+  "verifier_stderr": "",
+  "files": [
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/.gitattributes",
+      "bytes": 57,
+      "sha256": "68e9218f20539a1034d330f30a3b3c66470f5c2b5788f61af9ccca2c3b72ee93"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/README.md",
+      "bytes": 715,
+      "sha256": "fa605692d3b4175f0d8779e8a866f50a8932772593636f9c2208543f8a8b43a1"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/atlas.json",
+      "bytes": 1035353,
+      "sha256": "4db8ee6a237b5502d5066b0de433a9949d29902eb3e7712461460a431036cdf2"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/original-scale-captures-0/candidate-tick-0.ppm.gz",
+      "bytes": 9349,
+      "sha256": "e9a9667819073a465a47c62a934216cd3e6379156796d6769dd73ff5ce8d27a1"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/original-scale-captures-0/candidate-tick-256.ppm.gz",
+      "bytes": 95280,
+      "sha256": "294695ed53aa577a7bd91569fa4e29f2f6473e4370e5ab4083338a073c84a621"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/original-scale-captures-0/candidate-tick-32768.ppm.gz",
+      "bytes": 407725,
+      "sha256": "db82f827c82e6c2ac6e3c19c15d8ba7a840eaaffb71cc60f69998a071606383f"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/original-scale-captures-0/control-tick-0.ppm.gz",
+      "bytes": 9349,
+      "sha256": "e9a9667819073a465a47c62a934216cd3e6379156796d6769dd73ff5ce8d27a1"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/original-scale-captures-0/control-tick-256.ppm.gz",
+      "bytes": 95280,
+      "sha256": "294695ed53aa577a7bd91569fa4e29f2f6473e4370e5ab4083338a073c84a621"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/original-scale-captures-0/control-tick-32768.ppm.gz",
+      "bytes": 407725,
+      "sha256": "db82f827c82e6c2ac6e3c19c15d8ba7a840eaaffb71cc60f69998a071606383f"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/scale-morphology-0.png",
+      "bytes": 295644,
+      "sha256": "95eb22382e33069d86888d8bcdffb0f27c238f258bd6cdbceedc9cd06d1ed2ca"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/scale-morphology-0.svg",
+      "bytes": 248062,
+      "sha256": "c5c0cea6f4747fe31f659ca7c51b23b2345ac3104a1e67024103059236aac25c"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/timing-0.png",
+      "bytes": 233149,
+      "sha256": "b15f7567935722c71ceda23f9d69a8a15e687f0cd24d8747c8492e0d6fbdd084"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/atlas-frontier-forest2048/timing-0.svg",
+      "bytes": 134153,
+      "sha256": "8023409b1e761f987392307e942b00af84c8c3442779c713126ed8444daabf04"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/.gitattributes",
+      "bytes": 57,
+      "sha256": "68e9218f20539a1034d330f30a3b3c66470f5c2b5788f61af9ccca2c3b72ee93"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/15589919950-inventory.json",
+      "bytes": 82246,
+      "sha256": "a7c19464bdd919bab874006b4c164ca4daa2b1dd752fcd7c27c8778a8569764f"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/15593322762-inventory.json",
+      "bytes": 41746,
+      "sha256": "46d5f19a4565379c92e8a7d72b2cfd89d576d2ba5a163e2c2ac335e3992cc48f"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/README.md",
+      "bytes": 1223,
+      "sha256": "1a49a0b46424483bd98d307ad4083f18e7dd138104f5bbaeb2ad0460f4aa9d68"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/archive_io.py",
+      "bytes": 7844,
+      "sha256": "0e1996dc1d8b4655de79a36d24337fe1dffccfdd4f37bcdd198d19515ec9678e"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifact-15589919950.zip.part-0001",
+      "bytes": 4194304,
+      "sha256": "192275104a402a347f911e34d707bf0f2072525eef42bd36c3b7129300a4863d"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifact-15589919950.zip.part-0002",
+      "bytes": 4194304,
+      "sha256": "67d187673adaa626d8ed3fed2b2298f61ad8ce617ccc035df410477163a104f3"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifact-15589919950.zip.part-0003",
+      "bytes": 4194304,
+      "sha256": "465f914beeaf7e1d1b3b1c9a727fba2996522c3150a2c6771c265edcf2fcbe2f"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifact-15589919950.zip.part-0004",
+      "bytes": 2391653,
+      "sha256": "e0a872de2b04f71f489807662cd6674ff3aeb14bfac23fc752ec5ae32fae049f"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifact-15589919950.zip.parts.json",
+      "bytes": 1063,
+      "sha256": "c49f874f5e8e728ca76bc794f9dcb1d9c2a532780657fd585a037f4315688eb1"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifact-15593322762.zip.part-0001",
+      "bytes": 4194304,
+      "sha256": "6cb18b1227964458b98e50e742b0ada5f50238cfe4c603e07c59027d7d3de505"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifact-15593322762.zip.part-0002",
+      "bytes": 4194304,
+      "sha256": "4276db0288244724b006f88e920a364ffed86a056632b72ea0a440f91ca63252"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifact-15593322762.zip.part-0003",
+      "bytes": 4194304,
+      "sha256": "1f403ac50249d2e8abf4a37d451f4a07d5ad94ee831dc1cf6c1011d3e89cc0ed"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifact-15593322762.zip.part-0004",
+      "bytes": 496819,
+      "sha256": "cf146e4c3288a1c82ce0bc4fe101be9da262384c150d499067c7198b55369fce"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifact-15593322762.zip.parts.json",
+      "bytes": 1062,
+      "sha256": "3de0b26dc7905ff1420188494db5de83deae1e91762655421c2f121cb1c9d071"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/artifacts.json",
+      "bytes": 598,
+      "sha256": "1378c1e0abdfd8f91f85dc40aeee82cba560089124d36da650914270f5ccc300"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/forest2048-phase-memory.json",
+      "bytes": 48139,
+      "sha256": "bf21621773cf4d33f7779cd8093900c9afcaf6f87a4acb5b81798c10a3f01a63"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/forest2048-review.json",
+      "bytes": 1054992,
+      "sha256": "1dfece6b560d0cee5c72a7b2b96a985d58e7ac452778a4cbc6997de6db3d93e6"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/full-cost-forest-completion.png",
+      "bytes": 122074,
+      "sha256": "0314487c881260af70fcd75d8ff455aebcd16ef322f6afac4ed5e1e0f85be782"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/full-cost-forest-completion.svg",
+      "bytes": 64890,
+      "sha256": "add5c7c4ceb24fc8383d7e8abef9b780f333eab133ac98811a61d63a9b9017b7"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/full-cost-review.json",
+      "bytes": 46855,
+      "sha256": "cbd86afb92e5d3d9b7a85326ee1d1d14eb08d5adf5ee905e005b0b07b3ae7541"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/original-scale-summary.csv",
+      "bytes": 2858,
+      "sha256": "c701d8a925aefdc1036c58327cb9e3bb8e887b622cd03cad63d3f00696a12ded"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/packet-manifest.json",
+      "bytes": 3244,
+      "sha256": "0dd934d152c53539dd7020b96bdef795e9bafb29c025fc174e2136b1acb0e1c4"
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-large-world359/verify.py",
+      "bytes": 3981,
+      "sha256": "a50d2c1cc770d29edd88b1600f98f01e83fcff480d536cd4024c6e6e0a22ad46"
+    }
+  ]
+}

@@ -12,6 +12,8 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 ## Botanical Renaissance — second-generation development
 
+[MEGAFLORA-PERFORMANCE-001](../operations/megaflora/performance-001/README.md), [Draft/HOLD PR #864](https://github.com/techrote/cybersand/pull/864), develops exact botanical and native scheduling optimisations over pinned #862 source. Original failed costs, 95% retention, portable delivery and physical owner acceptance remain independently qualified. Production integration stays with #839/#838.
+
 [MEGAFLORA-002](../operations/megaflora/botanical-renaissance-mission.md), [Draft/HOLD PR #862](https://github.com/techrote/cybersand/pull/862), builds on the reconciled #843/#827/#823 lineage and accepted #845 artifact custody. The candidate catalogue has 31 botanical identities (167–197), including 12 appended families, and 198 allocated material slots. Bounded development uses the existing high byte of `state_a`; low-byte nutrients, the eight-byte cell layout, finite Water and local parent support remain authoritative. Thirteen new seed-only habitats are available through the ordinary Materials Lab demonstration route. Development native results and actual local graphical operation are recorded separately from final source-bound hosted qualification. The inherited 94.3084% sparse-rest result still fails its unchanged 95% threshold; exact Wave Flow live continuation and physical Windows acceptance remain unqualified. See the [owner guide](../operations/megaflora/botanical-renaissance-owner.md) and the three morphology guides for concrete recipes and limits.
 
 ## Megaflora — landscape-scale candidate

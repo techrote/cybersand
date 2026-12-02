@@ -1,0 +1,30 @@
+[
+  {
+    "case": "botanical-forest-512x512",
+    "runs": 4,
+    "order": "ABBA",
+    "control_active_seconds_mean": 102.934994942,
+    "candidate_active_seconds_mean": 79.157536393,
+    "active_speedup": 1.3003814877581596,
+    "all_nontiming_tick_columns_equal": true,
+    "snapshot_jsonl_byte_equal": true,
+    "ticks_per_run": 32768,
+    "final_population": 47847,
+    "content_hash": "611de37796636853",
+    "scope": "concurrent development, not acceptance"
+  },
+  {
+    "case": "botanical-fungal-512x512",
+    "runs": 4,
+    "order": "ABBA",
+    "control_active_seconds_mean": 3.1613612635,
+    "candidate_active_seconds_mean": 2.424263232,
+    "active_speedup": 1.3040503282689724,
+    "all_nontiming_tick_columns_equal": true,
+    "snapshot_jsonl_byte_equal": true,
+    "ticks_per_run": 8192,
+    "final_population": 8323,
+    "content_hash": "a0162a6ae863851d",
+    "scope": "concurrent development, not acceptance"
+  }
+]

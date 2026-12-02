@@ -1,0 +1,46 @@
+{
+  "artifact": {
+    "id": 15582419448,
+    "name": "megaflora-performance-001-native-comparison-85fcad8363c90688d9049eb90000575bf8e6ecbc-46837479025-1",
+    "size_in_bytes": 1067853,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15582419448",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15582419448/zip",
+    "expired": false,
+    "created_at": "2026-12-02T08:12:26Z",
+    "expires_at": "2027-03-02T08:00:58Z",
+    "updated_at": "2026-12-02T08:12:26Z",
+    "digest": "sha256:6694a61d08566dff10ce31b59b8139b5f4ed1a1245f12ad0ca16d0a73406f5ea",
+    "workflow_run": {
+      "id": 46837479025,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "research/megaflora-performance-001",
+      "head_sha": "85fcad8363c90688d9049eb90000575bf8e6ecbc"
+    }
+  },
+  "archive_sha256": "6694a61d08566dff10ce31b59b8139b5f4ed1a1245f12ad0ca16d0a73406f5ea",
+  "status": "downloaded-and-byte-verified",
+  "members": [
+    {
+      "path": "exact/report.json",
+      "bytes": 101088,
+      "sha256": "8a3e55aa0a357347172cc22022666ac7ccd696d3a0ffbca1754e4c4db540b251"
+    },
+    {
+      "path": "portable-native/candidate-megaflora-scale.exe",
+      "bytes": 1057792,
+      "sha256": "150754cc031ea74ed12a18b2bcaf1be39c48255db6ce7e90ac5bacdd66d2522e"
+    },
+    {
+      "path": "portable-native/control-megaflora-scale.exe",
+      "bytes": 1056768,
+      "sha256": "358b7d7c2c309f38e778ce8151d876126286363af59374ba701f2dea4825a0f8"
+    },
+    {
+      "path": "portable-native/manifest.json",
+      "bytes": 60546,
+      "sha256": "70c64e6962182669d94dec884eb3cc7176951e2118564e26a9eb81c36b01260a"
+    }
+  ],
+  "executed": false
+}

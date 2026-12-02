@@ -1,0 +1,102 @@
+{
+  "schema": "cybersand.megaflora-performance.complete-historical-archives.v1",
+  "campaigns": [
+    {
+      "run_id": 46806734938,
+      "source_commit": "a7927aad8b0906006a44f928c56a4657d7662f69",
+      "original_status": "failed",
+      "hosted_archive": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15573028546/zip",
+        "created_at": "2026-12-02T05:26:04Z",
+        "digest": "sha256:937c88daab2cbaa9cdb2799a3c1157bc5fa13c32fbdac9fddcba21d95a3db34c",
+        "expired": false,
+        "expires_at": "2027-03-02T04:00:41Z",
+        "id": 15573028546,
+        "name": "megaflora-002-botanical-costs-a7927aad8b0906006a44f928c56a4657d7662f69-46806734938-1",
+        "size_in_bytes": 14153492,
+        "updated_at": "2026-12-02T05:26:04Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15573028546",
+        "workflow_run": {
+          "head_branch": "renaissance/megaflora-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "a7927aad8b0906006a44f928c56a4657d7662f69",
+          "id": 46806734938,
+          "repository_id": 1350077435
+        }
+      },
+      "retained_archive": {
+        "bytes": 14153492,
+        "file": "run46806734938-costs.zip",
+        "original_native_binaries_executed": false,
+        "sha256": "937c88daab2cbaa9cdb2799a3c1157bc5fa13c32fbdac9fddcba21d95a3db34c",
+        "verified_original_members": 431,
+        "verified_uncompressed_bytes": 505694225
+      }
+    },
+    {
+      "run_id": 46809919736,
+      "source_commit": "edb56fd871d10da4a0917e08d587c856fd567101",
+      "original_status": "failed",
+      "hosted_archive": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15573794041/zip",
+        "created_at": "2026-12-02T05:43:07Z",
+        "digest": "sha256:bbdbc31cccd107b00855350f4a698ad9af12545ba236fff11f6925a8a897f0b1",
+        "expired": false,
+        "expires_at": "2027-03-02T04:26:57Z",
+        "id": 15573794041,
+        "name": "megaflora-002-botanical-costs-edb56fd871d10da4a0917e08d587c856fd567101-46809919736-1",
+        "size_in_bytes": 14016680,
+        "updated_at": "2026-12-02T05:43:07Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15573794041",
+        "workflow_run": {
+          "head_branch": "renaissance/megaflora-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "edb56fd871d10da4a0917e08d587c856fd567101",
+          "id": 46809919736,
+          "repository_id": 1350077435
+        }
+      },
+      "retained_archive": {
+        "bytes": 14016680,
+        "file": "run46809919736-costs.zip",
+        "original_native_binaries_executed": false,
+        "sha256": "bbdbc31cccd107b00855350f4a698ad9af12545ba236fff11f6925a8a897f0b1",
+        "verified_original_members": 431,
+        "verified_uncompressed_bytes": 506654872
+      }
+    },
+    {
+      "run_id": 46812216516,
+      "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+      "original_status": "failed",
+      "hosted_archive": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15575013836/zip",
+        "created_at": "2026-12-02T06:00:42Z",
+        "digest": "sha256:7ae6ad911528c85f8c8b1b488398c9d8bcb7f05cd049ea785a7feb43fa23e560",
+        "expired": false,
+        "expires_at": "2027-03-02T04:46:04Z",
+        "id": 15575013836,
+        "name": "megaflora-002-botanical-costs-e098bbf679189432328120f0b064029af3fe7bc0-46812216516-1",
+        "size_in_bytes": 14086594,
+        "updated_at": "2026-12-02T06:00:42Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15575013836",
+        "workflow_run": {
+          "head_branch": "renaissance/megaflora-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "e098bbf679189432328120f0b064029af3fe7bc0",
+          "id": 46812216516,
+          "repository_id": 1350077435
+        }
+      },
+      "retained_archive": {
+        "bytes": 14086594,
+        "file": "run46812216516-costs.zip",
+        "original_native_binaries_executed": false,
+        "sha256": "7ae6ad911528c85f8c8b1b488398c9d8bcb7f05cd049ea785a7feb43fa23e560",
+        "verified_original_members": 431,
+        "verified_uncompressed_bytes": 506810478
+      }
+    }
+  ],
+  "note": "Exact independently downloaded original ZIPs; all1293members were verified in historical-complete-recovery.json. Original native binaries are retained, not re-executed."
+}
