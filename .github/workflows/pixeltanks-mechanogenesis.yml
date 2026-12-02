@@ -18,6 +18,79 @@ env:
   CYBERSAND_CI_WATCHDOG_SCALE: '1'
 
 jobs:
+  retirement_probe:
+    name: Early Windows retirement with authenticated unchanged native inputs
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mechanogenesis-windows-runtime-0da9c864a8b51aef532a738d501648b9a62cd65e-46810617226-1
+          run-id: 46810617226
+          github-token: ${{ github.token }}
+          path: build/retained-probe-native
+      - name: Verify original producer and every unchanged compiled input
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Retained dependency acquisition failed' }
+          @'
+          import hashlib,json,pathlib,shutil,subprocess
+          root=pathlib.Path.cwd(); donor=root/'build/retained-probe-native'; record=json.loads((donor/'actor-candidate.json').read_text())
+          assert record['source_commit']=='0da9c864a8b51aef532a738d501648b9a62cd65e'
+          assert record['sha256']=='7d9bf4f45507cd75b01ca2e00d3d9886206b07372cd39a22b4857adc4702ff86'
+          assert len(record['source_inputs'])==136
+          for name,expected in record['source_inputs'].items():
+              assert hashlib.sha256((root/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==expected,name
+          binary=donor/'cybersand_native.windows.x86_64.dll'
+          assert hashlib.sha256(binary.read_bytes()).hexdigest()==record['sha256']
+          shutil.copyfile(binary,root/record['artifact'])
+          backend=json.loads((root/'godot/addons/godot-rapier2d/runtime-provenance.windows.json').read_text())
+          assert hashlib.sha256((root/backend['artifact']).read_bytes()).hexdigest()==backend['sha256']
+          identity={'scope':'Early diagnostic only; original producer identity retained. Fresh same-source builds and every full qualification gate remain required.','script_source':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'native_producer':record,'unchanged_compiled_inputs':136,'backend_sha256':backend['sha256'],'owner_accepted':False}
+          (root/'evidence/early-retirement-identity.json').write_text(json.dumps(identity,indent=2)+'\n')
+          '@ | python
+          if ($LASTEXITCODE -ne 0) { throw 'Retained native input authentication failed' }
+      - name: Authenticate pinned engine and run unchanged retirement fixture twice
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'godot-win47.zip'
+          curl.exe -fL --retry 3 -o $zip 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          if ((Get-FileHash $zip -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw 'Pinned engine archive mismatch' }
+          $output = Join-Path $env:RUNNER_TEMP 'godot-win47'
+          Expand-Archive -Path $zip -DestinationPath $output
+          $engine = Join-Path $output 'Godot_v4.7-stable_win64_console.exe'
+          & $engine --headless --path godot --editor --quit *> evidence/early-import.log
+          if ($LASTEXITCODE -ne 0) { throw 'Early diagnostic import failed' }
+          $env:MECHANOGENESIS_SOURCE_SHA = $env:GITHUB_SHA
+          foreach ($repeat in 1,2) {
+            $log = "evidence/early-retirement-$repeat.log"
+            & $engine --headless --path godot --script res://tests/pixeltanks/test_mechanogenesis_frame_restore.gd *> $log
+            $probeExit = $LASTEXITCODE
+            $text = Get-Content $log -Raw
+            $row = @($text -split "`r?`n" | Where-Object { $_.StartsWith('MECHANOGENESIS_FRAME_RESTORE ') })
+            if ($row.Count -ne 1) { throw "Missing original retirement receipt $repeat" }
+            $receipt = $row[0].Substring('MECHANOGENESIS_FRAME_RESTORE '.Length) | ConvertFrom-Json
+            if ($probeExit -ne 0 -or $receipt.failures.Count -ne 0 -or $receipt.checks -lt 537 -or $text -match '(?im)SCRIPT ERROR:|^ERROR:|ObjectDB instances leaked|resources still in use') { throw "Early retirement $repeat failed with exit $probeExit" }
+            @{ repeat=$repeat; exit=$probeExit; checks=$receipt.checks; semantic_steps=$receipt.semantic_steps; source=$env:GITHUB_SHA; diagnostic_only=$true } | ConvertTo-Json | Set-Content "evidence/early-retirement-$repeat.json"
+          }
+      - name: Retain early retirement observations including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mechanogenesis-early-retirement-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
   linux:
     name: Native conservation ${{ matrix.variant }}
     strategy:
