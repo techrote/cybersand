@@ -36,6 +36,8 @@ CASES = [
     ('native-application-points', 'test_rapier_native_application_points.gd', 'RAPIER_NATIVE_APPLICATION_POINTS', True),
     ('native-geometry-admission', 'test_rapier_native_geometry_admission.gd', 'RAPIER_NATIVE_GEOMETRY_ADMISSION', True),
     ('native-com-response', 'test_rapier_production_native_com.gd', 'RAPIER_PRODUCTION_NATIVE_COM_TEST', True),
+    ('native-replacement-legacy', 'test_rapier_native_replacement.gd', 'RAPIER_NATIVE_REPLACEMENT', False),
+    ('native-replacement-owned', 'test_rapier_native_replacement.gd', 'RAPIER_NATIVE_REPLACEMENT', True),
     ('ownership', 'test_rapier_production_ownership.gd', 'RAPIER_PRODUCTION_OWNERSHIP_TEST', False),
     ('actual-wrench', 'test_rapier_production_delivery.gd', 'PRODUCTION_DELIVERY', False),
     ('semantic', 'test_rapier_semantic_reconstruction.gd', 'RAPIER_SEMANTIC_RECONSTRUCTION_TEST', False),
