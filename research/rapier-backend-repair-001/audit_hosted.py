@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path, PurePosixPath
 import subprocess
 import zipfile
@@ -26,6 +27,95 @@ def digest(data):
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def contact_space_rows(raw):
+    """Recompute collision-positive and foreign-World oracles from raw state."""
+    require(raw.get('schema') == 'rapier-contact-space-isolation/v1'
+        and raw.get('failures') == [] and len(raw.get('cases',[])) == 6,
+        'Incomplete contact-space specimen census')
+    def near(actual, expected):
+        return isinstance(actual,list) and len(actual) == len(expected) and all(
+            type(x) in (int,float) and type(y) in (int,float) and math.isfinite(x) and math.isfinite(y)
+            and math.isclose(x,y,abs_tol=.02,rel_tol=.0001) for x,y in zip(actual,expected))
+    result = []
+    for cycle,row in enumerate(raw['cases']):
+        require(row['cycle'] == cycle and row['manual_steps'] == 2 and row['retired_resources'] == 0
+            and row['retired_space'] is True,'Contact-space lifetime or time census failed')
+        require(row['states_unchanged'] is True and row['snapshots_unchanged'] is True
+            and len(row['snapshot_bytes']) == 2 and all(value > 0 for value in row['snapshot_bytes']),
+            'Contact-space read changed authoritative state')
+        require(row['memberships'] is True and row['foreign'] == row['repeated'],
+            'Contact-space membership or repeatability failed')
+        expected = []
+        for suffix,mass,speed in [('a',cycle+1,120.0),('b',cycle+2,240.0)]:
+            require(row['mass_'+suffix] == mass and near(row['before_'+suffix][3:5],[speed,0.0]),
+                'Contact-space collision control was changed')
+            expected.append([mass*(row['completed_'+suffix][index]-row['before_'+suffix][index]) for index in (3,4)])
+        require(all(math.isfinite(value) for pair in expected for value in pair)
+            and all(abs(pair[0]) >= 100 for pair in expected),'Contact-space positive control missed impact')
+        local_expected = [expected[0],[-x for x in expected[0]],expected[1],[-x for x in expected[1]]]
+        require(len(row['local']) == 4 and all(near(actual,wanted) for actual,wanted in zip(row['local'],local_expected)),
+            'Contact-space local impulse lost analytical response')
+        require(len(row['foreign']) == 4,'Contact-space foreign-pair census failed')
+        bad = [index for index,value in enumerate(row['foreign']) if not near(value,[0.0,0.0])]
+        result.append({'cycle':cycle,'local_impulses':row['local'],'foreign_impulses':row['foreign'],
+            'foreign_failures':bad,'detached':row['detached'],'reattached':row['reattached'],
+            'passed':not bad and near(row['detached'],[0.0,0.0]) and near(row['reattached'],[0.0,0.0])})
+    return result
+
+
+def audit_contact_space(bundle, source_bytes, manifest, expected_source, tree, runtime_sha256):
+    prefix = 'contact-space-isolation/'
+    raw_bytes = bundle.read(prefix+'raw.json')
+    log_bytes = bundle.read(prefix+'runtime.log')
+    evidence = json.loads(bundle.read(prefix+'evidence.json'))
+    require(evidence.get('schema') == 'rapier-contact-space-isolation-evidence/v1'
+        and evidence.get('fixture_valid') is True and evidence.get('passed') is True and not evidence.get('error'),
+        'Required contact-space gate failed or did not execute')
+    require(evidence['apparatus_source'] == evidence['backend_build_source'] == expected_source
+        and evidence['apparatus_tree'] == tree and evidence['runtime_sha256'] == runtime_sha256,
+        'Contact-space source, tree or runtime differs')
+    require(evidence['manifest_sha256'] == digest(bundle.read('backend/rapier-build.json'))
+        == digest(bundle.read(prefix+'rapier-build.json')),'Contact-space build manifest differs')
+    required = {PREFIX+name for name in ('cross_space_contact.py','cross_space_contact.gd','probe.gd','project.godot','backend.gdextension')}
+    required.update(('tools/rapier_production/run_candidate_adversarial.py','third_party/workbench-godot.lock.json'))
+    require(set(evidence['apparatus_sha256']) == required,'Contact-space apparatus census differs')
+    for relative, expected in evidence['apparatus_sha256'].items():
+        require(digest(source_bytes(relative)) == expected == digest(bundle.read(prefix+PurePosixPath(relative).name)),
+            'Contact-space apparatus is not exact source: '+relative)
+    require(evidence['raw_sha256'] == digest(raw_bytes) and evidence['log_sha256'] == digest(log_bytes),
+        'Contact-space original result or log changed')
+    raw = json.loads(raw_bytes)
+    require(evidence['engine_sha256'] == manifest['godot_sha256']
+        and raw['engine_sha256'] == evidence['executed_engine_sha256']
+        and raw['fixture_sha256'] == digest(source_bytes(PREFIX+'cross_space_contact.gd')),
+        'Contact-space engine or executed fixture differs')
+    if manifest['platform'] == 'windows':
+        official = json.loads(source_bytes('third_party/workbench-godot.lock.json'))['official_reference']
+        require(evidence['engine_sha256'] == official['console_sha256']
+            and evidence['executed_engine_sha256'] == official['gui_sha256']
+            and evidence['engine_filename'] == official['console']
+            and evidence['executed_engine_filename'] == official['gui'],
+            'Contact-space Windows launcher/process identity differs from official source pins')
+    else:
+        require(evidence['executed_engine_sha256'] == evidence['engine_sha256']
+            and evidence['executed_engine_filename'] == evidence['engine_filename'] == 'Godot_v4.7-stable_linux.x86_64',
+            'Contact-space Linux executed engine differs')
+    log = log_bytes.decode('utf-8')
+    require(not any(token in log for token in ('SCRIPT ERROR:','Parse Error:','ERROR:','FATAL:','panicked at')),
+        'Contact-space original log has runtime diagnostics')
+    marker = 'CONTACT_SPACE_ISOLATION '
+    terminals = [json.loads(line[len(marker):]) for line in log.splitlines() if line.startswith(marker)]
+    require(terminals == [{'cases':6,'failures':[]}],'Contact-space terminal census differs')
+    recomputed = contact_space_rows(raw)
+    require(recomputed == evidence['cases'] and all(row['passed'] for row in recomputed),
+        'Required contact-space oracle failed independent recomputation')
+    return {'required':True,'passed':True,'cases':len(recomputed),'local_analytical_impulses':24,
+        'foreign_pair_impulses':24,'detached_and_reattached_controls':12,
+        'runtime_sha256':runtime_sha256,'executed_engine_sha256':evidence['executed_engine_sha256'],
+        'evidence_sha256':digest(bundle.read(prefix+'evidence.json')),
+        'raw_sha256':digest(raw_bytes),'log_sha256':digest(log_bytes)}
 
 
 def main():
@@ -82,7 +172,13 @@ def main():
             require(lock == manifest["build_inputs"] and digest(lock_bytes) == manifest["build_lock_sha256"], "Selected build lock differs from source")
             require(digest(source_bytes(lock["patch"])) == lock["patch_sha256"], "Cooperative join patch differs from lock")
             require(lock["addon_commit"] == "172c66f5a88bf1164c2b8cf2d775ed889edefd75" and lock["crate_version"] == "0.35.1", "Selected backend identity changed")
-            require(digest(source_bytes(PREFIX + "production-applicability.json")) == manifest["production_applicability_sha256"], "Production applicability differs from source")
+            production_bytes = source_bytes(PREFIX + "production-applicability.json")
+            require(digest(production_bytes) == manifest["production_applicability_sha256"], "Production applicability differs from source")
+            production = json.loads(production_bytes)
+            production_patches = {name:digest(source_bytes(PREFIX+'patches/'+name)) for name in production['patches']}
+            require(production_patches == production['patch_sha256'] == manifest['production_patch_sha256']
+                and all(manifest['artifacts'].get(name) == expected for name,expected in production_patches.items()),
+                'Production patch membership or build identity differs')
             for key in ("join_regression_exit", "core_probe_exit"):
                 require(manifest[key] == 0, "Build regression gate failed: " + key)
             require(manifest["godot_version"] == "4.7.stable.official.5b4e0cb0f", "Wrong API generation engine")
@@ -156,6 +252,13 @@ def main():
             else:
                 report["limits"].append("This earlier artifact records a core executable digest but does not archive the executable itself.")
             report["checks"].append("Twelve exact core lifetimes and six retained-owner negative controls")
+            if 'addon-0.35.2-contact-world-identity.patch' in production['patches']:
+                report['contact_space_isolation'] = audit_contact_space(bundle,source_bytes,manifest,
+                    args.expected_source,tree,report['runtime_sha256'])
+                report['checks'].append('Six cross-World contact lifetimes; local analytical impulse, read-only state and foreign-pair isolation')
+            else:
+                report['contact_space_isolation'] = {'required':False,'passed':None,
+                    'scope':'Historical source predates the contact-World repair; no retrospective qualification claim'}
             report["ok"] = True
     except (Exception, SystemExit) as error:
         report["error"] = f"{type(error).__name__}: {error}"
