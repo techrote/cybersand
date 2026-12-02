@@ -177,8 +177,14 @@ Use a fresh output directory. `--skip-native-probe` omits unrelated private
 qualification Worlds; it does not skip core interaction. The branch workflow
 also configures both profiles, Windows Firefox/preview, plain compatibility
 hosting, threaded isolation refusal, checkpoint restore and two-tab ownership.
-A `[web-ux-qualify]` scoped code commit requests the full campaign; ordinary
-scoped pushes run contracts. Neither changes readiness nor merges a branch.
+A code commit marked `[web-ux-qualify]`, or manual workflow dispatch, requests
+the full campaign. `[web-ux-backup-qualify]` instead requests both contract
+jobs, both fresh sealed builds and the four native checkpoint-backup cells.
+It omits the unrelated application, file-family, resident-offline and adversarial
+routes; the source receipt records that limited scope. If both markers are
+present, the full campaign wins. Ordinary relevant pushes run contracts only.
+A checkpoint-only pass cannot qualify an omitted route or supersede its earlier
+failure. Neither scope changes readiness nor merges a branch.
 
 ## Qualification boundary
 

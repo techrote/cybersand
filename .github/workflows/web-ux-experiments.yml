@@ -2,7 +2,10 @@ name: Web UX experiments cloud qualification
 
 # Branch-only laboratory. This workflow never changes PR readiness or merges.
 # Ordinary code pushes run contracts; [web-ux-qualify] requests exact application
-# builds and browser routes. Native semantics remain owned by Web Renaissance.
+# builds and browser routes. [web-ux-backup-qualify] requests fresh builds and
+# only the four checkpoint-backup cells; a full marker takes precedence.
+# Native semantics remain owned by Web Renaissance. A scoped green run never
+# reclassifies an earlier failure in an unexecuted route.
 on:
   workflow_dispatch:
   push:
@@ -42,6 +45,7 @@ jobs:
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       UX_BROWSER: ${{ matrix.browser }}
+      UX_NATIVE_SCOPE: ${{ (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-ux-qualify]')) && 'full' || contains(github.event.head_commit.message, '[web-ux-backup-qualify]') && 'persistent-backup-only' || 'contracts-only' }}
     defaults:
       run:
         shell: bash
@@ -66,6 +70,7 @@ jobs:
                      'source_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
                      'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
                      'browser': os.environ['UX_BROWSER'],
+                     'requested_native_scope': os.environ['UX_NATIVE_SCOPE'],
                      'scope': 'Pure contracts and real-browser fixtures; no Godot/WASM or owner-device acceptance.',
                      'inputs': {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(paths)}}
           Path('evidence/source/receipt.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
@@ -115,7 +120,9 @@ jobs:
     if: >-
       github.ref == 'refs/heads/research/web-ux-experiments-001' &&
       (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'push' && contains(github.event.head_commit.message, '[web-ux-qualify]')))
+       (github.event_name == 'push' &&
+        (contains(github.event.head_commit.message, '[web-ux-qualify]') ||
+         contains(github.event.head_commit.message, '[web-ux-backup-qualify]'))))
     name: Build and seal (${{ matrix.profile }})
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -214,6 +221,10 @@ jobs:
 
   chromium-linux:
     needs: build
+    if: >-
+      github.event_name != 'push' ||
+      !contains(github.event.head_commit.message, '[web-ux-backup-qualify]') ||
+      contains(github.event.head_commit.message, '[web-ux-qualify]')
     name: Application UX (Chromium Linux, ${{ matrix.profile }})
     runs-on: ubuntu-24.04
     timeout-minutes: 50
@@ -279,6 +290,10 @@ jobs:
 
   firefox-windows:
     needs: build
+    if: >-
+      github.event_name != 'push' ||
+      !contains(github.event.head_commit.message, '[web-ux-backup-qualify]') ||
+      contains(github.event.head_commit.message, '[web-ux-qualify]')
     name: Application UX (Firefox Windows, ${{ matrix.profile }})
     runs-on: windows-2022
     timeout-minutes: 50
@@ -349,7 +364,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        scenario: [persistent-backup, persistence-adversarial]
+        scenario: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[web-ux-backup-qualify]') && !contains(github.event.head_commit.message, '[web-ux-qualify]') && '["persistent-backup"]' || '["persistent-backup","persistence-adversarial"]') }}
         profile: [compat, threaded]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
@@ -401,7 +416,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        scenario: [persistent-backup, persistence-adversarial]
+        scenario: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[web-ux-backup-qualify]') && !contains(github.event.head_commit.message, '[web-ux-qualify]') && '["persistent-backup"]' || '["persistent-backup","persistence-adversarial"]') }}
         profile: [compat, threaded]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
@@ -445,6 +460,10 @@ jobs:
 
   native-workflows-chromium-linux:
     needs: build
+    if: >-
+      github.event_name != 'push' ||
+      !contains(github.event.head_commit.message, '[web-ux-backup-qualify]') ||
+      contains(github.event.head_commit.message, '[web-ux-qualify]')
     name: Native workflow (Chromium, ${{ matrix.profile }}, ${{ matrix.scenario }})
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -497,6 +516,10 @@ jobs:
 
   native-workflows-firefox-windows:
     needs: build
+    if: >-
+      github.event_name != 'push' ||
+      !contains(github.event.head_commit.message, '[web-ux-backup-qualify]') ||
+      contains(github.event.head_commit.message, '[web-ux-qualify]')
     name: Native workflow (Firefox Windows, ${{ matrix.profile }}, ${{ matrix.scenario }})
     runs-on: windows-2022
     timeout-minutes: 40
