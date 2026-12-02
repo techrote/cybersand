@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 import gzip
 import hashlib
 from html.parser import HTMLParser
+import http.client
 import json
 from pathlib import Path
 import sys
@@ -40,6 +41,36 @@ ISOLATION = {
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
+
+
+class _ResponseRefusal(ValueError):
+    def __init__(self, code: str, message: str, action: str):
+        super().__init__(message)
+        self.code = code
+        self.action = action
+
+
+class _CountedResponse:
+    """Count the response body before optional gzip decoding, without buffering it."""
+    def __init__(self, response):
+        self.response = response
+        self.bytes = 0
+
+    def read(self, size=-1):
+        block = self.response.read(size)
+        self.bytes += len(block)
+        return block
+
+
+def _next_step(report: dict, action: str):
+    if action not in report['next_steps']:
+        report['next_steps'].append(action)
+
+
+def _progress(report: dict, callback, phase: str, **details):
+    report['progress'].update(phase=phase, **details)
+    if callback is not None:
+        callback(dict(report['progress']))
 
 
 class _ResourceLinks(HTMLParser):
@@ -119,11 +150,18 @@ def _shell_dependencies(root: Path, files: dict[str, dict]) -> dict:
             'self_contained_declarations': not external and not missing}
 
 
-def _response_digest(response, expected_size: int) -> tuple[str, int]:
+def _response_digest(response, expected_size: int) -> tuple[str, int, int]:
     encoding = response.headers.get('Content-Encoding', 'identity').strip().lower()
     if encoding not in ('', 'identity', 'gzip'):
-        raise ValueError(f'Unsupported response encoding: {encoding}; request identity or gzip for this audit')
-    source = gzip.GzipFile(fileobj=response) if encoding == 'gzip' else response
+        raise _ResponseRefusal('unsupported-encoding',
+            f'Unsupported response encoding: {encoding}; request identity or gzip for this audit',
+            'Configure the host to honor Accept-Encoding: identity, or serve a complete gzip response, then audit again.')
+    declared = response.headers.get('Content-Length')
+    length_action = 'Repair the Content-Length header or incomplete transfer, then audit again; matching available bytes alone do not prove a complete HTTP response.'
+    if declared is not None and not (declared.strip().isascii() and declared.strip().isdigit()):
+        raise _ResponseRefusal('content-length', 'Content-Length is not a nonnegative byte count', length_action)
+    counted = _CountedResponse(response)
+    source = gzip.GzipFile(fileobj=counted) if encoding == 'gzip' else counted
     hasher = hashlib.sha256()
     size = 0
     try:
@@ -134,24 +172,49 @@ def _response_digest(response, expected_size: int) -> tuple[str, int]:
             size += len(block)
             hasher.update(block)
         if size > expected_size:
-            raise ValueError('Response exceeds the sealed uncompressed file size')
-        return hasher.hexdigest(), size
+            raise _ResponseRefusal('oversized-response', 'Response exceeds the sealed uncompressed file size',
+                'Publish the complete matching sealed version directory; do not mix files or regenerate its seal to accept changed bytes.')
+        if declared is not None and counted.bytes != int(declared):
+            raise _ResponseRefusal('content-length', 'Response ended before its declared Content-Length', length_action)
+        return hasher.hexdigest(), size, counted.bytes
     finally:
-        if source is not response:
+        if source is not counted:
             source.close()
 
 
-def audit(directory: Path, url: str | None = None, timeout: float = 30.0) -> dict:
-    if timeout <= 0 or timeout > 300:
+def audit(directory: Path, url: str | None = None, timeout: float = 30.0, *, on_progress=None) -> dict:
+    """Audit one explicit deployment. Cancellation preserves completed observations."""
+    if not 0 < timeout <= 300:
         raise ValueError('Use a per-request timeout in (0, 300] seconds')
-    root = directory.resolve()
-    identity, files = inventory(root)
-    seal_hash = files['SHA256SUMS']['sha256']
-    declarations = _shell_dependencies(root, files)
     report = {
         'schema': 'cybersand-web-static-deployment-audit-v1',
         'collected_at': datetime.now(timezone.utc).isoformat(),
         'status': 'passed', 'scope': 'Structural file/HTTP evidence only; no Godot/WASM execution or owner-device acceptance.',
+        'next_steps': [], 'checks': [],
+        'progress': {'phase': 'starting', 'local_verified': False, 'completed_files': 0,
+                     'total_files': None, 'current_file': None, 'missing_file_checked': False},
+    }
+    try:
+        return _audit(directory, url, timeout, report, on_progress)
+    except KeyboardInterrupt:
+        interrupted = report['progress']['phase']
+        report['status'] = 'cancelled'
+        report['progress'].update(phase='cancelled', interrupted_phase=interrupted)
+        report['checks'].append({'name': 'audit-completed', 'ok': False, 'reason': 'interrupted'})
+        for item in (report.get('deployment') or {}).get('files', []):
+            if not item['checked']:
+                item['interrupted'] = True
+        _next_step(report, 'The audit was cancelled. Keep this partial receipt and rerun with a new output path; uncompleted files and checks are not qualified.')
+        return report
+
+
+def _audit(directory: Path, url: str | None, timeout: float, report: dict, on_progress) -> dict:
+    root = directory.resolve()
+    _progress(report, on_progress, 'local-verification')
+    identity, files = inventory(root)
+    seal_hash = files['SHA256SUMS']['sha256']
+    declarations = _shell_dependencies(root, files)
+    report.update({
         'identity': {'profile': identity['profile'], 'source_commit': identity['source_commit'],
                      'source_tree': identity.get('source_tree'), 'has_local_changes': identity.get('has_local_changes'),
                      'application_inputs_sha256': identity['application_inputs_sha256'],
@@ -167,26 +230,39 @@ def audit(directory: Path, url: str | None = None, timeout: float = 30.0) -> dic
                     'pwa_disposition': 'REJECT generic cache/PWA toggle; retain no-service-worker baseline',
                     'browser_offline_cache_qualified': False,
                     'cache_eviction_protection_is_a_save': False},
-        'deployment': None, 'checks': [],
-    }
+        'deployment': None,
+    })
     def check(name, ok, **details):
         report['checks'].append({'name': name, 'ok': bool(ok), **details})
         if not ok:
             report['status'] = 'failed'
+            if details.get('action'):
+                _next_step(report, details['action'])
+    def problem(item, code, action):
+        item['problems'].append({'code': code, 'action': action})
+        _next_step(report, action)
     check('local-payload-identity-and-seal', True)
-    check('declared-html-resources-stay-in-package', declarations['self_contained_declarations'])
+    check('declared-html-resources-stay-in-package', declarations['self_contained_declarations'],
+          action='Keep declared HTML resources inside this sealed version directory; dynamic requests still require the real-browser gate.')
     shell = identity.get('browser_shell')
     if shell is not None:
-        check('shell-declares-no-service-worker', shell.get('service_worker') is False)
+        check('shell-declares-no-service-worker', shell.get('service_worker') is False,
+              action='Use the evaluator whose shell declares no service worker. This audit never removes a browser worker or site data.')
+    _progress(report, on_progress, 'local-inventory', local_verified=True, total_files=len(files))
     if url is None:
+        _progress(report, on_progress, 'complete')
         return report
     base = deployment_url(url)
     report['deployment'] = {'url': base, 'files': [], 'timeout_seconds_per_request': timeout,
                             'redirects_allowed': False, 'http_cache_bypassed_by_request': True,
+                            'required_isolation': dict(ISOLATION) if identity['profile'] == 'threaded' else {},
                             'service_worker_bypass': 'HTTP client only; not evidence about a browser cache worker.'}
     opener = urllib.request.build_opener(_NoRedirect())
     for name, expected in files.items():
-        item = {'file': name, 'ok': False}
+        _progress(report, on_progress, 'http-files', current_file=name)
+        suffix = Path(name).suffix.lower()
+        item = {'file': name, 'ok': False, 'checked': False, 'problems': [],
+                'expected': {**expected, 'mime_types': sorted(MIME_TYPES.get(suffix, set()))}}
         report['deployment']['files'].append(item)
         address = urllib.parse.urljoin(base, urllib.parse.quote(name, safe='/'))
         request = urllib.request.Request(address, headers={
@@ -199,32 +275,65 @@ def audit(directory: Path, url: str | None = None, timeout: float = 30.0) -> dic
                             content_type=response.headers.get('Content-Type', ''),
                             cache_control=response.headers.get('Cache-Control', ''),
                             content_encoding=response.headers.get('Content-Encoding', 'identity'),
+                            content_length=response.headers.get('Content-Length'),
                             isolation={key: response.headers.get(key) for key in ISOLATION})
-                actual_hash, actual_size = _response_digest(response, expected['bytes'])
-                item.update(sha256=actual_hash, bytes=actual_size)
+                actual_hash, actual_size, wire_size = _response_digest(response, expected['bytes'])
+                item.update(sha256=actual_hash, bytes=actual_size, wire_bytes=wire_size)
                 mime = item['content_type'].split(';', 1)[0].strip().lower()
-                suffix = Path(name).suffix.lower()
                 item['bytes_match'] = actual_hash == expected['sha256'] and actual_size == expected['bytes']
                 item['mime_ok'] = suffix not in MIME_TYPES or mime in MIME_TYPES[suffix]
                 item['isolation_ok'] = identity['profile'] != 'threaded' or all(
                     item['isolation'][key] == value for key, value in ISOLATION.items())
                 item['ok'] = response.status == 200 and item['bytes_match'] and item['mime_ok'] and item['isolation_ok']
-        except (OSError, ValueError, urllib.error.URLError) as error:
+                if response.status != 200:
+                    problem(item, 'http-status', 'Serve each sealed file directly with HTTP 200 from this version directory, then audit again.')
+                if not item['bytes_match']:
+                    problem(item, 'identity-mismatch',
+                        'Publish the complete matching sealed version directory; do not mix files or regenerate its seal to accept changed bytes.')
+                if not item['mime_ok']:
+                    problem(item, 'mime', f"Serve {name} with Content-Type {' or '.join(item['expected']['mime_types'])}; disable HTML fallback for application files.")
+                if not item['isolation_ok']:
+                    problem(item, 'isolation',
+                        'Set COOP same-origin, COEP require-corp and CORP same-origin on all threaded responses, including errors, or use a separately sealed compatibility evaluator.')
+        except urllib.error.HTTPError as error:
+            item.update(http_status=error.code, error=str(error))
+            if 300 <= error.code < 400:
+                problem(item, 'redirect', 'Use the final immutable version directory URL and serve its files without redirects. No redirect was followed.')
+            else:
+                problem(item, 'http-status', 'Make every sealed file available at its exact path in this version directory, then audit again.')
+            error.close()
+        except _ResponseRefusal as error:
             item['error'] = str(error)
+            problem(item, error.code, error.action)
+        except (EOFError, http.client.HTTPException) as error:
+            item['error'] = str(error)
+            problem(item, 'incomplete-response',
+                'Repair the interrupted or incomplete response, including its Content-Length and compression framing, then audit again with a new report path.')
+        except (OSError, ValueError) as error:
+            item['error'] = str(error)
+            problem(item, 'response-error', 'Check that this server is reachable and sends complete application responses with valid compression, then audit again.')
+        item['checked'] = True
         check('deployed-file', item['ok'], file=name)
+        report['progress'].update(completed_files=report['progress']['completed_files'] + 1, current_file=None)
     missing = '__cybersand_absent_' + seal_hash + '.wasm'
+    _progress(report, on_progress, 'missing-file-check', current_file=missing)
     address = urllib.parse.urljoin(base, missing)
     try:
         with opener.open(urllib.request.Request(address, headers={'Cache-Control': 'no-cache'}), timeout=timeout) as response:
-            check('missing-file-refuses-instead-of-spa-rewrite', False, http_status=response.status)
+            check('missing-file-refuses-instead-of-spa-rewrite', False, http_status=response.status,
+                  action='Return HTTP 404 or 410 for a missing application file; disable SPA/HTML fallback in the version directory.')
     except urllib.error.HTTPError as error:
         absent = error.code in (404, 410)
-        check('missing-file-refuses-instead-of-spa-rewrite', absent, http_status=error.code)
+        check('missing-file-refuses-instead-of-spa-rewrite', absent, http_status=error.code,
+              action='Return HTTP 404 or 410 for a missing application file; disable SPA/HTML fallback in the version directory.')
         if identity['profile'] == 'threaded':
-            check('missing-file-keeps-isolation-headers', all(error.headers.get(key) == value for key, value in ISOLATION.items()))
+            check('missing-file-keeps-isolation-headers', all(error.headers.get(key) == value for key, value in ISOLATION.items()),
+                  action='Set COOP same-origin, COEP require-corp and CORP same-origin on all threaded responses, including errors, or use a separately sealed compatibility evaluator.')
         error.close()
-    except OSError as error:
-        check('missing-file-refuses-instead-of-spa-rewrite', False, error=str(error))
+    except (OSError, http.client.HTTPException) as error:
+        check('missing-file-refuses-instead-of-spa-rewrite', False, error=str(error),
+              action='Restore access to the version directory and rerun the missing-file check in a complete audit.')
+    _progress(report, on_progress, 'complete', current_file=None, missing_file_checked=True)
     return report
 
 
@@ -234,21 +343,39 @@ def main() -> int:
     parser.add_argument('--url', help='Deployed directory ending in /; omit for local structure/inventory only')
     parser.add_argument('--output', required=True, type=Path, help='New report file outside the sealed payload')
     parser.add_argument('--timeout-seconds', type=float, default=30)
+    parser.add_argument('--progress', action='store_true', help='Show bounded phase/file progress on stderr; Ctrl-C writes a cancelled partial report')
     args = parser.parse_args()
     output = args.output.resolve()
     if output.is_relative_to(args.directory.resolve()):
         parser.error('Write audit evidence outside the sealed application directory')
     if output.exists():
         parser.error('Refusing to overwrite an existing audit report')
+    def progress(state):
+        phase = state['phase']
+        if phase == 'http-files':
+            message = f"[{state['completed_files']}/{state['total_files']}] Checking {state['current_file']}"
+        elif phase == 'local-verification':
+            message = 'Verifying the local package identity and seal'
+        elif phase == 'local-inventory':
+            message = f"Verified local package: {state['total_files']} files"
+        elif phase == 'missing-file-check':
+            message = 'Checking missing-file refusal and required error headers'
+        else:
+            message = 'Audit complete'
+        print(message, file=sys.stderr, flush=True)
     try:
-        report = audit(args.directory, args.url, args.timeout_seconds)
+        report = audit(args.directory, args.url, args.timeout_seconds, on_progress=progress if args.progress else None)
     except (OSError, ValueError, TypeError, KeyError) as error:
         report = {'schema': 'cybersand-web-static-deployment-audit-v1', 'status': 'refused',
-                  'scope': 'Structural file/HTTP evidence only', 'error': str(error)}
+                  'scope': 'Structural file/HTTP evidence only', 'error': str(error),
+                  'next_steps': ['Check the requested directory, URL and timeout. Use an intact complete evaluator; do not regenerate a seal to bypass identity failures.']}
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open('x', encoding='utf-8') as stream:
         stream.write(json.dumps(report, indent=2) + '\n')
-    print(json.dumps({'status': report['status'], 'report': str(output), 'scope': report['scope']}, indent=2))
+    print(json.dumps({'status': report['status'], 'report': str(output), 'scope': report['scope'],
+                      'progress': report.get('progress'), 'next_steps': report['next_steps']}, indent=2))
+    if report['status'] == 'cancelled':
+        return 130
     return 0 if report['status'] == 'passed' else 1
 
 
