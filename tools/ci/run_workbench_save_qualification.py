@@ -288,9 +288,11 @@ class Runner:
         a = self.finish(first, "concurrent-first")
         b = self.finish(second, "concurrent-second")
         final = self.run("helper", "verify")
+        # Record both receipts and the fresh reopen even when an original
+        # assertion fails; failed concurrency evidence must survive.
+        self.rows.append({"kind":"helper", "evidence_class":"real-concurrent-processes", "first":a, "second":b, "final":final})
         require(not a["error"] and not b["error"], "Concurrent complete replacement refused")
         require(final["readable"] and final["value"] in ("first", "second"), "Concurrent replacement produced mixed/corrupt bytes")
-        self.rows.append({"kind":"helper", "evidence_class":"real-concurrent-processes", "first":a, "second":b, "final":final})
 
 
 def main() -> int:
