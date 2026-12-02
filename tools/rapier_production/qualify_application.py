@@ -27,6 +27,7 @@ import qualify
 CASES = [
     ('owned-contract', 'test_rapier_owned_session.gd', 'RAPIER_OWNED_SESSION_TEST', False),
     ('leases', 'test_rapier_production_leases.gd', 'RAPIER_PRODUCTION_LEASE_TEST', False),
+    ('compatibility-retirement', 'test_rapier_compatibility_retirement.gd', 'RAPIER_COMPATIBILITY_RETIREMENT', False),
     ('continuity-controls', 'test_rapier_production_continuity.gd', 'RAPIER_PRODUCTION_CONTINUITY_TEST', False),
     ('reconstruction-frontiers', 'test_rapier_reconstruction_frontiers.gd', 'RAPIER_RECONSTRUCTION_FRONTIERS', False),
     ('structural-transactions', 'test_rapier_structural_transactions.gd', 'RAPIER_STRUCTURAL_TRANSACTIONS', False),
