@@ -166,3 +166,14 @@ The [dated reconstruction witness](../audits/2026-12-02-mechanogenesis-frame-res
 preserves the delayed scene-pose overwrite, the intermediate sleep/motion failure
 and the exact hosted-native correction run. This semantic continuation gate does
 not serialize or claim exact continuation of opaque solver caches.
+
+## Stage 3 measured predecessor
+
+The [2 December stage 3 comparison](../audits/2026-12-02-mechanogenesis-stage3-runtime-comparison.md)
+retains both full 27-pair matrices and a narrow four-worker follow-up for published
+`ba30caa8`. All 112 processes completed their independent owner counts and source
+checks. The report preserves slower outcomes, large-world native costs, fleet
+traffic, a tipped proving endpoint and incomplete loaded-soil diagnostics.
+Its actual physical traces match between repeats and across the four compared
+worker configurations. A later braking correction requires a fresh final-source
+matrix; these predecessor timings must not be relabelled as that result.
