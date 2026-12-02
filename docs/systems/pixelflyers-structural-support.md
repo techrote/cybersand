@@ -120,6 +120,18 @@ mass, finite continuing motion and complete per-material custody. The course
 contains both native terrain and the surviving parent; its application history
 does not classify the collider for each contact.
 
+Set `PIXELFLYERS_DESTRUCTION_SCREENSHOTS` to an output directory when running the
+same fixture with a graphical Compatibility renderer. It captures the actual
+application framebuffer after the settled separation and second-impact cases,
+awaiting `RenderingServer.frame_post_draw` and framing every admitted body.
+Each PNG has a JSON receipt containing source-file, native runtime, Rapier and
+engine hashes, material/body counts, physical and native publication identities,
+camera bounds and image hash. `PIXELFLYERS_SOURCE_COMMIT` can supply the runner's
+declared source commit; local file hashes remain independently recorded. Asking
+for images on a headless display refuses rather than producing a false capture.
+With the environment variable unset, the ordinary 88-check headless gate is
+unchanged.
+
 These fixtures disable gravity and aerodynamic loading to attribute the measured
 effects to actual contact, structural reconstruction and transfer. They complement
 the separate aerodynamic envelopes and two-impact fragment fixture; they do not

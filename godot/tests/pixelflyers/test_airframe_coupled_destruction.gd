@@ -4,6 +4,121 @@ extends "res://tests/pixelflyers/test_flight_workbench.gd"
 # pause/copy and teardown harness; every aircraft, contact, body replacement,
 # native return and material plane is the real production application.
 var coupled_stages: Array = []
+var rendered_captures: Array = []
+
+func _restore_capture_view(saved: Dictionary) -> void:
+	ui._camera.select(int(saved.mode))
+	ui._zoom = int(saved.zoom)
+	ui._set_view(saved.origin,saved.size)
+
+func _capture_rendered(label: String) -> bool:
+	var directory := OS.get_environment("PIXELFLYERS_DESTRUCTION_SCREENSHOTS")
+	if directory.is_empty(): return true
+	if not check(DisplayServer.get_name()!="headless","requested structural screenshots have an actual graphical display"): return false
+	if not check(DirAccess.make_dir_recursive_absolute(directory)==OK,"create requested structural capture directory"): return false
+	if not check(host.paused and ready(),"capture verified destruction at a settled paused boundary"): return false
+	var saved := {"mode":ui._camera.selected,"zoom":ui._zoom,"origin":host.camera_origin,"size":host.current_view_size}
+	var minimum := Vector2(INF,INF)
+	var maximum := Vector2(-INF,-INF)
+	for body: RigidBody2D in host.physical_actor_session.bodies():
+		var x := collider_axis_bounds(body,"x")
+		var y := collider_axis_bounds(body,"y")
+		if not check(bool(x.valid) and bool(y.valid),"capture includes finite actual collider bounds"): return false
+		minimum = minimum.min(Vector2(x.minimum,y.minimum))
+		maximum = maximum.max(Vector2(x.maximum,y.maximum))
+	var width := maxf(240.0,maximum.x-minimum.x+72.0)
+	var height := maxf(135.0,maximum.y-minimum.y+56.0)
+	width = maxf(width,height*16.0/9.0)
+	height = maxf(height,width*9.0/16.0)
+	var size := Vector2i(ceili(width),ceili(height)).min(host.world_extent)
+	ui._camera.select(0)
+	ui._zoom = 0
+	ui._set_view((minimum+maximum)*0.5-Vector2(size)*0.5,size)
+	for draw: int in 2:
+		var completed := {"value":false}
+		var callback := func() -> void: completed.value=true
+		RenderingServer.frame_post_draw.connect(callback,CONNECT_ONE_SHOT)
+		var drawn: bool = await until(func() -> bool: return bool(completed.value),"actual structural frame_post_draw "+label,45000)
+		if RenderingServer.frame_post_draw.is_connected(callback): RenderingServer.frame_post_draw.disconnect(callback)
+		if not drawn:
+			_restore_capture_view(saved)
+			return false
+	var frame: Dictionary = host.workbench_presentation_frame
+	if not check(bool(frame.get("valid",false)) and str(frame.get("actor_authority",""))=="completed_physics" \
+			and host.workbench_physical_frame_owned(host._workbench_actor_frame),"completed physical owner supplies the captured geometry"):
+		_restore_capture_view(saved)
+		return false
+	if not check(int(frame.get("epoch",-1))==host._physical_epoch \
+			and int(frame.get("world_generation",-1))==host.latest_snapshot.render_world_generation,
+			"captured material and physical generations match the active owner"):
+		_restore_capture_view(saved)
+		return false
+	if not check(frame.get("camera_origin")==host.camera_origin and frame.get("view_size")==host.current_view_size \
+			and int(frame.get("material_revision",-1))==host.last_uploaded_revision,
+			"rendered camera and material publication match the capture bounds"):
+		_restore_capture_view(saved)
+		return false
+	var view := Rect2(host.camera_origin,Vector2(host.current_view_size))
+	if not check(view.encloses(Rect2(minimum,maximum-minimum)),"close structural capture retains every admitted body in view"):
+		_restore_capture_view(saved)
+		return false
+	var actors: Array = []
+	for actor: Dictionary in ui.applied.actors:
+		var state: Dictionary = host.physical_actor_session.capture_aircraft_state(int(actor.id))
+		if state.is_empty(): continue
+		var occupied := 0
+		for material: int in state.structure.cells:
+			if material!=0: occupied += 1
+		var slot: int = host.physical_actor_session.slot_for_instance(int(actor.id))
+		var index: int = host.physical_actor_session.bridge.actor_body_index(slot)
+		if not check(frame.get("poses",{}).get(index) is Transform2D,"capture publishes actual pose for material owner #"+str(actor.id)):
+			_restore_capture_view(saved)
+			return false
+		actors.append({"instance_id":actor.id,"model":actor.model,"occupied_cells":occupied,
+			"structure_revision":state.structure.revision,"pending_cells":state.structure.pending.size(),
+			"released_cells":state.structure.released_cells,"body":ui.body_state(int(actor.id))})
+	var picture := root.get_texture().get_image()
+	if not check(picture!=null and not picture.is_empty(),"read actual rendered application pixels"):
+		_restore_capture_view(saved)
+		return false
+	var colors := {}
+	for y: int in range(0,picture.get_height(),12):
+		for x: int in range(0,picture.get_width(),12): colors[picture.get_pixel(x,y).to_rgba32()]=true
+	if not check(colors.size()>=16,"actual structural screenshot contains varied application pixels"):
+		_restore_capture_view(saved)
+		return false
+	var path := directory.path_join(label+".png")
+	if not check(picture.save_png(path)==OK,"save actual structural screenshot "+label):
+		_restore_capture_view(saved)
+		return false
+	var inputs := {}
+	for source: String in [str(get_script().resource_path),"res://scripts/pixelflyers/aircraft_structure.gd",
+			"res://scripts/pixelflyers/aircraft_rig.gd","res://scripts/pixelflyers/workbench_flight.gd",
+			"res://scripts/shared_workbench.gd","res://scripts/physical_actor_session.gd"]:
+		inputs[source] = FileAccess.get_sha256(source)
+	var rapier_path := "res://addons/godot-rapier2d/bin/libgodot_rapier."+("windows.x86_64-pc-windows-msvc.dll" if OS.get_name()=="Windows" else "linux.x86_64-unknown-linux-gnu.so")
+	var receipt := {"name":label,"file":label+".png","sha256":FileAccess.get_sha256(path),
+		"width":picture.get_width(),"height":picture.get_height(),"sampled_colors":colors.size(),
+		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"display":DisplayServer.get_name(),
+		"engine_binary_sha256":FileAccess.get_sha256(OS.get_executable_path()),"rapier_binary_sha256":FileAccess.get_sha256(rapier_path),
+		"native_runtime_sha256":FileAccess.get_sha256(native_path()),"source_files_sha256":inputs,
+		"source_commit_declared":OS.get_environment("PIXELFLYERS_SOURCE_COMMIT") if not OS.get_environment("PIXELFLYERS_SOURCE_COMMIT").is_empty() else OS.get_environment("GITHUB_SHA"),
+		"physical_epoch":host._physical_epoch,"physical_tick":host.physical_actor_session.tick,
+		"native_tick":host.latest_snapshot.tick_index,"world_generation":host.latest_snapshot.render_world_generation,
+		"publication_policy":frame.get("policy",""),"actor_authority":frame.get("actor_authority",""),
+		"material_revision":frame.get("material_revision",-1),"upload_serial":frame.get("upload_serial",-1),
+		"camera_origin":[host.camera_origin.x,host.camera_origin.y],"view_size":[host.current_view_size.x,host.current_view_size.y],
+		"all_bodies_in_view":true,"actors":actors,"damage_history":ui.pixel_flight.damage_history.duplicate(true),
+		"scope":"Actual full application framebuffer after frame_post_draw, with bounded close framing of all admitted material bodies. No generated or reconstructed imagery; rendered capture does not establish owner physical Windows acceptance."}
+	var file := FileAccess.open(directory.path_join(label+".json"),FileAccess.WRITE)
+	if not check(file!=null,"write structural screenshot provenance receipt"):
+		_restore_capture_view(saved)
+		return false
+	file.store_string(JSON.stringify(receipt,"\t"))
+	file.close()
+	rendered_captures.append(receipt)
+	_restore_capture_view(saved)
+	return true
 
 func _new_case(position: Vector2, velocity: Vector2, omega: float, edits: Array = []) -> Dictionary:
 	var candidate := Setup.fresh(PackedInt32Array(ui.applied.liquid_policy),Vector2i(512,512))
@@ -136,6 +251,7 @@ func reserved_separation() -> bool:
 		var moved: Dictionary = ui.body_state(int(row.id))
 		check(Vector2(moved.position).distance_to(Vector2(row.body.position))>1.0,"ordinary separated owner continues translation #"+str(row.id))
 		check(Vector2(moved.linear_velocity).is_finite(),"continued separated motion remains finite #"+str(row.id))
+	if not await _capture_rendered("coherent-engine-separation"): return false
 	coupled_stages.append({"stage":"ordinary_reserved_separation","before_body":before,
 		"before_structure_version":before_state.structure.version,"states_after_separation":states,
 		"ledger_before":before_ledger,"ledger_after":after_ledger,
@@ -255,6 +371,7 @@ func continuing_fragment_impacts() -> bool:
 		"coherent child traverses native environment across real owner replacements")
 	check(before_ledger.total==after_ledger.total,"two fragment impacts preserve all native/body/outbox material identities")
 	check(Vector2(after_body.linear_velocity).is_finite() and is_finite(float(after_body.angular_velocity)),"twice-damaged child remains physically finite")
+	if not await _capture_rendered("fragment-after-second-impact"): return false
 	coupled_stages.append({"stage":"ordinary_continuing_fragment_impacts","fragment_id":fragment_id,
 		"before_body":before_body,"after_body":after_body,"initial_cells":initial_cells,"remaining_cells":remaining_cells,
 		"contacts":contact_records,"ledger_before":before_ledger,"ledger_after":after_ledger,
@@ -280,7 +397,7 @@ func finish() -> void:
 		await process_frame
 		await process_frame
 		check(not is_instance_id_valid(owner_id) and not worker._thread.is_started(),"ordinary host teardown joins simulation and retires owner")
-	var result := {"complete":true,"checks":checks,"failures":failures,"stages":coupled_stages,
+	var result := {"complete":true,"checks":checks,"failures":failures,"stages":coupled_stages,"rendered_captures":rendered_captures,
 		"diagnostics":diagnostics,"wall_seconds":float(Time.get_ticks_usec()-started_usec)/1000000.0,
 		"runtime":Engine.get_version_info().string,"display":DisplayServer.get_name(),
 		"native_sha256":FileAccess.get_sha256(native_path()),"native_sha256_start":native_sha256_start,
