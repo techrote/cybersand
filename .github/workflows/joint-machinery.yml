@@ -1,0 +1,212 @@
+name: RAPIER-JOINT-MACHINERY-001 exact-source qualification
+
+on:
+  pull_request:
+    branches: [research/pixeltanks-machinery-lab-001]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'godot/scripts/joint_machinery/**'
+      - 'godot/tests/machinery_lab/joint_machinery*.gd'
+      - 'godot/scripts/machinery_lab/laboratory.gd'
+      - 'godot/joint_machinery*.tscn'
+      - 'tools/machinery_lab/qualify.py'
+      - '.github/workflows/joint-machinery.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: joint-machinery-${{ github.event.pull_request.head.ref }}
+  cancel-in-progress: false
+
+env:
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+
+
+jobs:
+  linux:
+    name: Exact-source Linux mechanical, native-work and population evidence
+    if: github.head_ref == 'research/rapier-joint-machinery-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Authenticate Linux build dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p evidence build/candidate-linux
+          git rev-parse HEAD > evidence/source-commit.txt
+          git rev-parse HEAD^{tree} > evidence/source-tree.txt
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/tools/gentek_reciprocal' --exclude=''
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt > evidence/scons.log 2>&1
+          mkdir -p "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 600 git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT" > evidence/godot-cpp-fetch.log 2>&1
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+          g++-13 --version > evidence/linux-toolchain.txt
+          ld --version >> evidence/linux-toolchain.txt
+      - name: Compile, attest and install native bytes from this checkout
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        run: |
+          set -euo pipefail
+          timeout 1800 bash tools/build_pinned_godot_cpp.sh linux > evidence/build-godot-cpp.log 2>&1
+          timeout 1200 bash tools/build_native_extension.sh > evidence/build-native.log 2>&1
+          python3 tools/ci/run_workbench_actor_qualification.py record --platform linux --binary "$CYBERSAND_NATIVE_OUTPUT" --output build/candidate-linux --toolchain evidence/linux-toolchain.txt
+          python3 tools/ci/run_workbench_actor_qualification.py install --platform linux --candidate build/candidate-linux
+          bash tools/check_linux_runtime_floor.sh > evidence/linux-abi-floor.log
+      - name: Authenticate official Godot and provision hosted display
+        run: |
+          set -euo pipefail
+          timeout 600 curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip > evidence/godot-download.log 2>&1
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/godot"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
+          bash tools/ci/prepare_linux_display.sh > evidence/display-provision.log 2>&1
+      - name: Execute all four registered real-engine suites
+        run: |
+          set -euo pipefail
+          python3 tools/machinery_lab/qualify.py --godot "$GODOT_BIN" --candidate build/candidate-linux --output evidence/linux --suite joint_machinery --suite joint_machinery_advanced --suite joint_machinery_population --suite joint_machinery_native
+      - name: Retain native candidate, logs, receipts and graphical PNGs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: joint-machinery-linux-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            build/candidate-linux/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows_build:
+    name: Independent pinned Windows cross-build from identical source
+    if: github.head_ref == 'research/rapier-joint-machinery-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Authenticate Windows build toolchain
+        id: identity
+        run: |
+          set -euo pipefail
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          mkdir -p evidence build/candidate-windows
+          git rev-parse HEAD > evidence/source-commit.txt
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt > evidence/scons.log 2>&1
+          mkdir -p "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 600 git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT" > evidence/godot-cpp-fetch.log 2>&1
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+          timeout 1200 curl -fL --retry 3 -o "$RUNNER_TEMP/llvm-mingw.tar.xz" https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz > evidence/llvm-download.log 2>&1
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          test -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar" || ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+          "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++" --version > evidence/windows-toolchain.txt
+      - name: Build and attest Windows native
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll
+        run: |
+          set -euo pipefail
+          timeout 1800 bash tools/build_pinned_godot_cpp.sh windows > evidence/build-godot-cpp.log 2>&1
+          timeout 1200 bash tools/build_native_extension_windows.sh > evidence/build-native.log 2>&1
+          python3 tools/ci/run_workbench_actor_qualification.py record --platform windows --binary "$CYBERSAND_NATIVE_OUTPUT" --output build/candidate-windows --toolchain evidence/windows-toolchain.txt
+          python3 tools/ci/native_candidate_identity.py build/candidate-windows --create
+      - name: Transfer same-run source-bound Windows candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: joint-machinery-windows-candidate-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/candidate-windows/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve original cross-build diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: joint-machinery-windows-build-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows:
+    name: Windows cloud smoke (no owner physical acceptance)
+    needs: windows_build
+    if: github.head_ref == 'research/rapier-joint-machinery-001'
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: joint-machinery-windows-candidate-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ needs.windows_build.outputs.artifact_attempt }}
+          path: build/candidate-windows
+      - name: Install exact candidate and retained Rapier
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          git lfs install --local
+          if ($LASTEXITCODE -ne 0) { throw 'Git LFS setup failed' }
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Retained dependency acquisition failed' }
+          python tools/ci/run_workbench_actor_qualification.py install --platform windows --candidate build/candidate-windows
+          if ($LASTEXITCODE -ne 0) { throw 'Native source or byte identity mismatch' }
+      - name: Authenticate official Windows Godot
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'godot-win47.zip'
+          curl.exe -fL --retry 3 -o $zip 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          if ((Get-FileHash $zip -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw 'Pinned engine archive mismatch' }
+          $output = Join-Path $env:RUNNER_TEMP 'godot-win47'
+          Expand-Archive -Path $zip -DestinationPath $output
+          'GODOT_EXE=' + (Join-Path $output 'Godot_v4.7-stable_win64_console.exe') | Out-File -Append -FilePath $env:GITHUB_ENV
+      - name: Execute seven registered real-engine cases on Windows
+        shell: pwsh
+        run: |
+          python tools/machinery_lab/qualify.py --godot $env:GODOT_EXE --candidate build/candidate-windows --output evidence/windows --suite joint_machinery --suite joint_machinery_advanced --suite joint_machinery_population --suite joint_machinery_native
+          if ($LASTEXITCODE -ne 0) { throw 'Windows joint machinery qualification failed' }
+      - name: Retain original Windows engine evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: joint-machinery-windows-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90

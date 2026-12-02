@@ -30,6 +30,10 @@ DEFAULT_SUITES = ("contracts", "runtime", "excavation", "crane_tools",
                   "inherited_native_terrain", "inherited_excavation")
 # Minimum corpus sizes supplement each fixture's own completeness assertions.
 SUITES = {
+    "joint_machinery": ("JOINT_MACHINERY_RESULT ", 15000),
+    "joint_machinery_advanced": ("JOINT_MACHINERY_ADVANCED_RESULT ", 10800),
+    "joint_machinery_population": ("JOINT_MACHINERY_POPULATION_RESULT ", 147),
+    "joint_machinery_native": ("JOINT_MACHINERY_NATIVE_RESULT ", 24),
     "contracts": ("MACHINERY_CONTRACTS ", 21),
     "runtime": ("MACHINERY_RUNTIME ", 700),
     "excavation": ("MACHINERY_EXCAVATION_RESULT ", 9000),
@@ -47,10 +51,10 @@ SUITES = {
     "native_o2": ("MACHINERY_EXCAVATION_NATIVE_RESULT ", 10000),
     "native_sanitize": ("MACHINERY_EXCAVATION_NATIVE_RESULT ", 10000),
 }
-EMITTED_REPORTS = {"excavation", "crane_tools", "test_recovery", "test_recovery_scenarios",
+EMITTED_REPORTS = {"joint_machinery", "joint_machinery_advanced", "joint_machinery_population", "joint_machinery_native", "excavation", "crane_tools", "test_recovery", "test_recovery_scenarios",
                    "ballast_stability_soak", "bucket_collision", "inherited_support",
                    "inherited_native_terrain", "inherited_excavation"}
-SOURCE_PATHS = (".github/workflows/machinery-lab.yml", "Makefile", "godot", "native",
+SOURCE_PATHS = (".github/workflows/machinery-lab.yml", ".github/workflows/joint-machinery.yml", "Makefile", "godot", "native",
                 "tools", "materials/catalogue", "examples/worldgen", "third_party")
 SOURCE_SUFFIXES = {".gd", ".gdshader", ".tscn", ".tres", ".godot", ".gdextension",
                    ".json", ".py", ".ps1", ".sh", ".cpp", ".hpp", ".h", ".c", ".cc",
@@ -147,6 +151,50 @@ def completion(name: str, output: str) -> dict:
         raise ValueError("Incomplete or failed assertions: " + name)
     if result.get("owner_physically_qualified", False) is not False:
         raise ValueError("Cloud suite cannot assert owner physical qualification")
+    if name == "joint_machinery":
+        expected = {"loaded_hinge", "loaded_hinge_limited", "reaction_wheel", "four_bar", "oscillator", "tether", "guided_suspension"}
+        rows = result.get("rows")
+        if (not isinstance(rows, list) or len(rows) != len(expected)
+                or not all(isinstance(row, dict) for row in rows)
+                or {row.get("case") for row in rows} != expected
+                or any(type(row.get("semantic_ticks")) is not int or row["semantic_ticks"] != 720
+                       or row.get("final", {}).get("actual_steps") != 720 for row in rows)):
+            raise ValueError("Incomplete seven-case real-engine joint machinery corpus")
+    if name == "joint_machinery_advanced":
+        mechanisms = {"crank_slider", "scissor_lift", "gear_clutch", "impact_suspension"}
+        continuations = {kind + "_continuation" for kind in
+                         ("four_bar", "crank_slider", "guided_suspension", "reaction_wheel", "impact_suspension")}
+        rows = result.get("rows")
+        if (not isinstance(rows, list) or len(rows) != 9
+                or not all(isinstance(row, dict) for row in rows)
+                or {row.get("case") for row in rows} != mechanisms | continuations):
+            raise ValueError("Incomplete advanced mechanisms and semantic continuation corpus")
+        for row in rows:
+            if row["case"] in mechanisms:
+                if row.get("semantic_ticks") != 720 or row.get("final", {}).get("actual_steps") != 720:
+                    raise ValueError("Incomplete advanced mechanism trajectory")
+            elif row.get("semantic_ticks") != 360 or row.get("reconstructions") != 2 or row.get("invalid_refusals", 0) < 4:
+                raise ValueError("Incomplete repeated fresh-owner reconstruction")
+    if name == "joint_machinery_population":
+        modes = {"independent", "pairs", "chain", "tree", "loop", "sleeping_loop", "powered_pairs"}
+        expected = {(mode, count) for mode in modes for count in (8, 32, 128)}
+        rows = result.get("rows")
+        if (not isinstance(rows, list) or len(rows) != len(expected)
+                or not all(isinstance(row, dict) for row in rows)
+                or {(row.get("mode"), row.get("body_count")) for row in rows} != expected
+                or any(row.get("actual_steps") != 360 or row.get("measured_ticks") != 300
+                       or row.get("retirement", {}).get("empty_owner") is not True
+                       or row.get("retirement", {}).get("retired_nodes") != row.get("retirement", {}).get("expected_nodes")
+                       for row in rows)):
+            raise ValueError("Incomplete matched topology scaling corpus")
+    if name == "joint_machinery_native":
+        rows = result.get("rows")
+        if (not isinstance(rows, list) or len(rows) != 2
+                or not all(isinstance(row, dict) for row in rows)
+                or {row.get("case") for row in rows} != {"powered_tool", "disabled_tool"}
+                or any(row.get("semantic_ticks") != 1020 or row.get("native_ticks") != 1020
+                       or row.get("actual_steps") != 1020 for row in rows)):
+            raise ValueError("Incomplete real native/Rapier motion-work control comparison")
     if name == "runtime" and (type(result.get("semantic_ticks")) is not int
                               or result["semantic_ticks"] < 960
                               or len(result.get("rows", [])) != 4):
@@ -453,7 +501,7 @@ def main() -> int:
     parser.add_argument("--development-runtime", type=Path,
                         help="Explicit non-promotable runtime-reuse receipt; requires producer --candidate")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--suite", action="append", choices=DEFAULT_SUITES)
+    parser.add_argument("--suite", action="append", choices=(*DEFAULT_SUITES, "joint_machinery", "joint_machinery_advanced", "joint_machinery_population", "joint_machinery_native"))
     parser.add_argument("--graphical", action="store_true")
     parser.add_argument("--soak", action="store_true")
     parser.add_argument("--timeout", type=int, default=900)

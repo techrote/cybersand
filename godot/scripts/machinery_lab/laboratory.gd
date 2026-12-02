@@ -127,6 +127,9 @@ func _build_ui() -> void:
 	_notice = _label(column, "Cloud apparatus. Physical owner acceptance remains open.", 13, Color("e2b778"))
 	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
+func _new_runtime() -> Node:
+	return Runtime.new()
+
 func open_specimen(kind: String) -> bool:
 	if kind not in SPECIMENS: return false
 	close_specimen()
@@ -139,7 +142,7 @@ func open_specimen(kind: String) -> bool:
 	_grade.select(0)
 	_picker.select(SPECIMENS.find(kind))
 	if NATIVE_MODELS.has(kind):
-		runtime = Runtime.new()
+		runtime = _new_runtime()
 		add_child(runtime)
 		var model: String = str(NATIVE_MODELS[kind])
 		var definition: Dictionary = Definitions.entry(model, "sampled")
