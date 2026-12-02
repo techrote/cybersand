@@ -291,12 +291,16 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"−",func() -> void: zoom_by(1))
 	_button(row,"+",func() -> void: zoom_by(-1))
 	_actor_configuration_button = _button(row,"Configuration…",open_actor_composition)
+	if host.has_method(&"install_material_presentation_quality_control"):
+		host.call(&"install_material_presentation_quality_control",row)
 	_button(row,"Art batches",open_art_batches)
 	_button(row,"Batch Lab…",open_batch_lab)
 	_button(row,"Architecture…",open_architecture_lab)
 	_button(row,"Details",func() -> void: _details.visible = not _details.visible)
 	_button(row,"Menu [F2]",func() -> void:
-		if host.has_method(&"request_persistent_exit"): host.call(&"request_persistent_exit","launcher")
+		if preload("res://goblin/web_goblin_profile.gd").requested():
+			preload("res://goblin/web_goblin_profile.gd").return_to_product()
+		elif host.has_method(&"request_persistent_exit"): host.call(&"request_persistent_exit","launcher")
 		else: get_tree().change_scene_to_file("res://feature_launcher.tscn"))
 	row = _row(self)
 	_picker(row,_tool,TOOL_NAMES)
@@ -364,7 +368,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Reload JSON + reset",reload_definitions)
 	row = _row(_details)
 	for axis: String in ["New width","height"]:
-		_extent.append(_spin(row,axis,SpinBox.new(),512,2048,64,2048))
+		_extent.append(_spin(row,axis,SpinBox.new(),512,2048,64,512 if OS.has_feature("web") else 2048))
 	_name.text = "my-canvas"
 	_name.custom_minimum_size.x = 150
 	_name.focus_entered.connect(_cancel)
@@ -388,6 +392,10 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_name.tooltip_text = "Name of the authored starting map; Save does not capture evolved simulation."
 	save_start_button.reparent(paint_editor)
 	load_start_button.reparent(paint_editor)
+	if OS.has_feature("web"):
+		_button(paint_editor,"Download start…",download_browser_start)
+		_button(paint_editor,"Import start…",import_browser_start)
+		save_start_button.tooltip_text = "Save this authored start in this browser profile. Download a portable copy before clearing browser data."
 	_flatten_button = _button(paint_editor,"Flatten / Bake History…",_flatten_pressed)
 	_flatten_button.tooltip_text = "Make the current stored materials the new baseline and discard earlier construction/Undo history. The live World keeps running. Save remains separate."
 	_flatten_confirmation.title = "Flatten / Bake History"
@@ -416,7 +424,11 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	DisplayServer.window_set_title("CyberSand · Development workbench")
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
-	var binary_hash := FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
+	if OS.has_feature("web"):
+		binary = "libcybersand_native.web.%s.wasm" % ("threads" if OS.has_feature("threads") else "nothreads")
+		_processor_label = "%d browser-reported logical CPUs" % CyberWebCapabilities.reported_logical_threads()
+	var binary_path := "res://addons/cybersand_native/bin/"+binary
+	var binary_hash := FileAccess.get_sha256(binary_path) if FileAccess.file_exists(binary_path) else "unavailable"
 	_runtime_label = "%s · Godot %s · native %s · definitions %s" % [OS.get_name(),Engine.get_version_info().string,binary_hash.left(12),Fleet.registry_hash().left(12)]
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty(): new_canvas.call_deferred()
@@ -1724,7 +1736,44 @@ func save_setup() -> bool:
 		var material_state: Dictionary = material_audition.material_audition_state()
 		if material_state.get("changes_behavior",false):
 			message += ". Material audition profile is separate: save it in Materials Lab and reapply after loading."
+	if OS.has_feature("web"):
+		preload("res://scripts/web_platform.gd").ensure(get_tree()).flush_user_storage()
+		message += ". Browser storage sync requested; Download start keeps a portable copy."
 	return true
+
+func download_browser_start() -> bool:
+	if not save_setup(): return false
+	var error: Error = preload("res://scripts/web_file_transfer.gd").download_file(self,Setup._path(_name.text),_name.text+".cybersand")
+	if error != OK: return refuse("Could not download authored start: " + error_string(error))
+	message = "Download requested for " + _name.text + ".cybersand. This is the authored start, not evolved simulation state."
+	return true
+
+func import_browser_start() -> bool:
+	if not _editable(): return false
+	var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,".cybersand,.json",preload("res://scripts/workbench_browser_files.gd").LIMIT,_browser_start_selected,refuse)
+	if error != OK: return refuse("Could not open the browser file picker: " + error_string(error))
+	message = "Choose a CyberSand authored start. The current scene is retained until validation succeeds."
+	return true
+
+func _browser_start_selected(filename: String, bytes: PackedByteArray) -> void:
+	if not _editable(): return
+	var result: Dictionary = preload("res://scripts/workbench_browser_files.gd").read_bytes(bytes)
+	if result.has("error"):
+		refuse("Import refused: " + str(result.error))
+		return
+	var admitted := true
+	if result.get("layered",false):
+		admitted = ensure_strata().load_document(result)
+	elif result.get("flattened",false):
+		admitted = apply(result.setup,false,0,false,false,{},result.baseline)
+	elif result.get("generated",false):
+		_generated_dialog.open_saved(result.setup,result.generation)
+	else:
+		admitted = apply(result.setup)
+	if not admitted: return
+	# Imported files never replace a previously saved name implicitly. Save is
+	# an explicit subsequent action after the ordinary native admission.
+	message = "Validated import from " + filename + "; ordinary native admission is pending. Save start records it under the chosen name."
 
 func load_setup() -> bool:
 	if not host.simulation_worker.has_failed() and not _editable(): return false

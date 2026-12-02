@@ -27,6 +27,9 @@ func process_id() -> int:
 
 func request(value: Dictionary, python: String = "") -> bool:
 	if busy: return false
+	if OS.has_feature("web"):
+		completed.emit({"ok":false,"state":"draft","runtime_active":false,"errors":[preload("res://scripts/web_execution_policy.gd").source_authoring_refusal()]})
+		return false
 	if not FileAccess.file_exists(source_tool()):
 		completed.emit({"ok":false,"errors":["Source authoring needs the repository checkout, including tools/material_catalogue/lab.py. Open its godot project."]})
 		return false

@@ -1,0 +1,491 @@
+class_name CyberWebPlatform
+extends Node
+## Browser integration only. Native cells and shared Workbench remain authoritative.
+## File selection is explicitly user initiated; no paths or provider credentials
+## are exposed to JavaScript. user:// sync requests are not durable acknowledgments.
+
+signal file_imported(file_name: String, data: PackedByteArray)
+signal import_failed(message: String)
+signal storage_sync_requested
+signal storage_capabilities_changed(capabilities: Dictionary)
+
+const MAX_IMPORT_BYTES := 64 * 1024 * 1024
+const MAX_OBSERVED_ACTORS := 64
+const WorkbenchPhysicsBridge = preload("res://scripts/workbench_physics_bridge.gd")
+const BRIDGE_SCRIPT := """
+(() => {
+  if (window.CyberSandPlatform) return;
+  const api = { pending: null, sequence: 0, storage: {available: false, persisted: false, usage: null, quota: null} };
+  api.bind = (imported, failed, storage) => { api.imported = imported; api.failed = failed; api.storageChanged = storage; };
+  api.capabilities = () => JSON.stringify({
+    web: true, secure_context: !!window.isSecureContext,
+    cross_origin_isolated: !!window.crossOriginIsolated,
+    shared_array_buffer: typeof SharedArrayBuffer !== 'undefined',
+    logical_threads: navigator.hardwareConcurrency || 1,
+    indexed_db: typeof indexedDB !== 'undefined',
+    web_locks: !!navigator.locks, storage: api.storage,
+    native_process: false, local_file_paths: false,
+    model_service: false,
+    durable_profile: !!window.isSecureContext && typeof indexedDB !== 'undefined' &&
+      !!navigator.locks && window.CyberSandGoblinBootstrap?.isolated_memfs !== true,
+    durable_profile_scope: 'Exclusive browser profile; success requires an acknowledged atomic IndexedDB transaction. Eviction protection is reported separately.',
+    isolated_developer_scope: window.CyberSandGoblinBootstrap?.isolated_memfs === true
+  });
+  api.refreshStorage = async (requestPersistent = false) => {
+    try {
+      const manager = navigator.storage;
+      if (manager) {
+        const persisted = requestPersistent && manager.persist ? await manager.persist() : (manager.persisted ? await manager.persisted() : false);
+        const estimate = manager.estimate ? await manager.estimate() : {};
+        api.storage = {available: typeof indexedDB !== 'undefined', persisted: !!persisted, usage: estimate.usage ?? null, quota: estimate.quota ?? null};
+      }
+    } catch (error) { api.storage = {available: false, persisted: false, error: String(error)}; }
+    if (api.storageChanged) api.storageChanged(api.capabilities());
+  };
+  api.cancelImport = () => {
+    const request = api.pending;
+    if (!request) return;
+    api.pending = null; request.element.remove();
+    api.failed('File selection cancelled.');
+  };
+  api.chooseFile = (accept, maximum) => {
+    if (api.pending) return false;
+    const element = document.createElement('input');
+    element.type = 'file'; element.accept = accept; element.style.display = 'none';
+    const request = {id: ++api.sequence, element}; api.pending = request;
+    const finish = () => { if (api.pending !== request) return false; api.pending = null; element.remove(); return true; };
+    element.addEventListener('cancel', () => { if (finish()) api.failed('File selection cancelled.'); });
+    element.addEventListener('change', async () => {
+      const file = element.files && element.files[0];
+      if (!file) { if (finish()) api.failed('No file selected.'); return; }
+      if (file.size > maximum) { if (finish()) api.failed('Selected file exceeds the ' + maximum + ' byte limit.'); return; }
+      try {
+        const bytes = await file.arrayBuffer();
+        if (bytes.byteLength > maximum) throw new Error('Selected file exceeds the import limit.');
+        if (finish()) api.imported(file.name, bytes);
+      } catch (error) { if (finish()) api.failed('Could not read selected file: ' + String(error)); }
+    });
+    document.body.appendChild(element); element.click(); return true;
+  };
+  api.publish = (json) => { window.cybersand = JSON.parse(json); };
+  window.CyberSandPlatform = api;
+  api.refreshStorage();
+})();
+"""
+
+var _bridge: JavaScriptObject
+var _import_callback: JavaScriptObject
+var _failure_callback: JavaScriptObject
+var _storage_callback: JavaScriptObject
+var _import_pending := false
+var _capabilities: Dictionary = {}
+var _sample_elapsed := 0.0
+var _frame_intervals := PackedFloat64Array()
+var _sample_tick := -1
+var _sample_tick_usec := 0
+var _sample_generation := -1
+var _started_usec := 0
+var _test_mode := false
+var _first_runtime_usec := 0
+
+
+static func ensure(tree: SceneTree) -> Node:
+	if tree == null or not OS.has_feature("web"): return null
+	var existing := tree.root.get_node_or_null("CyberWebPlatform")
+	if existing != null: return existing
+	if tree.has_meta("cybersand_web_platform_pending"):
+		return tree.get_meta("cybersand_web_platform_pending")
+	var platform := new()
+	platform.name = "CyberWebPlatform"
+	tree.set_meta("cybersand_web_platform_pending", platform)
+	tree.root.add_child.call_deferred(platform)
+	return platform
+
+
+func _ready() -> void:
+	if not OS.has_feature("web"):
+		set_process(false)
+		return
+	_started_usec = Time.get_ticks_usec()
+	get_tree().remove_meta("cybersand_web_platform_pending")
+	JavaScriptBridge.eval(BRIDGE_SCRIPT, true)
+	_bridge = JavaScriptBridge.get_interface("CyberSandPlatform")
+	_import_callback = JavaScriptBridge.create_callback(_on_import)
+	_failure_callback = JavaScriptBridge.create_callback(_on_import_failure)
+	_storage_callback = JavaScriptBridge.create_callback(_on_storage)
+	_bridge.bind(_import_callback, _failure_callback, _storage_callback)
+	_test_mode = bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_test') === '1'", true))
+	_refresh_capabilities()
+	_publish_snapshot()
+	if _test_mode: _run_qualification_probes.call_deferred()
+
+
+func _run_qualification_probes() -> void:
+	# Observing the real application must not silently construct extra Worlds.
+	# CPU-heavy private qualification requires its own explicit opt-in query.
+	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_native_test') === '1'",true)):
+		var result: Dictionary = await preload("res://scripts/web_native_probe.gd").run(get_tree())
+		JavaScriptBridge.eval("window.cybersandNativeProbe=" + JSON.stringify(result), true)
+	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_residency_test') === '1'",true)):
+		var residency: Dictionary = await preload("res://scripts/web_residency_probe.gd").new().run(get_tree())
+		JavaScriptBridge.eval("window.cybersandResidencyProbe=" + JSON.stringify(residency),true)
+	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_memory_test') === '1'",true)):
+		var memory: Dictionary = await preload("res://scripts/web_memory_probe.gd").run(get_tree())
+		JavaScriptBridge.eval("window.cybersandMemoryProbe=" + JSON.stringify(memory),true)
+
+
+func get_capabilities() -> Dictionary:
+	if not OS.has_feature("web"):
+		return {"web":false,"native_process":true,"local_file_paths":true,"durable_profile":true}
+	_refresh_capabilities()
+	return _capabilities.duplicate(true)
+
+
+func _refresh_capabilities() -> void:
+	if _bridge == null: return
+	var decoded: Variant = JSON.parse_string(str(_bridge.capabilities()))
+	if decoded is Dictionary:
+		_capabilities = decoded
+		_capabilities["threads"] = OS.has_feature("threads")
+		_capabilities["native_available"] = ClassDB.class_exists("CyberNativeCellWorld")
+
+
+func request_file_import(accept: String = ".json", max_bytes: int = 33554432) -> Error:
+	if _bridge == null: return ERR_UNAVAILABLE
+	if _import_pending: return ERR_BUSY
+	if max_bytes < 1 or max_bytes > MAX_IMPORT_BYTES: return ERR_INVALID_PARAMETER
+	_import_pending = true
+	if not bool(_bridge.chooseFile(accept, max_bytes)):
+		_import_pending = false
+		return ERR_BUSY
+	return OK
+
+
+func cancel_file_import() -> void:
+	if _bridge != null and _import_pending: _bridge.cancelImport()
+
+
+func _on_import(arguments: Array) -> void:
+	if not _import_pending: return
+	_import_pending = false
+	if arguments.size() != 2 or not JavaScriptBridge.is_js_buffer(arguments[1]):
+		import_failed.emit("Browser returned an invalid file buffer.")
+		return
+	var data := JavaScriptBridge.js_buffer_to_packed_byte_array(arguments[1])
+	if data.size() > MAX_IMPORT_BYTES:
+		import_failed.emit("Selected file exceeds the browser import limit.")
+		return
+	file_imported.emit(str(arguments[0]).get_file(), data)
+
+
+func _on_import_failure(arguments: Array) -> void:
+	if not _import_pending: return
+	_import_pending = false
+	import_failed.emit(str(arguments[0]) if not arguments.is_empty() else "File import failed.")
+
+
+func download_bytes(data: PackedByteArray, filename: String, mime: String = "application/octet-stream") -> Error:
+	if not OS.has_feature("web"): return ERR_UNAVAILABLE
+	if filename.is_empty() or filename != filename.get_file() or data.size() > MAX_IMPORT_BYTES:
+		return ERR_INVALID_PARAMETER
+	JavaScriptBridge.download_buffer(data, filename, mime)
+	return OK
+
+
+func flush_user_storage() -> Error:
+	if not OS.has_feature("web"): return ERR_UNAVAILABLE
+	# The engine queues IDBFS synchronization. This API has no completion callback;
+	# callers must not turn this request into an acknowledged durable publication.
+	JavaScriptBridge.force_fs_sync()
+	storage_sync_requested.emit()
+	return OK
+
+
+func request_persistent_storage() -> Error:
+	if _bridge == null: return ERR_UNAVAILABLE
+	_bridge.refreshStorage(true)
+	return OK
+
+
+func _on_storage(arguments: Array) -> void:
+	if arguments.is_empty(): return
+	var decoded: Variant = JSON.parse_string(str(arguments[0]))
+	if decoded is Dictionary:
+		_capabilities = decoded
+		storage_capabilities_changed.emit(get_capabilities())
+
+
+func _process(delta: float) -> void:
+	_frame_intervals.append(delta * 1000.0)
+	if _frame_intervals.size() > 600: _frame_intervals.remove_at(0)
+	_sample_elapsed += delta
+	if _sample_elapsed >= 0.5:
+		_sample_elapsed = 0.0
+		_publish_snapshot()
+
+
+func _publish_snapshot() -> void:
+	if _bridge == null: return
+	var state := {"schema":"cybersand-web-observation-v1", "web":true,
+		"uptime_ms":(Time.get_ticks_usec()-_started_usec)/1000.0,
+		"engine":Engine.get_version_info().string, "capabilities":get_capabilities(),
+		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),
+		"physics_ticks_per_second":Engine.physics_ticks_per_second,
+		"max_physics_steps_per_frame":Engine.max_physics_steps_per_frame,
+		"fps":Engine.get_frames_per_second(), "process_frames":Engine.get_process_frames(),
+		"godot_static_memory_bytes":OS.get_static_memory_usage(),
+		"frame_intervals_ms":_frame_intervals, "test_mode":_test_mode}
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	state["viewport"] = [viewport_size.x, viewport_size.y]
+	var scene := get_tree().current_scene
+	if scene != null:
+		state["scene"] = scene.scene_file_path
+		state["feature"] = str(get_tree().get_meta("cybersand_feature", "launcher"))
+		if _test_mode and scene.has_method("web_feature_observation"):
+			state["launcher_feature"] = scene.call("web_feature_observation")
+		var properties: Dictionary = {}
+		for property: Dictionary in scene.get_property_list(): properties[str(property.name)] = true
+		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_world_generation", "last_uploaded_revision", "glow_enabled", "vapour_trail_enabled", "material_presentation_quality", "physical_rig_id", "microscenario_error"]:
+			if properties.has(field): state[field] = scene.get(field)
+		if _test_mode and properties.has("pending_microscenario_apply"):
+			var pending: Variant = scene.get("pending_microscenario_apply")
+			state["microscenario_pending"] = not pending.is_empty() if pending is Dictionary else bool(pending)
+		if properties.has("world_shader"):
+			var material: Variant = scene.get("world_shader")
+			if material is ShaderMaterial and material.shader != null:
+				state["palette_shader"] = preload("res://scripts/palette_shader_selector.gd").provenance(material.shader)
+		if properties.has("persistent_areas"):
+			var persistent: Variant = scene.get("persistent_areas")
+			if persistent != null:
+				state["persistent_areas"] = persistent.status()
+				if _test_mode:
+					state["persistent_manifest"] = persistent.manifest.duplicate(true)
+					state["persistent_storage"] = persistent._store.io_telemetry()
+		if scene.scene_file_path == "res://goblin/goblin.tscn" and properties.has("controller"):
+			var goblin: Variant = scene.get("controller")
+			if goblin != null:
+				state["goblin"] = {"state":goblin.state,"running":goblin.running,
+					"attempted":goblin.attempted,"completed":goblin.completed,"error":goblin.last_error,
+					"termination":goblin.transcript.get("summary",{}).get("termination",""),
+					"summary":goblin.transcript.get("summary",{}),
+					"launch":scene.get("launch")}
+		if properties.has("simulation_worker"):
+			var worker: Variant = scene.get("simulation_worker")
+			if worker != null and worker.has_method("execution_owner_status"):
+				state["owner_status"] = worker.execution_owner_status()
+		if properties.has("world_extent"):
+			var extent: Vector2i = scene.get("world_extent")
+			state["extent"] = [extent.x, extent.y]
+		if properties.has("paused"): state["main_paused"] = scene.get("paused")
+		if properties.has("shared_workbench"):
+			var bench: Variant = scene.get("shared_workbench")
+			if bench != null:
+				state["workbench"] = {"ready":not bench.applied.is_empty() and not bench.busy(),
+					"message":bench.message,"paint_actions":bench.paint_editor.completed_actions if bench.paint_editor != null else 0,
+					"brush_material":bench.paint_editor.material_id if bench.paint_editor != null else -1}
+				if _test_mode and not bench._generated_active.is_empty():
+					state["generated_map"] = preload("res://scripts/workbench_generated_map.gd").provenance(bench._generated_active)
+				if _test_mode and bench.strata != null and bench.strata.has_method("web_observation"):
+					state["strata"] = bench.strata.web_observation()
+				if _test_mode and is_instance_valid(bench.architecture_lab) and bench.architecture_lab.visible:
+					state["architecture"] = bench.architecture_lab.session.summary()
+				if _test_mode and bench._materials_lab_panel != null and bench._materials_lab_panel.visible:
+					var audition: Variant = bench._materials_lab_panel.audition_panel
+					if audition != null and audition.has_method("web_observation"):
+						state["material_audition"] = audition.web_observation()
+		if properties.has("world_view"):
+			var view: Variant = scene.get("world_view")
+			if view is Control:
+				var box: Rect2 = view.get_global_rect()
+				state["world_view_rect"] = [box.position.x,box.position.y,box.size.x,box.size.y]
+		if properties.has("latest_snapshot"):
+			var snapshot: Variant = scene.get("latest_snapshot")
+			if snapshot != null:
+				if _first_runtime_usec == 0: _first_runtime_usec = Time.get_ticks_usec()
+				state["first_runtime_ms"] = (_first_runtime_usec-_started_usec)/1000.0
+				state["native"] = {"backend":snapshot.backend_name,"tick":snapshot.tick_index,
+					"generation":snapshot.render_world_generation,"paused":snapshot.paused,
+					"worker_capacity":snapshot.scheduler_thread_capacity_hint,
+					"workers_requested":snapshot.native_worker_request,
+					"tick_ms":snapshot.simulation_time_ms,"moves":snapshot.moves_last_tick,
+					"failed":snapshot.simulation_failed,"error":snapshot.last_tick_error,
+					"render_revision":snapshot.world_revision,
+					"simulation_revision":snapshot.simulation_world_revision,
+					"render_tick":snapshot.render_tick_index}
+				if _test_mode:
+					state["wave_flow"] = snapshot.lab_context.get("wave_flow",{}).duplicate(true)
+					state["actors"] = {"prototypes":snapshot.actor_prototypes,"status":snapshot.actor_prototype_status,
+						"player_representation":snapshot.player_representation,"player_body_id":snapshot.player_body_id,
+						"body_states":snapshot.current_rigid_body_states,"body_publication":snapshot.consumed_rigid_body_publication}
+					if properties.has("physical_actor_session"):
+						var actor_session: Variant = scene.get("physical_actor_session")
+						if is_instance_valid(actor_session):
+							state.actors["physical_tick"] = actor_session.tick
+							state.actors["accepted_commands"] = actor_session.accepted_commands
+							state.actors["rejected_commands"] = actor_session.rejected_commands
+							state.actors["last_error"] = actor_session.last_error
+							state.actors["suspended"] = actor_session._suspended
+							if properties.has("_physical_terrain_ready"):
+								state.actors["terrain_ready"] = scene.get("_physical_terrain_ready")
+							if properties.has("_actor_reset_receipt"):
+								state.actors["actor_reset_receipt"] = scene.get("_actor_reset_receipt")
+							if properties.has("rapier_bridge"):
+								var rapier: Variant = scene.get("rapier_bridge")
+								if is_instance_valid(rapier) and rapier.has_method("pending_hard_surface_chunks"):
+									state.actors["pending_hard_surface_chunks"] = rapier.pending_hard_surface_chunks()
+							if actor_session.bridge is WorkbenchPhysicsBridge:
+								state.actors.merge(_workbench_actor_observation(actor_session,snapshot,scene))
+				if _sample_generation == snapshot.render_world_generation and _sample_tick_usec > 0:
+					state.native["ticks_per_second"] = (snapshot.tick_index-_sample_tick)*1000000.0/maxi(1,Time.get_ticks_usec()-_sample_tick_usec)
+				_sample_tick = snapshot.tick_index
+				_sample_tick_usec = Time.get_ticks_usec()
+				_sample_generation = snapshot.render_world_generation
+		if _test_mode:
+			var controls: Array = []
+			_collect_controls(scene, controls)
+			state["controls"] = controls
+	_bridge.publish(JSON.stringify(state))
+
+
+static func _workbench_actor_observation(session: Variant, snapshot: Variant, host: Node) -> Dictionary:
+	# Modern Workbench publishes completed samples independently of the legacy
+	# current_rigid_body_states array. Observe each boundary separately; never
+	# request a new sample or issue an input lease to make a test progress.
+	var bodies: Array = []
+	for definition: Dictionary in session._definitions:
+		if bodies.size() >= MAX_OBSERVED_ACTORS: break
+		var observed: Dictionary = session.workbench_actor_state(int(definition.instance_id))
+		if observed.is_empty(): continue
+		var position: Vector2 = observed.position
+		var velocity: Vector2 = observed.linear_velocity
+		bodies.append({"instance_id":observed.instance_id,"model":observed.model,
+			"position":[position.x,position.y],"linear_velocity":[velocity.x,velocity.y],
+			"rotation":observed.rotation,"control_generation":observed.control_generation})
+	var source: Dictionary = snapshot.lab_context.get("workbench_display",{})
+	var display: Dictionary = {}
+	for key: String in ["session","epoch","sample_tick","tick","revision","world_generation"]:
+		if source.has(key): display[key] = source[key]
+	var instances: Array = []
+	for id: Variant in source.get("instances",{}):
+		if instances.size() >= MAX_OBSERVED_ACTORS: break
+		var row: Dictionary = source.instances[id]
+		var pose: Transform2D = row.pose
+		instances.append({"native_instance_id":id,"position":[pose.origin.x,pose.origin.y],
+			"rotation":pose.get_rotation(),"sample":row.sample,"generation":row.generation})
+	display["instances"] = instances
+	var frame: Dictionary = host.workbench_presentation_frame
+	var presentation: Dictionary = {}
+	for key: String in ["policy","valid","world_generation","rapier_step","native_tick","material_revision","upload_serial","actor_authority"]:
+		if frame.has(key): presentation[key] = frame[key]
+	var presented: Array = []
+	for slot: Variant in frame.get("poses",{}):
+		if presented.size() >= MAX_OBSERVED_ACTORS: break
+		var pose: Transform2D = frame.poses[slot]
+		presented.append({"slot":slot,"position":[pose.origin.x,pose.origin.y],"rotation":pose.get_rotation(),
+			"selected_step":frame.get("selected_steps",{}).get(slot,-1),
+			"source":frame.get("sources",{}).get(slot,""),"reason":frame.get("reasons",{}).get(slot,"")})
+	presentation["poses"] = presented
+	return {"workbench_bodies":bodies,"workbench_sample_serial":session.bridge._serial,
+		"workbench_completed_sample":snapshot.lab_context.get("workbench_completed_sample",-1),
+		"workbench_display":display,"workbench_presentation":presentation,
+		"body_states_scope":"Legacy rigid-body publication; use workbench_bodies/display/presentation for the modern Workbench"}
+
+
+static func control_root_rect(control: Control, local: Rect2) -> Rect2:
+	# Embedded Labs may deliberately compensate the root's stretch. A plain
+	# Window.position + get_global_rect() mixes the two coordinate systems.
+	# CanvasItem.get_screen_transform() also omits embedded Window stretch;
+	# compose the viewport screen transform with the item canvas transform.
+	var root_window: Window = control.get_tree().root
+	var to_root: Transform2D = root_window.get_screen_transform().affine_inverse() \
+		* control.get_viewport().get_screen_transform() * control.get_global_transform_with_canvas()
+	return to_root * local
+
+
+static func control_root_clip(control: Control) -> Rect2:
+	var root_window: Window = control.get_tree().root
+	var clipped := Rect2(Vector2.ZERO,root_window.get_visible_rect().size)
+	if control is ItemList or control is TabBar:
+		clipped = clipped.intersection(control_root_rect(control,Rect2(Vector2.ZERO,control.size)))
+	var ancestor: Node = control.get_parent()
+	while ancestor != null:
+		if ancestor is Window:
+			var mapping: Transform2D = root_window.get_screen_transform().affine_inverse() * ancestor.get_screen_transform()
+			clipped = clipped.intersection(mapping * Rect2(Vector2.ZERO,ancestor.get_visible_rect().size))
+			break # A subwindow is not clipped by its embedding Control ancestors.
+		if ancestor is Control and (ancestor.clip_contents or ancestor is ScrollContainer):
+			clipped = clipped.intersection(control_root_rect(ancestor,Rect2(Vector2.ZERO,ancestor.size)))
+		ancestor = ancestor.get_parent()
+	return clipped
+
+
+static func control_root_scroll(control: Control) -> Rect2:
+	if control is ItemList:
+		return control_root_rect(control,Rect2(Vector2.ZERO,control.size))
+	var ancestor: Node = control.get_parent()
+	while ancestor != null and not ancestor is Window:
+		if ancestor is ScrollContainer:
+			return control_root_rect(ancestor,Rect2(Vector2.ZERO,ancestor.size))
+		ancestor = ancestor.get_parent()
+	return Rect2()
+
+
+func _collect_controls(node: Node, result: Array) -> void:
+	if result.size() >= 512: return
+	if node is Window:
+		if not node.visible: return
+	if node is Control and not node.is_visible_in_tree(): return
+	var first_entry: int = result.size()
+	if node is ItemList:
+		var list_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		var list_rect := [list_box.position.x,list_box.position.y,list_box.size.x,list_box.size.y]
+		for index: int in mini(node.item_count,256):
+			if result.size() >= 512: break
+			# Godot 4.7 returns unscrolled content coordinates here.
+			var item_box: Rect2 = node.get_item_rect(index)
+			item_box.position -= Vector2(0,node.get_v_scroll_bar().value)
+			item_box = control_root_rect(node,item_box)
+			result.append({"text":node.get_item_text(index),"path":str(node.get_path()),"type":"Item",
+				"disabled":node.is_item_disabled(index) or not node.is_item_selectable(index),"index":index,
+				"selected":node.is_selected(index),"list_rect":list_rect,
+				"rect":[item_box.position.x,item_box.position.y,item_box.size.x,item_box.size.y]})
+	elif node is TabBar:
+		for index: int in node.tab_count:
+			if node.is_tab_hidden(index): continue
+			var tab_box: Rect2 = control_root_rect(node,node.get_tab_rect(index))
+			result.append({"text":node.get_tab_title(index),"path":str(node.get_path()),"type":"Tab",
+				"disabled":node.is_tab_disabled(index),"index":index,
+				"rect":[tab_box.position.x,tab_box.position.y,tab_box.size.x,tab_box.size.y]})
+	elif node is Label:
+		var label_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		result.append({"text":node.text,"path":str(node.get_path()),"type":"Label","disabled":true,
+			"rect":[label_box.position.x,label_box.position.y,label_box.size.x,label_box.size.y]})
+	elif node is LineEdit:
+		var edit_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		result.append({"text":node.text,"placeholder":node.placeholder_text,"path":str(node.get_path()),
+			"type":"LineEdit","disabled":not node.editable,
+			"rect":[edit_box.position.x,edit_box.position.y,edit_box.size.x,edit_box.size.y]})
+	elif node is SpinBox:
+		var spin_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		result.append({"text":str(node.name),"path":str(node.get_path()),"type":"SpinBox",
+			"disabled":not node.editable,"value":node.value,"minimum":node.min_value,"maximum":node.max_value,
+			"rect":[spin_box.position.x,spin_box.position.y,spin_box.size.x,spin_box.size.y]})
+	elif node is BaseButton:
+		var box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		var entry := {"text":str(node.get("text")) if node is Button else str(node.name),
+			"path":str(node.get_path()),"disabled":node.disabled,"pressed":node.button_pressed,
+			"rect":[box.position.x,box.position.y,box.size.x,box.size.y]}
+		if node is OptionButton:
+			var options: Array[String] = []
+			for index: int in node.item_count: options.append(node.get_item_text(index))
+			entry["options"] = options
+			entry["selected"] = node.selected
+		result.append(entry)
+	if node is Control and result.size() > first_entry:
+		var clipped := control_root_clip(node)
+		var scroll := control_root_scroll(node)
+		for index: int in range(first_entry,result.size()):
+			result[index]["clip_rect"] = [clipped.position.x,clipped.position.y,clipped.size.x,clipped.size.y]
+			if scroll.has_area():
+				result[index]["scroll_rect"] = [scroll.position.x,scroll.position.y,scroll.size.x,scroll.size.y]
+	for child: Node in node.get_children(true): _collect_controls(child, result)

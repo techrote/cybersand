@@ -10,6 +10,15 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+**WEB-RENAISSANCE-001 — modern Web integration, Draft/HOLD:** the
+[Web platform runbook](operations/web-threading.md) covers the shared launcher
+and synchronous Workbench owner, compatibility/threaded toolchains, portable
+evaluator ZIPs, browser file capabilities, hosting and actual Firefox/Chromium
+qualification. The [mission handover](../WEB-RENAISSANCE-001-HANDOVER.md) records
+the accepted main baseline, exact source/artifact evidence and continuation
+backlog. Older Web deferrals and qualification statements below retain their
+original programme/source scope; they do not describe this later mission.
+
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Persistent authored areas · GEN-006

@@ -304,6 +304,12 @@ vec4 apply_volume_and_contact(
 	bool previous_snapshot,
 	float condition
 ) {
+#ifdef CYBER_EFFICIENT_PALETTE
+	// Empty has no volume, reaction or emitter response in this function.
+	// Preserve its material-program colour; neighbour relief still runs in
+	// material_colour. Avoid evaluating unused animated noise on empty pixels.
+	if (material_id == 0) return colour;
+#endif
 	float t = presentation_time();
 	int above_id = neighbours.x;
 	float flick = step(0.55, value_noise(pixel * 0.8 + vec2(t * 7.0, -t * 5.0)));
@@ -401,6 +407,7 @@ vec4 apply_volume_and_contact(
 // time-independent apart from deliberate manufactured or luminous effects
 // (aluminium/brass/gold glints, snow glitter, phosphor breathing).
 
+#ifndef CYBER_EFFICIENT_PALETTE
 struct BuildGeometry {
 	float along;        // world coordinate along the run
 	float across_world; // world coordinate across the run
@@ -1955,8 +1962,16 @@ vec4 apply_ambient_particles(vec4 colour, vec2 pixel) {
 	return colour;
 }
 
+#endif
+
 bool inside_rigid_body(vec2 world_pixel, vec4 body_data, float body_rotation) {
 	vec2 delta = world_pixel + vec2(0.5) - body_data.xy;
+#ifdef CYBER_EFFICIENT_PALETTE
+	// Conservative rotation-independent rejection. The extra world cell keeps
+	// boundary rounding away from the exact rotated-box test below.
+	float bound = (abs(body_data.z) + abs(body_data.w)) * 0.5 + 1.0;
+	if (any(greaterThan(abs(delta), vec2(bound)))) return false;
+#endif
 	float cosine = cos(body_rotation);
 	float sine = sin(body_rotation);
 	vec2 local_position = vec2(
@@ -2152,6 +2167,7 @@ int displayed_material_id(
 // it is time-independent except deliberate manufactured effects (cable data
 // pulses, neon plasma).
 
+#ifndef CYBER_EFFICIENT_PALETTE
 bool uses_structured_fill(int material_id) {
 	if (structured_detail < 0.5) return false;
 	// Every static construction surface plus Wall, Cloner, Wood, Ice, Metal,
@@ -2672,6 +2688,8 @@ vec4 apply_structured_fill(
 }
 
 
+#endif
+
 // Catalogue colour and program response, before any procedural finish.
 vec4 material_base_colour(int material_id, float condition, vec2 world_pixel, out int flair) {
 	float variation = stable_pixel_hash(world_pixel, material_id);
@@ -2715,6 +2733,7 @@ vec4 material_colour(
 		sampled_material_id(world_pixel + vec2(-1.0, 0.0), previous_snapshot),
 		sampled_material_id(world_pixel + vec2(1.0, 0.0), previous_snapshot)
 	);
+#ifndef CYBER_EFFICIENT_PALETTE
 	// Gather extent once and keep the ordinary finish at one dispatch site.
 	bool structured = uses_structured_fill(material_id);
 	bool building = material_id >= 81 && material_id <= LAST_MATERIAL_ID;
@@ -2735,6 +2754,7 @@ vec4 material_colour(
 		colour = apply_structured_fill(
 			colour, material_id, flair, world_pixel, neighbours, extent, condition);
 	}
+#endif
 	colour = apply_volume_and_contact(
 		colour, material_id, world_pixel, neighbours, previous_snapshot, condition);
 	return apply_neighbour_relief(colour, material_id, neighbours);
@@ -2796,7 +2816,7 @@ void fragment() {
 		)
 	) {
 #ifdef CYBER_BOUNDED_CROSSFADE
-		// ANGLE only: fade from the base colour, so the full finish inlines once.
+		// ANGLE/WebGL2: fade from the base colour, so the full finish inlines once.
 		int previous_flair;
 		vec4 previous_colour = material_base_colour(
 			previous_material_id, previous_condition, world_pixel, previous_flair);
@@ -2806,6 +2826,11 @@ void fragment() {
 		colour = mix(previous_colour, colour, snapshot_blend);
 	}
 	if (material_id == 0 && inside_view) {
+#ifdef CYBER_EFFICIENT_PALETTE
+		// Explicit appearance mode: no decorative growth, ambient sparks or
+		// vapour afterimage. Material IDs, condition, liquid coverage, contact
+		// lighting and exact camera/cell mapping remain the common path.
+#else
 		// Growth, sparks, embers and fumes sample the current publication at
 		// most nine cells away. Vapour can outlive the originating material.
 		vec2 sample_origin = clamp(world_pixel, vec2(0.0), world_size_px - vec2(1.0));
@@ -2817,6 +2842,7 @@ void fragment() {
 		} else {
 			colour = apply_ambient_particles(colour, world_pixel);
 		}
+#endif
 	}
 
 	vec2 player_max = player_origin_px + player_size_px;

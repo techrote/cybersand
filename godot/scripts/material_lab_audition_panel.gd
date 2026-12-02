@@ -218,6 +218,23 @@ func _selected_rows() -> Array:
 			rows.append(row)
 	return rows
 
+func web_observation() -> Dictionary:
+	# Expose copied UI/native receipts for browser qualification without issuing
+	# another owner request or serializing the whole material capability table.
+	var fields := {}
+	for key: String in _controls:
+		var field: SpinBox = _controls[key]
+		fields[key] = {"path":str(field.get_path()),"value":field.value}
+	var receipt := {}
+	for key: String in ["ok","status","code","request_id","revision","error"]:
+		if last_receipt.has(key): receipt[key] = last_receipt[key]
+	return {"available":_available(),"selected_material":selected_id,"pending":not _pending.is_empty(),
+		"world_id":active_state.get("world_id",""),"revision":active_state.get("revision",-1),
+		"source_identity":active_state.get("source_identity",""),
+		"native_compatibility":active_state.get("native_compatibility",""),
+		"profile":active_state.get("profile",{}).duplicate(true),"capabilities":_selected_rows().duplicate(true),
+		"fields":fields,"last_receipt":receipt,"status":_status.text}
+
 func _refresh_fields() -> void:
 	if not is_node_ready(): return
 	# Pending text is a draft even before the field loses focus. Read it before
@@ -513,7 +530,26 @@ func load_profile(path: String) -> Dictionary:
 	_set_status("Named profile loaded as a draft. Review the values, then Apply to change this World.")
 	return result
 
+func _browser_profile_selected(_filename: String, bytes: PackedByteArray) -> void:
+	var staged: Dictionary = preload("res://scripts/web_file_transfer.gd").stage_bytes(bytes)
+	if staged.has("error"):
+		_set_status(str(staged.error))
+		return
+	load_profile(staged.path)
+	DirAccess.remove_absolute(staged.path)
+
 func _open_file(saving: bool) -> void:
+	if OS.has_feature("web"):
+		if saving:
+			DirAccess.make_dir_recursive_absolute("user://materials_lab/profiles")
+			var path := "user://materials_lab/profiles/browser-download.json"
+			if not save_profile(path).get("ok", false): return
+			var error: Error = preload("res://scripts/web_file_transfer.gd").download_file(self,path,"material-audition-profile.json","application/json")
+			if error != OK: _set_status("Could not download material profile: " + error_string(error))
+		else:
+			var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,".json",Profiles.MAX_BYTES,_browser_profile_selected,_set_status)
+			if error != OK: _set_status("Could not open the browser file picker: " + error_string(error))
+		return
 	_file_action = "save" if saving else "load"
 	_file.file_mode = FileDialog.FILE_MODE_SAVE_FILE if saving else FileDialog.FILE_MODE_OPEN_FILE
 	_file.title = "Save named material profile" if saving else "Load material profile as draft"

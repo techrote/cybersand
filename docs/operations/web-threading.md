@@ -1,20 +1,27 @@
 ---
-title: Web worker profiles and reference tests
+title: Web platform, worker profiles and browser qualification
 document-kind: runbook
 canonical-for: [web-worker-profiles, worker-reference-benchmark]
 status: Current
 scope: Compatibility/threaded Web build and hosting, fixed worker policy, synchronous ownership, and reference-test interpretation
-last-reviewed: 2026-09-08
+last-reviewed: 2026-11-30
 related-documents: [github-development-and-release.md, rapier-2d-migration-runbook.md, ../architecture/simulation-tick-and-threading.md, ../reference/configuration-reference.md, ../reference/validation-evidence.md]
 ---
 
-# Web worker profiles and reference tests
+# Web platform, worker profiles and browser qualification
 
-**Current:** compatibility Web uses one native cellular worker; optional threaded
-Web uses the existing phased pool. Both synchronously finish a cellular tick in
-Godot's `_physics_process`; Rapier stays on Godot main. Pthreads do not create
-desktop-style asynchronous simulation/render ownership. That extension is
-**Deferred**.
+**Current implementation, Draft/HOLD for owner browser acceptance:** both Web
+profiles start the shared modern feature launcher and Workbench. Compatibility
+uses one native cellular worker; threaded Web uses the existing phased pool.
+`Main._physics_process()` grants one synchronous turn to the same
+`CyberSimulationWorker` that owns desktop command processing, native cells,
+replacement and immutable publication. Rapier stays on Godot main. A hold returns
+to the browser instead of sleeping or spinning. Pthreads parallelize a native
+tick; they do not create desktop-style asynchronous owner/render execution.
+
+The [WEB-RENAISSANCE-001 handover](../../WEB-RENAISSANCE-001-HANDOVER.md) owns the
+mission's exact admission baseline, delivery evidence and continuation tasks.
+No export, native-only test or HTTP check establishes owner browser acceptance.
 
 Source identity is in the [checkpoint](source-checkpoint-and-recovery.md), dated
 native/browser evidence in the [validation ledger](../reference/validation-evidence.md),
@@ -24,14 +31,14 @@ and historical timing/failure records in the
 ## Current profiles
 
 [build_web.py](../../tools/build_web.py) stages the same native solver, assets,
-and Web controller with matching thread/no-thread Godot templates and Rapier
+shared launcher/autoload and application scripts with matching thread/no-thread Godot templates and Rapier
 WASM. [CyberNativeCellWorld::create_world](../../godot/native_extension/cyber_native_cell_world.cpp)
 resolves worker policy at world construction.
 
 | Profile | Cellular workers | Output | Ownership |
 |---|---|---|---|
-| Compatibility, default | Forced 1 | `source/build/web` | Synchronous Godot callback |
-| Threaded | Auto or explicit request | `source/build/web-threaded` | Same callback; phased jobs may run concurrently |
+| Compatibility, default | Forced 1 | `build/web` | Synchronous shared owner turn |
+| Threaded | Auto or explicit request | `build/web-threaded` | Same owner turn; phased jobs may run concurrently |
 
 Auto chooses 2/4/6 at reported logical-thread thresholds 4 and 12, including two
 when only one logical thread is reported. Exact settings, clamps, and the
@@ -46,38 +53,252 @@ Neither Auto nor the reference benchmark tunes a running pool from timings.
 
 ## Build and preview
 
-From `C:/kybersand`:
+From a source checkout on Linux, install the pinned build requirements into a
+Python environment, then prepare the reusable toolchain cache:
 
-```powershell
-.\dev.cmd web --profile threaded
-.local/python/Scripts/python.exe source/tools/serve_web.py --directory source/build/web-threaded --port 8002 --open
+```sh
+python -m pip install --require-hashes -r tools/requirements-build.txt
+python tools/web/prepare_toolchain.py --root /path/to/web-toolchain
+source /path/to/web-toolchain/emsdk/emsdk_env.sh
+python tools/build_web.py --profile compat \
+  --cpp /path/to/web-toolchain/godot-cpp \
+  --godot /path/to/web-toolchain/Godot_v4.7-stable_linux.x86_64 \
+  --templates /path/to/web-toolchain/web-templates
+python tools/serve_web.py --directory build/web --port 8002 --open
 ```
 
-While the preview server is running:
+Use `--profile threaded` for `build/web-threaded`. Native Linux/Windows bindings
+and Web bindings must use separate godot-cpp directories. The repository Web
+workflow materializes the exact required LFS runtimes before editor import;
+source-only users must also materialize their native editor and both Rapier Web
+side modules. See the [local build guide](local-build-and-validation.md).
 
-```powershell
-.\dev.cmd http-smoke --profile threaded --url http://127.0.0.1:8002/
+Package a sealed export for evaluation:
+
+```sh
+python tools/package_web.py --directory build/web \
+  --output build/evaluators/CyberSand-Web-compat.zip
 ```
 
-`dev.cmd web` builds compatibility. Use export-only only with a matching fresh
-side module; successful packaging does not prove source-to-binary freshness.
-The [build guide](github-development-and-release.md) owns exact dependency pins
-and unresolved CI/toolchain drift. Native/Web generated bindings stay separate.
+The ZIP includes all runtime files, checksums, notices, an evaluator manifest,
+`Open CyberSand.cmd`, a dependency-free PowerShell preview server, a Python
+preview server and owner instructions. Extract the entire ZIP. On Windows run
+`Open CyberSand.cmd`; elsewhere run `python3 serve_web.py --open`. Opening
+`index.html` as a local file is unsupported.
 
-The supplied server sets COOP `same-origin`, COEP `require-corp`, appropriate
-WASM MIME and no-cache behavior. Threaded hosting needs a secure context
+The builder records native input digests and both profile and WASM identities.
+`--export-only` refuses missing, stale or mismatched native build provenance.
+`web-application-source.json` binds the staged scripts/data to actual Git HEAD,
+tree and local changes. It is separate from an optional acquisition-base label.
+`SHA256SUMS` seals the engine, PCK, native/Rapier modules and identity manifests.
+Do not copy a receipt from an earlier export onto a newer artifact.
+
+The supplied server sets COOP `same-origin`, COEP `require-corp`, CORP
+`same-origin`, appropriate WASM MIME and no-cache behavior. Threaded hosting needs a secure context
 (HTTPS or localhost) and cross-origin isolation. Serve the complete export,
 including worker JavaScript, PCK, WASM, notices and manifest. HTTP/checksum
 success is structural evidence; open the actual browser for execution.
 
-Local delivery is a separate explicit workflow after acceptance:
-`Deliver-Web.ps1 -Profile threaded` copies to `C:/cybersand/web-threaded`;
-compatibility uses `C:/cybersand/web`. Documenting this command does not execute
-delivery or remote publication.
+For a static host, upload the complete export and configure those same headers
+for HTML, JavaScript, WASM and PCK responses. Serve `.wasm` as
+`application/wasm` and `.pck` as `application/octet-stream`. No server-side model
+service, private credential or local filesystem mount is required. Standard
+static hosts without configurable cross-origin isolation may only support the
+compatibility profile; test the actual host rather than inferring support.
+
+## Shared application and explicit browser capabilities
+
+The initial Web Workbench is 512 × 512. Existing 1024/2048 choices remain
+available; this does not alter the desktop default or the native material laws.
+Painting, generation, material selection, physical actors and Strata use shared
+application components. On a no-thread export, bounded private preparation jobs
+run inline and preserve the same validation/adoption fences.
+
+Web starts in the shared **Appearance · Efficient** mode. It retains material
+IDs, catalogue colours, condition/program response, liquid coverage, contact
+relief and exact picking, while omitting procedural surface finishes,
+decorative particles and vapour history. Glow starts off and can be enabled
+separately. **Detailed** restores the full current-material finish. The desktop
+default remains Detailed. `?render_quality=detailed` and
+`?render_quality=efficient` select a reproducible initial choice.
+
+**Pacing · Responsive** allows two fixed physics catch-up callbacks between
+display/input frames. **One step** allows one; **Maximum ticks** allows eight.
+The native/Rapier time step is unchanged. Under load, fewer catch-up callbacks
+improve opportunities to process input and display while game time may advance
+more slowly than wall time. This is a visible scheduling choice, not a different
+simulation law. Desktop owner scheduling remains unchanged.
+
+`CyberWebFileTransfer` uses an explicit browser file chooser and download for
+portable authored starts, audition profiles and supported Architecture/Strata
+documents. Import bytes still pass their original format validators. A saved
+authored start is not a complete dynamic replay. Browser `user://` belongs to
+the origin; an IDBFS sync request by itself is not a durable acknowledgement.
+
+Persistent-area profiles use a separate browser backend with an exclusive
+origin-scoped Web Lock and generation compare-and-swap in IndexedDB. The
+unchanged profile, envelope, native continuation and manifest validators run
+before acceptance. Private staging copies are not saves: the shared controller
+waits for the atomic transaction's `complete` event before acknowledging
+publication. The backend requests strict transaction durability and refuses
+unsupported storage or lock access. Closing a failed/quarantined session
+discards unacknowledged staging, releases ownership and permits a fresh reopen
+from the last acknowledged generation.
+
+The browser backend admits at most 64 files, 64 MiB per file and 128 MiB per
+profile. Changed files and deletions are transferred; unchanged immutable bytes
+stay in the browser cache. Fresh-page reads use ArrayBuffers rather than a
+base64 JSON copy of the entire profile. These bounds are separate from browser
+quota, WASM memory capacity and native resident-world budgets. Origin storage
+can still be cleared by browser settings; use portable downloads where the
+format permits them. Current/Wave serialization admission remains native-owned:
+the Web adapter does not turn a refused Wave physical continuation into an
+approximate save.
+
+Compatibility and threaded evaluators use distinct default persistent profile
+names at the same origin, because the original native checkpoint validator binds
+the exact runtime binary. The panel identifies the chosen Web profile. Reopen
+the same evaluator at the same hostname and port to continue its saved world;
+`localhost:8000` and `127.0.0.1:8000` are different browser storage origins.
+An explicit `--persistent-profile=` override retains its existing meaning and
+strict compatibility checks. Older mission checkpoints used the unqualified
+`three-areas-v1` default; their data is retained at that original key and is not
+silently migrated or replaced by the new profile defaults. Use the original
+evaluator or an explicit matching profile override to inspect that checkpoint.
+
+**Save & download checkpoint** first performs the ordinary acknowledged save
+of every resident area and the game clock. It then copies the original current
+and previous `.cypm` manifests and their referenced `.cypa` native envelopes into
+a bounded `.cyspbackup` file. The complete transport is limited to 64 MiB; an
+oversized download is refused while the acknowledged browser save is retained.
+This transport contains evolved native state, unlike an authored starting layout.
+
+From the launcher, **Open persistent checkpoint…** verifies the bounded header,
+whole-file and per-entry checksums, exact runtime identity, original manifests,
+native envelope metadata, references and complete byte inventory before staging
+storage. There is no decompression or seed reconstruction. Import writes one
+atomic new profile under a unique key; it never replaces the default or another
+import. Native activation then runs through the ordinary validated owner restore
+path. A missing imported profile refuses to regenerate seed data.
+
+**Continue imported profile** reopens the latest imported copy for this browser,
+origin and exact runtime. The ordinary **Persistent areas** entry still opens
+the original default. A small localStorage bookmark selects that copy; it is not
+authority or a checkpoint. If that bookmark is unavailable, the downloaded file
+can be opened again as another independent copy. Keep the matching evaluator:
+compatibility/threaded and changed native binaries are deliberately not
+interchangeable. Profile-copy management and deletion remain browser-origin
+storage operations; imported copies are not silently garbage-collected.
+
+`goblin.html` is an explicit isolated developer entry. Its bootstrap binds
+source/runtime identity and starts a fresh memory filesystem without ordinary
+persistent profile access. Transcript/corpus downloads are user initiated.
+Returning to the product reloads `index.html`; do not reuse the isolated VM as
+a persistent session.
+
+Native material compilation, external executables, desktop recording and
+model-service/key controls are explicitly unavailable in the browser. The UI
+explains those capabilities; it never substitutes script simulation when the
+native extension is unavailable. Both Web appearance choices use the
+source-bound bounded crossfade already established for ANGLE's compilation
+constraints: the prior side of a temporal crossfade uses its base colour.
+Detailed retains the full current-material finish. Desktop OpenGL Detailed
+retains its original full crossfade.
+
+## Permanent browser qualification
+
+The GitHub-hosted [Web workflow](../../.github/workflows/web-demo.yml) builds both
+profiles, packages each independently and runs actual Linux Chromium and headed
+Windows Firefox against the extracted evaluators. Draft PRs remain Draft; the
+integration branch push is an explicit qualification trigger. The separate
+[toolchain workflow](../../.github/workflows/web-toolchain.yml) prewarms a
+verified cache rather than publishing an expiring compiler artifact dependency.
+
+Four core browser/profile jobs are complemented by sixteen independent feature
+jobs: Windows Firefox compatibility and Linux Chromium threaded each run
+`tools`, `advanced-tools`, `envelopes`, `launcher-features`, `persistent-backup`
+`persistence-adversarial`, `engine-capture` and `wave-visual`. Each job retains original outcomes, screenshots,
+harness sources and export seals even on failure. The authoring and focused capture/visual
+routes explicitly omit duplicated core interaction; the separate core jobs
+remain required. Both feature matrices allow two simultaneous jobs on independent hosted machines. A positive subset is not an aggregate pass.
+
+The compatibility storage gates also execute `--engine-filesystem-probe` in
+both browsers. That isolated real-engine regression deliberately reproduces the
+old disposable-file IDBFS race, then checks eight MEMFS operations and exact
+durable-file remount. It is not a gameplay or rendering test. Browser chooser
+and transient download staging live outside `/userfs`; native persistent-area
+acknowledgement still uses its separate atomic IndexedDB protocol.
+
+For local execution:
+
+```sh
+npm ci --prefix tools/web
+npm exec --prefix tools/web playwright install chromium firefox
+python tools/web_browser_smoke.py --directory build/web --browser chromium \
+  --output /path/to/new-evidence-directory --timeout-seconds 600
+python tools/web_browser_smoke.py --directory build/web --browser firefox \
+  --headed --output /path/to/new-firefox-evidence-directory --timeout-seconds 600
+python tools/web_browser_smoke.py --directory build/web --browser firefox \
+  --headed --skip-native-probe --scenario persistence \
+  --output /path/to/new-persistence-evidence --timeout-seconds 900
+python tools/web_browser_smoke.py --directory build/web --browser firefox \
+  --headed --skip-native-probe --scenario tools \
+  --output /path/to/new-tools-evidence --timeout-seconds 900
+```
+
+The server and browser are children of one invocation. Reports retain source
+identity, browser/host version, native backend, worker policy, screenshots,
+console errors and ordinary pointer/keyboard interactions. `?web_test=1` enables
+read-only control geometry and observations; it constructs no qualification
+Worlds and supplies no privileged gameplay mutation API. The separate
+`?web_native_test=1` probe checks copied Current/Wave state, import refusal,
+pool lifecycle and real Rapier stepping. The harness requests it by default;
+`--skip-native-probe` explicitly records omission and permits ordinary startup
+measurement. Warm reloads omit private probes. Optional `--residency-probe` and
+`--memory-probe` exercise private RAMCACHE and 512/1024/2048 Current/Wave owners;
+those results are correctness/memory evidence, not ordinary gameplay timings.
+Normal browser qualification additionally requires painting, native progression
+and navigation. `--observe-only` is explicitly diagnostic, never a full pass.
+`--skip-core-interaction` is limited to focused advanced-feature debugging and
+records the omitted ordinary interaction scope; it is not a full core pass.
+
+`--scenario persistence-adversarial` exercises two ordinary application VMs on
+one origin. The contender must report the held profile without adopting or
+regenerating any area. The first owner must retain its paused state and remain
+able to advance/save. Only after ordinary Save & Menu releases ownership may
+Retry safely restore the last acknowledged native checkpoint identities. This
+route changes product state through visible controls; it does not modify
+IndexedDB, lock state or native authority through test hooks.
+
+`--scenario persistent-backup` uses the ordinary download/file-picker route to
+refuse a corrupt native archive, restore an exact independent copy, advance and
+save it, resume it in a fresh VM, and verify the original profile is retained.
+The optional focused `materials` and `engine-capture` routes reuse their full
+feature assertions with explicit scope; they do not establish a complete core
+or modern-tools pass.
+
+For an owner-created performance report, start ordinary Workbench Play, open
+**Engine Lab**, run the ten-second capture and select **Download latest capture**.
+A completed pose trace uses the same download control. The original report
+contains measured clock deltas and bounded packaged source/native identity
+declarations. Those declarations do not independently hash the executing module
+or turn a dirty-source run into clean-source qualification. Retain the matching
+`build-info.json`, evaluator and original report. Downloads are user initiated;
+no model-service credentials or telemetry upload is involved.
+
+Read `window.cybersand` for bounded telemetry. Godot frame intervals, native tick
+time, browser animation-frame intervals, JavaScript heap and allocated WASM
+linear capacity have different scopes. Capacity is not live native allocation
+or process RSS; RAF is not GPU completion. Pointer timings retain their exact
+observation scope: a whole-gesture upper bound, and a short-click upper bound
+to a submitted material revision followed by two RAF callbacks. The observer's
+500 ms sampling interval remains part of those upper bounds. Hosted
+software GPU results are not the owner's physical Windows/Firefox acceptance.
 
 ## Reference benchmark and parity checks
 
-Open Web **Performance**:
+The retained historical `web_main.tscn` / `web_demo_controller.gd` apparatus has
+a **Performance** menu. It is not the modern application's default launcher:
 
 - **Benchmark:** supported actual worker counts from requested 1, 2, 4, 6;
   deterministic 480×480 and 960×960 Sand/Water worlds; ten warmup ticks then
@@ -112,8 +333,9 @@ Rapier trajectory equivalence, or all-platform equality.
 
 ## Acceptance and unresolved limits
 
-Use the [local validation procedure](local-build-and-validation.md) and the
-host guide at `C:/kybersand/docs/BROWSER_VALIDATION.md`, then verify
+Use the [local validation procedure](local-build-and-validation.md), the
+evaluator's `OWNER-TESTING.txt` and the
+[mission handover](../../WEB-RENAISSANCE-001-HANDOVER.md), then verify
 both profiles: actual worker count, native exception rejection, render patches,
 input/menu/pause/reset, level import and replacement-world lifecycle. Physics
 Pit has separate [Rapier acceptance](rapier-2d-migration-runbook.md).
@@ -121,6 +343,29 @@ Pit has separate [Rapier acceptance](rapier-2d-migration-runbook.md).
 Historical tests exposed a stall with 12 prewarmed pthreads; a later four-worker
 export used 24, and current Auto exports use 32. The preserved record does not
 establish the minimum safe pool or robustness on every low-core device.
+The mission's six-worker residency probe observed a safe temporary increase to
+33 browser Worker objects while validating/restoring a private continuation
+alongside two resident owners. A prewarmed/cached Worker count is not the number
+of actively owned native simulation threads. Preserve the separate pool and
+native-owner observations when checking lifecycle.
 Retest replacement, import, benchmark cancellation, and pool release whenever
 sizing changes. Browser/device coverage, complete replay, and production
 frame-time thresholds remain incomplete.
+
+## Bounded Web generator previews
+
+Both Web profiles repeat existing private preview units under an 8 ms soft
+scheduling budget, at most 32 units and 65,536 requested cells per callback.
+Native calls and final hash/texture creation remain atomic. Phase, attempt,
+cancellation and source-attestation fences are preserved. Desktop retains one
+generation unit and 8,192 colour cells per callback. The native test override
+exercises the browser policy.
+
+The build executes `godot/tests/test_web_generator_preview_budget.gd`, retaining
+its original log. It checks exact native materials, receipts, provenance and
+colour raster, cancellation, explicit proposal restore, semantic bounds and
+maximum/oversized chunks. Actual browser preview/install acceptance remains the
+tools route. Final evaluator identities and evidence are linked from the
+[handover](../../WEB-RENAISSANCE-001-HANDOVER.md). Do not combine PCK, JavaScript,
+native modules or manifests from different exports. The read-only delivery
+evidence collector preserves original hosted results without rebuilding the app.

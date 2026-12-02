@@ -73,6 +73,9 @@ func start_recording(
 		identity: Dictionary,
 		writer_enabled: bool = true
 ) -> Error:
+	if OS.has_feature("web"):
+		_failure_reason = "Native gameplay recording requires desktop. Download authored start to keep a portable scene."
+		return ERR_UNAVAILABLE
 	poll_finalization()
 	if is_active() or (_writer_thread.is_started() and _writer_thread.is_alive()):
 		return ERR_ALREADY_IN_USE

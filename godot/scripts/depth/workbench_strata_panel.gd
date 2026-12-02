@@ -41,10 +41,14 @@ func mount(mediator: Node) -> void:
 	var outer := VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 8)
 	margin.add_child(outer)
+	var heading_row := HBoxContainer.new()
+	outer.add_child(heading_row)
 	var heading := Label.new()
 	heading.text = "STRATA THEATRE"
 	heading.add_theme_font_size_override("font_size", 19)
-	outer.add_child(heading)
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading_row.add_child(heading)
+	_button(heading_row,"Close Strata Theatre","close_panel")
 	_tabs.custom_minimum_size = Vector2(540, 420)
 	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL

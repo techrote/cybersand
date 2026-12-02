@@ -1,0 +1,3497 @@
+{
+  "schema": "cybersand-web-checkpoint-summary-v1",
+  "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+  "source_tree": "6b6850e137555fb8bcefd89f3dae61e622be1309",
+  "run": 46425586718,
+  "observed_at": "2026-11-30T13:40:00Z",
+  "status": "core-passed-extended-in-progress-with-retained-failures",
+  "scope": "Both builds, four core browser/profile jobs and native parity passed; extended routes include real failures and are not a complete pass. This is an intermediate source checkpoint.",
+  "jobs": [
+    {
+      "id": 141871576505,
+      "name": "build (compat)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141871577017,
+      "name": "build (threaded)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873251799,
+      "name": "chromium-linux (compat)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873251829,
+      "name": "chromium-linux (threaded)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873251929,
+      "name": "firefox-windows (compat)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873251945,
+      "name": "firefox-windows (threaded)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873252000,
+      "name": "extended-firefox-windows (persistent-backup)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873252019,
+      "name": "extended-chromium-linux (advanced-tools)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 141873252049,
+      "name": "extended-firefox-windows (advanced-tools)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 141873252051,
+      "name": "extended-firefox-windows (envelopes)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 141873252055,
+      "name": "extended-firefox-windows (persistence-adversarial)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873252089,
+      "name": "extended-firefox-windows (launcher-features)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 141873252156,
+      "name": "extended-chromium-linux (envelopes)",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 141873252163,
+      "name": "extended-firefox-windows (tools)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873252183,
+      "name": "extended-chromium-linux (launcher-features)",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 141873252206,
+      "name": "extended-chromium-linux (tools)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 141873252370,
+      "name": "extended-chromium-linux (persistent-backup)",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 141873252590,
+      "name": "extended-chromium-linux (persistence-adversarial)",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 141881554578,
+      "name": "native-authority-parity",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "reports": [
+    {
+      "path": "checkpoint9-15384300634/chromium-compat/report.json",
+      "sha256": "ef516d1ad1abd0826de121e2bdc6376b245d92557476bb8d1113373d15cd4132",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 4490.357008999999,
+      "cold_startup_scope": "Observer plus explicitly requested private qualification probes; not ordinary owner startup",
+      "warm_launcher_ms": 6021.737886999996,
+      "warm_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "launcher_to_workbench_ms": 10340.436843,
+      "elapsed_ms": 235585.37295000002,
+      "single_brush_click": {
+        "released_ms": 53453.475000000006,
+        "observed_ms": 57707.26000000001,
+        "native_revision": 199,
+        "submitted_revision": 199,
+        "submitted_serial": 3,
+        "release_to_submission_and_two_raf_upper_bound_ms": 4253.7850000000035,
+        "scope": "Real pointer release through native revision and CPU render submission, then two browser RAF callbacks; 500 ms state sampling, not a GPU fence or physical display measurement"
+      },
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 4973.932837,
+          "fps": 5,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 43,
+            "median": 16.66999999999996,
+            "p95": 149.9949999999999,
+            "p99": 150,
+            "maximum": 2699.89
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 144703488,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        },
+        {
+          "label": "warm-launcher",
+          "elapsed_ms": 234948.83407,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 49,
+            "median": 16.664999999999964,
+            "p95": 100,
+            "p99": 150,
+            "maximum": 2166.575
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        },
+        {
+          "label": "running-progression",
+          "elapsed_ms": 138700.36134200002,
+          "fps": 2,
+          "native": {
+            "backend": "native-phased",
+            "error": "",
+            "failed": false,
+            "generation": 2,
+            "moves": 1370,
+            "paused": false,
+            "render_revision": 1480,
+            "render_tick": 47,
+            "simulation_revision": 1481,
+            "tick": 48,
+            "tick_ms": 5.14,
+            "ticks_per_second": 3.55759207937699,
+            "worker_capacity": 1,
+            "workers_requested": 1
+          },
+          "frame_time_ms": {
+            "samples": 24,
+            "median": 566.6399999999849,
+            "p95": 583.3050000000076,
+            "p99": 583.3099999999977,
+            "maximum": 616.6399999999994
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 250085376,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        }
+      ],
+      "console_error_channel_entry_count": 0,
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15384300634/goblin-chromium-compat/report.json",
+      "sha256": "518ccc473c69ef053142f16e40c53644d461031c6a7f47c04b172a9b6c8f7bcd",
+      "status": "passed",
+      "scope": "isolated-goblin-control-campaign",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "isolated-goblin-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "goblin-exclusive-disposable-filesystem-admitted",
+          "ok": true
+        },
+        {
+          "name": "goblin-control-budget-completed",
+          "ok": true
+        },
+        {
+          "name": "goblin-original-browser-transcript-downloaded",
+          "ok": true
+        },
+        {
+          "name": "goblin-independent-original-transcript-verifier",
+          "ok": true
+        },
+        {
+          "name": "goblin-no-persistent-area-database-opened",
+          "ok": true
+        },
+        {
+          "name": "goblin-exit-recreates-normal-product-page",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 71703.170362,
+      "page_errors": [],
+      "selected_observations": [],
+      "console_error_channel_entry_count": 0,
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15384300634/persistence-chromium-compat/report.json",
+      "sha256": "766159be2072bba5f71dbfeb937ee2ade359ca33c036e716e318d0097b3bdbee",
+      "status": "passed",
+      "scope": "ordinary-persistent-areas",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "three-native-areas-opened-from-durable-profile",
+          "ok": true
+        },
+        {
+          "name": "persistent-profile-is-separated-by-runtime",
+          "ok": true
+        },
+        {
+          "name": "persistent-canvas-visible",
+          "ok": true
+        },
+        {
+          "name": "persistent-native-game-time-progresses",
+          "ok": true
+        },
+        {
+          "name": "native-profile-acknowledges-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "resident-area-travel-retains-authoritative-time",
+          "ok": true
+        },
+        {
+          "name": "fresh-wasm-session-restores-native-profile",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-a",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-b",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-c",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 3596.910669,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 253302.876124,
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 3934.811972,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 49,
+            "median": 16.66500000000002,
+            "p95": 33.335000000000036,
+            "p99": 116.66,
+            "maximum": 2416.57
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        }
+      ],
+      "console_error_channel_entry_count": 0,
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15384300634/plain-host-chromium-compat/report.json",
+      "sha256": "c02a778fbe709a819cef175cfb4fae597c316dd152a27ac9624b1229743e5df6",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "compatibility-works-without-isolation-headers",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 3604.364099,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "warm_launcher_ms": 6118.004423999984,
+      "warm_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "launcher_to_workbench_ms": 9515.54393,
+      "elapsed_ms": 230764.888175,
+      "single_brush_click": {
+        "released_ms": 40790.39999999991,
+        "observed_ms": 45308.09999999998,
+        "native_revision": 199,
+        "submitted_revision": 199,
+        "submitted_serial": 3,
+        "release_to_submission_and_two_raf_upper_bound_ms": 4517.70000000007,
+        "scope": "Real pointer release through native revision and CPU render submission, then two browser RAF callbacks; 500 ms state sampling, not a GPU fence or physical display measurement"
+      },
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 3954.597277,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 52,
+            "median": 16.69999999999999,
+            "p95": 50,
+            "p99": 150.0999999999999,
+            "maximum": 2383.2
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        },
+        {
+          "label": "warm-launcher",
+          "elapsed_ms": 230229.428128,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 50,
+            "median": 16.699999999999818,
+            "p95": 50,
+            "p99": 150,
+            "maximum": 2166.5
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        },
+        {
+          "label": "running-progression",
+          "elapsed_ms": 132273.35119,
+          "fps": 2,
+          "native": {
+            "backend": "native-phased",
+            "error": "",
+            "failed": false,
+            "generation": 2,
+            "moves": 1431,
+            "paused": false,
+            "render_revision": 1482,
+            "render_tick": 49,
+            "simulation_revision": 1483,
+            "tick": 50,
+            "tick_ms": 2.9,
+            "ticks_per_second": 3.41060484945377,
+            "worker_capacity": 1,
+            "workers_requested": 1
+          },
+          "frame_time_ms": {
+            "samples": 24,
+            "median": 583.3000000000029,
+            "p95": 616.6000000000058,
+            "p99": 649.8999999999942,
+            "maximum": 650
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 250085376,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        }
+      ],
+      "console_error_channel_entry_count": 0,
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15384240352/extended-chromium-threaded-tools/report.json",
+      "sha256": "ec9f3a89ccf12aa5868c815719adbb177317df55827c92326b1b67492cb693f8",
+      "status": "failed",
+      "scope": "ordinary-generators-materials-strata; basic interaction explicitly omitted",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "43fec639831d41722340211bcd3ba4d277b13e3e7b01fa70a955f7b673de0f6d",
+      "profile": "threaded",
+      "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "modern-generated-world-source-qualified",
+          "ok": true
+        },
+        {
+          "name": "modern-generated-world-simulates",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-three-independent-native-decorative-owners",
+          "ok": true
+        },
+        {
+          "name": "portable-modern-download-modern-strata-start.cybersand",
+          "ok": true
+        },
+        {
+          "name": "modern-native-canvas-addressable",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-pointer-edits-native-rear-plane",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-rear-edit-preserves-play-and-other-planes",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-actual-physical-body-published",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-piloted-rapier-body-progresses",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-native-consumed-and-presented-body-progresses",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-decorative-planes-remain-static",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-original-four-plane-scene-restored",
+          "ok": true
+        },
+        {
+          "name": "modern-material-catalogue-search-visible",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 7166.083297,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "launcher_to_workbench_ms": 6867.217353,
+      "elapsed_ms": 688656.016918,
+      "failure": "page.waitForFunction: Timeout 30000ms exceeded.\n    at typeField (/home/runner/work/cybersand/cybersand/tools/web/modern_feature_scenarios.mjs:115:16)\n    at async runModernFeatureScenarios (/home/runner/work/cybersand/cybersand/tools/web/modern_feature_scenarios.mjs:296:3)\n    at async file:///home/runner/work/cybersand/cybersand/tools/web/browser_smoke.mjs:543:27",
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 7972.081575,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 205,
+            "median": 16.664999999999964,
+            "p95": 50,
+            "p99": 99.99499999999989,
+            "maximum": 2183.25
+          },
+          "workers_created": 32,
+          "workers_active": 32,
+          "pthread_pool": {
+            "running": 4,
+            "unused": 28,
+            "finished": 0,
+            "pthreads": 4
+          },
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        }
+      ],
+      "console_error_channel_entry_count": 0,
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15383845044/extended-firefox-compat-launcher-features/report.json",
+      "sha256": "761d85d48a027df862b7eac59d6cece46fb1f5ba48dc010813af9a14e492f5a3",
+      "status": "failed",
+      "scope": "ordinary-launcher-native-gameplay-and-exploration",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "launcher-wave-flow-native-law-admitted",
+          "ok": true
+        },
+        {
+          "name": "launcher-wave-flow-compat-worker-control-admitted",
+          "ok": true
+        },
+        {
+          "name": "launcher-wave-flow-actual-ticks-and-conserved-water",
+          "ok": true
+        },
+        {
+          "name": "20-launcher-wave-flow-native-ordinary-world-region-rendered",
+          "ok": true
+        },
+        {
+          "name": "launcher-wave-flow-real-needle-created",
+          "ok": true
+        },
+        {
+          "name": "launcher-wave-flow-needle-native-and-rapier-progress",
+          "ok": true
+        },
+        {
+          "name": "21-launcher-wave-flow-needle-ordinary-world-region-rendered",
+          "ok": true
+        },
+        {
+          "name": "wave-flow-launcher-ordinary-F2-retires-scene",
+          "ok": true
+        },
+        {
+          "name": "launcher-player-real-mechanical-rig",
+          "ok": true
+        },
+        {
+          "name": "launcher-player-keyboard-drives-real-rig",
+          "ok": true
+        },
+        {
+          "name": "22-launcher-player-buggy-ordinary-world-region-rendered",
+          "ok": true
+        },
+        {
+          "name": "launcher-player-native-material-field-progresses",
+          "ok": true
+        },
+        {
+          "name": "launcher-player-native-render-publications-accepted",
+          "ok": true
+        },
+        {
+          "name": "23-launcher-player-water-swarm-ordinary-world-region-rendered",
+          "ok": true
+        },
+        {
+          "name": "player-playground-launcher-ordinary-F2-retires-scene",
+          "ok": true
+        },
+        {
+          "name": "launcher-play-native-course-and-actor-built",
+          "ok": true
+        },
+        {
+          "name": "launcher-play-native-and-articulated-physics-progress",
+          "ok": true
+        },
+        {
+          "name": "24-launcher-shared-play-session-ordinary-world-region-rendered",
+          "ok": true
+        },
+        {
+          "name": "play-session-launcher-ordinary-F2-retires-scene",
+          "ok": true
+        },
+        {
+          "name": "actor-sandbox-popup-ordinary-F2-retires-scene",
+          "ok": true
+        },
+        {
+          "name": "launcher-actor-sandbox-real-native-and-rig-progression",
+          "ok": false
+        },
+        {
+          "name": "actor-sandbox-launcher-ordinary-F2-retires-scene",
+          "ok": true
+        },
+        {
+          "name": "launcher-deepworks-four-native-planes",
+          "ok": true
+        },
+        {
+          "name": "launcher-deepworks-native-layer-and-source-progression",
+          "ok": true
+        },
+        {
+          "name": "launcher-deepworks-native-render-packets-accepted",
+          "ok": true
+        },
+        {
+          "name": "26-launcher-deepworks-district-ordinary-world-region-rendered",
+          "ok": true
+        },
+        {
+          "name": "deepworks-launcher-ordinary-F2-retires-scene",
+          "ok": true
+        },
+        {
+          "name": "launcher-feature-campaign-completed",
+          "ok": false
+        }
+      ],
+      "cold_launcher_ms": 11106.7193,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 100470.8474,
+      "failure": "Error: launcher-feature-campaign-completed\n    at check (file:///D:/a/cybersand/cybersand/tools/web/browser_smoke.mjs:49:108)\n    at runLauncherFeatureScenarios (file:///D:/a/cybersand/cybersand/tools/web/launcher_feature_scenarios.mjs:282:3)\n    at async file:///D:/a/cybersand/cybersand/tools/web/browser_smoke.mjs:285:5",
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 13486.921,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 130,
+            "median": 15.620000000000346,
+            "p95": 32.33999999999992,
+            "p99": 266.53999999999996,
+            "maximum": 4224.5599999999995
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        }
+      ],
+      "console_error_channel_entry_count": 0,
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15383016012/firefox-compat/report.json",
+      "sha256": "72fe04b282bdf769b3f9bda526519f660993592fd4989a84af197e3dfde90873",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 24435.052000000003,
+      "cold_startup_scope": "Observer plus explicitly requested private qualification probes; not ordinary owner startup",
+      "warm_launcher_ms": 8867.27519999999,
+      "warm_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "launcher_to_workbench_ms": 13402.371900000006,
+      "elapsed_ms": 117415.95000000001,
+      "single_brush_click": {
+        "released_ms": 74493.38,
+        "observed_ms": 76906.32,
+        "native_revision": 199,
+        "submitted_revision": 199,
+        "submitted_serial": 3,
+        "release_to_submission_and_two_raf_upper_bound_ms": 2412.9400000000023,
+        "scope": "Real pointer release through native revision and CPU render submission, then two browser RAF callbacks; 500 ms state sampling, not a GPU fence or physical display measurement"
+      },
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 29521.8501,
+          "fps": 2,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 425,
+            "median": 15.6200000000008,
+            "p95": 31.840000000000146,
+            "p99": 439.40000000000146,
+            "maximum": 5418.32
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 144703488,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        },
+        {
+          "label": "warm-launcher",
+          "elapsed_ms": 117242.0754,
+          "fps": 2,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 84,
+            "median": 15.639999999999418,
+            "p95": 33.02000000000044,
+            "p99": 2982.279999999999,
+            "maximum": 4034
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        },
+        {
+          "label": "running-progression",
+          "elapsed_ms": 100544.8291,
+          "fps": 13,
+          "native": {
+            "backend": "native-phased",
+            "error": "",
+            "failed": false,
+            "generation": 2,
+            "moves": 1339,
+            "paused": false,
+            "render_revision": 1603,
+            "render_tick": 170,
+            "simulation_revision": 1604,
+            "tick": 171,
+            "tick_ms": 11.68,
+            "ticks_per_second": 27.2433168738294,
+            "worker_capacity": 1,
+            "workers_requested": 1
+          },
+          "frame_time_ms": {
+            "samples": 83,
+            "median": 78.44000000000233,
+            "p95": 107.27999999999884,
+            "p99": 110.05999999999767,
+            "maximum": 130.08000000000175
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 250085376,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        }
+      ],
+      "console_error_channel_entry_count": 20,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 108434.2869
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 108455.57890000001
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15383016012/goblin-firefox-compat/report.json",
+      "sha256": "634e4ea032e6fed942223de879963928682fbc433bde67dd080df4cef5cb21f0",
+      "status": "passed",
+      "scope": "isolated-goblin-control-campaign",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "isolated-goblin-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "goblin-exclusive-disposable-filesystem-admitted",
+          "ok": true
+        },
+        {
+          "name": "goblin-control-budget-completed",
+          "ok": true
+        },
+        {
+          "name": "goblin-original-browser-transcript-downloaded",
+          "ok": true
+        },
+        {
+          "name": "goblin-independent-original-transcript-verifier",
+          "ok": true
+        },
+        {
+          "name": "goblin-no-persistent-area-database-opened",
+          "ok": true
+        },
+        {
+          "name": "goblin-exit-recreates-normal-product-page",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 43368.6813,
+      "page_errors": [],
+      "selected_observations": [],
+      "console_error_channel_entry_count": 6,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 34506.232299999996
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 34509.7894
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15383016012/persistence-firefox-compat/report.json",
+      "sha256": "244530fa3a758ae78586cfa85d21c03ddba907336bd6c9d3379cd6e563b6ee0b",
+      "status": "passed",
+      "scope": "ordinary-persistent-areas",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "three-native-areas-opened-from-durable-profile",
+          "ok": true
+        },
+        {
+          "name": "persistent-profile-is-separated-by-runtime",
+          "ok": true
+        },
+        {
+          "name": "persistent-canvas-visible",
+          "ok": true
+        },
+        {
+          "name": "persistent-native-game-time-progresses",
+          "ok": true
+        },
+        {
+          "name": "native-profile-acknowledges-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "resident-area-travel-retains-authoritative-time",
+          "ok": true
+        },
+        {
+          "name": "fresh-wasm-session-restores-native-profile",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-a",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-b",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-c",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 9585.7101,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 134930.3163,
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 10913.6877,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 106,
+            "median": 15.639999999999873,
+            "p95": 31.779999999999973,
+            "p99": 32.75999999999999,
+            "maximum": 7120.0199999999995
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        }
+      ],
+      "console_error_channel_entry_count": 18,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 88754.00200000001
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 88768.1768
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15383016012/plain-host-firefox-compat/report.json",
+      "sha256": "763401c3ec6449c1c1cb5cf2531e41692a7e885c8cd444357e2048de1d649f52",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "compatibility-works-without-isolation-headers",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 9890.3212,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "warm_launcher_ms": 8779.584499999997,
+      "warm_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "launcher_to_workbench_ms": 11835.631599999999,
+      "elapsed_ms": 54369.085600000006,
+      "single_brush_click": {
+        "released_ms": 23540,
+        "observed_ms": 24186,
+        "native_revision": 199,
+        "submitted_revision": 199,
+        "submitted_serial": 3,
+        "release_to_submission_and_two_raf_upper_bound_ms": 646,
+        "scope": "Real pointer release through native revision and CPU render submission, then two browser RAF callbacks; 500 ms state sampling, not a GPU fence or physical display measurement"
+      },
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 11368.450599999998,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 98,
+            "median": 15.639999999999986,
+            "p95": 32.15999999999997,
+            "p99": 3096.3000000000006,
+            "maximum": 4087.699999999999
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        },
+        {
+          "label": "warm-launcher",
+          "elapsed_ms": 54258.3131,
+          "fps": 6,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 83,
+            "median": 15.639999999999418,
+            "p95": 32.220000000001164,
+            "p99": 2969.8600000000006,
+            "maximum": 3961.5
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        },
+        {
+          "label": "running-progression",
+          "elapsed_ms": 37021.707200000004,
+          "fps": 14,
+          "native": {
+            "backend": "native-phased",
+            "error": "",
+            "failed": false,
+            "generation": 2,
+            "moves": 1431,
+            "paused": false,
+            "render_revision": 1590,
+            "render_tick": 157,
+            "simulation_revision": 1591,
+            "tick": 158,
+            "tick_ms": 12,
+            "ticks_per_second": 26.9784172661871,
+            "worker_capacity": 1,
+            "workers_requested": 1
+          },
+          "frame_time_ms": {
+            "samples": 84,
+            "median": 70.86000000000058,
+            "p95": 106.97999999999956,
+            "p99": 125.36000000000058,
+            "maximum": 141.59999999999854
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 250085376,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        }
+      ],
+      "console_error_channel_entry_count": 20,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 45527.1661
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 45537.3603
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15382691209/extended-firefox-compat-advanced-tools/report.json",
+      "sha256": "1969c1af46e63fa53072b707c6eacefbbd3cd9b1758540bc1807eef0bb784483",
+      "status": "failed",
+      "scope": "ordinary-architecture-composition; basic interaction explicitly omitted",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "advanced-gentek-catalogue-five-real-style-cards",
+          "ok": true
+        },
+        {
+          "name": "advanced-portable-download-advanced-gentek-project.json",
+          "ok": true
+        },
+        {
+          "name": "advanced-gentek-authored-composition-is-explicit",
+          "ok": true
+        },
+        {
+          "name": "advanced-gentek-three-native-modules-installed",
+          "ok": true
+        },
+        {
+          "name": "advanced-architecture-unexecuted-proposal",
+          "ok": true
+        },
+        {
+          "name": "advanced-architecture-preview-preserves-native-source",
+          "ok": true
+        },
+        {
+          "name": "advanced-architecture-actual-native-readback",
+          "ok": true
+        },
+        {
+          "name": "advanced-portable-download-advanced-architecture-session.json",
+          "ok": true
+        },
+        {
+          "name": "advanced-architecture-document-retains-native-receipt",
+          "ok": true
+        },
+        {
+          "name": "advanced-architecture-import-does-not-promote-historical-execution",
+          "ok": true
+        },
+        {
+          "name": "advanced-wave-native-law-acknowledged",
+          "ok": true
+        },
+        {
+          "name": "advanced-wave-ordinary-pointer-adds-real-water",
+          "ok": true
+        },
+        {
+          "name": "advanced-wave-native-water-progresses-and-conserves-quantity",
+          "ok": true
+        },
+        {
+          "name": "advanced-ambient-three-authored-actors",
+          "ok": true
+        },
+        {
+          "name": "advanced-actor-passive-handoff-available",
+          "ok": true
+        },
+        {
+          "name": "advanced-actor-live-controller-handoff-preserves-native-bodies",
+          "ok": true
+        },
+        {
+          "name": "advanced-ambient-native-physical-bodies-published",
+          "ok": true
+        },
+        {
+          "name": "advanced-ambient-actual-rapier-progression",
+          "ok": true
+        },
+        {
+          "name": "advanced-ambient-controller-remains-procedural",
+          "ok": true
+        },
+        {
+          "name": "advanced-art-browser-starts-with-local-json",
+          "ok": true
+        },
+        {
+          "name": "advanced-art-direct-json-changes-existing-native-world",
+          "ok": true
+        },
+        {
+          "name": "advanced-art-offline-native-examples-available",
+          "ok": true
+        },
+        {
+          "name": "advanced-art-offline-proposal-preview-does-not-write",
+          "ok": true
+        },
+        {
+          "name": "advanced-art-approved-stage-preserves-native-owner",
+          "ok": true
+        },
+        {
+          "name": "advanced-portable-download-advanced-art-original-traffic.jsonl",
+          "ok": true
+        },
+        {
+          "name": "advanced-art-original-audit-confirms-native-direct-and-staged-work",
+          "ok": true
+        },
+        {
+          "name": "advanced-art-offline-route-sends-no-provider-request",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 14216.719300000002,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "launcher_to_workbench_ms": 17988.4372,
+      "elapsed_ms": 412473.50169999996,
+      "failure": "page.waitForFunction: Timeout 90000ms exceeded.\n    at waitState (D:\\a\\cybersand\\cybersand\\tools\\web\\browser_smoke.mjs:119:71)\n    at runAdvancedFeatureScenarios (D:\\a\\cybersand\\cybersand\\tools\\web\\modern_feature_scenarios.mjs:724:9)\n    at async file:///D:/a/cybersand/cybersand/tools/web/browser_smoke.mjs:545:36",
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 16312.8693,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 130,
+            "median": 15.639999999999873,
+            "p95": 41.100000000000364,
+            "p99": 78.75999999999976,
+            "maximum": 10640.560000000001
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        }
+      ],
+      "console_error_channel_entry_count": 1,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "Failed to save IDB file system: undefined",
+          "phase": "advanced-local-art-native-authoring",
+          "elapsed_ms": 317858.4571
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15381887347/chromium-threaded/report.json",
+      "sha256": "b139144492dddd7bc6be7e2980a24955bac45af3503e07207bc18ad4e0184f76",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "43fec639831d41722340211bcd3ba4d277b13e3e7b01fa70a955f7b673de0f6d",
+      "profile": "threaded",
+      "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 7606.111293,
+      "cold_startup_scope": "Observer plus explicitly requested private qualification probes; not ordinary owner startup",
+      "warm_launcher_ms": 7802.846787999995,
+      "warm_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "launcher_to_workbench_ms": 6197.034846999999,
+      "elapsed_ms": 186581.958218,
+      "single_brush_click": {
+        "released_ms": 43099.86,
+        "observed_ms": 45635.325,
+        "native_revision": 199,
+        "submitted_revision": 199,
+        "submitted_serial": 3,
+        "release_to_submission_and_two_raf_upper_bound_ms": 2535.4649999999965,
+        "scope": "Real pointer release through native revision and CPU render submission, then two browser RAF callbacks; 500 ms state sampling, not a GPU fence or physical display measurement"
+      },
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 8005.7302819999995,
+          "fps": 7,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 210,
+            "median": 16.664999999999964,
+            "p95": 83.32999999999993,
+            "p99": 116.66,
+            "maximum": 2549.8999999999996
+          },
+          "workers_created": 32,
+          "workers_active": 32,
+          "pthread_pool": {
+            "running": 4,
+            "unused": 28,
+            "finished": 8,
+            "pthreads": 4
+          },
+          "wasm_linear_memory_bytes": 173670400,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        },
+        {
+          "label": "warm-launcher",
+          "elapsed_ms": 186200.96250800003,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 213,
+            "median": 16.664999999999964,
+            "p95": 49.99499999999989,
+            "p99": 99.99499999999989,
+            "maximum": 1449.9400000000005
+          },
+          "workers_created": 32,
+          "workers_active": 32,
+          "pthread_pool": {
+            "running": 4,
+            "unused": 28,
+            "finished": 0,
+            "pthreads": 4
+          },
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        },
+        {
+          "label": "running-progression",
+          "elapsed_ms": 109498.73905399999,
+          "fps": 2,
+          "native": {
+            "backend": "native-phased",
+            "error": "",
+            "failed": false,
+            "generation": 2,
+            "moves": 1370,
+            "paused": false,
+            "render_revision": 1480,
+            "render_tick": 47,
+            "simulation_revision": 1481,
+            "tick": 48,
+            "tick_ms": 2.949888,
+            "ticks_per_second": 4.70616287715974,
+            "worker_capacity": 4,
+            "workers_requested": 0
+          },
+          "frame_time_ms": {
+            "samples": 26,
+            "median": 416.65499999999884,
+            "p95": 449.9799999999959,
+            "p99": 449.9800000000105,
+            "maximum": 449.9850000000006
+          },
+          "workers_created": 32,
+          "workers_active": 32,
+          "pthread_pool": {
+            "running": 8,
+            "unused": 24,
+            "finished": 24,
+            "pthreads": 8
+          },
+          "wasm_linear_memory_bytes": 300154880,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        }
+      ],
+      "console_error_channel_entry_count": 0,
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15381887347/goblin-chromium-threaded/report.json",
+      "sha256": "4a603701b039c34d7d559a9bb3d18ede518e8388fa9ee98a8c759393c0cd0135",
+      "status": "passed",
+      "scope": "isolated-goblin-control-campaign",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "43fec639831d41722340211bcd3ba4d277b13e3e7b01fa70a955f7b673de0f6d",
+      "profile": "threaded",
+      "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "isolated-goblin-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "goblin-exclusive-disposable-filesystem-admitted",
+          "ok": true
+        },
+        {
+          "name": "goblin-control-budget-completed",
+          "ok": true
+        },
+        {
+          "name": "goblin-original-browser-transcript-downloaded",
+          "ok": true
+        },
+        {
+          "name": "goblin-independent-original-transcript-verifier",
+          "ok": true
+        },
+        {
+          "name": "goblin-no-persistent-area-database-opened",
+          "ok": true
+        },
+        {
+          "name": "goblin-exit-recreates-normal-product-page",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 64738.017353,
+      "page_errors": [],
+      "selected_observations": [],
+      "console_error_channel_entry_count": 0,
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15381887347/persistence-chromium-threaded/report.json",
+      "sha256": "c1f45deb5a3aff609d2c4622b40d65e6c7c6c34bc824a8538287e8bdb0201335",
+      "status": "passed",
+      "scope": "ordinary-persistent-areas",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "43fec639831d41722340211bcd3ba4d277b13e3e7b01fa70a955f7b673de0f6d",
+      "profile": "threaded",
+      "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "three-native-areas-opened-from-durable-profile",
+          "ok": true
+        },
+        {
+          "name": "persistent-profile-is-separated-by-runtime",
+          "ok": true
+        },
+        {
+          "name": "persistent-canvas-visible",
+          "ok": true
+        },
+        {
+          "name": "persistent-native-game-time-progresses",
+          "ok": true
+        },
+        {
+          "name": "native-profile-acknowledges-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "resident-area-travel-retains-authoritative-time",
+          "ok": true
+        },
+        {
+          "name": "fresh-wasm-session-restores-native-profile",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-a",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-b",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-c",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 6756.072543,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 206635.02328599998,
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 7076.733612,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 212,
+            "median": 16.664999999999964,
+            "p95": 49.995000000000005,
+            "p99": 116.65999999999997,
+            "maximum": 2233.25
+          },
+          "workers_created": 32,
+          "workers_active": 32,
+          "pthread_pool": {
+            "running": 4,
+            "unused": 28,
+            "finished": 0,
+            "pthreads": 4
+          },
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        }
+      ],
+      "console_error_channel_entry_count": 0,
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15381887347/plain-host-chromium-threaded/report.json",
+      "sha256": "f6f5e7102957ef9ceed7cd4e5e2230646417f033eed6a4580cb7799ef6ad7a6f",
+      "status": "expected-refusal",
+      "scope": "threaded-required-isolation-refusal",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "43fec639831d41722340211bcd3ba4d277b13e3e7b01fa70a955f7b673de0f6d",
+      "profile": "threaded",
+      "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "threaded-required-isolation-refused-before-application",
+          "ok": true
+        },
+        {
+          "name": "no-unhandled-browser-exception-on-expected-refusal",
+          "ok": true
+        }
+      ],
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 484.974789,
+      "page_errors": [],
+      "selected_observations": [],
+      "console_error_channel_entry_count": 1,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "Error\nThe following features required to run Godot projects on the Web are missing:\nCross-Origin Isolation - Check that the web server configuration sends the correct headers.\nSharedArrayBuffer - Check that the web server configuration sends the correct headers.",
+          "phase": "startup",
+          "elapsed_ms": 201.94049199999998
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15381013208/extended-firefox-compat-tools/report.json",
+      "sha256": "085e5e8797d089052b93df336625580fb642001e19f1df6b8605b57a0b5750bd",
+      "status": "passed",
+      "scope": "ordinary-generators-materials-strata; basic interaction explicitly omitted",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "modern-generated-world-source-qualified",
+          "ok": true
+        },
+        {
+          "name": "modern-generated-world-simulates",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-three-independent-native-decorative-owners",
+          "ok": true
+        },
+        {
+          "name": "portable-modern-download-modern-strata-start.cybersand",
+          "ok": true
+        },
+        {
+          "name": "modern-native-canvas-addressable",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-pointer-edits-native-rear-plane",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-rear-edit-preserves-play-and-other-planes",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-actual-physical-body-published",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-piloted-rapier-body-progresses",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-native-consumed-and-presented-body-progresses",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-decorative-planes-remain-static",
+          "ok": true
+        },
+        {
+          "name": "modern-strata-original-four-plane-scene-restored",
+          "ok": true
+        },
+        {
+          "name": "modern-material-catalogue-search-visible",
+          "ok": true
+        },
+        {
+          "name": "modern-audition-live-native-capability",
+          "ok": true
+        },
+        {
+          "name": "modern-audition-visible-field-bound-to-capability",
+          "ok": true
+        },
+        {
+          "name": "modern-audition-changes-existing-native-world",
+          "ok": true
+        },
+        {
+          "name": "modern-audition-profile-name-editable",
+          "ok": true
+        },
+        {
+          "name": "portable-modern-download-modern-material-profile.json",
+          "ok": true
+        },
+        {
+          "name": "modern-audition-profile-retains-web-runtime-identity",
+          "ok": true
+        },
+        {
+          "name": "modern-audition-reset-native-effective-default",
+          "ok": true
+        },
+        {
+          "name": "modern-audition-import-does-not-silently-apply",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 14389.7563,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "warm_launcher_ms": 22828.590799999947,
+      "warm_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "launcher_to_workbench_ms": 19928.0743,
+      "elapsed_ms": 290849.33160000003,
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 16582.4032,
+          "fps": 2,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 110,
+            "median": 15.6400000000001,
+            "p95": 32.20000000000027,
+            "p99": 62.460000000000036,
+            "maximum": 11026.86
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        },
+        {
+          "label": "warm-launcher",
+          "elapsed_ms": 290322.5541,
+          "fps": 42,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 435,
+            "median": 19.119999999995343,
+            "p95": 35.39999999999418,
+            "p99": 48.83999999999651,
+            "maximum": 7637.720000000001
+          },
+          "workers_created": 0,
+          "workers_active": 0,
+          "pthread_pool": null,
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        }
+      ],
+      "console_error_channel_entry_count": 409,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 267555.8644
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 267679.1716
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15380534258/firefox-threaded/report.json",
+      "sha256": "88ee5a6d28e6b0546e3f788415eb9cb64c838ce9f2171ac74fb4b69b666f888f",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "43fec639831d41722340211bcd3ba4d277b13e3e7b01fa70a955f7b673de0f6d",
+      "profile": "threaded",
+      "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 23828.6878,
+      "cold_startup_scope": "Observer plus explicitly requested private qualification probes; not ordinary owner startup",
+      "warm_launcher_ms": 21940.986699999994,
+      "warm_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "launcher_to_workbench_ms": 21219.733199999995,
+      "elapsed_ms": 129801.1885,
+      "single_brush_click": {
+        "released_ms": 78366.58,
+        "observed_ms": 79055.72,
+        "native_revision": 199,
+        "submitted_revision": 199,
+        "submitted_serial": 3,
+        "release_to_submission_and_two_raf_upper_bound_ms": 689.1399999999994,
+        "scope": "Real pointer release through native revision and CPU render submission, then two browser RAF callbacks; 500 ms state sampling, not a GPU fence or physical display measurement"
+      },
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 26624.4035,
+          "fps": 2,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 246,
+            "median": 15.620000000000346,
+            "p95": 49.11999999999989,
+            "p99": 549.3400000000001,
+            "maximum": 13496.1
+          },
+          "workers_created": 32,
+          "workers_active": 32,
+          "pthread_pool": {
+            "running": 4,
+            "unused": 28,
+            "finished": 8,
+            "pthreads": 4
+          },
+          "wasm_linear_memory_bytes": 173670400,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        },
+        {
+          "label": "warm-launcher",
+          "elapsed_ms": 129533.5212,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 285,
+            "median": 15.62000000000262,
+            "p95": 95.97999999999956,
+            "p99": 525.8600000000006,
+            "maximum": 7450.340000000004
+          },
+          "workers_created": 32,
+          "workers_active": 32,
+          "pthread_pool": {
+            "running": 4,
+            "unused": 28,
+            "finished": 0,
+            "pthreads": 4
+          },
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        },
+        {
+          "label": "running-progression",
+          "elapsed_ms": 96279.5325,
+          "fps": 10,
+          "native": {
+            "backend": "native-phased",
+            "error": "",
+            "failed": false,
+            "generation": 2,
+            "moves": 1431,
+            "paused": false,
+            "render_revision": 1575,
+            "render_tick": 142,
+            "simulation_revision": 1575,
+            "tick": 142,
+            "tick_ms": 14.660096,
+            "ticks_per_second": 21.1134577839711,
+            "worker_capacity": 4,
+            "workers_requested": 0
+          },
+          "frame_time_ms": {
+            "samples": 69,
+            "median": 94.17999999999302,
+            "p95": 125.52000000000407,
+            "p99": 141.22000000000116,
+            "maximum": 157.31999999999243
+          },
+          "workers_created": 32,
+          "workers_active": 32,
+          "pthread_pool": {
+            "running": 8,
+            "unused": 24,
+            "finished": 22,
+            "pthreads": 8
+          },
+          "wasm_linear_memory_bytes": 300154880,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        }
+      ],
+      "console_error_channel_entry_count": 20,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 108635.2761
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 108651.3423
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15380534258/goblin-firefox-threaded/report.json",
+      "sha256": "7ebe754c1e43a7a75321500982f56a665c5d543e302b41769564f3f1ff073f04",
+      "status": "passed",
+      "scope": "isolated-goblin-control-campaign",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "43fec639831d41722340211bcd3ba4d277b13e3e7b01fa70a955f7b673de0f6d",
+      "profile": "threaded",
+      "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "isolated-goblin-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "goblin-exclusive-disposable-filesystem-admitted",
+          "ok": true
+        },
+        {
+          "name": "goblin-control-budget-completed",
+          "ok": true
+        },
+        {
+          "name": "goblin-original-browser-transcript-downloaded",
+          "ok": true
+        },
+        {
+          "name": "goblin-independent-original-transcript-verifier",
+          "ok": true
+        },
+        {
+          "name": "goblin-no-persistent-area-database-opened",
+          "ok": true
+        },
+        {
+          "name": "goblin-exit-recreates-normal-product-page",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 79183.0899,
+      "page_errors": [],
+      "selected_observations": [],
+      "console_error_channel_entry_count": 6,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 59193.616299999994
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 59203.252799999995
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15380534258/persistence-firefox-threaded/report.json",
+      "sha256": "8a6f84017f2f14e4112d3ecd30de256561af5e451e9df7a4a2bd5c160909d758",
+      "status": "passed",
+      "scope": "ordinary-persistent-areas",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "43fec639831d41722340211bcd3ba4d277b13e3e7b01fa70a955f7b673de0f6d",
+      "profile": "threaded",
+      "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "three-native-areas-opened-from-durable-profile",
+          "ok": true
+        },
+        {
+          "name": "persistent-profile-is-separated-by-runtime",
+          "ok": true
+        },
+        {
+          "name": "persistent-canvas-visible",
+          "ok": true
+        },
+        {
+          "name": "persistent-native-game-time-progresses",
+          "ok": true
+        },
+        {
+          "name": "native-profile-acknowledges-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "resident-area-travel-retains-authoritative-time",
+          "ok": true
+        },
+        {
+          "name": "fresh-wasm-session-restores-native-profile",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-a",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-b",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-c",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 19790.0746,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 210797.3225,
+      "page_errors": [],
+      "selected_observations": [
+        {
+          "label": "cold-launcher",
+          "elapsed_ms": 21549.9877,
+          "fps": 1,
+          "native": null,
+          "frame_time_ms": {
+            "samples": 291,
+            "median": 15.620000000000346,
+            "p95": 62.5,
+            "p99": 288,
+            "maximum": 7412.880000000001
+          },
+          "workers_created": 32,
+          "workers_active": 32,
+          "pthread_pool": {
+            "running": 4,
+            "unused": 28,
+            "finished": 0,
+            "pthreads": 4
+          },
+          "wasm_linear_memory_bytes": 120586240,
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)"
+        }
+      ],
+      "console_error_channel_entry_count": 18,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 135426.18240000002
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 135446.0528
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15380534258/plain-host-firefox-threaded/report.json",
+      "sha256": "0427d978a48b531153e45ded6a718d841316eb819bc977e4b3000add86b4ca3f",
+      "status": "expected-refusal",
+      "scope": "threaded-required-isolation-refusal",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "43fec639831d41722340211bcd3ba4d277b13e3e7b01fa70a955f7b673de0f6d",
+      "profile": "threaded",
+      "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "threaded-required-isolation-refused-before-application",
+          "ok": true
+        },
+        {
+          "name": "no-unhandled-browser-exception-on-expected-refusal",
+          "ok": true
+        }
+      ],
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "elapsed_ms": 2636.8624,
+      "page_errors": [],
+      "selected_observations": [],
+      "console_error_channel_entry_count": 1,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "Error\nThe following features required to run Godot projects on the Web are missing:\nCross-Origin Isolation - Check that the web server configuration sends the correct headers.\nSharedArrayBuffer - Check that the web server configuration sends the correct headers.",
+          "phase": "startup",
+          "elapsed_ms": 2200.6846
+        }
+      ],
+      "console_gate_note": "Original report distinguishes engine/runtime errors from browser graphics warnings and intentionally recorded refusal/teardown messages; final check names/status and unmodified raw report are authoritative."
+    },
+    {
+      "path": "checkpoint9-15383726560/extended-firefox-compat-persistence-adversarial/report.json",
+      "sha256": "dd5dc8ee706439342ed79f866f42383bfd90f8595e1fa1064bb03eb78fabfd37",
+      "status": "passed",
+      "scope": "ordinary-two-tab-profile-exclusion-and-transfer",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "exclusive-owner-opens-native-profile",
+          "ok": true
+        },
+        {
+          "name": "exclusive-owner-initial-native-progress",
+          "ok": true
+        },
+        {
+          "name": "exclusive-owner-initial-save-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "second-tab-profile-open-fails-closed",
+          "ok": true
+        },
+        {
+          "name": "second-tab-does-not-adopt-or-regenerate-persistent-areas",
+          "ok": true
+        },
+        {
+          "name": "contending-tab-cannot-change-live-owner",
+          "ok": true
+        },
+        {
+          "name": "contending-tab-cannot-change-durable-area-records",
+          "ok": true
+        },
+        {
+          "name": "exclusive-owner-during-contention-native-progress",
+          "ok": true
+        },
+        {
+          "name": "exclusive-owner-second-save-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "released-profile-opens-in-original-contending-tab",
+          "ok": true
+        },
+        {
+          "name": "lease-transfer-preserves-exact-native-checkpoint-a",
+          "ok": true
+        },
+        {
+          "name": "lease-transfer-preserves-exact-native-checkpoint-b",
+          "ok": true
+        },
+        {
+          "name": "lease-transfer-preserves-exact-native-checkpoint-c",
+          "ok": true
+        },
+        {
+          "name": "new-exclusive-owner-native-progress",
+          "ok": true
+        },
+        {
+          "name": "new-exclusive-owner-save-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "contender-reports-only-the-expected-refusal-warning",
+          "ok": true
+        },
+        {
+          "name": "contender-has-no-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "contender-has-no-engine-errors",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "selected_observations": [],
+      "elapsed_ms": 147197.07330000002,
+      "page_errors": [],
+      "cold_launcher_ms": 10589.3802,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "console_error_channel_entry_count": 2,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "WARNING: PERSISTENT_AREAS_REFUSED: This persistent profile is open in another browser tab.",
+          "phase": "persistent-contender",
+          "page": "contender",
+          "elapsed_ms": 77602.787,
+          "expected_refusal": true
+        },
+        {
+          "type": "error",
+          "text": "   at: push_warning (core/variant/variant_utility.cpp:1033)",
+          "phase": "persistent-contender",
+          "page": "contender",
+          "elapsed_ms": 77602.8763,
+          "expected_refusal": true
+        }
+      ]
+    },
+    {
+      "path": "checkpoint9-15383092521/extended-firefox-compat-envelopes/report.json",
+      "sha256": "62283d4bd94b01547049348a9b28a6e1470aa64b1ce3cc115d963f1d16744a93",
+      "status": "failed",
+      "scope": "ordinary-1024-2048-world-envelopes; basic interaction explicitly omitted",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-1024-native-generator-installed",
+          "ok": true
+        },
+        {
+          "name": "ordinary-1024-pointer-paints-native-world",
+          "ok": true
+        },
+        {
+          "name": "ordinary-1024-native-simulation-progresses",
+          "ok": true
+        }
+      ],
+      "selected_observations": [],
+      "elapsed_ms": 795096.6623,
+      "failure": "page.waitForFunction: Timeout 600000ms exceeded.\n    at runWorldEnvelopeScenarios (D:\\a\\cybersand\\cybersand\\tools\\web\\modern_feature_scenarios.mjs:766:16)\n    at async file:///D:/a/cybersand/cybersand/tools/web/browser_smoke.mjs:547:31",
+      "page_errors": [],
+      "cold_launcher_ms": 14645.084799999999,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "console_error_channel_entry_count": 0,
+      "console_error_channel_excerpt": []
+    },
+    {
+      "path": "checkpoint9-15382697282/extended-firefox-compat-persistent-backup/report.json",
+      "sha256": "ccb2c4b454b1bde3ae0c4c74f394ad07e9238f1e0495e0060badf84d77d2debb",
+      "status": "passed",
+      "scope": "ordinary-native-checkpoint-download-independent-restore",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+      "has_local_changes": false,
+      "application_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+      "profile": "compat",
+      "native_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "backup-original-opened-healthy",
+          "ok": true
+        },
+        {
+          "name": "backup-starts-in-default-native-profile",
+          "ok": true
+        },
+        {
+          "name": "backup-original-evolved-native-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-checkpoint-download-is-original-bounded-bytes",
+          "ok": true
+        },
+        {
+          "name": "downloaded-checkpoint-contains-evolved-native-state",
+          "ok": true
+        },
+        {
+          "name": "ordinary-corrupt-checkpoint-refused-before-world-adoption",
+          "ok": true
+        },
+        {
+          "name": "backup-independent-copy-opened-healthy",
+          "ok": true
+        },
+        {
+          "name": "ordinary-checkpoint-import-creates-independent-profile",
+          "ok": true
+        },
+        {
+          "name": "checkpoint-import-preserves-exact-native-record-a",
+          "ok": true
+        },
+        {
+          "name": "checkpoint-import-preserves-exact-native-record-b",
+          "ok": true
+        },
+        {
+          "name": "checkpoint-import-preserves-exact-native-record-c",
+          "ok": true
+        },
+        {
+          "name": "backup-independent-copy-evolved-native-progress",
+          "ok": true
+        },
+        {
+          "name": "independent-checkpoint-copy-actually-advances",
+          "ok": true
+        },
+        {
+          "name": "backup-copy-continued-after-new-vm-healthy",
+          "ok": true
+        },
+        {
+          "name": "fresh-vm-restores-imported-profile-bookmark",
+          "ok": true
+        },
+        {
+          "name": "checkpoint-reload-preserves-copy-record-a",
+          "ok": true
+        },
+        {
+          "name": "checkpoint-reload-preserves-copy-record-b",
+          "ok": true
+        },
+        {
+          "name": "checkpoint-reload-preserves-copy-record-c",
+          "ok": true
+        },
+        {
+          "name": "backup-original-profile-reopened-healthy",
+          "ok": true
+        },
+        {
+          "name": "default-profile-selection-remains-independent",
+          "ok": true
+        },
+        {
+          "name": "checkpoint-transport-retains-original-record-a",
+          "ok": true
+        },
+        {
+          "name": "checkpoint-transport-retains-original-record-b",
+          "ok": true
+        },
+        {
+          "name": "checkpoint-transport-retains-original-record-c",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "selected_observations": [],
+      "elapsed_ms": 195862.6512,
+      "page_errors": [],
+      "cold_launcher_ms": 10422.0928,
+      "cold_startup_scope": "Read-only observer, with no private qualification Worlds",
+      "console_error_channel_entry_count": 26,
+      "console_error_channel_excerpt": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 118996.32810000001
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "phase": "intentional-reload",
+          "elapsed_ms": 119012.9796
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15385045494,
+      "name": "native-authority-parity-1",
+      "size_in_bytes": 11432,
+      "digest": "sha256:bdde5ac62268e8a5335a8f3026db1725d408c934e4741b82eaa7a34811f746dc",
+      "path": "checkpoint9-15385045494.zip",
+      "sha256": "bdde5ac62268e8a5335a8f3026db1725d408c934e4741b82eaa7a34811f746dc"
+    },
+    {
+      "id": 15384300634,
+      "name": "web-chromium-compat-1",
+      "size_in_bytes": 3894420,
+      "digest": "sha256:ecb918a18792d5dd8aaffd7a6099a0f7aaa3daabccf082ff65e89cdc0419f2bc",
+      "path": "checkpoint9-15384300634.zip",
+      "sha256": "ecb918a18792d5dd8aaffd7a6099a0f7aaa3daabccf082ff65e89cdc0419f2bc"
+    },
+    {
+      "id": 15384240352,
+      "name": "web-extended-chromium-threaded-tools-1",
+      "size_in_bytes": 6676774,
+      "digest": "sha256:1884f20214f8aa9982c070dca7e3f6acbd814fbb6b37c1bdfa3a70964db77471",
+      "path": "checkpoint9-15384240352.zip",
+      "sha256": "1884f20214f8aa9982c070dca7e3f6acbd814fbb6b37c1bdfa3a70964db77471"
+    },
+    {
+      "id": 15383845044,
+      "name": "web-extended-firefox-compat-launcher-features-1",
+      "size_in_bytes": 4709166,
+      "digest": "sha256:541372f99c863ec3174200df64f754d8173b08263c5a6f5565fdecb72ad49b8d",
+      "path": "checkpoint9-15383845044.zip",
+      "sha256": "541372f99c863ec3174200df64f754d8173b08263c5a6f5565fdecb72ad49b8d"
+    },
+    {
+      "id": 15383016012,
+      "name": "web-firefox-windows-compat-1",
+      "size_in_bytes": 4712552,
+      "digest": "sha256:a7ecf004080d13ffb1b8a370ca96d05c8b5699302cac7751163c103602fd33b0",
+      "path": "checkpoint9-15383016012.zip",
+      "sha256": "a7ecf004080d13ffb1b8a370ca96d05c8b5699302cac7751163c103602fd33b0"
+    },
+    {
+      "id": 15382691209,
+      "name": "web-extended-firefox-compat-advanced-tools-1",
+      "size_in_bytes": 9809906,
+      "digest": "sha256:94b2444075f125c0f0871185f4e15b6047b13f8daa0257f6412c1b0e29ed878e",
+      "path": "checkpoint9-15382691209.zip",
+      "sha256": "94b2444075f125c0f0871185f4e15b6047b13f8daa0257f6412c1b0e29ed878e"
+    },
+    {
+      "id": 15381887347,
+      "name": "web-chromium-threaded-1",
+      "size_in_bytes": 3153054,
+      "digest": "sha256:3321586ea8472a0b523fc048fa37e96306b2aafef1141fcf6dcfbf415d97122b",
+      "path": "checkpoint9-15381887347.zip",
+      "sha256": "3321586ea8472a0b523fc048fa37e96306b2aafef1141fcf6dcfbf415d97122b"
+    },
+    {
+      "id": 15381013208,
+      "name": "web-extended-firefox-compat-tools-1",
+      "size_in_bytes": 8313903,
+      "digest": "sha256:a9993430ffe73f51fccb677837db4e7653d2f209973af82f85cfed9604f7bbf2",
+      "path": "checkpoint9-15381013208.zip",
+      "sha256": "a9993430ffe73f51fccb677837db4e7653d2f209973af82f85cfed9604f7bbf2"
+    },
+    {
+      "id": 15380534258,
+      "name": "web-firefox-windows-threaded-1",
+      "size_in_bytes": 3769034,
+      "digest": "sha256:70a3736a8e7e5ebbc85e7326832aaad50bf29f0579b6546664a18206b1df4e36",
+      "path": "checkpoint9-15380534258.zip",
+      "sha256": "70a3736a8e7e5ebbc85e7326832aaad50bf29f0579b6546664a18206b1df4e36"
+    },
+    {
+      "id": 15383726560,
+      "name": "web-extended-firefox-compat-persistence-adversarial-1",
+      "size_in_bytes": 3466128,
+      "digest": "sha256:9e7d388f01926bb35986da0fbb2173e453944fbc6c9d0568f5e10393a24d0bb8",
+      "path": "checkpoint9-15383726560.zip",
+      "sha256": "9e7d388f01926bb35986da0fbb2173e453944fbc6c9d0568f5e10393a24d0bb8"
+    },
+    {
+      "id": 15383092521,
+      "name": "web-extended-firefox-compat-envelopes-1",
+      "size_in_bytes": 3852881,
+      "digest": "sha256:ba56f7a667efffe1fbf34b2feee8a7b579021f95345dd44e3ad7a5bffc228bb2",
+      "path": "checkpoint9-15383092521.zip",
+      "sha256": "ba56f7a667efffe1fbf34b2feee8a7b579021f95345dd44e3ad7a5bffc228bb2"
+    },
+    {
+      "id": 15382697282,
+      "name": "web-extended-firefox-compat-persistent-backup-1",
+      "size_in_bytes": 42753575,
+      "digest": "sha256:2f5bffb9846851dab4eea50aca2e78b40d1f38d8f2eb1f9327dbdada61922ce3",
+      "path": "checkpoint9-15382697282.zip",
+      "sha256": "2f5bffb9846851dab4eea50aca2e78b40d1f38d8f2eb1f9327dbdada61922ce3"
+    }
+  ]
+}

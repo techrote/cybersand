@@ -2,8 +2,7 @@
 """Build CyberSand's C++ engine for Godot Web without altering desktop files.
 
 Requires pinned godot-cpp, activated Emscripten 4.0.20, SCons 4.10.1,
-Godot 4.7 and its Web templates. See ../../docs/LOCAL_DEVELOPMENT.md
-(relative to this script) for the configured workspace workflow.
+Godot 4.7 and its Web templates. See docs/operations/web-threading.md.
 """
 from __future__ import annotations
 import argparse
@@ -19,6 +18,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CPP_REV = "101ae38034304346a46ea9ea84ae156d3e860496"
 GODOT_VERSION = "4.7.stable.official.5b4e0cb0f"
+EMSCRIPTEN_VERSION = "4.0.20"
+SCONS_VERSION = "4.10.1"
 SOURCES = [
     "godot/native_extension/cyber_native_cell_world.cpp",
     "godot/native_extension/cyber_world_generator.cpp",
@@ -34,6 +35,174 @@ SOURCES = [
     "native/src/generation_planes.cpp",
     "native/src/material_rules.cpp", "native/src/scheduler_geometry.cpp",
 ]
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_source_commit(source_commit: str | None) -> str | None:
+    """Refuse a Git label that does not describe this checkout before mutation."""
+    head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "HEAD"],
+                          text=True, capture_output=True, timeout=30)
+    if head.returncode == 0:
+        current = head.stdout.strip()
+        if source_commit is not None and source_commit != current:
+            raise RuntimeError("--source-commit does not match Git HEAD: requested " +
+                               source_commit + ", checkout " + current +
+                               ". Check out that commit or omit --source-commit; "
+                               "an explicit snapshot label cannot relabel another checkout.")
+        return current
+    if (ROOT / ".git").exists():
+        raise RuntimeError("Cannot verify Git HEAD; refusing to label this checkout as a source archive")
+    if source_commit is None:
+        raise RuntimeError("A source archive without Git history requires --source-commit")
+    return None
+
+
+def source_identity_commit(args: argparse.Namespace) -> str:
+    return (args.source_commit or getattr(args, "checkout_commit", None)
+            or output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]))
+
+
+def verified_template_hashes(directory: Path) -> dict[str, str]:
+    lock = json.loads((ROOT / "third_party/web-toolchain.lock.json").read_text(encoding="utf-8"))
+    if (lock.get("schema") != "cybersand-web-toolchain-lock-v1"
+        or lock["godot"]["version"] != GODOT_VERSION
+        or lock["emscripten"]["version"] != EMSCRIPTEN_VERSION
+        or lock["godot_cpp"]["revision"] != CPP_REV
+        or lock["scons"]["version"] != SCONS_VERSION):
+        raise RuntimeError("Web toolchain lock does not match the selected compiler/editor")
+    hashes = lock["godot"]["templates"]["files"]
+    for name, expected in hashes.items():
+        path = directory / name
+        if not path.is_file() or sha256(path) != expected:
+            raise RuntimeError(f"Pinned Web template missing or changed: {name}")
+    return hashes
+
+
+def write_goblin_entry(output_dir: Path, identity: dict, native_library: Path) -> None:
+    """Opt-in Goblin evaluator with a fresh, nonpersistent Godot filesystem.
+
+    Isolation is configured before Engine construction. The page shares the
+    exact exported application and runtime bytes; no separate simulation or
+    desktop provenance is invented. Profile admission remains in shared Godot.
+    """
+    html = (output_dir / "index.html").read_text(encoding="utf-8")
+    marker = "const engine = new Engine(GODOT_CONFIG);"
+    if html.count(marker) != 1:
+        raise RuntimeError("Official Web shell changed; isolated Goblin startup cannot be established")
+    provenance = {
+        "source_commit": identity["source_commit"], "source_tree": identity["source_tree"],
+        "source_dirty": identity["has_local_changes"], "platform": "web-" + identity["profile"],
+        "godot_sha256": sha256(output_dir / "index.wasm"),
+        "godot_side_sha256": sha256(output_dir / "index.side.wasm"),
+        "native_sha256": sha256(native_library), "rapier_sha256": identity["rapier_sha256"],
+        "application_inputs_sha256": identity["application_inputs_sha256"],
+    }
+    encoded = json.dumps(provenance, sort_keys=True, separators=(",", ":"))
+    bootstrap = (
+        "// Explicit isolated Goblin evaluator: no IDBFS mount or persisted drops.\n"
+        "GODOT_CONFIG.persistentPaths = [];\nGODOT_CONFIG.persistentDrops = false;\n"
+        "GODOT_CONFIG.serviceWorker = '';\nGODOT_CONFIG.args = ['--', '--web-goblin'];\n"
+        "Object.defineProperty(window, 'CyberSandGoblinBootstrap', {\n"
+        "  value: Object.freeze({schema:'cybersand-web-goblin-bootstrap-v1', isolated_memfs:true,\n"
+        f"    provenance:Object.freeze({encoded})}}),\n"
+        "  writable:false, configurable:false, enumerable:true\n});\n"
+    )
+    (output_dir / "goblin.html").write_text(html.replace(marker, bootstrap + marker), encoding="utf-8")
+
+
+def native_inputs() -> dict[str, str]:
+    """Bind every native source/header, including inline implementations.
+
+    A branch or commit label does not establish freshness after local edits.
+    Export-only therefore checks the actual compiled inputs and side-module bytes.
+    """
+    paths = {ROOT / source for source in SOURCES}
+    for directory in ("native/include", "native/src", "godot/native_extension"):
+        paths.update(path for path in (ROOT / directory).rglob("*")
+                     if path.is_file() and path.suffix in {".h", ".hpp", ".cpp", ".inc"})
+    paths.update((ROOT / "tools/build_web.py", ROOT / "tools/web/build_profile.json",
+                  ROOT / "third_party/web-toolchain.lock.json"))
+    return {path.relative_to(ROOT).as_posix(): sha256(path) for path in sorted(paths)}
+
+
+def manifest_path(library: Path) -> Path:
+    return library.with_suffix(library.suffix + ".build.json")
+
+
+def verify_compiled_library(library: Path, threaded: bool) -> dict:
+    manifest = json.loads(manifest_path(library).read_text(encoding="utf-8"))
+    expected = {"schema_version": 2, "profile": "threaded" if threaded else "compat",
+                "godot_cpp": CPP_REV, "emscripten": EMSCRIPTEN_VERSION,
+                "scons": SCONS_VERSION, "sha256": sha256(library),
+                "native_inputs": native_inputs()}
+    changed = [key for key, value in expected.items() if manifest.get(key) != value]
+    if changed:
+        raise RuntimeError("Web side module is stale or mismatched (" + ", ".join(changed) +
+                           "); rebuild without --export-only")
+    if library.read_bytes()[:4] != b"\x00asm":
+        raise RuntimeError("Web side module is not WebAssembly")
+    return manifest
+
+
+def staged_application_inputs(stage: Path) -> dict[str, str]:
+    """Content identity for application inputs, including untracked new scripts.
+
+    Godot's import cache and newly generated UID sidecars are derived products.
+    Tracked UID identities and all texture import settings remain source inputs;
+    an import parameter can change rendered pixels without changing its PNG.
+    The exported PCK and engine files are independently bound by SHA256SUMS.
+    Native modules have their own compiler manifests.
+    """
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z", "--", "godot"],
+                             text=True, capture_output=True, timeout=30)
+    if tracked.returncode == 0:
+        source_uids = {name.removeprefix("godot/") for name in tracked.stdout.split("\0")
+                       if name.endswith(".uid")}
+    else:
+        # A source archive has no Git index. Existing source sidecars are inputs;
+        # only additional IDs generated inside the disposable stage are omitted.
+        source_uids = {path.relative_to(ROOT / "godot").as_posix()
+                       for path in (ROOT / "godot").rglob("*.uid")}
+    excluded_suffixes = {".wasm", ".dll", ".so", ".dylib", ".a"}
+    return {path.relative_to(stage).as_posix(): sha256(path)
+            for path in sorted(stage.rglob("*"))
+            if path.is_file() and ".godot" not in path.relative_to(stage).parts
+            and path.suffix not in excluded_suffixes
+            and (path.suffix != ".uid" or path.relative_to(stage).as_posix() in source_uids)
+            and path.name not in {"web-application-source.json", "export_presets.cfg"}}
+
+
+def write_application_identity(stage: Path, args: argparse.Namespace) -> dict:
+    files = staged_application_inputs(stage)
+    status = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain=v1",
+                             "--untracked-files=all", "--", "godot", "examples/worldgen",
+                             "tools/build_web.py", "tools/web/build_profile.json",
+                             "third_party/web-toolchain.lock.json"],
+                            text=True, capture_output=True, timeout=30)
+    # New UID sidecars are generated during editor scans. A changed tracked
+    # identity is still a source delta, as are texture import settings.
+    dirty_paths = [line for line in status.stdout.splitlines()
+                   if not (line.startswith("?? ") and line.endswith(".uid"))]
+    source = source_identity_commit(args)
+    tree = subprocess.run(["git", "-C", str(ROOT), "rev-parse", source + "^{tree}"],
+                          text=True, capture_output=True, timeout=30)
+    identity = {"schema_version": 1, "source_commit": source,
+                "source_tree": tree.stdout.strip() if tree.returncode == 0 else None,
+                "source_identity_kind": "snapshot-base-with-content-manifest" if args.source_commit
+                                        else "git-checkout-with-content-manifest",
+                "has_local_changes": bool(dirty_paths) if status.returncode == 0 else None,
+                "local_changes": dirty_paths if status.returncode == 0 else None,
+                "profile": args.profile, "entry_scene": "res://feature_launcher.tscn",
+                "input_count": len(files),
+                "inputs_sha256": hashlib.sha256(json.dumps(files, sort_keys=True,
+                    separators=(",", ":")).encode()).hexdigest(),
+                "inputs": files}
+    (stage / "web-application-source.json").write_text(json.dumps(identity, indent=2, sort_keys=True) + "\n",
+                                                       encoding="utf-8")
+    return identity
 
 def run(args: list[str], *, cwd: Path = ROOT, timeout: int = 1200) -> None:
     print("+", " ".join(map(str, args)), flush=True)
@@ -59,7 +228,8 @@ def resolve_command(args: list[str]) -> list[str]:
 def output(args: list[str]) -> str:
     return subprocess.check_output(resolve_command(args), text=True, timeout=30).strip()
 
-def compile_extension(cpp: Path, dest: Path, platform: str, threaded: bool) -> Path:
+def compile_extension(cpp: Path, dest: Path, platform: str, threaded: bool,
+                      source_commit: str | None = None) -> Path:
     if output(["git", "-C", str(cpp), "rev-parse", "HEAD"]) != CPP_REV:
         raise RuntimeError("godot-cpp revision does not match M11")
     if output(["git", "-C", str(cpp), "status", "--porcelain", "--untracked-files=no"]):
@@ -79,11 +249,18 @@ def compile_extension(cpp: Path, dest: Path, platform: str, threaded: bool) -> P
     name = ("libcybersand_native.web." + ("threads" if threaded else "nothreads") + ".wasm"
             if web else "libcybersand_native.linux.x86_64.so")
     artifact = dest / name
+    inputs_before = native_inputs()
     flags = ["-std=c++20", "-O3", "-DNDEBUG", "-fPIC", "-fno-math-errno"]
     if web:
         # Match the existing Windows bridge build's Vector2 narrowing policy.
         flags += ["-Wno-c++11-narrowing", "-sSIDE_MODULE=1", "-sWASM_BIGINT", "-sMEMORY64=0",
                   "-sSUPPORT_LONGJMP=wasm", "-fwasm-exceptions", "-sWASM_LEGACY_EXCEPTIONS=1", "-fvisibility=hidden"]
+        # Inline godot-cpp diagnostics contain __FILE__. Canonicalize checkout
+        # paths so local and hosted builds with the same pinned inputs produce
+        # the same side-module bytes, rather than different string addresses.
+        # This affects diagnostic filenames only, never desktop build flags.
+        flags += [f"-ffile-prefix-map={ROOT}=.",
+                  f"-ffile-prefix-map={cpp.resolve()}=godot-cpp"]
         if threaded:
             flags += ["-pthread"]
     else:
@@ -108,6 +285,15 @@ def compile_extension(cpp: Path, dest: Path, platform: str, threaded: bool) -> P
     if web and data[:4] != b"\x00asm":
         raise RuntimeError("Compiler output is not WebAssembly")
     print("BUILT", artifact.name, len(data), hashlib.sha256(data).hexdigest(), flush=True)
+    if web:
+        if inputs_before != native_inputs():
+            raise RuntimeError("Native inputs changed while compiling; rebuild the side module")
+        record = {"schema_version": 2, "source_commit": source_commit or output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]),
+                  "profile": "threaded" if threaded else "compat", "godot_cpp": CPP_REV,
+                  "emscripten": EMSCRIPTEN_VERSION, "scons": SCONS_VERSION,
+                  "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
+                  "godot_cpp_library_sha256": sha256(libs[0]), "native_inputs": inputs_before}
+        manifest_path(artifact).write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return artifact
 
 def stage_project(library: Path, native_library: Path | None, cellular_only: bool, threaded: bool) -> Path:
@@ -123,22 +309,30 @@ def stage_project(library: Path, native_library: Path | None, cellular_only: boo
     shutil.copy2(library, binaries / library.name)
     if native_library:
         shutil.copy2(native_library, binaries / native_library.name)
-    project = (stage / "project.godot").read_text()
-    for desktop_scene in ("main.tscn", "feature_launcher.tscn"):
-        project = project.replace(f'run/main_scene="res://{desktop_scene}"', 'run/main_scene="res://web_main.tscn"')
-    if 'run/main_scene="res://web_main.tscn"' not in project:
+    # The Web application uses the same launcher, Workbench and navigation as
+    # desktop. The old web_main scene is retained only as historical apparatus.
+    project = (stage / "project.godot").read_text(encoding="utf-8")
+    project = re.sub(r'^run/main_scene="[^"]+"$',
+                     'run/main_scene="res://feature_launcher.tscn"', project, flags=re.MULTILINE)
+    if 'run/main_scene="res://feature_launcher.tscn"' not in project:
         raise RuntimeError("Unexpected project main-scene configuration")
-    project = project.replace('FeatureNavigation="*res://scripts/feature_navigation.gd"\n', '')
     if cellular_only:
         shutil.rmtree(stage / "addons/godot-rapier2d")
         project = project.replace('"Rapier2D"', '"GodotPhysics2D"')
     # Only the disposable Web project overrides desktop settings.
-    project = project.replace("native_worker_threads=0", f"native_worker_threads={0 if threaded else 1}\nweb_demo=true")
+    project, replacements = re.subn(r'^native_worker_threads=\d+$',
+        f"native_worker_threads={0 if threaded else 1}\nweb_demo=false\nweb_renaissance=true", project,
+        flags=re.MULTILINE)
+    if replacements != 1:
+        raise RuntimeError("Expected one native-worker project setting")
     project = project.replace("viewport_width=1920", "viewport_width=1280")
     project = project.replace("viewport_height=1080", "viewport_height=800")
     project = project.replace("window_width_override=1920", "window_width_override=1280")
     project = project.replace("window_height_override=1080", "window_height_override=800")
-    (stage / "project.godot").write_text(project)
+    (stage / "project.godot").write_text(project, encoding="utf-8")
+    # Match the established portable-desktop resource path. Exported projects
+    # cannot reach res://../examples outside their PCK.
+    shutil.copytree(ROOT / "examples/worldgen", stage / "authoring/worldgen", dirs_exist_ok=True)
     return stage
 
 def verify_rapier(threaded: bool) -> dict:
@@ -152,10 +346,11 @@ def verify_rapier(threaded: bool) -> dict:
 
 def write_runtime_identity(stage: Path, library: Path, args: argparse.Namespace) -> dict:
     data = library.read_bytes()
+    compiled = verify_compiled_library(library, args.profile == "threaded")
     identity = {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "source-built-web-export-unqualified",
-        "source_commit": args.source_commit or output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]),
+        "source_commit": source_identity_commit(args),
         "source_identity_kind": "snapshot-base-with-local-setup-changes" if args.source_commit else "git-checkout",
         "artifact": library.name,
         "sha256": hashlib.sha256(data).hexdigest(),
@@ -167,6 +362,9 @@ def write_runtime_identity(stage: Path, library: Path, args: argparse.Namespace)
         "godot_cpp": CPP_REV,
         "emscripten": "4.0.20",
         "native_worker_threads": "auto" if args.profile == "threaded" else 1,
+        "compiled_source_commit": compiled["source_commit"],
+        "native_inputs": compiled["native_inputs"],
+        "godot_cpp_library_sha256": compiled["godot_cpp_library_sha256"],
     }
     destination = stage / "addons/cybersand_native/runtime-provenance.web.json"
     destination.write_text(json.dumps(identity, indent=2) + "\n", encoding="utf-8")
@@ -193,6 +391,8 @@ def main() -> None:
         parser.error("--native-tests requires a separate --native-cpp checkout")
     if args.source_commit and not re.fullmatch(r"[0-9a-f]{40}", args.source_commit):
         parser.error("--source-commit must be a full Git commit ID")
+    checkout_commit = verify_source_commit(args.source_commit)
+    args.checkout_commit = checkout_commit
     for compiler in ("emcc", "em++"):
         if not re.search(r"\b4\.0\.20\b", output([compiler, "--version"]).splitlines()[0]):
             raise RuntimeError("Emscripten 4.0.20 is required by the M13 handover")
@@ -205,22 +405,33 @@ def main() -> None:
     if args.export_only:
         if not library.is_file() or library.read_bytes()[:4] != b"\x00asm":
             raise RuntimeError("Build the Web side module before --export-only")
+        verify_compiled_library(library, threaded)
     else:
-        library = compile_extension(args.cpp.resolve(), libs, "web", threaded)
+        library = compile_extension(args.cpp.resolve(), libs, "web", threaded,
+                                    args.source_commit or checkout_commit)
     native_library = None
     if args.native_tests:
-        native_library = compile_extension(args.native_cpp.resolve(), libs, "linux", True)
+        native_library = compile_extension(args.native_cpp.resolve(), libs, "linux", True,
+                                           args.source_commit or checkout_commit)
+    if checkout_commit is not None:
+        verify_source_commit(checkout_commit)
     if args.compile_only:
         return
     if output([args.godot, "--version"]) != GODOT_VERSION:
         raise RuntimeError(f"Expected Godot {GODOT_VERSION}")
     if args.templates is None:
         parser.error("Set WEB_TEMPLATE_ROOT or --templates to extracted Godot 4.7 Web templates")
+    template_hashes = verified_template_hashes(args.templates)
     stage = stage_project(library, native_library, args.cellular_only, threaded)
     web_runtime_identity = write_runtime_identity(stage, library, args)
     output_dir = ROOT / "build" / ("web-threaded" if threaded else "web")
+    # Re-exporting must not leave a previous engine/module or obsolete worker in
+    # a self-contained package. This fixed build path is wholly disposable.
+    if output_dir.exists():
+        shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     preset = (ROOT / "godot/export_presets.cfg").read_text()
+    preset = preset.replace('include_filter=""', 'include_filter="*.json,*.jsonl,*.cys,*.txt,*.md"')
     for kind in ("debug", "release"):
         template = args.templates / f"web_dlink_{'' if threaded else 'nothreads_'}{kind}.zip"
         if not template.is_file():
@@ -242,10 +453,21 @@ def main() -> None:
             tests += ["test_rapier_backend_preflight.gd", "test_rapier_drop_in.gd", "test_rapier_manual_step.gd"]
         for name in tests:
             run([args.godot, "--headless", "--path", str(stage), "--script", f"res://tests/{name}"], timeout=240)
+    if checkout_commit is not None:
+        verify_source_commit(checkout_commit)
+    application_identity = write_application_identity(stage, args)
     run([args.godot, "--headless", "--path", str(stage), "--export-release", "Web Demo", str(output_dir / "index.html")], timeout=240)
+    if checkout_commit is not None:
+        verify_source_commit(checkout_commit)
+    if application_identity["inputs"] != staged_application_inputs(stage):
+        raise RuntimeError("Staged application inputs changed during export; re-export the source snapshot")
     for name in ("index.html", "index.js", "index.wasm", "index.pck"):
         if not (output_dir / name).is_file():
             raise RuntimeError(f"Export missing {name}")
+    exported_native = output_dir / library.name
+    if not exported_native.is_file() or sha256(exported_native) != sha256(library):
+        raise RuntimeError("Export omitted or selected the wrong native Web side module")
+    shutil.copy2(stage / "web-application-source.json", output_dir / "web-application-source.json")
     for name in ("THIRD_PARTY_NOTICES.md", "LICENSE_STATUS.md"):
         shutil.copy2(ROOT / name, output_dir / name)
     if not args.cellular_only:
@@ -256,15 +478,22 @@ def main() -> None:
         for source_name, export_name in (("LICENSE", "RAPIER_LICENSE.txt"), ("THIRDPARTY.txt", "RAPIER_THIRDPARTY.txt")):
             shutil.copy2(ROOT / "godot/addons/godot-rapier2d" / source_name, output_dir / export_name)
     shutil.copy2(ROOT / "tools/serve_web.py", output_dir / "serve_web.py")
-    identity = {"source_commit": args.source_commit or output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]),
-                "source_identity_kind": "snapshot-base-with-local-setup-changes" if args.source_commit else "git-checkout",
+    identity = {"source_commit": source_identity_commit(args),
+                "source_identity_kind": application_identity["source_identity_kind"],
+                "source_tree": application_identity["source_tree"],
+                "has_local_changes": application_identity["has_local_changes"],
+                "application_inputs_sha256": application_identity["inputs_sha256"],
+                "application_source_manifest": "web-application-source.json",
                 "godot": GODOT_VERSION, "godot_cpp": CPP_REV,
+                "web_toolchain_lock_sha256": sha256(ROOT / "third_party/web-toolchain.lock.json"),
+                "web_template_sha256": template_hashes[f"web_dlink_{'' if threaded else 'nothreads_'}release.zip"],
                 "emscripten": "4.0.20", "profile": args.profile,
                 "native_worker_threads": "auto" if threaded else 1,
                 "auto_worker_policy": "logical<4:2; logical<12:4; otherwise:6",
                 "rapier": "disabled" if args.cellular_only else "0.35.2",
                 "rapier_sha256": None if args.cellular_only else artifact["sha256"],
                 "water_runtime": web_runtime_identity}
+    write_goblin_entry(output_dir, identity, exported_native)
     (output_dir / "build-info.json").write_text(json.dumps(identity, indent=2) + "\n")
     (output_dir / "SHA256SUMS").write_text("".join(
         f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"

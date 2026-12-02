@@ -83,7 +83,7 @@ func load_example(index: int) -> bool:
 	if not ClassDB.class_exists(&"CyberWorldGenerator"):
 		last_error = "Semantic depth requires the current native generator"
 		return false
-	var path: String = ProjectSettings.globalize_path("res://../examples/worldgen/%s.json" % EXAMPLES[index])
+	var path: String = preload("res://scripts/web_execution_policy.gd").worldgen_profile("%s.json" % EXAMPLES[index])
 	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not raw is Dictionary:
 		last_error = "Could not read " + EXAMPLES[index]

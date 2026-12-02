@@ -1,0 +1,760 @@
+{
+  "build": {
+    "application_inputs_sha256": "3d9eb8e21e59bf6a22b6c855b40f8c997935d087a27158f8cafc4e500f787d7d",
+    "emscripten": "4.0.20",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "has_local_changes": false,
+    "native_worker_threads": 1,
+    "profile": "compat",
+    "rapier": "0.35.2",
+    "rapier_sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2",
+    "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+    "source_identity_kind": "snapshot-base-with-content-manifest",
+    "source_tree": "6b6850e137555fb8bcefd89f3dae61e622be1309",
+    "web_template_sha256": "8fece6bd5c1b5ba1cff06f8b05d1b7bdfff35e423c59edd40e178e3ec87c84cd",
+    "web_toolchain_lock_sha256": "769539b9ebb49f45c0b7a7af80fb6f07d01a0493b366478e9a8f6d867aa41b2a"
+  },
+  "checks": [
+    {
+      "name": "server-isolation-header-contract",
+      "ok": true
+    },
+    {
+      "name": "real-browser-native-extension-available",
+      "ok": true
+    },
+    {
+      "name": "cross-origin-isolated",
+      "ok": true
+    },
+    {
+      "name": "launcher-visible-rendered-pixels",
+      "ok": true
+    },
+    {
+      "name": "shared-modern-workbench-opened",
+      "ok": true
+    },
+    {
+      "name": "authoritative-native-backend",
+      "ok": true
+    },
+    {
+      "name": "native-startup-not-failed",
+      "ok": true
+    },
+    {
+      "name": "profile-worker-policy",
+      "ok": true
+    },
+    {
+      "name": "workbench-visible-rendered-pixels",
+      "ok": true
+    },
+    {
+      "name": "modern-generated-world-source-qualified",
+      "ok": true
+    },
+    {
+      "name": "modern-generated-world-simulates",
+      "ok": true
+    },
+    {
+      "name": "modern-strata-three-independent-native-decorative-owners",
+      "ok": true
+    },
+    {
+      "name": "portable-modern-download-modern-strata-start.cybersand",
+      "ok": true
+    },
+    {
+      "name": "modern-native-canvas-addressable",
+      "ok": true
+    },
+    {
+      "name": "modern-strata-pointer-edits-native-rear-plane",
+      "ok": true
+    },
+    {
+      "name": "modern-strata-rear-edit-preserves-play-and-other-planes",
+      "ok": true
+    },
+    {
+      "name": "modern-strata-actual-physical-body-published",
+      "ok": true
+    },
+    {
+      "name": "modern-strata-piloted-rapier-body-progresses",
+      "ok": true
+    },
+    {
+      "name": "modern-strata-native-consumed-and-presented-body-progresses",
+      "ok": true
+    },
+    {
+      "name": "modern-strata-decorative-planes-remain-static",
+      "ok": true
+    },
+    {
+      "name": "modern-strata-original-four-plane-scene-restored",
+      "ok": true
+    },
+    {
+      "name": "modern-material-catalogue-search-visible",
+      "ok": true
+    },
+    {
+      "name": "modern-audition-live-native-capability",
+      "ok": true
+    },
+    {
+      "name": "modern-audition-visible-field-bound-to-capability",
+      "ok": true
+    },
+    {
+      "name": "modern-audition-changes-existing-native-world",
+      "ok": true
+    },
+    {
+      "name": "modern-audition-profile-name-editable",
+      "ok": true
+    },
+    {
+      "name": "portable-modern-download-modern-material-profile.json",
+      "ok": true
+    },
+    {
+      "name": "modern-audition-profile-retains-web-runtime-identity",
+      "ok": true
+    },
+    {
+      "name": "modern-audition-reset-native-effective-default",
+      "ok": true
+    },
+    {
+      "name": "modern-audition-import-does-not-silently-apply",
+      "ok": true
+    },
+    {
+      "name": "normal-navigation-session-closed",
+      "ok": true
+    },
+    {
+      "name": "warm-reload-source-identity-retained",
+      "ok": true
+    },
+    {
+      "name": "no-browser-runtime-exceptions",
+      "ok": true
+    },
+    {
+      "name": "no-engine-browser-console-errors",
+      "ok": true
+    }
+  ],
+  "core_interaction": {
+    "omitted": true,
+    "reason": "Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed"
+  },
+  "downloads": [
+    {
+      "bytes": 22094,
+      "file": "modern-strata-start.cybersand",
+      "sha256": "4b7fd2e84e7f2f3f865f26dd1ab4e5ed03d1a6b683de5f4c45ed542d04c90d71",
+      "suggested_filename": "strata-industrial-assembly.cybersand"
+    },
+    {
+      "bytes": 605,
+      "file": "modern-material-profile.json",
+      "sha256": "22aa79a990f5a6b90143ce3433c77682efd49b704b0b1bcf594c7960ce0e6dfe",
+      "suggested_filename": "material-audition-profile.json"
+    }
+  ],
+  "elapsed_ms": 221390.319981,
+  "environment": {
+    "browser": "firefox",
+    "browser_observation": {
+      "canvas_pixels": [
+        1600,
+        1000
+      ],
+      "cross_origin_isolated": true,
+      "renderer": "llvmpipe, or similar",
+      "secure_context": true,
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:142.0) Gecko/20100101 Firefox/142.0",
+      "vendor": "Mesa",
+      "worker_count_scope": "created-minus-explicit-terminate is separate from PThread running/unused metadata",
+      "workers_active": 0,
+      "workers_created": 0
+    },
+    "browser_version": "142.0.1",
+    "headless": false,
+    "host": {
+      "arch": "x64",
+      "node": "v24.22.3",
+      "platform": "linux"
+    },
+    "owner_acceptance": false
+  },
+  "error_checks": {
+    "no-browser-runtime-exceptions": {
+      "count": 0,
+      "name": "no-browser-runtime-exceptions",
+      "ok": true
+    },
+    "no-engine-browser-console-errors": {
+      "errors": [],
+      "name": "no-engine-browser-console-errors",
+      "ok": true
+    }
+  },
+  "generator": {
+    "installed_native": {
+      "backend": "native-phased",
+      "error": "",
+      "failed": false,
+      "generation": 3,
+      "moves": 0,
+      "paused": true,
+      "render_revision": 3,
+      "render_tick": 0,
+      "simulation_revision": 3,
+      "tick": 0,
+      "tick_ms": 0,
+      "ticks_per_second": 0,
+      "worker_capacity": 1,
+      "workers_requested": 1
+    },
+    "progressed_native": {
+      "backend": "native-phased",
+      "error": "",
+      "failed": false,
+      "generation": 3,
+      "moves": 0,
+      "paused": true,
+      "render_revision": 34,
+      "render_tick": 31,
+      "simulation_revision": 34,
+      "tick": 66,
+      "tick_ms": 21.42,
+      "ticks_per_second": 21.1519687601692,
+      "worker_capacity": 1,
+      "workers_requested": 1
+    },
+    "provenance": {
+      "extent": [
+        512,
+        512
+      ],
+      "generator_fingerprint": "2c3b96fe1013f339",
+      "generator_revision": 1,
+      "plane_revision": "21f45a778db77a98",
+      "receipt_hashes": [
+        "80760ad99acd9635"
+      ],
+      "recipe_sha256": "d16b7ebd37363929e7fb6281b0fcbca300ce7bb707487d59b4a02abef3eaac5f",
+      "sha256": "5dc2667ec29775ad93c5bf5a90445d565c7fd931599259a89c5b437549be9fd2"
+    }
+  },
+  "material_audition": {
+    "modern-audition-import-reapplied-native": {
+      "effective_density": 1601,
+      "last_receipt": {
+        "code": 0,
+        "error": "",
+        "ok": true,
+        "request_id": "-9223371943657339313-13291660:3",
+        "revision": 3,
+        "status": "active"
+      },
+      "native_compatibility": "material-audition-v1:2ec4d2e16e62db3f",
+      "native_generation": 5,
+      "revision": 3,
+      "source_identity": "web-native-wasm-sha256:compat:8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "world_id": "24"
+    },
+    "modern-audition-imported-private-draft": {
+      "effective_density": 1600,
+      "last_receipt": {
+        "code": 0,
+        "error": "",
+        "ok": true,
+        "request_id": "-9223371943657339313-13291660:2",
+        "revision": 2,
+        "status": "active"
+      },
+      "native_compatibility": "material-audition-v1:2ec4d2e16e62db3f",
+      "native_generation": 5,
+      "revision": 2,
+      "source_identity": "web-native-wasm-sha256:compat:8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "world_id": "24"
+    },
+    "modern-audition-native-before": {
+      "effective_density": 1600,
+      "last_receipt": {},
+      "native_compatibility": "material-audition-v1:2ec4d2e16e62db3f",
+      "native_generation": 5,
+      "revision": 0,
+      "source_identity": "web-native-wasm-sha256:compat:8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "world_id": "24"
+    },
+    "modern-audition-native-effective": {
+      "effective_density": 1601,
+      "last_receipt": {
+        "code": 0,
+        "error": "",
+        "ok": true,
+        "request_id": "-9223371943657339313-13291660:1",
+        "revision": 1,
+        "status": "active"
+      },
+      "native_compatibility": "material-audition-v1:2ec4d2e16e62db3f",
+      "native_generation": 5,
+      "revision": 1,
+      "source_identity": "web-native-wasm-sha256:compat:8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "world_id": "24"
+    },
+    "modern-audition-reset": {
+      "effective_density": 1600,
+      "last_receipt": {
+        "code": 0,
+        "error": "",
+        "ok": true,
+        "request_id": "-9223371943657339313-13291660:2",
+        "revision": 2,
+        "status": "active"
+      },
+      "native_compatibility": "material-audition-v1:2ec4d2e16e62db3f",
+      "native_generation": 5,
+      "revision": 2,
+      "source_identity": "web-native-wasm-sha256:compat:8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+      "world_id": "24"
+    }
+  },
+  "native_probe_requested": false,
+  "native_runtime": {
+    "artifact": "libcybersand_native.web.nothreads.wasm",
+    "compiled_source_commit": "6cd7c9f2a7090bde8a98e82c2bf2a1f682344cdd",
+    "profile": "compat",
+    "sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
+    "size": 5127242
+  },
+  "original_console_entries": 426,
+  "original_report": {
+    "bytes": 3711056,
+    "retained_directory": "validation/local/web-renaissance/browser/modern-tools-firefox-compat-r10",
+    "run": "modern-tools-firefox-compat-r10",
+    "sha256": "4342bbd9aad2ce7502d91be470beebcb2073b924efe816ffd75c96cfc6e1fe83",
+    "unchanged_originals": true
+  },
+  "page_error_count": 0,
+  "performance_scope": "Correctness scenario with UI waits, screenshots and file operations; not a frame-rate or physical-owner performance benchmark.",
+  "schema": "cybersand-derived-modern-browser-evidence-v1",
+  "scope": "ordinary-generators-materials-strata; basic interaction explicitly omitted",
+  "screenshots": [
+    {
+      "colors": 271,
+      "file": "08-modern-generated-world.png",
+      "height": 1000,
+      "label": "08-modern-generated-world",
+      "lit_fraction": 0.07733370166643645,
+      "retained_file": "modern-tools-08-modern-generated-world.png",
+      "sha256": "dffae5e53a80899cd0f1ea9567eace2f02a5e2105ead8f933053dabe452d3c78",
+      "width": 1600
+    },
+    {
+      "colors": 420,
+      "file": "11-modern-strata-rear-painted.png",
+      "height": 1000,
+      "label": "11-modern-strata-rear-painted",
+      "lit_fraction": 0.21686423945985034,
+      "retained_file": "modern-tools-11-modern-strata-rear-painted.png",
+      "sha256": "356525c8aed0d9c797c39022009028f3067538aaa10f4492d32770c4e9919064",
+      "width": 1600
+    },
+    {
+      "colors": 413,
+      "file": "12-modern-strata-physical-progression.png",
+      "height": 1000,
+      "label": "12-modern-strata-physical-progression",
+      "lit_fraction": 0.2189279881700074,
+      "retained_file": "modern-tools-12-modern-strata-physical-progression.png",
+      "sha256": "050c6fc841f7c07882c8043f363e576b99e761a37eaa6566c5480e6f2b8ac1d1",
+      "width": 1600
+    },
+    {
+      "colors": 112,
+      "file": "09-modern-material-audition.png",
+      "height": 1000,
+      "label": "09-modern-material-audition",
+      "lit_fraction": 0.8767925770046394,
+      "retained_file": "modern-tools-09-modern-material-audition.png",
+      "sha256": "fe6c3bd3cf57d84bad33f24192f4b9defbfbce1c8e51e6fda907539403c5178e",
+      "width": 1600
+    }
+  ],
+  "source_custody": [
+    {
+      "bytes": 182756,
+      "file": "served-application-source.json",
+      "sha256": "39a8a6e860b908b89b69d587a3a60485dc9d7d7c3e64c289538bef441d30bd8d"
+    },
+    {
+      "bytes": 1692,
+      "file": "served-SHA256SUMS",
+      "sha256": "405a996212bdab760a9d01b8d85b040592da559bdd005283ea5787a4c8745776"
+    },
+    {
+      "bytes": 16289,
+      "file": "served-build-info.json",
+      "sha256": "b45dac34ca244054fc123e1c4c05dd6a87afd9e8b6b64051422c2832344fb612"
+    },
+    {
+      "bytes": 45654,
+      "file": "harness-browser_smoke.mjs",
+      "sha256": "5a7edf2f2d0631408dcb1a4397af01a1d533701a709a91b36bf1aff210c2e4d3"
+    },
+    {
+      "bytes": 57458,
+      "file": "harness-modern_feature_scenarios.mjs",
+      "sha256": "65bca78ab74cdd6136ccdc02730b1e89e306afa4d412124429949d161f216cd6"
+    }
+  ],
+  "status": "passed",
+  "strata": {
+    "actor_after": {
+      "actors": {
+        "accepted_commands": 118,
+        "physical_tick": 118,
+        "rejected_commands": 0,
+        "workbench_bodies": [
+          {
+            "control_generation": 11,
+            "instance_id": 1,
+            "linear_velocity": [
+              0,
+              -89.2209854125977
+            ],
+            "model": "midge",
+            "position": [
+              534,
+              549.121215820312
+            ],
+            "rotation": 0
+          }
+        ],
+        "workbench_completed_sample": 119,
+        "workbench_display": {
+          "epoch": 1,
+          "instances": [
+            {
+              "generation": 1,
+              "native_instance_id": 1,
+              "position": [
+                534,
+                550.612182617188
+              ],
+              "rotation": 0,
+              "sample": 119
+            }
+          ],
+          "revision": 35,
+          "sample_tick": 117,
+          "session": 1,
+          "tick": 118,
+          "world_generation": 4
+        },
+        "workbench_presentation": {
+          "actor_authority": "completed_physics",
+          "material_revision": 35,
+          "native_tick": 118,
+          "policy": "physical_owner",
+          "poses": [
+            {
+              "position": [
+                534,
+                549.121215820312
+              ],
+              "reason": "completed_physics",
+              "rotation": 0,
+              "selected_step": 118,
+              "slot": 0,
+              "source": "live"
+            }
+          ],
+          "rapier_step": 118,
+          "upload_serial": 35,
+          "valid": true,
+          "world_generation": 4
+        },
+        "workbench_sample_serial": 120
+      },
+      "native": {
+        "backend": "native-phased",
+        "error": "",
+        "failed": false,
+        "generation": 4,
+        "moves": 0,
+        "paused": true,
+        "render_revision": 35,
+        "render_tick": 0,
+        "simulation_revision": 35,
+        "tick": 118,
+        "tick_ms": 46,
+        "ticks_per_second": 11.542730299667,
+        "worker_capacity": 1,
+        "workers_requested": 1
+      }
+    },
+    "actor_before": {
+      "actors": {
+        "accepted_commands": 30,
+        "physical_tick": 30,
+        "rejected_commands": 0,
+        "workbench_bodies": [
+          {
+            "control_generation": 9,
+            "instance_id": 1,
+            "linear_velocity": [
+              0,
+              18.0256748199463
+            ],
+            "model": "midge",
+            "position": [
+              534,
+              628.621276855469
+            ],
+            "rotation": 0
+          }
+        ],
+        "workbench_completed_sample": 29,
+        "workbench_display": {
+          "epoch": 1,
+          "instances": [
+            {
+              "generation": 1,
+              "native_instance_id": 1,
+              "position": [
+                534,
+                627.760314941406
+              ],
+              "rotation": 0,
+              "sample": 29
+            }
+          ],
+          "revision": 35,
+          "sample_tick": 27,
+          "session": 1,
+          "tick": 28,
+          "world_generation": 4
+        },
+        "workbench_presentation": {
+          "actor_authority": "completed_physics",
+          "material_revision": 35,
+          "native_tick": 28,
+          "policy": "physical_owner",
+          "poses": [
+            {
+              "position": [
+                534,
+                628.037780761719
+              ],
+              "reason": "completed_physics",
+              "rotation": 0,
+              "selected_step": 28,
+              "slot": 0,
+              "source": "live"
+            }
+          ],
+          "rapier_step": 28,
+          "upload_serial": 35,
+          "valid": true,
+          "world_generation": 4
+        },
+        "workbench_sample_serial": 32
+      },
+      "native": {
+        "backend": "native-phased",
+        "error": "",
+        "failed": false,
+        "generation": 4,
+        "moves": 0,
+        "paused": false,
+        "render_revision": 35,
+        "render_tick": 0,
+        "simulation_revision": 35,
+        "tick": 28,
+        "tick_ms": 214.68,
+        "ticks_per_second": 3.78515462356637,
+        "worker_capacity": 1,
+        "workers_requested": 1
+      }
+    },
+    "decorative_owner_owns_play_world": false,
+    "initial_planes": [
+      {
+        "id": "play",
+        "locked": false,
+        "rectangles": 0,
+        "revision": 1
+      },
+      {
+        "id": "scripted",
+        "locked": false,
+        "rectangles": 493,
+        "revision": 1
+      },
+      {
+        "id": "effects",
+        "locked": false,
+        "rectangles": 12,
+        "revision": 1
+      },
+      {
+        "id": "background",
+        "locked": false,
+        "rectangles": 588,
+        "revision": 1
+      }
+    ],
+    "motion_checks": [
+      {
+        "delta_x": 0,
+        "delta_y": -79.50006103515693,
+        "displacement": 79.50006103515693,
+        "input": "W: existing Midge body-axis thrust",
+        "instance_id": 1,
+        "name": "modern-strata-piloted-rapier-body-progresses",
+        "ok": true,
+        "ticks": 90
+      },
+      {
+        "consumed_after": 119,
+        "consumed_before": 29,
+        "consumed_displacement": 77.14813232421807,
+        "name": "modern-strata-native-consumed-and-presented-body-progresses",
+        "ok": true,
+        "presentation": {
+          "actor_authority": "completed_physics",
+          "material_revision": 35,
+          "native_tick": 118,
+          "policy": "physical_owner",
+          "poses": [
+            {
+              "position": [
+                534,
+                549.121215820312
+              ],
+              "reason": "completed_physics",
+              "rotation": 0,
+              "selected_step": 118,
+              "slot": 0,
+              "source": "live"
+            }
+          ],
+          "rapier_step": 118,
+          "upload_serial": 35,
+          "valid": true,
+          "world_generation": 4
+        },
+        "presented_displacement": 78.91656494140693
+      }
+    ],
+    "native_decorative_world_count": 3,
+    "native_rear_edit": {
+      "applied": 688,
+      "backend": "CyberNativeCellWorld",
+      "changed": 688,
+      "generation": 1,
+      "layer_id": "scripted",
+      "ok": true,
+      "revision": 1183,
+      "status": "completed"
+    },
+    "other_plane_revisions_after": {
+      "background": 590,
+      "effects": 14
+    },
+    "other_plane_revisions_before": {
+      "background": 590,
+      "effects": 14
+    },
+    "play_after": {
+      "backend": "native-phased",
+      "error": "",
+      "failed": false,
+      "generation": 4,
+      "moves": 0,
+      "paused": true,
+      "render_revision": 35,
+      "render_tick": 0,
+      "simulation_revision": 35,
+      "tick": 0,
+      "tick_ms": 0,
+      "ticks_per_second": 0,
+      "worker_capacity": 1,
+      "workers_requested": 1
+    },
+    "play_before": {
+      "backend": "native-phased",
+      "error": "",
+      "failed": false,
+      "generation": 4,
+      "moves": 0,
+      "paused": true,
+      "render_revision": 35,
+      "render_tick": 0,
+      "simulation_revision": 35,
+      "tick": 0,
+      "tick_ms": 0,
+      "ticks_per_second": 0,
+      "worker_capacity": 1,
+      "workers_requested": 1
+    },
+    "rear_native_revision_after": 1183,
+    "rear_native_revision_before": 495,
+    "restored_native": {
+      "backend": "native-phased",
+      "error": "",
+      "failed": false,
+      "generation": 5,
+      "moves": 0,
+      "paused": true,
+      "render_revision": 36,
+      "render_tick": 0,
+      "simulation_revision": 36,
+      "tick": 0,
+      "tick_ms": 0,
+      "ticks_per_second": 0,
+      "worker_capacity": 1,
+      "workers_requested": 1
+    },
+    "restored_planes": [
+      {
+        "id": "play",
+        "locked": false,
+        "rectangles": 0,
+        "revision": 1
+      },
+      {
+        "id": "scripted",
+        "locked": false,
+        "rectangles": 493,
+        "revision": 1
+      },
+      {
+        "id": "effects",
+        "locked": false,
+        "rectangles": 12,
+        "revision": 1
+      },
+      {
+        "id": "background",
+        "locked": false,
+        "rectangles": 588,
+        "revision": 1
+      }
+    ]
+  }
+}

@@ -320,7 +320,7 @@ static func validate(transcript: Variant) -> Dictionary:
 	if not _in_range(header.get("seed"), -2147483648, 2147483647): errors.append("Seed must be a signed int32.")
 	if not _in_range(header.get("budget"), 1, MAX_ACTIONS): errors.append("Invalid action budget.")
 	if transcript.steps.size() > MAX_ACTIONS or transcript.steps.size() > int(header.get("budget", 0)): errors.append("Too many actions.")
-	if header.get("evidence_kind") not in ["unit_fixture", "headless_godot", "graphical_godot", "packaged_evaluator"]:
+	if header.get("evidence_kind") not in ["unit_fixture", "headless_godot", "graphical_godot", "packaged_evaluator", "browser_web"]:
 		errors.append("Evidence kind is not explicit.")
 	var provenance: Variant = header.get("provenance", {})
 	if not provenance is Dictionary: provenance = {}

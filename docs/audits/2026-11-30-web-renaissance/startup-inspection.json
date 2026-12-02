@@ -1,0 +1,255 @@
+{
+  "schema": "cybersand-startup-inspection-receipt-v1",
+  "source_base": "f09e7edf186b6b7a7f23ab85dc3cc97602043b44",
+  "source_local_changes": true,
+  "source_hashes": {
+    "godot/scripts/main.gd": "5b45753ae019675e1fffbee46487c10a66c352304a4df231219974d7ef68dd5a",
+    "godot/scripts/shared_workbench.gd": "bb99c082dd682d51fc9a658b68ec2cb58aaa19764c6fcf188eacb4d0a3307729",
+    "godot/scripts/simulation_worker.gd": "3ccb69e1b350afa6152b44bfa03f67cbe6c9f1280ac93cbd27610a823cf76523",
+    "godot/native_extension/cyber_native_cell_world.cpp": "b1fd6f02787d3293795a681feb0893aadb7935c655fa61ec17a27b58ef47faf9",
+    "godot/scripts/persistent_areas_controller.gd": "8c347fb8b272fcd56afa256c3984bdd159e3b16f3871f5cc332d98e190356cd5",
+    "godot/scripts/persistent_areas_panel.gd": "477e5f61c48830fe41e0a236e11c9484a2b7162bc82f8f040524b78280525560"
+  },
+  "measurements": [
+    {
+      "extent": [
+        512,
+        512
+      ],
+      "main_ready_to_workbench_usec": 311668,
+      "main_ready_usec": 2905784,
+      "native_factory_samples": [
+        {
+          "usec": 25751,
+          "workers": 1
+        },
+        {
+          "usec": 19453,
+          "workers": 1
+        },
+        {
+          "usec": 22817,
+          "workers": 1
+        }
+      ],
+      "native_failed": false,
+      "phases": [
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "setup_tower_panel",
+          "static_bytes": 69237537,
+          "usec": 116407
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "setup_player_environment_tuning",
+          "static_bytes": 70267031,
+          "usec": 5424
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "setup_actor_prototypes",
+          "static_bytes": 71943347,
+          "usec": 9617
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "setup_playable_session_panel",
+          "static_bytes": 74893187,
+          "usec": 15730
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "create_render_textures",
+          "static_bytes": 79224631,
+          "usec": 146
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "setup_glow_pipeline",
+          "static_bytes": 79402963,
+          "usec": 5566
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "_ready",
+          "static_bytes": 140887462,
+          "usec": 2896874
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "phase": "create_render_textures",
+          "static_bytes": 143861729,
+          "usec": 39
+        }
+      ],
+      "profile_path_assertions": 6,
+      "profile_paths": {
+        "custom": "user://custom",
+        "false:false": "user://persistent-areas/three-areas-v1",
+        "false:true": "user://persistent-areas/three-areas-v1",
+        "last_override": "user://last",
+        "true:false": "user://persistent-areas/three-areas-v1-web-compat",
+        "true:true": "user://persistent-areas/three-areas-v1-web-threaded"
+      },
+      "ready": true,
+      "scene_instantiate_usec": 82484,
+      "scene_load_usec": 2650765,
+      "schema": "cybersand-native-startup-phase-inspection-v1",
+      "scope": "Headless native Godot4.7 with Web synchronous/inline scheduling; phase timings are diagnostic, not browser or controlled performance acceptance.",
+      "tick": 0
+    },
+    {
+      "extent": [
+        512,
+        512
+      ],
+      "main_ready_to_workbench_usec": 594804,
+      "main_ready_usec": 719304,
+      "native_factory_samples": [
+        {
+          "usec": 161951,
+          "workers": 1
+        },
+        {
+          "usec": 21049,
+          "workers": 1
+        },
+        {
+          "usec": 22886,
+          "workers": 1
+        }
+      ],
+      "native_failed": false,
+      "phases": [
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "setup_tower_panel",
+          "static_bytes": 96027265,
+          "usec": 175166
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "setup_player_environment_tuning",
+          "static_bytes": 97056759,
+          "usec": 7084
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "setup_actor_prototypes",
+          "static_bytes": 98733075,
+          "usec": 13279
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "setup_playable_session_panel",
+          "static_bytes": 101682915,
+          "usec": 20562
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "create_render_textures",
+          "static_bytes": 106014359,
+          "usec": 45
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "setup_glow_pipeline",
+          "static_bytes": 106192523,
+          "usec": 6126
+        },
+        {
+          "extent": [
+            1024,
+            1024
+          ],
+          "phase": "_ready",
+          "static_bytes": 140891597,
+          "usec": 702566
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "phase": "create_render_textures",
+          "static_bytes": 143865952,
+          "usec": 265
+        }
+      ],
+      "profile_path_assertions": 6,
+      "profile_paths": {
+        "custom": "user://custom",
+        "false:false": "user://persistent-areas/three-areas-v1",
+        "false:true": "user://persistent-areas/three-areas-v1",
+        "last_override": "user://last",
+        "true:false": "user://persistent-areas/three-areas-v1-web-compat",
+        "true:true": "user://persistent-areas/three-areas-v1-web-threaded"
+      },
+      "ready": true,
+      "scene_instantiate_usec": 193308,
+      "scene_load_usec": 1378748,
+      "schema": "cybersand-native-startup-phase-inspection-v1",
+      "scope": "Headless native Godot4.7 with Web synchronous/inline scheduling; phase timings are diagnostic, not browser or controlled performance acceptance.",
+      "shared_script_load_usec": 3848800,
+      "tick": 0
+    }
+  ],
+  "observations": [
+    "The native constructor creates/reserves a blank 1024 World, then reset_demo_world constructs a separate 1024 demo candidate; no currently bound factory skips this path.",
+    "Main._ready publishes/uploads the initial 1024 demo; Workbench then installs 512 and recreates textures. Native initial factory samples were 19.453\u201325.751 ms in the first diagnostic run; first scene load was 2650.765 ms and Main ready 2905.784 ms.",
+    "Loading shared_workbench.gd before Main shifted work to its script/dependency load (3848.800 ms) and reduced Main ready to 719.304 ms; combined measured startup work did not improve. This is evidence of code/dependency loading cost, not proof of a browser timing distribution.",
+    "Initial and replacement texture recreation took 39\u2013265 microseconds in headless Godot; this cannot measure WebGL compilation/upload cost. Disabled glow/vapour pipeline setup took approximately 5.6\u20136.1 ms in the same headless scope.",
+    "No production optimization was applied: removing the initial native World requires native API changes; preloading merely relocates work, and the observed headless duplicate texture/disabled-pipeline costs do not establish a material browser saving."
+  ],
+  "limitations": [
+    "Isolated diagnostic subclass delegates all observed methods to the production Main; native World content/ownership are not replaced.",
+    "Linux native Godot4.7 with forced Web synchronous/inline preparation and 512 initial Workbench controls; these are not actual browser performance results.",
+    "Concurrent correctness/export work may influence wall times; results identify candidate costs and are not a controlled comparative benchmark.",
+    "OS static memory values omit native std:: allocations and are not process RSS or WASM linear memory."
+  ],
+  "evidence_archive": "desktop-profile-startup-diagnostics.zip",
+  "evidence_archive_sha256": "91cc99f6aa5137a8ca8f438545864ccf5cb5d1f245b2dc4526ee762ea7c4f695"
+}

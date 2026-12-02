@@ -1,0 +1,88 @@
+{
+  "errors": [],
+  "evidence_kind": "browser_web",
+  "fingerprint_scope": "Godot in-process validator owns canonical observation/semantic hashes; this reader independently recomputes coverage and raw game invariants",
+  "independent_failures": [],
+  "summary": {
+    "action_attempts": {
+      "brush": 1,
+      "camera": 1,
+      "copy": 1,
+      "fill": 1,
+      "outline": 1,
+      "paste": 1,
+      "pause": 1,
+      "rectangle": 1,
+      "redo": 1,
+      "select_material": 4,
+      "select_region": 2,
+      "undo": 1
+    },
+    "assertions": {
+      "fail": 0,
+      "not_applicable": 0,
+      "pass": 203
+    },
+    "attempted_actions": 16,
+    "classification_counts": {
+      "game_observation": 16
+    },
+    "completed_actions": 16,
+    "completed_adjacent_pairs": {
+      "brush -> select_region": 1,
+      "camera -> select_material": 1,
+      "copy -> paste": 1,
+      "outline -> select_region": 1,
+      "paste -> undo": 1,
+      "pause -> camera": 1,
+      "rectangle -> select_material": 1,
+      "redo -> select_material": 1,
+      "select_material -> brush": 1,
+      "select_material -> fill": 1,
+      "select_material -> outline": 1,
+      "select_material -> rectangle": 1,
+      "select_region -> copy": 1,
+      "select_region -> select_material": 1,
+      "undo -> redo": 1
+    },
+    "completed_features": {
+      "brush": 1,
+      "camera": 1,
+      "copy": 1,
+      "fill": 1,
+      "outline": 1,
+      "paste": 1,
+      "pause": 1,
+      "rectangle": 1,
+      "redo": 1,
+      "select_material": 4,
+      "select_region": 2,
+      "undo": 1
+    },
+    "completed_triples": {
+      "brush -> select_region -> copy": 1,
+      "camera -> select_material -> rectangle": 1,
+      "copy -> paste -> undo": 1,
+      "outline -> select_region -> select_material": 1,
+      "paste -> undo -> redo": 1,
+      "pause -> camera -> select_material": 1,
+      "rectangle -> select_material -> brush": 1,
+      "redo -> select_material -> outline": 1,
+      "select_material -> brush -> select_region": 1,
+      "select_material -> outline -> select_region": 1,
+      "select_material -> rectangle -> select_material": 1,
+      "select_region -> copy -> paste": 1,
+      "select_region -> select_material -> fill": 1,
+      "undo -> redo -> select_material": 1
+    },
+    "distinct_completed_features": 12,
+    "duration_usec": 3457380,
+    "failures": [],
+    "status_counts": {
+      "completed": 16
+    },
+    "termination": "budget_complete"
+  },
+  "unreported_failures": [],
+  "valid": true
+}

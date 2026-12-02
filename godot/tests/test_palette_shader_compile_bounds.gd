@@ -88,6 +88,16 @@ func _run() -> void:
 		"reselecting the ANGLE palette must not stack a second define")
 	_expect(CyberPaletteShader.palette_for_driver(bounded, "opengl3") == palette,
 		"native OpenGL must resolve a selected palette back to its source")
+	var web_bounded: Shader = CyberPaletteShader.palette_for_driver(palette, "webgl2")
+	_expect(web_bounded.code == CyberPaletteShader.WEB_CROSSFADE_DEFINE + code,
+		"WebGL2 must compile the bounded crossfade from the unchanged shared palette")
+	_expect(CyberPaletteShader.palette_for_driver(web_bounded, "webgl2") == web_bounded,
+		"WebGL2 scene recreation must reuse one source-bound shader")
+	_expect(CyberPaletteShader.palette_for_driver(web_bounded, "opengl3") == palette,
+		"WebGL2 selection must never leak into native OpenGL")
+	_expect(CyberPaletteShader.provenance(web_bounded).variant == "web_bounded_crossfade"
+		and CyberPaletteShader.provenance(web_bounded).source_bound,
+		"WebGL2 variant must report its own exact source-bound provenance")
 
 
 	var identity: Dictionary = CyberPaletteShader.provenance(bounded)

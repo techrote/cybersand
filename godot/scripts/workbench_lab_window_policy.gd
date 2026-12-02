@@ -103,7 +103,7 @@ static func configure(popup: Window, parent_window: Window,
 	binding.parent_window = parent_window
 	binding.preferred_physical = preferred_physical
 	binding.minimum_physical = minimum_physical
-	binding.embedded_policy = uses_separate_rendering()
+	binding.embedded_policy = uses_separate_rendering() or OS.has_feature("web")
 	popup.force_native = not binding.embedded_policy and not OS.has_feature("web") \
 		and DisplayServer.get_name() != "headless" and DisplayServer.has_feature(DisplayServer.FEATURE_SUBWINDOWS)
 	popup.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED

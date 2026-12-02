@@ -380,9 +380,9 @@ const MATERIAL_GROUP_FIRST_IDS: Array[int] = [
 @onready var test_rigid_body_2: RigidBody2D = $RigidBodies/TestBody2
 @onready var test_rigid_body_3: RigidBody2D = $RigidBodies/TestBody3
 
-# Desktop construction samples the current native capacity before entering the
-# tree. The browser constructs its gameplay World in its synchronous controller.
-var simulation_worker: CyberSimulationWorker = CyberSimulationWorker.new(not OS.has_feature("web"))
+# Both platforms construct the accepted native gameplay World. The worker owns
+# it through either desktop pacing or bounded synchronous browser callbacks.
+var simulation_worker: CyberSimulationWorker = CyberSimulationWorker.new(true)
 var gameplay_recorder = GameplayRecorder.new()
 var recording_button: Button
 var player_environment_panel
@@ -1842,6 +1842,12 @@ func recording_configuration() -> Dictionary:
 
 
 func toggle_gameplay_recording() -> void:
+	if OS.has_feature("web"):
+		var reason := "Native gameplay recording requires the desktop Workbench. Download start keeps a portable authored scene."
+		if shared_workbench != null: shared_workbench.refuse(reason)
+		else: microscenario_error = reason
+		_refresh_recording_button()
+		return
 	if gameplay_recorder.is_active():
 		var current_status: Dictionary = gameplay_recorder.status()
 		if bool(current_status.get("accepting", false)):
@@ -1866,6 +1872,11 @@ func toggle_gameplay_recording() -> void:
 
 func _refresh_recording_button() -> void:
 	if recording_button == null or (shared_workbench != null and not recording_button.is_visible_in_tree()):
+		return
+	if OS.has_feature("web"):
+		recording_button.disabled = true
+		recording_button.text = "Recording · desktop"
+		recording_button.tooltip_text = "Native gameplay recording requires the desktop Workbench. Browser authored starts can be downloaded from the editor."
 		return
 	var recorder_status: Dictionary = gameplay_recorder.status()
 	recording_button.disabled = bool(recorder_status.get("finalizing", false))
@@ -2000,6 +2011,12 @@ var measured_render_publication_hz: float = 0.0
 var snapshot_blend_start_usec: int = 0
 var material_presentation_timeline = WorkbenchMaterialTimeline.new()
 var glow_enabled: bool = true
+var material_presentation_quality: String = "detailed"
+var _detailed_glow_preference: bool = true
+var _detailed_vapour_preference: bool = true
+var _material_quality_choices: Array[OptionButton] = []
+var _browser_previous_catchup_budget: int = -1
+var browser_catchup_budget: int = 0
 var debug_stats_visible: bool = true
 var debug_stats_expanded: bool = false
 var glow_viewport: SubViewport
@@ -2183,6 +2200,17 @@ func _ready() -> void:
 			_workbench_submission_refusal = "engine_atomic_admission_unavailable"
 	_material_deadline.configure(_material_deadline_hz)
 	_configure_material_steps()
+	material_presentation_quality = CyberPaletteShader.requested_quality()
+	if OS.has_feature("web"):
+		# Eight catch-up turns can monopolize the browser for multiple native
+		# tick costs before input or presentation runs. Preserve fixed quanta
+		# but bound work per rendered frame, as the reference Web host does.
+		set_browser_catchup_budget(int(ProjectSettings.get_setting("cybersand/web_catchup_budget", 2)))
+	if material_presentation_quality == "efficient":
+		_detailed_glow_preference = glow_enabled
+		_detailed_vapour_preference = vapour_trail_enabled
+		glow_enabled = false
+		vapour_trail_enabled = false
 	world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
 	# Consume before any early return, so a later unrelated scene cannot inherit
 	# an abandoned recovery. SceneTree retires old Main/_exit_tree before this
@@ -2387,6 +2415,8 @@ func _exit_tree() -> void:
 	_close_physical_actors()
 	simulation_worker.stop_worker()
 	rapier_bridge.shutdown()
+	if _browser_previous_catchup_budget >= 0:
+		Engine.max_physics_steps_per_frame = _browser_previous_catchup_budget
 
 
 var _publication_detail_trace: bool = OS.get_environment("CYBERSAND_DIAG_COMMON_OBSERVER") != "1"
@@ -2542,6 +2572,12 @@ func _write_launcher_ready_receipt() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if simulation_worker.is_synchronous_owner():
+		# Service commands even while paused or preparing a replacement. Every
+		# early physical hold below must still allow its native handshake to finish.
+		# Rendering consumes the immutable publication in the ordinary _process.
+		update_worker_frame_state()
+		simulation_worker.advance_synchronous()
 	if _flight_pacing: _service_held_flight_callback()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("physics_callback_entry", Time.get_ticks_usec(), null,
@@ -8429,6 +8465,68 @@ func update_status() -> void:
 			latest_snapshot.tick_failure_count,
 			latest_snapshot.last_tick_error,
 		]
+
+
+func install_material_presentation_quality_control(parent: Container) -> void:
+	var choice := OptionButton.new()
+	choice.name = "MaterialPresentationQuality"
+	choice.add_item("Appearance · Detailed")
+	choice.add_item("Appearance · Efficient")
+	choice.select(1 if material_presentation_quality == "efficient" else 0)
+	choice.tooltip_text = "Efficient keeps every native material, condition response, liquid coverage and cell mapping. It omits procedural surface finishes, vapour afterimages and decorative particles. Glow starts off and may be enabled separately. Simulation is unchanged."
+	choice.item_selected.connect(func(index: int) -> void:
+		set_material_presentation_quality("efficient" if index == 1 else "detailed"))
+	parent.add_child(choice)
+	_material_quality_choices.append(choice)
+	if OS.has_feature("web"):
+		var pacing := OptionButton.new()
+		pacing.name = "BrowserPhysicsBudget"
+		pacing.add_item("Pacing · Responsive", 2)
+		pacing.add_item("Pacing · One step", 1)
+		pacing.add_item("Pacing · Maximum ticks", 8)
+		pacing.select(1 if browser_catchup_budget == 1 else (2 if browser_catchup_budget == 8 else 0))
+		pacing.tooltip_text = "Responsive allows at most two fixed physics steps between display/input frames. One step prioritizes input; Maximum ticks allows eight catch-up steps. Native simulation and Rapier keep their fixed time steps. On a busy browser, game time progresses more slowly than wall time."
+		pacing.item_selected.connect(func(index: int) -> void:
+			set_browser_catchup_budget(pacing.get_item_id(index)))
+		parent.add_child(pacing)
+
+
+func set_browser_catchup_budget(steps: int) -> bool:
+	if steps not in [1, 2, 8] or not simulation_worker.is_synchronous_owner(): return false
+	if _browser_previous_catchup_budget < 0:
+		_browser_previous_catchup_budget = Engine.max_physics_steps_per_frame
+	browser_catchup_budget = steps
+	Engine.max_physics_steps_per_frame = steps
+	ProjectSettings.set_setting("cybersand/web_catchup_budget", steps)
+	return true
+
+
+func set_material_presentation_quality(quality: String) -> bool:
+	if not CyberPaletteShader.set_quality(quality): return false
+	if quality == material_presentation_quality: return true
+	if quality == "efficient":
+		_detailed_glow_preference = glow_enabled
+		_detailed_vapour_preference = vapour_trail_enabled
+		set_glow_enabled(false)
+		set_vapour_trail_enabled(false)
+	else:
+		set_glow_enabled(_detailed_glow_preference)
+		set_vapour_trail_enabled(_detailed_vapour_preference)
+	material_presentation_quality = quality
+	# The World and immutable material texture are retained. Rebind only shared
+	# palette consumers, including any already-open Strata layer viewports.
+	var nodes: Array[Node] = [self]
+	while not nodes.is_empty():
+		var node: Node = nodes.pop_back()
+		if node is CanvasItem and node.material is ShaderMaterial:
+			var material: ShaderMaterial = node.material
+			if material.shader != null and CyberPaletteShader.source_shader(material.shader).resource_path == "res://shaders/material_palette.gdshader":
+				material.shader = CyberPaletteShader.for_current_renderer(material.shader)
+		for child: Node in node.get_children(): nodes.append(child)
+	for choice: OptionButton in _material_quality_choices:
+		if is_instance_valid(choice): choice.select(1 if quality == "efficient" else 0)
+	update_shader_parameters()
+	return true
 
 
 func setup_glow_pipeline() -> void:

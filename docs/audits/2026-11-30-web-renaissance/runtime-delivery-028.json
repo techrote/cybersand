@@ -1,0 +1,197 @@
+{
+  "disposition": "Draft/HOLD; artifact identity verification, not additional browser or owner acceptance",
+  "observed_at_utc": "2026-11-30T13:22:35.168469+00:00",
+  "profiles": [
+    {
+      "application_identity": {
+        "common_inputs_sha256": "d70d3f05830d6aad199469a825e549976655a39b974c2633a7b11e158bf173c5",
+        "difference_explanation": "Only generated native provenance differs: hosted rebuilt this unchanged native input map at 028; the local export reused the verified 6cd7 compile and records the explicit snapshot identity kind. Runtime WASM, all native compiler inputs and the other 1,573 staged application inputs match exactly. Both application source inventories are clean.",
+        "different_inputs": [
+          {
+            "hosted_sha256": "22f613b55caf867e64dd2d0b429ae390836dfb8d875de9b339d6dce24f23b372",
+            "local_sha256": "653f7b71f8e736ce12f75d3d5a8163e5cedd4b1726f422ace0880b181a02ad5c",
+            "path": "addons/cybersand_native/runtime-provenance.web.json"
+          }
+        ],
+        "equal_input_count": 1573,
+        "hosted_inputs_sha256": "37a22207e1d4df7a305291036f446f3716e211f226233b5356ee91521b1b5265",
+        "input_count": 1574,
+        "local_inputs_sha256": "3d9eb8e21e59bf6a22b6c855b40f8c997935d087a27158f8cafc4e500f787d7d"
+      },
+      "hosted_artifact_id": 15380309005,
+      "hosted_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46425586718/artifacts/15380309005",
+      "hosted_evaluator": {
+        "bytes": 25935479,
+        "file": "CyberSand-Web-compat-028f378c-hosted.zip",
+        "matches_published_package_manifest": true,
+        "sha256": "363e7eeb3ad3d3799908582e108d63d32438ea0658cc6dfd58fa9cbb6730d298",
+        "zip_integrity_ok": true
+      },
+      "hosted_job_conclusion": "success",
+      "hosted_outer_archive": {
+        "bytes": 25956746,
+        "file": "ci-028-compat-artifact.zip",
+        "matches_github_artifact_digest": true,
+        "sha256": "23b78945577905fbdd52f66523978b821ff79c4e75e2589b820fc1df76d0d0a9"
+      },
+      "local_evaluator": {
+        "bytes": 25935511,
+        "file": "CyberSand-Web-compat-028f378c.zip",
+        "sha256": "4ac45bcd5538f41be157a229cf43844fcbdcd87cf58ee66ca10fd3ac9753563c"
+      },
+      "native_input_count": 118,
+      "native_input_maps_equal": true,
+      "native_provenance_differences": {
+        "compiled_source_commit": {
+          "hosted": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+          "local": "6cd7c9f2a7090bde8a98e82c2bf2a1f682344cdd"
+        },
+        "source_identity_kind": {
+          "hosted": "git-checkout",
+          "local": "snapshot-base-with-local-setup-changes"
+        }
+      },
+      "profile": "compat",
+      "retained_identity_directory": "validation/local/web-renaissance/native/hosted-028-delivery/compat",
+      "runtime_artifacts": [
+        {
+          "artifact": "index.wasm",
+          "bytes": 1508095,
+          "hosted_equals_local": true,
+          "sha256": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a"
+        },
+        {
+          "artifact": "index.side.wasm",
+          "bytes": 44072184,
+          "hosted_equals_local": true,
+          "sha256": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2"
+        },
+        {
+          "artifact": "libcybersand_native.web.nothreads.wasm",
+          "bytes": 5127242,
+          "hosted_equals_local": true,
+          "sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375"
+        },
+        {
+          "artifact": "godot_rapier.wasm",
+          "bytes": 2751606,
+          "hosted_equals_local": true,
+          "sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2"
+        }
+      ],
+      "source_identity": {
+        "commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+        "hosted_has_local_changes": false,
+        "hosted_kind": "git-checkout-with-content-manifest",
+        "local_has_local_changes": false,
+        "local_kind": "snapshot-base-with-content-manifest",
+        "tree": "6b6850e137555fb8bcefd89f3dae61e622be1309"
+      },
+      "verified_checksum_entries": {
+        "hosted": 28,
+        "local": 20
+      }
+    },
+    {
+      "application_identity": {
+        "common_inputs_sha256": "87ac56b46952977cb5ac9ece7630e31cb5ba9ff8a2bced739139a75be50ed58b",
+        "difference_explanation": "Only generated native provenance differs: hosted rebuilt this unchanged native input map at 028; the local export reused the verified 6cd7 compile and records the explicit snapshot identity kind. Runtime WASM, all native compiler inputs and the other 1,573 staged application inputs match exactly. Both application source inventories are clean.",
+        "different_inputs": [
+          {
+            "hosted_sha256": "e354fe3705945433897b78ad1bd28faeea68e03c71a268e83d5c5ec9531c6387",
+            "local_sha256": "52d5e7494a5378d0836d4111facba32c8e835300e3909ea9e955862bea551326",
+            "path": "addons/cybersand_native/runtime-provenance.web.json"
+          }
+        ],
+        "equal_input_count": 1573,
+        "hosted_inputs_sha256": "43fec639831d41722340211bcd3ba4d277b13e3e7b01fa70a955f7b673de0f6d",
+        "input_count": 1574,
+        "local_inputs_sha256": "c5f60d490e6061e752f76812608970fb69dc30efb54b35fb1ad6bbb1f4b0fb30"
+      },
+      "hosted_artifact_id": 15380427783,
+      "hosted_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46425586718/artifacts/15380427783",
+      "hosted_evaluator": {
+        "bytes": 25954806,
+        "file": "CyberSand-Web-threaded-028f378c-hosted.zip",
+        "matches_published_package_manifest": true,
+        "sha256": "3587ddc46d992450b779d0e87d74442f8ed7818d7958876813f5e4753c4427cc",
+        "zip_integrity_ok": true
+      },
+      "hosted_job_conclusion": "success",
+      "hosted_outer_archive": {
+        "bytes": 25976097,
+        "file": "ci-028-threaded-artifact.zip",
+        "matches_github_artifact_digest": true,
+        "sha256": "5bce23c8fd536c60fb2335fb314d8cde2329786d2d42bc019438f2d9dccf5977"
+      },
+      "local_evaluator": {
+        "bytes": 25954791,
+        "file": "CyberSand-Web-threaded-028f378c.zip",
+        "sha256": "a353a59ed5f133c026146ce01ee13bca8a2a789d30020f7631ce767c1a489f7d"
+      },
+      "native_input_count": 118,
+      "native_input_maps_equal": true,
+      "native_provenance_differences": {
+        "compiled_source_commit": {
+          "hosted": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+          "local": "6cd7c9f2a7090bde8a98e82c2bf2a1f682344cdd"
+        },
+        "source_identity_kind": {
+          "hosted": "git-checkout",
+          "local": "snapshot-base-with-local-setup-changes"
+        }
+      },
+      "profile": "threaded",
+      "retained_identity_directory": "validation/local/web-renaissance/native/hosted-028-delivery/threaded",
+      "runtime_artifacts": [
+        {
+          "artifact": "index.wasm",
+          "bytes": 1601069,
+          "hosted_equals_local": true,
+          "sha256": "eb7ab9dcb2c2c484f4dca0acaad466b7fd8448fb86a0a552b5c3e5291952115f"
+        },
+        {
+          "artifact": "index.side.wasm",
+          "bytes": 43268615,
+          "hosted_equals_local": true,
+          "sha256": "c31b395d905c5b632780b19f597b8ea0f329d6f9f6ed979c60732fdbae731a7e"
+        },
+        {
+          "artifact": "libcybersand_native.web.threads.wasm",
+          "bytes": 5132520,
+          "hosted_equals_local": true,
+          "sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4"
+        },
+        {
+          "artifact": "godot_rapier.wasm",
+          "bytes": 2754113,
+          "hosted_equals_local": true,
+          "sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528"
+        }
+      ],
+      "source_identity": {
+        "commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+        "hosted_has_local_changes": false,
+        "hosted_kind": "git-checkout-with-content-manifest",
+        "local_has_local_changes": false,
+        "local_kind": "snapshot-base-with-content-manifest",
+        "tree": "6b6850e137555fb8bcefd89f3dae61e622be1309"
+      },
+      "verified_checksum_entries": {
+        "hosted": 28,
+        "local": 20
+      }
+    }
+  ],
+  "run_id": 46425586718,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46425586718",
+  "schema": "cybersand-web-runtime-delivery-ledger-v1",
+  "scope_notes": [
+    "The local and hosted application digests are intentionally retained as distinct; browser reports must retain their original exact digest.",
+    "No byte-identical PCK or evaluator-ZIP claim is made: generated provenance differs.",
+    "This positive hosted/local threaded comparison does not remove the independently retained Binaryen exception-encoding counterexample in native-byte-reproducibility.json.",
+    "Raw downloaded archives remain outside the Git repository."
+  ],
+  "source_commit": "028f378c4bad681da10eee1bc22a1b1c4dfaa200",
+  "source_tree": "6b6850e137555fb8bcefd89f3dae61e622be1309"
+}

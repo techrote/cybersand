@@ -1,0 +1,71 @@
+name: Web delivery evidence
+
+on:
+  push:
+    branches: [main, integration/web-renaissance-001]
+    paths:
+      - '.github/workflows/web-delivery-evidence.yml'
+      - '.github/web-delivery-evidence.json'
+      - 'tools/ci/collect_web_delivery.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: web-delivery-evidence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out collector and immutable request
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check collector syntax
+        run: python3 -m py_compile tools/ci/collect_web_delivery.py
+      - name: Wait within the requested bound and freeze run metadata
+        id: snapshot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 tools/ci/collect_web_delivery.py wait
+          --request .github/web-delivery-evidence.json
+          --repository '${{ github.repository }}'
+          --output build/web-delivery-evidence
+      - name: Download original artifacts from the exact target run
+        id: download
+        if: steps.snapshot.outputs.artifacts != '0'
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ steps.snapshot.outputs.run_id }}
+          path: build/web-delivery-evidence/originals
+          merge-multiple: false
+      - name: Verify package seals and collect actual reports
+        if: always() && steps.snapshot.outcome == 'success'
+        env:
+          DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
+        run: >-
+          python3 tools/ci/collect_web_delivery.py collect
+          --request .github/web-delivery-evidence.json
+          --output build/web-delivery-evidence
+          --download-outcome "$DOWNLOAD_OUTCOME"
+      - name: Retain evidence ZIP and readable custody manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-delivery-evidence-${{ steps.snapshot.outputs.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/web-delivery-evidence/CyberSand-Web-Evidence-*.zip
+            build/web-delivery-evidence/delivery-manifest.json
+            build/web-delivery-evidence/run-snapshot.json
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 0
