@@ -6,8 +6,8 @@
 Its fixed inventory includes the original resilience cases, authored save/reopen,
 native Acid severance, reconstructed-fragment dynamics, obstruction release and
 detached Lava continuity, and all ten shipped admission specimens. The exact
-selected inventory, required Acid continuity
-expectation, runtime, original logs and all source inputs remain bound together.
+selected inventory, required Acid continuity expectation, runtime, original logs
+and all source inputs remain bound together.
 A subset cannot be relabeled as this profile. The original resilience and
 admission-save selections retain their distinct evidence contracts.
 
@@ -18,9 +18,17 @@ native runtime and the complete closure inventory. The producer needs the frozen
 base archive; the owner needs only the new complete package. This profile does
 not produce an update requiring an earlier owner installation.
 
+Closure shortcuts leave both detailed owner gameplay recording and structural
+performance recording off by default. `--recording on` explicitly enables them
+for a structural shortcut; ordinary Workbench keeps Structures disabled. The
+in-app Structures recording checkbox remains available. The extracted campaign
+reads actual recorder instances at every startup, including an explicit opt-in
+positive control. The original resilience recording default remains unchanged.
+
 Independent `extracted.py` execution requires externally supplied `--sha256`,
 `--expected-source`, `--expected-tree` and `--target-manifest-sha256` for this
-profile. It exercises every closure shortcut from an unrelated working directory,
+profile. It requires an installation path containing spaces and exercises every
+closure shortcut from an unrelated working directory,
 the actual changed-guide verifier refusal, actual loaded modules, the complete
 shipped closure inventory and diagnostic collection. The changed guide is restored
 even if the negative-control process fails. All authenticated payload bytes must

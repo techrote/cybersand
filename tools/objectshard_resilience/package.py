@@ -217,9 +217,11 @@ ongoing reactions or pending transactions.
 
 The Structures diagnostics distinguish native semantic ticks, physical steps,
 body/shape population, geometry revisions and recovery activity. Display FPS
-alone does not measure simulation progress. Keep expensive diagnostics optional
-while judging ordinary play and compare equivalent starts and native worker
-settings when assessing performance.
+alone does not measure simulation progress. The closure shortcuts start with
+detailed recording off. Tick **Record performance** in Structures when needed;
+for the additional owner gameplay trace launch a shortcut with `--recording on`.
+Keep expensive diagnostics optional while judging ordinary play and compare
+equivalent starts and native worker settings when assessing performance.
 
 On a hold, disappearing material, ghost collision, repeated sticking or an
 unexpected slowdown, export Structures diagnostics before closing, then run

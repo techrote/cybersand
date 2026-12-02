@@ -8,16 +8,26 @@ var scene_name: String = ""
 var receipt_path: String = ""
 var deadline_msec: int = 0
 var ready_frames: int = 0
+var ordinary: bool = false
 
 func _initialize() -> void:
 	scene_name = OS.get_environment("CYBERSAND_FINAL_SCENE").trim_prefix("m4-")
+	ordinary = scene_name == "ordinary"
 	receipt_path = OS.get_environment("CYBERSAND_PLAYABILITY_OWNER_RECEIPT")
-	if scene_name not in ["tower","owner_tower","resilience_lava","resilience_water","mixed","editing_yard", \
+	if scene_name not in ["ordinary","tower","owner_tower","resilience_lava","resilience_water","mixed","editing_yard", \
 		"structural_cut","fragment_garden","granular_release","repeated_destruction","population_12"] \
-		or receipt_path.is_empty() or "--objectshard-m4-workbench" not in OS.get_cmdline_user_args():
+		or receipt_path.is_empty() \
+		or (not ordinary and "--objectshard-m4-workbench" not in OS.get_cmdline_user_args()) \
+		or (ordinary and ("--workbench" not in OS.get_cmdline_user_args() or "--objectshard-m4-workbench" in OS.get_cmdline_user_args())):
 		push_error("OBJECTSHARD_RESILIENCE invalid explicit startup request")
 		quit(2)
 		return
+	if ordinary:
+		if OS.get_environment("CYBERSAND_PLAYABILITY_TASK_COMPLETION_BARRIER") != "0":
+			push_error("OBJECTSHARD_RESILIENCE ordinary package has no selected task-completion treatment")
+			quit(2)
+			return
+		ProjectSettings.set_setting("cybersand/pubpres_task_completion_barrier",false)
 	set_meta("cybersand_feature","shared_workbench")
 	_start.call_deferred()
 
@@ -39,9 +49,14 @@ func _poll() -> void:
 		return
 	var bench: Control = app.shared_workbench
 	var runtime: RefCounted = app.object_shard_m4_runtime
-	if bench.applied.is_empty() or bench.busy() or bench._object_shard_scene != scene_name \
+	if runtime == null: return
+	if ordinary and (runtime.enabled or bench.object_shard_m4_port.enabled):
+		push_error("OBJECTSHARD_RESILIENCE ordinary startup unexpectedly enabled Structures")
+		quit(6)
+		return
+	if bench.applied.is_empty() or bench.busy() or (not ordinary and bench._object_shard_scene != scene_name) \
 		or not app.pending_microscenario_apply.is_empty() or app._pending_physical_candidate != null \
-		or runtime == null or not runtime.enabled or not bench.object_shard_m4_port.enabled \
+		or (not ordinary and (not runtime.enabled or not bench.object_shard_m4_port.enabled)) \
 		or app.worker_start_error != OK or app.rapier_start_error != OK \
 		or app.last_uploaded_revision < 0 or app.last_uploaded_world_generation < 0 \
 		or app.rapier_bridge.pending_hard_surface_chunks() != 0:
@@ -53,8 +68,10 @@ func _poll() -> void:
 		"source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"scene":scene_name,"process_id":OS.get_process_id(),"platform":OS.get_name(),
 		"engine_sha256":FileAccess.get_sha256(OS.get_executable_path()),
-		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"),
-		"rapier_sha256":FileAccess.get_sha256("res://addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"),
+		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+			if OS.get_name()=="Linux" else "res://addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"),
+		"rapier_sha256":FileAccess.get_sha256("res://addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+			if OS.get_name()=="Linux" else "res://addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"),
 		"main_sha256":FileAccess.get_sha256("res://scripts/main.gd"),
 		"observer_sha256":FileAccess.get_sha256(get_script().resource_path),
 		"project_sha256":FileAccess.get_sha256("res://project.godot"),
@@ -62,6 +79,7 @@ func _poll() -> void:
 		"world_generation":app.last_uploaded_world_generation,"material_revision":app.last_uploaded_revision,
 		"render_serial":app.last_uploaded_render_snapshot_serial,"paused":app.paused,
 		"structural_enabled":runtime.enabled,"structural_attached":runtime.diagnostics().get("attached",false),
+		"structural_recording":app.object_shard_m4_probe.enabled,"gameplay_recording":app._owner_gameplay != null,
 		"material_publication":app.material_publication_status(),
 		"actor_authority":app.workbench_actor_authority(),
 		"renderer":RenderingServer.get_current_rendering_driver_name(),

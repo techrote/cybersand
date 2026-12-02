@@ -42,17 +42,24 @@ _spec.loader.exec_module(owner)
 owner.evaluator = evaluator
 
 
+def recording_mode(profile, requested=None):
+    require(requested in (None, 'on', 'off'), 'Unknown owner recording selection')
+    return requested if requested is not None else ('off' if profile == 'admission-closure' else 'on')
+
+
 def open_workbench(args):
     require(os.name == 'nt', 'The portable owner evaluator runs on Windows')
     folder = args.package.resolve(strict=True)
     print('Verifying exact resilience source, native runtime and portable tools...', flush=True)
     record = evaluator.verify(folder, pristine=False, execute_tools=True)
+    profile = evaluator.manifest_profile(record)
+    recording = recording_mode(profile, args.recording)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8]
     location = folder / 'diagnostics' / stamp
     location.mkdir(parents=True)
     receipt = location / 'owner-ready.json'
     environment = owner.environment(folder, record, receipt, args.scene)
-    environment['CYBERSAND_PLAYABILITY_OWNER_RECORDING'] = '1'
+    environment['CYBERSAND_PLAYABILITY_OWNER_RECORDING'] = '1' if recording == 'on' else '0'
     if args.hosted_smoke: environment['CYBERSAND_PLAYABILITY_OWNER_QUIT_AFTER_READY'] = '1'
     engine = folder / evaluator.base.CONSOLE
     flags = [str(engine), '--path', str(folder / 'source/godot'), '--render-thread', 'safe']
@@ -61,6 +68,7 @@ def open_workbench(args):
         cwd=folder, env=environment, log=location / 'import.log', timeout=180)
     launch = {'schema': 'objectshard-m4-resilience-owner-launch-v1', 'source_commit': record['source_commit'],
               'source_tree': record['source_tree'], 'scene': args.scene, 'import': imported,
+              'recording': recording,
               'manifest_sha256': digest(folder / evaluator.MANIFEST), 'physical_owner_evaluated': False}
     write_json(location / 'launch.json', launch)
     require(imported['exit_code'] == 0 and not imported['timed_out'], 'Engine import failed; see diagnostics')
@@ -70,13 +78,15 @@ def open_workbench(args):
     for name in ('audio_driver', 'rendering_method', 'rendering_driver'):
         value = getattr(args, name)
         if value is not None: flags += ['--' + name.replace('_', '-'), value]
-    if args.scene == 'ordinary':
+    if args.scene == 'ordinary' and profile != 'admission-closure':
         observer = folder / 'source/tools/pubpres_recovery_windows/owner_start.gd'
         argv = [*flags, '--script', str(observer), '--', '--workbench']
     else:
         observer = folder / 'source/tools/objectshard_resilience/owner_start.gd'
-        argv = [*flags, '--script', str(observer), '--', '--shared-workbench', '--objectshard-m4-workbench',
-                '--object-shard-scene=' + args.scene, '--objectshard-diagnostics']
+        selection = ['--workbench'] if args.scene == 'ordinary' else [
+            '--shared-workbench', '--objectshard-m4-workbench', '--object-shard-scene=' + args.scene]
+        argv = [*flags, '--script', str(observer), '--', *selection]
+        if recording == 'on' and args.scene != 'ordinary': argv.append('--objectshard-diagnostics')
     application = owner.run_child(argv, cwd=folder, env=environment, log=location / 'workbench.log',
                                   timeout=300 if args.hosted_smoke else None)
     launch['application'] = application
@@ -92,6 +102,8 @@ def main():
     parser.add_argument('command', choices=('open', 'verify', 'collect'))
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--scene', choices=evaluator.SCENES, default='ordinary')
+    parser.add_argument('--recording', choices=('on', 'off'),
+                        help='Opt into detailed owner recording; closure evaluator defaults to off')
     parser.add_argument('--hosted-smoke', action='store_true')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--audio-driver', choices=('Dummy',))

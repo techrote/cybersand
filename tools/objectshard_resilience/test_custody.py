@@ -16,11 +16,42 @@ import package as evaluator
 import request
 import source_custody
 import extracted
+import launcher
 from support import ROOT, digest, focused_driver
 run_focus = focused_driver()
 
 
 class FocusedEvidence(unittest.TestCase):
+    def test_closure_recording_is_optional_and_legacy_default_is_preserved(self):
+        self.assertEqual(launcher.recording_mode('admission-closure'), 'off')
+        self.assertEqual(launcher.recording_mode('resilience'), 'on')
+        for profile in ('admission-closure', 'resilience'):
+            for selected in ('on', 'off'):
+                self.assertEqual(launcher.recording_mode(profile, selected), selected)
+        with self.assertRaisesRegex(Exception, 'Unknown owner recording'):
+            launcher.recording_mode('admission-closure', 'unknown')
+
+    def test_closure_startup_reads_actual_default_off_and_opt_in_state(self):
+        manifest = {'source_commit': 'a' * 40,
+                    'runtime': {'cybersand_runtime': {'sha256': 'n'}, 'rapier_runtime': {'sha256': 'r'}},
+                    'engine': {'gui': {'sha256': 'e'}}}
+        baseline = {'schema': 'objectshard-resilience-owner-start-v1', 'ready': True,
+                    'source_commit': manifest['source_commit'], 'native_sha256': 'n',
+                    'rapier_sha256': 'r', 'engine_sha256': 'e', 'paused': True}
+        for scene in ('ordinary', 'structural_cut'):
+            for recording in (False, True):
+                ready = {**baseline, 'scene': scene, 'structural_enabled': scene != 'ordinary',
+                         'gameplay_recording': recording,
+                         'structural_recording': recording and scene != 'ordinary'}
+                extracted.verify_closure_startup(ready, manifest, scene, recording)
+                for key in ('structural_enabled', 'gameplay_recording', 'structural_recording'):
+                    with self.assertRaisesRegex(Exception, 'Closure startup'):
+                        extracted.verify_closure_startup({**ready, key: not ready[key]}, manifest, scene, recording)
+                    missing = dict(ready)
+                    del missing[key]
+                    with self.assertRaisesRegex(Exception, 'Closure startup'):
+                        extracted.verify_closure_startup(missing, manifest, scene, recording)
+
     def test_closure_inventory_cannot_be_replaced_by_a_partial_profile(self):
         self.assertEqual(run_focus.qualification_profile(run_focus.CASES), 'resilience')
         self.assertEqual(run_focus.qualification_profile(run_focus.ADMISSION_CASES), 'admission-save')

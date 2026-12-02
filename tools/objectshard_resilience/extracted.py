@@ -90,6 +90,22 @@ def integrity_failure_control(folder, output, environment, working_directory):
     return {**receipt, 'control': 'changed_owner_guide', 'restored_sha256': before}
 
 
+def verify_closure_startup(ready, manifest, scene, recording):
+    require(ready.get('schema') == 'objectshard-resilience-owner-start-v1'
+            and ready.get('ready') is True and ready.get('scene') == scene
+            and ready.get('source_commit') == manifest['source_commit']
+            and ready.get('native_sha256') == manifest['runtime']['cybersand_runtime']['sha256']
+            and ready.get('rapier_sha256') == manifest['runtime']['rapier_runtime']['sha256']
+            and ready.get('engine_sha256') == manifest['engine']['gui']['sha256'],
+            'Closure startup source or runtime identity differs: ' + scene)
+    require(ready.get('structural_enabled') is (scene != 'ordinary')
+            and (scene == 'ordinary' or ready.get('paused') is True),
+            'Closure startup Structures selection differs: ' + scene)
+    require(ready.get('gameplay_recording') is recording
+            and ready.get('structural_recording') is (recording and scene != 'ordinary'),
+            'Closure startup optional recording differs: ' + scene)
+
+
 def actual_modules(folder, output, environment, manifest):
     """Reuse the strict existing owned-GUI-PID module inspector unchanged."""
     target = output / 'runtime-modules.json'
@@ -188,6 +204,10 @@ def main():
         result['qualification_profile'] = profile
         result['external_identity'] = verify_external_identity(record, result['manifest_sha256'],
             source=args.expected_source, tree=args.expected_tree, manifest=args.target_manifest_sha256)
+        if profile == 'admission-closure':
+            require(' ' in str(args.installation), 'Closure extraction must exercise an installation path containing spaces')
+        result['installation_path'] = str(args.installation)
+        result['command_working_directory'] = str(working_directory)
         environment = common.selected_environment(lab.dependency_environment(args.installation))
         environment.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1')
         result['commands'].append(cmd(args.installation, 'Verify Evaluator.cmd', '--hosted-smoke',
@@ -195,19 +215,26 @@ def main():
         if profile == 'admission-closure':
             result['integrity_negative_control'] = integrity_failure_control(args.installation,
                 args.output / 'changed-guide-verifier.log', environment, working_directory)
-        for name, scene in evaluator.commands_for_profile(profile).items():
+        shortcuts = [(name, scene, None) for name, scene in evaluator.commands_for_profile(profile).items()]
+        if profile == 'admission-closure':
+            shortcuts.append(('Open Structural Cut.cmd', 'structural_cut', 'on'))
+        for name, scene, recording in shortcuts:
             if profile == 'resilience' and scene not in ('ordinary', 'resilience_lava', 'resilience_water', 'tower', 'owner_tower'): continue
             before = set((args.installation / 'diagnostics').glob('*/owner-ready.json'))
             result['commands'].append(cmd(args.installation, name,
-                '--hosted-smoke --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3_angle',
-                args.output / (scene + '.log'), environment, working_directory=working_directory))
+                '--hosted-smoke --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3_angle'
+                + (' --recording ' + recording if recording else ''),
+                args.output / (scene + ('-recording-' + recording if recording else '') + '.log'),
+                environment, working_directory=working_directory))
             after = set((args.installation / 'diagnostics').glob('*/owner-ready.json'))
             added = after - before
             require(len(added) == 1, 'Missing/ambiguous real startup receipt: ' + scene)
             ready_path = added.pop(); ready = json.loads(ready_path.read_bytes())
             require(ready.get('ready') is True and ready.get('source_commit') == record['source_commit'],
                     'Startup source/ready identity differs: ' + scene)
-            if scene != 'ordinary':
+            if profile == 'admission-closure':
+                verify_closure_startup(ready, record, scene, recording == 'on')
+            elif scene != 'ordinary':
                 require(ready.get('schema') == 'objectshard-resilience-owner-start-v1'
                         and ready.get('scene') == scene and ready.get('paused') is True
                         and ready.get('native_sha256') == record['runtime']['cybersand_runtime']['sha256']
