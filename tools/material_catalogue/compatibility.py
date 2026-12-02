@@ -628,6 +628,16 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world_pressure.inc",
     "issue": 817, "pr": 818},)
 
 
+# MECHANOGENESIS retains exact compiled values and validation while moving the
+# bounded cache lifetime from static script fields to the MainLoop.
+REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
+    "from_lf_sha256": "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21",
+    "to_lf_sha256": "d2f4ccf6efa2901466d59a3d1e10a64ae81168eba0a5df9a730861efc59d2141",
+    "source_commit": "909d9b5f02d72c92b919bc8e93b076de7d1cf076",
+    "record": "docs/audits/2026-12-02-mechanogenesis-transport-cache-lifetime.md",
+    "issue": 841, "pr": 860},)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 
