@@ -95,6 +95,8 @@ transport, original validation and actual native adoption distinct.
 ## Selective adoption
 
 [Draft PR #834](https://github.com/techrote/cybersand/pull/834) remains on HOLD.
+The [selective adoption map](adoption.md) connects the continuation's reviewable
+slices to their required companions, exact evidence and remaining gates.
 Merge `3659c511` consumed the integration owner's `afe40dae` focus/popup and
 Windows-test refinements. Intake `83f68cca90dc` remains recorded above. The only
 text conflict combined the browser-scenario calls while retaining the owner's

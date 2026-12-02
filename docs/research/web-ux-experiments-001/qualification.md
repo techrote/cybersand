@@ -567,3 +567,100 @@ second server without the complete redirect chain appearing in the observed
 Playwright events. The apparatus is retained externally as LAB evidence and
 removed from the application-tools candidate. It cannot qualify general offline
 isolation. Any later resident-session experiment must state its narrower scope.
+
+### Second continuation campaign: native workflows and remaining failures
+
+Source **`63bbcf0a77209a2a411672e87089a99714f04415`**, tree
+`fcbd8dfa6b038815a7df7c7e6232b40434913c11`, completed
+[run 46802097684](https://github.com/techrote/cybersand/actions/runs/46802097684),
+attempt 1, with **17 of 20 jobs passing**. The campaign failed overall. Its two
+Windows Firefox application zoom failures and one Windows Firefox Threaded
+second-tab startup failure remain failed originals. Documentation passed at
+the same source in [run 46802103441](https://github.com/techrote/cybersand/actions/runs/46802103441).
+
+| Exact-source route | Completed result and boundary |
+| --- | --- |
+| Chromium and Firefox contract jobs | 74 Python, 32 Node, 59 generated-shell, 48 display/input, 16 accessibility, 54 files and 33 sharing checks per browser. Files still has no console-error instrumentation; an absent channel is not zero. |
+| Builds and original native prerequisites | Both profiles built and sealed. Original archive, focus and synchronous-owner gates passed. Art storage integrity passed 19/19 once under the pinned hosted engine; it is separate from the four Web file routes. |
+| Chromium native application | Compatibility isolated and plain hosts, and Threaded isolated host, each passed 58/58. Each retains ten console log records, zero console errors/page exceptions/process events and one `index.pck` `net::ERR_ABORTED` request failure. Its original listener had no phase, so the failure is not attributed to reload. Plain Threaded refused as expected, 3/3. |
+| Windows Firefox native application | Both profiles passed 37 checks, then timed out at docked Touch LAB Zoom+. Runtime was ready and paused, input released, and the button enabled. Console warnings remain recorded; these are failed application routes, not touch passes. |
+| Native file families, both profiles × both browsers | Four routes passed 66/66, including 35 added checks for original Material Audition, Architecture, Strata and Art export workflows. They retain ordinary core interaction and F2/warm reload. Strata is inspection/preview; Art is export-only. |
+| Checkpoint backup, both profiles × both browsers | Four routes passed 36/36 with seven UX checks each. Original native checkpoint bytes and three imported records match, while imported and default profiles remain separate. |
+| Two-tab / before-acknowledgement recovery | Chromium Compatibility, Chromium Threaded and Windows Firefox Compatibility passed 57/57 each. The withheld original callback leaves committed revision 11, and the original reopening path makes exactly two publications to revision 13 with unchanged native records and zero startup catch-up ticks. |
+| Windows Firefox Threaded contender | Failed after nine positive checks because the foreground second tab did not publish its launcher within 120 seconds. This precedes profile contention and does not establish that its storage or locks failed. |
+| Windows preview and static delivery | Ordinary preview 27/27 and actual standard-user preview 28/28 per profile, including the complete header-limit refusal and following successful request. Static HTTP audit passed Compatibility 46/46 without isolation and Threaded 47/47 with isolation over 42 served files. |
+
+All twelve files/recovery originals have zero page exceptions. Firefox file
+families retain 228 exact intentional-reload `InvalidStateError` records each;
+Firefox backup routes retain 26 each. Passing adversarial routes retain two
+expected lock-refusal messages each. The original classification and raw
+records stay together, without a generic zero-console-error claim.
+
+The three lane records retain individual artifact IDs, archive hashes,
+source/harness joins, sealed package and native-runtime identities. The external
+`continuation-20261202/evidence-catalog/existing-hosted-evidence-catalog.json`
+indexes 18 retained first-candidate artifacts and 22 second-candidate artifacts.
+All 40 original archives match their recorded size/digest claims. Missing
+fields stay unrecorded, and a removed duplicate extraction can be restored
+from its retained, verified archive. This catalog is evidence navigation, not
+an additional browser run.
+
+### Subsequent bounded corrections and experiments
+
+The zoom diagnosis reproduced the failure on the unchanged sealed second
+candidate using ordinary pointer motion over native controls. A balanced
+canvas hover notification, translated pointer movement, a browser frame
+handoff and the ordinary wheel event then moved the native camera at the
+touch anchor without changing native simulation state. The corrected display
+module is SHA-256
+`2ccc5248053e47779adb35ceef91aabd0452955941368228d84ac91673819a20`.
+Its real Chromium and Firefox fixtures each passed **54/54**, including
+cancellation of pending zoom when input or lifecycle changes. The native
+scenario now deliberately moves the desktop pointer over the native toolbar
+before its existing zoom assertion. Fresh exported-application qualification
+is still required; the unchanged-package diagnostic does not qualify new
+application bytes.
+
+The shell also adds one informational delayed-readiness notice, with no new
+polling or fabricated progress. Six controlled-clock browser cases cover the
+deadline, delayed and early readiness, unrelated download notices, refusal
+priority and teardown. The complete generated-shell fixtures passed **65/65**
+in Chromium and Firefox, with zero observed page/console errors. They bind
+shell SHA-256 `e52503cf390e9b823dfe4b61fc5cf2f76216e9d108cd90a0e389462f446941e6`
+and harness `d825cbce31af67b16637f7df132d30af2f5e7ac1ccda0cabbd05e5a46f18aff2`.
+Their Engine remains a labelled fixture; they do not measure native startup
+latency or turn a loader refusal into a loading pass.
+
+The extended accessibility fixture passed **23/23** in each pinned browser,
+with zero observed page/console errors. Its seven new checks measure 26 named
+opaque normal-theme DOM text/background pairs using unrounded sRGB contrast;
+the minimum was **7.972576741712687:1**, on the hovered Close control, in both
+browsers. The requirement is 4.5:1 for these selected pairs. The harness rejects
+unsupported opacity/filter/image/translucency effects, selected input text,
+empty text and hidden or zero-size targets. It does not claim that every target
+is onscreen or unobscured, measure native-canvas contrast, or certify overall
+accessibility. Harness SHA-256 is
+`8be1886ea9a89f094f3cac62d7f9aec7b0b36245f05bbd96877ceee7cefdcd0f`;
+the original reports are in `qualification/continuation-20261202/contrast-dom/`.
+
+The next native campaign also adds bounded second-tab HTTP/loader/worker
+diagnostics and a resident-session offline scenario. Neither changes worker
+pool size, browser preferences, original storage or native simulation laws.
+The offline route starts with an already loaded native application, requires
+one unique uncached HTTP request to fail under explicit browser-context offline
+emulation, exercises ordinary native work and an authored download, then
+restores online mode and checks the full release identity before warm reload.
+It does not qualify cold offline startup, a PWA, general network isolation or
+an operating-system disconnection.
+
+A bounded local Chromium preflight ran that current harness against the
+unchanged sealed `63bbcf0a` Compatibility application, passing **31/31**.
+It retained the ordinary core route, native new-world/paint/play/pause,
+a 935-byte authored download, the exact refused HTTP probe, online identity
+readback and F2/warm reload. All 42 sealed application files and relevant
+harness files were unchanged during execution. Its original report SHA-256 is
+`09dcf2b478424a0840b62e5ca2842e9851631f119a0c3c9fc8b8fc80156da083`.
+The raw console contains one exact probe-bound offline error and ten logs;
+the matching request failure is retained, with zero page/process errors.
+This older-application/newer-harness preflight is separate from the next
+candidate's four pending native resident routes.
