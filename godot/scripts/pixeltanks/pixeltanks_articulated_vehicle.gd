@@ -18,6 +18,7 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	rear_definition["section_count"] = 1
 	# Initial ballast stock belongs to the lead section once, like Drop Weight.
 	if rear_definition.has("initial_ballast_mass"): rear_definition["initial_ballast_mass"] = 0.0
+	rear_definition.erase("initial_ballast_offset_x")
 	rear_definition["equipment"] = {"kind": "none"}
 	_rear = Segment.new()
 	_rear.name = "RearSection"

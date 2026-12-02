@@ -9,6 +9,14 @@ func _run() -> void:
 		var value: Dictionary = Definitions.entry("scout", "raycast_virtual")
 		value["initial_ballast_mass"] = invalid
 		check(not Definitions.validate(value).is_empty(), "invalid initial stock refused before body construction")
+	for invalid: Variant in [-INF, INF, NAN, "4", -18.1, 18.1]:
+		var value: Dictionary = Definitions.entry("scout", "raycast_virtual")
+		value["initial_ballast_mass"] = 2.0
+		value["initial_ballast_offset_x"] = invalid
+		check(not Definitions.validate(value).is_empty(), "nonfinite or off-hull fixed stock mount refused")
+	var empty_mount: Dictionary = Definitions.entry("scout", "raycast_virtual")
+	empty_mount["initial_ballast_offset_x"] = -4.0
+	check(not Definitions.validate(empty_mount).is_empty(), "mount requires explicit positive constructor stock")
 	var legacy: Dictionary = Definitions.entry("scout", "sampled")
 	legacy["initial_ballast_mass"] = 1.0
 	check(not Definitions.validate(legacy).is_empty(), "finite stock cannot enable old reservoir controls")
@@ -18,7 +26,9 @@ func _run() -> void:
 		await _stock_case("mammoth", 4.0)
 		await _stock_case("atlas", 4.0)
 		await _stock_case("centipede", 1.5)
-	check(evidence.size() == 5, "all five constructor-stock specimens completed")
+		await _stock_case("excavator", 4.0, -18.0)
+		await _stock_case("centipede", 1.5, -8.0)
+	check(evidence.size() == 7, "all seven constructor-stock specimens completed")
 	check(root.get_child_count() == initial_children, "stock qualification leaves no scene owner")
 	var sources: Dictionary = {}
 	for path: String in ["scripts/pixeltanks/pixeltanks_vehicle.gd", "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd", "scripts/pixeltanks/pixeltanks_vehicle_definition.gd", "track_lab/models/raycast_track.gd", "tests/pixeltanks/test_mechanogenesis_ballast.gd"]:
@@ -35,11 +45,12 @@ func _run() -> void:
 	print("MECHANOGENESIS_BALLAST " + JSON.stringify(report))
 	quit(0 if failures.is_empty() else 1)
 
-func _stock_fixture(id: String, amount: float) -> Dictionary:
+func _stock_fixture(id: String, amount: float, offset: float = 0.0) -> Dictionary:
 	var host := Node2D.new()
 	root.add_child(host)
 	var value: Dictionary = Definitions.entry(id, "raycast_virtual")
 	value["initial_ballast_mass"] = amount
+	if not is_zero_approx(offset): value["initial_ballast_offset_x"] = offset
 	var vehicle: Node2D = Articulated.new() if int(value.section_count) == 2 else Vehicle.new()
 	host.add_child(vehicle)
 	check(vehicle.configure(value, Vector2(100, 130), host.get_world_2d().space) == OK, id + " finite-stock machine configures")
@@ -59,8 +70,8 @@ func _mass_momentum(parts: Array[RigidBody2D]) -> Dictionary:
 		angular += body.inertia * float(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)) + (_pose(body) * body.center_of_mass).cross(momentum)
 	return {"mass": total, "linear": linear, "angular": angular}
 
-func _stock_case(id: String, amount: float) -> void:
-	var f: Dictionary = _stock_fixture(id, amount)
+func _stock_case(id: String, amount: float, offset: float = 0.0) -> void:
+	var f: Dictionary = _stock_fixture(id, amount, offset)
 	await process_frame
 	var vehicle: Node2D = f.vehicle
 	var chassis: RigidBody2D = vehicle.chassis_body()
@@ -69,6 +80,9 @@ func _stock_case(id: String, amount: float) -> void:
 	check(is_equal_approx(float(_mass_momentum(vehicle.bodies()).mass), expected_mass), id + " stock is included in actual total mass exactly once")
 	check(is_equal_approx(vehicle.ballast_mass, amount), id + " exact finite stock is fitted")
 	var original_com: Vector2 = chassis.center_of_mass
+	check(is_equal_approx(original_com.x, offset * amount / (float(vehicle.definition.chassis_mass) + amount)), id + " fixed authored offset contributes exact actual COM")
+	if int(vehicle.definition.section_count) == 2:
+		check(is_zero_approx(vehicle.rear_chassis_body().center_of_mass.x), "rear section does not duplicate the lead stock offset")
 	check(vehicle.set_trim(0.6) and chassis.center_of_mass == original_com, id + " selected trim does not teleport fitted mass")
 	check(not vehicle.set_ballast(amount + 0.1), id + " no setter can replenish constructor stock")
 	if amount > 0.0: check(not vehicle.set_ballast(0.0), id + " stock cannot be silently discarded through a mass setter")
@@ -104,6 +118,10 @@ func _stock_case(id: String, amount: float) -> void:
 		var changed: Dictionary = saved.duplicate(true)
 		changed.parts[-1].mass = amount * 0.5
 		check(not fresh.restore_state(changed), id + " changed released quantity refused before reconstruction")
+		if not is_zero_approx(offset):
+			var shifted: Dictionary = saved.duplicate(true)
+			shifted.definition["initial_ballast_offset_x"] = offset + 1.0
+			check(not fresh.restore_state(shifted), id + " incompatible mounting cannot move stock during reconstruction")
 		var double_owned: Dictionary = saved.duplicate(true)
 		double_owned.ballast_mass = amount
 		double_owned.parts[0].mass = float(vehicle.definition.chassis_mass) + amount
@@ -128,6 +146,6 @@ func _stock_case(id: String, amount: float) -> void:
 	f.bridge.rebuild_hard_surface_colliders_from_rectangles(PackedInt32Array([-2000, 180, 6000, 64]))
 	var continued: Dictionary = _vehicle_steps(f, {"brake": true, "ballast": true, "drop_weight": true}, 120)
 	check(bool(continued.finite) and vehicle.bodies().size() == fitted_count + int(amount > 0.0) and is_equal_approx(float(_mass_momentum(vehicle.bodies()).mass), expected_mass), id + " held ballast and drop controls cannot change spent inventory")
-	evidence.append({"case": "finite_constructor_stock", "vehicle": id, "initial_stock": amount, "actual_total_mass": after.mass, "bodies_after_release": vehicle.bodies().size(), "drive_distance_with_stock": float(driven.last.position.x) - start.x, "linear_momentum_error": linear_error, "angular_momentum_error": angular_error, "initial_com": original_com, "stock_mount": "fixed roof mount; trim uses active struts", "powered_equipment_included": false})
+	evidence.append({"case": "finite_constructor_stock", "vehicle": id, "initial_stock": amount, "fixed_stock_offset_x": offset, "actual_total_mass": after.mass, "bodies_after_release": vehicle.bodies().size(), "drive_distance_with_stock": float(driven.last.position.x) - start.x, "linear_momentum_error": linear_error, "angular_momentum_error": angular_error, "initial_com": original_com, "stock_mount": "fixed roof mount; trim uses active struts", "powered_equipment_included": false})
 	_destroy_vehicle(f)
 	await process_frame

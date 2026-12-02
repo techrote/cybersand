@@ -117,6 +117,13 @@ ballast capacity. It is an authorized machine-construction source of physical
 mass, not captured cellular cargo. The stock is included in the chassis's real
 mass, centre of mass and inertia at a fixed roof mounting point. Trim acts
 through the bounded strut targets and does not move that lumped stock sideways.
+An optional `initial_ballast_offset_x` places positive constructor stock at a
+fixed horizontal roof position, bounded to ±45% of hull width. Its default is
+zero. This permits an authored rear counterweight without a movable mass source.
+The offset contributes to actual COM and inertia, remains fixed under Trim, and
+is part of semantic definition equality. A changed mounting cannot be accepted
+as continuation of the same machine; the rear Centipede section inherits no
+stock or offset.
 
 Drop Weight releases the whole stock into the existing independent four-cell
 rigid body, with the retained chassis and payload receiving the original
@@ -294,7 +301,10 @@ continuation and complete retirement alongside the retained architectures.
 mass/COM, supported driving, momentum at release, no refill, exact semantic
 custody, invalid reconstruction without mutation and retirement. It tests
 the actual vehicle owners with stock values Scout 0, Proteus 2, Mammoth 4,
-Atlas 4 and Centipede 1.5. The apparatus does not construct powered implements;
+Atlas 4 and Centipede 1.5, plus a four-mass Excavator stock mounted 18 cells
+rearward and a lead-section Centipede stock mounted eight cells rearward.
+Actual release conserves total mass and measured linear/angular momentum at
+those asymmetric mountings. The apparatus does not construct powered implements;
 the combined application must qualify stock together with each machine's
 actual equipment and native world.
 

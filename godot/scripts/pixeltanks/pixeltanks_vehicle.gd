@@ -369,8 +369,8 @@ func _ballast_point() -> Vector2:
 	var size: Vector2 = definition.chassis_size
 	# Fitted stock has a fixed mounting point. Selected Trim acts through the
 	# active struts; it does not relocate a lumped mass without a mechanism.
-	var ballast_trim: float = 0.0 if definition.has("initial_ballast_mass") else trim
-	return Vector2(ballast_trim * size.x * 0.35, -size.y * 0.5 - 3.0)
+	var mount_x: float = float(definition.get("initial_ballast_offset_x", 0.0)) if definition.has("initial_ballast_mass") else trim * size.x * 0.35
+	return Vector2(mount_x, -size.y * 0.5 - 3.0)
 
 func _set_mass_properties() -> void:
 	if not is_instance_valid(_chassis): return

@@ -165,6 +165,12 @@ static func validate(value: Variant) -> String:
 		var number: Variant=definition[key]
 		if typeof(number) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(number)) or float(number)<optional_bounds[key].x or float(number)>optional_bounds[key].y:
 			return "invalid bounded control "+key
+	if definition.has("initial_ballast_offset_x"):
+		var offset: Variant = definition.initial_ballast_offset_x
+		if not definition.has("initial_ballast_mass") or float(definition.initial_ballast_mass) <= 0.001:
+			return "fixed ballast mount requires positive finite constructor stock"
+		if typeof(offset) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(offset)) or absf(float(offset)) > Vector2(size).x * 0.45:
+			return "fixed ballast mount lies outside the admitted hull span"
 	if float(definition.suspension_rest) > float(definition.suspension_travel):
 		return "rest extension exceeds travel"
 	if definition.has("hydromechanics"):
