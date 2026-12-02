@@ -21,10 +21,27 @@ experimental-probe and package-guide commits do not replace that execution ident
 The current [hosted run](https://github.com/techrote/cybersand/actions/runs/46812216516)
 has passed the integrated source regression, Windows native cross-compilation,
 all fifteen MSVC native test processes, the registered performance job, and
-the pinned Linux graphical job. Windows graphical/evaluator qualification is
-running. No portable owner ZIP is
-claimed qualified until its original source-bound graphical and fresh-extraction
-receipts complete. Physical Windows acceptance remains with the owner.
+the pinned Linux graphical job. The [Windows graphical/evaluator job](https://github.com/techrote/cybersand/actions/runs/46812216516/job/143263933043)
+**failed at the stage that exercises all thirteen botanical landscapes**,
+after its initial target-OS native and graphical current-scene tests passed.
+The 198-slot Windows renderer check, evaluator build and three fresh-extraction
+checks, and owner ZIP upload were skipped. **This run produced no portable owner
+ZIP.** Physical Windows acceptance remains with the owner.
+
+The [retained Windows failure report](evidence/hosted-candidate-e098/windows/README.md)
+records Tropical Megaforest reaching **3,702 of 4,096 ticks in 600.189898 seconds**
+(6.16805 ticks/second) before its unchanged 600-second scene watchdog stopped
+the window. Redwood Forest, Giant Tree Sanctuary and Temperate Woodland had
+completed at 4,097, 4,098 and 4,098 ticks respectively; the remaining nine scenes
+were not reached. The readback contains 667 checks and three failures, including
+two aggregate completeness failures. The stop was not the outer 7,200-second
+limit or a native assertion crash. The job failed at 07:06:26 UTC on 2026-12-02;
+[artifact 15578718576](https://github.com/techrote/cybersand/actions/runs/46812216516/artifacts/15578718576)
+retains the original evidence.
+
+These hosted results bind to candidate `e098bbf679189432328120f0b064029af3fe7bc0`.
+The later pre-closure source/documentation head
+`867b31fcb3bee9a7b092e74641e30053fe1bb27a` was not the source executed by this job.
 
 The biological comparison authority remains
 `19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d` from MEGAFLORA-001. The implementation
@@ -195,9 +212,13 @@ general solution to developmental allocation.
 
 The [owner guide](botanical-renaissance-owner.md) explains the ordinary
 Materials Lab route, finite habitat preparation, expected growth windows,
-damage experiments and wide-canvas limits. The portable machinery includes
-the engine, native extension, source and authoring dependencies and requires
-original Windows graphical execution followed by independent fresh extractions.
+damage experiments and wide-canvas limits. The portable packaging machinery
+bundles the engine, native extension, source and authoring dependencies and
+requires original Windows graphical execution followed by three independent
+fresh extractions. The failed Windows landscape stage prevented this run from
+reaching those packaging and extraction checks. The guide's archive-opening
+instructions describe the route for a future qualified evaluator, not an
+archive delivered by this run.
 Published-runtime authority remains false throughout this Draft/HOLD mission.
 
 The later package-guide correction writes a short root wrapper linking into
@@ -214,9 +235,9 @@ no historical publication provenance was rewritten to promote this draft.
 The [read-only package audit](evidence/renaissance-regression-development/package-audit.md)
 passes all 18 existing custody/refusal guards and records two narrower evidence
 boundaries. The retained-preparation probe is separately hosted; its result
-is not carried into the owner ZIP or repeated by every fresh extraction. Its
-direct invocation records the actual DLL hash but omits the optional externally
-supplied pin; the subsequent full graphical qualification enforces the
+is not configured for inclusion in an owner ZIP or repetition by every fresh
+extraction. Its direct invocation records the actual DLL hash but omits the optional externally
+supplied pin; the full graphical validator enforces the
 authenticated candidate DLL. No failed process is converted into a pass by
 that distinction.
 
