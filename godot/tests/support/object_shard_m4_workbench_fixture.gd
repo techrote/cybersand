@@ -19,6 +19,9 @@ var inventory_witnesses: Array[Dictionary] = []
 func _init(value: SceneTree) -> void:
 	tree = value
 
+func operation_deadline_msec() -> int:
+	return Time.get_ticks_msec()+Watchdogs.milliseconds("operation_seconds")
+
 func expect(value: bool, message: String) -> bool:
 	checks += 1
 	if not value:
@@ -213,7 +216,7 @@ func validate_quantity_ledger() -> Dictionary:
 	if not await pause(): return {}
 	var before_tick: int = tick()
 	var before_steps: int = int(runtime().physical_steps)
-	var deadline: int = Time.get_ticks_msec()+Watchdogs.milliseconds("operation_seconds")
+	var deadline: int = operation_deadline_msec()
 	var request: Dictionary = {}
 	while Time.get_ticks_msec()<deadline:
 		request = runtime().request_inventory_inspection()

@@ -2,25 +2,32 @@ extends SceneTree
 
 # Matched population profile. Same authored start, same view, same light
 # observer. Only the number of exact one-cell support cuts changes.
-const Fixture = preload("res://tests/support/object_shard_m4_workbench_fixture.gd")
+const Fixture = preload("res://tests/support/object_shard_m4_population_fixture.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const TerrainCut = preload("res://tests/support/object_shard_m4_dynamics_cut.gd")
+const Bridge = preload("res://scripts/object_shard_physics_bridge.gd")
+const BACKEND_COUNTERS: Array[String] = ["collision_objects","shapes","physics_engine_shapes","spaces",
+	"physics_worlds","joints","fluids","ids"]
 var f: RefCounted
 var requested: int = 0
 var seconds: float = 4.0
 var medium: String = "dry"
 var structural_material: int = Setup.WOOD
 var result: Dictionary = {}
+var matrix: bool = false
+var matrix_deadline_msec: int = 0
 
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--bodies="): requested=int(arg.trim_prefix("--bodies="))
 		elif arg.begins_with("--seconds="): seconds=clampf(float(arg.trim_prefix("--seconds=")),3.0,10.0)
 		elif arg.begins_with("--medium="): medium=arg.trim_prefix("--medium=")
+		elif arg=="--matrix": matrix=true
 	# Existing inert RedBrick gives Lava a stable owned-population control.
 	# Destructive Wood/Lava chemistry is qualified by its separate corpus.
 	if medium=="lava": structural_material=43
-	_run.call_deferred()
+	if matrix: _run_matrix.call_deferred()
+	else: _run.call_deferred()
 
 func _initial_structural_count() -> int:
 	return 972 if structural_material==Setup.WOOD else 960
@@ -196,7 +203,8 @@ func _window(label: String) -> bool:
 	var batched_tick_observations: int = 0
 	if not f.play(): return false
 	while Time.get_ticks_usec()-start<int(seconds*1000000.0) and f.runtime().held_reason.is_empty() \
-		and not f.host.simulation_worker.has_failed():
+		and not f.host.simulation_worker.has_failed() \
+		and (matrix_deadline_msec==0 or Time.get_ticks_msec()<matrix_deadline_msec):
 		await process_frame
 		var now: int = Time.get_ticks_usec()
 		samples.callback_usec.append(now-prior)
@@ -282,6 +290,7 @@ func _exercise() -> bool:
 	var warm_start: int = f.tick()
 	if not f.play(): return false
 	var deadline: int = Time.get_ticks_msec()+Fixture.Watchdogs.milliseconds("operation_seconds")
+	if matrix_deadline_msec>0: deadline=mini(deadline,matrix_deadline_msec)
 	while Time.get_ticks_msec()<deadline and f.runtime().held_reason.is_empty() \
 		and not f.host.simulation_worker.has_failed() and f.tick()<warm_start+480:
 		if f.tick()>=warm_start+120 and _actual_counts()=={"owned":requested,"awake":0}: break
@@ -310,9 +319,21 @@ func _exercise() -> bool:
 	result["final_inventory"]=await f.validate_quantity_ledger()
 	return f.failures.is_empty()
 
-func _run() -> void:
+func _backend_resources() -> Dictionary:
+	var actual: Dictionary = ClassDB.class_call_static(Bridge.RAPIER,&"get_stats")
+	var result: Dictionary = {}
+	for key: String in BACKEND_COUNTERS:
+		f.expect(typeof(actual.get(key))==TYPE_INT and int(actual[key])>=0,
+			"actual selected Rapier resource census exposes "+key)
+		result[key]=actual.get(key,-1)
+	return result
+
+func _run_case() -> Dictionary:
 	f=Fixture.new(self)
+	f.matrix_deadline_msec=matrix_deadline_msec
 	if DisplayServer.get_name()=="headless": root.size=Vector2i(1920,1080)
+	f.expect(root.world_2d.space.is_valid(),"ordinary viewport World exists before the application resource baseline")
+	var backend_before: Dictionary = _backend_resources()
 	result={"schema":"objectshard-m4-dynamics-population-v1","requested_bodies":requested,
 		"medium":medium,"structural_material":structural_material,
 		"source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"requested_window_seconds":seconds,
@@ -321,9 +342,65 @@ func _run() -> void:
 	var passed: bool = false
 	if f.expect(requested in [0,1,3,6,12] and medium in ["dry","water","sand","lava"],"explicit bounded cohort and material environment") and await f.open("tower"):
 		passed=await _exercise()
+	var retiring: Variant = f.runtime()
+	await f.close()
+	var backend_after: Dictionary = _backend_resources()
+	if retiring!=null:
+		result["retirement"]={"phase":retiring.phase,"body_count":retiring.bridge.bodies.size(),
+			"terrain_count":retiring.bridge.terrain.size(),"space_valid":retiring.bridge.space.is_valid(),
+			"backend_before":backend_before,"backend_after":backend_after}
+		passed=f.expect(retiring.phase=="Closed" and retiring.bridge.bodies.is_empty() \
+			and retiring.bridge.terrain.is_empty() and not retiring.bridge.space.is_valid() and backend_before==backend_after,
+			"ordinary teardown restores the exact actual backend resource census and physical ownership") and passed
+	if matrix_deadline_msec>0:
+		passed=f.expect(Time.get_ticks_msec()<matrix_deadline_msec,"complete matrix retains its shared fixture deadline through teardown") and passed
 	result["checks"]=f.checks
 	result["failures"]=f.failures
 	result["inventory_witnesses"]=f.inventory_witnesses
-	await f.close()
-	print(JSON.stringify(result))
-	quit(0 if passed and f.failures.is_empty() else 1)
+	result["passed"]=passed and f.failures.is_empty()
+	return result
+
+func _run() -> void:
+	var row: Dictionary = await _run_case()
+	print(JSON.stringify(row))
+	quit(0 if row.passed else 1)
+
+func _run_matrix() -> void:
+	var started: int = Time.get_ticks_msec()
+	var allowance: int = Fixture.Watchdogs.milliseconds("complex_fixture_seconds")
+	matrix_deadline_msec=started+allowance
+	seconds=4.0
+	var original_artifacts: String = OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
+	var aggregate: Dictionary = {"schema":"objectshard-m4-dynamics-population-matrix-v1", "cases":[],
+		"checks":0,"failures":[],"source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"display":DisplayServer.get_name(),"deadline_msec":allowance,"watchdog_policy":Fixture.Watchdogs.identity(),
+		"scope":"One engine process in fixed dry/water/sand/lava then 0/1/3/6/12 order. Each case creates and retires a fresh ordinary Main, worker, native World and Rapier ownership session. Engine imports, global caches and hardware remain shared; cold means post-admission, not process cold start."}
+	for selected_medium: String in ["dry","water","sand","lava"]:
+		for count: int in [0,1,3,6,12]:
+			var name: String = "population-%s-%d"%[selected_medium,count]
+			if Time.get_ticks_msec()>=matrix_deadline_msec:
+				aggregate.failures.append("complete population matrix deadline expired before "+name)
+				break
+			medium=selected_medium
+			requested=count
+			structural_material=43 if medium=="lava" else Setup.WOOD
+			if not original_artifacts.is_empty():
+				var directory: String = original_artifacts.path_join(name)
+				if DirAccess.make_dir_recursive_absolute(directory)!=OK:
+					aggregate.failures.append("cannot create unique population inventory "+name)
+					break
+				OS.set_environment("CYBERSAND_TEST_ARTIFACT_DIR",directory)
+			var case_started: int = Time.get_ticks_msec()
+			var row: Dictionary = await _run_case()
+			var entry: Dictionary = {"name":name,"receipt":row,"wall_msec":Time.get_ticks_msec()-case_started}
+			aggregate.cases.append(entry)
+			aggregate.checks+=int(row.checks)
+			for failure: String in row.failures: aggregate.failures.append(name+": "+failure)
+			if not row.passed and row.failures.is_empty(): aggregate.failures.append(name+": incomplete semantic case")
+			print("OBJECTSHARD_POPULATION_CASE "+JSON.stringify(entry))
+		if Time.get_ticks_msec()>=matrix_deadline_msec: break
+	OS.set_environment("CYBERSAND_TEST_ARTIFACT_DIR",original_artifacts)
+	if aggregate.cases.size()!=20: aggregate.failures.append("population matrix incomplete: %d/20 cases"%aggregate.cases.size())
+	aggregate["elapsed_msec"]=Time.get_ticks_msec()-started
+	print(JSON.stringify(aggregate))
+	quit(0 if aggregate.failures.is_empty() and aggregate.cases.size()==20 else 1)

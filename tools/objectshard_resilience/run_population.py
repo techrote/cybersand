@@ -1,6 +1,6 @@
 """Authenticate and execute the fixed coupled ObjectShard population matrix.
 
-Twenty ordinary native World/Godot/Rapier processes retain cold, naturally
+Twenty ordinary native World/Godot/Rapier specimens in one process retain cold, naturally
 settled (or explicitly persistent contact), and post-mutation windows. These
 are measurements, not FPS budgets, full CI, or physical owner acceptance.
 """
@@ -38,7 +38,9 @@ import source_custody
 
 focus = focused_driver()
 RECORD = 'POPULATION-QUALIFICATION.json'
-SCHEMA = 'objectshard-m4-admission-population-campaign-v1'
+SCHEMA = 'objectshard-m4-admission-population-campaign-v2'
+MATRIX_SCHEMA = 'objectshard-m4-dynamics-population-matrix-v1'
+CASE_PREFIX = 'OBJECTSHARD_POPULATION_CASE '
 RECEIPT_SCHEMA = 'objectshard-m4-dynamics-population-v1'
 SCRIPT = 'godot/tests/profile_object_shard_m4_dynamics_population.gd'
 SECONDS = 4
@@ -47,7 +49,10 @@ CASES = {f'population-{medium}-{bodies}': {'medium': medium, 'bodies': bodies}
 SELECTION = {name: RECEIPT_SCHEMA for name in CASES}
 COSTS = ('callback_usec', 'observed_semantic_interval_usec', 'native_tick_ms',
          'worker_step_ms', 'snapshot_copy_ms', 'snapshot_publication_ms')
+BACKEND_COUNTERS = {'collision_objects', 'shapes', 'physics_engine_shapes', 'spaces',
+                    'physics_worlds', 'joints', 'fluids', 'ids'}
 INPUTS = (SCRIPT, 'godot/tests/support/object_shard_m4_workbench_fixture.gd',
+          'godot/tests/support/object_shard_m4_population_fixture.gd',
           'godot/tests/support/object_shard_m4_dynamics_cut.gd',
           'tools/objectshard_resilience/run_population.py',
           'tools/objectshard_resilience/run_focus.py',
@@ -173,57 +178,110 @@ def summarize(value, spec, source_commit, rendered):
     require(value.get('structural_material') == material
             and value.get('final_structural_material_count') == expected_quantity,
             'Population mutation quantity ledger differs')
+    retirement = value.get('retirement', {})
+    require(value.get('passed') is True and all(retirement.get(key) == expected for key, expected in {
+        'phase': 'Closed', 'body_count': 0, 'terrain_count': 0, 'space_valid': False}.items()),
+        'Population case did not retire its ordinary physical resources')
+    counters = retirement.get('backend_before', {})
+    require(set(counters) == BACKEND_COUNTERS and counters == retirement.get('backend_after')
+            and all(type(count) is int and count >= 0 for count in counters.values()),
+            'Actual backend resource census changed across population lifetime')
     return {'bodies': count, 'medium': medium, 'structural_material': material,
             'recipe_sha256': value.get('recipe_sha256'), 'execution': execution, 'settled_opportunity': opportunity,
             'mutation_latency_usec': value['mutation_latency_usec'], 'phases': phases,
-            'checks': value['checks'], 'failures': value['failures']}
+            'retirement': retirement, 'checks': value['checks'], 'failures': value['failures']}
 
 
-def verify(folder: Path, source: Path, runtime: Path, platform: str):
-    record = json.loads((folder / RECORD).read_bytes())
-    require(record.get('schema') == SCHEMA and record.get('status') == 'passed'
-            and record.get('failures') == [], 'Population campaign failed or absent')
-    require(record.get('physical_owner_accepted') is False
-            and record.get('full_integrated_qualification') is False,
-            'Population measurements cannot grant full CI or physical acceptance')
-    require(record.get('source') == common.source_identity(source), 'Population source differs')
-    observed = common.observed_runtime(source, runtime, source / 'godot', platform)
-    require(record.get('runtime') == observed
-            and record.get('executed_source') == source_custody.verify(source, observed),
-            'Population runtime or executed source differs')
-    source_custody.verify_import_settings(source, record.get('generated_imports', {}), complete=True)
-    require(record.get('platform') == platform and record.get('cases_selected') == CASES
-            and record.get('engine_sha256') in ENGINE_SHA256[platform], 'Population campaign identity differs')
-    cases = record.get('cases', [])
-    require([case.get('name') for case in cases] == ['import', *CASES], 'Population campaign inventory incomplete')
+def matrix_receipt(raw):
+    """Retain even an incomplete or failed aggregate before admitting it."""
+    values = []
+    for line in raw.splitlines():
+        try:
+            value = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(value, dict) and value.get('schema') == MATRIX_SCHEMA:
+            values.append(value)
+    require(len(values) == 1, 'Missing or ambiguous original population aggregate')
+    return values[0]
+
+
+def validate_matrix(raw, value, source_commit, rendered):
+    require(focus.receipt(raw, MATRIX_SCHEMA) == value, 'Population aggregate semantic assertions failed')
+    require(value.get('source_commit') == source_commit and isinstance(value.get('display'), str)
+            and (value['display'] != 'headless') == rendered, 'Population matrix source or display differs')
+    policy = focus.watchdog_identity()
+    require(value.get('deadline_msec') == math.ceil(policy['watchdogs']['complex_fixture_seconds'] * 1000)
+            and value.get('watchdog_policy', {}).get('sha256') == policy['sha256']
+            and type(value.get('elapsed_msec')) is int and 0 < value['elapsed_msec'] <= value['deadline_msec'],
+            'Population matrix exceeded or changed its shared complete-fixture allowance')
+    entries = value.get('cases', [])
+    require([entry.get('name') for entry in entries] == list(CASES), 'Population matrix inventory incomplete or reordered')
+    printed = [json.loads(line[len(CASE_PREFIX):]) for line in raw.splitlines() if line.startswith(CASE_PREFIX)]
+    require(printed == entries, 'Original individual population receipts disagree with aggregate')
+    require(sum(entry.get('receipt', {}).get('checks', 0) for entry in entries) == value['checks'],
+            'Population aggregate assertion count differs')
+    for entry in entries:
+        receipt = entry.get('receipt', {})
+        require(type(entry.get('wall_msec')) is int and entry['wall_msec'] > 0
+                and receipt.get('schema') == RECEIPT_SCHEMA
+                and type(receipt.get('checks')) is int and receipt['checks'] > 0
+                and receipt.get('failures') == [] and receipt.get('passed') is True,
+                'Original population case failed or incomplete: ' + str(entry.get('name')))
+
+
+def validate_matching_cases(cases):
+    require([case.get('name') for case in cases] == list(CASES), 'Population measured cases incomplete or reordered')
     recipes, execution = {}, None
     for case in cases:
-        log = folder / case['log']
-        require(log.parent == folder and log.is_file() and not log.is_symlink()
-                and digest(log) == case.get('log_sha256'), 'Changed original population log')
-        raw = log.read_text(encoding='utf-8', errors='strict')
-        require(case.get('returncode') == 0 and case.get('natural_completion') is True
-                and case.get('timed_out') is False and not focus.ERROR.search(raw),
-                'Original population process failed or skipped')
-        name = case['name']
-        if name not in CASES:
-            continue
-        value = focus.receipt(raw, RECEIPT_SCHEMA)
-        require(value == case.get('receipt')
-                and summarize(value, CASES[name], record['source']['source_commit'], record['rendered']) == case.get('summary'),
-                'Population semantic receipt or measured summary differs')
-        require(focus.inventory_files(value, folder, name, selection=SELECTION) == case.get('inventory_files'),
-                'Population raw inventory changed')
         summary = case['summary']
         require(isinstance(summary.get('recipe_sha256'), str)
                 and common.HEX64.fullmatch(summary['recipe_sha256']), 'Missing authored recipe identity')
-        medium = CASES[name]['medium']
+        medium = CASES[case['name']]['medium']
         require(medium not in recipes or recipes[medium] == summary['recipe_sha256'],
                 'Population counts used different authored starts within one medium')
         recipes[medium] = summary['recipe_sha256']
         require(execution is None or execution == summary['execution'],
                 'Population matrix changed worker or execution settings')
         execution = summary['execution']
+
+
+def verify(folder: Path, source: Path, runtime: Path, platform: str):
+    record = json.loads((folder / RECORD).read_bytes())
+    require(record.get('schema') == SCHEMA and record.get('status') == 'passed'
+            and record.get('failures') == [], 'Population campaign failed or absent')
+    require(record.get('physical_owner_accepted') is False and record.get('full_integrated_qualification') is False,
+            'Population measurements cannot grant full CI or physical acceptance')
+    require(record.get('source') == common.source_identity(source), 'Population source differs')
+    observed = common.observed_runtime(source, runtime, source / 'godot', platform)
+    require(record.get('runtime') == observed and record.get('executed_source') == source_custody.verify(source, observed),
+            'Population runtime or executed source differs')
+    source_custody.verify_import_settings(source, record.get('generated_imports', {}), complete=True)
+    require(record.get('platform') == platform and record.get('cases_selected') == CASES
+            and record.get('engine_sha256') in ENGINE_SHA256[platform], 'Population campaign identity differs')
+    processes = record.get('processes', [])
+    require([row.get('name') for row in processes] == ['import', 'matrix'], 'Population process inventory differs')
+    for process in processes:
+        log = folder / process['log']
+        require(log.parent == folder and log.is_file() and not log.is_symlink()
+                and digest(log) == process.get('log_sha256'), 'Changed original population process log')
+        raw = log.read_text(encoding='utf-8', errors='strict')
+        require(process.get('returncode') == 0 and process.get('natural_completion') is True
+                and process.get('timed_out') is False and not focus.ERROR.search(raw),
+                'Original population process failed or skipped')
+        if process['name'] == 'matrix':
+            value = matrix_receipt(raw)
+            require(value == record.get('matrix_receipt'), 'Original population aggregate changed')
+            validate_matrix(raw, value, record['source']['source_commit'], record['rendered'])
+    cases = record.get('cases', [])
+    validate_matching_cases(cases)
+    for case, entry in zip(cases, record['matrix_receipt']['cases']):
+        name, value = case['name'], entry['receipt']
+        require(value == case.get('receipt') and entry['wall_msec'] == case.get('wall_msec')
+                and summarize(value, CASES[name], record['source']['source_commit'], record['rendered']) == case.get('summary'),
+                'Population semantic receipt or measured summary differs')
+        require(focus.inventory_files(value, folder, name, selection=SELECTION) == case.get('inventory_files'),
+                'Population raw inventory changed')
     require(record.get('script_inputs_sha256') == {name: digest(source / name) for name in INPUTS},
             'Population driver or fixture changed')
     return record
@@ -257,47 +315,60 @@ def main():
     record = {'schema': SCHEMA, 'source': identity, 'platform': platform,
               'status': 'running', 'failures': [], 'runtime': observed, 'executed_source': executed_source,
               'runtime_observation_scope': 'Exact committed extension descriptors and source-bound native API execution; actual loaded-module inspection is a separate extracted-Windows gate.',
-              'engine_sha256': digest(args.engine), 'cases_selected': CASES, 'cases': [],
+              'engine_sha256': digest(args.engine), 'cases_selected': CASES, 'cases': [], 'processes': [],
               'rendered': args.render, 'watchdog_policy': focus.watchdog_identity(),
               'physical_owner_accepted': False, 'full_integrated_qualification': False,
-              'scope': '512x512 authored Worlds; actual native semantic ticks and four-segment mechanical intervals, separately timed. Observer callback intervals include rendering and waits and are not FPS or native compute cost. No owner-machine performance acceptance or large-World application claim.',
+              'scope': 'One engine process, fresh ordinary Main/World/physical ownership session for each of20 fixed specimens. Imports/global caches and hardware are shared. Cold means post-admission, not independent process cold start. Native semantic ticks, physical intervals and segments are separate clocks. Callback intervals include rendering/waits and are not FPS or native compute time. No owner-machine or large-World application claim.',
               'script_inputs_sha256': {name: digest(source / name) for name in INPUTS}}
     flags = [str(args.engine.resolve()), '--path', str(source / 'godot'), '--render-thread', 'safe', '--audio-driver', 'Dummy']
     if platform == 'windows':
         flags += ['--rendering-method', 'gl_compatibility', '--rendering-driver', 'opengl3_angle']
     started = time.monotonic()
     try:
-        case, _ = focus.execute([*flags, '--headless', '--editor', '--quit'], source, environment,
-                                folder / 'import.log', focus.watchdog_seconds('godot_import_seconds'))
-        case['name'] = 'import'; record['cases'].append(case)
-        require(case['natural_completion'] and not case['error_or_skip'], 'Population editor import failed')
+        process, _ = focus.execute([*flags, '--headless', '--editor', '--quit'], source, environment,
+                                   folder / 'import.log', focus.watchdog_seconds('godot_import_seconds'))
+        process['name'] = 'import'; record['processes'].append(process)
+        require(process['natural_completion'] and not process['error_or_skip'], 'Population editor import failed')
         record['generated_imports'] = source_custody.import_settings(source)
-        for name, spec in CASES.items():
-            argv = [*flags, *([] if args.render else ['--headless']), '--script', 'res://tests/' + Path(SCRIPT).name,
-                    '--', f'--bodies={spec["bodies"]}', f'--medium={spec["medium"]}', f'--seconds={SECONDS}']
-            selected_environment = focus.inventory_environment(environment, folder, name, selection=SELECTION)
-            case, raw = focus.execute(argv, source, selected_environment, folder / (name + '.log'),
-                                      focus.complex_process_seconds())
-            case['name'] = name; record['cases'].append(case)
+        for name in CASES:
+            focus.inventory_environment(environment, folder, name, selection=SELECTION)
+        environment['CYBERSAND_TEST_ARTIFACT_DIR'] = str(folder / 'inventory')
+        argv = [*flags, *([] if args.render else ['--headless']), '--script',
+                'res://tests/' + Path(SCRIPT).name, '--', '--matrix']
+        process, raw = focus.execute(argv, source, environment, folder / 'matrix.log', focus.complex_process_seconds())
+        process['name'] = 'matrix'; record['processes'].append(process)
+        # Capture the aggregate before enforcing successful completion so an
+        # incomplete matrix retains every earlier original case and failure.
+        try:
+            record['matrix_receipt'] = matrix_receipt(raw)
+        except Exception as error:
+            record['failures'].append('Population aggregate: ' + str(error))
+        entries = record.get('matrix_receipt', {}).get('cases', [])
+        for entry in entries:
+            name = entry.get('name')
+            if name not in CASES:
+                record['failures'].append('Unknown population case: ' + str(name))
+                continue
+            case = {'name': name, 'receipt': entry.get('receipt', {}), 'wall_msec': entry.get('wall_msec')}
+            record['cases'].append(case)
             try:
-                require(case['natural_completion'] and not case['error_or_skip'], 'Population engine case failed: ' + name)
-                case['receipt'] = focus.receipt(raw, RECEIPT_SCHEMA)
-                case['summary'] = summarize(case['receipt'], spec, identity['source_commit'], args.render)
+                case['summary'] = summarize(case['receipt'], CASES[name], identity['source_commit'], args.render)
             except Exception as error:
                 case['failure'] = str(error)
                 record['failures'].append(name + ': ' + str(error))
             try:
-                case['inventory_files'] = focus.inventory_files(case.get('receipt', {}), folder, name, selection=SELECTION)
+                case['inventory_files'] = focus.inventory_files(case['receipt'], folder, name, selection=SELECTION)
             except Exception as error:
                 record['failures'].append(name + ' inventory: ' + str(error))
-            write_json(folder / RECORD, record)
             summary = case.get('summary', {})
-            print(json.dumps({'name': name, 'returncode': case['returncode'],
-                              'wall_seconds': case['wall_seconds'], 'failure': case.get('failure'),
-                              'windows': {name: {key: row[key] for key in
+            print(json.dumps({'name': name, 'wall_msec': case['wall_msec'], 'failure': case.get('failure'),
+                              'windows': {phase: {key: row[key] for key in
                                   ('semantic_ticks_per_second', 'physical_segments_per_second', 'cost_distributions')}
-                                  for name, row in summary.get('phases', {}).items()},
+                                  for phase, row in summary.get('phases', {}).items()},
                               'mutation_latency_usec': summary.get('mutation_latency_usec')}), flush=True)
+        require(process['natural_completion'] and not process['error_or_skip'], 'Population matrix process failed')
+        validate_matrix(raw, record.get('matrix_receipt', {}), identity['source_commit'], args.render)
+        validate_matching_cases(record['cases'])
     except BaseException as error:
         record['failures'].append(type(error).__name__ + ': ' + str(error))
         if not isinstance(error, Exception):
