@@ -102,7 +102,7 @@ static func validate_document(setup: Dictionary, baseline: Dictionary) -> String
 		return "Material-baseline overlays exceed the installed native rectangle budget."
 	error = GeneratedMaps.edit_work_error(setup)
 	if not error.is_empty(): return error
-	if JSON.stringify(_manifest(setup,baseline)).to_utf8_buffer().size() > MANIFEST_LIMIT:
+	if JSON.stringify(_manifest(setup,baseline),"",true,true).to_utf8_buffer().size() > MANIFEST_LIMIT:
 		return "Material-baseline setup metadata exceeds 1 MiB."
 	return ""
 
@@ -123,7 +123,7 @@ static func write_named(label: String, setup: Dictionary, baseline: Dictionary) 
 	var replacement_bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	if replacement_bridge == null or not replacement_bridge.has_method(&"replace_material_baseline_file"):
 		return "This native runtime cannot atomically save material baselines; rebuild the GDExtension."
-	var manifest := JSON.stringify(_manifest(setup,baseline)).to_utf8_buffer()
+	var manifest := JSON.stringify(_manifest(setup,baseline),"",true,true).to_utf8_buffer()
 	var checksum := _body_digest(manifest,baseline.cells)
 	if checksum.size() != 32: return "Could not checksum the complete material baseline."
 	var header := PackedByteArray(MAGIC)

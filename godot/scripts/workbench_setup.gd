@@ -585,7 +585,8 @@ static func _stamp_material(value: Variant) -> bool:
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
 	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
-			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else [])) \
+			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
+			+ (["pixelflyers_weather"] if value.has("pixelflyers_weather") else [])) \
 			or not _integer(value.version,2,2):
 		return "Unsupported starting setup format."
 	if not value.extent is Array or value.extent.size() != 2:
@@ -595,6 +596,10 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			return "Each canvas side must be 512–8192 cells in multiples of 64."
 	var size := extent_of(value)
 	if int(size.x) * int(size.y) > 16777216: return "Canvas exceeds the explicit 16,777,216-cell budget."
+	if value.has("pixelflyers_weather"):
+		var weather_error := preload("res://scripts/pixelflyers/atmosphere_runtime.gd").validate_snapshot(value.pixelflyers_weather)
+		if not weather_error.is_empty(): return "Invalid shared weather: "+weather_error
+		if Vector2(float(value.pixelflyers_weather.world_size[0]),float(value.pixelflyers_weather.world_size[1])) != Vector2(size): return "Shared weather canvas does not match this World."
 	if (size.x > 2048 or size.y > 2048) and not native_large_canvas_supported():
 		return "Rebuild the native extension before opening a large flight canvas."
 	if value.response not in RESPONSES or not value.normalize is bool or not value.fire is bool:
@@ -603,7 +608,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		return "Invalid brush, material or execution radius."
 	if value.has("pixelflyers_environment"):
 		var environment: Variant = value.pixelflyers_environment
-		if not _keys(environment,["version","id","seed"]) or environment.version!=1 or environment.id not in ["skyline","stratos","velocity_range","tempest","aerolab","archipelago","relay"] or not _integer(environment.seed,0,2147483647): return "Invalid PixelFlyers environment metadata."
+		if not _keys(environment,["version","id","seed"]) or environment.version!=1 or environment.id not in preload("res://scripts/pixelflyers/environments.gd").IDS or not _integer(environment.seed,0,2147483647): return "Invalid PixelFlyers environment metadata."
 	var capacity_format_error := SandboxCapacity.error(value.get("sandbox_capacity",SandboxCapacity.defaults()))
 	if not capacity_format_error.is_empty(): return capacity_format_error
 	var capacity: Dictionary = value.get("sandbox_capacity",SandboxCapacity.defaults())

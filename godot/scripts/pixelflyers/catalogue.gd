@@ -156,11 +156,13 @@ static func initial_state(id: String) -> Dictionary:
 	return registry.states[id].duplicate(true)
 
 static func validate_state(value: Variant, id: String) -> String:
-	if not value is Dictionary or value.size() != STATE_KEYS.size(): return "Aircraft state fields."
+	if not value is Dictionary or value.size() != STATE_KEYS.size()+int(value.has("actuators"))+int(value.has("impact_damage")): return "Aircraft state fields."
 	for key: Variant in value:
-		if key not in STATE_KEYS: return "Unknown aircraft state field."
+		if key not in STATE_KEYS and key not in ["actuators","impact_damage"]: return "Unknown aircraft state field."
+	if value.has("impact_damage") and not value.impact_damage is bool: return "Invalid impact damage switch."
 	if not _integer(value.get("version"),VERSION,VERSION) or not value.get("model") is String or value.get("model") != id or not has_model(id): return "Aircraft identity/version."
 	if not value.flight is Dictionary or not Flight.validate(value.flight).is_empty(): return "Invalid flight configuration."
+	if value.has("actuators") and not Flight.validate_continuation(value.actuators,value.flight).is_empty(): return "Invalid aircraft actuator continuation."
 	var atmo := Atmosphere.new()
 	if not value.atmosphere is Dictionary or not atmo.configure(value.atmosphere): return "Invalid atmosphere."
 	var structure := Structure.new()

@@ -9,10 +9,10 @@ const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Experiments = preload("res://scripts/pixelflyers/lab_experiments.gd")
 const Timing = preload("res://scripts/pixelflyers/timing_observation.gd")
-const WEATHER := ["clear","crosswind","gusts","thermals","storm","shear","lab_clear","lab_headwind","lab_tailwind","lab_crosswind","lab_gust_damage"]
-const WEATHER_LABELS := ["Clear","Crosswind","Gusts","Thermal updraft","Storm field","Altitude shear","Lab: calm","Lab: headwind","Lab: tailwind","Lab: vertical crosswind","Lab: gust / thermal / downdraft"]
-const FLIGHT_FIELDS := ["max_thrust","torque","angular_damping","aero_scale","wing_area","body_drag_coefficient","pump_multiplier","unweight_multiplier"]
-const FLIGHT_LABELS := ["Maximum thrust","Steering torque","Angular damping","Aerodynamic force scale","Lumped wing area","Body drag coefficient","Pump weight multiplier","Unweight multiplier"]
+const WEATHER := ["clear","crosswind","gusts","thermals","storm","shear","lab_clear","lab_headwind","lab_tailwind","lab_crosswind","lab_gust_damage","expedition","thermal_frontier","canyon","archipelago","storm_front","stratos"]
+const WEATHER_LABELS := ["Clear","Crosswind","Gusts","Thermal updraft","Storm field","Altitude shear","Lab: calm","Lab: headwind","Lab: tailwind","Lab: vertical crosswind","Lab: gust / thermal / downdraft","Expedition cloud banks","Thermal frontier","Canyon ridge and lee flow","Coastal sea breeze","Moving storm front","Stratospheric layers"]
+const FLIGHT_FIELDS := ["max_thrust","torque","angular_damping","aero_scale","wing_area","body_drag_coefficient","pump_multiplier","unweight_multiplier","assistance_scale"]
+const FLIGHT_LABELS := ["Maximum thrust","Steering torque","Angular damping","Aerodynamic force scale","Lumped wing area","Body drag coefficient","Pump weight multiplier","Unweight multiplier","Assistance strength (0 off / 1 full)"]
 
 var workbench: Control
 var host: Control
@@ -330,7 +330,7 @@ func _build_deck(parent: Control) -> void:
 func _build_flight(parent: Control) -> void:
 	_options(parent,"model","Force model",Flight.MODELS,["Thrust driven","Lumped lift and drag","Distributed surfaces"])
 	_button(parent,"Apply force model",func() -> void: _edit("model",{"model":_selected("model")}))
-	_options(parent,"assistance","Assistance",Flight.ASSISTANCE,["Manual","Attitude assistance","Velocity assistance","Hover assistance","Altitude hold"])
+	_options(parent,"assistance","Assistance",Flight.ASSISTANCE,["Manual","Attitude assistance","Velocity assistance","Hover assistance","Altitude hold","Glide attitude assistance"])
 	_button(parent,"Apply assistance",func() -> void: _edit("assistance",{"value":_selected("assistance")}))
 	var switches := HFlowContainer.new()
 	parent.add_child(switches)
@@ -358,16 +358,26 @@ func _build_flight(parent: Control) -> void:
 	_slider(parent,"wind_y","Vertical wind (+ down)",-120.0,120.0,1.0,0.0)
 	_slider(parent,"turbulence","Turbulence amplitude",0.0,80.0,1.0,0.0)
 	_button(parent,"Apply staged atmosphere",_apply_weather)
+	var weather_controls := HFlowContainer.new()
+	parent.add_child(weather_controls)
+	_button(weather_controls,"Show / hide clouds",func() -> void: workbench.pixel_flight.weather_visible = not workbench.pixel_flight.weather_visible)
+	_button(weather_controls,"Show / hide wind field",func() -> void:
+		if is_instance_valid(workbench.pixel_flight._weather_view): workbench.pixel_flight._weather_view.vectors_visible = not workbench.pixel_flight._weather_view.vectors_visible)
+	_note(parent,"Shared weather follows completed physics steps. Pause freezes it; adding aircraft does not restart it. Bounded local clouds and engine plumes are atmospheric proxies and never debit native matter.")
 	_note(parent,"Analytic density, wind, gusts and thermals alter relative airflow. Smoke, vapour, dust and rain in the authored environments are finite native materials; field controls do not create material.")
 
 func _build_material(parent: Control) -> void:
 	_note(parent,"Material removal updates the native local cells, collision geometry, mass properties and surviving aerodynamic regions at Workbench's safe reconstruction boundary.")
 	_switch(parent,"environment_damage","Environmental material reactions (experimental)","environment_damage")
+	_switch(parent,"impact_damage","Progressive impact damage and coherent breakup","impact_damage")
+	_note(parent,"Impact damage uses measured contact impulse with bounded local erosion. It is a game-scale failure model. The last cell remains as an outbox carrier; refused transfers retain material.")
 	_note(parent,"Enable contact-driven material failure to let nearby native materials react with exposed aircraft cells. Reactions use the existing simulation rules and can pause briefly while the changed structure is installed.")
 	var actions := HFlowContainer.new()
 	parent.add_child(actions)
 	_button(actions,"Remove wing material",func() -> void: _edit("damage_wing"))
 	_button(actions,"Cut tail connection",func() -> void: _edit("cut_tail"))
+	_button(actions,"Sever control linkage",func() -> void: _edit("cut_linkage"))
+	_button(actions,"Sever engine support",func() -> void: _edit("cut_engine"))
 	_button(actions,"Detach components",func() -> void: _edit("fragment"))
 	_button(actions,"Breach cargo compartment",func() -> void: _edit("breach_cargo"))
 	_button(actions,"Restore airframe",func() -> void: _edit("restore"))
@@ -500,14 +510,14 @@ func _select_value(key: String,value: Variant) -> void:
 func _stage_flight_parameter() -> void:
 	var key := str(_selected("flight_field"))
 	var limits: Array = Flight.LIMITS[key]
-	var increment := 0.0001 if key=="aero_scale" else 0.05 if key in ["angular_damping","body_drag_coefficient","pump_multiplier","unweight_multiplier"] else 1.0
+	var increment := 0.0001 if key=="aero_scale" else 0.05 if key in ["angular_damping","body_drag_coefficient","pump_multiplier","unweight_multiplier","assistance_scale"] else 1.0
 	for name_value: String in ["flight_value","flight_value_slider"]:
 		var control: Range = widgets[name_value]
 		control.min_value = float(limits[0])
 		control.max_value = minf(float(limits[1]),5000.0)
 		control.step = increment
 	var profile: Dictionary = _snapshot.get("state",{}).get("flight",Flight.default_profile())
-	_set_range("flight_value",float(profile.get(key,0.0)))
+	_set_range("flight_value",float(profile.get(key,1.0 if key=="assistance_scale" else 0.0)))
 
 func _sync_staged_controls() -> void:
 	var state: Dictionary = _snapshot.get("state",{})
@@ -583,8 +593,8 @@ func observe(value: Dictionary) -> void:
 			for index: int in mini(3,nearest.size()): captions.append("%s: %.0f cells" % [nearest[index].label,nearest[index].distance])
 			_navigation_status.text = "Nearby · "+" · ".join(captions)
 	_syncing = true
-	for key: String in ["glide","airbrake","flaps","unlimited_energy","environment_damage"]:
-		if widgets.has(key) and state.has(key): widgets[key].set_pressed_no_signal(bool(state[key]))
+	for key: String in ["glide","airbrake","flaps","unlimited_energy","environment_damage","impact_damage"]:
+		if widgets.has(key): widgets[key].set_pressed_no_signal(bool(state.get(key,false)))
 	_syncing = false
 	if _recording: _record(value,observation,aircraft,motion)
 

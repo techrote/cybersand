@@ -4,16 +4,19 @@ extends RefCounted
 # owner-facing labels explicitly display height x width. No dense sky volume,
 # per-frame minimap rebuilding or decorative collision substitute is created.
 const VERSION := 1
-const IDS := ["skyline","stratos","velocity_range","tempest","aerolab","archipelago","relay"]
+const IDS := ["skyline","stratos","velocity_range","tempest","aerolab","archipelago","relay","canyon_run","thermal_frontier","firewatch","airframe_range"]
 const CANVASES := [Vector2i(512,512),Vector2i(1024,1024),Vector2i(2048,512),
 	Vector2i(2048,1024),Vector2i(4096,1024),Vector2i(8192,1024),Vector2i(4096,2048),Vector2i(8192,2048)]
 const DEFAULTS := {"skyline":Vector2i(8192,1024),"stratos":Vector2i(4096,2048),
 	"velocity_range":Vector2i(2048,512),"tempest":Vector2i(2048,1024),
-	"aerolab":Vector2i(512,512),"archipelago":Vector2i(4096,1024),"relay":Vector2i(2048,1024)}
+	"aerolab":Vector2i(512,512),"archipelago":Vector2i(4096,1024),"relay":Vector2i(2048,1024),
+	"canyon_run":Vector2i(8192,1024),"thermal_frontier":Vector2i(8192,1024),"firewatch":Vector2i(4096,1024),"airframe_range":Vector2i(1024,1024)}
 const TITLES := {"skyline":"SKYLINE — coastal exploration","stratos":"STRATOS — vertical atmosphere",
 	"velocity_range":"VELOCITY RANGE — traversal laboratory","tempest":"TEMPEST — weather encounters",
 	"aerolab":"AEROLAB — structure and material experiments","archipelago":"ARCHIPELAGO — water operations",
-	"relay":"RELAY — environmental logistics"}
+	"relay":"RELAY — environmental logistics","canyon_run":"CANYON RUN — ridge and low routes",
+	"thermal_frontier":"THERMAL FRONTIER — soaring expedition","firewatch":"FIREWATCH — water and woodland",
+	"airframe_range":"AIRFRAME RANGE — damage and recovery"}
 const MAX_RECTANGLES := 32768
 const WALL := 58
 const STONE := 13
@@ -56,6 +59,10 @@ static func build(id: String, extent: Vector2i = Vector2i.ZERO, seed: int = 1) -
 		"aerolab": _aerolab(result)
 		"archipelago": _archipelago(result)
 		"relay": _relay(result)
+		"canyon_run": _canyon(result)
+		"thermal_frontier": _frontier(result)
+		"firewatch": _firewatch(result)
+		"airframe_range": _airframe_range(result)
 	result.atmosphere = Atmosphere.preset(result.weather,Vector2(extent))
 	result.atmosphere.seed = seed
 	# Analytic thermal positions match terrain landmarks; they are authored
@@ -63,6 +70,11 @@ static func build(id: String, extent: Vector2i = Vector2i.ZERO, seed: int = 1) -
 	if id in ["skyline","stratos"]:
 		result.atmosphere.regions = [_thermal("ridge-updraft",Vector2(0.53*extent.x,0.49*extent.y),
 			Vector2(maxf(56.0,extent.x*0.06),extent.y*0.43),72.0)]
+	# Retain the original reference wind terms. Bounded cloud transport adds
+	# presentation and scalars without duplicating aerodynamic wind forces.
+	if id in ["skyline","stratos","archipelago","tempest"]:
+		var visual := Atmosphere.preset("stratos" if id=="stratos" else "expedition",Vector2(extent))
+		result.atmosphere["transport"] = visual.transport.duplicate(true)
 	if result.edits.size()>MAX_RECTANGLES: return {}
 	result.objectives = _objectives(result.landmarks)
 	return result
@@ -237,6 +249,81 @@ static func _relay(scene: Dictionary) -> void:
 	_landmark(scene,"load-sand","Sand depot",0.405,0.76,"delivery")
 	_landmark(scene,"pit","Delivery pit",0.60,0.74,"delivery")
 	_landmark(scene,"woodland","Woodland fire",0.84,0.69,"delivery")
+
+static func _tree(scene: Dictionary, x: float, ground: float, height: float = 0.045) -> void:
+	var extent: Vector2i = scene.extent
+	var px := roundi(x*extent.x)
+	var bottom := roundi(ground*extent.y)
+	var tall := maxi(12,roundi(height*extent.y))
+	_box(scene,Rect2i(px,bottom-tall,3,tall),WOOD)
+	_box(scene,Rect2i(px-7,bottom-tall-5,17,10),PLANT)
+	_box(scene,Rect2i(px-4,bottom-tall-10,11,6),PLANT)
+
+static func _rolling_ground(scene: Dictionary, heights: Array, stone_cap: bool = true) -> void:
+	var steps := 160
+	var extent: Vector2i = scene.extent
+	for index: int in steps:
+		var progress := float(index)/float(steps-1)*float(heights.size()-1)
+		var segment := mini(int(progress),heights.size()-2)
+		var t := smoothstep(0.0,1.0,progress-float(segment))
+		var top := lerpf(float(heights[segment]),float(heights[segment+1]),t)
+		var x0 := floori(float(index)*extent.x/steps)
+		var x1 := ceili(float(index+1)*extent.x/steps)
+		var y := roundi(top*extent.y)
+		_box(scene,Rect2i(x0,y,x1-x0,extent.y-y),WALL)
+		if stone_cap: _box(scene,Rect2i(x0,y,x1-x0,2),STONE)
+
+static func _canyon(scene: Dictionary) -> void:
+	scene.description = "A continuous expedition through open valleys, narrow rock gates and a high bypass. Ridge lift and lee turbulence reward route choice; sheltered airstrips offer recovery points."
+	scene.weather = "canyon"
+	_rolling_ground(scene,[0.85,0.85,0.93,0.79,0.90,0.72,0.92,0.68,0.89,0.83,0.91,0.84])
+	_platform(scene,0.025,0.81,0.09)
+	for route: Array in [[0.22,0.60,0.055],[0.39,0.46,0.07],[0.60,0.56,0.06],[0.78,0.41,0.075]]:
+		_rect(scene,route[0],route[1],0.008,0.94-route[1],WALL)
+		_rect(scene,route[0]+route[2],route[1],0.008,0.94-route[1],WALL)
+		_rect(scene,route[0],route[1],route[2]+0.008,0.014,WALL)
+		_landmark(scene,"arch-%d" % scene.landmarks.size(),"Rock arch: lower passage / upper bypass",route[0]+route[2]*0.5,route[1]+0.12,"gate")
+	_basin(scene,0.47,0.88,0.075,0.05,"canyon-river")
+	_platform(scene,0.32,0.72,0.06)
+	_platform(scene,0.90,0.77,0.075)
+	for index: int in 12: _tree(scene,0.03+index*0.006,0.85,0.025)
+	scene.spawn = Vector2(scene.extent.x*0.065,scene.extent.y*0.66)
+	_landmark(scene,"depot","Canyon departure",0.065,0.75,"landing")
+	_landmark(scene,"refuge","Valley refuge",0.35,0.66,"landing")
+	_landmark(scene,"river","River collection inlet",0.50,0.82,"water")
+	_landmark(scene,"finish","Eastern ridge airstrip",0.94,0.70,"landing")
+
+static func _frontier(scene: Dictionary) -> void:
+	scene.description = "Long rolling ridges and broad basins make room to circle, climb and glide. Follow the marked warm columns, cross the sink corridors, and choose one of four landing areas."
+	scene.weather = "thermal_frontier"
+	_rolling_ground(scene,[0.86,0.86,0.94,0.72,0.84,0.91,0.61,0.80,0.94,0.75,0.86,0.86])
+	for landing: Array in [[0.025,0.81,0.10],[0.28,0.70,0.07],[0.58,0.57,0.07],[0.90,0.81,0.075]]:
+		_platform(scene,landing[0],landing[1],landing[2])
+		_landmark(scene,"strip-%d" % scene.landmarks.size(),"Ridge landing area",landing[0]+landing[2]*0.5,landing[1]-0.05,"landing")
+	_basin(scene,0.43,0.88,0.08,0.06,"frontier-lake")
+	for index: int in 18: _tree(scene,0.022+index*0.004,0.86,0.025+float(index%3)*0.008)
+	for index: int in 3:
+		var x: float = [0.25,0.50,0.75][index]
+		_landmark(scene,"thermal-%d" % index,"Warm rising air / glide departure",x,0.40,"atmosphere")
+	scene.spawn = Vector2(scene.extent.x*0.065,scene.extent.y*0.56)
+
+static func _firewatch(scene: Dictionary) -> void:
+	_relay(scene)
+	scene.description = "A continuous lowland Water-supply route to actual burning woodland. Collect whole Water cells, carry their mass, then release above the fire through the native transfer contract."
+	scene.weather = "expedition"
+	for index: int in 24: _tree(scene,0.74+float(index)*0.008,0.90,0.03+float(index%4)*0.012)
+	_platform(scene,0.65,0.76,0.06)
+	_landmark(scene,"firewatch","Forward observation strip",0.68,0.69,"landing")
+
+static func _airframe_range(scene: Dictionary) -> void:
+	_aerolab(scene)
+	scene.description = "An integrated proving ground: approach the two native impact barriers, modify linkage or engine supports, recover the surviving aircraft and inspect continuing fragments. Impact damage starts enabled."
+	_rect(scene,0.53,0.38,0.012,0.28,WALL)
+	_rect(scene,0.71,0.28,0.012,0.36,WALL)
+	_platform(scene,0.05,0.72,0.19)
+	_landmark(scene,"impact-low","Low impact barrier",0.53,0.35,"lab")
+	_landmark(scene,"impact-high","High impact barrier",0.71,0.23,"lab")
+	scene.spawn = Vector2(scene.extent.x*0.16,scene.extent.y*0.48)
 
 static func _thermal(id: String, center: Vector2, radius: Vector2, updraft: float) -> Dictionary:
 	return {"id":id,"center":[center.x,center.y],"radius":[radius.x,radius.y],

@@ -14,6 +14,12 @@ from gate_records import application_result
 MAX_CONSOLE_RECORD_CHARS = 262144
 
 SUITES = [
+    ("pixelflyers/test_airframe_coupled_destruction.gd",180),
+    ("pixelflyers/test_weather_population.gd",180),
+    ("pixelflyers/test_aerogenesis_continuity.gd",180),
+    ("pixelflyers/test_atmosphere_runtime.gd",120),
+    ("pixelflyers/test_weather_continuity.gd",120),
+    ("pixelflyers/test_weather_view.gd",120),
     ("pixelflyers/test_flight_model.gd",120),
     ("pixelflyers/test_flight_physics.gd",180),
     ("pixelflyers/test_catalogue_flight.gd",180),
@@ -52,7 +58,7 @@ def run(args: argparse.Namespace) -> dict:
         log = args.output / (suite.replace("/","-").removesuffix(".gd")+".log")
         begun = time.monotonic()
         command = [str(args.godot),"--headless","--path",str(args.project),"--script","res://tests/"+suite]
-        if suite == "pixelflyers/test_flight_workbench.gd":
+        if suite in ["pixelflyers/test_flight_workbench.gd", "pixelflyers/test_aerogenesis_continuity.gd", "pixelflyers/test_airframe_coupled_destruction.gd"]:
             command += ["--", "--pixelflyers"]
         try:
             with log.open("w",encoding="utf-8") as stream:

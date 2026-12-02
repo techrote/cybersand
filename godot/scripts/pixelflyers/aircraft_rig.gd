@@ -25,6 +25,9 @@ var _last_dt := 1.0/60.0
 var _contact_cursor := 0
 var _last_contacts_sample := -1
 var _environment_contacts: Array = []
+var _weather_sampler := Callable()
+var _impact_contacts: Array = []
+var _last_impact_tick := -120
 
 func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnation: int = 1,
 		_review_fleet_index: int = -1, _review_options: Dictionary = {},
@@ -39,6 +42,7 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 		fault = "Aircraft geometry must match native material state."
 		return ERR_INVALID_DATA
 	if not bool(structure.restore(state.structure).get("accepted",false)) or not flight.configure(state.flight) or not atmosphere.configure(state.atmosphere): return ERR_INVALID_DATA
+	if state.has("actuators") and not flight.restore_continuation(state.actuators): return ERR_INVALID_DATA
 	var project_gravity: float = float(ProjectSettings.get_setting("physics/2d/default_gravity",980.0))
 	if project_gravity <= 0.0 or not is_finite(project_gravity) or ProjectSettings.get_setting("physics/2d/default_gravity_vector",Vector2.DOWN) != Vector2.DOWN: return ERR_INVALID_DATA
 	_definition = definition.duplicate(true)
@@ -121,10 +125,17 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	controls["glide"] = bool(_aircraft_state.glide) or bool(controls.get("glide",false))
 	controls["assistance"] = str(_aircraft_state.assistance) if allowed else "manual"
 	controls["powered"] = bool(_aircraft_state.unlimited_energy) or float(_aircraft_state.energy)>0.0
-	_air_sample = atmosphere.sample(_transforms[0].origin,float(_aircraft_state.elapsed))
 	var body: RigidBody2D = _parts[0]
 	var motion := {"position":_transforms[0].origin,"velocity":_velocities[0],"angle":_transforms[0].get_rotation(),"angular_velocity":_angular_velocities[0],"mass":body.mass,"inertia":body.inertia,"center_of_mass":body.center_of_mass}
-	_flight_forces = flight.advance(motion,controls,_air_sample,delta,structure.mechanical_state())
+	var mechanical := structure.mechanical_state()
+	_air_sample = _sample_air(motion.position+motion.center_of_mass.rotated(float(motion.angle)))
+	var surface_samples: Array = []
+	for point: Dictionary in flight.sampling_points(motion,mechanical):
+		var sample := _sample_air(point.position)
+		sample["id"] = point.id
+		surface_samples.append(sample)
+	if not surface_samples.is_empty(): _air_sample["surface_samples"] = surface_samples
+	_flight_forces = flight.advance(motion,controls,_air_sample,delta,mechanical)
 	if not bool(_flight_forces.get("valid",false)):
 		fault = "Flight rejected: " + str(_flight_forces.get("reason","invalid state"))
 		cancel()
@@ -141,13 +152,56 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	_sense()
 	_publish_observation()
 
+func bind_weather_sampler(sampler: Callable, configuration: Dictionary = {}) -> void:
+	_weather_sampler = sampler
+	if not configuration.is_empty() and atmosphere.configure(configuration):
+		_aircraft_state.atmosphere = configuration.duplicate(true)
+
+func _sample_air(point: Vector2) -> Dictionary:
+	if _weather_sampler.is_valid():
+		var value: Variant = _weather_sampler.call(point)
+		return value.duplicate(true) if value is Dictionary else {"valid":false}
+	# Standalone force/rig apparatus retains its explicit caller-owned clock.
+	return atmosphere.sample(point,float(_aircraft_state.elapsed))
+
 func complete_step() -> void:
 	if _parts.is_empty(): return
+	_capture_impacts()
 	PhysicsServer2D.body_set_constant_force(_parts[0].get_rid(),Vector2.ZERO)
 	PhysicsServer2D.body_set_constant_torque(_parts[0].get_rid(),0.0)
 	var current: Vector2 = PhysicsServer2D.body_get_state(_parts[0].get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
 	_acceleration = (current-_last_velocity)/_last_dt
 	_last_velocity = current
+
+func _capture_impacts() -> void:
+	if not bool(_aircraft_state.get("impact_damage",false)) or _tick-_last_impact_tick<12: return
+	var body: RigidBody2D = _parts[0]
+	var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+	if direct==null: return
+	var strongest := 0.0
+	var point := Vector2.ZERO
+	for index: int in mini(direct.get_contact_count(),MAX_CONTACTS_PER_PART):
+		var impulse: float = direct.get_contact_impulse(index).length()
+		if impulse>strongest:
+			strongest = impulse
+			# Pinned Rapier exposes this point in world coordinates despite the
+			# API name. The donor's actual contact witness qualifies conversion.
+			point = direct.get_contact_local_position(index)
+	var severity := strongest/maxf(body.mass,0.01)
+	# Explicit game-scale impact erosion, not a universal fracture/fatigue law.
+	# Normal ground support (~gravity/60) remains below this velocity budget.
+	if severity<18.0 or not point.is_finite(): return
+	var geometry := structure.snapshot()
+	var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var local := (point-pose.origin).rotated(-pose.get_rotation())+Vector2(geometry.size)*0.5
+	_impact_contacts = [{"cell":local,"impulse":strongest,"severity":severity,"revision":structure.revision(),
+		"signature":str(geometry.signature),"tick":_tick,"world_point":point}]
+	_last_impact_tick = _tick
+
+func drain_impact_contacts() -> Array:
+	var result := _impact_contacts
+	_impact_contacts = []
+	return result
 
 func reseed_motion_observation() -> void:
 	# Restoring velocity is a reconstruction event, not measured acceleration.
@@ -158,7 +212,13 @@ func reseed_motion_observation() -> void:
 
 func cancel() -> void:
 	_held.clear()
+	var targets := flight.continuation_state()
 	flight.cancel()
+	# Cancelling held inputs clears active propulsion, while the configured
+	# assistance target and boost cooldown remain semantic aircraft state.
+	targets.thrust_level = 0.0
+	targets.boost_remaining = 0.0
+	flight.restore_continuation(targets)
 	if not _parts.is_empty():
 		PhysicsServer2D.body_set_constant_force(_parts[0].get_rid(),Vector2.ZERO)
 		PhysicsServer2D.body_set_constant_torque(_parts[0].get_rid(),0.0)
@@ -178,6 +238,7 @@ func _publish_observation() -> void:
 func capture_aircraft_state() -> Dictionary:
 	var result := _aircraft_state.duplicate(true)
 	result.structure = structure.export_state()
+	result["actuators"] = flight.continuation_state()
 	return result
 
 func retune(state: Dictionary) -> String:
@@ -186,12 +247,13 @@ func retune(state: Dictionary) -> String:
 	if not error.is_empty(): return error
 	var current := capture_aircraft_state()
 	for key: String in current:
-		if key not in ["flight","atmosphere","trim","flaps","airbrake","glide","assistance","unlimited_energy","environment_damage"] and current[key]!=state[key]:
+		if key not in ["flight","atmosphere","trim","flaps","airbrake","glide","assistance","unlimited_energy","environment_damage","actuators","impact_damage"] and current[key]!=state[key]:
 			return "Physical or owned material state requires reconstruction: "+key
 	if float(state.flight.gravity)!=float(current.flight.gravity): return "Base gravity requires reconstruction."
 	var next_flight := Aero.new()
 	var next_atmosphere := Air.new()
 	if not next_flight.configure(state.flight) or not next_atmosphere.configure(state.atmosphere): return "Invalid live flight settings."
+	if state.has("actuators") and not next_flight.restore_continuation(state.actuators): return "Invalid live actuator state."
 	cancel()
 	flight = next_flight
 	atmosphere = next_atmosphere

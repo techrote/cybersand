@@ -89,6 +89,54 @@ var _ambient_peer_tick := -1
 var _ambient_slots: Dictionary = {}
 var _ambient_peer_observations: Array[Dictionary] = []
 var _workbench_group_applying := false
+var pixelflyers_weather: RefCounted
+var _weather_focus_instance := 0
+
+func bind_pixelflyers_weather(weather: RefCounted, focus_instance: int = 0) -> void:
+	# The Workbench environment retains this object across actor reconstruction.
+	# The session advances it only after actual completed fixed physical steps.
+	pixelflyers_weather = weather
+	_weather_focus_instance = focus_instance
+	var sampler := Callable(weather,"sample") if weather!=null else Callable()
+	for rig in _rigs:
+		if rig is AircraftRig: rig.bind_weather_sampler(sampler,weather.configuration() if weather!=null else {})
+
+func set_weather_focus(instance_id: int) -> void:
+	_weather_focus_instance = instance_id
+
+func _advance_pixelflyers_weather(delta: float) -> void:
+	if pixelflyers_weather==null or delta<=0.0: return
+	var focus := Vector2.ZERO
+	var slot := slot_for_instance(_weather_focus_instance)
+	if slot>=0 and not _rigs[slot].bodies().is_empty():
+		focus = _rigs[slot].bodies()[0].global_position
+	else:
+		for rig in _rigs:
+			if rig is AircraftRig and not rig.bodies().is_empty():
+				focus = rig.bodies()[0].global_position
+				break
+	var advanced: Dictionary = pixelflyers_weather.advance(delta,focus)
+	if not bool(advanced.get("accepted",false)):
+		last_error = "Shared weather stopped: "+str(advanced.get("reason",pixelflyers_weather.last_error))
+		for rig in _rigs:
+			if rig is AircraftRig:
+				rig.fault = last_error
+				rig.cancel()
+		return
+	# Bounded source admission derives from actual current engine forces. These
+	# transported exhaust/heat proxies never create or consume native material.
+	if pixelflyers_weather.transport_enabled and tick%30==0:
+		var admitted := 0
+		for rig in _rigs:
+			if not rig is AircraftRig or rig.bodies().is_empty(): continue
+			var thrust: Vector2 = rig._flight_forces.get("thrust",Vector2.ZERO)
+			if thrust.length()<0.5: continue
+			var mechanics: Dictionary = rig.structure.mechanical_state()
+			var kind := "damaged_engine" if float(mechanics.get("propulsion_fraction",1.0))<0.95 else "clean_engine"
+			pixelflyers_weather.submit_event({"id":"engine-%d-%d" % [epoch,rig.actor_slot],"kind":kind,
+				"position":rig.bodies()[0].global_position,"radius":8.0,"intensity":clampf(thrust.length()/1000.0,0.05,1.0),"duration_ticks":24})
+			admitted += 1
+			if admitted>=8: break
 
 
 static func _valid_retained_motion(value: Variant) -> bool:
@@ -874,6 +922,15 @@ func drain_pixelflyers_contacts() -> Array:
 		if not contacts.is_empty(): result.append({"instance_id":int(_definitions[slot].instance_id),"contacts":contacts})
 	return result
 
+func drain_pixelflyers_impacts() -> Array:
+	var result: Array = []
+	if not _active or _suspended: return result
+	for slot: int in range(_rigs.size()):
+		if not _rigs[slot] is AircraftRig: continue
+		var contacts: Array = _rigs[slot].drain_impact_contacts()
+		if not contacts.is_empty(): result.append({"instance_id":int(_definitions[slot].instance_id),"generation":epoch,"contacts":contacts})
+	return result
+
 func apply_workbench_results(snapshot_serial: int, packet: Dictionary) -> int:
 	if not _active or not bridge is WorkbenchBridge: return 0
 	return bridge.apply_packet(snapshot_serial, packet)
@@ -1318,7 +1375,9 @@ func complete_step() -> void:
 		tick += 1
 		var completed_physics_step: int = bridge.manual_step_count()
 		# Actual completed fixed Rapier steps, never requested delta or wall time.
-		_completed_time_seconds += maxi(0, completed_physics_step - _ambient_completed_physics_step) * bridge.fixed_delta()
+		var completed_delta: float = maxi(0, completed_physics_step - _ambient_completed_physics_step) * bridge.fixed_delta()
+		_completed_time_seconds += completed_delta
+		_advance_pixelflyers_weather(completed_delta)
 		_ambient_completed_physics_step = completed_physics_step
 		for index: int in range(_rigs.size()):
 			_capture_flight_step(index)
@@ -1487,6 +1546,8 @@ func snapshot() -> Dictionary:
 
 
 func close() -> void:
+	pixelflyers_weather = null
+	_weather_focus_instance = 0
 	if _manipulator != null: _manipulator.end_grab("session_closed")
 	_manipulated_actor = -1
 	_active = false

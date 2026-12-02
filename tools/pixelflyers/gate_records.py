@@ -7,6 +7,12 @@ import re
 
 
 APPLICATION_RECORDS = {
+    "pixelflyers/test_airframe_coupled_destruction.gd": ("PIXELFLYERS_COUPLED_DESTRUCTION_RESULT ", None, None),
+    "pixelflyers/test_weather_population.gd": ("PIXELFLYERS_WEATHER_POPULATION_RESULT ", None, None),
+    "pixelflyers/test_aerogenesis_continuity.gd": ("AEROGENESIS_CONTINUITY_RESULT ", None, None),
+    "pixelflyers/test_atmosphere_runtime.gd": ("PIXELFLYERS_WEATHER_RESULT ", None, None),
+    "pixelflyers/test_weather_continuity.gd": ("PIXELFLYERS_WEATHER_CONTINUITY_RESULT ", None, None),
+    "pixelflyers/test_weather_view.gd": ("PIXELFLYERS_WEATHER_VIEW_RESULT ", None, None),
     "pixelflyers/test_flight_model.gd": ("PIXELFLYERS_FLIGHT_REPORT=", "suite", "pixelflyers_flight_model"),
     "pixelflyers/test_flight_physics.gd": ("PIXELFLYERS_FLIGHT_PHYSICS_REPORT=", "suite", "pixelflyers_flight_physics"),
     "pixelflyers/test_catalogue_flight.gd": ("PIXELFLYERS_CATALOGUE_REPORT=", "suite", "pixelflyers_catalogue_physics"),
