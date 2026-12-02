@@ -177,6 +177,63 @@ The existing semantic reconstruction and actual limited hinge remain the
 mechanical continuity contract. This is one articulated assembly with two
 virtual suspension owners, not six physical wheel bodies or a simulated belt.
 
+## Native finite-footprint surface frames and Expedition approach
+
+The first authored Expedition borrow bank exposed a separate integrated failure:
+its approximately 0.4 slope produced single-cell normals alternating between
+vertical and 45 degrees. With finite Sand friction, the latter orientation
+opposed climbing more strongly than the actual continuous bank. The ordinary
+Scout stalled and pitched sharply despite real contacts, conservative soil
+transactions and adequate engine rating. The native hull-coupling impulse was
+zero in the inspected stalled state; increasing that coupling was not a remedy.
+
+For a raycast contact whose selected hit is native displaceable material, the
+vehicle now observes two neighboring support columns. Their spacing is the
+station's finite authored footprint, bounded to 4–12 cells, and each vertical
+probe has twice that bounded length. Both shoulders must have actual finite,
+upward-facing support within that vertical range. Only then is their slope used
+as the pad's surface normal. The primary hit position, material, friction,
+support scalar, suspension geometry and force/power limits are unchanged.
+Walls, ceilings and missing shoulders retain their original normal; a missing
+primary hit remains missing. These observations never change native cells.
+
+A station uses one primary native query and at most two shoulder queries:
+at most 12 calls for the four-station Scout and 18 for the entire six-station
+Centipede. Articulated observations include both sections. `native_contact_queries`
+and `surface_frame_samples` expose actual work each physical turn. The optional
+boolean `footprint_normals: false` selects the original cell-gradient frame for
+matched qualification. This is a virtual pad orientation estimate, not a
+simulated belt. Native soil response still returns through actual geometry and
+material probing; the independent TerrainLab bearing/traction scalars are not
+silently applied as a second physical force.
+
+The actual 8192×1024 Expedition specimen starts at x160, settles for 90 turns,
+then holds full forward drive. It holds Pump only from x320 through x500 and
+releases after the far foot of the first bank. The old frame stalls at x398.06;
+the corrected frame reaches x1417.11 after 1,890 turns, with peak absolute pitch
+0.503 radians. The candidate records 376 conservative cell relocations, zero
+lost cells, at most 12 native contact queries per turn and at most 12,615 native
+terrain examinations. Both trials execute every requested coupled turn and
+retire their actual bodies and native runtime. These values describe this
+source-bound specimen, not owner-machine timing or the full 8,192-cell journey.
+
+**Operator approach:** hold **Ctrl+D** before the loose bank to crouch the Scout's
+actual powered struts while driving. Keep Ctrl held across the mound, then
+release it after the far foot to restore normal clearance. This changes real
+supported geometry under the existing force and power limits. It does not
+change gravity or add an arbitrary propulsion impulse. The retained
+[development comparisons](surface-frame-route-negatives.json) show that the
+normal correction alone does not guarantee passage: low-drive and Brace-only
+approaches still pitch or stall; raising the ride height can overturn the
+Scout. Terrain preparation and recovery remain meaningful operating choices.
+
+`test_mechanogenesis_surface_frames.gd` additionally constructs actual native
+ramp, vertical wall, narrow ledge and empty-space observations. It verifies
+that fitting preserves material capacity, refuses unsupported shoulders,
+leaves cells unchanged and respects the query bound. Its full route uses the
+ordinary integrated runtime with native terrain conservation and semantic
+progress checks, rather than replacing the bank with a rigid test plane.
+
 ## Executable qualification
 
 `godot/tests/pixeltanks/test_mechanogenesis_locomotion.gd` requires the selected
@@ -207,6 +264,7 @@ actual equipment and native world.
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_locomotion.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_traversal.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_ballast.gd
+godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_surface_frames.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_tracks.gd
 godot --headless --audio-driver Dummy --path godot --script res://track_lab/tests/test_raycast_track.gd
 ```
@@ -214,6 +272,9 @@ godot --headless --audio-driver Dummy --path godot --script res://track_lab/test
 Set `CYBERSAND_MECHANOGENESIS_LOCOMOTION_REPORT` to retain the complete new receipt.
 Set `CYBERSAND_MECHANOGENESIS_TRAVERSAL_REPORT` for the traversal receipt.
 Set `CYBERSAND_MECHANOGENESIS_BALLAST_REPORT` for the finite-stock receipt.
+Set `CYBERSAND_MECHANOGENESIS_SURFACE_REPORT` for the native surface/route receipt.
 The principal's final source-bound campaign owns platform and combined results.
-No local component test establishes native terramechanics parity, actual cargo
-conservation, full large-world traversal, owner handling quality or GPU pacing.
+The surface-frame specimen establishes its bounded combined route and native
+relocations. Local component evidence does not establish native platform parity,
+actual cargo conservation, full large-world traversal, owner handling quality
+or GPU pacing.

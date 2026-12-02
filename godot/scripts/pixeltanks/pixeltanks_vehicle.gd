@@ -56,6 +56,8 @@ var _completed_tick: int = 0
 var _motor_torque: float = 0.0
 var _applied_traction: float = 0.0
 var _ray_queries: int = 0
+var _native_queries: int = 0
+var _surface_frame_samples: int = 0
 var _last_step_usec: int = 0
 var _last_delta: float = 1.0 / 60.0
 var _previous_velocity := Vector2.ZERO
@@ -308,6 +310,8 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	_motor_torque = 0.0
 	_applied_traction = 0.0
 	_ray_queries = 0
+	_native_queries = 0
+	_surface_frame_samples = 0
 	if str(definition.track_architecture) in ["suspended_wheels", "linked_tracks"]:
 		_physical_wheel_tick(drive, brake, delta, material_probe)
 	elif _raycast_track != null:
@@ -433,6 +437,7 @@ func _contact(from: Vector2, to: Vector2, material_probe: Callable) -> Dictionar
 				if not collider.freeze: chosen["reaction_body"] = collider
 	if material_probe.is_valid():
 		var cell_result: Variant = material_probe.call(from, to)
+		_native_queries += 1
 		if cell_result is Dictionary and bool(cell_result.get("hit", false)):
 			var point: Variant = cell_result.get("position")
 			var normal: Variant = cell_result.get("normal")
@@ -445,11 +450,40 @@ func _contact(from: Vector2, to: Vector2, material_probe: Callable) -> Dictionar
 					chosen["velocity"] = Vector2.ZERO
 	if chosen.is_empty(): return chosen
 	chosen["normal"] = Vector2(chosen.normal).normalized()
+	if str(definition.track_architecture) == "raycast_virtual" and str(chosen.get("source", "")) == "cellular" and bool(chosen.get("displaceable", false)) and bool(definition.get("footprint_normals", true)):
+		_refine_soft_surface_frame(chosen, material_probe)
 	var friction: Variant = chosen.get("friction", 1.0)
 	chosen["friction"] = clampf(float(friction), 0.01, 2.0) if typeof(friction) in [TYPE_FLOAT, TYPE_INT] and is_finite(float(friction)) else 1.0
 	var support: Variant = chosen.get("support", 1.0)
 	chosen["support"] = clampf(float(support), 0.05, 1.0) if typeof(support) in [TYPE_FLOAT, TYPE_INT] and is_finite(float(support)) else 1.0
 	return chosen
+
+func _refine_soft_surface_frame(hit: Dictionary, material_probe: Callable) -> void:
+	# The native single-cell gradient quantizes a gentle stepped slope to
+	# horizontal or 45-degree normals. A virtual track pad observes a finite
+	# footprint. Fit only its upward-facing soft surface from two bounded
+	# native support witnesses; walls, ceilings and missing shoulders retain
+	# their original normal and the model's gravity-frame rejection.
+	if Vector2(hit.normal).dot(Vector2.UP) < RaycastTrack.MIN_UP_DOT: return
+	var width: float = clampf(Vector2(definition.chassis_size).x * 0.72 / int(definition.wheel_count), 4.0, 12.0)
+	var point: Vector2 = hit.position
+	var shoulders := PackedVector2Array()
+	for side: float in [-0.5, 0.5]:
+		var origin: Vector2 = point + Vector2(width * side, -width)
+		var sample: Variant = material_probe.call(origin, origin + Vector2(0.0, width * 2.0))
+		_native_queries += 1
+		if not sample is Dictionary or not bool(sample.get("hit", false)): return
+		var position: Variant = sample.get("position")
+		var normal: Variant = sample.get("normal")
+		if not position is Vector2 or not position.is_finite() or not normal is Vector2 or not normal.is_finite() or normal.dot(Vector2.UP) < RaycastTrack.MIN_UP_DOT: return
+		if absf(position.x - origin.x) > 0.01 or absf(position.y - point.y) > width: return
+		shoulders.append(position)
+	var tangent: Vector2 = shoulders[1] - shoulders[0]
+	if tangent.x <= 0.001: return
+	var normal := Vector2(tangent.y, -tangent.x).normalized()
+	if normal.dot(Vector2.UP) < RaycastTrack.MIN_UP_DOT: return
+	hit["normal"] = normal
+	_surface_frame_samples += 1
 
 func _desired_motor_torque(drive: float, brake: bool, omega: float, count: int = 1, shared_budget: bool = false) -> float:
 	var radius: float = float(definition.wheel_radius)
@@ -723,6 +757,7 @@ func refresh_observation() -> Dictionary:
 		"tick": _completed_tick, "submitted_step": _tick, "position": pose.origin, "rotation": pose.get_rotation(),
 		"linear_velocity": velocity, "angular_velocity": _omega(_chassis),
 		"transport_velocity": _transport_velocity, "travel_speed": _transport_velocity.dot(pose.x),
+		"native_contact_queries": _native_queries, "surface_frame_samples": _surface_frame_samples,
 		"acceleration_estimate": _acceleration, "mass": _assembly_mass(),
 		"chassis_mass": _chassis.mass, "center_of_mass": pose * _chassis.center_of_mass,
 		"chassis_inertia": _chassis.inertia, "ballast_mass": ballast_mass, "trim": trim,

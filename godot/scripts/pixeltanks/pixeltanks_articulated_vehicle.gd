@@ -119,6 +119,8 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	_motor_torque += float(_rear._motor_torque)
 	_applied_traction += float(_rear._applied_traction)
 	_ray_queries += int(_rear._ray_queries)
+	_native_queries += int(_rear._native_queries)
+	_surface_frame_samples += int(_rear._surface_frame_samples)
 	if not str(_rear.fault).is_empty(): fault = "rear section: " + str(_rear.fault)
 	_last_step_usec = Time.get_ticks_usec() - started
 

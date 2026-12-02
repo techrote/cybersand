@@ -141,6 +141,8 @@ static func validate(value: Variant) -> String:
 		return "section count outside 1..2"
 	if str(definition.track_architecture) == "raycast_virtual" and int(definition.wheel_count) * int(definition.get("section_count", 1)) > 6:
 		return "raycast_virtual admits at most six contact stations across the assembly"
+	if definition.has("footprint_normals") and not definition.footprint_normals is bool:
+		return "footprint normal selection must be boolean"
 	for key: String in BOUNDS:
 		var number: Variant = definition.get(key)
 		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)):
