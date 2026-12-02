@@ -80,33 +80,36 @@ def close_godot_windows(parent_pid, gui_name):
     return posted
 
 
-def run(root, cwd, gui_name, scene, evidence, timeout=90):
+def run(root, cwd, gui_name, scene, evidence, timeout=90, *,
+        launcher='Open Physics Workshop.cmd', ready_marker='RAPIER_SYNTHESIS_WORKSHOP_READY',
+        label='fresh-zip-default-owner', environment=None, required_ready=None):
     """Run the unmodified no-argument CMD, observe READY, then close its GUI."""
-    command = [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c", str(root / "Open Physics Workshop.cmd")]
-    log = evidence / "fresh-zip-default-owner.log"
-    receipt = evidence / "fresh-zip-default-owner.process.json"
+    command = [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c", str(root / launcher)]
+    log = evidence / (label + '.log')
+    receipt = evidence / (label + '.process.json')
     record = {"command": command, "cwd": str(cwd), "timeout_seconds": timeout, "wm_close": [],
               "timed_out": False, "joined": False,
               "owner_physical_acceptance": False, "ok": False, "mode": "actual no-argument owner CMD"}
     started = time.monotonic()
     deadline = started + timeout
     with log.open("wb") as output:
-        process = subprocess.Popen(command, cwd=cwd, stdout=output, stderr=subprocess.STDOUT,
+        process = subprocess.Popen(command, cwd=cwd, stdout=output, stderr=subprocess.STDOUT, env=environment,
                                    stdin=subprocess.DEVNULL, creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
         record["pid"] = process.pid
         try:
             while process.poll() is None and time.monotonic() < deadline:
                 text = log.read_text(errors="replace")
                 ready = None
-                if any(line.startswith("RAPIER_SYNTHESIS_WORKSHOP_READY ") for line in text.splitlines()):
-                    ready = qualify.terminal_report(text, "RAPIER_SYNTHESIS_WORKSHOP_READY")
+                if any(line.startswith(ready_marker + ' ') for line in text.splitlines()):
+                    ready = qualify.terminal_report(text, ready_marker)
                 if ready is not None:
                     def normal(path):
                         return os.path.normcase(os.path.abspath(path))
                     valid = (ready.get("project_path") and ready.get("executable_path")
                              and normal(ready["project_path"]) == normal(root / "godot")
                              and normal(ready["executable_path"]) == normal(root / gui_name)
-                             and ready.get("scene_path") == scene)
+                             and ready.get("scene_path") == scene and ready.get('ok', True) is True
+                             and all(ready.get(key) == value for key, value in (required_ready or {}).items()))
                     record["ready_report"] = ready
                     if not valid:
                         record["error"] = "Default owner launch did not identify the extracted engine/project/scene"

@@ -25,13 +25,13 @@ def owner_guide(source):
 
 **Draft/HOLD — physical owner acceptance remains outstanding.**
 
-Extract the entire archive into a new folder. Double-click **Open Physics Workshop.cmd** or **Open Ordinary Workbench.cmd**. Both entry points verify every delivered file before importing and opening the packaged project. No installed Godot or source checkout is needed. The intended owner machine is Windows 11, Ryzen 5 5600X, TITAN RTX, at 1920×1080. Hosted execution does not establish acceptance on that machine.
+Extract the entire archive into a new folder. Double-click **Open Physics Workshop.cmd** or **Open Ordinary Workbench.cmd**. Use **Open Compatibility Workbench.cmd** to compare the retained compatibility route with the same source, engine and libraries. All three entry points verify every delivered file before importing and opening the packaged project. No installed Godot or source checkout is needed. The intended owner machine is Windows 11, Ryzen 5 5600X, TITAN RTX, at 1920×1080. Hosted execution does not establish acceptance on that machine.
 
 Source commit: `{source}`. `physics-package.json` records the exact source tree, engine, selected corrected Rapier backend, native candidate, qualification receipt and file hashes. The package uses Godot 4.7, addon 0.35.2 and Rapier2D 0.35.1. Historical retained-library manifests are labelled reference files; the candidate manifests describe the delivered libraries.
 
 ## Ordinary Workbench
 
-Open Ordinary Workbench. Paint and erase ordinary native matter, pause, step and resume. Add available physical actors and exercise their controls. Check that native progression, collisions, rendering and input remain responsive. This entry point selects the production owned session. Structures remain disabled by default. Record visible glitches, stalled simulation, unexpected body motion or shutdown delays with the scene and actions that reproduce them.
+Open Ordinary Workbench. Paint and erase ordinary native matter, pause, step and resume. Add available physical actors and exercise their controls. Check that native progression, collisions, rendering and input remain responsive. This entry point selects the production owned session. The separate Compatibility Workbench launcher selects the retained route explicitly; it does not change the accepted repository default. Structures remain disabled by default. Record visible glitches, stalled simulation, unexpected body motion or shutdown delays with the scene and actions that reproduce them. Close one route before opening the other when comparing performance.
 
 ## Physics workshop
 
@@ -66,17 +66,21 @@ def write_launchers(output, source, console):
         'if not "%production_exit%"=="0" if /i not "%~1"=="-Smoke" pause\n'
         'exit /b %production_exit%\n')
     (output/'Open Ordinary Workbench.cmd').write_text(ordinary, encoding='utf-8', newline='\r\n')
+    (output/'Open Compatibility Workbench.cmd').write_text(
+        ordinary.replace('-Workbench %*', '-Workbench -Compatibility %*'), encoding='utf-8', newline='\r\n')
     artifact.write_launchers(output, source, console, 'res://rapier_synthesis.tscn')
     path = output/'Start Physics Workshop.ps1'
     script = path.read_text()
     script = script.replace('param([switch]$Smoke, [switch]$GraphicalSmoke)',
-                            'param([switch]$Smoke, [switch]$GraphicalSmoke, [switch]$Workbench)')
+                            'param([switch]$Smoke, [switch]$GraphicalSmoke, [switch]$Workbench, [switch]$Compatibility)')
     original = '    if ($Smoke) {\n'
     branch = '''    if ($Workbench) {
+        $ownerArguments = @()
+        if (-not $Compatibility) { $ownerArguments = @('--rapier-production-owned') }
         if ($Smoke) {
-            & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') --script res://tests/test_rapier_production_workbench.gd -- --rapier-production-owned
+            & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') --script res://tests/test_rapier_production_workbench.gd -- @ownerArguments
         } else {
-            & $engine --audio-driver Dummy --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 -- --workbench --rapier-production-owned
+            & $engine --audio-driver Dummy --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 -- --workbench @ownerArguments
         }
     } elseif ($Smoke) {
 '''
@@ -163,13 +167,18 @@ def main():
     artifact.write_manifest(output,manifest)
     launches = [('owner-launcher',artifact.launch_command(output),'RAPIER_SYNTHESIS_WORKSHOP_SMOKE'),
                 ('ordinary-workbench-launcher',[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',
-                    str(output/'Open Ordinary Workbench.cmd'),'-Smoke'],'RAPIER_PRODUCTION_WORKBENCH_TEST')]
+                    str(output/'Open Ordinary Workbench.cmd'),'-Smoke'],'RAPIER_PRODUCTION_WORKBENCH_TEST'),
+                ('compatibility-workbench-launcher',[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',
+                    str(output/'Open Compatibility Workbench.cmd'),'-Smoke'],'RAPIER_PRODUCTION_WORKBENCH_TEST')]
     launcher_rows = []
     for label,command,marker in launches:
         row = qualify.execute(label,command,smoke_dir,600,marker)
         if row['status']=='pass':
             row['terminal_report'] = qualify.terminal_report((smoke_dir/(label+'.log')).read_text(errors='replace'),marker)
         admission.require(row['status']=='pass','Packaged owner entry point failed: '+label)
+        if label.endswith('workbench-launcher'):
+            admission.require(row.get('terminal_report',{}).get('owned') is (label=='ordinary-workbench-launcher'),
+                'Packaged Workbench selected the wrong ownership route: '+label)
         launcher_rows.append(row)
     manifest.update(owner_launcher_smoke=launcher_rows,
                     removed_launcher_products=retained.clean_generated_products(output,manifest['files_sha256']),

@@ -338,3 +338,26 @@ collision/CCD, sleep/wake, articulation, material coupling, bounded reconstructi
 repeated replacement, sustained performance and shutdown. Visual/play observations
 remain separate from objective hosted checks. Keep Draft/HOLD until explicit
 physical-owner acceptance; do not automatically merge.
+
+## Completion-003 evaluator controls
+
+The portable candidate now offers separate production-owned and compatibility
+Workbench launchers. They use the same source, engine and runtime bytes; only the
+explicit ownership argument differs. The accepted repository default is unchanged.
+The independent Windows extraction review executes both shipped smoke commands,
+then opens each unmodified no-argument launcher from an unrelated working directory.
+Opt-in readiness receipts bind the actual engine, project, scene, installed native
+World and requested route before a descendant-scoped window-close request. A
+diagnosed unavailable graphical renderer remains unsupported evidence, never a
+graphical pass. These additional controls require fresh Windows execution.
+
+Workshop diagnostics distinguish actual completed native ticks per elapsed wall
+second from graphical FPS. Optional contact diagnostics are off initially, and
+the display refreshes at most four times per second. Each percentile display sorts
+the bounded step and frame windows once each; it no longer sorts them repeatedly
+on every physics turn. Explicit owner reports retain at most 360 raw samples per
+window, plus separate Rapier integration, query flush, native tick, native exchange,
+observation and diagnostic costs. The publication measurement includes completed
+snapshot capture **and** the actual observation flatten/copy; deferred work is not
+removed from the displayed cost. The six retained interactive specimens and their
+objective conditions are unchanged.

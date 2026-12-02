@@ -2537,6 +2537,9 @@ func _write_launcher_ready_receipt() -> void:
 	_launcher_ready_frames += 1
 	if _launcher_ready_frames < 2: return
 	var receipt := {"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"executable_path":OS.get_executable_path(), "project_path":ProjectSettings.globalize_path("res://"),
+		"scene_path":scene_file_path,
+		"production_owned_requested":OS.get_cmdline_user_args().has("--rapier-production-owned"),
 		"workbench_installed":true,"world_generation":last_uploaded_world_generation,
 		"uploaded_revision":last_uploaded_revision,"snapshot_serial":latest_snapshot.serial,
 		"native_tick":latest_snapshot.tick_index,"pending_hard_chunks":0,

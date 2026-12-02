@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/rapier_synthesis'))
 import package_artifact_review as artifact
 import package_windows as packaging
+import package_window_close as window_close
 import qualify
 
 
@@ -125,17 +126,35 @@ def main():
                                  'Godot_v4.7-stable_win64.exe', evidence, packaging.clean_generated_products)
         record['retained_review'] = review
         extracted = Path(review['extracted_root'])
-        command = [os.environ.get('COMSPEC', 'cmd.exe'), '/d', '/c',
-                   str(extracted / 'Open Ordinary Workbench.cmd'), '-Smoke']
-        ordinary = qualify.execute('fresh-zip-ordinary-workbench', command, evidence, 600,
-                                   'RAPIER_PRODUCTION_WORKBENCH_TEST', cwd=Path(review['unrelated_cwd']))
-        if ordinary['status'] == 'pass':
-            ordinary['terminal_report'] = qualify.terminal_report(
-                (evidence / 'fresh-zip-ordinary-workbench.log').read_text(errors='replace'),
-                'RAPIER_PRODUCTION_WORKBENCH_TEST')
-        record['ordinary_workbench'] = ordinary
-        admission.require(ordinary['status'] == 'pass' and ordinary.get('terminal_report', {}).get('owned') is True,
-            'Fresh extracted ordinary Workbench did not qualify its owned route')
+        for label, launcher, owned in [
+                ('ordinary_workbench', 'Open Ordinary Workbench.cmd', True),
+                ('compatibility_workbench', 'Open Compatibility Workbench.cmd', False)]:
+            command = [os.environ.get('COMSPEC', 'cmd.exe'), '/d', '/c', str(extracted / launcher), '-Smoke']
+            process_label = 'fresh-zip-' + label.replace('_', '-')
+            result = qualify.execute(process_label, command, evidence, 600,
+                                     'RAPIER_PRODUCTION_WORKBENCH_TEST', cwd=Path(review['unrelated_cwd']))
+            if result['status'] == 'pass':
+                result['terminal_report'] = qualify.terminal_report(
+                    (evidence / (process_label + '.log')).read_text(errors='replace'),
+                    'RAPIER_PRODUCTION_WORKBENCH_TEST')
+            record[label] = result
+            save()
+            admission.require(result['status'] == 'pass' and result.get('terminal_report', {}).get('owned') is owned,
+                'Fresh extracted Workbench did not qualify the requested ownership route: ' + label)
+            packaging.clean_generated_products(extracted, manifest['files_sha256'])
+            environment = os.environ.copy()
+            environment.update(CYBERSAND_LAUNCH_READY_RECEIPT=str(evidence / (label + '-ready.json')),
+                               CYBERSAND_LAUNCH_QUIT_AFTER_READY='0', CYBERSAND_SOURCE_REVISION=args.expected_source)
+            graphical = window_close.run(extracted, Path(review['unrelated_cwd']),
+                'Godot_v4.7-stable_win64.exe', 'res://main.tscn', evidence,
+                launcher=launcher, ready_marker='WORKBENCH_LAUNCH_READY',
+                label=process_label + '-graphical', environment=environment,
+                required_ready={'workbench_installed': True, 'production_owned_requested': owned})
+            record[label + '_graphical'] = {'qualified': graphical['ok'], 'process': graphical,
+                'unsupported_renderer_reported': graphical['unsupported_renderer_reported']}
+            save()
+            admission.require(graphical['ok'] or (graphical['unsupported_renderer_reported'] and graphical['joined']),
+                'Fresh no-argument Workbench launcher failed READY/window-close: ' + label)
         packaging.clean_generated_products(extracted, manifest['files_sha256'])
         admission.require(all(admission.digest(extracted / name) == digest
             for name, digest in review['extracted_file_sha256'].items()), 'Fresh extracted package changed after ordinary Workbench')

@@ -60,6 +60,15 @@ var _replacements: int = 0
 var _stale_refusals: int = 0
 var _transaction_us: int = 0
 var _publication_us: int = 0
+var _observation_us: int = 0
+var _native_step_us: int = 0
+var _native_exchange_us: int = 0
+var _diagnostics_us: int = 0
+var _diagnostics_enabled: bool = false
+var _last_status_usec: int = 0
+var _rate_started_usec: int = 0
+var _rate_started_step: int = 0
+var _native_ticks_per_second: float = 0.0
 var _replacement_us: int = 0
 var _failures: Array[String] = []
 var _smoke: bool = false
@@ -198,12 +207,20 @@ func _make_ui() -> void:
 	_button(diagnostics, "Ordinary Workbench", func() -> void:
 		get_tree().set_meta("cybersand_feature", "shared_workbench")
 		get_tree().change_scene_to_file("res://main.tscn"))
+	var live := CheckButton.new()
+	live.text = "Live diagnostics"
+	live.toggled.connect(func(enabled: bool) -> void:
+		_diagnostics_enabled = enabled
+		_metrics.visible = enabled
+		_update_status(true))
+	diagnostics.add_child(live)
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size", 16)
 	column.add_child(_status)
 	_metrics = Label.new()
 	_metrics.add_theme_font_size_override("font_size", 14)
 	_metrics.modulate = Color(0.65, 0.77, 0.87)
+	_metrics.visible = _diagnostics_enabled
 	column.add_child(_metrics)
 	_notice = Label.new()
 	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -310,6 +327,10 @@ func _replace_world() -> void:
 	_step_samples.clear()
 	_frame_samples.clear()
 	_previous_frame_usec = 0
+	_last_status_usec = 0
+	_rate_started_usec = Time.get_ticks_usec()
+	_rate_started_step = _total_steps
+	_native_ticks_per_second = 0.0
 	_publication = _session.observe()
 	if old_generation > 0:
 		_replacements += 1
@@ -387,6 +408,7 @@ func _process(_delta: float) -> void:
 		_frame_samples.append(now - _previous_frame_usec)
 		if _frame_samples.size() > 360: _frame_samples.pop_front()
 	_previous_frame_usec = now
+	_update_status()
 
 func _tick() -> void:
 	if _world == null or _session == null or not _failures.is_empty(): return
@@ -445,14 +467,22 @@ func _tick() -> void:
 	if not receipt.get("accepted", false):
 		_fail("Physics step refused: " + str(receipt.get("reason")))
 		return
+	var observe_started: int = Time.get_ticks_usec()
 	_publication = _session.observe()
-	_publication_us = int(receipt.get("publication_usec", 0))
+	_observation_us = Time.get_ticks_usec() - observe_started
+	_publication_us = int(receipt.get("publication_usec", 0)) + _observation_us
 	_command_latency_us = int(receipt.get("command_latency_usec", 0))
+	var exchange_started: int = Time.get_ticks_usec()
 	_world.prepare_rigid_body_coupling(_session.pack_body_states())
+	_native_exchange_us = Time.get_ticks_usec() - exchange_started
+	var native_started: int = Time.get_ticks_usec()
 	if not _world.simulation_tick():
 		_fail("Native simulation tick failed")
 		return
+	_native_step_us = Time.get_ticks_usec() - native_started
+	exchange_started = Time.get_ticks_usec()
 	_pending_response = _world.rigid_body_results().duplicate()
+	_native_exchange_us += Time.get_ticks_usec() - exchange_started
 	_pending_tick = int(_world.get_tick_index())
 	_total_steps += 1
 	if int(_publication.get("generation", -1)) != _session.generation() or int(_publication.get("step", -1)) != _pending_tick:
@@ -466,7 +496,9 @@ func _tick() -> void:
 		if not is_finite(value):
 			_fail("Non-finite physics observation")
 			return
+	var diagnostic_started: int = Time.get_ticks_usec()
 	_observe_diagnostics()
+	_diagnostics_us = Time.get_ticks_usec() - diagnostic_started
 	_transaction_us = Time.get_ticks_usec() - start
 	_step_samples.append(_transaction_us)
 	if _step_samples.size() > 360: _step_samples.pop_front()
@@ -480,9 +512,10 @@ func _observe_diagnostics() -> void:
 	var values: PackedFloat64Array = _publication.get("states", PackedFloat64Array())
 	for offset: int in range(0, values.size(), Session.OBSERVATION_STRIDE):
 		if values[offset + 9] != 0.0: _sleeping_count += 1
-	for body: RigidBody2D in _bodies:
-		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
-		if direct != null: _contacts += direct.get_contact_count()
+	if _diagnostics_enabled:
+		for body: RigidBody2D in _bodies:
+			var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+			if direct != null: _contacts += direct.get_contact_count()
 	_joint_error = 0.0
 	_joint_points.clear()
 	for entry: Dictionary in _joint_anchors:
@@ -515,11 +548,32 @@ func _publish_cells() -> void:
 	else:
 		_texture.update(image)
 
-func _sample_tail(samples: Array[int], percentile: float) -> int:
-	if samples.is_empty(): return 0
+func _sample_tails(samples: Array[int]) -> Dictionary:
+	if samples.is_empty(): return {"p50":0, "p95":0, "p99":0, "max":0}
 	var sorted: Array[int] = samples.duplicate()
 	sorted.sort()
-	return sorted[clampi(int(ceil(percentile * sorted.size())) - 1, 0, sorted.size() - 1)]
+	var result: Dictionary = {"max":sorted[-1]}
+	for pair: Array in [["p50",0.5], ["p95",0.95], ["p99",0.99]]:
+		result[pair[0]] = sorted[clampi(int(ceil(float(pair[1]) * sorted.size())) - 1, 0, sorted.size() - 1)]
+	return result
+
+func _timing_status() -> Dictionary:
+	# One sort per bounded window, only when displayed or explicitly recorded.
+	var step: Dictionary = _sample_tails(_step_samples)
+	var frame: Dictionary = _sample_tails(_frame_samples)
+	return {"window":360, "step_samples":_step_samples.size(), "frame_samples":_frame_samples.size(),
+		"coupled_step_p50_us":step.p50, "coupled_step_p95_us":step.p95,
+		"coupled_step_p99_us":step.p99, "coupled_step_max_us":step.max,
+		"frame_p95_us":frame.p95, "frame_p99_us":frame.p99, "frame_max_us":frame.max,
+		"rapier_step_us":int(_session.last_step_time_ms()*1000.0) if _session != null else 0,
+		"query_flush_us":int(_session.last_flush_time_ms()*1000.0) if _session != null else 0,
+		"observation_us":_observation_us, "publication_us":_publication_us,
+		"native_step_us":_native_step_us, "native_exchange_us":_native_exchange_us,
+		"diagnostics_us":_diagnostics_us, "native_ticks_per_second":_native_ticks_per_second,
+		"graphical_fps":Engine.get_frames_per_second(), "contact_diagnostics_enabled":_diagnostics_enabled,
+		"scope":"step includes owner, observation, native and diagnostics; excludes cell texture refresh/render. Frame is wall time between process callbacks.",
+		"publication_scope":"completed snapshot capture plus actual observation flatten/copy; not display latency",
+		"rate_scope":"completed native ticks per elapsed wall second, independent of graphical FPS; paused intervals count as zero progression"}
 
 func query_current_bodies() -> void:
 	if _session == null or _viewport == null: return
@@ -565,7 +619,8 @@ func evaluation_status() -> Dictionary:
 		"body_count":_bodies.size(), "joint_count":_joints.size(), "support_present":_support,
 		"terrain_pending":_session.pending_hard_surface_chunks() if _session != null else 0,
 		"bodies":bodies, "publication":_publication.duplicate(true), "failures":_failures.duplicate(),
-		"sleeping_bodies":_sleeping_count, "contacts":_contacts, "contact_scope":"sum of reports capped at 8 per body; not unique contacts",
+		"sleeping_bodies":_sleeping_count, "active_bodies":_count-_sleeping_count,
+		"contacts":_contacts, "contact_scope":"optional sum capped at 8 per body; not unique contacts; zero when diagnostics disabled",
 		"joint_error_px":_joint_error, "joint_error_max_px":_joint_error_max,
 		"command_sequence":_sequence, "command_latency_us":_command_latency_us,
 		"publication_us":_publication_us, "replacement_us":_replacement_us,
@@ -576,13 +631,9 @@ func evaluation_status() -> Dictionary:
 		"retirements":retirement_rows(),
 		"command_status":_session.command_status() if _session != null else {},
 		"paused":_paused, "total_steps":_total_steps,
-		"timing":{"window":360, "step_samples":_step_samples.size(), "frame_samples":_frame_samples.size(),
-			"coupled_step_p50_us":_sample_tail(_step_samples, 0.5), "coupled_step_p95_us":_sample_tail(_step_samples, 0.95),
-			"coupled_step_p99_us":_sample_tail(_step_samples, 0.99), "frame_p99_us":_sample_tail(_frame_samples, 0.99),
-			"coupled_step_max_us":_sample_tail(_step_samples, 1.0), "frame_p95_us":_sample_tail(_frame_samples, 0.95),
-			"frame_max_us":_sample_tail(_frame_samples, 1.0),
-			"scope":"step includes owner, native and diagnostics; excludes cell texture refresh/render. Frame is wall time between process callbacks.",
-			"publication_scope":"snapshot construction; not display latency"},
+		"timing":_timing_status(),
+		"recent_timings":{"step_us":_step_samples.duplicate(), "frame_interval_us":_frame_samples.duplicate()},
+		"observation_statistics":_session.observation_statistics() if _session != null else {},
 		"observations":_case_observations.duplicate(true)}
 
 func _load_package_identity() -> void:
@@ -650,16 +701,26 @@ func _record_from_ui(verdict: String) -> void:
 	_notice.text = ("Saved " + verdict + ": " + str(result.path)) if result.get("ok", false) else str(result.get("reason", "Observation failed"))
 	_update_status()
 
-func _update_status() -> void:
+func _update_status(force: bool = false) -> void:
 	if _session == null: return
-	_status.text = "Generation %d    Physics / native ticks %d / %d    Bodies %d    Joints %d    Terrain queue %d    Late commands refused %d" % [
+	var now: int = Time.get_ticks_usec()
+	if not force and _last_status_usec > 0 and now-_last_status_usec < 250000: return
+	_last_status_usec = now
+	if _rate_started_usec > 0 and now-_rate_started_usec >= 250000:
+		_native_ticks_per_second = float(_total_steps-_rate_started_step)*1000000.0/float(now-_rate_started_usec)
+		_rate_started_step = _total_steps
+		_rate_started_usec = now
+	_status.text = "Generation %d    Physics / native ticks %d / %d    Bodies %d    Joints %d    Terrain queue %d    Late commands refused %d    %.1f native ticks/s    %d FPS" % [
 		_session.generation(), _session.manual_step_count(), int(_world.get_tick_index()), _count, _joints.size(),
-		_session.pending_hard_surface_chunks(), _stale_refusals]
-	_metrics.text = "Step p50 / p95 / p99 / max %.2f / %.2f / %.2f / %.2f ms    Frame p95 / max %.2f / %.2f ms    Publish %.2f ms\nNative workers %d    Sleeping %d    Contact reports %d (cap 8/body)    Pin error / max %.3f / %.3f px    Records %d / 6" % [
-		_sample_tail(_step_samples, 0.5) / 1000.0, _sample_tail(_step_samples, 0.95) / 1000.0,
-		_sample_tail(_step_samples, 0.99) / 1000.0, _sample_tail(_step_samples, 1.0) / 1000.0,
-		_sample_tail(_frame_samples, 0.95) / 1000.0, _sample_tail(_frame_samples, 1.0) / 1000.0,
-		_publication_us / 1000.0, int(_world.get_worker_threads()), _sleeping_count, _contacts, _joint_error, _joint_error_max, _case_observations.size()]
+		_session.pending_hard_surface_chunks(), _stale_refusals, _native_ticks_per_second, Engine.get_frames_per_second()]
+	if not _diagnostics_enabled: return
+	var timing: Dictionary = _timing_status()
+	_metrics.text = "Step p50 / p95 / p99 / max %.2f / %.2f / %.2f / %.2f ms    Rapier %.2f ms    Native %.2f ms    Observe %.2f ms    Flush %.2f ms\nNative workers %d    Active / sleeping %d / %d    Contact reports %d (cap 8/body)    Pin error / max %.3f / %.3f px    Records %d / 6" % [
+		timing.coupled_step_p50_us/1000.0, timing.coupled_step_p95_us/1000.0,
+		timing.coupled_step_p99_us/1000.0, timing.coupled_step_max_us/1000.0,
+		timing.rapier_step_us/1000.0, _native_step_us/1000.0, _observation_us/1000.0, timing.query_flush_us/1000.0,
+		int(_world.get_worker_threads()), _count-_sleeping_count, _sleeping_count, _contacts,
+		_joint_error, _joint_error_max, _case_observations.size()]
 
 func _draw_cohort(values: PackedFloat64Array, origin: Vector2, zoom: float) -> void:
 	for offset: int in range(0, values.size(), Session.OBSERVATION_STRIDE):
