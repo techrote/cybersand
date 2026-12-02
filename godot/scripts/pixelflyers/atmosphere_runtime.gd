@@ -164,6 +164,9 @@ func sample(position: Vector2) -> Dictionary:
 		result.wind = (Vector2(result.wind) + disturbance).limit_length(Air.MAX_WIND)
 		result.source_wind = disturbance
 	result.vertical_flow = -Vector2(result.wind).y
+	# Ambient world velocity alias for shared HUD/query consumers. The force
+	# owner computes aircraft-relative airflow; this is never body velocity.
+	result.velocity = result.wind
 	result.weather_seconds = seconds
 	result.weather_tick = tick
 	result.shared_weather = true

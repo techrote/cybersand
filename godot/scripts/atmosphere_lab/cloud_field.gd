@@ -42,6 +42,10 @@ var _condensed: float = 0.0
 var _evaporated: float = 0.0
 var _rained: float = 0.0
 var _discarded_cloud: float = 0.0
+var _background_phase: float = 0.0
+var _background_tick: int = -1
+var _background_shift_x: float = 0.0
+var _background_shift_y: float = 0.0
 
 
 func _init() -> void:
@@ -91,6 +95,8 @@ func configure(candidate: Dictionary) -> bool:
 	if int(config.grid_width) * int(config.grid_height) > MAX_CELLS:
 		return _refuse("cloud scalar capacity exceeded")
 	_config = config.duplicate(true)
+	_background_phase = fposmod(float(_config.seed) * 0.61803398875, 1.0) * TAU
+	_background_tick = -1
 	_width = int(config.grid_width)
 	_height = int(config.grid_height)
 	_pitch = float(config.cell_size)
@@ -396,11 +402,16 @@ func saturation_at(position: Vector2, anomaly: float = 0.0) -> float:
 func _background(position: Vector2, tick: int) -> Vector4:
 	if float(_config.background_cloud) == 0.0:
 		return Vector4(float(_config.ambient_humidity), 0.0, 0.0, 0.0)
-	var time: float = float(tick) / 30.0
-	var phase: float = fposmod(float(_config.seed) * 0.61803398875, 1.0) * TAU
-	var x: float = (position.x - float(_config.background_drift_x) * time) / 170.0
-	var y: float = (position.y - float(_config.background_drift_y) * time) / 140.0
-	var coherent: float = clampf(0.52 + 0.28 * sin(x + phase) + 0.20 * cos(x * 0.47 + y + phase * 2.0), 0.0, 1.0)
+	# Reuse the exact scalar operations for all same-tick texels/transport
+	# cells. These cached values contain no mutable weather or focus history.
+	if tick != _background_tick:
+		var time: float = float(tick) / 30.0
+		_background_shift_x = float(_config.background_drift_x) * time
+		_background_shift_y = float(_config.background_drift_y) * time
+		_background_tick = tick
+	var x: float = (position.x - _background_shift_x) / 170.0
+	var y: float = (position.y - _background_shift_y) / 140.0
+	var coherent: float = clampf(0.52 + 0.28 * sin(x + _background_phase) + 0.20 * cos(x * 0.47 + y + _background_phase * 2.0), 0.0, 1.0)
 	var layer: float = absf(position.y - float(_config.cloud_layer_y)) / float(_config.cloud_layer_depth)
 	var envelope: float = maxf(1.0 - layer * layer, 0.0)
 	var cloud: float = float(_config.background_cloud) * coherent * envelope * envelope

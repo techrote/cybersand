@@ -27,6 +27,7 @@ func clock_and_configuration() -> void:
 			var expected: Dictionary = reference.sample(Vector2(400,400), weather.seconds)
 			var actual: Dictionary = weather.sample(Vector2(400,400))
 			check(actual.valid and actual.wind == expected.wind and actual.density == expected.density, preset + " transport cannot alter reference aerodynamic field")
+			check(actual.velocity == actual.wind, preset + " ambient velocity alias reports actual sampled wind")
 			check(reference.velocity(Vector2(400,400), weather.seconds) == expected.wind, preset + " vector-only transport query matches mechanical air exactly")
 	check(weather.configure(Air.preset("expedition"), Vector2(8192,1024), Vector2(300,400)), "clock setup")
 	for step: int in 120: check(weather.advance(DT, Vector2(300,400)).accepted, "clock advances")

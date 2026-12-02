@@ -17,6 +17,7 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 | What does PixelFlyers implement, and what remains HOLD? | [Programme and roadmap](../operations/pixelflyers-programme.md) |
 | How do aircraft, material ownership, reconstruction and persistence work? | [Runtime contract](../systems/pixelflyers.md) |
 | How are planar flight, atmosphere and model comparisons defined? | [Flight contract](../systems/pixelflyers-flight.md) |
+| How do shared weather time, clouds, sources and local continuation work? | [Shared weather contract](../systems/pixelflyers-weather.md) |
 | How do actual payload transfer and the Flight Lab work? | [Logistics contract](../systems/pixelflyers-logistics.md) |
 | How does aircraft buoyancy interact with actual Water? | [Hydromechanics contract](../systems/pixelflyers-hydromechanics.md) |
 | How are first-impulse mass properties synchronized? | [Pinned backend contract](../systems/pixelflyers-mass-properties.md) |

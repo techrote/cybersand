@@ -22,7 +22,9 @@ the same accepted semantic seconds. Aircraft creation must not reset this owner.
 The existing atmosphere sampler remains the authored mechanical field. Legacy
 wind and density results remain unchanged. A separate bounded registry adds only
 finite admitted source disturbances, once, capped with total air at 320 cells/s.
-Density affects aerodynamics and never changes aircraft inertial mass.
+Density affects aerodynamics and never changes aircraft inertial mass. Samples
+publish `wind` and its equivalent `velocity` alias as ambient world velocity;
+neither is aircraft-relative flow.
 
 Cloud, plume, source-bridge and transport-cache modules are selectively adopted
 from ATMOSPHERE-LAB-001 source `0de20eb8f9fe10a4347bb39a6935f4e1b6f2db78`.
@@ -121,3 +123,22 @@ recorded same-runtime specimen. Malformed nested state is refused without
 replacing accepted weather; v1 continuation and explicit retuning are exercised. It does not qualify ordinary coupled host wiring, combined
 flight, Windows, rendered appearance or owner feel. Those require the integration
 campaign and actual application captures.
+
+
+`test_weather_population.gd` fills 512- and 2,048-puff pools alongside all 32
+finite wind sources, checks capacity refusals, reconstructed population counts,
+source-budget continuity and complete old-owner retirement through weak references.
+Identical local motion at different outer world widths produces identical local
+cloud state and cache work; this is atmospheric locality evidence, not a claim
+that the native World supports the larger synthetic extent.
+
+The recorded shared-host dense-pool timings retain substantial tail costs: with
+32 simultaneous finite disturbances the 512-puff specimen had a 22.2 ms p95 and
+32.3 ms maximum weather update; the 2,048-puff specimen had a 24.5 ms p95 and
+24.9 ms maximum. These concurrent script-only runs exclude rendering, native
+World and aircraft physics and establish neither owner hardware throughput nor a
+matched performance improvement. Ordinary capacity remains 512 puffs.
+
+`test_weather_view.gd` checks camera/content mapping, padded texture reuse, zoom
+refresh, visibility and lifetime cleanup without advancing weather. It uses the
+headless engine, so pixel appearance remains a rendered-application gate.
