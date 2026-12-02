@@ -1,4 +1,5 @@
 extends RefCounted
+const StateValues = preload("res://scripts/atmosphere_lab/state_values.gd")
 
 ## Bounded scalar transport through a supplied wind field, not a pressure solver.
 ## Authored cells, +y down; 30 Hz integer semantic ticks, updated each third tick.
@@ -324,6 +325,27 @@ func snapshot_cells() -> Array[Dictionary]:
 	return cells
 
 
+func cloud_density(position: Vector2) -> float:
+	# Rendering needs only condensate; avoid pressure/temperature dictionaries
+	# for every texel while retaining exactly the same spatial blend.
+	if not _position(position): return 0.0
+	var background: Vector4 = _background(position, _tick)
+	var weight: float = _active_weight(position)
+	return background.lerp(_sample_state(position),weight).y if weight > 0.0 else background.y
+
+
+func snapshot_precipitation() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not _focused or not _has_rain: return result
+	for y: int in _height:
+		for x: int in _width:
+			if _rain[y*_width+x] < 0.012: continue
+			var position: Vector2 = _cell_center(_origin+Vector2i(x,y))
+			var amount: float = float(_sample_state(position).z)*_active_weight(position)
+			if amount >= 0.012: result.append({"position":position,"precipitation":amount})
+	return result
+
+
 func diagnostics() -> Dictionary:
 	var humidity: float = 0.0
 	var cloud: float = 0.0
@@ -473,3 +495,78 @@ static func _number(value: Variant) -> bool:
 func _refuse(reason: String) -> bool:
 	last_error = reason
 	return false
+
+
+func snapshot_state() -> Dictionary:
+	# JSON-safe bounded local state. Remote evicted history remains absent.
+	return {"version": 1, "configuration": configuration(), "tick": _tick,
+		"focused": _focused, "origin": [int(_origin.x), int(_origin.y)],
+		"focus": [float(_focus_position.x), float(_focus_position.y)],
+		"humidity": Array(_humidity), "cloud": Array(_cloud),
+		"rain": Array(_rain), "heat": Array(_heat)}
+
+
+static func validate_state(state: Variant, accepted_configuration: Dictionary) -> String:
+	if not state is Dictionary: return "cloud state must be a dictionary"
+	var keys: Array[String] = ["version", "configuration", "tick", "focused", "origin", "focus", "humidity", "cloud", "rain", "heat"]
+	if state.size() != keys.size(): return "cloud state fields"
+	for key: String in keys:
+		if not state.has(key): return "cloud state missing " + key
+	if not _number(state.version) or float(state.version) != 1.0: return "cloud state version"
+	if not StateValues.equivalent(state.configuration,accepted_configuration): return "cloud state configuration differs"
+	if not _number(state.tick) or float(state.tick) != floorf(float(state.tick)) \
+		or float(state.tick) < 0.0 or float(state.tick) > 2147483646.0 or int(state.tick) % TICK_STRIDE != 0:
+		return "cloud state semantic tick"
+	if not state.focused is bool: return "cloud state focus flag"
+	for name: String in ["origin", "focus"]:
+		if not state[name] is Array or state[name].size() != 2: return "cloud state coordinate pair"
+		for item: Variant in state[name]:
+			if not _number(item) or absf(float(item)) > MAX_COORDINATE: return "cloud state coordinate range"
+	for item: Variant in state.origin:
+		if float(item) != floorf(float(item)): return "cloud state origin must be integer"
+	var width: int = int(accepted_configuration.grid_width)
+	var height: int = int(accepted_configuration.grid_height)
+	if state.focused:
+		var expected := Vector2i(floori(float(state.focus[0]) / float(accepted_configuration.cell_size)) - width / 2,
+			floori(float(state.focus[1]) / float(accepted_configuration.cell_size)) - height / 2)
+		if Vector2i(int(state.origin[0]), int(state.origin[1])) != expected: return "cloud state origin/focus mismatch"
+	for name: String in ["humidity", "cloud", "rain", "heat"]:
+		if not state[name] is Array or state[name].size() != width * height: return "cloud state scalar capacity"
+		var minimum: float = -80.0 if name == "heat" else 0.0
+		var maximum: float = 80.0 if name == "heat" else MAX_DENSITY
+		for item: Variant in state[name]:
+			if not _number(item) or float(item) < minimum or float(item) > maximum: return "cloud state scalar range"
+	return ""
+
+
+func restore_state(state: Dictionary) -> bool:
+	var problem: String = validate_state(state, _config)
+	if not problem.is_empty(): return _refuse(problem)
+	# All validation precedes publication. Scratch buffers are overwritten by
+	# subsequent laws; no opaque solver or borrowed mutable array is retained.
+	var humidity := PackedFloat32Array(state.humidity)
+	var cloud := PackedFloat32Array(state.cloud)
+	var rain := PackedFloat32Array(state.rain)
+	var heat := PackedFloat32Array(state.heat)
+	_humidity = humidity
+	_cloud = cloud
+	_rain = rain
+	_heat = heat
+	_tick = int(state.tick)
+	_focused = bool(state.focused)
+	_origin = Vector2i(int(state.origin[0]), int(state.origin[1]))
+	_focus_position = Vector2(float(state.focus[0]), float(state.focus[1]))
+	_has_rain = false
+	for amount: float in _rain: _has_rain = _has_rain or amount > 0.0
+	_steps = 0
+	_activated_cells = 0
+	_evicted_cells = 0
+	_accepted_sources = 0
+	_outside_sources = 0
+	_clipped_values = 0
+	_condensed = 0.0
+	_evaporated = 0.0
+	_rained = 0.0
+	_discarded_cloud = 0.0
+	last_error = ""
+	return true

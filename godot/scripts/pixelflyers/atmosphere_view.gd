@@ -57,8 +57,7 @@ func present(weather: RefCounted, world_rect: Rect2, content_rect: Rect2) -> voi
 		for y: int in GRID_SIZE.y:
 			for x: int in GRID_SIZE.x:
 				var point: Vector2 = _texture_rect.position + _texture_rect.size * Vector2((float(x)+0.5)/GRID_SIZE.x, (float(y)+0.5)/GRID_SIZE.y)
-				var scalar: Dictionary = weather.clouds.sample(point)
-				var density: float = float(scalar.cloud_density)
+				var density: float = weather.clouds.cloud_density(point)
 				var color := Color("c5dbe3").lerp(Color("778b9f"), clampf(density * 0.45, 0.0, 0.65))
 				color.a = minf(0.54, 1.0 - exp(-density * 1.15))
 				picture.set_pixel(x, y, color)
@@ -68,7 +67,7 @@ func present(weather: RefCounted, world_rect: Rect2, content_rect: Rect2) -> voi
 		texture_rebuilds += 1
 	if int(weather.tick) != _last_particle_tick:
 		_particles = weather.plumes.snapshot_particles()
-		_rain = weather.clouds.snapshot_cells()
+		_rain = weather.clouds.snapshot_precipitation()
 		_last_particle_tick = int(weather.tick)
 	_vectors.clear()
 	if vectors_visible:

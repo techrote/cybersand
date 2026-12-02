@@ -8,11 +8,13 @@ const Clouds = preload("res://scripts/atmosphere_lab/cloud_field.gd")
 const Plumes = preload("res://scripts/atmosphere_lab/plume_field.gd")
 const Grid = preload("res://scripts/atmosphere_lab/velocity_grid.gd")
 const Bridge = preload("res://scripts/atmosphere_lab/source_bridge.gd")
-const VERSION: int = 1
+const StateValues = preload("res://scripts/atmosphere_lab/state_values.gd")
+const VERSION: int = 2
 const HZ: int = 30
 const MAX_SECONDS: float = 71582780.0
 const MAX_SOURCES_PER_TICK: int = 64
-const TRANSIENT_POLICY: String = "restart_local_procedural_state"
+const TRANSIENT_POLICY: String = "retain_active_region"
+const RESTART_POLICY: String = "restart_local_procedural_state"
 
 var air = Air.new()
 var clouds = Clouds.new()
@@ -49,7 +51,7 @@ func configure(candidate: Dictionary, extent: Vector2 = Vector2(8192, 1024),
 	if not restored.is_empty():
 		var problem: String = validate_snapshot(restored)
 		if not problem.is_empty(): return _refuse(problem)
-		if restored.configuration != accepted or Vector2(float(restored.world_size[0]), float(restored.world_size[1])) != extent:
+		if not StateValues.equivalent(restored.configuration,accepted) or Vector2(float(restored.world_size[0]), float(restored.world_size[1])) != extent:
 			return _refuse("weather restore configuration or extent does not match prepared world")
 		next_seconds = float(restored.seconds)
 		focus = Vector2(float(restored.focus[0]), float(restored.focus[1]))
@@ -58,19 +60,10 @@ func configure(candidate: Dictionary, extent: Vector2 = Vector2(8192, 1024),
 	var next_plumes = Plumes.new()
 	var next_wind = Wind.new()
 	var next_grid = Grid.new()
-	var seed: int = absi(int(accepted.seed)) % 2147483646
-	var wind: Vector2 = Vector2(float(accepted.wind[0]), float(accepted.wind[1]))
-	if not next_clouds.configure({"seed": seed, "grid_width": 32, "grid_height": 16,
-		"cell_size": 32.0, "reference_y": extent.y,
-		"ambient_humidity": float(options.humidity), "background_cloud": float(options.cloud_cover),
-		"cloud_layer_y": extent.y * float(options.cloud_layer_fraction),
-		"cloud_layer_depth": maxf(32.0, extent.y * float(options.cloud_depth_fraction)),
-		"background_drift_x": wind.x, "background_drift_y": wind.y}): return _refuse(next_clouds.last_error)
-	if not next_plumes.configure({"seed": seed, "capacity": int(options.particle_capacity),
-		"max_sources": 32, "active_extent": Vector2(2048, 1536)}): return _refuse(next_plumes.last_error)
+	if not next_clouds.configure(_cloud_configuration(accepted,extent)): return _refuse(next_clouds.last_error)
+	if not next_plumes.configure(_plume_configuration(accepted)): return _refuse(next_plumes.last_error)
 	# Only finite admitted disturbances live here. Authored flow remains in Air.
-	if not next_wind.configure({"seed": seed, "prevailing": [0.0, 0.0], "shear": [0.0, 0.0],
-		"turbulence": 0.0, "primitives": []}): return _refuse(next_wind.last_error)
+	if not next_wind.configure(_source_configuration(accepted)): return _refuse(next_wind.last_error)
 	if not next_wind.advance(next_tick): return _refuse(next_wind.last_error)
 	if not next_clouds.restart_at(focus, next_tick): return _refuse(next_clouds.last_error)
 	if not next_plumes.restart_at(focus, next_tick): return _refuse(next_plumes.last_error)
@@ -81,6 +74,12 @@ func configure(candidate: Dictionary, extent: Vector2 = Vector2(8192, 1024),
 		return base.limit_length(Air.MAX_WIND)
 	if not next_grid.configure(Vector2(1024, 512), 64.0, velocity): return _refuse(next_grid.last_error)
 	if not next_grid.rebuild(focus, next_tick): return _refuse(next_grid.last_error)
+	if restored.get("version",1) == 2:
+		var region: Dictionary = restored.regional_state
+		if not next_clouds.restore_state(region.clouds): return _refuse(next_clouds.last_error)
+		if not next_plumes.restore_state(region.plumes): return _refuse(next_plumes.last_error)
+		if not next_wind.restore_state(region.source_wind): return _refuse(next_wind.last_error)
+		if not next_grid.restore_state(region.cache): return _refuse(next_grid.last_error)
 	air = next_air
 	clouds = next_clouds
 	plumes = next_plumes
@@ -95,10 +94,10 @@ func configure(candidate: Dictionary, extent: Vector2 = Vector2(8192, 1024),
 	configured = true
 	quarantined = false
 	_host_steps = 0
-	_source_attempts = 0
+	_source_attempts = int(restored.get("regional_state",{}).get("source_attempts",0))
 	_accepted_sources = 0
 	_refused_sources = 0
-	_cache_dirty = false
+	_cache_dirty = bool(restored.get("regional_state",{}).get("cache_dirty",false))
 	last_update_usec = 0
 	last_source_receipt = {}
 	last_error = ""
@@ -186,7 +185,7 @@ func emit(source: Dictionary) -> Dictionary:
 	var target: String = "unknown"
 	var reason: String = ""
 	var accepted: bool = false
-	_source_attempts += 1
+	_source_attempts = mini(_source_attempts+1,MAX_SOURCES_PER_TICK+1)
 	if not configured or quarantined: reason = "weather is unconfigured or quarantined"
 	elif _source_attempts > MAX_SOURCES_PER_TICK: reason = "weather source budget (64 per 30 Hz semantic tick)"
 	elif kind in Wind.KINDS:
@@ -226,7 +225,10 @@ func snapshot() -> Dictionary:
 	return {"version": VERSION, "configuration": configuration(), "seconds": seconds,
 		"world_size": [float(world_size.x), float(world_size.y)],
 		"focus": [float(focus_position.x), float(focus_position.y)],
-		"transient_policy": TRANSIENT_POLICY}
+		"transient_policy": TRANSIENT_POLICY,
+		"regional_state": {"clouds":clouds.snapshot_state(),"plumes":plumes.snapshot_state(),
+			"source_wind":source_wind.snapshot_state(),"cache":grid.snapshot_state(),
+			"cache_dirty":_cache_dirty,"source_attempts":_source_attempts}}
 
 
 func restore(state: Dictionary) -> bool:
@@ -240,8 +242,9 @@ func reconfigure(candidate: Dictionary) -> bool:
 	if not configured or quarantined: return _refuse("weather reconfiguration requires an accepted live owner")
 	var next_air = Air.new()
 	if not next_air.configure(candidate): return _refuse(next_air.last_error)
-	var state: Dictionary = snapshot()
-	state.configuration = next_air.configuration()
+	var state: Dictionary = {"version":1,"configuration":next_air.configuration(),"seconds":seconds,
+		"world_size":[float(world_size.x),float(world_size.y)],
+		"focus":[float(focus_position.x),float(focus_position.y)],"transient_policy":RESTART_POLICY}
 	return configure(state.configuration, world_size, focus_position, state)
 
 
@@ -265,21 +268,78 @@ func presentation_snapshot() -> Dictionary:
 
 static func validate_snapshot(state: Variant) -> String:
 	if not state is Dictionary: return "weather snapshot must be a dictionary"
+	if not Air._number(state.get("version")) or float(state.version) not in [1.0,2.0]: return "weather snapshot version"
 	var keys: Array[String] = ["version", "configuration", "seconds", "world_size", "focus", "transient_policy"]
+	if int(state.version) == 2: keys.append("regional_state")
 	if state.size() != keys.size(): return "weather snapshot fields"
 	for key: String in keys:
 		if not state.has(key): return "weather snapshot missing " + key
-	if not Air._number(state.version) or float(state.version) != VERSION: return "weather snapshot version"
 	if not state.configuration is Dictionary: return "weather snapshot configuration"
 	var normalized: Dictionary = Air.default_config()
 	normalized.merge(state.configuration, true)
 	var configuration_error: String = Air.validate(normalized)
 	if not configuration_error.is_empty(): return configuration_error
+	if not StateValues.equivalent(state.configuration,normalized): return "weather snapshot configuration is incomplete"
 	if not Air._number(state.seconds) or float(state.seconds) < 0.0 or float(state.seconds) > MAX_SECONDS: return "weather snapshot time"
 	if not Air._pair(state.world_size, 1000000.0) or float(state.world_size[0]) < 64.0 or float(state.world_size[1]) < 64.0: return "weather snapshot dimensions"
 	if not Air._pair(state.focus, 1000000.0): return "weather snapshot focus"
+	if int(state.version) == 1:
+		return "" if state.transient_policy == RESTART_POLICY else "weather restart policy is unsupported"
 	if state.transient_policy != TRANSIENT_POLICY: return "weather transient policy is unsupported"
+	return _validate_region(state)
+
+
+static func _validate_region(state: Dictionary) -> String:
+	var region: Variant = state.regional_state
+	if not region is Dictionary or region.size() != 6: return "weather regional state fields"
+	for key: String in ["clouds","plumes","source_wind","cache","cache_dirty","source_attempts"]:
+		if not region.has(key): return "weather regional state missing " + key
+	if not region.cache_dirty is bool or not Air._number(region.source_attempts) \
+		or float(region.source_attempts) != floorf(float(region.source_attempts)) \
+		or float(region.source_attempts) < 0.0 or float(region.source_attempts) > MAX_SOURCES_PER_TICK+1:
+		return "weather regional admission/cache flags"
+	var extent := Vector2(float(state.world_size[0]),float(state.world_size[1]))
+	var problem: String = Clouds.validate_state(region.clouds,_cloud_configuration(state.configuration,extent))
+	if not problem.is_empty(): return problem
+	problem = Plumes.validate_state(region.plumes,_plume_configuration(state.configuration))
+	if not problem.is_empty(): return problem
+	problem = Wind.validate_state(region.source_wind,_source_configuration(state.configuration))
+	if not problem.is_empty(): return problem
+	problem = Grid.validate_state(region.cache,64.0,19,11)
+	if not problem.is_empty(): return problem
+	var at_tick: int = floori(float(state.seconds)*HZ+0.0000001)
+	if int(region.source_wind.tick) != at_tick: return "weather source clock mismatch"
+	if int(region.cache.tick) > at_tick: return "weather cache clock is in the future"
+	if Air.transport_config(state.configuration).enabled:
+		if int(region.clouds.tick) != at_tick-at_tick%Clouds.TICK_STRIDE or int(region.plumes.tick) != at_tick:
+			return "weather transport clock mismatch"
+		if not StateValues.equivalent(region.clouds.focus,state.focus) or not StateValues.equivalent(region.plumes.focus,state.focus): return "weather regional focus mismatch"
 	return ""
+
+
+static func _cloud_configuration(value: Dictionary, extent: Vector2) -> Dictionary:
+	var options: Dictionary = Air.transport_config(value)
+	var result: Dictionary = Clouds.default_config()
+	result.merge({"seed":absi(int(value.seed))%2147483646,"grid_width":32,"grid_height":16,
+		"cell_size":32.0,"reference_y":extent.y,"ambient_humidity":float(options.humidity),
+		"background_cloud":float(options.cloud_cover),"cloud_layer_y":extent.y*float(options.cloud_layer_fraction),
+		"cloud_layer_depth":maxf(32.0,extent.y*float(options.cloud_depth_fraction)),
+		"background_drift_x":float(value.wind[0]),"background_drift_y":float(value.wind[1])},true)
+	return result
+
+
+static func _plume_configuration(value: Dictionary) -> Dictionary:
+	var result: Dictionary = Plumes.default_config()
+	result.merge({"seed":absi(int(value.seed))%2147483646,"capacity":int(Air.transport_config(value).particle_capacity),
+		"max_sources":32,"active_extent":Vector2(2048,1536)},true)
+	return result
+
+
+static func _source_configuration(value: Dictionary) -> Dictionary:
+	var result: Dictionary = Wind.default_config()
+	result.merge({"seed":absi(int(value.seed))%2147483646,"prevailing":[0.0,0.0],"shear":[0.0,0.0],
+		"turbulence":0.0,"primitives":[]},true)
+	return result
 
 
 static func _position(value: Vector2) -> bool:

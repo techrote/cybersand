@@ -95,3 +95,48 @@ func diagnostics() -> Dictionary:
 func _refuse(reason: String) -> bool:
 	last_error = reason
 	return false
+
+
+func snapshot_state() -> Dictionary:
+	var samples: Array = []
+	for value: Vector2 in values: samples.append([float(value.x),float(value.y)])
+	return {"version":1,"pitch":pitch,"width":width,"height":height,"tick":tick,
+		"origin":[float(bounds.position.x),float(bounds.position.y)],"values":samples}
+
+
+static func validate_state(state: Variant, expected_pitch: float, expected_width: int, expected_height: int) -> String:
+	if not state is Dictionary or state.size() != 7: return "weather cache state fields"
+	for key: String in ["version","pitch","width","height","tick","origin","values"]:
+		if not state.has(key): return "weather cache state missing " + key
+	for key: String in ["version","pitch","width","height","tick"]:
+		if not (state[key] is int or state[key] is float) or not is_finite(float(state[key])): return "weather cache finite fields required"
+	if float(state.version) != 1.0 or float(state.pitch) != expected_pitch \
+		or float(state.width) != expected_width or float(state.height) != expected_height: return "weather cache state configuration differs"
+	if float(state.tick) != floorf(float(state.tick)) or float(state.tick) < 0.0 or float(state.tick) > 2147483646.0: return "weather cache state tick"
+	if not state.origin is Array or state.origin.size() != 2: return "weather cache state origin"
+	for item: Variant in state.origin:
+		if not (item is int or item is float) or not is_finite(float(item)) or absf(float(item)) > 2000000.0: return "weather cache origin range"
+		if absf(float(item)/expected_pitch-roundf(float(item)/expected_pitch)) > 0.00001: return "weather cache origin alignment"
+	if not state.values is Array or state.values.size() != expected_width*expected_height: return "weather cache state capacity"
+	for item: Variant in state.values:
+		if not item is Array or item.size() != 2: return "weather cache velocity pair"
+		for component: Variant in item:
+			if not (component is int or component is float) or not is_finite(float(component)) or absf(float(component)) > 1024.0: return "weather cache velocity range"
+	return ""
+
+
+func restore_state(state: Dictionary) -> bool:
+	var problem: String = validate_state(state,pitch,width,height)
+	if not problem.is_empty(): return _refuse(problem)
+	var next_values := PackedVector2Array()
+	next_values.resize(values.size())
+	for index: int in state.values.size(): next_values[index] = Vector2(float(state.values[index][0]),float(state.values[index][1]))
+	values = next_values
+	bounds.position = Vector2(float(state.origin[0]),float(state.origin[1]))
+	tick = int(state.tick)
+	rebuilds = 0
+	samples_built = 0
+	queries = 0
+	outside_queries = 0
+	last_error = ""
+	return true

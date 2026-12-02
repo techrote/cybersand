@@ -1,4 +1,5 @@
 extends RefCounted
+const StateValues = preload("res://scripts/atmosphere_lab/state_values.gd")
 
 ## Bounded atmospheric puffs. These environmental proxies never own native
 ## Smoke/Dust cells. Units: cells, seconds, +y down; sequential 30 Hz ticks.
@@ -474,3 +475,116 @@ static func _hash_source(id: String, seed: int, serial: int) -> int:
 	for index: int in id.length():
 		value = _next_random(value ^ id.unicode_at(index))
 	return value
+
+
+func snapshot_state() -> Dictionary:
+	var sources: Array = []
+	for id: String in _source_ids:
+		var source: Dictionary = _sources[id].duplicate(true)
+		source.position = [float(source.position.x),float(source.position.y)]
+		source.velocity = [float(source.velocity.x),float(source.velocity.y)]
+		sources.append(source)
+	var particles: Array = []
+	for index: int in _count:
+		particles.append([int(_particle_id[index]),int(_kind[index]),
+			float(_position[index].x),float(_position[index].y),float(_velocity[index].x),float(_velocity[index].y),
+			float(_radius[index]),float(_mass[index]),float(_heat[index]),int(_age[index]),int(_ttl[index])])
+	return {"version":1,"configuration":_state_configuration(_config),"tick":_tick,"serial":_serial,
+		"focus":[float(_focus.x),float(_focus.y)],"sources":sources,"particles":particles}
+
+
+static func _state_configuration(value: Dictionary) -> Dictionary:
+	var result: Dictionary = value.duplicate(true)
+	result.active_extent = [float(value.active_extent.x),float(value.active_extent.y)]
+	return result
+
+
+static func validate_state(state: Variant, accepted_configuration: Dictionary) -> String:
+	if not state is Dictionary or state.size() != 7: return "plume state fields"
+	for key: String in ["version","configuration","tick","serial","focus","sources","particles"]:
+		if not state.has(key): return "plume state missing " + key
+	if not _integer(state.version,1,1) or not _integer(state.tick,0,2147483646) \
+		or not _integer(state.serial,0,9007199254740991): return "plume state version/tick/serial"
+	if not StateValues.equivalent(state.configuration,_state_configuration(accepted_configuration)): return "plume state configuration differs"
+	var focus_value: Variant = _as_vector(state.focus)
+	if not focus_value is Vector2 or not _valid_position(focus_value): return "plume state focus"
+	if not state.sources is Array or state.sources.size() > int(accepted_configuration.max_sources): return "plume state source capacity"
+	if not state.particles is Array or state.particles.size() > int(accepted_configuration.capacity): return "plume state particle capacity"
+	var identities: Dictionary = {}
+	for source: Variant in state.sources:
+		var problem: String = _validate_saved_source(source,int(state.tick))
+		if not problem.is_empty(): return problem
+		if identities.has(source.id): return "plume state duplicate source"
+		identities[source.id] = true
+	identities.clear()
+	for particle: Variant in state.particles:
+		if not particle is Array or particle.size() != 11: return "plume particle record fields"
+		for value: Variant in particle:
+			if not _number(value): return "plume particle finite values required"
+		if not _integer(particle[0],1,int(state.serial)) or identities.has(int(particle[0])): return "plume particle identity"
+		identities[int(particle[0])] = true
+		if not _integer(particle[1],0,KINDS.size()-1): return "plume particle kind"
+		if not _valid_position(Vector2(float(particle[2]),float(particle[3]))): return "plume particle position"
+		if Vector2(float(particle[4]),float(particle[5])).length() > MAX_WIND + 0.001: return "plume particle velocity"
+		if float(particle[6]) < 1.0 or float(particle[6]) > MAX_RADIUS \
+			or float(particle[7]) < 0.0 or float(particle[7]) > 262144.0 \
+			or float(particle[8]) < 0.0 or float(particle[8]) > 4.0: return "plume particle scalar range"
+		if not _integer(particle[10],1,3600) or not _integer(particle[9],0,int(particle[10])-1): return "plume particle lifetime"
+	return ""
+
+
+static func _validate_saved_source(source: Variant, tick: int) -> String:
+	if not source is Dictionary or source.size() != SOURCE_KEYS.size()+3: return "plume saved source fields"
+	for key: String in SOURCE_KEYS + ["birth_tick","expires_tick","credit"]:
+		if not source.has(key): return "plume saved source missing " + key
+	if not source.id is String or source.id.is_empty() or source.id.length() > 64: return "plume saved source identity"
+	if not source.kind is String or str(source.kind) not in KINDS: return "plume saved source kind"
+	var source_position: Variant = _as_vector(source.position)
+	var source_velocity: Variant = _as_vector(source.velocity)
+	if not source_position is Vector2 or not _valid_position(source_position) \
+		or not source_velocity is Vector2 or source_velocity.length() > MAX_WIND: return "plume saved source vectors"
+	var limits: Dictionary = {"rate":[0.0,120.0],"radius":[1.0,64.0],"heat":[0.0,4.0],"amount":[0.001,64.0],"credit":[0.0,1.0]}
+	for key: String in limits:
+		if not _number(source[key]) or float(source[key]) < float(limits[key][0]) \
+			or float(source[key]) > float(limits[key][1]): return "plume saved source range: " + key
+	if float(source.rate) <= 0.0 or float(source.credit) >= 1.0: return "plume saved source emission credit/rate"
+	if not _integer(source.lifetime_ticks,1,3600) or not _integer(source.puff_lifetime_ticks,1,3600) \
+		or not _integer(source.burst,0,MAX_BURST) or not _integer(source.birth_tick,0,tick) \
+		or not _integer(source.expires_tick,tick+1,2147487246): return "plume saved source clocks"
+	if int(source.expires_tick) != int(source.birth_tick)+int(source.lifetime_ticks): return "plume saved source lifetime mismatch"
+	return ""
+
+
+func restore_state(state: Dictionary) -> bool:
+	var problem: String = validate_state(state,_config)
+	if not problem.is_empty(): return _refuse(problem)
+	var next_sources: Dictionary = {}
+	var next_ids: Array[String] = []
+	for saved: Dictionary in state.sources:
+		var source: Dictionary = saved.duplicate(true)
+		source.position = _as_vector(saved.position)
+		source.velocity = _as_vector(saved.velocity)
+		next_sources[source.id] = source
+		next_ids.append(str(source.id))
+	next_ids.sort()
+	for index: int in state.particles.size():
+		var saved: Array = state.particles[index]
+		_particle_id[index] = int(saved[0])
+		_kind[index] = int(saved[1])
+		_position[index] = Vector2(float(saved[2]),float(saved[3]))
+		_velocity[index] = Vector2(float(saved[4]),float(saved[5]))
+		_radius[index] = float(saved[6])
+		_mass[index] = float(saved[7])
+		_heat[index] = float(saved[8])
+		_age[index] = int(saved[9])
+		_ttl[index] = int(saved[10])
+	_count = state.particles.size()
+	_sources = next_sources
+	_source_ids = next_ids
+	_serial = int(state.serial)
+	_tick = int(state.tick)
+	_focus = _as_vector(state.focus)
+	_window = Rect2(_focus-Vector2(_config.active_extent)*0.5,Vector2(_config.active_extent))
+	for key: String in _stats: _stats[key] = 0
+	last_error = ""
+	return true

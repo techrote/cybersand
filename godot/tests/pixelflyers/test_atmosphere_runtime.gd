@@ -84,7 +84,7 @@ func restore_and_traversal() -> void:
 	check(absf(reopened.seconds - weather.seconds) < 1e-10 and reopened.tick == weather.tick, "restoration preserves shared time")
 	for point: Vector2 in [Vector2(200,400),Vector2(3700,300),Vector2(8000,900)]:
 		check(reopened.sample(point).wind == weather.sample(point).wind, "restored analytical airflow is phase continuous")
-	check(reopened.plumes.diagnostics().particle_count == 0 and persisted.transient_policy == Runtime.TRANSIENT_POLICY, "transient restart policy is explicit")
+	check(reopened.plumes.diagnostics().particle_count == 0 and persisted.transient_policy == Runtime.TRANSIENT_POLICY, "active-region continuation policy is explicit")
 	check(reopened.advance(DT, Vector2(6000,400)).accepted, "nonzero-epoch donor transport resumes correctly")
 	var bad: Dictionary = persisted.duplicate(true)
 	bad.seconds = -1.0

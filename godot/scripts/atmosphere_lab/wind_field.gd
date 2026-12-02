@@ -1,4 +1,5 @@
 extends RefCounted
+const StateValues = preload("res://scripts/atmosphere_lab/state_values.gd")
 
 ## Pointwise authored weather: game cells, semantic 30 Hz ticks, +y down.
 ## Scalar-stream-function curl turbulence plus bounded authored approximations.
@@ -392,3 +393,49 @@ static func _valid_tick(tick: int) -> bool:
 
 static func _valid_query(position: Vector2, tick: int) -> bool:
 	return position.is_finite() and absf(position.x) <= 1000000000.0 and absf(position.y) <= 1000000000.0 and _valid_tick(tick)
+
+
+func snapshot_state() -> Dictionary:
+	return {"version": 1, "configuration": configuration(), "tick": _last_advance_tick,
+		"dynamic": _dynamic.duplicate(true)}
+
+
+static func validate_state(state: Variant, accepted_configuration: Dictionary) -> String:
+	if not state is Dictionary or state.size() != 4: return "wind state fields"
+	for key: String in ["version", "configuration", "tick", "dynamic"]:
+		if not state.has(key): return "wind state missing " + key
+	if not _integer(state.version,1,1) or not _integer(state.tick,0,MAX_TICK): return "wind state version/tick"
+	if not StateValues.equivalent(state.configuration,accepted_configuration): return "wind state configuration differs"
+	if not state.dynamic is Array or state.dynamic.size() > MAX_DYNAMIC: return "wind state dynamic capacity"
+	var identities: Dictionary = {}
+	for primitive: Dictionary in accepted_configuration.primitives: identities[primitive.id] = true
+	for primitive: Variant in state.dynamic:
+		if not primitive is Dictionary: return "wind state primitive type"
+		var problem: String = _validate_primitive(primitive,true)
+		if not problem.is_empty(): return problem
+		if identities.has(primitive.id): return "wind state duplicate source identity"
+		identities[primitive.id] = true
+		if int(primitive.start_tick) + int(primitive.lifetime_ticks) <= int(state.tick):
+			return "wind state source outside live lifetime"
+	return ""
+
+
+func restore_state(state: Dictionary) -> bool:
+	var problem: String = validate_state(state,_config)
+	if not problem.is_empty(): return _refuse(problem)
+	var next_dynamic: Array[Dictionary] = []
+	var next_runtime: Array[Dictionary] = []
+	for primitive: Dictionary in state.dynamic:
+		next_dynamic.append(primitive.duplicate(true))
+		next_runtime.append(_compile_primitive(primitive))
+	_dynamic = next_dynamic
+	_dynamic_runtime = next_runtime
+	_last_advance_tick = int(state.tick)
+	_cached_tick = -1
+	_query_count = 0
+	_primitive_visits = 0
+	_emitted = 0
+	_expired = 0
+	_refused = 0
+	last_error = ""
+	return true

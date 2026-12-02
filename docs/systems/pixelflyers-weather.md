@@ -78,13 +78,27 @@ native temperature or material rules.
 
 ## Reconstruction and failure
 
-The existing Workbench save envelope can contain this component snapshot:
-version, exact configuration, shared seconds, world dimensions and focus, plus
-`transient_policy: restart_local_procedural_state`. Local anomalies, puffs and
-finite source history restart on reconstruction; authored analytical wind keeps
-its phase. Remote dynamic weather is not persistent. `reconfigure` preserves
-seconds and focus with the same explicit transient restart. `validate_snapshot`
-checks the bounded envelope without allocating cloud grids.
+The existing Workbench save envelope can contain the version-2 component
+snapshot: exact configuration, shared seconds, world dimensions, focus and
+`transient_policy: retain_active_region`. A bounded `regional_state` preserves
+all 512 retained scalar cells, active puff identity/position/velocity/radius/
+quantity/heat/age, emitter credit and lifetime, finite wind-source history,
+transport-cache samples and pending cache invalidation. The derived cache is
+retained because rebuilding it at a different phase could change the next two
+transport ticks. These are copied semantic values, not opaque physics state.
+
+Every nested field has explicit shape, finite range, capacity and common-clock
+checks. JSON integer-looking values and StringName keys are compared by their
+bounded numeric/string meaning; integer/range/capacity validation remains strict.
+A new owner is completely prepared before publication. Diagnostic counters restart
+at reconstruction; they are not part of physical weather continuation.
+
+Version-1 snapshots remain supported with their declared
+`restart_local_procedural_state` policy. `reconfigure` preserves seconds/focus and
+intentionally uses that restart policy when changing weather laws. Aircraft
+replacement with unchanged weather must keep the existing shared owner.
+`validate_snapshot` checks the bounded copied state without allocating cloud grids.
+Evicted remote state is still absent; no remote weather history is invented.
 
 Invalid reconfiguration/restore preserves the accepted owner. A failed transport
 step quarantines it: earlier components may have advanced, so the failed update
@@ -98,7 +112,12 @@ multi-consumer time, pause, source admission/expiry, bounded 1,200-cells/s regio
 traversal, nonzero-epoch reconstruction and refused replacements. Retained donor
 cloud/plume/cache/source-bridge suites remain under `tests/atmosphere_lab`.
 
-The first specialist checkpoint uses the pinned Godot 4.7 Linux engine in a
-script-only project. It does not qualify ordinary coupled host wiring, combined
+The initial and continuity specialist checkpoints use the pinned Godot 4.7 Linux
+engine in a script-only project. `test_weather_continuity.gd` round-trips live
+clouds, twenty-five puffs, two emitters and two finite wind sources through JSON,
+then compares 240 further host steps: scalar bytes remain identical, puff IDs and
+motion agree within 0.00001 cells and queried air differences are zero in the
+recorded same-runtime specimen. Malformed nested state is refused without
+replacing accepted weather; v1 continuation and explicit retuning are exercised. It does not qualify ordinary coupled host wiring, combined
 flight, Windows, rendered appearance or owner feel. Those require the integration
 campaign and actual application captures.
