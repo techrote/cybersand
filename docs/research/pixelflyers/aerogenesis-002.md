@@ -218,6 +218,32 @@ test and file/terminal JSON identities match. The correction records and checks
 both executable roles; it does not remove an equality or weaken a scene gate.
 See [platform identity and performance evidence](evidence/checkpoints/aerogenesis-002-platform-identity.json).
 
+## Retained rendered Water observation failure
+
+[Campaign 46806863098](https://github.com/techrote/cybersand/actions/runs/46806863098)
+at `d7b89012480f1d0e3046427753829e37968d8d2c` passed all 29 application cases
+on both platforms, all ten Linux native optimized/sanitized modes, eight Windows
+reference captures and the strict atmospheric and destruction galleries. The
+Windows Water scene correctly failed its observation-coverage gate: 120 physical
+and 121 native steps yielded 52 unique copied observations, below the retained
+minimum of 60. Of these, 44 observed actual Water contact; measured positive wet
+area and impulses do not erase the failed coverage requirement. Final live-GUI
+and evaluator publication steps were therefore skipped.
+
+The fixture polled a latest-observation slot once per rendered frame. Several
+completed physical steps could occur between those polls. The corrected test
+observer reads the copied hydromechanics after Main's completed physical
+callback while preserving ordinary continuous execution. It neither applies
+forces nor owns simulation scheduling. The original 60-second, 120-step,
+60-unique-observation, 20-wet-observation, positive-force and custody requirements
+remain. An actual X11 Compatibility run limited to 20 rendered frames/s passes
+all 74 checks and two framebuffer captures: 120 contiguous owner observations,
+120 unique native samples and 99 wet samples, within 26.05 seconds. A prior
+paused-Step attempt exceeded the unchanged deadline and was superseded. The
+frozen successor must still pass the full campaign separately.
+
+See the [retained Water failure and comparative measurements](evidence/checkpoints/aerogenesis-002-water-observation.json).
+
 ## Comparative pacing
 
 These Windows receipts measure completed semantic progress, not rendering FPS.
@@ -243,6 +269,10 @@ explicit-transport default correction receives its own matched run. At the
 the same four authored scenarios; Linux measures 59.91 / 44.86 / 35.74 / 26.88.
 The Windows mixed result improves over checkpoint 02 but remains below the module
 checkpoint. Its graphical-wrapper failure prevents complete package acceptance.
+At `d7b890124`, Windows records 39.33 / 26.45 / 20.82 / 15.78, and Linux records
+39.66 / 27.30 / 20.82 / 15.48 for the same four scenarios. The Linux native binary
+is byte-identical to the preceding campaign despite the substantial timing
+variation. These retained values further limit causal claims from shared hosts.
 
 Two opposite-order local GCC14 comparisons retain the negative result: the
 original source measures 35.09 steps/s in each pair, while the candidate measures
