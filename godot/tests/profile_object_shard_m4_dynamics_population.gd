@@ -16,6 +16,7 @@ var structural_material: int = Setup.WOOD
 var result: Dictionary = {}
 var matrix: bool = false
 var matrix_deadline_msec: int = 0
+var trace_stalls: bool = false
 
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
@@ -23,6 +24,7 @@ func _initialize() -> void:
 		elif arg.begins_with("--seconds="): seconds=clampf(float(arg.trim_prefix("--seconds=")),3.0,10.0)
 		elif arg.begins_with("--medium="): medium=arg.trim_prefix("--medium=")
 		elif arg=="--matrix": matrix=true
+		elif arg=="--trace-stalls": trace_stalls=true
 	# Existing inert RedBrick gives Lava a stable owned-population control.
 	# Destructive Wood/Lava chemistry is qualified by its separate corpus.
 	if medium=="lava": structural_material=43
@@ -189,6 +191,25 @@ func _install() -> bool:
 		and f.material_count(Setup.WOOD)==_initial_wood_count(),
 		"same intact authored material population before all cohort cuts")
 
+func _stall_state(at_usec: int) -> Dictionary:
+	# Only already-copied Main publications and small Main timing dictionaries.
+	# No worker mutex, native World query, bridge diagnostic or collider readback.
+	var runtime: Variant = f.runtime()
+	var frame: Dictionary = f.frame()
+	var snapshot: CyberSimulationSnapshot = f.host.latest_snapshot
+	return {"at_usec":at_usec,"world_generation":frame.get("world_generation"),
+		"world_revision":frame.get("world_revision"),"publication_sequence":frame.get("publication_sequence"),
+		"native_tick":f.tick(),"physical_steps":runtime.physical_steps,"physical_intervals":runtime.physical_intervals,
+		"phase":runtime.phase,"pending_kind":runtime._pending_kind,"pending_serial":runtime._pending_serial,
+		"pump":{"calls":runtime.pump_calls,"usec_total":runtime.total_pump_usec,"usec_max":runtime.max_pump_usec,
+			"waits":runtime.pump_waits,"budget_exhaustions":runtime.pump_budget_exhaustions},
+		"native_counters":frame.get("metrics",{}).duplicate(),
+		"main_stage_counters":runtime._costs.duplicate(true),
+		"worker_control_counters":runtime._control_timing.duplicate(true),
+		"latest_snapshot":{"tick":snapshot.tick_index,"native_tick_ms":snapshot.simulation_time_ms,
+			"worker_step_ms":snapshot.worker_step_time_ms,"snapshot_copy_ms":snapshot.snapshot_copy_time_ms,
+			"snapshot_publication_ms":snapshot.snapshot_publication_time_ms}}
+
 func _window(label: String) -> bool:
 	var before: Dictionary = _boundary()
 	var start: int = Time.get_ticks_usec()
@@ -201,6 +222,12 @@ func _window(label: String) -> bool:
 	var snapshot_tick: int = int(f.host.latest_snapshot.tick_index)
 	var skipped_snapshot_ticks: int = 0
 	var batched_tick_observations: int = 0
+	var previous_trace: Dictionary = _stall_state(start) if trace_stalls else {}
+	var stall_events: Array[Dictionary] = []
+	var stalls_observed: int = 0
+	var trace_calls: int = 0
+	var trace_usec: int = 0
+	var trace_max_usec: int = 0
 	if not f.play(): return false
 	while Time.get_ticks_usec()-start<int(seconds*1000000.0) and f.runtime().held_reason.is_empty() \
 		and not f.host.simulation_worker.has_failed() \
@@ -208,6 +235,24 @@ func _window(label: String) -> bool:
 		await process_frame
 		var now: int = Time.get_ticks_usec()
 		samples.callback_usec.append(now-prior)
+		if trace_stalls:
+			var trace_start: int = Time.get_ticks_usec()
+			var current_trace: Dictionary = _stall_state(now)
+			if now-prior>100000:
+				stalls_observed+=1
+				var event: Dictionary = {"started_usec":prior,"ended_usec":now,"gap_usec":now-prior,
+					"before":previous_trace,"after":current_trace}
+				if stall_events.size()<16: stall_events.append(event)
+				else:
+					var smallest: int = 0
+					for index: int in range(1,stall_events.size()):
+						if int(stall_events[index].gap_usec)<int(stall_events[smallest].gap_usec): smallest=index
+					if now-prior>int(stall_events[smallest].gap_usec): stall_events[smallest]=event
+			previous_trace=current_trace
+			var observed: int = Time.get_ticks_usec()-trace_start
+			trace_calls+=1
+			trace_usec+=observed
+			trace_max_usec=maxi(trace_max_usec,observed)
 		if f.tick()>prior_tick:
 			if f.tick()==prior_tick+1:
 				samples.observed_semantic_interval_usec.append(now-last_tick_observed_at)
@@ -232,6 +277,8 @@ func _window(label: String) -> bool:
 	var elapsed: int = maxi(1,Time.get_ticks_usec()-start)
 	var after: Dictionary = _boundary()
 	var row: Dictionary = _summarize(before,after,elapsed)
+	row["started_usec"]=start
+	row["ended_usec"]=start+elapsed
 	row["cohorts"]=cohorts
 	row["held_reason"]=f.runtime().held_reason
 	row["native_counts_before"]=before.native_counts
@@ -239,6 +286,11 @@ func _window(label: String) -> bool:
 	row["cost_distributions"]={}
 	for key: String in samples: row.cost_distributions[key]=_distribution(samples[key])
 	row["raw_cost_samples"]=samples
+	stall_events.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return int(a.started_usec)<int(b.started_usec))
+	row["stall_trace"]={"enabled":trace_stalls,"threshold_usec":100000,"capacity":16,
+		"observed":stalls_observed,"discarded":maxi(0,stalls_observed-stall_events.size()),"events":stall_events,
+		"observer_calls":trace_calls,"observer_usec":trace_usec,"observer_max_usec":trace_max_usec,
+		"scope":"Optional callback joins from copied Main publications and timing dictionaries; no worker lock or live World/physics query. Largest16 gaps over100ms retained; every gap remains in callback raw samples. Worker control spans cover acknowledged commands, not every ordinary native tick. Latest snapshot timings may omit batched ticks. Stage spans overlap and are not additive; all durations include OS scheduling. Trace overhead is measured separately and may affect the next callback."}
 	row["sampling"]={"skipped_snapshot_ticks":skipped_snapshot_ticks,"batched_tick_observations":batched_tick_observations,
 		"scope":"Latest copied native snapshots only; status republications are deduplicated by native tick. Observer intervals include scheduling/render waits and are not native compute time. All callback stalls are retained."}
 	result[label]=row
@@ -335,7 +387,7 @@ func _run_case() -> Dictionary:
 	f.expect(root.world_2d.space.is_valid(),"ordinary viewport World exists before the application resource baseline")
 	var backend_before: Dictionary = _backend_resources()
 	result={"schema":"objectshard-m4-dynamics-population-v1","requested_bodies":requested,
-		"medium":medium,"structural_material":structural_material,
+		"medium":medium,"structural_material":structural_material,"trace_stalls":trace_stalls,
 		"source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"requested_window_seconds":seconds,
 		"display":DisplayServer.get_name(),"platform":OS.get_name(),"engine":Engine.get_version_info(),
 		"scope":"post-admission cold and solver-settled populations; native published awake cohorts, actual backend readback at window boundaries; optional diagnostics OFF"}
