@@ -70,7 +70,60 @@ func _summarize(before: Dictionary,after: Dictionary,elapsed: int) -> Dictionary
 		"main_stage_deltas":_stage_deltas(after.runtime.get("main_costs",{}),before.runtime.get("main_costs",{})),
 		"control_timing_deltas":_control_deltas(after.runtime.get("control_timing",{}),before.runtime.get("control_timing",{})),
 		"geometry_events":_geometry_events(after,before),
-		"scope":"world_ns is native World work; occupancy_ns includes relocation, not an isolated mask cost. Main stage and control spans overlap worker and pump time; do not sum them as wall time."}
+		"scope":"Attached coordinator world_ns does not time the ordinary owner World tick. Native tick duration comes from the copied simulation snapshot. occupancy_ns includes relocation. Main stage and control spans overlap worker and pump time; do not sum them as wall time."}
+
+func _distribution(values: Array) -> Dictionary:
+	if values.is_empty(): return {"samples":0}
+	var ordered: Array = values.duplicate()
+	ordered.sort()
+	return {"samples":ordered.size(),"p50":ordered[maxi(0,ceili(ordered.size()*0.50)-1)],
+		"p95":ordered[maxi(0,ceili(ordered.size()*0.95)-1)],
+		"p99":ordered[maxi(0,ceili(ordered.size()*0.99)-1)],"worst":ordered.back()}
+
+func _mutate_population() -> bool:
+	result["mutations"]=[]
+	var owners: Array = f.runtime().bridge.bodies.keys()
+	owners.sort()
+	for owner: int in owners:
+		var row: Dictionary = {}
+		for candidate: Dictionary in f.runtime().publication.get("shards",[]):
+			if int(candidate.id)==owner: row=candidate
+		var target: Dictionary = {}
+		if not row.is_empty():
+			var transform := Transform2D(float(row.rotation),Vector2(float(row.position_x),float(row.position_y)))
+			for cell: int in range(row.materials.size()):
+				if int(row.roles[cell])!=1 or int(row.materials[cell])!=Setup.WOOD: continue
+				var position := Vector2i((transform*Vector2(cell%int(row.width)+0.5,floorf(float(cell)/int(row.width))+0.5)).floor())
+				var visible: Dictionary = f.runtime().visible_target(position)
+				if int(visible.get("owner",0))==owner and int(visible.get("cell",-1))==cell:
+					target=visible
+					break
+		if not f.expect(not target.is_empty(),"one exact current structural corner exists for each mutation"): return false
+		var tick: int = f.tick()
+		var steps: int = f.runtime().physical_steps
+		var rid: int = f.runtime().bridge.bodies[owner].rid.get_id()
+		var started: int = Time.get_ticks_usec()
+		var request: Dictionary = f.bench.object_shard_m4_action(target.position,"erase",f.runtime().visible_observation(),target)
+		if not f.expect(request.get("ok",false),"exact current geometry mutation admitted"): return false
+		if not await f.until(func(): return f.bench.object_shard_m4_port.pending_count()==0,"mutation receives native completion"): return false
+		if not await f.pause(): return false
+		var elapsed: int = Time.get_ticks_usec()-started
+		var receipt: Dictionary = {}
+		for terminal: Dictionary in f.bench.object_shard_m4_port.results:
+			if terminal.get("action_id")==request.action_id and terminal.get("port_generation")==request.port_generation:
+				receipt=terminal.duplicate(true)
+		var body: Dictionary = f.runtime().bridge.bodies.get(owner,{})
+		if not f.expect(receipt.get("outcome")=="Applied" and not body.is_empty() and body.rid.get_id()==rid \
+			and int(body.geometry_revision)>int(row.geometry_revision) and f.body_count()==requested \
+			and f.tick()==tick and f.runtime().physical_steps==steps,
+			"source-bound mutation rebuilds the same physical owner without consuming simulation time"): return false
+		result.mutations.append({"owner":owner,"rid":rid,"elapsed_usec":elapsed,"tick":tick,
+			"old_revision":row.geometry_revision,"new_revision":body.geometry_revision,"receipt":receipt})
+	var costs: Array = []
+	for mutation: Dictionary in result.mutations: costs.append(mutation.elapsed_usec)
+	result["mutation_latency_usec"]=_distribution(costs)
+	return f.expect(f.material_count(Setup.WOOD)==972-requested*2,
+		"one structural cell per admitted body is the only mutation material debit")
 
 func _control_deltas(after: Dictionary,before: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
@@ -113,11 +166,31 @@ func _window(label: String) -> bool:
 	var prior: int = start
 	var prior_tick: int = f.tick()
 	var cohorts: Dictionary = {}
+	var samples: Dictionary = {"callback_usec":[],"observed_semantic_interval_usec":[],
+		"native_tick_ms":[],"worker_step_ms":[],"snapshot_copy_ms":[],"snapshot_publication_ms":[]}
+	var last_tick_observed_at: int = start
+	var snapshot_tick: int = int(f.host.latest_snapshot.tick_index)
+	var skipped_snapshot_ticks: int = 0
+	var batched_tick_observations: int = 0
 	if not f.play(): return false
 	while Time.get_ticks_usec()-start<int(seconds*1000000.0) and f.runtime().held_reason.is_empty() \
 		and not f.host.simulation_worker.has_failed():
 		await process_frame
 		var now: int = Time.get_ticks_usec()
+		samples.callback_usec.append(now-prior)
+		if f.tick()>prior_tick:
+			if f.tick()==prior_tick+1:
+				samples.observed_semantic_interval_usec.append(now-last_tick_observed_at)
+			else: batched_tick_observations+=1
+			last_tick_observed_at=now
+		var snapshot: CyberSimulationSnapshot = f.host.latest_snapshot
+		if snapshot.tick_index>snapshot_tick:
+			skipped_snapshot_ticks+=maxi(0,snapshot.tick_index-snapshot_tick-1)
+			samples.native_tick_ms.append(snapshot.simulation_time_ms)
+			samples.worker_step_ms.append(snapshot.worker_step_time_ms)
+			samples.snapshot_copy_ms.append(snapshot.snapshot_copy_time_ms)
+			samples.snapshot_publication_ms.append(snapshot.snapshot_publication_time_ms)
+			snapshot_tick=snapshot.tick_index
 		var counts: Dictionary = _counts()
 		var key: String = "%d/%d"%[counts.owned,counts.awake]
 		if not cohorts.has(key): cohorts[key]={"wall_usec":0,"semantic_ticks":0,"callbacks":0}
@@ -133,6 +206,11 @@ func _window(label: String) -> bool:
 	row["held_reason"]=f.runtime().held_reason
 	row["native_counts_before"]=before.native_counts
 	row["native_counts_after"]=after.native_counts
+	row["cost_distributions"]={}
+	for key: String in samples: row.cost_distributions[key]=_distribution(samples[key])
+	row["raw_cost_samples"]=samples
+	row["sampling"]={"skipped_snapshot_ticks":skipped_snapshot_ticks,"batched_tick_observations":batched_tick_observations,
+		"scope":"Latest copied native snapshots only; status republications are deduplicated by native tick. Observer intervals include scheduling/render waits and are not native compute time. All callback stalls are retained."}
 	result[label]=row
 	var valid: bool = f.expect(row.semantic_ticks>0 and row.physical_intervals>0 \
 		and absi(int(row.semantic_ticks)-int(row.physical_intervals))<=1 \
@@ -192,6 +270,8 @@ func _exercise() -> bool:
 	if not await _window("settled"): return false
 	if not f.expect(result.settled.cohorts.size()==1 and result.settled.cohorts.has("%d/0"%requested) \
 		and _actual_counts()=={"owned":requested,"awake":0},"whole settled window retains natural sleeping population"): return false
+	if not await _mutate_population(): return false
+	if not await _window("post_mutation"): return false
 	f.validate_physics()
 	result["final_inventory"]=await f.validate_quantity_ledger()
 	return f.failures.is_empty()
