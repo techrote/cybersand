@@ -1,0 +1,156 @@
+{
+  "schema": "cybersand-web-desktop-scout-qualification-v1",
+  "historical": [
+    {
+      "run": 46569061728,
+      "source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+      "pass": 28,
+      "fail": 0,
+      "skip": 0,
+      "scope": "historical final application campaign; not scout"
+    },
+    {
+      "run": 46552376103,
+      "pass": 2,
+      "fail": 1,
+      "skip": 1,
+      "scope": "performance research; threaded build failure and browser skip retained"
+    },
+    {
+      "run": 46559615117,
+      "pass": 9,
+      "fail": 0,
+      "skip": 1,
+      "scope": "performance research; native skip retained"
+    },
+    {
+      "run": 46562519244,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "scope": "performance research"
+    },
+    {
+      "run": 46565428539,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "scope": "performance research"
+    },
+    {
+      "run": 46569550351,
+      "source": "245ee32ba875680ef3fdd79d4a8296f985340403",
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "scope": "compat build/reference + Chromium/Firefox A/B"
+    },
+    {
+      "run": 46562359888,
+      "source": "4809c59c1e6f7bfa0307039fe87ed1f4918974b0",
+      "pass": 12,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "run": 46802097684,
+      "source": "63bbcf0a77209a2a411672e87089a99714f04415",
+      "pass": 17,
+      "fail": 3,
+      "skip": 0,
+      "failed_jobs": [
+        143192780095,
+        143192780110,
+        143192780145
+      ]
+    },
+    {
+      "run": 46808848188,
+      "source": "fe9b8b579596db10dd4e1ed6413824e2b8d57d19",
+      "pass": 23,
+      "fail": 1,
+      "skip": 0,
+      "resident_offline_pass": 4,
+      "failed_job": 143215578689,
+      "failed_artifact": 15571275604
+    }
+  ],
+  "new_executed": [
+    {
+      "test": "Complete recursive leaf inventory and overlap",
+      "result": "PASS",
+      "scope": "source maps only",
+      "sources": [
+        "main",
+        "native815",
+        "admission800",
+        "rapier863",
+        "material862",
+        "botanical864",
+        "ux834_delivery",
+        "object851"
+      ]
+    },
+    {
+      "test": "Shader cache donor replay equals original donor blob",
+      "result": "PASS",
+      "source": "bce3a008ac4b015e4e579a59904342cfcfd5c6e7",
+      "donor_blob": "fd3e75e8c4a3e7140c80357aff9a2cf0f02eeded",
+      "baseline_blob": "32a99939efb2681be0be72a087a46bef91f4189d",
+      "scope": "byte comparison only"
+    },
+    {
+      "test": "Source-bound catalogue parser and ordered picker validator",
+      "result": "PASS",
+      "positive": 2,
+      "negative": 11,
+      "header_blobs": [
+        "dcf05895da3015a2e999e3d1cbbae0fdc7fe32b3",
+        "4e008599ca597b8fe4ee2fe093ab54007d09169f"
+      ],
+      "scope": "actual retrieved headers plus constructed input lists; six historical observed picker lists checked separately"
+    },
+    {
+      "test": "Original failed recovery ZIP hash, CRC and evidence reduction",
+      "result": "PASS",
+      "positive": 1,
+      "negative": 9,
+      "scope": "original failure retained; not browser rerun"
+    },
+    {
+      "test": "Historical evaluator outer/inner ZIP CRC, closed file set and digests",
+      "result": "PASS",
+      "profiles": [
+        "compat",
+        "threaded"
+      ],
+      "sealed_files_per_profile": 41,
+      "scope": "historical UX packages, not new export"
+    },
+    {
+      "test": "Shipped local preview outside checkout",
+      "result": "PASS",
+      "scope": "HTTP preview response and requested isolation headers; Linux local Python preview only"
+    },
+    {
+      "test": "Actual local browser navigation",
+      "result": "NOT RUN — ENVIRONMENT OR RESOURCE LIMITATION",
+      "attempts": 3,
+      "error": "net::ERR_BLOCKED_BY_ADMINISTRATOR",
+      "scope": "policy refuses loopback before app; not product defect"
+    }
+  ],
+  "not_run": [
+    "Fresh scout Node test-file invocation",
+    "Fresh native and WASM build and exact differential replay",
+    "Selected production Rapier Web build",
+    "Expanded catalogue and botanical browser progression",
+    "Actual cumulative ordinary Workbench application",
+    "Firefox second-tab corrective runtime replay",
+    "New portable Windows evaluators and standard-user preview",
+    "Physical owner Windows Firefox/TITAN RTX"
+  ],
+  "physical_owner_acceptance": false,
+  "new_browser_qualification": false,
+  "new_runtime_artifacts": []
+}

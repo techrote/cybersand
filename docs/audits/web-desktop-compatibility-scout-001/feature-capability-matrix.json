@@ -1,0 +1,98 @@
+[
+  {
+    "family": "Current/Wave native authority",
+    "classification": "SHARED",
+    "evidence": "Historical #824 actual application and #830 core parity; scout source not freshly built",
+    "gate": "Retain both routes, exact state and provenance"
+  },
+  {
+    "family": "Wave v2 / L1 / EP1v2 / LW1–LW3 / LC1",
+    "classification": "PORTABLE CANDIDATE",
+    "evidence": "Desktop #815 only; no cumulative WASM build",
+    "gate": "Isolated donor, actual native/WASM parity and browser lifecycle"
+  },
+  {
+    "family": "#800 fingerprints / bulk copy / prepared admission",
+    "classification": "PORTABLE CANDIDATE",
+    "evidence": "Explicit Emscripten SHA fallback in header; no cumulative WASM execution",
+    "gate": "Exact portable digest, replacement, peak live allocation"
+  },
+  {
+    "family": "ordinary Workbench, Art, Architecture, actors",
+    "classification": "SHARED",
+    "evidence": "Historical #824 qualification only",
+    "gate": "Keep native owner, browser input and offline authoring; fresh source build"
+  },
+  {
+    "family": "existing Web Rapier route",
+    "classification": "PLATFORM ADAPTED",
+    "evidence": "Historical actual browser mechanics; profile-specific Rapier WASM",
+    "gate": "Do not replace or claim repaired production backend"
+  },
+  {
+    "family": "production-owned Rapier",
+    "classification": "PORTABLE CANDIDATE",
+    "evidence": "Desktop #863 only; browser build not run",
+    "gate": "One authority; generation leases, commands, retirement; exact source WASM build"
+  },
+  {
+    "family": "expanded catalogue 0–197",
+    "classification": "PORTABLE CANDIDATE",
+    "evidence": "Source header positive and negative controls executed; expanded exported app not run",
+    "gate": "Exact 198 slots, 197 valid, ID10 excluded; preserve original brush identity"
+  },
+  {
+    "family": "Megaflora kernel/epoch",
+    "classification": "PORTABLE CANDIDATE",
+    "evidence": "Desktop evidence; no new WASM trajectories",
+    "gate": "512 then 1024 then 2048; explicit larger-world refusal"
+  },
+  {
+    "family": "Megaflora derived frontier",
+    "classification": "PORTABLE CANDIDATE",
+    "evidence": "Desktop selected source only; +33,685,504 B reservation at 2048 chunks",
+    "gate": "Do not adopt until matched browser memory/cost/lifecycle"
+  },
+  {
+    "family": "ObjectShard structural tools and detached dynamics",
+    "classification": "DESKTOP ONLY",
+    "evidence": "No browser execution of cumulative route",
+    "gate": "Structures off; no false functional UI; ordinary edits remain available"
+  },
+  {
+    "family": "PixelBoats hydromechanics",
+    "classification": "DESKTOP ONLY",
+    "evidence": "No new browser vessel witness",
+    "gate": "Compact representative force/terrain/native coupling witness first"
+  },
+  {
+    "family": "PixelTanks and PixelFlyers",
+    "classification": "DESKTOP ONLY",
+    "evidence": "No new browser machinery or aircraft witness",
+    "gate": "Avoid wholesale 23-type migration; validate actuator/queries/environment"
+  },
+  {
+    "family": "browser persistence and profile ownership",
+    "classification": "PLATFORM ADAPTED",
+    "evidence": "Historical qualified route, latest opt-in contender prelaunch failure retained",
+    "gate": "Atomic IndexedDB ACK, Web Locks, generation fences; no storage weakening"
+  },
+  {
+    "family": "resident-loaded offline",
+    "classification": "EXPERIMENTAL WEB",
+    "evidence": "4/4 historical #834 opt-in resident jobs; no cold-start claim",
+    "gate": "Sealed package and loaded-session scope; no service worker"
+  },
+  {
+    "family": "installed offline and public delivery",
+    "classification": "DESKTOP ONLY",
+    "evidence": "No demonstrated Web installation or CDN delivery",
+    "gate": "No claim or deployment; retain local sealed preview"
+  },
+  {
+    "family": "cumulative desktop/browser build",
+    "classification": "BLOCKER",
+    "evidence": "No newly built combined runtime",
+    "gate": "Reconcile main and shared seam paths, exact profile qualification before promotion"
+  }
+]
