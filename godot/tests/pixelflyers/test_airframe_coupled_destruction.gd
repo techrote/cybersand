@@ -53,12 +53,14 @@ func _capture_rendered(label: String) -> bool:
 			"captured material and physical generations match the active owner"):
 		_restore_capture_view(saved)
 		return false
-	if not check(frame.get("camera_origin")==host.camera_origin and frame.get("view_size")==host.current_view_size \
+	if not check(frame.get("camera_requested")==host.camera_origin and frame.get("view_size")==host.current_view_size \
 			and int(frame.get("material_revision",-1))==host.last_uploaded_revision,
 			"rendered camera and material publication match the capture bounds"):
 		_restore_capture_view(saved)
 		return false
-	var view := Rect2(host.camera_origin,Vector2(host.current_view_size))
+	# Submitted origin is derived from the actual pixel camera transform and
+	# may be snapped relative to the requested floating-point origin.
+	var view := Rect2(Vector2(frame.camera_origin),Vector2(frame.view_size))
 	if not check(view.encloses(Rect2(minimum,maximum-minimum)),"close structural capture retains every admitted body in view"):
 		_restore_capture_view(saved)
 		return false
@@ -107,7 +109,8 @@ func _capture_rendered(label: String) -> bool:
 		"native_tick":host.latest_snapshot.tick_index,"world_generation":host.latest_snapshot.render_world_generation,
 		"publication_policy":frame.get("policy",""),"actor_authority":frame.get("actor_authority",""),
 		"material_revision":frame.get("material_revision",-1),"upload_serial":frame.get("upload_serial",-1),
-		"camera_origin":[host.camera_origin.x,host.camera_origin.y],"view_size":[host.current_view_size.x,host.current_view_size.y],
+		"camera_origin":[view.position.x,view.position.y],"view_size":[frame.view_size.x,frame.view_size.y],
+		"camera_requested":[host.camera_origin.x,host.camera_origin.y],
 		"all_bodies_in_view":true,"actors":actors,"damage_history":ui.pixel_flight.damage_history.duplicate(true),
 		"scope":"Actual full application framebuffer after frame_post_draw, with bounded close framing of all admitted material bodies. No generated or reconstructed imagery; rendered capture does not establish owner physical Windows acceptance."}
 	var file := FileAccess.open(directory.path_join(label+".json"),FileAccess.WRITE)
