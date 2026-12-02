@@ -1,0 +1,129 @@
+{
+  "schema": "cybersand-mechanogenesis-retained-stop-negative-v1",
+  "source_commit": "ba30caa8ef3dabe0792f20afed63d0058f63e6b2",
+  "workflow_run": 46802688807,
+  "workflow_url": "https://github.com/techrote/cybersand/actions/runs/46802688807",
+  "linux_artifact_id": 15568925754,
+  "artifact_sha256": "ff070ff07aab514575f2670963e890ee41a545c056905fc95c377ca77917fbab",
+  "log_sha256": "bd5bfb2408ed7e8635b9d3a6c188028d4f8210be3153f2b3e645d5a6f54325e4",
+  "native_sha256": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "source_files_sha256": {
+    "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+    "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+    "scripts/pixeltanks/pixeltanks_vehicle.gd": "d98ca1bf0828664cb87f4203060b88c95af5c7c721714b668c21e8e7a9a1e573",
+    "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+    "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "8b4cec24c1886566ebd377182892f87255f7a74c0133f3720581f8fcb832f0fb",
+    "track_lab/models/raycast_track.gd": "51cafeb083e76bc0bd9d70e47ef03d0ac9342e48a2f6dfda0052010e26acc8d8"
+  },
+  "hosted_linux": {
+    "checks": 150,
+    "failures": [
+      "thin_packed_earth real completed-pose stopping window",
+      "thin_raw_clay real completed-pose stopping window",
+      "thin_rammed_earth real completed-pose stopping window",
+      "retained loaded-Sand residual motion stays bounded but misses settled-stop criterion"
+    ],
+    "coupled_steps": 5580,
+    "cases": [
+      {
+        "case": "thin_packed_earth",
+        "stop_tail_speed": 0.2435434521758,
+        "stop_displacement": 2.78268432617188,
+        "drive_distance": 31.3634948730469,
+        "settled_stop_passed": false
+      },
+      {
+        "case": "thin_raw_clay",
+        "stop_tail_speed": 0.2435434521758,
+        "stop_displacement": 2.78268432617188,
+        "drive_distance": 31.3634948730469,
+        "settled_stop_passed": false
+      },
+      {
+        "case": "packed_snow",
+        "stop_tail_speed": 0.0567385087924777,
+        "stop_displacement": 2.32591247558594,
+        "drive_distance": 22.3683319091797,
+        "settled_stop_passed": true
+      },
+      {
+        "case": "thin_rammed_earth",
+        "stop_tail_speed": 0.2435434521758,
+        "stop_displacement": 2.78268432617188,
+        "drive_distance": 31.3634948730469,
+        "settled_stop_passed": false
+      },
+      {
+        "case": "loaded_sand",
+        "stop_tail_speed": 0.127376521239057,
+        "stop_displacement": 0.0884857177734375,
+        "drive_distance": 38.6494903564453,
+        "settled_stop_passed": true
+      },
+      {
+        "case": "rigid_ice",
+        "stop_tail_speed": 0.00269275109894807,
+        "stop_displacement": 32.3909912109375,
+        "drive_distance": 34.8575439453125,
+        "settled_stop_passed": true
+      }
+    ]
+  },
+  "same_source_local_repeat": {
+    "checks": 151,
+    "failures": [],
+    "coupled_steps": 5580,
+    "cases": [
+      {
+        "case": "thin_packed_earth",
+        "stop_tail_speed": 0.00343618005717872,
+        "stop_displacement": 2.38665771484375,
+        "drive_distance": 35.0906524658203,
+        "settled_stop_passed": true
+      },
+      {
+        "case": "thin_raw_clay",
+        "stop_tail_speed": 0.00343618005717872,
+        "stop_displacement": 2.38665771484375,
+        "drive_distance": 35.0906524658203,
+        "settled_stop_passed": true
+      },
+      {
+        "case": "packed_snow",
+        "stop_tail_speed": 0.0967551308858674,
+        "stop_displacement": 3.18099975585938,
+        "drive_distance": 29.0170288085938,
+        "settled_stop_passed": true
+      },
+      {
+        "case": "thin_rammed_earth",
+        "stop_tail_speed": 0.00343618005717872,
+        "stop_displacement": 2.38665771484375,
+        "drive_distance": 35.0906524658203,
+        "settled_stop_passed": true
+      },
+      {
+        "case": "loaded_sand",
+        "stop_tail_speed": 0.600936681730673,
+        "stop_displacement": 0.209915161132812,
+        "drive_distance": 37.4569396972656,
+        "settled_stop_passed": false
+      },
+      {
+        "case": "rigid_ice",
+        "stop_tail_speed": 0.002716064453125,
+        "stop_displacement": 32.3906860351562,
+        "drive_distance": 34.8575439453125,
+        "settled_stop_passed": true
+      }
+    ]
+  },
+  "interpretation": [
+    "The same source and runtime bytes do not guarantee identical cross-host floating-point mechanical trajectories.",
+    "Three thin hard-soil cases missed the unchanged 0.15 cells/s completed-pose settling threshold on hosted Linux.",
+    "The loaded Sand case improved to meet that threshold, exposing an incorrect assertion that required the historical negative to recur.",
+    "Full platform qualification remains failed; this retained record is not a waiver."
+  ],
+  "physical_owner_acceptance": false
+}

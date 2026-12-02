@@ -38,6 +38,12 @@ For a Scout crossing the first loose Expedition bank, hold **Ctrl + D** on appro
 
 Actuator and support efforts are finite. Saturated equipment can stall; stability remains an operating constraint. The blade relocates admitted loose material and does not silently delete rock.
 
+## Blade work and independent lifting
+
+For blade work, choose **Terraformer** in Quarry Works. Use Equipment mode and S to raise the blade before approaching the borrow bank around x355. Stop, use W to lower the blade into the working face, then press **L** to set a grade plane at its actual tip. Switch to Drive, enable Precision drive, and hold **D + M** to advance and move material. The grade plane stays in the World until you deliberately recenter it. The ordinary control fixture advanced about 88 cells through this bank while acknowledging 181 native pushes; 368 blocked attempts remained visible. All original material quantities survived work and continuation.
+
+For a first crane lift, choose **Atlas** in Mechanical Proving Ground. Brake with Down, deploy O, and place an ordinary mass-2 cargo crate in clear space under the hook (approximately x220, y361 in the default scene). Use Equipment mode to lower the head with W; press **M** when the hook reaches the object. Raise with **S**, and use A/Q to fold the stick and head while keeping the feet down. The qualified compact target was approximately -1.35, 1.06, -0.79 on the three actuator readings, reached through the normal keys. The supported lift raised the crate about 28 cells. Press **N** to release: the same independent object falls under gravity and remains after crane retirement. Save/Reopen also retains the object but releases the live hook. This mass-2 witness does not rate every load up to the configurable hook limit.
+
 ## Recovery and longer exploration
 
 For powered recovery, aim at a reachable firm surface with a useful pulling direction, press **C**, then hold **V** to shorten the line while applying careful drive. The mouse aims from the physical socket. Press C again to release, let the key up, then choose another attachment if needed. X deploys a passive terrain anchor; it does not operate the winch motor. A short line to ground immediately below an obstacle can pull the machine into the obstacle.
@@ -101,6 +107,8 @@ Save/reopen retains native material and cargo, mechanical poses and motion, equi
 The native terrain transaction admits at most four assemblies and six stations per assembly, with a shared ceiling of 24,576 examinations and 48 cell moves per turn. Soil history is sparse and bounded. Budget-limited observations are identified as incomplete; they are not full traction estimates. The World remains resident and no per-machine World copies are created.
 
 Use F3 for native, physical and complete-step costs, contact/slip estimates, actuator states, cargo and traces. Rendered FPS is distinct from simulation progress. Hosted software rendering does not predict the owner's TITAN RTX performance. Pressure, torque and power are authored game-unit models, not SI-calibrated engineering predictions.
+
+The Native ground section identifies admitted stations, actual cell examinations and relocations, retained history storage, recovery work and incomplete soil metrics. Work marked limited or deferred has not completed every requested deformation. It does not imply lost matter. Contact readings after construction or reconstruction wait for the next completed physical turn instead of reporting an unmeasured zero as a support failure. Native workers can be adjusted in F3 and applied with the explicit rebuild button; save the current World before rebuilding.
 
 ## Owner evaluation
 

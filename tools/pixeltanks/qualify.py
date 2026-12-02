@@ -47,6 +47,7 @@ MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
 # The ordinary Genesis corpus remains mandatory. Integrated cases add stronger
 # product evidence instead of substituting component-only success.
 MECHANOGENESIS = {
+    "mechanogenesis_implements": ("machinery_lab/mechanogenesis_implements.gd", "MECHANOGENESIS_IMPLEMENTS_RESULT "),
     "mechanogenesis_journey": ("pixeltanks/test_mechanogenesis_journey.gd", "MECHANOGENESIS_JOURNEY "),
     "mechanogenesis_frame_restore": ("pixeltanks/test_mechanogenesis_frame_restore.gd", "MECHANOGENESIS_FRAME_RESTORE "),
     "mechanogenesis_catalogue": ("pixeltanks/test_mechanogenesis_catalogue.gd", "MECHANOGENESIS_CATALOGUE "),
@@ -91,6 +92,11 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Incomplete or failed " + name + " assertions")
         if name == "mechanogenesis_quarry_recovery" and (rows[0].get("grade_case") is not True or rows[0].get("assisted_grade") is not True or not rows[0].get("grade_recovery")):
             raise ValueError("Loaded grade recovery was not exercised")
+        if name == "mechanogenesis_implements":
+            required = {"ordinary_terraformer_grade", "ordinary_atlas_crate", "atlas_hook_overload_refusal"}
+            cases = rows[0].get("cases", [])
+            if len(cases) != 3 or {case.get("case") for case in cases} != required or rows[0].get("actual_native_rapier_ticks", 0) <= 0:
+                raise ValueError("Ordinary blade, independent lift and overload were not all exercised")
         return rows[0]
     return {}
 
@@ -188,6 +194,8 @@ def main() -> int:
                        CYBERSAND_PIXELTANKS_TRACK_REPORT=str(artifacts / "tracks.json"),
                        CYBERSAND_SOURCE_REVISION=source, MECHANOGENESIS_SOURCE_SHA=source, GODOT_SILENCE_ROOT_WARNING="1")
             env.update({key: str(profile) for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+            if case.name == "mechanogenesis_implements":
+                env["CYBERSAND_IMPLEMENTS_CASE"] = ""
             if case.name in ("mechanogenesis_quarry", "mechanogenesis_quarry_recovery"):
                 env.update(CYBERSAND_QUARRY_WORK_FACE="grade" if case.name.endswith("_recovery") else "upper",
                            CYBERSAND_QUARRY_ASSISTED="1" if case.name.endswith("_recovery") else "0",
