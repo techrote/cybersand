@@ -361,6 +361,555 @@
       },
       "audit_file": "hosted-ccd-windows-audit-c079.json",
       "audit_sha256": "154032dd4a626bb3201dd542c8a31cd6729c83dc6affa7d9d4cb03a76e9a80fe"
+    },
+    {
+      "schema": "rapier-isolated-ccd-archive-audit/v1",
+      "ok": true,
+      "failures": [],
+      "created_utc": "2026-12-02T10:08:59.940737+00:00",
+      "archive_sha256": "706191a03c4c0f272cf05c13c8a6a642c1973c6a32a4aeefbe70ee39237edbb0",
+      "archive_bytes": 52088381,
+      "run_id": 46855555892,
+      "artifact_id": 15591802020,
+      "expected_source": "278ef32a67756ad9a873d5a16590c1023ef06bb1",
+      "platform": "linux",
+      "auditor_source": "0cde6935302352918a35741a41fc1d80ded119dc",
+      "auditor_sha256": "5b47a926fc377cdc9cbe95b9797358a0b8925a4a1ccb5a650bcd3bdeec3813eb",
+      "scope": "Original archive/source attribution and independent raw oracle recomputation. Not fresh Windows/Linux execution, physical-owner acceptance or production adoption.",
+      "members": 1360,
+      "builds": {
+        "baseline": {
+          "manifest_sha256": "c321349df8f506270533e6bf1fd81ae9ce18efbdee360110ba8f6065f4988c6c",
+          "runtime_sha256": "5a707d3142f1700e0c1e11780e1f2253fa5334752be40588504c44693eb4e4ea",
+          "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+          "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n"
+        },
+        "experiment": {
+          "manifest_sha256": "9aefe77e711584bb06054f9dc206a602c3ebfbe467987207b917c78d2270ddbb",
+          "runtime_sha256": "bc56ac7a71a0f877bed1a53763bbd562547ff947719887489cbee10d8672f8bd",
+          "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+          "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n"
+        }
+      },
+      "engine_campaigns": {
+        "baseline-original-162": {
+          "rows": 162,
+          "required_pass": 162
+        },
+        "baseline-supplement": {
+          "rows": 128,
+          "required_pass": 108,
+          "exploratory_pass": 16,
+          "exploratory_fail": 4
+        },
+        "experimental-original-162": {
+          "rows": 162,
+          "required_pass": 162
+        },
+        "experimental-supplement": {
+          "rows": 128,
+          "required_pass": 108,
+          "exploratory_pass": 16,
+          "exploratory_fail": 4
+        }
+      },
+      "flight": {
+        "baseline": {
+          "executed_rows": 12,
+          "physical_observations": 240,
+          "apparatus_ok": true,
+          "rows": [
+            {
+              "id": "default-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "default-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r0",
+              "statuses": {
+                "FAIL": 14,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r1",
+              "statuses": {
+                "FAIL": 14,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            }
+          ]
+        },
+        "experimental": {
+          "executed_rows": 12,
+          "physical_observations": 240,
+          "apparatus_ok": true,
+          "rows": [
+            {
+              "id": "default-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "default-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            }
+          ]
+        }
+      },
+      "admission_controls": 13,
+      "core_lifetime": {
+        "rows": 12,
+        "held_owner_controls": 6,
+        "executable_sha256": "d981eab424901677423e58208aa9814a65fced4ff72386d3010fdc33998991be"
+      },
+      "raw_core": {
+        "baseline_required_pass": 432,
+        "refined_required_pass": 555,
+        "regressions": 0,
+        "improvements": 123,
+        "remaining_required_failures": 201,
+        "rotation_unchanged": 198,
+        "overlap_motion_required": 30
+      },
+      "full_audit_sha256": "225c924bc28602a921018618c00468d4eb771294435cb10f69f538735289bcf0"
+    },
+    {
+      "schema": "rapier-isolated-ccd-archive-audit/v1",
+      "ok": true,
+      "failures": [],
+      "created_utc": "2026-12-02T10:12:39.065270+00:00",
+      "archive_sha256": "88d59f45aa6cd60699ac190d010c5346a58687965e29502bd2e7d75a5a3ae255",
+      "archive_bytes": 30876317,
+      "run_id": 46855555892,
+      "artifact_id": 15590734605,
+      "expected_source": "278ef32a67756ad9a873d5a16590c1023ef06bb1",
+      "platform": "windows",
+      "auditor_source": "7ba8200d3b50306b4216ee49c7f109620588f4f5",
+      "auditor_sha256": "5b47a926fc377cdc9cbe95b9797358a0b8925a4a1ccb5a650bcd3bdeec3813eb",
+      "scope": "Original archive/source attribution and independent raw oracle recomputation. Not fresh Windows/Linux execution, physical-owner acceptance or production adoption.",
+      "members": 1362,
+      "builds": {
+        "baseline": {
+          "manifest_sha256": "19b03ed06b8458f5c2850dac1aea7936d474c42dde41eaa343bfc7da7e375fa8",
+          "runtime_sha256": "75deee2ebdfaf6c76b1d2d1f2dfb1bf6b1fd4bc416d84743e5afcc3c4ca409ae",
+          "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+          "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8\n"
+        },
+        "experiment": {
+          "manifest_sha256": "d8b537bfc2394234c3498ac225678f6b219f9e4d44889f8c528716b0bb87cca7",
+          "runtime_sha256": "64e67b3bf4cb1bf252023db20c059a16ad7587b7eac7ba0aaa762c905ffb8bf7",
+          "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+          "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8\n"
+        }
+      },
+      "engine_campaigns": {
+        "baseline-original-162": {
+          "rows": 162,
+          "required_pass": 162
+        },
+        "baseline-supplement": {
+          "rows": 128,
+          "required_pass": 108,
+          "exploratory_pass": 16,
+          "exploratory_fail": 4
+        },
+        "experimental-original-162": {
+          "rows": 162,
+          "required_pass": 162
+        },
+        "experimental-supplement": {
+          "rows": 128,
+          "required_pass": 108,
+          "exploratory_pass": 16,
+          "exploratory_fail": 4
+        }
+      },
+      "flight": {
+        "baseline": {
+          "executed_rows": 12,
+          "physical_observations": 240,
+          "apparatus_ok": true,
+          "rows": [
+            {
+              "id": "default-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "default-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r0",
+              "statuses": {
+                "FAIL": 14,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r1",
+              "statuses": {
+                "FAIL": 14,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            }
+          ]
+        },
+        "experimental": {
+          "executed_rows": 12,
+          "physical_observations": 240,
+          "apparatus_ok": true,
+          "rows": [
+            {
+              "id": "default-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "default-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            }
+          ]
+        }
+      },
+      "admission_controls": 13,
+      "core_lifetime": {
+        "rows": 12,
+        "held_owner_controls": 6,
+        "executable_sha256": "4245c3e2c7284e347b28bdda5bf04ba78d2869cfbdc7901c84c125e9f5987259"
+      },
+      "raw_core": {
+        "baseline_required_pass": 432,
+        "refined_required_pass": 555,
+        "regressions": 0,
+        "improvements": 123,
+        "remaining_required_failures": 201,
+        "rotation_unchanged": 198,
+        "overlap_motion_required": 30
+      },
+      "full_audit_sha256": "0528d7934fa9b8338b4a8b35327b2c938ede61fd2a0a762f2911f8829bc530be"
     }
-  ]
+  ],
+  "successor_note": "278ef32a changes only canonical Git path separators for Windows flight admission. The c079 Windows failure remains retained with zero executed flight observations; fresh successor executes both flight campaigns on both OS."
 }
