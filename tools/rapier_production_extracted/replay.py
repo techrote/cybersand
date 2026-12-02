@@ -101,7 +101,7 @@ class Redirect(urllib.request.HTTPRedirectHandler):
         result = super().redirect_request(request, fp, code, msg, headers, url)
         if urllib.parse.urlparse(request.full_url).netloc != urllib.parse.urlparse(url).netloc:
             result.remove_header("Authorization")
-            result.remove_unredirected_header("Authorization") if hasattr(result, "remove_unredirected_header") else None
+            result.unredirected_hdrs.pop("Authorization", None)
         return result
 
 
@@ -255,12 +255,16 @@ def verify_unchanged(root, manifest):
 
 
 def main():
+    global SPEC
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--input", type=Path, default=HERE / "input.json", help="Pinned immutable artifact identity")
     p.add_argument("--outer", type=Path, help="Already downloaded original Actions ZIP")
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--work", type=Path, required=True, help="Fresh disposable extraction outside the checkout")
     p.add_argument("--verify-only", action="store_true")
     a = p.parse_args()
+    SPEC = strict_json(a.input.read_bytes())
+    require(SPEC.get("schema") == "cybersand.production-extracted-replay-input.v1", "Unrecognized pin schema")
     out, work = a.output.resolve(), a.work.resolve()
     out.mkdir(parents=True, exist_ok=False)
     work.mkdir(parents=True, exist_ok=False)

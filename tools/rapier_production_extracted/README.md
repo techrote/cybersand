@@ -12,3 +12,7 @@ python tools/rapier_production_extracted/replay.py --outer /path/to/original-act
 ```
 
 The actual Windows workflow is independent of #863's ongoing post-publication campaign. Any future evaluator must use a newly verified pinned identity and case manifest, never relabel these F results as a later package. No production merge, runtime publication, or Ready transition.
+
+## Successor exact delivery
+
+The F pin is preserved as `input-F.json` and the original F campaign remains independently scoped at `01d2bc845bd00d782b4e7303136d12c7d51d6d14` / run 46965623316. Default `input.json` now binds the newer completed packaging job from source `86499bdab5bb281b8eae8b338675f9d3fcb87b26`, tree `addabd20237401dba4802dd509dbb89e65f9ec54`, application run 46963575174, evaluator artifact 15650631437. Both original archive CRCs and every one of 2,369 sealed payload SHA-256 values were independently checked before pinning. The original 39-case (40-row including import) Windows application receipt is affirmative. The extracted registry re-execution remains pending. The native and Rapier library hashes are unchanged from F. No inheritance of application qualification across sources. Use `--input tools/rapier_production_extracted/input-F.json` to replay F explicitly.
