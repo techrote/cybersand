@@ -156,7 +156,9 @@ func finish() -> void:
 	if not capture.is_empty() and DisplayServer.get_name() != "headless" and host != null:
 		await process_frame
 		await RenderingServer.frame_post_draw
-		check(root.get_texture().get_image().save_png(capture) == OK,"ordinary application review image written")
+		DirAccess.make_dir_recursive_absolute(capture)
+		check(root.get_texture().get_image().save_png(capture.path_join("ordinary-workbench.png")) == OK,
+			"ordinary application review image written")
 	if retained_bridge != null:
 		retained_bridge.refusal_enabled = false
 		retained_bridge.shutdown()

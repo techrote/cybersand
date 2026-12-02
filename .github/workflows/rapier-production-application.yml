@@ -84,7 +84,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           xvfb-run -a -s '-screen 0 1920x1080x24' python tools/rapier_production/qualify_application.py \
-            --godot "$GODOT_BIN" --graphical --cases evaluator,production-evaluator,workbench-owned \
+            --godot "$GODOT_BIN" --graphical --cases evaluator,production-evaluator,workbench-owned,application-retirement-owned \
             --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
@@ -170,15 +170,15 @@ jobs:
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
             --output build/rapier-production-app/application --wall-budget 3600
-      - name: Exercise and capture the hosted graphical reconstruction bench
+      - name: Exercise and capture hosted graphical workshop and Workbench
         if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
         run: |
           python tools/rapier_production/qualify_application.py --godot "$GODOT_BIN" \
-            --graphical --cases production-evaluator \
+            --graphical --cases evaluator,production-evaluator,workbench-owned,application-retirement-owned \
             --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
-            --output build/rapier-production-app/graphical --wall-budget 600
+            --output build/rapier-production-app/graphical --wall-budget 1200
       - name: Preserve engine notices and signed redistributable custody
         id: dependencies
         if: always() && steps.application.outcome == 'success'
