@@ -111,6 +111,52 @@ The local matrix runs application/test `dc56c827ff3b` with combined native build
 original input manifest. This is development evidence, not an exact cumulative
 hosted-source qualification claim.
 
+## Actual 1024-square Worlds and mixed populations
+
+The separate large-World profile extends the existing observer and complete
+inventory fixture without expanding the fixed twenty cases. Water and Sand
+each pass **471 checks**, naturally exiting zero after 48.84 and 49.80 seconds.
+The shared fixture still defaults to exactly 512×512; this specimen explicitly
+selects 1024×1024 and checks the actual image, view, million-cell raw copy and
+complete native resident census. The unchanged 512-square default control
+passes 90 checks. Both fixed hosted wrappers also pass source parser checks;
+their final rendered/Windows admission remains the cumulative campaign's job.
+
+Ordinary support erasure first releases six low planks. After they naturally
+sleep, another native erasure releases six high planks in the other half of the
+same World. All six new bodies fall while keeping their RIDs and geometry
+revisions; their measured downward travel is 167.17–185.20 cells in Water and
+193.44–212.77 in Sand. The six earlier sleepers retain their physical identities
+and sleep. Every observed settled cohort remains entirely asleep throughout its
+window and at the actual backend boundary. Twelve subsequent ordinary one-cell
+mutations preserve the body owners and leave exactly 948 structural Wood cells.
+
+| Sequential window | Water semantic ticks/s | Sand semantic ticks/s |
+|---|---:|---:|
+| Enabled, zero bodies | 27.96 | 48.72 |
+| Six active after release | 30.70 | 30.67 |
+| Six naturally settled | 35.98 | 33.81 |
+| Six active beside six sleepers | 22.12 | 23.90 |
+| Twelve naturally settled | 23.59 | 31.72 |
+| Twelve after geometry mutations | 22.18 | 27.69 |
+
+These windows follow an evolving World and different chunk activation states;
+they are not causal comparisons of population count, medium or 512 versus 1024.
+Twelve-settled native-tick p50/p99 is 9.702/22.066 ms in Water and 6.747/11.317 ms
+in Sand. Worst callback gaps remain 373.379 and 480.844 ms across their windows.
+The largest mutation calls are 28.815 and 22.512 ms. Practical owner throughput
+therefore remains open even though the bounded mechanical/material cases pass.
+
+All eight actual backend resource counters return exactly to baseline after
+each World. The 48 final raw inventory files and 72 recalculated cost
+distributions are authenticated in `large-world-evidence.json`; the verified
+111-member `large-world-originals.tar.gz` preserves both initial runs, the stricter
+final runs, the 512 control and wrapper parser records. Actual final common-test
+source is `c7214ac0b40b`; native build remains explicitly `a7285e8a594f` /
+`ace8bda8dd87…`. The distinct fixed Water/Sand wrappers at `5df41d20a86d` are
+discoverable closure cases with separate receipt schemas, sharing this one
+implementation.
+
 ## Retained stalls and bounded attribution
 
 The original matched sparse-only twelve-body post-mutation run contains a
@@ -180,6 +226,7 @@ interval rate and physical segment rate remain separate quantities.
   and substantial coupled cost. Sleep alone is no authority to omit material
   occupancy or mutable-environment contact. Any further optimization needs a
   reproduced redundant operation and matched semantic evidence.
-- Actual-engine large-World scaling beyond the authored matrix is not closed;
-  the 1024×1024 native microbenchmark cannot substitute for it. Physical Windows
-  performance, rendering and feel remain explicit owner acceptance work.
+- The separate 1024-square Water/Sand witness closes a bounded actual-engine
+  coverage gap. It does not establish general large-World scaling, a matched
+  size comparison, or every environment. Physical Windows performance,
+  rendering and feel remain explicit owner acceptance work.
