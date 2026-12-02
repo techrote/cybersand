@@ -25,13 +25,13 @@ struct FleetContact {
     Contact contact{};
 };
 enum class FleetStatus {
-    Ok, InvalidIdentity, Capacity, ProjectionRefused, OutsideRegion,
-    OverlappingAssemblyStations
+    Ok, InvalidIdentity, Capacity, ProjectionRefused, OutsideRegion
 };
 struct FleetBatch {
     FleetStatus status = FleetStatus::InvalidIdentity;
     TrackContactStatus projection_status = TrackContactStatus::Ok;
     std::size_t assembly_count = 0, count = 0;
+    std::uint32_t overlapping_station_pairs = 0;
     std::array<FleetContact,kFleetContacts> contacts{};
 };
 
@@ -42,7 +42,6 @@ struct FleetBatch {
     case FleetStatus::Capacity: return "fleet_contact_capacity";
     case FleetStatus::ProjectionRefused: return "projection_refused";
     case FleetStatus::OutsideRegion: return "outside_prepared_region";
-    case FleetStatus::OverlappingAssemblyStations: return "overlapping_station_columns";
     }
     return "invalid_fleet_status";
 }
@@ -95,10 +94,12 @@ struct FleetBatch {
                 return refuse(FleetStatus::OutsideRegion);
             for (std::size_t j=member_begin;j<out.count;++j) {
                 const auto& d = out.contacts[j].contact;
-                // A single station load must not be duplicated by its own
-                // assembly. Different assemblies remain ordered contributions.
+                // Distinct loaded stations can overlap in side projection on
+                // steps or folded chassis. Their loads are separate measured
+                // contributions, just as for independent machines. Duplicate
+                // station/side identities were already refused by projection.
                 if (c.left < d.left+d.width && d.left < c.left+c.width)
-                    return refuse(FleetStatus::OverlappingAssemblyStations);
+                    ++out.overlapping_station_pairs;
             }
             out.contacts[out.count++] = {first.assembly,first.generation,row.station,c};
         }

@@ -92,8 +92,8 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
         result["projection_status"]=static_cast<int>(batch.projection_status);
         return result;
     }
-    // All identities, pairs, dimensions and per-assembly overlap validate before
-    // any native material work. Cross-machine overlap executes in identity order.
+    // All identities, pairs and dimensions validate before native material work.
+    // Distinct overlapping stations/machines execute in stable identity order.
     terramechanics_last_tick_=expected_tick;
     const auto receipt=tm::apply_fleet(*terramechanics_,batch,tools_idle);
     if (receipt.removed_cells!=0) ++revision_;
@@ -130,6 +130,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     result["tick"]=expected_tick;
     result["assemblies"]=static_cast<std::int64_t>(batch.assembly_count);
     result["projected_contacts"]=static_cast<std::int64_t>(batch.count);
+    result["overlapping_station_pairs"]=static_cast<std::int64_t>(batch.overlapping_station_pairs);
     result["contact_capacity"]=static_cast<std::int64_t>(tm::kFleetContacts);
     result["examination_budget"]=static_cast<std::int64_t>(tm::kFleetBudget.examinations);
     result["move_budget"]=static_cast<std::int64_t>(tm::kFleetBudget.moves);

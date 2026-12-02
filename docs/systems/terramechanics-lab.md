@@ -228,9 +228,12 @@ not a streaming/eviction claim.
 assembly. `mechanical_terramechanics_fleet_step` receives copied rows containing
 assembly ID, generation, then the original 13-value raycast observation. IDs and
 generations are positive bounded integers. It validates all pairs, projections,
-bounds and same-assembly overlap before mutating native state, then sorts by
-assembly/generation/station. Different assemblies can influence overlapping
-soil through that deterministic order. Their soil contributions are sequential
+bounds before mutating native state, then sorts by assembly/generation/station.
+Duplicate station/side identities refuse the entire batch. Distinct loaded
+stations can overlap in side projection while climbing steps or folding an
+articulated chassis; `overlapping_station_pairs` reports those pairs. They and
+different assemblies can influence overlapping soil through that deterministic
+order. Their soil contributions are a sequential
 bounded approximation, not a simultaneous continuum-pressure solve. No returned
 observation applies another rigid-body impulse.
 
@@ -253,7 +256,7 @@ points share the same native tick lease, so a caller cannot apply both during
 one turn.
 
 The private companion configuration hash now binds history capacity, binding
-mode and algorithm version 2. The retained laboratory default requires the live
+mode and algorithm version 3. The retained laboratory default requires the live
 native physical-state hash. Mechanogenesis explicitly binds the canonical native
 physical-continuation bytes instead: both saving and restoration independently
 serialize the actual World and derive the fingerprint locally. Caller-supplied

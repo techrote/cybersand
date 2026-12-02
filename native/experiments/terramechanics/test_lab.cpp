@@ -973,13 +973,76 @@ void fleet_rejects_before_work() {
     const auto outside=terrain::project_fleet_contacts(rows,config.prepared_region);
     require(outside.status==terrain::FleetStatus::OutsideRegion && outside.count==0,
         "invalid later footprint cannot partially publish a fleet batch");
+    rows=fleet_rows(); rows[2].track.station=0; rows[3].track.station=0;
+    require(terrain::project_fleet_contacts(rows,config.prepared_region).status==terrain::FleetStatus::ProjectionRefused,
+        "duplicate station identities cannot submit the same load twice");
     rows=fleet_rows(); rows[2].track.x=rows[0].track.x; rows[3].track.x=rows[1].track.x;
-    require(terrain::project_fleet_contacts(rows,config.prepared_region).status==terrain::FleetStatus::OverlappingAssemblyStations,
-        "one assembly cannot duplicate its own load footprint");
+    const auto coincident=terrain::project_fleet_contacts(rows,config.prepared_region);
+    require(coincident.status==terrain::FleetStatus::Ok && coincident.count==24 &&
+        coincident.overlapping_station_pairs==1,
+        "distinct measured stations may contribute to one projected column");
     rows=fleet_rows();
     for (unsigned i=12;i<24;++i) rows[i].track.x-=48;
     require(terrain::project_fleet_contacts(rows,config.prepared_region).status==terrain::FleetStatus::Ok,
         "overlapping independent machine footprints retain ordered authoritative work");
+}
+
+void measured_step_station_overlap_is_conservative() {
+    // Real Scout Rapier ray observations: 8-cell step at turn423 and 12-cell
+    // step at turn482. The isolated ray fixture used rigid ground, so this
+    // native test deliberately transposes its measured geometry onto an
+    // authored native Sand step. It does not claim a coupled replay.
+    // Full observation/source hashes: fixtures/step_projection_overlap.json.
+    const std::array<std::array<terrain::TrackContactRow,4>,2> observed{{
+        {{{0,0,true,true,false,143.031158447266,180,1,7.19999980926514,3,162.170910835266,31.9860038757324,32.2},
+          {1,0,true,true,false,153.33415222168,180,1,7.19999980926514,3,9.29335385560989,31.9860038757324,32.2},
+          {2,0,true,true,false,160.52001953125,172,1,7.19999980926514,3,163.563288450241,28.5900840759277,32.2},
+          {3,0,true,true,false,170.823013305664,172,1,7.19999980926514,3,10.685031414032,28.5900840759277,32.2}}},
+        {{{0,0,true,true,false,158.082931518555,180,1,7.19999980926514,3,33.6298418045044,4.41134548187256,32.2},
+          {1,0,true,true,false,160.095169067383,168,1,7.19999980926514,3,351.0,3.59908747673035,32.2},
+          {2,0,false,true,false,173.130996704102,168,1,7.19999980926514,3,0,3.59908747673035,32.2},
+          {3,0,false,true,false,182.325805664062,163.818801879883,0.736433088779449,7.19999980926514,3,0,0,32.2}}}
+    }};
+    for (unsigned fixture=0;fixture<observed.size();++fixture) {
+        terrain::LabConfig config;
+        config.world_bounds={0,0,256,256}; config.prepared_region=config.world_bounds;
+        config.examination_budget=4096; config.move_budget=8;
+        config.scan_up=2; config.scan_down=32;
+        World a(world_config()),b(world_config());
+        for (auto* world:{&a,&b}) for (std::int64_t x=0;x<256;++x)
+            for (std::int64_t y=(x<160?180:fixture==0?172:168);y<224;++y) {
+                require(world->set_cell_state(x,y,Material::Sand,
+                    static_cast<std::uint16_t>((x*11+y*7)&255),
+                    static_cast<std::uint8_t>((x*3+y*13)&255)),"actual native stepped payload");
+                world->set_temperature(x,y,static_cast<std::int16_t>((x+y)%400-100));
+            }
+        auto first=std::make_unique<terrain::TerrainLab>(a,config);
+        auto second=std::make_unique<terrain::TerrainLab>(b,config);
+        std::array<terrain::FleetTrackRow,8> rows{};
+        for (std::size_t station=0;station<4;++station) for (unsigned side=0;side<2;++side) {
+            auto row=observed[fixture][station]; row.side=side;
+            rows[station*2+side]={1,1,row};
+        }
+        auto shuffled=rows; std::reverse(shuffled.begin(),shuffled.end());
+        const auto projected=terrain::project_fleet_contacts(rows,config.prepared_region);
+        const auto reversed=terrain::project_fleet_contacts(shuffled,config.prepared_region);
+        require(projected.status==terrain::FleetStatus::Ok && projected.overlapping_station_pairs==1 &&
+            projected.count==(fixture==0?4U:2U),"real stepped geometry admits every distinct loaded station");
+        const auto inventory=census(a,config.prepared_region);
+        std::uint32_t moves=0;
+        for (unsigned tick=0;tick<12;++tick) {
+            const auto p=terrain::apply_fleet(*first,projected,true);
+            const auto q=terrain::apply_fleet(*second,reversed,true);
+            require(p.ok && q.ok && p.count==projected.count && p.removed_cells==q.removed_cells &&
+                p.examined_cells==q.examined_cells && first->state_hash()==second->state_hash(),
+                "overlapping step rows retain deterministic ordered native work");
+            moves+=p.removed_cells;
+        }
+        require(moves>0 && census(a,config.prepared_region)==inventory &&
+            census(b,config.prepared_region)==inventory &&
+            positions(a,config.prepared_region)==positions(b,config.prepared_region),
+            "overlapping stations relocate actual matter with exact tuple conservation and replay");
+    }
 }
 
 std::vector<std::uint8_t> checkpoint_column(std::span<const std::uint8_t> bytes, std::int64_t x) {
@@ -1109,13 +1172,14 @@ int main() {
         group("full expedition sparse history continuity", landscape_history_crosses_every_chunk_boundary);
         group("four-machine deterministic global-budget conservation", fleet_order_budget_and_payload);
         group("fleet whole-batch admission and overlap", fleet_rejects_before_work);
+        group("measured stepped Scout contact overlap", measured_step_station_overlap_is_conservative);
         group("localized recovery load and endpoint protection", recovery_protects_loaded_sources_and_destinations);
         group("canonical native continuation with reconstructed occupancy", canonical_continuation_preserves_soil_across_reconstructed_masks);
         if (failed_groups != 0) {
             std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
             return 1;
         }
-        std::cout << "terramechanics native lab: 22 integration groups passed\n";
+        std::cout << "terramechanics native lab: 23 integration groups passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics native lab failure: " << error.what() << '\n';

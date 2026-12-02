@@ -128,7 +128,7 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
     std::uint64_t h = 14695981039346656037ULL;
     // Advance for any future constitutive, scheduling or transport-law change.
     // Table tuning is independently bound below. This is a private lab format.
-    constexpr std::uint64_t algorithm_version = 2;
+    constexpr std::uint64_t algorithm_version = 3;
     hash_number(h, algorithm_version);
     for (const auto& p : kSoilProfiles) {
         for (auto v : {std::uint32_t{p.base_bearing}, std::uint32_t{p.stiffness_per_cell},
