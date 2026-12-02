@@ -7,17 +7,57 @@ from pathlib import Path
 import tempfile
 import subprocess
 import sys
+import types
 import unittest
+from unittest import mock
 import zipfile
 
 import package as evaluator
 import request
 import source_custody
+import extracted
 from support import ROOT, digest, focused_driver
 run_focus = focused_driver()
 
 
 class FocusedEvidence(unittest.TestCase):
+    def test_closure_inventory_cannot_be_replaced_by_a_partial_profile(self):
+        self.assertEqual(run_focus.qualification_profile(run_focus.CASES), 'resilience')
+        self.assertEqual(run_focus.qualification_profile(run_focus.ADMISSION_CASES), 'admission-save')
+        self.assertEqual(run_focus.qualification_profile(run_focus.CLOSURE_CASES), 'admission-closure')
+        incomplete = dict(run_focus.CLOSURE_CASES)
+        incomplete.pop('test_object_shard_m4_acid_severance')
+        with self.assertRaisesRegex(Exception, 'Unknown qualification selection'):
+            run_focus.qualification_profile(incomplete)
+        self.assertEqual(run_focus.case_overrides(run_focus.CLOSURE_CASES, 'test_object_shard_m4_acid_severance'),
+                         {'CYBERSAND_EXPECT_ACID_OWNERSHIP_CONTINUITY': '1'})
+        self.assertNotEqual(run_focus.admission_scope(run_focus.CLOSURE_CASES),
+                            run_focus.admission_scope(run_focus.CASES))
+
+    def test_terminal_process_ownership_failure_never_writes_a_passing_focus_receipt(self):
+        from process_owner import OwnershipFailure
+        with tempfile.TemporaryDirectory() as value:
+            output = Path(value) / 'evidence'
+            identity = {'source_commit': 'a' * 40, 'source_tree': 'b' * 40}
+            argv = ['run_focus', '--source', str(ROOT), '--runtime', value,
+                    '--engine', str(Path(value) / 'godot'), '--output', str(output), '--admission-closure']
+            with mock.patch.object(sys, 'argv', argv), \
+                 mock.patch.object(run_focus, 'digest', return_value='engine'), \
+                 mock.patch.object(run_focus, 'ENGINE_SHA256', {'linux': {'engine'}, 'windows': {'engine'}}), \
+                 mock.patch.object(run_focus.common, 'admit_source', return_value=identity), \
+                 mock.patch.object(run_focus.common, 'source_identity', return_value=identity), \
+                 mock.patch.object(run_focus.common, 'install_runtime'), \
+                 mock.patch.object(run_focus.common, 'observed_runtime', return_value={}), \
+                 mock.patch.object(source_custody, 'canonicalize_checkout'), \
+                 mock.patch.object(source_custody, 'verify', return_value={}), \
+                 mock.patch.object(source_custody, 'prepare_imports'), \
+                 mock.patch.object(source_custody, 'verify_import_settings'), \
+                 mock.patch.object(run_focus, 'execute', side_effect=OwnershipFailure('owned child remains')):
+                with self.assertRaises(OwnershipFailure): run_focus.main()
+            result = json.loads((output / run_focus.RECORD).read_bytes())
+            self.assertEqual(result['status'], 'failed')
+            self.assertTrue(any('owned child remains' in error for error in result['failures']))
+
     def test_packager_and_retained_native_reader_do_not_share_module_names(self):
         # The actual hosted package failed here after all nine engine cases
         # passed: package imported our run_focus, then the frozen native reader
@@ -130,6 +170,58 @@ class ExecutedSourceCustody(unittest.TestCase):
 
 
 class ArchiveCustody(unittest.TestCase):
+    def test_closure_extraction_requires_all_independent_source_and_manifest_pins(self):
+        record = {'qualification_profile': 'admission-closure', 'source_commit': 'a' * 40,
+                  'source_tree': 'b' * 40}
+        pins = {'source': 'a' * 40, 'tree': 'b' * 40, 'manifest': 'c' * 64}
+        self.assertTrue(extracted.verify_external_identity(record, 'c' * 64, **pins)['complete_external_identity'])
+        for name in pins:
+            for invalid in (None, 'd' * len(pins[name])):
+                with self.subTest(name=name, invalid=invalid), self.assertRaises(Exception):
+                    extracted.verify_external_identity(record, 'c' * 64, **{**pins, name: invalid})
+
+    def test_shipped_command_uses_unrelated_cwd_and_checks_failure_outcome(self):
+        with tempfile.TemporaryDirectory() as value:
+            root = Path(value); folder = root / 'Owner extraction with spaces'; folder.mkdir()
+            working = root / 'Unrelated launch cwd'; working.mkdir()
+            log = root / 'command.log'
+            def execute(command, **kwargs):
+                self.assertEqual(kwargs['cwd'], working)
+                kwargs['stdout'].write(b'verified\n')
+                return 0, False
+            with mock.patch.object(run_focus, 'bounded_process', side_effect=execute):
+                receipt = extracted.cmd(folder, 'Verify Evaluator.cmd', '--hosted-smoke', log, {},
+                                        working_directory=working)
+            self.assertEqual(receipt['working_directory'], str(working))
+            with self.assertRaisesRegex(Exception, 'unrelated working directory'):
+                extracted.cmd(folder, 'Verify Evaluator.cmd', '', root / 'forbidden.log', {}, working_directory=folder)
+
+    def test_terminal_process_ownership_failure_never_writes_passing_extracted_receipt(self):
+        from process_owner import OwnershipFailure
+        with tempfile.TemporaryDirectory() as value:
+            root = Path(value); output = root / 'evidence'
+            argv = ['extracted', '--archive', str(root / 'archive.zip'), '--sha256', 'd' * 64,
+                    '--installation', str(root / 'Owner extraction with spaces'), '--output', str(output)]
+            with mock.patch.object(sys, 'argv', argv), \
+                 mock.patch.object(extracted, 'os', types.SimpleNamespace(name='nt', environ={})), \
+                 mock.patch.object(evaluator, 'extract', side_effect=OwnershipFailure('owned GUI remains')):
+                with self.assertRaises(OwnershipFailure): extracted.main()
+            result = json.loads((output / 'EXTRACTED-QUALIFICATION.json').read_bytes())
+            self.assertEqual(result['status'], 'failed')
+            self.assertTrue(any('owned GUI remains' in error for error in result['failures']))
+
+    def test_integrity_negative_control_restores_payload_on_verifier_failure(self):
+        from process_owner import OwnershipFailure
+        with tempfile.TemporaryDirectory() as value:
+            root = Path(value); folder = root / 'Owner extraction'; folder.mkdir()
+            working = root / 'Unrelated cwd'; working.mkdir()
+            target = folder / 'READ-ME.md'; target.write_bytes(b'Original owner guide.\n')
+            before = target.read_bytes()
+            with mock.patch.object(extracted, 'cmd', side_effect=OwnershipFailure('verifier process cleanup failed')):
+                with self.assertRaises(OwnershipFailure):
+                    extracted.integrity_failure_control(folder, root / 'negative.log', {}, working)
+            self.assertEqual(target.read_bytes(), before)
+
     def rejected(self, names):
         with tempfile.TemporaryDirectory() as value:
             root = Path(value); archive = root / 'payload.zip'; destination = root / 'out'
@@ -174,6 +266,15 @@ class ArchiveCustody(unittest.TestCase):
                                  ('objectshard_default_enabled', True), ('qualification_scope', 'full CI passed')]:
                 install({**record, key: changed})
                 with self.subTest(key=key), self.assertRaises(Exception): evaluator.read_manifest(folder)
+            closure = {**record, 'mission': evaluator.CLOSURE_MISSION,
+                       'qualification_profile': 'admission-closure', 'qualification_scope': evaluator.CLOSURE_SCOPE}
+            install(closure)
+            self.assertEqual(evaluator.read_manifest(folder), closure)
+            for changed in ({key: value for key, value in closure.items() if key != 'qualification_profile'},
+                            {**closure, 'qualification_profile': 'resilience'},
+                            {**closure, 'qualification_scope': 'full CI passed'}):
+                install(changed)
+                with self.assertRaises(Exception): evaluator.read_manifest(folder)
 
 
 if __name__ == '__main__': unittest.main()

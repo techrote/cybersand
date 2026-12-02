@@ -1,5 +1,45 @@
 # Focused ObjectShard resilience delivery
 
+## Admission closure successor
+
+`OBJECTSHARD-M4-ADMISSION-CLOSURE-001` uses `run_focus.py --admission-closure`.
+Its fixed inventory includes the original resilience cases, authored save/reopen,
+native Acid severance, reconstructed-fragment dynamics, obstruction release and
+detached Lava continuity. The exact selected inventory, required Acid continuity
+expectation, runtime, original logs and all source inputs remain bound together.
+A subset cannot be relabeled as this profile. The original resilience and
+admission-save selections retain their distinct evidence contracts.
+
+`package.py build --admission-closure` produces one complete portable Windows ZIP
+with six demonstration shortcuts and ordinary Structures-off Workbench. It reuses
+only the authenticated dependency substrate and requires a new source-bound
+native runtime and the complete closure inventory. The producer needs the frozen
+base archive; the owner needs only the new complete package. This profile does
+not produce an update requiring an earlier owner installation.
+
+Independent `extracted.py` execution requires externally supplied `--sha256`,
+`--expected-source`, `--expected-tree` and `--target-manifest-sha256` for this
+profile. It exercises every closure shortcut from an unrelated working directory,
+the actual changed-guide verifier refusal, actual loaded modules, the complete
+shipped closure inventory and diagnostic collection. The changed guide is restored
+even if the negative-control process fails. All authenticated payload bytes must
+still match afterward. Terminal process ownership failures and cancellation write
+failed receipts before propagating; they cannot leave passing completion records.
+
+The shared reader's actual Windows failure control is
+`python -B tools/ci/test_owned_cleanup_windows.py --require-windows`: two admitted
+children have injected readback failures while a third actual sibling must still
+be terminated. Strict lifetime evidence must refuse during the fault, and after
+readback recovery all four actual owned processes must retire. A separate owned
+Job provides test cleanup fallback only. The control grants no Godot or material
+qualification. Linux skips this actual-Windows control explicitly.
+
+Current-source production gates and physical owner acceptance are separate
+requirements. This profile does not defer executable gates until an owner retest,
+publish production runtime bytes, promote default behavior, or authorize merging.
+
+## Original resilience profile
+
 This is the deliberately selective `M4-RESILIENCE-001` qualification and complete
 Windows evaluator route. It grants neither full integrated qualification nor
 physical owner acceptance. The original mainline campaign and final admission

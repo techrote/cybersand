@@ -41,12 +41,40 @@ from support import (BASE_ARCHIVE_SHA256, BASE_MANIFEST_SHA256, BASE_SOURCE, BAS
 from support import focused_driver
 run_focus = focused_driver()
 
-SCENES = ('ordinary', 'tower', 'owner_tower', 'resilience_lava', 'resilience_water', 'mixed', 'editing_yard')
+SCENES = ('ordinary', 'tower', 'owner_tower', 'resilience_lava', 'resilience_water', 'mixed', 'editing_yard',
+          'structural_cut', 'fragment_garden', 'granular_release', 'repeated_destruction', 'population_12')
 COMMANDS = {'Open Workbench.cmd': 'ordinary', 'Open Intact Tower.cmd': 'tower',
             'Open Original Owner Tower.cmd': 'owner_tower', 'Open Lava Fragmentation.cmd': 'resilience_lava',
             'Open Dense Water Collision.cmd': 'resilience_water', 'Open Mixed Materials.cmd': 'mixed',
             'Open Editing Yard.cmd': 'editing_yard'}
+CLOSURE_COMMANDS = {'Open Workbench.cmd': 'ordinary',
+                    'Open Structural Cut.cmd': 'structural_cut',
+                    'Open Fragment Garden.cmd': 'fragment_garden',
+                    'Open Water Interaction.cmd': 'resilience_water',
+                    'Open Granular Obstruction.cmd': 'granular_release',
+                    'Open Repeated Destruction.cmd': 'repeated_destruction',
+                    'Open Population and Performance.cmd': 'population_12'}
 safe = legacy.safe
+CLOSURE_MISSION = 'OBJECTSHARD-M4-ADMISSION-CLOSURE-001'
+CLOSURE_SCOPE = 'ObjectShard M4 admission closure inventory; production and owner acceptance remain separate'
+
+
+def qualification_settings(profile):
+    require(profile in ('resilience', 'admission-closure'), 'Unknown evaluator qualification profile')
+    if profile == 'admission-closure':
+        return CLOSURE_MISSION, CLOSURE_SCOPE, run_focus.CLOSURE_CASES
+    return MISSION, 'focused resilience only; full admission deferred', run_focus.CASES
+
+
+def manifest_profile(record):
+    profile = record.get('qualification_profile', 'resilience')
+    qualification_settings(profile)
+    return profile
+
+
+def commands_for_profile(profile):
+    qualification_settings(profile)
+    return CLOSURE_COMMANDS if profile == 'admission-closure' else COMMANDS
 
 
 def command(scene=None, *, verify=False, collect=False):
@@ -78,10 +106,11 @@ def file_map(folder):
 
 def read_manifest(folder):
     record = json.loads((folder / MANIFEST).read_bytes())
-    require(record.get('schema') == SCHEMA and record.get('mission') == MISSION
+    mission, scope, _ = qualification_settings(manifest_profile(record))
+    require(record.get('schema') == SCHEMA and record.get('mission') == mission
             and record.get('physical_owner_evaluated') is False and record.get('merge_authorized') is False
             and record.get('objectshard_default_enabled') is False
-            and record.get('qualification_scope') == 'focused resilience only; full admission deferred',
+            and record.get('qualification_scope') == scope,
             'Unknown focused evaluator or changed acceptance scope')
     require((folder / (MANIFEST + '.sha256')).read_text(encoding='ascii') == digest(folder / MANIFEST) + '  ' + MANIFEST + '\n',
             'Manifest digest differs')
@@ -114,7 +143,7 @@ def verify(folder: Path, *, pristine=True, execute_tools=False):
         require(engine.get(role) == {'path': name, 'sha256': base.GODOT_EXECUTABLE_SHA256[name]}
                 and digest(folder / name) == engine[role]['sha256'], 'Changed official engine bytes')
         base.pe_x64(folder / name)
-    for name, scene in COMMANDS.items():
+    for name, scene in commands_for_profile(manifest_profile(record)).items():
         require((folder / name).read_bytes() == command(scene), 'Changed explicit owner launcher')
     require((folder / 'Verify Evaluator.cmd').read_bytes() == command(verify=True)
             and (folder / 'Collect Results.cmd').read_bytes() == command(collect=True), 'Changed integrity/diagnostic entry point')
@@ -123,7 +152,9 @@ def verify(folder: Path, *, pristine=True, execute_tools=False):
     # provenance, DLL bytes, pinned Rapier and allowed overlay files are checked
     # by the unchanged readers. Broad feature/M4 gates are not borrowed.
     legacy.verify_source(folder, record)
-    gates = run_focus.verify(folder / 'qualification/focused', folder / 'source', folder / 'provenance/windows', 'windows')
+    _, _, selection = qualification_settings(manifest_profile(record))
+    gates = run_focus.verify(folder / 'qualification/focused', folder / 'source', folder / 'provenance/windows', 'windows',
+                            selection=selection)
     require(digest(folder / 'qualification/focused' / run_focus.RECORD) == record.get('focused_qualification_sha256')
             and gates.get('rendered') is True, 'Focused Windows graphical execution missing')
     return record
@@ -152,7 +183,60 @@ def extract(archive, destination, expected_sha256, *, verify_result=True):
     return verify(destination, execute_tools=os.name == 'nt') if verify_result else None
 
 
-def owner_guide(identity):
+def closure_owner_guide(identity):
+    return f'''# ObjectShard M4 — admission candidate
+
+Application: `{identity['source_commit']}`
+Tree: `{identity['source_tree']}`
+**Draft/HOLD. Physical Windows acceptance remains pending.**
+
+Extract this complete ZIP into a NEW writable folder and keep its contents
+together. No earlier evaluator, installed Python, compiler or SDK is required to
+launch it. The package keeps its diagnostics and user data in its own folder;
+your earlier evaluators and saved starts are left in place.
+
+Run **Verify Evaluator.cmd** first. Then open one scene at a time. Each structural
+demonstration starts paused so that you can inspect it before pressing Play.
+Allow the first verification and asset import to complete.
+
+| Launcher | Useful observation |
+| --- | --- |
+| Open Structural Cut.cmd | Use native Acid at a narrow structural link. Watch released pieces fall, rotate and contact terrain, then corrode a piece again. |
+| Open Fragment Garden.cmd | Compare differently sized coherent pieces, contacts and further live edits. |
+| Open Water Interaction.cmd | Observe motion, displacement and grounding in Water. Paint and erase Water while running. |
+| Open Granular Obstruction.cmd | Remove obstructing terrain with Erase and check that the object resumes responding. |
+| Open Repeated Destruction.cmd | Make successive cuts and verify that surviving pieces remain visible and interactive. |
+| Open Population and Performance.cmd | Compare the population starts and observe cold, active, settled and post-edit intervals separately. |
+| Open Workbench.cmd | Ordinary Workbench control: Preserve Structures starts OFF. |
+
+Pause, single-step and resume during each check. **Restore start** restores the
+current authored arrangement, including acknowledged authored edits; selecting
+a named demonstration reloads its original recipe. Saved starts are authored
+constructions, not exact replay snapshots of moving fragments, velocities,
+ongoing reactions or pending transactions.
+
+The Structures diagnostics distinguish native semantic ticks, physical steps,
+body/shape population, geometry revisions and recovery activity. Display FPS
+alone does not measure simulation progress. Keep expensive diagnostics optional
+while judging ordinary play and compare equivalent starts and native worker
+settings when assessing performance.
+
+On a hold, disappearing material, ghost collision, repeated sticking or an
+unexpected slowdown, export Structures diagnostics before closing, then run
+**Collect Results.cmd**. Return that results ZIP with the scene, edits and whether
+the issue began during startup, settled play or after a cut. Please judge continued
+fragment interaction, usability and feel on your Windows 11 / Ryzen 5 5600X /
+TITAN RTX machine; hosted rendering does not establish that physical result.
+
+This source-bound package includes the complete registered ObjectShard closure
+inventory and its original execution receipts. Separate current-source production
+gates and your explicit physical acceptance remain required for admission.
+'''
+
+
+def owner_guide(identity, profile='resilience'):
+    if profile == 'admission-closure':
+        return closure_owner_guide(identity)
     return f'''# ObjectShard M4 resilience — five-minute physical check
 
 Application: `{identity['source_commit']}`
@@ -201,7 +285,9 @@ def build(args):
     require(source == ROOT.resolve(), 'Run the packager from the exact candidate checkout')
     identity = common.admit_source(source)
     common.git(source, 'merge-base', '--is-ancestor', BASE_SOURCE, identity['source_commit'])
-    run_focus.verify(focus, source, runtime, 'windows')
+    profile = 'admission-closure' if getattr(args, 'admission_closure', False) else 'resilience'
+    mission, scope, selection = qualification_settings(profile)
+    run_focus.verify(focus, source, runtime, 'windows', selection=selection)
     require(not args.output.exists() and not args.archive.exists()
             and not args.output.resolve().is_relative_to(source), 'Fresh external package and archive paths required')
     require(digest(args.base_archive) == BASE_ARCHIVE_SHA256, 'Original sequence-17 archive differs')
@@ -234,13 +320,13 @@ def build(args):
     shutil.rmtree(args.output / 'qualification')
     shutil.copytree(focus, args.output / 'qualification/focused', ignore=shutil.ignore_patterns('userdata', '*.dmp'))
     for path in args.output.glob('*.cmd'): path.unlink()
-    for name, scene in COMMANDS.items(): (args.output / name).write_bytes(command(scene))
+    for name, scene in commands_for_profile(profile).items(): (args.output / name).write_bytes(command(scene))
     (args.output / 'Verify Evaluator.cmd').write_bytes(command(verify=True))
     (args.output / 'Collect Results.cmd').write_bytes(command(collect=True))
-    (args.output / 'READ-ME.md').write_text(owner_guide(identity), encoding='utf-8')
+    (args.output / 'READ-ME.md').write_text(owner_guide(identity, profile), encoding='utf-8')
     for name in (legacy.MANIFEST, legacy.MANIFEST + '.sha256'): (args.output / name).unlink()
-    record = {'schema': SCHEMA, 'mission': MISSION, 'source_commit': identity['source_commit'], 'source_tree': identity['source_tree'],
-              'qualification_scope': 'focused resilience only; full admission deferred',
+    record = {'schema': SCHEMA, 'mission': mission, 'source_commit': identity['source_commit'], 'source_tree': identity['source_tree'],
+              'qualification_profile': profile, 'qualification_scope': scope,
               'physical_owner_evaluated': False, 'merge_authorized': False, 'objectshard_default_enabled': False,
               'dependency_base': {'archive_sha256': BASE_ARCHIVE_SHA256, 'manifest_sha256': BASE_MANIFEST_SHA256,
                                   'source_commit': BASE_SOURCE, 'source_tree': BASE_TREE, 'new_qualification_credit': False},
@@ -269,16 +355,20 @@ def build(args):
                 require(hashlib.file_digest(stream, 'sha256').hexdigest() == expected,
                         'Full fallback archive bytes differ: ' + name)
     receipt = {'schema': SCHEMA, 'source_commit': record['source_commit'], 'source_tree': record['source_tree'],
+               'qualification_profile': profile,
                'archive_sha256': digest(args.archive), 'archive_bytes': args.archive.stat().st_size,
                'manifest_sha256': digest(args.output / MANIFEST), 'physical_owner_evaluated': False,
                'archive_payload_verified': True,
-               'independent_extracted_execution': 'pending', 'full_integrated_qualification': 'deferred'}
+               'independent_extracted_execution': 'pending',
+               'full_integrated_qualification': (run_focus.admission_scope(selection)
+                                                if profile == 'admission-closure' else 'deferred')}
     write_json(Path(str(args.archive) + '.json'), receipt)
     Path(str(args.archive) + '.sha256').write_text(receipt['archive_sha256'] + '  ' + args.archive.name + '\n', encoding='ascii')
-    update_archive = args.archive.parent.parent / 'update-archive' / (
-        'CyberSand-M4-Resilience-Update-' + identity['source_commit'][:12] + '.zip')
-    update_receipt = evaluator_update.build(args.output, old, args.output.parent / 'update', update_archive)
-    print(json.dumps({'update': update_receipt}), flush=True)
+    if profile == 'resilience':
+        update_archive = args.archive.parent.parent / 'update-archive' / (
+            'CyberSand-M4-Resilience-Update-' + identity['source_commit'][:12] + '.zip')
+        update_receipt = evaluator_update.build(args.output, old, args.output.parent / 'update', update_archive)
+        print(json.dumps({'update': update_receipt}), flush=True)
     print(json.dumps(receipt), flush=True)
     return 0
 
@@ -289,6 +379,7 @@ def main():
     make = sub.add_parser('build')
     for name in ('source', 'runtime', 'qualification', 'base-archive', 'output', 'archive'):
         make.add_argument('--' + name, type=Path, required=True)
+    make.add_argument('--admission-closure', action='store_true', help='Build one complete evaluator for the full closure inventory')
     check = sub.add_parser('verify'); check.add_argument('--package', type=Path, required=True)
     args = parser.parse_args()
     if args.action == 'build': return build(args)

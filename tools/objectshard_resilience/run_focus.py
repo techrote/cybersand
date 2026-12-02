@@ -43,7 +43,36 @@ from execution_policy import watchdog_seconds, complex_process_seconds, identity
 
 RECORD = 'FOCUSED-QUALIFICATION.json'
 ADMISSION_CASES = {**CASES, 'test_object_shard_m4_workbench_completion': 'objectshard-m4-workbench-completion-v1'}
+CLOSURE_CASES = {
+    **ADMISSION_CASES,
+    'test_object_shard_m4_acid_severance': 'objectshard-m4-acid-severance-investigation-v1',
+    'test_object_shard_m4_dynamics': 'objectshard-m4-dynamics-investigation-v1',
+    'test_object_shard_m4_obstruction_release': 'objectshard-m4-obstruction-release-v1',
+    'test_object_shard_m4_lava_continuity': 'objectshard-m4-lava-continuity-v1',
+}
+PROFILES = {'resilience': CASES, 'admission-save': ADMISSION_CASES,
+            'admission-closure': CLOSURE_CASES}
 ERROR = re.compile(r'(?mi)^\s*(?:SCRIPT ERROR:|ERROR:|SKIP\b)|\bskipped\b')
+
+
+def qualification_profile(selection):
+    """Only complete registered inventories can name a qualification profile."""
+    matches = [name for name, cases in PROFILES.items() if selection == cases]
+    require(len(matches) == 1, 'Unknown qualification selection')
+    return matches[0]
+
+
+def admission_scope(selection):
+    return ('separate current-source gates required; physical owner acceptance pending'
+            if qualification_profile(selection) == 'admission-closure'
+            else 'deferred until owner physical retest')
+
+
+def case_overrides(selection, name):
+    require(name in selection, 'Unknown focused inventory owner')
+    if qualification_profile(selection) == 'admission-closure' and name == 'test_object_shard_m4_acid_severance':
+        return {'CYBERSAND_EXPECT_ACID_OWNERSHIP_CONTINUITY': '1'}
+    return {}
 
 
 def execute(argv, directory, environment, log, timeout):
@@ -81,7 +110,7 @@ def case_environment(environment, folder: Path, name: str, *, selection=CASES):
             'Linked inventory namespace refused')
     require(not inventory.exists() and not inventory.is_symlink(), 'Preserve previous case inventory: ' + name)
     inventory.mkdir(parents=True)
-    return {**environment, 'CYBERSAND_TEST_ARTIFACT_DIR': str(inventory)}
+    return {**environment, **case_overrides(selection, name), 'CYBERSAND_TEST_ARTIFACT_DIR': str(inventory)}
 
 
 def inventory_files(value, folder: Path, name: str, *, selection=CASES):
@@ -133,12 +162,12 @@ def inventory_files(value, folder: Path, name: str, *, selection=CASES):
 
 
 def verify(folder: Path, source: Path, runtime: Path, platform: str, *, selection=CASES):
-    require(selection in (CASES, ADMISSION_CASES), 'Unknown qualification selection')
+    profile = qualification_profile(selection)
     record = json.loads((folder / RECORD).read_bytes())
     require(record.get('schema') == 'objectshard-m4-resilience-focused-qualification-v1'
             and record.get('status') == 'passed' and record.get('failures') == [], 'Focused qualification failed or absent')
     require(record.get('physical_owner_accepted') is False
-            and record.get('full_integrated_qualification') == 'deferred until owner physical retest',
+            and record.get('full_integrated_qualification') == admission_scope(selection),
             'Focused evidence cannot grant full CI or owner acceptance')
     require(record.get('source') == common.source_identity(source), 'Focused source differs')
     observed = common.observed_runtime(source, runtime, source / 'godot', platform)
@@ -148,6 +177,8 @@ def verify(folder: Path, source: Path, runtime: Path, platform: str, *, selectio
     source_custody.verify_import_settings(source, record.get('generated_imports', {}))
     require(record.get('platform') == platform and record.get('cases_selected') == selection,
             'Wrong platform or incomplete focused selection')
+    require(record.get('qualification_profile', profile if profile != 'admission-closure' else None) == profile,
+            'Qualification profile does not match its complete registered inventory')
     require(record.get('engine_sha256') in ENGINE_SHA256[platform], 'Focused engine is not official pinned Godot 4.7')
     cases = record.get('cases', [])
     require([case.get('name') for case in cases] == ['import', *selection], 'Changed focused execution inventory')
@@ -159,6 +190,9 @@ def verify(folder: Path, source: Path, runtime: Path, platform: str, *, selectio
         require(case.get('returncode') == 0 and case.get('natural_completion') is True
                 and case.get('timed_out') is False and not ERROR.search(raw), 'Original focused process failed or skipped')
         if case['name'] in selection:
+            expected_overrides = case_overrides(selection, case['name'])
+            require(case.get('environment_overrides', {} if profile != 'admission-closure' else None) == expected_overrides,
+                    'Case execution overrides differ from its qualification profile')
             require(receipt(raw, selection[case['name']]) == case.get('receipt'), 'Original semantic receipt differs')
             require(inventory_files(case['receipt'], folder, case['name'], selection=selection) == case.get('inventory_files'),
                     'Original case inventory identity differs')
@@ -176,9 +210,12 @@ def main():
     parser.add_argument('--engine', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--render', action='store_true')
-    parser.add_argument('--admission-save', action='store_true', help='Extend the frozen focus inventory with existing authored save/reopen assertions')
+    profile_flags = parser.add_mutually_exclusive_group()
+    profile_flags.add_argument('--admission-save', action='store_true', help='Extend the frozen focus inventory with existing authored save/reopen assertions')
+    profile_flags.add_argument('--admission-closure', action='store_true', help='Run the complete registered chemistry, dynamics and admission closure inventory')
     args = parser.parse_args()
-    selection = ADMISSION_CASES if args.admission_save else CASES
+    selection = CLOSURE_CASES if args.admission_closure else ADMISSION_CASES if args.admission_save else CASES
+    profile = qualification_profile(selection)
     source, runtime = args.source.resolve(), args.runtime.resolve()
     require(source == ROOT, 'Execute the qualification driver from its own exact source checkout')
     platform = 'windows' if os.name == 'nt' else 'linux'
@@ -202,8 +239,9 @@ def main():
               'runtime': observed, 'executed_source': executed_source,
               'runtime_observation_scope': 'exact committed extension mappings and source-bound native API execution; extracted Windows additionally inspects actual process modules',
               'engine_sha256': digest(args.engine), 'cases_selected': selection, 'cases': [],
+              'qualification_profile': profile,
               'rendered': args.render, 'watchdog_policy': watchdog_identity(),
-              'full_integrated_qualification': 'deferred until owner physical retest',
+              'full_integrated_qualification': admission_scope(selection),
               'physical_owner_accepted': False,
               'script_inputs_sha256': {name: digest(source / name) for name in
                   [*('godot/tests/' + name + '.gd' for name in selection),
@@ -225,6 +263,7 @@ def main():
             selected_environment = case_environment(environment, args.output, name, selection=selection)
             case, raw = execute(argv, source, selected_environment, args.output / (name + '.log'), complex_process_seconds())
             case['name'] = name
+            case['environment_overrides'] = case_overrides(selection, name)
             record['cases'].append(case)
             try:
                 require(case['natural_completion'] and not case['error_or_skip'], 'Engine case failed: ' + name)
@@ -234,8 +273,10 @@ def main():
                 record['failures'].append(str(error))
             print(json.dumps({'name': name, 'returncode': case['returncode'], 'wall_seconds': case['wall_seconds'],
                               'receipt_present': 'receipt' in case}), flush=True)
-    except Exception as error:
-        record['failures'].append(str(error))
+    except BaseException as error:
+        record['failures'].append(type(error).__name__ + ': ' + str(error))
+        if not isinstance(error, Exception):
+            raise
     finally:
         try:
             require(source_custody.verify(source, common.observed_runtime(source, runtime, source / 'godot', platform))

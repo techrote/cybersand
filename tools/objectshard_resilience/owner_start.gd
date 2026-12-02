@@ -12,7 +12,8 @@ var ready_frames: int = 0
 func _initialize() -> void:
 	scene_name = OS.get_environment("CYBERSAND_FINAL_SCENE").trim_prefix("m4-")
 	receipt_path = OS.get_environment("CYBERSAND_PLAYABILITY_OWNER_RECEIPT")
-	if scene_name not in ["tower","owner_tower","resilience_lava","resilience_water","mixed","editing_yard"] \
+	if scene_name not in ["tower","owner_tower","resilience_lava","resilience_water","mixed","editing_yard", \
+		"structural_cut","fragment_garden","granular_release","repeated_destruction","population_12"] \
 		or receipt_path.is_empty() or "--objectshard-m4-workbench" not in OS.get_cmdline_user_args():
 		push_error("OBJECTSHARD_RESILIENCE invalid explicit startup request")
 		quit(2)

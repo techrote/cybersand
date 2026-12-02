@@ -35,19 +35,59 @@ run_focus = focused_driver()
 from support import common, digest, lab, require, write_json
 
 
-def cmd(folder, name, arguments, output, environment):
+def cmd(folder, name, arguments, output, environment, *, working_directory=None, expect_success=True):
     # Preserve CMD's required outer quoting in spaces/parentheses/Unicode paths.
     comspec = os.environ.get('ComSpec', r'C:\Windows\System32\cmd.exe')
     command = '"' + comspec + '" /d /s /c ""' + str(folder / name) + '" ' + arguments + '"'
+    cwd = (output.parent if working_directory is None else working_directory).resolve(strict=True)
+    installation = folder.resolve(strict=True)
+    require(not cwd.is_relative_to(installation) and not installation.is_relative_to(cwd),
+            'Shipped command must be qualified from an unrelated working directory')
     started = time.monotonic()
     with output.open('xb') as stream:
-        code, timed_out = run_focus.bounded_process(command, cwd=folder, env=environment,
+        code, timed_out = run_focus.bounded_process(command, cwd=cwd, env=environment,
                                                    stdout=stream, timeout=600)
-    require(code == 0 and not timed_out, 'Actual shipped CMD failed: ' + name)
+    require(type(code) is int and not timed_out and (code == 0 if expect_success else code != 0),
+            'Actual shipped CMD outcome differs: ' + name)
     raw = output.read_text(encoding='utf-8')
-    require(not run_focus.ERROR.search(raw), 'Actual shipped CMD emitted failure/skip: ' + name)
+    if expect_success:
+        require(not run_focus.ERROR.search(raw), 'Actual shipped CMD emitted failure/skip: ' + name)
     return {'name': name, 'command': command, 'exit_code': code, 'timed_out': timed_out,
+            'expected_success': expect_success, 'working_directory': str(cwd),
             'wall_seconds': time.monotonic()-started, 'log_sha256': digest(output)}
+
+
+def verify_external_identity(record, actual_manifest_sha256, *, source=None, tree=None, manifest=None):
+    profile = evaluator.manifest_profile(record)
+    if profile == 'admission-closure':
+        require(all(value is not None for value in (source, tree, manifest)),
+                'Closure extraction requires independent source, tree and manifest pins')
+    for name, expected, actual, expression in (
+            ('source', source, record.get('source_commit'), common.HEX40),
+            ('tree', tree, record.get('source_tree'), common.HEX40),
+            ('manifest', manifest, actual_manifest_sha256, common.HEX64)):
+        if expected is not None:
+            require(isinstance(expected, str) and expression.fullmatch(expected) and actual == expected,
+                    'Delivered ' + name + ' differs from its independent pin')
+    return {'source_commit': source, 'source_tree': tree, 'manifest_sha256': manifest,
+            'complete_external_identity': all(value is not None for value in (source, tree, manifest))}
+
+
+def integrity_failure_control(folder, output, environment, working_directory):
+    """Execute the actual delivered verifier against one reversible changed byte."""
+    target = folder / 'READ-ME.md'
+    original = target.read_bytes()
+    before = digest(target)
+    try:
+        target.write_bytes(original + b'\nIndependent integrity negative control.\n')
+        receipt = cmd(folder, 'Verify Evaluator.cmd', '--hosted-smoke', output,
+                      environment, working_directory=working_directory, expect_success=False)
+        require('Changed focused payload: READ-ME.md' in output.read_text(encoding='utf-8'),
+                'Changed payload failed for an unrelated reason')
+    finally:
+        target.write_bytes(original)
+    require(digest(target) == before, 'Negative-control payload restoration failed')
+    return {**receipt, 'control': 'changed_owner_guide', 'restored_sha256': before}
 
 
 def actual_modules(folder, output, environment, manifest):
@@ -89,16 +129,21 @@ def main():
     parser.add_argument('--sha256', required=True)
     parser.add_argument('--base-archive', type=Path)
     parser.add_argument('--target-manifest-sha256')
+    parser.add_argument('--expected-source')
+    parser.add_argument('--expected-tree')
     parser.add_argument('--installation', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     require(os.name == 'nt' and not args.output.exists(), 'Use a fresh independent Windows extraction/evidence directory')
     args.output.mkdir(parents=True)
+    args.output = args.output.resolve()
+    args.installation = args.installation.resolve()
+    working_directory = args.output / 'Unrelated command working directory'
+    working_directory.mkdir()
     result = {'schema': 'objectshard-m4-resilience-extracted-v1', 'status': 'running', 'failures': [],
               'archive_sha256': args.sha256, 'physical_owner_evaluated': False, 'commands': []}
     try:
         if args.base_archive is None:
-            require(args.target_manifest_sha256 is None, 'Target manifest pin belongs to the explicit update route')
             record = evaluator.extract(args.archive, args.installation, args.sha256)
             result['delivery_kind'] = 'complete_archive'
         else:
@@ -112,7 +157,7 @@ def main():
             update_environment.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1')
             result['commands'].append(cmd(update_folder, 'Apply Update.cmd',
                 '"' + str(args.base_archive.resolve()) + '" "' + str(args.installation.resolve()) + '" --no-pause',
-                args.output / 'update-materialization.log', update_environment))
+                args.output / 'update-materialization.log', update_environment, working_directory=working_directory))
             updater_receipts = []
             for line in (args.output / 'update-materialization.log').read_text(encoding='utf-8').splitlines():
                 try:
@@ -138,16 +183,24 @@ def main():
                           base_archive_sha256=evaluator_update.BASE_ARCHIVE_SHA256)
         result.update(source_commit=record['source_commit'], source_tree=record['source_tree'],
                       manifest_sha256=digest(args.installation / evaluator.MANIFEST))
+        profile = evaluator.manifest_profile(record)
+        _, _, selection = evaluator.qualification_settings(profile)
+        result['qualification_profile'] = profile
+        result['external_identity'] = verify_external_identity(record, result['manifest_sha256'],
+            source=args.expected_source, tree=args.expected_tree, manifest=args.target_manifest_sha256)
         environment = common.selected_environment(lab.dependency_environment(args.installation))
         environment.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1')
         result['commands'].append(cmd(args.installation, 'Verify Evaluator.cmd', '--hosted-smoke',
-            args.output / 'verify.log', environment))
-        for name, scene in evaluator.COMMANDS.items():
-            if scene not in ('ordinary', 'resilience_lava', 'resilience_water', 'tower', 'owner_tower'): continue
+            args.output / 'verify.log', environment, working_directory=working_directory))
+        if profile == 'admission-closure':
+            result['integrity_negative_control'] = integrity_failure_control(args.installation,
+                args.output / 'changed-guide-verifier.log', environment, working_directory)
+        for name, scene in evaluator.commands_for_profile(profile).items():
+            if profile == 'resilience' and scene not in ('ordinary', 'resilience_lava', 'resilience_water', 'tower', 'owner_tower'): continue
             before = set((args.installation / 'diagnostics').glob('*/owner-ready.json'))
             result['commands'].append(cmd(args.installation, name,
                 '--hosted-smoke --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3_angle',
-                args.output / (scene + '.log'), environment))
+                args.output / (scene + '.log'), environment, working_directory=working_directory))
             after = set((args.installation / 'diagnostics').glob('*/owner-ready.json'))
             added = after - before
             require(len(added) == 1, 'Missing/ambiguous real startup receipt: ' + scene)
@@ -167,23 +220,26 @@ def main():
         # shipped runtime, shipped Python and shipped engine in this fresh tree.
         python = args.installation / 'dependencies/python/python.exe'
         runner = args.installation / 'source/tools/objectshard_resilience/run_focus.py'
+        profile_flags = ['--admission-closure'] if profile == 'admission-closure' else []
         with (args.output / 'independent-focus.log').open('xb') as stream:
             code, timed_out = run_focus.bounded_process([str(python), str(runner), '--source', str(args.installation / 'source'),
                 '--runtime', str(args.installation / 'provenance/windows'), '--engine', str(args.installation / evaluator.base.CONSOLE),
-                '--output', str(args.output / 'independent-focus'), '--render'], cwd=args.installation,
+                '--output', str(args.output / 'independent-focus'), '--render', *profile_flags], cwd=working_directory,
                 env=environment, stdout=stream, timeout=3600)
         require(code == 0 and not timed_out, 'Actual extracted focused assertions failed')
         result['independent_focused'] = run_focus.verify(args.output / 'independent-focus', args.installation / 'source',
-                                                       args.installation / 'provenance/windows', 'windows')
+                                                       args.installation / 'provenance/windows', 'windows', selection=selection)
         result['commands'].append(cmd(args.installation, 'Collect Results.cmd', '--hosted-smoke',
-            args.output / 'collect.log', environment))
+            args.output / 'collect.log', environment, working_directory=working_directory))
         result['collected_archives'] = [{'name': p.name, 'sha256': digest(p), 'bytes': p.stat().st_size}
                                        for p in args.installation.glob('ObjectShard-results-*.zip')]
         require(len(result['collected_archives']) == 1, 'Actual delivered diagnostics collector did not create one result')
         evaluator.verify(args.installation, pristine=False, execute_tools=True)
         result['payload_after_execution'] = 'all original authenticated bytes unchanged'
-    except Exception as error:
-        result['failures'].append(str(error))
+    except BaseException as error:
+        result['failures'].append(type(error).__name__ + ': ' + str(error))
+        if not isinstance(error, Exception):
+            raise
     finally:
         result['status'] = 'failed' if result['failures'] else 'passed'
         write_json(args.output / 'EXTRACTED-QUALIFICATION.json', result)
