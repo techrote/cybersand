@@ -69,11 +69,6 @@ func combined_weather() -> bool:
 	var sampled_before: Dictionary = weather.sample(Vector2(245,136))
 	if not await persistence(): return false
 	var after: Dictionary = ui.pixel_flight.weather.snapshot()
-	if not Values.equivalent(before,after):
-		var before_file := FileAccess.open("user://aerogenesis-weather-before.json",FileAccess.WRITE)
-		if before_file!=null: before_file.store_string(JSON.stringify(before,"",true,true)); before_file.close()
-		var after_file := FileAccess.open("user://aerogenesis-weather-after.json",FileAccess.WRITE)
-		if after_file!=null: after_file.store_string(JSON.stringify(after,"",true,true)); after_file.close()
 	check(Values.equivalent(before,after),"actual Workbench save/reopen retains bounded weather state")
 	var sampled_after: Dictionary = ui.pixel_flight.weather.sample(Vector2(245,136))
 	check(Vector2(sampled_before.wind).distance_to(sampled_after.wind)<0.00001,"reopened ordinary environment samples identical air")
