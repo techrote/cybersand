@@ -325,6 +325,62 @@ transport, slope-capacity, aquatic handling or owner-GPU performance claim.
 
 ## Executable qualification
 
+`test_mechanogenesis_journey.gd` continues the ordinary 8192×1024 Expedition
+through its first 3,440 cells, including PackedEarth works, a deep Sand basin,
+the second loose bank, an uphill sand face and a Stone ridge. Every turn uses
+the ordinary Machinery runtime. Pump changes the real supported strut geometry;
+successive finite terrain winches supply recovery where driving alone stalls.
+The [development record](journey-recovery-development.json) retains the second
+bank and subsequent grade failures rather than flattening those challenges.
+
+The route starts at x160 and crouches across x320–500, then again across
+x2300–3000. Near x2392, the forward/downward winch cast reaches actual firm
+ground at approximately (2522, 827). It releases after the machine passes x2480.
+On the following climb, forward/upward casts reach the actual rocky slope. With
+the keyboard's full reel command the observed machine anchors near x2751 and
+again near x2833, releasing after it approaches within 35 horizontal cells of
+each actual attachment. The native surface remains mutable and the existing finite
+force, power, friction and attachment reach bounds remain unchanged. No native
+cell painting or admitted-body pose changes occur during this journey.
+
+**Operator procedure:** hold **D** to drive and **Ctrl** to crouch over the loose
+banks. If movement stalls, aim at visible firm ground ahead and press **C** to
+deploy the powered winch. Hold **V** to retract while continuing to drive; press
+**C** again to release before reaching the attachment. On the uphill sand face,
+aim gently upward toward the rocky support and repeat when needed. **X** deploys
+the passive anchor and does not substitute for the powered C/V operation.
+
+The full-keyboard development sample completes 6,199 coupled turns and reaches
+x3600.35 before stopping to save. Three actual recoveries move the machine
+89.32, 82.75 and 73.44 cells respectively; the largest recorded tether force is
+324.65 model units and powered-reel demand is 5,194.47 against ratings of 12,000
+and 60,000. The route conservatively relocates 7,793 native cells, uses at most
+12 contact queries and 17,034 terrain examinations per turn, and retains 3,560
+sparse history entries within 1,507,328 allocated history bytes. These values
+describe the frozen development source recorded with the fixture, not owner
+hardware timing or a claim that full power is necessary for every recovery.
+
+The fixture audits exact native/Rapier/semantic progress, conservative moves,
+local recovery protection, per-station friction, absent-contact force refusal,
+the twelve-query Scout bound and bounded sparse history. It captures the
+far-route native and mechanical state, reconstructs it, waits for an actual
+scene-frame boundary, checks the first resumed physical turn against the saved
+far-route position, then drives farther and retires all actual owners. Native
+and sparse-soil bytes must survive exactly. `CYBERSAND_MECHANOGENESIS_JOURNEY_SAVE`
+optionally writes the ordinary `.pxt` continuation for application inspection;
+it does not create a separate save format.
+
+The first development version exposed a test-premise error as well as the
+already identified reconstruction defect: synchronous backend observations
+matched x3600, but a later scene flush returned the machine to its construction
+pose near x160. Measuring resumed travel from that unchecked new origin gave a
+misleading green receipt. That receipt is explicitly rejected in the retained
+record. The final fixture compares every continuation stage with the original
+saved far-route pose and consumes the principal's scene-node reconstruction
+correction. A successful journey does not imply completion of the remaining
+8,192-cell map, loaded grade capacity, aquatic operation or owner handling
+acceptance.
+
 `godot/tests/pixeltanks/test_mechanogenesis_locomotion.gd` requires the selected
 real Rapier backend. It runs matched grade/load/material cases, the under-rated
 brake negative, support wake, offset-COM transport, ordinary vehicle manoeuvres,
@@ -359,6 +415,7 @@ godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltan
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_surface_frames.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_soil_mobility.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_catalogue.gd
+godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_journey.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_tracks.gd
 godot --headless --audio-driver Dummy --path godot --script res://track_lab/tests/test_raycast_track.gd
 ```
@@ -369,6 +426,7 @@ Set `CYBERSAND_MECHANOGENESIS_BALLAST_REPORT` for the finite-stock receipt.
 Set `CYBERSAND_MECHANOGENESIS_SURFACE_REPORT` for the native surface/route receipt.
 Set `CYBERSAND_MECHANOGENESIS_SOIL_MOBILITY_REPORT` for material-bed mobility and the explicit loaded-Sand stopping limit.
 Set `CYBERSAND_MECHANOGENESIS_CATALOGUE_REPORT` for the actual ordinary vehicle-family fixture.
+Set `CYBERSAND_MECHANOGENESIS_JOURNEY_REPORT` for the continuous route, physical recovery and far-route continuity receipt.
 The principal's final source-bound campaign owns platform and combined results.
 The surface-frame specimen establishes its bounded combined route and native
 relocations. Local component evidence does not establish native platform parity,
