@@ -1,0 +1,235 @@
+name: Rapier production historical corpus and matched coupled evidence
+
+on:
+  push:
+    branches: [integration/rapier-production-convergence-002]
+    paths:
+      - 'tools/rapier_production/runtime-selection.json'
+      - '.github/workflows/rapier-production-campaigns.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: rapier-production-campaigns-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  BASELINE_SOURCE: '7b991938a2b66e3d82e062873eac654eada02282'
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare exact Godot and accepted-main application source
+        id: engine
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          git worktree add --detach "$RUNNER_TEMP/rapier-production-main" "$BASELINE_SOURCE"
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/rapier-production-campaigns').resolve()
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          selection = json.loads(Path('tools/rapier_production/runtime-selection.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+              env.write('BACKEND_BUILD_SOURCE=' + selection['platforms']['linux']['backend']['source'] + '\n')
+          PYENGINE
+      - name: Bind selected control libraries in both actual source checkouts
+        id: lfs
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-production-campaigns/candidate-lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          python tools/ci/materialize_lfs.py --root "$RUNNER_TEMP/rapier-production-main" \
+            --expected-source "$BASELINE_SOURCE" --output build/rapier-production-campaigns/baseline-lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+      - name: Fetch exact original cumulative runtime archives
+        id: candidates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection tools/rapier_production/runtime-selection.json --platform linux --output build/rapier-production-campaigns/candidates
+      - name: Measure five source-labelled configurations on this otherwise idle hosted job
+        id: performance
+        continue-on-error: true
+        run: |
+          python tools/rapier_production/run_coupled_matrix.py \
+            --baseline-root "$RUNNER_TEMP/rapier-production-main" --expected-baseline "$BASELINE_SOURCE" \
+            --rapier-build build/rapier-production-campaigns/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-campaigns/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --godot "$GODOT_BIN" \
+            --profile-set full --workers 1 4 --ordering interleaved --repetitions 4 \
+            --wall-budget 6300 --output build/rapier-production-campaigns/coupled
+      - name: Execute unchanged complete applicable direct corpus and negative controls
+        id: direct
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-campaigns/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-campaigns/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter direct --suite corpus --bodies 32 --repeat 1 \
+            --output build/rapier-production-campaigns/direct
+      - name: Execute unchanged complete applicable owned corpus and negative controls
+        id: owned
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-campaigns/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-campaigns/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter owned --suite corpus --bodies 32 --repeat 1 \
+            --output build/rapier-production-campaigns/owned
+      - name: Independently gate complete evidence while retaining physical failures
+        if: always() && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/inspect_hosted_campaigns.py \
+            --matrix build/rapier-production-campaigns/coupled \
+            --campaign build/rapier-production-campaigns/direct --campaign build/rapier-production-campaigns/owned \
+            --expected-source "$GITHUB_SHA" --output build/rapier-production-campaigns/evidence-integrity.json
+      - name: Append fresh counterparts without changing any historical verdict
+        if: always() && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/audit_candidate_campaigns.py \
+            --candidate build/rapier-production-campaigns/direct --candidate build/rapier-production-campaigns/owned \
+            --output build/rapier-production-campaigns/historical-dispositions.json
+      - name: Preserve original receipts, full timing distributions and runtime archives
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-campaigns-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/rapier-production-campaigns/
+            !build/rapier-production-campaigns/direct/project/
+            !build/rapier-production-campaigns/owned/project/
+          retention-days: 90
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare exact Godot and accepted-main application source
+        id: engine
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          git worktree add --detach "$RUNNER_TEMP/rapier-production-main" "$BASELINE_SOURCE"
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/rapier-production-campaigns').resolve()
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          selection = json.loads(Path('tools/rapier_production/runtime-selection.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+              env.write('BACKEND_BUILD_SOURCE=' + selection['platforms']['windows']['backend']['source'] + '\n')
+          PYENGINE
+      - name: Bind selected control libraries in both actual source checkouts
+        id: lfs
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-production-campaigns/candidate-lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+          python tools/ci/materialize_lfs.py --root "$RUNNER_TEMP/rapier-production-main" \
+            --expected-source "$BASELINE_SOURCE" --output build/rapier-production-campaigns/baseline-lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      - name: Fetch exact original cumulative runtime archives
+        id: candidates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection tools/rapier_production/runtime-selection.json --platform windows --output build/rapier-production-campaigns/candidates
+      - name: Measure five source-labelled configurations on this otherwise idle hosted job
+        id: performance
+        continue-on-error: true
+        run: |
+          python tools/rapier_production/run_coupled_matrix.py \
+            --baseline-root "$RUNNER_TEMP/rapier-production-main" --expected-baseline "$BASELINE_SOURCE" \
+            --rapier-build build/rapier-production-campaigns/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-campaigns/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --godot "$GODOT_BIN" \
+            --profile-set full --workers 1 4 --ordering interleaved --repetitions 4 \
+            --wall-budget 6300 --output build/rapier-production-campaigns/coupled
+      - name: Execute unchanged complete applicable direct corpus and negative controls
+        id: direct
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-campaigns/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-campaigns/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter direct --suite corpus --bodies 32 --repeat 1 \
+            --output build/rapier-production-campaigns/direct
+      - name: Execute unchanged complete applicable owned corpus and negative controls
+        id: owned
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-campaigns/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-campaigns/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter owned --suite corpus --bodies 32 --repeat 1 \
+            --output build/rapier-production-campaigns/owned
+      - name: Independently gate complete evidence while retaining physical failures
+        if: always() && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/inspect_hosted_campaigns.py \
+            --matrix build/rapier-production-campaigns/coupled \
+            --campaign build/rapier-production-campaigns/direct --campaign build/rapier-production-campaigns/owned \
+            --expected-source "$GITHUB_SHA" --output build/rapier-production-campaigns/evidence-integrity.json
+      - name: Append fresh counterparts without changing any historical verdict
+        if: always() && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/audit_candidate_campaigns.py \
+            --candidate build/rapier-production-campaigns/direct --candidate build/rapier-production-campaigns/owned \
+            --output build/rapier-production-campaigns/historical-dispositions.json
+      - name: Preserve original receipts, full timing distributions and runtime archives
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-campaigns-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/rapier-production-campaigns/
+            !build/rapier-production-campaigns/direct/project/
+            !build/rapier-production-campaigns/owned/project/
+          retention-days: 90
+          if-no-files-found: error
+
