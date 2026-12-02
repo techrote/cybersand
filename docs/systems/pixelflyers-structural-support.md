@@ -1,0 +1,88 @@
+---
+title: PixelFlyers authored structural support
+status: Current
+document-kind: contract
+scope: Aircraft-local support topology and regional functional observations in Aerogenesis II
+canonical-for: [pixelflyers-structural-support]
+last-reviewed: 2026-12-02
+related-documents: [pixelflyers.md, pixelflyers-flight.md, pixelflyers-mass-properties.md]
+---
+
+# PixelFlyers authored structural support
+
+Aerogenesis II selectively adopts the separate material-adjacency, structural
+support and control-linkage value contracts from AIRFRAME-DESTRUCTION-LAB-001,
+frozen donor `91bf50c5aacf6b1bb03afe262fd7c210b0fee6b4`. It applies the bounded
+support-projection algorithm inside the existing native `aircraft::Structure`
+owner. There is no second mutable material store, structural simulator, flight
+force owner or scheduler.
+
+## Authority and reconstruction
+
+The existing material cells continue to determine exact collision rectangles,
+mass, centre of mass, inertia, pending parcels and custody ledgers. Authored
+support roles, bindings and anchor indices annotate those cells. Revisions
+rebuild material connectivity and then project support through anchor-connected
+spars/ribs/core/engine cells. Skin and control-linkage cells follow their explicit
+support bindings. A skin bridge can preserve material connectivity while failing
+to transmit a severed spar's support; a broken linkage can disable control while
+its tail remains visibly present and supported.
+
+The native API `configure_support` is an explicit authoring transaction. Roles,
+bindings, anchors and regional root/linkage endpoints are validated before
+replacement. Cycles, invalid endpoints, duplicate anchors and excess capacity
+refuse without changing the accepted state. Annotating a structure adds no
+material, physical mass or collider. Geometry and support share one revision.
+
+New standard catalogue aircraft receive explicit spar/rib and control-chain
+metadata through `support_authoring.gd`. It recognizes the retained 48-by-24
+catalogue region layouts; arbitrary authored structures are not silently assigned
+that topology. Metadata is generated only at construction, never repaired after
+damage. A removed supporting cell is not automatically replaced by a nearby cell.
+
+Version-two aircraft-local state persists the support metadata and reconstructs
+all derived values. Existing version-one snapshots remain accepted under their
+original occupancy-based semantics; loading an older save does not silently
+reinterpret its construction. Version-one state carrying support metadata refuses.
+This is an aircraft-local state extension, not a replacement world save format.
+
+## Regional values and physical consumers
+
+| Value | Meaning |
+|---|---|
+| `area_fraction` | Present material count divided by originally authored regional count |
+| `attached_fraction` | Regional material still in the principal material component divided by authored count |
+| `supported_fraction` | Attached material with an intact authored support path divided by authored count |
+| `center` | Supported regional centroid when support exists; retained centroid otherwise |
+| `drag_center` | Attached regional centroid, independently available to the flight owner |
+| `root_connected` | The region's authored structural root retains support |
+| `linkage_connected` | Its authored control endpoint retains an intact support chain |
+| `control_authority` | Supported fraction when root and linkage are functional; otherwise zero |
+
+All fractions are bounded to zero through one. Native snapshots report
+`control_authority_source = native_support_topology` for the new topology. The
+historical tail-occupancy proxy remains explicitly named only for version-one
+state. The existing flight evaluator consumes the copied values; this native
+projection creates no aerodynamic forces. A global propulsion fraction uses
+supported functional propulsion regions. The intact catalogue remains at full
+support and authority without changing its original geometry or mass.
+
+Extraction clips support metadata to matter actually transferred into each child.
+Severed bindings and parent anchors are not regenerated. Unadmitted separated
+components remain owned and collision represented, but no longer contribute
+parent supported lift or functional propulsion. Existing body and proxy capacity,
+preparation, native World placement and ownership contracts still apply.
+
+## Capacity and limitations
+
+The existing 4,096-cell, 64-cell-side, 16-region, 128-rectangle and eight-fragment
+limits remain. Support traversal is bounded by the aircraft-local roster and
+cached on geometry revisions; unchanged reads perform no topology scan. This is
+an authored planar connectivity abstraction, not calibrated elasticity, fatigue,
+finite-element stress or three-dimensional airframe analysis.
+
+Native regression covers occupied-but-unsupported surfaces, linkage loss,
+independent engine support, fragment clipping, reconstruction, invalid support
+and unchanged mass/collider properties. Actual flight forces, coupled physical
+motion and source-bound Linux/Windows packaging require their separate integrated
+gates. Draft/HOLD and owner physical acceptance remain unchanged.

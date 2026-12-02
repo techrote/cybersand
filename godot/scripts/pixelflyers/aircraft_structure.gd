@@ -4,6 +4,7 @@ extends RefCounted
 ## authoritative mutable cell array. Geometry changes are explicit transactions;
 ## the host reconstructs masks/colliders at its existing safe owner boundary.
 const INTERFACE_VERSION: int = 1
+const SupportAuthoring = preload("res://scripts/pixelflyers/support_authoring.gd")
 const MAX_CELLS: int = 4096
 const MAX_RECTANGLES: int = 128
 const BALLAST_SIZE := Vector2i(4,4)
@@ -23,9 +24,22 @@ func configure(size: Vector2i, cells: PackedByteArray, regions: Array, mass_scal
 	var candidate: RefCounted = ClassDB.instantiate("CyberAircraftStructure")
 	var result: Dictionary = candidate.call("configure", size, cells, regions, mass_scale)
 	if bool(result.get("accepted", false)):
+		var topology: Dictionary = SupportAuthoring.catalogue(size,cells,regions)
+		if not topology.is_empty():
+			if not candidate.has_method(&"configure_support"):
+				return {"accepted":false,"reason":"native_support_topology_unavailable"}
+			result = candidate.call("configure_support",topology)
+	if bool(result.get("accepted", false)):
 		_native = candidate
 		_invalidate()
 	return result
+
+
+func configure_support(topology: Dictionary) -> Dictionary:
+	if _native == null: return _unconfigured()
+	if not _native.has_method(&"configure_support"):
+		return {"accepted":false,"reason":"native_support_topology_unavailable"}
+	return _native.call("configure_support",topology)
 
 
 func restore(state: Dictionary) -> Dictionary:
@@ -66,9 +80,11 @@ func mechanical_state() -> Dictionary:
 		"geometry_rebuilds", "geometry_update_us", "contact_probe_count", "mass_balance_error", "cell_balance_error"]:
 		if _snapshot.has(key):
 			result[key] = _snapshot[key]
-	# Preflight proxy: the existing fixed-wing catalogue has a real native tail
-	# region, but no authored control-linkage graph. No tail mapping => preserve
-	# the original game torque. #833 support/linkage values can replace this seam.
+	for key: String in ["support_topology","control_authority","control_authority_source"]:
+		if _snapshot.has(key): result[key] = _snapshot[key]
+	# Version-one saves retain their named historical proxy. Fresh catalogue
+	# structures use the authoritative support/linkage topology instead.
+	if bool(_snapshot.get("support_topology",false)): return result.duplicate(true)
 	for surface: Dictionary in result.get("aerodynamic_surfaces", []):
 		if surface.id == "tail" and int(surface.get("authored_cells", 0)) > 0:
 			result["control_authority"] = float(surface.area_fraction)

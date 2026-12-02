@@ -61,7 +61,9 @@ Authored regions modify distributed aerodynamic area and force application using
 remaining material. Detached connected regions can become independent native
 material-backed actors with inherited point velocity and angular velocity.
 Extraction is bounded by actor, body and proxy capacity. Unextracted material
-retains its owner.
+retains its owner. Aerogenesis II adds [authored support and control-linkage
+topology](pixelflyers-structural-support.md) within that same native material owner;
+version-one imports retain their historical occupancy semantics.
 
 Ballast is a real four-by-four material mass at its authored rack. Composition
 uses the same local centre and inertia as eventual detachment. Drop Weight must

@@ -7,6 +7,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <span>
 #include <string>
 #include <utility>
@@ -24,6 +25,20 @@ inline constexpr std::size_t kMaximumRectangles = 128;
 inline constexpr std::size_t kMaximumPending = 8192;
 inline constexpr std::size_t kMaximumFragments = 8;
 inline constexpr std::uint64_t kMaximumSerial = 9'007'199'254'740'991ULL;
+inline constexpr std::uint16_t kNoSupportCell = std::numeric_limits<std::uint16_t>::max();
+// Selectively adopted from AIRFRAME-DESTRUCTION-LAB-001 (#833): material
+// adjacency, load-bearing connectivity and authored control/support bindings
+// are different relationships. These values annotate THIS material owner;
+// there is no independently evolving airframe cell store or force solver.
+enum class SupportRole : std::uint8_t { Empty, Skin, Spar, Rib, Linkage, Core, Engine, Payload, Gear };
+struct SupportTopology {
+    std::vector<std::uint8_t> roles;
+    std::vector<std::uint16_t> bindings, anchors;
+};
+[[nodiscard]] inline bool load_bearing(SupportRole role) noexcept {
+    return role == SupportRole::Spar || role == SupportRole::Rib || role == SupportRole::Core ||
+        role == SupportRole::Engine || role == SupportRole::Payload || role == SupportRole::Gear;
+}
 struct Point { double x = 0, y = 0; };
 struct Rect { int x = 0, y = 0, width = 0, height = 0; };
 enum class RegionKind : std::uint8_t { Structure, Aerodynamic, Propulsion, Compartment };
@@ -33,6 +48,7 @@ struct Region {
     Rect bounds;
     // Retained across fragment ownership; never regain a whole wing.
     std::uint32_t authored_cells = 0;
+    std::uint16_t root = kNoSupportCell, linkage = kNoSupportCell;
 };
 struct RegionState {
     Region definition;
@@ -40,6 +56,10 @@ struct RegionState {
     double area_fraction = 0;
     Point center;
     bool breached = false;
+    std::uint32_t supported_cells = 0, attached_cells = 0;
+    double supported_fraction = 0, attached_fraction = 0, control_authority = 0;
+    Point drag_center;
+    bool root_connected = false, linkage_connected = false;
 };
 struct Parcel { std::uint64_t serial = 0; std::uint16_t index = 0; Material material = Material::Empty; };
 struct Component { std::vector<std::uint16_t> cells; double mass = 0; Point center; };
@@ -54,6 +74,8 @@ struct Geometry {
     std::vector<std::uint8_t> exterior_surface;
     std::vector<ContactProbe> contact_probes;
     std::size_t primary_component = 0;
+    bool support_topology = false;
+    std::vector<std::uint8_t> supported, attached;
 };
 struct Result {
     bool accepted = false;
@@ -73,6 +95,7 @@ struct State {
     std::uint64_t revision = 0, next_serial = 1;
     std::uint64_t released_cells = 0, detached_cells = 0, converted_void_cells = 0;
     double released_mass = 0, detached_mass = 0, converted_mass_delta = 0;
+    SupportTopology support;
 };
 
 class Structure final {
@@ -122,6 +145,21 @@ public:
         candidate.cells.assign(cells.begin(), cells.end());
         candidate.original_cells = candidate.cells;
         candidate.regions = std::move(regions); candidate.revision = 1;
+        return restore(std::move(candidate));
+    }
+
+    // Explicit authoring transaction. Support metadata adds no material, mass
+    // or collider and is reconstructed along with the existing state.
+    Result configure_support(SupportTopology topology, std::span<const Region> regions) {
+        if (!configured_ || regions.size() != state_.regions.size()) return refuse("invalid_support_regions");
+        if (state_.revision >= kMaximumSerial) return refuse("serial_exhausted");
+        auto candidate = state_;
+        candidate.version = 2; candidate.support = std::move(topology); ++candidate.revision;
+        for (std::size_t i = 0; i < regions.size(); ++i) {
+            if (regions[i].id != candidate.regions[i].id) return refuse("invalid_support_region_identity");
+            candidate.regions[i].root = regions[i].root;
+            candidate.regions[i].linkage = regions[i].linkage;
+        }
         return restore(std::move(candidate));
     }
 
@@ -259,8 +297,29 @@ public:
             std::vector<std::uint8_t> cells(remaining.size(), 0);
             for (const auto index : component.cells) { cells[index] = remaining[index]; remaining[index] = 0; }
             Structure fragment;
-            const auto result = fragment.configure(state_.width, state_.height, cells, state_.regions, state_.mass_scale);
-            if (!result.accepted) return {};
+            auto fragment_regions = state_.regions;
+            for (auto& region : fragment_regions) { region.root = kNoSupportCell; region.linkage = kNoSupportCell; }
+            if (!fragment.configure(state_.width, state_.height, cells, fragment_regions, state_.mass_scale).accepted) return {};
+            if (state_.version == 2) {
+                // The child inherits authored support only for the matter it
+                // actually receives. Parent anchors and severed bindings do not
+                // regenerate, so disconnected machinery cannot regain power.
+                SupportTopology support;
+                support.roles.assign(cells.size(), 0);
+                support.bindings.assign(cells.size(), kNoSupportCell);
+                for (std::size_t i = 0; i < cells.size(); ++i) if (cells[i]) {
+                    support.roles[i] = state_.support.roles[i];
+                    const auto target = state_.support.bindings[i];
+                    if (target != kNoSupportCell && cells[target]) support.bindings[i] = target;
+                }
+                for (const auto anchor : state_.support.anchors) if (cells[anchor]) support.anchors.push_back(anchor);
+                for (std::size_t i = 0; i < fragment_regions.size(); ++i) {
+                    const auto& source = state_.regions[i];
+                    if (source.root != kNoSupportCell && cells[source.root]) fragment_regions[i].root = source.root;
+                    if (source.linkage != kNoSupportCell && cells[source.linkage]) fragment_regions[i].linkage = source.linkage;
+                }
+                if (!fragment.configure_support(std::move(support), fragment_regions).accepted) return {};
+            }
             detached_mass += fragment.geometry_.mass; detached_cells += fragment.geometry_.occupied_cells;
             fragments.push_back(std::move(fragment));
         }
@@ -291,7 +350,7 @@ private:
         return valid_material(value) && (value == 0 || material_definition(static_cast<Material>(value)).state == MaterialState::Solid);
     }
     [[nodiscard]] static std::string validate_state(const State& state) {
-        if (state.version != 1 || state.width < 1 || state.height < 1 || state.width > kMaximumSide || state.height > kMaximumSide ||
+        if ((state.version != 1 && state.version != 2) || state.width < 1 || state.height < 1 || state.width > kMaximumSide || state.height > kMaximumSide ||
             state.cells.size() != std::size_t(state.width) * state.height || state.original_cells.size() != state.cells.size() ||
             state.cells.size() > kMaximumCells) return "invalid_dimensions_or_version";
         if (!std::isfinite(state.mass_scale) || state.mass_scale < 1e-9 || state.mass_scale > .01) return "invalid_mass_scale";
@@ -304,11 +363,50 @@ private:
         for (std::size_t i = 0; i < state.cells.size(); ++i)
             if (state.cells[i] && !state.original_cells[i]) return "material_outside_authored_structure";
         for (const auto cell : state.original_cells) if (!structure_material(cell)) return "invalid_original_material";
+        if (state.version == 1) {
+            if (!state.support.roles.empty() || !state.support.bindings.empty() || !state.support.anchors.empty())
+                return "legacy_support_metadata";
+        } else {
+            if (state.support.roles.size() != state.cells.size() || state.support.bindings.size() != state.cells.size() ||
+                state.support.anchors.size() > kMaximumRegions) return "support_capacity";
+            std::vector<std::uint8_t> seen(state.cells.size(), 0);
+            for (std::size_t i = 0; i < state.cells.size(); ++i) {
+                const auto role = static_cast<SupportRole>(state.support.roles[i]);
+                const auto target = state.support.bindings[i];
+                if (state.support.roles[i] > static_cast<std::uint8_t>(SupportRole::Gear) ||
+                    (state.original_cells[i] != 0) != (role != SupportRole::Empty)) return "invalid_support_role";
+                if (target != kNoSupportCell && (target >= state.cells.size() || !state.original_cells[target] ||
+                    !state.original_cells[i] || target == i || load_bearing(role))) return "invalid_support_binding";
+            }
+            for (const auto anchor : state.support.anchors) {
+                if (anchor >= state.cells.size() || !state.original_cells[anchor] || seen[anchor] ||
+                    !load_bearing(static_cast<SupportRole>(state.support.roles[anchor]))) return "invalid_support_anchor";
+                seen[anchor] = 1;
+            }
+            // Only bindings on non-load-bearing cells are followed. A
+            // physically present skin bridge is not a replacement spar.
+            seen.assign(state.cells.size(), 0);
+            std::vector<std::uint16_t> path;
+            for (std::size_t seed = 0; seed < state.cells.size(); ++seed) {
+                if (!state.original_cells[seed] || seen[seed]) continue;
+                path.clear(); auto cursor = static_cast<std::uint16_t>(seed);
+                while (cursor != kNoSupportCell && !load_bearing(static_cast<SupportRole>(state.support.roles[cursor]))) {
+                    if (seen[cursor] == 1) return "cyclic_support_binding";
+                    if (seen[cursor] == 2) break;
+                    seen[cursor] = 1; path.push_back(cursor); cursor = state.support.bindings[cursor];
+                }
+                for (const auto index : path) seen[index] = 2;
+                if (cursor != kNoSupportCell) seen[cursor] = 2;
+            }
+        }
         for (std::size_t i = 0; i < state.regions.size(); ++i) {
             const auto& region = state.regions[i];
             if (region.id.empty() || region.id.size() > 64 || region.authored_cells > kMaximumCells || static_cast<int>(region.kind) > static_cast<int>(RegionKind::Compartment) ||
                 !valid_rect(region.bounds, true, state.width, state.height)) return "invalid_region";
             for (std::size_t j = 0; j < i; ++j) if (state.regions[j].id == region.id) return "duplicate_region";
+            for (const auto endpoint : {region.root, region.linkage})
+                if (endpoint != kNoSupportCell && (state.version != 2 || endpoint >= state.cells.size() ||
+                    !state.original_cells[endpoint])) return "invalid_region_support";
         }
         std::vector<std::uint64_t> serials; serials.reserve(state.pending.size());
         std::vector<std::uint16_t> pending_indices; pending_indices.reserve(state.pending.size());
@@ -426,9 +524,49 @@ inline Geometry Structure::build_geometry(const std::vector<std::uint8_t>& cells
     for (std::size_t i = 0; i < result.components.size(); ++i) {
         const auto& component = result.components[i];
         if (!anchored && component.cells.size() > largest) { largest = component.cells.size(); result.primary_component = i; }
-        if (std::find(component.cells.begin(), component.cells.end(), anchor) != component.cells.end()) {
+        const bool contains_anchor = state_.version == 2 ?
+            std::any_of(state_.support.anchors.begin(), state_.support.anchors.end(), [&](auto index) {
+                return std::find(component.cells.begin(), component.cells.end(), index) != component.cells.end();
+            }) : std::find(component.cells.begin(), component.cells.end(), anchor) != component.cells.end();
+        if (contains_anchor && !anchored) {
             anchored = true; result.primary_component = i;
         }
+    }
+    // #833's bounded support projection, applied directly to this owner's
+    // current material. Only anchor-connected load-bearing cells transmit
+    // support; skin and linkage follow their explicit authored dependencies.
+    result.support_topology = state_.version == 2;
+    result.supported.assign(cells.size(), 0);
+    result.attached.assign(cells.size(), 0);
+    if (result.support_topology) {
+        auto& attached = result.attached;
+        if (!result.components.empty())
+            for (const auto index : result.components[result.primary_component].cells) attached[index] = 1;
+        queue.clear();
+        for (const auto index : state_.support.anchors) if (attached[index]) {
+            result.supported[index] = 1; queue.push_back(index);
+        }
+        for (std::size_t head = 0; head < queue.size(); ++head) visit_neighbors(queue[head], [&](auto next) {
+            if (attached[next] && !result.supported[next] && load_bearing(static_cast<SupportRole>(state_.support.roles[next]))) {
+                result.supported[next] = 1; queue.push_back(next);
+            }
+        });
+        std::vector<std::uint8_t> known(cells.size(), 0);
+        for (std::size_t i = 0; i < cells.size(); ++i)
+            if (!attached[i] || load_bearing(static_cast<SupportRole>(state_.support.roles[i]))) known[i] = 1;
+        for (std::size_t seed = 0; seed < cells.size(); ++seed) {
+            if (known[seed]) continue;
+            queue.clear(); auto cursor = static_cast<std::uint16_t>(seed);
+            while (cursor != kNoSupportCell && !known[cursor]) {
+                queue.push_back(cursor); cursor = state_.support.bindings[cursor];
+            }
+            const bool supported = cursor != kNoSupportCell && result.supported[cursor];
+            for (const auto index : queue) { result.supported[index] = supported; known[index] = 1; }
+        }
+    } else {
+        // Version-one snapshots retain their established occupancy contract.
+        // They are never silently re-authored during reconstruction.
+        for (std::size_t i = 0; i < cells.size(); ++i) result.supported[i] = result.attached[i] = cells[i] != 0;
     }
     // Exterior empty-space reachability is cached with geometry revisions.
     // A compartment reports breach when its interior reaches that exterior.
@@ -460,22 +598,42 @@ inline Geometry Structure::build_geometry(const std::vector<std::uint8_t>& cells
     for (const auto& region : state_.regions) {
         RegionState observed; observed.definition = region;
         observed.initial_cells = region.authored_cells;
-        Point centroid;
+        Point centroid, supported_centroid, attached_centroid;
         for (int y = region.bounds.y; y < region.bounds.y + region.bounds.height; ++y)
             for (int x = region.bounds.x; x < region.bounds.x + region.bounds.width; ++x) {
                 const auto index = static_cast<std::uint16_t>(y * state_.width + x);
                 if (cells[index]) {
                     ++observed.occupied_cells;
                     const auto point = local_point(index); centroid.x += point.x; centroid.y += point.y;
+                    if (result.attached[index]) {
+                        ++observed.attached_cells;
+                        attached_centroid.x += point.x; attached_centroid.y += point.y;
+                    }
+                    if (result.supported[index]) {
+                        ++observed.supported_cells;
+                        supported_centroid.x += point.x; supported_centroid.y += point.y;
+                    }
                 }
                 if (seen[index]) observed.breached = true;
             }
         observed.area_fraction = observed.initial_cells ?
             std::clamp(double(observed.occupied_cells) / observed.initial_cells, 0., 1.) : 0.;
+        observed.supported_fraction = observed.initial_cells ?
+            std::clamp(double(observed.supported_cells) / observed.initial_cells, 0., 1.) : 0.;
+        observed.attached_fraction = observed.initial_cells ?
+            std::clamp(double(observed.attached_cells) / observed.initial_cells, 0., 1.) : 0.;
+        observed.root_connected = !result.support_topology ||
+            (region.root != kNoSupportCell && result.supported[region.root]);
+        observed.linkage_connected = !result.support_topology || region.linkage == kNoSupportCell || result.supported[region.linkage];
+        observed.control_authority = observed.root_connected && observed.linkage_connected ? observed.supported_fraction : 0.;
         observed.center = observed.occupied_cells ?
             Point{centroid.x / observed.occupied_cells, centroid.y / observed.occupied_cells} :
             Point{region.bounds.x + region.bounds.width * .5 - state_.width * .5,
                 region.bounds.y + region.bounds.height * .5 - state_.height * .5};
+        if (observed.supported_cells && result.support_topology)
+            observed.center = {supported_centroid.x / observed.supported_cells, supported_centroid.y / observed.supported_cells};
+        observed.drag_center = observed.attached_cells ? Point{attached_centroid.x / observed.attached_cells,
+            attached_centroid.y / observed.attached_cells} : observed.center;
         result.regions.push_back(std::move(observed));
     }
     return result;

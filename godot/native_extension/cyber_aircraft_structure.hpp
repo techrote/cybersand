@@ -39,6 +39,26 @@ public:
     Dictionary remove_rect(Rect2i rect) {
         return receipt(owner_.remove_rect({rect.position.x, rect.position.y, rect.size.x, rect.size.y}));
     }
+    Dictionary configure_support(const Dictionary& encoded) {
+        cybersand::aircraft::SupportTopology topology;
+        if (!owner_.configured() || !parse_support(encoded, topology) ||
+            encoded.get("regions", Variant()).get_type() != Variant::ARRAY) return refusal("invalid_support_topology");
+        const Array regions = encoded["regions"];
+        auto definitions = owner_.state().regions;
+        if (regions.size() != static_cast<std::int64_t>(definitions.size())) return refusal("invalid_support_regions");
+        for (std::int64_t i = 0; i < regions.size(); ++i) {
+            if (regions[i].get_type() != Variant::DICTIONARY) return refusal("invalid_support_region");
+            const Dictionary item = regions[i];
+            if (item.get("id", Variant()).get_type() != Variant::STRING ||
+                String(item["id"]) != String::utf8(definitions[static_cast<std::size_t>(i)].id.c_str())) return refusal("invalid_support_region_identity");
+            std::int64_t root = 0, linkage = 0;
+            if (!integer(item.get("root", Variant()), -1, 4095, root) ||
+                !integer(item.get("linkage", Variant()), -1, 4095, linkage)) return refusal("invalid_region_support");
+            definitions[static_cast<std::size_t>(i)].root = support_index(root);
+            definitions[static_cast<std::size_t>(i)].linkage = support_index(linkage);
+        }
+        return receipt(owner_.configure_support(std::move(topology), definitions));
+    }
     Dictionary remove_disc(Vector2 center, double radius) {
         return receipt(owner_.remove_disc({center.x, center.y}, radius));
     }
@@ -142,6 +162,8 @@ public:
         answer["geometry_update_us"] = owner_.last_update_microseconds();
         answer["contact_probe_count"] = static_cast<std::int64_t>(geometry.contact_probes.size());
         answer["primary_component"] = static_cast<std::int64_t>(geometry.primary_component);
+        answer["support_topology"] = geometry.support_topology;
+        answer["supported_cells"] = bytes(geometry.supported);
         Array rectangles, components, regions, surfaces, compartments, render;
         for (const auto& rect : geometry.rectangles) rectangles.append(rectangle(rect, state));
         for (std::size_t i = 0; i < geometry.components.size(); ++i) {
@@ -153,6 +175,7 @@ public:
             components.append(item);
         }
         double propulsion_sum = 0; std::size_t propulsion_count = 0;
+        double control_authority = 1.; bool tail_control = false;
         for (const auto& observed : geometry.regions) {
             Dictionary item;
             item["id"] = String::utf8(observed.definition.id.c_str());
@@ -161,13 +184,27 @@ public:
             item["rect"] = Rect2i(rect.x, rect.y, rect.width, rect.height);
             item["center"] = vector(observed.center);
             item["area_fraction"] = observed.area_fraction;
+            item["supported_fraction"] = observed.supported_fraction;
+            item["supported_cells"] = observed.supported_cells;
+            item["attached_fraction"] = observed.attached_fraction;
+            item["attached_cells"] = observed.attached_cells;
+            item["drag_center"] = vector(observed.drag_center);
+            item["root_connected"] = observed.root_connected;
+            item["linkage_connected"] = observed.linkage_connected;
+            item["control_authority"] = observed.control_authority;
             item["occupied_cells"] = observed.occupied_cells;
             item["authored_cells"] = observed.initial_cells;
             item["breached"] = observed.breached;
             regions.append(item);
             if (observed.definition.kind == RegionKind::Aerodynamic) surfaces.append(item);
             if (observed.definition.kind == RegionKind::Compartment) compartments.append(item);
-            if (observed.definition.kind == RegionKind::Propulsion) { propulsion_sum += observed.area_fraction; ++propulsion_count; }
+            if (observed.definition.kind == RegionKind::Propulsion) {
+                propulsion_sum += geometry.support_topology ? observed.control_authority : observed.area_fraction;
+                ++propulsion_count;
+            }
+            if (observed.definition.id == "tail" && geometry.support_topology) {
+                control_authority = observed.control_authority; tail_control = true;
+            }
         }
         for (int y = 0; y < state.height; ++y) for (int x = 0; x < state.width;) {
             const auto id = state.cells[std::size_t(y) * state.width + x];
@@ -186,6 +223,10 @@ public:
         answer["aerodynamic_surfaces"] = surfaces;
         answer["compartments"] = compartments;
         answer["propulsion_fraction"] = propulsion_count ? propulsion_sum / propulsion_count : 1.;
+        if (geometry.support_topology) {
+            answer["control_authority"] = tail_control ? control_authority : (propulsion_count ? propulsion_sum / propulsion_count : 1.);
+            answer["control_authority_source"] = "native_support_topology";
+        }
         answer["material_runs"] = render;
         return answer;
     }
@@ -211,6 +252,10 @@ public:
             rect.append(region.bounds.x); rect.append(region.bounds.y); rect.append(region.bounds.width); rect.append(region.bounds.height);
             item["id"] = String::utf8(region.id.c_str()); item["kind"] = kind_name(region.kind); item["rect"] = rect;
             item["authored_cells"] = region.authored_cells;
+            if (state.version == 2) {
+                item["root"] = region.root == cybersand::aircraft::kNoSupportCell ? -1 : static_cast<std::int64_t>(region.root);
+                item["linkage"] = region.linkage == cybersand::aircraft::kNoSupportCell ? -1 : static_cast<std::int64_t>(region.linkage);
+            }
             regions.append(item);
         }
         for (const auto& parcel : state.pending) {
@@ -219,13 +264,26 @@ public:
             pending.append(item);
         }
         answer["regions"] = regions; answer["pending"] = pending;
+        if (state.version == 2) {
+            Dictionary support; Array bindings, anchors;
+            support["roles"] = integers(state.support.roles);
+            for (const auto target : state.support.bindings)
+                bindings.append(target == cybersand::aircraft::kNoSupportCell ? -1 : static_cast<std::int64_t>(target));
+            for (const auto anchor : state.support.anchors) anchors.append(static_cast<std::int64_t>(anchor));
+            support["bindings"] = bindings; support["anchors"] = anchors;
+            answer["support"] = support;
+        }
         return answer;
     }
 
     Dictionary restore_state(const Dictionary& encoded) {
         State candidate;
         std::int64_t value = 0;
-        if (!integer(encoded.get("version", Variant()), 1, 1, value)) return refusal("invalid_version");
+        if (!integer(encoded.get("version", Variant()), 1, 2, value)) return refusal("invalid_version");
+        candidate.version = static_cast<std::uint32_t>(value);
+        if (candidate.version == 2 && (encoded.get("support", Variant()).get_type() != Variant::DICTIONARY ||
+            !parse_support(encoded["support"], candidate.support))) return refusal("invalid_support_topology");
+        if (candidate.version == 1 && encoded.has("support")) return refusal("legacy_support_metadata");
         if (encoded.get("size", Variant()).get_type() != Variant::ARRAY) return refusal("invalid_dimensions");
         const Array dimensions = encoded["size"];
         if (dimensions.size() != 2 || !integer(dimensions[0], 1, 64, value)) return refusal("invalid_dimensions");
@@ -271,6 +329,7 @@ protected:
         ClassDB::bind_method(D_METHOD("interface_version"), &CyberAircraftStructure::interface_version);
         ClassDB::bind_method(D_METHOD("get_revision"), &CyberAircraftStructure::get_revision);
         ClassDB::bind_method(D_METHOD("configure", "size", "cells", "regions", "mass_scale"), &CyberAircraftStructure::configure);
+        ClassDB::bind_method(D_METHOD("configure_support", "topology"), &CyberAircraftStructure::configure_support);
         ClassDB::bind_method(D_METHOD("snapshot"), &CyberAircraftStructure::snapshot);
         ClassDB::bind_method(D_METHOD("export_state"), &CyberAircraftStructure::export_state);
         ClassDB::bind_method(D_METHOD("restore_state", "state"), &CyberAircraftStructure::restore_state);
@@ -284,6 +343,28 @@ protected:
         ClassDB::bind_method(D_METHOD("extract_fragments", "maximum", "minimum_cells"), &CyberAircraftStructure::extract_fragments);
     }
 private:
+    static std::uint16_t support_index(std::int64_t value) {
+        return value < 0 ? cybersand::aircraft::kNoSupportCell : static_cast<std::uint16_t>(value);
+    }
+    static bool parse_support(const Dictionary& value, cybersand::aircraft::SupportTopology& output) {
+        if (value.size() != 3 && !(value.size() == 4 && value.has("regions"))) return false;
+        if (!parse_bytes(value.get("roles", Variant()), output.roles) ||
+            value.get("bindings", Variant()).get_type() != Variant::ARRAY ||
+            value.get("anchors", Variant()).get_type() != Variant::ARRAY) return false;
+        const Array bindings = value["bindings"], anchors = value["anchors"];
+        if (bindings.size() > 4096 || anchors.size() > 16) return false;
+        for (std::int64_t i = 0; i < bindings.size(); ++i) {
+            std::int64_t target = 0;
+            if (!integer(bindings[i], -1, 4095, target)) return false;
+            output.bindings.push_back(support_index(target));
+        }
+        for (std::int64_t i = 0; i < anchors.size(); ++i) {
+            std::int64_t anchor = 0;
+            if (!integer(anchors[i], 0, 4095, anchor)) return false;
+            output.anchors.push_back(static_cast<std::uint16_t>(anchor));
+        }
+        return true;
+    }
     static Vector2 vector(cybersand::aircraft::Point point) { return Vector2(point.x, point.y); }
     static PackedByteArray bytes(const std::vector<std::uint8_t>& values) {
         PackedByteArray result; result.resize(static_cast<std::int64_t>(values.size()));
@@ -357,6 +438,12 @@ private:
                 std::int64_t count = 0;
                 if (!integer(value["authored_cells"], 0, 4096, count)) return false;
                 region.authored_cells = static_cast<std::uint32_t>(count);
+            }
+            if (value.has("root") || value.has("linkage")) {
+                std::int64_t root = 0, linkage = 0;
+                if (!integer(value.get("root", -1), -1, 4095, root) ||
+                    !integer(value.get("linkage", -1), -1, 4095, linkage)) return false;
+                region.root = support_index(root); region.linkage = support_index(linkage);
             }
             output.push_back(std::move(region));
         }

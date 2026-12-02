@@ -183,6 +183,86 @@ void cached_contacts_and_preview() {
     check_exact(owner);
 }
 
+Structure supported_fixture() {
+    auto cells = blank(12, 8); fill(cells, 12, {1, 1, 10, 6}, Material::AluminiumPanel);
+    Structure body;
+    std::vector<Region> regions{{"main_wing",RegionKind::Aerodynamic,{1,1,4,3}},
+        {"tail",RegionKind::Aerodynamic,{1,5,4,2}}, {"engine",RegionKind::Propulsion,{8,2,3,4}}};
+    require(body.configure(12,8,cells,regions,.00001).accepted,"support fixture material configures");
+    const auto before = body.geometry();
+    SupportTopology support;
+    support.roles.assign(cells.size(),0); support.bindings.assign(cells.size(),kNoSupportCell);
+    for (int y=1; y<7; ++y) for (int x=1; x<11; ++x) {
+        const auto index = std::uint16_t(y*12+x);
+        support.roles[index] = std::uint8_t(y==4 ? SupportRole::Spar : SupportRole::Skin);
+        if (y!=4) support.bindings[index] = std::uint16_t(4*12+x);
+    }
+    support.roles[4*12+6] = std::uint8_t(SupportRole::Core); support.anchors = {4*12+6};
+    for (int x=2; x<6; ++x) {
+        support.roles[5*12+x] = std::uint8_t(SupportRole::Linkage);
+        support.bindings[5*12+x] = std::uint16_t(x==5 ? 4*12+6 : 5*12+x+1);
+    }
+    regions[0].root=4*12+3;
+    regions[1].root=4*12+2; regions[1].linkage=5*12+2;
+    regions[2].root=4*12+9;
+    require(body.configure_support(std::move(support),regions).accepted,"authored support topology configures");
+    require(body.state().version==2 && body.geometry().support_topology,"version two records support authority");
+    require(close(before.mass,body.geometry().mass) && close(before.inertia,body.geometry().inertia) &&
+        before.rectangles.size()==body.geometry().rectangles.size(),"support annotations add no matter mass or colliders");
+    for (const auto& region:body.geometry().regions)
+        require(close(region.supported_fraction,1.) && close(region.control_authority,1.),"intact regions retain reference authority");
+    return body;
+}
+
+void authored_support_and_functional_loss() {
+    auto body=supported_fixture();
+    const auto saved=body.state();
+    require(body.remove_rect({3,5,1,1}).accepted,"remove one actual linkage cell");
+    require(body.geometry().components.size()==1,"linkage cut leaves material body connected");
+    require(body.geometry().regions[1].root_connected && !body.geometry().regions[1].linkage_connected &&
+        body.geometry().regions[1].area_fraction>.8 && body.geometry().regions[1].control_authority==0.,
+        "occupied supported tail loses function through actual severed linkage");
+    require(body.geometry().regions[0].supported_fraction==1.,"linkage loss does not erase passive wing support");
+    check_exact(body);
+    Structure reopened;
+    require(reopened.restore(body.state()).accepted && !reopened.geometry().regions[1].linkage_connected,
+        "reconstruction rederives severed linkage without healing");
+    require(body.restore(saved).accepted,"reset fixture through native semantic reconstruction");
+    require(body.remove_rect({5,4,1,1}).accepted,"remove one actual structural spar cell");
+    const auto& wing=body.geometry().regions[0];
+    require(body.geometry().components.size()==1 && wing.area_fraction==1. && wing.attached_fraction==1.,
+        "skin bridge preserves material attachment and regional occupancy");
+    require(wing.supported_fraction==0. && !wing.root_connected,"skin cannot transmit lost spar support");
+    require(body.geometry().regions[2].control_authority==1.,"independent engine mount remains functional");
+    check_exact(body);
+    require(body.restore(saved).accepted,"restore for detached engine case");
+    require(body.remove_rect({7,1,1,6}).accepted,"actual cut separates engine region");
+    require(body.geometry().regions[2].area_fraction==1. && body.geometry().regions[2].attached_fraction==0. &&
+        body.geometry().regions[2].control_authority==0.,"unadmitted detached engine contributes no parent authority");
+    auto fragments=body.extract_fragments(1,4);
+    require(fragments.size()==1 && fragments[0].state().version==2,"native extraction retains support state");
+    require(fragments[0].state().support.anchors.empty() && fragments[0].geometry().regions[2].control_authority==0.,
+        "detached engine cannot regenerate parent anchor or propulsion");
+    check_exact(body); check_exact(fragments[0]);
+    require(reopened.restore(fragments[0].state()).accepted && reopened.geometry().regions[2].control_authority==0.,
+        "fragment reconstruction preserves disconnected functional state");
+    auto invalid=saved;
+    invalid.support.bindings[1*12+1]=1*12+2; invalid.support.bindings[1*12+2]=1*12+1;
+    const auto retained=body.state().cells;
+    require(body.restore(invalid).reason=="cyclic_support_binding" && body.state().cells==retained,
+        "cyclic support refuses atomically");
+    invalid=saved; invalid.support.anchors.push_back(invalid.support.anchors.front());
+    require(!body.restore(invalid).accepted,"duplicate support anchors refuse");
+    invalid=saved; invalid.regions[0].root=0;
+    require(!body.restore(invalid).accepted,"support endpoint on unauthored empty cell refuses");
+    invalid=saved; invalid.version=1;
+    require(!body.restore(invalid).accepted,"version one cannot smuggle support metadata");
+    auto legacy=blank(4,4); fill(legacy,4,{0,0,4,4},Material::Wood);
+    require(body.configure(4,4,legacy,{{"main_wing",RegionKind::Aerodynamic,{0,0,4,4}}},.00001).accepted &&
+        body.state().version==1 && !body.geometry().support_topology && body.geometry().regions[0].supported_fraction==1.,
+        "legacy configure and restore retain original occupancy contract");
+}
+
 void malformed_and_random_edits() {
     auto cells = blank(48, 20); fill(cells, 48, {4, 6, 40, 8}, Material::AluminiumPanel);
     Structure body;
@@ -218,7 +298,7 @@ void malformed_and_random_edits() {
 
 int main() {
     try {
-        exact_mass_properties(); mass_and_surface_changes(); connectivity_and_capacity(); compartment_and_native_reactions(); cached_contacts_and_preview(); malformed_and_random_edits();
+        exact_mass_properties(); mass_and_surface_changes(); connectivity_and_capacity(); compartment_and_native_reactions(); cached_contacts_and_preview(); authored_support_and_functional_loss(); malformed_and_random_edits();
         std::cout << "{\"suite\":\"aircraft_structure\",\"passed\":true,\"assertions\":" << checks << "}\n";
         return 0;
     } catch (const std::exception& error) {
