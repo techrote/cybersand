@@ -441,7 +441,7 @@ func _input_state() -> Dictionary:
 	var mouse: Vector2 = _canvas.get_local_mouse_position()
 	if content.has_point(mouse) and content.size.x > 0.0 and content.size.y > 0.0:
 		var target: Vector2 = Vector2(runtime.view.position)+(mouse-content.position)/content.size*Vector2(runtime.view.size)
-		action["aim"] = target-Vector2(runtime.observation().position)
+		action["aim"] = target-runtime.equipment.tether_mount_point()
 	var manual_axis:=Vector3(_axis(KEY_S,KEY_W),_axis(KEY_A,KEY_D),_axis(KEY_Q,KEY_E)) if _equipment_mode else Vector3.ZERO
 	if manual_axis.length_squared()>0.0: _equipment_pose=""
 	if _equipment_mode or not _equipment_pose.is_empty(): action["equipment_axis"]=manual_axis if manual_axis.length_squared()>0.0 else _pose_axis()

@@ -109,6 +109,33 @@ func _run()->void:
  check(int(runtime.equipment.refresh_observation().bucket_cells)==0,"ordinary release deposits entire native payload")
  check(sand_count(runtime)==original,"delivery restores exact native terrain quantity without a material sink")
  await screenshot("quarry-native-delivery")
+ # Aim from the actual socket, then use the same C/V edges as the owner.
+ var anchor_target:Vector2=runtime.observation().position+Vector2(140,20)
+ var content:Rect2=workshop._content_rect()
+ var mouse:Vector2=workshop._canvas.global_position+content.position+(anchor_target-Vector2(runtime.view.position))/Vector2(runtime.view.size)*content.size
+ Input.warp_mouse(mouse);await process_frame
+ workshop._rearm=false
+ var aimed:Dictionary=workshop._input_state()
+ check(Vector2(aimed.get("aim",Vector2.ZERO)).distance_to(anchor_target-runtime.equipment.tether_mount_point())<1,"ordinary mouse aim originates at the actual recovery socket")
+ await pulse(workshop,KEY_C)
+ var tether:Dictionary=runtime.equipment.refresh_observation().tether
+ check(bool(tether.get("active",false)) and str(tether.get("mode",""))=="winch","ordinary C attaches a powered winch to actual terrain")
+ var initial_length:float=float(tether.get("length",0))
+ var maximum_tension:float=0;var maximum_power:float=0
+ key(KEY_V,true)
+ for i:int in range(90):
+  await turns(workshop,1)
+  var recovery:Dictionary=runtime.equipment.refresh_observation().recovery.step
+  maximum_tension=maxf(maximum_tension,float(recovery.get("applied_tension",0)))
+  maximum_power=maxf(maximum_power,float(recovery.get("motor_power",0)))
+ key(KEY_V,false)
+ var reeled:Dictionary=runtime.equipment.refresh_observation().tether
+ check(float(reeled.get("length",initial_length))<initial_length-1 and maximum_tension>0,"ordinary V performs actual powered cable work")
+ check(maximum_tension<=12000.0001 and maximum_power<=60000.0001,"ordinary recovery retains finite force and power")
+ job["ordinary_winch"]={"initial_length":initial_length,"final_length":reeled.get("length",0),"maximum_tension":maximum_tension,"maximum_motor_power":maximum_power}
+ await screenshot("quarry-powered-winch")
+ await pulse(workshop,KEY_C)
+ check(not bool(runtime.equipment.refresh_observation().tether.get("active",false)),"ordinary C releases the actual attachment")
  key(KEY_DOWN,false)
  job["metrics"]=runtime.observation().metrics
  var before_save:Dictionary=runtime.capture_state()

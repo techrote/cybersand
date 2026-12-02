@@ -1,5 +1,5 @@
 {
-  "checks": 29,
+  "checks": 36,
   "failures": [],
   "headless": false,
   "job": {
@@ -10,87 +10,99 @@
     "lift_cells": 66.9163818359375,
     "lifted_mouth": "(359.3597, 585.0957)",
     "metrics": {
-      "activation_ms": 232.19,
+      "activation_ms": 527.523,
       "capacity": 600,
       "contacts": {
-        "median": 0.134,
-        "p95": 0.232,
-        "p99": 0.322
+        "median": 0.143,
+        "p95": 0.225,
+        "p99": 0.37
       },
-      "coupled_steps": 5099,
-      "coupled_steps_per_second": 152.266100236774,
-      "distribution_as_of_coupled_step": 5096,
+      "coupled_steps": 5191,
+      "coupled_steps_per_second": 83.5418466843306,
+      "distribution_as_of_coupled_step": 5191,
       "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
       "geometry": {
         "median": 0.001,
-        "p95": 0.003,
+        "p95": 0.002,
         "p99": 0.004
       },
       "machinery": {
-        "median": 0.165,
-        "p95": 0.295,
-        "p99": 0.499
+        "median": 0.173,
+        "p95": 0.283,
+        "p99": 0.367
       },
       "native": {
-        "median": 0.164468,
-        "p95": 0.333183,
-        "p99": 0.683021
+        "median": 0.176486,
+        "p95": 0.309176,
+        "p99": 0.556731
       },
-      "native_ticks": 5099,
-      "native_ticks_per_second": 152.266100236774,
+      "native_ticks": 5191,
+      "native_ticks_per_second": 83.5418466843306,
       "rapier": {
-        "median": 0.139,
+        "median": 0.134,
         "p95": 0.269,
-        "p99": 0.564
+        "p99": 1.268
       },
-      "rapier_steps": 5099,
-      "rapier_steps_per_second": 152.266100236774,
+      "rapier_steps": 5191,
+      "rapier_steps_per_second": 83.5418466843306,
       "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
       "samples": 600,
       "step": {
-        "median": 2.662,
-        "p95": 4.371,
-        "p99": 7.73
+        "median": 2.787,
+        "p95": 4.237,
+        "p99": 6.494
       },
-      "window_seconds": 1.050792
+      "window_seconds": 1.220945
     },
     "native_sand_after": 39943,
     "native_sand_before": 39943,
+    "ordinary_winch": {
+      "final_length": 101.200744628906,
+      "initial_length": 125.200744628906,
+      "maximum_motor_power": 18563.7061017068,
+      "maximum_tension": 1160.23163135668
+    },
     "transport_cells": 213.014778137207
   },
   "owner_physically_qualified": false,
   "screenshots": [
     {
       "name": "quarry-approach.png",
-      "sha256": "730b6cd7a32febf28400659e32a1b72c270df23da11823c0be0f507ff961a61e"
+      "sha256": "4975c33b96c9c9c0ccf81af3d1160ddbbb52b3738419ee5982fca92a08c8b269"
     },
     {
       "name": "quarry-native-excavation.png",
-      "sha256": "1a69c656f423c76bf20f2c2dfbe4037a3a87216316f46d6dc3560b27b189ebad"
+      "sha256": "c4cf5e2e7f3bef9c3fcf0710feabe6e80c9d92bf9cf6521b9b3ce745b84920fb"
     },
     {
       "name": "quarry-powered-lift.png",
-      "sha256": "9062f4857bab721895c822db1cf5f15d9d650c19499bfb9148cc160a45af9adf"
+      "sha256": "25654a80f641f5d195dd738e6574a2c1d5605b2228fb9f472acc49da17198c74"
     },
     {
       "name": "quarry-native-delivery.png",
-      "sha256": "5de3c84332486bfe96ffa42dc359e7520edd1bd21526dc37adf83c01e5f2ef07"
+      "sha256": "f68acc30bad8ad6f6f502745c1996ef66e25102232c2d57a514f6ec3a8390d1d"
+    },
+    {
+      "name": "quarry-powered-winch.png",
+      "sha256": "feb478263de61cb8d578c871290adf6098ace5b2e66f2ea5271ce4bfd059ba87"
     }
   ],
-  "semantic_steps": 5099,
-  "wall_ms": 47248.667,
-  "original_log_sha256": "10854bf4c783f223a303210d5bf131f9b51de9cfb5322fc9c0e835749db72c28",
+  "semantic_steps": 5191,
+  "wall_ms": 42854.059,
+  "original_log_sha256": "946b8ee0d90c64fbd2a45330f4b05d7e743afe6f35cec8077fedf771adc46997",
   "runtime_evidence": {
     "godot": "4.7.stable.official.5b4e0cb0f",
     "native_sha256": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
     "native_producer_source": "de91b6a1fcf1630e8168ed3e2f3a05414c1018bd",
     "renderer": "Linux Xorg dummy / Mesa llvmpipe software; not owner GPU performance",
     "source_hashes": {
-      "godot/scripts/pixeltanks/pixeltanks_workshop.gd": "9027ac3f1fca8c067ef197b48e3f47ba720a51fad5d083723172157ac305ac21",
+      "godot/scripts/pixeltanks/pixeltanks_workshop.gd": "56d6ec55fc663c60d123e533c5a84af6ec5ca43ab985a3b4f4bf7e82bea00c9f",
       "godot/scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
       "godot/scripts/pixeltanks/pixeltanks_expedition.gd": "83c159710147e420559005498d9edcb008f58f6967e25a1e70202ff6d7b46407",
-      "godot/tests/pixeltanks/test_mechanogenesis_workshop_job.gd": "3b720a7367a62df0b404ed1dd5d5d4fdf841710cec643b655770d1db45755882"
+      "godot/scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+      "godot/scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+      "godot/tests/pixeltanks/test_mechanogenesis_workshop_job.gd": "7ed25fecc316635e097de578b626f65ffe5a93eed48fd39b4a36007689a9e420"
     }
   },
-  "scope": "Local actual graphical correction witness. Final hosted exact-source archive qualification is separate."
+  "scope": "Local actual graphical correction witness including actual mouse/socket aiming, C terrain attachment, V powered reeling and release. Final hosted exact-source archive qualification is separate."
 }
