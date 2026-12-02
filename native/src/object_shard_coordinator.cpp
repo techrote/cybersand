@@ -3,6 +3,7 @@
 #include "cybersand/object_shard_contact.hpp"
 #include "cybersand/material_lifecycle.hpp"
 #include "cybersand/material_rules.hpp"
+#include "cybersand/interaction_rules.hpp"
 
 #include <algorithm>
 #include <atomic>
@@ -1488,6 +1489,9 @@ void Coordinator::rebuild_terrain() {
 // before conservative relocation, so a brief Water touch cannot be erased by
 // the mechanical overlap solver before the next combustion opportunity.
 Outcome Coordinator::rebuild_mask(bool capture_contact) {
+    // A recomposition invalidates the exact-pose chemistry observation, even
+    // if the same World coordinate later contains a different local cell.
+    if (world_->object_shard_mutations_) world_->object_shard_mutations_->end_acid_tick();
     const auto start=now_ns(); const auto wb=config_.world_bounds;
     if (attached_) {
         // Includes a previously refused partial raster: every nonzero entry
@@ -2072,6 +2076,7 @@ Result Coordinator::begin_owner_world_tick() {
     // exactly once. The Coordinator does NOT call World::tick() here.
     world_->object_shard_mutations_->set_external_fire_claims(
         fire_opportunities_, fire_opportunity_tick_);
+    begin_acid_tick();
     owner_tick_admitted_ = true;
     return finish({});
 }
@@ -2108,6 +2113,7 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
     owner_tick_admitted_ = false;
     ++metrics_.steps;
     try {
+        advance_acid();
         automatic_ingress();
         if (quarantined_) return last_result_;
         advance_chemistry();
@@ -2220,8 +2226,10 @@ Result Coordinator::step(std::span<const PoseSample> poses) {
         const auto before_tick=world_->quantity_ledger();
         const auto start=now_ns();
         world_->object_shard_mutations_->set_external_fire_claims(fire_opportunities_,fire_opportunity_tick_);
+        begin_acid_tick();
         try { (void)world_->tick(); }
-        catch (...) {world_->object_shard_mutations_->set_external_fire_claims({},0);throw;}
+        catch (...) {world_->object_shard_mutations_->set_external_fire_claims({},0);
+            world_->object_shard_mutations_->end_acid_tick();throw;}
         world_->object_shard_mutations_->set_external_fire_claims({},0);
         metrics_.world_ns+=now_ns()-start;
         const auto after_tick=world_->quantity_ledger();
@@ -2229,7 +2237,7 @@ Result Coordinator::step(std::span<const PoseSample> poses) {
             accounting_.world_tick_delta[m]+=static_cast<std::int64_t>(after_tick.material_cells[m])-
                 static_cast<std::int64_t>(before_tick.material_cells[m]);
         ++metrics_.steps;
-        advance_chemistry(); advance_products_and_exchange(); rebuild_terrain();
+        advance_acid(); advance_chemistry(); advance_products_and_exchange(); rebuild_terrain();
         if (quarantined_) return last_result_;
         for (const auto& shard:registry_.shards()) if (shard.owns_inventory() && shard.geometry_dirty()) {
             ScopedTime geometry_time{metrics_.geometry_ns};
@@ -2303,6 +2311,92 @@ Outcome Coordinator::capture_water(Shard& shard,const BodyView& body) {
     return Outcome::Accepted;
 }
 #include "object_shard_fire.inc"
+
+void Coordinator::begin_acid_tick() {
+    auto& journal=*world_->object_shard_mutations_;
+    journal.end_acid_tick();
+    if (!std::any_of(bodies_.begin(),bodies_.end(),[](const auto& b){return b.has_body;})) return;
+    if (world_->quantity_ledger().material_cells[static_cast<std::uint8_t>(Material::Acid)]==0) return;
+    journal.begin_acid_tick(world_->completed_tick_index()+1,attached_ ? kFirstMutableBodyId : 1U);
+}
+
+void Coordinator::advance_acid() {
+    auto& journal=*world_->object_shard_mutations_;
+    const auto tick=world_->completed_tick_index();
+    if (!journal.acid_tick_current(tick)) {journal.end_acid_tick();return;}
+    // Always expire the entire one-tick observation window, even on failure.
+    struct Expire {MutationJournal& journal;~Expire(){journal.end_acid_tick();}} expire{journal};
+    namespace chemistry=material_lifecycle;
+    constexpr auto rule=[] {
+        for (std::size_t i=0;i<kSpecializedInteractionRules.size();++i)
+            if (kSpecializedInteractionRules[i].kernel==RuleKernel::Acid) return static_cast<std::uint16_t>(i);
+        return kQuantityNoRule;
+    }();
+    static_assert(rule!=kQuantityNoRule);
+    const auto wb=config_.world_bounds;
+    for (auto y=wb.y;y<wb.y+wb.height;++y) for (auto x=wb.x;x<wb.x+wb.width;++x) {
+        const auto candidate=journal.take_acid(x,y,tick);
+        if (!candidate) continue;
+        const auto source=inspect_world(x,y);
+        if (source.material!=Material::Acid || world_->transient_obstacle_at(x,y)) continue;
+        const auto offset=chemistry::kNeighbours[candidate-1U];
+        const auto tx=x+offset.x,ty=y+offset.y;
+        if (!resident(tx,ty)) continue;
+        const auto mask_id=world_->transient_obstacle_at(tx,ty);
+        if (!journal.acid_mask_candidate(mask_id,tick) || immutable_occupied(tx,ty) ||
+            world_->stored_material(tx,ty)!=Material::Empty) continue;
+        // The conservative collision raster can cover multiple rotated cells.
+        // Corrosion admits only one exact structural cell at the sampled centre,
+        // never cargo, immutable GCR, true Wall or an ambiguous overlap.
+        Shard* target=nullptr;std::size_t cell=0;bool ambiguous=false;
+        for (std::size_t slot=0;slot<bodies_.size();++slot) {
+            const auto& b=bodies_[slot];
+            auto* shard=registry_.find(b.shard);
+            if (!shard || !b.has_body || b.geometry_pending || !shard->chemistry_allowed() ||
+                shard->geometry().revision!=shard->applied_physics_revision()) continue;
+            const auto local=contact::to_local(contact::frame(contact_pose(b.pose)),
+                {static_cast<double>(tx)+.5,static_cast<double>(ty)+.5});
+            const auto bounds=shard->bounds();
+            if (local.x<0 || local.y<0 || local.x>=bounds.width || local.y>=bounds.height) continue;
+            const auto at=static_cast<std::size_t>(std::floor(local.y))*bounds.width+
+                static_cast<std::size_t>(std::floor(local.x));
+            if (!shard->occupied(at)) continue;
+            const auto expected_id=(attached_ ? kFirstMutableBodyId : 1U)+slot;
+            if (target || !shard->structural(at) || mask_id!=expected_id) {ambiguous=true;break;}
+            target=shard;cell=at;
+        }
+        if (!target || ambiguous) continue;
+        const auto before=target->payload(cell);
+        if (!chemistry::acid_susceptible(before.material)) continue;
+        // Admitted structural materials have no explicit Acid pair rule. If the
+        // catalogue expands, do not substitute broad corrosion for a pair product.
+        if (MaterialRules::pair_reaction(Material::Acid,before.material,0).has_value()) continue;
+        const Payload empty{Material::Empty,0,0,before.temperature};
+        if (target->validate_cell_write(cell,empty,Role::Empty,tick)!=Outcome::Accepted ||
+            !journal.can_observe(1,0)) continue;
+        const auto remaining=chemistry::acid_remaining(source.state_a);
+        const Payload after{remaining ? Material::Acid : Material::Empty,remaining,0,source.temperature};
+        // Both payloads have been reserved/validated. World retains authority
+        // over its source tuple and quantity ledger; the no-fail shard write
+        // dirties the existing geometry pipeline. No authored debit or product.
+        const auto finish_debit=[&] {
+            if (target->set_cell(cell,empty,Role::Empty,tick)!=Outcome::Accepted)
+                throw std::logic_error("reserved Acid target refused");
+            record_transition(before,empty);
+            record_transition(source,after);
+        };
+        try {
+            if (!world_->write_cell(x,y,after.material,after.state_a,0,nullptr,false,false,
+                {QuantityKind::KernelConversion,rule})) continue;
+        } catch (...) {
+            // A post-write publication failure still owns the actual changed
+            // prefix. Complete the reserved target debit once, then quarantine.
+            if (inspect_world(x,y)==after) finish_debit();
+            throw;
+        }
+        finish_debit();
+    }
+}
 
 void Coordinator::advance_chemistry() {
     const auto start=now_ns();

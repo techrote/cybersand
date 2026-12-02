@@ -1,0 +1,44 @@
+name: ObjectShard M4 Chemistry 001 - native continuity
+'on':
+  push:
+    branches: [fix/objectshard-m4-chemistry-001]
+    paths:
+      - .github/workflows/objectshard-m4-chemistry-001-native.yml
+      - native/tests/test_object_shard_coordinator.cpp
+      - native/src/object_shard_coordinator.cpp
+      - native/src/object_shard_acid.inc
+      - native/src/world.cpp
+      - native/include/cybersand/object_shard_coordinator.hpp
+      - native/include/cybersand/object_shard_mutation.hpp
+      - native/include/cybersand/material_lifecycle.hpp
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: objectshard-m4-chemistry-001-native-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  native-linux:
+    name: Actual native World and ObjectShard Acid continuity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run native coordinator suite without accepting the red baseline
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 tools/objectshard/run_native_tests.py --suite coordinator --compiler g++-13 --jobs 2 --output build/chemistry-001-native --timeout "$(python3 tools/ci/execution_policy.py seconds native_case_seconds)" --build-timeout "$(python3 tools/ci/execution_policy.py seconds native_compile_seconds)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: objectshard-m4-chemistry-001-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/chemistry-001-native/
+          retention-days: 90
+          if-no-files-found: error
