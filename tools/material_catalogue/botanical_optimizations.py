@@ -13,6 +13,7 @@ import re
 
 BASE_SOURCE = "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
 MISSION = "MEGAFLORA-PERFORMANCE-001"
+CONVERGENCE_MISSION = "MATERIAL-RENAISSANCE-CONVERGENCE-002"
 ALLOWED_PATHS = frozenset((
     "native/src/world.cpp",
     "native/src/world_megaflora.inc",
@@ -27,6 +28,13 @@ ALLOWED_PATHS = frozenset((
 ))
 ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
                          "native/include/cybersand/native_work_profile.hpp"))
+# The cumulative programme continues the reviewed chain; it does not reopen
+# the old descriptor, species, Wave, or carrier contracts. New computation
+# paths still require a deliberate, separately reviewed scope change here.
+MISSION_PATHS = {
+    MISSION: ALLOWED_PATHS,
+    CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp")),
+}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -73,6 +81,8 @@ TRANSITIONS: tuple[dict, ...] = (
     {'path': 'native/src/world.cpp', 'source_commit': 'fcfc1a3df22c7b8f60a557648a6cac9903fe664b', 'from_lf_sha256': '63715b8683ac0a343866b6db6d2960897ff352df3f9a6eedb2d0d5826b9a48ed', 'to_lf_sha256': 'b43fef382efd9a167336b853cdb821f1edc07ee2cc29aacf5516811351bdabc6', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
     {'path': 'native/src/world_megaflora.inc', 'source_commit': 'fcfc1a3df22c7b8f60a557648a6cac9903fe664b', 'from_lf_sha256': '5ac149832d033ae08670e22950f3d6bd6648aaf20a9a6cc76700e84374585c09', 'to_lf_sha256': '5aaf395caaf9e5c1b68074bec93f132a0b603116ff10d24d0eb921e43cb98f82', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
     {'path': 'native/include/cybersand/world.hpp', 'source_commit': '6e4b6d7560f1cb7c8ed12b6de5558b8530e08cab', 'from_lf_sha256': '6d7f8aca6158c98cc84355309dcf4dc770764ca89421ee44cfebf9e818a4c6a0', 'to_lf_sha256': '226c5c329c49fc3c11c29cc3136998e78484c5530d18382a4419b7c0282bf3ba', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world.cpp', 'source_commit': '0da79b4716889bd4916ddf0c59b30c9d6f646a30', 'from_lf_sha256': 'b43fef382efd9a167336b853cdb821f1edc07ee2cc29aacf5516811351bdabc6', 'to_lf_sha256': '976d7f776f773c3059866b754f6048bd346e2cfc75355be05131daa3ae93b6a5', 'record': 'docs/audits/material-renaissance-convergence-002/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
+    {'path': 'native/include/cybersand/world.hpp', 'source_commit': '0da79b4716889bd4916ddf0c59b30c9d6f646a30', 'from_lf_sha256': '226c5c329c49fc3c11c29cc3136998e78484c5530d18382a4419b7c0282bf3ba', 'to_lf_sha256': '579c341dc5b996eb638b63bf14b62327705623d50f7a5dee8665ab37fa7e8b14', 'record': 'docs/audits/material-renaissance-convergence-002/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
 )
 
 
@@ -104,13 +114,18 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
                 "control differs from frozen schema-5 checkpoint: " + name)
 
     latest = BASE_SOURCE
+    latest_mission = MISSION
     for index, entry in enumerate(records):
         where = f"transition {index}: "
         require(isinstance(entry, dict) and set(entry) == FIELDS, where + "exact fields required")
         name, commit, record = entry["path"], entry["source_commit"], entry["record"]
         require(isinstance(name, str) and name in ALLOWED_PATHS and name in expected,
                 where + "path is outside reviewed botanical/scheduling computation")
-        require(entry["mission"] == MISSION, where + "wrong mission")
+        mission = entry["mission"]
+        require(isinstance(mission, str) and mission in MISSION_PATHS, where + "wrong mission")
+        require(name in MISSION_PATHS[mission], where + "path is outside this mission's reviewed scope")
+        require(latest_mission != CONVERGENCE_MISSION or mission == CONVERGENCE_MISSION,
+                where + "legacy mission cannot resume after cumulative convergence")
         require(isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit),
                 where + "full source commit required")
         require(isinstance(record, str) and re.fullmatch(r"docs/audits/[A-Za-z0-9._/-]+\.md", record)
@@ -126,9 +141,10 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
         require(guard.sha(guard._retained_file(repository, commit, name)) == entry["to_lf_sha256"],
                 where + "target bytes differ from committed implementation")
         guard._successor_record(repository, record,
-            [MISSION, "Draft/HOLD", BASE_SOURCE, name, entry["from_lf_sha256"], entry["to_lf_sha256"], commit])
+            [mission, "Draft/HOLD", BASE_SOURCE, name, entry["from_lf_sha256"], entry["to_lf_sha256"], commit])
         expected[name] = entry["to_lf_sha256"]
         latest = commit
+        latest_mission = mission
 
     current = {}
     for name, digest in sorted(expected.items()):
@@ -147,5 +163,5 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
         require(guard.sha(current[wave]) == guard.sha(original_wave) or wave_invalidation_only(original_wave, current[wave]),
                 "Wave source permits only the exact coordinator botanical invalidation seam")
     return {"source_commit": latest, "base_source_commit": BASE_SOURCE,
-            "mission": MISSION, "disposition": "Draft/HOLD", "transitions": list(records),
+            "mission": latest_mission, "disposition": "Draft/HOLD", "transitions": list(records),
             "input_count": len(current), "sources": current, "runtime_execution": False}
