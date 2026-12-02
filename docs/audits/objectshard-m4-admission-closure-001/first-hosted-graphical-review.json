@@ -1,0 +1,250 @@
+{
+  "schema": "objectshard-first-hosted-graphical-review-v1",
+  "workflow_run": 46835976224,
+  "artifact_id": 15584281066,
+  "original_artifact_sha256": "e91ed36ba8fe8ff4834413c9ec9fee480e307df224a9fa77dce84f13887ee836",
+  "source": {
+    "source_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+    "source_tree": "dae31463bec356fa20f1923bd8f021f7efa314ce"
+  },
+  "original_campaign_status": "failed",
+  "original_campaign_failures": [
+    "Unexpected case inventory entry",
+    "Unexpected case inventory entry",
+    "Conflicting retained raw evidence",
+    "Unexpected case inventory entry"
+  ],
+  "native_sha256": "02229c974fb57b21a4ddeef15ac95c80469fe9578f0ef4f9ae29089af6932205",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "scope": "Independent visual inspection of18 original1920x1080 hosted Linux rendered application captures, each joined to the exact original printed receipt. The overall campaign failed strict artifact custody; these observations do not retroactively pass it. Static images do not establish collider identity, smoothness, target-owner Windows feel or performance.",
+  "cases": [
+    {
+      "case": "obstruction-water-1",
+      "original_checks": 1400,
+      "original_failures": [],
+      "captures": [
+        {
+          "filename": "obstruction-water-1-before.png",
+          "sha256": "d026a26b887747d32e6742324ab6edd6253a94e801d9c76e36475d3d486d36e0",
+          "bytes": 584460,
+          "original_receipt_field": "obstructed_capture"
+        },
+        {
+          "filename": "obstruction-water-1-after.png",
+          "sha256": "a661a02476e3c1ffaeaaff526af73ade8430aa963a23dcf5c45bd7d65810deba",
+          "bytes": 585172,
+          "original_receipt_field": "released_capture"
+        }
+      ],
+      "travel_cells": {
+        "1": 48.6802215576172
+      },
+      "observed": "All small Wood bodies are visible before and after, approximately81 screen pixels lower in the after frame. Sand and Water boundaries visibly redistribute. The protected Wall frame and lower reservoir remain visible.",
+      "limitations": "Each body is only3x3cells, so this establishes apparatus visibility and corroborates motion receipts rather than ordinary owner evaluation. The after frame retains a presentation-pending status string; static capture alone does not establish a publication defect."
+    },
+    {
+      "case": "obstruction-sand-1",
+      "original_checks": 1400,
+      "original_failures": [],
+      "captures": [
+        {
+          "filename": "obstruction-sand-1-before.png",
+          "sha256": "f48bb8ae9f04144d96699340eafb1734941c36aa9df6234dbc9a048246e64bdf",
+          "bytes": 791354,
+          "original_receipt_field": "obstructed_capture"
+        },
+        {
+          "filename": "obstruction-sand-1-after.png",
+          "sha256": "4d04314d873747349e609e432f49b5f377a4b90c0eb4aca83999f7584640b378",
+          "bytes": 790862,
+          "original_receipt_field": "released_capture"
+        }
+      ],
+      "travel_cells": {
+        "1": 48.6802215576172
+      },
+      "observed": "All small Wood bodies are visible before and after, approximately81 screen pixels lower in the after frame. Sand and Water boundaries visibly redistribute. The protected Wall frame and lower reservoir remain visible.",
+      "limitations": "Each body is only3x3cells, so this establishes apparatus visibility and corroborates motion receipts rather than ordinary owner evaluation. The after frame retains a presentation-pending status string; static capture alone does not establish a publication defect."
+    },
+    {
+      "case": "obstruction-mixed-1",
+      "original_checks": 1400,
+      "original_failures": [],
+      "captures": [
+        {
+          "filename": "obstruction-mixed-1-before.png",
+          "sha256": "cfb6318339b2dbf2a158dd807b77fccf63fbc7e0ee54e0902ffb33a9676fe5e3",
+          "bytes": 711079,
+          "original_receipt_field": "obstructed_capture"
+        },
+        {
+          "filename": "obstruction-mixed-1-after.png",
+          "sha256": "de44920d5fec00fb1f1be7033dd28927d639dea705545ed85a921e4de989bb1e",
+          "bytes": 710499,
+          "original_receipt_field": "released_capture"
+        }
+      ],
+      "travel_cells": {
+        "1": 48.6802215576172
+      },
+      "observed": "All small Wood bodies are visible before and after, approximately81 screen pixels lower in the after frame. Sand and Water boundaries visibly redistribute. The protected Wall frame and lower reservoir remain visible.",
+      "limitations": "Each body is only3x3cells, so this establishes apparatus visibility and corroborates motion receipts rather than ordinary owner evaluation. The after frame retains a presentation-pending status string; static capture alone does not establish a publication defect."
+    },
+    {
+      "case": "obstruction-water-3",
+      "original_checks": 1400,
+      "original_failures": [],
+      "captures": [
+        {
+          "filename": "obstruction-water-3-before.png",
+          "sha256": "156c7e08ad4408569c8ad91f590bde8ccc706c4fa359dfc7e032606bd269621e",
+          "bytes": 584748,
+          "original_receipt_field": "obstructed_capture"
+        },
+        {
+          "filename": "obstruction-water-3-after.png",
+          "sha256": "e0e0c5bc9bf9d08e6b204ac311681cd3f3891c865cd6204b960c63307c9f4da9",
+          "bytes": 584949,
+          "original_receipt_field": "released_capture"
+        }
+      ],
+      "travel_cells": {
+        "1": 48.6802215576172,
+        "2": 48.6802215576172,
+        "3": 48.6802215576172
+      },
+      "observed": "All small Wood bodies are visible before and after, approximately81 screen pixels lower in the after frame. Sand and Water boundaries visibly redistribute. The protected Wall frame and lower reservoir remain visible.",
+      "limitations": "Each body is only3x3cells, so this establishes apparatus visibility and corroborates motion receipts rather than ordinary owner evaluation. The after frame retains a presentation-pending status string; static capture alone does not establish a publication defect."
+    },
+    {
+      "case": "structural_cut",
+      "original_checks": 1749,
+      "original_failures": [],
+      "captures": [
+        {
+          "filename": "inventory-001-admission-structural_cut-start.png",
+          "sha256": "9b42080fb905406f5297806ed15b563c4a8a0e9ae5d39447200e8a428ded878e",
+          "bytes": 157541,
+          "tick": 8,
+          "world_generation": 3
+        },
+        {
+          "filename": "inventory-002-admission-structural_cut-continued.png",
+          "sha256": "52e9bda076a0eaae4d47f186526473524386bf78a458a3ede27a8cb51a48eaee",
+          "bytes": 150984,
+          "tick": 299,
+          "world_generation": 3
+        }
+      ],
+      "expected_bodies": 3,
+      "final_bodies": 3,
+      "final_tick": 299,
+      "recipe_sha256": "9e91db4e07f754d8b4820b3203b07b55944d6237cbc9e1a4db2b118965e3b07f",
+      "observed": "Three timber arms change from raised connected starts to separated lower bodies with different rotations at the protected Wall/floor. Their thin stems and end blocks remain visible."
+    },
+    {
+      "case": "fragment_garden",
+      "original_checks": 1749,
+      "original_failures": [],
+      "captures": [
+        {
+          "filename": "inventory-003-admission-fragment_garden-start.png",
+          "sha256": "ed9a867b4d3fcbd1940bab63842c0041d2cd1b1c4248252d309bce3e442b88bb",
+          "bytes": 167541,
+          "tick": 9,
+          "world_generation": 3
+        },
+        {
+          "filename": "inventory-004-admission-fragment_garden-continued.png",
+          "sha256": "2711aa0ca70d63e12f9a214e4e9b7bc9865673ba9d0c7d2d81ca09320b8b9283",
+          "bytes": 157325,
+          "tick": 300,
+          "world_generation": 3
+        }
+      ],
+      "expected_bodies": 6,
+      "final_bodies": 6,
+      "final_tick": 300,
+      "recipe_sha256": "eb234a1402c475d85fb6b16c967392791e380e4b9ea8964b95917ba637343ed7",
+      "observed": "Six differently sized Wood/Brick shapes remain visible after release at the floor. Their authored apertures remain open; no detached visual proxy is apparent."
+    },
+    {
+      "case": "resilience_water",
+      "original_checks": 1749,
+      "original_failures": [],
+      "captures": [
+        {
+          "filename": "inventory-005-admission-resilience_water-start.png",
+          "sha256": "dc7483ea73bac4ef0cf63e3841a3aaf1a28333e959f4153ed7c3bbf8943754a1",
+          "bytes": 255535,
+          "tick": 6,
+          "world_generation": 3
+        },
+        {
+          "filename": "inventory-006-admission-resilience_water-continued.png",
+          "sha256": "12c9a3a2df3cff06bf9d4e465b6be702332bdbcbc941f1053c8274d93348b78c",
+          "bytes": 256194,
+          "tick": 247,
+          "world_generation": 3
+        }
+      ],
+      "expected_bodies": 2,
+      "final_bodies": 2,
+      "final_tick": 247,
+      "recipe_sha256": "d969627bea287ffc5482b111b237b34957ffceddd06d02c2b61951f3bf2c37fc",
+      "observed": "The Wood ring moves from above Water to the basin floor, remains visible while submerged, and Water appears through its aperture. Surface displacement/spill and the separate reference barrel are visible."
+    },
+    {
+      "case": "granular_release",
+      "original_checks": 1749,
+      "original_failures": [],
+      "captures": [
+        {
+          "filename": "inventory-007-admission-granular_release-start.png",
+          "sha256": "618ee848195d37279df18c25b4792d63ad1812816183881e1cf2a4da658a5b32",
+          "bytes": 193726,
+          "tick": 9,
+          "world_generation": 3
+        },
+        {
+          "filename": "inventory-008-admission-granular_release-continued.png",
+          "sha256": "a3df7bc8a8cc3c30fa827ab14fed96d9059bf1428850089a7873d5bafbb125bd",
+          "bytes": 193120,
+          "tick": 250,
+          "world_generation": 3
+        }
+      ],
+      "expected_bodies": 1,
+      "final_bodies": 1,
+      "final_tick": 250,
+      "recipe_sha256": "a30e3db442c5e8484533819735ae95fda066503a4d731baf748299c0034a5198",
+      "observed": "The timber block moves from above the Sand bed to the protected basin floor. The block remains visible while granular material redistributes into a central mound."
+    },
+    {
+      "case": "repeated_destruction",
+      "original_checks": 1749,
+      "original_failures": [],
+      "captures": [
+        {
+          "filename": "inventory-009-admission-repeated_destruction-start.png",
+          "sha256": "ad77ae7709b32926c22d4c98f46bfd6f707682a5dfad5fa09247d1110f9a50be",
+          "bytes": 158482,
+          "tick": 9,
+          "world_generation": 3
+        },
+        {
+          "filename": "inventory-010-admission-repeated_destruction-continued.png",
+          "sha256": "e5dd2d0ee8890fd325e409bffba020dd2d33daca7befd222ac80ec085f7de79a",
+          "bytes": 149543,
+          "tick": 299,
+          "world_generation": 3
+        }
+      ],
+      "expected_bodies": 3,
+      "final_bodies": 3,
+      "final_tick": 299,
+      "recipe_sha256": "37c9a1db49128465456d9e991bfe0aaa8f7ce4569a9265464ef8ab242d80d917",
+      "observed": "Upper levels become separate tilted pieces above the still-grounded lower level. The final frame has three admitted bodies and visible altered links; it is not a complete floor-contact or smoothness witness."
+    }
+  ]
+}

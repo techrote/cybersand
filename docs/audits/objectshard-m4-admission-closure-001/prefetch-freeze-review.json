@@ -1,0 +1,820 @@
+{
+  "schema": "objectshard-prefetch-freeze-fixture-review-v1",
+  "source_correction": "12803e1c4",
+  "hosted_original": {
+    "schema": "objectshard-windows-shard25-original-v1",
+    "workflow_run": 46835976262,
+    "job": 143307923017,
+    "artifact_id": 15584356155,
+    "source_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+    "artifact_zip_sha256": "6a56bffd54d4c72c9f7942ff48845f4fa3129b8d56569e1cb9e0cc0da8f7af1f",
+    "artifact_zip_bytes": 468077,
+    "members": [
+      {
+        "name": "import.log",
+        "bytes": 79226,
+        "sha256": "4c48e32774724223ee69ea099b9a46fd4d8bc98b1a664a71d1b18ac0aa547f73"
+      },
+      {
+        "name": "performance.jsonl",
+        "bytes": 96071,
+        "sha256": "7714593c44a1d7c8e16ba505acaa89fb7d5443b2eca0320002992b1ee1664a2d"
+      },
+      {
+        "name": "acquisition/install.json",
+        "bytes": 808,
+        "sha256": "3857c77ad3f1acf84cb2a42021aa5bcef3fc36c9fe79b864002e7a0e1b980439"
+      },
+      {
+        "name": "runtime-provenance.json",
+        "bytes": 15949,
+        "sha256": "0129887e195335a027f90c9b98c165fe65e722412be3bf2afffab0c54a64c97c"
+      },
+      {
+        "name": "test_architecture_comparison_catalogue.log",
+        "bytes": 306,
+        "sha256": "67c11748b9a86de571fb917508b1d8eb7fb66d2c95c22f040bc91f24b728c747"
+      },
+      {
+        "name": "test_batch_lab_failure_recovery.log",
+        "bytes": 1124,
+        "sha256": "829813bc481bfa0a37c2056fb19d9b1064658692ab8db491d0188058089d64e4"
+      },
+      {
+        "name": "test_art_conversation_apply_preparation.log",
+        "bytes": 15241,
+        "sha256": "25c55b583d08aa682ce79d67486d235cff37d5e3e41be47d2c8cd1ee8ad04e09"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+        "bytes": 5779,
+        "sha256": "ce1039ce4b70ebcd8c39cf4627a6d4f9a19b624419af5ce4d9fb6420cf55806a"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/4fc88d68897a50a9605acc30479eff94f46250a44a55c8cc0df5a9854fcf0455/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+        "bytes": 118729,
+        "sha256": "2cd514a26d494c7c4be19b030729e622737444656aacb5aabc99874ae6890d6d"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1R0mNmMTpC_pHlumlFaApF+5mr8=.cache",
+        "bytes": 43655,
+        "sha256": "86f4f670d7be0a908b4bde90426181c22cff7dc499e35cb9fc6f299ed296cdd7"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1z6eBJGw1w0koU1AhU41AhX3d3U=.cache",
+        "bytes": 2462,
+        "sha256": "31ea48b2d9ca7c2da94ba1f349a4cda6a5a661adc250e18a5c23ec3a219c49d5"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/8POlCCNihhOG0pwjpMCYhTjFGRw=.cache",
+        "bytes": 43243,
+        "sha256": "fc1bf88a79dc2789dada8808bb69678284d20e46b2f1a6bade28cce78eeff5ef"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/aNmrpbTuPF3F5qSapOpPbFti_k0=.cache",
+        "bytes": 2855,
+        "sha256": "5e6c814b296b3728dea8ef0ed307d6e20d5de91d85f1a2bf6461f3c4a1afbd93"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/AV42Cz3Jv8pmrGkLKHBTEzq1oIE=.cache",
+        "bytes": 1535,
+        "sha256": "09a132a4ec21ab1dd24975536e34d397a97908c317a4d3b702d0f3f1e106dcf7"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/buqQ5O7H9iOawbE5dH8c+klXvkU=.cache",
+        "bytes": 2237,
+        "sha256": "5e44fbe93e99a1361309effc17c7ec456998e3f32a7bf5eb66f4439568df89e7"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/DjN+1Ql6of6eqrdfKFv1eq5laFE=.cache",
+        "bytes": 4273,
+        "sha256": "76df2b307e1da3dc6877fe51e188b753a9db2f44ed9749d834956a6a891a1cde"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/E0KSKi78b5Lq4jTAM30tyC3v9nE=.cache",
+        "bytes": 2184,
+        "sha256": "4b8a08761e6fc802801960d4ab11602671184d6bb537f9250fa748bdc04aa50a"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/FIjN_V8jvYzipsNuan74x+vfrDc=.cache",
+        "bytes": 2966,
+        "sha256": "38d6fd85759509e9679aedc40268946b104875c90d33985e23297e5cabac2d43"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/hba7AO6A6C4hIjgru88INIHWSss=.cache",
+        "bytes": 2032,
+        "sha256": "ac79720c160126bac23a6c0391bb46c593af53af4fe4cd4f8dcd832b1f77f20b"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MH3eSdY26FHj3u4LU2OJnIhT7Lc=.cache",
+        "bytes": 2478,
+        "sha256": "c654a75de5130124e5db013a620cd5513c912f0ffb62b2c3acfe6bffcefee32d"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t5YLeacnlqeywXGhIha7eOT9+3s=.cache",
+        "bytes": 2381,
+        "sha256": "a8e13531e86e923b7b8959eaf6beb5cb806178ad807283f29ea6fe99dc9f5134"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/lFlBkVf_QpyRTxNLno_WJhB9Z+Q=.cache",
+        "bytes": 2147,
+        "sha256": "6ced6159728b8a509f727a0fb5ebdbaecf3b1930a72b68a2175d3a72b86f187d"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U0tW8ZPkTGFauMNexgIPR70NUhY=.cache",
+        "bytes": 2512,
+        "sha256": "0bed27f04678803eed24af4c7e916470847e310043f41d50c0e48bdc727d943f"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U3KEKDjjvjt6ETOKMx6qhlgJbQ4=.cache",
+        "bytes": 5974,
+        "sha256": "0a970bbfe20eaa5bf51a4c2d59218143bfd1066d26c6065be1e3449c7408fc5e"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/uDZjmHY6+fJux3gv94RLMj1ysus=.cache",
+        "bytes": 5450,
+        "sha256": "0a74b3cd86310a3068939e996cfecf7812f6d840ba4719e08de702bebcfac6f6"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/vSwwrZdiEYS3M0lb4kgqgSDtwB4=.cache",
+        "bytes": 1865,
+        "sha256": "29db1da32bfdb787cfd1195379e86f1d9d6140cbc01f1e14f435b74ccef08eac"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/XMtc58mFGPwjBYjTZQacr3jUKF0=.cache",
+        "bytes": 2385,
+        "sha256": "b55c050b2125912e0376438de48d4cadfdd31d151e055a0733470731d58f14d7"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Yy1sTWPHZbzU6bvFLvbYgdwghgw=.cache",
+        "bytes": 2024,
+        "sha256": "947101bc3ba96531a2fc4a9280207a0802cc5d2232eb847b0b52a107bfa2ee94"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/4d94a75ab9f2c65a94e886b37bb4d80083b6e77174747cbec9e675287a8d138d/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+        "bytes": 15572,
+        "sha256": "77331d215e201ccc865cd79c171224f5ba0391b6ef1191da7f1b3114d6fc72e2"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/f321a92fe6ec82f8f68d477f1368525d75c46087ded233638400be69485ad209/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+        "bytes": 7872,
+        "sha256": "fd63caff637cb139af623dcfb31d4b0dbdb632c4bca18aa1daeb4406a0051d5d"
+      },
+      {
+        "name": "test_full_image_ring_publication.log",
+        "bytes": 5898,
+        "sha256": "e555fc00fc4cfe2100fb1e96d60ad72d167bd5a429e09613957e7ec52251c25b"
+      },
+      {
+        "name": "test_full_image_ring_publication-artifacts/userdata-iefz173b/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/5bdf157992731b4951a3584a99bba7eefedd313e8cebca30d4214abea4d961ae/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+        "bytes": 729768,
+        "sha256": "2df79cd270b77cb60a322b2c5b7f795d651ba3014265563e6b2d25186188862f"
+      },
+      {
+        "name": "test_liquid_tower_host.log",
+        "bytes": 459,
+        "sha256": "7981e3667afd300b414926ff4d8f541a80c32b28ec17291d8f3873305ebf8b34"
+      },
+      {
+        "name": "test_liquid_water_reference_body.log",
+        "bytes": 3157,
+        "sha256": "eecfffc38a1029f70f800ef68578b8e610db0dda27374c7f467898b55800379c"
+      },
+      {
+        "name": "test_object_shard_m4_dynamics-artifacts/inventory-000-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "test_native_detail_catalogue_wear.log",
+        "bytes": 303,
+        "sha256": "65b22b54a1a800257068255ebe06f5818982198b977463614929ad62289c06c3"
+      },
+      {
+        "name": "test_object_shard_m4_dynamics-artifacts/inventory-000-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "6be51c80d0d9965f6f4d03cb5a110f5668a284a52826218125073f0a4a8290a4"
+      },
+      {
+        "name": "test_object_shard_m4_dynamics-artifacts/inventory-000-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "559ff1e70bcc0a298ef9336efbdadd989744cb4aae269a50f372dc681474e081"
+      },
+      {
+        "name": "test_object_shard_m4_dynamics-artifacts/inventory-001-owner-1-materials.bin",
+        "bytes": 329,
+        "sha256": "7d969f838d17dd4222e0580f9899fb5914b22cf17daa7818a3dd86119cd4569b"
+      },
+      {
+        "name": "test_object_shard_m4_dynamics-artifacts/inventory-001-owner-2-materials.bin",
+        "bytes": 297,
+        "sha256": "98e36e678d3cfe15e85b3db23a11bc8ca0d17734ab4c12a41bf574bcb3a69481"
+      },
+      {
+        "name": "test_object_shard_m4_dynamics-artifacts/inventory-001-owner-3-materials.bin",
+        "bytes": 135,
+        "sha256": "793cc6bacdf221916f0f455e1c86b2c9a8ee18da2fbac53590f60262db4f6275"
+      },
+      {
+        "name": "test_object_shard_m4_dynamics-artifacts/inventory-001-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "test_object_shard_m4_dynamics-artifacts/inventory-001-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "e48dfa35c45be92af077e1524d4d554173b2205b085c022bb3d1383b82a15875"
+      },
+      {
+        "name": "test_object_shard_m4_dynamics.log",
+        "bytes": 928712,
+        "sha256": "3ff82b20b689cb1024e288c053f121dccd3cae1a840cea9011b057318504d9bf"
+      },
+      {
+        "name": "test_object_shard_m4_dynamics-artifacts/inventory-001-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "e4e71fe3f2e03c1a8eb68c9276ff0a01f441164133aa24aecf3f25293604d0c9"
+      },
+      {
+        "name": "test_object_shard_mainline_input_identity-artifacts/inventory-000-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "test_object_shard_mainline_input_identity-artifacts/inventory-000-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "f810897a7b9ee41e9e58ff59cd85eb284c6aeaae29d7a3c58ded2b6f0465b3eb"
+      },
+      {
+        "name": "test_object_shard_mainline_input_identity-artifacts/inventory-001-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "test_object_shard_mainline_input_identity-artifacts/inventory-000-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "792404fcced23fcdc99b99e3cc1368ef29a86ce42db02cac8fb512424255a9c3"
+      },
+      {
+        "name": "test_object_shard_mainline_input_identity-artifacts/inventory-001-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "e939e2cb84f497f703552a130b88bfb0cfc27991593e08607a40ca5c397dfb4e"
+      },
+      {
+        "name": "test_object_shard_mainline_input_identity-artifacts/inventory-001-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "96d407675c54793a739bb3f99e50e074eda011a889d6389779bfba2fb911d834"
+      },
+      {
+        "name": "test_object_shard_mainline_input_identity-artifacts/receipt.json",
+        "bytes": 121205,
+        "sha256": "03960624c326a053e1917ceddd864ff9bffa9bb6c1d0bb45c4e0e35693a0d43d"
+      },
+      {
+        "name": "test_object_shard_mainline_input_identity-artifacts/userdata-c91yw4nx/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+        "bytes": 80525,
+        "sha256": "6a6b5ae31d527573e2d6255fefc15ac66736509ebd7dbbbae51572b3bcea92da"
+      },
+      {
+        "name": "test_object_shard_mainline_input_identity.log",
+        "bytes": 80733,
+        "sha256": "cd5c48a4e4feaeb274df07de3e42f1436e37238602266ba030daecabbee13fa2"
+      },
+      {
+        "name": "test_persistent_area_prefetch_concurrency.log",
+        "bytes": 730,
+        "sha256": "612ddcfcc2e3a3a5fc7c6b430a56ffc5c7cd5db7aa8e97878ef3fa1f5b23f99e"
+      },
+      {
+        "name": "test_physical_usables_admission.log",
+        "bytes": 282,
+        "sha256": "0de1c655efa8f6abeec1804ee8970b48dac91d08463074bff805791cea57846f"
+      },
+      {
+        "name": "test_play_life004_trialsbike.log",
+        "bytes": 2447,
+        "sha256": "e878ea42639fa8d8106b8fb73d309df036173d8559ff262462e6fc7377958608"
+      },
+      {
+        "name": "test_play_wait001_trialsbike.log",
+        "bytes": 8966,
+        "sha256": "6c9f5b1d888f8fa29f346e42f3c990098db2c23b219f4c2c5faec15e4d190c63"
+      },
+      {
+        "name": "test_strata_atmosphere.log",
+        "bytes": 271,
+        "sha256": "28794ed712c675bfed090216c4720fab101b14357916024d9470dd51a3da1711"
+      },
+      {
+        "name": "test_workbench_actor_composition_native.log",
+        "bytes": 540,
+        "sha256": "26f48c39da53638a18b91dd139603d5c8d60c2d08517fcf1ca322f3c53c8e3ad"
+      },
+      {
+        "name": "test_workbench_host_claim_capacity.log",
+        "bytes": 274,
+        "sha256": "35326b73d6fd59abb4d5734d278539cd1add344bcac3832dc2384e01cd10c4b5"
+      },
+      {
+        "name": "windows-execution.json",
+        "bytes": 307657,
+        "sha256": "e6f488abdb4604e1ff6647303b71cb756b9d8b163cf3f5576bc746cb65e3aed2"
+      }
+    ]
+  },
+  "historical_failure": "Windows shard25 fails at the57th check, explicit freeze acquisition. The original fixture omitted its refusal details; the Windows refusal reason cannot be reconstructed from that log.",
+  "local_reproduction": {
+    "runs": 5,
+    "returns": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "matching_failure_run": "reproduction/4.log",
+    "failure_checks": 57,
+    "failure_receipt": {
+      "painting": {
+        "art_busy": false,
+        "authoring_generation": 1,
+        "busy": false,
+        "epoch": 3,
+        "erase_allowed": true,
+        "error": "",
+        "executing": false,
+        "extent": "(512, 512)",
+        "flatten_busy": false,
+        "generation": 2,
+        "legacy_busy": true,
+        "paint_allowed": true,
+        "paused": false,
+        "queued": false,
+        "receipt_ready": false,
+        "result_operation_id": 0,
+        "revision": 132,
+        "settings_revision": 1,
+        "status": "idle",
+        "tick": 128,
+        "transition_busy": false
+      },
+      "phase": "explicit-freeze-attempt",
+      "private": {
+        "ok": true,
+        "private_preparations_started": 3,
+        "status": "pending",
+        "token": 6
+      },
+      "receipt": {
+        "error": "Wait for authoring completion before persistent capture.",
+        "ok": false,
+        "retryable": true
+      }
+    },
+    "scope": "The matching assertion is reproduced by a real retryable authoring refusal while legacy_busy is true and private preparation is pending. This supplies a concrete causal fixture defect, not proof of the unprinted Windows reason."
+  },
+  "corrected_ordinary_replays": {
+    "runs": 12,
+    "checks_each": 73,
+    "checks_total": 876,
+    "returns": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "all_stale_generation_controls_refused_once": true,
+    "all_normal_freezes_completed": true,
+    "multiple_attempt_replays": 0
+  },
+  "actual_retry_branch_control": {
+    "checks": 22,
+    "failures": 0,
+    "observation": {
+      "after": {
+        "art_busy": false,
+        "authoring_generation": 1,
+        "busy": false,
+        "epoch": 3,
+        "erase_allowed": true,
+        "error": "",
+        "executing": false,
+        "extent": "(512, 512)",
+        "flatten_busy": false,
+        "generation": 2,
+        "legacy_busy": false,
+        "paint_allowed": true,
+        "paused": false,
+        "queued": false,
+        "receipt_ready": false,
+        "result_operation_id": 0,
+        "revision": 16,
+        "settings_revision": 1,
+        "status": "idle",
+        "tick": 6,
+        "transition_busy": false
+      },
+      "allowance_ms": 30000,
+      "attempts": 4,
+      "before": {
+        "art_busy": false,
+        "authoring_generation": 1,
+        "busy": false,
+        "epoch": 3,
+        "erase_allowed": true,
+        "error": "",
+        "executing": false,
+        "extent": "(512, 512)",
+        "flatten_busy": false,
+        "generation": 2,
+        "legacy_busy": false,
+        "paint_allowed": true,
+        "paused": false,
+        "queued": false,
+        "receipt_ready": false,
+        "result_operation_id": 0,
+        "revision": 7,
+        "settings_revision": 1,
+        "status": "idle",
+        "tick": 5,
+        "transition_busy": false
+      },
+      "command": {
+        "expected_generation": 2,
+        "kind": "freeze",
+        "operation_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "elapsed_ms": 31,
+      "phase": "deliberate-real-authoring-drain",
+      "queued_real_paints": 64,
+      "receipt": {
+        "error": "",
+        "lease_held": true,
+        "ok": true,
+        "operation_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "result": {
+          "authoring_generation": 1,
+          "freeze_us": 4,
+          "mutation_generation": 16,
+          "owner_fence": {
+            "completed_tick": 6,
+            "mutation_generation": 16,
+            "operation_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "physical_hash": "",
+            "world_generation": 2
+          },
+          "tick": 6,
+          "world_generation": 2
+        },
+        "status": "complete"
+      },
+      "refusal_count": 3,
+      "refusal_samples": [
+        {
+          "error": "Wait for authoring completion before persistent capture.",
+          "ok": false,
+          "retryable": true
+        },
+        {
+          "error": "Wait for authoring completion before persistent capture.",
+          "ok": false,
+          "retryable": true
+        },
+        {
+          "error": "Wait for authoring completion before persistent capture.",
+          "ok": false,
+          "retryable": true
+        }
+      ],
+      "token": 4
+    },
+    "process": {
+      "argv": [
+        "taskset",
+        "-c",
+        "4-7",
+        "/workspace/scratch/d5e06bc3ea76/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-dynamics/godot",
+        "--script",
+        "/workspace/scratch/d5e06bc3ea76/cybersand-dynamics/docs/audits/objectshard-m4-admission-closure-001/freeze-drain-control.gd",
+        "--",
+        "--prefetch-concurrency-evidence=/workspace/scratch/d5e06bc3ea76/dynamics-evidence/ci-windows25/drain-control/receipt.json"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 5.294108685000538,
+      "log": "control.log",
+      "log_sha256": "8f34046909d36c6ad084dbdcc980f3f300d5350e9fc2db6de0e626b8211c9aa4",
+      "natural_completion": true,
+      "error_or_skip": false
+    },
+    "scope": "64 actual paint commands queued before freeze while real private native preparation exists. Between refusal retries only ordinary process frames and native owner drain occur. Final native capture restores the authored material."
+  },
+  "development_identity": {
+    "app_source_base": "fc8d65fb8a0589408554c1aa7bef1a00994d993c",
+    "corrected_fixture_commit": "12803e1c4952829513c11a4f4686ce0a58cd237b",
+    "native_source": "a7285e8a594f71c8efb3d3b89d418fbcdef1c134",
+    "scope": "Local Linux headless development replay, not exact hosted Windows runtime; no production worker/native change.",
+    "source_files": {
+      "godot/tests/test_persistent_area_prefetch_concurrency.gd": "58ecdb7a853553992f729372db3273fd642ed1cc16114e2970d788d820d0eae7",
+      "godot/tests/test_persistent_area_residency_owner_review.gd": "3f0ab41e9689d336757ae4e94bdb762b6697b84a45896a615b77006648ca1303",
+      "godot/scripts/simulation_worker.gd": "e87de544c5de3a85aa58c1c1d35cfb183ef67f8a453d58f2879b03464f0b7c2d"
+    },
+    "runtime_files": {
+      "engine": {
+        "path": "/workspace/scratch/d5e06bc3ea76/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "bytes": 144186224,
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+      },
+      "native": {
+        "path": "/workspace/scratch/d5e06bc3ea76/cybersand-dynamics/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "bytes": 6131584,
+        "sha256": "ace8bda8dd874ce2c0318e966f829af345ff83e7fd51b7eb94356056786f2fd8"
+      },
+      "rapier": {
+        "path": "/workspace/scratch/d5e06bc3ea76/cybersand-dynamics/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "bytes": 117275416,
+        "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+      }
+    }
+  },
+  "production_worker_changed": false,
+  "qualification_limit": "Final source-matched hosted Windows/full-gate qualification remains separate. No production native or worker semantics changed. Raw failing process rows are retained; their natural_completion field is false for nonzero return even when no timeout occurred.",
+  "archive": {
+    "file": "integration-review-originals.tar.gz",
+    "sha256": "d73a97ce5ff0723f968b975a9ed01e51782d4578b05fc614183316396780e1b1",
+    "bytes": 528598,
+    "members": [
+      {
+        "name": "first-hosted-linux/test_object_shard_m4_admission_scenes.log",
+        "bytes": 624385,
+        "sha256": "e7e3ddbdca31afdb9109a72280defc4371a34a565e43ea24d43c8ed1d0285a2a"
+      },
+      {
+        "name": "first-hosted-linux/test_object_shard_m4_obstruction_release.log",
+        "bytes": 349461,
+        "sha256": "d93538770b066e4b54a368a6770317c01c189508749858ea0b751b35d8f21f14"
+      },
+      {
+        "name": "seal-review.py",
+        "bytes": 11141,
+        "sha256": "6953697b647f3adf6bc89acd860340e3ff90ec873c49761e925c2142a0b6d80b"
+      },
+      {
+        "name": "windows-shard25/corrected/0.json",
+        "bytes": 17664,
+        "sha256": "dce1bf3e97b66bd7715475f314f7d8c7745cac774cb209b47b0361e0f84808ec"
+      },
+      {
+        "name": "windows-shard25/corrected/0.log",
+        "bytes": 1859,
+        "sha256": "5b46b858b2e8711edfdf54f7702a9b8523a0a3c192539e8b3a5861845f5b757c"
+      },
+      {
+        "name": "windows-shard25/corrected/1.json",
+        "bytes": 17664,
+        "sha256": "c5800bde6276ec480b0bc90893bf62572848cc647428c13c0526c58349f59df7"
+      },
+      {
+        "name": "windows-shard25/corrected/1.log",
+        "bytes": 1859,
+        "sha256": "c24a8c0625e3ecee95decd49068fe32a5e847640fa52d2fb29d035052373dbbd"
+      },
+      {
+        "name": "windows-shard25/corrected/10.json",
+        "bytes": 17665,
+        "sha256": "9325a12bc9c9f281bcbfc5fb6db0cd0df02f5c904983e0b4ca39b139e068aa60"
+      },
+      {
+        "name": "windows-shard25/corrected/10.log",
+        "bytes": 1859,
+        "sha256": "81e04dffeebe83683a881f257e8cfb05cdd3b78b9e413c5c822ca459964da300"
+      },
+      {
+        "name": "windows-shard25/corrected/11.json",
+        "bytes": 17666,
+        "sha256": "3d42cd472bc1f20b3a2abc7bd960db97a3d833b14cc7ad7a43c9b9be58daf3cd"
+      },
+      {
+        "name": "windows-shard25/corrected/11.log",
+        "bytes": 1859,
+        "sha256": "91174a8e2360e491c3d2c56021ec6cfc2b9c2d5bee4087341147416811b988d0"
+      },
+      {
+        "name": "windows-shard25/corrected/2.json",
+        "bytes": 17666,
+        "sha256": "da413be1fa3f39ce430f489639f6b788ad103d72d7afb47b2673443a843d6327"
+      },
+      {
+        "name": "windows-shard25/corrected/2.log",
+        "bytes": 1859,
+        "sha256": "8d83fbc3d42feb87fe7623ec98b690b1e248bdb402d9fc300fd57f85b51a1a07"
+      },
+      {
+        "name": "windows-shard25/corrected/3.json",
+        "bytes": 17665,
+        "sha256": "2fde0ffb72d4c2fa8f6441e9f33a1b8f68aa7513251c380f7e7f83400a92cdfe"
+      },
+      {
+        "name": "windows-shard25/corrected/3.log",
+        "bytes": 1859,
+        "sha256": "a6ff4f370576afcec7cb65a3b99961bd83ca78711b3e0afc7e360eff28d2362e"
+      },
+      {
+        "name": "windows-shard25/corrected/4.json",
+        "bytes": 17665,
+        "sha256": "76e9f6e5ea2a79355397c3eafb33f14c5689bddc7aaef41ae6f1d5c57567c94e"
+      },
+      {
+        "name": "windows-shard25/corrected/4.log",
+        "bytes": 1859,
+        "sha256": "230110cecacc6d79a42b86a0a386aa3597e53b0eb6150b0e07f695557807a0db"
+      },
+      {
+        "name": "windows-shard25/corrected/5.json",
+        "bytes": 17664,
+        "sha256": "ebdfc9d91de6816c7cf666c3c419fad04730a152bece10a4d82900058b2b0628"
+      },
+      {
+        "name": "windows-shard25/corrected/5.log",
+        "bytes": 1859,
+        "sha256": "407e9ddc0c37c757f55b9cf0da3a587da14a49995851777c152440cffb492d64"
+      },
+      {
+        "name": "windows-shard25/corrected/6.json",
+        "bytes": 17666,
+        "sha256": "d28f75b4a42c3ba83927ef2f5d30b0efca066ebfd7ef26c4b90b7248caa34e9d"
+      },
+      {
+        "name": "windows-shard25/corrected/6.log",
+        "bytes": 1859,
+        "sha256": "cd35645ae77eba51a318456d599330e19a41d885ff0152accd1eb72eda4da008"
+      },
+      {
+        "name": "windows-shard25/corrected/7.json",
+        "bytes": 17665,
+        "sha256": "4a30a0254eb3251c1c02edf4b5c3e600d23b7a6224a545339c640f0c180bcbed"
+      },
+      {
+        "name": "windows-shard25/corrected/7.log",
+        "bytes": 1859,
+        "sha256": "687768a65a36741630b17b47a717393d952f96ee54015d88592a6b2d5f0b95f2"
+      },
+      {
+        "name": "windows-shard25/corrected/8.json",
+        "bytes": 17664,
+        "sha256": "fe41198ab1e94ce84b2fc8c6c42945a0efbe94d9b8b61bae58a1bb864622b286"
+      },
+      {
+        "name": "windows-shard25/corrected/8.log",
+        "bytes": 1858,
+        "sha256": "635c713a4c8fc976322ad9b2ee189d737b01c5942fe94b923c7d0eb1fe7c1224"
+      },
+      {
+        "name": "windows-shard25/corrected/9.json",
+        "bytes": 17666,
+        "sha256": "6f6c7b15db682b89f2213b65f7b17a9ff7b71878810526c269476b3b941dd501"
+      },
+      {
+        "name": "windows-shard25/corrected/9.log",
+        "bytes": 1859,
+        "sha256": "9ed1388b81a473028bcbb3d6b85cc90e5bf2caf6da9582d4948c4734cfad7d47"
+      },
+      {
+        "name": "windows-shard25/corrected/corrected-fixture.gd",
+        "bytes": 19301,
+        "sha256": "58ecdb7a853553992f729372db3273fd642ed1cc16114e2970d788d820d0eae7"
+      },
+      {
+        "name": "windows-shard25/corrected/development-inputs.json",
+        "bytes": 1527,
+        "sha256": "c2529e9ef80b136724299e83520825d4a30576b215eeb8805731ca17a6d884fe"
+      },
+      {
+        "name": "windows-shard25/corrected/run-results.json",
+        "bytes": 39558,
+        "sha256": "2051ff5a776779508a9c0bd0436aa856a0ac9b2a56fb33fc9e9667e5e72cb2e7"
+      },
+      {
+        "name": "windows-shard25/corrected/run.py",
+        "bytes": 1449,
+        "sha256": "f846d9ba3c9ab7378ce91b8fdffaf657d78ab357f32a10837771825eb51bddf1"
+      },
+      {
+        "name": "windows-shard25/drain-control/control.log",
+        "bytes": 2009,
+        "sha256": "8f34046909d36c6ad084dbdcc980f3f300d5350e9fc2db6de0e626b8211c9aa4"
+      },
+      {
+        "name": "windows-shard25/drain-control/development-inputs.json",
+        "bytes": 1527,
+        "sha256": "c2529e9ef80b136724299e83520825d4a30576b215eeb8805731ca17a6d884fe"
+      },
+      {
+        "name": "windows-shard25/drain-control/freeze-drain-control.gd",
+        "bytes": 4427,
+        "sha256": "390638c5d8a8104bb0a8cf911e786b26d40baa5fc78093583a71d0f43c8f2ed7"
+      },
+      {
+        "name": "windows-shard25/drain-control/process.json",
+        "bytes": 759,
+        "sha256": "643ecc35823170962c5c2fdff8aa71195762b5e34e1d764421db48c161000989"
+      },
+      {
+        "name": "windows-shard25/drain-control/receipt.json",
+        "bytes": 2357,
+        "sha256": "f89423fb04c6711aa0cdece81eecc35ca10637abe0df888b20e9fce26323f9e3"
+      },
+      {
+        "name": "windows-shard25/original-artifact.json",
+        "bytes": 14931,
+        "sha256": "0fa4b4a94e088027c925edb402088c2b81050795ceedbf5c80e1fccf2709cf37"
+      },
+      {
+        "name": "windows-shard25/original.zip",
+        "bytes": 468077,
+        "sha256": "6a56bffd54d4c72c9f7942ff48845f4fa3129b8d56569e1cb9e0cc0da8f7af1f"
+      },
+      {
+        "name": "windows-shard25/reproduction/0.json",
+        "bytes": 16839,
+        "sha256": "d2aff0adff5af651dbdc5eb39d8048d75c4232551912c44fe53cd3bd54079255"
+      },
+      {
+        "name": "windows-shard25/reproduction/0.log",
+        "bytes": 1197,
+        "sha256": "55fb3792e87ae845bdc2da9cd610a3b3cdc08fa5bee9d38ecc68389b285c8999"
+      },
+      {
+        "name": "windows-shard25/reproduction/1.json",
+        "bytes": 16842,
+        "sha256": "290f6371327cad700781293545256ab0cafe36b6ca43fc1e455665e0da709c04"
+      },
+      {
+        "name": "windows-shard25/reproduction/1.log",
+        "bytes": 1197,
+        "sha256": "09874166afd7b099b8e183b602a279f87a2b3a67e5f894a556ba85568b733ebf"
+      },
+      {
+        "name": "windows-shard25/reproduction/2.json",
+        "bytes": 16836,
+        "sha256": "299c48d1109521369ea18adbd349e5ac0d1e1105d9139142d70493dc82ae8502"
+      },
+      {
+        "name": "windows-shard25/reproduction/2.log",
+        "bytes": 1197,
+        "sha256": "1bd576374b05e5c43554160edc56810524963839eacd3a84bea6897f6e5f7066"
+      },
+      {
+        "name": "windows-shard25/reproduction/3.json",
+        "bytes": 16840,
+        "sha256": "ef7f18af29308da509805421f23ddf5fc91a6a2b9be5e487caaaee0dd014cad7"
+      },
+      {
+        "name": "windows-shard25/reproduction/3.log",
+        "bytes": 1197,
+        "sha256": "bd56faa2679006d8e59c00b36bedc8e6b2f2fb8a04ff848dc728563800f3eed3"
+      },
+      {
+        "name": "windows-shard25/reproduction/4.json",
+        "bytes": 10081,
+        "sha256": "4f92faaf3927456d0d2bd189e13b756ecdbb8077f52af0a30f655597389b378d"
+      },
+      {
+        "name": "windows-shard25/reproduction/4.log",
+        "bytes": 1362,
+        "sha256": "5d6ef6722cd68703c4e50b34744b29d4cb990649ebfa33416f0d0934f924a8ec"
+      },
+      {
+        "name": "windows-shard25/reproduction/development-inputs.json",
+        "bytes": 1642,
+        "sha256": "c4840a086044ecfedc2d1dc3856072ab679f3ad6c35abb9ddbbdffb67a711ea9"
+      },
+      {
+        "name": "windows-shard25/reproduction/instrumented-single-attempt.gd",
+        "bytes": 17082,
+        "sha256": "1d0a501bc4dc5095dfde13aefe110ad70357ca0869d15cf27b207229343f9af5"
+      },
+      {
+        "name": "windows-shard25/reproduction/run-results.json",
+        "bytes": 10903,
+        "sha256": "f28d847b6638198146564b10e72c226fb0c7c3bffdd3ee9c7cdccf98211d2216"
+      },
+      {
+        "name": "windows-shard25/reproduction/run.py",
+        "bytes": 1204,
+        "sha256": "409352aa6a465b9475aa074b19c308d6a5302cbb00ee932c18d35ebb597981a0"
+      }
+    ]
+  }
+}

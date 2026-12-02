@@ -1,0 +1,34 @@
+# Integration gate and original graphical review
+
+## Actual owner-drain refusal in the concurrency fixture
+
+The original [Windows regression shard 25](https://github.com/techrote/cybersand/actions/runs/46835976262/job/143307923017) at `30757148f417b980800f2e5015972afe88c5c2fc` failed `test_persistent_area_prefetch_concurrency` at its 57th check: explicit freeze acquisition while private native preparation was running. Its single-attempt assertion discarded the returned refusal. The original Windows reason therefore remains unknown; the complete provider artifact is retained unchanged inside the archive below.
+
+A local actual-engine reproduction with only receipt instrumentation passed four times and then failed at the identical assertion. That fifth replay recorded `ok:false`, `retryable:true`, and `Wait for authoring completion before persistent capture.` The same observation showed `legacy_busy:true`, World generation 2, and private preparation still pending. Previously queued real paint had not yet completed its owner boundary. This establishes a concrete fixture race without changing the worker's valid refusal contract.
+
+Commit `12803e1c4` corrects this fixture alone. One immutable freeze command retains its operation identity and expected World generation. A single 30-second allowance covers both admission and completion. Only an explicit retryable admission refusal permits another attempt; once a token is admitted, the fixture polls that token and never reissues the operation. Terminal refusal, malformed admission, or deadline expiry fails with the actual receipt retained. Between attempts, the fixture observes ordinary frames and native owner drain; it does not inject ticks, change generation, or author further material. An actual stale-generation negative control must refuse after exactly one attempt with no owner token.
+
+The corrected ordinary fixture completed 12 actual Linux headless replays: 73 checks each, 876 total, all processes returned zero. Those runs needed one normal admission attempt each. A separate bounded actual-native control queues 64 real paint commands while private preparation exists, then uses the same helper. It observed three genuine retryable authoring refusals, admitted on attempt four, and completed in 31 ms. Its 22 checks include exact operation/generation continuity, private-owner cancellation and retirement, and independent native restore showing the authored material survived. No worker flags, synthetic ticks, or native identities are fabricated.
+
+These are development replays using native source `a7285e8a594f71c8efb3d3b89d418fbcdef1c134`, native SHA-256 `ace8bda8dd874ce2c0318e966f829af345ff83e7fd51b7eb94356056786f2fd8`, pinned Godot 4.7, and the selected Rapier bytes. They do not substitute for the final hosted Windows gate. [The review and complete member hashes](prefetch-freeze-review.json) distinguish original hosted provenance, instrumented predecessor, corrected source, runtime identity, and process outcomes. [The standalone actual-native control](freeze-drain-control.gd) is retained outside test discovery.
+
+## Independent inspection of the first rendered Linux campaign
+
+I inspected 18 original 1920×1080 captures from [run 46835976224](https://github.com/techrote/cybersand/actions/runs/46835976224), source `30757148f417b980800f2e5015972afe88c5c2fc`, artifact `15584281066`. Every inspected filename and byte hash matches its original printed receipt. The source-bound native runtime in that campaign was `02229c974fb57b21a4ddeef15ac95c80469fe9578f0ef4f9ae29089af6932205`. The campaign itself **failed strict artifact custody**, including unscoped capture names and conflicting raw inventory identities. These observations preserve that failed disposition. The producer correction is reviewed separately in `92ff455d6`; the strict reader is unchanged.
+
+| Original specimen | Independent visible observation | Exact receipt context |
+|---|---|---|
+| Water ×1, Sand ×1, mixed ×1, Water ×3 obstruction | Every small Wood object remains visible and moves about 81 screen pixels down between the original before/after frames. Water and Sand boundaries visibly redistribute. | All six bodies move 48.6802215576172 cells after release. The original obstruction case reports 1,400 checks and no semantic failure. |
+| Structural Cut | Three raised timber arms become separated lower pieces with distinct rotations at the protected Wall/floor. Thin stems and end blocks remain visible. | Three final bodies; continued capture tick 299. |
+| Fragment Garden | Six differently sized Wood/Brick shapes remain visible at the floor, with their authored apertures still open. | Six final bodies; continued capture tick 300. |
+| Water Interaction | The ring moves from above Water to the basin floor, stays visible while submerged, and contains Water through its aperture. Surface displacement/spill is visible. | Two admitted structural bodies in the fixture; continued capture tick 247. |
+| Granular Obstruction | The timber block moves from above the Sand bed to the protected floor, while the Sand redistributes into a mound. | One final body; continued capture tick 250. |
+| Repeated Destruction | Upper levels become separate, slightly tilted pieces above the grounded lower level. | Three final bodies; continued capture tick 299. |
+
+No missing or obviously detached graphical geometry is apparent in these particular frames. Static captures cannot establish collider correspondence by themselves, smoothness, worst mutation latency, or physical owner feel. The obstruction objects are nominally only 3×3 cells, making them useful apparatus evidence rather than the primary owner demonstration. Some post-edit captures retain a `presentation pending` status string; the static image alone does not establish a publication defect. Mechanical predicates and exact publication receipts remain necessary.
+
+[The graphical review](first-hosted-graphical-review.json) records every exact filename, hash, original semantic receipt, and bounded visual observation. The unmodified original two printed logs are preserved in the archive. The original PNG bytes remain in the authenticated provider artifact; they have not been edited or regenerated for this review.
+
+## Original evidence custody
+
+[integration-review-originals.tar.gz](integration-review-originals.tar.gz) contains 52 members: the complete original Windows provider ZIP and its member inventory, all five instrumented predecessor replays, all twelve corrected replays, the actual retry control, executed scripts and runtime identities, and the two original rendered Linux case logs. SHA-256: `d73a97ce5ff0723f968b975a9ed01e51782d4578b05fc614183316396780e1b1`; 528,598 bytes. The adjacent JSON review contains all member sizes and SHA-256 values. Failing receipts are retained without relabeling them as passes.
