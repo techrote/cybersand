@@ -1,0 +1,366 @@
+{
+  "schema": "rapier-isolated-ccd-hosted-evidence/v1",
+  "status": "EXPERIMENTAL_NOT_ADOPTED",
+  "original_failures_preserved": true,
+  "rows": [
+    {
+      "schema": "rapier-isolated-ccd-archive-audit/v1",
+      "ok": true,
+      "failures": [],
+      "created_utc": "2026-12-02T09:58:45.598133+00:00",
+      "archive_sha256": "b2ca24cc82586b51963acae42ebcee4b6af92d2c7bd8ab72d098a832dd8a2d76",
+      "archive_bytes": 52089311,
+      "run_id": 46849565340,
+      "artifact_id": 15589741366,
+      "expected_source": "c079bee0dadf9486a180008f822a1a8a03b9ec05",
+      "platform": "linux",
+      "auditor_source": "3272a1d2b6c886514bd0ffbb7828a39016def5b5",
+      "auditor_sha256": "5b47a926fc377cdc9cbe95b9797358a0b8925a4a1ccb5a650bcd3bdeec3813eb",
+      "scope": "Original archive/source attribution and independent raw oracle recomputation. Not fresh Windows/Linux execution, physical-owner acceptance or production adoption.",
+      "members": 1360,
+      "builds": {
+        "baseline": {
+          "manifest_sha256": "85fbc2762d1c100f19d7ff9ad89f47df547aebd81acbbc72ff62cb7ba5d132a9",
+          "runtime_sha256": "5a707d3142f1700e0c1e11780e1f2253fa5334752be40588504c44693eb4e4ea",
+          "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+          "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n"
+        },
+        "experiment": {
+          "manifest_sha256": "7aa97fe90f0edfaf88e677e495aad5527d3aa56673ec73fde60fb77c505efef1",
+          "runtime_sha256": "bc56ac7a71a0f877bed1a53763bbd562547ff947719887489cbee10d8672f8bd",
+          "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+          "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n"
+        }
+      },
+      "engine_campaigns": {
+        "baseline-original-162": {
+          "rows": 162,
+          "required_pass": 162
+        },
+        "baseline-supplement": {
+          "rows": 128,
+          "required_pass": 108,
+          "exploratory_pass": 16,
+          "exploratory_fail": 4
+        },
+        "experimental-original-162": {
+          "rows": 162,
+          "required_pass": 162
+        },
+        "experimental-supplement": {
+          "rows": 128,
+          "required_pass": 108,
+          "exploratory_pass": 16,
+          "exploratory_fail": 4
+        }
+      },
+      "flight": {
+        "baseline": {
+          "executed_rows": 12,
+          "physical_observations": 240,
+          "apparatus_ok": true,
+          "rows": [
+            {
+              "id": "default-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "default-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r0",
+              "statuses": {
+                "FAIL": 14,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r1",
+              "statuses": {
+                "FAIL": 14,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r0",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r1",
+              "statuses": {
+                "FAIL": 8,
+                "PASS": 6,
+                "CONTROL_DETECTED": 6
+              }
+            }
+          ]
+        },
+        "experimental": {
+          "executed_rows": 12,
+          "physical_observations": 240,
+          "apparatus_ok": true,
+          "rows": [
+            {
+              "id": "default-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "default-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "explicit-default-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0025-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.001-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0005-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r0",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            },
+            {
+              "id": "error-0.0001-r1",
+              "statuses": {
+                "PASS": 12,
+                "FAIL": 2,
+                "CONTROL_DETECTED": 6
+              }
+            }
+          ]
+        }
+      },
+      "admission_controls": 13,
+      "core_lifetime": {
+        "rows": 12,
+        "held_owner_controls": 6,
+        "executable_sha256": "d981eab424901677423e58208aa9814a65fced4ff72386d3010fdc33998991be"
+      },
+      "raw_core": {
+        "baseline_required_pass": 432,
+        "refined_required_pass": 555,
+        "regressions": 0,
+        "improvements": 123,
+        "remaining_required_failures": 201,
+        "rotation_unchanged": 198,
+        "overlap_motion_required": 30
+      },
+      "audit_file": "hosted-ccd-linux-audit-c079.json",
+      "audit_sha256": "396268a3da67c3784004bf8c55fe85e61dc54baa0872476ab2c8bbad6a3f18f0"
+    },
+    {
+      "schema": "rapier-isolated-ccd-archive-audit/v1",
+      "ok": false,
+      "failures": [
+        "baseline-flight: exit1",
+        "experimental-flight: exit1"
+      ],
+      "created_utc": "2026-12-02T09:58:45.595476+00:00",
+      "archive_sha256": "736b47a871da77aae45875a11351873994b2f07211f8c7a526adccbde6b78420",
+      "archive_bytes": 30475067,
+      "run_id": 46849565340,
+      "artifact_id": 15589148535,
+      "expected_source": "c079bee0dadf9486a180008f822a1a8a03b9ec05",
+      "platform": "windows",
+      "auditor_source": "3272a1d2b6c886514bd0ffbb7828a39016def5b5",
+      "auditor_sha256": "5b47a926fc377cdc9cbe95b9797358a0b8925a4a1ccb5a650bcd3bdeec3813eb",
+      "scope": "Original archive/source attribution and independent raw oracle recomputation. Not fresh Windows/Linux execution, physical-owner acceptance or production adoption.",
+      "members": 1294,
+      "builds": {
+        "baseline": {
+          "manifest_sha256": "35739b5707baaf1d81f19dff34a569de8729c3ca5ff4b5cd842292c9e80ff970",
+          "runtime_sha256": "acdeec5d3695dfc3af28cbfb8054cc78b947c9385ab3c075b3248de983b62d4d",
+          "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+          "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8\n"
+        },
+        "experiment": {
+          "manifest_sha256": "269cc1c6f6d8581324d72110aaf390b093273a4e4da12bea417bd5a1ae114ca6",
+          "runtime_sha256": "41317cc8872d7843676174cf072715e90ee1caafcdc3f3f1ab9e4c96a673ccbf",
+          "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+          "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8\n"
+        }
+      },
+      "engine_campaigns": {
+        "baseline-original-162": {
+          "rows": 162,
+          "required_pass": 162
+        },
+        "baseline-supplement": {
+          "rows": 128,
+          "required_pass": 108,
+          "exploratory_pass": 16,
+          "exploratory_fail": 4
+        },
+        "experimental-original-162": {
+          "rows": 162,
+          "required_pass": 162
+        },
+        "experimental-supplement": {
+          "rows": 128,
+          "required_pass": 108,
+          "exploratory_pass": 16,
+          "exploratory_fail": 4
+        }
+      },
+      "flight": {
+        "baseline": {
+          "executed_rows": 0,
+          "apparatus_ok": false,
+          "error": "CalledProcessError: Command '['git', 'show', 'HEAD:research\\\\rapier-backend-repair-001\\\\ccd_parameter_study.py']' returned non-zero exit status 128."
+        },
+        "experimental": {
+          "executed_rows": 0,
+          "apparatus_ok": false,
+          "error": "CalledProcessError: Command '['git', 'show', 'HEAD:research\\\\rapier-backend-repair-001\\\\ccd_parameter_study.py']' returned non-zero exit status 128."
+        }
+      },
+      "admission_controls": 13,
+      "core_lifetime": {
+        "rows": 12,
+        "held_owner_controls": 6,
+        "executable_sha256": "f1e4fbf1c2f5baf0d0af8f069aee04ebd0381f5424bba4741075b602f44fb57a"
+      },
+      "raw_core": {
+        "baseline_required_pass": 432,
+        "refined_required_pass": 555,
+        "regressions": 0,
+        "improvements": 123,
+        "remaining_required_failures": 201,
+        "rotation_unchanged": 198,
+        "overlap_motion_required": 30
+      },
+      "audit_file": "hosted-ccd-windows-audit-c079.json",
+      "audit_sha256": "154032dd4a626bb3201dd542c8a31cd6729c83dc6affa7d9d4cb03a76e9a80fe"
+    }
+  ]
+}
