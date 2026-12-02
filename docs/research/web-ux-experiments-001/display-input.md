@@ -601,3 +601,87 @@ These receipts and screenshots live under
 `continuation-20261202/accessibility/`, separately from the display-input
 fixture. The new native readable/docking assertions still require their own
 fresh application campaign; accessibility fixture passes do not qualify them.
+
+### First continuation native evidence — 2026-12-02, exact `d698dc5d`
+
+The first continuation campaign is
+[run 46798541098, attempt 1](https://github.com/techrote/cybersand/actions/runs/46798541098),
+at source `d698dc5d9aca994ac19d88101938ae708d97c9f3` and tree
+`f6ba692b982be250424e24f0b30d4ba54e22ac5b`. This subsection records the
+completed Linux Chromium Threaded cell; the Compatibility cell was still
+running at this checkpoint. Both Windows Firefox application cells stopped
+at the separate standard-user preview transport check before Godot/application
+UX execution. Their original failure remains a campaign qualification gap;
+no Firefox native display result is inferred from the passing DOM fixtures.
+
+Job `143180771505` completed **57/57** actual-application checks with headless
+Chromium **141.0.7390.37** on Linux x64. Its original
+[artifact 15565796909](https://github.com/techrote/cybersand/actions/runs/46798541098/artifacts/15565796909)
+has archive SHA-256
+`731035749adde91a0ddb3e792cfd22fa2891d6e4573824e594ddd5409956f06a`.
+The `browser-ux-chromium-threaded/report.json` hash is
+`a18f2615a9a332b70ba8fb471a84d0a56b0e459a78768d17a2b9c0869151ca0f`.
+The plain-host Threaded route separately passes **3/3 expected-refusal**
+checks; it does not start the application. Its report hash is
+`d39c26cd551b19bfd5540d68f56cda7b15a6c994cb37c2bb670c363ad484ee05`.
+
+The served application reports source `d698dc5d`, a clean tree, application
+input digest `07d9de4c5a0b5c4b420253cf481e6df43d81b79889a973a510758f3726ca4e3c`,
+and native digest `f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4`.
+Its delivered evaluator manifest is byte-identical to the original Threaded
+evaluator artifact `15564857469`. All eight declared harness hashes match
+the exact source commit, including `ux_app_scenario.mjs` SHA-256
+`e789f3948f4a9168bd87539d671ed615cd658513c71fb21247bfd20010600b3e`.
+All eleven application/plain-host screenshot hashes match their retained PNGs.
+The independent derived join is retained at
+`continuation-20261202/hosted/46798541098/15565796909/application-source-join.json`,
+SHA-256 `bd53c185b4ff82d9873f218d6da40eb023ad9bd8366fd9b97a7543946ffeb4bd`.
+
+The new geometry and input gates establish the following actual application
+behavior for this cell:
+
+| Operation | Observed result |
+|---|---|
+| Closed Web tools, 1920 × 1080 viewport | Settled 1280 × 800 CSS/backing canvas at `(320, 164)`, integer scale 1. |
+| Open wide dock, same viewport | Available viewport 1552 × 1032 below the 48-pixel bar; unchanged 1280 × 800 canvas at `(136, 164)`, clear of the dock. |
+| Readable mode, 960 × 700 viewport | 1280 × 800 CSS/backing canvas retained inside a 960 × 652 scroll region; no native buffer resize. |
+| Arrow navigation then Enter | Browser region scroll reached `(40, 40)` while the fresh observed paused world and camera remained unchanged. |
+| Scroll or pointer clipping while native paint is held | Existing input cancellation released the gesture without committing that stroke. |
+| Fresh mouse stroke after scrolling | Trusted browser mouse on the visible, aspect-fitted World changed native revision and completed with input released. |
+| Restore Fit | Entire native application fits again; readable scrolling does not remove native controls. |
+| Fullscreen and focus | User controls enter and exit fullscreen; Escape from Web tools returns focus; opening tools releases an actual held engine key. |
+| Touch paint, pan and zoom | Chromium's trusted browser input protocol reaches the real native world/camera; the docked zoom anchor stays within the asserted one-world-cell tolerance. |
+
+The touch-anchor calculation explicitly converts backing coordinates through
+the observed logical viewport and the camera's aspect-fitted content rectangle.
+The recorded anchor differs by approximately 0.20 horizontal and 0.06 vertical
+world cells after zoom, within the declared tolerance. Browser input protocol
+injection is not physical touch, and these checks do not qualify a tablet,
+multitouch interaction, Alt-Tab, or a fullscreen transition with a held gesture.
+
+Visual review covered the original `ux-960-layout.png`, `ux-readable-960.png`
+and `ux-complete.png`. Readable mode makes the native text visibly larger and
+retains the complete authoring canvas behind deliberate scrolling. The four
+viewport focus edges are visibly painted above the actual native canvas. The
+960-pixel Fit capture still has small native text; opening Web tools visibly
+dims the application and uses a named modal panel. The readable capture is
+intentionally scrolled, so controls outside the crop require viewport scrolling.
+The existing Browser tools button still overlays a small native-canvas area.
+The principal review also identified stale launch guidance: the Display pane
+still offers to open Development workbench while that Workbench is already
+open. This is an observed copy defect in `d698dc5d`; a context-aware guidance
+change and its next-source assertions remain separate from this passing input
+and rendering receipt.
+These are useful presentation improvements, with no observed rendering blocker
+in the reviewed captures; they are not proof of comfortable small-window
+authoring, physical contrast or display scaling. The independent four-edge
+pixel assertions remain the explicitly synthetic accessibility-fixture proof.
+
+The application report contains **10 console records, all type `log`**, and
+**zero observed console errors**, **zero page exceptions**, **zero request
+failures**, and **zero browser process events**. These are distinct recorded
+observations, not a claim that every fixture observes all error channels.
+The Files fixture, for example, records page exceptions but does not independently
+observe console errors. Performance, real browser zoom, platform screen readers
+and physical keyboard/touch ergonomics remain unqualified. Readable/docking
+remain **CANDIDATE**, touch remains **LAB**, and the programme remains Draft-HOLD.

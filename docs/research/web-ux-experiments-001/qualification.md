@@ -514,3 +514,56 @@ because the Windows preview intentionally supplies required isolation. The
 campaign and new native/readable/import/pre-ACK assertions are pending at this
 implementation checkpoint. Configuration and browser fixtures alone are not
 reported as a native pass.
+
+### First continuation campaign and the next candidate
+
+The first candidate was published at
+`d698dc5d9aca994ac19d88101938ae708d97c9f3`, tree
+`f6ba692b982be250424e24f0b30d4ba54e22ac5b`, and executed in
+[campaign 46798541098](https://github.com/techrote/cybersand/actions/runs/46798541098).
+This checkpoint retains that campaign's successful cells and original failures
+separately. It is not a claim that its complete matrix passed.
+
+| Exact `d698dc5d` gate observed at this checkpoint | Result and scope |
+| --- | --- |
+| Linux Chromium and Firefox contracts | Both passed: 74 Python, 31 Node, 56 generated-shell, 48 display/input, 16 accessibility, 54 files/recovery and 33 sharing checks per browser. The Files fixture observes page exceptions, not console errors; absent fields are not converted to zero. |
+| Compatibility and Threaded builds | Both completed and produced independently verified sealed evaluators. The original archive, focus and synchronous-owner native prerequisites passed. |
+| Chromium Threaded application | 57/57 passed; ordinary core, native readable-scroll/input/touch routes, original file transport and exact reload identity. Plain-host Threaded correctly refused before application startup, 3/3. |
+| Both profiles × both browsers, checkpoint backup | Four actual application routes passed 36/36 each, including seven UX assertions per route. Native checkpoint identity and original restored records were joined to the exact packages. Firefox's exact intentional-reload teardown messages remain retained and narrowly classified. |
+| Ordinary Windows preview | 26/26 per profile, including explicit UX launch. This is separate from the standard-user process and actual Firefox gameplay. |
+| Standard-user Windows preview | Both profiles failed after 20 positive checks at the existing header-limit refusal with reset 10054. Actual application UX did not execute in those two jobs. Original failures remain preserved. |
+| Adversarial pre-ack recovery | The observed Chromium Compatibility and Firefox Compatibility routes each passed 45 checks before a mistaken expected manifest revision failed. All three native records matched; ordinary startup had published two further metadata revisions. Firefox Threaded separately timed out waiting for the second tab's launcher after nine checks. These are failed original routes, not recovery passes. |
+| Static HTTP delivery | Exact extracted Compatibility 46/46 without isolation and Threaded 47/47 with isolation, over 42 served files. This is HTTP evidence, not an internet-disconnected native session. |
+| Documentation | [Run 46798547149](https://github.com/techrote/cybersand/actions/runs/46798547149) passed at the exact first candidate. |
+
+Remaining first-campaign cells retain their own later outcomes. Detailed
+artifact identities, source joins, screenshots and scope are in the
+[display](display-input.md), [files/recovery](files-recovery.md) and
+[offline/share](offline-share.md) lane records. The subsequent candidate does
+not inherit a native pass from these first-candidate bytes.
+
+The next candidate adds four native file-family routes using existing controls
+and validators, a narrow prepared-Art-export cancellation affordance, a bounded
+Windows refusal shutdown correction, and the strict pre-ack startup/foreground
+diagnostic corrections. The common core interaction, original console gates,
+warm reload and runtime identity remain required. The workflow now configures
+the existing Art storage integrity tests under the pinned hosted engine and
+strict error-log gate; the new
+browser preparation/cancellation route remains a separate assertion.
+
+Principal review of the first native screenshots also found that the launch
+panel still invited opening the Workbench after it was already open. Guidance
+now follows the existing observed launcher, ready Workbench or Persistent areas
+context, with a general fallback for unknown scenes. It uses the same semantic
+render signature, adds no observer or polling loop, and never infers a save.
+The corrected generated-shell fixtures passed **59/59** in each pinned browser;
+their original source hashes and dirty-source declarations are retained under
+`qualification/continuation-20261202/launch-context/`. Native Workbench and
+post-reload launcher assertions are implemented for the next exact export.
+
+The attempted general browser request-policy gate is **REJECTED**. A retained
+owned-loopback counterexample shows that a redirected request can reach the
+second server without the complete redirect chain appearing in the observed
+Playwright events. The apparatus is retained externally as LAB evidence and
+removed from the application-tools candidate. It cannot qualify general offline
+isolation. Any later resident-session experiment must state its narrower scope.
