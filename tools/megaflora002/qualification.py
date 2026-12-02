@@ -29,6 +29,9 @@ SCENES = (
     "megaflora002-recovery-nursery",
 )
 TARGETS = {scene: 4096 if index < 4 else 2048 for index, scene in enumerate(SCENES)}
+EXTENTS = dict(zip(SCENES, ((2048,1024), (1024,1024), (1024,1024), (2048,1024),
+    (2048,1024), (2048,1024), (2048,1024), (2048,1024), (2048,1024),
+    (2048,1024), (1024,1024), (8192,1024), (1024,512))))
 SCRIPT_INPUTS = {
     "megaflora_app_sha256": "godot/tests/test_megaflora_app.gd",
     "megaflora002_app_sha256": "godot/tests/test_megaflora002_app.gd",
@@ -92,7 +95,7 @@ def validate_readback(directory: Path, value: dict, candidate: dict) -> None:
                         "Incomplete native landscape playback: " + scene)
         a, b = witness.get("counts_before", {}), witness.get("counts_after", {})
         census(a); census(b)
-        custody.require(a["extent"] == b["extent"] == witness.get("extent") and
+        custody.require(a["extent"] == b["extent"] == witness.get("extent") == list(EXTENTS[scene]) and
                         0 < a["megaflora_cells"] <= witness["seed_edits"] and
                         b["megaflora_cells"] > a["megaflora_cells"], "Landscape lacks seed-only growth: " + scene)
     transitions = value.get("authored_transitions", [])

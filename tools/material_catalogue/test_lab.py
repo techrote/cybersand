@@ -59,7 +59,7 @@ class LabTests(unittest.TestCase):
         candidate["capabilities"]["granular_support"] = False
         candidate["appearance"]["visual_state_source"] = 2
         _, full, changes = lab.expand_candidate(candidate)
-        self.assertEqual(len(full["native"]["materials"]), 187)
+        self.assertEqual(len(full["native"]["materials"]), compiler.CURRENT_MATERIAL_COUNT + 1)
         self.assertEqual(full["native"]["materials"][198]["name"], "synthetic-powder")
         self.assertFalse(full["native"]["capabilities"][198]["hard_surface"])
         self.assertFalse(full["native"]["capabilities"][198]["granular_support"])
@@ -75,7 +75,7 @@ class LabTests(unittest.TestCase):
         candidate["capabilities"]["hard_surface"] = True
         self.refuse(candidate, "/capabilities/hard_surface")
         candidate = lab.create_candidate(2)
-        candidate["target_id"] = 187
+        candidate["target_id"] = 200
         self.refuse(candidate, "/target_id")
         candidate["target_id"] = 3
         self.refuse(candidate, "/target_id")
@@ -280,7 +280,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual((self.directory / "preset.json").read_bytes(), (self.directory / "preset2.json").read_bytes())
 
     def test_reusable_example_presets_validate_against_the_same_source(self):
-        fixtures = lab.ROOT / "materials/catalogue/fixtures/megaflora-001"
+        fixtures = lab.ROOT / "materials/catalogue/fixtures/megaflora-002"
         powder = lab.import_candidate(fixtures / "lab-synthetic-powder-v1.json")
         quench = lab.import_candidate(fixtures / "lab-zero-threshold-quench-v1.json")
         self.assertEqual(powder["candidate"]["target_id"], 198)
@@ -293,6 +293,22 @@ class LabTests(unittest.TestCase):
                 imported = lab.import_candidate(fixtures / name)
                 self.assertEqual(imported["candidate"]["source_catalogue_sha256"], powder["candidate"]["source_catalogue_sha256"])
                 self.assertEqual(imported["state"], "validated_candidate")
+
+    def test_megaflora001_examples_refuse_cross_catalogue_reinterpretation(self):
+        fixtures = lab.ROOT / "materials/catalogue/fixtures/megaflora-001"
+        examples = sorted(fixtures.glob("lab-*.json"))
+        self.assertEqual(len(examples), 6)
+        for path in examples:
+            with self.subTest(fixture=path.name):
+                before = path.read_bytes()
+                with self.assertRaisesRegex(lab.LabError, "different catalogue"):
+                    lab.import_candidate(path)
+                self.assertEqual(path.read_bytes(), before)
+        # The former isolated powder ID186 now belongs to Giant Redwood.
+        # Updating its digest alone cannot reinterpret that historical draft.
+        old_powder = json.loads((fixtures / "lab-synthetic-powder-v1.json").read_text())["candidate"]
+        old_powder["source_catalogue_sha256"] = lab.digest(lab.baseline())
+        self.refuse(old_powder, "retain the template identity")
 
     def test_renaissance002_examples_refuse_cross_catalogue_reinterpretation(self):
         fixtures = lab.ROOT / "materials/catalogue/fixtures/renaissance-002"

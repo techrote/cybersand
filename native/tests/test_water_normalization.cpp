@@ -213,6 +213,51 @@ void wave_stored_quantity_domain() {
             "Wave-only coherence refusal leaked into ordinary fractional Water");
     refused(changed, RefusalCode::MalformedPolicy, WaterQuantityRegime::WaveStored16, NormalizationOptIn::None);
 }
+void finite_workbench_extent_limits() {
+    static_assert(kMaximumSetupSide == 1024 && kMaximumSetupCells == 1'048'576,
+                  "ordinary normalization defaults must remain unchanged");
+    constexpr PreparationLimits wide_limits{8'388'608,8192};
+    auto input = fixture(8,37,{water(8191,1023,255)},200,{0,0,8192,1024});
+    refused(input,RefusalCode::MalformedPolicy,WaterQuantityRegime::WholeCell,
+            NormalizationOptIn::None); // Explicit Workbench capacity is required.
+    auto wide = PreparedSetup::prepare(input,WaterQuantityRegime::WholeCell,
+                                       NormalizationOptIn::None,wide_limits);
+    require(std::holds_alternative<PreparedSetup>(wide),"explicit finite transect refused");
+    const auto& prepared = std::get<PreparedSetup>(wide);
+    require(prepared.domain() == input.setup.domain && prepared.final_cells().size() == 1 &&
+            prepared.final_cells()[0] == input.cells[0],"transect boundary tuple or identity domain changed");
+    setup::validate_setup_descriptor(input.setup); // Same absolute authority as receipt encoding.
+    const auto first_identity = setup::prepared_setup_identity(input.setup,prepared.native_payload_hash());
+    require(first_identity == prepared.setup_hash(),"wide receipt uses a different identity envelope");
+    refused(input,RefusalCode::CapacityRefused,WaterQuantityRegime::WholeCell,
+            NormalizationOptIn::None,{8'388'609,8192});
+    refused(input,RefusalCode::CapacityRefused,WaterQuantityRegime::WholeCell,
+            NormalizationOptIn::None,{67'108'864,8192});
+    refused(input,RefusalCode::CapacityRefused,WaterQuantityRegime::WholeCell,
+            NormalizationOptIn::None,{8'388'608,8193});
+    input.cells.clear();
+    for (const auto extent : {std::array<std::uint32_t,2>{8192,1088},
+                              std::array<std::uint32_t,2>{8192,8192},
+                              std::array<std::uint32_t,2>{8193,512}}) {
+        input.setup.domain = {0,0,extent[0],extent[1]};
+        refused(input,RefusalCode::MalformedPolicy,WaterQuantityRegime::WholeCell,
+                NormalizationOptIn::None,wide_limits);
+        bool descriptor_refused = false;
+        try { setup::validate_setup_descriptor(input.setup); }
+        catch (const std::invalid_argument&) { descriptor_refused = true; }
+        require(descriptor_refused,"empty payload bypassed the absolute descriptor area/side limit");
+    }
+    input = fixture(8,42,{water(0,0,127),water(1,0,128)});
+    const auto ordinary = accepted(input);
+    auto enlarged = PreparedSetup::prepare(input,WaterQuantityRegime::WholeCell,
+        NormalizationOptIn::WaterNormalizeV1,wide_limits);
+    require(std::holds_alternative<PreparedSetup>(enlarged),"ordinary input failed under explicit larger budget");
+    const auto& unchanged = std::get<PreparedSetup>(enlarged);
+    require(ordinary.setup_hash() == unchanged.setup_hash() &&
+            ordinary.native_payload_hash() == unchanged.native_payload_hash() &&
+            ordinary.normalization_receipt()->receipt_hash() == unchanged.normalization_receipt()->receipt_hash(),
+            "admission capacity changed existing payload, identity or receipt bytes");
+}
 void final_overlay_order_and_identity() {
     auto input = fixture(8, 1234,
         {water(20,3,128), {0,-1,Material::Oil,0,10,-250}, water(-2,3,127), water(0,0,255)},
@@ -355,7 +400,7 @@ static_assert(std::is_same_v<decltype(std::declval<const PreparedSetup&>().final
 static_assert(std::is_same_v<decltype(std::declval<const Receipt&>().totals()), const NormalizationTotals&>);
 
 void test_water_normalization_rounding() { exact_thresholds_and_all_precisions(); }
-void test_water_normalization_refusals() { refusals_and_no_live_conversion(); wave_stored_quantity_domain(); }
+void test_water_normalization_refusals() { refusals_and_no_live_conversion(); wave_stored_quantity_domain(); finite_workbench_extent_limits(); }
 void test_water_normalization_final_identity() { final_overlay_order_and_identity(); }
 void test_water_normalization_thermal() { empty_thermal_fields(); }
 void test_water_normalization_arithmetic() { arithmetic_and_signed_extremes(); }

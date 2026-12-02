@@ -330,7 +330,7 @@ def expand_candidate(candidate: Any) -> tuple[dict, dict, list[dict]]:
             )
     if synthetic:
         source["scope"] = "isolated-synthetic"
-        native["identity"]["allocated_slots"] = 187
+        native["identity"]["allocated_slots"] = compiler.CURRENT_MATERIAL_COUNT + 1
         native["materials"].append(copy.deepcopy(descriptor))
         native["capabilities"][198] = copy.deepcopy(native["capabilities"][template_id])
         native["capabilities"][198]["id"] = 198

@@ -76,6 +76,7 @@ jobs:
           python3 tools/material_renaissance_002/qualification.py native-run --suite build/renaissance-sanitized --evidence evidence/sanitized
           python3 -m unittest discover -s tools/material_catalogue -p 'test_*.py' -q > evidence/current-catalogue-tests.log 2>&1
           python3 tools/megaflora002/test_qualification.py > evidence/botanical-delivery-guards.log 2>&1
+          python3 tools/megaflora002/test_performance.py > evidence/botanical-performance-guards.log 2>&1
           python3 tools/megaflora002/qualify.py --compiler g++-13 --verify-local-reads --output build/botanical-native --evidence evidence/botanical-native
       - name: Retain all native build and execution evidence
         if: always()

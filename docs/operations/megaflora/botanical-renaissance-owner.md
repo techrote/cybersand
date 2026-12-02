@@ -56,6 +56,21 @@ not be reported as dormant botanical work. Dense fast-growing neighbors can
 occupy space before slower trees establish. Clear a local planting pocket to
 compare this competition without changing the species' resource laws.
 
+## Wide-canvas limits
+
+The Botanical Megatransect uses the bounded wide Workbench route: each side is
+at most 8192 cells, and the whole canvas is at most 8,388,608 cells. The ordinary
+32768 starting-rectangle limit and 262144-cell paint-operation budget remain in
+force. Seed painting, authored-start saving and native growth use this route.
+An 8192-by-8192 canvas is deliberately refused.
+
+Some adjacent tools still support smaller canvases. Connected Fill, material
+baseline export/Flatten, actor authoring, ambient controllers, Strata and
+experimental retained authoring patches retain their previous extent limits.
+Use the smaller botanical environments for those features; the wide transect
+is an actor-free botanical exploration canvas. These limits are separate from
+pan, zoom, seed growth and ordinary authored-start save/reopen.
+
 ## Damage and recovery
 
 After growth, erase a narrow branch connection or root pocket and resume Play.

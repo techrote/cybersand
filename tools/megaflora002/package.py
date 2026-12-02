@@ -73,7 +73,7 @@ def build(args, inherited_arguments):
     identity = json.loads((package / MANIFEST).read_text())
     readme = package / "README.txt"
     readme.write_text("CYBERSAND - MEGAFLORA-002 BOTANICAL RENAISSANCE\n\n"
-        "Start with Botanical-evaluation.md. Open Workbench.cmd, then Materials Lab -> Current scene -> "
+        "Start with Botanical-evaluation.md. Run Open Workbench.cmd, then Materials Lab -> Current scene -> "
         "Demonstration scene -> Botanical Renaissance. Thirteen native seed habitats and thirty-one species "
         "are included. Giant organisms need thousands to tens of thousands of native ticks.\n"
         "Draft/HOLD. Physical Windows acceptance remains pending.\n\n"

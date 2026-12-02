@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include "cybersand/prepared_setup_identity.hpp"
 
 namespace cybersand::workbench {
 
@@ -9,8 +10,8 @@ namespace cybersand::workbench {
 // The host UI keeps its existing 512-cell minimum; native preparation also
 // serves established 256-cell controlled fixtures.
 inline constexpr std::int64_t kMinimumSide = 256;
-inline constexpr std::int64_t kMaximumSide = 8192;
-inline constexpr std::uint64_t kMaximumCells = 8'388'608;
+inline constexpr std::int64_t kMaximumSide = setup::kMaximumFiniteSetupSide;
+inline constexpr std::uint64_t kMaximumCells = setup::kMaximumFiniteSetupCells;
 
 [[nodiscard]] constexpr bool valid_extent(std::int64_t width, std::int64_t height) noexcept {
     return width >= kMinimumSide && height >= kMinimumSide &&

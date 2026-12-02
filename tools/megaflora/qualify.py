@@ -65,7 +65,7 @@ def main():
                'verify_local_reads': args.verify_local_reads,
                'scale_profile': args.scale_profile, 'scale_seconds_per_case': args.scale_seconds,
                'inputs': {}, 'binaries': {}, 'processes': [], 'status': 'RUNNING'}
-    for tree in ('native/include', 'native/src', 'native/tests', 'native/bench', 'tools/megaflora', 'tools/megaflora002'):
+    for tree in ('native/include', 'native/src', 'native/tests', 'native/bench', 'godot/native_extension', 'tools/megaflora', 'tools/megaflora002'):
         for file in sorted((ROOT / tree).rglob('*')):
             if file.is_file() and file.suffix in ('.hpp', '.cpp', '.inc', '.h', '.py'):
                 receipt['inputs'][str(file.relative_to(ROOT))] = hashlib.sha256(file.read_bytes()).hexdigest()

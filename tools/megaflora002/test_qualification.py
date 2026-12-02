@@ -36,12 +36,13 @@ def fixture(directory):
     images = [png(0), png(1)]
     for index, scene in enumerate(q.SCENES):
         a, b = [0] * 198, [0] * 198
-        a[0], a[167] = 512 * 512 - 1, 1; b[0], b[167] = 512 * 512 - 100, 100
+        extent = list(q.EXTENTS[scene]); area = extent[0] * extent[1]
+        a[0], a[167] = area - 1, 1; b[0], b[167] = area - 100, 100
         ticks, generation = q.TARGETS[scene], index + 3
         value["landscapes"].append(dict(scene=scene, ordinary_workbench=True, native_backend="CyberNativeCellWorld",
             first_tick=0, last_tick=ticks, target_semantic_ticks=ticks, world_generation=generation, seed_edits=1,
-            extent=[512, 512], counts_before=dict(extent=[512, 512], counts=a, megaflora_cells=1),
-            counts_after=dict(extent=[512, 512], counts=b, megaflora_cells=100)))
+            extent=extent, counts_before=dict(extent=extent, counts=a, megaflora_cells=1),
+            counts_after=dict(extent=extent, counts=b, megaflora_cells=100)))
         value["authored_transitions"].append(dict(scene=scene, previous_generation=generation-1,
             world_generation=generation, request_serial=generation, applied_request_serial=generation,
             request_applied=True, native_tick=0))
@@ -91,6 +92,16 @@ class GraphicalRefusal(unittest.TestCase):
         self.value = copy.deepcopy(self.complete); self.value["landscapes"][-1] = self.value["landscapes"][0]; self.refuse()
     def test_short_window_cannot_be_pass(self):
         self.value["landscapes"][0]["last_tick"] -= 1; self.refuse()
+    def test_coherent_smaller_world_cannot_impersonate_declared_landscape(self):
+        for scene in q.SCENES:
+            with self.subTest(scene=scene):
+                self.value = copy.deepcopy(self.complete)
+                row = next(w for w in self.value["landscapes"] if w["scene"] == scene)
+                row["extent"] = [512,512]
+                for key in ("counts_before", "counts_after"):
+                    row[key]["extent"] = [512,512]
+                    row[key]["counts"][0] = 512*512 - row[key]["megaflora_cells"]
+                self.refuse()
     def test_prepainted_final_population_refused(self):
         self.value["landscapes"][0]["seed_edits"] = 0; self.refuse()
     def test_actual_census_and_invalid_hole_required(self):

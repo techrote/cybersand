@@ -1,0 +1,44 @@
+{
+  "candidate": {
+    "appearance": {
+      "visual_state_source": 0
+    },
+    "capabilities": {
+      "granular_support": true,
+      "hard_surface": false
+    },
+    "descriptor": {
+      "accepts_density_exchange": true,
+      "current_rule_available": true,
+      "density": 1337,
+      "density_motion": 1,
+      "id": 198,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 1,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": true,
+      "name": "synthetic-powder",
+      "rgba": [
+        17,
+        91,
+        203,
+        255
+      ],
+      "state": 2,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    "name": "Azure non-hard powder — isolated198",
+    "reactions": [],
+    "schema_id": "cybersand.material-lab.preset",
+    "schema_version": 1,
+    "source_catalogue_sha256": "b2b60f6920d0e5c8a35505fb80730e609b5a76b0f9e92782cd8609479efe7daf",
+    "target_id": 198,
+    "template_id": 2
+  },
+  "digest": "b45a2e50741482351a32dcb4454ece2900c8b0e9b289a8eaee3f067897efb32f",
+  "schema_id": "cybersand.material-lab.export",
+  "schema_version": 1
+}

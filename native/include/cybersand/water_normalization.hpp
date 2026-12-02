@@ -79,6 +79,7 @@ struct Refusal {
 inline constexpr std::uint32_t kMaximumSetupSide = 1024;
 inline constexpr std::size_t kMaximumSetupCells = kMaximumSetupSide * kMaximumSetupSide;
 inline constexpr std::uint32_t kMaximumWorkbenchSide = setup::kMaximumFiniteSetupSide;
+inline constexpr std::size_t kMaximumWorkbenchCells = setup::kMaximumFiniteSetupCells;
 struct PreparationLimits {
     std::size_t maximum_cells = kMaximumSetupCells;
     std::uint32_t maximum_side = kMaximumSetupSide;
@@ -238,7 +239,9 @@ public:
         if (wave_storage && (input.mass_bits != 8U || opt_in != NormalizationOptIn::None))
             return refuse(RefusalCode::MalformedPolicy,
                           "Wave stored Water requires mass_bits 8 and forbids quantity normalization", std::uint16_t{3});
-        if (limits.maximum_side > kMaximumWorkbenchSide || limits.maximum_cells > std::size_t{limits.maximum_side} * limits.maximum_side || input.cells.size() > limits.maximum_cells)
+        if (limits.maximum_side > kMaximumWorkbenchSide || limits.maximum_cells > kMaximumWorkbenchCells ||
+            limits.maximum_cells > std::size_t{limits.maximum_side} * limits.maximum_side ||
+            input.cells.size() > limits.maximum_cells)
             return refuse(RefusalCode::CapacityRefused, "final setup exceeds normalization preparation budget");
         try { setup::validate_setup_descriptor(input.setup); }
         catch (const std::invalid_argument& error) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sequential advisory native scale campaign; the registered95%gate is separate."""
+"""Sequential advisory native scale campaign; the registered 95% gate is separate."""
 from __future__ import annotations
 import argparse,csv,hashlib,io,json,math,os,platform,subprocess,tarfile,time
 from pathlib import Path
@@ -7,7 +7,22 @@ ROOT=Path(__file__).resolve().parents[2]
 PREDECESSOR='19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d'
 EXTENTS=('512x512','1024x512','1024x1024','2048x1024','4096x1024','8192x1024')
 COMPARISONS=('isolated-2048x1024','grove-2048x1024','wide-forest-8192x1024','rested-cut-recovery-2048x1024')
+BENCHMARK='native/bench/megaflora_scale.cpp'
+COMPILE_FLAGS=['-std=c++20','-O2','-g0','-pthread','-Inative/include','-Wall','-Wextra']
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def validate_candidate(binary,source,compiler_identity,root=ROOT):
+ """Bind the executed apparatus and compiler to the retained build receipt."""
+ receipt=binary.with_suffix('.inputs.json')
+ inputs=json.loads(receipt.read_text())
+ if inputs.get('source')!=source or inputs.get('binary_sha256')!=sha(binary):
+  raise ValueError('Binary/source receipt mismatch')
+ if inputs.get('target')!=BENCHMARK or inputs.get('target_sha256')!=sha(root/BENCHMARK):
+  raise ValueError('Candidate benchmark source differs from the compiled apparatus')
+ if inputs.get('compiler')!=compiler_identity or inputs.get('flags')!=COMPILE_FLAGS:
+  raise ValueError('Predecessor compiler and flags must equal the candidate build')
+ for path,expected in inputs['inputs'].items():
+  if sha(root/path)!=expected:raise ValueError('Native source changed: '+path)
+ return inputs
 def write(path,value):
  path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,indent=2,sort_keys=True)+'\n')
 def window(rows):
@@ -37,14 +52,12 @@ def main():
  output.mkdir(parents=True)
  source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
  binary=args.binary.resolve(strict=True);receipt=binary.with_suffix('.inputs.json')
- inputs=json.loads(receipt.read_text())
- if inputs['source']!=source or inputs['binary_sha256']!=sha(binary):raise ValueError('Binary/source receipt mismatch')
- for path,expected in inputs['inputs'].items():
-  if sha(ROOT/path)!=expected:raise ValueError('Native source changed: '+path)
+ compiler_identity=subprocess.check_output([args.compiler,'--version'],text=True)
+ inputs=validate_candidate(binary,source,compiler_identity)
  (output/'candidate-build-inputs.json').write_bytes(receipt.read_bytes())
  report=dict(schema='cybersand.megaflora002.performance.v1',status='running',source_commit=source,
   predecessor_commit=PREDECESSOR,candidate_binary_sha256=sha(binary),platform=platform.platform(),
-  compiler=subprocess.check_output([args.compiler,'--version'],text=True),
+  compiler=compiler_identity,compile_flags=COMPILE_FLAGS,
   cpu_affinity=sorted(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else None,
   classification='Advisory native timing; registered95% acceptance gate remains separate',
   host_note='Sequential workloads; OS and host scheduling are not controlled.',
@@ -66,7 +79,7 @@ def main():
    retained=output/'predecessor-source';retained.mkdir()
    archive=subprocess.check_output(['git','archive',PREDECESSOR,'native/include','native/src','native/bench/megaflora_scale.cpp'],cwd=ROOT)
    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:tar.extractall(retained,filter='data')
-   flags=['-std=c++20','-O2','-g0','-pthread','-Inative/include','-Wall','-Wextra'];objects=[]
+   flags=COMPILE_FLAGS;objects=[]
    for name in ('world','material_rules','scheduler_geometry','settled_world_discovery'):
     obj=output/('predecessor-'+name+'.o')
     if not run('build-predecessor-'+name,[args.compiler,*flags,'-c','native/src/'+name+'.cpp','-o',obj],retained):raise RuntimeError('Predecessor compilation failed')
@@ -74,7 +87,7 @@ def main():
    baseline=output/'predecessor-scale'
    if not run('link-predecessor',[args.compiler,*flags,'native/bench/megaflora_scale.cpp',*objects,'-o',baseline],retained):raise RuntimeError('Predecessor link failed')
    report['predecessor_binary_sha256']=sha(baseline)
-   report['apparatus']=dict(predecessor_sha256=sha(retained/'native/bench/megaflora_scale.cpp'),candidate_sha256=sha(ROOT/'native/bench/megaflora_scale.cpp'),comparison_contract='Exact authored recipes and requested tick windows checked after both versions run.')
+   report['apparatus']=dict(predecessor_sha256=sha(retained/BENCHMARK),candidate_sha256=inputs['target_sha256'],comparison_contract='Exact authored recipes and requested tick windows checked after both versions run; compiler and flags are identical.')
    for index,case in enumerate(COMPARISONS):
     for workers in (1,4):
      pair=(('predecessor',baseline,PREDECESSOR),('candidate',binary,source))
