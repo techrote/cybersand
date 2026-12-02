@@ -96,20 +96,21 @@ def select_artifact(artifacts, job, prefix, run_id):
             "api_head_sha": job["head_sha"], "artifact_digest": row.get("digest")}
 
 
-def select_coverage(jobs, artifacts, *, platform, run_id, attempt, source, shard_count):
+def select_coverage(jobs, artifacts, *, platform, run_id, attempt, source, shard_count, job_prefix=""):
     require(platform in ("linux", "windows") and type(shard_count) is int and 1 <= shard_count <= 256,
             "Invalid coverage platform or shard count")
     require(bool(re.fullmatch(r"[0-9a-f]{40}", source)), "Invalid checkout source")
     require(bool(re.fullmatch(r"[1-9][0-9]*", run_id)), "Invalid run ID")
+    require(job_prefix in ("", "full-godot / "), "Unregistered reusable-workflow job prefix")
 
     def select(job_name, prefix):
-        return select_artifact(artifacts, latest_job(jobs, job_name, run_id, attempt), prefix, run_id)
+        return select_artifact(artifacts, latest_job(jobs, job_prefix + job_name, run_id, attempt), prefix, run_id)
 
     # API head_sha can denote the PR head, not the checked-out merge commit.
     # The exact checkout is independently verified in every payload.
     prefix = "linux-godot-shard" if platform == "linux" else "windows-godot-headless"
-    names = {f"{platform} regression shard {index}" for index in range(shard_count)}
-    observed = {job["name"] for job in jobs if re.fullmatch(fr"{platform} regression shard \d+", job["name"])}
+    names = {f"{job_prefix}{platform} regression shard {index}" for index in range(shard_count)}
+    observed = {job["name"] for job in jobs if re.fullmatch(re.escape(job_prefix) + fr"{platform} regression shard \d+", job["name"])}
     require(observed == names, f"{platform}: job matrix differs from complete source-derived plan")
     runtime = select("linux build x86_64" if platform == "linux" else "windows x86_64",
                      "linux-runtime" if platform == "linux" else "native-candidate-windows")
@@ -121,7 +122,7 @@ def select_coverage(jobs, artifacts, *, platform, run_id, attempt, source, shard
     require(len({row["api_head_sha"] for row in selected}) == 1, "Mixed API source identity")
     return {"schema": "godot-artifact-custody-v1", "source_sha": source, "run_id": run_id,
             "consumer_attempt": str(attempt), "platform": platform, "shard_count": shard_count,
-            "runtime": runtime, "plan": plan, "shards": shards}
+            "runtime": runtime, "plan": plan, "shards": shards, "job_prefix": job_prefix}
 
 
 def shard_attempt(custody, path, root, index, attempt):
@@ -179,6 +180,7 @@ def main():
     parser.add_argument("--platform", choices=("linux", "windows"), required=True)
     parser.add_argument("--shard-count", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--job-prefix", choices=("", "full-godot / "), default="")
     args = parser.parse_args()
     repository, run_id = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_RUN_ID"]
     attempt, source = int(os.environ["GITHUB_RUN_ATTEMPT"]), os.environ["GITHUB_SHA"]
@@ -186,7 +188,7 @@ def main():
     receipt = select_coverage(inventory(client, repository, run_id, "jobs"),
                               inventory(client, repository, run_id, "artifacts"),
                               platform=args.platform, run_id=run_id, attempt=attempt,
-                              source=source, shard_count=args.shard_count)
+                              source=source, shard_count=args.shard_count, job_prefix=args.job_prefix)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:

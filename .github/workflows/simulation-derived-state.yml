@@ -21,6 +21,7 @@ on:
       - 'tools/ci/check_ci_provider_policy.py'
       - 'Makefile'
       - '.github/workflows/simulation-derived-state.yml'
+  workflow_call:
   workflow_dispatch:
 
 permissions:

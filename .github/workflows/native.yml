@@ -20,6 +20,7 @@ on:
       - '.github/pull_request_template.md'
       - 'tools/ci/check_ci_provider_policy.py'
       - 'tools/ci/test_ci_provider_policy.py'
+  workflow_call:
   workflow_dispatch:
 
 permissions:

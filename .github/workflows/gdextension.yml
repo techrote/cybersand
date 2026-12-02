@@ -20,6 +20,13 @@ on:
       - '.github/pull_request_template.md'
       - 'tools/ci/check_ci_provider_policy.py'
       - 'tools/ci/test_ci_provider_policy.py'
+  workflow_call:
+    inputs:
+      custody_job_prefix:
+        description: Exact caller prefix in reusable-workflow job names
+        type: string
+        required: false
+        default: ''
   workflow_dispatch:
     inputs:
       physical_actor_stress:
@@ -581,7 +588,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SHARD_COUNT: ${{ needs.execution-plan.outputs.windows_shard_count }}
-        run: python3 tools/ci/godot_attempt_custody.py --platform windows --shard-count "$SHARD_COUNT" --output build/windows-custody.json
+        run: python3 tools/ci/godot_attempt_custody.py --platform windows --shard-count "$SHARD_COUNT" --job-prefix "${{ inputs.custody_job_prefix }}" --output build/windows-custody.json
       - name: Download every original Windows shard artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -829,7 +836,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SHARD_COUNT: ${{ needs.execution-plan.outputs.linux_shard_count }}
-        run: python3 tools/ci/godot_attempt_custody.py --platform linux --shard-count "$SHARD_COUNT" --output build/linux-custody.json
+        run: python3 tools/ci/godot_attempt_custody.py --platform linux --shard-count "$SHARD_COUNT" --job-prefix "${{ inputs.custody_job_prefix }}" --output build/linux-custody.json
       - name: Download every original Linux shard artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:

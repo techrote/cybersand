@@ -1,0 +1,284 @@
+name: Mainline convergence complete qualification
+
+on:
+  push:
+    branches: [integration/mainline-convergence-002]
+    paths: ['.github/mainline-convergence-qualification-request.json']
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+# One explicitly requested campaign; never supersede another mission.
+concurrency:
+  group: mainline-convergence-qualification-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CXX: g++-13
+  PYTHONUTF8: '1'
+
+jobs:
+  admission:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/mainline-convergence-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Authenticate complete source and explicit request
+        run: |
+          set -euo pipefail
+          python3 tools/ci/test_mainline_convergence_request.py
+          python3 tools/ci/test_mainline_control_manifest.py
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 tools/ci/mainline_convergence_request.py check --source-sha "$GITHUB_SHA" --output build/mainline-admission.json
+          python3 tools/material_catalogue/compatibility.py --check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-admission-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-admission.json
+          if-no-files-found: error
+          retention-days: 90
+
+  full-native:
+    needs: admission
+    uses: ./.github/workflows/native.yml
+
+  full-godot:
+    name: full-godot
+    needs: admission
+    uses: ./.github/workflows/gdextension.yml
+    with:
+      custody_job_prefix: 'full-godot / '
+
+  invariants:
+    needs: admission
+    uses: ./.github/workflows/simulation-derived-state.yml
+
+  linux-controls:
+    needs: admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      artifact_attempt: ${{ steps.artifact.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Build four frozen sources and independent cumulative control
+        run: |
+          set -euo pipefail
+          python3 tools/ci/mainline_build_controls.py --source-sha "$GITHUB_SHA" --platform linux --cxx "$CXX" --out build/mainline-controls --worktree-root "$RUNNER_TEMP/mainline-linux-sources" --include-verify
+      - name: Bind producer attempt
+        id: artifact
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-linux-controls-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/mainline-controls/*.log
+            build/mainline-controls/*.json
+            build/mainline-controls/*/build.json
+            build/mainline-controls/*/engine_bench
+            build/mainline-controls/*/world_lifecycle
+            build/mainline-controls/*/test_epoch_wrap
+            build/mainline-controls/*/test_wave_mask_extremes
+          if-no-files-found: error
+          retention-days: 90
+
+  differential:
+    needs: [admission, linux-controls]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {corpus: [wave, wide]}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-linux-controls-${{ github.sha }}-${{ github.run_id }}-${{ needs.linux-controls.outputs.artifact_attempt }}
+          path: build/mainline-controls
+      - name: Verify exact controls and all eight state channels
+        env: {CORPUS: '${{ matrix.corpus }}'}
+        run: |
+          set -euo pipefail
+          python3 tools/ci/mainline_control_manifest.py build/mainline-controls --source-sha "$GITHUB_SHA" --platform linux --include-verify --output build/mainline-differential/identity.json
+          chmod +x build/mainline-controls/*/engine_bench build/mainline-controls/*/test_epoch_wrap build/mainline-controls/*/test_wave_mask_extremes
+          timeout 9000 python3 tools/simulation_qualification/differential.py build/mainline-controls/accepted_main/engine_bench build/mainline-controls/cumulative/engine_bench --verify build/mainline-controls/cumulative_verify/engine_bench --set "$CORPUS" --jobs 1 --trace-dir build/mainline-differential/traces --out build/mainline-differential/results.jsonl
+          if [ "$CORPUS" = wave ]; then
+            timeout 1200 python3 tools/simulation_qualification/boundaries.py build/mainline-controls/accepted_main build/mainline-controls/cumulative build/mainline-controls/cumulative_verify --out build/mainline-differential/boundaries.jsonl
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-differential-${{ matrix.corpus }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-differential/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux-performance:
+    needs: [admission, linux-controls]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-linux-controls-${{ github.sha }}-${{ github.run_id }}-${{ needs.linux-controls.outputs.artifact_attempt }}
+          path: build/mainline-controls
+      - name: Execute matched native controls with complete semantic windows
+        run: |
+          set -euo pipefail
+          python3 tools/ci/mainline_control_manifest.py build/mainline-controls --source-sha "$GITHUB_SHA" --platform linux --include-verify --output build/mainline-performance/identity.json
+          chmod +x build/mainline-controls/*/engine_bench build/mainline-controls/*/world_lifecycle
+          for control in accepted_main native_donor admission_donor; do
+            timeout 3600 python3 tools/simulation_qualification/performance.py "build/mainline-controls/$control/engine_bench" build/mainline-controls/cumulative/engine_bench --plan all --reps 3 --max-side 4096 --out "build/mainline-performance/$control.jsonl"
+          done
+          timeout 3600 python3 tools/simulation_qualification/lifecycle.py build/mainline-controls/accepted_main/world_lifecycle build/mainline-controls/cumulative/world_lifecycle --max-side 8192 --reps 3 --out build/mainline-performance/lifecycle.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-performance-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-performance/
+          if-no-files-found: error
+          retention-days: 90
+
+  fingerprint-wave:
+    needs: admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {mode: [normal, asan, tsan]}
+    env:
+      MODE: ${{ matrix.mode }}
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:strict_string_checks=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+      TSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Build independent hash oracle with production Wave paths
+        run: |
+          set -euo pipefail
+          mkdir -p build/mainline-fingerprint
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx "$CXX" --mode "$MODE" --physical-hash-oracle --out build/mainline-fingerprint/bin --targets test_wave_flow test_wave_spill test_wave_body_boundary test_physical_hash_oracle > build/mainline-fingerprint/build.log 2>&1
+          timeout 5400 python3 tools/simulation_qualification/run_suite.py build/mainline-fingerprint/bin --only test_wave_flow test_wave_spill test_wave_body_boundary --out build/mainline-fingerprint/results
+          timeout 1200 build/mainline-fingerprint/bin/test_physical_hash_oracle > build/mainline-fingerprint/oracle.log 2>&1
+          cat build/mainline-fingerprint/oracle.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-fingerprint-wave-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/mainline-fingerprint/*.log
+            build/mainline-fingerprint/bin/build.json
+            build/mainline-fingerprint/results/
+          if-no-files-found: error
+          retention-days: 90
+
+  diagnostic-spill:
+    needs: admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      TSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Rebuild and execute the retained full-law TSan spill control
+        run: |
+          set -euo pipefail
+          mkdir -p build/mainline-diagnostic-spill
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx "$CXX" --mode tsan-verify --out build/mainline-diagnostic-spill/bin --targets test_wave_spill > build/mainline-diagnostic-spill/build.log 2>&1
+          python3 tools/simulation_qualification/run_suite.py build/mainline-diagnostic-spill/bin --only test_wave_spill --out build/mainline-diagnostic-spill/results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-diagnostic-spill-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/mainline-diagnostic-spill/build.log
+            build/mainline-diagnostic-spill/bin/build.json
+            build/mainline-diagnostic-spill/results/
+          if-no-files-found: error
+          retention-days: 90
+
+  msvc:
+    needs: admission
+    runs-on: windows-2022
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {architecture: [x64, x86]}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Execute the full registered MSVC source list and fingerprint oracle
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" ${{ matrix.architecture }}
+          if errorlevel 1 exit /b %errorlevel%
+          mkdir build\mainline-msvc
+          git rev-parse HEAD > build\mainline-msvc\source.txt
+          cl 2> build\mainline-msvc\compiler.txt
+          call build_windows_msvc.bat > build\mainline-msvc\qualification.log 2>&1
+          if errorlevel 1 exit /b %errorlevel%
+          type build\mainline-msvc\qualification.log
+      - name: Compile actual Windows timer qualification
+        if: matrix.architecture == 'x64'
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
+          if errorlevel 1 exit /b %errorlevel%
+          cl 2> build\mainline-msvc\worker-poll-toolchain.txt
+          cl /nologo /std:c++20 /O2 /EHsc /W4 native\tests\test_worker_poll_wait.cpp /Fe:build\mainline-msvc\worker_poll_test.exe
+          if errorlevel 1 exit /b %errorlevel%
+          cl /nologo /std:c++20 /O2 /EHsc /W4 native\bench\worker_poll_wait.cpp /Fe:build\mainline-msvc\worker_poll_probe.exe
+          if errorlevel 1 exit /b %errorlevel%
+      - name: Execute retained 2000-lifetime and polling CPU protocol
+        if: matrix.architecture == 'x64'
+        shell: pwsh
+        run: |
+          & build/mainline-msvc/worker_poll_test.exe | Tee-Object build/mainline-msvc/poll-test.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & build/mainline-msvc/worker_poll_probe.exe churn 2000 | Tee-Object build/mainline-msvc/poll-churn.jsonl
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($repeat in 0..2) {
+            foreach ($usec in 100,250) {
+              foreach ($work in 0,1000) {
+                $arms = if ($repeat % 2) { @('precise','sleep') } else { @('sleep','precise') }
+                foreach ($arm in $arms) {
+                  & build/mainline-msvc/worker_poll_probe.exe $arm $usec 5 $work | Tee-Object -Append build/mainline-msvc/poll-cpu.jsonl
+                  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                }
+              }
+            }
+          }
+          python tools/ci/validate_worker_poll_evidence.py --directory build/mainline-msvc --source-sha "$env:GITHUB_SHA"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Record actual executable and build identities
+        if: always()
+        shell: pwsh
+        run: |
+          python -c "import hashlib,json,pathlib; r=pathlib.Path('build/mainline-msvc'); r.mkdir(exist_ok=True); names=['build/tests.exe','build/benchmark.exe','build/cybersand.dll']; (r/'binaries.json').write_text(json.dumps({p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in names if pathlib.Path(p).is_file()},indent=2))"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-msvc-${{ matrix.architecture }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-msvc/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-native-comparison:
+    needs: admission
+    uses: ./.github/workflows/mainline-convergence-windows-native.yml
