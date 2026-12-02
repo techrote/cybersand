@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Experimental movement controls and shared asynchronous desktop composition, input and lap lifetime, lifecycle and bounded native failure validation; isolated Sand and Water player fields
 canonical-for: [player-control-playground, player-movement-presets, player-material-field]
-last-reviewed: 2026-11-05
+last-reviewed: 2026-12-02
 related-documents: [physical-actor-rigs.md, ../architecture/data-ownership-and-lifetimes.md, ../architecture/rigid-body-and-cellular-coupling.md, ../reference/interfaces-and-message-contracts.md, ../reference/configuration-reference.md, ../operations/local-build-and-validation.md, ../audits/2026-10-20-player-control-playground.md]
 ---
 
@@ -800,3 +800,32 @@ The flyer authoring registry is a bounded copied-value cache owned by the curren
 The workbench bridge likewise obtains its monotonically increasing session ID from main-loop-owned integer metadata. Retiring a scene cannot recycle that ID within the same process. It holds no GDScript static state: complete host qualification exposed static-script lifetime leaks and Windows exit faults beyond the earlier fleet-only controls. The [final-validation record](../audits/2026-11-04-workbench394-ready-validation.md) preserves those failures and the scoped repair; the response history, material laws and authored controls are unchanged.
 
 The [owner-accepted final-validation record](../audits/2026-11-04-workbench394-ready-validation.md) distinguishes the tested package, current-main reconciliation, rebuilt runtime identities and resulting-source hosted gates. Owner acceptance of this desktop workbench does not close the broader PLAY or REM-004 programmes.
+
+### Ordinary session navigation and completion status
+
+**Current maintenance implementation; Draft/HOLD qualification:** the Workbench's
+visible **Menu [F2]** action and the F2 shortcut use the same
+[`FeatureNavigation.return_to_launcher`](../../godot/scripts/feature_navigation.gd)
+route. Repeated requests before its deferred scene admission are coalesced.
+The existing persistent-area owner still controls publication before navigation.
+The ordinary launcher clears the completed feature selection on admission; if
+Godot refuses the scene change, the current scene and selection remain available
+and Workbench shows the refusal with explicit retry guidance.
+
+[`FeatureLauncher.launch`](../../godot/scripts/feature_launcher.gd) accepts only
+the advertised features and existing Blacksite trial arms. Once a scene change
+is admitted, another click on the retiring menu cannot replace that feature
+selection. A refused scene change restores the previous selection and leaves
+the menu available. This uses the documented `SceneTree.change_scene_to_file`
+return contract; it does not alter engine or extension cleanup.
+
+After a Water comparison scene is acknowledged,
+[`SharedWorkbench.installed`](../../godot/scripts/shared_workbench.gd) preserves
+that scene's label and interaction instructions in the common status display.
+The paint-editor refresh and generic actor-placement hint no longer overwrite
+the completed selection's guidance. Existing inventory reporting is retained.
+
+The [focused maintenance evidence](../audits/workbench-session-reliability-001/session-navigation.md)
+separates an identical-fixture accepted-main comparison, supported error-return
+controls and actual native Workbench sessions. These checks do not establish
+physical input, Windows appearance or broad application-exit reliability.
