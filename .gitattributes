@@ -26,6 +26,9 @@
 *.import text eol=lf
 *.cfg text eol=lf
 *.json text eol=lf
+# Native candidate manifests hash these extensionless/text build inputs exactly.
+tools/requirements-build.txt text eol=lf
+tools/toolchains/g++ text eol=lf
 # Retained raw campaign reports preserve their original target-host bytes.
 docs/audits/play-auto002-2026-10-28/windows-campaign.json -text whitespace=cr-at-eol
 docs/audits/play-auto002-2026-10-28/linux-campaign.json -text

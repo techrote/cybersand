@@ -49,9 +49,13 @@ def create(root, library, target, toolchain):
     admission.require(library.name == NAMES[target], 'Native filename/platform mismatch')
     verify_executable(library, target)
     verify_toolchain(toolchain)
+    build_inputs = inputs(root, source)
+    for relative, expected in build_inputs.items():
+        admission.require(admission.digest(root / relative) == expected,
+                          'Uncommitted native build input: ' + relative)
     return {'schema': 'cybersand.rapier-production.native-candidate.v1', 'platform': target,
             'source_commit': source, 'source_tree': tree, 'source_inputs': sources,
-            'build_inputs': inputs(root, source), 'artifact': library.name,
+            'build_inputs': build_inputs, 'artifact': library.name,
             'sha256': admission.digest(library), 'size': library.stat().st_size, 'toolchain': toolchain,
             'accepted_runtime_publication': False}
 

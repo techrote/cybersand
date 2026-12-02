@@ -92,6 +92,35 @@ class NativeAdmission(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "compiler/dependency identity"):
             native.verify(self.root, self.manifest, "linux")
 
+    def test_manifest_creation_refuses_actual_build_input_drift(self):
+        (self.root / 'tools/requirements-build.txt').write_bytes(b'changed before manifest creation\n')
+        with self.assertRaisesRegex(ValueError, 'Uncommitted native build input'):
+            native.create(self.root, self.library, 'linux', self.record['toolchain'])
+
+    def test_explicit_lf_attributes_close_windows_native_checkout_drift(self):
+        self.git('config', 'core.autocrlf', 'false')
+        self.git('config', 'core.eol', 'crlf')
+        paths = ['tools/requirements-build.txt', 'tools/toolchains/g++']
+        (self.root / '.gitattributes').write_text('* text=auto\n')
+        self.git('add', '.gitattributes')
+        self.git('commit', '-qm', 'synthetic native Windows text checkout')
+        for relative in paths:
+            (self.root / relative).unlink()
+        self.git('checkout-index', '--force', '--', *paths)
+        self.assertTrue(all(b'\r\n' in (self.root / relative).read_bytes() for relative in paths))
+        with self.assertRaisesRegex(ValueError, 'Uncommitted native build input'):
+            native.create(self.root, self.library, 'linux', self.record['toolchain'])
+        # Consume the actual repository attributes, not a duplicate test rule.
+        (self.root / '.gitattributes').write_bytes((native.ROOT / '.gitattributes').read_bytes())
+        self.git('add', '.gitattributes')
+        self.git('commit', '-qm', 'apply source-exact build-input line ending policy')
+        for relative in paths:
+            (self.root / relative).unlink()
+        self.git('checkout-index', '--force', '--', *paths)
+        self.assertTrue(all(b'\r' not in (self.root / relative).read_bytes() for relative in paths))
+        record = native.create(self.root, self.library, 'linux', self.record['toolchain'])
+        self.assertEqual(record['build_inputs'], native.inputs(self.root, record['source_commit']))
+
 
 if __name__ == "__main__":
     unittest.main()
