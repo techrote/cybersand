@@ -14,6 +14,7 @@ bool add_checked(std::int64_t& total, std::int64_t value) {
 bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const Workbench& retained,
         const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& owners,
         std::int64_t session, std::int64_t epoch) {
+    next.clear_active();
     constexpr std::int64_t exact_integer_limit = 9'007'199'254'740'991LL;
     const auto proxy_count = states.size() / 17;
     if (session < 1 || session > exact_integer_limit || epoch < 1 || epoch > exact_integer_limit ||
@@ -21,6 +22,9 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         geometry.size() != 4 * proxy_count || owners.size() > static_cast<int>(kWorkbenchBodies)) return false;
     const auto& old = retained.sample;
     if (old.session && (session != old.session || epoch != old.epoch)) return false;
+    // All validated proxy writes are in1..proxy_count. Record that range before
+    // any mutation so a late refusal cannot poison the next preparation.
+    next.proxy_high_water = static_cast<std::size_t>(proxy_count);
     next.session = session;
     next.epoch = epoch;
     const auto integer = [](const Dictionary& row, const char* key) -> std::int64_t {
@@ -50,7 +54,9 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             (retained.response == "RFT" && budget != 20) || !std::isfinite(gravity) || gravity < 0 ||
             row.get("external_drive",Variant()).get_type() != Variant::BOOL ||
             !local_com.is_finite() || std::abs(local_com.x) > 128 || std::abs(local_com.y) > 128) return false;
-        for (const auto& owner : next.owners) if (owner.instance == instance) return false;
+        for (std::size_t seen = 1; seen <= next.owner_high_water; ++seen)
+            if (next.owners[seen].instance == instance) return false;
+        next.owner_high_water = std::max(next.owner_high_water, static_cast<std::size_t>(id));
         next.owners[id] = {instance,generation,static_cast<int>(first),static_cast<int>(count),budget,gravity,row["external_drive"],local_com};
         const auto& previous = old.owners[id];
         if (old.session && (previous.instance != instance || previous.generation != generation ||
@@ -60,7 +66,7 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             next.owner_of[proxy] = static_cast<std::uint16_t>(id);
         }
     }
-    for (std::size_t id = 1; id < old.owners.size(); ++id)
+    for (std::size_t id = 1; id <= old.owner_high_water; ++id)
         if (old.session && old.owners[id].instance != next.owners[id].instance) return false;
     for (std::int64_t offset = 0; offset < states.size(); offset += 17) {
         const auto* v = states.ptr() + offset;
@@ -95,7 +101,8 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             if (advance == 0 || advance >= 500'000) return false;
         }
     }
-    for (const auto& owner : next.owners) {
+    for (std::size_t id = 1; id <= next.owner_high_water; ++id) {
+        const auto& owner = next.owners[id];
         if (!owner.instance) continue;
         const auto& first = next.proxies[owner.first];
         double min_x=128, min_y=128, max_x=-128, max_y=-128;
@@ -132,15 +139,13 @@ bool CyberNativeCellWorld::prepare_workbench_coupling(const PackedFloat64Array& 
     try {
         workbench_->valid = false;
         auto& next = workbench_->pending;
-        next.proxies.fill({}); next.geometry.fill({});
-        next.owners.fill({}); next.owner_of.fill(0);
-        next.session = next.epoch = 0;
         if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch)) return false;
-        workbench_->sample = next;
+        const auto bin_high_water = std::max(workbench_->sample.proxy_high_water, next.proxy_high_water);
+        workbench_->sample.assign_active(next);
         // Validated proxy IDs occupy 1..states.size()/17; retain exact sparse
         // semantics in the common storage helper and clear departed old slots.
         replace_body_states(next.proxies, static_cast<std::size_t>(states.size() / 17));
-        for (auto& bins : workbench_->bins) bins.fill({});
+        for (std::size_t id = 0; id <= bin_high_water; ++id) workbench_->bins[id].fill({});
         prepare_body_coupling(resolve_overlaps);
         if (world_->has_failed()) return false;
         workbench_->prepared_tick = world_->completed_tick_index();
@@ -402,8 +407,10 @@ Dictionary CyberNativeCellWorld::workbench_coupling_results() const try {
     result["proxy_limit"]=cybersand::World::kMaximumTransientBodies;
     result["body_limit"]=static_cast<std::int64_t>(kWorkbenchBodies);
     std::int64_t active_bodies = 0, active_proxies = 0;
-    for (const auto& owner : workbench_->sample.owners) if (owner.instance) ++active_bodies;
-    for (const auto& proxy : workbench_->sample.proxies) if (proxy.valid) ++active_proxies;
+    for (std::size_t id = 1; id <= workbench_->sample.owner_high_water; ++id)
+        if (workbench_->sample.owners[id].instance) ++active_bodies;
+    for (std::size_t id = 1; id <= workbench_->sample.proxy_high_water; ++id)
+        if (workbench_->sample.proxies[id].valid) ++active_proxies;
     result["active_bodies"]=active_bodies;
     result["active_proxies"]=active_proxies;
     result["response_workspace_bytes"]=static_cast<std::int64_t>(sizeof(Workbench));
@@ -415,7 +422,7 @@ Dictionary CyberNativeCellWorld::workbench_coupling_results() const try {
     result["arrival_storage_bytes"]=static_cast<std::int64_t>(world_->granular_arrival_storage_bytes());
     const bool valid=workbench_->valid && world_->completed_tick_index()-workbench_->prepared_tick<=1;
     result["valid"]=valid; result["sample_tick"]=static_cast<std::int64_t>(workbench_->prepared_tick);
-    if (valid) for (std::size_t id=1; id<workbench_->sample.owners.size(); ++id) {
+    if (valid) for (std::size_t id=1; id<=workbench_->sample.owner_high_water; ++id) {
         if (!workbench_->sample.owners[id].instance) continue;
         auto row=workbench_body_result(id);
         if (row.is_empty()) { result["valid"]=false; rows.clear(); break; }

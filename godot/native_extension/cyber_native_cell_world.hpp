@@ -17,6 +17,7 @@
 #include <godot_cpp/variant/vector2.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <memory>
@@ -297,6 +298,28 @@ private:
         std::array<WorkbenchBody,kWorkbenchBodies + 1> owners{};
         std::array<std::uint16_t,cybersand::World::kMaximumTransientBodies + 1> owner_of{};
         std::int64_t session = 0, epoch = 0;
+        // Bounds include every slot touched during a partial parse. Failed
+        // admission must be cleared before retry just like a successful roster.
+        std::size_t proxy_high_water = 0, owner_high_water = 0;
+        void clear_active() noexcept {
+            std::fill_n(proxies.begin(), proxy_high_water + 1, BodyState{});
+            std::fill_n(geometry.begin(), proxy_high_water + 1, std::array<double,4>{});
+            std::fill_n(owner_of.begin(), proxy_high_water + 1, std::uint16_t{});
+            std::fill_n(owners.begin(), owner_high_water + 1, WorkbenchBody{});
+            proxy_high_water = owner_high_water = 0;
+            session = epoch = 0;
+        }
+        void assign_active(const WorkbenchSample& other) noexcept {
+            const auto proxy_count = std::max(proxy_high_water, other.proxy_high_water) + 1;
+            const auto owner_count = std::max(owner_high_water, other.owner_high_water) + 1;
+            std::copy_n(other.proxies.begin(), proxy_count, proxies.begin());
+            std::copy_n(other.geometry.begin(), proxy_count, geometry.begin());
+            std::copy_n(other.owner_of.begin(), proxy_count, owner_of.begin());
+            std::copy_n(other.owners.begin(), owner_count, owners.begin());
+            proxy_high_water = other.proxy_high_water;
+            owner_high_water = other.owner_high_water;
+            session = other.session; epoch = other.epoch;
+        }
     };
     struct Workbench {
         String response;
