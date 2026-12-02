@@ -636,6 +636,25 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world_quantity.inc",
     "issue": 717, "pr": 800},)
 
 
+# MAINLINE-CONVERGENCE-002 joins the complete reviewed #815 and #800 histories.
+# The existing linear checker follows #815 and independently reviews the exact
+# cumulative World/pressure bytes; #800's quantity transition remains above.
+REVIEWED_TRANSITIONS += (
+    {"path": "native/src/world.cpp",
+     "from_lf_sha256": "4f4cd03f8720d31b6c1dd7f989632664df7acb5e3c61acfebb87becc5441df97",
+     "to_lf_sha256": "c64f2cd9c5925d65ce38b0dad94abab55477743dc6975b3a1d05c690a9e3af3b",
+     "source_commit": "40df42bf1159aad9da480195b61028597c60f153",
+     "record": "docs/audits/mainline-convergence-002/protected-source-union.md",
+     "issue": 838, "pr": 878},
+    {"path": "native/src/world_pressure.inc",
+     "from_lf_sha256": "1cb8628740938f4785cfbf41b184463dfab9c4cdba1a35a632664bdb0ea6d485",
+     "to_lf_sha256": "d1c7985bc310c2303afb5965939b209c91e3303524a957123d2bced9025f5c95",
+     "source_commit": "40df42bf1159aad9da480195b61028597c60f153",
+     "record": "docs/audits/mainline-convergence-002/protected-source-union.md",
+     "issue": 838, "pr": 878},
+)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 
