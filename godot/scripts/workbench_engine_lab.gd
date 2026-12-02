@@ -15,12 +15,38 @@ var _status: Label
 var _output: TextEdit
 var _capturing: bool = false
 var _trace_running: bool = false
-var _trace_scripted: bool = false
+var _capture_scripted: bool = false
+var _capture_serial: int = 0
+var _capture_kind: String = ""
+var _capture_timer: Timer
+var _capture_owner: Dictionary = {}
+var _capture_before: Dictionary = {}
+var _capture_settings: Dictionary = {}
 var _test_it_process_pid: int = -1
 var _default_fps: int = 0
 var _default_vsync: int = 1
 var _default_rapier_hz: int = 60
+var _owns_session_settings: bool = false
 var _publication_status: Label
+
+func _ready() -> void:
+	# The session check runs only during an explicitly requested capture.
+	set_process(false)
+
+func _process(_delta: float) -> void:
+	if _capturing and not _capture_matches_session():
+		cancel_capture("Workbench paused, changed owner or started a replacement.")
+
+func _exit_tree() -> void:
+	cancel_capture("Workbench session closed.")
+	# Engine Lab labels these overrides as current-session experiments. Restore
+	# the observed entry values before another scene captures a new baseline.
+	# An unmounted helper owns no global settings; teardown needs no live host.
+	if _owns_session_settings:
+		Engine.max_fps = _default_fps
+		Engine.physics_ticks_per_second = _default_rapier_hz
+		WindowPolicy.request_vsync(_default_vsync)
+		_owns_session_settings = false
 
 # Short field labels must retain a horizontal minimum width. The original
 # HFlowContainer let the label shrink to one glyph and then expanded its
@@ -112,6 +138,7 @@ func mount(controller: Control,wb: Control) -> void:
 	_default_fps = Engine.max_fps
 	_default_vsync = DisplayServer.window_get_vsync_mode()
 	_default_rapier_hz = Engine.physics_ticks_per_second
+	_owns_session_settings = true
 	var pacing: Dictionary = host.simulation_worker.engine_lab_pixel_pacing()
 	var saved: int = WorkerPreferences.read_saved(int(ProjectSettings.get_setting(WorkerPreferences.SETTING,0)))
 	# Range must be chosen before SpinBox.value is assigned: raising the limit
@@ -233,6 +260,7 @@ func mount(controller: Control,wb: Control) -> void:
 	var tests: HBoxContainer = _row(controls)
 	_button(tests,"Measure while I fly",func() -> void: start_benchmark(false))
 	_button(tests,"Repeatable four-direction input",func() -> void: start_benchmark(true))
+	_button(tests,"Cancel capture",func() -> void: cancel_capture("Cancelled by user."))
 	_note(controls,"Scripted pilot: +X, -Y, -X, +Y, switching every 60 completed Rapier steps; same input sequence at every setting.")
 	_section(controls,"ACTUAL RENDERED-FRAME POSE TRACE (10 SECONDS)")
 	_note(controls,"Compare live/bound/drawn Rapier poses with requested and pixel-snapped camera offsets, guard reasons and framebuffer projection. Opt-in; no disk writes during flight.")
@@ -332,20 +360,111 @@ func configuration() -> Dictionary:
 		"native_workers_current_request":int(ProjectSettings.get_setting("cybersand/native_worker_threads",0)),
 		"native_workers_next_launch":int((_widgets["workers"] as SpinBox).value)}
 
-func start_benchmark(scripted: bool) -> void:
-	if _capturing: return
-	if workbench.applied.is_empty() or host.paused:
+func _session_identity() -> Dictionary:
+	if not is_instance_valid(host) or not is_instance_valid(workbench) \
+			or host.latest_snapshot == null:
+		return {}
+	return {"host":host.get_instance_id(),
+		"world_generation":int(host.latest_snapshot.render_world_generation),
+		"request_serial":int(host._microscenario_request_serial),
+		"actor_session":host.physical_actor_session.get_instance_id() \
+			if host.physical_actor_session != null else 0,
+		"pilot":workbench.pilot_id()}
+
+func _capture_matches_session() -> bool:
+	return is_instance_valid(host) and is_instance_valid(workbench) \
+		and host.is_inside_tree() and workbench.is_inside_tree() \
+		and not host.paused and host.pending_microscenario_apply.is_empty() \
+		and not _capture_owner.is_empty() and _session_identity() == _capture_owner
+
+func _can_start_capture() -> bool:
+	if _capturing: return false
+	if not is_instance_valid(host) or not is_instance_valid(workbench): return false
+	if workbench.applied.is_empty() or host.paused or host.latest_snapshot == null:
 		_status.text = "Start Play before capturing an active session."
-		return
+		return false
+	if not host.pending_microscenario_apply.is_empty():
+		_status.text = "Wait for the requested Workbench replacement before capturing."
+		return false
+	if host.engine_lab_scripted_input or host.engine_lab_replay_active:
+		_status.text = "Another scripted input experiment is active. Finish it before capturing."
+		return false
+	return true
+
+func _begin_capture(kind: String, scripted: bool) -> void:
+	_capture_serial += 1
+	_capture_kind = kind
+	_capture_scripted = scripted
+	_capture_owner = _session_identity()
+	_capturing = true
+	_capture_timer = Timer.new()
+	_capture_timer.one_shot = true
+	_capture_timer.ignore_time_scale = true
+	_capture_timer.process_mode = Node.PROCESS_MODE_ALWAYS
+	_capture_timer.timeout.connect(_capture_timeout.bind(_capture_serial))
+	add_child(_capture_timer)
+	_capture_timer.start(BENCH_SECONDS)
+	set_process(true)
+
+func _retire_capture() -> void:
+	# Stopping the owned Timer prevents future delivery; the serial also refuses
+	# a completion that was already queued before Stop and a new request.
+	_capture_serial += 1
+	if is_instance_valid(_capture_timer):
+		_capture_timer.stop()
+		_capture_timer.queue_free()
+	_capture_timer = null
+	if _capture_scripted and is_instance_valid(host):
+		host.engine_lab_set_scripted_input(false)
+	_capture_scripted = false
+	_capturing = false
+	_trace_running = false
+	_capture_kind = ""
+	_capture_owner.clear()
+	_capture_before.clear()
+	_capture_settings.clear()
+	set_process(false)
+
+func _capture_timeout(serial: int) -> void:
+	if not _capturing or serial != _capture_serial: return
+	if not _capture_matches_session():
+		cancel_capture("Workbench paused, changed owner or started a replacement.")
+	elif _capture_kind == "trace":
+		finish_pose_trace()
+	else:
+		_finish_benchmark()
+
+func cancel_capture(reason: String = "Cancelled by user.") -> void:
+	if not _capturing: return
+	var report: Dictionary = {"capture_status":"cancelled", "reason":reason,
+		"capture_request":_capture_serial, "session_identity":_capture_owner.duplicate(true)}
+	if _trace_running and is_instance_valid(host):
+		# Keep the partial trace inspectable while explicitly recording that it
+		# was cancelled. Closing its existing host capture releases observers.
+		host.workbench_pose_trace.observe_event({"event":"engine_lab_capture_cancelled",
+			"time_usec":Time.get_ticks_usec(), "reason":reason,
+			"capture_request":_capture_serial})
+		report["partial_trace"] = host.finish_workbench_pose_trace()
+	_retire_capture()
+	if is_instance_valid(_output): _output.text = JSON.stringify(report,"  ")
+	if is_instance_valid(_status): _status.text = "Capture cancelled · " + reason
+
+func start_benchmark(scripted: bool) -> void:
+	if not _can_start_capture(): return
 	if scripted and not host.engine_lab_set_scripted_input(true):
 		_status.text = "Select a human-controlled flyer and start Play."
 		return
-	_capturing = true
+	_begin_capture("benchmark", scripted)
 	_status.text = "Recording ten seconds..."
-	var before: Dictionary = _sample()
-	var settings: Dictionary = configuration()
-	await get_tree().create_timer(BENCH_SECONDS).timeout
-	if scripted: host.engine_lab_set_scripted_input(false)
+	_capture_before = _sample()
+	_capture_settings = configuration()
+
+func _finish_benchmark() -> void:
+	var before: Dictionary = _capture_before.duplicate(true)
+	var settings: Dictionary = _capture_settings.duplicate(true)
+	var owner: Dictionary = _capture_owner.duplicate(true)
+	var serial: int = _capture_serial
+	var scripted: bool = _capture_scripted
 	var after: Dictionary = _sample()
 	var elapsed: float = maxf(0.001,
 		float(int(after.time_usec)-int(before.time_usec))/1000000.0)
@@ -353,10 +472,14 @@ func start_benchmark(scripted: bool) -> void:
 	for key: String in ["process_frames","physics_frames","native_ticks",
 			"rapier_steps","render_uploaded_serial"]:
 		counts[key] = int(after[key])-int(before[key])
+		if int(counts[key]) < 0:
+			cancel_capture("Session counters restarted; no combined rate was published.")
+			return
 	var guard: Dictionary = {}
 	for key: String in after.guard:
 		guard[key] = int(after.guard[key])-int(before.guard.get(key,0))
 	var report: Dictionary = {"schema":"engine-lab-001-actual-clock-v1",
+		"capture_status":"completed", "capture_request":serial, "session_identity":owner,
 		"input_mode":"four_direction_60_steps_per_leg" if scripted else "manual",
 		"elapsed_seconds":elapsed,"settings":settings,
 		"before":before,"after":after,"counts":counts,"guard_delta":guard,
@@ -364,17 +487,20 @@ func start_benchmark(scripted: bool) -> void:
 		"native_actual_hz":float(counts.native_ticks)/elapsed,
 		"rapier_actual_hz":float(counts.rapier_steps)/elapsed}
 	var stamp: String = Time.get_datetime_string_from_system().replace(":","-")
-	var filename: String = "user://engine-lab-"+stamp+("-scripted" if scripted else "-manual")+".json"
+	var filename: String = "user://engine-lab-"+stamp+"-"+str(before.time_usec) \
+		+("-scripted" if scripted else "-manual")+".json"
 	var file: FileAccess = FileAccess.open(filename,FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(report,"  ")+"\n")
 		file.close()
-	_output.text = JSON.stringify({"settings":settings,"mode":report.input_mode,
+	_retire_capture()
+	_output.text = JSON.stringify({"capture_status":"completed", "capture_request":serial,
+		"path":ProjectSettings.globalize_path(filename) if file != null else "",
+		"settings":settings,"mode":report.input_mode,
 		"elapsed":elapsed,"render_fps":report.render_callback_fps,
 		"native_hz":report.native_actual_hz,"rapier_hz":report.rapier_actual_hz,
 		"guard":guard},"  ")
 	_status.text = "Saved "+ProjectSettings.globalize_path(filename) if file != null else "Capture completed, file could not be saved"
-	_capturing = false
 
 # Launch a fresh-proc deterministic suite. This is deliberately separate from
 # the existing authored World, uses bundled Godot and one local ZIP, and does
@@ -401,32 +527,31 @@ func launch_test_it() -> void:
 
 
 func start_pose_trace(scripted: bool) -> void:
-	if _capturing: return
-	if workbench.applied.is_empty() or host.paused:
-		_status.text = "Start Play before tracing the Workbench presentation."
-		return
-	if scripted and not host.engine_lab_set_scripted_input(true):
-		_status.text = "Select a human-controlled flyer and start Play before scripted tracing."
-		return
-	if not host.begin_workbench_pose_trace(configuration()):
-		if scripted: host.engine_lab_set_scripted_input(false)
+	if not _can_start_capture(): return
+	var settings: Dictionary = configuration()
+	settings["capture_request"] = _capture_serial + 1
+	settings["session_identity"] = _session_identity()
+	if not host.begin_workbench_pose_trace(settings):
 		_status.text = "Pose trace unavailable; install a physical Workbench session."
 		return
+	if scripted and not host.engine_lab_set_scripted_input(true):
+		host.workbench_pose_trace.observe_event({"event":"engine_lab_capture_cancelled",
+			"time_usec":Time.get_ticks_usec(), "reason":"Scripted input was not admitted."})
+		host.finish_workbench_pose_trace()
+		_status.text = "Select a human-controlled flyer and start Play before scripted tracing."
+		return
+	_begin_capture("trace", scripted)
 	_trace_running = true
-	_trace_scripted = scripted
-	_capturing = true
 	_status.text = "Pose trace active: every displayed overlay frame, up to 10 seconds."
-	await get_tree().create_timer(BENCH_SECONDS).timeout
-	if _trace_running: finish_pose_trace()
 
 
 func finish_pose_trace() -> void:
 	if not _trace_running: return
-	_trace_running = false
-	if _trace_scripted: host.engine_lab_set_scripted_input(false)
-	_trace_scripted = false
-	_capturing = false
+	if not _capture_matches_session():
+		cancel_capture("Workbench paused, changed owner or started a replacement.")
+		return
 	var report: Dictionary = host.finish_workbench_pose_trace()
+	_retire_capture()
 	_output.text = JSON.stringify(report,"  ")
 	_status.text = ("Pose trace saved: "+str(report.get("path","")) +
 		" | frames "+str(report.get("frames",0)) +

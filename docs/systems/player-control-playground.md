@@ -793,6 +793,16 @@ The workbench palette also paints Lava, Oil, Acid, Wood, Ice and Metal; the powd
 
 Open **Details** during play to see the native pool size, the peak number of workers claiming jobs in a sampled solver phase, the jobs by phase and the native tick time. These values describe one completed tick. The OS CPU meter also includes time between ticks. Native and Rapier can advance while the renderer holds its previous frame. The [edge conversion and parallelism measurements](../audits/2026-11-04-workbench-boundary-and-pacing.md) include a fixed-work comparison and the graphical pacing control.
 
+**Engine Lab** keeps its live FPS, VSync and physics-cadence changes within the
+current Workbench session. Hiding and reopening the panel preserves them;
+returning to the launcher restores the values observed when the session began.
+**Cancel capture** stops an unfinished measurement and releases its scripted
+input. **Stop trace** saves the current partial pose trace; starting another
+trace gives it its own full ten-second deadline. Pause, World replacement,
+pilot changes and leaving Workbench cancel pending measurements, with an explicit
+cancelled result rather than a combined rate across sessions. See the
+[measurement ownership contract](../architecture/data-ownership-and-lifetimes.md#engine-lab-measurement-and-session-ownership).
+
 The common desktop application is the destination for future playable capabilities. A new map supplies bounded extent, terrain and authored setup to this runtime. A controlled scientific fixture can still supply separate evidence. The [consolidation audit](../audits/2026-11-04-workbench-consolidation.md) owns tested platform results, failures and compatibility disposition. The [live-editing follow-up](../audits/2026-11-04-workbench-live-editing.md) records the pilot, reset, conversion and recovery tests. The [cleanup qualification](../audits/2026-11-04-workbench394-cleanup.md) records retained tuning, fleet registry lifetime and the corrected core-log citation. The [protected source transition](../audits/2026-11-04-workbench394-material-source-transition.md) separately owns MAT admission.
 
 The flyer authoring registry is a bounded copied-value cache owned by the current main loop. Its stateless façade shares accepted definitions across live workbench sessions and retires them before script shutdown. It owns no scene nodes, scripts, resources, callables, physics bodies or native cells. Reload validation and defensive-copy getters preserve the authored values and existing flight/contact laws.
