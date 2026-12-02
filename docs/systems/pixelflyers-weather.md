@@ -181,3 +181,22 @@ first-tick horizontal transport with wind counted once, moving source identity,
 finite emission after observations stop, invalid copied values and capacity-limited
 partial admission. Actual host cadence and application-point observations remain
 the ordinary session's responsibility.
+
+### Rendered integration findings
+
+The first real cloud-layer application capture on 2026-12-02 showed transported
+clouds in the actual viewport (10,375 of 19,240 sampled world pixels changed when
+weather visibility was toggled), with 60 completed Rapier steps and 61 native
+steps. The gate correctly failed visible exhaust: the initial host adapter used
+transparent clean-engine heat and repeated a still-active stationary emitter
+identity, giving one refused observation. The finite moving-burst adapter above
+addresses that application-level emission contract.
+
+Visual inspection also exposed the padded cloud texture tinting the letterbox
+outside the world content. Rendering now crops the retained halo texture to the
+actual content rectangle; puffs/rain are bounded to the same rectangle. Cloud
+optical coverage uses a small density threshold and stronger bounded opacity to
+make scalar cloud banks readable. This changes presentation only. CPU cloud-build
+and draw-submission timings are separate diagnostics, not GPU completion/FPS.
+The headless view contract passes 86 assertions; the additional actual application
+gallery checks rendered world changes and unchanged letterboxes independently.

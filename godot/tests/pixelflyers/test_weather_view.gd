@@ -29,6 +29,9 @@ func run() -> void:
 	check(view.mouse_filter == Control.MOUSE_FILTER_IGNORE,"overlay cannot steal flight controls")
 	check(view._screen(camera.position) == content.position and view._screen(camera.end) == content.end,"camera endpoints map to actual content pixels")
 	check(view.texture_rebuilds == 1,"initial bounded cloud texture prepared")
+	check(Rect2(Vector2.ZERO,Vector2(View.GRID_SIZE)).encloses(view._cloud_source_rect()),"visible content crops a bounded source region from the padded cloud texture")
+	check(view._clipped_radius(content.position+Vector2(2,100),20.0)==2.0,"edge puff presentation cannot tint letterbox pixels")
+	check(view._clipped_radius(content.position-Vector2(2,0),20.0)==0.0,"off-content presentation puff is hidden without physical retirement")
 	for index: int in 60:
 		var point: Vector2 = camera.position+Vector2(index*17.0,index*7.0)
 		check(weather.clouds.cloud_density(point) == float(weather.clouds.sample(point).cloud_density),"render-only condensate query equals semantic scalar exactly")
@@ -38,6 +41,7 @@ func run() -> void:
 	camera.position += Vector2(40,0)
 	view.present(weather,camera,content)
 	check(view.texture_rebuilds == 1,"within-halo camera movement reprojects retained world-space texture")
+	check(Rect2(Vector2.ZERO,Vector2(View.GRID_SIZE)).encloses(view._cloud_source_rect()),"panned content still addresses the retained texture within its bounds")
 	view.vectors_visible = true
 	view.present(weather,camera,content)
 	check(view._vectors.size() == 60,"diagnostic field has bounded sixty-point population")
