@@ -254,7 +254,11 @@ single native-turn lease, rejected-batch atomicity, exact input-order parity,
 closed-bed material quantities, strict native-derived continuation, local
 recovery endpoint protection and both full-landscape far-edge footprints. It also
 transposes recorded Scout step geometry onto an actual native stepped bed to
-exercise overlapping station admission. It does not claim simultaneous Rapier
+exercise overlapping station admission. Actual same-material brush tuple edits
+and native collect/release commands must clear every affected soil-record field
+while retaining distant records byte-for-byte and preserving explicit cell
+custody. A mandatory fixture-completion witness prevents an early script-runtime
+return from masquerading as a pass. It does not claim simultaneous Rapier
 locomotion or powered machinery. Those remain the ordinary combined application
 specimen's responsibility. Local/hosted results and any compiler/runtime drift
 must be recorded against their own exact source and binary identities; owner

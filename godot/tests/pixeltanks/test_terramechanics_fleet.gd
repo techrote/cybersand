@@ -5,6 +5,7 @@ extends SceneTree
 var checks: int = 0
 var failures: Array[String] = []
 var rows: Array[Dictionary] = []
+var completed_continuations: int = 0
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -89,6 +90,7 @@ func _continuation(world: Object, extent: Vector2i) -> void:
 	_check(changed.mechanical_terramechanics_configure(Vector2i.ZERO,extent),"mismatch witness fresh soil owner")
 	_check(changed.diagnostic_fill_rect(Vector2i(128,80),Vector2i.ONE,2),"legitimate native source-byte transition")
 	_check(not changed.mechanical_terramechanics_restore(soil),"mismatched actual native source rejects original soil")
+	completed_continuations += 1
 
 func _fleet() -> void:
 	var extent := Vector2i(512,256)
@@ -166,6 +168,101 @@ func _large(extent: Vector2i, origin: Vector2i) -> void:
 	rows.append({"case":"large-native-landscape","extent":extent,"origin":origin,
 		"wall_seconds":float(Time.get_ticks_usec()-started)/1000000.0,"receipt":result})
 
+func _step_overlap() -> void:
+	# Transpose measured Scout 12-cell-step ray geometry onto an authored
+	# native Sand step. Actual combined ray/terrain traversal is a separate test.
+	var extent := Vector2i(256,256)
+	var world: Object = _world(extent)
+	if world == null:
+		return
+	_check(world.diagnostic_fill_rect(Vector2i(0,128),Vector2i(160,64),2),"overlap lower native shelf")
+	_check(world.diagnostic_fill_rect(Vector2i(160,116),Vector2i(96,76),2),"overlap upper native shelf")
+	var inventory: int = _sand(world,extent)
+	var input := PackedFloat64Array()
+	var observations: Array = [[158.082931518555,128,33.6298418045044,4.41134548187256],
+		[160.095169067383,116,351.0,3.59908747673035]]
+	for station: int in range(observations.size()):
+		var row: Array = observations[station]
+		for side: int in range(2):
+			input.append_array(PackedFloat64Array([1,1,station,side,1,1,0,
+				row[0],row[1],1,7.19999980926514,3,row[2],row[3],32.2]))
+	var result: Dictionary = world.mechanical_terramechanics_fleet_step(input,0,true)
+	_check(bool(result.get("ok",false)) and int(result.get("projected_contacts",0))==2,
+		"distinct genuinely loaded stations survive projected overlap")
+	_check(int(result.get("overlapping_station_pairs",0))==1,"projected overlap is explicit telemetry")
+	_check(int(result.get("removed_cells",0))>0 and _sand(world,extent)==inventory,
+		"overlapping native stations relocate matter conservatively")
+	_check(_recovery_safe(result),"overlapping footprints also protect recovery endpoints")
+	rows.append({"case":"measured-step-geometry-native-transposition","receipt":result})
+
+func _column_record(bytes: PackedByteArray, x: int) -> PackedByteArray:
+	# Explicit private companion record witness: slot2, x8, then40 state bytes.
+	# A format change must deliberately update this qualification reader.
+	if bytes.size()<48:
+		return PackedByteArray()
+	var count: int = bytes.decode_u32(32)
+	if bytes.size()!=48+50*count:
+		return PackedByteArray()
+	for index: int in range(count):
+		var start: int = 40+index*50
+		if bytes.decode_s64(start+2)==x:
+			return bytes.slice(start,start+50)
+	return PackedByteArray()
+
+func _local_edits() -> void:
+	var extent := Vector2i(512,256)
+	var world: Object = _world(extent)
+	if world == null:
+		return
+	# Non-default Sand state makes a same-material paint an actual tuple edit;
+	# repainting an already-identical tuple is correctly a native no-op.
+	_check(world.diagnostic_fill_rect(Vector2i(0,128),Vector2i(512,64),2,7),"brush native soil setup")
+	var input: PackedFloat64Array = _contacts(2,Vector2(80,128))
+	var receipt: Dictionary = world.mechanical_terramechanics_fleet_step(input,0,false)
+	_check(bool(receipt.get("ok",false)) and not bool(receipt.get("recovery_applied",true)),
+		"active work conservatively defers soil recovery")
+	var before: PackedByteArray = world.mechanical_terramechanics_save()
+	var near: PackedByteArray = _column_record(before,80)
+	var far: PackedByteArray = _column_record(before,128)
+	var remote: PackedByteArray = _column_record(before,156)
+	_check(near.size()==50 and far.size()==50 and remote.size()==50,"real loaded records retained before edit")
+	if near.size()!=50 or far.size()!=50 or remote.size()!=50:
+		return
+	_check(near[27]==1 and far[27]==1 and remote[27]==1,"loaded records are semantically valid")
+	var native_before: String = world.get_physical_state_hash()
+	world.paint_disc(80,128,0,2)
+	_check(world.get_physical_state_hash()!=native_before,"same-material brush changes actual native tuple")
+	var after: PackedByteArray = world.mechanical_terramechanics_save()
+	var cleared: PackedByteArray = _column_record(after,80)
+	_check(cleared.size()==50 and cleared.slice(10).count(0)==40,
+		"ordinary same-material brush clears all stale column metadata")
+	_check(_column_record(after,128)==far and _column_record(after,156)==remote,
+		"local brush preserves distant full soil records exactly")
+	_check(after.decode_u32(32)==before.decode_u32(32),"brush invalidation does not evict history slots")
+	var slice: Dictionary = world.mechanical_terrain_snapshot(Vector2i(128,128),Vector2i(1,64))
+	var materials: PackedByteArray = slice.get("cells",PackedByteArray())
+	var first_sand: int = materials.find(2)
+	_check(first_sand>=0,"powered tool fixture finds actual native source matter")
+	if first_sand<0:
+		return
+	var origin := Vector2i(128,128+first_sand)
+	var inventory: int = _sand(world,extent)
+	var collected: Dictionary = world.mechanical_terrain_command({"request_id":1,"kind":"collect",
+		"origin":origin,"radius":0,"reach":1,"max_cells":1,"bucket_id":0,"direction":Vector2i(0,1)})
+	_check(bool(collected.get("ok",false)) and int(collected.get("collected",0))==1,
+		"native tool captures exactly one real cell")
+	var after_tool: PackedByteArray = world.mechanical_terramechanics_save()
+	cleared = _column_record(after_tool,128)
+	_check(cleared.size()==50 and cleared.slice(10).count(0)==40,
+		"tool custody transfer invalidates affected soil metadata")
+	_check(_column_record(after_tool,156)==remote,"local tool preserves distant full soil record exactly")
+	_check(_sand(world,extent)==inventory-1,"tool cargo removed from native bed exactly once")
+	var released: Dictionary = world.mechanical_terrain_command({"request_id":2,"kind":"release",
+		"origin":origin,"radius":0,"reach":1,"max_cells":1,"bucket_id":0,"direction":Vector2i(0,1)})
+	_check(bool(released.get("ok",false)) and int(released.get("released",0))==1 and
+		_sand(world,extent)==inventory,"release returns exact cell custody to native bed")
+	rows.append({"case":"ordinary-brush-and-native-tool-local-invalidation","collect":collected,"release":released})
+
 func _run() -> void:
 	if not ClassDB.class_exists(&"CyberNativeCellWorld"):
 		_check(false,"source-matched native runtime available")
@@ -174,8 +271,13 @@ func _run() -> void:
 		_check(probe.has_method("mechanical_terramechanics_fleet_step"),"fleet native API available")
 		if probe.has_method("mechanical_terramechanics_fleet_step"):
 			_fleet()
+			_step_overlap()
+			_local_edits()
 			_large(Vector2i(8192,1024),Vector2i(7808,768))
 			_large(Vector2i(4096,2048),Vector2i(3904,1960))
+			# Runtime script errors can return from an individual function without
+			# terminating SceneTree. Every mandatory fixture must reach its receipt.
+			_check(rows.size()==5 and completed_continuations==1,"all required native fixture bodies complete")
 	print("MECHANOGENESIS_TERRAIN_FLEET_RESULT " + JSON.stringify({"schema":1,"checks":checks,
 		"failures":failures,"rows":rows,"owner_physical_acceptance":false,
 		"scope":"native binding, actual cells and clock; combined Rapier operation separately qualified"}))
