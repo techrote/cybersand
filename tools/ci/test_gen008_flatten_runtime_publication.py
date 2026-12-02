@@ -86,8 +86,60 @@ class PublicationIdentity(unittest.TestCase):
         self.assertIs(package.workbench.publication, subject)
         self.assertIs(package.workbench.lab.publication, subject)
         self.assertIs(original_package.publication, original)
-        self.assertIn("workbench.smoke(package", inspect.getsource(package.smoke))
-        self.assertIn("verify_flatten_cases", inspect.getsource(package.smoke))
+
+    def test_installed_smoke_cleans_child_environment_and_restores_caller(self):
+        overrides = {name: "foreign-development-setting" for name in
+                     ("PYTHONHOME", "PYTHONPATH", "GIT_DIR", "GIT_EXEC_PATH", "CPATH", "COMPILER_PATH", "LIBRARY_PATH")}
+        observed_names = [*overrides, "CYBERSAND_LAB_CXX", "PATH", "PYTHONNOUSERSITE"]
+        child = "import json, os; print(json.dumps({name: os.environ.get(name) for name in " + repr(observed_names) + "}))"
+        for fail in (False, True):
+            with self.subTest(failed_process=fail), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                delivered = root / "delivered"
+                project = delivered / "source/godot"
+                project.mkdir(parents=True)
+                (project / "package-only.txt").write_text("disposable package fixture")
+                evidence = root / "evidence"
+                evidence.mkdir()
+                identity = {"source_commit": "a" * 40, "native_sha256": "b" * 64,
+                            "files_sha256": {"Godot_v4.7-stable_win64.exe": "c" * 64}}
+                observations = []
+
+                def probe(args):
+                    self.assertNotEqual(args.project, project)
+                    self.assertEqual((args.project / "package-only.txt").read_text(), "disposable package fixture")
+                    # Use the production process runner with a Python-only
+                    # environment probe. This is not Godot/runtime acceptance.
+                    process_runner = runner.Runner(args)
+                    text = process_runner.execute("environment", [sys.executable, "-I", "-c", child])
+                    observations.append((args.project.parents[1], json.loads(text)))
+                    if fail:
+                        raise RuntimeError("synthetic installed process failure")
+                    return {"scope": "environment fixture only"}
+
+                with patch.dict(os.environ, overrides):
+                    before = dict(os.environ)
+                    with patch.object(package, "verify", return_value=identity), \
+                         patch.object(package.workbench, "smoke") as predecessor, \
+                         patch.object(package.flatten_runner, "flatten", side_effect=probe), \
+                         patch.object(package.publication, "verify_flatten_cases") as admission:
+                        if fail:
+                            with self.assertRaisesRegex(RuntimeError, "synthetic installed process failure"):
+                                package.smoke(delivered, evidence)
+                        else:
+                            self.assertTrue(package.smoke(delivered, evidence)["completed"])
+                        predecessor.assert_called_once_with(delivered, evidence / "retained-workbench")
+                        self.assertEqual(admission.call_count, 0 if fail else 1)
+                    self.assertTrue(dict(os.environ) == before, "Caller environment was not restored")
+                staged, observed = observations[0]
+                for name in overrides:
+                    self.assertIsNone(observed[name], name)
+                self.assertEqual(observed["CYBERSAND_LAB_CXX"], str(staged / "dependencies/cxx/bin/g++.exe"))
+                self.assertEqual(observed["PATH"].split(os.pathsep)[0], str(staged / "dependencies/python"))
+                self.assertEqual(observed["PYTHONNOUSERSITE"], "1")
+                report = json.loads((evidence / "flatten-package-execution.json").read_text())
+                self.assertEqual(report["status"], "failed" if fail else "passed")
+                self.assertEqual(report["completed"], not fail)
 
     def test_windows_measurement_selects_only_the_pinned_sibling_engine(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -28,9 +29,12 @@ def committed_archive(names, root=ROOT):
     the pinned editor rewrites it to LF on import, breaking the sealed payload
     hash despite identical settings. These child-only defaults preserve every
     sidecar and authored setting without changing Git configuration or checks.
+    Retain LFS pointers until stage_project_archive selects and verifies the
+    required platform payloads; archiving must not fetch excluded Linux bytes.
     """
     return subprocess.check_output(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf",
-                                    "archive", "HEAD", "--", *names], cwd=root, timeout=90)
+                                    "archive", "HEAD", "--", *names], cwd=root, timeout=90,
+                                   env=dict(os.environ, GIT_LFS_SKIP_SMUDGE="1"))
 
 
 def verify_vc_runtime(directory):

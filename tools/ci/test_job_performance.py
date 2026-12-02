@@ -40,6 +40,19 @@ class JobTimes(unittest.TestCase):
         self.assertFalse(rows)
         self.assertEqual(missing[0]["reason"], "invalid_completed_job_timestamps")
 
+    def test_null_or_nonstring_job_clocks_do_not_abort_other_observations(self):
+        for field in ("started_at", "completed_at"):
+            for value in (None, 123, False, [], {}, "absent"):
+                with self.subTest(field=field, value=value):
+                    invalid = {**self.job, "id": 2, field: value}
+                    if value == "absent":
+                        invalid.pop(field)
+                    rows, missing = subject.observations([invalid, self.job], [self.row], "123", "1")
+                    self.assertEqual(len(rows), 1)
+                    self.assertEqual(rows[0]["job_clock"]["job_id"], self.job["id"])
+                    self.assertEqual(rows[0]["wall_seconds"], 180)
+                    self.assertEqual(missing, [{"job_id": 2, "reason": "invalid_completed_job_timestamps"}])
+
     def test_mixed_source_cannot_supply_a_job_identity(self):
         changed=copy.deepcopy(self.row);changed["source"]["commit"]="c"*40
         rows, missing = subject.observations([self.job], [self.row,changed], "123", "1")

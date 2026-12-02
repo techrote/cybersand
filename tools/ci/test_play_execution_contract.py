@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -147,6 +148,70 @@ class ProcessControls(unittest.TestCase):
             altered.pop(key)
             with self.assertRaisesRegex(ValueError, "local_process_schema"):
                 life010.check_process(altered, "acrobat", True)
+
+
+class BusyPhaseReadbackControls(unittest.TestCase):
+    """Run the actual reader against synthetic records; no engine is executed."""
+
+    def receipt(self, tasks=2, start=1):
+        return {
+            "failures": 0, "native_phase_jobs_held": 2, "native_phase_tasks": tasks,
+            "main_callbacks_during_hold": 1, "physics_callbacks_during_hold": 1,
+            "input_callbacks_during_hold": 2, "rapier_steps_during_hold": 1,
+            "workers_joined": 1, "retries": 0,
+            "production_stop_fence_observed": True, "native_adapter_destroyed": True,
+            "setp_rapier_retired_before_worker_stop": True,
+            "test_only_controlled_native_phase_hold": True,
+            "rendered_fps_measured": False, "physical_gamepad_qualified": False,
+            "human_feel_qualified": False,
+            "gate_receipt": dict(zip((
+                "dispatch_started_sequence", "first_arrival_sequence", "stop_sequence",
+                "release_sequence", "drained_sequence", "dispatch_return_sequence"),
+                range(start, start + 6)), timed_out=False, completed=tasks, expected_tasks=tasks),
+        }
+
+    def run_reader(self, row, success):
+        reader = Path(__file__).with_name("readback_play_busy001b.py")
+        with tempfile.TemporaryDirectory(prefix="busy-reader-control-") as temporary:
+            root = Path(temporary)
+            payload, log, output = root / "synthetic-input", root / "control.log", root / "receipt.json"
+            payload.write_bytes(b"reader control only; not native runtime evidence")
+            log.write_text("PLAY_BUSY001B_RESULT " + json.dumps(row) + "\n", encoding="utf-8")
+            command = [sys.executable, str(reader), "--log", str(log), "--source-sha", "1" * 40,
+                       "--runtime", str(payload), "--rapier", str(payload),
+                       "--godot-version", "synthetic-reader-control", "--platform", "synthetic",
+                       "--instrumentation-patch", str(payload), "--source-inputs", str(payload),
+                       "--instrumented-source", str(payload), "--output", str(output)]
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
+            self.assertEqual(result.returncode, 0 if success else 1, result.stdout + result.stderr)
+            report = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(report["status"], "passed" if success else "failed")
+            self.assertEqual(report["result"], row)
+            return report
+
+    def test_consistent_task_counts_and_positive_sequence_pass(self):
+        for tasks, start in ((2, 1), (8, 11)):
+            with self.subTest(tasks=tasks, start=start):
+                self.assertEqual(self.run_reader(self.receipt(tasks, start), True)["errors"], [])
+
+    def test_zero_or_inconsistent_gate_tasks_cannot_prove_phase_drain(self):
+        for tasks in (0, 3):
+            with self.subTest(gate_tasks=tasks):
+                row = self.receipt()
+                row["gate_receipt"].update(expected_tasks=tasks, completed=tasks)
+                report = self.run_reader(row, False)
+                self.assertIn("gate task count differs from the reported native phase", report["errors"])
+
+    def test_absent_or_nonpositive_dispatch_start_cannot_prove_ordering(self):
+        for start in (None, 0, -1):
+            with self.subTest(start=start):
+                row = self.receipt()
+                if start is None:
+                    del row["gate_receipt"]["dispatch_started_sequence"]
+                else:
+                    row["gate_receipt"]["dispatch_started_sequence"] = start
+                report = self.run_reader(row, False)
+                self.assertTrue(any("invalid phase/stop ordering" in error for error in report["errors"]))
 
 
 if __name__ == "__main__":
