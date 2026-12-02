@@ -1,0 +1,12 @@
+{
+  "schema": "objectshard-independent-standard-workflow-trigger-review-v1",
+  "reviewed_source_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+  "baseline": "3e4ef5cc20745ab0ae41e1276fba8185327bebce",
+  "standard_jobs_byte_identical": true,
+  "admission_branch_push_enabled": true,
+  "request_path_not_ignored": true,
+  "reusable_caller_prefix_removed": true,
+  "workflow_sha256": "6011943df813ea34d17b3c322592980c3df326d5f53b7822aefae8d5105f896a",
+  "custody_selector_sha256": "ab3d143aee2ea149e986b44ed914371643d7f3d320b6410362c0337ad3096cd3",
+  "scope": "Static source review: exact provider run and complete coverage receipts remain required."
+}

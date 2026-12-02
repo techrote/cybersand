@@ -67,3 +67,34 @@ receipt records its remaining handle count after final cleanup.
 The expanded 39-test lifetime suite passes. The original failing controls and
 passing complete suite are retained under `query-cleanup/`, with exact hashes
 in its review. `final_rows()` remains source-identical to the predecessor.
+
+## Complete population replay
+
+The final local matrix completed all 20 dry, Water, Sand and Lava specimens
+with 3,929 checks, no failure and a naturally observed process exit of zero.
+It used one 3600-second fixture allowance and completed in 389.829 seconds.
+Every case restored all eight actual Rapier allocation counters after ordinary
+World teardown. Independent replay verified the original aggregate, all
+individual receipts, matched recipes and worker settings, latency tails, and
+148 raw material inventory files. Twenty-five altered semantic, deadline and
+resource receipts were refused.
+
+`population-review/population-originals.tar.gz` preserves 455 original files
+from all three development matrices and their controls. Its `MEMBERS.json`
+and the adjacent `review.json` bind every original byte. The earlier resource
+run remains failed: its first baseline preceded Godot's lazy root-viewport
+World creation. Explicitly observing that ordinary viewport space corrected
+the apparatus without suppressing or relaxing any resource counter.
+
+Application/test source `dc56c827ff3bb7c93a1cec76a803f9f5469cf66a` and the
+combined developer native build `a7285e8a594f71c8efb3d3b89d418fbcdef1c134`
+are recorded separately, with exact file hashes. These are headless development
+observations. They confer no final-source hosted, graphical, package or physical
+owner acceptance. The original unfavorable population costs remain intact.
+
+After extracting the archive, `population-review/review_population_matrix.py`
+can replay `matrix-final` against the recorded validator source. Inventory paths
+are rebound by specimen and original basename, so the archive can be inspected
+from a fresh directory without editing its original receipts. The short
+`matrix-deadline-control.gd` additionally exercises expired and pending bounds
+in actual Godot while preserving the ordinary 300-second operation allowance.
