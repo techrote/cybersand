@@ -51,7 +51,11 @@ func _boundary() -> Dictionary:
 	return {"tick":f.tick(),"generation":f.frame().get("world_generation"),
 		"main_steps":f.host.rapier_bridge.manual_step_count(),"actual":_actual_counts(),
 		"native_counts":_counts(),"native":f.frame().get("metrics",{}).duplicate(true),
-		"runtime":diag,"worker":f.host.simulation_worker.object_shard_owner_profile()}
+		"runtime":diag,"worker":f.host.simulation_worker.object_shard_owner_profile(),
+		"execution":{"native_worker_request":f.host.latest_snapshot.native_worker_request,
+			"native_worker_capacity":f.host.latest_snapshot.scheduler_thread_capacity_hint,
+			"physics_ticks_per_second":Engine.physics_ticks_per_second,
+			"liquid_policy":Array(f.bench.applied.liquid_policy)}}
 
 func _deltas(after: Dictionary,before: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
@@ -76,6 +80,7 @@ func _summarize(before: Dictionary,after: Dictionary,elapsed: int) -> Dictionary
 		"physical_intervals_per_second":intervals*1000000.0/maxi(1,elapsed),
 		"physical_segments_per_second":steps*1000000.0/maxi(1,elapsed),
 		"actual_before":before.actual,"actual_after":after.actual,
+		"execution_before":before.execution,"execution_after":after.execution,
 		"native_counter_deltas":_deltas(after.native,before.native),
 		"worker_counter_deltas":_deltas(after.worker,before.worker),
 		"runtime_counter_deltas":_deltas(after.runtime,before.runtime),
@@ -236,6 +241,7 @@ func _window(label: String) -> bool:
 		"measured real native and physical clocks progress on the same World")
 	valid=f.expect(int(after.runtime.native_pose_acknowledgements)==int(after.runtime.native_pose_echo_checks),
 		"measured native motion acknowledgements retain exact echoes") and valid
+	valid=f.expect(before.execution==after.execution,"worker settings and execution policy remain unchanged through the window") and valid
 	for key: String in cohorts:
 		valid=f.expect(int(key.get_slice("/",0))==requested,"actual owned population remains constant") and valid
 	if not await f.pause(): return false
