@@ -157,6 +157,70 @@ class AdmissionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unregistered disposable"):
             lab.verify_lfs(self.root, self.base / "unregistered", self.source)
 
+    def native_overlay_fixture(self):
+        backend = self.verify()
+        library = self.build / "candidate-native"
+        library.write_bytes(b"source-built-native" * 200)
+        native = {"candidate_source": self.source, "candidate_tree": backend["candidate_tree"],
+                  "runtime_path": self.native, "runtime_sha256": candidate.digest(library),
+                  "runtime_size": library.stat().st_size, "library": str(library),
+                  "manifest_sha256": "3" * 64, "manifest": {"source_commit": self.source},
+                  "accepted_runtime_publication": False}
+        def verify(root, project, commit):
+            return {r: candidate.committed_runtime(root, project, commit, r) for r in self.runtime_bytes}
+        def stage(root, output):
+            project = output / "project"
+            for relative in self.runtime_bytes:
+                path = project / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                os.link(root / "godot" / relative, path)
+            return project
+        def write(path, value):
+            Path(path).write_text(json.dumps(value))
+        return backend, native, types.SimpleNamespace(verify_lfs=verify, stage=stage,
+                    write_json=write, runtime_paths=lambda: list(self.runtime_bytes))
+
+    def test_dual_overlay_preserves_references_and_rechecks_native_candidate(self):
+        backend, native, lab = self.native_overlay_fixture()
+        candidate.install_hooks(lab, self.root.resolve(), backend, native)
+        out = self.base / "cumulative"
+        out.mkdir()
+        project = lab.stage(self.root, out)
+        verified = lab.verify_lfs(self.root, project, self.source)
+        for relative, original in self.runtime_bytes.items():
+            self.assertEqual((self.root / "godot" / relative).read_bytes(), original)
+            self.assertFalse(os.path.samefile(self.root / "godot" / relative, project / relative))
+            self.assertTrue(verified[relative]["candidate_override"])
+        receipt = json.loads((out / "runtime-admission.json").read_text())
+        self.assertEqual(receipt["retained_runtime_references"][self.native]["sha256"], candidate.sha(self.runtime_bytes[self.native]))
+        self.assertEqual(verified[self.native]["native_build_source"], self.source)
+        lab.write_json(out / "identity.json", {"schema": "cybersand.rapier-adversarial.identity.v1"})
+        identity = json.loads((out / "identity.json").read_text())
+        self.assertEqual(identity["candidate_native_runtime_admission"]["manifest_sha256"], native["manifest_sha256"])
+        self.assertNotIn("library", identity["candidate_native_runtime_admission"])
+        (project / self.native).write_bytes(b"lost native candidate")
+        with self.assertRaisesRegex(ValueError, "Candidate runtime changed"):
+            lab.verify_lfs(self.root, project, self.source)
+
+    def test_dual_overlay_still_refuses_corrupted_retained_reference(self):
+        backend, native, lab = self.native_overlay_fixture()
+        candidate.install_hooks(lab, self.root.resolve(), backend, native)
+        (self.root / "godot" / self.native).write_bytes(b"corrupt selected runtime")
+        out = self.base / "refusal"
+        out.mkdir()
+        with self.assertRaisesRegex(ValueError, "Unchanged runtime differs"):
+            lab.stage(self.root, out)
+        self.assertFalse((out / "project").exists())
+
+    def test_dual_overlay_refuses_mixed_checkout_and_duplicate_runtime(self):
+        backend, native, lab = self.native_overlay_fixture()
+        for key in ("candidate_source", "candidate_tree"):
+            changed = dict(native, **{key: "0" * 40})
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "different candidate sources"):
+                candidate.install_hooks(lab, self.root.resolve(), backend, changed)
+        with self.assertRaisesRegex(ValueError, "Duplicate candidate runtime"):
+            candidate.install_hooks(lab, self.root.resolve(), backend, dict(native, runtime_path=self.rapier))
+
 
 if __name__ == "__main__":
     unittest.main()

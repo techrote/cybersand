@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Authenticate an external candidate backend for the unchanged adversarial reader.
+"""Authenticate candidate backend/native overlays for the unchanged adversarial reader.
 
 The target checkout keeps its committed runtimes. Only the disposable project
 receives the verified candidate. This does not publish an accepted runtime.
@@ -153,22 +153,36 @@ def committed_runtime(root, project, commit, relative):
     return {"sha256": expected, "size": int(fields["size"])}
 
 
-def install_hooks(lab, target, admission):
+def install_hooks(lab, target, admission, native_admission=None):
     original_verify, original_stage, original_write = lab.verify_lfs, lab.stage, lab.write_json
-    runtime = admission["runtime_path"]
+    overrides = {admission["runtime_path"]: admission}
+    if native_admission is not None:
+        require(native_admission["candidate_source"] == admission["candidate_source"]
+                and native_admission["candidate_tree"] == admission["candidate_tree"],
+                "Backend and native admissions describe different candidate sources")
+        require(native_admission["runtime_path"] not in overrides, "Duplicate candidate runtime path")
+        overrides[native_admission["runtime_path"]] = native_admission
     staged = set()
+    retained = {}
 
     def stage(root, output):
         require(root.resolve() == target, "Unexpected target checkout")
+        # Retained selected bytes remain independently bound to their original
+        # pointers, even when both runtime paths receive candidate overlays.
+        retained.update(original_verify(root, root / "godot", admission["candidate_source"]))
         project = original_stage(root, output)
-        destination = project / runtime
-        # The historical stager may hardlink immutable selected bytes. Unlink
-        # before copying so the original checkout is never truncated or edited.
-        destination.unlink()
-        shutil.copy2(admission["library"], destination)
-        require(digest(destination) == admission["runtime_sha256"], "Staged candidate changed")
+        for runtime, record in overrides.items():
+            destination = project / runtime
+            # The historical stager may hardlink immutable selected bytes.
+            # Unlink first so neither original runtime is truncated or edited.
+            destination.unlink()
+            shutil.copy2(record["library"], destination)
+            require(digest(destination) == record["runtime_sha256"]
+                    and destination.stat().st_size == record["runtime_size"], "Staged candidate changed")
         staged.add(project.resolve())
-        original_write(output / "runtime-admission.json", admission)
+        original_write(output / "runtime-admission.json", dict(admission,
+                       retained_runtime_references=retained,
+                       native_candidate=native_admission))
         return project
 
     def verify(root, project, commit):
@@ -178,19 +192,27 @@ def install_hooks(lab, target, admission):
         require(project.resolve() in staged, "Unregistered disposable project")
         result = {}
         for relative in lab.runtime_paths():
-            if relative != runtime:
+            if relative not in overrides:
                 result[relative] = committed_runtime(root, project, commit, relative)
             else:
+                record = overrides[relative]
                 path = project / relative
-                require(digest(path) == admission["runtime_sha256"] and path.stat().st_size == admission["runtime_size"], "Candidate runtime changed after admission")
-                result[relative] = {"sha256": admission["runtime_sha256"], "size": admission["runtime_size"],
-                                    "candidate_override": True, "backend_build_source": admission["backend_build_source"],
-                                    "build_manifest_sha256": admission["manifest_sha256"]}
+                require(digest(path) == record["runtime_sha256"] and path.stat().st_size == record["runtime_size"], "Candidate runtime changed after admission")
+                result[relative] = {"sha256": record["runtime_sha256"], "size": record["runtime_size"],
+                                    "candidate_override": True,
+                                    "build_manifest_sha256": record["manifest_sha256"]}
+                if relative == admission["runtime_path"]:
+                    result[relative]["backend_build_source"] = admission["backend_build_source"]
+                else:
+                    result[relative]["native_build_source"] = record["manifest"]["source_commit"]
         return result
 
     def write(path, value):
         if isinstance(value, dict) and value.get("schema") == "cybersand.rapier-adversarial.identity.v1":
-            value = dict(value, candidate_runtime_admission={k: v for k, v in admission.items() if k != "library"})
+            value = dict(value, candidate_runtime_admission={k: v for k, v in admission.items() if k != "library"},
+                         retained_runtime_references=dict(retained))
+            if native_admission is not None:
+                value["candidate_native_runtime_admission"] = {k: v for k, v in native_admission.items() if k != "library"}
         return original_write(path, value)
 
     lab.stage, lab.verify_lfs, lab.write_json = stage, verify, write
@@ -201,15 +223,21 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, add_help=False)
     parser.add_argument("--rapier-build", type=Path, required=True)
     parser.add_argument("--expected-build-source", required=True)
+    parser.add_argument("--native-build", type=Path,
+                        help="Explicit source-exact native candidate; retained native provenance is preserved")
     parser.add_argument("--target-root", type=Path, default=ROOT)
     parser.add_argument("--godot", required=True)
     args, remaining = parser.parse_known_args(argv)
     target = args.target_root.resolve(strict=True)
     godot = Path(shutil.which(args.godot) or args.godot).resolve(strict=True)
     admission = verify_build(target, args.rapier_build, args.expected_build_source, godot)
+    native_admission = None
+    if args.native_build is not None:
+        import native_runtime
+        native_admission = native_runtime.verify(target, args.native_build.resolve(strict=True), admission["platform"])
     sys.path.insert(0, str(ROOT / "tools/ci"))
     import run_rapier_adversarial as lab
-    originals = install_hooks(lab, target, admission)
+    originals = install_hooks(lab, target, admission, native_admission)
     try:
         return lab.main(["--target-root", str(target), "--godot", str(godot)] + remaining)
     finally:
