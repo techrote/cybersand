@@ -91,7 +91,7 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
     for (const auto& owner : next.owners) {
         if (!owner.instance) continue;
         const auto& first = next.proxies[owner.first];
-        double area=0, mx=0, my=0, min_x=128, min_y=128, max_x=-128, max_y=-128;
+        double min_x=128, min_y=128, max_x=-128, max_y=-128;
         constexpr double tolerance = 4. * std::numeric_limits<real_t>::epsilon() * 128.;
         for (int i=owner.first; i<owner.first+owner.count; ++i) {
             const auto& b=next.proxies[i]; const auto& r=next.geometry[i];
@@ -99,8 +99,6 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
                 b.angular_velocity != first.angular_velocity || b.mass != first.mass ||
                 b.inertia != first.inertia || b.sample_serial != first.sample_serial ||
                 b.com != first.com || b.friction != first.friction || b.dt != first.dt) return false;
-            const auto a=r[2]*r[3];
-            area+=a; mx+=a*r[0]; my+=a*r[1];
             min_x=std::min(min_x,r[0]-r[2]*.5); max_x=std::max(max_x,r[0]+r[2]*.5);
             min_y=std::min(min_y,r[1]-r[3]*.5); max_y=std::max(max_y,r[1]+r[3]*.5);
             for (int j=owner.first; j<i; ++j) {
@@ -109,8 +107,13 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
                     std::abs(q[1]-r[1])+tolerance < .5*(q[3]+r[3])) return false;
             }
         }
-        if (max_x-min_x>128+tolerance || max_y-min_y>128+tolerance ||
-            (owner.count>1 && (std::abs(mx/area)>tolerance || std::abs(my/area)>tolerance))) return false;
+        // These are occupancy rectangles relative to an authored mechanical
+        // COM, not a uniform-density mass decomposition. The physical owner
+        // supplies mass/inertia independently. Requiring their area centroid
+        // to equal that COM incorrectly rejects valid custom mass properties.
+        // Per-proxy point/COM agreement, common kinematics, finite bounds,
+        // non-overlap and immutable admitted geometry still hold above.
+        if (max_x-min_x>128+tolerance || max_y-min_y>128+tolerance) return false;
     }
     return true;
 }

@@ -140,6 +140,7 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0 or drives.size() != _members.size(): return {}
 	var serial: int = (_serial + 1) % SAMPLE_SERIAL_LIMIT
 	var states := PackedFloat64Array()
+	var geometry := _geometry.duplicate()
 	var bodies: Array[Dictionary] = []
 	var history: Array[Dictionary] = []
 	var display_poses: Array[Transform2D] = []
@@ -149,7 +150,8 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		if direct == null: return {}
 		var pose: Transform2D = direct.transform
 		display_poses.append(pose)
-		var com: Vector2 = pose * direct.center_of_mass_local
+		var local_com: Vector2 = direct.center_of_mass_local
+		var com: Vector2 = pose * local_com
 		# Frozen provisional bodies have zero inverse mass. Read the authored
 		# server properties directly, also for a hull with a custom COM.
 		var mass: float = PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_MASS)
@@ -165,13 +167,19 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		var proxy_id: int = member.first_proxy
 		for rectangle: Dictionary in _rects[slot]:
 			var center: Vector2 = pose * Vector2(rectangle.center)
+			# Rig rectangles remain body-origin coordinates. Native geometry is
+			# relative to the authored COM whose world point accompanies each
+			# proxy, including rotated bodies and compound occupancy shapes.
+			var relative_center: Vector2 = Vector2(rectangle.center) - local_com
+			geometry[(proxy_id - 1) * 4] = relative_center.x
+			geometry[(proxy_id - 1) * 4 + 1] = relative_center.y
 			states.append_array(PackedFloat64Array([proxy_id, center.x, center.y, pose.get_rotation(),
 				rectangle.size.x, rectangle.size.y, direct.linear_velocity.x, direct.linear_velocity.y,
 				direct.angular_velocity, mass, serial, inertia, com.x, com.y, friction, fixed_delta(), _session]))
 			proxy_id += 1
 	_serial = serial
 	_history[serial % _history.size()] = {"serial":serial, "bodies":history, "step":manual_step_count()}
-	return {"session":_session, "epoch":_epoch, "states":states, "geometry":_geometry.duplicate(), "bodies":bodies, "display_poses":display_poses}
+	return {"session":_session, "epoch":_epoch, "states":states, "geometry":geometry, "bodies":bodies, "display_poses":display_poses}
 
 
 # Copied sample geometry for comparing a published result with the actual
