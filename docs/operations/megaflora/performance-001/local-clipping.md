@@ -64,8 +64,9 @@ times are observer-bearing and make no performance claim.
 
 The independently decoded ledger is
 `29,420 − 16 erased − 29,403 remaining = 1 spent`. It demonstrates a paid local
-response rather than unlimited regeneration. Every root retains its position,
-species, directed support, role and developmental state. Root credit is allowed
+response rather than unlimited regeneration. At all nine captured checkpoints,
+every root retains its position, species, directed support, role and
+developmental state. Root credit is allowed
 to move: the parent holds 96 credits before the clip, 79 after response tick 1,
 and 96 again after tick 2 as finite upstream relay supplies it. Freezing root
 credit would incorrectly reject that legitimate biological response.
