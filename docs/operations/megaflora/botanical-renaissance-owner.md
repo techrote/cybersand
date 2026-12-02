@@ -20,9 +20,22 @@ Windows acceptance are separate outcomes. Read the evidence associated with the
 specific candidate source before treating any outcome as established.
 See the [qualification and delivery ledger](botanical-renaissance-qualification.md) for the current candidate and its completed, failed and outstanding checks.
 
+**No portable evaluator ZIP was produced by the current hosted run.** For
+candidate `e098bbf679189432328120f0b064029af3fe7bc0`, the
+[Windows landscape stage](evidence/hosted-candidate-e098/windows/README.md)
+failed after Tropical Megaforest reached 3,702 of its 4,096 ticks and the
+unchanged 600-second scene watchdog expired. Three earlier landscapes completed; the
+remaining nine were not reached. Initial native and graphical current-scene
+tests passed, but the Windows 198-slot renderer check, evaluator build, three
+fresh-extraction checks and ZIP upload were skipped. The later pre-closure
+source/documentation head `867b31fc` is separate from that executed candidate.
+The exploration guidance below remains useful for the Workbench and a future
+evaluator; it does not assert a completed delivery.
+
 ## Opening the evaluator
 
-Extract the entire ZIP into a writable folder and run **Open Workbench.cmd**.
+Once an evaluator ZIP has passed its hosted delivery checks, extract the entire
+archive into a writable folder and run **Open Workbench.cmd**.
 The first launch imports the project. Keep the source and dependencies together;
 the package supplies the engine, native extension and authoring dependencies.
 Open **Materials Lab → Current scene → Demonstration scene**, then choose an entry

@@ -169,6 +169,17 @@ delivery workflow requires current-source native and graphical results plus
 fresh extracted-package execution. Completion must be read from the exact
 candidate's receipts; this mission summary does not predict success.
 
+The final Actions observation on 2026-12-02 at 07:11 UTC records the pinned
+`e098bbf6` Linux graphical campaign as passed and the Windows graphical/evaluator
+job as failed. Windows passed its initial native/current-scene tests and three
+botanical landscapes. Tropical Megaforest reached 3,702 of 4,096 native ticks
+in 600.189898 seconds and exceeded its unchanged 600-second scene watchdog;
+the remaining nine landscapes were not reached. The 198-slot presentation,
+portable assembly and fresh-extraction stages were skipped. No hosted-qualified
+owner ZIP was produced. The [Windows evidence](evidence/hosted-candidate-e098/windows/README.md)
+retains the original failure receipts and the observed job and artifact
+identities, separately from the successful native MSVC regression job.
+
 Controlled performance separates active growth from mature rest, verifies
 compiler and apparatus equivalence, and retains unsuccessful windows.
 Concurrent gallery timings are not benchmark gains. The inherited

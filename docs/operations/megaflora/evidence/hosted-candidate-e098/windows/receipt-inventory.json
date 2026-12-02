@@ -1,0 +1,773 @@
+{
+  "schema": "cybersand.megaflora002.windows-failure-retention.v1",
+  "artifact_id": 15578718576,
+  "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46812216516/artifacts/15578718576",
+  "artifact_name": "megaflora-002-windows-evidence-e098bbf679189432328120f0b064029af3fe7bc0-46812216516-1",
+  "artifact_bytes": 26036402,
+  "artifact_sha256": "24b7ccb71f5f0b6685ed4550ae76846dc42d39f94dee0ff0699460bf8aa1e42a",
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "run_id": 46812216516,
+  "job_id": 143263933043,
+  "retained_originals": [
+    {
+      "archive_member": "windows/audition/authored-scenes/authored-scene-readback.json",
+      "retained_path": "original/windows/audition/authored-scenes/authored-scene-readback.json",
+      "original_bytes": 30127,
+      "original_sha256": "a14bcca68793b0a67f0bc70ca80c7cb8dc1e64b17b7c6c2e07af23d46ac25b7f",
+      "original_crlf_count": 0,
+      "retained_bytes": 30127,
+      "retained_sha256": "a14bcca68793b0a67f0bc70ca80c7cb8dc1e64b17b7c6c2e07af23d46ac25b7f",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/execution.json",
+      "retained_path": "original/windows/audition/execution.json",
+      "original_bytes": 38291,
+      "original_sha256": "68b6539277fdae26e8ed217b8e8978ac75359bd46984dd2b2d8da330719a27ec",
+      "original_crlf_count": 0,
+      "retained_bytes": 38291,
+      "retained_sha256": "68b6539277fdae26e8ed217b8e8978ac75359bd46984dd2b2d8da330719a27ec",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/frames/native-readback.json",
+      "retained_path": "original/windows/audition/frames/native-readback.json",
+      "original_bytes": 17087,
+      "original_sha256": "e755baddd13c71cedb96459972121f5977fbf14c62853356782043c57e2d0174",
+      "original_crlf_count": 0,
+      "retained_bytes": 17087,
+      "retained_sha256": "e755baddd13c71cedb96459972121f5977fbf14c62853356782043c57e2d0174",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/import.receipt.json",
+      "retained_path": "original/windows/audition/import.receipt.json",
+      "original_bytes": 440,
+      "original_sha256": "3806e7fd05728684e54e88f79643713db9618fc030a9a6a12fc3a67e7fb8588f",
+      "original_crlf_count": 0,
+      "retained_bytes": 440,
+      "retained_sha256": "3806e7fd05728684e54e88f79643713db9618fc030a9a6a12fc3a67e7fb8588f",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/import.log",
+      "retained_path": "original/windows/audition/import.log.gz",
+      "original_bytes": 73108,
+      "original_sha256": "3dadab692f15e6997e0915c2478016d56b9222f27251415adc7a327f1a73e6d5",
+      "original_crlf_count": 1181,
+      "retained_bytes": 2596,
+      "retained_sha256": "92bfdc1cbc6657e4a82a1c1f4251cb40dc347dcb22f22f0e9b4d0a0bc23dfd58",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/audition/test_material_audition.log",
+      "retained_path": "original/windows/audition/test_material_audition.log.gz",
+      "original_bytes": 14245,
+      "original_sha256": "e80c7b7daf8b4b14bbd1c1c4803e9cc768594a75003a154e53aeafcbb7bd7018",
+      "original_crlf_count": 6,
+      "retained_bytes": 3971,
+      "retained_sha256": "813fb6b9620a98809a59666cf836aff2aa150ead8d21b5749d28ffb800a5e6ac",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/audition/test_material_audition.receipt.json",
+      "retained_path": "original/windows/audition/test_material_audition.receipt.json",
+      "original_bytes": 21419,
+      "original_sha256": "5a542db4b947074dfc75e25fa496042c2e5e54b4ba32312329924f6d67c8ce76",
+      "original_crlf_count": 0,
+      "retained_bytes": 21419,
+      "retained_sha256": "5a542db4b947074dfc75e25fa496042c2e5e54b4ba32312329924f6d67c8ce76",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/test_material_audition_authored_scenes.log",
+      "retained_path": "original/windows/audition/test_material_audition_authored_scenes.log.gz",
+      "original_bytes": 18495,
+      "original_sha256": "f704b4b6bbf33cedaa9d92d5b3b4cbe402e24fb51dbcff870c5d479fec0c7820",
+      "original_crlf_count": 16,
+      "retained_bytes": 2971,
+      "retained_sha256": "31f78f2c7c93c179dd491f90820dce900a81a386817a830629ac0b6bd8f395f8",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/audition/test_material_audition_authored_scenes.receipt.json",
+      "retained_path": "original/windows/audition/test_material_audition_authored_scenes.receipt.json",
+      "original_bytes": 660,
+      "original_sha256": "67985a335196dd561b598a9103e25dc226b36c27bca52454ccdb2a11f51a76d4",
+      "original_crlf_count": 0,
+      "retained_bytes": 660,
+      "retained_sha256": "67985a335196dd561b598a9103e25dc226b36c27bca52454ccdb2a11f51a76d4",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/test_material_audition_layout.log",
+      "retained_path": "original/windows/audition/test_material_audition_layout.log.gz",
+      "original_bytes": 316,
+      "original_sha256": "5648d78f4d9e2f784826c77c7de76927cd933a5934e3bf05920600e7e016163f",
+      "original_crlf_count": 4,
+      "retained_bytes": 258,
+      "retained_sha256": "c2b8929e5cb776b5541a3354d5ee543d93957ce44850c4ab22d41959c19f27f1",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/audition/test_material_audition_layout.receipt.json",
+      "retained_path": "original/windows/audition/test_material_audition_layout.receipt.json",
+      "original_bytes": 538,
+      "original_sha256": "464182ac56ade6eaa4506a9d556db082ee8204f3824b6f15bb092afcb43d0a66",
+      "original_crlf_count": 0,
+      "retained_bytes": 538,
+      "retained_sha256": "464182ac56ade6eaa4506a9d556db082ee8204f3824b6f15bb092afcb43d0a66",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/test_material_audition_profile.log",
+      "retained_path": "original/windows/audition/test_material_audition_profile.log.gz",
+      "original_bytes": 308,
+      "original_sha256": "4d418285c90b3b0eec041e93d37a244612a2cde211ad085d22acdb87a361f1f7",
+      "original_crlf_count": 4,
+      "retained_bytes": 253,
+      "retained_sha256": "ba776e7f0d0a71ac5b6b3481ab87a925869b6aaa73dce37d3eb8824fdf32f41a",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/audition/test_material_audition_profile.receipt.json",
+      "retained_path": "original/windows/audition/test_material_audition_profile.receipt.json",
+      "original_bytes": 527,
+      "original_sha256": "249f67bc874264b2b9a78ab14bec86243d8bcd65d67397c2a81901530e71147b",
+      "original_crlf_count": 0,
+      "retained_bytes": 527,
+      "retained_sha256": "249f67bc874264b2b9a78ab14bec86243d8bcd65d67397c2a81901530e71147b",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/test_material_audition_ui_contract.log",
+      "retained_path": "original/windows/audition/test_material_audition_ui_contract.log.gz",
+      "original_bytes": 305,
+      "original_sha256": "bad71e9ac538b43e62967c90e48288cebfda2bb72126c18fac3a2151ecf7b4e0",
+      "original_crlf_count": 4,
+      "retained_bytes": 251,
+      "retained_sha256": "ccc01f3be19263c20392e541c22a0532c7810def6b3a81e0edacb32bffea48cf",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/audition/test_material_lab_catalogue.receipt.json",
+      "retained_path": "original/windows/audition/test_material_lab_catalogue.receipt.json",
+      "original_bytes": 537,
+      "original_sha256": "219669a76d29d3908b62869d5b813e2d4087f62c318dddf8c0e7cec93d3877ce",
+      "original_crlf_count": 0,
+      "retained_bytes": 537,
+      "retained_sha256": "219669a76d29d3908b62869d5b813e2d4087f62c318dddf8c0e7cec93d3877ce",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/test_material_audition_ui_contract.receipt.json",
+      "retained_path": "original/windows/audition/test_material_audition_ui_contract.receipt.json",
+      "original_bytes": 544,
+      "original_sha256": "6284752b36ebb0c6e1ad0bac704333b4e5f7b5f72462a8be311f767960c66a29",
+      "original_crlf_count": 0,
+      "retained_bytes": 544,
+      "retained_sha256": "6284752b36ebb0c6e1ad0bac704333b4e5f7b5f72462a8be311f767960c66a29",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/test_material_lab_catalogue.log",
+      "retained_path": "original/windows/audition/test_material_lab_catalogue.log.gz",
+      "original_bytes": 334,
+      "original_sha256": "b88ea4525ff492c3936bc4a8b396cf16a340095025404f87527d4a3e40ef3df9",
+      "original_crlf_count": 4,
+      "retained_bytes": 269,
+      "retained_sha256": "493d1991fb4d1a38a57c4898a284bb994fe76d633d9946a5254b756c1ef150be",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/audition/test_material_lab_diagnostics.log",
+      "retained_path": "original/windows/audition/test_material_lab_diagnostics.log.gz",
+      "original_bytes": 278,
+      "original_sha256": "1fe74736cba3226a0e4a2e2e5f54a82850937dddc33cb28f152f2005324e2bd2",
+      "original_crlf_count": 4,
+      "retained_bytes": 231,
+      "retained_sha256": "9b44292edd6c050b8441df8b6d4335ad4356fa6668be8c2257c21728dc6ddbab",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/audition/test_material_lab_diagnostics.receipt.json",
+      "retained_path": "original/windows/audition/test_material_lab_diagnostics.receipt.json",
+      "original_bytes": 538,
+      "original_sha256": "6769642612e07971b77a23026b5327f8274e2218ce0bfb51759a22bfccd16311",
+      "original_crlf_count": 0,
+      "retained_bytes": 538,
+      "retained_sha256": "6769642612e07971b77a23026b5327f8274e2218ce0bfb51759a22bfccd16311",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/test_material_lab_experiment.log",
+      "retained_path": "original/windows/audition/test_material_lab_experiment.log.gz",
+      "original_bytes": 277,
+      "original_sha256": "858d143fa6b5e8a6680921d19532064da94d8d8924c8d52c5258f8735e5581e6",
+      "original_crlf_count": 4,
+      "retained_bytes": 231,
+      "retained_sha256": "e48494b845113779b7defb2102cd9e77482e24da53be55367c6e57038925d484",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/audition/test_material_lab_experiment.receipt.json",
+      "retained_path": "original/windows/audition/test_material_lab_experiment.receipt.json",
+      "original_bytes": 538,
+      "original_sha256": "dfdd5cf1eb1ab7d985cb933255ed453b6fc8d6309642ec46d109bb5bfe15f1b2",
+      "original_crlf_count": 0,
+      "retained_bytes": 538,
+      "retained_sha256": "dfdd5cf1eb1ab7d985cb933255ed453b6fc8d6309642ec46d109bb5bfe15f1b2",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/audition/test_material_lab_ui.log",
+      "retained_path": "original/windows/audition/test_material_lab_ui.log.gz",
+      "original_bytes": 6922,
+      "original_sha256": "ac6d698d119c73e0f43e0dbf59b7d6493c430d1d2a6a7650ecea915a2989e1e6",
+      "original_crlf_count": 11,
+      "retained_bytes": 1852,
+      "retained_sha256": "3966811195120c3f5332d76ab829e0360da14e4852ce169d4a6364178a2567c3",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/audition/test_material_lab_ui.receipt.json",
+      "retained_path": "original/windows/audition/test_material_lab_ui.receipt.json",
+      "original_bytes": 568,
+      "original_sha256": "c63e012062a7ae097bd048d5d42830d99539e2b1fc2b894792ef08875dc4a260",
+      "original_crlf_count": 0,
+      "retained_bytes": 568,
+      "retained_sha256": "c63e012062a7ae097bd048d5d42830d99539e2b1fc2b894792ef08875dc4a260",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/qualification.json",
+      "retained_path": "original/windows/qualification.json",
+      "original_bytes": 354,
+      "original_sha256": "19f224c933c26357d9d897612027cbed688e8b7fb72ae871945edbef7844d4bd",
+      "original_crlf_count": 0,
+      "retained_bytes": 354,
+      "retained_sha256": "19f224c933c26357d9d897612027cbed688e8b7fb72ae871945edbef7844d4bd",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/execution.json",
+      "retained_path": "original/windows/renaissance/execution.json",
+      "original_bytes": 86421,
+      "original_sha256": "8e30a3af4124e2380f14158bbb54770597801bc574243fbc43ff14627c06a1ca",
+      "original_crlf_count": 0,
+      "retained_bytes": 86421,
+      "retained_sha256": "8e30a3af4124e2380f14158bbb54770597801bc574243fbc43ff14627c06a1ca",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/frames/ramcache/readback.json",
+      "retained_path": "original/windows/renaissance/frames/ramcache/readback.json",
+      "original_bytes": 19410,
+      "original_sha256": "05331f10e9ae986e9fe98c1750593ff85f6dd0b46c0e516da17cf6f813e6f2ca",
+      "original_crlf_count": 0,
+      "retained_bytes": 19410,
+      "retained_sha256": "05331f10e9ae986e9fe98c1750593ff85f6dd0b46c0e516da17cf6f813e6f2ca",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/frames/readback.json",
+      "retained_path": "original/windows/renaissance/frames/readback.json",
+      "original_bytes": 24493,
+      "original_sha256": "bedc7024bc30f7e72b7cd34030f55e8f8ba34fd2d5066a489db333d6462ac6aa",
+      "original_crlf_count": 0,
+      "retained_bytes": 24493,
+      "retained_sha256": "bedc7024bc30f7e72b7cd34030f55e8f8ba34fd2d5066a489db333d6462ac6aa",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/import.log",
+      "retained_path": "original/windows/renaissance/import.log.gz",
+      "original_bytes": 1182,
+      "original_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59",
+      "original_crlf_count": 17,
+      "retained_bytes": 422,
+      "retained_sha256": "935f3518625cd94f8f325c04a20d75fce00b12606b355c2ce1364d014f039c00",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/renaissance/import.receipt.json",
+      "retained_path": "original/windows/renaissance/import.receipt.json",
+      "original_bytes": 440,
+      "original_sha256": "0e5d548051aea5b9c63edb6f718f47603abce17a62172ff443a43791740a73ee",
+      "original_crlf_count": 0,
+      "retained_bytes": 440,
+      "retained_sha256": "0e5d548051aea5b9c63edb6f718f47603abce17a62172ff443a43791740a73ee",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/laboratory/execution.json",
+      "retained_path": "original/windows/renaissance/laboratory/execution.json",
+      "original_bytes": 27778,
+      "original_sha256": "7836a2b21339b7504ac8034490bbd2c58a217e3147d5988b8c5394f0fe349f17",
+      "original_crlf_count": 0,
+      "retained_bytes": 27778,
+      "retained_sha256": "7836a2b21339b7504ac8034490bbd2c58a217e3147d5988b8c5394f0fe349f17",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/laboratory/frames/readback.json",
+      "retained_path": "original/windows/renaissance/laboratory/frames/readback.json",
+      "original_bytes": 17133,
+      "original_sha256": "7fde520bab75f67d1961b08f4e5476ad5526a4b538197649f7d80abc2653dc34",
+      "original_crlf_count": 0,
+      "retained_bytes": 17133,
+      "retained_sha256": "7fde520bab75f67d1961b08f4e5476ad5526a4b538197649f7d80abc2653dc34",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/laboratory/gallery.log",
+      "retained_path": "original/windows/renaissance/laboratory/gallery.log.gz",
+      "original_bytes": 30857,
+      "original_sha256": "e77a75169280bc22f098804f83fbaaf6f6d641f083d784a9915e326f51fb250e",
+      "original_crlf_count": 239,
+      "retained_bytes": 5571,
+      "retained_sha256": "d1f1a265525d998c167fe33cd8dfcd80a36baef58019807c224a3c405ca95139",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/renaissance/laboratory/gallery.receipt.json",
+      "retained_path": "original/windows/renaissance/laboratory/gallery.receipt.json",
+      "original_bytes": 22245,
+      "original_sha256": "b1a66a1fd45008e1dfdb3632f2ec10fc6d1b67cbb0081203fb983e8b901b7417",
+      "original_crlf_count": 0,
+      "retained_bytes": 22245,
+      "retained_sha256": "b1a66a1fd45008e1dfdb3632f2ec10fc6d1b67cbb0081203fb983e8b901b7417",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/laboratory/ramcache/execution.json",
+      "retained_path": "original/windows/renaissance/laboratory/ramcache/execution.json",
+      "original_bytes": 18835,
+      "original_sha256": "f5351082a45bc7514990422f73bcc21623fa321e8f8378224b2802b5713036fb",
+      "original_crlf_count": 0,
+      "retained_bytes": 18835,
+      "retained_sha256": "f5351082a45bc7514990422f73bcc21623fa321e8f8378224b2802b5713036fb",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/laboratory/ramcache/ramcache.log",
+      "retained_path": "original/windows/renaissance/laboratory/ramcache/ramcache.log.gz",
+      "original_bytes": 9873,
+      "original_sha256": "551126906f15e5be74289a5a4f1585ca079887cbb18d5fdb18762f72d5773fd3",
+      "original_crlf_count": 4,
+      "retained_bytes": 2793,
+      "retained_sha256": "e999b685475b12c090f8a038a7ab0831b9328ea1009ebe275eea896b4d3010da",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/renaissance/laboratory/ramcache/ramcache.receipt.json",
+      "retained_path": "original/windows/renaissance/laboratory/ramcache/ramcache.receipt.json",
+      "original_bytes": 15867,
+      "original_sha256": "395431f99a8b13eaf89d4c444f4833bad9d529074cc7ed917489f1796e5d498c",
+      "original_crlf_count": 0,
+      "retained_bytes": 15867,
+      "retained_sha256": "395431f99a8b13eaf89d4c444f4833bad9d529074cc7ed917489f1796e5d498c",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/laboratory/ramcache/readback.json",
+      "retained_path": "original/windows/renaissance/laboratory/ramcache/readback.json",
+      "original_bytes": 12442,
+      "original_sha256": "df30b34102295dbd6c7bd909ecbace763c8489232545422225675679ee5a1a5e",
+      "original_crlf_count": 0,
+      "retained_bytes": 12442,
+      "retained_sha256": "df30b34102295dbd6c7bd909ecbace763c8489232545422225675679ee5a1a5e",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/material_renaissance_ramcache_test.log",
+      "retained_path": "original/windows/renaissance/material_renaissance_ramcache_test.log.gz",
+      "original_bytes": 14398,
+      "original_sha256": "9a6c78fa4d008ff3b8f44a600d4a4fca531bfb1bcfff93220e5203d351406e89",
+      "original_crlf_count": 4,
+      "retained_bytes": 3040,
+      "retained_sha256": "0f57ddf715ecabb585653b77dda4ecb65ccbb13df465c00b233356a3cd23deaf",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/renaissance/material_renaissance_ramcache_test.receipt.json",
+      "retained_path": "original/windows/renaissance/material_renaissance_ramcache_test.receipt.json",
+      "original_bytes": 25345,
+      "original_sha256": "c278ed550cac033841193282d108941dcb1d1b1a7c79487c3112252d305d70e1",
+      "original_crlf_count": 0,
+      "retained_bytes": 25345,
+      "retained_sha256": "c278ed550cac033841193282d108941dcb1d1b1a7c79487c3112252d305d70e1",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/material_renaissance_test.log",
+      "retained_path": "original/windows/renaissance/material_renaissance_test.log.gz",
+      "original_bytes": 26849,
+      "original_sha256": "69b2c76f3fcef598677cda5813ee3ded0ecfa6d2d75fb0488d3e749e4d5a4fd0",
+      "original_crlf_count": 212,
+      "retained_bytes": 4828,
+      "retained_sha256": "544b80f3c7a610a5e08209d961e9b60d89b2611b8f125015cfc2d5052cba7804",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows/renaissance/material_renaissance_test.receipt.json",
+      "retained_path": "original/windows/renaissance/material_renaissance_test.receipt.json",
+      "original_bytes": 39254,
+      "original_sha256": "4b4b93c45c095d040b469c55981732d2ddca956172187163222d01f9549c1b8b",
+      "original_crlf_count": 0,
+      "retained_bytes": 39254,
+      "retained_sha256": "4b4b93c45c095d040b469c55981732d2ddca956172187163222d01f9549c1b8b",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/profiles/renaissance-viscosity-0.json",
+      "retained_path": "original/windows/renaissance/profiles/renaissance-viscosity-0.json",
+      "original_bytes": 961,
+      "original_sha256": "3a4c0c1111a1e5c71b2a514671f91d58dce0724a92519561a7d5230c0669e95f",
+      "original_crlf_count": 0,
+      "retained_bytes": 961,
+      "retained_sha256": "3a4c0c1111a1e5c71b2a514671f91d58dce0724a92519561a7d5230c0669e95f",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/profiles/renaissance-viscosity-128.json",
+      "retained_path": "original/windows/renaissance/profiles/renaissance-viscosity-128.json",
+      "original_bytes": 973,
+      "original_sha256": "669947fd5836489f80553d4aaa0f2766f9c444d6c8995f512929fd7767605ee6",
+      "original_crlf_count": 0,
+      "retained_bytes": 973,
+      "retained_sha256": "669947fd5836489f80553d4aaa0f2766f9c444d6c8995f512929fd7767605ee6",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows/renaissance/profiles/renaissance-viscosity-255.json",
+      "retained_path": "original/windows/renaissance/profiles/renaissance-viscosity-255.json",
+      "original_bytes": 973,
+      "original_sha256": "33c0ff12d6ef4085e0abff80ccfbd418f29d258c4dd265b90dc5fb895002b1ba",
+      "original_crlf_count": 0,
+      "retained_bytes": 973,
+      "retained_sha256": "33c0ff12d6ef4085e0abff80ccfbd418f29d258c4dd265b90dc5fb895002b1ba",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/app.log",
+      "retained_path": "original/windows-botanical/app.log.gz",
+      "original_bytes": 55593,
+      "original_sha256": "dbb8c1e3fbe3bd9e9195cc461f76f25c87e50353e6c110a13cb6e2efe69a4279",
+      "original_crlf_count": 691,
+      "retained_bytes": 6455,
+      "retained_sha256": "1c7ad5e77bb0fed967e779af5cf3a2d32c5ab0a3cd45aeaab92bd29ceea2152e",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows-botanical/app.receipt.json",
+      "retained_path": "original/windows-botanical/app.receipt.json",
+      "original_bytes": 663,
+      "original_sha256": "d5e6341e98ce51455b438992aa037cf20c73935f9159733160216ecfd12ec116",
+      "original_crlf_count": 0,
+      "retained_bytes": 663,
+      "retained_sha256": "d5e6341e98ce51455b438992aa037cf20c73935f9159733160216ecfd12ec116",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/execution.json",
+      "retained_path": "original/windows-botanical/execution.json",
+      "original_bytes": 2582,
+      "original_sha256": "9bf23b213376b010068dab8b7d81269c378185bae067a37968b59740b06ccda8",
+      "original_crlf_count": 0,
+      "retained_bytes": 2582,
+      "retained_sha256": "9bf23b213376b010068dab8b7d81269c378185bae067a37968b59740b06ccda8",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora-app-readback.json",
+      "retained_path": "original/windows-botanical/frames/megaflora-app-readback.json",
+      "original_bytes": 22719,
+      "original_sha256": "e8c9681d38dcea38802792015482b4fe107e0e1c82efdac72bd4b3487385da1d",
+      "original_crlf_count": 0,
+      "retained_bytes": 22719,
+      "retained_sha256": "e8c9681d38dcea38802792015482b4fe107e0e1c82efdac72bd4b3487385da1d",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/import.log",
+      "retained_path": "original/windows-botanical/import.log.gz",
+      "original_bytes": 1182,
+      "original_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59",
+      "original_crlf_count": 17,
+      "retained_bytes": 422,
+      "retained_sha256": "935f3518625cd94f8f325c04a20d75fce00b12606b355c2ce1364d014f039c00",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows-botanical/import.receipt.json",
+      "retained_path": "original/windows-botanical/import.receipt.json",
+      "original_bytes": 455,
+      "original_sha256": "e8632c26f3f95bd676b8f868be3771ef497064a7ea5f5201b2953e0244ab73a0",
+      "original_crlf_count": 0,
+      "retained_bytes": 455,
+      "retained_sha256": "e8632c26f3f95bd676b8f868be3771ef497064a7ea5f5201b2953e0244ab73a0",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical-retained/retained-botany.json",
+      "retained_path": "original/windows-botanical-retained/retained-botany.json",
+      "original_bytes": 17567,
+      "original_sha256": "45447f3c57bc6289afc77a81a5b92e9cbf6a6f65bbdf5b1a821ade0bbed02b18",
+      "original_crlf_count": 0,
+      "retained_bytes": 17567,
+      "retained_sha256": "45447f3c57bc6289afc77a81a5b92e9cbf6a6f65bbdf5b1a821ade0bbed02b18",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical-retained.log",
+      "retained_path": "original/windows-botanical-retained.log.gz",
+      "original_bytes": 8485,
+      "original_sha256": "38b8c4ae65d26f9326e3a4e554fec33b3b7be4387c08a089cf04a4116b27288e",
+      "original_crlf_count": 5,
+      "retained_bytes": 2323,
+      "retained_sha256": "e93eb98d5802a7eef15311a198f06594b1b5e94a63ad106c88f1d6ac02825e58",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows-native/native-execution.json",
+      "retained_path": "original/windows-native/native-execution.json",
+      "original_bytes": 1041,
+      "original_sha256": "d2464658e4ec1b91678f3040e75199dc4b0305272f4d7aee9dab157a6ff28e0d",
+      "original_crlf_count": 0,
+      "retained_bytes": 1041,
+      "retained_sha256": "d2464658e4ec1b91678f3040e75199dc4b0305272f4d7aee9dab157a6ff28e0d",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-native/native-probe.log",
+      "retained_path": "original/windows-native/native-probe.log.gz",
+      "original_bytes": 7113,
+      "original_sha256": "a015ac7b3c79693898ad2847ffc3890beedc87c89b520389eb31b19473ebd72e",
+      "original_crlf_count": 65,
+      "retained_bytes": 457,
+      "retained_sha256": "b35d620e1731610d9b6792bce5bc071cf86c9dc0df911acda3e72f7fc70fd70b",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows-native/native-probe.receipt.json",
+      "retained_path": "original/windows-native/native-probe.receipt.json",
+      "original_bytes": 327,
+      "original_sha256": "66aaa30d4cccc0f3a1ef7bd7ab2fccf80b2fb82048135465f2e8007de2cc40bc",
+      "original_crlf_count": 0,
+      "retained_bytes": 327,
+      "retained_sha256": "66aaa30d4cccc0f3a1ef7bd7ab2fccf80b2fb82048135465f2e8007de2cc40bc",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-renaissance-native/material_renaissance002_artistic_tests.log",
+      "retained_path": "original/windows-renaissance-native/material_renaissance002_artistic_tests.log.gz",
+      "original_bytes": 604,
+      "original_sha256": "46e0d8dc826f10532c4cdd714597b16e2d4c4c175551ea7db8762766f3f7745d",
+      "original_crlf_count": 15,
+      "retained_bytes": 369,
+      "retained_sha256": "606b9f39ec25cf93511f14e9dcb6ce9e7d5e2fb73dc9c753295a8905e72fae34",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows-renaissance-native/material_renaissance002_artistic_tests.receipt.json",
+      "retained_path": "original/windows-renaissance-native/material_renaissance002_artistic_tests.receipt.json",
+      "original_bytes": 350,
+      "original_sha256": "02a172f2b211a2be0c2d6ff1ef3389950b8019d523fa3594d44560089564f265",
+      "original_crlf_count": 0,
+      "retained_bytes": 350,
+      "retained_sha256": "02a172f2b211a2be0c2d6ff1ef3389950b8019d523fa3594d44560089564f265",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-renaissance-native/material_renaissance002_living_tests.log",
+      "retained_path": "original/windows-renaissance-native/material_renaissance002_living_tests.log.gz",
+      "original_bytes": 696,
+      "original_sha256": "36fe4ac8920eac0b2ed4a449f5fe15407b84b00ec741d3b3369a7ef0e69ac400",
+      "original_crlf_count": 8,
+      "retained_bytes": 378,
+      "retained_sha256": "c5c134c174f6ea9d382b5311a2f9cd0f29765ad680205bfec65692ab6c7ce782",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows-renaissance-native/material_renaissance002_living_tests.receipt.json",
+      "retained_path": "original/windows-renaissance-native/material_renaissance002_living_tests.receipt.json",
+      "original_bytes": 348,
+      "original_sha256": "26d9b817b76e7564f9dc65e18ef1ffd903271c71d4e603eaac67c0d238f2fffe",
+      "original_crlf_count": 0,
+      "retained_bytes": 348,
+      "retained_sha256": "26d9b817b76e7564f9dc65e18ef1ffd903271c71d4e603eaac67c0d238f2fffe",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-renaissance-native/native-execution.json",
+      "retained_path": "original/windows-renaissance-native/native-execution.json",
+      "original_bytes": 5065,
+      "original_sha256": "7e9b83ddf417412c40cf5af5b904b45c58d49b4ba6260dbe72a2bd4c9ddde47c",
+      "original_crlf_count": 0,
+      "retained_bytes": 5065,
+      "retained_sha256": "7e9b83ddf417412c40cf5af5b904b45c58d49b4ba6260dbe72a2bd4c9ddde47c",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-renaissance-native/test_material_renaissance_exotic.log",
+      "retained_path": "original/windows-renaissance-native/test_material_renaissance_exotic.log.gz",
+      "original_bytes": 1307,
+      "original_sha256": "8f391e2b03091deaff18c2a198fd1802a74a0e621cedcce7ef4d7f2b6031fa59",
+      "original_crlf_count": 18,
+      "retained_bytes": 549,
+      "retained_sha256": "a5c61ed3ba63b2cb2b8c96242d4a77fe9b53fd445a9252f52cab6ae1f628cfc2",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows-renaissance-native/test_material_renaissance_exotic.receipt.json",
+      "retained_path": "original/windows-renaissance-native/test_material_renaissance_exotic.receipt.json",
+      "original_bytes": 344,
+      "original_sha256": "71f4a340c80c22556add0bc2aafe2900e36e5c2946f08c5c58edf04cd4305fa7",
+      "original_crlf_count": 0,
+      "retained_bytes": 344,
+      "retained_sha256": "71f4a340c80c22556add0bc2aafe2900e36e5c2946f08c5c58edf04cd4305fa7",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-renaissance-native/test_material_renaissance_living.log",
+      "retained_path": "original/windows-renaissance-native/test_material_renaissance_living.log.gz",
+      "original_bytes": 452,
+      "original_sha256": "c303ac2966a549f3826f7839a23a2e420c53d460f24fe0b88191db47bba727b4",
+      "original_crlf_count": 8,
+      "retained_bytes": 204,
+      "retained_sha256": "0cd9eaea16e93791eddd9c2fdaaf9db72a9fbca7b517bf7a8b4570a926e7599c",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows-renaissance-native/test_material_renaissance_living.receipt.json",
+      "retained_path": "original/windows-renaissance-native/test_material_renaissance_living.receipt.json",
+      "original_bytes": 345,
+      "original_sha256": "7871c930e109f4c64f9bd0c82bddf351c31c91e6d7bd926818ad3885d8e0cb53",
+      "original_crlf_count": 0,
+      "retained_bytes": 345,
+      "retained_sha256": "7871c930e109f4c64f9bd0c82bddf351c31c91e6d7bd926818ad3885d8e0cb53",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-renaissance-native/test_material_renaissance_persistence.log",
+      "retained_path": "original/windows-renaissance-native/test_material_renaissance_persistence.log.gz",
+      "original_bytes": 613,
+      "original_sha256": "5c32ca4fae98ed3ca676fdb35c98759608af5125d804fe4241a0d310fdc3911d",
+      "original_crlf_count": 4,
+      "retained_bytes": 389,
+      "retained_sha256": "0c5a58e8d605a060e919f40f96b8ec37a7fcb4a1ce95e27c2f57255116ad9b35",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows-renaissance-native/test_material_renaissance_persistence.receipt.json",
+      "retained_path": "original/windows-renaissance-native/test_material_renaissance_persistence.receipt.json",
+      "original_bytes": 349,
+      "original_sha256": "b6be10c58e8724db9fea15079b9e918ef5b3d175bff021ccf807f4b4f0fdfd14",
+      "original_crlf_count": 0,
+      "retained_bytes": 349,
+      "retained_sha256": "b6be10c58e8724db9fea15079b9e918ef5b3d175bff021ccf807f4b4f0fdfd14",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-renaissance-native/test_material_renaissance_quality.log",
+      "retained_path": "original/windows-renaissance-native/test_material_renaissance_quality.log.gz",
+      "original_bytes": 89,
+      "original_sha256": "fb387a3a2a3baeb362387d5b25a6c0a98828dfb94e9d65779c6ab62e2dca9e89",
+      "original_crlf_count": 2,
+      "retained_bytes": 99,
+      "retained_sha256": "f682bbe3b1525d7e187591317c01067825bdc03420f9437e919b25a3fd2fea1d",
+      "storage": "lossless-gzip"
+    },
+    {
+      "archive_member": "windows-renaissance-native/test_material_renaissance_quality.receipt.json",
+      "retained_path": "original/windows-renaissance-native/test_material_renaissance_quality.receipt.json",
+      "original_bytes": 345,
+      "original_sha256": "b4d59372b4c0e0fa3db6fc8dcd5592a071aab93be8578d8af3f9c5ade85a85b9",
+      "original_crlf_count": 0,
+      "retained_bytes": 345,
+      "retained_sha256": "b4d59372b4c0e0fa3db6fc8dcd5592a071aab93be8578d8af3f9c5ade85a85b9",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-redwood-forest.png",
+      "retained_path": "original/windows-botanical/frames/megaflora002-redwood-forest.png",
+      "original_bytes": 476573,
+      "original_sha256": "6b528a9cf5562d926ca9523bf047f3c9969ffed36472a90ef5178b3561ace42a",
+      "original_crlf_count": 4,
+      "retained_bytes": 476573,
+      "retained_sha256": "6b528a9cf5562d926ca9523bf047f3c9969ffed36472a90ef5178b3561ace42a",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-tree-sanctuary.png",
+      "retained_path": "original/windows-botanical/frames/megaflora002-tree-sanctuary.png",
+      "original_bytes": 286762,
+      "original_sha256": "da92bb1e71d0c861b5d359afb96cdb7a79e51f9fb3d137991bf4da13e7989a06",
+      "original_crlf_count": 4,
+      "retained_bytes": 286762,
+      "retained_sha256": "da92bb1e71d0c861b5d359afb96cdb7a79e51f9fb3d137991bf4da13e7989a06",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-temperate-woodland.png",
+      "retained_path": "original/windows-botanical/frames/megaflora002-temperate-woodland.png",
+      "original_bytes": 388803,
+      "original_sha256": "5ecabde30e45816b433f3657b4d5572e6dce59735a3d3470258fb295a0dccfd1",
+      "original_crlf_count": 7,
+      "retained_bytes": 388803,
+      "retained_sha256": "5ecabde30e45816b433f3657b4d5572e6dce59735a3d3470258fb295a0dccfd1",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-redwood-forest-before.png",
+      "retained_path": "original/windows-botanical/frames/megaflora002-redwood-forest-before.png",
+      "original_bytes": 346155,
+      "original_sha256": "ce9a73b8257a3a9f245302f73a77e128256d5416a6467a76158de3d792c7121a",
+      "original_crlf_count": 2,
+      "retained_bytes": 346155,
+      "retained_sha256": "ce9a73b8257a3a9f245302f73a77e128256d5416a6467a76158de3d792c7121a",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-tree-sanctuary-before.png",
+      "retained_path": "original/windows-botanical/frames/megaflora002-tree-sanctuary-before.png",
+      "original_bytes": 234044,
+      "original_sha256": "2990952efa5bd1a80f7ce63c72bd943dbc4b317e39c2878f4f6e9ee4aa31ce67",
+      "original_crlf_count": 5,
+      "retained_bytes": 234044,
+      "retained_sha256": "2990952efa5bd1a80f7ce63c72bd943dbc4b317e39c2878f4f6e9ee4aa31ce67",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-temperate-woodland-before.png",
+      "retained_path": "original/windows-botanical/frames/megaflora002-temperate-woodland-before.png",
+      "original_bytes": 318304,
+      "original_sha256": "1bddb479e46e7d261c3df70b676b34f51508cbabfc04edb5bb0160d4a72bdaa4",
+      "original_crlf_count": 6,
+      "retained_bytes": 318304,
+      "retained_sha256": "1bddb479e46e7d261c3df70b676b34f51508cbabfc04edb5bb0160d4a72bdaa4",
+      "storage": "original-bytes"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-tropical-megaforest-before.png",
+      "retained_path": "original/windows-botanical/frames/megaflora002-tropical-megaforest-before.png",
+      "original_bytes": 532488,
+      "original_sha256": "877b4f5ba1cc74b24219659ac38ebfdc9b26ded9f6119904e7eb8a8fd79c7712",
+      "original_crlf_count": 6,
+      "retained_bytes": 532488,
+      "retained_sha256": "877b4f5ba1cc74b24219659ac38ebfdc9b26ded9f6119904e7eb8a8fd79c7712",
+      "storage": "original-bytes"
+    }
+  ],
+  "job_log": {
+    "retained_path": "original/github-job-143263933043.log.gz",
+    "original_decoded_utf8_bytes": 174300,
+    "original_decoded_utf8_sha256": "292f5178146bd15663ea0d363d7ad03bcff698d8849c69c904d64c4bf116cba6",
+    "retained_bytes": 29722,
+    "retained_sha256": "7594e94fd5398a8a8642388f181c70d3e997f0e59896226067077c9a14ce7fc3",
+    "storage": "lossless-gzip of exact decoded GitHub job log"
+  },
+  "physical_owner_acceptance": false,
+  "scope": "Original failed hosted Windows botanical execution and earlier native/current-scene receipts; no owner ZIP or portable package execution exists for this attempt."
+}
