@@ -1,0 +1,169 @@
+name: Rapier 0.36.1 exact-artifact qualification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'research/rapier-0361-qualification-001/**'
+      - '.github/workflows/rapier-0361-qualification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  correctness-linux:
+    if: github.head_ref == 'research/rapier-0361-migration-lab-001' || github.ref == 'refs/heads/research/rapier-0361-migration-lab-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Source and policy preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-qualification
+          python tools/ci/check_ci_provider_policy.py | tee build/rapier-qualification/provider-policy.json
+          python -m compileall -q research/rapier-0361-qualification-001
+      - name: Download original ordinary runtime artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15556776039'
+          github-token: ${{ github.token }}
+          run-id: '46779690450'
+          merge-multiple: true
+          path: build/migration-input/ordinary
+      - name: Download original profiling runtime artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15557640682'
+          github-token: ${{ github.token }}
+          run-id: '46779690450'
+          merge-multiple: true
+          path: build/migration-input/profiling
+      - name: Acquire exact selected control
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source "$(git rev-parse HEAD)" --output build/rapier-qualification/lfs --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+      - name: Execute donor topology, lifetime and repeated same-host profiling comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          python research/rapier-0361-qualification-001/qualification.py --ordinary build/migration-input/ordinary --profiling build/migration-input/profiling --work "$RUNNER_TEMP/qualification-work" --output build/rapier-qualification/results
+      - name: Preserve exact-source qualification and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-0361-correctness-linux-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-qualification/
+          if-no-files-found: error
+          retention-days: 90
+
+  correctness-windows:
+    if: github.head_ref == 'research/rapier-0361-migration-lab-001' || github.ref == 'refs/heads/research/rapier-0361-migration-lab-001'
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Source and policy preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-qualification
+          python tools/ci/check_ci_provider_policy.py | tee build/rapier-qualification/provider-policy.json
+          python -m compileall -q research/rapier-0361-qualification-001
+      - name: Download original ordinary runtime artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15557735522'
+          github-token: ${{ github.token }}
+          run-id: '46779690450'
+          merge-multiple: true
+          path: build/migration-input/ordinary
+      - name: Download original profiling runtime artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15556442285'
+          github-token: ${{ github.token }}
+          run-id: '46779690450'
+          merge-multiple: true
+          path: build/migration-input/profiling
+      - name: Acquire exact selected control
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source "$(git rev-parse HEAD)" --output build/rapier-qualification/lfs --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      - name: Execute donor topology, lifetime and repeated same-host profiling comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          python research/rapier-0361-qualification-001/qualification.py --ordinary build/migration-input/ordinary --profiling build/migration-input/profiling --work "$RUNNER_TEMP/qualification-work" --output build/rapier-qualification/results
+      - name: Preserve exact-source qualification and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-0361-correctness-windows-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-qualification/
+          if-no-files-found: error
+          retention-days: 90
+
+  delivery-windows:
+    if: github.head_ref == 'research/rapier-0361-migration-lab-001' || github.ref == 'refs/heads/research/rapier-0361-migration-lab-001'
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Source and policy preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-qualification
+          python tools/ci/check_ci_provider_policy.py | tee build/rapier-qualification/provider-policy.json
+          python -m compileall -q research/rapier-0361-qualification-001
+      - name: Download original ordinary runtime artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15557735522'
+          github-token: ${{ github.token }}
+          run-id: '46779690450'
+          merge-multiple: true
+          path: build/migration-input/ordinary
+      - name: Obtain signed VC and redistribution notices
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/migration-qualification-dependencies"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Repackage and exercise actual extracted GUI launchers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python research/rapier-0361-qualification-001/package.py --ordinary build/migration-input/ordinary --dependencies "$RUNNER_TEMP/migration-qualification-dependencies" --work "$RUNNER_TEMP/migration-delivery" --output build/rapier-qualification/delivery
+      - name: Preserve exact-source qualification and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-0361-delivery-windows-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-qualification/
+          if-no-files-found: error
+          retention-days: 90
