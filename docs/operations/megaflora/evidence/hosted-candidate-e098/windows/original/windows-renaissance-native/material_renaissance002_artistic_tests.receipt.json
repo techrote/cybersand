@@ -1,0 +1,11 @@
+{
+  "command": [
+    "D:\\a\\cybersand\\cybersand\\build\\renaissance-windows\\native\\material_renaissance002_artistic_tests.exe"
+  ],
+  "elapsed_seconds": 3.093999999999994,
+  "exit_code": 0,
+  "log_sha256": "46e0d8dc826f10532c4cdd714597b16e2d4c4c175551ea7db8762766f3f7745d",
+  "process_id": 7732,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "scope": "Actual native retained Workbench preparation and bounded setup authority regressions; local development, not mounted settings UI, isolated performance, exact scheduler continuation, or physical Windows acceptance.",
+  "source_commit_at_retention": "6068139fcbc54ca597b064832946d1482f8dee6e",
+  "source_sha256": {
+    "godot/tests/test_megaflora002_retained.gd": "39c31b8baf5a49c8d3a5fc68bcfb6f348270848fef194628b70b8fb5e89c866e",
+    "native/include/cybersand/water_normalization.hpp": "30277aea0b8f82180f0a8e716cd5c6b2aeb75b1e7f7277b9bc2aecaaa7383864",
+    "native/tests/test_water_normalization.cpp": "cbe4811cff151ca6c3f8ead6d0a9f4bed47402133cd9c35b84a8b80d597892b2",
+    "native/include/cybersand/prepared_setup_identity.hpp": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e",
+    "native/include/cybersand/pressure_setup_capacity.hpp": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461",
+    "native/tests/test_pressure_setup_capacity.cpp": "a3c964abbf6ae709b1f715b1f1e1a887eaf9a605716aef853d9da766e2118ea7",
+    "godot/native_extension/workbench_extent.hpp": "06ca918ee048c17850d72aaac59970c6c1fabded3688bc817db872847b7d1e56",
+    "native/tests/test_workbench_extent.cpp": "b14d934493a97b187b6b2361377385aa1bee649db399cc2c77f4ddfec497b4ca"
+  },
+  "outputs": [
+    {
+      "path": "retained-botany.json",
+      "sha256": "8d3cf7380e2ddddefb744189ae27cdf36671416d2de6ba82950bfa667a443ea8",
+      "bytes": 17567
+    },
+    {
+      "path": "retained-botany-log.txt",
+      "sha256": "f9cd840653b00953973ba0e654c2b0bd86414305755639daee4878d5c01efa62",
+      "bytes": 8484
+    },
+    {
+      "path": "development-runtime.json",
+      "sha256": "e1ad1a33d8b0d1bdcddfdbf3d3ea5c5ad25f0828b5c238a2221650ad1d5317ca",
+      "bytes": 15734
+    },
+    {
+      "path": "normalization-flora-focus.txt",
+      "sha256": "756cb8c36621abb19b36d6185e0c22cffc45b023c448e25edd2629286df3f9f6",
+      "bytes": 43
+    },
+    {
+      "path": "workbench-extent-ubsan.txt",
+      "sha256": "945c63c69ad5a2391a3a4d74582a81be7da91688acdd14493dd413e619b1fe4d",
+      "bytes": 35
+    },
+    {
+      "path": "finite-authority-focus.txt",
+      "sha256": "e64c298ffbd8b6d3b86e1c08d8233d09602ac2fb147b635f3a3257baa7100955",
+      "bytes": 149
+    },
+    {
+      "path": "finite-authority-focus-inputs.json",
+      "sha256": "76fdaefecec68f39cd473ab5b9d0550b3d4df90face3adc547e15f613d18acd8",
+      "bytes": 13391
+    }
+  ],
+  "normalization_focus": {
+    "assertions": 4267,
+    "compiler": "GCC 14.2, C++20, UndefinedBehaviorSanitizer",
+    "binary_sha256": "4e61e72063d9e034b5bf92406cef174d5db3bbdf7c226ee3b5521abb188d7dfb",
+    "coverage": "All six existing normalization test groups and frozen byte vectors, including all31 botanical carrier admissions and oil/invalid/water/budget refusals."
+  },
+  "workbench_extent": {
+    "assertions": 31766,
+    "compiler": "GCC 14.2, C++20, UndefinedBehaviorSanitizer",
+    "binary_sha256": "cd9499ced45283f3084cceffad05cbf0dd1f8ca8e29248b5befb86f59ee4762d"
+  },
+  "tuple_preservation": {
+    "cells": 262144,
+    "bytes_per_tuple": 6,
+    "growth_ticks_before_replacement": 512,
+    "after_replacement_tick": 0,
+    "later_tick_completed": true,
+    "continuation_claim": false,
+    "wave_flow_enabled": false
+  }
+}

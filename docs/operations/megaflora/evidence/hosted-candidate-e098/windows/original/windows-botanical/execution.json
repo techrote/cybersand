@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--headless",
+        "--editor",
+        "--import",
+        "--quit"
+      ],
+      "elapsed_seconds": 5.531000000000176,
+      "exit_code": 0,
+      "log_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59",
+      "process_id": 2528,
+      "status": "passed",
+      "timeout_seconds": 900
+    }
+  ],
+  "disposition": "Draft/HOLD",
+  "error": "Process failed: D:\\a\\cybersand\\cybersand\\evidence\\windows-botanical\\app.log",
+  "files_sha256": {
+    "app.log": "dbb8c1e3fbe3bd9e9195cc461f76f25c87e50353e6c110a13cb6e2efe69a4279",
+    "app.receipt.json": "d5e6341e98ce51455b438992aa037cf20c73935f9159733160216ecfd12ec116",
+    "frames/megaflora-app-readback.json": "e8c9681d38dcea38802792015482b4fe107e0e1c82efdac72bd4b3487385da1d",
+    "frames/megaflora002-redwood-forest-before.png": "ce9a73b8257a3a9f245302f73a77e128256d5416a6467a76158de3d792c7121a",
+    "frames/megaflora002-redwood-forest.png": "6b528a9cf5562d926ca9523bf047f3c9969ffed36472a90ef5178b3561ace42a",
+    "frames/megaflora002-temperate-woodland-before.png": "1bddb479e46e7d261c3df70b676b34f51508cbabfc04edb5bb0160d4a72bdaa4",
+    "frames/megaflora002-temperate-woodland.png": "5ecabde30e45816b433f3657b4d5572e6dce59735a3d3470258fb295a0dccfd1",
+    "frames/megaflora002-tree-sanctuary-before.png": "2990952efa5bd1a80f7ce63c72bd943dbc4b317e39c2878f4f6e9ee4aa31ce67",
+    "frames/megaflora002-tree-sanctuary.png": "da92bb1e71d0c861b5d359afb96cdb7a79e51f9fb3d137991bf4da13e7989a06",
+    "frames/megaflora002-tropical-megaforest-before.png": "877b4f5ba1cc74b24219659ac38ebfdc9b26ded9f6119904e7eb8a8fd79c7712",
+    "import.log": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59",
+    "import.receipt.json": "e8632c26f3f95bd676b8f868be3771ef497064a7ea5f5201b2953e0244ab73a0"
+  },
+  "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "graphical": true,
+  "native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+  "physical_owner_acceptance": false,
+  "platform": "windows",
+  "platform_detail": "Windows-2022Server-10.0.20348-SP0",
+  "schema": "cybersand.megaflora002.graphical-execution.v1",
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "source_tree": "973b987d7da27c566d779cdf88815c8c56eb869a",
+  "status": "failed"
+}

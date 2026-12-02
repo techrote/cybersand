@@ -1,0 +1,169 @@
+{
+  "schema": "cybersand.megaflora002.windows-source-inventory.v1",
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "source_tree": "973b987d7da27c566d779cdf88815c8c56eb869a",
+  "source_identity": {
+    "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+    "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+    "display": "Windows",
+    "expected_native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+    "godot": "4.7-stable (official)",
+    "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+    "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+    "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+    "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+    "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+    "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+    "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+    "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+    "megaflora_help.gd": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+    "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+    "native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+    "os": "Windows",
+    "selected_scenes": "",
+    "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+    "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+    "source_sha": "e098bbf679189432328120f0b064029af3fe7bc0",
+    "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+    "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+    "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+    "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+    "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+    "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+  },
+  "platform_detail": "Windows-2022Server-10.0.20348-SP0",
+  "engine_version": "4.7.stable.official.5b4e0cb0f",
+  "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+  "native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+  "original_frames": [
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-redwood-forest.png",
+      "bytes": 476573,
+      "sha256": "6b528a9cf5562d926ca9523bf047f3c9969ffed36472a90ef5178b3561ace42a",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "native_publication_witness": {
+        "native_revision": 4198,
+        "native_tick": 4098,
+        "render_serial": 4108,
+        "uploaded_revision": 4198,
+        "uploaded_world_generation": 5,
+        "world_generation": 5
+      },
+      "retained_path": "original/windows-botanical/frames/megaflora002-redwood-forest.png"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-tree-sanctuary.png",
+      "bytes": 286762,
+      "sha256": "da92bb1e71d0c861b5d359afb96cdb7a79e51f9fb3d137991bf4da13e7989a06",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "native_publication_witness": {
+        "native_revision": 8298,
+        "native_tick": 4099,
+        "render_serial": 8169,
+        "uploaded_revision": 8298,
+        "uploaded_world_generation": 6,
+        "world_generation": 6
+      },
+      "retained_path": "original/windows-botanical/frames/megaflora002-tree-sanctuary.png"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-temperate-woodland.png",
+      "bytes": 388803,
+      "sha256": "5ecabde30e45816b433f3657b4d5572e6dce59735a3d3470258fb295a0dccfd1",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "native_publication_witness": {
+        "native_revision": 12398,
+        "native_tick": 4099,
+        "render_serial": 12269,
+        "uploaded_revision": 12398,
+        "uploaded_world_generation": 7,
+        "world_generation": 7
+      },
+      "retained_path": "original/windows-botanical/frames/megaflora002-temperate-woodland.png"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-redwood-forest-before.png",
+      "bytes": 346155,
+      "sha256": "ce9a73b8257a3a9f245302f73a77e128256d5416a6467a76158de3d792c7121a",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "native_publication_witness": {
+        "native_revision": 100,
+        "native_tick": 0,
+        "render_serial": 10,
+        "uploaded_revision": 100,
+        "uploaded_world_generation": 5,
+        "world_generation": 5
+      },
+      "retained_path": "original/windows-botanical/frames/megaflora002-redwood-forest-before.png"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-tree-sanctuary-before.png",
+      "bytes": 234044,
+      "sha256": "2990952efa5bd1a80f7ce63c72bd943dbc4b317e39c2878f4f6e9ee4aa31ce67",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "native_publication_witness": {
+        "native_revision": 4199,
+        "native_tick": 0,
+        "render_serial": 4109,
+        "uploaded_revision": 4199,
+        "uploaded_world_generation": 6,
+        "world_generation": 6
+      },
+      "retained_path": "original/windows-botanical/frames/megaflora002-tree-sanctuary-before.png"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-temperate-woodland-before.png",
+      "bytes": 318304,
+      "sha256": "1bddb479e46e7d261c3df70b676b34f51508cbabfc04edb5bb0160d4a72bdaa4",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "native_publication_witness": {
+        "native_revision": 8299,
+        "native_tick": 0,
+        "render_serial": 8170,
+        "uploaded_revision": 8299,
+        "uploaded_world_generation": 7,
+        "world_generation": 7
+      },
+      "retained_path": "original/windows-botanical/frames/megaflora002-temperate-woodland-before.png"
+    },
+    {
+      "archive_member": "windows-botanical/frames/megaflora002-tropical-megaforest-before.png",
+      "bytes": 532488,
+      "sha256": "877b4f5ba1cc74b24219659ac38ebfdc9b26ded9f6119904e7eb8a8fd79c7712",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "native_publication_witness": {
+        "native_revision": 12399,
+        "native_tick": 0,
+        "render_serial": 12270,
+        "uploaded_revision": 12399,
+        "uploaded_world_generation": 8,
+        "world_generation": 8
+      },
+      "retained_path": "original/windows-botanical/frames/megaflora002-tropical-megaforest-before.png"
+    }
+  ],
+  "original_frame_bytes": 2583129,
+  "frames_retained_in_repository": true,
+  "frame_retention": "All seven original PNG byte streams are retained directly under original/windows-botanical/frames/, without resizing or recompression."
+}

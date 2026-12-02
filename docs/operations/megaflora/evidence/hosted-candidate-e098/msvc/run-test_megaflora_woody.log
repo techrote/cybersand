@@ -1,0 +1,32 @@
+WOODY_PROP id=187 living=254 consumed_soil=206 energy=12987 available=13284 active_blocks=0
+WOODY_PROP id=171 living=254 consumed_soil=206 energy=12987 available=13284 active_blocks=0
+WOODY_EXCAVATION roots=0 aerial=0 active_blocks=0
+WOODY_FORM id=167 name=broad-oak ticks=4096 cells=11223 width=214 height=280 aerial=231 roots=1305 stems=190 branches=4635 twigs=615 foliage=4477 zero_energy=3175 stored_energy=74777 visited_last=11107 active_blocks_last=61 seconds=13.8487
+WOODY_HAZARD_BASE growth_ticks=4096 settling_ticks=4688 total_ticks=8784 active_blocks=0
+WOODY_ENV scenario=control tick=16 hazard_parcels=0 live=18799 roots=1305 foliage=9773 stored_energy=66337 active_blocks=0 visited=0
+WOODY_ENV scenario=control tick=64 hazard_parcels=0 live=18799 roots=1305 foliage=9773 stored_energy=66337 active_blocks=0 visited=0
+WOODY_ENV scenario=control tick=256 hazard_parcels=0 live=18799 roots=1305 foliage=9773 stored_energy=66337 active_blocks=0 visited=0
+WOODY_ENV scenario=control tick=1024 hazard_parcels=0 live=18799 roots=1305 foliage=9773 stored_energy=66337 active_blocks=0 visited=0
+WOODY_ENV scenario=crown-fire tick=16 hazard_parcels=4 live=18605 roots=1305 foliage=9579 stored_energy=66180 active_blocks=12 visited=2785
+WOODY_ENV scenario=crown-fire tick=64 hazard_parcels=4 live=17434 roots=1305 foliage=8486 stored_energy=65133 active_blocks=27 visited=10907
+WOODY_ENV scenario=crown-fire tick=256 hazard_parcels=4 live=5977 roots=1305 foliage=1545 stored_energy=50205 active_blocks=110 visited=15521
+WOODY_ENV scenario=crown-fire tick=1024 hazard_parcels=4 live=0 roots=0 foliage=0 stored_energy=0 active_blocks=179 visited=17962
+WOODY_UNPROTECTED_FIRE root_survivors=0 anchor_survives=0 predecessor_root_survival_expectation=FAILED_RETAINED_OBSERVATION
+WOODY_ENV scenario=acid-spill tick=16 hazard_parcels=48 live=18679 roots=1305 foliage=9653 stored_energy=66248 active_blocks=12 visited=2800
+WOODY_ENV scenario=acid-spill tick=64 hazard_parcels=48 live=17228 roots=1305 foliage=8307 stored_energy=64952 active_blocks=28 visited=11408
+WOODY_ENV scenario=acid-spill tick=256 hazard_parcels=48 live=14795 roots=1305 foliage=6318 stored_energy=61712 active_blocks=18 visited=6118
+WOODY_ENV scenario=acid-spill tick=1024 hazard_parcels=48 live=14795 roots=1305 foliage=6318 stored_energy=61712 active_blocks=0 visited=0
+WOODY_ENV scenario=isolated-reserve-control tick=16 hazard_parcels=0 live=4161 roots=1305 foliage=2705 stored_energy=47284 active_blocks=52 visited=10049
+WOODY_ENV scenario=isolated-reserve-control tick=64 hazard_parcels=0 live=1398 roots=1305 foliage=0 stored_energy=44949 active_blocks=56 visited=9930
+WOODY_ENV scenario=isolated-reserve-control tick=256 hazard_parcels=0 live=1398 roots=1305 foliage=0 stored_energy=44949 active_blocks=66 visited=11317
+WOODY_ENV scenario=isolated-reserve-control tick=1024 hazard_parcels=0 live=1398 roots=1305 foliage=0 stored_energy=44949 active_blocks=46 visited=10399
+WOODY_ENV scenario=isolated-reserve-fire tick=16 hazard_parcels=4 live=4161 roots=1305 foliage=2705 stored_energy=47284 active_blocks=52 visited=10053
+WOODY_ENV scenario=isolated-reserve-fire tick=64 hazard_parcels=4 live=1398 roots=1305 foliage=0 stored_energy=44949 active_blocks=60 visited=9935
+WOODY_ENV scenario=isolated-reserve-fire tick=256 hazard_parcels=4 live=1398 roots=1305 foliage=0 stored_energy=44949 active_blocks=112 visited=11755
+WOODY_ENV scenario=isolated-reserve-fire tick=1024 hazard_parcels=4 live=1398 roots=1305 foliage=0 stored_energy=44949 active_blocks=132 visited=11854
+WOODY_FORM id=168 name=spire-tree ticks=4096 cells=12663 width=184 height=588 aerial=539 roots=1305 stems=502 branches=5023 twigs=888 foliage=4944 zero_energy=3957 stored_energy=73250 visited_last=12370 active_blocks_last=91 seconds=16.2892
+WOODY_FORM id=169 name=blue-conifer ticks=4096 cells=10948 width=119 height=245 aerial=196 roots=1305 stems=160 branches=2749 twigs=1211 foliage=5522 zero_energy=2529 stored_energy=74674 visited_last=10889 active_blocks_last=37 seconds=14.152
+WOODY_FORM id=170 name=drywood-tree ticks=4096 cells=4324 width=118 height=181 aerial=132 roots=1305 stems=105 branches=2205 twigs=206 foliage=502 zero_energy=836 stored_energy=81758 visited_last=0 active_blocks_last=0 seconds=2.87038
+WOODY_FORM id=171 name=mangrove-tree ticks=4096 cells=22246 width=192 height=282 aerial=183 roots=6010 stems=241 branches=6040 twigs=1244 foliage=8710 zero_energy=3844 stored_energy=379166 visited_last=22253 active_blocks_last=57 seconds=32.0026
+WOODY_FORM id=172 name=lattice-tree ticks=4096 cells=10962 width=154 height=264 aerial=215 roots=1305 stems=191 branches=3556 twigs=739 foliage=5170 zero_energy=3253 stored_energy=74595 visited_last=10906 active_blocks_last=50 seconds=13.9851
+MEGAFLORA_WOODY checks=271 PASS

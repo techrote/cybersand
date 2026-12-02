@@ -1,0 +1,44 @@
+{
+  "scope": "Development GCC14 Godot4.7.2 Linux software display; not pinned hosted qualification or physical Windows acceptance",
+  "started_utc": "2026-12-02T04:39:05.538332+00:00",
+  "runtime_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+  "native_build_source": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+  "checkout_at_start": "6068139fcbc54ca597b064832946d1482f8dee6e",
+  "selected_scenes": [
+    "megaflora002-redwood-forest",
+    "megaflora002-temperate-woodland",
+    "megaflora002-tropical-megaforest"
+  ],
+  "command": [
+    "python3",
+    "tools/megaflora002/local_graphical.py",
+    "--output",
+    "/workspace/scratch/ee877c5686f4/cybersand/build/megaflora002-woody/application-replay/display",
+    "--",
+    "godot",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "godot",
+    "--rendering-method",
+    "gl_compatibility",
+    "--max-fps",
+    "30",
+    "--script",
+    "res://tests/test_megaflora002_app.gd"
+  ],
+  "input_sha256": {
+    "godot/tests/test_megaflora_app.gd": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+    "godot/tests/test_megaflora002_app.gd": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+    "godot/scripts/megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+    "godot/scripts/megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965"
+  },
+  "target_ticks_per_scene": 4096,
+  "watchdog_seconds_per_scene": 600,
+  "retained_previous_timeout": "../application-final",
+  "physical_windows_acceptance": false,
+  "exit_code": 0,
+  "elapsed_seconds": 1230.2678933099996,
+  "runtime_unchanged": true,
+  "source_inputs_unchanged": true
+}

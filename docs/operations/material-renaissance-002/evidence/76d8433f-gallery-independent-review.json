@@ -1,0 +1,1713 @@
+{
+  "gallery": {
+    "advanced_semantic_ticks": 82944,
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "all_historical_material_counts_equal": false,
+    "all_historical_tuples_equal": false,
+    "all_historical_water_quantities_equal": true,
+    "apparatus_sha256": {
+      "tools/material_renaissance_002/gallery_cost.py": "3180b315a51ba0b6c9cb70f3eff4394a032d40ddd4f1a33fbd8c409a31a26523",
+      "tools/material_renaissance_002/gallery_cost_probe.cpp": "f8e2574aa256876826746530b57b62cecd15a8250939e7d44724ed1fc46c7998"
+    },
+    "available_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "binary_equal_to_f0b": true,
+    "binary_sha256": "f39adff02dd63412a5bbd4cee2888ebbda0c5c8299a991ca61c40eef69ddd276",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "finished_utc": "2026-12-01T01:28:27.168871+00:00",
+    "groups": [
+      {
+        "mean_tick_ms_distribution": [
+          0.45291231640625,
+          0.426156375,
+          0.43095376171875
+        ],
+        "median_mean_tick_ms": 0.43095376171875,
+        "moved_cells_distribution": [
+          1093,
+          1093,
+          1093
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-boundary-atelier",
+        "tuple_sha256": "890b3e31bc0947c4a4abb3dcd65ccb6ae88ce29f5dbbe9c88282cb6231e82430",
+        "visited_cells_distribution": [
+          28475,
+          28475,
+          28475
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.000990359375,
+          0.00094908984375,
+          0.0010322890625
+        ],
+        "median_mean_tick_ms": 0.000990359375,
+        "moved_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "observed_worker_max": 0,
+        "original_worker_histograms": [
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-boundary-atelier",
+        "tuple_sha256": "197edab66c54be55bb186be45437ba677285496752695f7f69609406a56c0c78",
+        "visited_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          768,
+          0,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          256,
+          256,
+          256
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.42336712109375,
+          0.4300686953125,
+          0.42845036328125
+        ],
+        "median_mean_tick_ms": 0.42845036328125,
+        "moved_cells_distribution": [
+          1093,
+          1093,
+          1093
+        ],
+        "observed_worker_max": 4,
+        "original_worker_histograms": [
+          [
+            0,
+            252,
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            252,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            252,
+            0,
+            2,
+            2
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-boundary-atelier",
+        "tuple_sha256": "890b3e31bc0947c4a4abb3dcd65ccb6ae88ce29f5dbbe9c88282cb6231e82430",
+        "visited_cells_distribution": [
+          28475,
+          28475,
+          28475
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          756,
+          0,
+          7,
+          5
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.0009750859375,
+          0.00093380859375,
+          0.00099498828125
+        ],
+        "median_mean_tick_ms": 0.0009750859375,
+        "moved_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "observed_worker_max": 0,
+        "original_worker_histograms": [
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-boundary-atelier",
+        "tuple_sha256": "197edab66c54be55bb186be45437ba677285496752695f7f69609406a56c0c78",
+        "visited_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          768,
+          0,
+          0,
+          0,
+          0
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          256,
+          256,
+          256
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          2.3225857109375,
+          2.3258473046875,
+          2.31418359375
+        ],
+        "median_mean_tick_ms": 2.3225857109375,
+        "moved_cells_distribution": [
+          27157,
+          27157,
+          27157
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-capillary-orchard",
+        "tuple_sha256": "83cea3e88141660fb51950f36f86f2887457d520d923d8f06c39f70d901c07db",
+        "visited_cells_distribution": [
+          3461284,
+          3461284,
+          3461284
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          2.2619581328125,
+          2.25192251171875,
+          2.22893748046875
+        ],
+        "median_mean_tick_ms": 2.25192251171875,
+        "moved_cells_distribution": [
+          30851,
+          30851,
+          30851
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-capillary-orchard",
+        "tuple_sha256": "5b6644afb78ee910be200dbf837aa2212a0b89c10dc96e4ea1dfb2059ccd73e0",
+        "visited_cells_distribution": [
+          3216483,
+          3216483,
+          3216483
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          2.313140796875,
+          2.3057842265625,
+          2.294941765625
+        ],
+        "median_mean_tick_ms": 2.3057842265625,
+        "moved_cells_distribution": [
+          27157,
+          27157,
+          27157
+        ],
+        "observed_worker_max": 4,
+        "original_worker_histograms": [
+          [
+            0,
+            253,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            253,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            253,
+            0,
+            3,
+            0
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-capillary-orchard",
+        "tuple_sha256": "83cea3e88141660fb51950f36f86f2887457d520d923d8f06c39f70d901c07db",
+        "visited_cells_distribution": [
+          3461284,
+          3461284,
+          3461284
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          759,
+          0,
+          6,
+          3
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          2.2533229375,
+          2.2505890546875,
+          2.2372590234375
+        ],
+        "median_mean_tick_ms": 2.2505890546875,
+        "moved_cells_distribution": [
+          30851,
+          30851,
+          30851
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-capillary-orchard",
+        "tuple_sha256": "5b6644afb78ee910be200dbf837aa2212a0b89c10dc96e4ea1dfb2059ccd73e0",
+        "visited_cells_distribution": [
+          3216483,
+          3216483,
+          3216483
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          6.07182921484375,
+          6.11020758203125,
+          6.0659909765625
+        ],
+        "median_mean_tick_ms": 6.07182921484375,
+        "moved_cells_distribution": [
+          10570,
+          10570,
+          10570
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-crystal-garden",
+        "tuple_sha256": "0fe925bb9d561649fe1be96e1f3f510b146a80fe6de836b620e98f8d63deb37b",
+        "visited_cells_distribution": [
+          8657664,
+          8657664,
+          8657664
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          2.746423171875,
+          2.76132969921875,
+          2.73371294140625
+        ],
+        "median_mean_tick_ms": 2.746423171875,
+        "moved_cells_distribution": [
+          1563,
+          1563,
+          1563
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-crystal-garden",
+        "tuple_sha256": "5aeb1c85e941401d34da01fb691477514c8dbcb417895a38642cdd1700b4d41e",
+        "visited_cells_distribution": [
+          2660659,
+          2660659,
+          2660659
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          3.3711749609375,
+          3.407758421875,
+          3.398058078125
+        ],
+        "median_mean_tick_ms": 3.398058078125,
+        "moved_cells_distribution": [
+          10570,
+          10570,
+          10570
+        ],
+        "observed_worker_max": 4,
+        "original_worker_histograms": [
+          [
+            0,
+            0,
+            0,
+            134,
+            122
+          ],
+          [
+            0,
+            0,
+            0,
+            136,
+            120
+          ],
+          [
+            0,
+            0,
+            0,
+            136,
+            120
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-crystal-garden",
+        "tuple_sha256": "0fe925bb9d561649fe1be96e1f3f510b146a80fe6de836b620e98f8d63deb37b",
+        "visited_cells_distribution": [
+          8657664,
+          8657664,
+          8657664
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          0,
+          0,
+          406,
+          362
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          1.79947317578125,
+          1.81029112890625,
+          1.81999559765625
+        ],
+        "median_mean_tick_ms": 1.81029112890625,
+        "moved_cells_distribution": [
+          1563,
+          1563,
+          1563
+        ],
+        "observed_worker_max": 4,
+        "original_worker_histograms": [
+          [
+            0,
+            0,
+            0,
+            196,
+            60
+          ],
+          [
+            0,
+            0,
+            0,
+            211,
+            45
+          ],
+          [
+            0,
+            0,
+            0,
+            204,
+            52
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-crystal-garden",
+        "tuple_sha256": "5aeb1c85e941401d34da01fb691477514c8dbcb417895a38642cdd1700b4d41e",
+        "visited_cells_distribution": [
+          2660659,
+          2660659,
+          2660659
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          0,
+          0,
+          611,
+          157
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          2.64545181640625,
+          2.6509453125,
+          2.61735431640625
+        ],
+        "median_mean_tick_ms": 2.64545181640625,
+        "moved_cells_distribution": [
+          1979885,
+          1979885,
+          1979885
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-foam-foundry",
+        "tuple_sha256": "07a0acf582b8d15a88ac875c69c41a4ff8cafc9ae64a1713703e010137d8cfb5",
+        "visited_cells_distribution": [
+          3148796,
+          3148796,
+          3148796
+        ],
+        "water_quantity": 21420,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          1.40122946484375,
+          1.40028695703125,
+          1.38357853515625
+        ],
+        "median_mean_tick_ms": 1.40028695703125,
+        "moved_cells_distribution": [
+          11271,
+          11271,
+          11271
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-foam-foundry",
+        "tuple_sha256": "24d199927a633dc4c5f70b8beeffa7fc4543bb89782c4f6d6ba54ac42c218094",
+        "visited_cells_distribution": [
+          2006784,
+          2006784,
+          2006784
+        ],
+        "water_quantity": 21420,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          1.97320976171875,
+          1.96122132421875,
+          1.9669206953125
+        ],
+        "median_mean_tick_ms": 1.9669206953125,
+        "moved_cells_distribution": [
+          1979885,
+          1979885,
+          1979885
+        ],
+        "observed_worker_max": 4,
+        "original_worker_histograms": [
+          [
+            0,
+            157,
+            0,
+            80,
+            19
+          ],
+          [
+            0,
+            157,
+            0,
+            73,
+            26
+          ],
+          [
+            0,
+            157,
+            0,
+            78,
+            21
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-foam-foundry",
+        "tuple_sha256": "07a0acf582b8d15a88ac875c69c41a4ff8cafc9ae64a1713703e010137d8cfb5",
+        "visited_cells_distribution": [
+          3148796,
+          3148796,
+          3148796
+        ],
+        "water_quantity": 21420,
+        "worker_histogram": [
+          0,
+          471,
+          0,
+          231,
+          66
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          1.39633148046875,
+          1.3995693671875,
+          1.39058726953125
+        ],
+        "median_mean_tick_ms": 1.39633148046875,
+        "moved_cells_distribution": [
+          11271,
+          11271,
+          11271
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-foam-foundry",
+        "tuple_sha256": "24d199927a633dc4c5f70b8beeffa7fc4543bb89782c4f6d6ba54ac42c218094",
+        "visited_cells_distribution": [
+          2006784,
+          2006784,
+          2006784
+        ],
+        "water_quantity": 21420,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.37064340234375,
+          0.36285771875,
+          0.36806696484375
+        ],
+        "median_mean_tick_ms": 0.36806696484375,
+        "moved_cells_distribution": [
+          877,
+          877,
+          877
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-nutrient-conservatory",
+        "tuple_sha256": "a2f9d04db98b87a59abcdba177287802b2d274f85be78abf67a125f0f1b141c7",
+        "visited_cells_distribution": [
+          107579,
+          107579,
+          107579
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.0009338046875,
+          0.00086260546875,
+          0.00097278515625
+        ],
+        "median_mean_tick_ms": 0.0009338046875,
+        "moved_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "observed_worker_max": 0,
+        "original_worker_histograms": [
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-nutrient-conservatory",
+        "tuple_sha256": "840e10761185ad03a81b5cec9ca15626ae42bbc12f50ae41c016354e07fedb28",
+        "visited_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          768,
+          0,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          256,
+          256,
+          256
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.33645229296875,
+          0.3368491328125,
+          0.34088196875
+        ],
+        "median_mean_tick_ms": 0.3368491328125,
+        "moved_cells_distribution": [
+          877,
+          877,
+          877
+        ],
+        "observed_worker_max": 4,
+        "original_worker_histograms": [
+          [
+            0,
+            194,
+            0,
+            59,
+            3
+          ],
+          [
+            0,
+            194,
+            0,
+            54,
+            8
+          ],
+          [
+            0,
+            194,
+            0,
+            58,
+            4
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-nutrient-conservatory",
+        "tuple_sha256": "a2f9d04db98b87a59abcdba177287802b2d274f85be78abf67a125f0f1b141c7",
+        "visited_cells_distribution": [
+          107579,
+          107579,
+          107579
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          582,
+          0,
+          171,
+          15
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.000942484375,
+          0.000860140625,
+          0.00093646875
+        ],
+        "median_mean_tick_ms": 0.00093646875,
+        "moved_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "observed_worker_max": 0,
+        "original_worker_histograms": [
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-nutrient-conservatory",
+        "tuple_sha256": "840e10761185ad03a81b5cec9ca15626ae42bbc12f50ae41c016354e07fedb28",
+        "visited_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          768,
+          0,
+          0,
+          0,
+          0
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          256,
+          256,
+          256
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.68135830078125,
+          0.68830422265625,
+          0.6868732109375
+        ],
+        "median_mean_tick_ms": 0.6868732109375,
+        "moved_cells_distribution": [
+          16417,
+          16417,
+          16417
+        ],
+        "observed_worker_max": 1,
+        "original_worker_histograms": [
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            256,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-remembering-arbor",
+        "tuple_sha256": "a6090c69054aa5c4ec6b8134d6959612ca8cc373fea70ae92925fc2a7c5b1e4a",
+        "visited_cells_distribution": [
+          275399,
+          275399,
+          275399
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          768,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.00100556640625,
+          0.00091724609375,
+          0.00100834765625
+        ],
+        "median_mean_tick_ms": 0.00100556640625,
+        "moved_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "observed_worker_max": 0,
+        "original_worker_histograms": [
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-remembering-arbor",
+        "tuple_sha256": "94abdc95ac21c91ef7da04f6e974095720878f8c33a7d025b1c51e827e759c71",
+        "visited_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          768,
+          0,
+          0,
+          0,
+          0
+        ],
+        "workers": 1,
+        "zero_work_ticks_distribution": [
+          256,
+          256,
+          256
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.65495280859375,
+          0.6480874609375,
+          0.66018297265625
+        ],
+        "median_mean_tick_ms": 0.65495280859375,
+        "moved_cells_distribution": [
+          16417,
+          16417,
+          16417
+        ],
+        "observed_worker_max": 4,
+        "original_worker_histograms": [
+          [
+            0,
+            164,
+            0,
+            88,
+            4
+          ],
+          [
+            0,
+            164,
+            0,
+            88,
+            4
+          ],
+          [
+            0,
+            164,
+            0,
+            84,
+            8
+          ]
+        ],
+        "phase": "early_active",
+        "recipe": "mr002-remembering-arbor",
+        "tuple_sha256": "a6090c69054aa5c4ec6b8134d6959612ca8cc373fea70ae92925fc2a7c5b1e4a",
+        "visited_cells_distribution": [
+          275399,
+          275399,
+          275399
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          0,
+          492,
+          0,
+          260,
+          16
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mean_tick_ms_distribution": [
+          0.000973609375,
+          0.000929234375,
+          0.00095019140625
+        ],
+        "median_mean_tick_ms": 0.00095019140625,
+        "moved_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "observed_worker_max": 0,
+        "original_worker_histograms": [
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "phase": "after_2048",
+        "recipe": "mr002-remembering-arbor",
+        "tuple_sha256": "94abdc95ac21c91ef7da04f6e974095720878f8c33a7d025b1c51e827e759c71",
+        "visited_cells_distribution": [
+          0,
+          0,
+          0
+        ],
+        "water_quantity": 0,
+        "worker_histogram": [
+          768,
+          0,
+          0,
+          0,
+          0
+        ],
+        "workers": 4,
+        "zero_work_ticks_distribution": [
+          256,
+          256,
+          256
+        ]
+      }
+    ],
+    "guarded_native_source_hashes_equal": 21,
+    "historical_binary_sha256": "f39adff02dd63412a5bbd4cee2888ebbda0c5c8299a991ca61c40eef69ddd276",
+    "historical_semantic_comparisons": [
+      {
+        "material_count_delta": {},
+        "phase": "early_active",
+        "recipe": "mr002-boundary-atelier",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {},
+        "phase": "after_2048",
+        "recipe": "mr002-boundary-atelier",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {},
+        "phase": "early_active",
+        "recipe": "mr002-boundary-atelier",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {},
+        "phase": "after_2048",
+        "recipe": "mr002-boundary-atelier",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {
+          "162": -816
+        },
+        "phase": "early_active",
+        "recipe": "mr002-capillary-orchard",
+        "tuple_equal": false,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {
+          "16": 136,
+          "162": -816
+        },
+        "phase": "after_2048",
+        "recipe": "mr002-capillary-orchard",
+        "tuple_equal": false,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {
+          "162": -816
+        },
+        "phase": "early_active",
+        "recipe": "mr002-capillary-orchard",
+        "tuple_equal": false,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {
+          "16": 136,
+          "162": -816
+        },
+        "phase": "after_2048",
+        "recipe": "mr002-capillary-orchard",
+        "tuple_equal": false,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {},
+        "phase": "early_active",
+        "recipe": "mr002-crystal-garden",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {},
+        "phase": "after_2048",
+        "recipe": "mr002-crystal-garden",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {},
+        "phase": "early_active",
+        "recipe": "mr002-crystal-garden",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {},
+        "phase": "after_2048",
+        "recipe": "mr002-crystal-garden",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {},
+        "phase": "early_active",
+        "recipe": "mr002-foam-foundry",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {},
+        "phase": "after_2048",
+        "recipe": "mr002-foam-foundry",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {},
+        "phase": "early_active",
+        "recipe": "mr002-foam-foundry",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {},
+        "phase": "after_2048",
+        "recipe": "mr002-foam-foundry",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {},
+        "phase": "early_active",
+        "recipe": "mr002-nutrient-conservatory",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {},
+        "phase": "after_2048",
+        "recipe": "mr002-nutrient-conservatory",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {},
+        "phase": "early_active",
+        "recipe": "mr002-nutrient-conservatory",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {},
+        "phase": "after_2048",
+        "recipe": "mr002-nutrient-conservatory",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {},
+        "phase": "early_active",
+        "recipe": "mr002-remembering-arbor",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {},
+        "phase": "after_2048",
+        "recipe": "mr002-remembering-arbor",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 1
+      },
+      {
+        "material_count_delta": {},
+        "phase": "early_active",
+        "recipe": "mr002-remembering-arbor",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 4
+      },
+      {
+        "material_count_delta": {},
+        "phase": "after_2048",
+        "recipe": "mr002-remembering-arbor",
+        "tuple_equal": true,
+        "water_quantity_equal": true,
+        "workers": 4
+      }
+    ],
+    "historical_summary_sha256": "3c5e7bba7c087dfb4bd5317762a64038b00f83f502a0f84285d1d183de23a45e",
+    "initial_setup_comparisons": [
+      {
+        "current": "dd301f8452e9af163739d47f0f9cad6ef143ba321f9eaf4fb89b4b387a79e1e9",
+        "equal": true,
+        "prior": "dd301f8452e9af163739d47f0f9cad6ef143ba321f9eaf4fb89b4b387a79e1e9",
+        "recipe": "mr002-boundary-atelier"
+      },
+      {
+        "current": "21cf374eb1ed30b9e7f44dd9577f427b7750d07b0cd785ed773c7fe532a171f2",
+        "equal": false,
+        "prior": "3be3b541f582a4a38a1f5dc7e4e34f05566b4154d0c314735d8f0621b07fafe5",
+        "recipe": "mr002-capillary-orchard"
+      },
+      {
+        "current": "0eaf76c283b28828783dd48a8249048c0b04d027c4430fe08df090e1a7a5b338",
+        "equal": true,
+        "prior": "0eaf76c283b28828783dd48a8249048c0b04d027c4430fe08df090e1a7a5b338",
+        "recipe": "mr002-crystal-garden"
+      },
+      {
+        "current": "d7d72ac38723f5e4b1fcff4ba41f11c84343e05926b74b71f0399d1bf347ff37",
+        "equal": true,
+        "prior": "d7d72ac38723f5e4b1fcff4ba41f11c84343e05926b74b71f0399d1bf347ff37",
+        "recipe": "mr002-foam-foundry"
+      },
+      {
+        "current": "c44bcae3b672d5cbde39e7814e8d33fdccea94abd9c8efa8766ee8e1ef1d19ca",
+        "equal": true,
+        "prior": "c44bcae3b672d5cbde39e7814e8d33fdccea94abd9c8efa8766ee8e1ef1d19ca",
+        "recipe": "mr002-nutrient-conservatory"
+      },
+      {
+        "current": "14c45a01a0137531e52f581249a01bf3ea5b565e0acbabfe0bf30805ef681746",
+        "equal": true,
+        "prior": "14c45a01a0137531e52f581249a01bf3ea5b565e0acbabfe0bf30805ef681746",
+        "recipe": "mr002-remembering-arbor"
+      }
+    ],
+    "measured_semantic_ticks": 18432,
+    "original_artifact": {
+      "bytes": 507111,
+      "id": 15441713393,
+      "sha256": "6dac1ec4b0b16188ea14601a1f4b3a58160b4196144b8e0a9e5bce871d01d675"
+    },
+    "original_groups_reproduced": 24,
+    "processes": 36,
+    "read_members": {
+      "campaign/registration.json": "4a91bb13a37f88936dc70a073b52c0741adc4990eb3fcd8071896bd81731c09c",
+      "campaign/runs.jsonl": "33d191f15215ee5a376016f7e237903d5babff28ed0a2b63608cb66bd4ea2271",
+      "campaign/summary.json": "ccec323081cab363e5adccba82862f6030fba575c980ca650e9fea32d0998cd1",
+      "execution-context.json": "03e17d08767972d7d4b370fc0c876c97f120e95e055b1c7c8e9aecbf40b132ce"
+    },
+    "started_utc": "2026-12-01T01:26:22.045821+00:00",
+    "timing_comparison_limit": "Separate hosted runners and revised Capillary geometry prevent a controlled cross-campaign timing claim.",
+    "worker_parity_comparisons": 12
+  },
+  "run_attempt": "1",
+  "run_id": "46552888724",
+  "schema_id": "cybersand.material-renaissance-002.original-gallery-artifact-independent-review.v1",
+  "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "status": "PASS_INDEPENDENT_REDUCTION"
+}

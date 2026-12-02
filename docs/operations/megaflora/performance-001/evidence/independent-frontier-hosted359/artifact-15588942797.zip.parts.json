@@ -1,0 +1,20 @@
+{
+  "original_bytes": 7940007,
+  "original_name": "artifact-15588942797.zip",
+  "original_sha256": "a5c1257e7c0291f1ebc4d445e894226c104ea7fafed314db4bc8217abd37090e",
+  "part_bytes": 4194304,
+  "parts": [
+    {
+      "bytes": 4194304,
+      "file": "artifact-15588942797.zip.part-0001",
+      "sha256": "6e6c409bda2cb1d838bd77110fc6968720c315e9a94cc5e8fbc8d50ae8d702f9"
+    },
+    {
+      "bytes": 3745703,
+      "file": "artifact-15588942797.zip.part-0002",
+      "sha256": "91739767a624b4a8d1ebbbf43bffca8bf22d3991bd587cefaa29a0e61c8a1b96"
+    }
+  ],
+  "schema": "cybersand.megaflora-performance.multipart-archive.v1",
+  "scope": "Transport representation only; concatenated original archive bytes are unchanged."
+}

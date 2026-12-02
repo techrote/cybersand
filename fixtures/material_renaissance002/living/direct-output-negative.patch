@@ -1,0 +1,29 @@
+--- a/native/src/material_renaissance002_living.inc
++++ b/native/src/material_renaissance002_living.inc
+@@ -33,11 +33,22 @@
+         }
+         if (pulse != 0U) {
+             if (!lifecycle_due) return wait();
+-            // Receivers observe this phase through their own ordinary signal
+-            // predicate. Never directly excite Synaptech: its own inhibition,
+-            // refractory and lifecycle contract must remain the authority.
++            bool changed = false;
++            // A recorded pulse can actuate the predecessor's existing wire.
++            // This is a bounded ordinary state write, not a second dispatcher.
++            // Only the first phase emits; refractory Synaptech is untouched.
++            if (pulse == 4U) {
++                for (const auto offset : kMooreNeighbours) {
++                    const auto nx = x + offset.x, ny = y + offset.y;
++                    if (cursor.visible(nx, ny) == Material::Synaptech &&
++                        state_a(nx, ny) == 0U && state_b(nx, ny) == 0U) {
++                        changed = write_kernel_cell(nx, ny, Material::Synaptech,
++                                                    4, 0, effects) || changed;
++                    }
++                }
++            }
+             return write_kernel_cell(x, y, material,
+-                static_cast<std::uint16_t>(pulse - 1U), 128U, effects);
++                static_cast<std::uint16_t>(pulse - 1U), 128U, effects) || changed;
+         }
+         // Permanent compact memory makes every cell a one-shot conductor until
+         // an owner-applied local Inhibitor erases it. A loop cannot self-rearm.

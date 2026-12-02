@@ -1,0 +1,8 @@
+{
+  "command": [
+    "build/botanical-a4a/test_megaflora002_state"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 16.88712158599992,
+  "output": "MEGAFLORA002_STATE PASS checks=161176 cell_bytes=8 added_bytes=0\n"
+}

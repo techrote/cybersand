@@ -4,13 +4,67 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-11-27
+last-reviewed: 2026-11-30
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
+
+## Megaflora — landscape-scale candidate
+
+[MEGAFLORA-PERFORMANCE-001](operations/megaflora/performance-001/README.md) and [Draft/HOLD PR #864](https://github.com/techrote/cybersand/pull/864) own exact computation and scheduling optimisation over the pinned #862 source. The [performance owner route](operations/megaflora/performance-001/owner-evaluation.md) includes ready native control/candidate comparisons and existing worker controls. Original failed campaigns, botanical trajectories and physical owner acceptance remain separate gates.
+
+[MEGAFLORA-002 Botanical Renaissance](operations/megaflora/botanical-renaissance-mission.md) is the current Draft/HOLD implementation. The [unified 31-species morphology and scale atlas](operations/megaflora/botanical-renaissance-atlas.md) records actual native specimens, including a 744-cell Redwood with a 31-cell bole, and links predecessor comparisons, growth stages, positional variation and seed-authored landscapes. Twelve append-only identities and thirteen new habitats share bounded development within the existing eight-byte cell. [Woody development](operations/megaflora/botanical-renaissance-woody.md), [landscape colonies](operations/megaflora/botanical-renaissance-colonies.md), [fungal forms](operations/megaflora/botanical-renaissance-fungi.md) and the [owner guide](operations/megaflora/botanical-renaissance-owner.md) retain detailed mechanics and limitations. Local development evidence does not establish final hosted or physical Windows acceptance. The inherited 94.3084% result remains below the unchanged 95% criterion, and exact Wave Flow continuation remains unqualified.
+
+[MEGAFLORA-001 mission and original outcomes](operations/megaflora/mission.md) owns the Draft/HOLD extension on [PR #827](https://github.com/techrote/cybersand/pull/827), stacked on #823. Nineteen candidate species at IDs 167–185 add local root/wood/canopy roles, finite resource transfer and support loss using existing cell storage; catalogue schema 4 has 186 allocated slots. Checkpoint `c2b78668` passed hosted Linux/Windows native suites, 34 Linux scale cases and the source-matched graphical application (932 checks, twenty early-growth frames). Refined runtime `3fe916bd` now passes clean Linux/Windows native qualification (35/24 scale cases) and the grown-stage graphical campaign (949 application checks, 2,484 recipe checks, twenty verified frames). Final implementation `b40ed58e` also passes both native platforms and the complete eighteen-process current-consumer application campaign; documentation passes on its recorded PR-merge checkout with identical protected flora inputs. [Exact cloud costs and limitations](operations/megaflora/cloud-qualification.md) include 19.43 native ticks/s for the 8192-wide active forest and poor software-rendered frame cadence. The 8192-wide active forest remains costly; the original #813 sparse-rest failure remains unresolved. The owner's positive #813 evaluation supports the direction and does not waive that limit. There is no physical Windows evaluation in this mission. Predecessor sections retain their original source scope.
+
+[Botanical qualification and delivery](operations/megaflora/botanical-renaissance-qualification.md) reconciles native regression results, all thirteen local application scenes, persistence boundaries and the exact hosted candidate. The [performance report](operations/megaflora/botanical-renaissance-performance.md) retains all registered campaigns, including the earlier identical-binary failure.
+
+Start with the [Botanical Renaissance visual gallery](operations/megaflora/botanical-renaissance-gallery.md) for seven comparative contact sheets and the [six-scene owner tour](operations/megaflora/botanical-renaissance-owner.md#six-scene-exploration-tour) for the ordinary Workbench route. The pinned Linux candidate also completes all thirteen scenes; mature native specimens and shorter application windows retain their separate scopes.
+
+## Material Renaissance 002 — experimental successor
+
+[Mission and dispositions](operations/material-renaissance-002/mission.md) · [Owner gallery tour](operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](operations/material-renaissance-002/performance-closure.md).
+
+The separate Draft/HOLD successor preserves #813 and adds six candidate primitives at IDs 161–166: seeded crystals, capillary Oil transport, finite foam, boundary construction, persistent signal memory and paid nutrient delivery. Six ordinary editable gallery starts expose their interactions. Catalogue schema 3 has 167 allocated slots and isolated synthetic fixture 167. All experiments remain explicitly provisional; the original performance failure and physical owner acceptance remain separate gates. The predecessor section below retains its #813 scope.
+
+## Material Renaissance — 2026-11-30 Draft/HOLD
+
+The [integrated material contract](systems/material-renaissance.md) owns the
+29-material successor, append-only IDs 132–160, source compatibility and shared
+Workbench integration under [#807](https://github.com/techrote/cybersand/issues/807)
+and [Draft PR #813](https://github.com/techrote/cybersand/pull/813).
+Use the [owner evaluation guide](operations/material-renaissance/owner-evaluation.md)
+for the four playable starts, painting, reset, save/reopen and physical review.
+The [exotic recipes](operations/material-renaissance/exotic-materials.md) explain
+finite growth, repair, signalling and the recovered 36-concept disposition;
+the [living-pixel contract](systems/material-renaissance-living.md) explains
+flora, real spores, selective critters and the pinned Xenocean intake. The
+[exotic consumer ledger](operations/material-renaissance/exotic-consumer-ledger.md)
+maps each material and the four new viscosity controls to positive and negative
+native witnesses, with explicit source and execution limits.
+
+There are 161 allocated slots: 159 paintable materials plus the Empty eraser,
+with reserved ID 10 retained. Existing IDs 0–131 remain stable. Authoring catalogue
+schema 2 moves the isolated synthetic fixture to ID 161; native save formats are
+unchanged. The [performance registration](operations/material-renaissance/performance-registration.md)
+defines the unchanged-workload gate. Source `41da04299612101cebc5df9787a697329177d653`
+has Linux/Windows graphical and independently extracted portable-evaluator
+qualification. Eleven of twelve registered median gates pass; the sparse-rest
+four-worker row still fails. Physical owner acceptance remains pending. [Focused retrieval questions](reference/retrieval-questions-material-renaissance.json)
+are additive to the unchanged frozen sets.
+
+Supplementary evidence is explicitly scoped: the
+[local performance attempt](operations/material-renaissance/performance-results.md)
+retains its throughput failures and tail flags;
+[native continuation](operations/material-renaissance/persistence-qualification.md)
+and [Godot HOT/WARM ownership](operations/material-renaissance/godot-persistence-evidence.md)
+record their executed persistence boundaries; and the
+[receipt successor](operations/material-renaissance/receipt-successor.md)
+preserves historical vectors separately from the current-source oracle. These
+notes do not substitute for hosted qualification or physical owner acceptance.
 
 ## Persistent authored areas · GEN-006
 

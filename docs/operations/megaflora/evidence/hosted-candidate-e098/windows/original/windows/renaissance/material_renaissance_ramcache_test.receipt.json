@@ -1,0 +1,866 @@
+{
+  "command": [
+    "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "D:\\a\\cybersand\\cybersand\\godot",
+    "--headless",
+    "--script",
+    "res://tests/material_renaissance_ramcache_test.gd"
+  ],
+  "completion": {
+    "checks": 391,
+    "configured_workers": 1,
+    "display": "headless",
+    "events": [
+      {
+        "active": {
+          "active": true,
+          "completed_tick": 0,
+          "failed": false,
+          "handle": 2,
+          "identity": {
+            "area_id": "b",
+            "authored_source_sha256": "d8444ceb1b4a016e4fa7605bc96dcb7ca1422909197b62121e8976de36c8e89c",
+            "incarnation": "f8f95ac367f6d8c42828707a301ee611",
+            "runtime_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+            "session_id": "8a637d7d75875694607553306a87112c"
+          },
+          "mutation_generation": 21,
+          "native_bytes": 35802584,
+          "native_chunks": 36,
+          "native_reservation_bytes": 64033112,
+          "physics_profile_sha256": "fb9f330198ec565740982f2c0c69cf4a37b44d8bba701af3d5618b7a97458782",
+          "resident_generation": 2,
+          "schema": 1,
+          "worker_threads": 1
+        },
+        "after_counters": {
+          "admissions": 1,
+          "captures": 0,
+          "hot_activations": 1,
+          "imports": 1,
+          "native_restorations": 0,
+          "private_ticks": 0,
+          "releases": 0,
+          "source_constructions": 4
+        },
+        "area": "b",
+        "before_counters": {
+          "admissions": 1,
+          "captures": 0,
+          "hot_activations": 0,
+          "imports": 1,
+          "native_restorations": 0,
+          "private_ticks": 0,
+          "releases": 0,
+          "source_constructions": 4
+        },
+        "physical_sha256": "4d0bb45bae3202cb33efc2e71e4273f443ef08447aecf98e749af066d28b92ae",
+        "stage": "HOT"
+      },
+      {
+        "active": {
+          "active": true,
+          "completed_tick": 17,
+          "failed": false,
+          "handle": 1,
+          "identity": {
+            "area_id": "a",
+            "authored_source_sha256": "d8444ceb1b4a016e4fa7605bc96dcb7ca1422909197b62121e8976de36c8e89c",
+            "incarnation": "f5a37604b6d874295b96d83617e9bb31",
+            "runtime_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+            "session_id": "8a637d7d75875694607553306a87112c"
+          },
+          "mutation_generation": 22,
+          "native_bytes": 35802584,
+          "native_chunks": 36,
+          "native_reservation_bytes": 64033112,
+          "physics_profile_sha256": "fb9f330198ec565740982f2c0c69cf4a37b44d8bba701af3d5618b7a97458782",
+          "resident_generation": 3,
+          "schema": 1,
+          "worker_threads": 1
+        },
+        "after_counters": {
+          "admissions": 1,
+          "captures": 0,
+          "hot_activations": 2,
+          "imports": 1,
+          "native_restorations": 0,
+          "private_ticks": 0,
+          "releases": 0,
+          "source_constructions": 4
+        },
+        "area": "a",
+        "before_counters": {
+          "admissions": 1,
+          "captures": 0,
+          "hot_activations": 1,
+          "imports": 1,
+          "native_restorations": 0,
+          "private_ticks": 0,
+          "releases": 0,
+          "source_constructions": 4
+        },
+        "physical_sha256": "5040d12cb7702a461bfa0a5b17b0531617a63ef72433e303833fbc8dc26a4960",
+        "stage": "HOT"
+      },
+      {
+        "active": {
+          "active": true,
+          "completed_tick": 0,
+          "failed": false,
+          "handle": 2,
+          "identity": {
+            "area_id": "b",
+            "authored_source_sha256": "d8444ceb1b4a016e4fa7605bc96dcb7ca1422909197b62121e8976de36c8e89c",
+            "incarnation": "f8f95ac367f6d8c42828707a301ee611",
+            "runtime_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+            "session_id": "8a637d7d75875694607553306a87112c"
+          },
+          "mutation_generation": 23,
+          "native_bytes": 35802584,
+          "native_chunks": 36,
+          "native_reservation_bytes": 64033112,
+          "physics_profile_sha256": "fb9f330198ec565740982f2c0c69cf4a37b44d8bba701af3d5618b7a97458782",
+          "resident_generation": 4,
+          "schema": 1,
+          "worker_threads": 1
+        },
+        "after_counters": {
+          "admissions": 1,
+          "captures": 0,
+          "hot_activations": 3,
+          "imports": 1,
+          "native_restorations": 0,
+          "private_ticks": 0,
+          "releases": 0,
+          "source_constructions": 4
+        },
+        "area": "b",
+        "before_counters": {
+          "admissions": 1,
+          "captures": 0,
+          "hot_activations": 2,
+          "imports": 1,
+          "native_restorations": 0,
+          "private_ticks": 0,
+          "releases": 0,
+          "source_constructions": 4
+        },
+        "physical_sha256": "4d0bb45bae3202cb33efc2e71e4273f443ef08447aecf98e749af066d28b92ae",
+        "stage": "HOT"
+      },
+      {
+        "cache": {
+          "areas": {
+            "a": {
+              "active": true,
+              "completed_tick": 17,
+              "debt_ticks": -1,
+              "dirty": true,
+              "durability": "Changes not yet saved",
+              "durable_mutation_generation": 20,
+              "durable_tick": 17,
+              "failure": "",
+              "mutation_generation": 22,
+              "native_bytes": 31082832,
+              "native_headroom_bytes": 32949984,
+              "pins": 0,
+              "residency": "HOT",
+              "warm_bytes": 4892900
+            },
+            "b": {
+              "active": false,
+              "completed_tick": 0,
+              "debt_ticks": -1,
+              "dirty": true,
+              "durability": "Changes not yet saved",
+              "durable_mutation_generation": 3,
+              "durable_tick": 0,
+              "failure": "",
+              "mutation_generation": 23,
+              "native_bytes": 35802584,
+              "native_headroom_bytes": 28230528,
+              "pins": 0,
+              "residency": "HOT",
+              "warm_bytes": 0
+            },
+            "c": {
+              "active": false,
+              "completed_tick": 0,
+              "debt_ticks": -1,
+              "dirty": false,
+              "durability": "Durably saved",
+              "durable_mutation_generation": 3,
+              "durable_tick": 0,
+              "failure": "",
+              "mutation_generation": 3,
+              "native_bytes": 0,
+              "native_headroom_bytes": 0,
+              "pins": 0,
+              "residency": "COLD",
+              "warm_bytes": 0
+            }
+          },
+          "authoring_bytes": 23296,
+          "budget_bytes": 536870912,
+          "cold_count": 1,
+          "counters": {
+            "authoring_admission_encodes": 4,
+            "cold_misses": 0,
+            "evictions": 1,
+            "hot_admissions": 3,
+            "hot_hits": 0,
+            "hot_refresh_encodes": 0,
+            "reservation_refusals": 0,
+            "stale_acks": 0,
+            "warm_admissions": 1,
+            "warm_hits": 0
+          },
+          "dirty_count": 2,
+          "durable_revision": 2,
+          "enabled": true,
+          "essential_publication_cap_bytes": 377487360,
+          "essential_publication_reserved_bytes": 0,
+          "eviction_low_watermark_bytes": 483183820,
+          "hot_count": 2,
+          "memory_contract": "Retained cache budget: native allocation estimate + growth headroom + warm/authoring + speculative reservations. Essential capture/encoding/readback has separate bounded temporary headroom. Process RSS/allocator/renderer overhead measured separately",
+          "native_bytes": 66885416,
+          "native_headroom_bytes": 61180512,
+          "over_budget": false,
+          "pending_reservations": 0,
+          "publication_reservation": {},
+          "reserved_bytes": 0,
+          "total_accounted_and_reserved_bytes": 132982124,
+          "used_bytes": 132982124,
+          "warm_bytes": 4892900,
+          "warm_count": 0
+        },
+        "capsule_sha256": "5040d12cb7702a461bfa0a5b17b0531617a63ef72433e303833fbc8dc26a4960",
+        "completed_tick": 17,
+        "fresh_handle": 3,
+        "native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+        "old_handle": 1,
+        "physical_hash": "eb973da093464ae4",
+        "profile": "D:\\a\\cybersand\\cybersand\\evidence\\windows\\renaissance\\frames/ramcache/profile-f487c2d11f24ddac10b59ed2d3f7f76a",
+        "samples": [
+          {
+            "chamber_count": 1,
+            "material": 132,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 23,
+            "y": 65
+          },
+          {
+            "chamber_count": 1,
+            "material": 133,
+            "state_a": 158,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 39,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 134,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 54,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 135,
+            "state_a": 60,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 70,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 136,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 86,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 137,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 102,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 138,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 118,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 139,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 134,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 140,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 150,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 141,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 166,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 142,
+            "state_a": 126,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 182,
+            "y": 67
+          },
+          {
+            "chamber_count": 3,
+            "material": 143,
+            "state_a": 30,
+            "state_b": 3,
+            "temperature": 200,
+            "x": 197,
+            "y": 65
+          },
+          {
+            "chamber_count": 1,
+            "material": 144,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 145,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 230,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 146,
+            "state_a": 0,
+            "state_b": 8,
+            "temperature": 200,
+            "x": 246,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 147,
+            "state_a": 23,
+            "state_b": 17,
+            "temperature": 200,
+            "x": 262,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 148,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 278,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 149,
+            "state_a": 88,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 294,
+            "y": 67
+          },
+          {
+            "chamber_count": 3,
+            "material": 150,
+            "state_a": 28,
+            "state_b": 130,
+            "temperature": 200,
+            "x": 309,
+            "y": 65
+          },
+          {
+            "chamber_count": 1,
+            "material": 151,
+            "state_a": 92,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 326,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 152,
+            "state_a": 92,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 342,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 153,
+            "state_a": 92,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 358,
+            "y": 66
+          },
+          {
+            "chamber_count": 3,
+            "material": 154,
+            "state_a": 33,
+            "state_b": 130,
+            "temperature": 200,
+            "x": 373,
+            "y": 65
+          },
+          {
+            "chamber_count": 1,
+            "material": 155,
+            "state_a": 76,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 390,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 156,
+            "state_a": 46,
+            "state_b": 8,
+            "temperature": 200,
+            "x": 406,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 157,
+            "state_a": 236,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 422,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 158,
+            "state_a": 237,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 438,
+            "y": 65
+          },
+          {
+            "chamber_count": 1,
+            "material": 159,
+            "state_a": 237,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 455,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 160,
+            "state_a": 237,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 471,
+            "y": 67
+          }
+        ],
+        "source_sha256": "d8444ceb1b4a016e4fa7605bc96dcb7ca1422909197b62121e8976de36c8e89c",
+        "source_stale_refusal": "Resident receipt is stale or belongs to another area incarnation",
+        "stage": "WARM"
+      },
+      {
+        "active_receipt": {
+          "active": true,
+          "completed_tick": 17,
+          "failed": false,
+          "handle": 1,
+          "identity": {
+            "area_id": "a",
+            "authored_source_sha256": "d8444ceb1b4a016e4fa7605bc96dcb7ca1422909197b62121e8976de36c8e89c",
+            "incarnation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+            "session_id": "11111111111111111111111111111111"
+          },
+          "mutation_generation": 21,
+          "native_bytes": 35802584,
+          "native_chunks": 36,
+          "native_reservation_bytes": 64033112,
+          "physics_profile_sha256": "fb9f330198ec565740982f2c0c69cf4a37b44d8bba701af3d5618b7a97458782",
+          "resident_generation": 3,
+          "schema": 1,
+          "worker_threads": 1
+        },
+        "after_counters": {
+          "admissions": 2,
+          "captures": 3,
+          "hot_activations": 1,
+          "imports": 0,
+          "native_restorations": 0,
+          "private_ticks": 0,
+          "releases": 0,
+          "source_constructions": 2
+        },
+        "before_counters": {
+          "admissions": 2,
+          "captures": 3,
+          "hot_activations": 0,
+          "imports": 0,
+          "native_restorations": 0,
+          "private_ticks": 0,
+          "releases": 0,
+          "source_constructions": 2
+        },
+        "capsule_sha256": "5040d12cb7702a461bfa0a5b17b0531617a63ef72433e303833fbc8dc26a4960",
+        "completed_tick": 17,
+        "samples": [
+          {
+            "chamber_count": 1,
+            "material": 132,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 23,
+            "y": 65
+          },
+          {
+            "chamber_count": 1,
+            "material": 133,
+            "state_a": 158,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 39,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 134,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 54,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 135,
+            "state_a": 60,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 70,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 136,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 86,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 137,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 102,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 138,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 118,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 139,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 134,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 140,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 150,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 141,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 166,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 142,
+            "state_a": 126,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 182,
+            "y": 67
+          },
+          {
+            "chamber_count": 3,
+            "material": 143,
+            "state_a": 30,
+            "state_b": 3,
+            "temperature": 200,
+            "x": 197,
+            "y": 65
+          },
+          {
+            "chamber_count": 1,
+            "material": 144,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 145,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 230,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 146,
+            "state_a": 0,
+            "state_b": 8,
+            "temperature": 200,
+            "x": 246,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 147,
+            "state_a": 23,
+            "state_b": 17,
+            "temperature": 200,
+            "x": 262,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 148,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 278,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 149,
+            "state_a": 88,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 294,
+            "y": 67
+          },
+          {
+            "chamber_count": 3,
+            "material": 150,
+            "state_a": 28,
+            "state_b": 130,
+            "temperature": 200,
+            "x": 309,
+            "y": 65
+          },
+          {
+            "chamber_count": 1,
+            "material": 151,
+            "state_a": 92,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 326,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 152,
+            "state_a": 92,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 342,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 153,
+            "state_a": 92,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 358,
+            "y": 66
+          },
+          {
+            "chamber_count": 3,
+            "material": 154,
+            "state_a": 33,
+            "state_b": 130,
+            "temperature": 200,
+            "x": 373,
+            "y": 65
+          },
+          {
+            "chamber_count": 1,
+            "material": 155,
+            "state_a": 76,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 390,
+            "y": 66
+          },
+          {
+            "chamber_count": 1,
+            "material": 156,
+            "state_a": 46,
+            "state_b": 8,
+            "temperature": 200,
+            "x": 406,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 157,
+            "state_a": 236,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 422,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 158,
+            "state_a": 237,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 438,
+            "y": 65
+          },
+          {
+            "chamber_count": 1,
+            "material": 159,
+            "state_a": 237,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 455,
+            "y": 67
+          },
+          {
+            "chamber_count": 1,
+            "material": 160,
+            "state_a": 237,
+            "state_b": 1,
+            "temperature": 200,
+            "x": 471,
+            "y": 67
+          }
+        ],
+        "source_a": "d8444ceb1b4a016e4fa7605bc96dcb7ca1422909197b62121e8976de36c8e89c",
+        "source_b": "6681877a3d11948b6fa965e0aaf7d0472c61613a6da2bb1870e1fa035429a30e",
+        "stage": "WORKER_HOT",
+        "stale_ticket_error": "Resident activation has no fresh matching one-use Main handoff admission."
+      }
+    ],
+    "excluded": [
+      "Graphical rendering or physical-owner acceptance",
+      "1024x512 showcase persistence",
+      "Actorful or other unsupported persistent families",
+      "Cross-process HOT residency",
+      "Godot worker4 parity; separate native proof owns that scope"
+    ],
+    "expected_native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+    "extent": [
+      512,
+      512
+    ],
+    "failures": [],
+    "godot": "4.7-stable (official)",
+    "native_backend": true,
+    "native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+    "os": "Windows",
+    "schema": "cybersand.material-renaissance.ramcache",
+    "schema_version": 1,
+    "scope": "Actual GDScript RAMCACHE ledger, native HOT registry, current filesystem Store and private WARM restoration, plus real simulation-worker owner lease and Main handoff tickets. All29 IDs; no production changes.",
+    "sources": {
+      "res://scripts/microscenario_contract.gd": "20344aeb51826ba9e100395c209981277da996cda3782b7fe10d1b1cf08cbc47",
+      "res://scripts/persistent_area_cache.gd": "bb327f955e82aaea6ad7c26c32f59ce76fb5a64b97b96a56243b164e11bdbe13",
+      "res://scripts/persistent_area_clock.gd": "09b25a55d61d506f83c14565f4948d14b7ae4a8b8a683d2b89ba49f3020c0b22",
+      "res://scripts/persistent_area_store.gd": "31714527c771eb81188a3e3a462b9df68cc6c6c81513552e8d689daea031c3f0",
+      "res://scripts/persistent_area_worker_protocol.gd": "784c919ff312a999bf2bfc22a3bfafa87816d2dd7e39272557767e8ddab77ca3",
+      "res://scripts/simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+      "res://tests/fixtures/persistent_area_native_fixture.gd": "1ebcc019ed88f29a10367d22bc0e6d537ebfcc9268863d398880f7c360e4c248",
+      "res://tests/material_renaissance_ramcache_test.gd": "a19d5e01ece1a3836f69d6e0dba371ec3cfd5c3965df4d6d115bfe4ffc257a74"
+    },
+    "status": "passed"
+  },
+  "elapsed_seconds": 6.358999999999924,
+  "exit_code": 0,
+  "log_sha256": "9a6c78fa4d008ff3b8f44a600d4a4fca531bfb1bcfff93220e5203d351406e89",
+  "process_id": 7940,
+  "status": "passed",
+  "timeout_seconds": 300
+}

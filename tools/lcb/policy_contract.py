@@ -422,7 +422,7 @@ def build_vectors(matrix_bytes: bytes, catalogue: str) -> dict:
         "missing_liquid": encode(policy_for(hypo, base[:-1])),
         "non_liquid_assignment": encode(policy_for(hypo, sorted(base[:-1] + [(2, 2, 0)]))),
         "reserved_material": encode(policy_for(hypo, sorted(base[:-1] + [(10, 2, 0)]))),
-        "material_outside_catalogue": encode(policy_for(hypo, base[:-1] + [(132, 2, 0)])),
+        "material_outside_catalogue": encode(policy_for(hypo, base[:-1] + [(json.loads(matrix_bytes)["material_descriptor_count"], 2, 0)])),
         "unknown_family_code": encode(policy_for(hypo, _with(base, 3, 5))),
         "unknown_variant_code": encode(policy_for(hypo, _with(base, 3, 1, 3))),
         "default_code_with_variant": encode(policy_for(hypo, _with(base, 3, 0, 1))),
