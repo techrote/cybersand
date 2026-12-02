@@ -228,6 +228,9 @@ is the appropriate independent wake/repair workload; its outcomes must retain
 their own source identity. Mature periodic epoch-clear tails belong to the
 separate native scheduling mechanism, and physical Windows acceptance remains
 an explicit owner requirement.
+The [source-bound cutting phase analysis](damage-response.md) records the first
+hosted combined candidate's 691-tick response to the registered broad cut,
+including complete rest windows and the unchanged historical refusal boundary.
 
 ## Reproduction and adoption
 
