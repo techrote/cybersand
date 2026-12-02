@@ -39,7 +39,7 @@ Stats inspect(const World&w,Material m,int width=256,int height=256){
   const auto material=w.stored_material(x,y);
   if(material==Material::Water)s.water+=w.stored_state_a(x,y);
   if(material!=m)continue;
-  ++s.count;s.energy+=w.stored_state_a(x,y);
+  ++s.count;s.energy+=mf::energy(w.stored_state_a(x,y));
   const auto role=mf::role(w.stored_state_b(x,y));++s.roles[static_cast<unsigned>(role)];
   s.minx=std::min(s.minx,x);s.miny=std::min(s.miny,y);s.maxx=std::max(s.maxx,x);s.maxy=std::max(s.maxy,y);
   if(role==mf::Role::Root)continue;
@@ -51,7 +51,7 @@ std::uint64_t potential(const World&w,int side=256){
  std::uint64_t value=0;
  for(int y=0;y<side;++y)for(int x=0;x<side;++x){
   const auto m=w.stored_material(x,y);
-  if(mf::is_flora(m))value+=1U+w.stored_state_a(x,y);
+  if(mf::is_flora(m))value+=1U+mf::energy(w.stored_state_a(x,y));
   value+=mf::soil_credit(m);
   if(m==Material::NanoFeed)value+=200U;
   if(m==Material::NutrientVein)value+=w.stored_state_a(x,y);
@@ -72,7 +72,7 @@ void capture(const World&w,const std::filesystem::path&dir,const std::string&nam
  check(bool(out),"native colony capture write failed");
 }
 void result(const char*name,const Stats&s){
- std::cout<<"MEGAFLORA_COLONY "<<name<<" cells="<<s.count<<" aerial_width="<<s.aerial_width()
+ std::cout<<"MEGAFLORA_COLONY "<<name<<" cells="<<s.count<<" stored_energy="<<s.energy<<" aerial_width="<<s.aerial_width()
   <<" aerial_height="<<s.aerial_height()<<" roots="<<s.roles[1]<<" stems="<<s.roles[2]
   <<" branches="<<s.roles[3]<<" foliage="<<s.roles[5]<<" water="<<s.water<<'\n';
 }
@@ -85,6 +85,7 @@ void ground_forms(const std::filesystem::path&dir){
   check(s.count>=128U&&s.width()>=128&&s.roles[1]!=0U,"colony failed to occupy a substantial rooted strip");
   if(m==Material::MeadowGrass)check(s.aerial_height()>=12&&s.roles[2]>=16U,"grass did not form multiple substantial blades");
   if(m==Material::BrambleShrub)check(s.roles[3]>=8U&&s.roles[5]>=32U,"bramble did not differentiate branches and foliage");
+  if(m==Material::CarpetMoss)check(s.roles[5]>=256U,"moss remained a root line instead of a leafy carpet");
   check(advance(w,256)==0U,"mature dry colony did not become scheduler-quiet");
   capture(w,dir,"ground-"+std::to_string(static_cast<unsigned>(m)));
  }
@@ -112,9 +113,18 @@ void reed_and_fern(const std::filesystem::path&dir){
 }
 void vine_severing(const std::filesystem::path&dir){
  World w(config());prepare(w);rect(w,1,220,254,25,Material::PackedEarth);
- rect(w,129,30,1,190,Material::Wall);w.set(128,219,Material::ClimbingVine);advance(w,1024);
+ rect(w,129,30,1,190,Material::Wall);w.set(128,219,Material::ClimbingVine);
+ const auto budget=potential(w);advance(w,1024);
  const auto before=inspect(w,Material::ClimbingVine);result("attached-vine",before);
  check(before.aerial_height()>=128,"vine failed to climb a substantial real support");capture(w,dir,"vine-before-cut");
+ // Keep the inherited comparison frame at 1,024 ticks. Small packets take
+ // longer to fill the upper canopy, so maturity has its own declared window.
+ advance(w,7168);
+ const auto mature=inspect(w,Material::ClimbingVine);result("attached-vine-mature-8192",mature);
+ check(mature.roles[5]>=before.roles[5],"upper vine canopy did not continue paid maturation");
+ check(potential(w)<=budget,"maturing vine manufactured finite resources");
+ capture(w,dir,"vine-mature-8192");
+ check(advance(w,256)==0U,"mature climbing canopy did not become scheduler-quiet");
  // A complete barrier maintains the cut: immediate regrowth cannot conceal
  // unsupported upper tissue by rejoining its parent in the next tick.
  rect(w,1,120,254,3,Material::Glass);advance(w,512);
@@ -203,12 +213,96 @@ void kelp_habitats(const std::filesystem::path&dir){
  check(one.physical_state_hash()==loaded->physical_state_hash(),"wet habitat continuation changed after reload");
  std::cout<<"MEGAFLORA_COLONY_WET_REPLAY bytes="<<saved.size()<<" workers_observed="<<workers<<'\n';
 }
+void renaissance_ground(const std::filesystem::path&dir){
+ for(const auto m:{Material::FernBracken,Material::BambooReed}){
+  World one(config(1)),four(config(4));
+  for(auto*w:{&one,&four}){
+   prepare(*w,512,512);rect(*w,1,448,510,48,Material::PackedEarth);
+   w->set(128,447,m);w->set(384,447,m);
+  }
+  const auto budget=potential(one,512);
+  const auto name=m==Material::FernBracken?"fern-bracken":"bamboo-reed";
+  capture(one,dir,std::string(name)+"-start",512,512);
+  unsigned observed=0;
+  for(unsigned tick=1;tick<=3072;++tick){
+   const auto a=one.tick();const auto b=four.tick();(void)a;
+   observed=std::max(observed,b.worker_threads_observed);
+   if(tick==128U||tick==512U||tick==3072U)
+    capture(one,dir,std::string(name)+"-"+std::to_string(tick),512,512);
+  }
+  check(!one.has_failed()&&!four.has_failed(),"new rooted colony failed native execution");
+  const auto s=inspect(one,m,512,512);result(name,s);
+  check(s.count>=512U&&s.roles[1]>=128U&&s.roles[5]>=64U,"new rooted family lacks substantial real anatomy");
+  check(s.aerial_height()>=(m==Material::FernBracken?64:128),"new rooted family did not reach its developmental scale");
+  if(m==Material::BambooReed)check(s.roles[7]>=128U,"bamboo has no physical culm sheath mass");
+  check(potential(one,512)<=budget,"development counter was counted as growth fuel");
+  check(one.physical_state_hash()==four.physical_state_hash(),"new colony differs across worker counts");
+  check(observed>=2U,"new colony worker comparison had no parallel work");
+  const auto saved=one.save_physical_state();auto loaded=World::restore_physical_state(config(),saved);
+  check(bool(loaded),"high-byte colony continuation failed to restore");
+  std::uint64_t visits=0;
+  for(unsigned tick=0;tick<256U;++tick){visits+=one.tick().visited_cells;const auto a=loaded->tick();(void)a;}
+  check(one.physical_state_hash()==loaded->physical_state_hash(),"development byte changed during continuation");
+  check(visits==0U,"mature new rooted colony did not become scheduler quiet");
+  std::cout<<"MEGAFLORA_COLONY_RENAISSANCE "<<name<<" workers="<<observed<<" saved_bytes="<<saved.size()<<" rest_visits="<<visits<<'\n';
+ }
+}
+void renaissance_surface_and_hanging(const std::filesystem::path&dir){
+ World lily(config());prepare(lily,512,512);
+ rect(lily,1,425,510,1,Material::Wall);rect(lily,1,420,510,5,Material::Water);
+ lily.set(256,419,Material::WaterLily);lily.set(255,419,Material::NanoFeed);
+ const auto wet=inspect(lily,Material::WaterLily,512,512).water,budget=potential(lily,512);
+ capture(lily,dir,"water-lily-start",512,512);advance(lily,2048);
+ const auto pads=inspect(lily,Material::WaterLily,512,512);result("water-lily",pads);
+ capture(lily,dir,"water-lily-2048",512,512);
+ check(pads.roles[5]>=24U&&pads.aerial_width()>=24,"water lily did not make a broad surface pad colony");
+ check(pads.water==wet,"water lily changed exact Water quantity");
+ check(potential(lily,512)<=budget,"water lily manufactured finite nutrients");
+ World hanging(config());prepare(hanging,512,512);
+ rect(hanging,160,78,192,2,Material::Wood);
+ hanging.set(256,80,Material::HangingEpiphyte);
+ hanging.set(255,80,Material::NanoFeed);hanging.set(257,80,Material::NanoFeed);
+ const auto hanging_budget=potential(hanging,512);
+ capture(hanging,dir,"epiphyte-start",512,512);advance(hanging,2048);
+ const auto drape=inspect(hanging,Material::HangingEpiphyte,512,512);result("hanging-epiphyte",drape);
+ check(drape.count>=128U&&drape.roles[5]>=32U&&drape.aerial_height()>=40,"epiphyte did not produce a substantial real drape");
+ check(potential(hanging,512)<=hanging_budget,"epiphyte created energy from its host");
+ unsigned host=0;for(int y=78;y<80;++y)for(int x=160;x<352;++x)host+=hanging.stored_material(x,y)==Material::Wood;
+ check(host==384U,"epiphyte consumed the structural host");
+ capture(hanging,dir,"epiphyte-2048",512,512);
+ rect(hanging,1,120,510,3,Material::Glass);advance(hanging,512);
+ unsigned below=0,above=0;
+ for(int y=1;y<511;++y)for(int x=1;x<511;++x)if(hanging.stored_material(x,y)==Material::HangingEpiphyte){above+=y<120;below+=y>122;}
+ check(below==0U&&above!=0U,"epiphyte severing failed directed structural dependence");
+ capture(hanging,dir,"epiphyte-cut",512,512);
+
+ World humus(config());prepare(humus,512,512);
+ rect(humus,180,76,152,4,Material::Wood);rect(humus,240,77,33,3,Material::PackedEarth);
+ humus.set(256,80,Material::HangingEpiphyte);
+ const auto humus_budget=potential(humus,512);advance(humus,3072);
+ const auto long_drape=inspect(humus,Material::HangingEpiphyte,512,512);result("humus-fed-epiphyte",long_drape);
+ capture(humus,dir,"epiphyte-humus-3072",512,512);
+ check(long_drape.roles[1]>=16U&&long_drape.count>=2048U&&long_drape.roles[5]>=1000U&&
+  long_drape.aerial_height()>=192&&long_drape.aerial_height()<=400,
+  "real finite humus did not fund a substantial hanging organism");
+ check(potential(humus,512)<=humus_budget,"epiphyte holdfast manufactured nutrient potential");
+ check(advance(humus,256)==0U,"mature humus-fed epiphyte did not rest");
+}
+
 }
 int main(int argc,char**argv){
  try{
   std::filesystem::path dir;if(argc>1){dir=argv[1];std::filesystem::create_directories(dir);}
-  ground_forms(dir);reed_and_fern(dir);vine_severing(dir);
-  recovery(Material::MeadowGrass,dir);recovery(Material::MarshReed,dir);kelp_habitats(dir);
+  const std::string group=argc>2?argv[2]:"";
+  check(group.empty()||group=="ground"||group=="wet"||group=="vine"||group=="recovery"||
+    group=="kelp"||group=="renaissance-ground"||group=="surface-hanging","unknown colony test group");
+  if(group.empty()||group=="ground")ground_forms(dir);
+  if(group.empty()||group=="wet")reed_and_fern(dir);
+  if(group.empty()||group=="vine")vine_severing(dir);
+  if(group.empty()||group=="recovery"){recovery(Material::MeadowGrass,dir);recovery(Material::MarshReed,dir);}
+  if(group.empty()||group=="kelp")kelp_habitats(dir);
+  if(group.empty()||group=="renaissance-ground")renaissance_ground(dir);
+  if(group.empty()||group=="surface-hanging")renaissance_surface_and_hanging(dir);
   std::cout<<"MEGAFLORA_COLONIES PASS checks="<<checks<<'\n';return 0;
  }catch(const std::exception&e){std::cerr<<"MEGAFLORA_COLONIES FAIL checks="<<checks<<" reason="<<e.what()<<'\n';return 1;}
 }

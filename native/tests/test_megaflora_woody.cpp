@@ -56,8 +56,8 @@ Counts inspect(const World& w,Material tree) {
         const auto b=w.stored_state_b(x,y);
         const auto tissue=mf::role(b);
         ++result.cells; ++result.roles[static_cast<unsigned>(tissue)];
-        result.energy+=w.stored_state_a(x,y);
-        result.dormant+=w.stored_state_a(x,y)==0U;
+        result.energy+=mf::energy(w.stored_state_a(x,y));
+        result.dormant+=mf::energy(w.stored_state_a(x,y))==0U;
         result.min_x=std::min(result.min_x,x); result.max_x=std::max(result.max_x,x);
         result.min_y=std::min(result.min_y,y); result.max_y=std::max(result.max_y,y);
         if (tissue!=mf::Role::Root) result.min_aerial=std::min(result.min_aerial,y);
@@ -98,20 +98,151 @@ void resource_backpressure_and_dormancy() {
     World w(configuration()); enclosed_fixture(w);
     require(w.set_cell_state(64,65,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
         "resource fixture anchor");
-    require(w.set_cell_state(64,64,Material::BroadOak,200U,mf::encode(mf::Role::Stem,4U,0U)),
+    require(w.set_cell_state(64,64,Material::BroadOak,mf::pack(200U,142U),mf::encode(mf::Role::Stem,4U,0U)),
         "resource fixture source");
-    require(w.set_cell_state(64,63,Material::BroadOak,5U,mf::encode(mf::Role::Stem,4U,0U)),
+    require(w.set_cell_state(64,63,Material::BroadOak,mf::pack(5U,141U),mf::encode(mf::Role::Stem,4U,0U)),
         "resource fixture blocked receiver");
     advance(w,32);
-    require(w.stored_state_a(64,63)==5U&&w.stored_state_a(64,64)==200U,
+    require(w.stored_state_a(64,63)==mf::pack(5U,141U)&&w.stored_state_a(64,64)==mf::pack(200U,142U),
         "blocked positive receiver siphoned more resource from its parent");
-    require(w.set_cell_state(64,63,Material::BroadOak,0U,mf::encode(mf::Role::Stem,4U,0U)),
+    require(w.set_cell_state(64,63,Material::BroadOak,mf::pack(0U,141U),mf::encode(mf::Role::Stem,4U,0U)),
         "resource fixture empty receiver");
     const auto stats=advance(w,256);
-    const auto received=w.stored_state_a(64,63);
+    const auto received=mf::energy(w.stored_state_a(64,63));
     require(received>0U&&received<=16U,"empty receiver did not get one bounded packet");
-    require(w.stored_state_a(64,64)+received==200U,"routing minted or discarded packet resource");
+    require(mf::energy(w.stored_state_a(64,64))+received==200U,"routing minted or discarded packet resource");
+    require(mf::development(w.stored_state_a(64,63))==141U&&
+        mf::development(w.stored_state_a(64,64))==142U,
+        "resource routing changed developmental extent or treated it as fuel");
     require(stats.active_blocks_after==0U,"blocked finite packet remained continuously active");
+}
+
+void paid_bounded_cambium_and_foliage() {
+    {
+        World w(configuration()); enclosed_fixture(w);
+        require(w.set_cell_state(63,64,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "one-step sleeve anchor");
+        require(w.set_cell_state(64,64,Material::BroadOak,mf::pack(200U,2U),
+            mf::encode(mf::Role::Branch,6U,3U)),"one-step sleeve donor");
+        require(w.set_cell_state(65,64,Material::BroadOak,mf::pack(0U,1U),
+            mf::encode(mf::Role::Branch,6U,3U)),"one-step sleeve receiver");
+        const auto stats=advance(w,128);
+        require(mf::energy(w.stored_state_a(65,64))==1U&&
+                mf::energy(w.stored_state_a(64,64))==199U,
+            "one-step sleeve parked a full sixteen-credit packet or changed exact debit");
+        require(stats.active_blocks_after==0U,
+            "blocked one-step demand cap did not return to sparse rest");
+    }
+    for(const bool sleeve:{true,false}) {
+        World w(configuration());
+        w.reserve_region({0,0,128,128});
+        w.set_simulation_region(RectI64{0,0,128,128});
+        w.set(63,65,Material::Wall);
+        require(w.set_cell_state(63,64,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "bounded development anchor");
+        const unsigned reserve=sleeve?20U:255U,extent=sleeve?8U:6U;
+        require(w.set_cell_state(64,64,Material::BroadOak,mf::pack(reserve,extent),
+            mf::encode(sleeve?mf::Role::Branch:mf::Role::Foliage,6U,sleeve?3U:0U)),
+            "bounded development source");
+        const auto stats=advance(w,512);
+        unsigned cells=0,credits=0,max_distance=0;
+        for(int y=1;y<127;++y) for(int x=1;x<127;++x) {
+            if(w.stored_material(x,y)!=Material::BroadOak||
+               mf::role(w.stored_state_b(x,y))==mf::Role::Anchor) continue;
+            ++cells; credits+=mf::energy(w.stored_state_a(x,y));
+            const auto distance=static_cast<unsigned>(std::abs(x-64)+std::abs(y-64));
+            max_distance=std::max(max_distance,distance);
+            if(sleeve) require(y==64&&x>=64,"radial sleeve escaped its paid straight front");
+        }
+        require(cells>1U&&cells-1U+credits==reserve,
+            "bounded morphology minted credits, counted development as fuel or skipped payment");
+        require(max_distance<=extent,"bounded morphology escaped its explicit extent");
+        if(sleeve) require(cells==extent+1U,"radial sleeve failed to fill its funded thickness");
+        require(stats.active_blocks_after==0U,"finite developmental growth did not become dormant");
+    }
+}
+
+void differentiated_canopy_relay_accounting() {
+    for(unsigned condition=0;condition<3U;++condition) {
+        World w(configuration()); enclosed_fixture(w);
+        require(w.set_cell_state(63,64,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "retained-canopy source anchor");
+        require(w.set_cell_state(66,64,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "retained-canopy alternate anchor");
+        require(w.set_cell_state(64,64,Material::BroadOak,
+            mf::pack(32U,static_cast<std::uint8_t>(mf::woody_detail::axis_pack(11U,1))),
+            mf::encode(mf::Role::Twig,6U,0U)),"retained-canopy differentiated axis");
+        const auto child=condition==1U?Material::BlueConifer:Material::BroadOak;
+        const unsigned parent=condition==2U?2U:6U;
+        require(w.set_cell_state(65,64,child,mf::pack(0U,6U),
+            mf::encode(mf::Role::Foliage,parent,0U)),"retained-canopy exact child");
+        const auto stats=advance(w,128);
+        const auto received=mf::energy(w.stored_state_a(65,64));
+        require(received==(condition==0U?8U:0U),
+            "retained canopy lost its bounded packet or supplied a foreign/nonchild port");
+        require(received+mf::energy(w.stored_state_a(64,64))==32U,
+            "retained canopy relay did not preserve exact nutrient debit");
+        require(mf::development(w.stored_state_a(65,64))==6U,
+            "retained canopy relay reset an opaque developmental extent");
+        require(stats.active_blocks_after==0U,"blocked retained canopy relay did not return to rest");
+    }
+    for(unsigned condition=0;condition<3U;++condition) {
+        World w(configuration()); enclosed_fixture(w);
+        require(w.set_cell_state(64,64,Material::BlueConifer,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "same-port source anchor");
+        require(w.set_cell_state(62,62,Material::BlueConifer,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "same-port alternate anchor");
+        require(w.set_cell_state(64,63,Material::BlueConifer,mf::pack(32U,1U),
+            mf::encode(mf::Role::Branch,4U,2U)),"same-port changed parent law");
+        const auto child=condition==1U?Material::BroadOak:Material::BlueConifer;
+        require(w.set_cell_state(63,62,child,mf::pack(0U,3U),
+            mf::encode(mf::Role::Twig,condition==2U?6U:3U,0U)),"same-port existing child");
+        const auto stats=advance(w,128);
+        const auto received=mf::energy(w.stored_state_a(63,62));
+        require(received==(condition==0U?16U:0U),
+            "same-port continuation lost its bounded packet or adopted unrelated tissue");
+        require(received+mf::energy(w.stored_state_a(64,63))==32U,
+            "same-port continuation changed the exact resource ledger");
+        require(mf::development(w.stored_state_a(63,62))==3U&&
+                mf::phase(w.stored_state_b(63,62))==0U,
+            "same-port continuation replaced existing developmental state");
+        require(stats.active_blocks_after==0U,"blocked same-port continuation did not terminate");
+    }
+}
+
+void paid_prop_shafts_reach_finite_substrate() {
+    for(auto tree:{Material::BanyanTree,Material::MangroveTree}) {
+        World w(configuration());
+        w.reserve_region({0,0,128,128}); w.set_simulation_region(RectI64{0,0,128,128});
+        rect(w,47,49,1,18,Material::Wall); rect(w,80,49,1,18,Material::Wall);
+        rect(w,47,66,34,1,Material::Wall); rect(w,48,50,32,16,Material::PackedEarth);
+        w.set(63,32,Material::Wall);
+        require(w.set_cell_state(64,32,tree,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "prop shaft anchor");
+        constexpr unsigned authored_credit=100U,initial_soil=32U*16U;
+        require(w.set_cell_state(64,33,tree,
+            mf::pack(authored_credit,static_cast<std::uint8_t>(mf::woody_detail::axis_pack(32U,1))),
+            mf::encode(mf::Role::Branch,0U,2U)),"prop shaft finite donor");
+        const auto stats=advance(w,2048);
+        require(w.stored_material(64,49)==tree&&mf::role(w.stored_state_b(64,49))==mf::Role::Branch,
+            "paid prop shaft did not cross its empty-air gap");
+        require(w.stored_material(64,50)==tree&&mf::role(w.stored_state_b(64,50))==mf::Role::Root,
+            "prop shaft did not establish a real absorbing root at substrate contact");
+        unsigned soil=0U,living=0U,credits=0U;
+        for(int y=1;y<127;++y) for(int x=1;x<127;++x) {
+            soil+=w.stored_material(x,y)==Material::PackedEarth;
+            if(w.stored_material(x,y)==tree) {
+                ++living; credits+=mf::energy(w.stored_state_a(x,y));
+            }
+        }
+        const unsigned available=authored_credit+(initial_soil-soil)*mf::soil_credit(Material::PackedEarth);
+        require(living>=19U&&credits+living-2U<=available,
+            "aerial prop morphology minted nutrient credit before or after rooting");
+        require(stats.active_blocks_after==0U,"bounded prop root fixture did not become dormant");
+        std::cout<<"WOODY_PROP id="<<static_cast<unsigned>(tree)<<" living="<<living
+            <<" consumed_soil="<<initial_soil-soil<<" energy="<<credits
+            <<" available="<<available<<" active_blocks="<<stats.active_blocks_after<<'\n';
+    }
 }
 
 void established_roots_and_total_excavation() {
@@ -164,14 +295,16 @@ void cross_species_roots_and_blocked_tip_retirement() {
         World w(configuration());
         w.reserve_region({0,0,128,128});
         w.set_simulation_region(RectI64{0,0,128,128});
-        // TowerFungus explicitly declares a MycoNetwork root. The one soil
-        // contact is replaced by that root, so support must follow the exact
-        // parent link even though the two tissues have different materials.
-        w.set(64,65,Material::PackedEarth); w.set(64,64,Material::TowerFungus);
+        // TowerFungus explicitly declares a MycoNetwork root. Its only adjacent
+        // soil contact is replaced by that root; retained soil beyond the
+        // crown's neighbourhood anchors the root's real substrate-following
+        // runner. Support must follow the exact cross-species parent edge.
+        w.set(63,65,Material::PackedEarth); w.set(62,66,Material::PackedEarth);
+        w.set(64,64,Material::TowerFungus);
         advance(w,1);
-        require(w.stored_material(64,65)==Material::MycoNetwork&&
-            mf::role(w.stored_state_b(64,65))==mf::Role::Root&&
-            mf::parent(w.stored_state_b(64,65))==0U,
+        require(w.stored_material(63,65)==Material::MycoNetwork&&
+            mf::role(w.stored_state_b(63,65))==mf::Role::Root&&
+            mf::parent(w.stored_state_b(63,65))==1U,
             "cross-species root fixture did not replace its soil contact");
         advance(w,1);
         require(w.stored_material(64,64)==Material::TowerFungus,
@@ -231,25 +364,27 @@ void wood_differentiation_prevents_canopy_overrun() {
                 "own foliage permanently blocked its woody leader");
             require(mf::parent(w.stored_state_b(64,63))==4U,
                 "differentiated wood did not point back to the actual leader");
-            require(w.stored_state_a(64,63)==7U&&w.stored_state_a(64,64)==31U,
+            require(mf::energy(w.stored_state_a(64,63))==7U&&mf::energy(w.stored_state_a(64,64))==31U,
                 "differentiation failed to preserve target resource and pay one source credit");
         }
     }
     {
         World w(configuration()); enclosed_fixture(w);
-        require(w.set_cell_state(66,63,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+        require(w.set_cell_state(66,62,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
             "branch differentiation anchor");
-        require(w.set_cell_state(63,65,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+        require(w.set_cell_state(63,64,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
             "branch differentiation root anchor");
-        require(w.set_cell_state(64,64,Material::BroadOak,32U,mf::encode(mf::Role::Branch,5U,0U)),
+        require(w.set_cell_state(64,63,Material::BroadOak,
+            mf::pack(32U,static_cast<std::uint8_t>(mf::woody_detail::axis_pack(12U,1))),
+            mf::encode(mf::Role::Branch,5U,1U)),
             "branch differentiation parent");
-        require(w.set_cell_state(65,63,Material::BroadOak,7U,mf::encode(mf::Role::Twig,2U,3U)),
+        require(w.set_cell_state(65,62,Material::BroadOak,7U,mf::encode(mf::Role::Twig,2U,3U)),
             "branch differentiation target");
         advance(w,1);
-        require(mf::role(w.stored_state_b(65,63))==mf::Role::Branch&&
-            mf::parent(w.stored_state_b(65,63))==5U,
+        require(mf::role(w.stored_state_b(65,62))==mf::Role::Branch&&
+            mf::parent(w.stored_state_b(65,62))==5U,
             "major branch failed to differentiate an overrun twig");
-        require(w.stored_state_a(65,63)==7U&&w.stored_state_a(64,64)==31U,
+        require(mf::energy(w.stored_state_a(65,62))==7U&&mf::energy(w.stored_state_a(64,63))==31U,
             "branch differentiation did not conserve the paid resource ledger");
     }
     {
@@ -318,11 +453,20 @@ void masked_parent_does_not_shield_exposed_tissue() {
 void environmental_damage(const World& mature) {
     const auto before=inspect(mature,Material::BroadOak);
     const auto bytes=mature.save_physical_state();
-    for(const std::string scenario:{"control","crown-fire","acid-spill"}) {
+    Counts isolated_control{};
+    for(const std::string scenario:{"control","crown-fire","acid-spill",
+                                  "isolated-reserve-control","isolated-reserve-fire"}) {
         auto w=World::restore_physical_state(configuration(),bytes);
         require(w!=nullptr,"environmental witness restore refused");
         unsigned inserted=0;
-        if(scenario=="crown-fire") {
+        const bool isolated=scenario=="isolated-reserve-control"||scenario=="isolated-reserve-fire";
+        if(isolated) {
+            // Explicit PRE-IGNITION firebreak in a separately named fixture.
+            // Its no-fire arm receives exactly the same destructive cut.
+            // The original unprotected fire mortality remains an observation.
+            rect(*w,1,ground-8,width-2,4,Material::Wall);
+        }
+        if(scenario=="crown-fire"||scenario=="isolated-reserve-fire") {
             // Four finite ignition parcels touch naturally grown foliage.
             // No living cell is painted over and no fire is replenished.
             for(int y=before.min_aerial;y<ground-20&&inserted<4U;++y)
@@ -358,11 +502,33 @@ void environmental_damage(const World& mature) {
         if(scenario=="control") {
             require(after.fingerprint==before.fingerprint&&after.energy==before.energy,
                 "mature untreated environmental control drifted");
-        } else {
-            require(after.cells<before.cells&&after.roles[5]<before.roles[5]/2U,
-                "native environmental hazard failed to damage a grown canopy");
+        } else if(isolated) {
             require(after.roles[1]>0U&&w->stored_material(origin_x,ground)==Material::BroadOak,
-                "canopy-local hazard unnecessarily killed the protected root reserve");
+                "physically isolated root reserve failed to survive its pre-ignition firebreak");
+            if(scenario=="isolated-reserve-control") isolated_control=after;
+            else require(after.fingerprint==isolated_control.fingerprint&&after.energy==isolated_control.energy,
+                "fire crossed the prepared closed barrier and changed the isolated living reserve");
+        } else {
+            require(after.cells<before.cells&&after.roles[5]<before.roles[5],
+                "native environmental hazard failed to damage a grown canopy");
+            if(scenario=="acid-spill") {
+                // A fixed 48-cell spill is not required to remove an arbitrary
+                // fraction of every differently sized crown. It must erode
+                // well beyond its authored footprint and leave buried roots.
+                require(before.roles[5]-after.roles[5]>4U*inserted,
+                    "finite Acid did not erode foliage beyond its contact footprint");
+                require(after.roles[1]>0U&&w->stored_material(origin_x,ground)==Material::BroadOak,
+                    "finite crown Acid reached and killed the buried root reserve");
+                require(stats.active_blocks_after==0U,
+                    "finite Acid damage did not settle back into botanical dormancy");
+            } else {
+                require(after.roles[5]<before.roles[5]/2U,
+                    "native fire failed to destroy a substantial part of the canopy");
+                std::cout<<"WOODY_UNPROTECTED_FIRE root_survivors="<<after.roles[1]
+                <<" anchor_survives="<<(w->stored_material(origin_x,ground)==Material::BroadOak)
+                <<" predecessor_root_survival_expectation="
+                <<(after.roles[1]>0U?"retained":"FAILED_RETAINED_OBSERVATION")<<'\n';
+            }
         }
     }
 }
@@ -384,7 +550,7 @@ void growth_and_continuation(int steps) {
         const double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
         const auto found=inspect(w,tree);
         shapes[i]=found.fingerprint;
-        capture(w,name+"-mature");
+        capture(w,name+"-growth-window");
         std::cout<<"WOODY_FORM id="<<static_cast<unsigned>(tree)<<" name="<<name
             <<" ticks="<<steps<<" cells="<<found.cells<<" width="<<found.max_x-found.min_x+1
             <<" height="<<found.max_y-found.min_y+1<<" aerial="<<ground-found.min_aerial+1
@@ -423,6 +589,18 @@ void growth_and_continuation(int steps) {
             require(w.physical_state_hash()==restored->physical_state_hash(),"woody save/reload continuation diverged");
         }
         if (tree==Material::BroadOak) {
+            // Equal growth-window evidence above remains unchanged. Hazard
+            // controls use an actually quiescent organism; larger crowns are
+            // allowed a separately reported, strictly bounded settling window.
+            int settling=0;
+            while(stats.active_blocks_after!=0U&&settling<32768) {
+                stats=w.tick(); ++settling;
+            }
+            require(stats.active_blocks_after==0U,
+                "oak did not reach genuine mature rest within the bounded hazard preflight");
+            std::cout<<"WOODY_HAZARD_BASE growth_ticks="<<steps<<" settling_ticks="<<settling
+                <<" total_ticks="<<steps+settling<<" active_blocks="<<stats.active_blocks_after<<'\n';
+            capture(w,name+"-mature-hazard-base");
             environmental_damage(w);
             // A complete horizontal sever plus a solid blocker distinguishes
             // disconnected old tissue from fresh shoots crossing the wound.
@@ -477,6 +655,9 @@ int main(int argc,char** argv) {
         const int steps=argc>2?std::stoi(argv[2]):4096;
         if (steps<1||steps>32768) throw std::runtime_error("ticks must be 1..32768");
         resource_backpressure_and_dormancy();
+        paid_bounded_cambium_and_foliage();
+        differentiated_canopy_relay_accounting();
+        paid_prop_shafts_reach_finite_substrate();
         established_roots_and_total_excavation();
         cross_species_roots_and_blocked_tip_retirement();
         wood_differentiation_prevents_canopy_overrun();

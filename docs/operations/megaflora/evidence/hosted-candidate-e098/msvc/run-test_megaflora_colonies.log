@@ -1,0 +1,22 @@
+MEGAFLORA_COLONY grass cells=3545 stored_energy=19400 aerial_width=254 aerial_height=61 roots=356 stems=832 branches=400 foliage=1108 water=0
+MEGAFLORA_COLONY shrub cells=5607 stored_energy=17311 aerial_width=251 aerial_height=51 roots=356 stems=566 branches=644 foliage=3101 water=0
+MEGAFLORA_COLONY moss cells=1209 stored_energy=21800 aerial_width=254 aerial_height=5 roots=356 stems=0 branches=8 foliage=844 water=0
+MEGAFLORA_COLONY dry-reed cells=1 stored_energy=224 aerial_width=1 aerial_height=1 roots=0 stems=0 branches=0 foliage=0 water=0
+MEGAFLORA_COLONY wet-reed cells=688 stored_energy=22321 aerial_width=9 aerial_height=88 roots=356 stems=35 branches=44 foliage=70 water=255
+MEGAFLORA_COLONY dry-fern cells=1 stored_energy=224 aerial_width=1 aerial_height=1 roots=0 stems=0 branches=0 foliage=0 water=0
+MEGAFLORA_COLONY wet-fern cells=122 stored_energy=103 aerial_width=35 aerial_height=4 roots=3 stems=0 branches=34 foliage=84 water=64770
+MEGAFLORA_COLONY attached-vine cells=2111 stored_energy=20212 aerial_width=252 aerial_height=191 roots=347 stems=240 branches=144 foliage=1227 water=0
+MEGAFLORA_COLONY attached-vine-mature-8192 cells=2853 stored_energy=19405 aerial_width=252 aerial_height=198 roots=347 stems=240 branches=144 foliage=1902 water=0
+MEGAFLORA_COLONY grass-root-recovery cells=581 stored_energy=4788 aerial_width=251 aerial_height=38 roots=376 stems=106 branches=43 foliage=32 water=0
+MEGAFLORA_COLONY reed-crown-recovery cells=688 stored_energy=20768 aerial_width=9 aerial_height=88 roots=356 stems=35 branches=44 foliage=70 water=255
+MEGAFLORA_COLONY shallow-kelp cells=14 stored_energy=211 aerial_width=2 aerial_height=5 roots=9 stems=4 branches=0 foliage=0 water=64770
+MEGAFLORA_COLONY stream-fed-kelp cells=8826 stored_energy=37347 aerial_width=342 aerial_height=350 roots=711 stems=1426 branches=1387 foliage=4962 water=8675100
+MEGAFLORA_COLONY_WET_REPLAY bytes=1779930 workers_observed=4
+MEGAFLORA_COLONY fern-bracken cells=11001 stored_energy=33449 aerial_width=509 aerial_height=73 roots=693 stems=1077 branches=3103 foliage=4823 water=0
+MEGAFLORA_COLONY_RENAISSANCE fern-bracken workers=4 saved_bytes=1779930 rest_visits=0
+MEGAFLORA_COLONY bamboo-reed cells=18616 stored_energy=26142 aerial_width=506 aerial_height=221 roots=693 stems=2216 branches=1825 foliage=4315 water=0
+MEGAFLORA_COLONY_RENAISSANCE bamboo-reed workers=4 saved_bytes=1779930 rest_visits=0
+MEGAFLORA_COLONY water-lily cells=244 stored_energy=173 aerial_width=84 aerial_height=6 roots=8 stems=0 branches=74 foliage=136 water=650250
+MEGAFLORA_COLONY hanging-epiphyte cells=444 stored_energy=165 aerial_width=40 aerial_height=58 roots=0 stems=57 branches=29 foliage=286 water=0
+MEGAFLORA_COLONY humus-fed-epiphyte cells=2774 stored_energy=3720 aerial_width=50 aerial_height=262 roots=98 stems=261 branches=53 foliage=2184 water=0
+MEGAFLORA_COLONIES PASS checks=158

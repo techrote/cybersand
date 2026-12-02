@@ -56,7 +56,7 @@ class ReactionEffectsValidationTests(unittest.TestCase):
             effects.validate_rule(row, self.native, "/reaction")
 
     def test_current_megaflora_retention_uses_identity_bounds_without_register_admission(self):
-        for material in range(167, 186):
+        for material in range(167, 198):
             with self.subTest(material=material):
                 candidate = lab.create_candidate(3)
                 rule = candidate["reactions"][0]
@@ -70,7 +70,7 @@ class ReactionEffectsValidationTests(unittest.TestCase):
                 rule["effects"]["first"] = {"kind": "set_state", "state_b": 1}
                 with self.assertRaisesRegex(lab.LabError, "no supported register contract"):
                     effects.validate_rule(rule, self.native, "/reaction")
-        for material in (10, 186, 255, -1, True):
+        for material in (10, 198, 255, -1, True):
             _, rule = salt_candidate()
             rule["second"] = rule["second_product"] = material
             with self.subTest(invalid=material), self.assertRaises(lab.LabError):

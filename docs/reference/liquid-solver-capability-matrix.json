@@ -2,7 +2,7 @@
   "schema": "lcb-liquid-capability-matrix-v1",
   "status": "LCB-000 Gate C classifications with source-qualified execution. Descriptor fields are parsed source facts; family statuses, variants and kernel_specialization text remain reviewed design classifications. Current defaults execute unchanged; executable_today and executable_variants identify qualified opt-in candidates.",
   "sources": {
-    "native/include/cybersand/material.hpp": "5f0de8fa930ff70fc5fd8bf80c35156b23657ae4ba5fd123e2e90f61e53b24f3",
+    "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
     "native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
   },
   "families": {
@@ -57,7 +57,7 @@
     "proposed_alternate": "documented substitute candidate; NOT selectable (refused as not_selectable) until its owner qualifies it",
     "rejected": "construction must refuse this mapping before replacing any session"
   },
-  "material_descriptor_count": 186,
+  "material_descriptor_count": 198,
   "liquid_rows": [
     {
       "material_id": 3,
@@ -1304,6 +1304,6 @@
   "non_liquid_policy": {
     "status": "rejected",
     "note": "family assignment applies to liquid descriptors only; any assignment for these materials is refused",
-    "count": 169
+    "count": 181
   }
 }

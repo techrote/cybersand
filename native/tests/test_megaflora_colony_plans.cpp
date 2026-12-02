@@ -17,7 +17,8 @@ bool equal(const Plan& a, const Plan& b) {
     for (unsigned i = 0; i < a.count; ++i) {
         const auto& x = a.buds[i]; const auto& y = b.buds[i];
         if (x.dx != y.dx || x.dy != y.dy || x.role != y.role ||
-            x.phase != y.phase || x.weight != y.weight || x.species != y.species) return false;
+            x.phase != y.phase || x.weight != y.weight || x.species != y.species ||
+            x.development != y.development || x.max_packet != y.max_packet) return false;
     }
     return true;
 }
@@ -29,7 +30,8 @@ bool port(const Plan& p, int dx, int dy) {
 void bounded_deterministic_contract() {
     constexpr std::array species{Material::MeadowGrass, Material::MarshReed,
         Material::BrambleShrub, Material::ClimbingVine, Material::CarpetMoss,
-        Material::GiantKelp, Material::FloatingFern};
+        Material::GiantKelp, Material::FloatingFern, Material::FernBracken,
+        Material::BambooReed, Material::WaterLily, Material::HangingEpiphyte};
     constexpr std::array substrate{Material::Empty, Material::PackedEarth,
         Material::Water, Material::Glass, Material::Wood, Material::InhibitorCell};
     for (auto m : species) for (unsigned state = 0; state < 256U; ++state)
@@ -37,8 +39,9 @@ void bounded_deterministic_contract() {
             Context c; c.species = m; c.x = static_cast<int>(state) - 128;
             c.y = 155 - static_cast<int>(state); c.energy = static_cast<std::uint8_t>(state);
             c.state = static_cast<std::uint8_t>(state);
+            c.development=static_cast<std::uint8_t>((state*13U+scene*19U)&255U);
             for (unsigned i = 0; i < 9U; ++i) c.cells[i].material = substrate[(i + scene) % 6U];
-            c.cells[4] = Neighbour{m, c.energy, c.state};
+            c.cells[4] = Neighbour{m, c.energy, c.state,c.development};
             const auto p = colony_plan(c);
             require(p.count <= 4U, "unbounded proposal count");
             require(equal(p, colony_plan(c)), "planner depends on uncontrolled random state");
@@ -52,6 +55,7 @@ void bounded_deterministic_contract() {
                         "proposal exceeded native write radius");
                 require(b.dx != 0 || b.dy != 0, "planner proposed replacing its source");
                 require(b.phase < 4U, "phase exceeds compact state domain");
+                require(b.max_packet<=16U,"planner exceeds bounded native nutrient packet");
                 require(b.species == Material::Empty || b.species == m,
                         "colony unexpectedly manufactured another species");
                 for (unsigned j = 0; j < i; ++j)
@@ -101,12 +105,13 @@ void ecology_boundaries() {
         if (bud.role != Role::Branch) continue;
         const auto index = static_cast<std::size_t>((bud.dy+1)*3+bud.dx+1);
         vine.cells[index] = Neighbour{vine.species,12U,
-            encode(Role::Branch,direction(-bud.dx,-bud.dy),bud.phase)};
+            encode(Role::Branch,direction(-bud.dx,-bud.dy),bud.phase),bud.development};
         const auto continuing = colony_plan(vine);
         bool retained = false;
         for (unsigned j = 0; j < continuing.count; ++j)
             retained |= continuing.buds[j].dx == bud.dx && continuing.buds[j].dy == bud.dy &&
-                continuing.buds[j].role == Role::Branch && continuing.buds[j].phase == bud.phase;
+                continuing.buds[j].role == Role::Branch && continuing.buds[j].phase == bud.phase &&
+                continuing.buds[j].development == bud.development;
         require(retained,"vine rewrote its existing bridge port as another tissue role");
     }
     for (const auto species : {Material::MarshReed, Material::GiantKelp}) {
@@ -159,11 +164,135 @@ void ecology_boundaries() {
                   avoided.buds[i].dy == -1 && avoided.buds[i].phase == 0U;
     require(around,"wet kelp cannot turn locally around a blocked upward port");
 }
+
+void second_generation_development() {
+    // Phase-three legacy leaf endpoints are complete anatomy, not sinks for
+    // the default sixteen-credit transport packet.
+    for(const auto species:{Material::MeadowGrass,Material::MarshReed,Material::BrambleShrub,
+            Material::CarpetMoss,Material::GiantKelp,Material::FloatingFern}) {
+        Context leaf;leaf.species=species;leaf.energy=64U;leaf.x=80;leaf.y=100;
+        leaf.state=encode(Role::Foliage,6,2);leaf.cells[3].material=Material::Water;
+        const auto growing=colony_plan(leaf);
+        for(unsigned i=0;i<growing.count;++i) if(growing.buds[i].role==Role::Foliage) {
+            require(growing.buds[i].max_packet<=4U,"short legacy leaf reserves a full transport packet");
+            if(growing.buds[i].phase==3U)
+                require(growing.buds[i].weight==0U && growing.buds[i].max_packet==0U,
+                    "terminal legacy leaf parks finite developmental resources");
+        }
+        leaf.state=encode(Role::Foliage,6,3);
+        require(colony_plan(leaf).count==0U,"legacy phase-three leaf is not terminal");
+    }
+    for(const auto species:{Material::FernBracken,Material::BambooReed,Material::HangingEpiphyte}) {
+        for(unsigned left:{0U,1U,17U,64U,255U}) {
+            Context c;c.species=species;c.x=97;c.y=110;c.energy=64U;
+            c.state=encode(Role::Stem,4,0);c.development=static_cast<std::uint8_t>(left);
+            const auto p=colony_plan(c);
+            unsigned leaders=0;
+            for(unsigned i=0;i<p.count;++i) {
+                const auto& b=p.buds[i];
+                if(b.role==Role::Stem) {
+                    ++leaders;
+                    const bool epiphyte=species==Material::HangingEpiphyte;
+                    require(left>0U && b.development==(epiphyte?left:left-1U),
+                        "developmental axis did not debit its finite segment extent");
+                    if(epiphyte) require(b.phase==1U && b.max_packet==8U,
+                        "long epiphyte segment lost its bounded substep or packet demand");
+                }
+            }
+            require(leaders==(left>0U?1U:0U),"finite axis wrapped or lost its next segment");
+        }
+    }
+    Context second_step;second_step.species=Material::HangingEpiphyte;
+    second_step.state=encode(Role::Stem,0,1);second_step.development=17U;
+    bool next_segment=false;
+    const auto descent=colony_plan(second_step);
+    for(unsigned i=0;i<descent.count;++i) if(descent.buds[i].role==Role::Stem) {
+        next_segment=true;
+        require(descent.buds[i].phase==0U && descent.buds[i].development==16U,
+            "epiphyte second substep failed to debit its finite developmental unit");
+    }
+    require(next_segment,"epiphyte lost its finite next segment");
+    for(const auto species:{Material::FloatingFern,Material::WaterLily}) {
+        Context c;c.species=species;c.energy=96U;c.state=encode(Role::Branch,6,0);
+        c.cells[5]=Neighbour{species,0U,encode(Role::Branch,6,0),0U};
+        c.cells[8]=Neighbour{species,8U,encode(Role::Root,0,1),3U};
+        const auto retained=colony_plan(c);
+        require(port(retained,1,0),"root displacement disconnected an exact surface-runner nutrient port");
+        require(!port(retained,-1,0),"surface-runner retention admitted new dry spread");
+        c.cells[5].state=encode(Role::Branch,2,0);
+        require(!port(colony_plan(c),1,0),"surface-runner retention adopted a competing plant");
+    }
+    Context wall_vine;wall_vine.species=Material::ClimbingVine;wall_vine.x=128;wall_vine.y=150;
+    wall_vine.state=encode(Role::Stem,4,1);wall_vine.energy=80U;
+    for(unsigned slot:{2U,5U,8U})wall_vine.cells[slot].material=Material::Glass;
+    const auto canopy=colony_plan(wall_vine);
+    bool outside=false;
+    for(unsigned i=0;i<canopy.count;++i) if(canopy.buds[i].role==Role::Foliage) {
+        outside|=canopy.buds[i].dx<0;
+        require(canopy.buds[i].dx<0,"wall vine attempted its leaf canopy inside the backing wall");
+    }
+    require(outside,"wall vine did not expose a leaf canopy away from its support");
+    for(const auto species:{Material::ClimbingVine,Material::FernBracken,Material::BambooReed,Material::WaterLily,Material::HangingEpiphyte}) {
+        Context leaf;leaf.species=species;leaf.energy=32U;leaf.state=encode(Role::Foliage,6,0);leaf.development=1U;
+        const auto p=colony_plan(leaf);
+        require(p.count!=0U,"last developmental leaflet was skipped instead of paid");
+        for(unsigned i=0;i<p.count;++i) if(p.buds[i].role==Role::Foliage)
+            require(p.buds[i].development==0U && p.buds[i].weight==0U && p.buds[i].max_packet==0U,
+                "completed leaflet continues receiving finite resource packets");
+    }
+    Context detached_vine;detached_vine.species=Material::ClimbingVine;detached_vine.energy=96U;
+    detached_vine.state=encode(Role::Twig,0,0);
+    for(unsigned left:{0U,1U,32U,72U}) {
+        detached_vine.development=static_cast<std::uint8_t>(left);
+        const auto p=colony_plan(detached_vine);
+        unsigned axes=0U;
+        for(unsigned i=0;i<p.count;++i) if(p.buds[i].role==Role::Twig) {
+            ++axes;
+            require(left>0U && p.buds[i].development==left-1U,
+                "hanging vine axis did not debit its finite extent");
+        }
+        require(axes==(left>0U?1U:0U),"hanging vine became an unbounded axis");
+    }
+    Context epiphyte;epiphyte.species=Material::HangingEpiphyte;epiphyte.energy=224U;
+    epiphyte.state=encode(Role::Anchor,0,0);epiphyte.cells[1].material=Material::Wood;
+    for(const auto host:{Material::Wood,Material::BroadOak,Material::Stone}) {
+        epiphyte.cells[1].material=host;
+        const auto p=colony_plan(epiphyte);
+        for(unsigned i=0;i<p.count;++i)require(p.buds[i].role!=Role::Root,
+            "epiphyte fabricated a nutrient holdfast from structural host material");
+    }
+    epiphyte.cells[1].material=Material::PackedEarth;
+    const auto holdfast=colony_plan(epiphyte);
+    require(holdfast.buds[0].role==Role::Root && holdfast.buds[0].development<=16U,
+        "epiphyte did not prioritize a finite real humus holdfast");
+    Context bamboo;bamboo.species=Material::BambooReed;bamboo.energy=48U;
+    bamboo.state=encode(Role::Stem,4,0);bamboo.development=71U;
+    const auto cane=colony_plan(bamboo);
+    require(port(cane,-1,0)&&port(cane,1,0),"bamboo culm lost physical sheath width");
+    for(unsigned i=0;i<cane.count;++i) if(cane.buds[i].dy==0)
+        require(cane.buds[i].role==Role::Dormant&&cane.buds[i].weight==0U,
+                "bamboo sheath became an unbounded growing axis");
+    Context lily;lily.species=Material::WaterLily;lily.energy=255U;lily.state=encode(Role::Anchor,0,0);
+    require(colony_plan(lily).count==0U,"water lily ignored dry germination refusal");
+    lily.cells[6].material=Material::Water;
+    const auto pads=colony_plan(lily);
+    require(port(pads,-1,0)&&!port(pads,1,0),"water lily ignored asymmetric real liquid support");
+    require(pads.aquatic,"water lily bypassed conserved aquatic admission");
+    Context bracken;bracken.species=Material::FernBracken;bracken.energy=255U;bracken.state=encode(Role::Anchor,0,0);
+    unsigned different=0;
+    for(int x=20;x<40;++x) {
+        bracken.x=x;const auto a=colony_plan(bracken);
+        bracken.x=x+1;const auto b=colony_plan(bracken);
+        different+=!equal(a,b);
+    }
+    require(different>=15U,"fern individuals retained identical developmental silhouettes");
+}
+
 } // namespace
 
 int main() {
     try {
-        bounded_deterministic_contract(); ecology_boundaries();
+        bounded_deterministic_contract(); ecology_boundaries(); second_generation_development();
         std::cout << "MEGAFLORA_COLONY_PLANS: PASS checks=" << checks << '\n';
         return 0;
     } catch (const std::exception& e) {

@@ -313,6 +313,13 @@ void test_pressure_setup_capacity() {
            "2048 workbench census refused a distant vented Water cell");
     expect(PreparedWorldBuilder::validate_initial_pressure_capacity(large,{0,0,2049,2048},2048).has_value(),
            "workbench allowed a census outside its finite limit");
+    for (const auto oversized : {setup::SetupDomain{0,0,8192,1088},
+                                setup::SetupDomain{0,0,8192,8192}}) {
+        const auto refusal = PreparedWorldBuilder::validate_initial_pressure_capacity(large,oversized,8192);
+        expect(refusal && refusal->policy_refusal() &&
+               refusal->policy_refusal()->code == LiquidPolicyRefusalCode::MalformedPolicy,
+               "wide pressure census bypassed the absolute finite area budget");
+    }
 
     exact_capacity(); atmospheric_rules(); actual_masks(); default_recipe_and_nonpressure();
     c2048_capacity_contract();

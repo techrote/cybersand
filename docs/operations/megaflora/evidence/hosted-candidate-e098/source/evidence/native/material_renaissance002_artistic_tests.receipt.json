@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/runner/work/cybersand/cybersand/build/renaissance-native/material_renaissance002_artistic_tests"
+  ],
+  "elapsed_seconds": 4.47359733899998,
+  "exit_code": 0,
+  "log_sha256": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+  "process_id": 51566,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

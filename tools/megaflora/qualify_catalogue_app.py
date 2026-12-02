@@ -37,7 +37,7 @@ SOURCE_ROOTS = (
     "native/include", "native/src", "godot/native_extension", "godot/scripts",
     "godot/tests", "godot/shaders", "godot/scenes", "godot/project.godot",
     "godot/addons/cybersand_native/cybersand_native.gdextension",
-    "tools/material_catalogue", "tools/megaflora", "tools/ci",
+    "tools/material_catalogue", "tools/megaflora", "tools/megaflora002", "tools/ci",
 )
 SOURCE_SUFFIXES = {".py", ".gd", ".json", ".cpp", ".hpp", ".h", ".inc",
                    ".gdshader", ".tscn", ".tres", ".godot", ".gdextension"}
@@ -51,7 +51,7 @@ CASE_VARS = (
 # Preserve mat_workbench_runtime_publication.py's existing software-rendered
 # compatibility fixture cap; these four processes are not performance probes.
 COMBINED_GRAPHICAL_MAX_FPS = 1
-LUT_MARKER = ("Material appearance LUT regression passed; all 186 ID slots, "
+LUT_MARKER = ("Material appearance LUT regression passed; all 198 ID slots, "
               "256 palette/program rows, 50 flair classes")
 
 
@@ -135,8 +135,8 @@ def validate_completion(case: Case, text: str, native_sha: str) -> dict:
         raise ValueError("Script error or resource parse failure in original log")
     if case.marker == LUT_MARKER:
         if text.splitlines().count(LUT_MARKER) != 1:
-            raise ValueError("The complete 186-slot appearance marker is absent or duplicated")
-        return {"marker": LUT_MARKER, "material_slots": 186, "palette_rows": 256,
+            raise ValueError("The complete 198-slot appearance marker is absent or duplicated")
+        return {"marker": LUT_MARKER, "material_slots": 198, "palette_rows": 256,
                 "flair_classes": 50}
     lines = [line for line in text.splitlines() if line.startswith(case.marker + " ")]
     if len(lines) != 1:

@@ -226,8 +226,8 @@ struct World::Chunk {
           activity_blocks(static_cast<std::size_t>(activity_blocks_per_axis) *
                           static_cast<std::size_t>(activity_blocks_per_axis)) {}
 
-    // Four-byte hot cell: byte material ID, two material-specific state
-    // registers, and one update epoch. Temperature remains an optional
+    // Eight-byte PrecisionStorage hot cell: material ID, two material-specific
+    // registers (including 16-bit state_a), and update epoch. Temperature remains an optional
     // structure-of-arrays field rather than consuming every resident cell.
     std::vector<Cell> cells;
     std::unique_ptr<std::vector<std::int16_t>> temperatures;
@@ -2283,7 +2283,7 @@ bool World::set_cell_state(std::int64_t x, std::int64_t y, Material material,
         ((wave_ == nullptr && state_a_value > config_.water_experiment_policy.maximum()) ||
          state_b_value > config_.water_experiment_policy.coherence_ticks()))
         throw std::invalid_argument("experimental Water state out of domain");
-    if (material != Material::Water && state_a_value > 255)
+    if (material != Material::Water && !megaflora::is_flora(material) && state_a_value > 255)
         throw std::invalid_argument("non-Water byte state out of domain");
     if (tick_failed_) return false;
     if (!valid_material(static_cast<std::uint16_t>(material))) {
@@ -5665,8 +5665,8 @@ void World::copy_rgba(RectI64 region, std::span<std::uint8_t> destination, std::
             if (megaflora::is_flora(material)) {
                 const auto a=static_cast<std::uint8_t>(stored_state_a(world_x,world_y));
                 const auto b=stored_state_b(world_x,world_y);
-                if(material<=Material::LatticeTree) colour=megaflora::woody_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
-                else if(material<=Material::FloatingFern) colour=megaflora::colony_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
+                if(megaflora::is_woody(material)) colour=megaflora::woody_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
+                else if(megaflora::is_colony(material)) colour=megaflora::colony_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
                 else colour=megaflora::fungal_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
             }
             const auto offset = static_cast<std::size_t>(column) * 4U;

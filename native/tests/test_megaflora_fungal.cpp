@@ -47,7 +47,7 @@ std::uint64_t potential(const World& w) {
     std::uint64_t result=0;
     for(int y=0;y<side;++y) for(int x=0;x<side;++x) {
         const auto m=w.stored_material(x,y);
-        if(is_flora(m)) result+=1U+w.stored_state_a(x,y);
+        if(is_flora(m)) result+=1U+energy(w.stored_state_a(x,y));
         else if(m==Material::NanoFeed) result+=200U;
         else result+=soil_credit(m);
         if((m==Material::Wood||m==Material::CharredTimber||m==Material::Driftwood)&&
@@ -73,7 +73,8 @@ std::uint64_t count(const World& w,Material species,int y_end=side) {
 }
 void specimens() {
     constexpr std::array cohort{Material::MycoNetwork,Material::TowerFungus,
-        Material::FanCoral,Material::PrismFlora,Material::WeaveFlora,Material::LanternBloom};
+        Material::FanCoral,Material::PrismFlora,Material::WeaveFlora,Material::LanternBloom,
+        Material::ShelfFungus,Material::PuffballColony,Material::SpiralCoral,Material::LivingLattice};
     std::array<std::uint64_t,cohort.size()> silhouettes{};
     for(unsigned i=0;i<cohort.size();++i) {
         World w(config()); prepare(w);
@@ -82,23 +83,31 @@ void specimens() {
         const auto label="fungal-"+std::to_string(static_cast<unsigned>(cohort[i]));
         capture(w,label+"-tick0000");
         std::uint64_t late_visits=0;
-        for(unsigned tick=0;tick<1536;++tick) {
+        // Keep the predecessor's equal-duration visual checkpoint. The new
+        // 320+ cell Tower additionally gets a declared 4,096-tick maturation
+        // window; the cap assertion remains mandatory at that boundary.
+        for(unsigned tick=0;tick<4096;++tick) {
             const auto stats=w.tick();
-            if(tick>=1472U) late_visits+=stats.visited_cells;
+            if(tick>=4032U) late_visits+=stats.visited_cells;
             if(tick%128U==127U) require(potential(w)<=bound,"fungal growth minted finite potential");
-            if(tick==127U||tick==511U) capture(w,label+"-tick"+std::to_string(tick+1U));
+            if(tick==127U||tick==511U||tick==1535U) capture(w,label+"-tick"+std::to_string(tick+1U));
         }
-        capture(w,label+"-tick1536");
+        capture(w,label+"-tick4096");
         std::array<std::uint64_t,8> roles{};
         std::uint64_t energy=0,occupied=0,hash_value=1469598103934665603ULL;
         int min_x=side,min_y=side,max_x=-1,max_y=-1;
+        int aerial_min_x=side,aerial_min_y=side,aerial_max_x=-1,aerial_max_y=-1;
         for(int y=0;y<side;++y) for(int x=0;x<side;++x) {
             const auto m=w.stored_material(x,y);
             if(!is_flora(m)) continue;
             ++occupied; ++roles[static_cast<unsigned>(role(w.stored_state_b(x,y)))];
-            energy+=w.stored_state_a(x,y);
+            energy+=megaflora::energy(w.stored_state_a(x,y));
             min_x=std::min(min_x,x); max_x=std::max(max_x,x);
             min_y=std::min(min_y,y); max_y=std::max(max_y,y);
+            if(role(w.stored_state_b(x,y))!=Role::Root) {
+                aerial_min_x=std::min(aerial_min_x,x);aerial_max_x=std::max(aerial_max_x,x);
+                aerial_min_y=std::min(aerial_min_y,y);aerial_max_y=std::max(aerial_max_y,y);
+            }
             hash_value=(hash_value^static_cast<unsigned>(y*side+x))*1099511628211ULL;
         }
         require(occupied>32U,"fungal seed failed to form a substantial specimen");
@@ -106,9 +115,11 @@ void specimens() {
             require(roles[3]>8U&&roles[4]>0U,"tower lacked cap wings and gills");
         if(cohort[i]==Material::MycoNetwork)
             require(count(w,Material::TowerFungus)>16U,"mycelial network did not fund real fruits");
+        require(late_visits==0U,"mature isolated fungal specimen failed to sleep");
         silhouettes[i]=hash_value;
         std::cout<<"FUNGAL_SPECIMEN id="<<static_cast<unsigned>(cohort[i])
-            <<" cells="<<occupied<<" width="<<max_x-min_x+1<<" height="<<max_y-min_y+1
+            <<" ticks=4096 cells="<<occupied<<" width="<<max_x-min_x+1<<" height="<<max_y-min_y+1
+            <<" aerial_width="<<aerial_max_x-aerial_min_x+1<<" aerial_height="<<aerial_max_y-aerial_min_y+1
             <<" resource="<<energy<<" roots="<<roles[1]<<" stems="<<roles[2]
             <<" branches="<<roles[3]<<" twigs="<<roles[4]<<" foliage="<<roles[5]
             <<" late64_visits="<<late_visits
@@ -139,7 +150,7 @@ void finite_soil_networks_fruit_and_rest() {
             std::uint64_t result=0;
             for(int y=0;y<c.height;++y) for(int x=0;x<c.width;++x) {
                 const auto m=w.stored_material(x,y);
-                result+=is_flora(m)?1U+w.stored_state_a(x,y):soil_credit(m);
+                result+=is_flora(m)?1U+energy(w.stored_state_a(x,y)):soil_credit(m);
             }
             return result;
         };
@@ -193,6 +204,7 @@ void finite_soil_networks_fruit_and_rest() {
                 first_stratum>=static_cast<unsigned>(c.soil_width-2),
                 "single Myco seed failed to establish a soil-scale network");
         require(roots>first_stratum,"mycelial network lacked real buried feeder branches");
+        std::cout<<"MYCO_FRUIT_DISTRIBUTION width="<<c.soil_width<<" origins="<<fruits<<" min="<<fruit_min<<" max="<<fruit_max<<" left="<<left<<" right="<<right<<'\n';
         require(fruits>=3U&&fruit_min<left+c.soil_width/4&&fruit_max>right-c.soil_width/4,
                 "soil network failed to fund spatially separated fruiting structures");
         require(late_visits==0U&&final_stats.active_chunks_after==0U&&
@@ -238,10 +250,11 @@ void terminal_foliage_cannot_steal_wound_resource() {
 void support_loss_and_refeeding() {
     World w(config()); prepare(w);
     w.set(256,429,Material::TowerFungus);
-    for(unsigned tick=0;tick<1024;++tick) (void)w.tick();
+    for(unsigned tick=0;tick<4096;++tick) (void)w.tick();
     require(count(w,Material::TowerFungus,411)>16U,"severing fixture had no real crown");
+    capture(w,"fungal-tower-before-severing-tick4096");
     rectangle(w,1,411,side-2,1,Material::Wall);
-    for(unsigned tick=0;tick<256;++tick) (void)w.tick();
+    for(unsigned tick=0;tick<768;++tick) (void)w.tick();
     capture(w,"fungal-tower-severed");
     require(count(w,Material::TowerFungus,411)==0U,"severed crown retained live attached tissue");
     require(w.stored_material(256,412)==Material::TowerFungus &&
@@ -270,7 +283,10 @@ void worker_parity_and_continuation() {
     World one(config(1)),four(config(4));
     for(auto* w:{&one,&four}) {
         prepare(*w);
-        for(unsigned i=0;i<6;++i) w->set(64+static_cast<int>(i)*72,429,static_cast<Material>(180+i));
+        constexpr std::array cohort{Material::MycoNetwork,Material::TowerFungus,Material::FanCoral,
+            Material::PrismFlora,Material::WeaveFlora,Material::LanternBloom,Material::ShelfFungus,
+            Material::PuffballColony,Material::SpiralCoral,Material::LivingLattice};
+        for(unsigned i=0;i<cohort.size();++i) w->set(32+static_cast<int>(i)*44,429,cohort[i]);
     }
     unsigned observed=0;
     for(unsigned tick=0;tick<192;++tick) {
@@ -308,21 +324,160 @@ void masked_parent_is_paused_and_real_severing_is_not() {
             "real parent removal did not leave spent dead tissue");
 }
 void resource_ports_do_not_feed_mismatched_roots_or_species() {
-    for(unsigned variant=0;variant<3;++variant) {
+    // A live upward developmental port has four independently falsified
+    // receiver fields, plus a positive matched control. This cannot pass just
+    // because the sender's morphology has no matching outlet at all.
+    for(unsigned variant=0;variant<5;++variant) {
         World w(config()); prepare(w);
         rectangle(w,62,62,5,7,Material::Wall);
         require(w.set_cell_state(64,66,Material::TowerFungus,0,encode(Role::Anchor,0,0)),"port parent");
-        require(w.set_cell_state(64,65,Material::TowerFungus,100,encode(Role::Stem,4,0)),"port sender");
+        require(w.set_cell_state(64,65,Material::TowerFungus,pack(100,9),encode(Role::Stem,4,0)),"port sender");
         const auto material=variant==1U?Material::FanCoral:Material::TowerFungus;
         const auto tissue=variant==0U?Role::Root:Role::Stem;
-        const unsigned stage=variant==2U?1U:0U;
-        require(w.set_cell_state(64,64,material,0,encode(tissue,4,stage)),"mismatched receiver");
-        for(unsigned i=0;i<64;++i) (void)w.tick();
-        require(w.stored_state_a(64,64)==0U,"resource port fed mismatched receiver");
-        require(w.stored_state_a(64,65)==100U,"mismatched port drained its sender");
+        const unsigned phase_value=variant==2U?1U:0U;
+        const unsigned development_value=variant==3U?7U:8U;
+        require(w.set_cell_state(64,64,material,pack(0,development_value),
+            encode(tissue,4,phase_value)),"port receiver");
+        for(unsigned tick=0;tick<64;++tick)(void)w.tick();
+        if(variant<4U) {
+            require(energy(w.stored_state_a(64,64))==0U,"resource port fed mismatched receiver");
+            require(energy(w.stored_state_a(64,65))==100U,"mismatched port drained sender");
+        } else {
+            require(energy(w.stored_state_a(64,64))==16U,"matched developmental port did not receive a finite packet");
+            require(energy(w.stored_state_a(64,65))==84U,"matched packet did not debit its donor exactly");
+        }
+        require(development(w.stored_state_a(64,64))==development_value&&
+                development(w.stored_state_a(64,65))==9U,"resource routing corrupted development");
         std::uint64_t visits=0;
-        for(unsigned i=0;i<64;++i) visits+=w.tick().visited_cells;
-        require(visits==0U,"mismatched Root created a perpetual send/return loop");
+        for(unsigned i=0;i<64;++i)visits+=w.tick().visited_cells;
+        require(visits==0U,"blocked resource port created perpetual activity");
+    }
+}
+void finite_short_organ_packets() {
+    // A boxed sidewall has one exact recipient. Its declared remaining
+    // length, rather than the generic 16-credit ceiling, bounds the packet.
+    for(unsigned form=0;form<4U;++form) {
+        World w(config());prepare(w);rectangle(w,61,61,8,8,Material::Wall);
+        require(w.set_cell_state(64,66,Material::TowerFungus,0,encode(Role::Anchor,0,0)),"packet anchor");
+        require(w.set_cell_state(64,65,Material::TowerFungus,pack(100,9),
+            encode(Role::Stem,4,form)),"packet stem");
+        require(w.set_cell_state(65,65,Material::TowerFungus,pack(0,1U+form),
+            encode(Role::Twig,6,1)),"packet sidewall");
+        const auto before=potential(w);
+        for(unsigned tick=0;tick<32U;++tick)(void)w.tick();
+        require(energy(w.stored_state_a(65,65))==1U+form,"short organ overfilled its declared packet demand");
+        require(energy(w.stored_state_a(64,65))==99U-form,"short organ packet failed exact donor debit");
+        require(potential(w)==before,"short organ transport changed finite potential");
+    }
+    World w(config());prepare(w);rectangle(w,61,61,8,8,Material::Wall);
+    require(w.set_cell_state(63,66,Material::PrismFlora,0,encode(Role::Anchor,0,0)),"zero-demand anchor");
+    require(w.set_cell_state(64,65,Material::PrismFlora,pack(100,19),
+        encode(Role::Branch,5,0)),"zero-demand facet");
+    require(w.set_cell_state(63,65,Material::PrismFlora,pack(0,0),
+        encode(Role::Twig,2,2)),"zero-demand body");
+    for(unsigned tick=0;tick<32U;++tick)(void)w.tick();
+    require(energy(w.stored_state_a(63,65))==0U&&energy(w.stored_state_a(64,65))==100U,
+        "finished crystal body stole a packet from its active facet");
+}
+void deadwood_is_finite_and_grown_remains_are_depleted() {
+    for(const unsigned wood_state:{0U,255U}) {
+        World w(config());prepare(w);rectangle(w,61,61,8,8,Material::Wall);
+        require(w.set_cell_state(64,65,Material::ShelfFungus,0,encode(Role::Anchor,0,0)),"deadwood authority anchor");
+        require(w.set_cell_state(64,64,Material::ShelfFungus,pack(0,16),
+            encode(Role::Root,4,1)),"deadwood authority root");
+        require(w.set_cell_state(63,64,Material::Wood,wood_state,0),"deadwood authority source");
+        const auto before=potential(w);
+        for(unsigned tick=0;tick<64U;++tick)(void)w.tick();
+        require(potential(w)==before,"deadwood intake failed exact finite accounting");
+        const unsigned acquired=energy(w.stored_state_a(64,64))+energy(w.stored_state_a(64,65));
+        if(wood_state==0U) {
+            require(acquired==48U&&w.stored_material(63,64)==Material::NanoWaste,
+                "authored deadwood did not release exactly its admitted finite credit");
+        } else {
+            require(acquired==0U&&w.stored_material(63,64)==Material::Wood&&
+                w.stored_state_a(63,64)==255U,"fungal host intake recycled depleted grown remains into free resource");
+        }
+    }
+}
+void layered_deadwood_colonisation() {
+  for(const int host_side:{-1,1}) {
+    World w(config());prepare(w);
+    rectangle(w,host_side<0?224:257,160,32,270,Material::Wood);
+    w.set(256,399,Material::ShelfFungus);
+    const auto initial=potential(w);
+    std::unique_ptr<World> restored;
+    unsigned replay_ticks=0,active_replay_ticks=0;
+    std::uint64_t late_visits=0;
+    for(unsigned tick=0;tick<4096U;++tick) {
+        const auto stats=w.tick();
+        if(tick>=3968U)late_visits+=stats.visited_cells;
+        if(tick%256U==255U)require(potential(w)<=initial,"deadwood colony minted finite nutrient");
+        if(restored) {
+            (void)restored->tick();++replay_ticks;active_replay_ticks+=stats.visited_cells!=0U;
+            require(w.physical_state_hash()==restored->physical_state_hash(),"active Shelf host continuation diverged");
+            if(replay_ticks==64U)restored.reset();
+        }
+        if(tick==63U)restored=World::restore_physical_state(config(),w.save_physical_state());
+    }
+    unsigned runners=0,brackets=0;int top=side,bottom=-1;
+    for(int y=0;y<side;++y)for(int x=0;x<side;++x) {
+        if(w.stored_material(x,y)!=Material::ShelfFungus)continue;
+        const auto state=w.stored_state_b(x,y);
+        if(role(state)==Role::Root&&phase(state)==3U){++runners;top=std::min(top,y);bottom=std::max(bottom,y);}
+        if(role(state)==Role::Branch) {
+            const auto p=parent(state);const auto parent_state=w.stored_state_b(x+kDx[p],y+kDy[p]);
+            if(w.stored_material(x+kDx[p],y+kDy[p])==Material::ShelfFungus&&
+                role(parent_state)==Role::Root&&phase(parent_state)==3U)++brackets;
+        }
+    }
+    capture(w,std::string("shelf-deadwood-")+(host_side<0?"left":"right")+"-tick4096");
+    std::cout<<"SHELF_DEADWOOD host_side="<<host_side<<" runners="<<runners<<" brackets="<<brackets
+        <<" vertical_extent="<<bottom-top+1<<" late128_visits="<<late_visits
+        <<" remaining_wood="<<count(w,Material::Wood)<<" active_replay_ticks="<<active_replay_ticks<<'\n';
+    require(runners>32U&&brackets>=3U,"single Shelf seed failed to construct layered deadwood brackets");
+    require(bottom-top+1<=128,"surface runner exceeded its carried developmental bound");
+    require(count(w,Material::Wood)>0U,"bounded colony consumed the entire substantial host");
+    require(late_visits==0U,"finite deadwood colony failed to rest");
+    require(replay_ticks==64U&&active_replay_ticks>0U,"Shelf continuation did not exercise active host colonisation");
+  }
+}
+void terminal_differentiation_keeps_parent_and_resource_contract() {
+    for(unsigned variant=0;variant<5;++variant) {
+        World w(config());prepare(w);rectangle(w,61,61,8,8,Material::Wall);
+        const bool phase_three=variant==4U;
+        const int target_x=phase_three?65:64,target_y=phase_three?65:64;
+        const unsigned source_parent=variant==1U?0U:phase_three?6U:4U;
+        const auto source_role=phase_three?Role::Branch:Role::Stem;
+        const unsigned source_phase=phase_three?3U:0U;
+        const unsigned source_development=phase_three?1U:9U;
+        const int anchor_x=phase_three?63:64,anchor_y=variant==1U?63:phase_three?65:66;
+        require(w.set_cell_state(anchor_x,anchor_y,Material::TowerFungus,0,encode(Role::Anchor,0,0)),
+                "differentiation anchor");
+        require(w.set_cell_state(64,65,Material::TowerFungus,pack(100,source_development),
+                encode(source_role,source_parent,source_phase)),"differentiation source");
+        const auto target_material=variant==2U?Material::FanCoral:Material::TowerFungus;
+        const auto target_role=variant==3U?Role::Twig:Role::Foliage;
+        const unsigned target_parent=variant==1U?0U:phase_three?6U:4U;
+        require(w.set_cell_state(target_x,target_y,target_material,pack(7,0),
+                encode(target_role,target_parent,0)),"differentiation target");
+        const auto before=potential(w);
+        for(unsigned tick=0;tick<32;++tick)(void)w.tick();
+        require(potential(w)<=before,"terminal differentiation minted resource");
+        if(variant==0U||phase_three) {
+            require(w.stored_material(target_x,target_y)==Material::TowerFungus&&
+                    role(w.stored_state_b(target_x,target_y))==source_role,
+                    "active fungal skeleton was blocked by its terminal leaf");
+            require(energy(w.stored_state_a(target_x,target_y))==7U,
+                    "terminal differentiation discarded or fabricated carried resource");
+            require(development(w.stored_state_a(target_x,target_y))==(phase_three?2U:8U),
+                    "terminal differentiation did not install the declared developmental state");
+            require(parent(w.stored_state_b(target_x,target_y))==(phase_three?6U:4U),
+                    "terminal differentiation lost exact local support");
+        } else {
+            require(w.stored_material(target_x,target_y)==target_material&&
+                    role(w.stored_state_b(target_x,target_y))==target_role,
+                    "fungal differentiation overwrote a parent, competitor or active twig");
+        }
     }
 }
 void warm_water_boundary_refusal_and_prepared_transfer() {
@@ -359,16 +514,25 @@ void warm_water_boundary_refusal_and_prepared_transfer() {
 }
 int main(int argc,char** argv) {
     try {
-        if(argc>2) throw std::runtime_error("usage: test_megaflora_fungal [capture-directory]");
-        if(argc==2) captures=argv[1];
-        specimens();
-        finite_soil_networks_fruit_and_rest();
-        terminal_foliage_cannot_steal_wound_resource();
-        support_loss_and_refeeding();
-        worker_parity_and_continuation();
-        masked_parent_is_paused_and_real_severing_is_not();
-        resource_ports_do_not_feed_mismatched_roots_or_species();
-        warm_water_boundary_refusal_and_prepared_transfer();
+        if(argc>3) throw std::runtime_error("usage: test_megaflora_fungal [capture-directory [specimens|networks|contracts|deadwood|workers]]");
+        if(argc>=2) captures=argv[1];
+        const std::string selection=argc==3?argv[2]:"all";
+        require(selection=="all"||selection=="specimens"||selection=="networks"||
+                selection=="contracts"||selection=="deadwood"||selection=="workers","unknown fungal test selection");
+        if(selection=="all"||selection=="specimens")specimens();
+        if(selection=="all"||selection=="networks")finite_soil_networks_fruit_and_rest();
+        if(selection=="all"||selection=="workers")worker_parity_and_continuation();
+        if(selection=="all"||selection=="deadwood")layered_deadwood_colonisation();
+        if(selection=="all"||selection=="contracts") {
+            terminal_foliage_cannot_steal_wound_resource();
+            support_loss_and_refeeding();
+            masked_parent_is_paused_and_real_severing_is_not();
+            resource_ports_do_not_feed_mismatched_roots_or_species();
+            finite_short_organ_packets();
+            deadwood_is_finite_and_grown_remains_are_depleted();
+            terminal_differentiation_keeps_parent_and_resource_contract();
+            warm_water_boundary_refusal_and_prepared_transfer();
+        }
         std::cout<<"MEGAFLORA_FUNGAL PASS checks="<<checks<<'\n';
         return 0;
     } catch(const std::exception& e) {

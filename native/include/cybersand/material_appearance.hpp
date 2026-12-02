@@ -207,6 +207,18 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateB, // prism-flora structural role
         VisualStateSource::StateB, // weave-flora structural role
         VisualStateSource::StateB, // lantern-bloom structural role
+        VisualStateSource::StateB, // giant-redwood structural role
+        VisualStateSource::StateB, // banyan-tree structural role
+        VisualStateSource::StateB, // weeping-willow structural role
+        VisualStateSource::StateB, // umbrella-acacia structural role
+        VisualStateSource::StateB, // fern-bracken structural role
+        VisualStateSource::StateB, // bamboo-reed structural role
+        VisualStateSource::StateB, // water-lily structural role
+        VisualStateSource::StateB, // hanging-epiphyte structural role
+        VisualStateSource::StateB, // shelf-fungus structural role
+        VisualStateSource::StateB, // puffball-colony structural role
+        VisualStateSource::StateB, // spiral-coral structural role
+        VisualStateSource::StateB, // living-lattice structural role
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(

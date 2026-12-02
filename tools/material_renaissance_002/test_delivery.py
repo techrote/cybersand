@@ -524,5 +524,55 @@ class RamcacheDeliveryGuards(unittest.TestCase):
         with self.assertRaises(ValueError): self.verify()
 
 
+class CurrentCataloguePresentationGuards(unittest.TestCase):
+    """Synthetic custody fixtures; no runtime or rendered-pixel evidence."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        (self.root / "frames").mkdir()
+        self.candidate = dict(platform="windows", source_commit="a" * 40,
+                              source_tree="b" * 40, native_sha256="c" * 64)
+        self.atlas = self.root / "frames" / q.legacy.PRESENTATION_ATLAS
+        self.log = self.root / "material-presentation.log"
+        self.log.write_text("MATERIAL_PRESENTATION_RENDER: actual pixels passed "
+                            "(synthetic receipt only, all 198 ID slots, bounds)\n")
+        self.save((576, 408))
+
+    def save(self, actual, declared=None):
+        declared = actual if declared is None else declared
+        self.atlas.write_bytes(b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" +
+                               struct.pack(">II", *actual))
+        process = dict(status="passed", exit_code=0, log_sha256=q.custody.sha(self.log))
+        q.custody.write(self.root / "material-presentation.receipt.json", process)
+        report = dict(schema="cybersand.material-renaissance.presentation", status="passed",
+                      graphical=True, godot_version=q.custody.VERSION, godot_sha256="d" * 64,
+                      **self.candidate,
+                      candidate_sha256=hashlib.sha256(q.custody.canonical(self.candidate)).hexdigest(),
+                      process=process,
+                      atlas=dict(file="frames/" + q.legacy.PRESENTATION_ATLAS,
+                                 sha256=q.custody.sha(self.atlas), width=declared[0], height=declared[1]),
+                      files_sha256=q.legacy.inventory(self.root, ("presentation.json",)))
+        q.custody.write(self.root / "presentation.json", report)
+
+    def test_complete_198_slot_grid_is_admitted(self):
+        self.assertEqual(q.verify_presentation(self.root, self.candidate, "d" * 64)["status"], "passed")
+
+    def test_old_or_incomplete_grid_is_refused_after_consistent_rehash(self):
+        for size in ((576, 336), (576, 384), (576, 432), (575, 408)):
+            with self.subTest(size=size):
+                self.save(size)
+                with self.assertRaises(ValueError):
+                    q.verify_presentation(self.root, self.candidate)
+
+    def test_claimed_dimensions_cannot_hide_missing_slots(self):
+        for actual, declared in (((576, 384), (576, 408)), ((576, 408), (576, 336))):
+            with self.subTest(actual=actual, declared=declared):
+                self.save(actual, declared)
+                with self.assertRaises(ValueError):
+                    q.verify_presentation(self.root, self.candidate)
+
+
 if __name__ == "__main__":
     unittest.main()

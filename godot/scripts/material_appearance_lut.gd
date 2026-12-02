@@ -9,7 +9,7 @@ const ATLAS_WIDTH: int = 64
 const ATLAS_HEIGHT: int = 256
 const PROGRAM_WIDTH: int = 4
 const PROGRAM_HEIGHT: int = 256
-const MATERIAL_COUNT: int = 186
+const MATERIAL_COUNT: int = 198
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -261,6 +261,18 @@ const BASE_RGBA8: Array[int] = [
 	0x7ED3F3FF, # 183 prism-flora
 	0x66F0C0FF, # 184 weave-flora
 	0xF5C25DFF, # 185 lantern-bloom
+	0x529468FF, # 186 giant-redwood
+	0x6DA147FF, # 187 banyan-tree
+	0x83BE6AFF, # 188 weeping-willow
+	0x9BB04DFF, # 189 umbrella-acacia
+	0x48A46DFF, # 190 fern-bracken
+	0xA0BB59FF, # 191 bamboo-reed
+	0x7DCA9CFF, # 192 water-lily
+	0x51B987FF, # 193 hanging-epiphyte
+	0xE1A165FF, # 194 shelf-fungus
+	0xD5BEDEFF, # 195 puffball-colony
+	0xEB84A4FF, # 196 spiral-coral
+	0x72EBD1FF, # 197 living-lattice
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -290,6 +302,7 @@ const VALUE_VARIATION: Array[float] = [
 	# Laboratory: readable wet fibres, cure fronts, memory and nutrient packets.
 	0.045, 0.085, 0.055, 0.040, 0.035, 0.060,
 	0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06,
+	0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06,
 ]
 
 
@@ -613,8 +626,8 @@ static func create_program_image() -> Image:
 	_set_flair(program, [165], FLAIR_NONE)
 	_set_flair(program, [166], FLAIR_PLANT)
 	# Megaflora bit fields select tissue colours, with equal value endpoints.
-	_set_flair(program, range(167, 186), FLAIR_PLANT)
-	for luminous_id: int in [172, 183, 184, 185]:
+	_set_flair(program, range(167, 198), FLAIR_PLANT)
+	for luminous_id: int in [172, 183, 184, 185, 196, 197]:
 		_set_program_row(program, luminous_id, Color(0,0,0,0), Vector2(0,1), Vector2(1,1), Vector2(1,1), Vector2(0.06,0.06), Color(0.35,0.65,0.55,FLAIR_PLANT))
 	return program
 

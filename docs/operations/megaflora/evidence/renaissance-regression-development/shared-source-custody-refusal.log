@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/material_renaissance_002/qualification.py", line 500, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/material_renaissance_002/qualification.py", line 491, in main
+    result = native_build(args.root, args.output, args.compiler, args.platform, args.sanitizers)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/material_renaissance/qualification.py", line 265, in native_build
+    identity = custody.source_identity(root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/ci/run_material_audition_qualification.py", line 171, in source_identity
+    git(root, "diff", "--exit-code", "HEAD", "--", *paths_to_check)
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/ci/run_material_audition_qualification.py", line 83, in git
+    return subprocess.check_output(["git", "-c", "diff.autoRefreshIndex=false", "-C", str(root), *args],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-c', 'diff.autoRefreshIndex=false', '-C', '/workspace/scratch/ee877c5686f4/cybersand', 'diff', '--exit-code', 'HEAD', '--', 'native/include', 'native/src', 'godot', 'tools', 'examples/worldgen', 'materials', ':(exclude,glob)godot/addons/**/bin/**', ':(exclude)godot/addons/cybersand_native/runtime-provenance.json', ':(exclude)godot/addons/cybersand_native/retained-runtime-provenance.reference.json']' returned non-zero exit status 1.

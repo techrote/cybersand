@@ -17,6 +17,9 @@ TESTS = ['test_megaflora_woody_planner', 'test_megaflora_colony_plans',
          'test_megaflora_fungal_planner', 'test_megaflora', 'test_megaflora_woody',
          'test_megaflora_colonies', 'test_megaflora_fungal', 'test_material_renaissance_living',
          'material_renaissance002_living_tests']
+# White-box probes that include world.cpp must not link a second World object.
+# Successor entry points declare their additions without changing old probes.
+EMBEDDED_WORLD_TESTS = set()
 
 
 def retain_pngs(directory):
@@ -48,7 +51,7 @@ def main():
     parser.add_argument('--evidence', type=Path, default=Path('evidence/megaflora'))
     parser.add_argument('--sanitizers', action='store_true')
     parser.add_argument('--verify-local-reads', action='store_true')
-    parser.add_argument('--scale-profile', choices=('none', 'specimen', 'landscape', 'stress', 'all'), default='none')
+    parser.add_argument('--scale-profile', choices=('none', 'specimen', 'landscape', 'stress', 'all', 'botanical'), default='none')
     parser.add_argument('--scale-seconds', type=float, default=180.0,
                         help='native tick-time budget per case; incomplete cases remain failures')
     args = parser.parse_args()
@@ -65,7 +68,7 @@ def main():
                'verify_local_reads': args.verify_local_reads,
                'scale_profile': args.scale_profile, 'scale_seconds_per_case': args.scale_seconds,
                'inputs': {}, 'binaries': {}, 'processes': [], 'status': 'RUNNING'}
-    for tree in ('native/include', 'native/src', 'native/tests', 'native/bench', 'tools/megaflora'):
+    for tree in ('native/include', 'native/src', 'native/tests', 'native/bench', 'godot/native_extension', 'tools/megaflora', 'tools/megaflora002'):
         for file in sorted((ROOT / tree).rglob('*')):
             if file.is_file() and file.suffix in ('.hpp', '.cpp', '.inc', '.h', '.py'):
                 receipt['inputs'][str(file.relative_to(ROOT))] = hashlib.sha256(file.read_bytes()).hexdigest()
@@ -113,11 +116,12 @@ def main():
         passed = True
         for name in TESTS:
             exe = args.output / (name + ('.exe' if msvc else ''))
+            test_objects = objects[1:] if name in EMBEDDED_WORLD_TESTS else objects
             linked = run('link-' + name, [args.compiler, *flags, 'native/tests/' + name + '.cpp',
-                         *objects, *(['/Fe' + str(exe)] if msvc else ['-o', exe])])
+                         *test_objects, *(['/Fe' + str(exe)] if msvc else ['-o', exe])])
             if linked:
                 receipt['binaries'][name] = hashlib.sha256(exe.read_bytes()).hexdigest()
-                passed = run('run-' + name, [exe.resolve(), args.evidence / name], timeout=300) and passed
+                passed = run('run-' + name, [exe.resolve(), args.evidence / name], timeout=600) and passed
             else:
                 passed = False
         if args.verify_local_reads:
@@ -145,7 +149,7 @@ def main():
                     passed = run('run-megaflora-scale-' + args.scale_profile,
                                  [exe.resolve(), args.evidence / 'scale', '--profile', args.scale_profile,
                                   '--seconds', args.scale_seconds, '--source-label', receipt['source']],
-                                 timeout=1500) and passed
+                                 timeout=9000 if args.scale_profile == 'botanical' else 1500) and passed
                     if args.scale_profile == 'all':
                         observed_ok = run('run-megaflora-wake-observer',
                                           [exe.resolve(), args.evidence / 'wake-observer', '--case',

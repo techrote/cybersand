@@ -203,6 +203,19 @@ enum class Material : std::uint8_t {
     PrismFlora = 183,
     WeaveFlora = 184,
     LanternBloom = 185,
+    // MEGAFLORA-002: append-only botanical renaissance.
+    GiantRedwood = 186,
+    BanyanTree = 187,
+    WeepingWillow = 188,
+    UmbrellaAcacia = 189,
+    FernBracken = 190,
+    BambooReed = 191,
+    WaterLily = 192,
+    HangingEpiphyte = 193,
+    ShelfFungus = 194,
+    PuffballColony = 195,
+    SpiralCoral = 196,
+    LivingLattice = 197,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -291,7 +304,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 186> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 198> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -674,6 +687,30 @@ inline constexpr std::array<MaterialDefinition, 186> kMaterialDefinitions{{
      RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"lantern-bloom", MaterialState::Solid, 600, {245,194,93,255}, false, true, true,
      RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"giant-redwood", MaterialState::Solid, 600, {82,148,104,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"banyan-tree", MaterialState::Solid, 600, {109,161,71,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"weeping-willow", MaterialState::Solid, 600, {131,190,106,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"umbrella-acacia", MaterialState::Solid, 600, {155,176,77,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"fern-bracken", MaterialState::Solid, 600, {72,164,109,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"bamboo-reed", MaterialState::Solid, 600, {160,187,89,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"water-lily", MaterialState::Solid, 600, {125,202,156,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"hanging-epiphyte", MaterialState::Solid, 600, {81,185,135,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"shelf-fungus", MaterialState::Solid, 600, {225,161,101,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"puffball-colony", MaterialState::Solid, 600, {213,190,222,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"spiral-coral", MaterialState::Solid, 600, {235,132,164,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"living-lattice", MaterialState::Solid, 600, {114,235,209,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -686,7 +723,7 @@ inline constexpr std::array<MaterialDefinition, 186> kMaterialDefinitions{{
 }
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::LanternBloom;
+inline constexpr Material kLastMaterial = Material::LivingLattice;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

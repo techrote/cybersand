@@ -28,6 +28,7 @@ SCHEMA = "cybersand.material-renaissance.execution"
 MARKER = "MATERIAL_RENAISSANCE_RESULT"
 RAMCACHE_MARKER = "MATERIAL_RENAISSANCE_RAMCACHE_RESULT"
 PRESENTATION_ATLAS = "material-id-slots-000-160.png"
+PRESENTATION_SIZE = (576, 336)
 PRESENTATION_MARKER = re.compile(r"^MATERIAL_PRESENTATION_RENDER: actual pixels passed \([^\n]*all 161 ID slots,[^\n]*\)$", re.M)
 SCENES = ("material-industrial-bench", "material-programmable-garden",
           "material-living-terrarium", "material-mixed-playground")
@@ -210,9 +211,10 @@ def verify_presentation(evidence: Path, candidate: dict, godot_digest: str | Non
     atlas = evidence / "frames" / PRESENTATION_ATLAS
     header = atlas.read_bytes()[:24]
     custody.require(len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR" and
-                    struct.unpack(">II", header[16:24]) == (576, 336) and report.get("atlas") == {
-                        "file": "frames/" + PRESENTATION_ATLAS, "sha256": custody.sha(atlas), "width": 576, "height": 336},
-                    "Presentation atlas is absent, truncated or differs from all 161 tested slots")
+                    struct.unpack(">II", header[16:24]) == PRESENTATION_SIZE and report.get("atlas") == {
+                        "file": "frames/" + PRESENTATION_ATLAS, "sha256": custody.sha(atlas),
+                        "width": PRESENTATION_SIZE[0], "height": PRESENTATION_SIZE[1]},
+                    "Presentation atlas is absent, truncated or differs from the complete tested slot grid")
     return report
 
 
@@ -239,7 +241,8 @@ def execute_presentation(root: Path, candidate_directory: Path, godot: Path, evi
     try:
         report["process"] = custody.run_process(command, evidence / "material-presentation.log", environment, 1200)
         atlas = evidence / "frames" / PRESENTATION_ATLAS
-        report["atlas"] = {"file": "frames/" + PRESENTATION_ATLAS, "sha256": custody.sha(atlas), "width": 576, "height": 336}
+        report["atlas"] = {"file": "frames/" + PRESENTATION_ATLAS, "sha256": custody.sha(atlas),
+                           "width": PRESENTATION_SIZE[0], "height": PRESENTATION_SIZE[1]}
         custody.verify(root, candidate_directory, target)
         custody.require(custody.sha(runtime) == candidate["native_sha256"], "Presentation runtime changed during execution")
         report["status"] = "passed"

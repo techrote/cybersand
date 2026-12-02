@@ -2,8 +2,8 @@
 """Compile explicitly authored metadata into unconsumed, native-parity shadows.
 
 The production headers, policy identities and Godot fallback are deliberately
-not generator outputs. Schema 4 appends nineteen megaflora IDs to the retained
-schema-3 laboratory catalogue; it has one explicit input file and no imports,
+not generator outputs. Schema 5 appends twelve botanical IDs to the retained
+schema-4 megaflora catalogue; it has one explicit input file and no imports,
 inheritance, family defaults, executable expressions or runtime loader.
 """
 
@@ -26,12 +26,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE = REPO_ROOT / "materials/catalogue/catalogue.json"
 DEFAULT_OUTPUT = REPO_ROOT / "materials/catalogue/generated"
 SCHEMA_ID = "cybersand.material-catalogue.shadow"
-SCHEMA_VERSION = 4
-GENERATOR_VERSION = 4
+SCHEMA_VERSION = 5
+GENERATOR_VERSION = 5
 MANIFEST_VERSION = 1
 GENERATOR_SHA256 = hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
-# Append-only schema-4 registry; the first 167 names preserve schema 3. This is an ID
+# Append-only schema-5 registry; the first 186 names preserve schema 4. This is an ID
 # allocation guard, not the descriptor/parity oracle (which compiles native C++).
 # A later production allocation needs a deliberately versioned admission.
 CURRENT_MATERIAL_NAMES = tuple("""
@@ -59,6 +59,7 @@ branch-vine tide-kelp shore-creeper bloom-climber lumen-coral mycelium
 living-spore nibblebyte bloomboing lanternsnail coilviper
 crystal-solution wick-fibre reactive-foam edge-weaver memory-mesh nutrient-vein
 broad-oak spire-tree blue-conifer drywood-tree mangrove-tree lattice-tree meadow-grass marsh-reed bramble-shrub climbing-vine carpet-moss giant-kelp floating-fern myco-network tower-fungus fan-coral prism-flora weave-flora lantern-bloom
+giant-redwood banyan-tree weeping-willow umbrella-acacia fern-bracken bamboo-reed water-lily hanging-epiphyte shelf-fungus puffball-colony spiral-coral living-lattice
 """.split())
 
 CURRENT_MATERIAL_COUNT = len(CURRENT_MATERIAL_NAMES)
@@ -870,7 +871,7 @@ def compile_catalogue(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE, help="one explicit schema-4 catalogue JSON file")
+    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE, help="one explicit schema-5 catalogue JSON file")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="shadow output directory; production paths are forbidden")
     parser.add_argument("--check", action="store_true", help="report artifact drift without writing anything")
     parser.add_argument("--isolated", action="store_true", help="allow the next unallocated ID as one synthetic powder only, with output outside the repository")

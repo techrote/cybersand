@@ -138,7 +138,7 @@ func install(size: int) -> bool:
 	return check(await wait_for(func() -> bool: return not wb.busy() and worker.paint_state().generation > generation and worker.paint_state().paused),"install %d confirmed" % size)
 func test_native() -> void:
 	var palette: PackedInt32Array = worker.paint_materials()
-	check(palette.size()==185 and 0 in palette and 167 in palette and 185 in palette and 10 not in palette,"full compiled native roster")
+	check(palette.size()==197 and 0 in palette and 167 in palette and 185 in palette and 197 in palette and 10 not in palette,"full compiled native roster")
 	test_deterministic_native_cancellation(palette)
 	if not await install(512): return
 	var mixed := PackedInt32Array([40,40,2,41,40,3,42,40,58,40,41,0,41,41,16,42,41,81,40,42,13,41,42,131,42,42,1])
@@ -147,10 +147,10 @@ func test_native() -> void:
 	var capture: Dictionary = await submit({"kind":"capture","region":Rect2i(40,40,3,3)})
 	var wanted := PackedInt32Array([2,3,58,0,16,81,13,131,1])
 	check(capture.get("materials")==wanted,"selection captures exact source identities including Empty")
-	var flora_edit: Dictionary = await submit({"kind":"edit","cells":PackedInt32Array([44,40,167,45,40,185])})
-	check(flora_edit.get("status")=="completed","first and last Megaflora IDs admit through native PAINT")
-	capture=await submit({"kind":"capture","region":Rect2i(44,40,2,1)})
-	check(capture.get("materials")==PackedInt32Array([167,185]),"native PAINT preserves both Megaflora boundary identities")
+	var flora_edit: Dictionary = await submit({"kind":"edit","cells":PackedInt32Array([44,40,167,45,40,185,46,40,197])})
+	check(flora_edit.get("status")=="completed","first, predecessor-last and current-last Megaflora IDs admit through native PAINT")
+	capture=await submit({"kind":"capture","region":Rect2i(44,40,3,1)})
+	check(capture.get("materials")==PackedInt32Array([167,185,197]),"native PAINT preserves predecessor and expanded Megaflora boundary identities")
 	var paste := mixed.duplicate()
 	for i: int in range(0,paste.size(),3): paste[i]+=1
 	var pasted: Dictionary = await submit({"kind":"edit","cells":paste})
