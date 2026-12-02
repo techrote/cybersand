@@ -15,16 +15,15 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
 
 jobs:
-  desktop:
+  desktop-linux:
     if: github.head_ref == 'research/rapier-0361-migration-lab-001' || github.ref == 'refs/heads/research/rapier-0361-migration-lab-001'
-    name: Desktop ${{ matrix.os }} / ${{ matrix.profile }}
+    name: Desktop ubuntu-24.04 / ${{ matrix.profile }}
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
-        os: [ubuntu-24.04, windows-2022]
         profile: [ordinary, profiling]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 110
     defaults:
       run:
@@ -39,7 +38,8 @@ jobs:
       - name: Validate source and Python apparatus
         run: |
           set -euo pipefail
-          python tools/ci/check_ci_provider_policy.py
+          mkdir -p build/rapier-migration
+          python tools/ci/check_ci_provider_policy.py | tee build/rapier-migration/provider-policy.json
           python -m compileall -q research/rapier-0361-migration-lab-001
           rustup toolchain install 1.98.0 --profile minimal
       - name: Build isolated candidate from pinned upstream source
@@ -74,7 +74,71 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rapier-0361-lab-${{ matrix.os }}-${{ matrix.profile }}-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: rapier-0361-lab-ubuntu-24.04-${{ matrix.profile }}-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-migration/
+          if-no-files-found: error
+          retention-days: 90
+
+  desktop-windows:
+    if: github.head_ref == 'research/rapier-0361-migration-lab-001' || github.ref == 'refs/heads/research/rapier-0361-migration-lab-001'
+    name: Desktop windows-2022 / ${{ matrix.profile }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [ordinary, profiling]
+    runs-on: windows-2022
+    timeout-minutes: 110
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate source and Python apparatus
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-migration
+          python tools/ci/check_ci_provider_policy.py | tee build/rapier-migration/provider-policy.json
+          python -m compileall -q research/rapier-0361-migration-lab-001
+          rustup toolchain install 1.98.0 --profile minimal
+      - name: Build isolated candidate from pinned upstream source
+        run: |
+          set -euo pipefail
+          python research/rapier-0361-migration-lab-001/build.py --profile "${{ matrix.profile }}" --work "$RUNNER_TEMP/migration-work" --output build/rapier-migration/runtime
+      - name: Materialize the unchanged selected control
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            path=godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+          else
+            path=godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          fi
+          python tools/ci/materialize_lfs.py --expected-source "$(git rev-parse HEAD)" --output build/rapier-migration/lfs --include "$path"
+      - name: Prepare Windows portable runtime dependencies
+        if: runner.os == 'Windows' && matrix.profile == 'ordinary'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/migration-dependencies"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Matched RID and dense-contact comparison
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$RUNNER_OS" = "Windows" ] && [ "${{ matrix.profile }}" = ordinary ]; then
+            args+=(--vc-dir "$RUNNER_TEMP/migration-dependencies/vc")
+          fi
+          python research/rapier-0361-migration-lab-001/compare.py --build build/rapier-migration/runtime --output build/rapier-migration/comparison "${args[@]}"
+      - name: Preserve exact-source results including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-0361-lab-windows-2022-${{ matrix.profile }}-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/rapier-migration/
           if-no-files-found: error
           retention-days: 90
