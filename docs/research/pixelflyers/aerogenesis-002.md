@@ -113,9 +113,12 @@ force samples remain unavailable before the first completed step.
 ### Weather and landscapes
 
 One weather object advances from completed host physical steps. Aircraft creation
-and replacement do not reset it. Pause freezes it; single-step advances that same
-clock. Wind/plumes use shared 30 Hz semantic ticks and clouds use a bounded 10 Hz
-cadence within the existing host step. Active cloud buffers, puff ages and source
+and replacement within a retained World do not reset it. New-World replacement
+starts the new environment clock. Pause freezes it; single-step advances that same
+clock. Finite-source lifecycle and plume transport use shared 30 Hz semantic ticks;
+clouds use a bounded 10 Hz cadence. Aircraft sample analytical/interpolated wind
+at the current shared seconds on each physical step; legacy analytical wind is
+not quantized to 30 Hz. Active cloud buffers, puff ages and source
 credits can reconstruct with shared time.
 
 Moving engine sources derive from actual thrust, engine-point motion and local
@@ -209,6 +212,10 @@ planner and source-stability negatives.
 ## Comparative pacing
 
 These Windows receipts measure completed semantic progress, not rendering FPS.
+The authored aircraft/world workloads match. The first integrated mixed run
+unintentionally enabled full cloud transport absent from the module checkpoint,
+so its total atmospheric work differs; corrected Windows recovery remains to be
+measured at the final source.
 
 | Matched workload | Module checkpoint steps/s | First integrated checkpoint steps/s |
 |---|---:|---:|
@@ -236,7 +243,8 @@ explicit-transport default correction receives its own matched run.
   Generic fire, spray, evaporation and dust adapters remain available experiments.
   Dense 32-disturbance specimens retain approximately 22–24.5 ms p95 weather
   update tails. The one-second atmospheric gallery is a presentation witness;
-  sustained thermal benefit is separately measured by matched flight tests.
+  sustained thermal benefit is separately measured by 600-step/10-second matched
+  native-airframe/Rapier fixtures that exclude Main native World and rendering.
 - Planar lift/stall/drag, propulsion and assistance are bounded game models.
   Three-dimensional roll/yaw, CFD and calibrated meteorology are not implemented.
 - Impulse erosion currently reconstructs the bounded physical cohort; repeated

@@ -35,15 +35,17 @@ export CYBERSAND_SOURCE_REVISION="$GITHUB_SHA" PIXELFLYERS_COUPLING_STRESS=4096
 pxf_application_status=0
 pxf_manifest_status=0
 pxf_stager_status=0
+pxf_gallery_status=0
 pxf_native_status=0
 python3 tools/pixelflyers/run_qualification.py --godot "$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64" --project godot --output "$evidence/evidence" --include-host || pxf_application_status=$?
 python3 tools/pixelflyers/test_native_manifest.py || pxf_manifest_status=$?
 python3 tools/pixelflyers/test_stage_runtimes.py || pxf_stager_status=$?
+python3 tools/pixelflyers/test_aerogenesis_gallery.py || pxf_gallery_status=$?
 python3 tools/pixelflyers/run_native_qualification.py --compiler g++-13 --source-commit "$GITHUB_SHA" \
   --output "$evidence/evidence" --build-dir "$RUNNER_TEMP/pixelflyers-native-tests" || pxf_native_status=$?
-python3 - "$evidence/ci-gates.json" "$pxf_application_status" "$pxf_manifest_status" "$pxf_stager_status" "$pxf_native_status" <<'PY'
+python3 - "$evidence/ci-gates.json" "$pxf_application_status" "$pxf_manifest_status" "$pxf_stager_status" "$pxf_gallery_status" "$pxf_native_status" <<'PY'
 import json, pathlib, sys
-status = dict(zip(("application", "manifest", "stager", "native"), map(int, sys.argv[2:])))
+status = dict(zip(("application", "manifest", "stager", "gallery_receipts", "native"), map(int, sys.argv[2:])))
 result = {"exit_codes": status, "passed": all(value == 0 for value in status.values())}
 pathlib.Path(sys.argv[1]).write_text(json.dumps(result, indent=2) + "\n")
 print(json.dumps(result))
