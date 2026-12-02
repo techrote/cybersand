@@ -31,6 +31,7 @@ CASES = [
     ('reconstruction-frontiers', 'test_rapier_reconstruction_frontiers.gd', 'RAPIER_RECONSTRUCTION_FRONTIERS', False),
     ('structural-transactions', 'test_rapier_structural_transactions.gd', 'RAPIER_STRUCTURAL_TRANSACTIONS', False),
     ('semantic-cleanup', 'test_rapier_semantic_cleanup.gd', 'RAPIER_SEMANTIC_CLEANUP', False),
+    ('configuration-capture', 'test_rapier_production_configuration.gd', 'RAPIER_PRODUCTION_CONFIGURATION_TEST', False),
     ('production-evaluator', 'test_rapier_production_evaluator.gd', 'RAPIER_PRODUCTION_EVALUATOR_TEST', False),
     ('native-application-points', 'test_rapier_native_application_points.gd', 'RAPIER_NATIVE_APPLICATION_POINTS', True),
     ('native-geometry-admission', 'test_rapier_native_geometry_admission.gd', 'RAPIER_NATIVE_GEOMETRY_ADMISSION', True),
