@@ -6,6 +6,7 @@ archive itself, without making a replacement, and leaves owner acceptance HOLD.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -184,6 +185,41 @@ def safe_members(archive):
                         "Unsafe or duplicate ZIP member: " + entry.filename)
         names.add(entry.filename)
 
+
+def verify_archive_payload(archive, expected_sha, source, manifest_sha):
+    """Recheck the sealed delivery after its disposable extraction has run.
+
+    Godot may create import caches in the executed copy. Those do not become
+    exceptions to the sealed inventory: this checks the original archive and
+    every original member again, without rewriting it or its manifest.
+    """
+    custody.require(archive.is_file() and not archive.is_symlink(), "Downloaded archive is not a regular file")
+    custody.require(custody.sha(archive) == expected_sha, "Downloaded archive changed during extracted execution")
+    with zipfile.ZipFile(archive) as zipped:
+        safe_members(zipped)
+        manifest_bytes = zipped.read(MANIFEST)
+        custody.require(hashlib.sha256(manifest_bytes).hexdigest() == manifest_sha,
+                        "Downloaded package manifest differs from the executed extraction")
+        identity = json.loads(manifest_bytes)
+        custody.require(identity.get("source_commit") == source, "Downloaded archive has another source")
+        inventory = identity.get("files_sha256")
+        custody.require(isinstance(inventory, dict) and inventory and MANIFEST not in inventory,
+                        "Downloaded archive lacks a complete payload inventory")
+        actual = {entry.filename for entry in zipped.infolist() if not entry.is_dir()}
+        custody.require(actual == set(inventory) | {MANIFEST},
+                        "Downloaded archive member inventory differs from its manifest")
+        payload_bytes = 0
+        for name, expected in inventory.items():
+            with zipped.open(name) as member:
+                observed = hashlib.file_digest(member, "sha256").hexdigest()
+            custody.require(observed == expected, "Downloaded archive payload changed: " + name)
+            payload_bytes += zipped.getinfo(name).file_size
+    return {"schema": "cybersand.megaflora-performance.archive-revalidation.v1", "status": "passed",
+            "source_commit": source, "archive_sha256": expected_sha,
+            "package_manifest_sha256": manifest_sha, "payload_files": len(inventory),
+            "payload_bytes": payload_bytes, "all_original_members_rehashed": True}
+
+
 def independent(archive, evidence, expected_sha, source):
     custody.require(os.name == "nt", "Independent extracted delivery requires actual Windows")
     archive, evidence = archive.resolve(), evidence.resolve()
@@ -246,6 +282,8 @@ def independent(archive, evidence, expected_sha, source):
             candidate = custody.verify(package / "source", package / "qualification/candidate", "windows")
             performance_app.verify_execution(package / "source", evidence / "mature-application", candidate,
                                              custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+            report["archive_revalidation"] = verify_archive_payload(
+                archive, expected_sha, source, report["package_manifest_sha256"])
             report.update(status="passed", fresh_extraction_path_contains_spaces=True, unrelated_working_directory=True,
                 shipped_launcher_natural_shutdown=True, botanical_execution_sha256=custody.sha(evidence / "botanical/execution.json"),
                 native_comparison_sha256=custody.sha(evidence / "native-comparison/report.json"),
