@@ -258,3 +258,15 @@ aircraft in centre-sampled and spatially sampled shear, checks the resulting
 trajectory difference, and verifies each applied velocity/rotation increment
 against `F * dt / mass` and `torque * dt / inertia`. This is evidence of actual
 local-air force integration, not a calibrated flight-handling claim.
+
+The native material-flight suite also flies the stock ZEPHYR airframe/profile
+through matched calm, finite propagated gust, coherent thermal and downdraft
+fields using the same local-surface seam. All cases use zero propulsion and zero
+translation assistance. It checks distinct surface wind samples, the thermal and
+downdraft altitude consequences, finite gust retirement and continued physical
+trajectory effects. Separate native edits exercise linkage loss with retained
+tail material, root loss with an attached skin bridge, partial/full propulsion
+loss and progressive recoverable wing damage. Those fixtures preserve removed
+cells in the native outbox and qualify reconstruction of functional observations.
+They do not qualify native terrain contacts, fragment adoption or owner flight
+feel, which remain the combined host's gates.

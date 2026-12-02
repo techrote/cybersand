@@ -5,6 +5,7 @@ const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
 const MassSync = preload("res://scripts/pixelflyers/mass_properties_sync.gd")
 const Catalogue = preload("res://scripts/pixelflyers/catalogue.gd")
+const WindLab = preload("res://scripts/atmosphere_lab/wind_field.gd")
 const DT: float = 1.0 / 60.0
 var failures: Array[String] = []
 var assertions: int = 0
@@ -449,6 +450,76 @@ func recoverable_native_damage() -> Dictionary:
 	return result
 
 
+func native_glide_weather(label: String) -> Dictionary:
+	var authored: Dictionary = Catalogue.initial_state("pxf_zephyr")
+	var structure := Structure.new()
+	check(structure.restore(authored.structure).accepted, "stock native ZEPHYR restores for " + label)
+	var body: RigidBody2D = body_fixture(structure.snapshot())
+	PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(Catalogue.record("pxf_zephyr").speed, 0.0))
+	var model := Flight.new()
+	check(model.configure(authored.flight), "stock ZEPHYR flight profile retained for " + label)
+	var field := Atmosphere.new()
+	var weather: Dictionary = Atmosphere.preset("lab_clear", Vector2(4096.0, 2048.0))
+	weather.reference_y = 100.0
+	weather.minimum_density = 1.0
+	weather.density_scale_height = 1000000.0
+	if label in ["thermal", "downdraft"]:
+		weather.lab_primitives = [WindLab.make_primitive(label, Vector2(1100.0, 400.0), Vector2(1100.0, 1200.0), 65.0, label)]
+	elif label == "finite_gust":
+		var gust: Dictionary = WindLab.make_primitive("gust", Vector2(900.0, 200.0), Vector2(450.0, 600.0), 45.0, "traversed_gust")
+		gust.direction = [-1.0, 0.0]
+		gust.propagation = [-30.0, 0.0]
+		gust.lifetime_ticks = 180
+		weather.lab_primitives = [gust]
+	check(field.configure(weather), "coherent weather fixture admits for " + label)
+	var trace: Array = []
+	var atmosphere_times: Array[int] = []
+	var force_times: Array[int] = []
+	var max_wind: float = 0.0
+	var max_local_difference: float = 0.0
+	var peak_angle_error: float = 0.0
+	var current: Dictionary = observe(body)
+	var forces: Dictionary = {}
+	var sampled: Dictionary = {}
+	for tick: int in range(600):
+		var atmosphere_start: int = Time.get_ticks_usec()
+		sampled = field.sample(current.position, tick * DT)
+		sampled["surface_samples"] = []
+		for point: Dictionary in model.sampling_points(current, structure.mechanical_state()):
+			var local: Dictionary = field.sample(point.position, tick * DT)
+			local["id"] = point.id
+			sampled.surface_samples.append(local)
+		atmosphere_times.append(Time.get_ticks_usec() - atmosphere_start)
+		check(sampled.surface_samples.size() == 2, "stock distributed glider queries exactly two aerodynamic regions")
+		forces = model.advance(current, {"glide": true, "assistance": "glide"}, sampled, DT, structure.mechanical_state())
+		check(forces.valid and forces.thrust == Vector2.ZERO and forces.assistance_force == Vector2.ZERO,
+			"weather acts through actual unpowered aerodynamic forces")
+		force_times.append(int(forces.aerodynamic_usec))
+		max_wind = maxf(max_wind, Vector2(sampled.wind).length())
+		max_local_difference = maxf(max_local_difference, Vector2(forces.surfaces[0].wind).distance_to(forces.surfaces[1].wind))
+		current = step_native_flight(body, forces)
+		peak_angle_error = maxf(peak_angle_error, absf(wrapf(float(current.angle) + 0.1, -PI, PI)))
+		if tick % 60 == 59:
+			trace.append({"tick": tick + 1, "state": current.duplicate(true), "wind": sampled.wind,
+				"lift": forces.lift, "drag": forces.drag, "control_scale": forces.assistance_control_scale})
+	check(Vector2(current.position).x > 800.0 and peak_angle_error < 0.7,
+		"stock unpowered glider traverses coherent weather with bounded physical attitude")
+	if label != "calm":
+		check(max_wind > 5.0 and max_local_difference > 0.01, "actual trajectory traverses a spatially varying atmospheric structure")
+	if label == "finite_gust":
+		check(Vector2(sampled.wind).length() < 0.0001, "finite propagated gust has retired by end of flight")
+	atmosphere_times.sort()
+	force_times.sort()
+	var result: Dictionary = {"case": "native_glide_" + label, "steps": 600, "semantic_seconds": 10.0,
+		"end": current, "max_wind": max_wind, "max_surface_wind_difference": max_local_difference,
+		"peak_target_angle_error": peak_angle_error, "trace": trace, "weather": weather,
+		"atmosphere_and_points_usec": {"p50": atmosphere_times[300], "p95": atmosphere_times[569], "p99": atmosphere_times[593]},
+		"force_usec": {"p50": force_times[300], "p95": force_times[569], "p99": force_times[593]},
+		"scope": "same stock native ZEPHYR airframe/profile and initial motion; actual spatial donor wind plus torque-only glide assistance; no native World/rendering or owner-PC performance claim"}
+	body.free()
+	return result
+
+
 func test_native_control_proxy() -> void:
 	var structure: RefCounted = structure_fixture()
 	var before: Dictionary = structure.mechanical_state()
@@ -514,6 +585,17 @@ func run() -> void:
 		cases.append(topology_flight_case(specimen.id, specimen.cut))
 	await process_frame
 	cases.append(recoverable_native_damage())
+	var glide_weather: Dictionary = {}
+	for label: String in ["calm", "thermal", "downdraft", "finite_gust"]:
+		await process_frame
+		glide_weather[label] = native_glide_weather(label)
+		cases.append(glide_weather[label])
+	check(Vector2(glide_weather.thermal.end.position).y < Vector2(glide_weather.calm.end.position).y - 100.0,
+		"coherent thermal improves actual stock-glider altitude versus matched calm route")
+	check(Vector2(glide_weather.downdraft.end.position).y > Vector2(glide_weather.calm.end.position).y + 100.0,
+		"coherent downdraft worsens actual stock-glider altitude versus matched calm route")
+	check(Vector2(glide_weather.finite_gust.end.position).distance_to(glide_weather.calm.end.position) > 10.0,
+		"finite gust leaves an observable physical trajectory consequence after retiring")
 	root_owner.free()
 	var report: Dictionary = {"suite": "pixelflyers_native_material_flight", "engine": Engine.get_version_info().string,
 		"physics_engine": "Rapier2D", "assertions": assertions, "failures": failures, "passed": failures.is_empty(), "cases": cases,
