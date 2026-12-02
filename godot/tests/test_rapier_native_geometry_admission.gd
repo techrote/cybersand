@@ -107,5 +107,5 @@ func run() -> void:
 					check(native.get_tick_index() == 0 and not native.has_failed(), label + ": no hidden native integration")
 					records.append({"case":label, "accepted":accepted})
 	invalid_controls()
-	print("RAPIER_NATIVE_GEOMETRY_ADMISSION ", JSON.stringify({"checks":checks, "failures":failures, "records":records}))
+	print("RAPIER_NATIVE_GEOMETRY_ADMISSION ", JSON.stringify({"ok":failures.is_empty(), "checks":checks, "failures":failures, "records":records}))
 	quit(0 if failures.is_empty() else 1)
