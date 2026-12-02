@@ -1,0 +1,132 @@
+{
+  "status": "retained_failed_development_witness",
+  "scope": "All native support forwarded into existing TerrainLab while finite-pad frame eligibility still excluded hard clay/snow. Native quantities conserved; the actual supported route failed.",
+  "original_log_sha256": "01213b822a0b6c6ab776dead4ee74613ee67f1ce8cd60ec0cdab8de92fab9c6f",
+  "original_completion": {
+    "checks": 58,
+    "failures": [
+      "matched actual route outcome finite_footprint"
+    ],
+    "godot": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "observations": [
+      {
+        "case": "native_surface_frame_admission",
+        "finite_footprint": {
+          "density": 1600,
+          "displaceable": true,
+          "friction": 0.62,
+          "hit": true,
+          "material_id": 2,
+          "native_granular_bearing": true,
+          "normal": "(-0.384616, -0.923077)",
+          "position": "(80.0, 74.0)",
+          "samples": 69,
+          "semantics": "native_support_witness_model_friction_and_support",
+          "source": "cellular",
+          "support": 0.72,
+          "velocity": "(0.0, 0.0)"
+        },
+        "ledge": {
+          "density": 1600,
+          "displaceable": true,
+          "friction": 0.62,
+          "hit": true,
+          "material_id": 2,
+          "native_granular_bearing": true,
+          "normal": "(-0.707107, -0.707107)",
+          "position": "(149.5, 64.0)",
+          "samples": 29,
+          "semantics": "native_support_witness_model_friction_and_support",
+          "source": "cellular",
+          "support": 0.72,
+          "velocity": "(0.0, 0.0)"
+        },
+        "native_queries": 7,
+        "raw_ramp": {
+          "density": 1600,
+          "displaceable": true,
+          "friction": 0.62,
+          "hit": true,
+          "material_id": 2,
+          "native_granular_bearing": true,
+          "normal": "(0.0, -1.0)",
+          "position": "(80.0, 74.0)",
+          "samples": 69,
+          "semantics": "native_support_witness_model_friction_and_support",
+          "support": 0.72
+        },
+        "refined_frames": 1,
+        "wall": {
+          "density": 1600,
+          "displaceable": true,
+          "friction": 0.62,
+          "hit": true,
+          "material_id": 2,
+          "native_granular_bearing": true,
+          "normal": "(-1.0, 0.0)",
+          "position": "(113.0, 64.0)",
+          "samples": 19,
+          "semantics": "native_support_witness_model_friction_and_support",
+          "source": "cellular",
+          "support": 0.72,
+          "velocity": "(0.0, 0.0)"
+        }
+      },
+      {
+        "case": "cell_corner_negative",
+        "conservative": true,
+        "controls": "90 braked turns; full drive; Pump from x320 through x500; no paint or teleport",
+        "finish": "(161.2353, 726.5236)",
+        "fitted_frames": 0,
+        "maximum_examined": 16497,
+        "maximum_queries": 4,
+        "maximum_x": 162.047607421875,
+        "moved": 58,
+        "peak_pitch": 0.112983301281929,
+        "ticks": 1890
+      },
+      {
+        "case": "finite_footprint",
+        "conservative": true,
+        "controls": "90 braked turns; full drive; Pump from x320 through x500; no paint or teleport",
+        "finish": "(161.2353, 726.5236)",
+        "fitted_frames": 0,
+        "maximum_examined": 16497,
+        "maximum_queries": 4,
+        "maximum_x": 162.047607421875,
+        "moved": 58,
+        "peak_pitch": 0.112983301281929,
+        "ticks": 1890
+      }
+    ],
+    "physical_owner_acceptance": false,
+    "schema_version": 1,
+    "semantic_steps": 3780,
+    "source_files_sha256": {
+      "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "58799de03d030e523e02a6389b691c31ce6fc39e8869961486220c4714b71aa8",
+      "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+      "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "a83b31add8c8458ee9e5bab6e7eac1d3d67280920756fe5da1b7685da63f6635",
+      "scripts/pixeltanks/pixeltanks_expedition.gd": "0f893b5991fee4219d67af52c347f2a3f7123f52f259ee7f9e6e7cf65918fca5",
+      "scripts/pixeltanks/pixeltanks_runtime.gd": "2d4b73cf24c7e296e7eef149273412a44058142f5b79980a5c8e18846d3d3038",
+      "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+      "scripts/pixeltanks/pixeltanks_vehicle.gd": "c2aa61ed9c7206a170b5e3367c603201c4999b232a5a5ab4c3bccd68bf599a29",
+      "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "f621e0af9935638905e4d53126c10952e5d0490f23af5032b2f67c605c86bd3a",
+      "tests/pixeltanks/test_mechanogenesis_surface_frames.gd": "02f8a0baa72b64c546ddfa7bd13c5b7364076e3a77c66eea0630d1189c3d03da",
+      "track_lab/models/raycast_track.gd": "51cafeb083e76bc0bd9d70e47ef03d0ac9342e48a2f6dfda0052010e26acc8d8"
+    }
+  },
+  "diagnostics": [
+    "ERROR: matched actual route outcome finite_footprint"
+  ]
+}

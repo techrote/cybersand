@@ -152,7 +152,7 @@ func apply_raycast_contacts(rows: Array[Dictionary], expected_tick: int, tools_i
 		# A geometric contact, including a hull-bearing-suppressed witness,
 		# cannot prove that the soil is unloaded.
 		if bool(row.get("geometric_contact",false)): unloaded = false
-		var soil: bool = native_support and bool(row.get("displaceable",false))
+		var soil: bool = native_support
 		var point: Vector2 = row.position
 		var tangent: Vector2 = row.tangent
 		var footprint: Vector2 = row.footprint
@@ -182,7 +182,10 @@ func apply_raycast_fleet(members: Array[Dictionary], expected_tick: int, tools_i
 		if rows.size()<4 or rows.size()>12 or rows.size()%2!=0:
 			return {"ok":false,"reason":"incomplete_raycast_station_rows"}
 		for row: Dictionary in rows:
-			var soil: bool = bool(row.get("native_support",false)) and bool(row.get("displaceable",false))
+			# Native tuple classification owns bearing/history admission. Cargo
+			# eligibility is not a soil gate: rock/Ice stay rigid; admitted hard
+			# snow/clay retain their qualified native response and dirty updates.
+			var soil: bool = bool(row.get("native_support",false))
 			var point: Vector2 = row.position
 			var tangent: Vector2 = row.tangent
 			var footprint: Vector2 = row.footprint
