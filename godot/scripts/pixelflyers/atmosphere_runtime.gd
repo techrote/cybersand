@@ -51,7 +51,7 @@ func configure(candidate: Dictionary, extent: Vector2 = Vector2(8192, 1024),
 	if not restored.is_empty():
 		var problem: String = validate_snapshot(restored)
 		if not problem.is_empty(): return _refuse(problem)
-		if not StateValues.equivalent(restored.configuration,accepted) or Vector2(float(restored.world_size[0]), float(restored.world_size[1])) != extent:
+		if not StateValues.equivalent(Air.canonical_configuration(restored.configuration),accepted) or Vector2(float(restored.world_size[0]), float(restored.world_size[1])) != extent:
 			return _refuse("weather restore configuration or extent does not match prepared world")
 		next_seconds = float(restored.seconds)
 		focus = Vector2(float(restored.focus[0]), float(restored.focus[1]))

@@ -1,6 +1,8 @@
 extends SceneTree
 const Runtime = preload("res://scripts/pixelflyers/atmosphere_runtime.gd")
 const Air = preload("res://scripts/pixelflyers/atmosphere.gd")
+const Wind = preload("res://scripts/atmosphere_lab/wind_field.gd")
+const StateValues = preload("res://scripts/atmosphere_lab/state_values.gd")
 const DT: float = 1.0/60.0
 var checks: int = 0
 var failures: Array[String] = []
@@ -24,6 +26,7 @@ func close_particles(a: Array, b: Array) -> bool:
 	return true
 
 func run() -> void:
+	spatial_configuration_round_trip()
 	var original = Runtime.new()
 	check(original.configure(Air.preset("thermal_frontier"),Vector2(8192,1024),Vector2(1200,500)),"live weather configures")
 	check(original.submit_event({"id":"fire:continuity","kind":"fire","position":Vector2(1200,500),"radius":24.0,"intensity":0.8,"duration_ticks":180}).complete,"live finite thermal and smoke admitted")
@@ -33,7 +36,7 @@ func run() -> void:
 	check(original.emit({"id":"late-thermal","kind":"thermal","center":[1230.0,500.0],"radius":[55.0,120.0],"strength":42.0,"lifetime_ticks":120}).accepted,"new finite source marks transport cache dirty")
 	var before: Dictionary = original.snapshot()
 	check(before.regional_state.cache_dirty,"snapshot includes pending cache refresh")
-	var encoded: String = JSON.stringify(before)
+	var encoded: String = JSON.stringify(before,"",true,true)
 	var decoded: Variant = JSON.parse_string(encoded)
 	check(Runtime.validate_snapshot(decoded).is_empty(),"JSON-safe state validates without constructing grids: " + Runtime.validate_snapshot(decoded))
 	var reopened = Runtime.new()
@@ -89,3 +92,23 @@ func run() -> void:
 		"scope":"same-runtime retained local weather; evicted remote state absent; native thermodynamics/material state unaffected"}
 	print("PIXELFLYERS_WEATHER_CONTINUITY_RESULT " + JSON.stringify({"assertions":checks,"failures":failures,"measurements":measurements}))
 	quit(0 if failures.is_empty() else 1)
+
+func spatial_configuration_round_trip() -> void:
+	var config: Dictionary = Air.preset("expedition",Vector2(1024,512))
+	# A real float32 position loses one float64 ULP in engine JSON parsing.
+	# The donor already samples its Vector2 value: retain that physical value.
+	config.lab_primitives[2].center[0] = 245.75999450683594
+	var reference = Wind.new()
+	check(reference.configure(Air._lab_config(config)),"raw authored donor reference configures")
+	var live = Runtime.new()
+	check(live.configure(config,Vector2(1024,512),Vector2(300,300)),"spatial canonical configuration accepted")
+	var before: Dictionary = live.snapshot()
+	var decoded: Variant = JSON.parse_string(JSON.stringify(before,"",true,true))
+	var restored = Runtime.new()
+	check(restored.restore(decoded),"full precision spatial JSON state reconstructs")
+	check(StateValues.equivalent(before,restored.snapshot()),"entire accepted snapshot exactly equivalent after spatial reconstruction")
+	for at_tick: int in [0,1,17,30,59,120,360]:
+		for point: Vector2 in [Vector2(100,100),Vector2(245.76,256),Vector2(500,300),Vector2(900,100)]:
+			var expected: Vector2 = reference.velocity(point,at_tick)
+			check(live.air.velocity(point,float(at_tick)/30.0)==expected,"canonical storage leaves actual donor vector samples unchanged")
+			check(restored.air.velocity(point,float(at_tick)/30.0)==expected,"reconstructed field matches actual spatial sampling exactly")

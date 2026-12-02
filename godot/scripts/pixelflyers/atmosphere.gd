@@ -86,6 +86,7 @@ func configure(candidate: Dictionary) -> bool:
 	last_error = validate(value)
 	if not last_error.is_empty():
 		return false
+	value = canonical_configuration(value)
 	var candidate_field: Variant = null
 	if value.has("lab_primitives"):
 		candidate_field = WindLab.new()
@@ -99,6 +100,19 @@ func configure(candidate: Dictionary) -> bool:
 
 func configuration() -> Dictionary:
 	return _config.duplicate(true)
+
+
+static func canonical_configuration(value: Dictionary) -> Dictionary:
+	# These authored primitive arrays are always compiled to Vector2 before
+	# they affect a sample. Store that same physical precision so JSON parsing
+	# cannot leave a different unused float64 spelling of a float32 position.
+	# Scalar coefficients and the legacy field remain untouched.
+	var result: Dictionary = value.duplicate(true)
+	for primitive: Dictionary in result.get("lab_primitives", []):
+		for key: String in ["center", "radius", "direction", "propagation"]:
+			var point: Vector2 = _vector(primitive[key])
+			primitive[key] = [float(point.x), float(point.y)]
+	return result
 
 
 static func validate(value: Dictionary) -> String:

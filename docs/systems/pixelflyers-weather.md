@@ -142,3 +142,17 @@ matched performance improvement. Ordinary capacity remains 512 puffs.
 `test_weather_view.gd` checks camera/content mapping, padded texture reuse, zoom
 refresh, visibility and lifetime cleanup without advancing weather. It uses the
 headless engine, so pixel appearance remains a rendered-application gate.
+
+### Ordinary-save precision correction
+
+The combined Workbench reconstruction exposed two representation differences:
+default JSON serialization truncated tiny retained heat values, and one authored
+primitive coordinate parsed one float64 ULP away from the original float32
+`Vector2` value. The host manifest must serialize full precision. Atmosphere
+configuration now canonicalizes only authored Wind Lab primitive vector arrays
+to the exact `Vector2` precision already used by donor sampling; scalar
+coefficients and legacy field settings retain their previous precision. Restore
+compares those canonical spatial values with no numeric tolerance. The focused
+regression proves exact accepted snapshot equivalence and unchanged actual donor
+wind samples across 28 point/time pairs. This is representation repair, not a
+relaxed physical continuation gate.
