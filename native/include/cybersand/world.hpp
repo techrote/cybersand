@@ -1,5 +1,19 @@
 #pragma once
 
+// Selected exact botanical certificate. Keep this definition in the public
+// World header so the library and every caller use the same private layout.
+// The explicit opt-out is a matched-control build, not a different cell format.
+#if defined(CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#error Conflicting botanical cache enable and disable definitions.
+#endif
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE) && !defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#define CYBERSAND_BOTANICAL_NOOP_CACHE 1
+#endif
+#if !defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && \
+    (defined(CYBERSAND_BOTANICAL_NOOP_CENSUS) || defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE))
+#error Botanical cache diagnostics require the botanical cache to be enabled.
+#endif
+
 #include "cybersand/material.hpp"
 #include "cybersand/native_work_profile.hpp"
 #include "cybersand/physics_diagnostics.hpp"
