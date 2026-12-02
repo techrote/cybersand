@@ -125,8 +125,11 @@ python3 research/rapier-backend-repair-001/production_run.py \
 `--variant boundary-repair` preserves valid natural negative product results
 while failing on incomplete execution, diagnostics, or invalid controls.
 The production variant additionally requires all 96 mass and 12 query processes
-to pass. The 20 CCD applicability processes remain separately visible. Worker
-configuration is not evidence that those workers performed useful solver work.
+to pass. The 20 CCD applicability processes remain separately visible. The
+selected addon computes its own pool size from performance-core count and does
+not read `GODOT_RAPIER_NUM_THREADS`. The preserved labels 1/4 identify repeated
+processes; they do not establish different Rapier worker counts or actual solver
+work. Native World worker configuration in coupled campaigns is separate.
 
 `rapier-build.json` records exact build-source/tree, patch identities, compiler,
 engine, library, and both core and cooperative-join receipts. The supplemental
@@ -186,8 +189,9 @@ source. Deliberate input drift must refuse execution. It retains raw process-tre
 RSS, per-thread CPU samples, phase distributions, and post-retirement slopes.
 These descriptive observations have no arbitrary leak threshold and are not
 throughput results; allocator retention and shared-page accounting remain
-possible explanations. Configured or present threads do not establish solver
-participation.
+possible explanations. The worker argument preserves a request label, not a
+supported selected-addon setting. Present threads or sampled CPU progress do
+not establish useful solver participation.
 
 `resource-donor-consumption.json` records the intact completed Linux and Windows
 donor resource campaigns from run 46792623677. Each had 112 instrumented coupled

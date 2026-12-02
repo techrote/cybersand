@@ -96,7 +96,8 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--variant", choices=("boundary-repair", "production-repair"), required=True)
     p.add_argument("--repeat", type=int, default=2)
-    p.add_argument("--workers", default="1,4")
+    p.add_argument("--workers", default="1,4",
+                   help="Retained request labels; the selected addon chooses its pool automatically and ignores this environment request")
     p.add_argument("--only")
     args = p.parse_args()
     args.godot, args.library, args.output = [x.resolve() for x in (args.godot, args.library, args.output)]
@@ -112,8 +113,10 @@ def main():
         p.error("No selected cases")
     report = {"schema": "rapier-production-backend/v1", "variant": args.variant, "started_utc": datetime.now(timezone.utc).isoformat(),
               "host": platform.platform(), "engine_sha256": sha(args.godot), "library_sha256": sha(args.library),
+              "requested_worker_labels": workers,
+              "rapier_worker_policy": "Selected addon 0.35.2 computes its pool from performance-core count; GODOT_RAPIER_NUM_THREADS is not consumed. Labels identify repeated processes, not controlled solver pool sizes.",
               "source_sha256": {n: sha(HERE / n) for n in ("probe.gd", "production_probe.gd", "production_run.py", "project.godot", "backend.gdextension")},
-              "rows": [], "scope": "Real isolated Godot; configured workers do not establish actual solver participation"}
+              "rows": [], "scope": "Real isolated Godot; worker request labels are repetitions, not worker-count or solver-participation qualification"}
     with tempfile.TemporaryDirectory(prefix="rapier-production-boundaries-") as td:
         project = Path(td)
         for name in ("project.godot", "production_probe.gd", "backend.gdextension"):
