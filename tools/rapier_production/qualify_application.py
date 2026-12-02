@@ -36,6 +36,7 @@ CASES = [
     ('configuration-capture', 'test_rapier_production_configuration.gd', 'RAPIER_PRODUCTION_CONFIGURATION_TEST', False),
     ('publication-frontier', 'test_rapier_publication_frontier.gd', 'RAPIER_PUBLICATION_FRONTIER', False),
     ('production-evaluator', 'test_rapier_production_evaluator.gd', 'RAPIER_PRODUCTION_EVALUATOR_TEST', False),
+    ('evaluator-retirement', 'test_rapier_evaluator_retirement.gd', 'RAPIER_EVALUATOR_RETIREMENT_TEST', False),
     ('native-application-points', 'test_rapier_native_application_points.gd', 'RAPIER_NATIVE_APPLICATION_POINTS', True),
     ('native-geometry-admission', 'test_rapier_native_geometry_admission.gd', 'RAPIER_NATIVE_GEOMETRY_ADMISSION', True),
     ('native-com-response', 'test_rapier_production_native_com.gd', 'RAPIER_PRODUCTION_NATIVE_COM_TEST', True),
