@@ -23,7 +23,7 @@ Current source qualification and independent extracted-package execution are in 
 | Chemistry [#850](https://github.com/techrote/cybersand/pull/850) | 58fd48665d9af24c09a448087f8ab44a20047f3c | Merged with original history. |
 | Dynamics [#852](https://github.com/techrote/cybersand/pull/852) | 9698891ebf902cbacf8adff538f3752b347084d0 | Merged with original evidence. |
 | Historical common anchor | bd00a3f9565815027477b959856a250280bd449f | Complete changed-file sets reviewed; donor sets had no overlap. |
-| Combined donor baseline | 591a2f5a46cf7eb5e3942278434dad27cb781c71 | Both donor histories retained through explicit integration merges. |
+| Combined donor baseline | 6c98b1d57f7838319f9abc2add14682c443174ce | Both donor histories retained through explicit integration merges. |
 
 The selected backend remains under [#825](https://github.com/techrote/cybersand/pull/825) authority. [#856](https://github.com/techrote/cybersand/pull/856), [#854](https://github.com/techrote/cybersand/pull/854) and [#859](https://github.com/techrote/cybersand/pull/859) were inspected; their feature branches are not absorbed. New native inputs require fresh builds.
 
@@ -76,3 +76,7 @@ The current request requires complete fresh Linux/Windows native and graphical c
 | Physical owner evaluation | Pending explicit Windows 11 / Ryzen 5600X / TITAN RTX acceptance at 1920×1080. Hosted graphics do not establish physical feel or throughput. |
 
 The definitive delivered archive and exact final campaign identities are recorded after independent verification. Preserve original failures and historical evaluator custody throughout.
+
+## Publication identity
+
+The connected repository API published the ordered implementation history with provider commit metadata. The [publication map](publication-map.json) records every original local commit, published commit, identical tree and ordered parent. It retains both original donor parents. Local execution receipts keep their original source IDs; final hosted builds use the exact published source. Only new admission and Lava-transition ancestry pins are bound to published IDs. No historical qualified checkpoint or old receipt was rewritten.

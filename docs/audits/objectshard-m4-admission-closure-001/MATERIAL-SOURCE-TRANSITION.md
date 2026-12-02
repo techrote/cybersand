@@ -16,7 +16,7 @@ The owner authorized cumulative ObjectShard admission work, including a narrow a
 | --- | --- |
 | Protected path | native/src/world.cpp |
 | Previous admitted LF SHA-256 | 3a0042d9022424880e1d15d30dfb8cda91696cd089cbfe48c90e2d3454cb571a |
-| Reviewed source retained in principal history | 779d064f3987b1d8fc76f167002e00994d16462b |
+| Reviewed source retained in principal history | 343e9dd9f0aec44680214abbf9a2197076da9ab7 |
 | Reviewed LF SHA-256 | e1fb45acdacad861800e66efb2b37a6a10396823c99ad23fe80d5e13716938bf |
 
 The complete diff from the previously admitted World bytes comprises four observation-window invalidations widened from Acid to Acid plus Lava, and an eight-line observation hook in the existing Lava kernel. The kernel still selects the same Moore neighbour, performs ordinary native ignition first, and then performs its existing movement in its existing order. Only an unsuccessful ignition against an installed mutable ownership mask can offer the already-selected event to ObjectShard.

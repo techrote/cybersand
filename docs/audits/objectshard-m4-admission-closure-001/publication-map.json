@@ -1,0 +1,258 @@
+{
+  "schema": "objectshard-m4-git-publication-map-v1",
+  "reason": "The executor has read-only Git transport; the authorized connected GitHub Git-data API publishes commits with provider metadata.",
+  "invariants": [
+    "Every published tree SHA equals its original local tree SHA.",
+    "Ordered donor parents are retained; new parents are mapped in order.",
+    "Original local execution source IDs and receipts are not rewritten.",
+    "The existing admission ref is advanced with an expected-head lease; main is not changed."
+  ],
+  "entries": [
+    {
+      "local_commit": "60f5f906301122e9e1d49f3a1e6d12bc42caa8ea",
+      "published_commit": "da15349af5c7df45a294be33812c15d194e4522d",
+      "tree": "7b0267cbe649bea6a2ebb5c44b8a3e62f8f8f7ad",
+      "local_parents": [
+        "3e4ef5cc20745ab0ae41e1276fba8185327bebce",
+        "58fd48665d9af24c09a448087f8ab44a20047f3c"
+      ],
+      "published_parents": [
+        "3e4ef5cc20745ab0ae41e1276fba8185327bebce",
+        "58fd48665d9af24c09a448087f8ab44a20047f3c"
+      ]
+    },
+    {
+      "local_commit": "591a2f5a46cf7eb5e3942278434dad27cb781c71",
+      "published_commit": "6c98b1d57f7838319f9abc2add14682c443174ce",
+      "tree": "334993bb196312da067f637f12c3ee814549c1fe",
+      "local_parents": [
+        "60f5f906301122e9e1d49f3a1e6d12bc42caa8ea",
+        "9698891ebf902cbacf8adff538f3752b347084d0"
+      ],
+      "published_parents": [
+        "da15349af5c7df45a294be33812c15d194e4522d",
+        "9698891ebf902cbacf8adff538f3752b347084d0"
+      ]
+    },
+    {
+      "local_commit": "8cfb57d971aba6691b42759653cd272bf81134ac",
+      "published_commit": "c688186fff6ef1c323497bf058a06f69c9fe9b42",
+      "tree": "3548e23eb21f3613088008c2e3d23330f0523be1",
+      "local_parents": [
+        "591a2f5a46cf7eb5e3942278434dad27cb781c71"
+      ],
+      "published_parents": [
+        "6c98b1d57f7838319f9abc2add14682c443174ce"
+      ]
+    },
+    {
+      "local_commit": "1cb6abf04b2742a30aa1b1c3fc664d0d16e45d00",
+      "published_commit": "cc58bcb2c3b581b1a8a27c8fb15d819ef07e1663",
+      "tree": "03004f3f6f573a16f2eb05823f689f227c2f3e44",
+      "local_parents": [
+        "8cfb57d971aba6691b42759653cd272bf81134ac"
+      ],
+      "published_parents": [
+        "c688186fff6ef1c323497bf058a06f69c9fe9b42"
+      ]
+    },
+    {
+      "local_commit": "b9251c67d01ea75c1b43b82703c6e6736f0a0d7d",
+      "published_commit": "49fe423df9e8a0966b2610607eac747c9d65f89d",
+      "tree": "c7ac7480234900cfd2bd8c5c0f7e88346340ba7d",
+      "local_parents": [
+        "1cb6abf04b2742a30aa1b1c3fc664d0d16e45d00"
+      ],
+      "published_parents": [
+        "cc58bcb2c3b581b1a8a27c8fb15d819ef07e1663"
+      ]
+    },
+    {
+      "local_commit": "9ea7e75f9fe65f5e425b21171e0f47dc93f79f03",
+      "published_commit": "44d8a29d6fedaef752d51f1eb313f4b6e89fa941",
+      "tree": "799e7cf012ec3ed22441a94701a45e642de38f03",
+      "local_parents": [
+        "b9251c67d01ea75c1b43b82703c6e6736f0a0d7d"
+      ],
+      "published_parents": [
+        "49fe423df9e8a0966b2610607eac747c9d65f89d"
+      ]
+    },
+    {
+      "local_commit": "48738f55924a5910ea70ac88563a2bb8ced2fec3",
+      "published_commit": "f9dec7a9421f2d0a71616bf5199591cb0fb589da",
+      "tree": "30cf1b6ce5b0fbc3fac3830a95e0bdf2e5522721",
+      "local_parents": [
+        "9ea7e75f9fe65f5e425b21171e0f47dc93f79f03"
+      ],
+      "published_parents": [
+        "44d8a29d6fedaef752d51f1eb313f4b6e89fa941"
+      ]
+    },
+    {
+      "local_commit": "779d064f3987b1d8fc76f167002e00994d16462b",
+      "published_commit": "343e9dd9f0aec44680214abbf9a2197076da9ab7",
+      "tree": "65ce390f8cf77b25f2726f6d32883e9d90df33be",
+      "local_parents": [
+        "48738f55924a5910ea70ac88563a2bb8ced2fec3"
+      ],
+      "published_parents": [
+        "f9dec7a9421f2d0a71616bf5199591cb0fb589da"
+      ]
+    },
+    {
+      "local_commit": "a7285e8a594f71c8efb3d3b89d418fbcdef1c134",
+      "published_commit": "1d057ec7dabb6ea72ca4c916e6e83b44329a2525",
+      "tree": "9b1e1b95e02927774f49a91622b7de722b7868c6",
+      "local_parents": [
+        "779d064f3987b1d8fc76f167002e00994d16462b"
+      ],
+      "published_parents": [
+        "343e9dd9f0aec44680214abbf9a2197076da9ab7"
+      ]
+    },
+    {
+      "local_commit": "66c392e8f9983320a79d94e6118c7dad82adc68f",
+      "published_commit": "fe928100399a0201997709007709287f70e92554",
+      "tree": "cbf8078a33cfbfeebdcf44a01a5fdb1f19b9836b",
+      "local_parents": [
+        "a7285e8a594f71c8efb3d3b89d418fbcdef1c134"
+      ],
+      "published_parents": [
+        "1d057ec7dabb6ea72ca4c916e6e83b44329a2525"
+      ]
+    },
+    {
+      "local_commit": "4ebf34c80dbb4382032cae4c7ccb5c2dc6f23b71",
+      "published_commit": "ddd160e3cc98a58f294c2d3eed5e108f7b0a8b41",
+      "tree": "3730a1fab72605ef852252a0b0143c9a95724f4f",
+      "local_parents": [
+        "66c392e8f9983320a79d94e6118c7dad82adc68f"
+      ],
+      "published_parents": [
+        "fe928100399a0201997709007709287f70e92554"
+      ]
+    },
+    {
+      "local_commit": "0944cda55e3251da24165544ebe9af9cd1267cd1",
+      "published_commit": "54b0dc29f36086db8a8d17bbf6cd68602f8f293c",
+      "tree": "ce898f4aa4c0791552d3a7f788a53399020f8b02",
+      "local_parents": [
+        "4ebf34c80dbb4382032cae4c7ccb5c2dc6f23b71"
+      ],
+      "published_parents": [
+        "ddd160e3cc98a58f294c2d3eed5e108f7b0a8b41"
+      ]
+    },
+    {
+      "local_commit": "a0d4d420dc397f9130fd91d7c9570f828ff3eb9b",
+      "published_commit": "424c5a4f66068251a52e76b6b5da52239518df89",
+      "tree": "55fdeab5684b26af77606cfa524cf5d1b34d7474",
+      "local_parents": [
+        "0944cda55e3251da24165544ebe9af9cd1267cd1"
+      ],
+      "published_parents": [
+        "54b0dc29f36086db8a8d17bbf6cd68602f8f293c"
+      ]
+    },
+    {
+      "local_commit": "a325f4208353523ee5e8272f7a9d5bfa26322e06",
+      "published_commit": "eeaba93e9f9f503a0f5110a244931533310d625c",
+      "tree": "01309466672b7dfdbe1eb4a4c94c8aaf27b8a6a8",
+      "local_parents": [
+        "a0d4d420dc397f9130fd91d7c9570f828ff3eb9b"
+      ],
+      "published_parents": [
+        "424c5a4f66068251a52e76b6b5da52239518df89"
+      ]
+    },
+    {
+      "local_commit": "010b15622237420ea56f4916584e349355ab7452",
+      "published_commit": "8a8228115eb9896ed11d286127aab05077d11ddb",
+      "tree": "9aabe5cfccadfb882b02e014f5a55ccf8ee83dc8",
+      "local_parents": [
+        "a325f4208353523ee5e8272f7a9d5bfa26322e06"
+      ],
+      "published_parents": [
+        "eeaba93e9f9f503a0f5110a244931533310d625c"
+      ]
+    },
+    {
+      "local_commit": "24c0fe47ebbb702853f74a04641ee2d5d0fcf45b",
+      "published_commit": "8fbed152cf55db585a1232fe5818909df6000ed5",
+      "tree": "68d4ef86bc6bc1f6470c6a6da566f2f74acf72ba",
+      "local_parents": [
+        "010b15622237420ea56f4916584e349355ab7452"
+      ],
+      "published_parents": [
+        "8a8228115eb9896ed11d286127aab05077d11ddb"
+      ]
+    },
+    {
+      "local_commit": "27278f89bb75d08f56eaf972a4bd17f34986986d",
+      "published_commit": "1e3795852fc219491091b93e6d1238a5ef42c5a7",
+      "tree": "0372c5c0a035423cafe10725cf7d73d74a9289e0",
+      "local_parents": [
+        "24c0fe47ebbb702853f74a04641ee2d5d0fcf45b"
+      ],
+      "published_parents": [
+        "8fbed152cf55db585a1232fe5818909df6000ed5"
+      ]
+    },
+    {
+      "local_commit": "e45bba8cfd14b1e1a934c29b225b0a61ed6b879f",
+      "published_commit": "d58c9d5b7685f1c2daacbda9dac34c749ec16ad2",
+      "tree": "a70c85d0b3ad1e9656c9dd014c914da5e3c6a0f0",
+      "local_parents": [
+        "27278f89bb75d08f56eaf972a4bd17f34986986d"
+      ],
+      "published_parents": [
+        "1e3795852fc219491091b93e6d1238a5ef42c5a7"
+      ]
+    },
+    {
+      "local_commit": "a72db5a9a6cdda4e7a1a5f97b9b3c3699fefbad3",
+      "published_commit": "7251d9e1d3f09188c58a42c2d8634a65c705f48d",
+      "tree": "42a437c3ea48dbc0f19602ab04d40b68fc88d5bf",
+      "local_parents": [
+        "e45bba8cfd14b1e1a934c29b225b0a61ed6b879f"
+      ],
+      "published_parents": [
+        "d58c9d5b7685f1c2daacbda9dac34c749ec16ad2"
+      ]
+    },
+    {
+      "local_commit": "7195ebe9ed5c3294aa494ac9950539150fb8232e",
+      "published_commit": "24d2b6ab0b5b857097340773b32f81be0d44c653",
+      "tree": "343fcd78526bba1dc43b61d60f24888b3c09ea0e",
+      "local_parents": [
+        "a72db5a9a6cdda4e7a1a5f97b9b3c3699fefbad3"
+      ],
+      "published_parents": [
+        "7251d9e1d3f09188c58a42c2d8634a65c705f48d"
+      ]
+    },
+    {
+      "local_commit": "dea70ee7f56ed9dd3f82c8a3ef4d6d899fc16865",
+      "published_commit": "28967472ef805ab466b4c3c07b5cdac6b7e211fe",
+      "tree": "26657d1b5e0375823d7bfd7f21e4eef1a86c8e76",
+      "local_parents": [
+        "7195ebe9ed5c3294aa494ac9950539150fb8232e"
+      ],
+      "published_parents": [
+        "24d2b6ab0b5b857097340773b32f81be0d44c653"
+      ]
+    },
+    {
+      "local_commit": "230c4747d2ffce152aa3fba68bba65f5b68270ca",
+      "published_commit": "103af0c2c1025f344f2a97cc24833701b53d6f05",
+      "tree": "3b9a5a615ba9aa92f8efc427f7ccb2b2c07d04a2",
+      "local_parents": [
+        "dea70ee7f56ed9dd3f82c8a3ef4d6d899fc16865"
+      ],
+      "published_parents": [
+        "28967472ef805ab466b4c3c07b5cdac6b7e211fe"
+      ]
+    }
+  ]
+}

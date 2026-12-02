@@ -650,7 +650,7 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
 REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
     "from_lf_sha256": "3a0042d9022424880e1d15d30dfb8cda91696cd089cbfe48c90e2d3454cb571a",
     "to_lf_sha256": "e1fb45acdacad861800e66efb2b37a6a10396823c99ad23fe80d5e13716938bf",
-    "source_commit": "779d064f3987b1d8fc76f167002e00994d16462b",
+    "source_commit": "343e9dd9f0aec44680214abbf9a2197076da9ab7",
     "record": "docs/audits/objectshard-m4-admission-closure-001/MATERIAL-SOURCE-TRANSITION.md",
     "issue": 840, "pr": 851},)
 
