@@ -32,7 +32,7 @@ def run(args, cwd, env=None, timeout=2400):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=("selected-control", "shape-repair"), required=True)
+    parser.add_argument("--variant", choices=("selected-control", "shape-repair", "ownership-repair"), required=True)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--godot", type=Path, required=True)
@@ -70,13 +70,28 @@ def main():
     patch_blob = subprocess.check_output(["git", "hash-object", str(addon_patch)], cwd=ROOT, text=True).strip()
     if patch_blob != "241a1483c1a86650e628cc2e293384231cb5614e":
         raise RuntimeError("Wrong reviewed addon patch")
-    if args.variant == "shape-repair":
+    retirement_source = source / "src/servers/rapier_physics_server_impl.rs"
+    retirement_source_blob = subprocess.check_output(["git", "hash-object", str(retirement_source)], cwd=source, text=True).strip()
+    if retirement_source_blob != "3bda2d705f0d8e81101e5d043f7465189ce12f0a":
+        raise RuntimeError("Wrong selected addon server source")
+    retirement_patch = addon_patch.parent / "addon-0.35.2-retired-object-shape-owners.patch"
+    retirement_blob = subprocess.check_output(["git", "hash-object", str(retirement_patch)], cwd=ROOT, text=True).strip()
+    if retirement_blob != "ad0026c518ba6bef8ab9bd21b2916b6461dd7d7f":
+        raise RuntimeError("Wrong reviewed retirement patch")
+    expected_changed = []
+    if args.variant in ("shape-repair", "ownership-repair"):
         run(["git", "apply", "--check", addon_patch], source)
         run(["git", "apply", addon_patch], source)
-        run(["git", "diff", "--check"], source)
-        changed = subprocess.check_output(["git", "diff", "--name-only"], cwd=source, text=True).splitlines()
-        if changed != ["src/bodies/rapier_collision_object_impl.rs"]:
-            raise RuntimeError("Unexpected addon patch scope: " + repr(changed))
+        expected_changed.append("src/bodies/rapier_collision_object_impl.rs")
+    if args.variant == "ownership-repair":
+        run(["git", "apply", "--check", retirement_patch], source)
+        run(["git", "apply", retirement_patch], source)
+        expected_changed.append("src/servers/rapier_physics_server_impl.rs")
+    run(["git", "diff", "--check"], source)
+    changed = subprocess.check_output(["git", "diff", "--name-only"], cwd=source, text=True).splitlines()
+    if changed != expected_changed:
+        raise RuntimeError("Unexpected addon patch scope: " + repr(changed))
+    retirement_source_sha = digest(retirement_source)
     shape_source_sha = digest(shape_source)
     archive = workspace / "rapier.crate"
     with urllib.request.urlopen(lock["crate_url"], timeout=60) as response:
@@ -148,10 +163,14 @@ def main():
         shutil.copy2(source / "target/release/godot_rapier.pdb", output / "godot_rapier.pdb")
     shutil.copy2(source / "Cargo.lock", output / "Cargo.lock")
     shutil.copy2(addon_patch, output / addon_patch.name)
+    shutil.copy2(retirement_patch, output / retirement_patch.name)
     manifest = {"schema_version": 1, "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "variant": args.variant, "platform": "windows" if windows else "linux", "build_inputs": lock,
                 "addon_patch_blob": patch_blob, "addon_patch_sha256": digest(addon_patch),
-                "addon_patch_applied": args.variant == "shape-repair",
+                "addon_patch_applied": args.variant in ("shape-repair", "ownership-repair"),
+                "retirement_patch_blob": retirement_blob, "retirement_patch_sha256": digest(retirement_patch),
+                "retirement_patch_applied": args.variant == "ownership-repair",
+                "retirement_base_source_blob": retirement_source_blob, "retirement_result_source_sha256": retirement_source_sha,
                 "addon_base_source_blob": source_blob, "addon_result_source_sha256": shape_source_sha,
                 "build_lock_sha256": digest(LOCK), "upstream_cargo_lock_sha256": hashlib.sha256(upstream_lock.encode()).hexdigest(),
                 "resolved_cargo_lock_sha256": digest(source / "Cargo.lock"), "join_source_sha256": digest(join),

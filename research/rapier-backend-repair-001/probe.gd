@@ -34,6 +34,7 @@ func run() -> void:
 		"query_one_way_child": result = query_one_way_child()
 		"ghost_collision": result = ghost_collision()
 		"replacement_resource": result = replacement_resource()
+		"owner_retirement": result = owner_retirement()
 		_: failures.append("Unknown fixture case")
 	result["parameters"] = config
 	result["failures"] = failures
@@ -316,3 +317,98 @@ func replacement_resource() -> Dictionary:
 	return {"snapshots": snapshots, "replacement_attached": replacement_attached,
 		"remaining_count": remaining_count, "remaining_old": remaining_old,
 		"retirement_hits": retirement_hits}
+
+# Inspect actual serialized addon shape owner state through its existing
+# StateManager2D API; no new diagnostic API and no imported snapshot.
+func retained_owner_map(manager: Node) -> Dictionary:
+	var raw: Variant = manager.call("export_state", space, 0)
+	if not raw is String:
+		failures.append("StateManager did not return JSON")
+		return {}
+	var parsed: Variant = JSON.parse_string(raw)
+	if not parsed is Dictionary or not parsed.has("physics_objects_state"):
+		failures.append("Missing exported object state")
+		return {}
+	var maps: Array[Dictionary] = []
+	for object_state: Dictionary in parsed["physics_objects_state"].values():
+		for shape_list: Array in object_state["shape_owners"].values():
+			for shape_state: Dictionary in shape_list:
+				if shape_state.has("ShapeBase"):
+					var owner_map: Variant = shape_state["ShapeBase"]["state"]["owners"]
+					if owner_map is Dictionary:
+						maps.append(owner_map)
+	if maps.size() != 1:
+		failures.append("Expected exactly one anchored exported shape")
+		return {}
+	return maps[0]
+
+func owner_retirement() -> Dictionary:
+	make_space(0.0)
+	if not ClassDB.class_exists(&"StateManager2D"):
+		failures.append("StateManager2D unavailable")
+		return {}
+	var host := Node2D.new()
+	host.name = "OwnerCustody"
+	root.add_child(host)
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(10.0, 10.0)
+	var anchor := StaticBody2D.new()
+	anchor.name = "Anchor"
+	var child := CollisionShape2D.new()
+	child.shape = shape
+	anchor.add_child(child)
+	host.add_child(anchor)
+	PhysicsServer2D.body_set_space(anchor.get_rid(), space)
+	var manager := ClassDB.instantiate(&"StateManager2D") as Node
+	if manager == null:
+		failures.append("StateManager2D instantiation failed")
+		host.free()
+		return {}
+	host.add_child(manager)
+	manager.set("root_node", host)
+	step(1.0 / 60.0)
+	var anchor_id := str(ClassDB.class_call_static(SERVER, &"get_rapier_id", anchor.get_rid()))
+	var initial := retained_owner_map(manager)
+	var records: Array = []
+	for i in range(32):
+		var area := i % 2 != 0
+		var start := Time.get_ticks_usec()
+		var subject: RID
+		if area:
+			subject = PhysicsServer2D.area_create()
+			PhysicsServer2D.area_add_shape(subject, shape.get_rid(), Transform2D.IDENTITY, false)
+			PhysicsServer2D.area_add_shape(subject, shape.get_rid(), Transform2D(0.0, Vector2(40.0, 0.0)), true)
+			PhysicsServer2D.area_set_transform(subject, Transform2D(0.0, Vector2(0.0, 100.0)))
+			PhysicsServer2D.area_set_space(subject, space)
+		else:
+			subject = PhysicsServer2D.body_create()
+			PhysicsServer2D.body_set_mode(subject, PhysicsServer2D.BODY_MODE_STATIC)
+			PhysicsServer2D.body_add_shape(subject, shape.get_rid(), Transform2D.IDENTITY, false)
+			PhysicsServer2D.body_add_shape(subject, shape.get_rid(), Transform2D(0.0, Vector2(40.0, 0.0)), true)
+			PhysicsServer2D.body_set_state(subject, PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, Vector2(0.0, 100.0)))
+			PhysicsServer2D.body_set_space(subject, space)
+		var attach_us := Time.get_ticks_usec() - start
+		var live_id := str(ClassDB.class_call_static(SERVER, &"get_rapier_id", subject))
+		var live_step_us := step(1.0 / 60.0)
+		var live := retained_owner_map(manager)
+		if area:
+			PhysicsServer2D.area_set_space(subject, RID())
+		else:
+			PhysicsServer2D.body_set_space(subject, RID())
+		var detached := retained_owner_map(manager)
+		if area:
+			PhysicsServer2D.area_set_space(subject, space)
+		else:
+			PhysicsServer2D.body_set_space(subject, space)
+		step(1.0 / 60.0)
+		var reattached := retained_owner_map(manager)
+		start = Time.get_ticks_usec()
+		PhysicsServer2D.free_rid(subject)
+		var free_us := Time.get_ticks_usec() - start
+		var retired_step_us := step(1.0 / 60.0)
+		records.append({"id": live_id, "area": area, "live": live, "detached": detached,
+			"reattached": reattached, "retired": retained_owner_map(manager),
+			"attach_us": attach_us, "free_us": free_us, "live_step_us": live_step_us,
+			"retired_step_us": retired_step_us})
+	host.free()
+	return {"anchor_id": anchor_id, "initial": initial, "records": records}

@@ -51,11 +51,25 @@ def cases():
     rows.append(("contact-nonanchor", {"case": "ghost_collision", "remove_index": 1}, "removal"))
     rows.extend([("replacement-enabled", {"case": "replacement_resource", "disabled": False}, "replacement"),
                  ("replacement-disabled", {"case": "replacement_resource", "disabled": True}, "replacement")])
+    rows.append(("retired-owner-map", {"case": "owner_retirement"}, "owner-retirement"))
     return rows
 
 
 def product_oracle(config, result):
     kind = config["case"]
+    if kind == "owner_retirement":
+        anchor = result["anchor_id"]
+        records = result["records"]
+        if result["initial"] != {anchor: 1} or len(records) != 32:
+            return False
+        ids = {r["id"] for r in records}
+        if anchor in ids or len(ids) != 32:
+            return False
+        for i, record in enumerate(records):
+            live = {anchor: 1, record["id"]: 2}
+            if record["area"] != bool(i % 2) or any(record[p] != live for p in ("live", "detached", "reattached")) or record["retired"] != {anchor: 1}:
+                return False
+        return True
     if kind == "replacement_resource":
         phases = result["snapshots"]
         def identities(queries):
@@ -100,7 +114,7 @@ def main():
     p.add_argument("--only", help="One fixture name, for a smoke check")
     p.add_argument("--require-removal-correct", action="store_true")
     p.add_argument("--require-all-correct", action="store_true")
-    p.add_argument("--expect", choices=["selected-control", "shape-repair"], help="Gate the complete paired campaign; expected negatives must be valid observations")
+    p.add_argument("--expect", choices=["selected-control", "shape-repair", "ownership-repair"], help="Gate the complete paired campaign; expected negatives must be valid observations")
     a = p.parse_args()
     if a.repeat < 1 or any(int(n) < 1 for n in a.workers.split(",")):
         p.error("Use positive repeat and worker counts")
@@ -184,7 +198,9 @@ def main():
         report["expected_variant"] = a.expect
         report["case_census_ok"] = actual_ids == expected_ids and len(report["rows"]) == len(expected_ids)
         report["expected_signature_ok"] = report["case_census_ok"] and all(
-            r["execution_ok"] and r.get("topology_correct") is (a.expect == "shape-repair" or r["scope"] != "replacement")
+            r["execution_ok"] and r.get("topology_correct") is (
+                a.expect == "ownership-repair" or
+                (r["scope"] != "owner-retirement" and (a.expect == "shape-repair" or r["scope"] != "replacement")))
             for r in report["rows"])
     (a.output / "campaign.json").write_text(json.dumps(report, indent=2) + "\n")
     return 0 if (report["apparatus_ok"] and report["rows"] and
