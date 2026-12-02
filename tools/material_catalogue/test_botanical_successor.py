@@ -85,7 +85,7 @@ class BotanicalSourceBoundary(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory(prefix="botanical-guard-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        for name in (guard.MEGAFLORA_INPUTS | {str(guard.LOCK), "native/include/cybersand/world.hpp"}
+        for name in (guard.MEGAFLORA_INPUTS | {str(guard.LOCK), "native/include/cybersand/world.hpp", "native/src/world_wave.inc"}
                      | botanical_optimizations.ADDED_PATHS):
             target = self.root / name; target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((guard.ROOT / name).read_bytes())

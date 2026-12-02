@@ -248,6 +248,26 @@ def verify_execution(root: Path, directory: Path, candidate: dict, engine_sha: s
     custody.require(report.get("completion") == value and len(report.get("cases", [])) == 2 and
                     all(row.get("status") == "passed" and row.get("exit_code") == 0 for row in report["cases"]),
                     "Graphical completion differs from its actual processes")
+    imported, graphical = report["cases"]
+    prefix = imported.get("command", [])[:5]
+    render = ["--rendering-method", "gl_compatibility", "--max-fps", "30"]
+    if candidate["platform"] == "windows": render += ["--rendering-driver", "opengl3_angle"]
+    custody.require(len(prefix) == 5 and all(isinstance(item, str) and item for item in prefix) and
+                    prefix[1:4] == ["--audio-driver", "Dummy", "--path"] and
+                    Path(prefix[4].replace("\\", "/")).name == "godot" and
+                    imported["command"] == prefix + ["--headless", "--editor", "--import", "--quit"] and
+                    graphical.get("command") == prefix + render + ["--script", "res://tests/test_megaflora_performance_app.gd"] and
+                    imported.get("timeout_seconds") == 900 and graphical.get("timeout_seconds") == 3600,
+                    "Executed engine, project, graphical script or watchdog differs")
+    for row, name in ((imported, "import.log"), (graphical, "app.log")):
+        log = directory / name
+        custody.require(row.get("log_sha256") == custody.sha(log) and
+                        not custody.ERRORS.search(log.read_text(encoding="utf-8", errors="replace")),
+                        "Actual application process log differs or contains a script failure")
+    custody.require(graphical.get("completion") == value and
+                    custody.completion((directory / "app.log").read_text(encoding="utf-8"),
+                                       "MEGAFLORA_PERFORMANCE_APP_RESULT") == value,
+                    "Unique process result, retained readback and validated completion differ")
     return report
 
 

@@ -89,11 +89,11 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
             and guard._is_ancestor(repository, BASE_SOURCE, "HEAD"),
             "frozen control must remain in retained ancestry")
     expected = dict(frozen)
-    # World.hpp was outside the earlier descriptor-only inventory. Its baseline
-    # is authenticated at the fixed complete control commit, never read from a
-    # mutable branch or inferred from the candidate's working tree.
-    world_header = "native/include/cybersand/world.hpp"
-    expected[world_header] = guard.sha(guard._retained_file(repository, BASE_SOURCE, world_header))
+    # These two inputs were outside the earlier descriptor-only inventory. Their
+    # baselines come from the fixed complete control, never the current branch.
+    # Wave additionally permits only the exact coordinator invalidation below.
+    for name in ("native/include/cybersand/world.hpp", "native/src/world_wave.inc"):
+        expected[name] = guard.sha(guard._retained_file(repository, BASE_SOURCE, name))
     for name in ADDED_PATHS:
         baseline = guard._git(repository, "ls-tree", BASE_SOURCE, "--", name)
         require(baseline.returncode == 0 and baseline.stdout == b"",

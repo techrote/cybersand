@@ -37,8 +37,10 @@ class OptimizationCustody(unittest.TestCase):
         self.header = "native/include/cybersand/world.hpp"
         self.storage = "native/include/cybersand/precision_storage.hpp"
         self.catalogue = "materials/catalogue/catalogue.json"
+        self.wave = "native/src/world_wave.inc"
         self.before = {self.path: b"original scheduling\n", self.header: b"original World metadata\n",
-                       self.storage: b"eight-byte cell\n", self.catalogue: b"unchanged descriptor rows\n"}
+                       self.storage: b"eight-byte cell\n", self.catalogue: b"unchanged descriptor rows\n",
+                       self.wave: b"original Wave laws\n"}
         for name, data in self.before.items():
             self.write(name, data)
         self.base = self.commit("frozen botanical control")
@@ -69,7 +71,7 @@ class OptimizationCustody(unittest.TestCase):
     def test_authenticates_exact_committed_chain_without_execution_claim(self):
         result = self.check()
         self.assertEqual(result["source_commit"], self.source)
-        self.assertEqual(result["input_count"], 4)
+        self.assertEqual(result["input_count"], len(self.before))
         self.assertFalse(result["runtime_execution"])
 
     def test_no_transition_cannot_accept_changed_source(self):
@@ -80,7 +82,7 @@ class OptimizationCustody(unittest.TestCase):
         self.refuse()
 
     def test_storage_and_catalogue_are_immutable(self):
-        for name in (self.storage, self.catalogue):
+        for name in (self.storage, self.catalogue, self.wave):
             with self.subTest(name=name):
                 self.write(name, b"unapproved identity or carrier change\n")
                 self.refuse()
@@ -144,7 +146,7 @@ class OptimizationCustody(unittest.TestCase):
         entry = self.added_header()
         self.refuse()
         result = self.check([self.entry, entry])
-        self.assertEqual(result["input_count"], 5)
+        self.assertEqual(result["input_count"], len(self.before) + 1)
         self.assertIn(entry["path"], result["sources"])
 
     def test_added_header_only_drift_is_refused(self):
