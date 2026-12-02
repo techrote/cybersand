@@ -1,0 +1,40 @@
+{
+  "schema": "cybersand.rapier-production.runtime-selection.v1",
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false,
+  "scope": "Exact successful source builds. Prior native object-upload and Windows lifetime apparatus failures remain separately retained; this selection does not assert those companion steps passed.",
+  "platforms": {
+    "linux": {
+      "backend": {
+        "source": "a8949036c4b51ac131f2e2d3f70a411a0a329fa9",
+        "run_id": 46833415254,
+        "artifact_id": 15581453024,
+        "zip_sha256": "7399b712122a660a180cfd6391ee7c1a237731b426b9b98619c194fe805d2ee1",
+        "artifact_name": "rapier-production-backend-linux-46833415254-1"
+      },
+      "native": {
+        "source": "a8949036c4b51ac131f2e2d3f70a411a0a329fa9",
+        "run_id": 46833415420,
+        "artifact_id": 15581426341,
+        "zip_sha256": "5b99e1172bcdece4e30c0a739d7ee727a6213b5f7f2900e20074cacca4d0ed00",
+        "artifact_name": "rapier-production-native-linux-46833415420-1"
+      }
+    },
+    "windows": {
+      "backend": {
+        "source": "a8949036c4b51ac131f2e2d3f70a411a0a329fa9",
+        "run_id": 46833415254,
+        "artifact_id": 15581758004,
+        "zip_sha256": "535164504a67ae7d270f5e2ecf6a39cf2dc2443785b8c62e7d7e43cdde60d86b",
+        "artifact_name": "rapier-production-backend-windows-46833415254-1"
+      },
+      "native": {
+        "source": "a8949036c4b51ac131f2e2d3f70a411a0a329fa9",
+        "run_id": 46833415420,
+        "artifact_id": 15582080217,
+        "zip_sha256": "7941e6f228bbb228495b560144293154a1566461dfb02f37cdd47284c54ce833",
+        "artifact_name": "rapier-production-native-windows-46833415420-1"
+      }
+    }
+  }
+}

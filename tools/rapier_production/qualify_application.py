@@ -101,6 +101,7 @@ def main():
     parser.add_argument('--native-build', type=Path, help='Source-exact candidate manifest; never replaces retained provenance')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--cases', help='Explicit subset; cannot qualify a distributable package')
+    parser.add_argument('--graphical', action='store_true', help='Execute actual compatibility-renderer windows on this host')
     parser.add_argument('--wall-budget', type=float, default=3600)
     args = parser.parse_args()
     out = args.output.resolve(); out.mkdir(parents=True, exist_ok=False)
@@ -108,6 +109,7 @@ def main():
               'scope': 'committed-source', 'host': platform.platform(), 'rows': [], 'owner_physical_acceptance': False,
               'actual_web_execution': False, 'complete_case_registry': args.cases is None,
               'source': args.expected_source, 'disposition': 'Draft/HOLD'}
+    report['graphical_requested'] = args.graphical
     deadline = time.monotonic() + args.wall_budget
     def save(): write(out / 'application-qualification.json', report)
     def execute(label, command, marker=None):
@@ -137,7 +139,8 @@ def main():
         with tempfile.TemporaryDirectory(prefix='cybersand-production-app-') as temporary:
             project, report['runtime'] = stage_project(Path(temporary), report['runtime_admission'], native_build)
             initial = inventory(project); report['project_sha256'] = initial; save()
-            base = [str(godot), '--headless', '--audio-driver', 'Dummy', '--path', str(project)]
+            base = [str(godot), '--audio-driver', 'Dummy', '--path', str(project)]
+            base += ['--rendering-method','gl_compatibility','--resolution','1920x1080'] if args.graphical else ['--headless']
             imported = execute('import', base + ['--editor', '--quit'])
             admission.require(imported['status'] == 'pass', 'Tracked application project did not import')
             for label, script, marker, owned in plan:

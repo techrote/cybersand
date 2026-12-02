@@ -28,7 +28,7 @@ def main():
     log = out/'command.log'
     compiler = out/'compiler.txt'
     script = out/'execute-msvc.cmd'
-    script.write_text('@echo off\ncall "'+str(a.developer_command)+'" -no_logo -arch=x64 > "'+str(log)+'" 2>&1\n'
+    script.write_text('@echo off\nset VSCMD_SKIP_SENDTELEMETRY=1\ncall "'+str(a.developer_command)+'" -no_logo -arch=x64 > "'+str(out/'environment-setup.log')+'" 2>&1\n'
         'if errorlevel 1 exit /b 1\ncl > "'+str(compiler)+'" 2>&1\n'
         'call build_windows_msvc.bat >> "'+str(log)+'" 2>&1\nexit /b %errorlevel%\n',
         encoding='utf-8', newline='\r\n')
