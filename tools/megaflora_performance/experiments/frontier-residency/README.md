@@ -1,0 +1,59 @@
+# Botanical frontier residency diagnostics
+
+This development apparatus separates optional frontier residency and ordinary
+chunk-metadata traversal from the unchanged registered botanical scale windows.
+It does not replace the 32,768-tick forest, 600-native-second budget, ordinary
+material retention campaign, source-bound application tests or owner acceptance.
+
+`rest_metadata.cpp` constructs at most 512 resident 128-square chunks, paints one
+supported zero-credit Oak anchor or one Wall per chunk, executes 512 warm-up
+ticks, and requires complete rest before timing 16,384 additional ticks. The
+native tick alone is timed; output, hashes and memory queries are outside that
+interval. Every measured tick must have zero visits, changes and active chunks.
+The exact raw tick ledger separates the existing 255-tick epoch wraps.
+
+Compile the identical apparatus against source-frozen native core objects with
+the same compiler, optimisation and preprocessor definitions as those objects.
+Normal builds must leave all work census, profiling and verification observers
+disabled. Run each process into a new output directory:
+
+```
+rest-metadata OUTPUT wall 512
+rest-metadata OUTPUT botanical 512
+```
+
+Record source inputs, compiler flags, executable hash, CPU identity/affinity and
+concurrent work. Use interleaved ABBA processes. The diagnostic's sparse rested
+anchors are not monumental forest maturity or graphical responsiveness evidence.
+
+## Candidate storage contract
+
+The residency successor retains the v3 no-op eligibility, radius-one
+invalidation, same-job mutation veto and literal-reevaluation oracle. A missing
+cache always executes the complete botanical kernel. Workers may request a
+cache through their existing private effect flag; only the coordinator prepares
+zeroed source-chunk storage after all jobs in the phase drain, before publishing
+summaries and applying mutation invalidations. Initial misses can only cost more
+computation. Serial execution defers its requests until the owner-side finish
+boundary. A World-level request flag prevents ordinary rested chunks from
+reading the optional header merely to discover there is no request.
+
+There is at most one certificate byte-array allocation per eligible source
+chunk, not an allocation per cell or organism. In custom single-worker geometry
+a core can intersect several chunks, so the conservative request may prepare
+nearby nonbotanical source chunks. Ordinary Worlds that never request botanical
+certificates and unrelated halo chunks allocate no certificate payload.
+
+Allocation failure is a permanent per-chunk refusal until that chunk retires;
+literal kernel execution remains available and the optional cache does not
+quarantine the World. World clear, replacement and restore dispose of these
+derived states. The eight-byte cell tuple and supported saves are unchanged.
+Worst-case reservation still includes future cache storage for resident and
+missing chunks, while owned-storage estimates count only actual vector capacity.
+
+The optional cache header is placed after ordinary chunk metadata. A separate
+header-only ABBA experiment on 2 December 2026 found essentially equal synthetic
+rest medians, approximately 22.6–22.9 microseconds for 512 resident chunks. That
+observation does not establish the cause or resolution of the historical AMD
+mature-rest regression. Full source-bound trajectory, worker, allocation-failure,
+registered performance and target-platform qualification remain separate gates.

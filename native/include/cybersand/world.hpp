@@ -736,6 +736,7 @@ private:
 
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     bool botanical_cache_ever_populated_ = false;
+    bool botanical_serial_cache_requested_ = false;
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
     std::uint64_t botanical_serial_cache_hits_ = 0, botanical_serial_cache_certifications_ = 0;
     std::uint64_t botanical_cache_invalidated_slots_ = 0;
