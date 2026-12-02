@@ -1,4 +1,4 @@
-param([int]$Port = 8000, [switch]$NoOpen)
+param([int]$Port = 8000, [switch]$NoOpen, [switch]$UXLab)
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath($PSScriptRoot) + [IO.Path]::DirectorySeparatorChar
 function Get-PayloadFile([string]$Name) {
@@ -157,6 +157,10 @@ try {
         }
     }
 } catch { throw "Preview refused: $($_.Exception.Message). Extract the complete matching evaluator again." }
+
+if ($UXLab -and ($null -eq $identity.browser_shell -or $null -eq $identity.browser_shell.ux_lab)) {
+    throw 'Preview refused: this evaluator has no verified Web UX laboratory. Use its ordinary launcher.'
+}
 # HTTP.sys URL registration requires URLACL rights. Ordinary loopback sockets do not.
 if ($Port -lt 1 -or $Port -gt 65535) { throw 'Port must be between 1 and 65535.' }
 $serverSource = @'
@@ -429,6 +433,7 @@ namespace CyberSandPreview {
 '@
 Add-Type -TypeDefinition $serverSource -Language CSharp -ReferencedAssemblies @('System.dll', 'System.Core.dll')
 $url = "http://localhost:$Port/"
+$launchUrl = if ($UXLab) { "$($url)?web_ux=1" } else { $url }
 $server = [CyberSandPreview.LoopbackServer]::new($root, $Port, [string[]]@($sealed.Keys))
 try { $server.Start() }
 catch {
@@ -437,8 +442,9 @@ catch {
 }
 Write-Host "CyberSand Web preview: $url / $($identity.profile) / $($identity.source_commit)"
 Write-Host 'This preview listens only on this computer. Leave this window open; press Ctrl+C to stop.'
+if ($UXLab) { Write-Host "Experimental UX laboratory (Draft/HOLD): $launchUrl" }
 try {
-    if (-not $NoOpen) { Start-Process $url }
+    if (-not $NoOpen) { Start-Process $launchUrl }
     while ($server.IsRunning) { Start-Sleep -Milliseconds 200 }
     if ($server.Failure) { throw "Loopback listener stopped: $($server.Failure)" }
 } finally { $server.Stop() }

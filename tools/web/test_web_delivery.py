@@ -72,6 +72,22 @@ class WebDeliveryTests(unittest.TestCase):
         self.write_identities()
         self.seal()
 
+    def add_lab(self):
+        self.add_shell()
+        names = ['ux_lab.mjs', 'ux_lab.css', 'ux_display_input.mjs', 'ux_display_input.css',
+                 'ux_files.mjs', 'ux_files.css', 'ux_offline_share.mjs']
+        inputs = {}
+        for name in names:
+            data = b'/* synthetic UX packaging fixture */\n'
+            (self.export/name).write_bytes(data)
+            inputs[name] = hashlib.sha256(data).hexdigest()
+        self.identity['browser_shell']['ux_lab'] = {
+            'schema':'cybersand-web-ux-assets-v1','enabled_by':'web_ux=1',
+            'reference_size':[1280,800],'service_worker':False,'assets':names,'inputs':inputs,
+        }
+        self.write_identities()
+        self.seal()
+
     def set_profile(self, profile):
         """Configure this same sealed synthetic fixture for either native profile."""
         if profile not in ('compat','threaded'):
@@ -253,11 +269,90 @@ class WebDeliveryTests(unittest.TestCase):
             self.assertEqual(archive.read('CyberSand-Web-compat/index.wasm'),b'fixture:index.wasm')
             self.assertIn('CyberSand-Web-compat/Open CyberSand.cmd',archive.namelist())
             self.assertIn('CyberSand-Web-compat/payload_integrity.py',archive.namelist())
+            self.assertNotIn('CyberSand-Web-compat/Open CyberSand UX Lab.cmd',archive.namelist())
             self.assertIn('Cross-Origin-Embedder-Policy',archive.read('CyberSand-Web-compat/Start-WebPreview.ps1').decode())
             self.assertIn('Cross-Origin-Embedder-Policy',archive.read('CyberSand-Web-compat/hosting/_headers.example').decode())
             sizes=json.loads(archive.read('CyberSand-Web-compat/hosting/HOST-FILE-SIZES.json'))
             self.assertEqual(sizes['files']['index.wasm'],len(b'fixture:index.wasm'))
         with self.assertRaisesRegex(ValueError,'overwrite'): package(self.export,output)
+
+    def test_lab_archive_adds_only_explicit_sealed_launchers_and_guide(self):
+        self.add_lab()
+        output = self.root/'lab-evaluator.zip'
+        receipt = package(self.export,output)
+        with zipfile.ZipFile(output) as archive:
+            ordinary = archive.read('CyberSand-Web-compat/Open CyberSand.cmd').decode()
+            lab = archive.read('CyberSand-Web-compat/Open CyberSand UX Lab.cmd').decode()
+            shell = archive.read('CyberSand-Web-compat/open-cybersand-ux-lab.sh').decode()
+            guide = archive.read('CyberSand-Web-compat/UX-LAB-START.txt').decode()
+            self.assertNotIn('-UXLab', ordinary)
+            self.assertIn('-UXLab', lab)
+            self.assertIn('--open --ux-lab', shell)
+            self.assertIn('Profile: COMPAT', guide)
+            self.assertIn('Application: '+'a'*40, guide)
+            self.assertNotIn('@SOURCE@', guide)
+            archive.extractall(self.root/'lab-extraction')
+        folder = self.root/'lab-extraction/CyberSand-Web-compat'
+        for name in ['Open CyberSand UX Lab.cmd','open-cybersand-ux-lab.sh','UX-LAB-START.txt']:
+            self.assertEqual(receipt['files'][name]['sha256'],hashlib.sha256((folder/name).read_bytes()).hexdigest())
+        self.assertEqual(verify_export(folder),receipt['build_info'])
+        self.assertEqual(len(receipt['build_info']['browser_shell']['ux_lab']['assets']),7)
+
+    def test_extracted_lab_preview_keeps_origin_and_verifies_before_listening(self):
+        self.add_lab()
+        output = self.root/'lab-evaluator.zip'
+        receipt = package(self.export,output)
+        with zipfile.ZipFile(output) as archive:
+            archive.extractall(self.root/'lab-extraction')
+        folder = self.root/'lab-extraction/CyberSand-Web-compat'
+        working = self.root/'unrelated'; working.mkdir()
+        environment = {key:value for key,value in os.environ.items() if not key.startswith('PYTHON')}
+        ready = self.root/'lab-ready.json'
+        command = [sys.executable,'-E','-s',str(folder/'serve_web.py'),'--ux-lab','--port','0',
+                   '--ready-file',str(ready),'--duration','10']
+        child = subprocess.Popen(command,cwd=working,env=environment,
+                                 stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        try:
+            until = time.monotonic()+10
+            while not ready.is_file() and child.poll() is None and time.monotonic()<until:
+                time.sleep(.02)
+            self.assertTrue(ready.is_file(),'Extracted LAB server did not become ready')
+            state = json.loads(ready.read_text())
+            self.assertTrue(state['ux_lab'])
+            self.assertEqual(state['launch_url'],state['url']+'?web_ux=1')
+            self.assertNotIn('?',state['url'])
+            with urllib.request.urlopen(state['launch_url'],timeout=3) as response:
+                self.assertEqual(response.read(),(folder/'index.html').read_bytes())
+                self.assertEqual(response.headers['Cross-Origin-Embedder-Policy'],'require-corp')
+        finally:
+            if child.poll() is None: child.terminate()
+            log,_ = child.communicate(timeout=5)
+        self.assertIn('Experimental UX laboratory (Draft/HOLD):',log)
+        self.assertFalse((folder/'__pycache__').exists())
+        self.assertEqual(verify_export(folder),receipt['build_info'])
+        # The opt-in must not make modified UX bytes runnable or open a listener.
+        (folder/'ux_lab.mjs').write_bytes(b'changed bytes')
+        refused_ready = self.root/'refused-ready.json'
+        failed = subprocess.run([sys.executable,'-E','-s',str(folder/'serve_web.py'),'--ux-lab',
+            '--port','0','--ready-file',str(refused_ready),'--duration','.2'],
+            cwd=working,env=environment,capture_output=True,text=True,timeout=5)
+        self.assertNotEqual(failed.returncode,0)
+        self.assertIn('checksum',failed.stderr)
+        self.assertFalse(refused_ready.exists())
+
+    def test_lab_option_refuses_evaluator_without_lab_receipt(self):
+        output = self.root/'ordinary-evaluator.zip'
+        package(self.export,output)
+        with zipfile.ZipFile(output) as archive:
+            archive.extractall(self.root/'ordinary-extraction')
+        folder = self.root/'ordinary-extraction/CyberSand-Web-compat'
+        ready = self.root/'not-started.json'
+        failed = subprocess.run([sys.executable,'-E','-s',str(folder/'serve_web.py'),'--ux-lab',
+            '--port','0','--ready-file',str(ready),'--duration','.2'],
+            cwd=self.root,capture_output=True,text=True,timeout=5)
+        self.assertNotEqual(failed.returncode,0)
+        self.assertIn('no verified Web UX laboratory',failed.stderr)
+        self.assertFalse(ready.exists())
 
     def test_fresh_extracted_python_preview_has_no_checkout_fallback(self):
         self.add_shell()

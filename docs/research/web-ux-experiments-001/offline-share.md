@@ -4,7 +4,7 @@ status: Current
 document-kind: research
 scope: Opt-in browser presentation transport, static package audit and no-service-worker decision; no simulation, persistence or production hosting ownership
 canonical-for: []
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [../../operations/web-threading.md]
 ---
 
@@ -21,7 +21,7 @@ ownership, the ordinary launcher or accepted main.
 | Experiment | Disposition | Reason and remaining gate |
 |---|---|---|
 | Strict presentation-only view links | PROMOTE contract; CANDIDATE controls | Tested redaction and exact allowlist; physical browser UX evaluation remains. |
-| Tiny downloadable view document | CANDIDATE | Actual browser download tested; it contains only presentation settings, with no World/replay claim. |
+| Tiny view document with explicit preview/apply | CANDIDATE | Browser download and bounded import round-trip tested; only presentation settings, with no World/replay claim. |
 | Static host versus exact local seal audit | PROMOTE tooling | Detects stale/mixed bytes, wrong MIME, missing isolation, redirects and SPA rewrites. It does not qualify runtime behavior. |
 | Existing complete evaluator plus local preview | CANDIDATE offline route | Reuses the existing verified launcher and closed payload; the local server must remain running. |
 | Observed service-worker control notice | PROMOTE contract | A live controller makes cache identity unknown. The panel never clears storage or unregisters workers. |
@@ -44,8 +44,8 @@ experiment panel supplies the display/input lane's settings. The mount returns
 ?web_ux=1&ux_link=1&ux_view=exhibition&ux_scale=integer
 ```
 
-`ux_view` accepts `standard`, `focus` or `exhibition`; `ux_scale` accepts `fit`
-or `integer`. The version is explicit. Missing, duplicate, unsupported or
+`ux_view` accepts `standard`, `focus` or `exhibition`; `ux_scale` accepts `fit`,
+`integer` or `readable`. The version is explicit. Missing, duplicate, unsupported or
 partially valid settings apply nothing and display a correction. The parser
 admits at most 8,192 characters of incoming query; generated links are limited
 to 2,048 characters. Other application parameters retain their original owner
@@ -70,6 +70,28 @@ was requested and asks the user to check browser downloads. It does not claim
 that a download reached durable storage, and the file is not a design, profile,
 checkpoint or replay. Authored designs and native checkpoints keep their
 existing browser-file workflows and validators.
+
+**Load view settings** has its own picker, separate from the design/checkpoint
+inbox. It accepts one nonempty file of at most 4,096 bytes, decodes strict UTF-8
+and requires the exact flat `cybersand-web-view-v1` schema. A single initial UTF-8
+BOM is accepted. Unknown fields, versions or values and repeated decoded keys
+are refused, including an escaped duplicate such as `view` and `v\u0069ew`.
+The file's name and rejected contents are not copied into the snapshot or error.
+
+The file is previewed before **Apply view settings**. Only view and scale are
+passed to the display owner; its returned refusal remains visible and preserves
+the preview. Readable mode uses the same document version with an additional
+strict enum value; an older consumer refuses the whole unsupported setting
+instead of partially applying it. A consumer without the scroll viewport may
+also refuse readable mode. Success requires the display owner to report both
+requested settings after application.
+
+**Cancel view import**, replacement selection and destruction invalidate the
+owned read generation and abort only this picker's pending `FileReader`. A late
+completion cannot replace the current preview or apply settings. This does not
+cancel an existing Godot file request. The stored preview contains no World,
+profile, touch mode, filename, raw text or file bytes. Cancelling a preview does
+not undo settings that were explicitly applied earlier.
 
 ## Offline and installation decision
 
@@ -132,7 +154,7 @@ python3 tools/web/audit_static_deployment.py --directory build/web \
   --output validation/web-ux/static-local.json
 python3 tools/web/audit_static_deployment.py --directory build/web \
   --url https://example.org/cybersand/immutable-version/ \
-  --output validation/web-ux/static-deployed.json
+  --output validation/web-ux/static-deployed.json --progress
 ```
 
 Reports must be new files outside the sealed payload. HTTPS is required for a
@@ -150,6 +172,25 @@ HTML resource references must remain inside the local package. The report
 explicitly limits that check to declarations: JavaScript's dynamic requests and
 an actual browser controller still require browser qualification. Compatibility
 can pass plain static hosting; threaded mode cannot pass without isolation.
+
+Each HTTP file observation includes its expected digest, size and applicable
+MIME types. Failures carry specific problem codes and suggested corrections;
+the top-level `next_steps` removes repeated advice. The auditor records both
+wire-body and uncompressed byte counts on completed responses and checks any
+declared `Content-Length`. Matching available bytes cannot pass a response that
+ends before its declared length. Truncated gzip and HTTP framing failures remain
+failed file observations, and later independent checks still run.
+
+`--progress` writes one bounded phase/file update to stderr; stdout remains the
+final JSON summary. Ctrl-C during the audit writes a `cancelled` partial receipt
+and exits 130. That receipt distinguishes verified local identity, completed
+file checks, the active file and whether the missing-file check completed.
+Cancellation before local verification records no inferred identity. A partial
+receipt never qualifies uncompleted work; run again into a new output path.
+Forced termination or interruption while the report itself is being written
+does not promise a completed receipt. The existing per-request timeout remains
+in `(0, 300]` seconds, with nonfinite values refused; there are no automatic
+network retries.
 
 ## Qualification and boundaries
 
@@ -465,3 +506,171 @@ application scenario and recovery outcomes. External-host/CDN, installed PWA,
 Internet-disconnected native-session and physical-device limitations remain as
 stated above; no product promotion or mainline acceptance follows from these
 cloud delivery checks.
+
+## 2026-12-02 bounded view import and audit continuation
+
+This continuation extends the research worktree after reconciliation with
+owner integration `e0d87528017e79a7457cca60b883976281a433f0` and accepted main
+`7b991938`. The checks below identify the exact changed module and apparatus
+bytes; they are local source-delta evidence, not a new native application or
+evaluator qualification. The preceding 4809 application/package receipts retain
+their original scope. The owner Windows standard-user socket transport is
+preserved by the root integration, with the optional seven-asset UX receipt
+and `.mjs` delivery checks composed into that transport.
+
+### Presentation-file experiment
+
+The new picker closes the former download-only loop without importing a second
+design format. All nine supported view/scale combinations round-trip through
+the small document. Pure contracts refuse extra/private fields, malformed and
+nonstring values, unsupported versions/settings, duplicate decoded keys and
+UTF-8 byte-limit violations. The UI requires an explicit preview/apply step,
+reports display-provider refusal and fences cancellation/replacement/destruction.
+Only the existing `ux_offline_share.mjs` runtime asset changes; the mount
+signature and seven-asset receipt file set remain unchanged.
+
+| Local gate | Outcome | Retained scope |
+|---|---|---|
+| Node presentation/document contracts | **10/10** | Original URL/controller controls plus exact schema, duplicate-key and byte-bound rules. |
+| Chromium 141.0.7390.37 | **33/33** | Real DOM, picker, FileReader, download and worker lifecycle with synthetic application identity. |
+| Firefox 142.0.1 | **33/33** | Same independently executed browser route. |
+| Python static-auditor controls | **18/18** | Synthetic sealed packages, actual local HTTP and a real interrupted CLI process. |
+
+Both browser runs used Node v24.22.3 and pinned Playwright 1.56.1. Each had zero
+page errors, console errors and page crashes. The actual downloaded settings
+file was selected through the browser picker and previewed before application.
+Invalid UTF-8 and an oversized file were refused, with the oversized control
+confirming no `readAsArrayBuffer` call. A separate held-FileReader apparatus
+delivered a captured completion after cancellation; that stale-callback control
+uses real browser File bytes but does not establish physical file-device timing.
+The independent cache-controller page remains separate from the deliberately
+failed offline reload, preserving the original Firefox correction.
+
+The original reports are in
+`../qualification/2026-12-02/offline-share-import-chromium-01/report.json` and
+`../qualification/2026-12-02/offline-share-import-firefox-01/report.json`, with
+SHA-256 respectively
+`dccd9fad80a24ba2004ee7b33a69d2b2e8dcb516cea84a3ef2b533b391f5d8aa`
+and `0b751d293015853ea210bfc779b79d1882e80a7a11adee6b24491390719ad34d`.
+The retained 360-pixel Firefox capture shows wrapped, reachable sharing controls;
+it is an isolated fixture, not acceptance of the composed native Workbench.
+
+The browser commands were run sequentially with
+`PLAYWRIGHT_BROWSERS_PATH=/workspace/scratch/429869c9ff38/toolchains/playwright`:
+
+```sh
+node --test tools/web/test_ux_offline_share.mjs
+node tools/web/test_ux_offline_share_dom.mjs --browser chromium \
+  --output ../qualification/2026-12-02/offline-share-import-chromium-01
+node tools/web/test_ux_offline_share_dom.mjs --browser firefox \
+  --output ../qualification/2026-12-02/offline-share-import-firefox-01
+```
+
+### Static-auditor correction and cancellation
+
+Review found two concrete evidence failures. A truncated gzip response could
+raise `EOFError` outside the former exception boundary and lose the report.
+Separately, a controlled PCK response supplied the exact 38 sealed bytes while
+declaring 48 bytes; the former auditor labelled that response passed. Its
+unchanged original result and finding are retained in
+`../qualification/2026-12-02/static-audit-framing-negative-01/`. That positive
+label is a recorded apparatus defect, not delivery acceptance.
+
+The corrected auditor retains truncated gzip/framing errors as failed file
+observations and compares the declared length against counted wire-body bytes,
+before any optional gzip decoding. It preserves the previous exact-body,
+MIME, isolation, redirect and missing-file controls. The final regression
+refuses the overdeclared-length case for both plain and gzip responses while
+valid gzip delivery still passes. It adds actionable, deduplicated advice and
+optional phase/file progress without buffering whole response bodies.
+
+The actual CLI cancellation control waits for the local server to receive a
+request, sends POSIX SIGINT, and verifies a retained cancelled report, zero
+completed HTTP files, a marked interrupted file, no missing-file acceptance
+and exit code 130. This signal-delivery control is explicitly POSIX-only; the
+cross-platform pure cancellation controls retain already completed observations
+and make no local identity claim if verification was cancelled before completion.
+
+The final command was
+`python3 -m unittest discover -s tools/web -p test_audit_static_deployment.py -v`,
+with a 90-second outer limit. Its original log and source-hash receipt are in
+`../qualification/2026-12-02/static-audit-controls-02/`.
+The earlier 17-control pass remains separately retained in
+`static-audit-controls-01`; it predates the newly revealed framing control and
+does not qualify that correction.
+
+| Exact source file | SHA-256 at the reported focused execution |
+|---|---|
+| `ux_offline_share.mjs` | `f3fbcf2ebf97523303c45c3bda53b1d1b54e0bc2ed270a9d7282325b6fbdbbe0` |
+| `test_ux_offline_share.mjs` | `2a1207e1c6d5fe641aa1b712b70828f2f56e26e8b9b0d776ee043af70fa3ea23` |
+| `test_ux_offline_share_dom.mjs` | `27e5da76636683ff94d41026946bf7b74306618b49ae26d70766ad35db3f33be` |
+| `audit_static_deployment.py` | `d1dea37cba0d5825b75ef45c5c8fb068011099cd0cd94a936b0d79214e8c9805` |
+| `test_audit_static_deployment.py` | `2cc23b34edc5f401f6791a680905fb582dc25a28d84d99c1946384fdc78a1710` |
+
+No service-worker installer, cache takeover, PWA manifest, storage migration,
+simulation change or backend sharing service is introduced. Current-source
+native/browser/evaluator qualification, external-host cache behavior and actual
+Internet-disconnected native use still need their own evidence. Cloud pointer
+and browser automation cannot establish physical tablet, owner Firefox,
+Windows desktop ergonomics or TITAN RTX acceptance. Draft/HOLD and the
+no-generic-PWA decision remain in force.
+
+### Explicit evaluator launch follow-on
+
+Read-only review found that the packaged evaluator opened ordinary CyberSand
+while its owner guide contained no LAB activation path. The new optional
+`Open CyberSand UX Lab.cmd` and `open-cybersand-ux-lab.sh` make that deliberate
+choice discoverable. They are packaged, together with `UX-LAB-START.txt`, only
+when the already verified payload declares the strict seven-asset UX receipt.
+These three auxiliary files join the evaluator seal; no eighth runtime UX asset
+or alternative application is introduced. The ordinary launchers retain their
+previous commands and defaults.
+
+Python `--ux-lab` and PowerShell `-UXLab` add only `?web_ux=1` to the selected
+launch address after original whole-payload verification. Neither changes the
+origin/port, selects another port, edits browser storage nor installs a cache.
+An evaluator without the declared laboratory refuses the option before
+listening. Python's ready receipt retains the original base `url` and adds the
+explicit `launch_url` and `ux_lab` fields; existing orchestration keeps the same
+base-address contract. The Windows standard-user C# socket transport is unchanged.
+
+The short LAB guide explains launch, stopping/keeping the local preview open,
+profile-origin ownership, view import, save acknowledgement and cache-worker
+refusal. The ordinary guide now asks the owning tab to Save & Menu before a
+second tab retries. Hosting guidance puts host configuration outside the
+immutable version directory and preserves sealed examples, reports and backups
+in their proper locations. No installed PWA or browser offline-cache guarantee
+is added.
+
+The focused local Web delivery suite passed **24/24** at 02:35 UTC on 2026-12-02.
+The three new cases verify the sealed launcher/guide bundle, an actual fresh
+extracted Python preview with the LAB query, unchanged origin and original
+verification, and pre-listen refusal when the LAB receipt is absent. The
+extracted positive case also damages an owned copy of `ux_lab.mjs` and confirms
+checksum refusal with no ready/listener receipt. The existing ordinary preview,
+closed-payload and provenance negatives remain in the suite. No local browser
+or actual PowerShell process was started for these checks.
+
+Original log and final source-byte receipt are retained at
+`../qualification/2026-12-02/launch-package-controls-02/`. The earlier
+`launch-package-controls-01/` remains separate: the final guide corrects its tab
+name to About, and the final PowerShell working copy preserves the repository's
+declared CRLF form before its hash is recorded. The final package/preview hashes
+are:
+
+| File | SHA-256 |
+|---|---|
+| `tools/package_web.py` | `1e4e68926480d8ee70acb051d8727f6d129fe2604a59db95c83f06140efbe6d3` |
+| `tools/serve_web.py` | `f00659c0ccd50765e2552c85aac11309a412f2966f5552b31dac4346228f5922` |
+| `tools/web/Start-WebPreview.ps1`, CRLF bytes | `91a5043d4a6f757efdb1c744de7a5876e5f7f66a54e84d1a01838ca14a1176fa` |
+| `tools/web/test_web_delivery.py` | `56014c32fd94f55873cb4e1bbb3931b63c91f7e8e9c105d10203ff8522702386` |
+| `tools/web/test_windows_preview.py` | `aba74b8c0f0def80593505fb1cd5db8ca5a7a69d719359ef20ac95c0251777c1` |
+| `tools/web/UX-LAB-START.txt` | `6856fd997b600bc171c6305809757885c1a2b52cd5dcf310d5672f8be61d0214` |
+
+The additive Windows helper preserves all ordinary transport and standard-user
+checks, then starts a separate owned `-NoOpen -UXLab` process on an explicitly
+reserved test port. It checks the query-selected address, original HTML bytes,
+isolation/no-store headers and process identity. Its result explicitly excludes
+browser launch/execution. That actual Windows helper and new complete evaluator
+bytes remain pending the forthcoming hosted campaign; local Python passes and
+unchanged transport text do not supply Windows acceptance.

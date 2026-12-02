@@ -1,0 +1,63 @@
+CYBERSAND WEB UX LAB — EXPERIMENTAL / DRAFT-HOLD
+Profile: @PROFILE@
+Application: @SOURCE@
+
+START
+Extract the complete evaluator ZIP. On Windows, double-click
+Open CyberSand UX Lab.cmd using your ordinary account. No administrator setup,
+Python or development toolchain is required. On Linux/macOS with Python 3.10+,
+run: python3 serve_web.py --open --ux-lab
+Keep the preview window open while using CyberSand. Both launchers verify the
+complete payload before serving it; a mixed or damaged package is refused.
+
+This launches the same CyberSand with ?web_ux=1, adding experimental browser
+controls. The ordinary Open CyberSand.cmd / open-cybersand.sh remain available.
+LAB and ordinary launch use the same hostname and port. A different port is
+never selected automatically. Saved browser profiles still belong to that exact
+origin and browser; adding or removing web_ux=1 does not move a profile.
+
+If a preview is already running, use its printed address with ?web_ux=1 instead
+of starting another server. Save active work before reloading into another view.
+If no preview is running and the port is busy, close the earlier owned preview
+or read the bind error; do not change origins just to make saved work appear.
+If another browser opens, copy the printed LAB address into Firefox or Chromium.
+Do not open index.html directly or launch from inside the ZIP.
+
+FIRST USE
+The header identifies the profile and observed storage/readiness state. Choose
+Development workbench from the normal launcher and click the canvas to paint.
+Web tools opens the Display, Files, Share and About tabs. Fullscreen uses the
+browser's normal exit behavior; Escape can return. Focus canvas closes the
+panels and returns input. Existing Workbench authoring remains available.
+
+Fit and Integer adapt the presentation to the available viewport. Readable keeps
+the normal canvas size and lets smaller windows scroll to reach its controls.
+Touch starts off and remains a LAB experiment, not a claim of tablet support.
+Share prepares a view link or a tiny view-settings file. Loading that file first
+shows a preview, then requires Apply. It contains no design, save profile,
+checkpoint, touch mode or private file content. Use Files and the existing
+application import/export commands for authored designs and checkpoints.
+
+SAVE AND RETURN
+Wait for the application's durable save acknowledgement before reload. A
+download-requested message is not proof that a file reached disk: check browser
+downloads. Keep exported checkpoints outside this sealed evaluator folder and
+keep the matching evaluator ZIP with them. For a profile owned by another tab,
+return to that tab, use Save & Menu, wait for acknowledgement, then retry.
+Do not clear site data to resolve a lock or an unfamiliar profile.
+
+OFFLINE AND REFUSAL
+The complete evaluator works from its local files with the preview server open;
+an already opened remote page is not a verified offline copy. No PWA, service
+worker or browser cache is installed. If LAB startup reports an existing cache
+worker or cannot establish cache ownership, use an intact evaluator on a clean
+origin or ask the host for a version URL outside that worker's scope. Export
+available work first; changing origins does not migrate browser profiles. The
+application does not unregister workers or delete storage on your behalf.
+
+STATIC HOSTS AND FEEDBACK
+For a deployed matching evaluator, append ?web_ux=1 to its application address.
+Use hosting/HOSTING.md for complete-version publication, MIME and isolation.
+Threaded mode needs its hosting headers; Compatibility remains a separate build.
+Read OWNER-TESTING.txt for ordinary workflows. Cloud automation does not qualify
+physical Windows/Firefox, TITAN RTX, tablet ergonomics or final adoption.

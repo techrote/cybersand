@@ -4,6 +4,12 @@ The evaluator ZIP contains the complete application. The bundled local preview
 is the shortest path to evaluation: extract everything, run `Open CyberSand.cmd`
 on Windows, or `python3 serve_web.py --open` on Linux/macOS.
 
+An evaluator containing `UX-LAB-START.txt` also offers the explicit experimental
+`Open CyberSand UX Lab.cmd` / `python3 serve_web.py --open --ux-lab` launch.
+It adds `?web_ux=1` after the same verification, on the same origin and port.
+Ordinary launch remains unchanged. For a deployed LAB-capable evaluator, append
+that query to the application URL; save active work before reloading.
+
 ## Deploy one complete version
 
 Upload the complete extracted directory to a static HTTPS origin. Keep every
@@ -42,7 +48,11 @@ semantics. The bundled preview enables isolation for both profiles.
 `nginx.conf.example` is a complete HTTPS server example with explicit certificate
 and application paths to replace. `_headers.example` supplies equivalent rules
 for hosts that support that header-file format; consult that host's syntax and
-rename it to `_headers` only when appropriate. These examples disable caching
+copy it to the host's configuration location as `_headers` only when appropriate.
+Keep host configuration outside the immutable application version directory and
+leave every sealed evaluator file unchanged. Do not rename the sealed example,
+write reports or place downloaded backups inside the local evaluator folder.
+These examples disable caching
 for evaluator source consistency. A production cache policy can be introduced
 with immutable version URLs and a complete-version publication step.
 
@@ -71,6 +81,14 @@ qualification. The repository's `tools/web_browser_smoke.py` runs the same
 source-matched application against a local HTTP server; its
 `--without-isolation` and `--expect-isolation-refusal` controls exercise the
 compatibility and threaded failure contracts separately.
+
+No PWA or offline browser cache is installed. Keep the complete evaluator and
+its preview launcher for local use without the Internet; its local server must
+stay running. A successful first visit is not a durable offline installation.
+An existing controlling worker can make LAB launch refuse because cached bytes
+have no established identity. Use a clean origin or a version URL outside its
+scope, preserving/exporting work before changing origins; no automatic worker
+removal or site-data clearing occurs.
 
 ## Persistence and credentials
 

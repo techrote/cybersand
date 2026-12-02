@@ -15,6 +15,9 @@ http://localhost:8000/ into Firefox. Choose Development workbench.
 Note startup time, blank screens, browser warnings or unexpected permissions.
 If port 8000 is busy, stop the earlier preview. Keep the same hostname and port
 when returning to saved work. Do not open index.html directly as a local file.
+If this evaluator includes UX-LAB-START.txt, it also has an optional experimental
+browser-controls launcher. That guide explains the opt-in; ordinary launch and
+this playtest remain available.
 
 PAINT AND PLAY — 3 minutes
 Paint Sand and Water against a solid boundary. Drag continuously, move the pointer
@@ -40,8 +43,9 @@ Use Save & download checkpoint. Return to the launcher and Open persistent
 checkpoint, then Continue imported profile. The import is an independent copy.
 An authored start download is a separate editable starting layout; it does not
 claim to preserve the evolved native state in a persistent checkpoint.
-Try a second tab: an already-owned profile should explain its refusal. Close the
-first owner before retrying. Keep the downloaded backup outside the ZIP folder.
+Try a second tab: an already-owned profile should explain its refusal. Return to
+the owning tab, use Save & Menu and wait for acknowledgement before retrying.
+Keep the downloaded backup outside the ZIP folder.
 
 ONE ADVANCED TOOL — 3 minutes
 In Material Audition, edit/apply a bounded material setting, download the profile,

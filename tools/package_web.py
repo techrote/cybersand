@@ -43,6 +43,14 @@ def package(directory: Path, output: Path, evidence: Path | None = None) -> dict
         (folder / 'Open CyberSand.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-WebPreview.ps1"\r\npause\r\n')
         (folder / 'open-cybersand.sh').write_text('#!/bin/sh\ncd -- "$(dirname -- "$0")"\nexec python3 serve_web.py --open\n', encoding='utf-8')
         (folder / 'open-cybersand.sh').chmod(0o755)
+        if (identity.get('browser_shell') or {}).get('ux_lab') is not None:
+            (folder / 'Open CyberSand UX Lab.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-WebPreview.ps1" -UXLab\r\npause\r\n')
+            (folder / 'open-cybersand-ux-lab.sh').write_text('#!/bin/sh\ncd -- "$(dirname -- "$0")"\nexec python3 serve_web.py --open --ux-lab\n', encoding='utf-8')
+            (folder / 'open-cybersand-ux-lab.sh').chmod(0o755)
+            lab_guide = (ROOT / 'tools/web/UX-LAB-START.txt').read_text(encoding='utf-8')
+            (folder / 'UX-LAB-START.txt').write_text(
+                lab_guide.replace('@PROFILE@', profile.upper()).replace('@SOURCE@', identity['source_commit']),
+                encoding='utf-8')
         owner_guide = (ROOT / 'tools/web/OWNER-TESTING.txt').read_text(encoding='utf-8')
         (folder / 'OWNER-TESTING.txt').write_text(
             owner_guide.replace('@PROFILE@', profile.upper()).replace('@SOURCE@', identity['source_commit']),
