@@ -134,6 +134,7 @@ func specimen(mode: String, fraction: float, target_vx: float, offset: float, tr
 			PhysicsServer2D.body_set_space(b, RID())
 			PhysicsServer2D.body_set_shape_as_one_way_collision(b, 0, true, 1.0)
 			PhysicsServer2D.body_set_space(b, space)
+			_velocity(b, bv)
 		"joint":
 			var joint := PhysicsServer2D.joint_create()
 			PhysicsServer2D.joint_make_pin(joint, (ap + bp) * 0.5, a, b)

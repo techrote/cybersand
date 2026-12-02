@@ -138,6 +138,41 @@ def expected_keys():
     return set(rows)
 
 
+# Independent authored-state predicate from qualification commit80bbb91a0.
+def check_authored_initial_conditions(row):
+    def state(actual, expected):
+        require(isinstance(actual,list) and len(actual)==7
+            and all(type(x) in (int,float) and math.isfinite(x) for x in actual[:6])
+            and type(actual[6]) is bool, 'Malformed initial state')
+        # Float32 coordinates around10000 have roughly0.001px resolution.
+        # This is an authored-coordinate check, not a collision tolerance.
+        for index,(a,b) in enumerate(zip(actual[:6],expected)):
+            require(abs(a-b) <= (0.002 if index<2 else 0.00001),
+                'Authored initial pose/velocity differs at component%d'%index)
+    before=row['before']
+    translation=row['translation']
+    if row['kind']=='thin':
+        require(len(before)==2 and row['extent']==(5.0 if row['variant']=='box' else 1.0),
+            'Thin geometry start differs')
+        state(before[0],[16+translation,32,0,12000,0,0])
+        state(before[1],[128+translation,32,0,0,0,0])
+        return
+    require(len(before)==3,'Missing independent free mover')
+    variant=row['variant'];av=60.0 if variant=='both_bullet_positive' else 30000.0
+    vx=0.0 if variant=='both_bullet_positive' else row['target_vx']
+    vy=0.0 if variant=='both_bullet_positive' else row['target_vy']
+    x=-500+translation
+    bx=x+8 if variant=='both_bullet_positive' else x+(av-vx)/60*row['fraction']
+    by=0 if variant=='both_bullet_positive' else -vy/60*row['fraction']+row['offset']
+    state(before[0],[x,0,0,av,0,0.2 if variant=='rotation_a' else 0])
+    state(before[1],[bx,by,0,vx,vy,0.2 if variant=='rotation_b' else 0])
+    state(before[2],[x,100000,0,av,0,0])
+    if variant=='coupled_force':
+        state(row['auxiliary_before'],[0,10000,0,0,0,0])
+    else:
+        require(row['auxiliary_before']==[],'Unexpected auxiliary body')
+
+
 def analyze(raw, worker, engine_hash, fixture_hash):
     require(raw["schema"] == "rapier-ccd-completion-addon/v1" and not raw["failures"], "Invalid runtime receipt")
     require(raw["engine_sha256"] == engine_hash and raw["fixture_sha256"] == fixture_hash, "Executed source/engine differs")
@@ -149,6 +184,7 @@ def analyze(raw, worker, engine_hash, fixture_hash):
     require(raw["semantic_steps"] == sum(r["manual_steps"] for r in rows), "Step accounting differs")
     result = []
     for row in rows:
+        check_authored_initial_conditions(row)
         thin = row["kind"] == "thin"
         steps = 12 if thin else 8
         require(row["manual_steps"] == steps + int(row["warmup"])
