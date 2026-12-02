@@ -38,9 +38,30 @@ class MakeCleanTests(unittest.TestCase):
                     prefix="make-clean-") as directory:
                 root = Path(directory)
                 (root / "Makefile").write_text(makefile)
+                # Include actual static-pattern probes in the independent
+                # inventory; an empty fragment would hide missing products.
+                fragment = Path("native/tests/simulation_optimizations.mk")
+                (root / fragment).parent.mkdir(parents=True)
+                shutil.copy2(inventory.ROOT / fragment, root / fragment)
+                env = os.environ.copy()
+                for name in ("MAKEFLAGS", "MFLAGS"):
+                    env.pop(name, None)
+                graph = subprocess.run(
+                    ["make", "--no-print-directory", "-np", f"BUILD_DIR={output_dir}", "clean"],
+                    cwd=root, env=env, capture_output=True, text=True, timeout=30)
+                self.assertEqual(graph.returncode, 0, graph.stderr)
+                expanded = set()
+                for block in re.split(r"\n\s*\n", graph.stdout):
+                    target = re.search(rf"^{re.escape(output_dir)}/([^/\s:%]+):", block, re.MULTILINE)
+                    if target and re.search(r"^\t.* -o \$@", block, re.MULTILINE):
+                        expanded.add(target.group(1))
+                self.assertTrue(products <= expanded, sorted(products - expanded))
+                probes = {name + suffix for name in ("test_epoch_wrap", "test_wave_mask_extremes")
+                          for suffix in ("", "_sanitized", "_tsan")}
+                self.assertTrue(probes <= expanded, sorted(probes - expanded))
                 output = root / output_dir
                 output.mkdir()
-                for name in products:
+                for name in expanded:
                     (output / name).write_bytes(b"stale compiler output")
                 object_dirs = ("worldgen-objects", "soliding-objects")
                 for name in object_dirs:
@@ -59,10 +80,32 @@ class MakeCleanTests(unittest.TestCase):
                                          "clean"], cwd=root, env=env, capture_output=True,
                                         text=True, timeout=30)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.assertEqual(sorted(name for name in products if (output / name).exists()), [])
+                self.assertEqual(sorted(name for name in expanded if (output / name).exists()), [])
                 self.assertFalse(any((output / name).exists() for name in object_dirs))
                 for name in retained:
                     self.assertEqual((output / name).read_bytes(), b"retained evaluation evidence")
+
+
+    def test_missing_static_pattern_product_is_detected(self):
+        # Exercise this same canary against a disposable incomplete clean recipe.
+        # The real included rule still declares and builds the missing product.
+        makefile = (inventory.ROOT / "Makefile").read_text()
+        needle = "worker_poll_wait_benchmark test_epoch_wrap test_epoch_wrap_sanitized test_epoch_wrap_tsan"
+        self.assertEqual(makefile.count(needle), 1)
+        with tempfile.TemporaryDirectory(prefix="make-clean-negative-") as directory:
+            root = Path(directory)
+            (root / "Makefile").write_text(makefile.replace(
+                needle, "worker_poll_wait_benchmark test_epoch_wrap test_epoch_wrap_tsan"))
+            fragment = Path("native/tests/simulation_optimizations.mk")
+            (root / fragment).parent.mkdir(parents=True)
+            shutil.copy2(inventory.ROOT / fragment, root / fragment)
+            result = unittest.TestResult()
+            with patch.object(inventory, "ROOT", root):
+                MakeCleanTests("test_clean_removes_recipe_outputs_and_preserves_evaluation_evidence").run(result)
+            self.assertEqual(result.errors, [])
+            self.assertEqual(len(result.failures), 2, result.failures)
+            self.assertTrue(all("test_epoch_wrap_sanitized" in message
+                                for _test, message in result.failures))
 
 
 class WorldgenBuildInventoryTests(unittest.TestCase):

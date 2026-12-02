@@ -561,6 +561,12 @@ clean:
 		test_generation_grammar test_generation_grammar_sanitized \
 		test_generation_planes test_generation_planes_sanitized test_paint_fill_planner)
 	rm -f $(GENTEK_SHOWCASE_TEST_BINS) $(GENTEK_SHOWCASE_SANITIZED_BINS)
+	rm -f $(addprefix $(BUILD_DIR)/, \
+		world_lifecycle test_persistent_area_continuation_tsan test_persistent_area_residency_lifetime_tsan \
+		test_worker_poll_wait test_worker_poll_wait_win32 test_worker_poll_wait_sanitized \
+		test_worker_poll_wait_win32_sanitized test_worker_poll_wait_tsan test_worker_poll_wait_win32_tsan \
+		worker_poll_wait_benchmark test_epoch_wrap test_epoch_wrap_sanitized test_epoch_wrap_tsan \
+		test_wave_mask_extremes test_wave_mask_extremes_sanitized test_wave_mask_extremes_tsan)
 	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects
 
 $(BUILD_DIR)/test_generation_typed: $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o $(CORE_HEADERS) native/tests/test_generation_typed.cpp | $(BUILD_DIR)
