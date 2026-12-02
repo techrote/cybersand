@@ -39,12 +39,14 @@ CASES = [
     ('observation-demand', 'test_rapier_observation_demand.gd', 'RAPIER_OBSERVATION_DEMAND', False),
     ('membership', 'test_rapier_production_membership.gd', 'RAPIER_PRODUCTION_MEMBERSHIP', False),
     ('native-property-frontier', 'test_rapier_native_property_frontier.gd', 'RAPIER_NATIVE_PROPERTY_FRONTIER', False),
+    ('native-body-roster-bounds', 'test_native_body_roster_bounds.gd', 'NATIVE_BODY_ROSTER_BOUNDS', False),
     ('native-roster-admission', 'test_rapier_native_roster_admission.gd', 'RAPIER_NATIVE_ROSTER_ADMISSION', False),
     ('native-roster-lifetime', 'test_rapier_native_roster_lifetime.gd', 'RAPIER_NATIVE_ROSTER_LIFETIME', False),
     ('native-space-authority', 'test_rapier_native_space_authority.gd', 'RAPIER_NATIVE_SPACE_AUTHORITY', False),
     ('mass-publication', 'test_rapier_mass_publication.gd', 'RAPIER_MASS_PUBLICATION', False),
     ('production-evaluator', 'test_rapier_production_evaluator.gd', 'RAPIER_PRODUCTION_EVALUATOR_TEST', False),
     ('collision-evaluator', 'test_rapier_collision_bench.gd', 'RAPIER_COLLISION_BENCH', False),
+    ('collision-entry', 'rapier_collision_bench.tscn', 'RAPIER_COLLISION_BENCH_READY', True),
     ('workshop-response-refusal', 'test_rapier_workshop_response_refusal.gd', 'RAPIER_WORKSHOP_RESPONSE_REFUSAL', False),
     ('evaluator-retirement', 'test_rapier_evaluator_retirement.gd', 'RAPIER_EVALUATOR_RETIREMENT_TEST', False),
     ('native-application-points', 'test_rapier_native_application_points.gd', 'RAPIER_NATIVE_APPLICATION_POINTS', True),
@@ -173,7 +175,8 @@ def main():
                                          '--path', str(project), '--editor', '--quit'])
             admission.require(imported['status'] == 'pass', 'Tracked application project did not import')
             for label, script, marker, owned in plan:
-                command = base + ['--script', 'res://tests/' + script]
+                command = (base + ['res://' + script, '--quit-after', '6'] if script.endswith('.tscn')
+                           else base + ['--script', 'res://tests/' + script])
                 if owned: command += ['--', '--rapier-production-owned']
                 execute(label, command, marker)
             final = inventory(project)

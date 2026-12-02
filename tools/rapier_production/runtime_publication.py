@@ -197,7 +197,7 @@ def verify_native_record(root, record, inputs, platform):
             'Native build tooling differs from current source')
     for path, digest in expected.items():
         require(admission.digest(root / path) == digest, 'Current native build input differs: ' + path)
-    native_runtime.verify_toolchain(record.get('toolchain'))
+    native_runtime.verify_toolchain(record.get('toolchain'), platform)
     return source
 
 

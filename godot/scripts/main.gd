@@ -2169,6 +2169,9 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 func _ready() -> void:
 	_launcher_ready_progress("main_ready_begin",true)
+	if not _launcher_ready_receipt.is_empty():
+		RenderingServer.frame_pre_draw.connect(func() -> void: _launcher_ready_progress("first_render_submission",true),CONNECT_ONE_SHOT)
+		RenderingServer.frame_post_draw.connect(func() -> void: _launcher_ready_progress("first_render_return",true),CONNECT_ONE_SHOT)
 	if _flight_pacing:
 		simulation_worker.workbench_sample_completed.connect(_service_held_flight_callback, CONNECT_DEFERRED)
 		RenderingServer.frame_post_draw.connect(_service_held_flight_callback)

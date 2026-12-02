@@ -66,6 +66,13 @@ func _ready() -> void:
 	_notice.modulate = Color(0.85,0.79,0.57)
 	column.add_child(_notice)
 	get_viewport().size_changed.connect(queue_redraw)
+	_start_initial_attempt.call_deferred()
+
+func _start_initial_attempt() -> void:
+	# The actual scene entry point is still being attached while _ready runs.
+	# Semantic staging adds its separate World to the SceneTree root, so wait
+	# for that parent to finish admitting this scene before staging any owner.
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	select_mode(0)
 	print("RAPIER_COLLISION_BENCH_READY ",JSON.stringify({"ok":_candidate!=null and not _failed,
 		"scene_path":scene_file_path,"project_path":ProjectSettings.globalize_path("res://"),
