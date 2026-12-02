@@ -139,7 +139,10 @@ func mechanics() -> void:
 		if released != null:
 			released.retire()
 		var retired: Dictionary = second.retire()
-		check(retired.after.body_nodes == 0 and retired.after.joint_rids == 0 and retired.after.viewport == 0, kind + " complete retirement")
+		check(not retired.complete and retired.after.body_nodes == retired.before.body_nodes
+			and retired.after.joint_rids == 0 and retired.after.viewport == 1
+			and not retired.after.owner_initialized and not retired.after.active,
+			kind + " closes physical authority and accounts for deferred node retirement")
 
 func refusals_and_replacement() -> void:
 	var live: RefCounted = make(specimen("free"))
@@ -178,8 +181,10 @@ func refusals_and_replacement() -> void:
 		candidate.fail_joint_at = 0 if mode == "joint" else -1
 		var result: Dictionary = candidate.stage(self, specimen("spring"))
 		check(not result.ok and result.reason == mode + "_allocation", mode + " allocation failure is explicit")
-		check(candidate.resources().body_nodes == 0 and candidate.resources().joint_rids == 0
-			and candidate.resources().viewport == 0, mode + " allocation failure retires every prepared resource")
+		var pending: Dictionary = candidate.resources()
+		check(pending.body_nodes == pending.pending_body_nodes and pending.joint_rids == 0
+			and pending.viewport == pending.pending_viewports and not pending.owner_initialized and not pending.active,
+			mode + " allocation failure retains exact pending cleanup accounting")
 		check(live.observe() == unchanged and live.resources().active, mode + " allocation failure preserves live World")
 	for flag: String in ["native_pending", "response_pending", "material_pending", "replacing"]:
 		var boundary: Dictionary = frontier(live)
@@ -236,6 +241,10 @@ func _run() -> void:
 		candidate.retire()
 	await process_frame
 	await process_frame
+	for candidate: RefCounted in candidates:
+		var retired: Dictionary = candidate.retire()
+		check(retired.complete and retired.after.body_nodes == 0 and retired.after.joint_rids == 0
+			and retired.after.viewport == 0, "safe deletion boundary closes exact final resource counts")
 	print("RAPIER_SEMANTIC_RECONSTRUCTION_TEST ", JSON.stringify({"ok": failures.is_empty(),
 		"assertions": assertions, "failures": failures, "continuations": continuations,
 		"engine": Engine.get_version_info(), "platform": OS.get_name(),

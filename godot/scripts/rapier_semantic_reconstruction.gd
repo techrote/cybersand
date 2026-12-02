@@ -27,6 +27,8 @@ var _retired: bool = false
 var _advancing: bool = false
 var _retire_requested: bool = false
 var _retirement: Dictionary = {}
+var _retiring_body_ids := PackedInt64Array()
+var _retiring_view_id: int = 0
 
 static func _main_thread() -> bool:
 	return OS.get_thread_caller_id() == OS.get_main_thread_id()
@@ -280,8 +282,20 @@ func generation() -> int:
 func resources() -> Dictionary:
 	if not _main_thread():
 		return {}
-	return {"body_nodes": _bodies.size(), "joint_rids": _joints.size(), "viewport": int(_view != null),
-		"owner_initialized": _owner != null and _owner.is_initialized(), "active": _active, "retired": _retired}
+	var pending_bodies: int = 0
+	for id: int in _retiring_body_ids:
+		if is_instance_id_valid(id):
+			pending_bodies += 1
+	var pending_view: int = int(_retiring_view_id != 0 and is_instance_id_valid(_retiring_view_id))
+	var body_nodes: int = pending_bodies
+	for body: Variant in _bodies.values():
+		if is_instance_valid(body):
+			body_nodes += 1
+	var view_count: int = pending_view + int(is_instance_valid(_view))
+	return {"body_nodes": body_nodes, "joint_rids": _joints.size(), "viewport": view_count,
+		"owner_initialized": _owner != null and _owner.is_initialized(), "active": _active, "retired": _retired,
+		"pending_body_nodes": pending_bodies, "pending_viewports": pending_view,
+		"retirement_complete": _retired and body_nodes == 0 and view_count == 0 and _joints.is_empty()}
 
 func observe() -> Dictionary:
 	return _owner.observe() if _main_thread() and _owner != null and not _retired else {}
@@ -319,10 +333,12 @@ func activate(previous: RefCounted = null, host_boundary: Dictionary = {}) -> Di
 		if prior.state != _spec:
 			return {"ok": false, "reason": "stale_replacement"}
 	_active = true
+	var previous_retirement: Dictionary = {}
 	if previous != null:
-		previous.retire()
+		previous_retirement = previous.retire()
 	return {"ok": true, "reason": "activated", "generation": generation(),
-		"executed_steps": _owner.manual_step_count(), "previous_retired": previous != null}
+		"executed_steps": _owner.manual_step_count(), "previous_retired": previous != null,
+		"previous_retirement": previous_retirement}
 
 static func _same_float32(actual: float, expected: float) -> bool:
 	if actual == expected:
@@ -340,11 +356,25 @@ static func _same_float32(actual: float, expected: float) -> bool:
 static func _same_vector(actual: Vector2, expected: Vector2) -> bool:
 	return _same_float32(actual.x, expected.x) and _same_float32(actual.y, expected.y)
 
+static func _same_rotation(actual: Transform2D, expected: Transform2D) -> bool:
+	# Rapier's evolving rotation basis can accumulate a small radial scale;
+	# setting that pose rebuilds an orthonormal basis from its identical angle.
+	# Compare semantic orientation, retaining the existing unit-basis admission
+	# bound and two-float32-ULP angular limit. Do not compare each raw sine/cosine
+	# component as though its radial normalization were persistent solver state.
+	if not _pose(actual) or not _pose(expected):
+		return false
+	var angle: float = actual.get_rotation()
+	var wanted: float = expected.get_rotation()
+	if absf(angle - wanted) > PI:
+		angle += TAU if angle < wanted else -TAU
+	return _same_float32(angle, wanted)
+
 func _verify_prepared_motion() -> String:
 	for body: Dictionary in _spec.bodies:
 		var rid: RID = _bodies[body.id].get_rid()
 		var actual: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
-		if not _same_vector(actual.origin, body.pose.origin) or not _same_vector(actual.x, body.pose.x) or not _same_vector(actual.y, body.pose.y):
+		if not _same_vector(actual.origin, body.pose.origin) or not _same_rotation(actual, body.pose):
 			return "prepared_pose_drift"
 		if not body.static:
 			var velocity: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
@@ -356,11 +386,15 @@ func _verify_prepared_motion() -> String:
 func _verify_configuration() -> String:
 	if _view == null or _owner == null or not _owner.is_initialized() or _bodies.size() != _spec.bodies.size() or _joints.size() != _spec.joints.size():
 		return "configuration_lifetime"
+	if _owner.hard_surface_shape_count() != 0:
+		return "unsupported_terrain"
+	if _view.get_child_count() != _bodies.size():
+		return "unregistered_scene_membership"
 	for body: Dictionary in _spec.bodies:
 		if not _bodies.has(body.id) or not is_instance_valid(_bodies[body.id]):
 			return "body_lifetime"
 		var rid: RID = _bodies[body.id].get_rid()
-		if PhysicsServer2D.body_get_space(rid) != _view.world_2d.space or PhysicsServer2D.body_get_shape_count(rid) != body.shapes.size():
+		if _bodies[body.id].get_parent() != _view or PhysicsServer2D.body_get_space(rid) != _view.world_2d.space or PhysicsServer2D.body_get_shape_count(rid) != body.shapes.size():
 			return "body_membership"
 		var expected_mode: int = PhysicsServer2D.BODY_MODE_STATIC if body.static else PhysicsServer2D.BODY_MODE_RIGID
 		if PhysicsServer2D.body_get_mode(rid) != expected_mode or PhysicsServer2D.body_get_collision_layer(rid) != body.layer or PhysicsServer2D.body_get_collision_mask(rid) != body.mask:
@@ -440,9 +474,9 @@ func retire() -> Dictionary:
 		return {"ok": false, "reason": "owner_thread"}
 	if _advancing:
 		_retire_requested = true
-		return {"ok": true, "reason": "deferred_after_step"}
+		return {"ok": true, "reason": "deferred_after_step", "complete": false}
 	if _retired:
-		return _retirement.duplicate(true)
+		return _retirement_receipt()
 	var before: Dictionary = resources()
 	if _owner != null:
 		_owner.shutdown()
@@ -453,15 +487,30 @@ func retire() -> Dictionary:
 			PhysicsServer2D.free_rid(rid)
 	_joints.clear()
 	if _view != null:
-		_view.free()
+		# A scene's _exit_tree can run while the common root is removing a
+		# sibling. Immediate free() of this private viewport then violates the
+		# tree's busy-parent boundary. Close physical authority now, and let the
+		# engine retire the owned node subtree at its safe deletion boundary.
+		_retiring_view_id = _view.get_instance_id()
+		for body: Variant in _bodies.values():
+			if is_instance_valid(body):
+				_retiring_body_ids.append(body.get_instance_id())
+		_view.queue_free()
 	_view = null
 	_bodies.clear()
 	_active = false
 	_retired = true
 	_retire_requested = false
-	_retirement = {"ok": true, "reason": "retired", "before": before, "after": resources(),
+	_retirement = {"ok": true, "before": before,
 		"terrain": _owner.terrain_resource_accounting() if _owner != null else {},
 		"scope": "owned resource retirement; external memory evidence is separate"}
 	_spec.clear()
 	_owner = null
+	return _retirement_receipt()
+
+func _retirement_receipt() -> Dictionary:
+	var after: Dictionary = resources()
+	_retirement["after"] = after
+	_retirement["complete"] = after.retirement_complete
+	_retirement["reason"] = "retired" if after.retirement_complete else "node_retirement_pending"
 	return _retirement.duplicate(true)
