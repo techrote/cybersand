@@ -72,11 +72,9 @@ func _finish_material_receipts() -> bool:
 func _advance_equipment(apparatus: Node2D, controls: Dictionary, delta: float) -> void:
 	apparatus.advance(controls, delta)
 
-# Deliberately bounded specimen, not a general travelling soil tile cache.
-func _terramechanics_region(layout: Dictionary, extent: Vector2i) -> Rect2i:
-	var spawn: Vector2i = Vector2i(layout.spawn)
-	return Rect2i(Vector2i(clampi(spawn.x-96,0,extent.x-256),
-		clampi(spawn.y-48,0,extent.y-128)),Vector2i(256,128))
+# Native World remains resident; the bounded soil history follows local contacts.
+func _terramechanics_region(_layout: Dictionary, extent: Vector2i) -> Rect2i:
+	return Rect2i(Vector2i.ZERO,extent)
 
 func configure(value: Dictionary) -> bool:
 	if not is_inside_tree(): return _refuse("Workshop needs a scene owner.")
@@ -310,7 +308,11 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	if str(fleet[0].definition.track_architecture) == "raycast_virtual":
 		# The Track Lab impulse is already applied. Only conservative native
 		# deformation runs here, under the same preview occupancy and clock.
-		var receipt: Dictionary = terrain.apply_raycast_contacts(vehicle.raycast_contact_rows(),tick,requests.is_empty())
+		var contact_batches: Array[Dictionary] = []
+		for member: Dictionary in fleet:
+			contact_batches.append({"id":int(member.id),"generation":int(member.get("generation",1)),
+				"rows":member.vehicle.raycast_contact_rows()})
+		var receipt: Dictionary = terrain.apply_raycast_fleet(contact_batches,tick,requests.is_empty())
 		if not bool(receipt.get("ok",false)):
 			_fail("Native Terramechanics refused: "+str(receipt.get("reason","unknown")))
 			return observation()
@@ -578,8 +580,8 @@ func _empty_assembly_space(member: Dictionary) -> bool:
 func spawn_vehicle(definition: Dictionary, position: Vector2) -> bool:
 	if not active() or failed or fleet.size()>=FLEET_LIMIT:
 		return _refuse("Build a World with space for at most four machines.")
-	if str(fleet[0].definition.track_architecture) == "raycast_virtual" or str(definition.get("track_architecture","")) == "raycast_virtual":
-		return _refuse("The bounded raycast specimen admits one tracked assembly only.")
+	if (str(fleet[0].definition.track_architecture)=="raycast_virtual") != (str(definition.get("track_architecture",""))=="raycast_virtual"):
+		return _refuse("Keep the selected traction architecture consistent within a fleet.")
 	var member: Dictionary = _construct_member(definition,position,fleet.size()+1)
 	if member.is_empty(): return false
 	if not _empty_assembly_space(member):
@@ -651,11 +653,11 @@ func capture_state() -> Dictionary:
 
 func _restore_extra_members(value: Variant) -> bool:
 	if not value is Array or value.size()>FLEET_LIMIT-1: return false
-	if str(fleet[0].definition.track_architecture) == "raycast_virtual" and not value.is_empty(): return false
 	for record: Variant in value:
 		if not record is Dictionary or not record.get("definition") is Dictionary or not record.get("id") is int:
 			return false
-		if int(record.id)!=fleet.size()+1 or str(record.definition.get("track_architecture","")) == "raycast_virtual": return false
+		if int(record.id)!=fleet.size()+1: return false
+		if (str(fleet[0].definition.track_architecture)=="raycast_virtual") != (str(record.definition.get("track_architecture",""))=="raycast_virtual"): return false
 		var member: Dictionary = _construct_member(record.definition,environment.spawn,int(record.id))
 		if member.is_empty(): return false
 		fleet.append(member)

@@ -6,6 +6,12 @@ const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definit
 const Persistence = preload("res://scripts/pixeltanks/pixeltanks_persistence.gd")
 const Experiments = preload("res://scripts/pixeltanks/pixeltanks_experiments.gd")
 var runtime: Node
+var _mechanogenesis: bool = false
+var _diagnostics: bool = false
+var _sidebar: VBoxContainer
+var _hud: Label
+var _help_dialog: AcceptDialog
+var _camera_mode: OptionButton
 var _canvas: TextureRect
 var _vehicles: OptionButton
 var _worlds: OptionButton
@@ -48,16 +54,26 @@ var _definition_status: Label
 var _definition_file: FileDialog
 
 func _ready() -> void:
-	var mechanogenesis: bool = "--pixeltanks-mechanogenesis" in OS.get_cmdline_user_args()
+	_mechanogenesis = "--pixeltanks-mechanogenesis" in OS.get_cmdline_user_args()
+	var mechanogenesis: bool = _mechanogenesis
 	runtime = MachineryRuntime.new() if mechanogenesis else Runtime.new()
 	add_child(runtime)
 	_build_ui()
 	if mechanogenesis:
-		_architecture.add_item("Raycast virtual track · integrated specimen")
+		_architecture.add_item("Raycast virtual tracks · Mechanogenesis")
 		_architecture.select(Definitions.ARCHITECTURES.find("raycast_virtual"))
 		_vehicles.select(Definitions.ids().find("excavator"))
-		_worlds.select(Worlds.ENVIRONMENTS.find("mechanogenesis"))
-		_canvases.select(0)
+		_worlds.select(Worlds.ENVIRONMENTS.find("expedition"))
+		_canvases.select(Worlds.CANVASES.find(Vector2i(8192,1024)))
+		for argument: String in OS.get_cmdline_user_args():
+			if argument.begins_with("--pixeltanks-world="):
+				var index: int = Worlds.ENVIRONMENTS.find(argument.get_slice("=",1))
+				if index>=0: _worlds.select(index)
+			if argument.begins_with("--pixeltanks-vehicle="):
+				var index: int = Definitions.ids().find(argument.get_slice("=",1))
+				if index>=0: _vehicles.select(index)
+		_recommend_canvas(_worlds.selected)
+		_sidebar.visible = false
 	_open()
 	if not runtime.active() or runtime.failed or not runtime.last_error.is_empty():
 		push_error("PixelTanks startup refused: "+runtime.last_error)
@@ -110,8 +126,10 @@ func _build_ui() -> void:
 	margin.add_child(root)
 	var heading := HBoxContainer.new()
 	root.add_child(heading)
-	var title: Label = _label(heading,"PIXELTANKS  /  MECHANICAL WORKSHOP",24)
+	var title: Label = _label(heading,"PIXELTANKS  /  MECHANOGENESIS" if _mechanogenesis else "PIXELTANKS  /  MECHANICAL WORKSHOP",24)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_button(heading,"Controls · F1",_show_help)
+	_button(heading,"Engineering · F3",_toggle_diagnostics)
 	_button(heading,"Shared Workbench",func() -> void:
 		get_tree().set_meta("cybersand_feature","shared_workbench")
 		get_tree().change_scene_to_file("res://main.tscn"))
@@ -123,6 +141,7 @@ func _build_ui() -> void:
 	_fleet_picker.item_selected.connect(_select_fleet)
 	_architecture = _picker(row,["Sampled suspension · production","Physical suspended wheels · advanced","24 physical links · laboratory"])
 	_worlds = _picker(row,Worlds.NAMES)
+	_worlds.item_selected.connect(_recommend_canvas)
 	var sizes: Array[String] = []
 	for extent: Vector2i in Worlds.CANVASES: sizes.append(Worlds.canvas_label(extent))
 	_canvases = _picker(row,sizes)
@@ -145,8 +164,9 @@ func _build_ui() -> void:
 	var tools := HFlowContainer.new()
 	root.add_child(tools)
 	_button(tools,"Drive / equipment · Tab",_toggle_equipment)
-	_button(tools,"Follow / free camera",func() -> void: _follow = not _follow)
-	_button(tools,"Zoom −",func() -> void: _zoom = mini(2,_zoom+1))
+	_camera_mode = _picker(tools,["Follow chassis","Frame equipment","Free inspection"])
+	_camera_mode.item_selected.connect(func(index: int) -> void: _follow = index!=2)
+	_button(tools,"Zoom −",func() -> void: _zoom = mini(3,_zoom+1))
 	_button(tools,"Zoom +",func() -> void: _zoom = maxi(0,_zoom-1))
 	_button(tools,"Vehicle definition…",_open_definition)
 	_button(tools,"Paint terrain",func() -> void:
@@ -178,9 +198,10 @@ func _build_ui() -> void:
 	_canvas.gui_input.connect(_canvas_input)
 	split.add_child(_canvas)
 	var side := VBoxContainer.new()
+	_sidebar = side
 	side.custom_minimum_size.x = 300
 	split.add_child(side)
-	_label(side,"PHYSICS LAB",19)
+	_label(side,"ENGINEERING",19)
 	_telemetry = RichTextLabel.new()
 	_telemetry.custom_minimum_size = Vector2(300,260)
 	_telemetry.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -225,7 +246,9 @@ func _build_ui() -> void:
 	_map.draw.connect(_draw_map)
 	_map.gui_input.connect(_map_input)
 	root.add_child(_map)
-	_controls = _label(root,"",14)
+	_hud = _label(root,"",16)
+	_hud.add_theme_color_override("font_color",Color("#e4c477"))
+	_controls = _label(root,"",13)
 	_status = _label(root,"",14)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
@@ -248,7 +271,8 @@ func _open(custom: bool = false) -> void:
 	_canvas.texture = runtime.viewport.get_texture()
 	_camera_center = runtime.observation().position
 	_sync_definition_controls()
-	_message = "%s / %s / %s" % [definition.name,runtime.environment.title,Worlds.canvas_label(settings.extent)]
+	_message = "%s · %s · %s" % [definition.name,runtime.environment.title,Worlds.canvas_label(settings.extent)]
+	if _mechanogenesis: _message += " · P to run. "+str(runtime.environment.get("brief",""))
 	_follow = true
 
 func _sync_definition_controls() -> void:
@@ -400,8 +424,10 @@ func _process(delta: float) -> void:
 	var state: Dictionary = runtime.observation()
 	if _follow:
 		var target: Vector2 = state.position+Vector2(clampf(state.velocity.x*1.5,-90,90),-25)
+		if _camera_mode.selected==1 and runtime.equipment.has_method("tool_focus_point"):
+			target = (Vector2(state.position)+Vector2(runtime.equipment.tool_focus_point()))*.5+Vector2(0,-16)
 		_camera_center = _camera_center.lerp(target,1.0-exp(-delta*5.0))
-	var sizes: Array[Vector2i] = [Vector2i(320,180),Vector2i(512,288),Vector2i(960,540)]
+	var sizes: Array[Vector2i] = [Vector2i(240,135),Vector2i(512,288),Vector2i(960,540),Vector2i(1440,810)]
 	var view_size: Vector2i = sizes[_zoom]
 	runtime.set_view(Rect2i(Vector2i(_camera_center-Vector2(view_size)*0.5),view_size))
 	_refresh_clock += delta
@@ -422,6 +448,7 @@ func _process(delta: float) -> void:
 	_fleet_picker.select(int(state.selected_vehicle))
 	var v: Dictionary = state.vehicle
 	var e: Dictionary = state.equipment
+	_update_operational_hud(state,v,e)
 	var totals: Dictionary = state.material.get("totals",{})
 	var feet: Array = e.get("outriggers",[])
 	var contacting_feet: int = 0
@@ -513,7 +540,7 @@ func _canvas_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP: _zoom = maxi(0,_zoom-1)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: _zoom = mini(2,_zoom+1)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: _zoom = mini(3,_zoom+1)
 	if not _placing_vehicle.is_empty() and event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 		if content.has_point(event.position):
 			var position: Vector2 = Vector2(runtime.view.position)+(event.position-content.position)/content.size*Vector2(runtime.view.size)
@@ -570,6 +597,7 @@ func _map_input(event: InputEvent) -> void:
 func _input(event: InputEvent) -> void:
 	if runtime == null: return
 	if is_instance_valid(_definition_dialog) and _definition_dialog.visible: return
+	if is_instance_valid(_help_dialog) and _help_dialog.visible: return
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	if get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit: return
 	var used: bool = true
@@ -577,6 +605,15 @@ func _input(event: InputEvent) -> void:
 		KEY_P: _toggle_pause()
 		KEY_PERIOD: _single_step()
 		KEY_TAB: _toggle_equipment()
+		KEY_F1: _show_help()
+		KEY_F3: _toggle_diagnostics()
+		KEY_HOME:
+			_follow = true
+			_camera_mode.select(0)
+		KEY_L:
+			if runtime.equipment.has_method("recenter_grade"):
+				runtime.equipment.recenter_grade()
+				_message = "Blade grade plane set from the current physical tool position."
 		KEY_ESCAPE:
 			_placing = ""
 			_placing_vehicle = ""
@@ -794,3 +831,73 @@ func _write_smoke_continuation() -> bool:
 	if result!=OK: return false
 	print("PIXELTANKS_COLD_SAVE_COMPLETE: "+JSON.stringify(receipt))
 	return true
+
+func _recommend_canvas(index: int) -> void:
+	if not is_instance_valid(_canvases): return
+	var id: String = Worlds.ENVIRONMENTS[index]
+	var recommended: int = Worlds.Expedition.IDS.find(id)
+	if recommended>=0: _canvases.select(Worlds.CANVASES.find(Worlds.Expedition.RECOMMENDED[recommended]))
+
+func _toggle_diagnostics() -> void:
+	_diagnostics = not _sidebar.visible
+	_sidebar.visible = _diagnostics
+
+func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equipment_state: Dictionary) -> void:
+	var tether: Dictionary = equipment_state.get("tether",{})
+	var cargo: int = int(equipment_state.get("bucket_cells",0))
+	var operation: Dictionary = equipment_state.get("operation",{})
+	var title: String = str(operation.get("label",equipment_state.get("kind","none"))).capitalize()
+	var winch: String = "line released"
+	if bool(tether.get("active",false)):
+		winch = "line %s · load %.0f" % ["taut" if float(tether.get("tension",0))>0 else "slack",float(tether.get("tension",0))]
+	var mode: String = "PAUSED" if runtime.paused else "EQUIPMENT" if _equipment_mode else "DRIVING"
+	_hud.text = "%s  |  %s  |  %.1f cells/s  |  slip %.0f%%  |  support %d  |  %s · %d cargo cells  |  %s" % [
+		mode,str(runtime.config.definition.name),Vector2(state.velocity).length(),100*float(vehicle_state.get("slip_ratio",0)),
+		int(vehicle_state.get("contact_count",0)),title,cargo,winch]
+	if _mechanogenesis and not _equipment_mode:
+		_controls.text = "A/D drive · S brake · Ctrl Pump · Space Unweight · Q/E trim · Shift Brace · F Kick · R/T ride · Tab equipment · F1 controls"
+	elif _mechanogenesis:
+		_controls.text = "W/S boom · A/D stick · Q/E bucket · M dig / hook · N deposit / release · O outriggers · Tab drive · F1 controls"
+
+func _show_help() -> void:
+	runtime.set_paused(true)
+	_rearm = true
+	if not is_instance_valid(_help_dialog):
+		_help_dialog = AcceptDialog.new()
+		_help_dialog.title = "PixelTanks · Operator controls"
+		_help_dialog.min_size = Vector2i(800,650)
+		_help_dialog.dialog_text = """DRIVE AND SUSPENSION
+A / D or arrows   Reverse / forward         S / Down   Brake and hold
+Ctrl   Pump suspension         Space   Unweight         Shift   Brace / hold
+Q / E   Trim suspension         R / T   Ride height         F   Kick
+G   Release a carried ballast body (when fitted)
+Raycast manoeuvres use finite suspension forces. Airborne controls cannot create traction.
+
+POWERED EQUIPMENT — Tab switches drive / equipment
+W / S   Boom or first axis       A / D   Stick or telescope       Q / E   Bucket
+M   Excavate / blade work / hook         N   Deposit cargo / release hook
+O   Outriggers         L   Set blade grade plane at its current position
+Captured matter remains native-owned and adds physical bucket mass.
+Stop and brace before lifting. Overloaded actuators and cables have finite capacity.
+
+ANCHOR AND RECOVERY
+Aim mouse + X   Terrain anchor         Aim + C   Winch to independent body
+Z / V   Retract / extend line         X or C again   Release line
+A cable is a bounded force interaction; the drawn line is its presentation.
+
+WORKSHOP AND CAMERA
+P   Pause / run         .   One coupled step         Escape   Pause / cancel placement
+Wheel   Zoom         Middle drag   Free camera         Home   Follow chassis
+Camera menu   Follow / frame equipment / free         Strip map   Distant inspection
+Add chosen vehicle, then click clear space. Four machines share one World.
+Paint terrain and Place object author real cells and physical objects.
+Build selected world replaces the scene. Save before replacing a valued landscape.
+F3   Engineering readings and parameters         F1   This reference
+
+CONTINUITY
+Save preserves native matter, cargo, poses, equipment and soil history.
+Reopen reconstructs constraints paused; recovery tethers and lifting hooks release.
+Rapier solver caches are not saved. Exact trajectory continuation is not promised.
+Close this reference and press P to resume."""
+		add_child(_help_dialog)
+	_help_dialog.popup_centered()

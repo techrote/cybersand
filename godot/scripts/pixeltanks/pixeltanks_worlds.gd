@@ -1,5 +1,6 @@
 class_name CyberPixelTanksWorlds
 extends RefCounted
+const Expedition = preload("res://scripts/pixeltanks/pixeltanks_expedition.gd")
 const AmphibiousCourse = preload("res://scripts/pixeltanks/pixeltanks_amphibious_course.gd")
 
 # UI dimensions are height x width; Vector2i remains width,height.
@@ -7,9 +8,9 @@ const CANVASES: Array[Vector2i] = [Vector2i(512,512),Vector2i(1024,512),
 	Vector2i(2048,512),Vector2i(2048,1024),Vector2i(4096,1024),
 	Vector2i(8192,1024),Vector2i(4096,2048),Vector2i(8192,2048)]
 const ENVIRONMENTS: Array[String] = ["suspension","traction","granular","constraints",
-	"excavation","articulation","traverse","ascent","amphibious","mechanogenesis"]
+	"excavation","articulation","traverse","ascent","amphibious","mechanogenesis","expedition","quarry_works","floodplain","vertical_frontier","proving_ground","open_sandbox"]
 const NAMES: Array[String] = ["Suspension Laboratory","Traction Laboratory","Granular Laboratory",
-	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent","Amphibious Transition Laboratory","Mechanogenesis Tracked Excavation"]
+	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent","Amphibious Transition Laboratory","Mechanogenesis Tracked Excavation","Mechanogenesis Expedition","Quarry Works","Floodplain Engineering","Vertical Frontier","Mechanical Proving Ground","Open Sandbox"]
 const CONCRETE: int = 58 # Existing ReinforcedConcrete; native Wall is material 1.
 const SAND: int = 2
 const WATER: int = 3
@@ -22,6 +23,7 @@ static func valid_extent(extent: Vector2i) -> bool:
 
 static func definition(id: String, extent: Vector2i) -> Dictionary:
 	if id not in ENVIRONMENTS or not valid_extent(extent): return {}
+	if id in Expedition.IDS: return Expedition.definition(id,extent)
 	if id=="amphibious": return AmphibiousCourse.definition(extent)
 	var rows: Array[Dictionary] = []
 	var landmarks: Array[Dictionary] = []

@@ -140,6 +140,38 @@ func apply_raycast_contacts(rows: Array[Dictionary], expected_tick: int, tools_i
 		_track_relocated += int(_terramechanics_receipt.get("removed_cells",0))
 	return _terramechanics_receipt.duplicate(true)
 
+# One bounded transaction for every retained assembly, independent of selection.
+func apply_raycast_fleet(members: Array[Dictionary], expected_tick: int, tools_idle: bool) -> Dictionary:
+	if not is_instance_valid(native_world) or not native_world.has_method("mechanical_terramechanics_fleet_step"):
+		return {"ok":false,"reason":"native_terrain_fleet_api_unavailable"}
+	if members.is_empty() or members.size()>4:
+		return {"ok":false,"reason":"terrain_fleet_capacity"}
+	var values := PackedFloat64Array()
+	var recovery_safe: bool = tools_idle
+	for member: Dictionary in members:
+		var rows: Array = member.get("rows",[])
+		if rows.size()<4 or rows.size()>12 or rows.size()%2!=0:
+			return {"ok":false,"reason":"incomplete_raycast_station_rows"}
+		for row: Dictionary in rows:
+			var soil: bool = bool(row.get("native_support",false)) and bool(row.get("displaceable",false))
+			var point: Vector2 = row.position
+			var tangent: Vector2 = row.tangent
+			var footprint: Vector2 = row.footprint
+			var load: float = float(row.normal_load)
+			var loaded: bool = bool(row.contact) and load>=0.0625
+			# Suppressed hull-bearing rays cannot prove unloaded ground.
+			if bool(row.get("geometric_contact",false)) and soil and not loaded:
+				recovery_safe = false
+			values.append_array(PackedFloat64Array([float(member.id),float(member.get("generation",1)),
+				float(row.station),0.0 if str(row.track_side)=="left" else 1.0,
+				1.0 if loaded else 0.0,1.0 if soil else 0.0,1.0 if bool(row.dynamic_support) else 0.0,
+				point.x,point.y,clampf(tangent.x,-1.0,1.0),footprint.x,footprint.y,
+				load,float(row.relative_speed),float(row.belt_speed)]))
+	_terramechanics_receipt = native_world.mechanical_terramechanics_fleet_step(values,expected_tick,recovery_safe)
+	if bool(_terramechanics_receipt.get("ok",false)):
+		_track_relocated += int(_terramechanics_receipt.get("removed_cells",0))
+	return _terramechanics_receipt.duplicate(true)
+
 func crop(origin: Vector2i, size: Vector2i) -> Dictionary:
 	if not is_instance_valid(native_world) or not native_world.has_method("mechanical_terrain_snapshot"):
 		return {"ok":false}
