@@ -203,7 +203,13 @@ and target holding are explicit operations; there is no new combined `brace`
 command. The graphical laboratory does not send the inherited vehicle's `brace`
 flag, which changes damping and is outside this physical-support experiment.
 A matched loaded witness measures real contact and load transfer; removing a
-support plate removes the benefit. Deformable footing remains unqualified.
+support plate removes the benefit. The Mechanogenesis combined witness now
+brakes and deploys the actual supports before cutting its mutable Sand bank,
+retains deployment through loaded continuation, and lifts the mouth by more
+than ten cells before depositing every captured grain. The original unbraced
+operating sequence is retained as a failed lifting case in the
+[Gamma combined qualification](../research/pixeltanks-mechanogenesis-001/gamma-combined-qualification.json).
+This one operating case does not establish general deformable-footing capacity.
 
 ## Attachments and unusual manoeuvres
 

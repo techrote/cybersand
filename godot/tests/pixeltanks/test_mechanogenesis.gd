@@ -136,10 +136,14 @@ func _run() -> void:
 		_check(projected_ticks>0 and max_history>0 and saw_signed_slip,"runtime rays generate paired native soil history and signed slip")
 		_check(relocated>0,"native soil model actually relocates grains")
 		_check(_sand(runtime)==initial_bed,"coupled track deformation conserves initial bed")
-		for tick: int in range(45 if healthy else 0):
-			if not _step(runtime,{"brake":true}):
+		# Stop and brace the actual excavator before cutting. A fully loaded
+		# boom on the unbraced, pitched chassis is a retained unstable case;
+		# support deployment is an operator action, not a pose correction.
+		for tick: int in range(120 if healthy else 0):
+			if not _step(runtime,{"brake":true,"outriggers":tick==0}):
 				healthy = false
 				break
+		_check(bool(runtime.equipment.refresh_observation().outriggers_deployed),"physical supports deployed before native excavation")
 	if healthy:
 		var initial_mouth: Vector2 = _mouth(runtime)
 		# Author a small cutting face at the actual settled tool, as in the
@@ -174,6 +178,7 @@ func _run() -> void:
 		if healthy:
 			var reopened_state: Dictionary = runtime.capture_state()
 			_check(reopened_state.get("terramechanics") == snapshot.get("terramechanics"),"exact native soil companion survives reconstructed World")
+			_check(bool(runtime.equipment.refresh_observation().outriggers_deployed),"physical support deployment survives loaded continuation")
 		var checkpoint: Dictionary = {"initial_mouth":initial_mouth,"initial_sand":initial_sand,
 			"collected":collected,"after_reopen_cargo":_native_cargo(runtime)}
 		if healthy:
