@@ -30,6 +30,7 @@ DEFAULT_SUITES = ("contracts", "runtime", "excavation", "crane_tools",
                   "inherited_native_terrain", "inherited_excavation")
 # Minimum corpus sizes supplement each fixture's own completeness assertions.
 SUITES = {
+    "joint_machinery": ("JOINT_MACHINERY_RESULT ", 15000),
     "contracts": ("MACHINERY_CONTRACTS ", 21),
     "runtime": ("MACHINERY_RUNTIME ", 700),
     "excavation": ("MACHINERY_EXCAVATION_RESULT ", 9000),
@@ -47,10 +48,10 @@ SUITES = {
     "native_o2": ("MACHINERY_EXCAVATION_NATIVE_RESULT ", 10000),
     "native_sanitize": ("MACHINERY_EXCAVATION_NATIVE_RESULT ", 10000),
 }
-EMITTED_REPORTS = {"excavation", "crane_tools", "test_recovery", "test_recovery_scenarios",
+EMITTED_REPORTS = {"joint_machinery", "excavation", "crane_tools", "test_recovery", "test_recovery_scenarios",
                    "ballast_stability_soak", "bucket_collision", "inherited_support",
                    "inherited_native_terrain", "inherited_excavation"}
-SOURCE_PATHS = (".github/workflows/machinery-lab.yml", "Makefile", "godot", "native",
+SOURCE_PATHS = (".github/workflows/machinery-lab.yml", ".github/workflows/joint-machinery.yml", "Makefile", "godot", "native",
                 "tools", "materials/catalogue", "examples/worldgen", "third_party")
 SOURCE_SUFFIXES = {".gd", ".gdshader", ".tscn", ".tres", ".godot", ".gdextension",
                    ".json", ".py", ".ps1", ".sh", ".cpp", ".hpp", ".h", ".c", ".cc",
@@ -147,6 +148,15 @@ def completion(name: str, output: str) -> dict:
         raise ValueError("Incomplete or failed assertions: " + name)
     if result.get("owner_physically_qualified", False) is not False:
         raise ValueError("Cloud suite cannot assert owner physical qualification")
+    if name == "joint_machinery":
+        expected = {"loaded_hinge", "loaded_hinge_limited", "reaction_wheel", "four_bar", "oscillator", "tether", "guided_suspension"}
+        rows = result.get("rows")
+        if (not isinstance(rows, list) or len(rows) != len(expected)
+                or not all(isinstance(row, dict) for row in rows)
+                or {row.get("case") for row in rows} != expected
+                or any(type(row.get("semantic_ticks")) is not int or row["semantic_ticks"] != 720
+                       or row.get("final", {}).get("actual_steps") != 720 for row in rows)):
+            raise ValueError("Incomplete seven-case real-engine joint machinery corpus")
     if name == "runtime" and (type(result.get("semantic_ticks")) is not int
                               or result["semantic_ticks"] < 960
                               or len(result.get("rows", [])) != 4):
