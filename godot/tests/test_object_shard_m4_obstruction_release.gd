@@ -102,7 +102,10 @@ func _capture(label: String) -> Dictionary:
 	var image: Image = root.get_texture().get_image()
 	if not f.expect(image!=null and not image.is_empty(),"actual graphical obstruction frame available"):
 		return {"rendered":false}
-	var capture: Dictionary = f._retain_inventory_bytes("obstruction-"+label+".png",image.save_png_to_buffer())
+	var png: PackedByteArray = image.save_png_to_buffer()
+	if not f.expect(not png.is_empty(),"actual graphical obstruction PNG encoded"):
+		return {"rendered":false}
+	var capture: Dictionary = f._retain_inventory_bytes("obstruction-"+label+".png",png)
 	capture["rendered"] = capture.get("retained",false)
 	f.expect(capture.rendered,"actual graphical obstruction frame saved")
 	return capture

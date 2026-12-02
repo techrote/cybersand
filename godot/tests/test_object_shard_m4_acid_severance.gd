@@ -39,7 +39,9 @@ func _capture_chemistry(label: String) -> void:
 	await RenderingServer.frame_post_draw
 	var image: Image = root.get_texture().get_image()
 	if not f.expect(image!=null and not image.is_empty(),label+": original graphical application frame available"): return
-	var capture: Dictionary = f._retain_inventory_bytes("chemistry-"+label+".png",image.save_png_to_buffer())
+	var png: PackedByteArray = image.save_png_to_buffer()
+	if not f.expect(not png.is_empty(),label+": original graphical PNG encoded"): return
+	var capture: Dictionary = f._retain_inventory_bytes("chemistry-"+label+".png",png)
 	if not f.expect(capture.get("retained",false),label+": original graphical application frame retained"): return
 	if not evidence.has("captures"): evidence.captures=[]
 	capture.merge({"label":label,"rendered":true,
