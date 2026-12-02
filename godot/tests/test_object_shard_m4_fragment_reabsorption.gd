@@ -63,6 +63,32 @@ func _pointer_local(position: Vector2i) -> Vector2:
 	var screen: Vector2 = f.host.presentation_camera_screen_transform()*(Vector2(position)+Vector2(0.5,0.5))
 	return f.host._world_view_screen_transform().affine_inverse()*screen
 
+func _addressable_moving_target() -> Dictionary:
+	# A downscaled displayed viewport may not expose a physical pixel centre
+	# for every world cell. Pick an exact visible Wood target on the same
+	# owner, using the shader sample independently of production input mapping.
+	var initial: Dictionary = f.moving_target(7)
+	if initial.is_empty(): return {}
+	var origin: Vector2 = f.host.world_shader.get_shader_parameter("world_zero_screen")
+	var units: Vector2 = f.host.world_shader.get_shader_parameter("world_units_per_screen_pixel")
+	var requested: Vector2i = initial.position
+	for radius: int in range(5):
+		for y: int in range(-radius,radius+1):
+			for x: int in range(-radius,radius+1):
+				if maxi(absi(x),absi(y))!=radius: continue
+				var position := requested+Vector2i(x,y)
+				var local: Vector2 = _pointer_local(position)
+				var screen: Vector2 = f.host._world_view_screen_transform()*local
+				var sample: Vector2 = screen.floor()+Vector2(0.5,0.5)
+				if Vector2i(((sample-origin)*units).floor())!=position: continue
+				var target: Dictionary = f.runtime().visible_target(position)
+				if target.get("owner")!=initial.owner or target.get("expected",{}).get("material")!=7: continue
+				if not evidence.has("pointer_target_selection"): evidence.pointer_target_selection=[]
+				evidence.pointer_target_selection.append({"requested":requested,"selected":position,
+					"owner":target.owner,"cell":target.cell,"physical_sample":sample})
+				return target
+	return {}
+
 func _pointer_mapping(position: Vector2i, local: Vector2, kind: String) -> bool:
 	# Independent physical-pixel shader witness: do not use the production
 	# camera inverse as the injector's own correctness oracle.
@@ -191,7 +217,8 @@ func _cut_neck_with_pointer() -> bool:
 	# a newly held Cut or changing its tool must cancel that held intent before
 	# the genuine inspector receipt arrives; no fake worker state is installed.
 	for cancel_by_tool: bool in [false,true]:
-		var target: Dictionary = f.moving_target(7)
+		var target: Dictionary = _addressable_moving_target()
+		if not f.expect(not target.is_empty(),"actual visible Wood target has an addressable physical sample"): return false
 		var queued: Dictionary = f.bench.object_shard_m4_action(target.position,"inspect",f.runtime().visible_observation(),target)
 		if not f.expect(queued.get("ok",false),"real native inspect supplies a pending pointer barrier"): return false
 		var before_action: int = f.bench.object_shard_m4_port._next_action
@@ -273,8 +300,8 @@ func _run() -> void:
 		"normal":[collision.get_collision_normal().x,collision.get_collision_normal().y]}
 	evidence.settled_body = resting_body
 	var before: int = f.material_count(7)
-	var target: Dictionary = f.moving_target(7)
-	if not f.expect(not target.is_empty(),"settled owned Wood has exact displayed witness"):
+	var target: Dictionary = _addressable_moving_target()
+	if not f.expect(not target.is_empty(),"settled owned Wood has exact addressable displayed witness"):
 		await _finish(); return
 	var before_action: int = f.runtime()._reabsorption_action_serial
 	f.bench._tool.select(f.bench.SETTLE_MOVING_TOOL)

@@ -218,6 +218,7 @@ func _window(label: String) -> bool:
 	var cohorts: Dictionary = {}
 	var samples: Dictionary = {"callback_usec":[],"observed_semantic_interval_usec":[],
 		"native_tick_ms":[],"worker_step_ms":[],"snapshot_copy_ms":[],"snapshot_publication_ms":[]}
+	var semantic_tick_advances: Array[int] = []
 	var last_tick_observed_at: int = start
 	var snapshot_tick: int = int(f.host.latest_snapshot.tick_index)
 	var skipped_snapshot_ticks: int = 0
@@ -253,8 +254,11 @@ func _window(label: String) -> bool:
 			trace_calls+=1
 			trace_usec+=observed
 			trace_max_usec=maxi(trace_max_usec,observed)
-		if f.tick()>prior_tick:
-			if f.tick()==prior_tick+1:
+		var current_tick: int = f.tick()
+		var tick_advance: int = current_tick-prior_tick
+		semantic_tick_advances.append(tick_advance)
+		if tick_advance>0:
+			if tick_advance==1:
 				samples.observed_semantic_interval_usec.append(now-last_tick_observed_at)
 			else: batched_tick_observations+=1
 			last_tick_observed_at=now
@@ -270,10 +274,10 @@ func _window(label: String) -> bool:
 		var key: String = "%d/%d"%[counts.owned,counts.awake]
 		if not cohorts.has(key): cohorts[key]={"wall_usec":0,"semantic_ticks":0,"callbacks":0}
 		cohorts[key].wall_usec+=now-prior
-		cohorts[key].semantic_ticks+=f.tick()-prior_tick
+		cohorts[key].semantic_ticks+=tick_advance
 		cohorts[key].callbacks+=1
 		prior=now
-		prior_tick=f.tick()
+		prior_tick=current_tick
 	var elapsed: int = maxi(1,Time.get_ticks_usec()-start)
 	var after: Dictionary = _boundary()
 	var row: Dictionary = _summarize(before,after,elapsed)
@@ -286,6 +290,7 @@ func _window(label: String) -> bool:
 	row["cost_distributions"]={}
 	for key: String in samples: row.cost_distributions[key]=_distribution(samples[key])
 	row["raw_cost_samples"]=samples
+	row["semantic_tick_advances"]=semantic_tick_advances
 	stall_events.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return int(a.started_usec)<int(b.started_usec))
 	row["stall_trace"]={"enabled":trace_stalls,"threshold_usec":100000,"capacity":16,
 		"observed":stalls_observed,"discarded":maxi(0,stalls_observed-stall_events.size()),"events":stall_events,

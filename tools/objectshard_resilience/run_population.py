@@ -35,6 +35,7 @@ import time
 
 from support import ENGINE_SHA256, ROOT, common, digest, focused_driver, require, write_json
 import source_custody
+from population_observation import validate_callback_coverage
 
 focus = focused_driver()
 RECORD = 'POPULATION-QUALIFICATION.json'
@@ -55,6 +56,7 @@ INPUTS = (SCRIPT, 'godot/tests/support/object_shard_m4_workbench_fixture.gd',
           'godot/tests/support/object_shard_m4_population_fixture.gd',
           'godot/tests/support/object_shard_m4_dynamics_cut.gd',
           'tools/objectshard_resilience/run_population.py',
+          'tools/objectshard_resilience/population_observation.py',
           'tools/objectshard_resilience/run_focus.py',
           'tools/objectshard_resilience/support.py',
           'tools/objectshard_resilience/source_custody.py')
@@ -149,12 +151,14 @@ def summarize(value, spec, source_commit, rendered):
         require(set(raw) == set(tails) == set(COSTS), 'Incomplete population latency inventory: ' + name)
         for cost in COSTS:
             expected = distribution(raw[cost])
-            require(tails[cost] == expected and expected['samples'] > 0,
+            require(tails[cost] == expected and (expected['samples'] > 0
+                    or cost == 'observed_semantic_interval_usec'),
                     'Population latency tail differs from original samples: ' + name + '/' + cost)
         sampling = row.get('sampling', {})
         require(all(type(sampling.get(field)) is int and sampling[field] >= 0
                     for field in ('skipped_snapshot_ticks', 'batched_tick_observations')),
                 'Missing explicit observation gaps: ' + name)
+        validate_callback_coverage(raw, row.get('semantic_tick_advances'), sampling, ticks, cohorts, elapsed)
         phases[name] = {key: row[key] for key in (
             'elapsed_usec', 'semantic_ticks', 'physical_intervals', 'actual_main_segments',
             'semantic_ticks_per_second', 'physical_intervals_per_second', 'physical_segments_per_second',
