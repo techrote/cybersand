@@ -886,3 +886,267 @@ The revised original browser report hashes are
 (Chromium) and
 `f36c7f38da5316b3d3cc00232033803cbc50f0e4e96beda9df090d38c68bb712`
 (Firefox).
+
+### Corrected Windows and static delivery at `63bbcf0a`
+
+[Hosted run 46802097684](https://github.com/techrote/cybersand/actions/runs/46802097684)
+built fresh evaluators from `63bbcf0a77209a2a411672e87089a99714f04415`,
+tree `fcbd8dfa6b038815a7df7c7e6232b40434913c11`, without local changes.
+Both archives were independently downloaded, matched to the API's SHA-256 and
+size, checked for ZIP CRC/path errors, extracted and passed through the existing
+whole-package verifier. Each contains 41 sealed payload files and `SHA256SUMS`.
+The application inventory has 1,585 inputs and the native inventory 118; the
+profile-specific application and native identities were joined anew rather
+than carried forward from `d698dc5d`.
+
+| Identity | Compatibility | Threaded |
+| --- | --- | --- |
+| Original evaluator artifact | `15567915521` | `15565564618` |
+| Original artifact ZIP SHA-256 | `0589d424b237f56688aacc6ba07891a68b14bee9ac3a0c20d79191a7e392191c` | `757f07438c1d11a70ff852cf76a18d14b86ca086f76e70902c35861670bf83a7` |
+| Evaluator ZIP SHA-256 | `c9c87ab3bf66637d549857e5076b5ad8026196b7bc16a4e0fa2506f3664ff9f0` | `815fe0176d522438a029fef73785a471c7093cd7d4d52248a96944212977470a` |
+| Native module SHA-256 | `586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34` | `c4a52f31c6ad5538aed15d5e4e967a632bcf0dbe5d822ee55befd65c016d9ada` |
+| PCK SHA-256 | `259f98eca24a8b15ab3691aa64973b7960a89cb96732e32160acfb05a01dcf1b` | `cafecbf40ab8b6ea95ec2776c428fb58f20783ff163769742d6dd7c4d058fd15` |
+| Application inventory SHA-256 | `eb82f5cb837dc74b661ec58878692acf9cf083e3d84a1d525aa3e144d71d73fa` | `cc5c4300aa07976d5112236a40528bbb31ccef6bf48863be1a0d0118cf992c8c` |
+| Original build-receipt artifact | `15567571189` | `15566298602` |
+
+The build-receipt archives match SHA-256
+`01c071a48192f2b3c54c3c58f898d4f1a80b0800753a3c00c83b36310cecf36a`
+and `87f0fa7114232d49a92d56df092084fb885b6a3892340de8b96d64f09539d614`.
+One first acquisition of the Threaded build-receipt archive returned HTTP 503;
+its failed acquisition record is retained. A fresh temporary download reference
+succeeded. No qualification job or test was rerun for that acquisition failure.
+
+At 03:32 UTC, the actual extracted packages passed fresh loopback HTTP audits:
+**46/46** Compatibility checks with isolation headers deliberately absent and
+**47/47** Threaded checks with its required isolation headers. Each covered all
+**42 served files**, including `.mjs` MIME, exact bytes, Content-Length framing,
+no-store delivery and missing-file refusal. The bundled Python preview's
+explicit UX option selected the same origin/port plus `?web_ux=1`. Every payload
+file remained byte-identical afterward, and only the owned preview processes
+were stopped. These are HTTP/package checks, not additional native executions.
+
+The hosted Windows originals are in application artifacts `15567004115`
+(Compatibility) and `15567386222` (Threaded). Both ordinary previews passed
+**27/27** checks; both actual standard-user previews passed **28/28**. All four
+reports contain the complete exact 32-byte HTTP 431 body and matching
+Content-Length, followed by a successful normal file request. Full streamed
+WASM/PCK, all seven UX asset MIME/hash checks, damaged/invalid-package refusal
+and the explicit UX launch checks also passed. The strengthened helper and
+corrected CRLF launcher hashes match the correction recorded above.
+
+The standard-user reports verify non-elevated, non-administrator process tokens
+for the harness, preview and explicit UX preview. Their custody reports confirm
+the temporary Users-only account and workspace were removed and no URLACL was
+changed. The Windows delivery manifests equal the original evaluator manifests
+byte for byte. This qualifies the bounded refusal correction and launcher
+transport for these hosted bytes. It does not establish a FIN-only close,
+physical owner-machine acceptance or a successful complete application UX run:
+the separate Firefox application scenarios later failed at Touch LAB zoom, as
+recorded by the display/input lane. The original `d698dc5d` transport failures
+remain unchanged evidence.
+
+The complete join is retained at
+`../continuation-20261202/hosted/46802097684/c-lane-summary.json`, SHA-256
+`be8787049e02ad949028e16ec9db43a0b506aef67d0cb86429409d9f5791e967`.
+Its `live-http/{compat,threaded}` companions retain commands, ready receipts,
+server logs, auditor output and unchanged-payload checks. The HTTP report hashes
+are `8ee5baf86ccc51ba7468660dffecbcf010fac09be407e38cafe270027e5e5260`
+and `8f28f9dff926270c8cd4b149658e0d4f28c281fca27e0e419f2163dcbf817243`.
+Standard-user preview report hashes are
+`89ecef0e2788007a385222442817ab2ddfe885641fb4e0de97ef9d88c0445962`
+and `38b372aa1b60cea2301f09d23da81ddeec0ad30e4212d78cb488c6ee08d940ef`.
+No external static host, cold offline browser launch, installed PWA or physical
+network disconnection was qualified. The no-service-worker distribution remains
+the selected baseline.
+
+## Adoption and deployment runbook
+
+This excerpt is for WEB-RENAISSANCE-002 to adopt a coherent experiment or evaluate
+an intact LAB package. Disposition remains **Draft/HOLD**. The delivery receipts
+above qualify source `63bbcf0a77209a2a411672e87089a99714f04415`;
+later source needs its own build, package and browser receipts.
+
+### Start an intact evaluator
+
+Extract the complete evaluator into its own folder. Keep `build-info.json`,
+`SHA256SUMS`, the engine/native WASM, PCK, source manifests, guides and launchers
+together. Run these commands **from that extracted folder**:
+
+| Environment | Experimental launch | Ordinary launch | Default origin |
+| --- | --- | --- | --- |
+| Windows PowerShell | `& ".\Open CyberSand UX Lab.cmd"` | `& ".\Open CyberSand.cmd"` | `http://localhost:8000/` |
+| Linux/macOS, Python 3.10+ | `python3 serve_web.py --open --ux-lab` | `python3 serve_web.py --open` | `http://127.0.0.1:8000/` |
+
+Double-clicking the corresponding Windows `.cmd` is equivalent. Windows uses
+the bundled PowerShell/.NET preview and needs no Python or administrator setup.
+The LAB option is accepted only after the original payload verification and
+strict seven-asset UX receipt; it adds `?web_ux=1` on that launcher's unchanged
+origin/port. Keep the preview window open. If it is already serving this package,
+use its printed URL with the LAB query instead of opening a second server.
+If another browser opens, copy that printed URL into the chosen browser.
+Keep the same hostname and port on return: `localhost` and `127.0.0.1` have
+different browser storage, despite reaching the same computer.
+
+Do not launch from inside the ZIP or open `index.html` as a filesystem URL.
+Keep downloads, reports and host configuration outside the sealed directory.
+A refused checksum or identity is resolved by extracting the complete matching
+evaluator again, retaining the refused copy and diagnostics for inspection.
+
+### Publish one complete static version
+
+Publish the unchanged extracted files together under one version directory on
+the intended HTTPS host. Review `HOST-FILE-SIZES.json` against that host's
+per-file and total limits before upload. The package's
+[`HOSTING.md`](../../../tools/web/hosting/HOSTING.md),
+[`nginx.conf.example`](../../../tools/web/hosting/nginx.conf.example) and
+[`_headers.example`](../../../tools/web/hosting/_headers.example) describe
+configuration to place outside the immutable version directory. Do not rename
+a sealed example in place or replace missing assets with an HTML fallback.
+
+Threaded delivery requires these headers on the application, assets and error
+responses:
+
+```text
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+```
+
+Use `application/wasm` for `.wasm`, `application/octet-stream` for `.pck`,
+`text/javascript` or `application/javascript` for `.js`/`.mjs`, `text/css` for
+CSS and `application/json` for JSON. Retain the examples' no-store behavior for
+evaluation. Publish a new complete version directory when bytes change.
+Compatibility is a separately built profile that works without isolation;
+Threaded must refuse missing isolation. The Compatibility plain-host result
+does not qualify an arbitrary third-party host or its cache behavior.
+
+From a matching **source checkout**, audit the selected deployment against its
+intact local evaluator. Replace the paths and URL with the selected package and
+its directory URL, and use a fresh output filename:
+
+```sh
+python3 tools/web/audit_static_deployment.py \
+  --directory /absolute/path/CyberSand-Web-compat \
+  --url https://example.org/cybersand/complete-version/ \
+  --output ../qualification/static-host-compat-01.json \
+  --progress
+```
+
+The auditor infers required headers from the declared profile, verifies exact
+bytes, MIME and response framing, and refuses an existing output file. Ctrl-C
+retains a cancelled partial receipt; incomplete checks remain unqualified.
+Omitting `--url` performs local structural inventory only. A passed HTTP audit
+still needs actual browser launch/input/file/reload qualification.
+
+### Preserve work and cache identity
+
+Before reloading or changing origins, wait for the application's acknowledged
+save and retain appropriate exported files. An initiated download does not
+establish durable disk storage. Checkpoints require their exact native runtime;
+keep the corresponding evaluator ZIP with them. If another tab owns a profile,
+return to that tab, use Save & Menu, wait for acknowledgement and then retry.
+Do not clear site data to resolve the conflict.
+
+An observed controlling service worker, or an exception inspecting ownership,
+causes LAB startup refusal before the engine starts. The application neither
+unregisters the worker nor deletes storage. Export available work, then use an
+intact evaluator on a clean origin or an appropriate version URL outside that
+worker's scope. Absence of a controller is an observation, not proof of all
+delivered bytes. No generic PWA/cache installation is offered.
+
+Share links and `.cyview.json` documents contain only the strict presentation
+view/scale fields. The document picker is separate from application importers;
+review its preview and choose Apply. Unknown values, including `readable` in an
+older consumer, must be refused as a complete request rather than partly
+applied. Authored worlds and checkpoints use the original application file
+workflows and validators.
+
+### Adoption receipts and pending resident-native gate
+
+For the current delivered source, use evaluator artifacts `15567915521`
+(Compatibility) and `15565564618` (Threaded) from run `46802097684`, together
+with their original manifests and `c-lane-summary.json`. The summary binds
+source/tree, application inventory, native/PCK bytes, **46/47** local HTTP checks
+over 42 files, and **27/28** ordinary/standard-user Windows preview checks per
+profile. Read the separate application UX and recovery dispositions: their
+partial failures remain distinct from these delivery passes. All evidence is
+cloud evidence.
+
+The resident-offline integration at
+`eca3a0c4e7471fba58cc971d1b0b07d353ad448c` adds four native qualification cells:
+both profiles in Linux Chromium and headed Windows Firefox. Its helper has
+**6/6** pure and **13/13** synthetic fixture checks per browser; acceptance of
+the next candidate's four native resident cells is **pending**. The separate
+older-application preflight below does not substitute for those cells. The native command used
+by the following CI campaign is supported by the source checkout:
+
+```sh
+python3 tools/web_browser_smoke.py \
+  --directory /absolute/path/CyberSand-Web-compat \
+  --browser chromium --scenario resident-offline --ux-lab --skip-native-probe \
+  --output ../qualification/resident-compat-01 --timeout-seconds 1800
+```
+
+The route retains the ordinary core roundtrip, enters browser offline emulation
+only after native startup, retains its unique rejected HTTP probe and authored
+download, restores networking in `finally`, compares the complete release
+identity, then performs the original F2/reload gates. Windows CI uses
+`--browser firefox --headed --windows-preview` with the same scenario. A future
+pass would qualify continuity of an already loaded session; it would not
+qualify cold offline startup, installed PWA behavior or physical disconnection.
+No owner-device or physical tablet acceptance is implied.
+
+### Local resident-native preflight on the unchanged second candidate
+
+One principal-authorized Linux headless Chromium preflight ran on
+2026-12-02, 04:05–04:07 UTC, using the intact Compatibility evaluator from
+artifact `15567915521`: application source
+`63bbcf0a77209a2a411672e87089a99714f04415`, tree
+`fcbd8dfa6b038815a7df7c7e6232b40434913c11`, native SHA-256
+`586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34`
+and PCK SHA-256
+`259f98eca24a8b15ab3691aa64973b7960a89cb96732e32160acfb05a01dcf1b`.
+The later qualification harness checkout was
+`55e015015ebaf3e4c0cb57c766cc32c6506788f4`; its exact selected source hashes and
+dirty checkout status were recorded separately. All 42 evaluator files and the
+selected harness sources matched their pre-run hashes afterward. No package
+was rebuilt or patched for the run.
+
+Chromium `141.0.7390.37` passed **31/31** checks with the ordinary core roundtrip
+enabled. After the explicit offline transition, the unique same-origin
+`build-info.json?resident_offline_probe=…` request failed with
+`net::ERR_INTERNET_DISCONNECTED`. The native Workbench then created a new blank
+world, advancing generation 3 to 4; real pointer painting advanced native
+revision 1572 to 2934 while the paused tick remained 0. Play/Pause subsequently
+reached tick 32. The original authored-start download completed with 935 bytes,
+SHA-256 `481531d4bf0c9b30c7eb8557e9cdfc3f4d469d43ed5949986eefb39410f33958`.
+This is an authored start, not an evolved checkpoint or an owner-disk durability
+guarantee.
+
+Online restoration succeeded. The complete canonical release identity and the
+17,907 raw response bytes matched before and after the offline interval; the
+response SHA-256 was
+`cdb844bfa60451c6cdc1c09077a7cb2bdd271463236c90c2f25de34786ed3983`.
+The original F2 navigation, warm reload, source-identity and restored launch
+guidance checks then passed. The raw report retains 10 console logs, one
+console error and one request failure. Both error records have the exact unique
+probe URL and `resident-offline-http-control` phase; no broader console filter
+was used. The recorded page-exception and browser-process-event arrays are
+empty.
+
+Original receipts are under
+`../continuation-20261202/resident-offline-preflight-63bb-chromium-01/`:
+
+| Receipt | SHA-256 |
+| --- | --- |
+| `report.json` | `09dcf2b478424a0840b62e5ca2842e9851631f119a0c3c9fc8b8fc80156da083` |
+| `preflight-custody.json` | `0d3748567a6e906009df7d40bda4c7076a908e5814dec7ff4c3f758ad698cbf1` |
+| `preflight-review.json` | `8a88a4f1fc4d4e82cd766a1b4cd757acec3cdbd07cded1523d0e990cf95fbb73` |
+
+The original command, process/HTTP logs, served identity manifests, copied
+harness sources, screenshots and downloaded bytes remain alongside those
+receipts. This is a native harness preflight on the older hosted application,
+separate from acceptance of a newly built candidate. It qualifies continuity
+of that already loaded session under browser offline emulation. It does not
+qualify cold offline startup, a PWA, physical network disconnection or a
+general network sandbox; the four new-source hosted cells remain required.
