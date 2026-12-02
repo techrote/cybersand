@@ -165,7 +165,7 @@ func step(command: Dictionary = {}) -> Dictionary:
 		var default_target: float = 1.0 if kind == "reaction_wheel" else -0.8
 		var mode: String = str(command.get("mode", "velocity" if kind == "reaction_wheel" else "position"))
 		last = Act.rotary(bodies[0], bodies[1], mode, float(command.get("target", default_target)), 3.0,
-			float(command.get("damping", 1800.0)), 1.5,
+			float(command.get("damping", 8000.0 if kind == "loaded_hinge" else 1800.0)), 1.5,
 			float(command.get("effort", 12000.0)), float(command.get("power", 40000.0)), DT)
 	else:
 		var rest: float = 90.0 if kind == "tether" else (45.0 if kind == "guided_suspension" else 48.0)
