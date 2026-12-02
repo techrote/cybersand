@@ -41,7 +41,7 @@ Recipe read(const std::filesystem::path& path) {
     for(unsigned i=0;i<count;++i) {
         Rect row{}; in>>row.x>>row.y>>row.w>>row.h>>row.id;
         require(bool(in)&&row.x>=0&&row.y>=0&&row.w>0&&row.h>0&&
-                row.x+row.w<=r.width&&row.y+row.h<=r.height&&row.id>=0&&row.id<=185&&row.id!=10,
+                row.x+row.w<=r.width&&row.y+row.h<=r.height&&row.id>=0&&row.id<=197&&row.id!=10,
                 "invalid normalized authored rectangle");
         r.rectangles.push_back(row);
     }
@@ -61,8 +61,8 @@ void capture(const World& w,const Recipe& r,const std::filesystem::path& path) {
     require(bool(out),"native capture write failed");
 }
 void census(const World& w,const Recipe& r,unsigned tick,const TickStats& s) {
-    std::array<std::uint64_t,19> species{}; std::array<std::uint64_t,8> roles{};
-    std::array<Bounds,19> bounds{},aerial_bounds{};
+    std::array<std::uint64_t,31> species{}; std::array<std::uint64_t,8> roles{};
+    std::array<Bounds,31> bounds{},aerial_bounds{};
     std::uint64_t funded=0,zero_energy=0,energy=0,water=0;
     for(int y=0;y<r.height;++y) for(int x=0;x<r.width;++x) {
         const auto m=w.stored_material(x,y);
@@ -73,7 +73,7 @@ void census(const World& w,const Recipe& r,unsigned tick,const TickStats& s) {
         if(megaflora::role(w.stored_state_b(x,y))!=megaflora::Role::Root)
             aerial_bounds[static_cast<unsigned>(m)-167U].add(x,y);
         ++roles[static_cast<unsigned>(megaflora::role(w.stored_state_b(x,y)))];
-        const auto a=w.stored_state_a(x,y); energy+=a;
+        const auto a=megaflora::energy(w.stored_state_a(x,y)); energy+=a;
         if(a!=0U) ++funded; else ++zero_energy;
     }
     std::cout<<"MEGAFLORA_GALLERY_CENSUS {\"tick\":"<<tick<<",\"funded_tissue\":"<<funded

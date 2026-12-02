@@ -67,6 +67,8 @@ struct Bud {
  std::int8_t dx{},dy{}; Role role{Role::Stem};
  std::uint8_t phase{},weight{1}; Material species{Material::Empty};
  std::uint8_t development{};
+ // Planner-declared remaining useful packet demand; never exceeds kernel cap.
+ std::uint8_t max_packet{16};
 };
 struct Plan { std::array<Bud,4> buds{}; std::uint8_t count{}; bool aquatic{}; };
 [[nodiscard]] constexpr unsigned soil_credit(Material m) noexcept {

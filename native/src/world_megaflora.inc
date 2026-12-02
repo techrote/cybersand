@@ -173,9 +173,15 @@ case RuleKernel::Megaflora: {
             (target_role==mf::Role::Twig&&bud.role!=mf::Role::Twig)||
             (target_role==mf::Role::Branch&&mf::phase(target_bits)==3U);
         const bool colony_terminal=target_role==mf::Role::Foliage||target_role==mf::Role::Dormant;
-        const bool own_young_canopy=target==material&&forward&&active_source&&active_bud&&
-            ((mf::is_woody(material)&&woody_terminal)||
-             (mf::is_colony(material)&&colony_terminal));
+        // Fungal phase-three branches are active caps/curls, unlike woody
+        // sleeves. Only fungal Foliage is terminal in every planner family.
+        const bool fungal_skeleton=!mf::is_woody(material)&&!mf::is_colony(material)&&
+            (tissue==mf::Role::Anchor||tissue==mf::Role::Stem||tissue==mf::Role::Branch||tissue==mf::Role::Twig)&&
+            (bud.role==mf::Role::Stem||bud.role==mf::Role::Branch||bud.role==mf::Role::Twig);
+        const bool own_young_canopy=target==material&&forward&&
+            ((active_source&&active_bud&&((mf::is_woody(material)&&woody_terminal)||
+               (mf::is_colony(material)&&colony_terminal)))||
+             (fungal_skeleton&&target_role==mf::Role::Foliage));
         const unsigned carried=own_young_canopy?mf::energy(state_a(tx,ty)):0U;
         if(target!=Material::Empty&&credit==0U&&!own_young_canopy) continue;
         const auto child=bud.species==Material::Empty?material:bud.species;
@@ -192,7 +198,7 @@ case RuleKernel::Megaflora: {
     for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size();++i) {
         const auto& bud=plan.buds[i]; const auto tx=x+bud.dx,ty=y+bud.dy;
         const auto m=cursor.visible(tx,ty); const auto b=state_b(tx,ty);
-        eligible[i]=bud.weight!=0U&&bud.role!=mf::Role::Root&&mf::is_flora(m)&&
+        eligible[i]=bud.weight!=0U&&bud.max_packet!=0U&&bud.role!=mf::Role::Root&&mf::is_flora(m)&&
             mf::role(b)==bud.role&&mf::phase(b)==bud.phase&&
             m==(bud.species==Material::Empty?material:bud.species)&&
             mf::role(b)!=mf::Role::Anchor&&mf::parent(b)==mf::direction(-bud.dx,-bud.dy)&&
@@ -208,7 +214,7 @@ case RuleKernel::Megaflora: {
         const auto share=std::max<unsigned>(1U,available*bud.weight/total_weight);
         // Refill an empty downstream packet, rather than parking 255 credits
         // in each blocked branch. Every refused credit stays with its donor.
-        const auto amount=std::min({available-routed,16U,share});
+        const auto amount=std::min({available-routed,16U,share,static_cast<unsigned>(bud.max_packet)});
         if(amount!=0U&&write_kernel_cell(tx,ty,cursor.visible(tx,ty),
             mf::pack(old+amount,mf::development(state_a(tx,ty))),state_b(tx,ty),effects)) {
             energy-=amount; routed+=amount; changed=true;

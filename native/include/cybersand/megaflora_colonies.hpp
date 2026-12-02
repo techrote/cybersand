@@ -17,6 +17,26 @@ inline void add(Plan& p, int dx, int dy, Role child_role, unsigned child_phase,
         child_role, static_cast<std::uint8_t>(child_phase & 3U),
         static_cast<std::uint8_t>(weight), Material::Empty,
         static_cast<std::uint8_t>(std::min(development,255U))};
+    if(child_role==Role::Foliage) {
+        auto& leaf=p.buds[p.count-1U];
+        const bool completed=(child_phase&3U)==3U && development==0U;
+        leaf.max_packet=completed?0U:4U;
+        if(completed) leaf.weight=0U;
+    }
+}
+
+// A developmental leaf with no remaining extension is already complete at
+// birth. Paying its biomass is sufficient; refilling it would park resources
+// that could otherwise reach a growing stem or a neighbouring leaf fan.
+inline void add_axis(Plan& p,int dx,int dy,Role child_role,unsigned child_phase,
+                     unsigned weight=1U,unsigned development=0U) noexcept {
+    const auto before=p.count;
+    add(p,dx,dy,child_role,child_phase,
+        child_role==Role::Foliage && development==0U?0U:weight,development);
+    // Short leaf fronts use small packets: a blocked lamina should not hold
+    // sixteen credits while a nearby rachis still has a paid growth outlet.
+    if(p.count>before && child_role==Role::Foliage)
+        p.buds[before].max_packet=development==0U?0U:4U;
 }
 
 [[nodiscard]] inline bool soil(Material m) noexcept {
@@ -209,68 +229,73 @@ inline Plan shrub(const Context& c) noexcept {
 
 inline Plan vine(const Context& c) noexcept {
     Plan p;
-    const auto r = role(c.state);
-    const auto ph = phase(c.state);
-    const int h = heading(c, 940U);
+    const auto r=role(c.state); const auto ph=phase(c.state);
+    const unsigned left=c.development;
+    const int h=heading(c,940U);
     const int canopy_side=attachment(c.at(1,0).material)?-1:
         attachment(c.at(-1,0).material)?1:-h;
-    if (r == Role::Root) {
-        rhizome(p, c, Role::Stem, 11U, 6U);
+    if(r==Role::Root) {
+        rhizome(p,c,Role::Stem,11U,10U);
         return p;
     }
-    if (r == Role::Foliage) {
-        if (ph < 3U) {
-            add(p,h,0,Role::Foliage,ph+1U,3U);
-            add(p,0,-1,Role::Foliage,ph+1U,3U);
-            if(ph==0U) add(p,-h,0,Role::Foliage,2U,2U);
+    if(r==Role::Foliage) {
+        if(left==0U) return p;
+        // A persistent outward sign prevents a leaflet turning into its own
+        // rachis when a vertical child receives a different spatial hash.
+        const int outward=(ph&1U)!=0U?1:-1;
+        const int dy=(ph&2U)!=0U?1:-1;
+        add_axis(p,outward,left>3U?dy:0,Role::Foliage,ph,8U,left-1U);
+        if(left>3U) add_axis(p,0,dy,Role::Foliage,ph,5U,left-3U);
+        if(left>5U && (left%3U)==0U)
+            add_axis(p,outward,0,Role::Foliage,ph^2U,5U,left-4U);
+        return p;
+    }
+    if(r==Role::Twig) {
+        if(left!=0U) {
+            const int bend=left%13U==0U?h:0;
+            add_axis(p,bend,1,Role::Twig,ph,20U,left-1U);
+        }
+        if(left%6U==0U) {
+            add_axis(p,-1,0,Role::Foliage,2U,7U,6U+hash(c.x,c.y,942U)%6U);
+            add_axis(p,1,0,Role::Foliage,3U,7U,6U+hash(c.x,c.y,943U)%6U);
         }
         return p;
     }
-    if (r == Role::Twig) {
-        // Finite hanging developmental branches remain parent-dependent.
-        const unsigned cadence=7U+hash(c.x/4,0,942U)%6U;
-        const bool advance=(static_cast<unsigned>(c.y)+hash(c.x/4,0,943U))%cadence==0U;
-        if(ph<3U) add(p,ph==2U&&advance?h:0,1,Role::Twig,ph+static_cast<unsigned>(advance),12U);
-        if((static_cast<unsigned>(c.y)+hash(c.x,0,944U))%5U==0U) {
-            add(p,h,0,Role::Foliage,0U,6U);
-            add(p,-h,0,Role::Foliage,1U,4U);
-        }
-        return p;
-    }
-    const std::array<std::array<int, 2>, 4> candidates{{
-        {{0, -1}}, {{h, -1}}, {{h, 0}}, {{-h, -1}}
+    const std::array<std::array<int,2>,4> candidates{{
+        {{0,-1}},{{h,-1}},{{h,0}},{{-h,-1}}
     }};
-    for (const auto& d : candidates) {
-        // Preserve the existing port when it is our dependent child. Merely
-        // removing an unrelated support cannot reroute nutrients into a sibling.
-        const auto& n = c.at(d[0], d[1]);
-        const bool our_child = n.material == c.species &&
-            parent(n.state) == direction(-d[0], -d[1]);
-        if (our_child) {
-            // An exposed bridge can later touch another wall. Keep its actual
-            // child role/phase; changing this port to Stem would strand the
-            // existing Branch or incorrectly donate into a returning Root.
-            add(p, d[0], d[1], role(n.state), phase(n.state), 12U);
+    for(const auto& d:candidates) {
+        // Preserve every exact born port, including its remaining length.
+        // A newly available support cannot retype an established bridge.
+        const auto& n=c.at(d[0],d[1]);
+        const bool our_child=n.material==c.species &&
+            parent(n.state)==direction(-d[0],-d[1]);
+        if(our_child) {
+            add_axis(p,d[0],d[1],role(n.state),phase(n.state),20U,n.development);
             break;
         }
-        if (touches_surface(c, d[0], d[1])) {
-            add(p, d[0], d[1], Role::Stem, (ph + 1U) & 3U, 12U);
+        if(touches_surface(c,d[0],d[1])) {
+            add(p,d[0],d[1],Role::Stem,(ph+1U)&3U,20U);
             break;
         }
     }
-    if (r == Role::Anchor) add(p, 0, 1, Role::Root, 0U, 2U);
-    if (p.count == (r == Role::Anchor ? 1U : 0U)) {
-        // An unattached tip bridges a short gap, then forms a hanging tail.
-        // Its own vegetation is never treated as fresh external attachment.
-        if (r != Role::Branch || ph < 3U)
-            add(p, h, 0, Role::Branch, r == Role::Branch ? ph + 1U : 0U, 10U);
-        else add(p, 0, 1, Role::Twig, 0U, 10U);
+    if(r==Role::Anchor) add(p,0,1,Role::Root,0U,2U);
+    if(p.count==(r==Role::Anchor?1U:0U)) {
+        // Unsupported bridges and their hanging tails have explicit finite
+        // lengths. Neither can become an unbounded air-climbing stem.
+        if(r!=Role::Branch)
+            add_axis(p,h,0,Role::Branch,0U,18U,6U+hash(c.x,c.y,944U)%7U);
+        else if(left!=0U)
+            add_axis(p,h,0,Role::Branch,(ph+1U)&3U,18U,left-1U);
+        else add_axis(p,0,1,Role::Twig,0U,18U,32U+hash(c.x,c.y,945U)%33U);
     }
-    if(r==Role::Stem && (hash(c.x,c.y,945U)&15U)==0U && touches_surface(c,-h,0))
-        add(p,-h,0,Role::Stem,(ph+1U)&3U,6U);
-    if(r==Role::Stem && (static_cast<unsigned>(c.y)+hash(c.x,0,946U))%17U==0U)
-        add(p,canopy_side,1,Role::Twig,0U,9U);
-    if(ph==1U || ph==3U) add(p,canopy_side,0,Role::Foliage,0U,7U);
+    if(r==Role::Stem && (hash(c.x,c.y,946U)&15U)==0U && touches_surface(c,-h,0))
+        add(p,-h,0,Role::Stem,(ph+1U)&3U,10U);
+    if(r==Role::Stem && (static_cast<unsigned>(c.y)+hash(c.x,0,947U))%23U==0U)
+        add_axis(p,canopy_side,1,Role::Twig,0U,12U,40U+hash(c.x,c.y,948U)%33U);
+    if(ph==1U || ph==3U)
+        add_axis(p,canopy_side,0,Role::Foliage,canopy_side>0?1U:0U,10U,
+            7U+hash(c.x,c.y,949U)%7U);
     return p;
 }
 
@@ -420,30 +445,30 @@ inline Plan bracken(const Context& c) noexcept {
     const auto r=role(c.state); const auto ph=phase(c.state);
     const unsigned left=c.development; const int h=heading(c,1001U);
     if(r==Role::Anchor) {
-        add(p,0,1,Role::Root,0U,3U);
-        add(p,0,-1,Role::Stem,0U,20U,56U+hash(c.x,0,1002U)%49U);
-        add(p,-1,-1,Role::Stem,1U,9U,30U+hash(c.x,0,1003U)%25U);
-        add(p,1,-1,Role::Stem,1U,9U,30U+hash(c.x,0,1004U)%25U);
+        add_axis(p,0,1,Role::Root,0U,3U);
+        add_axis(p,0,-1,Role::Stem,0U,20U,56U+hash(c.x,0,1002U)%49U);
+        add_axis(p,-1,-1,Role::Stem,1U,9U,30U+hash(c.x,0,1003U)%25U);
+        add_axis(p,1,-1,Role::Stem,1U,9U,30U+hash(c.x,0,1004U)%25U);
     } else if(r==Role::Root) {
         rhizome(p,c,Role::Stem,23U,20U,false,48U+hash(c.x,0,1005U)%49U);
     } else if(r==Role::Stem && left!=0U) {
         const int bend=ph==1U && (left%3U)==0U?h:0;
-        add(p,bend,-1,Role::Stem,ph,22U,left-1U);
+        add_axis(p,bend,-1,Role::Stem,ph,22U,left-1U);
         if((left&3U)==0U) {
             const unsigned span=4U+std::min(24U,left/3U);
-            add(p,-1,0,Role::Branch,0U,10U,span);
-            add(p,1,-1,Role::Branch,1U,10U,span+hash(c.x,c.y,1006U)%4U);
+            add_axis(p,-1,0,Role::Branch,0U,10U,span);
+            add_axis(p,1,-1,Role::Branch,1U,10U,span+hash(c.x,c.y,1006U)%4U);
         }
-        if(left==1U) add(p,h,-1,Role::Foliage,h>0?1U:0U,3U,3U);
+        if(left==1U) add_axis(p,h,-1,Role::Foliage,h>0?1U:0U,3U,3U);
     } else if(r==Role::Branch && left!=0U) {
-        add(p,h,left>6U?-1:0,Role::Branch,ph,12U,left-1U);
-        add(p,0,-1,Role::Foliage,h>0?1U:0U,4U,2U+hash(c.x,c.y,1007U)%3U);
-        if((left&1U)==0U) add(p,0,1,Role::Foliage,h>0?3U:2U,4U,2U+hash(c.x,c.y,1008U)%3U);
+        add_axis(p,h,left>6U?-1:0,Role::Branch,ph,12U,left-1U);
+        add_axis(p,0,-1,Role::Foliage,h>0?1U:0U,4U,2U+hash(c.x,c.y,1007U)%3U);
+        if((left&1U)==0U) add_axis(p,0,1,Role::Foliage,h>0?3U:2U,4U,2U+hash(c.x,c.y,1008U)%3U);
     } else if(r==Role::Foliage && left!=0U) {
         const int dy=(ph&2U)!=0U?1:-1;
         const int outward=(ph&1U)!=0U?1:-1;
-        add(p,outward,dy,Role::Foliage,ph,4U,left-1U);
-        if(left>2U) add(p,0,dy,Role::Dormant,1U,0U);
+        add_axis(p,outward,dy,Role::Foliage,ph,4U,left-1U);
+        if(left>2U) add_axis(p,0,dy,Role::Dormant,1U,0U);
     }
     return p;
 }
@@ -453,36 +478,36 @@ inline Plan bamboo(const Context& c) noexcept {
     const auto r=role(c.state); const auto ph=phase(c.state);
     const unsigned left=c.development; const int h=heading(c,1011U);
     if(r==Role::Anchor) {
-        add(p,0,1,Role::Root,0U,3U);
-        add(p,0,-1,Role::Stem,0U,28U,144U+hash(c.x,0,1012U)%97U);
+        add_axis(p,0,1,Role::Root,0U,3U);
+        add_axis(p,0,-1,Role::Stem,0U,28U,144U+hash(c.x,0,1012U)%97U);
     } else if(r==Role::Root) {
         rhizome(p,c,Role::Stem,29U,28U,false,128U+hash(c.x,0,1013U)%113U);
     } else if(r==Role::Stem) {
-        if(left!=0U) add(p,0,-1,Role::Stem,ph,28U,left-1U);
-        else add(p,h,-1,Role::Foliage,h>0?1U:0U,6U,9U);
-        add(p,-1,0,Role::Dormant,left%18U==0U?2U:0U,0U);
-        add(p,1,0,Role::Dormant,left%18U==0U?2U:0U,0U);
+        if(left!=0U) add_axis(p,0,-1,Role::Stem,ph,28U,left-1U);
+        else add_axis(p,h,-1,Role::Foliage,h>0?1U:0U,6U,9U);
+        add_axis(p,-1,0,Role::Dormant,left%18U==0U?2U:0U,0U);
+        add_axis(p,1,0,Role::Dormant,left%18U==0U?2U:0U,0U);
         if(left%18U==0U && left>0U)
-            add(p,((left/18U)&1U)==0U?1:-1,-1,Role::Branch,0U,12U,12U+hash(c.x,c.y,1014U)%15U);
+            add_axis(p,((left/18U)&1U)==0U?1:-1,-1,Role::Branch,0U,12U,12U+hash(c.x,c.y,1014U)%15U);
     } else if(r==Role::Branch) {
         if(left!=0U) {
-            add(p,h,left>8U?-1:0,Role::Branch,0U,16U,left-1U);
+            add_axis(p,h,left>8U?-1:0,Role::Branch,0U,16U,left-1U);
             if(left%5U==0U) {
-                add(p,0,-1,Role::Foliage,h>0?1U:0U,7U,7U+hash(c.x,c.y,1015U)%9U);
-                add(p,0,1,Role::Foliage,h>0?3U:2U,6U,6U+hash(c.x,c.y,1016U)%8U);
+                add_axis(p,0,-1,Role::Foliage,h>0?1U:0U,7U,7U+hash(c.x,c.y,1015U)%9U);
+                add_axis(p,0,1,Role::Foliage,h>0?3U:2U,6U,6U+hash(c.x,c.y,1016U)%8U);
             }
         } else {
-            add(p,h,-1,Role::Foliage,h>0?1U:0U,8U,12U+hash(c.x,c.y,1017U)%8U);
-            add(p,h,1,Role::Foliage,h>0?3U:2U,8U,9U+hash(c.x,c.y,1018U)%8U);
-            add(p,h,0,Role::Foliage,h>0?1U:0U,6U,8U);
+            add_axis(p,h,-1,Role::Foliage,h>0?1U:0U,8U,12U+hash(c.x,c.y,1017U)%8U);
+            add_axis(p,h,1,Role::Foliage,h>0?3U:2U,8U,9U+hash(c.x,c.y,1018U)%8U);
+            add_axis(p,h,0,Role::Foliage,h>0?1U:0U,6U,8U);
         }
     } else if(r==Role::Foliage && left!=0U) {
         const int outward=(ph&1U)!=0U?1:-1;
         const int dy=(ph&2U)!=0U?1:-1;
-        add(p,outward,dy,Role::Foliage,ph,8U,left-1U);
+        add_axis(p,outward,dy,Role::Foliage,ph,8U,left-1U);
         if(left>3U) {
-            add(p,outward,0,Role::Dormant,1U,0U);
-            add(p,0,dy,Role::Dormant,1U,0U);
+            add_axis(p,outward,0,Role::Dormant,1U,0U);
+            add_axis(p,0,dy,Role::Dormant,1U,0U);
         }
     }
     return p;
@@ -494,27 +519,27 @@ inline Plan lily(const Context& c) noexcept {
     const unsigned left=c.development; const int h=heading(c,1021U);
     if(r==Role::Anchor || r==Role::Branch) {
         if(r==Role::Anchor && !moist(c)) return p;
-        if(wet(c.at(-1,1).material)||owned_runner(c,-1)) add(p,-1,0,Role::Branch,0U,14U);
-        if(wet(c.at(1,1).material)||owned_runner(c,1)) add(p,1,0,Role::Branch,0U,14U);
+        if(wet(c.at(-1,1).material)||owned_runner(c,-1)) add_axis(p,-1,0,Role::Branch,0U,14U);
+        if(wet(c.at(1,1).material)||owned_runner(c,1)) add_axis(p,1,0,Role::Branch,0U,14U);
         if(r==Role::Anchor || (static_cast<unsigned>(c.x)%11U)==0U)
-            add(p,0,-1,Role::Foliage,0U,10U,5U+hash(c.x,0,1022U)%5U);
+            add_axis(p,0,-1,Role::Foliage,0U,10U,5U+hash(c.x,0,1022U)%5U);
         if((static_cast<unsigned>(c.x)%17U)==0U)
-            add(p,h,-1,Role::Twig,0U,6U,3U);
+            add_axis(p,h,-1,Role::Twig,0U,6U,3U);
         else if((static_cast<unsigned>(c.x)&7U)==0U)
-            add(p,0,1,Role::Root,1U,2U,7U);
+            add_axis(p,0,1,Role::Root,1U,2U,7U);
     } else if(r==Role::Root && left!=0U && moist(c)) {
-        add(p,0,1,Role::Root,1U,2U,left-1U);
+        add_axis(p,0,1,Role::Root,1U,2U,left-1U);
     } else if(r==Role::Foliage && left!=0U) {
         // Lateral budget exceeds vertical budget: broad shallow rounded pads.
-        add(p,h,0,Role::Foliage,ph,8U,left-1U);
-        if(ph==0U) add(p,-h,0,Role::Foliage,1U,8U,left-1U);
-        if(left>2U) add(p,0,-1,Role::Foliage,1U,5U,left-3U);
+        add_axis(p,h,0,Role::Foliage,ph,8U,left-1U);
+        if(ph==0U) add_axis(p,-h,0,Role::Foliage,1U,8U,left-1U);
+        if(left>2U) add_axis(p,0,-1,Role::Foliage,1U,5U,left-3U);
     } else if(r==Role::Twig) {
-        if(left!=0U) add(p,0,-1,Role::Twig,0U,6U,left-1U);
+        if(left!=0U) add_axis(p,0,-1,Role::Twig,0U,6U,left-1U);
         else {
-            add(p,-1,0,Role::Dormant,3U,0U);
-            add(p,1,0,Role::Dormant,3U,0U);
-            add(p,0,-1,Role::Dormant,3U,0U);
+            add_axis(p,-1,0,Role::Dormant,3U,0U);
+            add_axis(p,1,0,Role::Dormant,3U,0U);
+            add_axis(p,0,-1,Role::Dormant,3U,0U);
         }
     }
     return p;
@@ -525,26 +550,51 @@ inline Plan epiphyte(const Context& c) noexcept {
     const auto r=role(c.state); const auto ph=phase(c.state);
     const unsigned left=c.development; const int h=heading(c,1031U);
     if(r==Role::Anchor) {
-        // Shared anchor admission demands real support. Feed is finite and the
-        // host is never consumed to fund development.
-        add(p,0,1,Role::Stem,0U,24U,96U+hash(c.x,c.y,1032U)%96U);
-        add(p,-1,1,Role::Branch,0U,8U,9U+hash(c.x,0,1033U)%12U);
-        add(p,1,1,Role::Branch,0U,8U,9U+hash(c.x,0,1034U)%12U);
-    } else if(r==Role::Stem || r==Role::Twig) {
-        if(left!=0U) add(p,0,1,r,ph,20U,left-1U);
-        if(left%7U==0U) {
-            add(p,-1,0,Role::Foliage,0U,6U,4U+hash(c.x,c.y,1035U)%5U);
-            add(p,1,0,Role::Foliage,0U,6U,4U+hash(c.x,c.y,1036U)%5U);
+        // Only real humus can fund a holdfast. Wood, stone and living hosts
+        // supply attachment but are never converted into nutrient credit.
+        for(unsigned d=0;d<8U;++d) if(soil_credit(c.at(kDx[d],kDy[d]).material)!=0U) {
+            add_axis(p,kDx[d],kDy[d],Role::Root,0U,1U,16U);
+            break;
         }
-        if(r==Role::Stem && left%29U==0U && left>10U)
-            add(p,h,1,Role::Branch,0U,6U,7U);
+        add_axis(p,0,1,Role::Stem,0U,24U,96U+hash(c.x,c.y,1032U)%96U);
+        add_axis(p,-1,1,Role::Branch,0U,8U,9U+hash(c.x,0,1033U)%12U);
+        add_axis(p,1,1,Role::Branch,0U,8U,9U+hash(c.x,0,1034U)%12U);
+    } else if(r==Role::Root && left!=0U) {
+        for(unsigned d=0;d<8U;++d) {
+            if(d==parent(c.state)) continue;
+            if(soil_credit(c.at(kDx[d],kDy[d]).material)!=0U)
+                add_axis(p,kDx[d],kDy[d],Role::Root,0U,1U,left-1U);
+        }
+    } else if(r==Role::Stem || r==Role::Twig) {
+        if(left!=0U) {
+            // Two paid cells per developmental unit create a long main drape;
+            // the phase bit is a bounded segment substep, never resource.
+            const bool main_axis=r==Role::Stem;
+            const unsigned debit=main_axis?(ph&1U):1U;
+            add_axis(p,0,1,r,main_axis?((ph+1U)&1U):ph,20U,left-debit);
+        }
+        if(static_cast<unsigned>(c.y)%7U==hash(c.x,c.y/7,1038U)%7U) {
+            add_axis(p,-1,0,Role::Foliage,(left&1U)!=0U?2U:0U,7U,5U+hash(c.x,c.y,1035U)%6U);
+            add_axis(p,1,0,Role::Foliage,(left&1U)!=0U?1U:3U,7U,5U+hash(c.x,c.y,1036U)%6U);
+        }
+        if(r==Role::Stem && (ph&1U)==0U && left%29U==0U && left>10U)
+            add_axis(p,h,1,Role::Branch,0U,6U,7U);
     } else if(r==Role::Branch) {
-        if(left!=0U) add(p,h,(left&1U)==0U?1:0,Role::Branch,0U,12U,left-1U);
-        else add(p,0,1,Role::Twig,0U,12U,24U+hash(c.x,c.y,1037U)%33U);
-        if(left%4U==0U) add(p,0,-1,Role::Foliage,1U,4U,3U);
+        if(left!=0U) add_axis(p,h,(left&1U)==0U?1:0,Role::Branch,0U,12U,left-1U);
+        else add_axis(p,0,1,Role::Twig,0U,12U,24U+hash(c.x,c.y,1037U)%33U);
+        if(left%4U==0U) add_axis(p,0,-1,Role::Foliage,h>0?1U:0U,5U,5U);
     } else if(r==Role::Foliage && left!=0U) {
-        add(p,h,ph==1U?-1:0,Role::Foliage,ph,5U,left-1U);
-        if(left>3U) add(p,h,-1,Role::Dormant,1U,0U);
+        const int outward=(ph&1U)!=0U?1:-1;
+        const int dy=(ph&2U)!=0U?1:-1;
+        add_axis(p,outward,left%3U==0U?dy:0,Role::Foliage,ph,7U,left-1U);
+        if(left>2U) add_axis(p,0,dy,Role::Foliage,ph,5U,left-2U);
+        if(left>5U && (left&1U)==0U)
+            add_axis(p,outward,-dy,Role::Foliage,ph^2U,5U,left-4U);
+    }
+    for(unsigned i=0;i<p.count;++i) {
+        auto& b=p.buds[i];
+        if(b.role==Role::Stem || b.role==Role::Branch || b.role==Role::Twig)
+            b.max_packet=8U;
     }
     return p;
 }

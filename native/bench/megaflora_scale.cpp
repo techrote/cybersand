@@ -26,10 +26,12 @@ namespace {
 using namespace cybersand;
 namespace mf=cybersand::megaflora;
 using Clock=std::chrono::steady_clock;
-constexpr std::array<const char*,19> kNames{
+constexpr std::array<const char*,31> kNames{
  "broad-oak","spire-tree","blue-conifer","drywood-tree","mangrove-tree","lattice-tree",
  "meadow-grass","marsh-reed","bramble-shrub","climbing-vine","carpet-moss","giant-kelp",
- "floating-fern","myco-network","tower-fungus","fan-coral","prism-flora","weave-flora","lantern-bloom"};
+ "floating-fern","myco-network","tower-fungus","fan-coral","prism-flora","weave-flora","lantern-bloom",
+ "giant-redwood","banyan-tree","weeping-willow","umbrella-acacia","fern-bracken","bamboo-reed",
+ "water-lily","hanging-epiphyte","shelf-fungus","puffball-colony","spiral-coral","living-lattice"};
 struct Options {
  std::filesystem::path output;
  std::string selected,source_label="unrecorded",profile="all";
@@ -49,8 +51,8 @@ struct Bounds {
  int height()const{return maxy<0?0:maxy-miny+1;}
 };
 struct Census {
- std::array<std::uint64_t,19> species{}; std::array<std::uint64_t,8> roles{};
- std::array<Bounds,19> bounds{}; Bounds all,aerial,roots;
+ std::array<std::uint64_t,31> species{}; std::array<std::uint64_t,8> roles{};
+ std::array<Bounds,31> bounds{}; Bounds all,aerial,roots;
  std::uint64_t flora=0,funded=0,energy=0,water=0,soil_potential=0,feed_potential=0;
  std::uint64_t planned_cells=0,frontier_cells=0,frontier_ports=0,funded_frontier_cells=0;
  std::uint64_t aquatic_frontier_ports=0,root_frontier_ports=0,inhibited_cells=0;
@@ -75,7 +77,7 @@ bool safe_label(const std::string&v){
  });
 }
 Options parse(int argc,char**argv){
- require(argc>=2,"usage: megaflora_scale output-directory [--workers N] [--case NAME] [--profile all|specimen|landscape|stress] [--seconds N] [--source-label LABEL] [--no-captures] [--observe-wakes]");
+ require(argc>=2,"usage: megaflora_scale output-directory [--workers N] [--case NAME] [--profile all|specimen|landscape|stress|botanical] [--seconds N] [--source-label LABEL] [--no-captures] [--observe-wakes]");
  Options o;o.output=argv[1];
  for(int i=2;i<argc;++i){
   const std::string flag=argv[i];
@@ -92,7 +94,7 @@ Options parse(int argc,char**argv){
  require(o.workers>=1&&o.workers<=16,"workers must be 1..16");
  require(std::isfinite(o.seconds)&&o.seconds>=0.25&&o.seconds<=600,"native seconds per case must be 0.25..600");
  require(safe_label(o.source_label),"source label must be a simple identifier");
- require(o.profile=="all"||o.profile=="specimen"||o.profile=="landscape"||o.profile=="stress","invalid profile");
+ require(o.profile=="all"||o.profile=="specimen"||o.profile=="landscape"||o.profile=="stress"||o.profile=="botanical","invalid profile");
  return o;
 }
 std::vector<Case> cases(){
@@ -116,6 +118,16 @@ std::vector<Case> cases(){
  out.push_back({"dense-front-2048x1024","dense-front",2048,1024,0,4096,0,Material::MeadowGrass,false});
  out.push_back({"cut-recovery-2048x1024","cut-recovery",2048,1024,0,4096,1024,Material::BroadOak,true});
  out.push_back({"rested-cut-recovery-2048x1024","rested-cut-recovery",2048,1024,0,16384,8192,Material::BroadOak,true});
+ for(const auto extent:std::array<std::array<int,2>,6>{{{512,512},{1024,512},{1024,1024},{2048,1024},{4096,1024},{8192,1024}}}){
+  const auto suffix=std::to_string(extent[0])+"x"+std::to_string(extent[1]);
+  out.push_back({"botanical-monument-"+suffix,"botanical-monument",extent[0],extent[1],0,32768,0,Material::GiantRedwood,false});
+  out.push_back({"botanical-forest-"+suffix,"botanical-forest",extent[0],extent[1],0,32768,0,Material::BroadOak,false});
+  out.push_back({"botanical-fungal-"+suffix,"botanical-fungal",extent[0],extent[1],0,8192,0,Material::MycoNetwork,false});
+ }
+ // Retain the historical 8192-tick pre-cut requirement above. This additional
+ // declared window measures slower monumental maturity without relabelling a
+ // failed historical window or calling active tissue dormant.
+ out.push_back({"botanical-rested-cut-recovery-2048x1024","rested-cut-recovery",2048,1024,0,49152,32768,Material::BroadOak,true});
  return out;
 }
 bool stress(const Case&c){return c.kind=="long-run"||c.kind=="dense-front"||c.kind=="cut-recovery"||c.kind=="rested-cut-recovery";}
@@ -135,11 +147,27 @@ std::vector<Row> seed_environment(World&w,const Case&c){
  auto seed=[&](int x,int y,Material m){fill(x,y,1,1,m);};
  fill(0,0,c.width,1,Material::Wall);fill(0,c.height-1,c.width,1,Material::Wall);
  fill(0,1,1,c.height-2,Material::Wall);fill(c.width-1,1,1,c.height-2,Material::Wall);
- const int ground=c.scale?c.scale+32:800;
- fill(1,ground,c.width-2,32,Material::PackedEarth);fill(1,ground+32,c.width-2,1,Material::Wall);
+ const bool botanical=c.kind.starts_with("botanical-");
+ const int ground=botanical?c.height-176:(c.scale?c.scale+32:800);
+ const int depth=botanical?160:32;
+ fill(1,ground,c.width-2,depth,Material::PackedEarth);fill(1,ground+depth,c.width-2,1,Material::Wall);
  // Finite stores are present in the exact ordinary-paint recipe artifact.
  for(int x=8;x<c.width-8;x+=16)seed(x,ground+2,Material::NutrientVein);
- if(c.kind=="specimen"){
+ if(botanical){
+  if(c.kind=="botanical-monument")seed(c.width/2,ground-1,Material::GiantRedwood);
+  else if(c.kind=="botanical-fungal"){
+   for(int x=96;x<c.width-80;x+=384){seed(x,ground-1,Material::MycoNetwork);seed(x+64,ground-1,Material::TowerFungus);}
+  }else{
+   constexpr std::array<Material,6> trees{Material::GiantRedwood,Material::BanyanTree,Material::BroadOak,Material::WeepingWillow,Material::BlueConifer,Material::UmbrellaAcacia};
+   for(int x=128;x<c.width-80;x+=256){
+    // Real raised catchments separate slow tree leaders from fast understory.
+    fill(x-42,ground-20,84,20,Material::PackedEarth);
+    seed(x,ground-21,trees[static_cast<unsigned>(x/256)%trees.size()]);
+    seed(x+104,ground-1,(x/256)%2?Material::FernBracken:Material::BrambleShrub);
+    seed(x-88,ground-1,Material::CarpetMoss);
+   }
+  }
+ }else if(c.kind=="specimen"){
   const int x=c.width/2;
   if(c.species==Material::MarshReed){
    fill(x-12,ground-1,25,1,Material::Water);seed(x,ground-1,c.species);
@@ -179,8 +207,8 @@ void write_recipe(const std::filesystem::path&path,const Case&c,const std::vecto
  require(bool(out),"recipe write failed");
 }
 mf::Plan planned(const mf::Context&ctx){
- if(ctx.species<=Material::LatticeTree)return mf::woody_plan(ctx);
- if(ctx.species<=Material::FloatingFern)return mf::colony_plan(ctx);
+ if(mf::is_woody(ctx.species))return mf::woody_plan(ctx);
+ if(mf::is_colony(ctx.species))return mf::colony_plan(ctx);
  return mf::fungal_plan(ctx);
 }
 Census census(const World&w,const Case&c){
@@ -196,13 +224,13 @@ Census census(const World&w,const Case&c){
   ++out.flora;++out.species[static_cast<unsigned>(m)-167U];++out.roles[static_cast<unsigned>(role)];
   out.bounds[static_cast<unsigned>(m)-167U].add(x,y);out.all.add(x,y);
   (role==mf::Role::Root?out.roots:out.aerial).add(x,y);
-  out.funded+=a!=0U;out.energy+=a;
-  mf::Context ctx;ctx.species=m;ctx.x=x;ctx.y=y;ctx.energy=static_cast<std::uint8_t>(a);
+  out.funded+=mf::energy(a)!=0U;out.energy+=mf::energy(a);
+  mf::Context ctx;ctx.species=m;ctx.x=x;ctx.y=y;ctx.energy=mf::energy(a);ctx.development=mf::development(a);
   ctx.state=role==mf::Role::Anchor?mf::encode(role,0,mf::phase(b)):b;
   bool inhibited=false,empty_neighbour=false,resource=false;
   for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){
    auto&n=ctx.cells[static_cast<std::size_t>((dy+1)*3+dx+1)];
-   n.material=w.stored_material(x+dx,y+dy);n.energy=static_cast<std::uint8_t>(w.stored_state_a(x+dx,y+dy));n.state=w.stored_state_b(x+dx,y+dy);
+   n.material=w.stored_material(x+dx,y+dy);n.energy=mf::energy(w.stored_state_a(x+dx,y+dy));n.development=mf::development(w.stored_state_a(x+dx,y+dy));n.state=w.stored_state_b(x+dx,y+dy);
    if(dx==0&&dy==0)continue;
    inhibited=inhibited||n.material==Material::InhibitorCell;
    empty_neighbour=empty_neighbour||n.material==Material::Empty;
@@ -219,11 +247,11 @@ Census census(const World&w,const Case&c){
    const bool vacant=n.material==Material::Empty||soil||water;
    out.raw_frontier_ports+=vacant;
    if(vacant&&!inhibited){++ports;out.root_frontier_ports+=soil;out.aquatic_frontier_ports+=water;}
-   relay=relay||(bud.weight!=0U&&bud.role!=mf::Role::Root&&a!=0U&&n.energy==0U&&
+   relay=relay||(bud.weight!=0U&&bud.role!=mf::Role::Root&&mf::energy(a)!=0U&&n.energy==0U&&
     n.material==(bud.species==Material::Empty?m:bud.species)&&mf::role(n.state)==bud.role&&
     mf::phase(n.state)==bud.phase&&mf::parent(n.state)==mf::direction(-bud.dx,-bud.dy));
   }
-  out.frontier_ports+=ports;out.frontier_cells+=ports!=0U;out.funded_frontier_cells+=ports!=0U&&a!=0U;out.relay_sources+=relay;
+  out.frontier_ports+=ports;out.frontier_cells+=ports!=0U;out.funded_frontier_cells+=ports!=0U&&mf::energy(a)!=0U;out.relay_sources+=relay;
  }
  return out;
 }
@@ -311,7 +339,8 @@ bool run(const Options&o,const Case&c){
  std::uint64_t native_ns=0,visits=0,moved=0,quiet_ticks=0,max_visits=0,max_blocks=0,max_active_chunks=0;
  std::uint64_t late_ns=0,late_visits=0,cut_cells=0;
  unsigned observed=0,completed=0,late_ticks=0,last_snapshot=0;bool budget=false;
- std::vector<std::uint64_t> durations;durations.reserve(c.ticks);
+ std::vector<std::uint64_t> durations,active_durations,rest_durations;durations.reserve(c.ticks);
+ std::uint64_t active_ns=0,rest_ns=0,active_visits=0;
  for(unsigned tick=1;tick<=c.ticks;++tick){
   if(c.cut_tick!=0&&tick==c.cut_tick){
    if(c.kind=="rested-cut-recovery")require(latest.active_blocks_after==0,"rested cut fixture has not reached sleep");
@@ -328,6 +357,8 @@ bool run(const Options&o,const Case&c){
   quiet_ticks+=latest.visited_cells==0;observed=std::max(observed,latest.worker_threads_observed);
   max_visits=std::max(max_visits,latest.visited_cells);max_blocks=std::max(max_blocks,latest.active_blocks_after);max_active_chunks=std::max(max_active_chunks,latest.active_chunks_after);
   durations.push_back(elapsed);csv_row(ticks,latest,elapsed);
+  if(latest.visited_cells==0&&latest.active_blocks_after==0){rest_durations.push_back(elapsed);rest_ns+=elapsed;}
+  else{active_durations.push_back(elapsed);active_ns+=elapsed;active_visits+=latest.visited_cells;}
   if(tick>c.ticks*3U/4U){++late_ticks;late_ns+=elapsed;late_visits+=latest.visited_cells;}
   if(tick==64||tick==256||tick==1024||tick==4096||tick==c.ticks){
    const auto sample=census(w,c);snapshot_json(snapshots,w,c,sample,tick,latest);last_snapshot=tick;
@@ -358,6 +389,12 @@ bool run(const Options&o,const Case&c){
    <<",\"semantic_ticks_per_second\":"<<(native_ns?static_cast<double>(completed)*1e9/static_cast<double>(native_ns):0)
    <<",\"tick_p50_ms\":"<<percentile(durations,0.50)<<",\"tick_p95_ms\":"<<percentile(durations,0.95)
    <<",\"tick_max_ms\":"<<static_cast<double>(*std::max_element(durations.begin(),durations.end()))/1e6
+   <<",\"active_ticks\":"<<active_durations.size()<<",\"active_native_seconds\":"<<static_cast<double>(active_ns)/1e9
+   <<",\"active_ticks_per_second\":"<<(active_ns?static_cast<double>(active_durations.size())*1e9/active_ns:0)
+   <<",\"active_tick_p50_ms\":"<<percentile(active_durations,0.5)<<",\"active_tick_p95_ms\":"<<percentile(active_durations,0.95)
+   <<",\"active_visited_cells\":"<<active_visits<<",\"rest_ticks\":"<<rest_durations.size()
+   <<",\"rest_native_seconds\":"<<static_cast<double>(rest_ns)/1e9
+   <<",\"rest_tick_p50_ms\":"<<percentile(rest_durations,0.5)<<",\"rest_tick_p95_ms\":"<<percentile(rest_durations,0.95)
    <<",\"configured_workers\":"<<o.workers<<",\"observed_workers\":"<<observed<<",\"parallel_job_threshold\":"<<cfg.parallel_job_threshold
    <<",\"activity_block_size\":"<<cfg.activity_block_size<<",\"scheduling_core_size\":"<<cfg.scheduling_core_size
    <<",\"active_core_capacity\":"<<cfg.active_core_capacity<<",\"active_chunk_capacity\":"<<cfg.active_chunk_capacity
@@ -382,7 +419,7 @@ bool run(const Options&o,const Case&c){
 }
 void metadata(const Options&o){
  std::ofstream out(o.output/"measurement-contract.txt");
- out<<"MEGAFLORA-001 native scale workload; Draft/HOLD; no owner physical acceptance.\n"
+ out<<"MEGAFLORA-001 retained recipes and MEGAFLORA-002 botanical scale workload; Draft/HOLD; no owner physical acceptance.\n"
   <<"Source label supplied by caller: "<<o.source_label<<". Retain binary/source SHA externally.\n"
   <<"Scale is a nominal tier, not literal clearance or an asserted organism size; physiology does not change with the tier. Actual organism extent is measured.\n"
   <<"Specimen ground is tier+32, seed is (width/2,tier+31), and the top interior row is y=1. Empty rows above the seed are tier+30; the seed-inclusive upward span is tier+31.\n"
@@ -391,6 +428,7 @@ void metadata(const Options&o){
   <<"Native tick timing excludes setup, CSV, census, captures, save/reload and hashes.\n"
   <<"Native time budget can truncate a case; completed_window=false is not qualification.\n"
   <<"Late window is the final quarter of requested ticks, not the completed subset.\n"
+  <<"Active/rest windows are separate. A rest tick requires zero visits and zero remaining active blocks; no late-quarter assumption implies maturity.\n"
   <<"visited_cells counts kernel visits across all materials, not unique active flora cells.\n"
   <<"active_blocks/chunks are World scheduler observations. Exact per-cell sleep/wake counters are unavailable.\n"
   <<"funded/zero_energy tissue are resource observations, not dormancy. dormant_cells/cell_wakeups are null.\n"
@@ -414,6 +452,8 @@ int main(int argc,char**argv){
   unsigned selected=0,complete=0;
   for(const auto&c:cases()){
    if(!o.selected.empty()&&o.selected!=c.name)continue;
+   if(o.profile=="botanical"&&!c.name.starts_with("botanical-"))continue;
+   if(o.profile!="botanical"&&c.name.starts_with("botanical-"))continue;
    if(o.profile=="specimen"&&c.kind!="specimen")continue;
    if(o.profile=="landscape"&&(c.kind=="specimen"||stress(c)))continue;
    if(o.profile=="stress"&&!stress(c))continue;
