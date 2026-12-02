@@ -290,7 +290,9 @@ func _exercise() -> bool:
 	result["warmup_ticks"]=f.tick()-warm_start
 	result["settled_established"]=f.tick()>=warm_start+120 and _actual_counts()=={"owned":requested,"awake":0}
 	result["settled_opportunity"]={"established":result.settled_established,"warmup_ticks":result.warmup_ticks,
-		"actual_backend_counts":_actual_counts(),"maximum_ticks":480}
+		"actual_backend_counts":_actual_counts(),"maximum_ticks":480,"maximum_boundary_drain_ticks":1}
+	if not f.expect(result.warmup_ticks<=481 and (result.settled_established or result.warmup_ticks>=480),
+		"bounded sleep opportunity completes before settled or persistent-contact sampling"): return false
 	if medium=="dry" and not f.expect(result.settled_established,
 		"settled opportunity established by real backend sleep and >=120 warmup ticks"): return false
 	if result.settled_established:

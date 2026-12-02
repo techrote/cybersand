@@ -81,9 +81,11 @@ def summarize(value, spec, source_commit, rendered):
     settled = value.get('settled_established')
     require(type(settled) is bool and opportunity.get('established') is settled
             and opportunity.get('maximum_ticks') == 480
-            and type(value.get('warmup_ticks')) is int and value['warmup_ticks'] >= 120
+            and opportunity.get('maximum_boundary_drain_ticks') == 1
+            and type(value.get('warmup_ticks')) is int and 120 <= value['warmup_ticks'] <= 481
             and opportunity.get('warmup_ticks') == value['warmup_ticks'], 'Unbounded or missing natural sleep opportunity')
     require(medium != 'dry' or settled, 'Dry settled population did not naturally sleep')
+    require(settled or value['warmup_ticks'] >= 480, 'Persistent-contact window omitted its full sleep opportunity')
     phase = 'settled' if settled else 'persistent_contact'
     require(('persistent_contact' if settled else 'settled') not in value,
             'Conflicting settled and persistent-contact claims')
@@ -273,7 +275,7 @@ def main():
         for name, spec in CASES.items():
             argv = [*flags, *([] if args.render else ['--headless']), '--script', 'res://tests/' + Path(SCRIPT).name,
                     '--', f'--bodies={spec["bodies"]}', f'--medium={spec["medium"]}', f'--seconds={SECONDS}']
-            selected_environment = focus.case_environment(environment, folder, name, selection=SELECTION)
+            selected_environment = focus.inventory_environment(environment, folder, name, selection=SELECTION)
             case, raw = focus.execute(argv, source, selected_environment, folder / (name + '.log'),
                                       focus.complex_process_seconds())
             case['name'] = name; record['cases'].append(case)
@@ -296,8 +298,10 @@ def main():
                                   ('semantic_ticks_per_second', 'physical_segments_per_second', 'cost_distributions')}
                                   for name, row in summary.get('phases', {}).items()},
                               'mutation_latency_usec': summary.get('mutation_latency_usec')}), flush=True)
-    except Exception as error:
-        record['failures'].append(str(error))
+    except BaseException as error:
+        record['failures'].append(type(error).__name__ + ': ' + str(error))
+        if not isinstance(error, Exception):
+            raise
     finally:
         try:
             require(source_custody.verify(source, common.observed_runtime(source, runtime, source / 'godot', platform))
@@ -312,10 +316,12 @@ def main():
     if record['status'] == 'passed':
         try:
             verify(folder, source, runtime, platform)
-        except Exception as error:
-            record['failures'].append('Final retained population verification: ' + str(error))
+        except BaseException as error:
+            record['failures'].append('Final retained population verification: ' + type(error).__name__ + ': ' + str(error))
             record['status'] = 'failed'
             write_json(folder / RECORD, record)
+            if not isinstance(error, Exception):
+                raise
     print(json.dumps({'status': record['status'], 'source': identity, 'failures': record['failures']}), flush=True)
     return int(record['status'] != 'passed')
 
