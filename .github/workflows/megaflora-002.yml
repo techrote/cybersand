@@ -223,6 +223,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          MEGAFLORA_SOURCE_SHA="$GITHUB_SHA" MEGAFLORA_RETAINED_EVIDENCE_DIR="$PWD/evidence/botanical-retained" "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --headless --audio-driver Dummy --path godot --script res://tests/test_megaflora002_retained.gd > evidence/botanical-retained.log 2>&1
           xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/megaflora002/qualification.py run --candidate build/renaissance-linux --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/botanical
           MEGAFLORA_STARTS_OUTPUT="$PWD/evidence/botanical-recipes" "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --headless --path godot --script res://tests/test_megaflora002_starts.gd > evidence/botanical-recipes.log 2>&1
           xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/megaflora/qualify_catalogue_app.py --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/catalogue-app --expected-source "$GITHUB_SHA"
@@ -398,6 +399,10 @@ jobs:
       - name: Exercise all thirteen native botanical landscapes on Windows
         shell: pwsh
         run: |
+          $env:MEGAFLORA_SOURCE_SHA = $env:GITHUB_SHA
+          $env:MEGAFLORA_RETAINED_EVIDENCE_DIR = Join-Path $PWD 'evidence/windows-botanical-retained'
+          & $env:GODOT --headless --audio-driver Dummy --path godot --script res://tests/test_megaflora002_retained.gd > evidence/windows-botanical-retained.log 2>&1
+          if ($LASTEXITCODE -ne 0) { throw 'Botanical Windows retained-tuple preparation failed' }
           python tools/megaflora002/qualification.py run --candidate build/renaissance-windows --godot $env:GODOT --evidence evidence/windows-botanical
           if ($LASTEXITCODE -ne 0) { throw 'Botanical Windows graphical qualification failed' }
       - name: Exercise all 198 material slots on the Windows renderer

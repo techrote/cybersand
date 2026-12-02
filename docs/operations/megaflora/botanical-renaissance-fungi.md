@@ -127,6 +127,21 @@ their rectangle replay streams are byte-identical to the native landscape
 inputs. Application capture qualification is recorded separately from this
 recipe repair.
 
+The subsequent actual Workbench campaign passed **773 checks**, including all
+31 paint identities, Undo/Redo, authored-start Save/reopen and these three
+ordinary Materials Lab scene routes. After each 2,048-tick Play window, the
+undercity contained 160,134 living cells, the biosphere 105,556 and the grotto
+126,623. Their paused screenshot boundary is tick 2,049. Six full 1600×900
+before/after screenshots, copied native publication receipts and logs are in
+the [application gallery](images/megaflora002-fungal/application/).
+
+That campaign used source `a7927aad8b0906006a44f928c56a4657d7662f69` and adapter
+SHA-256 `9c5a1913652b72f8d10cb94d866803421f6d3ee24db33246912ac0620c9da6d0`;
+the source identity remained unchanged throughout. It was a local Linux
+development run on Godot 4.7.2/GCC 14.2 with Mesa llvmpipe, alongside other work.
+It establishes real application operation and graphical publication, with no
+pinned-hosted, isolated-performance or physical Windows acceptance claim.
+
 ## Measured specimens and qualification
 
 The final fungal World suite passes **7,901 checks**. The compact planner passes
@@ -176,6 +191,35 @@ preservation, and bounded local regrowth. The damage sequence severs a mature
 Tower, waits 768 ticks, then provides one finite feed grain and local clearance
 for 256 ticks. It demonstrates renewed local growth; it does not demonstrate
 replacement of the entire lost crown.
+
+## Retained Workbench settings
+
+Development uses the high byte of the existing `state_a` carrier. The ordinary
+retained Workbench preparation initially rejected developed flora through its
+older non-Water byte-domain check. The corrected validator admits the existing
+16-bit carrier only for allocated botanical identities 167–197. Oil and other
+non-Water materials retain their byte constraint; Water policy validation and
+all capacity budgets remain in force. The focused normalization regression
+passes 4,267 checks, including all 31 flora identities, exact resource/development
+lanes, Water conversion controls and the historical frozen receipt vectors.
+
+The [actual adapter probe](../../../godot/tests/test_megaflora002_retained.gd)
+grew Oak, Tower, Bracken and Living Lattice for 512 native ticks. It then changed
+the retained Workbench worker count from one to four and response from
+LA-SELECTIVE to LA, with Wave Flow disabled. All **262,144 stored cell tuples**
+matched byte-for-byte before and after replacement: material, 16-bit resource
+and development carrier, anatomy/parent byte, and stored temperature. The
+8,397 living cells included 6,854 with nonzero development. Finite nutrient
+credit remained 108,912 and Water quantity remained 15,300. An invalid worker
+request was refused without changing the source owner; the accepted replacement
+completed a subsequent native tick. All 29 adapter assertions passed.
+
+This is native retained-preparation admission and exact stored-tuple preservation.
+The replacement resets the tick index from 512 to zero and reconstructs scheduling;
+the probe makes no exact continuation or mounted-settings-UI claim. It does not
+resolve Wave Flow continuation. The [result, log and source/runtime receipts](evidence/retained-botany/)
+retain adapter SHA-256
+`90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6`.
 
 ## Visual development and retained failures
 

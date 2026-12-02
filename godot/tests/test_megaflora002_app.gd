@@ -34,3 +34,9 @@ func megaflora_play_target(id: String) -> int:
 	if id in ["megaflora002-redwood-forest","megaflora002-tree-sanctuary","megaflora002-temperate-woodland","megaflora002-tropical-megaforest"]: return 4096
 	if id == "megaflora002-megatransect": return 2048
 	return 2048
+
+func megaflora_play_timeout(id: String) -> int:
+	# These are bounded capture watchdogs, not throughput acceptance criteria.
+	# Retain the full measured tick window and every frame/semantic timing.
+	if id == "megaflora002-megatransect": return 1200
+	return 600 if megaflora_play_target(id) == 4096 else 480

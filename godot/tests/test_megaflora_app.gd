@@ -144,12 +144,15 @@ func megaflora_play_target(id: String) -> int:
 		"megaflora-young-woodland": return 1024
 	return DEFAULT_PLAY_TICKS
 
+func megaflora_play_timeout(id: String) -> int:
+	return 480 if id=="megaflora-forest-succession" else 240
+
 func megaflora_play(id: String,start_tick: int) -> bool:
 	var began := Time.get_ticks_usec()
 	var previous := began
 	var intervals: Array[float] = []
 	var target_ticks := megaflora_play_target(id)
-	var timeout_seconds := 480 if id=="megaflora-forest-succession" else 240
+	var timeout_seconds := megaflora_play_timeout(id)
 	while int(worker.paint_state().tick)<start_tick+target_ticks and Time.get_ticks_usec()-began<timeout_seconds*1000000:
 		await process_frame
 		var now := Time.get_ticks_usec()

@@ -54,6 +54,7 @@ def fixture(directory):
                     native_tick=ticks if phase else 0, native_revision=20 + phase, uploaded_revision=20 + phase, render_serial=1))
             value["comparison_frames" if phase == 0 else "frames"].append(receipt)
         value["workbench_frame_observations"].append(dict(scene=scene, completed_window=True,
+            target_semantic_ticks=ticks, timeout_seconds=q.TIMEOUTS[scene],
             physical_owner_acceptance=False, semantic_ticks=ticks, frames=100, elapsed_seconds=10,
             semantic_ticks_per_second=ticks/10, frame_ms_p50=20, frame_ms_p95=30, frame_ms_max=50))
     value["authored_transitions"].append(dict(scene="megaflora-authored-reopen", previous_generation=1,
@@ -136,6 +137,12 @@ class GraphicalRefusal(unittest.TestCase):
                 self.value = copy.deepcopy(self.complete); self.value["workbench_frame_observations"][0][key] = value; self.refuse()
     def test_owner_acceptance_cannot_be_inferred(self):
         self.value["physical_owner_acceptance"] = True; self.refuse()
+    def test_capture_watchdog_and_tick_targets_cannot_be_relabelled(self):
+        for key, value in (("timeout_seconds", 999999), ("target_semantic_ticks", 1),
+                           ("elapsed_seconds", q.TIMEOUTS[q.SCENES[0]] + 31)):
+            with self.subTest(key=key):
+                self.value = copy.deepcopy(self.complete)
+                self.value["workbench_frame_observations"][0][key] = value; self.refuse()
 
 
 if __name__ == "__main__": unittest.main()

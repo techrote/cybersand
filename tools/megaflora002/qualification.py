@@ -29,6 +29,8 @@ SCENES = (
     "megaflora002-recovery-nursery",
 )
 TARGETS = {scene: 4096 if index < 4 else 2048 for index, scene in enumerate(SCENES)}
+TIMEOUTS = {scene: 1200 if scene == "megaflora002-megatransect" else
+            600 if index < 4 else 480 for index, scene in enumerate(SCENES)}
 EXTENTS = dict(zip(SCENES, ((2048,1024), (1024,1024), (1024,1024), (2048,1024),
     (2048,1024), (2048,1024), (2048,1024), (2048,1024), (2048,1024),
     (2048,1024), (1024,1024), (8192,1024), (1024,512))))
@@ -143,10 +145,14 @@ def validate_readback(directory: Path, value: dict, candidate: dict) -> None:
                     "Missing ordinary Play observations")
     for row in observations:
         custody.require(row.get("completed_window") is True and row.get("physical_owner_acceptance") is False and
+                        row.get("target_semantic_ticks") == TARGETS[row["scene"]] and
+                        row.get("timeout_seconds") == TIMEOUTS[row["scene"]] and
                         integer(row.get("semantic_ticks"), TARGETS[row["scene"]]) and integer(row.get("frames"), 1) and
                         all(isinstance(row.get(k), (int, float)) and math.isfinite(row[k]) and row[k] > 0 for k in
                             ("elapsed_seconds", "semantic_ticks_per_second", "frame_ms_p50", "frame_ms_p95", "frame_ms_max")),
                         "Incomplete application timing window")
+        custody.require(row["elapsed_seconds"] <= TIMEOUTS[row["scene"]] + 30,
+                        "Application exceeded its bounded capture watchdog")
 
 
 def inventory(directory):

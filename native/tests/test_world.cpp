@@ -1999,7 +1999,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 167, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 198, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2007,12 +2007,18 @@ void test_sandspiel_material_catalog() {
             "C API material status is incorrect");
     require(cybersand_material_get_info(10, &info) == 0,
             "C API accepted the reserved material identifier");
-    for (std::uint16_t id = 132; id <= 166; ++id) {
+    for (std::uint16_t id = 132; id <= 197; ++id) {
         require(cybersand_material_get_info(id, &info) == 1 && info.id == id &&
                     info.current_rule_available == 1,
-                "C API failed to preserve an appended Renaissance identity");
+                "C API failed to preserve an appended Renaissance or botanical identity");
+        if (id >= 167) {
+            const auto& definition = descriptors[id];
+            require(definition.kernel == cybersand::RuleKernel::Megaflora &&
+                        definition.maximum_write_radius == 1,
+                    "botanical descriptor changed its bounded cellular kernel");
+        }
     }
-    require(cybersand_material_get_info(167, &info) == 0,
+    require(cybersand_material_get_info(198, &info) == 0,
             "C API admitted the isolated authoring identity into production");
 }
 
@@ -2242,14 +2248,16 @@ void test_building_inert_controls_stay_inert() {
 
 void test_building_level_snapshot_round_trip() {
     // Exercise the actual CYSD1 constructor and payload boundary. In particular,
-    // the building and Renaissance IDs cross the old maxima 80/131 and signed-byte boundary.
+    // the building, Renaissance and botanical IDs cross the old maxima 80/131/166
+    // and signed-byte boundary. This legacy level carrier uses byte-sized state;
+    // full botanical developmental continuation has separate physical-state tests.
     std::vector<std::int32_t> rectangles;
-    for (std::int32_t id = 81; id <= 166; ++id) {
+    for (std::int32_t id = 81; id <= 197; ++id) {
         rectangles.insert(rectangles.end(), {id - 81, 8, 1, 1, id});
     }
     WorldConfig config;
     auto original = cybersand::demo::construct(config, rectangles);
-    for (std::int32_t id = 81; id <= 166; ++id) {
+    for (std::int32_t id = 81; id <= 197; ++id) {
         const auto material = static_cast<Material>(id);
         const auto x = id - 81;
         require(original->stored_material(x, 8) == material,
@@ -2267,7 +2275,7 @@ void test_building_level_snapshot_round_trip() {
     std::vector<std::uint8_t> copied(cybersand::demo::kPayloadBytes);
     cybersand::demo::copy_level(*restored, copied);
     require(copied == bytes, "CYSD1 extended catalogue level did not round-trip byte-exactly");
-    for (std::int32_t id = 81; id <= 166; ++id) {
+    for (std::int32_t id = 81; id <= 197; ++id) {
         const auto x = id - 81;
         require(restored->stored_material(x, 8) == static_cast<Material>(id) &&
                     restored->stored_state_a(x, 8) == 7U &&
@@ -2277,7 +2285,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 167, 255, 256, 65536,
+             -1, 10, 198, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2294,7 +2302,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 167U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 198U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {

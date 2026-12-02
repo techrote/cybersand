@@ -28,6 +28,36 @@ palette quantization; exact colors remain in the PNGs.
 | [Damage and local regrowth](fungal-damage-and-local-regrowth.png) | Mature Tower at tick 4,096; 768 ticks after severing; another 256 ticks after one finite feed grain and local clearance. |
 | [Native landscapes](landscapes/fungal-native-landscapes.png) | Three seed-authored environments at 8,192 ticks, retained at native resolution. |
 | [Actual shader swatches](fungal-role-phase-swatches.png) | Sixteen material/role/phase combinations rendered through the application shader on local Linux OpenGL3/llvmpipe. |
+| [Actual Workbench comparison](application/fungal-workbench-comparison.png) | Three ordinary scene routes before growth and after 2,048 measured Play ticks, with the complete application interface. |
+
+## Actual Workbench application
+
+The local application campaign passed **773 checks**. It exercised ordinary
+Materials Lab scene selection, native installation, all 31 botanical paint
+identities, Undo/Redo, authored-start Save/reopen, and three real Play windows.
+Each window measured 2,048 native ticks; the paused screenshot records native
+tick 2,049 because the owner completed its pending step before capture.
+
+| Environment | Before growth | After ordinary Play | Seeds → living cells |
+|---|---|---|---:|
+| Fungal undercity, 2048×1024 | [Full screenshot](application/megaflora002-fungal-undercity-before.png) | [Full screenshot](application/megaflora002-fungal-undercity.png) | 84 → 160,134 |
+| Alien biosphere, 2048×1024 | [Full screenshot](application/megaflora002-alien-biosphere-before.png) | [Full screenshot](application/megaflora002-alien-biosphere.png) | 48 → 105,556 |
+| Lantern grotto, 1024×1024 | [Full screenshot](application/megaflora002-lantern-grotto-before.png) | [Full screenshot](application/megaflora002-lantern-grotto.png) | 76 → 126,623 |
+
+The six original screenshots are 1600×900 pixels. The labelled comparison
+retains those frames at full resolution. The [raw result](application/megaflora-app-readback.json),
+[log](application/application-log.txt), [runtime receipt](application/development-runtime.json)
+and [provenance](application/application-provenance.json) bind them to source
+`a7927aad8b0906006a44f928c56a4657d7662f69` and adapter SHA-256
+`9c5a1913652b72f8d10cb94d866803421f6d3ee24db33246912ac0620c9da6d0`.
+The before/after source-identity check passed.
+
+This was local Linux development Godot 4.7.2/GCC 14.2 with X11/Mesa llvmpipe,
+under concurrent load. The raw fixture has an inherited measurement label
+containing “hosted observation”; the provenance explicitly corrects that scope.
+These frames do not establish isolated performance, pinned hosted qualification,
+or physical Windows acceptance. Authored-start Save/reopen does not establish
+exact live-state continuation with Wave Flow.
 
 ## Full landscapes
 
@@ -80,8 +110,8 @@ Fungal executable SHA-256:
 The shader SHA-256 is
 `fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425`.
 Local graphical evidence does not establish pinned hosted qualification or
-physical Windows acceptance. Complete Workbench screenshots are retained
-separately from these native diagnostic renders.
+physical Windows acceptance. The complete Workbench screenshots above remain
+separate from the native diagnostic renders.
 
 ## Reproduction
 
