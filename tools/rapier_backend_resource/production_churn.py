@@ -90,7 +90,8 @@ def execute(args, library, destination, count):
                    "--script", "res://churn.gd", "--", str(destination / "config.json")]
         with (destination / "stdout.txt").open("wb") as out, (destination / "stderr.txt").open("wb") as err:
             done = monitor.run(command, cwd=project, stdout=out, stderr=err, timeout=240,
-                               receipt=destination / "resource-samples.json", phase_path=phase)
+                               receipt=destination / "resource-samples.json", phase_path=phase,
+                               sample_seconds=args.sample_seconds)
     log = (destination / "stdout.txt").read_text(errors="replace") + (destination / "stderr.txt").read_text(errors="replace")
     raw = json.loads(output.read_text())
     samples = json.loads((destination / "resource-samples.json").read_text())
@@ -119,12 +120,15 @@ def main():
                    help="Retained request label; selected addon pool sizing is automatic")
     p.add_argument("--counts", default="256,1024")
     p.add_argument("--cycles", type=int, default=24)
+    p.add_argument("--sample-seconds", type=float, default=0.05,
+                   help="External monitor cadence; every phase still requires two real process samples")
     args = p.parse_args()
     args.godot, args.baseline, args.candidate, args.output = (
         x.resolve() for x in (args.godot, args.baseline, args.candidate, args.output))
     counts = [int(n) for n in args.counts.split(",")]
-    if args.workers < 1 or args.cycles < 8 or not counts or min(counts) < 1 or len(counts) != len(set(counts)):
-        p.error("Positive workers/unique populations and at least eight World cycles required")
+    if (args.workers < 1 or args.cycles < 8 or not counts or min(counts) < 1 or
+        len(counts) != len(set(counts)) or not 0.02 <= args.sample_seconds <= 0.5):
+        p.error("Positive workers/unique populations, at least eight World cycles and a 0.02–0.5 second monitor cadence required")
     args.output.mkdir(parents=True, exist_ok=False)
     report = {"schema": "rapier-production-resource/v1", "ok": False,
               "started_utc": datetime.now(timezone.utc).isoformat(), "host": platform.platform(),
@@ -132,6 +136,7 @@ def main():
               "apparatus_sha256": {name: sha(HERE / name) for name in ("production_churn.py", "churn.gd", "monitor.py")},
               "project_sha256": {name: sha(REPAIR / name) for name in ("project.godot", "backend.gdextension")},
               "workers": args.workers, "counts": counts, "cycles": args.cycles, "order": ORDER, "rows": [],
+              "sample_seconds": args.sample_seconds,
               "rapier_worker_policy": "Selected addon 0.35.2 ignores GODOT_RAPIER_NUM_THREADS and chooses its pool from performance-core count. Requested labels are not controlled solver thread counts.",
               "scope": "Original #856 physical churn and external monitor unchanged. Separate instrumented resource evidence; no throughput or universal leak verdict."}
     try:
