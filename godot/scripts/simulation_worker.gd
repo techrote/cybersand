@@ -1956,10 +1956,14 @@ func _capture_workbench_result() -> void:
 			pose = actual[int(row.id)-1]
 			var g: int = (int(member.first_proxy)-1)*4
 			var local_com: Variant = member.get("local_com", Vector2.ZERO)
-			if not local_com is Vector2 or not local_com.is_finite(): return
+			var reported_local_com: Variant = row.get("local_com", Vector2.ZERO)
+			if not local_com is Vector2 or not local_com.is_finite() \
+					or not reported_local_com is Vector2 or local_com != reported_local_com: return
 			# Occupancy geometry is COM-relative; display poses retain the actual
 			# body origin. Rebase before projecting the proxy, and independently
-			# require the authored local COM to project to the sampled world COM.
+			# bind local COM to the completed native receipt. Otherwise a changed
+			# origin plus compensating local COM can preserve every world point
+			# while publishing a different body's authored transform.
 			var expected_proxy: Vector2 = pose * (Vector2(sample.geometry[g],sample.geometry[g+1]) + local_com)
 			var sampled_proxy := Vector2(states[offset+1],states[offset+2])
 			var tolerance: float = 4.0 * 0.00000011920928955078125 * maxf(128.0,maxf(absf(sampled_proxy.x),absf(sampled_proxy.y)))

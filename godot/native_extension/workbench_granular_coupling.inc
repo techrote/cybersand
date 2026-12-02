@@ -377,7 +377,7 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     if (!std::isfinite(impulse.x) || !std::isfinite(impulse.y) || !std::isfinite(torque)) return {};
     Dictionary row;
     row["id"]=static_cast<std::int64_t>(id); row["instance_id"]=owner.instance; row["generation"]=owner.generation;
-    row["sample"]=body.sample_serial; row["com"]=body.com;
+    row["sample"]=body.sample_serial; row["com"]=body.com; row["local_com"]=owner.local_com;
     row["impulse"]=sampled_vec(impulse.x,impulse.y); row["torque"]=torque;
     row["correction"]=sampled_vec(correction.x,correction.y); row["budget"]=owner.budget;
     row["mass"]=body.mass; row["inertia"]=body.inertia; row["gravity"]=owner.gravity;
