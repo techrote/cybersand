@@ -187,6 +187,7 @@ claims. See [structural support](../../systems/pixelflyers-structural-support.md
 |---|---|---|
 | `8b7cffc59b75fc0762b307fc533416f07dae29a3`, run 46793470684 | Linux and Windows passed; Windows 19 cases, ordinary host 263 checks, extracted evaluator and rendered/live UI gates passed | Module adoption before ordinary shared-weather integration |
 | `e674930620a5dd132f3c5e01f5320dd4db44dedf`, run 46796566725 | Linux and Windows failed: older Drop Weight planner fixture supplied no physical generation | Windows 24/25 cases passed; combined host 266 checks passed; downstream rendering/package publication were not passes |
+| `14df15b87cd3c46fcb2a2599ed5c1ecdbd63110f`, run 46803561491 | Linux passed 29 application and 10 native optimized/sanitizer cases; Windows passed 29 application cases and the original eight rendered frames, then failed the new gallery executable-identity wrapper | All three atmospheric specimens reported success; the wrapper confused the Windows console forwarder with the running engine; live input and evaluator upload were skipped |
 | Corrected local planner | 271 checks, zero failures | Missing owner fails closed; fixture supplies one actual Rapier-space incarnation; full host stays independently exercised |
 | Local combined continuity | 42 checks, zero failures | Ordinary Main/native World/Rapier, staggered aircraft, shared weather, pause/step, exact active-state JSON reopen and teardown |
 | Local coupled destruction | 90 checks, zero failures; two actual inspected rendered captures separately | Real native return, reserved child custody and repeated impacts across reconstruction |
@@ -209,6 +210,14 @@ The full local host passed 266 checks, including all three principal traversals,
 but that development full-suite invocation remains failed because of its retained
 planner and source-stability negatives.
 
+The Windows gallery failure is an executable-role error in its strict checker.
+The supplied console launcher has SHA-256 `d8055fb8…c34161c`, whereas Godot reports
+the separately executed engine with SHA-256 `b2ca888d…8a6bf8`. Both exact files
+were independently checked in the prior qualified package. Source, native DLL,
+test and file/terminal JSON identities match. The correction records and checks
+both executable roles; it does not remove an equality or weaken a scene gate.
+See [platform identity and performance evidence](evidence/checkpoints/aerogenesis-002-platform-identity.json).
+
 ## Comparative pacing
 
 These Windows receipts measure completed semantic progress, not rendering FPS.
@@ -229,7 +238,19 @@ native observed p95 remained in (6.75, 7.00] ms. Sampling coverage is explicitly
 incomplete. Separate native/worker/Rapier timings, cold/later intervals, physical
 populations and Godot allocations remain in receipts. Shared hosts and changed
 physical trajectories prevent a simple causal hardware claim. A subsequent
-explicit-transport default correction receives its own matched run.
+explicit-transport default correction receives its own matched run. At the
+`14df15b87` checkpoint, Windows measures 41.72 / 26.84 / 20.91 / 15.85 steps/s for
+the same four authored scenarios; Linux measures 59.91 / 44.86 / 35.74 / 26.88.
+The Windows mixed result improves over checkpoint 02 but remains below the module
+checkpoint. Its graphical-wrapper failure prevents complete package acceptance.
+
+Two opposite-order local GCC14 comparisons retain the negative result: the
+original source measures 35.09 steps/s in each pair, while the candidate measures
+25.30 and 32.45. Native and Rapier latency tails also vary. Both versions complete
+all required steps and custody checks; candidate weather is explicitly
+analytical-only in this workload. These results do not establish a single causal
+overhead figure or a general performance recovery. All four local runs, hashes
+and timing scopes remain in the platform-identity evidence above.
 
 ## Residual limits and convergence handoff
 
