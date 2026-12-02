@@ -302,6 +302,24 @@ def _fallback(native: dict, lock: dict, root: Path = ROOT) -> dict:
             "other_fallback_density_equality_asserted": False}
 
 
+def admitted_schema(protected: dict) -> int:
+    """Select only from compatibility.check's authenticated source succession.
+
+    Neither the authored document nor the generated candidate chooses its own
+    expected schema. The native executable independently checks the matching
+    descriptor cardinality from the authenticated native implementation.
+    """
+    successor = protected.get("identity_successor")
+    if successor is None:
+        return 3  # Preserve the retained no-successor admission boundary.
+    if not isinstance(successor, dict):
+        raise ParityError("authenticated native catalogue successor must be an object")
+    schema = successor.get("to_schema")
+    if type(schema) is not int or schema not in (3, 4, 5):
+        raise ParityError("unsupported authenticated native catalogue schema")
+    return schema
+
+
 def check(root: Path = ROOT, *, source: Path | None = None, candidate: Path | None = None,
           cxx: str = "c++") -> dict:
     root = root.resolve()
@@ -314,9 +332,8 @@ def check(root: Path = ROOT, *, source: Path | None = None, candidate: Path | No
     authored = read_json(source.read_text(encoding="utf-8"), str(source))
     if not isinstance(authored, dict) or "native" not in authored:
         raise ParityError(f"{source}#/: expected an authored object with /native")
-    successor = protected.get("identity_successor") or {}
-    admitted_schema = 4 if successor.get("to_schema") == 4 else 3
-    compare({"schema_id": "cybersand.material-catalogue.shadow", "schema_version": admitted_schema, "scope": "current-shadow"},
+    schema = admitted_schema(protected)
+    compare({"schema_id": "cybersand.material-catalogue.shadow", "schema_version": schema, "scope": "current-shadow"},
             {key: value for key, value in authored.items() if key != "native"}, str(source))
     if not candidate.is_file():
         raise ParityError(f"{candidate}: missing shadow header; run the compiler explicitly")
