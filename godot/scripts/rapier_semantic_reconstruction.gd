@@ -31,6 +31,7 @@ var _retiring_body_ids := PackedInt64Array()
 var _retiring_view_id: int = 0
 var _replacement_witness: Dictionary = {}
 var _transaction_changes: Dictionary = {}
+var _retained_terrain_accounting: Dictionary = {}
 
 static func _main_thread() -> bool:
 	return OS.get_thread_caller_id() == OS.get_main_thread_id()
@@ -348,10 +349,13 @@ func resources() -> Dictionary:
 		if is_instance_valid(body):
 			body_nodes += 1
 	var view_count: int = pending_view + int(is_instance_valid(_view))
+	var terrain: Dictionary = _owner.terrain_resource_accounting() if _owner != null else _retained_terrain_accounting
+	var terrain_rids: int = int(terrain.get("registered_bodies", 0)) + int(terrain.get("registered_shapes", 0)) + terrain.get("unreleased", []).size()
 	return {"body_nodes": body_nodes, "joint_rids": _joints.size(), "viewport": view_count,
+		"terrain_rids": terrain_rids,
 		"owner_initialized": _owner != null and _owner.is_initialized(), "active": _active, "retired": _retired,
 		"pending_body_nodes": pending_bodies, "pending_viewports": pending_view,
-		"retirement_complete": _retired and body_nodes == 0 and view_count == 0 and _joints.is_empty()}
+		"retirement_complete": _retired and body_nodes == 0 and view_count == 0 and _joints.is_empty() and terrain_rids == 0}
 
 func observe() -> Dictionary:
 	return _owner.observe() if _main_thread() and _owner != null and not _retired else {}
@@ -537,10 +541,10 @@ func retire() -> Dictionary:
 		_retire_requested = true
 		return {"ok": true, "reason": "deferred_after_step", "complete": false}
 	if _retired:
+		_retire_owner_resources()
 		return _retirement_receipt()
 	var before: Dictionary = resources()
-	if _owner != null:
-		_owner.shutdown()
+	_retire_owner_resources()
 	if _view != null:
 		PhysicsServer2D.space_set_active(_view.world_2d.space, false)
 	for rid: RID in _joints.values():
@@ -563,17 +567,30 @@ func retire() -> Dictionary:
 	_retired = true
 	_retire_requested = false
 	_retirement = {"ok": true, "before": before,
-		"terrain": _owner.terrain_resource_accounting() if _owner != null else {},
+		"terrain": _retained_terrain_accounting.duplicate(true),
 		"scope": "owned resource retirement; external memory evidence is separate"}
 	_spec.clear()
 	_replacement_witness.clear()
 	_transaction_changes.clear()
-	_owner = null
 	return _retirement_receipt()
+
+func _retire_owner_resources() -> void:
+	if _owner == null:
+		return
+	_owner.shutdown()
+	_retained_terrain_accounting = _owner.terrain_resource_accounting()
+	# Even a terrain-free assembly owns the bridge's default raw terrain body.
+	# A failed per-resource release must retain its owner and lease for retry;
+	# deleting scene nodes cannot truthfully settle that separate RID custody.
+	if not _owner.is_initialized() and _retained_terrain_accounting.unreleased.is_empty() \
+			and int(_retained_terrain_accounting.registered_bodies) == 0 \
+			and int(_retained_terrain_accounting.registered_shapes) == 0:
+		_owner = null
 
 func _retirement_receipt() -> Dictionary:
 	var after: Dictionary = resources()
+	_retirement["terrain"] = _retained_terrain_accounting.duplicate(true)
 	_retirement["after"] = after
 	_retirement["complete"] = after.retirement_complete
-	_retirement["reason"] = "retired" if after.retirement_complete else "node_retirement_pending"
+	_retirement["reason"] = "retired" if after.retirement_complete else ("resource_retirement_pending" if after.terrain_rids > 0 else "node_retirement_pending")
 	return _retirement.duplicate(true)
