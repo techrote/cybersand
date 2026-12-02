@@ -52,6 +52,11 @@ class GalleryEvidenceTests(unittest.TestCase):
             "rapier_sha256": "d" * 64, "atmosphere_test_sha256": "e" * 64,
             "source_files_sha256": {"res://" + path: hashlib.sha256(path.encode()).hexdigest()
                                     for path in subject.DESTRUCTION_SOURCES},
+            "water_sources_sha256": {"res://" + path: hashlib.sha256(path.encode()).hexdigest()
+                                      for path in subject.WATER_SOURCES},
+            "water_capture_sources_sha256": {"res://" + path: hashlib.sha256(path.encode()).hexdigest()
+                                              for path in ("tests/pixelflyers/" + subject.WATER_SUITE,
+                                                           *subject.DESTRUCTION_SOURCES[1:])},
         }
 
     def atmosphere(self):
@@ -104,6 +109,32 @@ class GalleryEvidenceTests(unittest.TestCase):
 
     def verify_atmosphere(self, receipt):
         return subject.atmosphere_receipt(receipt, copy.deepcopy(receipt), self.identity, self.source)
+
+    def water(self):
+        receipt, terminal = self.destruction()
+        receipt.update({
+            "suite": "aerogenesis_ordinary_water_and_cargo", "source_commit_declared": self.source,
+            "native_runtime_sha256": self.identity["native_sha256"],
+            "source_files_sha256": dict(self.identity["water_sources_sha256"]),
+            "stages": [
+                {"stage": "ordinary_pelican_native_water", "physical_steps": 120, "native_steps": 121,
+                 "unique_native_samples": 100, "wet_samples": 80, "maximum_wet_area": 20.0,
+                 "maximum_upward_buoyancy_impulse": 1.0, "maximum_total_hydro_impulse": 2.0},
+                {"stage": "ordinary_actual_water_cargo", "released_units": 68, "stock_debit": 68,
+                 "world_water_cell_increase": 60, "expected_body_mass_debit": 0.1, "observed_body_mass_debit": 0.1,
+                 "last_native_transfer": {"operation": "release", "material": 3, "accepted": 4,
+                                          "native_water_quantity": 4, "ledger_closed": True}},
+            ],
+        })
+        for capture, (name, model) in zip(receipt["rendered_captures"],
+                                         (("pelican-native-water-contact", "pxf_pelican"),
+                                          ("nimbus-actual-water-delivery", "pxf_nimbus"))):
+            capture.update({"name": name, "file": name + ".png",
+                            "source_files_sha256": dict(self.identity["water_capture_sources_sha256"]),
+                            "actors": [{"instance_id": 1, "model": model, "occupied_cells": 100}],
+                            "water_proof": {"qualification_sources_sha256": dict(self.identity["water_sources_sha256"])}})
+        terminal.update({"stages": 2, "captures": 2})
+        return receipt, terminal
 
     def image(self, data):
         path = self.directory / "frame.png"
@@ -269,6 +300,97 @@ class GalleryEvidenceTests(unittest.TestCase):
                 capture["display"] = "headless"
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 subject.destruction_receipt(receipt, terminal, self.identity, self.source)
+
+    def test_complete_synthetic_water_contract(self):
+        receipt, terminal = self.water()
+        self.assertEqual(len(subject.water_receipt(receipt, terminal, self.identity, self.source)), 2)
+
+    def test_water_physical_progress_cannot_use_nonfinite_or_noninteger_counts(self):
+        for key, minimum in (("physical_steps", 120), ("native_steps", 118),
+                             ("unique_native_samples", 60), ("wet_samples", 20)):
+            for value in (float("inf"), float("nan"), float(minimum), True, minimum - 1):
+                receipt, terminal = self.water()
+                receipt["stages"][0][key] = value
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    subject.water_receipt(receipt, terminal, self.identity, self.source)
+        receipt, terminal = self.water()
+        receipt["stages"][0].update({"physical_steps": 150, "native_steps": 121})
+        with self.assertRaises(ValueError):
+            subject.water_receipt(receipt, terminal, self.identity, self.source)
+
+    def test_water_requires_finite_measured_wet_area_and_fluid_impulses(self):
+        for key in ("maximum_wet_area", "maximum_upward_buoyancy_impulse", "maximum_total_hydro_impulse"):
+            for value in (float("inf"), float("nan"), True, 0.0, None):
+                receipt, terminal = self.water()
+                receipt["stages"][0][key] = value
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    subject.water_receipt(receipt, terminal, self.identity, self.source)
+
+    def test_water_transfer_cannot_invent_counts_or_disagree_with_mass_debit(self):
+        for key, value in (("released_units", 68.0), ("stock_debit", 68.0), ("stock_debit", 67),
+                           ("world_water_cell_increase", True), ("world_water_cell_increase", float("inf")),
+                           ("observed_body_mass_debit", 0.2), ("expected_body_mass_debit", 0.0),
+                           ("observed_body_mass_debit", float("nan"))):
+            receipt, terminal = self.water()
+            receipt["stages"][1][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                subject.water_receipt(receipt, terminal, self.identity, self.source)
+        for key, value in (("accepted", True), ("accepted", float("inf")), ("native_water_quantity", True),
+                           ("native_water_quantity", 0), ("material", 3.0), ("material", 2),
+                           ("operation", "collect"), ("ledger_closed", False)):
+            receipt, terminal = self.water()
+            receipt["stages"][1]["last_native_transfer"][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                subject.water_receipt(receipt, terminal, self.identity, self.source)
+
+    def test_water_terminal_and_both_stage_and_capture_inventories_are_required(self):
+        for key, value in (("checks", 123.0), ("stages", 2.0), ("captures", 2.0), ("captures", 0),
+                           ("complete", False), ("wall_seconds", 7.0)):
+            receipt, terminal = self.water()
+            terminal[key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                subject.water_receipt(receipt, terminal, self.identity, self.source)
+        for collection in ("stages", "rendered_captures"):
+            for bad in ("missing", "duplicate"):
+                receipt, terminal = self.water()
+                if bad == "missing":
+                    receipt[collection].pop()
+                else:
+                    receipt[collection][1] = copy.deepcopy(receipt[collection][0])
+                with self.subTest(collection=collection, bad=bad), self.assertRaises(ValueError):
+                    subject.water_receipt(receipt, terminal, self.identity, self.source)
+
+    def test_water_capture_requires_real_owner_identity_and_positive_finite_view(self):
+        for key, value in (("display", True), ("display", "headless"), ("view_size", [240, 0]),
+                           ("view_size", [-240, 135]), ("camera_origin", [float("nan"), 0]),
+                           ("actors", [None]), ("actors", {}), ("water_proof", None)):
+            receipt, terminal = self.water()
+            receipt["rendered_captures"][0][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                subject.water_receipt(receipt, terminal, self.identity, self.source)
+        for key, value in (("instance_id", None), ("instance_id", True), ("instance_id", 0),
+                           ("occupied_cells", True), ("occupied_cells", float("inf")), ("model", "pxf_wisp")):
+            receipt, terminal = self.water()
+            receipt["rendered_captures"][0]["actors"][0][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                subject.water_receipt(receipt, terminal, self.identity, self.source)
+
+    def test_water_source_custody_cannot_be_replaced_by_other_campaign_sources(self):
+        for bad in ("campaign", "capture", "capture-proof", "native", "rapier"):
+            receipt, terminal = self.water()
+            capture = receipt["rendered_captures"][0]
+            if bad == "campaign":
+                receipt["source_files_sha256"] = dict(self.identity["source_files_sha256"])
+            elif bad == "capture":
+                capture["source_files_sha256"] = dict(self.identity["source_files_sha256"])
+            elif bad == "capture-proof":
+                capture["water_proof"]["qualification_sources_sha256"] = {}
+            elif bad == "native":
+                receipt["native_runtime_sha256"] = "f" * 64
+            else:
+                capture["rapier_binary_sha256"] = "f" * 64
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                subject.water_receipt(receipt, terminal, self.identity, self.source)
 
 
 if __name__ == "__main__":

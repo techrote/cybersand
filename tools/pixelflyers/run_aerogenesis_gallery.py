@@ -21,6 +21,7 @@ from world_art_capture_support import inspect_png
 
 ATMOSPHERE_SUITE = "test_aerogenesis_atmosphere_rendered.gd"
 DESTRUCTION_SUITE = "test_airframe_coupled_destruction.gd"
+WATER_SUITE = "test_aerogenesis_water_rendered.gd"
 ATMOSPHERE_SPECIMENS = {
     "skyline-cloud-bank": ("skyline", "pxf_kestrel", [8192, 1024]),
     "thermal-frontier-glide": ("thermal_frontier", "pxf_zephyr", [8192, 1024]),
@@ -37,6 +38,15 @@ DESTRUCTION_SOURCES = (
     "scripts/pixelflyers/workbench_flight.gd",
     "scripts/shared_workbench.gd",
     "scripts/physical_actor_session.gd",
+)
+WATER_SOURCES = (
+    "tests/pixelflyers/" + WATER_SUITE,
+    "tests/pixelflyers/" + DESTRUCTION_SUITE,
+    "tests/pixelflyers/test_flight_workbench.gd",
+    "scripts/pixelflyers/catalogue.gd", "authoring/pixelflyers/catalogue.json",
+    "scripts/pixelflyers/aircraft_rig.gd", "scripts/pixelflyers/payload.gd",
+    "scripts/pixelflyers/payload_owner.gd", "scripts/physical_actor_session.gd",
+    "scripts/workbench_physics_bridge.gd",
 )
 
 
@@ -68,6 +78,9 @@ def identities(godot: Path, project: Path) -> dict:
         "rapier_sha256": sha(project / "addons/godot-rapier2d/bin" / rapier_name),
         "atmosphere_test_sha256": sha(project / "tests/pixelflyers" / ATMOSPHERE_SUITE),
         "source_files_sha256": {"res://" + path: sha(project / path) for path in DESTRUCTION_SOURCES},
+        "water_sources_sha256": {"res://" + path: sha(project / path) for path in WATER_SOURCES},
+        "water_capture_sources_sha256": {"res://" + path: sha(project / path)
+                                          for path in ("tests/pixelflyers/" + WATER_SUITE, *DESTRUCTION_SOURCES[1:])},
     }
 
 
@@ -243,6 +256,68 @@ def destruction_receipt(receipt: dict, terminal: dict, identity: dict, source: s
     return list(captures.values())
 
 
+def water_receipt(receipt: dict, terminal: dict, identity: dict, source: str) -> list:
+    need(isinstance(receipt, dict) and receipt.get("complete") is True and receipt.get("suite") == "aerogenesis_ordinary_water_and_cargo" and
+         receipt.get("failures") == [] and type(receipt.get("checks")) is int and receipt["checks"] > 0 and
+         receipt.get("source_commit_declared") == source and receipt.get("native_runtime_sha256") == identity["native_sha256"] and
+         receipt.get("source_files_sha256") == identity["water_sources_sha256"],
+         "Water/cargo report lacks actual successful source/runtime custody")
+    stages = inventory(receipt.get("stages"), "stage", {"ordinary_pelican_native_water", "ordinary_actual_water_cargo"}, "Water stage inventory")
+    need(terminal.get("complete") is True and type(terminal.get("checks")) is int and
+         terminal["checks"] == receipt["checks"] and terminal.get("failures") == [] and
+         type(terminal.get("stages")) is int and terminal["stages"] == 2 and
+         type(terminal.get("captures")) is int and terminal["captures"] == 2 and
+         finite(receipt.get("wall_seconds")) and receipt["wall_seconds"] > 0 and terminal.get("wall_seconds") == receipt["wall_seconds"],
+         "Water/cargo terminal differs from its complete receipt")
+    wet = stages["ordinary_pelican_native_water"]
+    need(all(type(wet.get(key)) is int and wet[key] >= minimum for key, minimum in
+             (("physical_steps", 120), ("native_steps", 118), ("unique_native_samples", 60), ("wet_samples", 20))) and
+         wet["native_steps"] >= wet["physical_steps"] - 2 and
+         finite(wet.get("maximum_wet_area")) and wet["maximum_wet_area"] > 5 and
+         finite(wet.get("maximum_upward_buoyancy_impulse")) and wet["maximum_upward_buoyancy_impulse"] > 0.01 and
+         finite(wet.get("maximum_total_hydro_impulse")) and wet["maximum_total_hydro_impulse"] > 0.01,
+         "PELICAN lacks actual sustained native Water interaction")
+    cargo = stages["ordinary_actual_water_cargo"]
+    transfer = cargo.get("last_native_transfer", {})
+    need(type(cargo.get("released_units")) is int and cargo["released_units"] >= 64 and
+         type(cargo.get("stock_debit")) is int and cargo["stock_debit"] == cargo["released_units"] and
+         type(cargo.get("world_water_cell_increase")) is int and cargo["world_water_cell_increase"] > 0 and
+         isinstance(transfer, dict) and transfer.get("operation") == "release" and
+         type(transfer.get("material")) is int and transfer["material"] == 3 and
+         type(transfer.get("accepted")) is int and transfer["accepted"] > 0 and
+         type(transfer.get("native_water_quantity")) is int and transfer["native_water_quantity"] > 0 and
+         transfer.get("ledger_closed") is True and
+         finite(cargo.get("expected_body_mass_debit")) and cargo["expected_body_mass_debit"] > 0 and
+         finite(cargo.get("observed_body_mass_debit")) and
+         abs(cargo["observed_body_mass_debit"] - cargo["expected_body_mass_debit"]) < 0.0001,
+         "Water cargo lacks acknowledged source debit and actual physical consequences")
+    captures = inventory(receipt.get("rendered_captures"), "name",
+                         {"pelican-native-water-contact", "nimbus-actual-water-delivery"}, "Water capture inventory")
+    for name, capture in captures.items():
+        need(capture.get("file") == name + ".png" and capture.get("source_commit_declared") == source and
+             capture.get("native_runtime_sha256") == identity["native_sha256"] and
+             capture.get("engine_binary_sha256") == identity["engine_sha256"] and
+             capture.get("rapier_binary_sha256") == identity["rapier_sha256"] and
+             capture.get("source_files_sha256") == identity["water_capture_sources_sha256"] and
+             capture.get("actor_authority") == "completed_physics" and capture.get("all_bodies_in_view") is True and
+             isinstance(capture.get("display"), str) and capture["display"] not in ("", "headless") and
+             all(type(capture.get(key)) is int and capture[key] >= lower for key, lower in
+                 (("physical_epoch", 1), ("physical_tick", 1), ("native_tick", 1), ("world_generation", 0),
+                  ("material_revision", 0), ("upload_serial", 0))),
+             "Water screenshot differs from actual source/runtime/publication")
+        actors = capture.get("actors")
+        proof = capture.get("water_proof")
+        expected_model = "pxf_pelican" if name.startswith("pelican") else "pxf_nimbus"
+        need(isinstance(actors, list) and len(actors) == 1 and isinstance(actors[0], dict) and
+             actors[0].get("model") == expected_model and type(actors[0].get("instance_id")) is int and
+             actors[0]["instance_id"] > 0 and type(actors[0].get("occupied_cells")) is int and actors[0]["occupied_cells"] > 0 and
+             vector(capture.get("camera_origin")) and vector(capture.get("view_size")) and
+             all(side > 0 for side in capture["view_size"]) and isinstance(proof, dict) and
+             proof.get("qualification_sources_sha256") == identity["water_sources_sha256"],
+             "Water screenshot lacks the intended actual material owner")
+    return list(captures.values())
+
+
 def run(args: argparse.Namespace) -> dict:
     source = os.environ.get("CYBERSAND_SOURCE_REVISION", "")
     need(re.fullmatch(r"[0-9a-f]{40}", source) is not None, "Exact source identity is required")
@@ -252,11 +327,13 @@ def run(args: argparse.Namespace) -> dict:
     for suite, variable, label in [
         (ATMOSPHERE_SUITE, "PIXELFLYERS_ATMOSPHERE_EVIDENCE", "atmosphere"),
         (DESTRUCTION_SUITE, "PIXELFLYERS_DESTRUCTION_SCREENSHOTS", "destruction"),
+        (WATER_SUITE, "PIXELFLYERS_WATER_SCREENSHOTS", "water"),
     ]:
         directory = args.output / label
         directory.mkdir()
         log = directory / "application.log"
         env = os.environ | {variable: str(directory.resolve()), "PIXELFLYERS_SOURCE_COMMIT": source,
+                            "PIXELFLYERS_WATER_EVIDENCE": str((directory / "receipt.json").resolve()),
                             "PIXELFLYERS_COUPLED_DESTRUCTION_EVIDENCE": str((directory / "receipt.json").resolve())}
         command = [str(args.godot.resolve()), "--path", str(args.project.resolve()),
                    "--rendering-method", "gl_compatibility", "--rendering-driver",
@@ -274,9 +351,12 @@ def run(args: argparse.Namespace) -> dict:
             if label == "atmosphere":
                 terminal = json_record(text, ("AEROGENESIS_ATMOSPHERE_RENDERED_RESULT ", "schema", "aerogenesis-atmosphere-rendered-v1"))
                 captures = atmosphere_receipt(receipt, terminal, identity, source)
-            else:
+            elif label == "destruction":
                 terminal = application_result("pixelflyers/" + suite, text)
                 captures = destruction_receipt(receipt, terminal, identity, source)
+            else:
+                terminal = application_result("pixelflyers/" + suite, text)
+                captures = water_receipt(receipt, terminal, identity, source)
             frames = [frame(directory / (capture["name"] + ".png"), capture) for capture in captures]
             need(identities(args.godot, args.project) == identity, "Gallery source or runtime changed during execution")
             receipts.append({"suite": suite, "passed": True, "captures": len(captures),
