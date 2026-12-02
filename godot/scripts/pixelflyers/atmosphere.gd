@@ -285,6 +285,21 @@ func _sample_lab(position: Vector2, seconds: float, start_usec: int) -> Dictiona
 		"sample_usec": Time.get_ticks_usec() - start_usec}
 
 
+func velocity(position: Vector2, time_seconds: float) -> Vector2:
+	# Transport-only query avoids building density/telemetry dictionaries for
+	# every cache vertex. Mechanical air samples retain the full value contract.
+	if not position.is_finite() or not is_finite(time_seconds) or time_seconds < 0.0:
+		return Vector2.ZERO
+	if _lab_field == null: return Vector2(sample(position, time_seconds).wind)
+	var clock: float = time_seconds * WindLab.HZ
+	if not is_finite(clock) or clock > float(WindLab.MAX_TICK): return Vector2.ZERO
+	var tick: int = floori(clock)
+	var fraction: float = clock - tick
+	var result: Vector2 = _lab_field.velocity(position, tick)
+	if fraction > 0.0: result = result.lerp(_lab_field.velocity(position, tick + 1), fraction)
+	return result
+
+
 func sample(position: Vector2, time_seconds: float) -> Dictionary:
 	var start_usec: int = Time.get_ticks_usec()
 	if not position.is_finite() or not is_finite(time_seconds) or time_seconds < 0.0:

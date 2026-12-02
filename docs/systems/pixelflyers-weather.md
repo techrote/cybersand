@@ -34,7 +34,9 @@ fresh local state to an existing semantic epoch.
 
 The common host clock derives sequential 30 Hz source/plume ticks and 10 Hz
 scalar steps, without wall-time catch-up. A 209-vector, 64-cell-pitch cache serves
-transport only; aircraft air samples remain analytical. Cloud storage has 512
+transport only; aircraft air samples remain analytical. Wind-Lab transport uses
+a vector-only query matched exactly to the full mechanical sample, avoiding
+per-vertex density and telemetry dictionary allocation. Cloud storage has 512
 scalar cells at 32-cell pitch. Overlap survives local focus changes, entering
 cells use procedural background, and evicted dynamic state is counted/discarded.
 Analytical wind remains continuous beyond the active storage window.

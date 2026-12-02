@@ -189,6 +189,10 @@ func diagnostics() -> Dictionary:
 		"determinism": "same configuration and retained source history on the same Godot runtime"}
 
 
+func dynamic_source_count() -> int:
+	return _dynamic.size()
+
+
 func source_descriptors() -> Array[Dictionary]:
 	var values: Array[Dictionary] = []
 	for primitive: Dictionary in _config.primitives: values.append(primitive.duplicate(true))

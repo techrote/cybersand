@@ -76,8 +76,9 @@ func configure(candidate: Dictionary, extent: Vector2 = Vector2(8192, 1024),
 	if not next_plumes.restart_at(focus, next_tick): return _refuse(next_plumes.last_error)
 	# Capture replacement fields, preserving accepted state on preparation failure.
 	var velocity: Callable = func(point: Vector2, at_tick: int) -> Vector2:
-		var sampled: Dictionary = next_air.sample(point, float(at_tick) / HZ)
-		return (Vector2(sampled.wind) + next_wind.velocity(point, at_tick)).limit_length(Air.MAX_WIND)
+		var base: Vector2 = next_air.velocity(point, float(at_tick) / HZ)
+		if next_wind.dynamic_source_count() > 0: base += next_wind.velocity(point, at_tick)
+		return base.limit_length(Air.MAX_WIND)
 	if not next_grid.configure(Vector2(1024, 512), 64.0, velocity): return _refuse(next_grid.last_error)
 	if not next_grid.rebuild(focus, next_tick): return _refuse(next_grid.last_error)
 	air = next_air
@@ -155,7 +156,7 @@ func sample(position: Vector2) -> Dictionary:
 			"wind": Vector2.ZERO, "density": 0.0, "weather_seconds": seconds, "weather_tick": tick}
 	var result: Dictionary = air.sample(position, seconds)
 	if not bool(result.get("valid", false)): return result
-	var source_count: int = int(source_wind.diagnostics().dynamic_sources)
+	var source_count: int = source_wind.dynamic_source_count()
 	if source_count > 0:
 		var at_tick: int = floori(seconds * HZ)
 		var fraction: float = seconds * HZ - at_tick
