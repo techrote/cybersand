@@ -14,13 +14,50 @@ The native source inventory is `5cd7c66289cf3b49dd0727b7eaae2f534b80cc2774b1ebfc
 
 ## Demonstrated native behavior
 
-The optimized and instrumented suites pass 1,289 pressure assertions, 10 shear groups, 101 material checks, 32 paired track-projection checks and 24 native integration groups. The optimized full campaign also passes **36 specimens**, including the original 35 scenarios and the added Ice load control. Every specimen requires exact deterministic replay, paired native/soil continuation and material/state/temperature custody. The retained full-residency probe passes its original 8192×1024 and 1024×8192 orientations.
+The local optimized and instrumented suites pass 1,289 pressure assertions, 10 shear groups, 101 material checks, 32 paired track-projection checks and 24 native integration groups. The local optimized full campaign also passes **36 specimens**, including the original 35 scenarios and the added Ice load control. Every specimen requires exact deterministic replay, paired native/soil continuation and material/state/temperature custody. The retained full-residency probe passes its original 8192×1024 and 1024×8192 orientations.
 
 The new fleet probe independently covers **8192×1024 and 4096×2048**, each with full native cell/thermal reservation and a local closed material bed. It checks one, two and four assembly identities, six paired stations each, fixed shared work limits, reversed input order and translated-world equality. Actual normalized cell positions, complete sorted material/state/temperature tuples and deterministic work receipts agree exactly across all three sizes. No history saturation or native storage growth occurs during a measured loop.
 
 The full 8192-column route regression retains every visited column and returns to the beginning without admission loss or road-history eviction. Incremental hashes touch only changed entries; a repeated unchanged read touches zero. A four-column edit refreshes four retained records. Localized recovery records each actual move endpoint, protects current loaded source/destination rectangles and leaves the complete loaded-column record byte-identical while an unloaded neighboring island recovers.
 
 The canonical continuation witness independently derives its binding from the actual World serialization. A masked live World can have a different live physical hash after import because CYPS intentionally omits transient mechanical occupancy; its native serialization and complete soil companion nevertheless round-trip exactly. A changed real material/state tuple, corrupt checksum or incompatible binding mode still refuses atomically.
+
+## Hosted native component and fleet parity — campaign 3
+
+GitHub Actions campaign `46802688807` ran source
+`ba30caa8ef3dabe0792f20afed63d0058f63e6b2` with the same complete native
+inventory identified above. All three downloaded evidence inventories were
+independently verified against every recorded file size and SHA-256. Their
+manifests and every compiler/test command report success.
+
+| Configuration | Artifact | Experiment scope |
+| --- | --- | --- |
+| Optimized Windows, Clang 19.1.5, O2 | `15566637546` | Native component assertions plus nine fleet probes |
+| Linux ASan/UBSan, O1 | `15566814073` | Instrumented component assertions plus the same nine probes |
+| Optimized Linux, O2 | `15566923470` | Native component assertions plus the same nine probes |
+
+These hosted manifests explicitly record `tests_only: true` and
+`specimen_count: 0`. They do **not** represent execution of the separate full
+36-specimen experiment campaign or its full-residency experiment. That complete
+experiment evidence is the local optimized run described above. The hosted fleet
+probe independently reserves its own full 8192×1024 and 4096×2048 Worlds.
+
+The [compact parity receipt](../research/pixeltanks-mechanogenesis-001/native-fleet-platform-parity-c3.json)
+retains source and artifact identities, hashes and all nine semantic rows. Every
+row matches exactly across the three configurations after excluding measured
+timings and the platform-specific native-owned-storage estimate. This includes
+response, position, payload and history hashes, examination and relocation
+counts, recovery moves, bounded storage, and reversed-input replay. Each closed
+bed retains its complete 49,280-cell material/state/temperature payload hash.
+One, two and four machines preserve the shared 48-move and 24,576-examination
+limits across all three extents.
+
+Every high-slip probe still reports 512 work-limited/incomplete turns; none
+saturates history. This is correctness and bounded-work evidence for native
+terrain transactions. It advances zero native cellular ticks, zero Rapier
+steps and zero rendered frames, and does not replace combined application or
+physical owner qualification. The unreduced independent parity receipt has
+SHA-256 `0f8366434280ba3a89a9b270b3a238935306b3124bb5704f5474d8ddceab3d92`.
 
 ## Actual GDExtension binding
 
