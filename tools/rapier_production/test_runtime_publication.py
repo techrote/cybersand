@@ -93,6 +93,15 @@ class PublicationControls(unittest.TestCase):
         self.assertTrue(result['application_qualification_matches_current'])
         self.assertFalse(result['owner_physical_acceptance'])
 
+    def test_publication_refuses_valid_cross_platform_compiler_receipt(self):
+        record=copy.deepcopy(self.record)
+        record['toolchain'].update(platform='windows',
+            compiler='clang version 23.1.0 (synthetic admission fixture)\nTarget: x86_64-w64-windows-gnu\n',
+            windows_toolchain_archive_sha256='cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65')
+        publication.native_runtime.verify_toolchain(record['toolchain'],'windows')
+        with self.assertRaisesRegex(ValueError,'toolchain scope'):
+            publication.verify_native_record(self.root,record,record['source_inputs'],'linux')
+
     def test_native_development_alias_does_not_confer_owner_acceptance(self):
         self.manifest['status'] = 'validated-development-runtime'
         self.assertFalse(self.verify()['owner_physical_acceptance'])

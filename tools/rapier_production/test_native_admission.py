@@ -30,8 +30,12 @@ class NativeAdmission(unittest.TestCase):
         self.library.write_bytes(header)
         self.manifest = self.root / "native-candidate.json"
         self.record = native.create(self.root, self.library, "linux", {
-            "compiler":"synthetic admission fixture; no executable qualification",
-            "godot_cpp_commit":"101ae38034304346a46ea9ea84ae156d3e860496"})
+            # Synthetic bytes only: populate the complete required positive
+            # schema so each refusal control reaches its intended boundary.
+            "platform":"linux", "compiler":"g++-13 (synthetic admission fixture) 13.3.0\n",
+            "godot_cpp_commit":"101ae38034304346a46ea9ea84ae156d3e860496",
+            "scons":"4.10.1", "godot_cpp_library_sha256":"1"*64,
+            "toolchain_drift":False, "windows_toolchain_archive_sha256":None})
         self.write()
 
     def git(self, *args):
@@ -91,6 +95,15 @@ class NativeAdmission(unittest.TestCase):
         self.write()
         with self.assertRaisesRegex(ValueError, "compiler/dependency identity"):
             native.verify(self.root, self.manifest, "linux")
+
+    def test_valid_windows_compiler_receipt_cannot_admit_linux_binary(self):
+        self.record['toolchain'].update(platform='windows',
+            compiler='clang version 23.1.0 (synthetic admission fixture)\nTarget: x86_64-w64-windows-gnu\n',
+            windows_toolchain_archive_sha256='cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65')
+        native.verify_toolchain(self.record['toolchain'],'windows')
+        self.write()
+        with self.assertRaisesRegex(ValueError,'toolchain scope'):
+            native.verify(self.root,self.manifest,'linux')
 
     def test_manifest_creation_refuses_actual_build_input_drift(self):
         (self.root / 'tools/requirements-build.txt').write_bytes(b'changed before manifest creation\n')
