@@ -5,7 +5,7 @@ case RuleKernel::Megaflora: {
     // Ordinary material writes do not participate in this certificate.
     const auto write_botanical_cell = [&](std::int64_t wx, std::int64_t wy, Material product,
         std::uint16_t a, std::uint8_t b, JobEffects* job) {
-        if (botanical_write_attempted != nullptr) *botanical_write_attempted = true;
+        if (botanical_evaluation != nullptr) botanical_evaluation->write_attempted = true;
         return write_kernel_cell(wx, wy, product, a, b, job);
     };
 #else
@@ -50,6 +50,11 @@ case RuleKernel::Megaflora: {
             contacts|=mf::contact_flags(neighbour);
             if(offset.x==mf::kDx[parent]&&offset.y==mf::kDy[parent]) parent_material=neighbour;
         }
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        if (botanical_evaluation != nullptr)
+            botanical_evaluation->temporal_safe =
+                (contacts & (mf::kContactHot | mf::kContactChemical)) == 0U;
+#endif
         CYBERSAND_BOTANICAL_COUNT(DependencyChecks,1);
         const bool parent_masked=has_masks&&transient_obstacle_at(x+mf::kDx[parent],y+mf::kDy[parent])!=0U;
         if(!parent_masked&&!mf::is_flora(parent_material)) {
@@ -128,6 +133,13 @@ case RuleKernel::Megaflora: {
             (host_role==mf::Role::Anchor||host_role==mf::Role::Stem||host_role==mf::Role::Branch));
         anchored=anchored||((flags&mf::kContactSupport)!=0U&&!depleted);
     }
+    // This classification may be reused only by a caller that also proves
+    // this evaluation attempted no writes; mutation still requires fresh reads.
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    if (botanical_evaluation != nullptr)
+        botanical_evaluation->temporal_safe =
+            (contacts & (mf::kContactHot | mf::kContactChemical)) == 0U;
+#endif
     const bool hot=(contacts&mf::kContactHot)!=0U;
     const bool chemical=(contacts&mf::kContactChemical)!=0U;
     const bool moist=(contacts&mf::kContactWet)!=0U;

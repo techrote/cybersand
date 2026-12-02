@@ -608,6 +608,7 @@ private:
     struct PressureCache;
     struct Address;
     struct KernelReadCursor;
+    struct BotanicalEvaluation;
     struct JobEffects;
     struct ParallelState;
     struct TransientObstacleState;
@@ -838,7 +839,7 @@ private:
                                           std::int64_t x, std::int64_t y,
                                           JobEffects* effects, const KernelReadCursor& cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-                                           , bool* botanical_write_attempted = nullptr
+                                           , BotanicalEvaluation* botanical_evaluation = nullptr
 #endif
                                            );
     [[nodiscard]] std::uint8_t deterministic_random(std::int64_t x, std::int64_t y,
