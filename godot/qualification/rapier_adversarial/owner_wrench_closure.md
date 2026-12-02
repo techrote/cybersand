@@ -79,3 +79,44 @@ is made on the wake-only turn. No production API expansion, workaround, or
 shared source edit. These are narrower regressions; first-input, arbitrary COM,
 mass/geometry mutation, and production application-point command delivery still
 require independent evidence.
+
+## Second checkpoint 4497667: completed focused qualification
+
+[Hosted run 46780028693](https://github.com/techrote/cybersand/actions/runs/46780028693)
+all four jobs PASS. 44 executions, 3,960 actual semantic steps: 16 positive
+PASS, 28 CONTROL_DETECTED, no evidence-reader errors or reported source drift.
+On each OS two direct central and two offset positives, two owned wrench and
+two explicit wake positives, and every one of seven controls twice. The
+accepted-but-discarded control failed exactly the four physical codes;
+consumption and sequence remained correct. The explicit wake omission failed
+exactly consumption, awake state and publication phase. No older verdict changes.
+Actions API-reported original ZIP hashes (not independently extracted):
+- Linux direct 15556851723: e5ce6661ef8caa02337747c407d19b87c1e336d266574338e6d3feb38ba8765c
+- Linux owned 15555523112: 0900e1a8ac174d8dbacf54391cf45bf10091d29b78013ec6019d5bec9e04a09f
+- Windows direct 15556532090: 22c707093266e02b23431a260b7f9eda625536f3bedbe54c343fe8915a1919db
+- Windows owned 15556462380: fc5f2c3e07948d51059f9b4e37386acfc5302bc0aee5e4819c5986bb5e827d2d
+
+## Complete campaign and mechanical service extension
+
+The [closure-full] commit message selects one complete hosted campaign;
+ordinary subsequent closure pushes remain focused. Manual full remains
+selectable. Existing fixed policy and original 73 oracle entries are unchanged.
+All four platform/adapter jobs additionally run the three separately named
+service groups, each twice. Requested populations 64, 128, 256 cover coherent
+breakup, rapid compound reconstruction, articulated and constraint machinery,
+hulls, explicit buoyancy/CCD, maintained sleeping ratio, contact-rich mixed
+loads and create/destroy churn. Requested population is not necessarily exact
+rig count; actual resource counters and per-case physical witnesses remain
+authoritative. Maintained sleeping ratio is not a proof of sleeping contact
+islands; standalone headless workloads are not ordinary app pacing.
+
+compare_rapier_adversarial_closure.py checks campaign/identity/policy/plan and
+case artifact bindings, exact platform/adapter/source, evaluation duplication,
+registered result order, and counts. Reports original vs fresh group counts
+by suite/case/requested population, not exact original raw-configuration or
+trace equality. New and service specimens include physical errors, latency,
+throughput, lifetime, contact points, peak Godot memory and semantic progress.
+Missing campaigns or failed custody remain explicit; a failed physical test is
+valid retained evidence but never a physics PASS. All source-bound receipts
+remain in their original per-job Actions artifacts. User physical acceptance
+and production delivery of missing command operations remain outstanding.

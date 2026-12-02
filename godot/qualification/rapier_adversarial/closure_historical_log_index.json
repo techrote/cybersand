@@ -30,7 +30,7 @@
       "job_id": 142395205046,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -111,7 +111,7 @@
       "job_id": 142395205046,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -208,7 +208,7 @@
       "job_id": 142395205046,
       "classification": "UNRESOLVED",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Contact visibility and impact-transfer discrepancies must be scored separately; exact original fixture still requires reduction.",
+      "disposition": "Both original failed codes are explicitly report-path scopes; separate momentum transfer and conservation checks did not fail. Preserve observer failure and do not infer missing physical impact; exact raw receipt recovery remains pending.",
       "new_result": "NOT_RUN"
     },
     {
@@ -229,7 +229,7 @@
       "job_id": 142395205046,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -370,7 +370,7 @@
       "job_id": 142395205372,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -472,7 +472,7 @@
       "job_id": 142395205372,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -569,7 +569,7 @@
       "job_id": 142395205372,
       "classification": "UNRESOLVED",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Contact visibility and impact-transfer discrepancies must be scored separately; exact original fixture still requires reduction.",
+      "disposition": "Both original failed codes are explicitly report-path scopes; separate momentum transfer and conservation checks did not fail. Preserve observer failure and do not infer missing physical impact; exact raw receipt recovery remains pending.",
       "new_result": "NOT_RUN"
     },
     {
@@ -590,7 +590,7 @@
       "job_id": 142395205372,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -784,7 +784,7 @@
       "job_id": 142395205458,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -865,7 +865,7 @@
       "job_id": 142395205458,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -962,7 +962,7 @@
       "job_id": 142395205458,
       "classification": "UNRESOLVED",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Contact visibility and impact-transfer discrepancies must be scored separately; exact original fixture still requires reduction.",
+      "disposition": "Both original failed codes are explicitly report-path scopes; separate momentum transfer and conservation checks did not fail. Preserve observer failure and do not infer missing physical impact; exact raw receipt recovery remains pending.",
       "new_result": "NOT_RUN"
     },
     {
@@ -983,7 +983,7 @@
       "job_id": 142395205458,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -1141,7 +1141,7 @@
       "job_id": 142395205480,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -1243,7 +1243,7 @@
       "job_id": 142395205480,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
@@ -1340,7 +1340,7 @@
       "job_id": 142395205480,
       "classification": "UNRESOLVED",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Contact visibility and impact-transfer discrepancies must be scored separately; exact original fixture still requires reduction.",
+      "disposition": "Both original failed codes are explicitly report-path scopes; separate momentum transfer and conservation checks did not fail. Preserve observer failure and do not infer missing physical impact; exact raw receipt recovery remains pending.",
       "new_result": "NOT_RUN"
     },
     {
@@ -1361,7 +1361,7 @@
       "job_id": 142395205480,
       "classification": "INVALID_NEGATIVE_CONTROL",
       "reduction": "machinery_diagnostics.md",
-      "disposition": "Unexpected contact witness failure accompanies intended support/drive omission; use isolated support and visibility controls.",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
       "new_result": "NOT_RUN"
     },
     {
