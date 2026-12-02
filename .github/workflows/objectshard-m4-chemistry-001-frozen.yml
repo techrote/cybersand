@@ -87,7 +87,7 @@ jobs:
         source = folder / 'source'
         runtime = folder / 'provenance/windows'
         probe_rel = 'godot/tests/test_object_shard_m4_acid_severance.gd'
-        probe_commit = '7086c4177c31fb8b5df46c83994d4d1412a482b2'
+        probe_commit = 'bcca91ead26649a9121eb2e888f9343066d1bd8d'
         frozen = '86294ac0de4c20865a9faea40289db3f21e92c1e'
         tree = 'e3f4ce2461317cbad89a30b7f14e20b412dc0a64'
         archive_hash = 'd1f07d319eb61896a89d34d1cfdd9749807c6afaaa69cf24bfa3fd699648384c'
