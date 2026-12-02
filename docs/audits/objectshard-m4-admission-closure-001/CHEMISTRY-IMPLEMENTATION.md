@@ -1,0 +1,109 @@
+# ObjectShard M4 admission closure: structural chemistry
+
+Date: 2 December 2026. Disposition: Draft/HOLD. Native development qualification
+below is Linux/GCC 14.2; pinned hosted builds, actual graphical execution,
+portable Windows delivery and owner physical acceptance are separate gates.
+
+## Preserved donor and reproduced defect
+
+The chemistry donor is #850 at `58fd48665d9af24c09a448087f8ab44a20047f3c`.
+Its actual coupled campaign 46780232782 completed successfully on Linux and
+Windows; job 143117856652 reports source `58fd4866`, tree
+`3021e8c2971548cbc27a8e321d4bb295861545bd`, status passed and no failures.
+Those receipts qualify the donor's Acid correction, not this later Lava change.
+
+The new actual native oracle starts at cumulative integration
+`591a2f5a46cf7eb5e3942278434dad27cb781c71`. Its paired matrix crosses grounded
+and detached Wood, SerialInPlace and four-worker PhasedInPlace/Wave, trapped
+and falling Lava, and authored source temperature 200/1200. All sixteen cases
+execute the ordinary selected Lava kernel at tick 30. Eight grounded controls
+ignite to burn 64; all eight detached cases retain burn 0. Source quantity and
+temperature remain unchanged. This is an ownership discontinuity in an existing
+ignition law, not evidence for a general numerical-temperature solver.
+
+Retained red input digest:
+`ef9343ce8af1d1e4a0f11476a8e834c92a01034f7bb99628f7a9d3b3cc98a84e`.
+The red coordinator completes 13,250 checks with eight failures. The first
+fixture compilation separately failed because it called a nonexistent public
+quarantine accessor; that apparatus error was corrected before the red run.
+
+## Narrow implementation
+
+`World::run_material_kernel` still owns Lava cadence, direction, explicit-pair
+precedence and transport. The ordinary ignition path is unchanged. Only an
+actual selected mutable-mask target records one source-coordinate event in the
+existing bounded MutationJournal. World worker footprints keep event writes
+disjoint, and consumption happens after the normal worker join.
+
+The owner snapshots eligible shard identity, body generation, material revision,
+installed geometry and pose serial before the tick. The complete roster is
+revalidated before applying any event. A conservative raster is insufficient:
+the sampled cell centre must identify exactly one structural Wood carrier, with
+the expected mutable mask ID. An unrelated mutation, target ABA, body generation
+change, geometry change, immutable actor, true Wall, cargo or ambiguous overlap
+cannot redirect an observation to new material.
+
+The event represents non-consuming pre-movement ignition. It therefore survives
+Lava moving or subsequently ceasing to occupy its original coordinate; it never
+debits or recreates Lava. Occupancy recomposition, reset and World replacement
+expire it. The target keeps its material, state_a and temperature, receives
+`max(existing_burn,64)`, and schedules ordinary combustion on the next tick.
+Repeated observations cannot replay after owner completion. No new thermal,
+collision, fluid, structural-admission or save policy is selected.
+
+Memory is bounded by one additional byte per existing resident journal cell
+(at most 1 MiB) and 64 fixed owner fences. It is not allocated in ordinary
+Structures-disabled play. Lava service scans clipped body contact bounds;
+initialization clears its field only when both Lava and eligible bodies exist.
+Population/application cost still needs source-matched measurement.
+
+## Executable bounded material matrix
+
+| Contact | Candidate behavior | Executable coverage and boundary |
+| --- | --- | --- |
+| Acid / ordinary or grounded Wood | Ordinary native broad corrosion and exact strength debit | `acid_wood_ownership_continuity`, serial/phased missed-lane deadline control |
+| Acid / detached Wood | Same source debit, exact structural removal, native quantity ledger | `acid_attached_owner_cuts_and_fragment_handoff`: source ABA, three cuts, two actual native fragment owners; coupled `test_object_shard_m4_acid_severance.gd` uses Main Rapier |
+| Lava / grounded or detached Wood | Ordinary non-consuming ignition at burn 64, followed by existing combustion | `lava_wood_ownership_continuity`: sixteen paired native cases; new `test_object_shard_m4_lava_continuity.gd` requires actual detached ignition and physical continuation |
+| Lava / inert RedBrick | Mechanical exclusion; no ignition under existing laws | `lava_observation_fences_and_inert_controls`, both native execution backends |
+| Fire / detached Wood | Existing selected non-consuming external Fire ignition; real products | Existing `test_object_shard_external_fire` and Workbench combustion cases remain required |
+| Water / burning detached Wood | Existing contact history and native extinction; displacement remains mechanically owned | Existing coordinator/contact and Workbench Water suites remain required; no buoyancy law added |
+| Sand / coherent structures | Existing bounded mechanical exclusion and eligible pocket ingress | Existing coordinator/contact/admission suites; no silent quantity discard |
+| Oil / coherent structures | Existing native liquid transport and conservative displacement | No new coherent Oil chemistry adapter; general buoyancy and heat transfer remain unsupported |
+| Any reactive source / true Wall or protected actor | Existing protected occupancy and unchanged native material laws | Existing Acid protected-mask controls plus Lava one-shot/immutable-ID controls; no globally reactive collision sentinel |
+
+This matrix names behavior and executable witnesses. A native value-pose test
+does not by itself establish rendered contact, energy conservation or momentum
+conservation. The actual coupled gate remains mandatory for owner delivery.
+
+## Current native development result
+
+Command:
+
+```sh
+python3 tools/objectshard/run_native_tests.py --suite all --compiler g++ --jobs 2 --output build/admission-closure-lava-controls --timeout 300 --build-timeout 900
+```
+
+Input digest `7366113c1235f043efda4cb11e19a53901439f67db566c6f7dee87a3c05bebe7`:
+149,223 checks, zero failures. Suites: storage 13,672; contact 81,255;
+coordinator 14,471; admission 28,092; external Fire 7,261; chemistry 4,472.
+The native sources are captured before compilation; no old runtime qualifies
+this change. Added controls cover target payload ABA, cell incarnation ABA,
+body-generation drift, attempted same-mask recomposition, source retirement,
+inert material, one-shot consumption and duplicate owner completion.
+
+The first expanded-control run retained four apparatus failures: two assumed
+that writing an unchanged occupancy ID returns a changed-value result; two
+inserted a coordinator-authored edit between native tick and owner accounting,
+outside the ordinary owner sequence. The revised controls verify unchanged
+mask content independently and model source retirement through World so its
+actual inventory delta is accounted once. No production refusal or accounting
+predicate was relaxed. Sanitizer, new actual application and pinned hosted
+results must be recorded separately when executed.
+
+## Thermodynamics handoff
+
+General temperature advection remains the separate #859 finding: Wave Water
+and promotion can leave numerical-temperature authority at vacated coordinates.
+This adapter preserves the actual source and target tuples; it does not invent
+heat capacities, conduction, latent heat or an energy-conservation claim.
+The explicit Lava ignition ownership gap is bounded and corrected independently.

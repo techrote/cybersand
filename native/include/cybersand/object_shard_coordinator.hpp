@@ -349,6 +349,14 @@ private:
     // the high bit records its single accepted ignition opportunity.
     std::vector<std::uint32_t> fire_opportunities_;
     std::uint64_t fire_opportunity_tick_{};
+    // The ordinary World tick cannot silently retarget a recorded Lava event
+    // to a replacement shard, cell incarnation, geometry or physical pose.
+    struct LavaOwnerFence {
+        Handle shard{};
+        std::uint64_t body_generation{},geometry_revision{},material_revision{},pose_serial{};
+        bool eligible{};
+    };
+    std::array<LavaOwnerFence,kMaximumShards> lava_owners_{};
     // Private derived history: Registry IDs are never reused, even on reset.
     // Public operations still validate full Handles; refresh resolves this ID
     // through the current body roster before consulting authoritative storage.
@@ -422,6 +430,8 @@ private:
     [[nodiscard]] Outcome fence_invalid_entry(Handle shard,std::uint32_t cell);
     void begin_acid_tick();
     void advance_acid();
+    void begin_lava_tick();
+    void advance_lava();
     void advance_chemistry();
     void advance_products_and_exchange();
     void record_transition(Payload before, Payload after, bool expiry = false) noexcept;

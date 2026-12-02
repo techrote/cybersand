@@ -2368,7 +2368,7 @@ std::size_t World::transient_occupancy_capacity() const noexcept {
 }
 
 void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy) {
-    if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
+    if (object_shard_mutations_) object_shard_mutations_->end_owner_chemistry_tick();
     require_healthy();
     if (region.width <= 0 || region.height <= 0) {
         throw std::invalid_argument("transient obstacle dimensions must be positive");
@@ -2399,7 +2399,7 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
     TransientCompositionReceipt receipt{};
     // The one World owner must call this only between ticks, after collecting
     // *both* sources. Nothing is written during admission, including on overlap.
-    if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
+    if (object_shard_mutations_) object_shard_mutations_->end_owner_chemistry_tick();
     auto& state = *transient_obstacles_;
     receipt.world_token = state.world_token;
     receipt.revision = state.composition_revision;
@@ -2508,7 +2508,7 @@ bool World::transient_composition_current(
 
 void World::clear_transient_obstacles() {
     require_healthy();
-    if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
+    if (object_shard_mutations_) object_shard_mutations_->end_owner_chemistry_tick();
     auto& state = *transient_obstacles_;
     state.composition_live = false;
     const auto width = state.region.width;
@@ -2557,7 +2557,7 @@ bool World::set_transient_obstacle(std::int64_t x, std::int64_t y,
     auto& state = *transient_obstacles_;
     if (!state.composing) {
         state.composition_live = false;
-        if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
+        if (object_shard_mutations_) object_shard_mutations_->end_owner_chemistry_tick();
     }
     if (body_id == 0U || body_id > kMaximumTransientBodies ||
         state.region.width <= 0 || state.region.height <= 0 ||
@@ -4150,6 +4150,14 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                                          config_.water_experiment_policy.maximum(), 0, effects);
                 } else {
                     changed = ignite(sample_x, sample_y, 64);
+                    // The collision sentinel remains Wall to every ordinary
+                    // transport rule. Offer only this actual selected Lava
+                    // ignition to the installed mutable material owner.
+                    if(!changed && sampled==Material::Wall && object_shard_mutations_ &&
+                        object_shard_mutations_->lava_mask_candidate(
+                            transient_obstacle_at(sample_x,sample_y),tick_index_))
+                        object_shard_mutations_->stage_lava(x,y,tick_index_,
+                            static_cast<std::uint8_t>(sample_index%kMooreNeighbours.size()));
                 }
             }
             if (try_move(material, x, y, x, y + 1, true, effects)) return true;

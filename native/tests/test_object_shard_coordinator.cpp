@@ -27,6 +27,7 @@ struct MutationJournalTestAccess {
 struct CoordinatorTestAccess {
     static World& world(Coordinator& coordinator) { return *coordinator.world_; }
     static Registry& registry(Coordinator& coordinator) { return coordinator.registry_; }
+    static BodyView* body(Coordinator& coordinator,Handle handle) { return coordinator.body(handle); }
     static std::span<const Exposure> exposures(const Coordinator& coordinator) { return coordinator.exposures_; }
     static std::uint64_t next_exposure(const Coordinator& coordinator) { return coordinator.next_exposure_; }
     static auto remove_exposure_capacity(Coordinator& coordinator) {
@@ -818,6 +819,78 @@ void acid_attached_owner_cuts_and_fragment_handoff() {
         static_cast<unsigned long long>(c.metrics().fragments),static_cast<unsigned long long>(world.completed_tick_index()));
 }
 
+// The actual native Lava kernel ignites before it moves and does not consume
+// Lava. This attached-World oracle compares identical selected opportunities
+// across grounded and installed coherent ownership, not a new thermal law.
+void lava_wood_ownership_continuity() {
+    namespace chemistry=material_lifecycle;
+    constexpr std::int64_t x=31,y=31;
+    for (const bool phased:{false,true}) for (const bool detached:{false,true})
+        for (const bool falling:{false,true}) for (const std::int16_t temperature:{200,1200}) {
+        WorldConfig wc;wc.chunk_size=32;wc.activity_block_size=16;wc.scheduling_core_size=32;
+        wc.backend=phased ? SimulationBackend::PhasedInPlace : SimulationBackend::SerialInPlace;
+        wc.worker_threads=phased ? 4U : 1U;wc.parallel_job_threshold=1;
+        wc.maximum_chunk_count=128;wc.wave_flow.enabled=phased;wc.wave_flow.substeps=2;
+        World world(wc);const RectI64 domain{0,0,128,96};
+        world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+        world.set_simulation_region(domain);world.configure_transient_obstacles(domain,true);(void)world.tick();
+        Coordinator c(world,small_config());
+        const Payload wood{Material::Wood,71,0,900},wall{Material::Wall,0,0,200};
+        CHECK(c.edit(x,y,wood).outcome==Outcome::Accepted);
+        Handle handle{};
+        if (detached) {
+            const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+            if (prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
+            handle=prepared.shard;
+        }
+        CHECK(c.edit(x,y-1,wall).outcome==Outcome::Accepted);
+        if (!falling) {
+            CHECK(c.edit(x-1,y+1,wall).outcome==Outcome::Accepted);
+            CHECK(c.edit(x+1,y+1,wall).outcome==Outcome::Accepted);
+            for (int dx=-1;dx<=1;++dx) CHECK(c.edit(x+dx,y+2,wall).outcome==Outcome::Accepted);
+        }
+        const auto step=[&] {
+            auto poses=next_poses(c);for(auto& pose:poses)pose.sleeping=true;
+            if(c.accept_motion(poses).outcome!=Outcome::Accepted ||
+                c.begin_owner_world_tick().outcome!=Outcome::Accepted)return false;
+            (void)world.tick();return c.after_owner_world_tick().outcome==Outcome::Accepted;
+        };
+        auto selected=world.completed_tick_index()+1;const auto deadline=selected+512;
+        for(;selected<deadline;++selected) {
+            const auto offset=chemistry::kNeighbours[chemistry::random(selected,x,y+1,20)%8];
+            if(chemistry::lane_due(selected,x,y+1,4,190) && offset.x==0 && offset.y==-1)break;
+        }
+        CHECK(selected<deadline);if(selected==deadline)return;
+        while(world.completed_tick_index()+1<selected) {const auto progressed=step();CHECK(progressed);if(!progressed)return;}
+        CHECK(c.edit(x,y+1,{Material::Lava,0,0,temperature}).outcome==Outcome::Accepted);
+        const auto before_wall=owned_population(c,Material::Wall);
+        const auto before_wood=owned_population(c,Material::Wood);
+        const auto before_lava=owned_population(c,Material::Lava);
+        const auto authored=c.accounting().authored_destroyed;
+        CHECK(step());CHECK(world.completed_tick_index()==selected);
+        Payload actual=c.inspect_world(x,y);
+        if(detached) {
+            const auto* shard=c.registry().find(handle);CHECK(shard!=nullptr);if(!shard)return;
+            const auto bounds=shard->bounds();
+            const auto cell=static_cast<std::size_t>(y-bounds.y)*bounds.width+static_cast<std::size_t>(x-bounds.x);
+            actual=shard->payload(cell);
+        }
+        const auto source=c.inspect_world(x,y+(falling?2:1));
+        std::printf("LAVA_OWNERSHIP backend=%s ownership=%s movement=%s temperature=%d tick=%llu burn=%u source=%u/%d\n",
+            phased?"phased-wave":"serial",detached?"detached":"grounded",falling?"falling":"trapped",
+            static_cast<int>(temperature),static_cast<unsigned long long>(selected),static_cast<unsigned>(actual.state_b),
+            static_cast<unsigned>(source.material),static_cast<int>(source.temperature));
+        CHECK(actual.material==Material::Wood && actual.state_a==71 && actual.state_b==64 && actual.temperature==900);
+        CHECK(source.material==Material::Lava && source.temperature==temperature);
+        CHECK(owned_population(c,Material::Lava)==before_lava && before_lava==1);
+        CHECK(owned_population(c,Material::Wood)==before_wood && before_wood==1);
+        CHECK(owned_population(c,Material::Wall)==before_wall);
+        CHECK(c.accounting().authored_destroyed==authored);
+        CHECK(c.after_owner_world_tick().outcome==Outcome::Stale);
+        check_population_balance(c);
+    }
+}
+
 void acid_opportunity_slots_are_one_shot_and_generation_fenced() {
     MutationJournal journal(0,0,2,2);
     journal.begin_acid_tick(7,Coordinator::kFirstMutableBodyId);
@@ -829,6 +902,94 @@ void acid_opportunity_slots_are_one_shot_and_generation_fenced() {
     journal.stage_acid(1,1,7,2);journal.invalidate_all();CHECK(journal.take_acid(1,1,7)==0);
     journal.begin_acid_tick(8,Coordinator::kFirstMutableBodyId);CHECK(journal.take_acid(1,1,8)==0);
     journal.stage_acid(0,0,8,8);CHECK(journal.take_acid(0,0,8)==0);
+}
+
+void lava_observation_fences_and_inert_controls() {
+    namespace chemistry=material_lifecycle;
+    constexpr std::int64_t x=31,y=31;
+    enum class Control {Fresh,PayloadABA,TargetABA,BodyGeneration,MaskRecomposition,SourceRetired,Inert};
+    for(const bool phased:{false,true}) for(const auto control:{Control::Fresh,Control::PayloadABA,
+        Control::TargetABA,Control::BodyGeneration,Control::MaskRecomposition,Control::SourceRetired,Control::Inert}) {
+        WorldConfig wc;wc.chunk_size=32;wc.activity_block_size=16;wc.scheduling_core_size=32;
+        wc.backend=phased?SimulationBackend::PhasedInPlace:SimulationBackend::SerialInPlace;
+        wc.worker_threads=phased?4U:1U;wc.parallel_job_threshold=1;wc.maximum_chunk_count=128;
+        wc.wave_flow.enabled=phased;wc.wave_flow.substeps=2;
+        World world(wc);const RectI64 domain{0,0,128,96};
+        world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+        world.set_simulation_region(domain);world.configure_transient_obstacles(domain,true);(void)world.tick();
+        Coordinator c(world,small_config());
+        const Payload material{control==Control::Inert?Material::RedBrick:Material::Wood,71,0,900};
+        const Payload wall{Material::Wall,0,0,200};
+        CHECK(c.edit(x,y,material).outcome==Outcome::Accepted);
+        const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+        if(prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard))return;
+        auto* shard=CoordinatorTestAccess::registry(c).find(prepared.shard);
+        const auto bounds=shard->bounds();
+        const auto cell=static_cast<std::size_t>(y-bounds.y)*bounds.width+static_cast<std::size_t>(x-bounds.x);
+        CHECK(c.edit(x,y-1,wall).outcome==Outcome::Accepted);
+        CHECK(c.edit(x-1,y+1,wall).outcome==Outcome::Accepted);
+        CHECK(c.edit(x+1,y+1,wall).outcome==Outcome::Accepted);
+        for(int dx=-1;dx<=1;++dx)CHECK(c.edit(x+dx,y+2,wall).outcome==Outcome::Accepted);
+        const auto begin_step=[&] {
+            auto poses=next_poses(c);for(auto& pose:poses)pose.sleeping=true;
+            if(c.accept_motion(poses).outcome!=Outcome::Accepted ||
+                c.begin_owner_world_tick().outcome!=Outcome::Accepted)return false;
+            (void)world.tick();return true;
+        };
+        auto selected=world.completed_tick_index()+1;const auto end=selected+512;
+        for(;selected<end;++selected) {
+            const auto offset=chemistry::kNeighbours[chemistry::random(selected,x,y+1,20)%8];
+            if(chemistry::lane_due(selected,x,y+1,4,190) && offset.x==0 && offset.y==-1)break;
+        }
+        CHECK(selected<end);if(selected==end)return;
+        while(world.completed_tick_index()+1<selected) {
+            CHECK(begin_step());CHECK(c.after_owner_world_tick().outcome==Outcome::Accepted);
+        }
+        CHECK(c.edit(x,y+1,{Material::Lava,0,0,1200}).outcome==Outcome::Accepted);
+        const auto incarnation=shard->schedule(cell).incarnation;
+        CHECK(begin_step());
+        // These deliberate invalid owner writes occur after the actual World
+        // opportunity, before the exclusive native owner consumes its receipt.
+        if(control==Control::PayloadABA) {
+            auto changed=material;++changed.state_a;
+            CHECK(shard->set_cell(cell,changed,Role::Structural,selected)==Outcome::Accepted);
+            CHECK(shard->set_cell(cell,material,Role::Structural,selected)==Outcome::Accepted);
+        } else if(control==Control::TargetABA) {
+            CHECK(shard->set_cell(cell,{Material::Empty,0,0,900},Role::Empty,selected)==Outcome::Accepted);
+            CHECK(shard->set_cell(cell,material,Role::Structural,selected)==Outcome::Accepted);
+            CHECK(shard->schedule(cell).incarnation>incarnation);
+        } else if(control==Control::BodyGeneration) {
+            ++CoordinatorTestAccess::body(c,prepared.shard)->body_generation;
+        } else if(control==Control::MaskRecomposition) {
+            const auto mask=world.transient_obstacle_at(x,y);CHECK(mask>=Coordinator::kFirstMutableBodyId);
+            (void)world.set_transient_obstacle(x,y,mask);
+            CHECK(world.transient_obstacle_at(x,y)==mask);
+        } else if(control==Control::SourceRetired) {
+            // A non-consuming ignition has already happened. Legitimate source
+            // retirement cannot undo it or cause Lava to be silently recreated.
+            CHECK(world.set_cell_state(x,y+1,Material::Empty,0,0));
+        }
+        CHECK(c.after_owner_world_tick().outcome==Outcome::Accepted);
+        const bool ignited=control==Control::Fresh || control==Control::SourceRetired;
+        const auto actual=shard->payload(cell);
+        CHECK(actual.material==material.material && actual.state_a==71 && actual.temperature==900);
+        CHECK(actual.state_b==(ignited?64:0));
+        CHECK(c.accounting().external_ignitions==(ignited?1U:0U));
+        CHECK(owned_population(c,Material::Lava)==(control==Control::SourceRetired?0U:1U));
+        CHECK(c.after_owner_world_tick().outcome==Outcome::Stale);
+        if(c.paused())install_geometry(c);
+        check_population_balance(c);
+    }
+    MutationJournal journal(0,0,2,2);
+    journal.begin_lava_tick(7,Coordinator::kFirstMutableBodyId);
+    CHECK(!journal.lava_mask_candidate(1,7));
+    CHECK(journal.lava_mask_candidate(Coordinator::kFirstMutableBodyId,7));
+    journal.stage_lava(0,0,6,3);CHECK(journal.take_lava(0,0,7)==0);
+    journal.stage_lava(0,0,7,3);CHECK(journal.take_lava(0,0,7)==4);CHECK(journal.take_lava(0,0,7)==0);
+    journal.stage_lava(1,1,7,4);journal.end_owner_chemistry_tick();CHECK(journal.take_lava(1,1,7)==0);
+    journal.begin_lava_tick(8,Coordinator::kFirstMutableBodyId);CHECK(journal.take_lava(1,1,8)==0);
+    journal.stage_lava(0,0,8,8);CHECK(journal.take_lava(0,0,8)==0);
+    journal.stage_lava(0,0,8,2);journal.invalidate_all();CHECK(journal.take_lava(0,0,8)==0);
 }
 
 void burning_world_capture_continues_while_sleeping_and_moving() {
@@ -3658,6 +3819,8 @@ int main() {
     acid_wood_ownership_continuity();
     acid_grounded_missed_lane_retains_native_deadline();
     acid_attached_owner_cuts_and_fragment_handoff();
+    lava_wood_ownership_continuity();
+    lava_observation_fences_and_inert_controls();
     acid_opportunity_slots_are_one_shot_and_generation_fenced();
     m4_matched_native_batch_performance();
     m4_mainline_wave_pool_and_structural_edits_share_one_owner();

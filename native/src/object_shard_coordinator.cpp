@@ -1494,7 +1494,7 @@ void Coordinator::rebuild_terrain() {
 Outcome Coordinator::rebuild_mask(bool capture_contact) {
     // A recomposition invalidates the exact-pose chemistry observation, even
     // if the same World coordinate later contains a different local cell.
-    if (world_->object_shard_mutations_) world_->object_shard_mutations_->end_acid_tick();
+    if (world_->object_shard_mutations_) world_->object_shard_mutations_->end_owner_chemistry_tick();
     const auto start=now_ns(); const auto wb=config_.world_bounds;
     if (attached_) {
         // Includes a previously refused partial raster: every nonzero entry
@@ -2105,6 +2105,7 @@ Result Coordinator::begin_owner_world_tick() {
     world_->object_shard_mutations_->set_external_fire_claims(
         fire_opportunities_, fire_opportunity_tick_);
     begin_acid_tick();
+    begin_lava_tick();
     owner_tick_admitted_ = true;
     return finish({});
 }
@@ -2141,6 +2142,7 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
     owner_tick_admitted_ = false;
     ++metrics_.steps;
     try {
+        advance_lava();
         advance_acid();
         automatic_ingress();
         if (quarantined_) return last_result_;
@@ -2255,9 +2257,10 @@ Result Coordinator::step(std::span<const PoseSample> poses) {
         const auto start=now_ns();
         world_->object_shard_mutations_->set_external_fire_claims(fire_opportunities_,fire_opportunity_tick_);
         begin_acid_tick();
+        begin_lava_tick();
         try { (void)world_->tick(); }
         catch (...) {world_->object_shard_mutations_->set_external_fire_claims({},0);
-            world_->object_shard_mutations_->end_acid_tick();throw;}
+            world_->object_shard_mutations_->end_owner_chemistry_tick();throw;}
         world_->object_shard_mutations_->set_external_fire_claims({},0);
         metrics_.world_ns+=now_ns()-start;
         const auto after_tick=world_->quantity_ledger();
@@ -2265,7 +2268,7 @@ Result Coordinator::step(std::span<const PoseSample> poses) {
             accounting_.world_tick_delta[m]+=static_cast<std::int64_t>(after_tick.material_cells[m])-
                 static_cast<std::int64_t>(before_tick.material_cells[m]);
         ++metrics_.steps;
-        advance_acid(); advance_chemistry(); advance_products_and_exchange(); rebuild_terrain();
+        advance_lava(); advance_acid(); advance_chemistry(); advance_products_and_exchange(); rebuild_terrain();
         if (quarantined_) return last_result_;
         for (const auto& shard:registry_.shards()) if (shard.owns_inventory() && shard.geometry_dirty()) {
             ScopedTime geometry_time{metrics_.geometry_ns};
@@ -2339,6 +2342,7 @@ Outcome Coordinator::capture_water(Shard& shard,const BodyView& body) {
     return Outcome::Accepted;
 }
 #include "object_shard_fire.inc"
+#include "object_shard_lava.inc"
 
 void Coordinator::begin_acid_tick() {
     auto& journal=*world_->object_shard_mutations_;

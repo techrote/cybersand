@@ -21,7 +21,8 @@ public:
         : x_(x), y_(y), width_(width), height_(height),
           revisions_(checked_area(width, height)),
           materials_(revisions_.size(), Material::Empty),
-          queued_(revisions_.size()), queue_(revisions_.size()), acid_(revisions_.size()) {}
+          queued_(revisions_.size()), queue_(revisions_.size()), acid_(revisions_.size()),
+          lava_(revisions_.size()) {}
 
     void observe(std::int64_t x, std::int64_t y, Material material) noexcept {
         if (!contains(x, y)) return;
@@ -69,7 +70,7 @@ public:
         ++count_;
     }
     void invalidate_all() noexcept {
-        end_acid_tick();
+        end_owner_chemistry_tick();
         // Destructive replacement/reset is a new source incarnation. It must
         // invalidate a prepared capture even when the new tuples are identical.
         if (incarnation_ == std::numeric_limits<std::uint64_t>::max()) exhausted_ = true;
@@ -150,10 +151,34 @@ public:
         auto& slot=acid_[index(x,y)];
         const auto value=slot;slot=0;return value;
     }
+    // Lava's ordinary kernel selects ignition BEFORE transport. This records
+    // that already-executed, non-consuming opportunity, not a source debit.
+    // A subsequent legitimate source move/write therefore does not revoke it.
+    // Workers write only their source slot; the owner consumes after the join.
+    void begin_lava_tick(std::uint64_t tick,std::uint16_t first_mutable_id) noexcept {
+        std::fill(lava_.begin(),lava_.end(),0);
+        lava_first_mutable_id_=first_mutable_id;lava_tick_=tick;
+    }
+    [[nodiscard]] bool lava_tick_current(std::uint64_t tick) const noexcept {
+        return lava_tick_!=0 && lava_tick_==tick;
+    }
+    [[nodiscard]] bool lava_mask_candidate(std::uint16_t id,std::uint64_t tick) const noexcept {
+        return lava_tick_current(tick) && id>=lava_first_mutable_id_;
+    }
+    void stage_lava(std::int64_t x,std::int64_t y,std::uint64_t tick,std::uint8_t direction) noexcept {
+        if(lava_tick_current(tick) && contains(x,y) && direction<8U)
+            lava_[index(x,y)]=static_cast<std::uint8_t>(direction+1U);
+    }
+    [[nodiscard]] std::uint8_t take_lava(std::int64_t x,std::int64_t y,std::uint64_t tick) noexcept {
+        if(!lava_tick_current(tick) || !contains(x,y))return 0;
+        auto& slot=lava_[index(x,y)];const auto value=slot;slot=0;return value;
+    }
+    void end_lava_tick() noexcept {lava_tick_=0;}
+    void end_owner_chemistry_tick() noexcept {end_acid_tick();end_lava_tick();}
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return revisions_.capacity() * sizeof(std::uint64_t) +
             materials_.capacity() * sizeof(Material) + queued_.capacity() +
-            queue_.capacity() * sizeof(std::uint32_t) + acid_.capacity();
+            queue_.capacity() * sizeof(std::uint32_t) + acid_.capacity() + lava_.capacity();
     }
 private:
     friend struct MutationJournalTestAccess;
@@ -191,6 +216,9 @@ private:
     std::vector<std::uint8_t> acid_;
     std::uint64_t acid_tick_{};
     std::uint16_t acid_first_mutable_id_{1};
+    std::vector<std::uint8_t> lava_;
+    std::uint64_t lava_tick_{};
+    std::uint16_t lava_first_mutable_id_{1};
     std::size_t head_{}, count_{};
 };
 

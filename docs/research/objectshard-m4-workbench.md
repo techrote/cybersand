@@ -4,11 +4,34 @@ status: Current
 document-kind: contract
 scope: Draft/HOLD same-World destructible architecture, main-space Rapier, composed occupancy, moving edits and scoped lifecycle; qualification is source-bound and physical owner acceptance is separate
 canonical-for: [objectshard-m4-workbench-integration, objectshard-m4-owner-protocol, objectshard-m4-performance-evidence]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-02
 related-documents: [objectshard-001.md, objectshard-m3-preflight.md, ../operations/objectshard-workbench-playtest.md, ../audits/2026-11-24-objectshard-m4-source-recovery.md, ../audits/2026-11-24-objectshard-m4-world-transition.md, ../architecture/data-ownership-and-lifetimes.md, ../architecture/rigid-body-and-cellular-coupling.md]
 ---
 
 # ObjectShard M4 ordinary Workbench integration
+
+## Admission-closure chemistry candidate — 2 December 2026
+
+The integrated Draft/HOLD candidate retains the qualified native Acid adapter
+from #850 and adds a narrowly scoped Lava ownership adapter. The actual World
+Lava kernel records its selected ignition opportunity before movement. After
+that same World tick, the native owner resolves the sampled centre against one
+installed mutable structural Wood cell. Full owner, body generation, material
+revision, geometry and pose fences reject stale targets; immutable occupancy,
+true Wall, cargo, inert structures and ambiguous overlap receive no new law.
+
+Lava is neither consumed nor copied. Its already executed opportunity survives
+legitimate source movement, while occupancy recomposition and World replacement
+expire the observation. The target retains its material, state_a and numerical
+temperature, and uses ordinary Lava burn strength 64 with next-tick combustion.
+No general heat conduction, energy ledger, buoyancy or new material identity is
+introduced. The one-byte-per-resident-cell observation field exists only with
+the opt-in coordinator; contact scans are clipped to current body bounds.
+
+The [chemistry implementation and interaction matrix](../audits/objectshard-m4-admission-closure-001/CHEMISTRY-IMPLEMENTATION.md)
+separates the reproduced negative baseline, current native controls and actual
+application qualification. New native checks do not qualify an old runtime or
+establish physical Windows acceptance. Structures remains disabled by default.
 
 The [current physical resilience correction](../operations/objectshard-m4-resilience.md)
 adds an explicit bounded continuation for proven precommit displacement
