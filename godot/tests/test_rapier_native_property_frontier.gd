@@ -35,8 +35,8 @@ func movement(body: RigidBody2D) -> Dictionary:
 		"angular":PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)}
 
 
-func specimen(treatment: String, owned: bool, angle: float) -> void:
-	var label := "%s/owned%s/angle%.3f" % [treatment, owned, angle]
+func specimen(treatment: String, owned: bool, angle: float, initially_frozen: bool = false) -> void:
+	var label := "%s/owned%s/angle%.3f/frozen%s" % [treatment, owned, angle, initially_frozen]
 	var view := SubViewport.new()
 	view.world_2d = World2D.new()
 	root.add_child(view)
@@ -58,6 +58,7 @@ func specimen(treatment: String, owned: bool, angle: float) -> void:
 		body.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
 		body.linear_damp = 0.0
 		body.angular_damp = 0.0
+		body.freeze = initially_frozen and index == 0
 		var collision := CollisionShape2D.new()
 		var shape := RectangleShape2D.new()
 		shape.size = SIZE
@@ -121,7 +122,7 @@ func specimen(treatment: String, owned: bool, angle: float) -> void:
 	if treatment != "unchanged":
 		# The stale body did not consume its independent sampled authority. Restore
 		# the exact original properties and retry through a new mailbox snapshot.
-		PhysicsServer2D.body_set_mode(rid, PhysicsServer2D.BODY_MODE_RIGID)
+		PhysicsServer2D.body_set_mode(rid, PhysicsServer2D.BODY_MODE_STATIC if initially_frozen else PhysicsServer2D.BODY_MODE_RIGID)
 		PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_MASS, MASS)
 		PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_INERTIA, INERTIA)
 		PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS, Vector2(1.25,-0.75))
@@ -129,9 +130,24 @@ func specimen(treatment: String, owned: bool, angle: float) -> void:
 		check(bridge.last_application.bodies[1].get("refusal") == "duplicate", label + ":valid peer is never replayed on retry")
 		bridge.step()
 		var primary_after: Dictionary = movement(bodies[0])
-		check(Vector2(primary_after.linear).distance_to(Vector2(packet.rows[0].impulse) / MASS) < EPS
-			and absf(float(primary_after.angular) - float(packet.rows[0].torque) / INERTIA) < EPS,
-			label + ":restored properties receive exactly one physical response")
+		if initially_frozen:
+			check(primary_after == primary_before, label + ":a restored fixed body cannot fabricate physical motion")
+			bodies[0].freeze = false
+			var fresh: Dictionary = bridge.pack_sample(drives)
+			check(native.prepare_workbench_coupling(fresh.states, fresh.geometry, fresh.bodies, fresh.session, fresh.epoch, true),
+				label + ":unfrozen body obtains a new native sample")
+			var fresh_packet: Dictionary = native.workbench_coupling_results()
+			check(bridge.apply_packet(3, fresh_packet) > 0 and not bridge.last_application.bodies[0].has("refusal"),
+				label + ":new dynamic sample admits actual response")
+			bridge.step()
+			primary_after = movement(bodies[0])
+			check(Vector2(primary_after.linear).distance_to(Vector2(fresh_packet.rows[0].impulse) / MASS) < EPS
+				and absf(float(primary_after.angular) - float(fresh_packet.rows[0].torque) / INERTIA) < EPS,
+				label + ":first unfrozen response uses current authored mass and inertia")
+		else:
+			check(Vector2(primary_after.linear).distance_to(Vector2(packet.rows[0].impulse) / MASS) < EPS
+				and absf(float(primary_after.angular) - float(packet.rows[0].torque) / INERTIA) < EPS,
+				label + ":restored properties receive exactly one physical response")
 	records.append({"case":label,"applied":applied,"receipt":receipt,"steps":bridge.manual_step_count()})
 	bridge.shutdown()
 	view.free()
@@ -142,6 +158,8 @@ func run() -> void:
 		for angle: float in [0.0,PI * 0.5]:
 			for treatment: String in ["unchanged","mass","inertia","com","static"]:
 				specimen(treatment,owned,angle)
+			for treatment: String in ["unchanged","mass","inertia","com"]:
+				specimen(treatment,owned,angle,true)
 	check((get_meta(&"_cybersand_physics_space_leases_v1", {}) as Dictionary).is_empty(), "all native property leases retired")
 	print("RAPIER_NATIVE_PROPERTY_FRONTIER ", JSON.stringify({"ok":failures.is_empty(),"checks":checks,
 		"failures":failures,"records":records}))

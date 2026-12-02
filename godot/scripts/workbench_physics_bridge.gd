@@ -163,12 +163,12 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		var member: Dictionary = _members[slot].duplicate()
 		member.merge({"gravity":gravity, "external_drive":drives[slot], "local_com":local_com})
 		bodies.append(member)
-		# Retain effective backend properties, including static/frozen state.
-		# Authored mass alone cannot distinguish a body changed after sampling;
-		# local COM also changes the native occupancy origin and moment arm.
+		# Retain authored backend properties and static/frozen mode. The selected
+		# backend's direct inverse-inertia cache can lag edits to a fixed body;
+		# native response authority therefore uses the same raw getters as this
+		# sample. Local COM also determines occupancy origin and moment arm.
 		history.append({"pose":pose, "com":com, "mass":mass, "inertia":inertia, "gravity":gravity, "external_drive":drives[slot],
-			"local_com":local_com,"inverse_mass":direct.inverse_mass,"inverse_inertia":direct.inverse_inertia,
-			"mode":PhysicsServer2D.body_get_mode(rid)})
+			"local_com":local_com,"mode":PhysicsServer2D.body_get_mode(rid)})
 		var proxy_id: int = member.first_proxy
 		for rectangle: Dictionary in _rects[slot]:
 			var center: Vector2 = pose * Vector2(rectangle.center)
@@ -255,7 +255,8 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		if sample.com != row.com or sample.gravity != row.get("gravity") or sample.external_drive != row.get("external_drive") or not is_equal_approx(sample.mass, float(row.get("mass",-1))) or not is_equal_approx(sample.inertia,float(row.get("inertia",-1))): return _refuse("sample_properties")
 		var direct := PhysicsServer2D.body_get_direct_state(_body_rids[slot])
 		if direct == null: return _refuse("retired")
-		if (direct.inverse_mass != sample.inverse_mass or direct.inverse_inertia != sample.inverse_inertia
+		if (float(PhysicsServer2D.body_get_param(_body_rids[slot], PhysicsServer2D.BODY_PARAM_MASS)) != sample.mass
+				or float(PhysicsServer2D.body_get_param(_body_rids[slot], PhysicsServer2D.BODY_PARAM_INERTIA)) != sample.inertia
 				or direct.center_of_mass_local != sample.local_com
 				or PhysicsServer2D.body_get_mode(_body_rids[slot]) != sample.mode):
 			# Refuse only this body's stale authority, as for age/geometry. The
