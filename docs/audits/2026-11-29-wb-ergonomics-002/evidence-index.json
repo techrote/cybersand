@@ -1,0 +1,592 @@
+{
+  "schema": "wb002-final-evidence-index-v1",
+  "application": {
+    "commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "epoch": 10,
+    "parent": "cbf0a87821aa68844930c201e1e846249c9b11aa",
+    "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "principal_pr": "https://github.com/techrote/cybersand/pull/796",
+    "draft": true,
+    "merge_authorized": false
+  },
+  "disposition": "REPAIR / Draft / HOLD",
+  "physical_owner_evaluated": false,
+  "continuous_soak": {
+    "executed": false,
+    "reason": "Sole prepared attempt refused unchanged pre-copy MemAvailable guard; no engine or sample",
+    "registration_sha256": "694c20fdedad7683856c534b3c64ff5c68603a0d03edb427635499381faf04fa"
+  },
+  "current_run": 46286482159,
+  "artifacts": [
+    {
+      "id": 15326105655,
+      "role": "Windows sole repeated producer: graphical copy, Compact, Blueprint and package receipts",
+      "name": "wb-ergonomics-windows-evidence-46286482159-2",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 11030795,
+      "sha256": "bb795f355f4ce956b91fbdc7c9d91b4bba9ca488fcc2591b8a53ee191da4b157",
+      "created_at": "2026-11-29T19:23:29Z",
+      "expires_at": "2027-02-27T18:19:28Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15326105655"
+    },
+    {
+      "id": 15325528873,
+      "role": "Exact421 uploaded owner evaluator; independent extraction receipt separate",
+      "name": "wb-ergonomics-windows-evaluator-46286482159-2",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 1490360045,
+      "sha256": "035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88",
+      "created_at": "2026-11-29T19:23:26Z",
+      "expires_at": "2027-02-27T18:19:28Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15325528873"
+    },
+    {
+      "id": 15324685569,
+      "role": "Windows sole repeated complete graphical cohort",
+      "name": "wb-ergonomics-windows-graphical-success-46286482159-2",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 6785775,
+      "sha256": "d235a38ab32eba1bd55baff1d2d60f4611d041656d36ca9969f9a139cf19c6bb",
+      "created_at": "2026-11-29T18:42:58Z",
+      "expires_at": "2027-02-27T18:19:28Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15324685569"
+    },
+    {
+      "id": 15323824189,
+      "role": "Windows sole repeated complete 12-arm survey",
+      "name": "wb-modes-windows-survey-46286482159-2",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 1295653,
+      "sha256": "4d441a6ebcbe012d198cee4b37db9b4896734f289d4d62ebd7e6a07c3910383b",
+      "created_at": "2026-11-29T18:42:17Z",
+      "expires_at": "2027-02-27T18:19:28Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15323824189"
+    },
+    {
+      "id": 15322889703,
+      "role": "Windows original Compact 17-arm campaign; no Blueprint/package",
+      "name": "wb-ergonomics-windows-evidence-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 9419269,
+      "sha256": "7abab4a4d957a382fc6c01a0821a296764d1b93da5a1315e16690fab025ee4af",
+      "created_at": "2026-11-29T18:17:34Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15322889703"
+    },
+    {
+      "id": 15322001136,
+      "role": "Windows Expanded original 17-arm campaign",
+      "name": "wb-modes-windows-expanded-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 2656334,
+      "sha256": "aa9071d508cf83a9223bca11b39808650e8c4f6cf89435ef08de445b9794dc5e",
+      "created_at": "2026-11-29T17:34:51Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15322001136"
+    },
+    {
+      "id": 15321866899,
+      "role": "Windows Micro original 17-arm campaign",
+      "name": "wb-modes-windows-micro-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 2477086,
+      "sha256": "9b35ccf54a7bb12511b61e81ca36f8e2b3597bb9885a83b46101855925618650",
+      "created_at": "2026-11-29T17:36:02Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15321866899"
+    },
+    {
+      "id": 15321622190,
+      "role": "Windows Laboratory original 17-arm campaign",
+      "name": "wb-modes-windows-laboratory-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 2724841,
+      "sha256": "f6148021ce955d463a8628434527bdfdc79550554bb1704fb730fe050e1eee14",
+      "created_at": "2026-11-29T17:31:13Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15321622190"
+    },
+    {
+      "id": 15321558902,
+      "role": "Windows original failed graphical cohort",
+      "name": "wb-ergonomics-windows-graphical-failure-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 6848004,
+      "sha256": "137c5ca1b41a8666a1e59f84bf8f9e7e526fc68bbdc7e1b01675009edc856b3b",
+      "created_at": "2026-11-29T17:37:04Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15321558902"
+    },
+    {
+      "id": 15321545778,
+      "role": "Linux Micro original 17-arm campaign",
+      "name": "wb-modes-linux-micro-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 2467421,
+      "sha256": "94a5c29b955719da1ac452bd1800a91c13407b793f29ef9e60b2a0ccee633232",
+      "created_at": "2026-11-29T17:17:26Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15321545778"
+    },
+    {
+      "id": 15321520987,
+      "role": "Linux Laboratory original 17-arm campaign",
+      "name": "wb-modes-linux-laboratory-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 2734552,
+      "sha256": "038d22d7a567058d91774b3027cfbd1e3db0c942173c982a8d50cced77efd03f",
+      "created_at": "2026-11-29T17:17:26Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15321520987"
+    },
+    {
+      "id": 15321517243,
+      "role": "Linux Compact original campaign and separate Blueprint pilot",
+      "name": "wb-ergonomics-linux-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 9781615,
+      "sha256": "09a68122c2e96307ab7e53f1819f638e4b839e85a7ab4621f30d9a29d8975024",
+      "created_at": "2026-11-29T17:25:15Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15321517243"
+    },
+    {
+      "id": 15321395943,
+      "role": "Linux original 12-arm breadth survey",
+      "name": "wb-modes-linux-survey-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 1297929,
+      "sha256": "0d690b070bfd8a29505f716107cd1772c4e79fe02b4616f400168e12ee79af83",
+      "created_at": "2026-11-29T17:10:48Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15321395943"
+    },
+    {
+      "id": 15320864451,
+      "role": "Windows ten-arm draw diagnostic, separate from acceptance",
+      "name": "wb-draw-diagnostics-windows-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 808277,
+      "sha256": "65dfdd1ac60712c3005bb934a8404d352ce82f1d410f7e731ddffbcb78313864",
+      "created_at": "2026-11-29T17:21:50Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15320864451"
+    },
+    {
+      "id": 15320792457,
+      "role": "Linux Expanded original 17-arm campaign",
+      "name": "wb-modes-linux-expanded-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 2652144,
+      "sha256": "36251c7766f97b91c8680b29fd078a873f24389d2b6ea72cd78d57219b9ae26c",
+      "created_at": "2026-11-29T17:17:25Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15320792457"
+    },
+    {
+      "id": 15320520902,
+      "role": "Windows original survey startup failure; zero measured windows",
+      "name": "wb-modes-windows-survey-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 38669,
+      "sha256": "24a8b4536ab6741cdd5f34158e8856533caa11c5752e571bd9fc3f0ef19e52cc",
+      "created_at": "2026-11-29T16:56:27Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15320520902"
+    },
+    {
+      "id": 15320219041,
+      "role": "Linux original complete graphical cohort",
+      "name": "wb-ergonomics-linux-graphical-success-46286482159-1",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 6874699,
+      "sha256": "0e099910a976bb52f78771f16e6a6843cf5c68ce62d2ccb34a2a7128420ab73d",
+      "created_at": "2026-11-29T17:00:41Z",
+      "expires_at": "2027-02-27T16:53:05Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15320219041"
+    },
+    {
+      "id": 15326982704,
+      "role": "Independent fresh Windows extracted evaluator execution",
+      "name": "wb-ergonomics-extracted-windows-46286482159-2",
+      "run_id": 46286482159,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 8326318,
+      "sha256": "d9fdf6c262e511cab79778669ce177ea4876c4b477e89bab9f575673f339b73e",
+      "created_at": "2026-11-29T20:05:11Z",
+      "expires_at": "2027-02-27T18:19:28Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15326982704"
+    }
+  ],
+  "art_artifacts": [
+    {
+      "id": 15321931473,
+      "name": "art-workbench-windows-evidence-421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "run_id": 46286486589,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 12857327,
+      "sha256": "1253512c8e72575c93eb5b0d63dcb0e8908db86459d49e0d06b76127c192e52c",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286486589/artifacts/15321931473"
+    },
+    {
+      "id": 15320842453,
+      "name": "art-workbench-linux-421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "run_id": 46286486589,
+      "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "size_in_bytes": 17547283,
+      "sha256": "dc6e775450aed4e9babdcb34b67c5e324cabcbf6996414c77f6da978fa4136bc",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46286486589/artifacts/15320842453"
+    }
+  ],
+  "review_records": [
+    {
+      "path": "reviews/art-windows-a.json",
+      "git_blob": "f5f6685a472dcbf76e93c9ab33ca3516c2c16d6c"
+    },
+    {
+      "path": "reviews/artifact-codec-v1.js",
+      "git_blob": "a38593f2ef007800e004c5b77534e56a7167777b"
+    },
+    {
+      "path": "reviews/artifact-codec-v2.js",
+      "git_blob": "73898694dfe7b6a9365d74ae211319809669dfbf"
+    },
+    {
+      "path": "reviews/current-gallery-custody-a.json",
+      "git_blob": "aae621c300bcee4cc75cdce179491b55abdc5977"
+    },
+    {
+      "path": "reviews/current-gallery-root.json",
+      "git_blob": "5d98b968f83776927dbf74d86409dbbf77fbe9af"
+    },
+    {
+      "path": "reviews/current-gallery-visual-a.json",
+      "git_blob": "c3706826c375df7ca908cb9742b857fc1c90e042"
+    },
+    {
+      "path": "reviews/integration-seams-1830-a.json",
+      "git_blob": "3ea606c79d243869b8ef4cd28065d1979fe7a35b"
+    },
+    {
+      "path": "reviews/objectshard-seam-1906-a.json",
+      "git_blob": "5fae6582c9268f199a8b7dd306cf30fa578b2333"
+    },
+    {
+      "path": "reviews/remote-recovery-checkpoint.json",
+      "git_blob": "efec33cf5fe4dc49a1caed1849f02bbee6b13660"
+    },
+    {
+      "path": "reviews/windows-adverse-root.json",
+      "git_blob": "e9427740270a2051c858d583723f5fb9cd1ea9ed"
+    },
+    {
+      "path": "reviews/windows-attempt1-a.json",
+      "git_blob": "205a71a16fabf6ab8d4f818a184b7cda74a961a6"
+    },
+    {
+      "path": "reviews/windows-attempt2-a.json",
+      "git_blob": "812f69af353f74ed6ec869e6e25b77d24a7df2ce"
+    },
+    {
+      "path": "reviews/windows-compact-attempt1-a.json",
+      "git_blob": "71fca3732d4a844fe1b9bc8eb461099efedb4b0d"
+    },
+    {
+      "path": "reviews/windows-compact-attempt1-b-closure.json",
+      "git_blob": "e7fe952d6012d08836d8a62cf0ae0d84a4349487"
+    },
+    {
+      "path": "reviews/windows-compact-attempt1-b.json",
+      "git_blob": "ed33ebff89e45fdff9b347c9987d0438bafd0309"
+    },
+    {
+      "path": "reviews/windows-compact-attempt1-b.md",
+      "git_blob": "1afd303769543b2439148afecc425962654feb24"
+    },
+    {
+      "path": "reviews/windows-compact-attempt1-root.json",
+      "git_blob": "a3c18bbf7823216cdf7ff319fe585acc089aada9"
+    },
+    {
+      "path": "reviews/windows-extra-modes-b-closure.json",
+      "git_blob": "2ea8a40665dc5c2b038a23168a91543f3e27a4d7"
+    },
+    {
+      "path": "reviews/windows-extra-modes-b.json",
+      "git_blob": "60384f6477f6370dea039614ee2cd33b6ee359e8"
+    },
+    {
+      "path": "reviews/windows-extra-modes-b.md",
+      "git_blob": "3179d93ada54d541016791e7b311c416c0c78bd0"
+    },
+    {
+      "path": "reviews/windows-micro-a.json",
+      "git_blob": "57f9d83a73462c7ff471dc2fe90066922c5b4a5f"
+    },
+    {
+      "path": "reviews/windows-survey-attempt2-a.json",
+      "git_blob": "a33ffe925ad1421634fbdd751456789c1124faf4"
+    },
+    {
+      "path": "reviews/windows-survey-attempt2-b-closure.json",
+      "git_blob": "091256ea071a8de64735badeba2b9c21cb407c37"
+    },
+    {
+      "path": "reviews/windows-survey-attempt2-b.json",
+      "git_blob": "87d1e7ebb2c4a38217b71e59daae6fe7052a34a4"
+    },
+    {
+      "path": "reviews/windows-survey-attempt2-b.md",
+      "git_blob": "4481b2c87ff37e93c8064cc24472fe8fef63506d"
+    },
+    {
+      "path": "reviews/linux-draw-prior-review-inventory.md",
+      "git_blob": "0ff78320d8ee4902ecae6c6346ed5b0245e5eb7c"
+    },
+    {
+      "path": "reviews/linux-draw-prior-review-inventory.json",
+      "git_blob": "198863ee9739c9ab9d8552f5d238cb92a11be8b8"
+    },
+    {
+      "path": "reviews/windows-producer-c.json",
+      "git_blob": "c39845185efdb260657da7de9f16665d0cd800ff"
+    },
+    {
+      "path": "reviews/windows-producer-a.json",
+      "git_blob": "e9783d511f26d2a9bd28ef6a4dcd8f2d1612fe5b"
+    },
+    {
+      "path": "reviews/windows-compact-attempt2-a.json",
+      "git_blob": "d4e34a99ad1c434a07b1c82858d320a3bc72c6f1"
+    },
+    {
+      "path": "reviews/windows-compact-attempt2-history-a.json",
+      "git_blob": "41f78385e5f0509104b954002715a1ec01922a2e"
+    },
+    {
+      "path": "reviews/windows-compact-attempt2-root.json",
+      "git_blob": "3fa88c64d76cf1ef893dcf9bf78671eb2e4cfb3d"
+    },
+    {
+      "path": "reviews/architecture-1920-root.json",
+      "git_blob": "f4e277e1c730a6dcf8fa605dd456b0459fdba29b"
+    },
+    {
+      "path": "reviews/windows-compact-blueprint-attempt2-b.md",
+      "git_blob": "b0871ed8135ae8f086ae4e31967ba211f0e8de94"
+    },
+    {
+      "path": "reviews/windows-compact-blueprint-attempt2-b.json",
+      "git_blob": "a7877baaaa1db7168d0bcfc9de4cd00a6a154174"
+    },
+    {
+      "path": "reviews/windows-compact-blueprint-attempt2-b-closure.json",
+      "git_blob": "4c341a4a9cad399556d3b37dcddbb5f1b71eeb5a"
+    },
+    {
+      "path": "reviews/windows-compact-blueprint-attempt2-replay-record.py",
+      "git_blob": "7e16a2a8ef1504bed0a7426d3851236ffeb77416"
+    },
+    {
+      "path": "reviews/final-seams-a.json",
+      "git_blob": "aba95fa5bb8496a904a4b54c7773f32bc8ff3a3c"
+    },
+    {
+      "path": "reviews/decision-draft-a.json",
+      "git_blob": "e41d5dca5af65dc871a54864b3d926cd30e1e229"
+    },
+    {
+      "path": "reviews/decision-draft-b.json",
+      "git_blob": "db4392671f85e4b83c93ced73ae5badf45822e01"
+    },
+    {
+      "path": "reviews/windows-extracted-a.json",
+      "git_blob": "ae0462cda3db7edaf8223ba1a04746f57c568cdb"
+    },
+    {
+      "path": "reviews/windows-extracted-c.json",
+      "git_blob": "38198b2f0e21843bb76150e7c977b8ef1e3cd6fc"
+    },
+    {
+      "path": "reviews/windows-extracted-root.json",
+      "git_blob": "8cae1f475464da47de23f8eef9a4c0500ee95198"
+    },
+    {
+      "path": "reviews/archival-validation-first-a.json",
+      "git_blob": "14b42c3f02962db61431d594692c5f66291288e2"
+    }
+  ],
+  "coverage_counts": {
+    "primary_mode_campaigns": 9,
+    "arms_per_primary_campaign": 17,
+    "primary_campaign_arms_including_separate_controls": 153,
+    "survey_measured_arms": 24,
+    "blueprint_pilot_measured_arms": 4,
+    "draw_diagnostic_arms": 10,
+    "original_failed_survey_measured_windows": 0,
+    "scope": "Counts inventory distinct observed populations; they are not pooled performance samples or independent confirmations of a common effect."
+  },
+  "qualification": {
+    "linux": {
+      "cases": 25,
+      "checks": 4414,
+      "passed": true
+    },
+    "windows_original": {
+      "cases": 25,
+      "passing_cases": 24,
+      "executed_checks": 4369,
+      "passing_case_checks": 4367,
+      "failed_case_checks": 2,
+      "passed": false
+    },
+    "windows_repeat": {
+      "cases": 25,
+      "checks": 4416,
+      "passed": true
+    },
+    "art_linux": {
+      "groups": 12,
+      "cases": 82,
+      "checks": 1835,
+      "passed": true
+    },
+    "art_windows": {
+      "groups": 12,
+      "cases": 82,
+      "checks": 1833,
+      "passed": true
+    },
+    "independent_extracted_windows": {
+      "job_id": 141464478043,
+      "cases": 25,
+      "checks": 4416,
+      "shipped_commands": 7,
+      "passed": true,
+      "fresh_qualification_sha256": "31e833d959cc43d98a5bbfe5222f0eff436ee46d4267a6f5a7c350f40bc629e4",
+      "held_identities": 60,
+      "admitted_identity_mismatches": 0,
+      "sampler_availability_observations": 3
+    }
+  },
+  "finite_replication": {
+    "registration_blob": "0b01c8b86c22d2adb13ab35a0d705cfa21dacc54",
+    "registered_at_utc": "2026-11-29T18:10:16Z",
+    "dispatched_at_utc": "2026-11-29T18:19:26Z",
+    "attempt": 2,
+    "dispatch_blob": "67b05daf0caf00e2276029ced700947ac27f8c30",
+    "no_further_retry": true,
+    "no_cohort_pooling": true
+  },
+  "history_limit": "Full 96-entry owner history is the registered gate; 512 is callback-ring capacity. Actual original/repeated Compact boundary populations are recorded in independent reports. Do not claim every interval ring was fully populated at measured-window start.",
+  "owner_package": {
+    "artifact_id": 15325528873,
+    "outer_bytes": 1490360045,
+    "outer_sha256": "035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88",
+    "inner_file": "CyberSand-WB-Ergonomics-Windows-421376abe3ce.zip",
+    "inner_bytes": 1490358806,
+    "inner_sha256": "507f81079af3e273c731b8879d881e25d386fb342252a92a51fbc41e313cb746",
+    "manifest_sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225",
+    "file_count": 25910,
+    "expanded_bytes": 2520795202,
+    "source_index_sha256": "e85dc428442af8508f013c9ddbd31e28143e4d8299bf5485b458934aa6edc183",
+    "independent_execution": "Passed exact-source hosted Windows download, extraction, seven commands, fresh25/4416 cohort and post-execution complete original-inventory verification",
+    "local_large_payload_downloaded": false,
+    "clean_host_dependency_isolation": "Not established: bundled editor import invoked admitted runner Java keytool.exe; purpose and necessity not established by process receipts",
+    "new_native_compile_executed": false,
+    "extracted_record_sha256": "2d5ed20a7f5b42c4dbcf3ec51182fe9229855c628c3cacfcaf0b02cf4ceb9369",
+    "download_admission_sha256": "5a54c3871f9d5ca1327f0483da86c99d8e83623bb20ceba06dab436c7dda38bd",
+    "final_worker_log": {
+      "job_id": 141464478043,
+      "bytes": 155122,
+      "sha256": "8a5a3d8495091261c94e6c82137aea39946ec79af75361d23699240cf3c54432",
+      "source_terminal_marker": "WB_EXTRACTED_VERIFIED 7 shipped commands and 25 new graphical processes"
+    }
+  },
+  "review_methods": {
+    "source_application_frozen": true,
+    "original_json_bytes_preserved": true,
+    "original_numeric_reductions": true,
+    "read_only_relays_are_not_engine_execution": true,
+    "local_small_producer_archive_sha_verified": true,
+    "hosted_software_rendering_is_not_physical_nvidia": true
+  },
+  "prior_source_roles": [
+    {
+      "application": "38771d6935d2cd8ba87c9b55582e564a60e2ca98",
+      "run_id": 46225885026,
+      "scope": "Frozen001 predecessor, original2886 graphical checks/platform and extracted execution; Windows Compact failures retained"
+    },
+    {
+      "application": "cbf0a87821aa68844930c201e1e846249c9b11aa",
+      "run_id": 46277630117,
+      "owner_artifact_id": 15320206708,
+      "extracted_artifact_id": 15320894931,
+      "scope": "Separate preceding002 source; fully extracted-qualified evaluator is not the421 package"
+    }
+  ],
+  "live_programme_seams": {
+    "observed_at_utc": "2026-11-29T20:00:53Z",
+    "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "objectshard_797": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "collaborative_art_798": "d7e4f15521ee0821361d787a7e2ae0dc13a749bf",
+    "native_performance_800": "3ddb53cc7d9868450967289b59efb127d2c2ab13",
+    "unaccepted_sources_imported": false
+  },
+  "official_runtime_source_note": {
+    "commit": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "markdown_blob": "ef6c668eb8fe5d1703b8c137783ec20f13dac371",
+    "custody_blob": "b62c50cf366d23c11d8d846774cad44af9c42a66",
+    "scope": "Conditional startup keytool mechanism established in source; actual child purpose and clean-host independence unproved"
+  },
+  "archival_validation": {
+    "scope": "Exact final archival commit/tree, ancestry and docs-only delta; documentation, M11, source/runtime-pointer provenance, frozen/challenge/focused retrieval and whitespace; no engine or new performance window",
+    "results_authority": "Final PR checks and separate exact-pinned archival validation artifact",
+    "first_attempt": {
+      "run_id": 46307795893,
+      "job_id": 141487051354,
+      "workflow_commit": "33ca8d78344d0c99ab9aa6a75ea992e63486d863",
+      "archival_commit": "7072882092a69fa82a27446ec6275797d9340ed4",
+      "result": "failure",
+      "passed": [
+        "exact source/tree",
+        "application ancestry",
+        "docs-only application delta",
+        "validation one-workflow delta",
+        "provider policy"
+      ],
+      "failure": "git diff --check: one final blank line in decision.md and six historical Markdown hard-break trailing spaces",
+      "later_steps": "documentation, M11, runtime-pointer provenance and retrieval skipped",
+      "review": "reviews/archival-validation-first-a.json",
+      "artifact_id": 15328832337,
+      "artifact_bytes": 1162,
+      "artifact_sha256": "89c8705a3c5dba1b6893cc8000c715d5a24f06ce763040796d87a4f88fdea308"
+    }
+  },
+  "original_public_pr_description": {
+    "record": "qualification/pr-description-before-final.json",
+    "git_blob": "2fd360298e0dbfabb62687942a97395d1f932783",
+    "decoded_body_utf8_bytes": 36362,
+    "decoded_body_sha256": "1211c609ed92554ac45b163efb4d94c9d71b7b11783c6db3d5a008f12ca7988a",
+    "rendered_copy": "qualification/pr-description-before-final.md",
+    "rendered_normalization": "Six trailing-space Markdown hard breaks represented as backslash hard breaks; original bytes preserved in decoded JSON body"
+  }
+}

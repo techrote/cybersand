@@ -1,0 +1,71 @@
+{
+  "schema": "wb002-pinned-godot-keytool-source-note-1",
+  "application_source": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "official_source_repository": "godotengine/godot",
+  "official_source_commit": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+  "scope": "Read-only official-source investigation; no engine execution, artifact acquisition, application edit, or Java-absent experiment.",
+  "receipt_scope": "Distribution reviewers' supplied process observation; original receipt not reacquired or independently reread by this note.",
+  "observed_process_as_supplied": {
+    "parent_pid": 6256,
+    "child_pid": 7228,
+    "child_image": "keytool.exe",
+    "host_toolchain": "Java_Temurin-Hotspot_jdk/8.0.512-9",
+    "lifetime_seconds": 2.863152,
+    "exit_code": 0,
+    "purpose_in_logs": null,
+    "actual_arguments": null
+  },
+  "source_finding": "Conditional Android debug-keystore generation can be reached during desktop editor initialization, including the import editor path; a separate keytool credential-validation path also exists.",
+  "attribution": "Plausible source mechanism only; actual child purpose, arguments and file effects unresolved.",
+  "portability_disposition": "Clean-host dependency isolation and Java-free execution remain unqualified. No required/optional Java classification.",
+  "source_files": [
+    {
+      "path": "main/main.cpp",
+      "git_blob": "b8a7c6c356564f2ac76d6b7a74e6becf4f85e527",
+      "utf8_bytes": 210375,
+      "sha256": "2fa6ef2736aa28e2feced47ca872bce1a95e3e6c56bb6002a96660a008df8992"
+    },
+    {
+      "path": "editor/editor_node.cpp",
+      "git_blob": "db4107e776fc96a4818268028755533b489c44f3",
+      "utf8_bytes": 377149,
+      "sha256": "a5dd11d1bcd1944c7601f5310b53f7056ecc932e917862d1d4ad0862972567ea"
+    },
+    {
+      "path": "editor/SCsub",
+      "git_blob": "8e7bb70e54ce456576c443616bcdae65058813eb",
+      "utf8_bytes": 3423,
+      "sha256": "29c358e114b87ecc43d401b3522f294a56b645b66d3360234578b1fc96a801a3"
+    },
+    {
+      "path": "editor/editor_builders.py",
+      "git_blob": "d9091f04636454255d7039246cadde5494e1673e",
+      "utf8_bytes": 4853,
+      "sha256": "1322d0a080723a4e56524b8cc6459d761d34c1cab2b5bd93caa43b4f0a4020fa"
+    },
+    {
+      "path": "platform/android/export/export.cpp",
+      "git_blob": "520eeb6b2d3b53aa2fd32cbdda89b6d7a667154f",
+      "utf8_bytes": 5754,
+      "sha256": "5d32db226b2b6c79c51cf084a0ef757eddf71d495045a58ac2946e35cd2e764b"
+    },
+    {
+      "path": "editor/export/editor_export.cpp",
+      "git_blob": "1d10838a9c8f5a988f20de650893115e7b7a854e",
+      "utf8_bytes": 19253,
+      "sha256": "8b0174fd8066604cd03f852a481172a0948e8de73fb579f128ee008556d7ad21"
+    },
+    {
+      "path": "platform/android/export/export_plugin.cpp",
+      "git_blob": "a727fabe76c84cacacf6ea1bce349e1b4d5d2e8a",
+      "utf8_bytes": 177365,
+      "sha256": "b00c8a24eeedff494441a9220270458c5d49261be78ae57a3473445c03aa07f8"
+    },
+    {
+      "path": "editor/file_system/editor_paths.cpp",
+      "git_blob": "2738dd04fb7e31dea9c58ff617c6bea89aca6216",
+      "utf8_bytes": 10547,
+      "sha256": "ea92a8e0884692e44933d6ec7b0b2782c18edaf78de19de2799bb88f23bb5586"
+    }
+  ]
+}

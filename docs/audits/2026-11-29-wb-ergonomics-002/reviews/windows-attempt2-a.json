@@ -1,0 +1,668 @@
+{
+  "schema": "wb002-independent-final-windows-attempt2-review-v1",
+  "source": {
+    "application": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+  },
+  "original": {
+    "run_id": 46286482159,
+    "run_attempt": 2,
+    "job_id": 141445515679,
+    "artifact_id": 15324685569,
+    "archive_bytes": 6785775,
+    "archive_sha256": "d235a38ab32eba1bd55baff1d2d60f4611d041656d36ca9969f9a139cf19c6bb",
+    "qualification_bytes": 1207147,
+    "qualification_sha256": "266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81"
+  },
+  "prospective_replication": {
+    "registration_commit": "38a5e54aeb25095979da938da0b5e248a7cf1007",
+    "registration_blob": "0b01c8b86c22d2adb13ab35a0d705cfa21dacc54",
+    "sha256": "d21ffc2d8bb6e43e48c7ae12e4f6dcec7753d31d0959131c5a8e389c7e2c68d2",
+    "single_dispatch_utc": "2026-11-29T18:19:26Z",
+    "source_protocol_timeouts_unchanged": true,
+    "no_case_stitching": true
+  },
+  "relay": {
+    "run_id": 46297250143,
+    "job_id": 141453910036,
+    "commit": "589a60eec225855ea023c62bd76966504192b5ab",
+    "reader_blob": "995ea3f8512d24991619e1ecc07b26e029c13a5a",
+    "reader_sha256": "000fe0590e066e54f7369b7e06c083a0c246455b6d52d409b3ce7966e6802a13",
+    "request_sha256": "f61aaecb470dcffdfb3ee012f18a7e2c9d6dc052579d5cbbbb921919ae652629",
+    "archive_members": 114,
+    "indexed_evidence_files": 109,
+    "indexed_pngs": 63,
+    "original_case_summary_replays": 25,
+    "original_restart_reader_replays": 2,
+    "native_source_inputs_checked": 119
+  },
+  "independent_review": {
+    "selected_original_files_reconstructed_and_sha_verified": 12,
+    "selected_original_bytes": 2013283,
+    "committed_script_contents_independently_fetched_and_sha_verified": 24,
+    "population_order_checked_against_exact_committed_CASES": true,
+    "all_original_process_exit_codes_zero": true,
+    "all_original_outer_timeout_flags_false": true,
+    "all_log_identity_entries_checked": true,
+    "all_graphical_argv_and_persistent_scope_checked": true,
+    "engine_runtime_identities_equal_original_frozen421": true,
+    "no_local_engine_or_payload_download": true,
+    "all25_relay_case_records_matched_original_counts_argv_logs_and_source": true,
+    "qualification_reader_sha256": "9dfc17d6ce0d070168d673541f71f54b42ba727b19832f64a1ead317ad032ace"
+  },
+  "results": {
+    "cases": 25,
+    "checks": 4416,
+    "source_scripts_verified": 24,
+    "files_indexed": 109,
+    "pngs": 63,
+    "camera": {
+      "checks": 1728,
+      "cold_admission_ms": 49322,
+      "cold_limit_ms": 600000,
+      "subsequent_wait_count": 20,
+      "subsequent_max_ms": 1542,
+      "native_readbacks": 6,
+      "mounted_geometry": 11,
+      "root_stretch_hover": 6,
+      "distinct_physics_steps": [
+        1,
+        3,
+        6,
+        8,
+        10,
+        11,
+        14,
+        16,
+        18,
+        20,
+        22,
+        25
+      ]
+    },
+    "liquid": {
+      "checks": 345,
+      "popups": 14,
+      "actual_pressed_callbacks": 47,
+      "atomic_openers": 14,
+      "atomic_send_span_usec": [
+        1532,
+        3003
+      ],
+      "native_sides": [
+        512,
+        2048
+      ],
+      "cold_admission_ms": 43090
+    },
+    "canvas": {
+      "checks": [
+        199,
+        37
+      ],
+      "writer_pid": 3404,
+      "reader_pid": 6836,
+      "sha256": "cbc5d07bd8b62a4c3220770e3846867c15d87f2d1509788061542b3cd9123f60",
+      "bytes": 1288,
+      "native_readback": true,
+      "missing_corrupt_refusals": true
+    },
+    "preferences": {
+      "checks": [
+        35,
+        33
+      ],
+      "writer_pid": 3684,
+      "reader_pid": 6216,
+      "sha256": "1d7658ba8353d1b6778700d8daceafffa86095470f393c3e8c7779288090fc45",
+      "bytes": 346,
+      "reader_setters": 0,
+      "automatic_startup": true,
+      "unchanged_native_camera_authored": true
+    },
+    "deferred": {
+      "checks": 49,
+      "whole_process_seconds": 41.422000000000025,
+      "terminal_statuses": [
+        "completed",
+        "refused",
+        "cancelled",
+        "invalidated",
+        "refused",
+        "cancelled"
+      ],
+      "native_completed_and_native_refused": true,
+      "initial_wait_elapsed_unavailable": true,
+      "source_fixture_unchanged": true
+    },
+    "persistent": {
+      "travel_checks": 299,
+      "ramcache_checks": 172,
+      "write_graphical": true,
+      "travel_cache_off": true,
+      "native_manifest_authoring_stable": true
+    }
+  },
+  "runtime": {
+    "godot/addons/cybersand_native/runtime-provenance.json": {
+      "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "bytes": 6901760,
+      "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+      "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "unchanged_source_inputs": 115
+    },
+    "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+      "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "bytes": 9987072,
+      "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+      "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "unchanged_source_inputs": 4
+    }
+  },
+  "engine": {
+    "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "original_case_rows": [
+    {
+      "name": "numeric-focus",
+      "passed": true,
+      "checks": 29,
+      "process_id": 4848,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 3.032000000000039,
+      "script": "godot/tests/test_workbench_numeric_focus.gd",
+      "script_sha256": "edd03fe1543db3d3b12f8d4f60fe6bd1745308eefcee7421b37af5dfe64da759",
+      "log_sha256": "6f5de51557b6f92abaf55d0223a0f7aff936a972b8456e5c360027bd239707a0"
+    },
+    {
+      "name": "input-camera",
+      "passed": true,
+      "checks": 80,
+      "process_id": 7092,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 82.07799999999997,
+      "script": "godot/tests/test_workbench_input_ergonomics.gd",
+      "script_sha256": "2f74c4bc0457cf7e5752b3c809ae74284b785f5a61ee12a4785de0cc3a3d79ad",
+      "log_sha256": "bfa70cb2435e86d6d17aab5f313d291c268cd7c5c9d1523e2af2782dfa1105ac"
+    },
+    {
+      "name": "native-pixel-camera",
+      "passed": true,
+      "checks": 1728,
+      "process_id": 4808,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 70.48500000000001,
+      "script": "godot/tests/test_native_pixel_camera.gd",
+      "script_sha256": "9c8189614f31ded84e2d504dc83a1bfce5b2cf0c071adaeb68b3e53f02b4d267",
+      "log_sha256": "2d9038aca3624bc9ed6fd1dacc5c5aa1a6a7a71ce8c81ebd599e3f1bb9039f61"
+    },
+    {
+      "name": "observation-lab",
+      "passed": true,
+      "checks": 60,
+      "process_id": 8112,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 76.34400000000005,
+      "script": "godot/tests/test_workbench_observation_lab.gd",
+      "script_sha256": "f0c60afa7e04fc908c3ad682eb9058ee543f0c04f5bd9158120c02f49eb8d759",
+      "log_sha256": "67e3b20cc14d2dfd1f3eaddeb97270c19bb101dda2c778f4cf12ec6007e2c1f8"
+    },
+    {
+      "name": "commands",
+      "passed": true,
+      "checks": 108,
+      "process_id": 5784,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 53.73400000000004,
+      "script": "godot/tests/test_workbench_commands.gd",
+      "script_sha256": "afecbc4ee4eb9cb8eb92a492b947abc66b0588d6af7539e13d54c05c39f6b182",
+      "log_sha256": "2dec3acefbb3ae6fc84afc1c3ed61aff855d3ccc7e8642950901cbfc2b040371"
+    },
+    {
+      "name": "observation-capture",
+      "passed": true,
+      "checks": 20,
+      "process_id": 524,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 2.155999999999949,
+      "script": "godot/tests/test_workbench_observation_capture.gd",
+      "script_sha256": "ceb2a1e1860154ee1f62de74343f77106fcda016bf8f8176c7f77bd12f51b472",
+      "log_sha256": "f9ea0b5787f0c1149b232d4dceea5267177922e616bdf2a4e0bbfc7d4edb398d"
+    },
+    {
+      "name": "professional-workspace",
+      "passed": true,
+      "checks": 202,
+      "process_id": 6828,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 139.21899999999994,
+      "script": "godot/tests/test_workbench_professional_workspace.gd",
+      "script_sha256": "1a607f1a651df3c50657a611e76e4088f700f9e9295d037c86540150d276c940",
+      "log_sha256": "1a7b5ce0d007a5c100601afd546a518cacd2c6a6775fd64bb8560f3a09132f2f"
+    },
+    {
+      "name": "preferences-seed",
+      "passed": true,
+      "checks": 35,
+      "process_id": 3684,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 44.625,
+      "script": "godot/tests/test_workbench_preferences_restart.gd",
+      "script_sha256": "b907c2d3d04525bb0fcc880684c3ddeb94d3dc180dc48bcbec8ecbdfc65cc4c7",
+      "log_sha256": "e3e22d9124ce9677b9d1cd8d5c8449e84a330203a418b3a76a4eb6b2e14bc9b3"
+    },
+    {
+      "name": "preferences-reopen",
+      "passed": true,
+      "checks": 33,
+      "process_id": 6216,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 7.75,
+      "script": "godot/tests/test_workbench_preferences_restart.gd",
+      "script_sha256": "b907c2d3d04525bb0fcc880684c3ddeb94d3dc180dc48bcbec8ecbdfc65cc4c7",
+      "log_sha256": "ec1d6d80f11d5419e47de36ba854329da3d45cdce125d870deca21e07ef88885"
+    },
+    {
+      "name": "liquid-edges",
+      "passed": true,
+      "checks": 345,
+      "process_id": 7740,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 114.29700000000003,
+      "script": "godot/tests/test_workbench_liquid_edges.gd",
+      "script_sha256": "d6804339b946c757246c6f12bd9156c91428af6675fa6e077b26c85e702348f2",
+      "log_sha256": "aba9ede3675fd98731391ddc52f0f87009195ac9373baf68483033bf78d88c91"
+    },
+    {
+      "name": "workspace-layout",
+      "passed": true,
+      "checks": 79,
+      "process_id": 5340,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 90.5150000000001,
+      "script": "godot/tests/test_workbench_workspace_layout.gd",
+      "script_sha256": "0d2c36891a27d6f2e1071e3c134a2bc238c9a7330dc86e121ea0d269dc22b590",
+      "log_sha256": "ad7d475cdce14f16cea4335dde185ccecef3cf5983ad6ec2c9a29978b0b6ed7c"
+    },
+    {
+      "name": "netgraph-modes",
+      "passed": true,
+      "checks": 154,
+      "process_id": 7156,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 2.453000000000202,
+      "script": "godot/tests/test_workbench_netgraph_modes.gd",
+      "script_sha256": "9d817010ad2c92096d7b8d3afcaaf60775744f927b372147ed9c750e5ab60988",
+      "log_sha256": "d489a162d0e0b54768dfc7f5902e4a22735407856de4d2a0d48019bdc9cfc21b"
+    },
+    {
+      "name": "netgraph",
+      "passed": true,
+      "checks": 161,
+      "process_id": 7612,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 2.734000000000151,
+      "script": "godot/tests/test_workbench_netgraph.gd",
+      "script_sha256": "b72337199c743da7730adbd290188bc169bdc2315ae922937f3bce3e3eb96425",
+      "log_sha256": "bc4cfbbe4cae1852edcf4e54601a401b1ebc6aef595ccb5e7f83ab9daedce760"
+    },
+    {
+      "name": "canvas-save-load",
+      "passed": true,
+      "checks": 199,
+      "process_id": 3404,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 161.79700000000003,
+      "script": "godot/tests/test_workbench_canvas.gd",
+      "script_sha256": "327eb1d04f327721c3795b22f75afa997262e28f55a8d2f2824fa5c0400078aa",
+      "log_sha256": "05edf6f806232cd3b19eb599a30120a5ee91801e21ae9c5ec2acb0f1a00bf8e0"
+    },
+    {
+      "name": "canvas-reopen",
+      "passed": true,
+      "checks": 37,
+      "process_id": 6836,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 9.5,
+      "script": "godot/tests/test_workbench_canvas_reopen.gd",
+      "script_sha256": "258eb18c6cb3f8c63eb31b2c0283e6dc9efa9d493ca3f04f50af2c780cc45e40",
+      "log_sha256": "f815b22aa57ed2a9b26fa7f056a54293f35e95a5edcadb6f4806d6b9ac7c0087"
+    },
+    {
+      "name": "deferred-paint",
+      "passed": true,
+      "checks": 49,
+      "process_id": 6412,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 41.422000000000025,
+      "script": "godot/tests/test_workbench_deferred_paint.gd",
+      "script_sha256": "045aebeb8f740d94d3bcdd9dd1da6e0185d5b8e8fbae7041149a719e9b8731ec",
+      "log_sha256": "a2e7e5eaa9b35988ab244c4693c94d195e5baa1b2bfef3c841ee4554489583c9"
+    },
+    {
+      "name": "actor-interaction",
+      "passed": true,
+      "checks": 92,
+      "process_id": 1996,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 65.96800000000007,
+      "script": "godot/tests/test_workbench_actor_interaction.gd",
+      "script_sha256": "afc4e6200e95667a996900e878e1622a2ef10784a2d395775058284f121f6bcc",
+      "log_sha256": "3c3f782a3a4f4edd3cb2482fde7aabe85eeb587ba8e2bf3f739ed4bb3407971d"
+    },
+    {
+      "name": "actor-manipulation",
+      "passed": true,
+      "checks": 78,
+      "process_id": 2268,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 2.8589999999999236,
+      "script": "godot/tests/test_workbench_actor_manipulation.gd",
+      "script_sha256": "a69bf5c61ad5e2323580506239f2a64ea19b20a5cf634c504abc641e764ed100",
+      "log_sha256": "2664f03659fc831857f5d3304a121d0e59149643de6508dc15a8159a34949a07"
+    },
+    {
+      "name": "strata-document",
+      "passed": true,
+      "checks": 176,
+      "process_id": 2824,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 2.7029999999999745,
+      "script": "godot/tests/test_workbench_strata_document.gd",
+      "script_sha256": "ed1bfa3513810b9a282d46b779e98ac39e635072c22609e9163f31ce74c962b0",
+      "log_sha256": "faa88f599b0661a68301d6d38560edf9ea669489cfed5271e41070846b4eb378"
+    },
+    {
+      "name": "art-architecture",
+      "passed": true,
+      "checks": 85,
+      "process_id": 1976,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 50.406000000000176,
+      "script": "godot/tests/test_art_architecture_workbench.gd",
+      "script_sha256": "106d31702368d6f25d7d380e6cd27bac77035f710e750a058f59970d21d6a370",
+      "log_sha256": "60f95d8dfae920bede396866bb930694c84fbca83826c4764ad9c58d41badc5b"
+    },
+    {
+      "name": "persistent-launcher",
+      "passed": true,
+      "checks": 105,
+      "process_id": 5492,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 47.452999999999975,
+      "script": "godot/tests/test_persistent_areas_ordinary_launcher.gd",
+      "script_sha256": "ecffd39a9f10e0ad0c7844b2682afabd4d53ac6ebcdbd1bd2f802cc2d79bbf9d",
+      "log_sha256": "5c95db4132fa146d1e80fdd1e0fdea171a87f132ddf076f00e865cdee4f1d009"
+    },
+    {
+      "name": "persistent-reflow",
+      "passed": true,
+      "checks": 11,
+      "process_id": 7980,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 49,
+      "script": "godot/tests/test_workbench_persistent_reflow.gd",
+      "script_sha256": "016fd094b4ac3f95dd28dac2d197f3d363f7a27570cedbf7737c1bc6bb1f936e",
+      "log_sha256": "8e40a7fa3864f142ea0a7e77a2c2b4f2d3937d47e03dc91eb3c74340fcef8f82"
+    },
+    {
+      "name": "persistent-travel-refusal",
+      "passed": true,
+      "checks": 299,
+      "process_id": 7768,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 127.46900000000005,
+      "script": "godot/tests/test_persistent_areas_workbench.gd",
+      "script_sha256": "ad9f7246eb84bba58b317b2758677b1cf6d57b52bb53446214e872c55fe1132d",
+      "log_sha256": "8671b20d65a08f940f36b68c0c664a79753973fb99adfefd7d3a718c07cc525d"
+    },
+    {
+      "name": "ramcache-strata-boundaries",
+      "passed": true,
+      "checks": 172,
+      "process_id": 1496,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 66.31299999999987,
+      "script": "godot/tests/test_ramcache_strata_boundaries.gd",
+      "script_sha256": "b1cb1d575fc79ddc9394cd4faf2e803107b43173d2b1512f068684b85dc28974",
+      "log_sha256": "ddfd14f6167d6663dd4b467cfcb5fa1e9a3d62f0b1a15ed26b8001d7ea4dc0d6"
+    },
+    {
+      "name": "failure-containment",
+      "passed": true,
+      "checks": 79,
+      "process_id": 2908,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 38.875,
+      "script": "godot/tests/test_workbench_failure_containment.gd",
+      "script_sha256": "40ed4ec4f2fe4c87bc90f36bcfd05a02cc177c71b81406e126812d3294ac37dc",
+      "log_sha256": "e80d8beb560c46da86aa854aaa150d256722ddcf43dba5b251e12d7262d3b0e1"
+    }
+  ],
+  "independently_verified_committed_scripts": [
+    {
+      "path": "godot/tests/test_workbench_numeric_focus.gd",
+      "bytes": 6551,
+      "sha256": "edd03fe1543db3d3b12f8d4f60fe6bd1745308eefcee7421b37af5dfe64da759"
+    },
+    {
+      "path": "godot/tests/test_workbench_input_ergonomics.gd",
+      "bytes": 15829,
+      "sha256": "2f74c4bc0457cf7e5752b3c809ae74284b785f5a61ee12a4785de0cc3a3d79ad"
+    },
+    {
+      "path": "godot/tests/test_native_pixel_camera.gd",
+      "bytes": 58178,
+      "sha256": "9c8189614f31ded84e2d504dc83a1bfce5b2cf0c071adaeb68b3e53f02b4d267"
+    },
+    {
+      "path": "godot/tests/test_workbench_observation_lab.gd",
+      "bytes": 5402,
+      "sha256": "f0c60afa7e04fc908c3ad682eb9058ee543f0c04f5bd9158120c02f49eb8d759"
+    },
+    {
+      "path": "godot/tests/test_workbench_commands.gd",
+      "bytes": 10415,
+      "sha256": "afecbc4ee4eb9cb8eb92a492b947abc66b0588d6af7539e13d54c05c39f6b182"
+    },
+    {
+      "path": "godot/tests/test_workbench_observation_capture.gd",
+      "bytes": 4421,
+      "sha256": "ceb2a1e1860154ee1f62de74343f77106fcda016bf8f8176c7f77bd12f51b472"
+    },
+    {
+      "path": "godot/tests/test_workbench_professional_workspace.gd",
+      "bytes": 10626,
+      "sha256": "1a607f1a651df3c50657a611e76e4088f700f9e9295d037c86540150d276c940"
+    },
+    {
+      "path": "godot/tests/test_workbench_preferences_restart.gd",
+      "bytes": 11121,
+      "sha256": "b907c2d3d04525bb0fcc880684c3ddeb94d3dc180dc48bcbec8ecbdfc65cc4c7"
+    },
+    {
+      "path": "godot/tests/test_workbench_liquid_edges.gd",
+      "bytes": 30951,
+      "sha256": "d6804339b946c757246c6f12bd9156c91428af6675fa6e077b26c85e702348f2"
+    },
+    {
+      "path": "godot/tests/test_workbench_workspace_layout.gd",
+      "bytes": 21272,
+      "sha256": "0d2c36891a27d6f2e1071e3c134a2bc238c9a7330dc86e121ea0d269dc22b590"
+    },
+    {
+      "path": "godot/tests/test_workbench_netgraph_modes.gd",
+      "bytes": 25828,
+      "sha256": "9d817010ad2c92096d7b8d3afcaaf60775744f927b372147ed9c750e5ab60988"
+    },
+    {
+      "path": "godot/tests/test_workbench_netgraph.gd",
+      "bytes": 25861,
+      "sha256": "b72337199c743da7730adbd290188bc169bdc2315ae922937f3bce3e3eb96425"
+    },
+    {
+      "path": "godot/tests/test_workbench_canvas.gd",
+      "bytes": 25844,
+      "sha256": "327eb1d04f327721c3795b22f75afa997262e28f55a8d2f2824fa5c0400078aa"
+    },
+    {
+      "path": "godot/tests/test_workbench_canvas_reopen.gd",
+      "bytes": 5846,
+      "sha256": "258eb18c6cb3f8c63eb31b2c0283e6dc9efa9d493ca3f04f50af2c780cc45e40"
+    },
+    {
+      "path": "godot/tests/test_workbench_deferred_paint.gd",
+      "bytes": 9566,
+      "sha256": "045aebeb8f740d94d3bcdd9dd1da6e0185d5b8e8fbae7041149a719e9b8731ec"
+    },
+    {
+      "path": "godot/tests/test_workbench_actor_interaction.gd",
+      "bytes": 21685,
+      "sha256": "afc4e6200e95667a996900e878e1622a2ef10784a2d395775058284f121f6bcc"
+    },
+    {
+      "path": "godot/tests/test_workbench_actor_manipulation.gd",
+      "bytes": 17962,
+      "sha256": "a69bf5c61ad5e2323580506239f2a64ea19b20a5cf634c504abc641e764ed100"
+    },
+    {
+      "path": "godot/tests/test_workbench_strata_document.gd",
+      "bytes": 10834,
+      "sha256": "ed1bfa3513810b9a282d46b779e98ac39e635072c22609e9163f31ce74c962b0"
+    },
+    {
+      "path": "godot/tests/test_art_architecture_workbench.gd",
+      "bytes": 16666,
+      "sha256": "106d31702368d6f25d7d380e6cd27bac77035f710e750a058f59970d21d6a370"
+    },
+    {
+      "path": "godot/tests/test_persistent_areas_ordinary_launcher.gd",
+      "bytes": 12878,
+      "sha256": "ecffd39a9f10e0ad0c7844b2682afabd4d53ac6ebcdbd1bd2f802cc2d79bbf9d"
+    },
+    {
+      "path": "godot/tests/test_workbench_persistent_reflow.gd",
+      "bytes": 4479,
+      "sha256": "016fd094b4ac3f95dd28dac2d197f3d363f7a27570cedbf7737c1bc6bb1f936e"
+    },
+    {
+      "path": "godot/tests/test_persistent_areas_workbench.gd",
+      "bytes": 40010,
+      "sha256": "ad9f7246eb84bba58b317b2758677b1cf6d57b52bb53446214e872c55fe1132d"
+    },
+    {
+      "path": "godot/tests/test_ramcache_strata_boundaries.gd",
+      "bytes": 4830,
+      "sha256": "b1cb1d575fc79ddc9394cd4faf2e803107b43173d2b1512f068684b85dc28974"
+    },
+    {
+      "path": "godot/tests/test_workbench_failure_containment.gd",
+      "bytes": 12061,
+      "sha256": "40ed4ec4f2fe4c87bc90f36bcfd05a02cc177c71b81406e126812d3294ac37dc"
+    }
+  ],
+  "selected_original_files": [
+    {
+      "path": "qualification.json",
+      "bytes": 1207147,
+      "sha256": "266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81"
+    },
+    {
+      "path": "deferred-paint/process.log",
+      "bytes": 2182,
+      "sha256": "a2e7e5eaa9b35988ab244c4693c94d195e5baa1b2bfef3c841ee4554489583c9"
+    },
+    {
+      "path": "professional-workspace/workspace-layout.json",
+      "bytes": 3620,
+      "sha256": "297f04b6b837fcec53b26b89aa36357e65ded8e6e381d655e2c3e9de56c3f77f"
+    },
+    {
+      "path": "professional-workspace/workspace-after-normal.png",
+      "bytes": 114159,
+      "sha256": "c07fbfb57a56dabe014c0260ad2cb6beeed6364331666e6684ca2be04b577e82"
+    },
+    {
+      "path": "professional-workspace/workspace-after-1280.png",
+      "bytes": 107260,
+      "sha256": "baeda21d72e624783f8fb60deee7c4898135ec4e2ed20ecddc87f36683199346"
+    },
+    {
+      "path": "professional-workspace/workspace-after-compact.png",
+      "bytes": 104315,
+      "sha256": "76c23b194ce882f2632cc5e85a76edcc0ce0e86072f681e56ebb9400b82989fe"
+    },
+    {
+      "path": "professional-workspace/workspace-professional-creative.png",
+      "bytes": 96149,
+      "sha256": "9083e5f0271c1d1c1db3f9fe7213467dc7821cd6e345617633c5d44f87d96905"
+    },
+    {
+      "path": "professional-workspace/workspace-professional-architecture-960.png",
+      "bytes": 107717,
+      "sha256": "923887972bfb2689814f87a982a43ccdf09e22283c7f1a7ab43e7bb46af9e3a2"
+    },
+    {
+      "path": "professional-workspace/workspace-professional-diagnostics.png",
+      "bytes": 126162,
+      "sha256": "5245b4d3436c9a25055993ba32da7bf73d3f7eba31b232569d84b0927130752e"
+    },
+    {
+      "path": "netgraph-modes/netgraph-mode-compact.png",
+      "bytes": 8863,
+      "sha256": "04eeab35ddaf410c3f4e5c5a2d648a24c74325f1c33e7e534c590cf81c1141ca"
+    },
+    {
+      "path": "netgraph-modes/netgraph-mode-laboratory-ui150.png",
+      "bytes": 18880,
+      "sha256": "a0bd6c2ef9e06cf2825775f35e70529b8ec782cf8bf589bf82ff1341632923fc"
+    },
+    {
+      "path": "observation-lab/observation-lab.png",
+      "bytes": 116829,
+      "sha256": "1e9c7c99eb545b6afcdda6c1bab44d209f83bcae32dcec9eff45e51d04e8b584"
+    }
+  ],
+  "scope": [
+    "This records actual fresh Windows graphical processes and original receipt readback. All25 cases belong to this attempt2 cohort.",
+    "The original committed qualification.run invokes whole qualification.verify after a passing population; the original graphical step completed successfully. The archive relay replays source/index/individual summaries/restarts but does not itself invoke whole verification without materialized engine/native bytes.",
+    "Original119 native-source/provenance/LFS identities and retained binary digests match frozen421. This independent remote review does not claim a fresh binary download, binary execution, or independent full payload hash.",
+    "Selected original file streams were retained and hashed before parsing. Original qualification JSON bytes are not reserialized; large Windows process-start integers are not replaced by imprecise numeric copies.",
+    "All24 unique executed GDScript files were fetched from Git421 and independently SHA256 matched, including the unchanged deferred-paint fixture045aebeb8f740d94d3bcdd9dd1da6e0185d5b8e8fbae7041149a719e9b8731ec.",
+    "Deferred-paint's separate initial wait elapsed and component state remain unobserved. Successful41.422s complete process proves this run executed all6 terminal routes; it does not explain the first failed104.484s process.",
+    "Original attempt1 remains failed24/25 with2 deferred checks and no terminal outcomes; its original numerical results remain separate. No assertions,60s deferred predicate,900s outer watchdog,source,budgets or defaults changed.",
+    "1728 camera checks include actual native readback and presentation-selected Follow target. Equality to a later independently sampled live-body pose is not required.",
+    "Pointer controls were delivered through actual graphical routes, including14 popup opener/activation/callback witnesses. This is scripted-event qualification, not physical mouse, OS accessibility or human-usability certification.",
+    "Both restart chains use distinct recorded OS processes, matched original closed files and shared isolated user_data_dir. The preferences reader fixture calls zero setters; production restoration applies the settings normally.",
+    "Persistent travel executes the real write/cache-off fixture, and RAMCACHE/Strata exercises its distinct cached route with native,manifest and authoring state invariants.",
+    "These functional results do not meet numerical acceptance by themselves, qualify the final evaluator, prove sustained20-minute lifecycle, or establish owner Windows/NVIDIA behavior."
+  ]
+}

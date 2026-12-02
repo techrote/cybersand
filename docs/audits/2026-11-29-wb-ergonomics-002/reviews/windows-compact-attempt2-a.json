@@ -1,0 +1,1615 @@
+{
+  "schema": "wb002-a-independent-producer-numerical-replay-v1",
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "artifact_id": 15326105655,
+  "original_archive_sha256": "bb795f355f4ce956b91fbdc7c9d91b4bba9ca488fcc2591b8a53ee191da4b157",
+  "scope": "Independent read-only arithmetic and original-byte closure; no engine, benchmark, new window, evidence mutation or local committed-reader invocation",
+  "campaigns": {
+    "wb-windows-benchmark": {
+      "registration_sha256": "9c7ec5c25424daf5d1b06fa994d90af5d5573ad83eff2e728289dcfa2d6cd706",
+      "summary_sha256": "39163a5ca61a722766e8587e8a44f3b4e261ce1d005861eb18e625408603557e",
+      "arm_count": 17,
+      "source_input_count": 560,
+      "source_manifest_sha256": "351a8f7a65f22246fe667e0ed80bbf4fe3c1c3f70840f8ae836787acc0f428a1",
+      "arrays": [
+        {
+          "arm": "ordinary-pair1-off",
+          "array": "frame_intervals_ms",
+          "count": 132,
+          "canonical_sha256": "417d40dc60c6b6acdebff58eef9fc11d4c496521a35d2afcfbb0434b77190fa0"
+        },
+        {
+          "arm": "ordinary-pair1-off",
+          "array": "observer_history_start_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "ordinary-pair1-off",
+          "array": "observer_history_end_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "ordinary-pair1-on",
+          "array": "frame_intervals_ms",
+          "count": 135,
+          "canonical_sha256": "a6ef8aa138356cac3a6753b254f2ccdce1cb86dbf5292a593c6e402473c00d73"
+        },
+        {
+          "arm": "ordinary-pair1-on",
+          "array": "observer_history_start_usec",
+          "count": 96,
+          "canonical_sha256": "b901a7a352710eaf8a770717c3d97ec0abffe92439fe50ad28615cee35cf73fa"
+        },
+        {
+          "arm": "ordinary-pair1-on",
+          "array": "observer_history_end_usec",
+          "count": 96,
+          "canonical_sha256": "04f1d6570ae3fcc6151f56da71841c7659452a51edfee438b3e62471d2d866d3"
+        },
+        {
+          "arm": "actors-pair1-on",
+          "array": "frame_intervals_ms",
+          "count": 85,
+          "canonical_sha256": "ad9fb97a33f98f816be2ad611068a18364444b8c39e5e04b60bb2ccc233c9a9e"
+        },
+        {
+          "arm": "actors-pair1-on",
+          "array": "observer_history_start_usec",
+          "count": 96,
+          "canonical_sha256": "4ee9c0e371e9b84d15b54f43cb7f145dc58d1301f2ee0f809c1c33408fd4c882"
+        },
+        {
+          "arm": "actors-pair1-on",
+          "array": "observer_history_end_usec",
+          "count": 96,
+          "canonical_sha256": "5ca0913c176802d8ddda466a9e07c2d121c9886243233ad9ad2566e65e4187fe"
+        },
+        {
+          "arm": "actors-pair1-off",
+          "array": "frame_intervals_ms",
+          "count": 90,
+          "canonical_sha256": "2b568e5b47946eda1f31dc1bb46632a0a8b26bd17c00eb699abcdc5f85ff4924"
+        },
+        {
+          "arm": "actors-pair1-off",
+          "array": "observer_history_start_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "actors-pair1-off",
+          "array": "observer_history_end_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "ordinary-pair2-on",
+          "array": "frame_intervals_ms",
+          "count": 137,
+          "canonical_sha256": "48f486ff47d935bfeff3205ffc1bd41a43bc4bf7d9565391b793c885e2c17280"
+        },
+        {
+          "arm": "ordinary-pair2-on",
+          "array": "observer_history_start_usec",
+          "count": 96,
+          "canonical_sha256": "8d0c6bde1a76460c0299d4f40b4e00772fef4a446c5f5d39ba339fe9369de074"
+        },
+        {
+          "arm": "ordinary-pair2-on",
+          "array": "observer_history_end_usec",
+          "count": 96,
+          "canonical_sha256": "5ef13c6d518110282d507b220ee8a7588b08c1df20c6be5a37f46465d4d66dc6"
+        },
+        {
+          "arm": "ordinary-pair2-off",
+          "array": "frame_intervals_ms",
+          "count": 146,
+          "canonical_sha256": "2c0cba562ab8b0abaccd4b277729dbfdb5bf359f629ec02d6d0c24c96a0f84fa"
+        },
+        {
+          "arm": "ordinary-pair2-off",
+          "array": "observer_history_start_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "ordinary-pair2-off",
+          "array": "observer_history_end_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "actors-pair2-off",
+          "array": "frame_intervals_ms",
+          "count": 93,
+          "canonical_sha256": "d16745fe8707f64801814d63a00ae5bee6c625368350d26f2149ab1b87f936f2"
+        },
+        {
+          "arm": "actors-pair2-off",
+          "array": "observer_history_start_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "actors-pair2-off",
+          "array": "observer_history_end_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "actors-pair2-on",
+          "array": "frame_intervals_ms",
+          "count": 96,
+          "canonical_sha256": "430140f28d80d952ac600408c4408336640156913be2abd6c390be522794bdca"
+        },
+        {
+          "arm": "actors-pair2-on",
+          "array": "observer_history_start_usec",
+          "count": 96,
+          "canonical_sha256": "7d1f76dd1b9aa1e10d86b30c281342bb69bab3c2f5ef56b0c631d1b9d4626f15"
+        },
+        {
+          "arm": "actors-pair2-on",
+          "array": "observer_history_end_usec",
+          "count": 96,
+          "canonical_sha256": "284183634ee95fb2d03af36f1e1ada026f3b7ff546243770e4a307e02ad0ade0"
+        },
+        {
+          "arm": "ordinary-pair3-off",
+          "array": "frame_intervals_ms",
+          "count": 137,
+          "canonical_sha256": "e8b2657cd764a41b7d9380598473594ea74295466882195bec8e060cd98a2eae"
+        },
+        {
+          "arm": "ordinary-pair3-off",
+          "array": "observer_history_start_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "ordinary-pair3-off",
+          "array": "observer_history_end_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "ordinary-pair3-on",
+          "array": "frame_intervals_ms",
+          "count": 140,
+          "canonical_sha256": "57fb096d5365cdf991a6544814b5823c2eb0f66d3dbd884c7977b3d34b7e7082"
+        },
+        {
+          "arm": "ordinary-pair3-on",
+          "array": "observer_history_start_usec",
+          "count": 96,
+          "canonical_sha256": "e7c8b113f2f5ee305b634ce45cfe5a02e101a91f8628e98a7b65c183e74022bd"
+        },
+        {
+          "arm": "ordinary-pair3-on",
+          "array": "observer_history_end_usec",
+          "count": 96,
+          "canonical_sha256": "0fbe026f69238ccd291a061176c9d1d5ad5ffdfd3ef386a9e4587b79e6145626"
+        },
+        {
+          "arm": "actors-pair3-on",
+          "array": "frame_intervals_ms",
+          "count": 91,
+          "canonical_sha256": "a3e6c0e19e4fca6dd98b341bf61af3a88472858aca1052f2697edfcac78682d2"
+        },
+        {
+          "arm": "actors-pair3-on",
+          "array": "observer_history_start_usec",
+          "count": 96,
+          "canonical_sha256": "1f3b71efa5f9fbaaa7bf57bbeee6ce5a438127ad0d54dc26904604bacb653750"
+        },
+        {
+          "arm": "actors-pair3-on",
+          "array": "observer_history_end_usec",
+          "count": 96,
+          "canonical_sha256": "6069175b15ecf236ab47c574e4ab07ec3bd6fe42c4ba7284a03b61b3808ba8ec"
+        },
+        {
+          "arm": "actors-pair3-off",
+          "array": "frame_intervals_ms",
+          "count": 89,
+          "canonical_sha256": "cac3b5dc16e9972e7dc1a4399f75c7d235eaf4d3ffad6e27b940c3b1dad8217d"
+        },
+        {
+          "arm": "actors-pair3-off",
+          "array": "observer_history_start_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "actors-pair3-off",
+          "array": "observer_history_end_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "ordinary-pair4-on",
+          "array": "frame_intervals_ms",
+          "count": 135,
+          "canonical_sha256": "f333361c73f5022e28118099001abeedf34e94978c6301fe7c4950dd7f6b1258"
+        },
+        {
+          "arm": "ordinary-pair4-on",
+          "array": "observer_history_start_usec",
+          "count": 96,
+          "canonical_sha256": "9d1476027db1dae91e0c7551552d6998aa17dc47ea5cfc61542a9f0d03e1b3a8"
+        },
+        {
+          "arm": "ordinary-pair4-on",
+          "array": "observer_history_end_usec",
+          "count": 96,
+          "canonical_sha256": "d66a8d4d58182549eaf1a33fa8a970f441924737a23c828999fbd2b3f4baa406"
+        },
+        {
+          "arm": "ordinary-pair4-off",
+          "array": "frame_intervals_ms",
+          "count": 130,
+          "canonical_sha256": "fe62bf7348336d9ce0e54e3d856723200d35ecff774ffa0b3385d002cf9c90c8"
+        },
+        {
+          "arm": "ordinary-pair4-off",
+          "array": "observer_history_start_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "ordinary-pair4-off",
+          "array": "observer_history_end_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "actors-pair4-off",
+          "array": "frame_intervals_ms",
+          "count": 95,
+          "canonical_sha256": "69c8af03767abb5a99c7b6af5dddb9e08723631125529f4d6e5fbeb0ace86645"
+        },
+        {
+          "arm": "actors-pair4-off",
+          "array": "observer_history_start_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "actors-pair4-off",
+          "array": "observer_history_end_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "actors-pair4-on",
+          "array": "frame_intervals_ms",
+          "count": 91,
+          "canonical_sha256": "973ee6a24045f4ce218fc776609b1246b586de0e1570b74fa467f8eeb4050cd2"
+        },
+        {
+          "arm": "actors-pair4-on",
+          "array": "observer_history_start_usec",
+          "count": 96,
+          "canonical_sha256": "48f19453e71cc14e7447f6960aabecf5b7b49d252a75395a9c7a83bab1e866ba"
+        },
+        {
+          "arm": "actors-pair4-on",
+          "array": "observer_history_end_usec",
+          "count": 96,
+          "canonical_sha256": "0fa3a883c63f40bd36bba67ddcb4f9b4bbdf0a77f5c31cf3c8310a53b6a5b4fb"
+        },
+        {
+          "arm": "separated-native2hz-on",
+          "array": "frame_intervals_ms",
+          "count": 161,
+          "canonical_sha256": "7570673fbb361dc466aba09582c04d11aa460cae7cff79e7c8f98d9a99c65795"
+        },
+        {
+          "arm": "separated-native2hz-on",
+          "array": "observer_history_start_usec",
+          "count": 96,
+          "canonical_sha256": "751536a66e0aea127204c65386b36bf94998092a30407ab05c208bcafc1ffad3"
+        },
+        {
+          "arm": "separated-native2hz-on",
+          "array": "observer_history_end_usec",
+          "count": 96,
+          "canonical_sha256": "a8d635bd736c7e9fd6a105192022e4a25c84525a8237ff12280d00eed977d627"
+        }
+      ],
+      "arm_proofs": [
+        {
+          "id": "ordinary-pair1-off",
+          "process_pid": 1624,
+          "process_seconds": 112.625,
+          "measurement_seconds": 12.047976,
+          "native_delta": 722,
+          "history_start": 0,
+          "history_end": 0,
+          "receipt_sha256": "42c45026eb1bff18ab74050f1273b92117296a75009fda815ab8b7325ce8d1cb",
+          "measurement_sha256": "60a4892f954862936cb22a7e7e9aa426bffc9a18409d78ae996f87b8cebe2534",
+          "observer_ms_per_callback": 0,
+          "budget_pass": true,
+          "frame_p50_ms": 95.08500000000001,
+          "frame_p95_ms": 97.6068,
+          "frame_p99_ms": 109.03900999999998,
+          "frame_max_ms": 151.193,
+          "callbacks": 132,
+          "regions": {
+            "processing": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "sampling": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "presentation": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "draw": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            }
+          }
+        },
+        {
+          "id": "ordinary-pair1-on",
+          "process_pid": 5668,
+          "process_seconds": 112.10899999999992,
+          "measurement_seconds": 12.056563,
+          "native_delta": 710,
+          "history_start": 96,
+          "history_end": 96,
+          "receipt_sha256": "2c84693066e5d25d1f344cc05d6141df58a46a1f8cf4ef320453bdb18a51dfe3",
+          "measurement_sha256": "06925f711abd30e530485bca2701078a7859c3a8e4fccf3abd0c2222ef7809fe",
+          "observer_ms_per_callback": 0.10888148148148148,
+          "budget_pass": true,
+          "frame_p50_ms": 88.19,
+          "frame_p95_ms": 159.3513,
+          "frame_p99_ms": 168.0651,
+          "frame_max_ms": 176.038,
+          "callbacks": 135,
+          "regions": {
+            "processing": {
+              "total_usec": 10773,
+              "calls": 135,
+              "usec_per_callback": 79.8,
+              "usec_per_call": 79.8
+            },
+            "sampling": {
+              "total_usec": 4555,
+              "calls": 45,
+              "usec_per_callback": 33.74074074074074,
+              "usec_per_call": 101.22222222222223
+            },
+            "presentation": {
+              "total_usec": 5018,
+              "calls": 12,
+              "usec_per_callback": 37.17037037037037,
+              "usec_per_call": 418.1666666666667
+            },
+            "draw": {
+              "total_usec": 3926,
+              "calls": 12,
+              "usec_per_callback": 29.081481481481482,
+              "usec_per_call": 327.1666666666667
+            }
+          }
+        },
+        {
+          "id": "actors-pair1-on",
+          "process_pid": 6996,
+          "process_seconds": 124.40599999999995,
+          "measurement_seconds": 12.038785,
+          "native_delta": 159,
+          "history_start": 96,
+          "history_end": 96,
+          "receipt_sha256": "04d5af52035f24fe27fa30e111652c13362d3e54c147bba0dd94dc3afd946bff",
+          "measurement_sha256": "15d93e92d3b8b03943d140ea9954fb442047abfb4b46f09772ed2fe14313c882",
+          "observer_ms_per_callback": 0.15334117647058823,
+          "budget_pass": true,
+          "frame_p50_ms": 142.653,
+          "frame_p95_ms": 234.3729999999999,
+          "frame_p99_ms": 281.05843999999956,
+          "frame_max_ms": 384.47,
+          "callbacks": 85,
+          "regions": {
+            "processing": {
+              "total_usec": 10418,
+              "calls": 85,
+              "usec_per_callback": 122.56470588235294,
+              "usec_per_call": 122.56470588235294
+            },
+            "sampling": {
+              "total_usec": 4612,
+              "calls": 41,
+              "usec_per_callback": 54.258823529411764,
+              "usec_per_call": 112.48780487804878
+            },
+            "presentation": {
+              "total_usec": 5020,
+              "calls": 11,
+              "usec_per_callback": 59.05882352941177,
+              "usec_per_call": 456.3636363636364
+            },
+            "draw": {
+              "total_usec": 2616,
+              "calls": 11,
+              "usec_per_callback": 30.776470588235295,
+              "usec_per_call": 237.8181818181818
+            }
+          }
+        },
+        {
+          "id": "actors-pair1-off",
+          "process_pid": 6860,
+          "process_seconds": 132.95299999999997,
+          "measurement_seconds": 12.022362,
+          "native_delta": 127,
+          "history_start": 0,
+          "history_end": 0,
+          "receipt_sha256": "649d4fda63790cc4f49377eda4420977af7df14574ba2dc192126217f9a2dd25",
+          "measurement_sha256": "f79298ca11d54a9bab7bc5080801a7c2a97bd204c974c1ae623c745a080f79c6",
+          "observer_ms_per_callback": 0,
+          "budget_pass": true,
+          "frame_p50_ms": 131.63049999999998,
+          "frame_p95_ms": 148.85465,
+          "frame_p99_ms": 168.18437999999995,
+          "frame_max_ms": 243.886,
+          "callbacks": 90,
+          "regions": {
+            "processing": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "sampling": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "presentation": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "draw": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            }
+          }
+        },
+        {
+          "id": "ordinary-pair2-on",
+          "process_pid": 6872,
+          "process_seconds": 125.25,
+          "measurement_seconds": 12.091246,
+          "native_delta": 724,
+          "history_start": 96,
+          "history_end": 96,
+          "receipt_sha256": "92719d0d9bce1454a3d0577380f4d90bee855508201c4071d5a3c1185848aa43",
+          "measurement_sha256": "b88ad0e9be9b678548cd9cbc46afe7e0c8c04fdedd4df0d99b6692f10f06ef8c",
+          "observer_ms_per_callback": 0.10664233576642336,
+          "budget_pass": true,
+          "frame_p50_ms": 92.015,
+          "frame_p95_ms": 150.0622,
+          "frame_p99_ms": 165.22264,
+          "frame_max_ms": 166.679,
+          "callbacks": 137,
+          "regions": {
+            "processing": {
+              "total_usec": 10855,
+              "calls": 137,
+              "usec_per_callback": 79.23357664233576,
+              "usec_per_call": 79.23357664233576
+            },
+            "sampling": {
+              "total_usec": 4522,
+              "calls": 46,
+              "usec_per_callback": 33.00729927007299,
+              "usec_per_call": 98.30434782608695
+            },
+            "presentation": {
+              "total_usec": 5147,
+              "calls": 12,
+              "usec_per_callback": 37.56934306569343,
+              "usec_per_call": 428.9166666666667
+            },
+            "draw": {
+              "total_usec": 3755,
+              "calls": 12,
+              "usec_per_callback": 27.40875912408759,
+              "usec_per_call": 312.9166666666667
+            }
+          }
+        },
+        {
+          "id": "ordinary-pair2-off",
+          "process_pid": 5080,
+          "process_seconds": 118.04700000000003,
+          "measurement_seconds": 12.066632,
+          "native_delta": 727,
+          "history_start": 0,
+          "history_end": 0,
+          "receipt_sha256": "491678aa17ff2b627b13c74fe88745ef1f9edbf2bf0141c5db1cd97189a796c9",
+          "measurement_sha256": "f04bde1a0504f124dc3e9578eae9b9e2014d539521c8ddc1e6139da1274cfdc0",
+          "observer_ms_per_callback": 0,
+          "budget_pass": true,
+          "frame_p50_ms": 80.625,
+          "frame_p95_ms": 96.91874999999999,
+          "frame_p99_ms": 149.28310000000002,
+          "frame_max_ms": 161.284,
+          "callbacks": 146,
+          "regions": {
+            "processing": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "sampling": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "presentation": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "draw": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            }
+          }
+        },
+        {
+          "id": "actors-pair2-off",
+          "process_pid": 4896,
+          "process_seconds": 111.76600000000008,
+          "measurement_seconds": 12.026054,
+          "native_delta": 146,
+          "history_start": 0,
+          "history_end": 0,
+          "receipt_sha256": "1964882880fb66ad2a857998a04f199ac908f2e59c8bad71553d14f2b927f45b",
+          "measurement_sha256": "6736378cce1501e4dd4be41622a2d7c07a6a0fbe3b9fd88b2592d57482a07445",
+          "observer_ms_per_callback": 0,
+          "budget_pass": true,
+          "frame_p50_ms": 128.928,
+          "frame_p95_ms": 148.4302,
+          "frame_p99_ms": 244.50191999999996,
+          "frame_max_ms": 259.75,
+          "callbacks": 93,
+          "regions": {
+            "processing": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "sampling": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "presentation": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "draw": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            }
+          }
+        },
+        {
+          "id": "actors-pair2-on",
+          "process_pid": 3100,
+          "process_seconds": 113.54700000000003,
+          "measurement_seconds": 12.108933,
+          "native_delta": 131,
+          "history_start": 96,
+          "history_end": 96,
+          "receipt_sha256": "ddb532463b562d96ecb0a04f49126cef388666384a5c7e5ead53d93a08442deb",
+          "measurement_sha256": "0fd84eb2f73f52ea3e1f7f5659a8bec6b2fe1ad60125b908de7e57ffa80c1061",
+          "observer_ms_per_callback": 0.12818749999999998,
+          "budget_pass": true,
+          "frame_p50_ms": 126.65950000000001,
+          "frame_p95_ms": 208.368,
+          "frame_p99_ms": 261.0931499999997,
+          "frame_max_ms": 354.462,
+          "callbacks": 96,
+          "regions": {
+            "processing": {
+              "total_usec": 10129,
+              "calls": 96,
+              "usec_per_callback": 105.51041666666667,
+              "usec_per_call": 105.51041666666667
+            },
+            "sampling": {
+              "total_usec": 4205,
+              "calls": 45,
+              "usec_per_callback": 43.802083333333336,
+              "usec_per_call": 93.44444444444444
+            },
+            "presentation": {
+              "total_usec": 5083,
+              "calls": 12,
+              "usec_per_callback": 52.947916666666664,
+              "usec_per_call": 423.5833333333333
+            },
+            "draw": {
+              "total_usec": 2177,
+              "calls": 12,
+              "usec_per_callback": 22.677083333333332,
+              "usec_per_call": 181.41666666666666
+            }
+          }
+        },
+        {
+          "id": "ordinary-pair3-off",
+          "process_pid": 7932,
+          "process_seconds": 111.57799999999997,
+          "measurement_seconds": 12.035989,
+          "native_delta": 722,
+          "history_start": 0,
+          "history_end": 0,
+          "receipt_sha256": "67bdb79225dbe8af5e745ebcefd7cfc5e7d25963aa4cda61690b6acb81abd2c5",
+          "measurement_sha256": "6c685679ac7aa76cafe0a6bb20ac28b2cf6d3422fc31963817bf3c81d4fb068d",
+          "observer_ms_per_callback": 0,
+          "budget_pass": true,
+          "frame_p50_ms": 92.599,
+          "frame_p95_ms": 99.2832,
+          "frame_p99_ms": 150.09883999999997,
+          "frame_max_ms": 155.255,
+          "callbacks": 137,
+          "regions": {
+            "processing": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "sampling": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "presentation": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "draw": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            }
+          }
+        },
+        {
+          "id": "ordinary-pair3-on",
+          "process_pid": 7404,
+          "process_seconds": 116.88999999999987,
+          "measurement_seconds": 12.08468,
+          "native_delta": 722,
+          "history_start": 96,
+          "history_end": 96,
+          "receipt_sha256": "f75253a31398fd97a3b842f37da1ebb85328524ede9fc1ad1dc912d0396364ea",
+          "measurement_sha256": "367ae135f6c4c10752f748d893459962267b88cec279b30dd8696f750131e1c9",
+          "observer_ms_per_callback": 0.10134285714285715,
+          "budget_pass": true,
+          "frame_p50_ms": 82.70400000000001,
+          "frame_p95_ms": 148.90130000000002,
+          "frame_p99_ms": 165.22420000000002,
+          "frame_max_ms": 168.643,
+          "callbacks": 140,
+          "regions": {
+            "processing": {
+              "total_usec": 10418,
+              "calls": 140,
+              "usec_per_callback": 74.41428571428571,
+              "usec_per_call": 74.41428571428571
+            },
+            "sampling": {
+              "total_usec": 4309,
+              "calls": 46,
+              "usec_per_callback": 30.77857142857143,
+              "usec_per_call": 93.67391304347827
+            },
+            "presentation": {
+              "total_usec": 4857,
+              "calls": 12,
+              "usec_per_callback": 34.69285714285714,
+              "usec_per_call": 404.75
+            },
+            "draw": {
+              "total_usec": 3770,
+              "calls": 12,
+              "usec_per_callback": 26.928571428571427,
+              "usec_per_call": 314.1666666666667
+            }
+          }
+        },
+        {
+          "id": "actors-pair3-on",
+          "process_pid": 3440,
+          "process_seconds": 114.11000000000013,
+          "measurement_seconds": 12.080258,
+          "native_delta": 151,
+          "history_start": 96,
+          "history_end": 96,
+          "receipt_sha256": "4c8fae30f08a43566874164fde6d87117306954e3af655443d1c202326070fcb",
+          "measurement_sha256": "06b405db6eb0d66a4fd24cf4a922525af3dc12695ab165c5b5826e99b51f32fe",
+          "observer_ms_per_callback": 0.15534065934065933,
+          "budget_pass": true,
+          "frame_p50_ms": 131.839,
+          "frame_p95_ms": 238.6005,
+          "frame_p99_ms": 257.95339999999993,
+          "frame_max_ms": 264.707,
+          "callbacks": 91,
+          "regions": {
+            "processing": {
+              "total_usec": 11372,
+              "calls": 91,
+              "usec_per_callback": 124.96703296703296,
+              "usec_per_call": 124.96703296703296
+            },
+            "sampling": {
+              "total_usec": 5119,
+              "calls": 44,
+              "usec_per_callback": 56.252747252747255,
+              "usec_per_call": 116.3409090909091
+            },
+            "presentation": {
+              "total_usec": 5386,
+              "calls": 11,
+              "usec_per_callback": 59.18681318681319,
+              "usec_per_call": 489.6363636363636
+            },
+            "draw": {
+              "total_usec": 2764,
+              "calls": 11,
+              "usec_per_callback": 30.373626373626372,
+              "usec_per_call": 251.27272727272728
+            }
+          }
+        },
+        {
+          "id": "actors-pair3-off",
+          "process_pid": 828,
+          "process_seconds": 119.5,
+          "measurement_seconds": 12.129128,
+          "native_delta": 138,
+          "history_start": 0,
+          "history_end": 0,
+          "receipt_sha256": "1bce3532e041b506d7d8ac7ac436a8dc9924f6c8d018a5e199d8d98b485d6e84",
+          "measurement_sha256": "b36a13d01dab4974a38f5a0bb5ae4dace498a14e073eda5184ace47452c27381",
+          "observer_ms_per_callback": 0,
+          "budget_pass": true,
+          "frame_p50_ms": 134.457,
+          "frame_p95_ms": 151.83859999999999,
+          "frame_p99_ms": 169.39364000000037,
+          "frame_max_ms": 244.235,
+          "callbacks": 89,
+          "regions": {
+            "processing": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "sampling": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "presentation": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "draw": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            }
+          }
+        },
+        {
+          "id": "ordinary-pair4-on",
+          "process_pid": 4660,
+          "process_seconds": 121.57799999999997,
+          "measurement_seconds": 12.021352,
+          "native_delta": 716,
+          "history_start": 96,
+          "history_end": 96,
+          "receipt_sha256": "75c5a472dae2830458438560054089e83e22dd7f02ab0ef01ae31487f148b222",
+          "measurement_sha256": "e111c701898527ad74743ed8a745a5a1e9e58f20779d58ad44cf23c507000652",
+          "observer_ms_per_callback": 0.10635555555555556,
+          "budget_pass": true,
+          "frame_p50_ms": 86.568,
+          "frame_p95_ms": 165.0678,
+          "frame_p99_ms": 176.12158,
+          "frame_max_ms": 181.483,
+          "callbacks": 135,
+          "regions": {
+            "processing": {
+              "total_usec": 10686,
+              "calls": 135,
+              "usec_per_callback": 79.15555555555555,
+              "usec_per_call": 79.15555555555555
+            },
+            "sampling": {
+              "total_usec": 4607,
+              "calls": 45,
+              "usec_per_callback": 34.12592592592593,
+              "usec_per_call": 102.37777777777778
+            },
+            "presentation": {
+              "total_usec": 4848,
+              "calls": 12,
+              "usec_per_callback": 35.91111111111111,
+              "usec_per_call": 404
+            },
+            "draw": {
+              "total_usec": 3672,
+              "calls": 12,
+              "usec_per_callback": 27.2,
+              "usec_per_call": 306
+            }
+          }
+        },
+        {
+          "id": "ordinary-pair4-off",
+          "process_pid": 1152,
+          "process_seconds": 123.84400000000005,
+          "measurement_seconds": 12.002321,
+          "native_delta": 708,
+          "history_start": 0,
+          "history_end": 0,
+          "receipt_sha256": "e0dec510289191ba859cbfd78293bce817e0d3956d74fb6b3819b041ac3545a0",
+          "measurement_sha256": "2e629f47c315d713cd723daa9c410df0970d96d735d453294719a70e4d5ae249",
+          "observer_ms_per_callback": 0,
+          "budget_pass": true,
+          "frame_p50_ms": 95.066,
+          "frame_p95_ms": 104.34004999999998,
+          "frame_p99_ms": 165.84429,
+          "frame_max_ms": 168.496,
+          "callbacks": 130,
+          "regions": {
+            "processing": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "sampling": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "presentation": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "draw": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            }
+          }
+        },
+        {
+          "id": "actors-pair4-off",
+          "process_pid": 7320,
+          "process_seconds": 118.78099999999995,
+          "measurement_seconds": 12.131107,
+          "native_delta": 138,
+          "history_start": 0,
+          "history_end": 0,
+          "receipt_sha256": "2ecab665d1c57579abd0f83053091bf107dd5493fd76700207d7df591f5b8f88",
+          "measurement_sha256": "e26e19db8eb26b991fe2198b76c20eb92cfd180444f56d95cda8d667bc86528d",
+          "observer_ms_per_callback": 0,
+          "budget_pass": true,
+          "frame_p50_ms": 124.637,
+          "frame_p95_ms": 224.8482,
+          "frame_p99_ms": 255.16370000000023,
+          "frame_max_ms": 361.003,
+          "callbacks": 95,
+          "regions": {
+            "processing": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "sampling": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "presentation": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "draw": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            }
+          }
+        },
+        {
+          "id": "actors-pair4-on",
+          "process_pid": 5944,
+          "process_seconds": 111.32799999999997,
+          "measurement_seconds": 12.095616,
+          "native_delta": 133,
+          "history_start": 96,
+          "history_end": 96,
+          "receipt_sha256": "b1583b0a761bd48f65d0ad36d3491382cd597e63a4a0e38dd271ad026cc2ec03",
+          "measurement_sha256": "0c3fb914868efafbaa384624bb04e129367b62178e99fb5528a6c7a81fb2511a",
+          "observer_ms_per_callback": 2.5371648351648353,
+          "budget_pass": false,
+          "frame_p50_ms": 130.112,
+          "frame_p95_ms": 155.7285,
+          "frame_p99_ms": 261.0452999999995,
+          "frame_max_ms": 344.955,
+          "callbacks": 91,
+          "regions": {
+            "processing": {
+              "total_usec": 11079,
+              "calls": 91,
+              "usec_per_callback": 121.74725274725274,
+              "usec_per_call": 121.74725274725274
+            },
+            "sampling": {
+              "total_usec": 4715,
+              "calls": 46,
+              "usec_per_callback": 51.81318681318681,
+              "usec_per_call": 102.5
+            },
+            "presentation": {
+              "total_usec": 5547,
+              "calls": 12,
+              "usec_per_callback": 60.956043956043956,
+              "usec_per_call": 462.25
+            },
+            "draw": {
+              "total_usec": 219803,
+              "calls": 12,
+              "usec_per_callback": 2415.4175824175823,
+              "usec_per_call": 18316.916666666668
+            }
+          }
+        },
+        {
+          "id": "separated-native2hz-on",
+          "process_pid": 3928,
+          "process_seconds": 115.07799999999997,
+          "measurement_seconds": 12.001947,
+          "native_delta": 24,
+          "history_start": 96,
+          "history_end": 96,
+          "receipt_sha256": "32db687249d9bc39887380589d78977913393c7a483d6b29e1b438c96f49fc62",
+          "measurement_sha256": "5a4f83f03fe0d7d2b04acbe62c3855dc53ba870a6ddd3cd851d8e56575dc250c",
+          "observer_ms_per_callback": 1.0500496894409936,
+          "budget_pass": false,
+          "frame_p50_ms": 69.368,
+          "frame_p95_ms": 221.578,
+          "frame_p99_ms": 226.2176,
+          "frame_max_ms": 229.405,
+          "callbacks": 161,
+          "regions": {
+            "processing": {
+              "total_usec": 10808,
+              "calls": 161,
+              "usec_per_callback": 67.1304347826087,
+              "usec_per_call": 67.1304347826087
+            },
+            "sampling": {
+              "total_usec": 4289,
+              "calls": 47,
+              "usec_per_callback": 26.63975155279503,
+              "usec_per_call": 91.25531914893617
+            },
+            "presentation": {
+              "total_usec": 5460,
+              "calls": 12,
+              "usec_per_callback": 33.91304347826087,
+              "usec_per_call": 455
+            },
+            "draw": {
+              "total_usec": 158250,
+              "calls": 12,
+              "usec_per_callback": 982.9192546583851,
+              "usec_per_call": 13187.5
+            }
+          }
+        }
+      ],
+      "paired": {
+        "ordinary": {
+          "frame_p50_overhead_percent": {
+            "values": [
+              -7.251406636167646,
+              14.127131782945735,
+              -10.685860538450731,
+              -8.939052868533448
+            ],
+            "count": 4,
+            "median": -8.095229752350548,
+            "min": -10.685860538450731,
+            "max": 14.127131782945735,
+            "descriptive_bootstrap95": [
+              -10.685860538450731,
+              14.127131782945735
+            ]
+          },
+          "frame_p95_overhead_percent": {
+            "values": [
+              63.258400029506134,
+              54.832991552202245,
+              49.976330335847386,
+              58.201764327312524
+            ],
+            "count": 4,
+            "median": 56.51737793975738,
+            "min": 49.976330335847386,
+            "max": 63.258400029506134,
+            "descriptive_bootstrap95": [
+              49.976330335847386,
+              63.258400029506134
+            ]
+          },
+          "frame_p99_overhead_percent": {
+            "values": [
+              54.13300249149366,
+              10.677390809810339,
+              10.076933306080216,
+              6.196951369263304
+            ],
+            "count": 4,
+            "median": 10.377162057945277,
+            "min": 6.196951369263304,
+            "max": 54.13300249149366,
+            "descriptive_bootstrap95": [
+              6.196951369263304,
+              54.13300249149366
+            ]
+          },
+          "native_throughput_loss_percent": {
+            "values": [
+              1.7320887256264683,
+              0.615383473081188,
+              0.4029150958072436,
+              -0.9698447090450868
+            ],
+            "count": 4,
+            "median": 0.5091492844442158,
+            "min": -0.9698447090450868,
+            "max": 1.7320887256264683,
+            "descriptive_bootstrap95": [
+              -0.9698447090450868,
+              1.7320887256264683
+            ]
+          },
+          "rss_median_delta_mib": {
+            "values": [
+              3.435546875,
+              -26.4375,
+              -11.025390625,
+              14.66015625
+            ],
+            "count": 4,
+            "median": -3.794921875,
+            "min": -26.4375,
+            "max": 14.66015625,
+            "descriptive_bootstrap95": [
+              -26.4375,
+              14.66015625
+            ]
+          },
+          "observer_values": [
+            0.10888148148148148,
+            0.10664233576642336,
+            0.10134285714285715,
+            0.10635555555555556
+          ],
+          "observer_failures": 0,
+          "pair_effects": [
+            {
+              "frame_p50_overhead_percent": -7.251406636167646,
+              "frame_p95_overhead_percent": 63.258400029506134,
+              "frame_p99_overhead_percent": 54.13300249149366,
+              "native_throughput_loss_percent": 1.7320887256264683,
+              "rss_median_delta_mib": 3.435546875
+            },
+            {
+              "frame_p50_overhead_percent": 14.127131782945735,
+              "frame_p95_overhead_percent": 54.832991552202245,
+              "frame_p99_overhead_percent": 10.677390809810339,
+              "native_throughput_loss_percent": 0.615383473081188,
+              "rss_median_delta_mib": -26.4375
+            },
+            {
+              "frame_p50_overhead_percent": -10.685860538450731,
+              "frame_p95_overhead_percent": 49.976330335847386,
+              "frame_p99_overhead_percent": 10.076933306080216,
+              "native_throughput_loss_percent": 0.4029150958072436,
+              "rss_median_delta_mib": -11.025390625
+            },
+            {
+              "frame_p50_overhead_percent": -8.939052868533448,
+              "frame_p95_overhead_percent": 58.201764327312524,
+              "frame_p99_overhead_percent": 6.196951369263304,
+              "native_throughput_loss_percent": -0.9698447090450868,
+              "rss_median_delta_mib": 14.66015625
+            }
+          ]
+        },
+        "actors": {
+          "frame_p50_overhead_percent": {
+            "values": [
+              8.373819137661865,
+              -1.7595091834201937,
+              -1.9470908915117824,
+              4.392756565064948
+            ],
+            "count": 4,
+            "median": 1.3166236908223772,
+            "min": -1.9470908915117824,
+            "max": 8.373819137661865,
+            "descriptive_bootstrap95": [
+              -1.9470908915117824,
+              8.373819137661865
+            ]
+          },
+          "frame_p95_overhead_percent": {
+            "values": [
+              57.45090932664845,
+              40.3811353754155,
+              57.140871952191354,
+              -30.74060632907001
+            ],
+            "count": 4,
+            "median": 48.76100366380342,
+            "min": -30.74060632907001,
+            "max": 57.45090932664845,
+            "descriptive_bootstrap95": [
+              -30.74060632907001,
+              57.45090932664845
+            ]
+          },
+          "frame_p99_overhead_percent": {
+            "values": [
+              67.11328364738726,
+              6.785725854422631,
+              52.280451615538425,
+              2.3050300650128808
+            ],
+            "count": 4,
+            "median": 29.533088734980527,
+            "min": 2.3050300650128808,
+            "max": 67.11328364738726,
+            "descriptive_bootstrap95": [
+              2.3050300650128808,
+              67.11328364738726
+            ]
+          },
+          "native_throughput_loss_percent": {
+            "values": [
+              -25.026060079394497,
+              10.888098011201187,
+              -9.862943444525385,
+              3.3403992183518527
+            ],
+            "count": 4,
+            "median": -3.261272113086766,
+            "min": -25.026060079394497,
+            "max": 10.888098011201187,
+            "descriptive_bootstrap95": [
+              -25.026060079394497,
+              10.888098011201187
+            ]
+          },
+          "rss_median_delta_mib": {
+            "values": [
+              32.666015625,
+              -2.61328125,
+              15.064453125,
+              19.03125
+            ],
+            "count": 4,
+            "median": 17.0478515625,
+            "min": -2.61328125,
+            "max": 32.666015625,
+            "descriptive_bootstrap95": [
+              -2.61328125,
+              32.666015625
+            ]
+          },
+          "observer_values": [
+            0.15334117647058823,
+            0.12818749999999998,
+            0.15534065934065933,
+            2.5371648351648353
+          ],
+          "observer_failures": 1,
+          "pair_effects": [
+            {
+              "frame_p50_overhead_percent": 8.373819137661865,
+              "frame_p95_overhead_percent": 57.45090932664845,
+              "frame_p99_overhead_percent": 67.11328364738726,
+              "native_throughput_loss_percent": -25.026060079394497,
+              "rss_median_delta_mib": 32.666015625
+            },
+            {
+              "frame_p50_overhead_percent": -1.7595091834201937,
+              "frame_p95_overhead_percent": 40.3811353754155,
+              "frame_p99_overhead_percent": 6.785725854422631,
+              "native_throughput_loss_percent": 10.888098011201187,
+              "rss_median_delta_mib": -2.61328125
+            },
+            {
+              "frame_p50_overhead_percent": -1.9470908915117824,
+              "frame_p95_overhead_percent": 57.140871952191354,
+              "frame_p99_overhead_percent": 52.280451615538425,
+              "native_throughput_loss_percent": -9.862943444525385,
+              "rss_median_delta_mib": 15.064453125
+            },
+            {
+              "frame_p50_overhead_percent": 4.392756565064948,
+              "frame_p95_overhead_percent": -30.74060632907001,
+              "frame_p99_overhead_percent": 2.3050300650128808,
+              "native_throughput_loss_percent": 3.3403992183518527,
+              "rss_median_delta_mib": 19.03125
+            }
+          ]
+        }
+      },
+      "all_stored_metrics_and_pairs_match": true
+    },
+    "wb-windows-blueprint": {
+      "registration_sha256": "3f488ab601be3ad23e14e52fb0d35fc4586d8615dfc741e63a493f35f7ad5586",
+      "summary_sha256": "2c341310ea7c63c65485ef725b71a6bb22a806403880551f8884ca50f0958896",
+      "arm_count": 2,
+      "source_input_count": 560,
+      "source_manifest_sha256": "351a8f7a65f22246fe667e0ed80bbf4fe3c1c3f70840f8ae836787acc0f428a1",
+      "arrays": [
+        {
+          "arm": "blueprint-pilot-off",
+          "array": "frame_intervals_ms",
+          "count": 134,
+          "canonical_sha256": "53655571b6e3b48f6135fa1205e8f40cd405beb00ca2eaaf174630de5ce5f4dc"
+        },
+        {
+          "arm": "blueprint-pilot-off",
+          "array": "observer_history_start_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "blueprint-pilot-off",
+          "array": "observer_history_end_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "blueprint-pilot-on",
+          "array": "frame_intervals_ms",
+          "count": 127,
+          "canonical_sha256": "5bc5c69b356886dc8a3387e0d0ce27143ffe78e6ee5e19425d1426ce749d688d"
+        },
+        {
+          "arm": "blueprint-pilot-on",
+          "array": "observer_history_start_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "arm": "blueprint-pilot-on",
+          "array": "observer_history_end_usec",
+          "count": 0,
+          "canonical_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        }
+      ],
+      "arm_proofs": [
+        {
+          "id": "blueprint-pilot-off",
+          "process_pid": 4996,
+          "process_seconds": 110.54700000000048,
+          "measurement_seconds": 12.01649,
+          "native_delta": 713,
+          "history_start": 0,
+          "history_end": 0,
+          "receipt_sha256": "a1380e312caf6647b017cb7cc5a9f249634598182e85027ae44d08f6ce1537e2",
+          "measurement_sha256": "182366600fce102efb03a1082d60ddb86501e87fa6b6e865d8f6c94c9838ae42",
+          "observer_ms_per_callback": 0,
+          "budget_pass": true,
+          "frame_p50_ms": 94.40799999999999,
+          "frame_p95_ms": 97.45639999999999,
+          "frame_p99_ms": 150.9236,
+          "frame_max_ms": 165.738,
+          "callbacks": 134,
+          "regions": {
+            "processing": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "sampling": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "presentation": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "draw": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            }
+          }
+        },
+        {
+          "id": "blueprint-pilot-on",
+          "process_pid": 6872,
+          "process_seconds": 110.28099999999995,
+          "measurement_seconds": 12.035483,
+          "native_delta": 716,
+          "history_start": 0,
+          "history_end": 0,
+          "receipt_sha256": "49cd0961c9b8abfe0bae5fd73ac4f9bbce78ea289696c4821eb6db6706d1dc82",
+          "measurement_sha256": "637277cdecd0fbc001b435fd4dc703aa076a0400458eedfd5828a26fb6e2865f",
+          "observer_ms_per_callback": 0,
+          "budget_pass": true,
+          "frame_p50_ms": 95.928,
+          "frame_p95_ms": 161.02540000000005,
+          "frame_p99_ms": 173.89764,
+          "frame_max_ms": 174.291,
+          "callbacks": 127,
+          "regions": {
+            "processing": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "sampling": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "presentation": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            },
+            "draw": {
+              "total_usec": 0,
+              "calls": 0,
+              "usec_per_callback": 0,
+              "usec_per_call": null
+            }
+          }
+        }
+      ],
+      "paired": {
+        "blueprint_descriptive_only": {
+          "frame_p50_overhead_percent": 1.6100330480467884,
+          "frame_p95_overhead_percent": 65.22814304653164,
+          "frame_p99_overhead_percent": 15.222297904370151,
+          "native_throughput_loss_percent": -0.26228499911191694,
+          "rss_median_delta_mib": 4.67578125
+        },
+        "blueprint_statistics": {
+          "blueprint-pilot-off": {
+            "additional_native_worlds": 0,
+            "additional_play_uploads": 0,
+            "boundaries": true,
+            "coordinate_labels": 0,
+            "coordinates": false,
+            "draw_calls": 0,
+            "draw_usec_total": 0,
+            "effective": false,
+            "effective_grid_spacing": 32,
+            "enabled": false,
+            "last_error": "",
+            "line_count": 0,
+            "maximum_coordinate_labels": 32,
+            "maximum_lines": 256,
+            "minimum_grid_spacing": 32,
+            "process_calls": 0,
+            "process_usec_total": 0,
+            "saved_world_fields": 0,
+            "snapping": false,
+            "suspended_for_strata": false
+          },
+          "blueprint-pilot-on": {
+            "additional_native_worlds": 0,
+            "additional_play_uploads": 0,
+            "boundaries": true,
+            "coordinate_labels": 0,
+            "coordinates": false,
+            "draw_calls": 1,
+            "draw_usec_total": 51,
+            "effective": true,
+            "effective_grid_spacing": 32,
+            "enabled": true,
+            "last_error": "",
+            "line_count": 34,
+            "maximum_coordinate_labels": 32,
+            "maximum_lines": 256,
+            "minimum_grid_spacing": 32,
+            "process_calls": 754,
+            "process_usec_total": 16343,
+            "saved_world_fields": 0,
+            "snapping": false,
+            "suspended_for_strata": false
+          }
+        }
+      },
+      "all_stored_metrics_and_pairs_match": true
+    }
+  },
+  "reviewed_at_utc": "2026-11-29T19:38:23.264Z",
+  "original_archive": {
+    "id": 15326105655,
+    "run_id": 46286482159,
+    "run_attempt": 2,
+    "bytes": 11030795,
+    "sha256": "bb795f355f4ce956b91fbdc7c9d91b4bba9ca488fcc2591b8a53ee191da4b157",
+    "members": 200,
+    "expanded_bytes": 17420268,
+    "safe_unique_casefold_paths": true,
+    "no_symlinks_or_encryption": true,
+    "crc_pass": true,
+    "each_extracted_original_matches_zip_before_and_after_review": true
+  },
+  "independent_reader": {
+    "sha256": "d35e3290d3dcdd0a35841a0f5b8286f051e1d9dfcd68d9c735a417239e259729",
+    "code": "import json,pathlib,hashlib,math,statistics,itertools,re,zipfile\nROOT=pathlib.Path('/workspace/scratch/a3c140785e6e/evidence/remote-receipts/producer-15326105655')\nSHA='421376abe3ce60b33368c9822f6b25c3d3765edd'\nTREE='4577e81c4f70967a423200d4f50436da92fb6b4d'\ndef digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ndef canonical(x):return (json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\\n').encode()\ndef quantile(xs,p):\n a=sorted(xs);z=(len(a)-1)*p/100;lo=int(z);hi=min(lo+1,len(a)-1)\n return a[lo]+(a[hi]-a[lo])*(z-lo)\ndef near(a,b,path=''):\n if isinstance(a,dict):\n  assert isinstance(b,dict) and set(a)==set(b),(path,'keys')\n  for k in a:near(a[k],b[k],path+'.'+k)\n elif isinstance(a,list):\n  assert isinstance(b,list) and len(a)==len(b),(path,'length')\n  for i,(x,y) in enumerate(zip(a,b)):near(x,y,path+f'[{i}]')\n elif isinstance(a,(int,float)) and not isinstance(a,bool):\n  assert isinstance(b,(int,float)) and math.isclose(a,b,rel_tol=1e-10,abs_tol=1e-10),(path,a,b)\n else:assert a==b,(path,a,b)\ndef dist(xs):\n samples=[statistics.median(p) for p in itertools.product(xs,repeat=len(xs))]\n return {'values':xs,'count':len(xs),'median':statistics.median(xs),'min':min(xs),'max':max(xs),'descriptive_bootstrap95':[quantile(samples,2.5),quantile(samples,97.5)]}\ndef metrics(d,r):\n f=d['frame_intervals_ms'];t=d['elapsed_seconds'];start=d['observer_start'];end=d['observer_end']\n assert f and t>0 and all(type(x) in (int,float) and math.isfinite(x) and x>0 for x in f)\n delta={k:end[k]-start[k] for k in ['processing_cpu_usec','sampling_cpu_usec','draw_submission_cpu_usec','processing_calls','sampling_calls','draw_calls']}\n assert all(x>=0 for x in delta.values())\n memory=r['process']['memory'];rss=[x['rss_bytes'] for x in memory['samples'] if d['measurement_started_unix_seconds']<=x['unix_seconds']<=d['measurement_ended_unix_seconds']]\n assert len(rss)>=2\n work=delta['processing_cpu_usec']+delta['draw_submission_cpu_usec']\n return {'frame_count':len(f),'engine_process_callbacks_per_second':len(f)/t,\n 'frame_p50_ms':quantile(f,50),'frame_p95_ms':quantile(f,95),'frame_p99_ms':quantile(f,99),'frame_max_ms':max(f),'stalls_over_50ms':sum(x>50 for x in f),\n 'native_steps_per_second':(d['native_tick_end']-d['native_tick_start'])/t,'material_publications_per_second':(d['material_serial_end']-d['material_serial_start'])/t,\n 'process_rss_measurement_median_bytes':statistics.median(rss),'process_rss_measurement_max_bytes':max(rss),'process_rss_measurement_samples':len(rss),\n 'process_rss_whole_process_max_bytes':memory['max_bytes'],'godot_static_bytes':int(d['godot_static_bytes']),'observer_counters_delta':delta,\n 'observer_cpu_mean_ms_per_frame':work/1000/len(f),'observer_cpu_percent_wall':work/(t*10000)}\ndef effects(off,on):\n return {**{f'frame_p{p}_overhead_percent':100*(on[f'frame_p{p}_ms']/off[f'frame_p{p}_ms']-1) for p in (50,95,99)},\n 'native_throughput_loss_percent':100*(1-on['native_steps_per_second']/off['native_steps_per_second']) if off['native_steps_per_second'] else None,\n 'rss_median_delta_mib':(on['process_rss_measurement_median_bytes']-off['process_rss_measurement_median_bytes'])/1048576}\nout={'schema':'wb002-a-independent-producer-numerical-replay-v1','source_commit':SHA,'source_tree':TREE,'artifact_id':15326105655,\n 'original_archive_sha256':digest(ROOT.with_suffix('.zip')),'scope':'Independent read-only arithmetic and original-byte closure; no engine, benchmark, new window, evidence mutation or local committed-reader invocation','campaigns':{}}\nfor campaign,wanted in [('wb-windows-benchmark',17),('wb-windows-blueprint',2)]:\n p=ROOT/campaign\n reg=json.loads((p/'registration.json').read_bytes());log=json.loads((p/'campaign.json').read_bytes());summary=json.loads((p/'summary.json').read_bytes())\n rh=digest(p/'registration.json')\n assert reg['source']=={'source_commit':SHA,'source_tree':TREE}\n assert reg['warmup_seconds']==60 and reg['measurement_seconds']==12 and not reg['development_smoke']\n assert reg['engine']['sha256']=='b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8'\n assert reg['engine']['version']=='4.7.stable.official.5b4e0cb0f'\n assert len(reg['schedule'])==wanted and len(log['arms'])==wanted and len(summary['arms'])==wanted\n assert summary['errors']==[] and summary['status']==('functional_campaign_complete' if wanted==17 else 'blueprint_pilot_descriptive_only')\n assert rh==log['registration_sha256']==summary['registration_sha256']\n assert hashlib.sha256(canonical(reg['source_inputs']['files'])).hexdigest()==reg['source_inputs']['sha256']==log['source_inputs_after_sha256']==summary['source_inputs_sha256']\n assert reg['source_inputs']['matches_committed_inputs'] and reg['source_inputs']['local_delta_paths']==[]\n assert log['engine_after_sha256']==reg['engine']['sha256'] and log['runtime_after']==reg['runtime']==summary['runtime']\n assert summary['source']==reg['source'] and summary['engine']==reg['engine'] and summary['budgets']==reg['budgets']\n rows={};raw={};proofs=[];arrays=[]\n for order,(arm,entry,saved) in enumerate(zip(reg['schedule'],log['arms'],summary['arms'])):\n  aid=arm['id'];a=p/aid\n  r=json.loads((a/'receipt.json').read_bytes());d=json.loads((a/'measurement.json').read_bytes())\n  assert entry['id']==saved['id']==aid and saved['registered']==r['arm']==arm\n  assert digest(a/'receipt.json')==entry['receipt_sha256']==saved['receipt_sha256'] and r['registration_sha256']==rh\n  for name,sha in r['files'].items():assert digest(a/name)==sha,(aid,name)\n  assert r['process']['exit_code']==0 and not r['process']['timed_out'] and r['process']['log_sha256']==r['files']['process.log']\n  assert '--headless' not in r['process']['argv'] and 'opengl3_angle' in r['process']['argv']\n  assert saved['status']=='pass' and d['failures']==[] and d['source_commit']==SHA\n  assert d['warmup_elapsed_seconds']>=60 and d['elapsed_seconds']>=12\n  assert d['measurement_ended_monotonic_usec']-d['measurement_started_monotonic_usec']==round(d['elapsed_seconds']*1000000)\n  assert d['world_generation_start']==d['world_generation_end'] and d['presentation_mode']==arm['presentation_mode']\n  assert d['blueprint']==arm['blueprint'] and d['overlay']==arm['overlay'] and d['separated']==arm['separated']\n  assert d['lifecycle_paused']['host_paused'] and d['lifecycle_paused']['snapshot_paused'] and d['lifecycle_paused']['physical_suspended']\n  for key in ['native_failed','step_pending','step_requested']:assert not d['lifecycle_paused'][key]\n  assert d['lifecycle_paused']['refusal']==d['lifecycle_paused']['frame_error']==''\n  if arm['overlay']:\n   for state in (d['observer_start'],d['observer_end']):\n    assert state['enabled'] and state['history_size']==96 and state['history_capacity']==96 and state['frame_history_capacity']==512\n    assert 0<state['frame_history_size']<=512 and state['observation_ceiling_hz']==5 and state['presentation_ceiling_hz']==1 and state['refresh_usec']==200000\n   for key in ['observer_history_start_usec','observer_history_end_usec']:\n    assert len(d[key])==96 and all(x<y for x,y in zip(d[key],d[key][1:]))\n  else:\n   for state in (d['observer_start'],d['observer_end']):\n    assert not state['enabled']\n    for key in ['processing_cpu_usec','sampling_cpu_usec','presentation_cpu_usec','draw_submission_cpu_usec','processing_calls','sampling_calls','presentation_calls','draw_calls','sample_count','history_size','frame_history_size','frame_observations']:\n     assert state[key]==0,(aid,key)\n  for key in ['frame_intervals_ms','observer_history_start_usec','observer_history_end_usec']:\n   arrays.append({'arm':aid,'array':key,'count':len(d[key]),'canonical_sha256':hashlib.sha256(canonical(d[key])).hexdigest()})\n  m=metrics(d,r);near(m,saved['metrics'],aid+'.metrics');rows[aid]=m;raw[aid]=d\n  region={}\n  for label,key,count in [('processing','processing_cpu_usec','processing_calls'),('sampling','sampling_cpu_usec','sampling_calls'),('presentation','presentation_cpu_usec','presentation_calls'),('draw','draw_submission_cpu_usec','draw_calls')]:\n   cost=d['observer_end'][key]-d['observer_start'][key];calls=d['observer_end'][count]-d['observer_start'][count]\n   region[label]={'total_usec':cost,'calls':calls,'usec_per_callback':cost/len(d['frame_intervals_ms']),'usec_per_call':cost/calls if calls else None}\n  proofs.append({'id':aid,'process_pid':r['process']['pid'],'process_seconds':r['process']['seconds'],'measurement_seconds':d['elapsed_seconds'],\n   'native_delta':d['native_tick_end']-d['native_tick_start'],'history_start':d['observer_start']['history_size'],'history_end':d['observer_end']['history_size'],\n   'receipt_sha256':entry['receipt_sha256'],'measurement_sha256':r['files']['measurement.json'],\n   'observer_ms_per_callback':m['observer_cpu_mean_ms_per_frame'],'budget_pass':m['observer_cpu_mean_ms_per_frame']<=reg['budgets']['observer_cpu_mean_ms_per_frame'],\n   'frame_p50_ms':m['frame_p50_ms'],'frame_p95_ms':m['frame_p95_ms'],'frame_p99_ms':m['frame_p99_ms'],'frame_max_ms':m['frame_max_ms'],'callbacks':m['frame_count'],'regions':region})\n pairings={}\n if wanted==17:\n  assert reg['pairs_per_workload']==4 and reg['presentation_mode']=='compact' and not reg['blueprint_pilot']\n  for workload in ['ordinary','actors']:\n   values=[];base=None\n   for n in range(1,5):\n    off,on=(workload+f'-pair{n}-'+x for x in ['off','on'])\n    identity_keys=['workload','extent','camera_origin','camera_size','viewport','actors','bodies','engine','platform','renderer','adapter','setup_sha256','settings']\n    left={k:raw[off][k] for k in identity_keys};right={k:raw[on][k] for k in identity_keys};assert left==right,(workload,n,'identity')\n    val=effects(rows[off],rows[on]);values.append(val)\n    saved_pair=summary['workloads'][workload]['pairs'][n-1]\n    for key,v in val.items():near(v,saved_pair[key],f'{workload}.pair{n}.{key}')\n   result={k:dist([v[k] for v in values]) for k in values[0]}\n   for key,v in result.items():\n    expected={k:x for k,x in summary['workloads'][workload][key].items() if k!='method'}\n    near(v,expected,workload+'.'+key)\n   result['observer_values']=[rows[workload+f'-pair{n}-on']['observer_cpu_mean_ms_per_frame'] for n in range(1,5)]\n   result['observer_failures']=sum(x>0.25 for x in result['observer_values'])\n   result['pair_effects']=values\n   pairings[workload]=result\n else:\n  assert reg['blueprint_pilot'] and summary['workloads']=={}\n  pairings['blueprint_descriptive_only']=effects(rows['blueprint-pilot-off'],rows['blueprint-pilot-on'])\n  pairings['blueprint_statistics']={k:raw[k]['blueprint_statistics'] for k in raw}\n out['campaigns'][campaign]={'registration_sha256':rh,'summary_sha256':digest(p/'summary.json'),'arm_count':wanted,'source_input_count':len(reg['source_inputs']['files']),\n  'source_manifest_sha256':reg['source_inputs']['sha256'],'arrays':arrays,'arm_proofs':proofs,'paired':pairings,'all_stored_metrics_and_pairs_match':True}\nprint(json.dumps(out,ensure_ascii=False,separators=(',',':'),allow_nan=False))\n",
+    "initial_review_only_refusal": {
+      "initial_refusal": "Review helper incorrectly required the primary functional_campaign_complete summary status for the distinct Blueprint pilot. Original pilot truthfully reports blueprint_pilot_descriptive_only; no original measurement, summary or criterion changed.",
+      "line": 52,
+      "original_failure": "AssertionError"
+    }
+  },
+  "reused_immutable_source_custody": {
+    "prior_original_artifact": 15322889703,
+    "prior_relay_run": 46294685631,
+    "prior_relay_job": 141445866987,
+    "source_closure": {
+      "paths": 560,
+      "scope": "Exact committed Git bytes and complete registered path population",
+      "sha256": "351a8f7a65f22246fe667e0ed80bbf4fe3c1c3f70840f8ae836787acc0f428a1"
+    },
+    "runtime_closure": {
+      "engine": {
+        "bytes": 178485256,
+        "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_source_inputs": 119,
+      "runtime": {
+        "godot/addons/cybersand_native/runtime-provenance.json": {
+          "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+          "bytes": 6901760,
+          "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+          "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "unchanged_source_inputs": 115
+        },
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+          "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+          "bytes": 9987072,
+          "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+          "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+          "unchanged_source_inputs": 4
+        }
+      },
+      "scope": "Git source/provenance/LFS identities and original retained digests; no fresh engine/native payload download or execution"
+    },
+    "comparison": "The exact same 560-entry canonical source manifest and declared engine/runtime identities are retained in both new original campaigns, and their after-execution receipts agree. This review does not claim another full Git-source fetch or engine/native download."
+  },
+  "disposition": {
+    "compact": "REPAIR remains required. Seven of eight primary enabled observer means are below 0.25 ms; actor pair 4 is 2.5371648351648353 ms. Ordinary and actor frame-median intervals cross 5%, and actor native-throughput loss crosses 5%. All ordinary p95/p99 and all actor p99 effects are adverse.",
+    "ordinary": {
+      "observer_range_ms": [
+        0.10134285714285715,
+        0.10888148148148148
+      ],
+      "observer_failures": 0,
+      "p50_status": "inconclusive",
+      "native_status": "within_small_sample_target",
+      "p95_all_positive": true,
+      "p99_all_positive": true
+    },
+    "actors": {
+      "observer_range_ms": [
+        0.12818749999999998,
+        2.5371648351648353
+      ],
+      "observer_failures": 1,
+      "p50_status": "inconclusive",
+      "native_status": "inconclusive",
+      "p95_signs": "mixed",
+      "p99_all_positive": true
+    },
+    "adverse_actor_arm": {
+      "id": "actors-pair4-on",
+      "observer_ms_per_callback": 2.5371648351648353,
+      "draw_total_usec": 219803,
+      "draw_calls": 12,
+      "callbacks": 91,
+      "interpretation": "Cumulative draw elapsed wall time. No per-draw trace exists here, so neither one 219 ms call nor a particular font/driver/GPU cause is established."
+    },
+    "separate_cadence_control": {
+      "id": "separated-native2hz-on",
+      "observer_ms_per_callback": 1.0500496894409936,
+      "draw_total_usec": 158250,
+      "draw_calls": 12,
+      "callbacks": 161,
+      "native_delta": 24,
+      "elapsed_seconds": 12.001947,
+      "interpretation": "Separate cadence control, not a primary paired acceptance arm. Its adverse draw aggregate remains retained; it is not added to the eight primary enabled-arm count."
+    },
+    "blueprint": "One-pair descriptive pilot only: p50 +1.610033%, p95 +65.228143%, p99 +15.222298%, native loss -0.262285%. Netgraph is Off in both arms; its zero observer counters do not mean Blueprint guide cost is zero. Reported guide counters are cumulative and are not relabelled as a measured observer-window mean.",
+    "original_attempt": "The original four actor observer failures and all original distributions remain separate. No pooling, selection of faster arms or retroactive budget change.",
+    "hardware": "Hosted Microsoft Basic Render Driver through ANGLE; no physical Windows/NVIDIA or statistical-equivalence claim."
+  },
+  "no_app_source_or_original_evidence_mutation": true
+}

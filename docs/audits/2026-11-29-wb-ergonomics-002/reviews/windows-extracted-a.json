@@ -1,0 +1,2679 @@
+{
+  "schema": "wb002-a-final-independent-windows-distribution-review-v1",
+  "application": {
+    "commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+  },
+  "disposition": "PASS for the actual source-matched fresh Windows download, extraction, seven-command and 25-case execution with the stated observation and portability limits. Overall mission recommendation remains REPAIR / Draft / HOLD.",
+  "artifact": {
+    "id": 15326982704,
+    "name": "wb-ergonomics-extracted-windows-46286482159-2",
+    "size_in_bytes": 8326318,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15326982704",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15326982704/zip",
+    "expired": false,
+    "created_at": "2026-11-29T20:05:11Z",
+    "expires_at": "2027-02-27T18:19:28Z",
+    "updated_at": "2026-11-29T20:05:11Z",
+    "digest": "sha256:d9fdf6c262e511cab79778669ce177ea4876c4b477e89bab9f575673f339b73e",
+    "workflow_run": {
+      "id": 46286482159,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "feat/wb-ergonomics-netgraph-001",
+      "head_sha": "421376abe3ce60b33368c9822f6b25c3d3765edd"
+    }
+  },
+  "job": {
+    "id": 141464478043,
+    "name": "Independent extracted Windows execution",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 46286482159,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Authenticate current-run uploaded artifact identity",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Extract, verify and actually execute the shipped application",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Preserve original independent execution evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      }
+    ]
+  },
+  "worker_log": {
+    "git_blob": "d4b44476693d866344d35c5c6132cf2c63591d60",
+    "utf8_bytes": 155122,
+    "sha256": "8a5a3d8495091261c94e6c82137aea39946ec79af75361d23699240cf3c54432",
+    "download_digest_line": "2026-11-29T19:25:25.3330984Z SHA256 digest of downloaded artifact is 035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88",
+    "original_command_line": "2026-11-29T19:25:25.3617266Z \u001b[36;1mpython tools/wb_ergonomics/extracted.py run --archive $archives[0].FullName --sha256 $env:EXPECTED_ARCHIVE_SHA256 --manifest-sha256 $env:EXPECTED_MANIFEST_SHA256 --destination \"$env:RUNNER_TEMP/Workbench Evaluator\" --output \"$env:RUNNER_TEMP/wb-extracted-evidence\"\u001b[0m",
+    "verified_markers": [
+      "2026-11-29T19:26:41.5783803Z WB_EXTRACTED_END verify PASS",
+      "2026-11-29T19:28:17.9517943Z WB_EXTRACTED_END ordinary PASS",
+      "2026-11-29T19:28:51.4235597Z WB_EXTRACTED_END water512 PASS",
+      "2026-11-29T19:29:25.1160742Z WB_EXTRACTED_END workshop PASS",
+      "2026-11-29T19:30:05.0256518Z WB_EXTRACTED_END persistent PASS",
+      "2026-11-29T19:30:36.9552413Z WB_EXTRACTED_END diagnostics PASS",
+      "2026-11-29T19:31:08.9830685Z WB_EXTRACTED_END blueprint PASS",
+      "2026-11-29T20:05:08.6795564Z WB_QUALIFICATION_VERIFIED 25 complete graphical processes",
+      "2026-11-29T20:05:08.8421077Z WB_EXTRACTED_VERIFIED 7 shipped commands and 25 new graphical processes"
+    ]
+  },
+  "original_inner_archive": {
+    "name": "CyberSand-WB-Ergonomics-Windows-421376abe3ce.zip",
+    "bytes": 1490358806,
+    "sha256": "507f81079af3e273c731b8879d881e25d386fb342252a92a51fbc41e313cb746"
+  },
+  "immutable_original_manifest": {
+    "sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225",
+    "original_file_count": 25910,
+    "expanded_original_bytes": 2520795202,
+    "source_index_sha256": "e85dc428442af8508f013c9ddbd31e28143e4d8299bf5485b458934aa6edc183",
+    "construction_time_pending_value_preserved": true
+  },
+  "original_worker_full_verification_basis": [
+    "The source-matched workflow invoked the unchanged extracted.py run on the admitted uploaded inner ZIP and expected manifest SHA.",
+    "Before launching, the committed run calls archive extraction, pristine evaluator.verify and fresh_runtime_state, requiring only the three committed Godot bootstrap files and no prior userdata.",
+    "After all seven actual commands and the fresh graphical driver, run calls evaluator.verify(pristine=False, execute_tools=False).",
+    "Its final replay hashes the original inner ZIP and manifest again, calls evaluator.verify again, then replays seven command observations, the fresh 25-case population and the full original small-evidence index before emitting WB_EXTRACTED_VERIFIED.",
+    "The committed evaluator.verify iterates every original manifest entry, checks its exact SHA and size sum, validates source/runtime/tool/engine identities, and includes source/.git/index without an exemption.",
+    "The authenticated original worker log, its exact final marker, completed success status and original receipts therefore bind the post-execution full original-payload verification to the actual Windows worker.",
+    "This reviewer rehashed the small original evidence archive and its complete members, not the separate 1.49 GB owner archive or 2.52 GB full payload locally."
+  ],
+  "partial_reader": {
+    "helper_blob": "38ee8f89d454eb33859ea57579d1c9cfc61fb0b8",
+    "helper_sha256": "2b633a249b7e5fecf8ce4d942661f86fd01c5842233e70bb8272cd0f3ee30862",
+    "first_execution_exit_code": 0,
+    "output_bytes": 37365,
+    "output_sha256": "3962740a948aa4a7e4edd85d080baa6cbba2d78998828b26a7c076237e926ea9",
+    "semantics": "Unchanged committed source functions compiled from authenticated bytes via bounded AST extraction. Only a copied-manifest adapter replaces absent Windows filesystem access; all other absent package reads refuse. This is explicitly partial receipt replay, not local evaluator.verify execution.",
+    "result": {
+      "archive_sha256": "507f81079af3e273c731b8879d881e25d386fb342252a92a51fbc41e313cb746",
+      "bound_source_sha256": {
+        "ci_execution_policy.gd": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+        "ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "extracted.py": "895c8c32656c5d5a28ea76ea5bf04b3cbb20c045495cfa87db4cb597705d0a1d",
+        "qualification.py": "9dfc17d6ce0d070168d673541f71f54b42ba727b19832f64a1ead317ad032ace",
+        "strata3_cold_launcher.py": "7b25c2756252e74e21d3ea3a981b671c5623daeb6b6ceeb16b1508cf1bc3a897"
+      },
+      "commands": [
+        {
+          "argv_exact_source_function_passed": true,
+          "exit_code": 0,
+          "filename": "Verify Evaluator.cmd",
+          "lifetimes": [
+            {
+              "birth_100ns_decimal": "134404540010571975",
+              "exit_100ns_decimal": "134404540010755461",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\ucrt64\\bin\\git.exe",
+              "lifetime_100ns_decimal": "183486",
+              "pid": 2052
+            },
+            {
+              "birth_100ns_decimal": "134404539945241353",
+              "exit_100ns_decimal": "134404539945510983",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "269630",
+              "pid": 2064
+            },
+            {
+              "birth_100ns_decimal": "134404539849704608",
+              "exit_100ns_decimal": "134404540015383510",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "C:\\Windows\\System32\\cmd.exe",
+              "lifetime_100ns_decimal": "165678902",
+              "pid": 2820
+            },
+            {
+              "birth_100ns_decimal": "134404540010507251",
+              "exit_100ns_decimal": "134404540010768722",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "261471",
+              "pid": 2944
+            },
+            {
+              "birth_100ns_decimal": "134404539849813106",
+              "exit_100ns_decimal": "134404540015333542",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\python\\python.exe",
+              "lifetime_100ns_decimal": "165520436",
+              "pid": 6060
+            }
+          ],
+          "name": "verify",
+          "observation": {
+            "observed_processes": 5,
+            "verified_source": "421376abe3ce60b33368c9822f6b25c3d3765edd"
+          },
+          "pid": 2820,
+          "process_json_sha256": "a5ce8670c98319d5cd960607a2574e405db0d3462071cde634806bd37220de00",
+          "scene": null,
+          "seconds": 16.608999999999924,
+          "timed_out": false
+        },
+        {
+          "argv_exact_source_function_passed": true,
+          "exit_code": 0,
+          "filename": "Open Workbench.cmd",
+          "lifetimes": [
+            {
+              "birth_100ns_decimal": "134404540305460284",
+              "exit_100ns_decimal": "134404540977589237",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "672128953",
+              "pid": 1948
+            },
+            {
+              "birth_100ns_decimal": "134404540151511701",
+              "exit_100ns_decimal": "134404540151774441",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "262740",
+              "pid": 2752
+            },
+            {
+              "birth_100ns_decimal": "134404540183992906",
+              "exit_100ns_decimal": "134404540212524800",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "C:\\Windows\\System32\\conhost.exe",
+              "lifetime_100ns_decimal": "28531894",
+              "pid": 3064
+            },
+            {
+              "birth_100ns_decimal": "134404540015795246",
+              "exit_100ns_decimal": "134404540978215429",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "C:\\Windows\\System32\\cmd.exe",
+              "lifetime_100ns_decimal": "962420183",
+              "pid": 3420
+            },
+            {
+              "birth_100ns_decimal": "134404540015911309",
+              "exit_100ns_decimal": "134404540978163080",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\python\\python.exe",
+              "lifetime_100ns_decimal": "962251771",
+              "pid": 3756
+            },
+            {
+              "birth_100ns_decimal": "134404540178547491",
+              "exit_100ns_decimal": "134404540305326043",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "126778552",
+              "pid": 3764
+            },
+            {
+              "birth_100ns_decimal": "134404540305389990",
+              "exit_100ns_decimal": "134404540977936573",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "672546583",
+              "pid": 4440
+            },
+            {
+              "birth_100ns_decimal": "134404540178723123",
+              "exit_100ns_decimal": "134404540305186019",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "126462896",
+              "pid": 6256
+            },
+            {
+              "birth_100ns_decimal": "134404540151573900",
+              "exit_100ns_decimal": "134404540151761709",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\ucrt64\\bin\\git.exe",
+              "lifetime_100ns_decimal": "187809",
+              "pid": 6324
+            },
+            {
+              "birth_100ns_decimal": "134404540183887445",
+              "exit_100ns_decimal": "134404540212518965",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\8.0.512-9\\x64\\bin\\keytool.exe",
+              "lifetime_100ns_decimal": "28631520",
+              "pid": 7228
+            }
+          ],
+          "name": "ordinary",
+          "observation": {
+            "observed_processes": 10,
+            "readiness": {
+              "actors": 0,
+              "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+              "blueprint_enabled": false,
+              "display": "Windows",
+              "engine": "4.7-stable (official)",
+              "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+              "extent": [
+                2048,
+                2048
+              ],
+              "native_owner_healthy": true,
+              "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+              "native_tick": 0,
+              "netgraph_available": true,
+              "netgraph_mode": "off",
+              "platform": "Windows",
+              "ready": true,
+              "scene": "ordinary",
+              "schema": "wb-ergonomics-owner-ready-v1",
+              "scope": "Ordinary integrated startup; physical owner evaluation pending",
+              "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+              "workspace_preset": "Classic",
+              "world_generation": 2
+            }
+          },
+          "pid": 3420,
+          "process_json_sha256": "872adfb7c37edef201de69911707edac7cf542db29c74ae4b06947e74ab24045",
+          "scene": "ordinary",
+          "seconds": 96.34400000000005,
+          "timed_out": false
+        },
+        {
+          "argv_exact_source_function_passed": true,
+          "exit_code": 0,
+          "filename": "Open Water 512.cmd",
+          "lifetimes": [
+            {
+              "birth_100ns_decimal": "134404541141539428",
+              "exit_100ns_decimal": "134404541186414613",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "44875185",
+              "pid": 940
+            },
+            {
+              "birth_100ns_decimal": "134404541141609450",
+              "exit_100ns_decimal": "134404541186288275",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "44678825",
+              "pid": 2788
+            },
+            {
+              "birth_100ns_decimal": "134404540979650534",
+              "exit_100ns_decimal": "134404541310502781",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\python\\python.exe",
+              "lifetime_100ns_decimal": "330852247",
+              "pid": 3140
+            },
+            {
+              "birth_100ns_decimal": "134404541115108556",
+              "exit_100ns_decimal": "134404541115363103",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "254547",
+              "pid": 3584
+            },
+            {
+              "birth_100ns_decimal": "134404541134908639",
+              "exit_100ns_decimal": "134404541136826215",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "1917576",
+              "pid": 5424
+            },
+            {
+              "birth_100ns_decimal": "134404541134978005",
+              "exit_100ns_decimal": "134404541136781637",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\ucrt64\\bin\\git.exe",
+              "lifetime_100ns_decimal": "1803632",
+              "pid": 6060
+            },
+            {
+              "birth_100ns_decimal": "134404541186544988",
+              "exit_100ns_decimal": "134404541309953792",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "123408804",
+              "pid": 6496
+            },
+            {
+              "birth_100ns_decimal": "134404541075054307",
+              "exit_100ns_decimal": "134404541075325556",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "271249",
+              "pid": 6928
+            },
+            {
+              "birth_100ns_decimal": "134404541186476023",
+              "exit_100ns_decimal": "134404541310290816",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "123814793",
+              "pid": 7172
+            },
+            {
+              "birth_100ns_decimal": "134404540979531408",
+              "exit_100ns_decimal": "134404541310555841",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "C:\\Windows\\System32\\cmd.exe",
+              "lifetime_100ns_decimal": "331024433",
+              "pid": 7516
+            }
+          ],
+          "name": "water512",
+          "observation": {
+            "observed_processes": 10,
+            "readiness": {
+              "actors": 2,
+              "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+              "blueprint_enabled": false,
+              "display": "Windows",
+              "engine": "4.7-stable (official)",
+              "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+              "extent": [
+                512,
+                512
+              ],
+              "native_owner_healthy": true,
+              "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+              "native_tick": 0,
+              "netgraph_available": true,
+              "netgraph_mode": "off",
+              "platform": "Windows",
+              "ready": true,
+              "scene": "water512",
+              "schema": "wb-ergonomics-owner-ready-v1",
+              "scope": "Ordinary integrated startup; physical owner evaluation pending",
+              "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+              "workspace_preset": "Classic",
+              "world_generation": 3
+            }
+          },
+          "pid": 7516,
+          "process_json_sha256": "131b5b5435b01ce69e7ad0cf6387e7bef6a094a28199a0675d5333666ceaeb71",
+          "scene": "water512",
+          "seconds": 33.46900000000005,
+          "timed_out": false
+        },
+        {
+          "argv_exact_source_function_passed": true,
+          "exit_code": 0,
+          "filename": "Open Actor Workshop.cmd",
+          "lifetimes": [
+            {
+              "birth_100ns_decimal": "134404541470168447",
+              "exit_100ns_decimal": "134404541470443867",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "275420",
+              "pid": 140
+            },
+            {
+              "birth_100ns_decimal": "134404541314245418",
+              "exit_100ns_decimal": "134404541649397774",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "C:\\Windows\\System32\\cmd.exe",
+              "lifetime_100ns_decimal": "335152356",
+              "pid": 1076
+            },
+            {
+              "birth_100ns_decimal": "134404541474470163",
+              "exit_100ns_decimal": "134404541520067061",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "45596898",
+              "pid": 3756
+            },
+            {
+              "birth_100ns_decimal": "134404541409963428",
+              "exit_100ns_decimal": "134404541410219667",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "256239",
+              "pid": 5224
+            },
+            {
+              "birth_100ns_decimal": "134404541520262449",
+              "exit_100ns_decimal": "134404541649126547",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "128864098",
+              "pid": 6092
+            },
+            {
+              "birth_100ns_decimal": "134404541470232867",
+              "exit_100ns_decimal": "134404541470429452",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\ucrt64\\bin\\git.exe",
+              "lifetime_100ns_decimal": "196585",
+              "pid": 6420
+            },
+            {
+              "birth_100ns_decimal": "134404541474398132",
+              "exit_100ns_decimal": "134404541520200222",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "45802090",
+              "pid": 6444
+            },
+            {
+              "birth_100ns_decimal": "134404541520331956",
+              "exit_100ns_decimal": "134404541648759948",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "128427992",
+              "pid": 6628
+            },
+            {
+              "birth_100ns_decimal": "134404541314360410",
+              "exit_100ns_decimal": "134404541649343362",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\python\\python.exe",
+              "lifetime_100ns_decimal": "334982952",
+              "pid": 7120
+            }
+          ],
+          "name": "workshop",
+          "observation": {
+            "observed_processes": 9,
+            "readiness": {
+              "actors": 6,
+              "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+              "blueprint_enabled": false,
+              "display": "Windows",
+              "engine": "4.7-stable (official)",
+              "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+              "extent": [
+                1024,
+                512
+              ],
+              "native_owner_healthy": true,
+              "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+              "native_tick": 0,
+              "netgraph_available": true,
+              "netgraph_mode": "off",
+              "platform": "Windows",
+              "ready": true,
+              "scene": "workshop",
+              "schema": "wb-ergonomics-owner-ready-v1",
+              "scope": "Ordinary integrated startup; physical owner evaluation pending",
+              "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+              "workspace_preset": "Classic",
+              "world_generation": 3
+            }
+          },
+          "pid": 1076,
+          "process_json_sha256": "df21f1d4d61f7256a07d91524672adbd27301c596897430a8ad996d1646ba81b",
+          "scene": "workshop",
+          "seconds": 33.687000000000126,
+          "timed_out": false
+        },
+        {
+          "argv_exact_source_function_passed": true,
+          "exit_code": 0,
+          "filename": "Open Persistent Areas.cmd",
+          "lifetimes": [
+            {
+              "birth_100ns_decimal": "134404541857668460",
+              "exit_100ns_decimal": "134404542048013390",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "190344930",
+              "pid": 1604
+            },
+            {
+              "birth_100ns_decimal": "134404541807157861",
+              "exit_100ns_decimal": "134404541807416227",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "258366",
+              "pid": 1644
+            },
+            {
+              "birth_100ns_decimal": "134404541651172853",
+              "exit_100ns_decimal": "134404542048294638",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "C:\\Windows\\System32\\cmd.exe",
+              "lifetime_100ns_decimal": "397121785",
+              "pid": 2792
+            },
+            {
+              "birth_100ns_decimal": "134404541651291167",
+              "exit_100ns_decimal": "134404542048236776",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\python\\python.exe",
+              "lifetime_100ns_decimal": "396945609",
+              "pid": 2980
+            },
+            {
+              "birth_100ns_decimal": "134404541811849306",
+              "exit_100ns_decimal": "134404541857478032",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "45628726",
+              "pid": 3584
+            },
+            {
+              "birth_100ns_decimal": "134404541857736311",
+              "exit_100ns_decimal": "134404542047571921",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "189835610",
+              "pid": 4952
+            },
+            {
+              "birth_100ns_decimal": "134404541746657963",
+              "exit_100ns_decimal": "134404541746924700",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "266737",
+              "pid": 6972
+            },
+            {
+              "birth_100ns_decimal": "134404541746719542",
+              "exit_100ns_decimal": "134404541746911846",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\ucrt64\\bin\\git.exe",
+              "lifetime_100ns_decimal": "192304",
+              "pid": 6984
+            },
+            {
+              "birth_100ns_decimal": "134404541811775015",
+              "exit_100ns_decimal": "134404541857607365",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "45832350",
+              "pid": 8148
+            }
+          ],
+          "name": "persistent",
+          "observation": {
+            "close": {
+              "hwnd": 655662,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "message": "WM_CLOSE",
+              "message_id": 16,
+              "pid": 4952,
+              "posted": true,
+              "posted_unix_seconds": 1795980602.2253823,
+              "readiness": {
+                "area": "a",
+                "revision": 3,
+                "session": "c07f617b9e36bbb6c8fda4b1ef49432a"
+              },
+              "readiness_line_sha256": "fb2d8bdb9a4f6238cc9c4c00df08834fc488d493b56b5f27fd28426756110ea7",
+              "ready_observed_unix_seconds": 1795980602.2183821,
+              "schema": "ramcache-strata-persistent-close-v1",
+              "start_id": "134404541857736311",
+              "visible": true,
+              "window_owner_pid": 4952
+            },
+            "observed_processes": 9,
+            "readiness": {
+              "line_sha256": "fb2d8bdb9a4f6238cc9c4c00df08834fc488d493b56b5f27fd28426756110ea7",
+              "value": {
+                "area": "a",
+                "revision": 3,
+                "session": "c07f617b9e36bbb6c8fda4b1ef49432a"
+              }
+            }
+          },
+          "pid": 2792,
+          "process_json_sha256": "7d3ee70b3ab8c999540dcccdddaec7b025b3853e6ff0853e35df26443165293e",
+          "scene": "persistent",
+          "seconds": 39.922000000000025,
+          "timed_out": false
+        },
+        {
+          "argv_exact_source_function_passed": true,
+          "exit_code": 0,
+          "filename": "Open Diagnostics.cmd",
+          "lifetimes": [
+            {
+              "birth_100ns_decimal": "134404542205086370",
+              "exit_100ns_decimal": "134404542207074031",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "1987661",
+              "pid": 740
+            },
+            {
+              "birth_100ns_decimal": "134404542211709068",
+              "exit_100ns_decimal": "134404542257514792",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "45805724",
+              "pid": 1044
+            },
+            {
+              "birth_100ns_decimal": "134404542257642938",
+              "exit_100ns_decimal": "134404542366721812",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "109078874",
+              "pid": 1844
+            },
+            {
+              "birth_100ns_decimal": "134404542211778457",
+              "exit_100ns_decimal": "134404542257386929",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "45608472",
+              "pid": 2032
+            },
+            {
+              "birth_100ns_decimal": "134404542050384702",
+              "exit_100ns_decimal": "134404542367300738",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\python\\python.exe",
+              "lifetime_100ns_decimal": "316916036",
+              "pid": 3260
+            },
+            {
+              "birth_100ns_decimal": "134404542205158631",
+              "exit_100ns_decimal": "134404542207023944",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\ucrt64\\bin\\git.exe",
+              "lifetime_100ns_decimal": "1865313",
+              "pid": 4084
+            },
+            {
+              "birth_100ns_decimal": "134404542257575892",
+              "exit_100ns_decimal": "134404542367084737",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "109508845",
+              "pid": 4232
+            },
+            {
+              "birth_100ns_decimal": "134404542050267752",
+              "exit_100ns_decimal": "134404542367352969",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "C:\\Windows\\System32\\cmd.exe",
+              "lifetime_100ns_decimal": "317085217",
+              "pid": 5852
+            }
+          ],
+          "name": "diagnostics",
+          "observation": {
+            "observed_processes": 8,
+            "readiness": {
+              "actors": 0,
+              "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+              "blueprint_enabled": false,
+              "display": "Windows",
+              "engine": "4.7-stable (official)",
+              "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+              "extent": [
+                2048,
+                2048
+              ],
+              "native_owner_healthy": true,
+              "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+              "native_tick": 0,
+              "netgraph_available": true,
+              "netgraph_mode": "laboratory",
+              "platform": "Windows",
+              "ready": true,
+              "scene": "diagnostics",
+              "schema": "wb-ergonomics-owner-ready-v1",
+              "scope": "Ordinary integrated startup; physical owner evaluation pending",
+              "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+              "workspace_preset": "Diagnostics",
+              "world_generation": 2
+            }
+          },
+          "pid": 5852,
+          "process_json_sha256": "514badafe104e969261332b15429a6ee905f7c1d0127f5e1853d0b8584fcbe7c",
+          "scene": "diagnostics",
+          "seconds": 31.921999999999798,
+          "timed_out": false
+        },
+        {
+          "argv_exact_source_function_passed": true,
+          "exit_code": 0,
+          "filename": "Open Blueprint Inspection.cmd",
+          "lifetimes": [
+            {
+              "birth_100ns_decimal": "134404542524832782",
+              "exit_100ns_decimal": "134404542526670606",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\ucrt64\\bin\\git.exe",
+              "lifetime_100ns_decimal": "1837824",
+              "pid": 728
+            },
+            {
+              "birth_100ns_decimal": "134404542577248794",
+              "exit_100ns_decimal": "134404542686150669",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "108901875",
+              "pid": 1892
+            },
+            {
+              "birth_100ns_decimal": "134404542531267602",
+              "exit_100ns_decimal": "134404542577118767",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "45851165",
+              "pid": 2356
+            },
+            {
+              "birth_100ns_decimal": "134404542464910853",
+              "exit_100ns_decimal": "134404542465182109",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "271256",
+              "pid": 2692
+            },
+            {
+              "birth_100ns_decimal": "134404542577180447",
+              "exit_100ns_decimal": "134404542686493112",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+              "lifetime_100ns_decimal": "109312665",
+              "pid": 2708
+            },
+            {
+              "birth_100ns_decimal": "134404542369563783",
+              "exit_100ns_decimal": "134404542686756647",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "C:\\Windows\\System32\\cmd.exe",
+              "lifetime_100ns_decimal": "317192864",
+              "pid": 5616
+            },
+            {
+              "birth_100ns_decimal": "134404542369683063",
+              "exit_100ns_decimal": "134404542686705035",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\python\\python.exe",
+              "lifetime_100ns_decimal": "317021972",
+              "pid": 5656
+            },
+            {
+              "birth_100ns_decimal": "134404542524757934",
+              "exit_100ns_decimal": "134404542526719118",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\git\\cmd\\git.exe",
+              "lifetime_100ns_decimal": "1961184",
+              "pid": 7452
+            },
+            {
+              "birth_100ns_decimal": "134404542531338786",
+              "exit_100ns_decimal": "134404542576942511",
+              "exit_code": 0,
+              "exited": true,
+              "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+              "lifetime_100ns_decimal": "45603725",
+              "pid": 8044
+            }
+          ],
+          "name": "blueprint",
+          "observation": {
+            "observed_processes": 9,
+            "readiness": {
+              "actors": 0,
+              "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+              "blueprint_enabled": true,
+              "display": "Windows",
+              "engine": "4.7-stable (official)",
+              "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+              "extent": [
+                2048,
+                2048
+              ],
+              "native_owner_healthy": true,
+              "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+              "native_tick": 0,
+              "netgraph_available": true,
+              "netgraph_mode": "off",
+              "platform": "Windows",
+              "ready": true,
+              "scene": "blueprint",
+              "schema": "wb-ergonomics-owner-ready-v1",
+              "scope": "Ordinary integrated startup; physical owner evaluation pending",
+              "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+              "workspace_preset": "Architecture",
+              "world_generation": 2
+            }
+          },
+          "pid": 5616,
+          "process_json_sha256": "09c0d800eabaa22ac37e84ffe5418734f93afe6b684299b8a3895518d9ebc70e",
+          "scene": "blueprint",
+          "seconds": 32.016000000000076,
+          "timed_out": false
+        }
+      ],
+      "complete_small_evidence_index_count": 163,
+      "graphical": {
+        "camera": {
+          "cold_wait": {
+            "completed": true,
+            "elapsed_ms": 53626,
+            "limit_ms": 600000,
+            "operation": "ordinary Workbench ready",
+            "readiness_after": {
+              "applied": true,
+              "editor_busy": false,
+              "host_valid": true,
+              "microscenario_error": "",
+              "native_failed": false,
+              "native_generation": 2,
+              "native_revision": 2,
+              "native_tick": 0,
+              "owner_refusal": "",
+              "paint_busy": false,
+              "pending_apply": false,
+              "pending_route": "",
+              "pending_serial": -1,
+              "physical_frame_error": "",
+              "snapshot_failed": false,
+              "snapshot_tick_error": "",
+              "workbench_busy": false,
+              "workbench_message": "Choose a flyer to pilot, or use Place model to add an independent body."
+            },
+            "readiness_before": {
+              "applied": false,
+              "editor_busy": false,
+              "host_valid": true,
+              "microscenario_error": "",
+              "native_failed": false,
+              "native_generation": 1,
+              "native_revision": 1,
+              "native_tick": 0,
+              "owner_refusal": "",
+              "paint_busy": false,
+              "pending_apply": false,
+              "pending_route": "",
+              "pending_serial": -1,
+              "physical_frame_error": "",
+              "snapshot_failed": false,
+              "snapshot_tick_error": "",
+              "workbench_busy": false,
+              "workbench_message": ""
+            },
+            "stop_reason": "predicate",
+            "watchdog": "main_ack_seconds"
+          },
+          "follow_steps": [
+            1,
+            4,
+            7,
+            9,
+            10,
+            12,
+            14,
+            16,
+            19,
+            21,
+            23,
+            25
+          ],
+          "geometry_readbacks": 11,
+          "later_max_ms": 2053,
+          "later_waits": 20,
+          "native_readbacks": 6,
+          "root_stretch": 6
+        },
+        "canvas_restart": {
+          "bytes": 1288,
+          "reader_checks": 37,
+          "reader_pid": 2780,
+          "sha256": "cbc5d07bd8b62a4c3220770e3846867c15d87f2d1509788061542b3cd9123f60",
+          "user_data_dir": "D:\\a\\_temp\\wb-extracted-evidence\\qualification\\profiles\\canvas-save-load\\roaming\\Godot\\app_userdata\\Cyber Sand Reference Sandbox",
+          "writer_pid": 2752
+        },
+        "cases": 25,
+        "checks": 4416,
+        "deferred": {
+          "checks": 49,
+          "outcomes": [
+            {
+              "receipt": {
+                "after": [
+                  58
+                ],
+                "applied": 1,
+                "authoring_generation": 1,
+                "backend": "CyberNativeCellWorld",
+                "before": [
+                  0
+                ],
+                "cells": [
+                  40,
+                  40,
+                  58
+                ],
+                "changed": 1,
+                "checked": 1,
+                "elapsed_usec": 71876,
+                "generation": 3,
+                "kind": "edit",
+                "maximum_slice_usec": 71,
+                "observed_generation": 3,
+                "operation_id": 1,
+                "reason": "",
+                "recorded": true,
+                "recovery_possible": true,
+                "requested_cells": 1,
+                "revision": 4,
+                "slices": 2,
+                "status": "completed",
+                "termination": "completed",
+                "tick": 0
+              },
+              "recorded_edits": [
+                [
+                  40,
+                  40,
+                  1,
+                  1,
+                  58
+                ]
+              ],
+              "token": 1,
+              "undo_count": 1
+            },
+            {
+              "receipt": {
+                "applied": 0,
+                "reason": "Both line endpoints must lie within the canvas.",
+                "status": "refused"
+              },
+              "recorded_edits": [
+                [
+                  40,
+                  40,
+                  1,
+                  1,
+                  58
+                ]
+              ],
+              "token": 2,
+              "undo_count": 1
+            },
+            {
+              "receipt": {
+                "applied": 0,
+                "reason": "Planning cancelled; no cells queued.",
+                "status": "cancelled"
+              },
+              "recorded_edits": [
+                [
+                  40,
+                  40,
+                  1,
+                  1,
+                  58
+                ]
+              ],
+              "token": 3,
+              "undo_count": 1
+            },
+            {
+              "receipt": {
+                "applied": 0,
+                "reason": "Native source changed during planning; draw again.",
+                "status": "invalidated"
+              },
+              "recorded_edits": [
+                [
+                  40,
+                  40,
+                  1,
+                  1,
+                  58
+                ]
+              ],
+              "token": 4,
+              "undo_count": 1
+            },
+            {
+              "receipt": {
+                "after": [],
+                "applied": 0,
+                "authoring_generation": 1,
+                "backend": "CyberNativeCellWorld",
+                "before": [],
+                "cells": [],
+                "changed": 0,
+                "checked": 0,
+                "elapsed_usec": 43,
+                "generation": 3,
+                "kind": "edit",
+                "maximum_slice_usec": 40,
+                "observed_generation": 3,
+                "operation_id": 5,
+                "reason": "Operation intersects protected source cells.",
+                "recorded": true,
+                "recovery_possible": true,
+                "requested_cells": 1,
+                "revision": 5,
+                "slices": 1,
+                "status": "refused",
+                "termination": "refused",
+                "tick": 0
+              },
+              "recorded_edits": [
+                [
+                  40,
+                  40,
+                  1,
+                  1,
+                  58
+                ]
+              ],
+              "token": 5,
+              "undo_count": 0
+            },
+            {
+              "receipt": {
+                "applied": 0,
+                "reason": "Workbench closed during human stroke planning.",
+                "status": "cancelled"
+              },
+              "recorded_edits": [
+                [
+                  40,
+                  40,
+                  1,
+                  1,
+                  58
+                ],
+                [
+                  90,
+                  90,
+                  1,
+                  1,
+                  58
+                ]
+              ],
+              "token": 6,
+              "undo_count": 1
+            }
+          ]
+        },
+        "engine": {
+          "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+          "version": "4.7.stable.official.5b4e0cb0f"
+        },
+        "index_count": 109,
+        "liquid": {
+          "real_button_routes": 47,
+          "real_popup_openers": 14,
+          "sides": [
+            512,
+            2048
+          ]
+        },
+        "preferences_restart": {
+          "bytes": 346,
+          "reader_checks": 33,
+          "reader_pid": 7352,
+          "sha256": "1d7658ba8353d1b6778700d8daceafffa86095470f393c3e8c7779288090fc45",
+          "user_data_dir": "D:\\a\\_temp\\wb-extracted-evidence\\qualification\\profiles\\preferences-seed\\roaming\\Godot\\app_userdata\\Cyber Sand Reference Sandbox",
+          "writer_pid": 768
+        },
+        "qualification_sha256": "31e833d959cc43d98a5bbfe5222f0eff436ee46d4267a6f5a7c350f40bc629e4",
+        "rows": [
+          {
+            "checks": 29,
+            "log_sha256": "6f5de51557b6f92abaf55d0223a0f7aff936a972b8456e5c360027bd239707a0",
+            "name": "numeric-focus",
+            "pid": 840,
+            "script": "godot/tests/test_workbench_numeric_focus.gd",
+            "script_sha256": "edd03fe1543db3d3b12f8d4f60fe6bd1745308eefcee7421b37af5dfe64da759",
+            "seconds": 3.8129999999998745
+          },
+          {
+            "checks": 80,
+            "log_sha256": "a292762e4d5cf403fc2de665abfd58668c6601c1ce3e25e3e21dac380c8a46c0",
+            "name": "input-camera",
+            "pid": 776,
+            "script": "godot/tests/test_workbench_input_ergonomics.gd",
+            "script_sha256": "2f74c4bc0457cf7e5752b3c809ae74284b785f5a61ee12a4785de0cc3a3d79ad",
+            "seconds": 78.28099999999995
+          },
+          {
+            "checks": 1728,
+            "log_sha256": "3b9781a0bf2a477db33d73615f606a96d306c78a24d03e0cfc62678ec60425bf",
+            "name": "native-pixel-camera",
+            "pid": 3684,
+            "script": "godot/tests/test_native_pixel_camera.gd",
+            "script_sha256": "9c8189614f31ded84e2d504dc83a1bfce5b2cf0c071adaeb68b3e53f02b4d267",
+            "seconds": 85.53100000000018
+          },
+          {
+            "checks": 60,
+            "log_sha256": "12284e9beca93856b32cf80bca3a5b243e3392c9ad388fd6cae54748c06d44f3",
+            "name": "observation-lab",
+            "pid": 1480,
+            "script": "godot/tests/test_workbench_observation_lab.gd",
+            "script_sha256": "f0c60afa7e04fc908c3ad682eb9058ee543f0c04f5bd9158120c02f49eb8d759",
+            "seconds": 98.3119999999999
+          },
+          {
+            "checks": 108,
+            "log_sha256": "f42651776fc732e32c0365e3d66254d648054a341ebc3ea573fbf4ddf8893d01",
+            "name": "commands",
+            "pid": 7968,
+            "script": "godot/tests/test_workbench_commands.gd",
+            "script_sha256": "afecbc4ee4eb9cb8eb92a492b947abc66b0588d6af7539e13d54c05c39f6b182",
+            "seconds": 80.5619999999999
+          },
+          {
+            "checks": 20,
+            "log_sha256": "f9ea0b5787f0c1149b232d4dceea5267177922e616bdf2a4e0bbfc7d4edb398d",
+            "name": "observation-capture",
+            "pid": 5304,
+            "script": "godot/tests/test_workbench_observation_capture.gd",
+            "script_sha256": "ceb2a1e1860154ee1f62de74343f77106fcda016bf8f8176c7f77bd12f51b472",
+            "seconds": 3.438000000000102
+          },
+          {
+            "checks": 202,
+            "log_sha256": "1d747d98d6403a54142d55212e3da99024d49cca1e7d071e9de38f45cce4e26d",
+            "name": "professional-workspace",
+            "pid": 5824,
+            "script": "godot/tests/test_workbench_professional_workspace.gd",
+            "script_sha256": "1a607f1a651df3c50657a611e76e4088f700f9e9295d037c86540150d276c940",
+            "seconds": 205.01600000000008
+          },
+          {
+            "checks": 35,
+            "log_sha256": "670915c1f0a9ca343bfc217e02ae5ecab3a925e1f9786104f383babf1ffa2850",
+            "name": "preferences-seed",
+            "pid": 768,
+            "script": "godot/tests/test_workbench_preferences_restart.gd",
+            "script_sha256": "b907c2d3d04525bb0fcc880684c3ddeb94d3dc180dc48bcbec8ecbdfc65cc4c7",
+            "seconds": 67.03200000000015
+          },
+          {
+            "checks": 33,
+            "log_sha256": "5ebf068b0745ac8e660d5d33ce940404134f2ea476e8c4028d6ac4b3681e3041",
+            "name": "preferences-reopen",
+            "pid": 7352,
+            "script": "godot/tests/test_workbench_preferences_restart.gd",
+            "script_sha256": "b907c2d3d04525bb0fcc880684c3ddeb94d3dc180dc48bcbec8ecbdfc65cc4c7",
+            "seconds": 10.860000000000127
+          },
+          {
+            "checks": 345,
+            "log_sha256": "5a62ce6d98392bf8d8cbad7755dbb303ef939ebed379582d2c7ff6c12185829f",
+            "name": "liquid-edges",
+            "pid": 7204,
+            "script": "godot/tests/test_workbench_liquid_edges.gd",
+            "script_sha256": "d6804339b946c757246c6f12bd9156c91428af6675fa6e077b26c85e702348f2",
+            "seconds": 166.4380000000001
+          },
+          {
+            "checks": 79,
+            "log_sha256": "67253eb65c5e33c1f889fed26840d99a55ae4ac6ec088473136c9f68c5df26c9",
+            "name": "workspace-layout",
+            "pid": 4440,
+            "script": "godot/tests/test_workbench_workspace_layout.gd",
+            "script_sha256": "0d2c36891a27d6f2e1071e3c134a2bc238c9a7330dc86e121ea0d269dc22b590",
+            "seconds": 155.8119999999999
+          },
+          {
+            "checks": 154,
+            "log_sha256": "ba948c697500b84ed47dbc410b543aafd6db8921299e3307fb2b63e752b9d8ed",
+            "name": "netgraph-modes",
+            "pid": 7300,
+            "script": "godot/tests/test_workbench_netgraph_modes.gd",
+            "script_sha256": "9d817010ad2c92096d7b8d3afcaaf60775744f927b372147ed9c750e5ab60988",
+            "seconds": 3.905999999999949
+          },
+          {
+            "checks": 161,
+            "log_sha256": "25be8d8c6d34bd29048267d80643dfb78d0e88dcd2ef07ae62c3a9713c14bc87",
+            "name": "netgraph",
+            "pid": 7508,
+            "script": "godot/tests/test_workbench_netgraph.gd",
+            "script_sha256": "b72337199c743da7730adbd290188bc169bdc2315ae922937f3bce3e3eb96425",
+            "seconds": 4.110000000000127
+          },
+          {
+            "checks": 199,
+            "log_sha256": "4fb566c205f464ea65a6f84122858cec708331fd5bcf097c70ddc95ee182dfb1",
+            "name": "canvas-save-load",
+            "pid": 2752,
+            "script": "godot/tests/test_workbench_canvas.gd",
+            "script_sha256": "327eb1d04f327721c3795b22f75afa997262e28f55a8d2f2824fa5c0400078aa",
+            "seconds": 248.53200000000015
+          },
+          {
+            "checks": 37,
+            "log_sha256": "c8d76ad197dc8d98d2210a9810dc54c92c119aa8ab9398e1f33c9867dec7185c",
+            "name": "canvas-reopen",
+            "pid": 2780,
+            "script": "godot/tests/test_workbench_canvas_reopen.gd",
+            "script_sha256": "258eb18c6cb3f8c63eb31b2c0283e6dc9efa9d493ca3f04f50af2c780cc45e40",
+            "seconds": 14.436999999999898
+          },
+          {
+            "checks": 49,
+            "log_sha256": "4f8b437f93d02177b76be37c7f3d585eeb5c24f8c10e833ab388a79c61151377",
+            "name": "deferred-paint",
+            "pid": 6220,
+            "script": "godot/tests/test_workbench_deferred_paint.gd",
+            "script_sha256": "045aebeb8f740d94d3bcdd9dd1da6e0185d5b8e8fbae7041149a719e9b8731ec",
+            "seconds": 67.75
+          },
+          {
+            "checks": 92,
+            "log_sha256": "8d8c235458956a11cabc964d31aa93cd42aecbf148d18248985cdf6bbe758b72",
+            "name": "actor-interaction",
+            "pid": 6444,
+            "script": "godot/tests/test_workbench_actor_interaction.gd",
+            "script_sha256": "afc4e6200e95667a996900e878e1622a2ef10784a2d395775058284f121f6bcc",
+            "seconds": 99.60899999999992
+          },
+          {
+            "checks": 78,
+            "log_sha256": "2664f03659fc831857f5d3304a121d0e59149643de6508dc15a8159a34949a07",
+            "name": "actor-manipulation",
+            "pid": 4632,
+            "script": "godot/tests/test_workbench_actor_manipulation.gd",
+            "script_sha256": "a69bf5c61ad5e2323580506239f2a64ea19b20a5cf634c504abc641e764ed100",
+            "seconds": 4.655999999999949
+          },
+          {
+            "checks": 176,
+            "log_sha256": "faa88f599b0661a68301d6d38560edf9ea669489cfed5271e41070846b4eb378",
+            "name": "strata-document",
+            "pid": 4008,
+            "script": "godot/tests/test_workbench_strata_document.gd",
+            "script_sha256": "ed1bfa3513810b9a282d46b779e98ac39e635072c22609e9163f31ce74c962b0",
+            "seconds": 4.3279999999999745
+          },
+          {
+            "checks": 85,
+            "log_sha256": "60f95d8dfae920bede396866bb930694c84fbca83826c4764ad9c58d41badc5b",
+            "name": "art-architecture",
+            "pid": 3712,
+            "script": "godot/tests/test_art_architecture_workbench.gd",
+            "script_sha256": "106d31702368d6f25d7d380e6cd27bac77035f710e750a058f59970d21d6a370",
+            "seconds": 74.8119999999999
+          },
+          {
+            "checks": 105,
+            "log_sha256": "3a99aa2788ad05f5471e6c62df5c76eb28e79a9eaba31351f63900631217b6b7",
+            "name": "persistent-launcher",
+            "pid": 6936,
+            "script": "godot/tests/test_persistent_areas_ordinary_launcher.gd",
+            "script_sha256": "ecffd39a9f10e0ad0c7844b2682afabd4d53ac6ebcdbd1bd2f802cc2d79bbf9d",
+            "seconds": 67.42099999999982
+          },
+          {
+            "checks": 11,
+            "log_sha256": "1131cf5501894f598bfd84c413765eafdd150b41638a213e55895476f1820cd7",
+            "name": "persistent-reflow",
+            "pid": 7276,
+            "script": "godot/tests/test_workbench_persistent_reflow.gd",
+            "script_sha256": "016fd094b4ac3f95dd28dac2d197f3d363f7a27570cedbf7737c1bc6bb1f936e",
+            "seconds": 77.84400000000005
+          },
+          {
+            "checks": 299,
+            "log_sha256": "f73a6b55137bd468960412fbf757c5237e1459f0240ca2a3767612993a276edb",
+            "name": "persistent-travel-refusal",
+            "pid": 7316,
+            "script": "godot/tests/test_persistent_areas_workbench.gd",
+            "script_sha256": "ad9f7246eb84bba58b317b2758677b1cf6d57b52bb53446214e872c55fe1132d",
+            "seconds": 204.26499999999987
+          },
+          {
+            "checks": 172,
+            "log_sha256": "9aa001095652089a360ee8583d21af450318c1a31c6a5842b71f7fed082052a2",
+            "name": "ramcache-strata-boundaries",
+            "pid": 2372,
+            "script": "godot/tests/test_ramcache_strata_boundaries.gd",
+            "script_sha256": "b1cb1d575fc79ddc9394cd4faf2e803107b43173d2b1512f068684b85dc28974",
+            "seconds": 102.64100000000008
+          },
+          {
+            "checks": 79,
+            "log_sha256": "e80d8beb560c46da86aa854aaa150d256722ddcf43dba5b251e12d7262d3b0e1",
+            "name": "failure-containment",
+            "pid": 568,
+            "script": "godot/tests/test_workbench_failure_containment.gd",
+            "script_sha256": "40ed4ec4f2fe4c87bc90f36bcfd05a02cc177c71b81406e126812d3294ac37dc",
+            "seconds": 70.01499999999987
+          }
+        ],
+        "runtime": {
+          "godot/addons/cybersand_native/runtime-provenance.json": {
+            "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+            "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+            "bytes": 6901760,
+            "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+            "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+            "unchanged_source_inputs": 115
+          },
+          "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+            "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+            "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+            "bytes": 9987072,
+            "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+            "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+            "unchanged_source_inputs": 4
+          }
+        }
+      },
+      "integer_representation": "Original JSON was parsed and compared with exact Python integers. Unsafe-size integers in this derived review only are decimal strings; original bytes remain unchanged.",
+      "manifest_sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225",
+      "observed_population": [
+        "verify",
+        "ordinary",
+        "water512",
+        "workshop",
+        "persistent",
+        "diagnostics",
+        "blueprint"
+      ],
+      "original_extracted_json_sha256": "2d5ed20a7f5b42c4dbcf3ec51182fe9229855c628c3cacfcaf0b02cf4ceb9369",
+      "schema": "wb002-independent-extracted-receipt-review-a-v1",
+      "scope": "Original command and fresh graphical receipts replayed using bounded AST extraction of unchanged committed functions. Windows manifest reads mapped only to the authenticated copied manifest; all other absent package reads refused. No engine execution and no local full owner payload/source-index rehash. Full evaluator.verify completion requires the separate actual Windows-worker log/source/exit witness.",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+    }
+  },
+  "additional_original_ownership_comparison": {
+    "code_sha256": "3dfea823ec2ef3ecd096d34878d6ded4b7059bb76799066f5b167af8ea86056a",
+    "first_execution_exit_code": 0,
+    "original_output_sha256": "6d796f84c80439dccb507f10505530f0c53c7b576588a1ea7861d16f94f3e6f1",
+    "code": "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path(sys.argv[1]).resolve(strict=True)\nlabels=(\"verify\",\"ordinary\",\"water512\",\"workshop\",\"persistent\",\"diagnostics\",\"blueprint\")\nchecks=[]\ndef need(value,message):\n    if not value: raise AssertionError(message)\ndef digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()\ndef identity(pid,start):\n    need(type(pid) is int and 0<pid<2**53,\"PID is not an exact safe positive integer\")\n    need(type(start) is int and start>0,\"Creation identity is not an exact positive integer\")\n    return (pid,start)\ndef show(ids): return [{\"pid\":p,\"start_id_decimal\":str(s)} for p,s in sorted(ids)]\nfor label in labels:\n    d=root/label\n    process=json.loads((d/\"process.json\").read_bytes())\n    need(digest(d/\"resources.json\")==process[\"resources_sha256\"],\"Changed resource original: \"+label)\n    need(digest(d/\"lifetimes.json\")==process[\"lifetimes_sha256\"],\"Changed lifetime original: \"+label)\n    resources=json.loads((d/\"resources.json\").read_bytes())\n    life=json.loads((d/\"lifetimes.json\").read_bytes())[\"rows\"]\n    need(resources[\"schema\"]==\"strata-process-resources-v1\",\"Unknown resource schema\")\n    raw_admitted=resources[\"process_identities\"]\n    admitted=[identity(*row) for row in raw_admitted]\n    held=[identity(row[\"pid\"],row[\"start_id\"]) for row in life]\n    need(len(admitted)==len(set(admitted)) and len(held)==len(set(held)),\"Duplicate process identity\")\n    root_id=identity(resources[\"root_pid\"],resources[\"root_start_id\"])\n    need(root_id[0]==process[\"pid\"],\"Resource root is not the actual command PID\")\n    missing=set(admitted)-set(held)\n    foreign=set(held)-set(admitted)\n    older=[row for row in life if row[\"start_id\"]<root_id[1]]\n    sample_ids=set()\n    for sample in resources[\"samples\"]:\n        sample_ids.update(identity(row[\"pid\"],row[\"start_id\"]) for row in sample[\"processes\"])\n    checks.append({\n      \"command\":label,\n      \"resources_sha256\":process[\"resources_sha256\"],\n      \"lifetimes_sha256\":process[\"lifetimes_sha256\"],\n      \"root_identity\":show({root_id})[0],\n      \"held_count\":len(held),\"admitted_count\":len(admitted),\n      \"held_identity_set_equals_original_admitted_set\":set(held)==set(admitted),\n      \"root_admitted_and_held\":root_id in admitted and root_id in held,\n      \"unadmitted_held_identities\":show(foreign),\"admitted_without_held_identity\":show(missing),\n      \"held_before_root_birth\":[{\"pid\":r[\"pid\"],\"parent_pid\":r.get(\"parent_pid\"),\"start_id_decimal\":str(r[\"start_id\"]),\n                                \"image_path\":r[\"image_path\"]} for r in older],\n      \"sample_count\":resources[\"sample_count\"],\"actual_sample_rows\":len(resources[\"samples\"]),\n      \"sample_identities_absent_from_latest\":show(sample_ids-set(admitted)),\n      \"original_observation_errors\":resources[\"observation_errors\"],\n      \"original_process_exit\":process[\"exit_code\"],\"original_timed_out\":process[\"timed_out\"],\n      \"original_error\":process[\"error\"],\"original_cleanup_errors\":process[\"cleanup_errors\"]\n    })\nresult={\n \"schema\":\"wb002-a-extracted-original-held-vs-admitted-v1\",\n \"source_commit\":\"421376abe3ce60b33368c9822f6b25c3d3765edd\",\n \"source_note\":\"The hash below identifies the actual frozen shared helper; the other programme's new ownership code is not imported.\",\n \"original_cold_helper_sha256\":\"7b25c2756252e74e21d3ea3a981b671c5623daeb6b6ceeb16b1508cf1bc3a897\",\n \"original_sampler_sha256\":\"347763198ccb5f27f198cef9ae02e02cd4a7205a05c58dc4d9277a94775e2fb9\",\n \"trigger\":\"Independent live seam review of #797 at 7c247eb927c474c33d4fb7fd9e16697e3b959f67; no inference that its retained older-PID query occurred here.\",\n \"rows\":checks,\n \"identity_comparison_passed\":all(r[\"held_identity_set_equals_original_admitted_set\"] and r[\"root_admitted_and_held\"]\n                                  and not r[\"held_before_root_birth\"] for r in checks),\n \"limits\":\"Receipt-only additional independent comparison using exact Python integers. Original verifier outcome is separate. Equality demonstrates agreement of the retained held and admitted populations, not complete enumeration of unobserved descendants or a repair of the frozen helper.\",\n \"no_new_execution_or_original_evidence_change\":True}\nprint(json.dumps(result,sort_keys=True))\n",
+    "result": {
+      "identity_comparison_passed": true,
+      "limits": "Receipt-only additional independent comparison using exact Python integers. Original verifier outcome is separate. Equality demonstrates agreement of the retained held and admitted populations, not complete enumeration of unobserved descendants or a repair of the frozen helper.",
+      "no_new_execution_or_original_evidence_change": true,
+      "original_cold_helper_sha256": "7b25c2756252e74e21d3ea3a981b671c5623daeb6b6ceeb16b1508cf1bc3a897",
+      "original_sampler_sha256": "347763198ccb5f27f198cef9ae02e02cd4a7205a05c58dc4d9277a94775e2fb9",
+      "rows": [
+        {
+          "actual_sample_rows": 35,
+          "admitted_count": 5,
+          "admitted_without_held_identity": [],
+          "command": "verify",
+          "held_before_root_birth": [],
+          "held_count": 5,
+          "held_identity_set_equals_original_admitted_set": true,
+          "lifetimes_sha256": "140a1554202650af999f8e7c961aa7be4eb275b7a871a6ba97a654480fe10d64",
+          "original_cleanup_errors": [],
+          "original_error": null,
+          "original_observation_errors": [],
+          "original_process_exit": 0,
+          "original_timed_out": false,
+          "resources_sha256": "028b49449048710c10809e532323cc926042faa76d938c8198028b1e393fa2a4",
+          "root_admitted_and_held": true,
+          "root_identity": {
+            "pid": 2820,
+            "start_id_decimal": "134404539849704608"
+          },
+          "sample_count": 35,
+          "sample_identities_absent_from_latest": [],
+          "unadmitted_held_identities": []
+        },
+        {
+          "actual_sample_rows": 193,
+          "admitted_count": 10,
+          "admitted_without_held_identity": [],
+          "command": "ordinary",
+          "held_before_root_birth": [],
+          "held_count": 10,
+          "held_identity_set_equals_original_admitted_set": true,
+          "lifetimes_sha256": "f3a7b90024528499bee8431e8c85640289919d248875a27bb85e74e4463361af",
+          "original_cleanup_errors": [],
+          "original_error": null,
+          "original_observation_errors": [],
+          "original_process_exit": 0,
+          "original_timed_out": false,
+          "resources_sha256": "bb569f79960c75c0fad842d07291ab8af65c099616043350095faf113a74ac98",
+          "root_admitted_and_held": true,
+          "root_identity": {
+            "pid": 3420,
+            "start_id_decimal": "134404540015795246"
+          },
+          "sample_count": 193,
+          "sample_identities_absent_from_latest": [],
+          "unadmitted_held_identities": []
+        },
+        {
+          "actual_sample_rows": 68,
+          "admitted_count": 10,
+          "admitted_without_held_identity": [],
+          "command": "water512",
+          "held_before_root_birth": [],
+          "held_count": 10,
+          "held_identity_set_equals_original_admitted_set": true,
+          "lifetimes_sha256": "60956d9281dce147f2f159e7f6263bede5a96bd781a46725c9ee5c23bd8a2856",
+          "original_cleanup_errors": [],
+          "original_error": null,
+          "original_observation_errors": [
+            "process_observation_unavailable:2072:PermissionError"
+          ],
+          "original_process_exit": 0,
+          "original_timed_out": false,
+          "resources_sha256": "250d9bdf782e4952c6b73118ce993be972230292de82127cb283dfe518d88412",
+          "root_admitted_and_held": true,
+          "root_identity": {
+            "pid": 7516,
+            "start_id_decimal": "134404540979531408"
+          },
+          "sample_count": 68,
+          "sample_identities_absent_from_latest": [],
+          "unadmitted_held_identities": []
+        },
+        {
+          "actual_sample_rows": 68,
+          "admitted_count": 9,
+          "admitted_without_held_identity": [],
+          "command": "workshop",
+          "held_before_root_birth": [],
+          "held_count": 9,
+          "held_identity_set_equals_original_admitted_set": true,
+          "lifetimes_sha256": "c550ecef5e4b1c44c1a2e368791250b3504a53cae15a8492c93a3a9598c894c4",
+          "original_cleanup_errors": [],
+          "original_error": null,
+          "original_observation_errors": [],
+          "original_process_exit": 0,
+          "original_timed_out": false,
+          "resources_sha256": "bc0ecad45c201f5d3d7c326de92fb3f5532411312affa4027bd1aaa1551b2ef6",
+          "root_admitted_and_held": true,
+          "root_identity": {
+            "pid": 1076,
+            "start_id_decimal": "134404541314245418"
+          },
+          "sample_count": 68,
+          "sample_identities_absent_from_latest": [],
+          "unadmitted_held_identities": []
+        },
+        {
+          "actual_sample_rows": 79,
+          "admitted_count": 9,
+          "admitted_without_held_identity": [],
+          "command": "persistent",
+          "held_before_root_birth": [],
+          "held_count": 9,
+          "held_identity_set_equals_original_admitted_set": true,
+          "lifetimes_sha256": "f0098fcca703963524740edceecea355178f3f4a47a78881ae21845e9ac3ece9",
+          "original_cleanup_errors": [],
+          "original_error": null,
+          "original_observation_errors": [],
+          "original_process_exit": 0,
+          "original_timed_out": false,
+          "resources_sha256": "142d08a011bfa581a60531a8882cf864a7e428e09864cc58f28d84d4fd2f1b4f",
+          "root_admitted_and_held": true,
+          "root_identity": {
+            "pid": 2792,
+            "start_id_decimal": "134404541651172853"
+          },
+          "sample_count": 79,
+          "sample_identities_absent_from_latest": [],
+          "unadmitted_held_identities": []
+        },
+        {
+          "actual_sample_rows": 65,
+          "admitted_count": 8,
+          "admitted_without_held_identity": [],
+          "command": "diagnostics",
+          "held_before_root_birth": [],
+          "held_count": 8,
+          "held_identity_set_equals_original_admitted_set": true,
+          "lifetimes_sha256": "e23d34b99fdf9eaebc0999487f92e9395ac6d5d37f2a485519eb23ea341d17c2",
+          "original_cleanup_errors": [],
+          "original_error": null,
+          "original_observation_errors": [
+            "process_observation_unavailable:3488:OSError"
+          ],
+          "original_process_exit": 0,
+          "original_timed_out": false,
+          "resources_sha256": "76b49dd52fb0eeb63cb679d0dc6ac23466d972f26cd1cc8436c4f14765abc17d",
+          "root_admitted_and_held": true,
+          "root_identity": {
+            "pid": 5852,
+            "start_id_decimal": "134404542050267752"
+          },
+          "sample_count": 65,
+          "sample_identities_absent_from_latest": [],
+          "unadmitted_held_identities": []
+        },
+        {
+          "actual_sample_rows": 65,
+          "admitted_count": 9,
+          "admitted_without_held_identity": [],
+          "command": "blueprint",
+          "held_before_root_birth": [],
+          "held_count": 9,
+          "held_identity_set_equals_original_admitted_set": true,
+          "lifetimes_sha256": "445990c6acbcdbe38e8bae944582b1bacf968f538b7fc642d44ba13abe091d89",
+          "original_cleanup_errors": [],
+          "original_error": null,
+          "original_observation_errors": [
+            "process_observation_unavailable:7664:PermissionError"
+          ],
+          "original_process_exit": 0,
+          "original_timed_out": false,
+          "resources_sha256": "e7bde7c60116028d700c2b4d5512cbc739a41882fa205ac69529375f5c8efa5b",
+          "root_admitted_and_held": true,
+          "root_identity": {
+            "pid": 5616,
+            "start_id_decimal": "134404542369563783"
+          },
+          "sample_count": 65,
+          "sample_identities_absent_from_latest": [],
+          "unadmitted_held_identities": []
+        }
+      ],
+      "schema": "wb002-a-extracted-original-held-vs-admitted-v1",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_note": "The hash below identifies the actual frozen shared helper; the other programme's new ownership code is not imported.",
+      "trigger": "Independent live seam review of #797 at 7c247eb927c474c33d4fb7fd9e16697e3b959f67; no inference that its retained older-PID query occurred here."
+    }
+  },
+  "availability_limits": [
+    {
+      "command": "water512",
+      "errors": [
+        "process_observation_unavailable:2072:PermissionError"
+      ]
+    },
+    {
+      "command": "diagnostics",
+      "errors": [
+        "process_observation_unavailable:3488:OSError"
+      ]
+    },
+    {
+      "command": "blueprint",
+      "errors": [
+        "process_observation_unavailable:7664:PermissionError"
+      ]
+    }
+  ],
+  "observed_host_tool": {
+    "command": "ordinary",
+    "phase": "editor import",
+    "parent_pid": 6256,
+    "observation": {
+      "birth_100ns_decimal": "134404540183887445",
+      "exit_100ns_decimal": "134404540212518965",
+      "exit_code": 0,
+      "exited": true,
+      "image_path": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\8.0.512-9\\x64\\bin\\keytool.exe",
+      "lifetime_100ns_decimal": "28631520",
+      "pid": 7228
+    },
+    "admitted_resource_identity": true,
+    "natural_exit_code": 0,
+    "purpose": "Not stated in the retained import/process logs; Java/keytool/Android/keystore search returned no matching line.",
+    "interpretation": "An actual host Java keytool process was observed. This does not establish that Java is required for ordinary Workbench operation, and it does not establish its absence would be harmless. It limits any claim that no host tool was invoked or that this hosted run proves a clean machine with no optional SDKs.",
+    "required_bundled_routes": "The unchanged receipt checks still prove bundled Python, Git and Godot identities and the declared package/native source, with a restricted command bootstrap PATH."
+  },
+  "elapsed_observations": {
+    "ordinary_command_seconds": 96.34400000000005,
+    "ordinary_editor_import_stage_seconds": 12.687000000000126,
+    "ordinary_application_stage_seconds": 67.25,
+    "ordinary_owner_readiness_has_elapsed_field": false,
+    "ordinary_owner_ready_extent": [
+      2048,
+      2048
+    ],
+    "ordinary_owner_ready_mode": "off",
+    "ordinary_owner_ready_workspace": "Classic",
+    "camera_actual_cold_predicate_elapsed_ms": 53626,
+    "camera_unchanged_cold_functional_bound_ms": 600000,
+    "camera_later_wait_count": 20,
+    "camera_later_max_elapsed_ms": 2053,
+    "camera_later_unchanged_bound_ms": 30000,
+    "meanings": "Whole CMD duration includes verification/bootstrap/import/application/teardown. Import and application stages are process lifetimes, not pure native readiness or CPU costs. The camera fixture separately records its actual predicate wait. None is a human task-time or responsiveness acceptance claim."
+  },
+  "fresh_graphical_distinctness": {
+    "fresh_qualification_sha256": "31e833d959cc43d98a5bbfe5222f0eff436ee46d4267a6f5a7c350f40bc629e4",
+    "source_producer_qualification_sha256": "266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81",
+    "cases": 25,
+    "checks": 4416,
+    "scope": "independent-extracted",
+    "package_source_script_hashes_equal_original_frozen_inputs": true,
+    "canvas_writer_pid": 2752,
+    "canvas_reader_pid": 2780,
+    "preferences_writer_pid": 768,
+    "preferences_reader_pid": 7352,
+    "original_source_cohort_not_relabelled": true,
+    "previous_failures_not_replaced": true
+  },
+  "small_original_zip_custody": {
+    "admitted_owner_artifact": {
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15325528873/zip",
+      "created_at": "2026-11-29T19:23:26Z",
+      "digest": "sha256:035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88",
+      "expired": false,
+      "expires_at": "2027-02-27T18:19:28Z",
+      "id": 15325528873,
+      "name": "wb-ergonomics-windows-evaluator-46286482159-2",
+      "node_id": "MDg6QXJ0aWZhY3QxNTMyNTUyODg3Mw==",
+      "size_in_bytes": 1490360045,
+      "updated_at": "2026-11-29T19:23:26Z",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15325528873",
+      "workflow_run": {
+        "head_branch": "feat/wb-ergonomics-netgraph-001",
+        "head_repository_id": 1350077435,
+        "head_sha": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+        "id": 46286482159,
+        "repository_id": 1350077435
+      }
+    },
+    "all_member_bytes_equal_original_zip": true,
+    "archive_bytes": 8326318,
+    "archive_sha256": "d9fdf6c262e511cab79778669ce177ea4876c4b477e89bab9f575673f339b73e",
+    "copied_manifest_equals_original_producer": true,
+    "directories": 0,
+    "expanded_bytes": 15098127,
+    "files": 188,
+    "original_member_hashes": {
+      "Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/import.log": {
+        "bytes": 73285,
+        "sha256": "e3b150ed861017f4d07bf075aeb668ac50c7dd532495be4f1ed05834c11bdf65"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/launch.json": {
+        "bytes": 1910,
+        "sha256": "7584c1ddabdc62b3c312c3428598a11c2a5d45d9e21193c75d82be8aa0705a1b"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/owner-ready.json": {
+        "bytes": 862,
+        "sha256": "15a11ded4fd78e4e6d7803ba5ec3a87d8841c93520f2aec6089f623304351306"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/workbench.log": {
+        "bytes": 1496,
+        "sha256": "d7cbcfe48adb56226749c1176206c3358d39ca42e89d542f9a5288c9609895d4"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/launch.json": {
+        "bytes": 1915,
+        "sha256": "fa0132abf59d0a1b748441b9a39fada9653d7c2865b70dee7ef6c5b6fbb6503d"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/owner-ready.json": {
+        "bytes": 860,
+        "sha256": "a6115dfbca8a827bc76aa29910df283afc476e8ac292f4b6eb8b615827955226"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/workbench.log": {
+        "bytes": 1494,
+        "sha256": "2bdfaff76b87115b7d74c831e5b790f554001fb35eedea15646f9539af692578"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/launch.json": {
+        "bytes": 1918,
+        "sha256": "efe13189c27a50650cfe41e7a17f11f8c6267be8a095a1c3b22b227b3f71c303"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/owner-ready.json": {
+        "bytes": 861,
+        "sha256": "d4b2cb1107dc67e68aa1dd6db7b87866ee1fac4aaa7bbb2c5f61ada741b0980b"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/workbench.log": {
+        "bytes": 1495,
+        "sha256": "5c64dddca78fa9b7a6f4ba4576bbce1efa17d7b29b8a7c17cae41d72c7a70167"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192941Z-8708e3ee/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192941Z-8708e3ee/launch.json": {
+        "bytes": 1724,
+        "sha256": "5146e7f55bfe99d10657df2ed762281acaa2601613a6e408f0ffb597e6e390b6"
+      },
+      "Workbench Evaluator/diagnostics/20261129T192941Z-8708e3ee/workbench.log": {
+        "bytes": 550,
+        "sha256": "07646e58c2d91d762c4dc90154c8462699e95c48480d9a3692ec85d475a2a5ca"
+      },
+      "Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/launch.json": {
+        "bytes": 1924,
+        "sha256": "48a28a7a8f3b03512af7271a1ce1f50d1ed2cb7edaaafcf09a97821fa2caddcd"
+      },
+      "Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/owner-ready.json": {
+        "bytes": 876,
+        "sha256": "46ddd291f884dbf027270b9e638f652bf7446679faaf6f3a657ca6de5dd026af"
+      },
+      "Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/workbench.log": {
+        "bytes": 1510,
+        "sha256": "6835395b10b83ce363253035872f62a88761db939c8d8730156da3c6b4b59446"
+      },
+      "Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/launch.json": {
+        "bytes": 1922,
+        "sha256": "e854c65d7d142d510b5afdfc4358402400594804d26e81e0278d8ae094645af9"
+      },
+      "Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/owner-ready.json": {
+        "bytes": 867,
+        "sha256": "92729e56058d69561fb91a03cd867d3376b5ef8a3d4874f1e5e3ad6f1e9e26bd"
+      },
+      "Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/workbench.log": {
+        "bytes": 1501,
+        "sha256": "7357e7862dde17fd70b6c10357662478026eb065896d212e04ced89e339cb946"
+      },
+      "wb-download-admission.json": {
+        "bytes": 843,
+        "sha256": "5a54c3871f9d5ca1327f0483da86c99d8e83623bb20ceba06dab436c7dda38bd"
+      },
+      "wb-extracted-evidence/WB-ERGONOMICS-EVALUATOR.json": {
+        "bytes": 4404753,
+        "sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225"
+      },
+      "wb-extracted-evidence/blueprint/diagnostics/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "wb-extracted-evidence/blueprint/diagnostics/launch.json": {
+        "bytes": 1922,
+        "sha256": "e854c65d7d142d510b5afdfc4358402400594804d26e81e0278d8ae094645af9"
+      },
+      "wb-extracted-evidence/blueprint/diagnostics/owner-ready.json": {
+        "bytes": 867,
+        "sha256": "92729e56058d69561fb91a03cd867d3376b5ef8a3d4874f1e5e3ad6f1e9e26bd"
+      },
+      "wb-extracted-evidence/blueprint/diagnostics/workbench.log": {
+        "bytes": 1501,
+        "sha256": "7357e7862dde17fd70b6c10357662478026eb065896d212e04ced89e339cb946"
+      },
+      "wb-extracted-evidence/blueprint/lifetimes.json": {
+        "bytes": 3790,
+        "sha256": "445990c6acbcdbe38e8bae944582b1bacf968f538b7fc642d44ba13abe091d89"
+      },
+      "wb-extracted-evidence/blueprint/process.json": {
+        "bytes": 1240,
+        "sha256": "09c0d800eabaa22ac37e84ffe5418734f93afe6b684299b8a3895518d9ebc70e"
+      },
+      "wb-extracted-evidence/blueprint/process.log": {
+        "bytes": 2992,
+        "sha256": "daa5cb7884f55443ef1acaa5a4718c39c02aa37d40265811a787da151a856431"
+      },
+      "wb-extracted-evidence/blueprint/resources.json": {
+        "bytes": 79116,
+        "sha256": "e7bde7c60116028d700c2b4d5512cbc739a41882fa205ac69529375f5c8efa5b"
+      },
+      "wb-extracted-evidence/diagnostics/diagnostics/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "wb-extracted-evidence/diagnostics/diagnostics/launch.json": {
+        "bytes": 1924,
+        "sha256": "48a28a7a8f3b03512af7271a1ce1f50d1ed2cb7edaaafcf09a97821fa2caddcd"
+      },
+      "wb-extracted-evidence/diagnostics/diagnostics/owner-ready.json": {
+        "bytes": 876,
+        "sha256": "46ddd291f884dbf027270b9e638f652bf7446679faaf6f3a657ca6de5dd026af"
+      },
+      "wb-extracted-evidence/diagnostics/diagnostics/workbench.log": {
+        "bytes": 1510,
+        "sha256": "6835395b10b83ce363253035872f62a88761db939c8d8730156da3c6b4b59446"
+      },
+      "wb-extracted-evidence/diagnostics/lifetimes.json": {
+        "bytes": 3373,
+        "sha256": "e23d34b99fdf9eaebc0999487f92e9395ac6d5d37f2a485519eb23ea341d17c2"
+      },
+      "wb-extracted-evidence/diagnostics/process.json": {
+        "bytes": 1224,
+        "sha256": "514badafe104e969261332b15429a6ee905f7c1d0127f5e1853d0b8584fcbe7c"
+      },
+      "wb-extracted-evidence/diagnostics/process.log": {
+        "bytes": 3001,
+        "sha256": "8aa5850a143d20566c2d35446631eca683a2f6281fc70512f24764e375888ff8"
+      },
+      "wb-extracted-evidence/diagnostics/resources.json": {
+        "bytes": 78774,
+        "sha256": "76b49dd52fb0eeb63cb679d0dc6ac23466d972f26cd1cc8436c4f14765abc17d"
+      },
+      "wb-extracted-evidence/extracted.json": {
+        "bytes": 580686,
+        "sha256": "2d5ed20a7f5b42c4dbcf3ec51182fe9229855c628c3cacfcaf0b02cf4ceb9369"
+      },
+      "wb-extracted-evidence/ordinary/diagnostics/import.log": {
+        "bytes": 73285,
+        "sha256": "e3b150ed861017f4d07bf075aeb668ac50c7dd532495be4f1ed05834c11bdf65"
+      },
+      "wb-extracted-evidence/ordinary/diagnostics/launch.json": {
+        "bytes": 1910,
+        "sha256": "7584c1ddabdc62b3c312c3428598a11c2a5d45d9e21193c75d82be8aa0705a1b"
+      },
+      "wb-extracted-evidence/ordinary/diagnostics/owner-ready.json": {
+        "bytes": 862,
+        "sha256": "15a11ded4fd78e4e6d7803ba5ec3a87d8841c93520f2aec6089f623304351306"
+      },
+      "wb-extracted-evidence/ordinary/diagnostics/workbench.log": {
+        "bytes": 1496,
+        "sha256": "d7cbcfe48adb56226749c1176206c3358d39ca42e89d542f9a5288c9609895d4"
+      },
+      "wb-extracted-evidence/ordinary/lifetimes.json": {
+        "bytes": 4210,
+        "sha256": "f3a7b90024528499bee8431e8c85640289919d248875a27bb85e74e4463361af"
+      },
+      "wb-extracted-evidence/ordinary/process.json": {
+        "bytes": 1216,
+        "sha256": "872adfb7c37edef201de69911707edac7cf542db29c74ae4b06947e74ab24045"
+      },
+      "wb-extracted-evidence/ordinary/process.log": {
+        "bytes": 75090,
+        "sha256": "748f07743834e20ba162997347895f923caafc4c981e94293179541c0f45b2d4"
+      },
+      "wb-extracted-evidence/ordinary/resources.json": {
+        "bytes": 291546,
+        "sha256": "bb569f79960c75c0fad842d07291ab8af65c099616043350095faf113a74ac98"
+      },
+      "wb-extracted-evidence/persistent/diagnostics/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "wb-extracted-evidence/persistent/diagnostics/launch.json": {
+        "bytes": 1724,
+        "sha256": "5146e7f55bfe99d10657df2ed762281acaa2601613a6e408f0ffb597e6e390b6"
+      },
+      "wb-extracted-evidence/persistent/diagnostics/workbench.log": {
+        "bytes": 550,
+        "sha256": "07646e58c2d91d762c4dc90154c8462699e95c48480d9a3692ec85d475a2a5ca"
+      },
+      "wb-extracted-evidence/persistent/lifetimes.json": {
+        "bytes": 3795,
+        "sha256": "f0098fcca703963524740edceecea355178f3f4a47a78881ae21845e9ac3ece9"
+      },
+      "wb-extracted-evidence/persistent/process.json": {
+        "bytes": 1884,
+        "sha256": "7d3ee70b3ab8c999540dcccdddaec7b025b3853e6ff0853e35df26443165293e"
+      },
+      "wb-extracted-evidence/persistent/process.log": {
+        "bytes": 2041,
+        "sha256": "55d9c7a39c63a3e66cd75d6c909f7bfe864adb8761f0492dd520e2b79ccfebdb"
+      },
+      "wb-extracted-evidence/persistent/resources.json": {
+        "bytes": 102612,
+        "sha256": "142d08a011bfa581a60531a8882cf864a7e428e09864cc58f28d84d4fd2f1b4f"
+      },
+      "wb-extracted-evidence/qualification-process.log": {
+        "bytes": 2198,
+        "sha256": "a573afb1e04f078118f811cbaa51fc798897f506aad1b530bd566154d4a47661"
+      },
+      "wb-extracted-evidence/qualification/actor-interaction/process.log": {
+        "bytes": 2695,
+        "sha256": "8d8c235458956a11cabc964d31aa93cd42aecbf148d18248985cdf6bbe758b72"
+      },
+      "wb-extracted-evidence/qualification/actor-manipulation/process.log": {
+        "bytes": 1454,
+        "sha256": "2664f03659fc831857f5d3304a121d0e59149643de6508dc15a8159a34949a07"
+      },
+      "wb-extracted-evidence/qualification/art-architecture/process.log": {
+        "bytes": 9714,
+        "sha256": "60f95d8dfae920bede396866bb930694c84fbca83826c4764ad9c58d41badc5b"
+      },
+      "wb-extracted-evidence/qualification/canvas-reopen/canvas-reopen.json": {
+        "bytes": 832,
+        "sha256": "76fe2f7c197ac40fb671d41c396b5479c87d0518614f63e8d35b760e90743195"
+      },
+      "wb-extracted-evidence/qualification/canvas-reopen/process.log": {
+        "bytes": 1602,
+        "sha256": "c8d76ad197dc8d98d2210a9810dc54c92c119aa8ab9398e1f33c9867dec7185c"
+      },
+      "wb-extracted-evidence/qualification/canvas-save-load/process.log": {
+        "bytes": 833,
+        "sha256": "4fb566c205f464ea65a6f84122858cec708331fd5bcf097c70ddc95ee182dfb1"
+      },
+      "wb-extracted-evidence/qualification/canvas-save-load/saved-start.json": {
+        "bytes": 1288,
+        "sha256": "cbc5d07bd8b62a4c3220770e3846867c15d87f2d1509788061542b3cd9123f60"
+      },
+      "wb-extracted-evidence/qualification/commands/process.log": {
+        "bytes": 15014,
+        "sha256": "f42651776fc732e32c0365e3d66254d648054a341ebc3ea573fbf4ddf8893d01"
+      },
+      "wb-extracted-evidence/qualification/deferred-paint/process.log": {
+        "bytes": 2184,
+        "sha256": "4f8b437f93d02177b76be37c7f3d585eeb5c24f8c10e833ab388a79c61151377"
+      },
+      "wb-extracted-evidence/qualification/failure-containment/process.log": {
+        "bytes": 3190,
+        "sha256": "e80d8beb560c46da86aa854aaa150d256722ddcf43dba5b251e12d7262d3b0e1"
+      },
+      "wb-extracted-evidence/qualification/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "wb-extracted-evidence/qualification/input-camera/process.log": {
+        "bytes": 14915,
+        "sha256": "a292762e4d5cf403fc2de665abfd58668c6601c1ce3e25e3e21dac380c8a46c0"
+      },
+      "wb-extracted-evidence/qualification/liquid-edges/process.log": {
+        "bytes": 183086,
+        "sha256": "5a62ce6d98392bf8d8cbad7755dbb303ef939ebed379582d2c7ff6c12185829f"
+      },
+      "wb-extracted-evidence/qualification/native-pixel-camera/native-pixel-camera.json": {
+        "bytes": 46335,
+        "sha256": "bd7988ff82f9c660995cec7e4236b301833ced07031f91ee04ef05bd58115c82"
+      },
+      "wb-extracted-evidence/qualification/native-pixel-camera/process.log": {
+        "bytes": 37011,
+        "sha256": "3b9781a0bf2a477db33d73615f606a96d306c78a24d03e0cfc62678ec60425bf"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/netgraph-mode-compact.png": {
+        "bytes": 8863,
+        "sha256": "04eeab35ddaf410c3f4e5c5a2d648a24c74325f1c33e7e534c590cf81c1141ca"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/netgraph-mode-expanded.png": {
+        "bytes": 13604,
+        "sha256": "6ba77ac457e09a8e3f941a79bca54e36f09e3060442df1af2f0521f65ed150e6"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/netgraph-mode-laboratory-ui150.png": {
+        "bytes": 18878,
+        "sha256": "3f6593f2de3a2288b79b07e1b3ddbc9f6b70c53b3fcdb44ec958d3c9ddac5ce5"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/netgraph-mode-laboratory.png": {
+        "bytes": 16280,
+        "sha256": "5d0672c354327e1ef9a7f752aa3c15d8f37af39f097ea2f19606c8cc7223c7ac"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/netgraph-mode-micro.png": {
+        "bytes": 5198,
+        "sha256": "9eb7e53509a248419516218e9974f1203d62c118dcce667d03fa3069e1159609"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/netgraph-modes.json": {
+        "bytes": 2294,
+        "sha256": "6138b9257a6399ef3457bed731d07fde81850f01d68e0b4204c7c2a1ebeae095"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/netgraph-probe-fixture-graph_only.png": {
+        "bytes": 8039,
+        "sha256": "21027c6d86b388e1b2bdbc7f369dbac5236844a651a54ce580ec3c201a6214f0"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/netgraph-probe-fixture-instrumented.png": {
+        "bytes": 12841,
+        "sha256": "b8f083d7b6b943a6c322a1a298814e0e98010635f2faa9cf1401e0a165a39400"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/netgraph-probe-fixture-normal.png": {
+        "bytes": 12462,
+        "sha256": "9e015f6fa3856f01cde1993f63c0d6eea1f54bb65a82f4f0898b8a98cb927711"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/netgraph-probe-fixture-text_only.png": {
+        "bytes": 11792,
+        "sha256": "10762af91b4354538c4902ce56ad53fec81d5718d35bcbfdc1fbb74c34ae4f0b"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/observer-report.json": {
+        "bytes": 3802,
+        "sha256": "609985616ce527b8be414b67b13c4c2ef751bffd0f6eb97425c070297e630285"
+      },
+      "wb-extracted-evidence/qualification/netgraph-modes/process.log": {
+        "bytes": 11486,
+        "sha256": "ba948c697500b84ed47dbc410b543aafd6db8921299e3307fb2b63e752b9d8ed"
+      },
+      "wb-extracted-evidence/qualification/netgraph/netgraph-compact-fixture.png": {
+        "bytes": 8816,
+        "sha256": "98609f8abc1cac1ffe7b74bfd07b5ccae6a57feb2dd08d082ff9b721147414ea"
+      },
+      "wb-extracted-evidence/qualification/netgraph/netgraph-compact-flat-clipped96.png": {
+        "bytes": 23386,
+        "sha256": "ecbc48efc32fd4b11c5f89d3e32836e0a3fb16d11cdaf5a032606d913dc1f244"
+      },
+      "wb-extracted-evidence/qualification/netgraph/netgraph-compact-full96.png": {
+        "bytes": 24203,
+        "sha256": "bfed414a577b5177cb93c92be28d12914f778892852b14fe0adbcae3b3e8a8d0"
+      },
+      "wb-extracted-evidence/qualification/netgraph/netgraph-compact-short4-gap.png": {
+        "bytes": 22964,
+        "sha256": "d42a458d76903da0f125ac08c5636c864bf62631f223595949ba3da9f5782fef"
+      },
+      "wb-extracted-evidence/qualification/netgraph/netgraph-controls.json": {
+        "bytes": 5133,
+        "sha256": "f6568b2c7f3bd61c612c8b0b89c945d0df90d76a7379d0198b8bdf04ca1006f5"
+      },
+      "wb-extracted-evidence/qualification/netgraph/netgraph-expanded-fixture.png": {
+        "bytes": 14352,
+        "sha256": "1cffaabce05e8a7eccd2e7c65ad50fd05509ae76562c9738fdcb972fc0ab6286"
+      },
+      "wb-extracted-evidence/qualification/netgraph/netgraph-expanded-full96-gaps.png": {
+        "bytes": 34117,
+        "sha256": "80658398e859309541e7ebce95fb715e80ea83c56a3f5c5f66df636c11279518"
+      },
+      "wb-extracted-evidence/qualification/netgraph/netgraph-expanded-full96-isolated.png": {
+        "bytes": 33601,
+        "sha256": "5b348d8999d4312f8d16e26e86590b7893cf578274a2c3dd0cef01047880188f"
+      },
+      "wb-extracted-evidence/qualification/netgraph/netgraph-scaled-compact-full96-gaps.png": {
+        "bytes": 29245,
+        "sha256": "81475d065ec1f27e1f4b65acbff8e415c638377f9d815eb281fcc9d3fe924b49"
+      },
+      "wb-extracted-evidence/qualification/netgraph/netgraph-scaled150-compact-full96-gaps.png": {
+        "bytes": 31993,
+        "sha256": "5bd1dd3e3a91f1ec2681abb27abc9c7d45aeef734505f8c4b73b9f42aec2ce57"
+      },
+      "wb-extracted-evidence/qualification/netgraph/process.log": {
+        "bytes": 13478,
+        "sha256": "25be8d8c6d34bd29048267d80643dfb78d0e88dcd2ef07ae62c3a9713c14bc87"
+      },
+      "wb-extracted-evidence/qualification/numeric-focus/process.log": {
+        "bytes": 518,
+        "sha256": "6f5de51557b6f92abaf55d0223a0f7aff936a972b8456e5c360027bd239707a0"
+      },
+      "wb-extracted-evidence/qualification/observation-capture/observation-capture.json": {
+        "bytes": 1667,
+        "sha256": "1c3553fef50b8b710e41d932fbc2af47a8ef134d2e2d857b6ca66d183ffea05c"
+      },
+      "wb-extracted-evidence/qualification/observation-capture/process.log": {
+        "bytes": 500,
+        "sha256": "f9ea0b5787f0c1149b232d4dceea5267177922e616bdf2a4e0bbfc7d4edb398d"
+      },
+      "wb-extracted-evidence/qualification/observation-lab/observation-lab.png": {
+        "bytes": 117283,
+        "sha256": "bc6851b53998d95b760858e135f8198e21ce166f4811e19ed805dc30d25da7d3"
+      },
+      "wb-extracted-evidence/qualification/observation-lab/process.log": {
+        "bytes": 1633,
+        "sha256": "12284e9beca93856b32cf80bca3a5b243e3392c9ad388fd6cae54748c06d44f3"
+      },
+      "wb-extracted-evidence/qualification/observation-lab/workspace-after-1280.png": {
+        "bytes": 107074,
+        "sha256": "8c62a9e9bfd5640bd87b0e59e074dfc2211c9314e527832814cbdb62862f91e8"
+      },
+      "wb-extracted-evidence/qualification/observation-lab/workspace-after-compact.png": {
+        "bytes": 104431,
+        "sha256": "145c151e6a2f391b5f5cdffc48f57a5e8fc2b7c332810e9c495cedc81b90ef0c"
+      },
+      "wb-extracted-evidence/qualification/observation-lab/workspace-after-normal.png": {
+        "bytes": 114033,
+        "sha256": "6cd019bddbf2cdcfb5beb981c468db9e76bbe79567c8f713932ea947a435e77e"
+      },
+      "wb-extracted-evidence/qualification/observation-lab/workspace-layout.json": {
+        "bytes": 2009,
+        "sha256": "146277118dac4d6428e04ab47d23c0b7df1dd4e1848f5d812425233b5f3deaaf"
+      },
+      "wb-extracted-evidence/qualification/persistent-launcher/process.log": {
+        "bytes": 878,
+        "sha256": "3a99aa2788ad05f5471e6c62df5c76eb28e79a9eaba31351f63900631217b6b7"
+      },
+      "wb-extracted-evidence/qualification/persistent-reflow/persistent-reflow-compact.png": {
+        "bytes": 194468,
+        "sha256": "6ead7956a3933d2c05616e5f2522eea1c1e836b1cec5c50fab9fd045e4f8c19f"
+      },
+      "wb-extracted-evidence/qualification/persistent-reflow/persistent-reflow.json": {
+        "bytes": 148,
+        "sha256": "b8bcb4410910327983b90faef5d34a1c425537a9fc6cf2336011b5cf08d695ba"
+      },
+      "wb-extracted-evidence/qualification/persistent-reflow/process.log": {
+        "bytes": 692,
+        "sha256": "1131cf5501894f598bfd84c413765eafdd150b41638a213e55895476f1820cd7"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/area-a-22.png": {
+        "bytes": 218003,
+        "sha256": "04014b8e6b1c211414928bb898c6ca0871eb6fbff9b895bfcc18f15af0428ef5"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/area-a-50.png": {
+        "bytes": 217228,
+        "sha256": "33d6e08c1b4b7ee94c9ce2e2fa4e99ee97248e3eda8c2dc3f558c21bcf8332f1"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/area-b-41.png": {
+        "bytes": 194971,
+        "sha256": "35ac8ad03e1de1ca3066442fea026139286d1994ed161d9bf7c63b183400da80"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/area-b-8.png": {
+        "bytes": 194908,
+        "sha256": "083f6038f0955c1f4fef108fab0d1711b2548ddd41eefcc482f8f1d3479f3dce"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/area-c-18.png": {
+        "bytes": 173956,
+        "sha256": "3413890054f0462d44e3b598394073575c987209f0af77fedd09562b09c2f8ec"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/area-c-47.png": {
+        "bytes": 175474,
+        "sha256": "c3608afb99c17c85dd4d07f0410bde8f64d14c384f376fb3e03f1f8669d1b5f6"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/expected-reopen.json": {
+        "bytes": 1229,
+        "sha256": "13f39914ff44fd94e9d75e59a1e0e15a4310aacdafb2b7151b3759ffab06a112"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/initial-write.png": {
+        "bytes": 198506,
+        "sha256": "ea8dbba486615624a455b2bc4a1c1e36f13a7bd08985b85d69ccf2f3c5c1423b"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/layout-1280x720.png": {
+        "bytes": 208967,
+        "sha256": "87cbbef932be20a3ccae0662b2413fc0cc107171d292cae46e106bc41f45059d"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/layout-1920x1080.png": {
+        "bytes": 344122,
+        "sha256": "6338bb90f176700d1105da049f44185f0cfbc4298aed6b355fb646a73a6413e0"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/process.log": {
+        "bytes": 11656,
+        "sha256": "f73a6b55137bd468960412fbf757c5237e1459f0240ca2a3767612993a276edb"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/workbench-write.json": {
+        "bytes": 156649,
+        "sha256": "82267466de611a625c60992dfea6253946372a8d69f0300fd3ca7fd0446f9c72"
+      },
+      "wb-extracted-evidence/qualification/persistent-travel-refusal/write-final.png": {
+        "bytes": 217688,
+        "sha256": "d5947eb50fc566a1a92f7e879cc8fb7b34c5427a096aa418f164ecfdc17d7fdb"
+      },
+      "wb-extracted-evidence/qualification/preferences-reopen/preferences-restart.json": {
+        "bytes": 2610,
+        "sha256": "303b48adefb9218b936a707092fd068fe1c31cca17826c78bb2c4e0686237dbc"
+      },
+      "wb-extracted-evidence/qualification/preferences-reopen/process.log": {
+        "bytes": 2573,
+        "sha256": "5ebf068b0745ac8e660d5d33ce940404134f2ea476e8c4028d6ac4b3681e3041"
+      },
+      "wb-extracted-evidence/qualification/preferences-reopen/workspace-preferences-reopen.png": {
+        "bytes": 47826,
+        "sha256": "3e6a5a1c707d8ee2dd0f8171262fc9b3b6293ef40beaddd0c7a7f842b2dbc253"
+      },
+      "wb-extracted-evidence/qualification/preferences-seed/preferences-restart.json": {
+        "bytes": 2540,
+        "sha256": "e937771e6a95fbf11a32174ecce645bc1f03108a17da418c8fc7220bb3f33043"
+      },
+      "wb-extracted-evidence/qualification/preferences-seed/process.log": {
+        "bytes": 2503,
+        "sha256": "670915c1f0a9ca343bfc217e02ae5ecab3a925e1f9786104f383babf1ffa2850"
+      },
+      "wb-extracted-evidence/qualification/preferences-seed/saved-preferences.json": {
+        "bytes": 346,
+        "sha256": "1d7658ba8353d1b6778700d8daceafffa86095470f393c3e8c7779288090fc45"
+      },
+      "wb-extracted-evidence/qualification/preferences-seed/workspace-preferences-seed.png": {
+        "bytes": 47291,
+        "sha256": "610fcfeebcacaf6b73529fe0c8b8ca88eea30044b8f1d112264c3e03c9746046"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/process.log": {
+        "bytes": 2777,
+        "sha256": "1d747d98d6403a54142d55212e3da99024d49cca1e7d071e9de38f45cce4e26d"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-after-1280.png": {
+        "bytes": 107243,
+        "sha256": "0c9b29cbcf7edd6ab2ea8b4013adae65165ad62a275278da9a82dfb492db4c04"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-after-blueprint-zoom0.png": {
+        "bytes": 58376,
+        "sha256": "ab0293803fd3bcdfb77cb32b476d8d8d90185b7ed1687c75ee7bec8c5ea29d7a"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-after-blueprint-zoom1.png": {
+        "bytes": 115712,
+        "sha256": "be2e152779690c9973e66611bb67e1355d86539eec147298f71e45e671ccb6ba"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-after-blueprint-zoom2.png": {
+        "bytes": 112240,
+        "sha256": "86f3c65324a0a551c1fa3fddc0a558d13d7413a9598bd93c595aeb7a9aca6de1"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-after-collapsed.png": {
+        "bytes": 90664,
+        "sha256": "fed3ec5b226fa9329db0300db5b470e1a947a0328d9eaa5c8e83cf8234e1f34e"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-after-compact.png": {
+        "bytes": 104303,
+        "sha256": "e6a6c440cf36f792423b795eb4364a9c469f610ba684e377f8d7ccd6820d6104"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-after-normal.png": {
+        "bytes": 113950,
+        "sha256": "46137e7497f321827792cd5d24dff2bc73a7964d04e0263673e45b76fc700384"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-after-tools.png": {
+        "bytes": 114679,
+        "sha256": "40e4eb934249514cd291e05fc0cf26d193a75135ae9163052026350e02adfc29"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-layout.json": {
+        "bytes": 3620,
+        "sha256": "935d011a3287f7ce33b771ccf988f9e4f923055310c190dc5fb1faec6facf93b"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-professional-architecture-1280.png": {
+        "bytes": 110217,
+        "sha256": "92bc32a6766fea4affd0c0939d7148b334eba8b3b1de3d592bd02db830e2eb16"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-professional-architecture-1920.png": {
+        "bytes": 124322,
+        "sha256": "5eeb06ffde751b42e4afa41ed84942a332b41ea478daaa3c0a7d0750a9b6ac04"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-professional-architecture-960.png": {
+        "bytes": 107624,
+        "sha256": "3d99523bfc2a3cd9637ef22f0b8cbebb7f01360bf313e7d4da01b7df6e3b4873"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-professional-architecture.png": {
+        "bytes": 117557,
+        "sha256": "db74a4635b42db85ba2902d31e33abd941541bcee7c313dbe2890d16f01ad281"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-professional-creative.png": {
+        "bytes": 96114,
+        "sha256": "a5f48ec3500af7e6b2b4453d493c1e0ec96426b8353e0751702543c82aab7c69"
+      },
+      "wb-extracted-evidence/qualification/professional-workspace/workspace-professional-diagnostics.png": {
+        "bytes": 125413,
+        "sha256": "d2189bf6c31d9bb8ab959c52fa89387d5ffa8919ae4cf86b001c024922a955e7"
+      },
+      "wb-extracted-evidence/qualification/qualification.json": {
+        "bytes": 1400043,
+        "sha256": "31e833d959cc43d98a5bbfe5222f0eff436ee46d4267a6f5a7c350f40bc629e4"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/expected-reopen.json": {
+        "bytes": 1557,
+        "sha256": "ec75b16679d8f22c2711b32538e8ac9a94878eaa603389882eb2920026421487"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/initial-write.png": {
+        "bytes": 198541,
+        "sha256": "b7856a25d9642b6d59279f3ed7f1ff538c0de0219c723a68e45d1e02a790d870"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/layout-1280x720.png": {
+        "bytes": 208932,
+        "sha256": "43f992708fe3bb71030bbb442de26d996e19c333ea7778d90c431e70471f3d42"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/layout-1920x1080.png": {
+        "bytes": 343734,
+        "sha256": "de8c2398dd9d6660910da1eaaaf84ab69cd4e9f6373c7b787bf6b636a8450b00"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/process.log": {
+        "bytes": 6455,
+        "sha256": "9aa001095652089a360ee8583d21af450318c1a31c6a5842b71f7fed082052a2"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/ramcache-controls-1080.png": {
+        "bytes": 292087,
+        "sha256": "71f7172088dbba45ec30945ae7eb9e1e3ee88a1b9fabd75cd0c18f3207448d59"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/ramcache-controls-720.png": {
+        "bytes": 161451,
+        "sha256": "4aadb10635c3763b887043d9535e8f2c0ec17bed82970fb92859fa36d523f0da"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/ramcache-strata-boundaries-write.json": {
+        "bytes": 1482,
+        "sha256": "4de1fc92eee4ac31812470b70d86509123de082ed747489754bc9e188cd4aba2"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/ramcache-write.json": {
+        "bytes": 70132,
+        "sha256": "bcc259807cdb5ca08526d74f6f9a42bd3213b9bf678b96d849cef0897ee93d69"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/strata-refused-write.png": {
+        "bytes": 199262,
+        "sha256": "5061490ebd98599464cfcee249fe205fd3119dc166021f0ca1093e866ae82f0c"
+      },
+      "wb-extracted-evidence/qualification/ramcache-strata-boundaries/workbench-write.json": {
+        "bytes": 64146,
+        "sha256": "adc96eff1a269b1f9f4c5e5141f462dccb2a88159b73efec9af67444f5abd4ba"
+      },
+      "wb-extracted-evidence/qualification/strata-document/process.log": {
+        "bytes": 655,
+        "sha256": "faa88f599b0661a68301d6d38560edf9ea669489cfed5271e41070846b4eb378"
+      },
+      "wb-extracted-evidence/qualification/workspace-layout/process.log": {
+        "bytes": 2510,
+        "sha256": "67253eb65c5e33c1f889fed26840d99a55ae4ac6ec088473136c9f68c5df26c9"
+      },
+      "wb-extracted-evidence/qualification/workspace-layout/workspace-after-1280.png": {
+        "bytes": 107083,
+        "sha256": "1afaa0b6a684e611c42a3eda5ac649cee791fe910382e8cab0f3e9a987060498"
+      },
+      "wb-extracted-evidence/qualification/workspace-layout/workspace-after-blueprint-zoom0.png": {
+        "bytes": 58423,
+        "sha256": "1b84a0a275b3c0a0909a84066128c4fb0bb66d59aed1f88d703a19f9885a5356"
+      },
+      "wb-extracted-evidence/qualification/workspace-layout/workspace-after-blueprint-zoom1.png": {
+        "bytes": 115321,
+        "sha256": "40c5135f224d7c7ae864eb6728270c67434884981b04efd7499933f0310cc858"
+      },
+      "wb-extracted-evidence/qualification/workspace-layout/workspace-after-blueprint-zoom2.png": {
+        "bytes": 112521,
+        "sha256": "cbd812c290a969355bd50a046deba06d33a39f986c57ef903a92d3d79a3e24e4"
+      },
+      "wb-extracted-evidence/qualification/workspace-layout/workspace-after-collapsed.png": {
+        "bytes": 91409,
+        "sha256": "4102297793b399832316f959c55e99181f861412dc16037baa70cd238c0e72f8"
+      },
+      "wb-extracted-evidence/qualification/workspace-layout/workspace-after-compact.png": {
+        "bytes": 104375,
+        "sha256": "c7418ec14e398e6f675e182c60c4ca22022338c3b567b85ca14996ca18821f92"
+      },
+      "wb-extracted-evidence/qualification/workspace-layout/workspace-after-normal.png": {
+        "bytes": 114091,
+        "sha256": "bd02529b07ef0168803c3ff34974f450425dc07a84646c98c9684180e3d530c4"
+      },
+      "wb-extracted-evidence/qualification/workspace-layout/workspace-after-tools.png": {
+        "bytes": 114467,
+        "sha256": "820d45ec3b6316fe7f30ab4d2ac8724d71233271c5b57bbd5e0a60c8d02f7c9d"
+      },
+      "wb-extracted-evidence/qualification/workspace-layout/workspace-layout.json": {
+        "bytes": 3323,
+        "sha256": "bbc9999ecaf6cf58a398cd0b90500c31bda855c7a73b2c0184b7b2e44ab44d6e"
+      },
+      "wb-extracted-evidence/verify/lifetimes.json": {
+        "bytes": 2123,
+        "sha256": "140a1554202650af999f8e7c961aa7be4eb275b7a871a6ba97a654480fe10d64"
+      },
+      "wb-extracted-evidence/verify/process.json": {
+        "bytes": 1125,
+        "sha256": "a5ce8670c98319d5cd960607a2574e405db0d3462071cde634806bd37220de00"
+      },
+      "wb-extracted-evidence/verify/process.log": {
+        "bytes": 65,
+        "sha256": "0776727b968ecb8d6dc589c564a54b7824646e06b1ee43282a65df11125ea7dc"
+      },
+      "wb-extracted-evidence/verify/resources.json": {
+        "bytes": 30068,
+        "sha256": "028b49449048710c10809e532323cc926042faa76d938c8198028b1e393fa2a4"
+      },
+      "wb-extracted-evidence/water512/diagnostics/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "wb-extracted-evidence/water512/diagnostics/launch.json": {
+        "bytes": 1915,
+        "sha256": "fa0132abf59d0a1b748441b9a39fada9653d7c2865b70dee7ef6c5b6fbb6503d"
+      },
+      "wb-extracted-evidence/water512/diagnostics/owner-ready.json": {
+        "bytes": 860,
+        "sha256": "a6115dfbca8a827bc76aa29910df283afc476e8ac292f4b6eb8b615827955226"
+      },
+      "wb-extracted-evidence/water512/diagnostics/workbench.log": {
+        "bytes": 1494,
+        "sha256": "2bdfaff76b87115b7d74c831e5b790f554001fb35eedea15646f9539af692578"
+      },
+      "wb-extracted-evidence/water512/lifetimes.json": {
+        "bytes": 4201,
+        "sha256": "60956d9281dce147f2f159e7f6263bede5a96bd781a46725c9ee5c23bd8a2856"
+      },
+      "wb-extracted-evidence/water512/process.json": {
+        "bytes": 1212,
+        "sha256": "131b5b5435b01ce69e7ad0cf6387e7bef6a094a28199a0675d5333666ceaeb71"
+      },
+      "wb-extracted-evidence/water512/process.log": {
+        "bytes": 2985,
+        "sha256": "fc194c409483b9af4b82416e192b2f6bcb9652d76ad4e49d39e7cfce71beb16e"
+      },
+      "wb-extracted-evidence/water512/resources.json": {
+        "bytes": 84039,
+        "sha256": "250d9bdf782e4952c6b73118ce993be972230292de82127cb283dfe518d88412"
+      },
+      "wb-extracted-evidence/workshop/diagnostics/import.log": {
+        "bytes": 1182,
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      "wb-extracted-evidence/workshop/diagnostics/launch.json": {
+        "bytes": 1918,
+        "sha256": "efe13189c27a50650cfe41e7a17f11f8c6267be8a095a1c3b22b227b3f71c303"
+      },
+      "wb-extracted-evidence/workshop/diagnostics/owner-ready.json": {
+        "bytes": 861,
+        "sha256": "d4b2cb1107dc67e68aa1dd6db7b87866ee1fac4aaa7bbb2c5f61ada741b0980b"
+      },
+      "wb-extracted-evidence/workshop/diagnostics/workbench.log": {
+        "bytes": 1495,
+        "sha256": "5c64dddca78fa9b7a6f4ba4576bbce1efa17d7b29b8a7c17cae41d72c7a70167"
+      },
+      "wb-extracted-evidence/workshop/lifetimes.json": {
+        "bytes": 3797,
+        "sha256": "c550ecef5e4b1c44c1a2e368791250b3504a53cae15a8492c93a3a9598c894c4"
+      },
+      "wb-extracted-evidence/workshop/process.json": {
+        "bytes": 1227,
+        "sha256": "df21f1d4d61f7256a07d91524672adbd27301c596897430a8ad996d1646ba81b"
+      },
+      "wb-extracted-evidence/workshop/process.log": {
+        "bytes": 2986,
+        "sha256": "9250caa6196f4a51cafa45c3c6359fae3225cf95b66cfbd1220535e6eec9e171"
+      },
+      "wb-extracted-evidence/workshop/resources.json": {
+        "bytes": 84802,
+        "sha256": "bc0ecad45c201f5d3d7c326de92fb3f5532411312affa4027bd1aaa1551b2ef6"
+      }
+    },
+    "original_to_copied_diagnostics": [
+      {
+        "copy": "wb-extracted-evidence/ordinary/diagnostics/import.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/import.log",
+        "sha256": "e3b150ed861017f4d07bf075aeb668ac50c7dd532495be4f1ed05834c11bdf65"
+      },
+      {
+        "copy": "wb-extracted-evidence/ordinary/diagnostics/launch.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/launch.json",
+        "sha256": "7584c1ddabdc62b3c312c3428598a11c2a5d45d9e21193c75d82be8aa0705a1b"
+      },
+      {
+        "copy": "wb-extracted-evidence/ordinary/diagnostics/owner-ready.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/owner-ready.json",
+        "sha256": "15a11ded4fd78e4e6d7803ba5ec3a87d8841c93520f2aec6089f623304351306"
+      },
+      {
+        "copy": "wb-extracted-evidence/ordinary/diagnostics/workbench.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/workbench.log",
+        "sha256": "d7cbcfe48adb56226749c1176206c3358d39ca42e89d542f9a5288c9609895d4"
+      },
+      {
+        "copy": "wb-extracted-evidence/water512/diagnostics/import.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/import.log",
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      {
+        "copy": "wb-extracted-evidence/water512/diagnostics/launch.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/launch.json",
+        "sha256": "fa0132abf59d0a1b748441b9a39fada9653d7c2865b70dee7ef6c5b6fbb6503d"
+      },
+      {
+        "copy": "wb-extracted-evidence/water512/diagnostics/owner-ready.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/owner-ready.json",
+        "sha256": "a6115dfbca8a827bc76aa29910df283afc476e8ac292f4b6eb8b615827955226"
+      },
+      {
+        "copy": "wb-extracted-evidence/water512/diagnostics/workbench.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/workbench.log",
+        "sha256": "2bdfaff76b87115b7d74c831e5b790f554001fb35eedea15646f9539af692578"
+      },
+      {
+        "copy": "wb-extracted-evidence/workshop/diagnostics/import.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/import.log",
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      {
+        "copy": "wb-extracted-evidence/workshop/diagnostics/launch.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/launch.json",
+        "sha256": "efe13189c27a50650cfe41e7a17f11f8c6267be8a095a1c3b22b227b3f71c303"
+      },
+      {
+        "copy": "wb-extracted-evidence/workshop/diagnostics/owner-ready.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/owner-ready.json",
+        "sha256": "d4b2cb1107dc67e68aa1dd6db7b87866ee1fac4aaa7bbb2c5f61ada741b0980b"
+      },
+      {
+        "copy": "wb-extracted-evidence/workshop/diagnostics/workbench.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/workbench.log",
+        "sha256": "5c64dddca78fa9b7a6f4ba4576bbce1efa17d7b29b8a7c17cae41d72c7a70167"
+      },
+      {
+        "copy": "wb-extracted-evidence/persistent/diagnostics/import.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T192941Z-8708e3ee/import.log",
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      {
+        "copy": "wb-extracted-evidence/persistent/diagnostics/launch.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T192941Z-8708e3ee/launch.json",
+        "sha256": "5146e7f55bfe99d10657df2ed762281acaa2601613a6e408f0ffb597e6e390b6"
+      },
+      {
+        "copy": "wb-extracted-evidence/persistent/diagnostics/workbench.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T192941Z-8708e3ee/workbench.log",
+        "sha256": "07646e58c2d91d762c4dc90154c8462699e95c48480d9a3692ec85d475a2a5ca"
+      },
+      {
+        "copy": "wb-extracted-evidence/diagnostics/diagnostics/import.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/import.log",
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      {
+        "copy": "wb-extracted-evidence/diagnostics/diagnostics/launch.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/launch.json",
+        "sha256": "48a28a7a8f3b03512af7271a1ce1f50d1ed2cb7edaaafcf09a97821fa2caddcd"
+      },
+      {
+        "copy": "wb-extracted-evidence/diagnostics/diagnostics/owner-ready.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/owner-ready.json",
+        "sha256": "46ddd291f884dbf027270b9e638f652bf7446679faaf6f3a657ca6de5dd026af"
+      },
+      {
+        "copy": "wb-extracted-evidence/diagnostics/diagnostics/workbench.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/workbench.log",
+        "sha256": "6835395b10b83ce363253035872f62a88761db939c8d8730156da3c6b4b59446"
+      },
+      {
+        "copy": "wb-extracted-evidence/blueprint/diagnostics/import.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/import.log",
+        "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      {
+        "copy": "wb-extracted-evidence/blueprint/diagnostics/launch.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/launch.json",
+        "sha256": "e854c65d7d142d510b5afdfc4358402400594804d26e81e0278d8ae094645af9"
+      },
+      {
+        "copy": "wb-extracted-evidence/blueprint/diagnostics/owner-ready.json",
+        "original": "Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/owner-ready.json",
+        "sha256": "92729e56058d69561fb91a03cd867d3376b5ef8a3d4874f1e5e3ad6f1e9e26bd"
+      },
+      {
+        "copy": "wb-extracted-evidence/blueprint/diagnostics/workbench.log",
+        "original": "Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/workbench.log",
+        "sha256": "7357e7862dde17fd70b6c10357662478026eb065896d212e04ced89e339cb946"
+      }
+    ],
+    "schema": "wb002-a-final-extracted-zip-custody-v1",
+    "zip_members": 188
+  },
+  "supplemental_inventory_reader": {
+    "initial_unexecuted_or_readonly_assumption_failure": {
+      "initial_script": "from pathlib import Path,PurePosixPath\nimport hashlib,json,stat,zipfile\nbase=Path(\"/workspace/scratch/a3c140785e6e/evidence/remote-receipts\")\narchive=base/\"extracted-15326982704.zip\"\nfolder=base/\"extracted-15326982704\"\ndef digest(b): return hashlib.sha256(b).hexdigest()\nraw=archive.read_bytes()\nassert len(raw)==8326318 and digest(raw)==\"d9fdf6c262e511cab79778669ce177ea4876c4b477e89bab9f575673f339b73e\"\nmembers={}\ndirectories=[]\nseen=set()\nwith zipfile.ZipFile(archive) as z:\n    infos=z.infolist()\n    assert sum(i.file_size for i in infos)<128*1024*1024\n    for i in infos:\n        n=i.filename\n        p=PurePosixPath(n)\n        assert i.orig_filename==n and \"\\x00\" not in n and \"\\\\\" not in n\n        assert not p.is_absolute() and \"..\" not in p.parts and \":\" not in n\n        assert n==(p.as_posix()+(\"/\" if i.is_dir() else \"\"))\n        assert n.casefold() not in seen\n        seen.add(n.casefold())\n        assert not (i.flag_bits&1) and stat.S_IFMT(i.external_attr>>16)!=stat.S_IFLNK\n        if i.is_dir():\n            assert (folder/n).is_dir()\n            directories.append(n)\n            continue\n        assert i.file_size <=16*1024*1024\n        original=z.read(i)\n        path=folder/n\n        assert path.is_file() and not path.is_symlink()\n        assert original==path.read_bytes()\n        members[n]={\"bytes\":len(original),\"sha256\":digest(original)}\n    assert z.testzip() is None\nm1=(folder/\"Workbench Evaluator/WB-ERGONOMICS-EVALUATOR.json\").read_bytes()\nm2=(folder/\"wb-extracted-evidence/WB-ERGONOMICS-EVALUATOR.json\").read_bytes()\nm3=(base/\"producer-15326105655/wb-delivery/evaluator/WB-ERGONOMICS-EVALUATOR.json\").read_bytes()\nassert m1==m2==m3 and digest(m1)==\"02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225\"\nadmission=json.loads((folder/\"wb-download-admission.json\").read_bytes())\nassert admission[\"id\"]==15325528873 and admission[\"size_in_bytes\"]==1490360045\nassert admission[\"digest\"]==\"sha256:035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88\"\nassert admission[\"expired\"] is False and admission[\"workflow_run\"][\"id\"]==46286482159\nassert admission[\"workflow_run\"][\"head_sha\"]==\"421376abe3ce60b33368c9822f6b25c3d3765edd\"\nresult={\"schema\":\"wb002-a-final-extracted-zip-custody-v1\",\"archive_bytes\":len(raw),\"archive_sha256\":digest(raw),\n        \"zip_members\":len(infos),\"files\":len(members),\"directories\":len(directories),\n        \"expanded_bytes\":sum(i.file_size for i in infos),\"all_member_bytes_equal_original_zip\":True,\n        \"manifest_three_original_copies_equal\":True,\"admitted_owner_artifact\":admission,\n        \"original_member_hashes\":members}\nprint(json.dumps(result,sort_keys=True))\n",
+      "result": "All ZIP member/source-byte safety comparisons completed; supplemental expected second manifest path did not exist. No payload or verifier failure is inferred.",
+      "failure": "FileNotFoundError: Workbench Evaluator/WB-ERGONOMICS-EVALUATOR.json",
+      "member_inspection": "{\"manifest_members\": [\"wb-extracted-evidence/WB-ERGONOMICS-EVALUATOR.json\", \"Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/import.log\", \"Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/launch.json\", \"Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/owner-ready.json\", \"Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2/workbench.log\", \"Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/import.log\", \"Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/launch.json\", \"Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/import.log\", \"Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/owner-ready.json\", \"Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530/workbench.log\", \"Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/launch.json\", \"Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/owner-ready.json\", \"Workbench Evaluator/diagnostics/20261129T192941Z-8708e3ee/import.log\", \"Workbench Evaluator/diagnostics/20261129T192907Z-3a705850/workbench.log\", \"Workbench Evaluator/diagnostics/20261129T192941Z-8708e3ee/launch.json\", \"Workbench Evaluator/diagnostics/20261129T192941Z-8708e3ee/workbench.log\", \"Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/import.log\", \"Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/launch.json\", \"Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/owner-ready.json\", \"Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600/workbench.log\", \"Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/import.log\", \"Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/launch.json\", \"Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/owner-ready.json\", \"Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6/workbench.log\"], \"first_names\": [\"wb-download-admission.json\", \"wb-extracted-evidence/blueprint/diagnostics/launch.json\", \"wb-extracted-evidence/blueprint/diagnostics/owner-ready.json\", \"wb-extracted-evidence/blueprint/diagnostics/import.log\", \"wb-extracted-evidence/blueprint/diagnostics/workbench.log\", \"wb-extracted-evidence/blueprint/lifetimes.json\", \"wb-extracted-evidence/blueprint/process.log\", \"wb-extracted-evidence/blueprint/process.json\", \"wb-extracted-evidence/blueprint/resources.json\", \"wb-extracted-evidence/diagnostics/diagnostics/import.log\", \"wb-extracted-evidence/diagnostics/diagnostics/owner-ready.json\", \"wb-extracted-evidence/diagnostics/diagnostics/workbench.log\"]}\n"
+    },
+    "corrected_code_sha256": "816a7b895810a3f45927cd78ed6797034bff1798eb6b6332abdbdcfd0c7442fd",
+    "corrected_code": "from pathlib import Path,PurePosixPath\nimport hashlib,json,stat,zipfile\nbase=Path(\"/workspace/scratch/a3c140785e6e/evidence/remote-receipts\")\narchive=base/\"extracted-15326982704.zip\"\nfolder=base/\"extracted-15326982704\"\ndef digest(b): return hashlib.sha256(b).hexdigest()\nraw=archive.read_bytes()\nassert len(raw)==8326318 and digest(raw)==\"d9fdf6c262e511cab79778669ce177ea4876c4b477e89bab9f575673f339b73e\"\nmembers={}\ndirectories=[]\nseen=set()\nwith zipfile.ZipFile(archive) as z:\n    infos=z.infolist()\n    assert sum(i.file_size for i in infos)<128*1024*1024\n    for i in infos:\n        n=i.filename\n        p=PurePosixPath(n)\n        assert i.orig_filename==n and \"\\x00\" not in n and \"\\\\\" not in n\n        assert not p.is_absolute() and \"..\" not in p.parts and \":\" not in n\n        assert n==(p.as_posix()+(\"/\" if i.is_dir() else \"\"))\n        assert n.casefold() not in seen\n        seen.add(n.casefold())\n        assert not (i.flag_bits&1) and stat.S_IFMT(i.external_attr>>16)!=stat.S_IFLNK\n        if i.is_dir():\n            assert (folder/n).is_dir()\n            directories.append(n)\n            continue\n        assert i.file_size <=16*1024*1024\n        original=z.read(i)\n        path=folder/n\n        assert path.is_file() and not path.is_symlink()\n        assert original==path.read_bytes()\n        members[n]={\"bytes\":len(original),\"sha256\":digest(original)}\n    assert z.testzip() is None\nm2=(folder/\"wb-extracted-evidence/WB-ERGONOMICS-EVALUATOR.json\").read_bytes()\nm3=(base/\"producer-15326105655/wb-delivery/evaluator/WB-ERGONOMICS-EVALUATOR.json\").read_bytes()\nassert m2==m3 and digest(m2)==\"02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225\"\ndiagnostic_copies=[]\nfor name in members:\n    if not name.startswith(\"Workbench Evaluator/diagnostics/\") or not name.endswith(\"/launch.json\"):\n        continue\n    launch_path=folder/name\n    launch=json.loads(launch_path.read_bytes())\n    scene=launch[\"scene\"]\n    assert scene in (\"ordinary\",\"water512\",\"workshop\",\"persistent\",\"diagnostics\",\"blueprint\")\n    for original in sorted(launch_path.parent.iterdir()):\n        assert original.is_file()\n        copied=folder/\"wb-extracted-evidence\"/scene/\"diagnostics\"/original.name\n        assert original.read_bytes()==copied.read_bytes()\n        diagnostic_copies.append({\"original\":original.relative_to(folder).as_posix(),\n                                  \"copy\":copied.relative_to(folder).as_posix(),\n                                  \"sha256\":digest(original.read_bytes())})\nassert len(diagnostic_copies)==23\nadmission=json.loads((folder/\"wb-download-admission.json\").read_bytes())\nassert admission[\"id\"]==15325528873 and admission[\"size_in_bytes\"]==1490360045\nassert admission[\"digest\"]==\"sha256:035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88\"\nassert admission[\"expired\"] is False and admission[\"workflow_run\"][\"id\"]==46286482159\nassert admission[\"workflow_run\"][\"head_sha\"]==\"421376abe3ce60b33368c9822f6b25c3d3765edd\"\nresult={\"schema\":\"wb002-a-final-extracted-zip-custody-v1\",\"archive_bytes\":len(raw),\"archive_sha256\":digest(raw),\n        \"zip_members\":len(infos),\"files\":len(members),\"directories\":len(directories),\n        \"expanded_bytes\":sum(i.file_size for i in infos),\"all_member_bytes_equal_original_zip\":True,\n        \"copied_manifest_equals_original_producer\":True,\"original_to_copied_diagnostics\":diagnostic_copies,\"admitted_owner_artifact\":admission,\n        \"original_member_hashes\":members}\nprint(json.dumps(result,sort_keys=True))\n",
+    "correction": "Only the supplemental expected third manifest path was removed after inspecting original membership. The actual Workbench Evaluator subtree contains 23 original launcher diagnostics, all matched to their copied evidence. The copied manifest matches the original producer. No original evidence or main reader was changed."
+  },
+  "remaining_limits": [
+    "Three explicit sampler observation-unavailable messages are retained. Held/admitted equality covers the retained populations and is not complete enumeration of unobserved descendants.",
+    "The separate #797 shared-helper ownership correction is not imported. These current receipts show no foreign held identity, not a general repair of all old helper failure paths.",
+    "Hosted software/ANGLE rendering is not physical Windows/NVIDIA or TITAN RTX qualification.",
+    "The unexecuted continuous soak, original startup failures, adverse observer means and tail latency remain unresolved; this distribution pass changes none of them.",
+    "No application edit, merge, auto-merge, experimental default, new execution or numerical repeat was performed for this review."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "wb002-decision-draft-telemetry-review-b-v1",
+  "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "application_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "reviewed_draft": {
+    "git_blob": "944454e6bd02d535ecc9b93195aa36ad6985d0ad",
+    "utf8_bytes": 56121,
+    "sha256": "c9a7661225948272cf51c821cdf6ba514cdb02c3653a39c0bff57d6f151a6295"
+  },
+  "scope": "Read-only numerical, telemetry-semantic, methodological and conclusion review of the exact draft. No application change, original evidence mutation, engine execution or new measurement. Distribution remains pending and is outside this numerical signoff.",
+  "verified": [
+    "Original Linux and Windows source-specific observer ranges, individual failure counts, paired target intervals and consistently adverse tails match the recorded and sealed B results.",
+    "The separately registered repeated Windows Compact campaign preserves its own 17 arms; actor pair 4 mean 2.537164835 ms/callback, cumulative 219,803 µs draw across 12 submissions / 91 callbacks and the separate 1.050049689 ms cadence-control observation match original arrays.",
+    "The Windows Blueprint one-pair effects and descriptive limitations match the original two-arm measurements; no pooled acceptance or general direction is inferred.",
+    "Both Compact cohorts' actual callback-ring start/end populations match original measurement JSONs. The full 96 owner-history gate, 512 callback capacity and actual recent percentile population remain distinct; no retrospective protocol change occurred.",
+    "Scheduled sampling/display ceilings are distinguished from immediate explicit operations. Callback intervals, engine draw counts, completed native/physics progression, nested elapsed wall regions, unavailable metrics and physical-display boundaries are consistent with the frozen source.",
+    "The original failed graphical/survey populations, finite replication registration, no favorable selection, unexecuted continuous-soak protocol, incomplete full-buffer coverage and absent final421-versus-main/preset performance comparisons remain disclosed.",
+    "Rare draw timing is limited to the observed enclosing region; no unsupported CPU/GPU/font root cause or single-event attribution from cumulative Micro/Compact draw totals is made."
+  ],
+  "minor_editorial_correction": {
+    "location": "Ranked follow-on work, first item",
+    "before": "Compact's four actor arms exceed budget ... without a large outlier",
+    "requested": "Identify the original Compact campaign explicitly, and say the original arms lack the hundreds-of-milliseconds cumulative draw seen in the separate adverse arms; absent per-call traces do not establish uniformly sized individual calls.",
+    "effect": "Clarifies cohort and observation scope; no number, target, source or conclusion changes."
+  },
+  "numerical_disposition": "No numerical or recommendation blocker. REPAIR / Draft / HOLD is supported. Distribution remains pending independent extracted-package execution/receipt closure.",
+  "bindings": {
+    "original_modes_report": "60384f6477f6370dea039614ee2cd33b6ee359e8",
+    "original_compact_report": "ed33ebff89e45fdff9b347c9987d0438bafd0309",
+    "survey2_report": "87d1e7ebb2c4a38217b71e59daae6fe7052a34a4",
+    "repeated_compact_blueprint_report": "a7877baaaa1db7168d0bcfc9de4cd00a6a154174",
+    "linux_draw_historical_inventory": "198863ee9739c9ab9d8552f5d238cb92a11be8b8"
+  }
+}

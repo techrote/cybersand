@@ -1,0 +1,78 @@
+{
+  "schema": "wb002-windows-survey-attempt2-b-closure-v1",
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "original_run": 46286482159,
+  "original_job": 141445516070,
+  "attempt": 2,
+  "original_artifact": {
+    "archive_bytes": 1295653,
+    "archive_sha256": "4d441a6ebcbe012d198cee4b37db9b4896734f289d4d62ebd7e6a07c3910383b",
+    "artifact_id": 15323824189,
+    "declared_total_expanded_bytes": 1993684,
+    "expanded_bytes": 1993684,
+    "extraction_scope": "complete original ZIP extraction",
+    "index_sha256": "51e13be80217627cf7f70d96753379b4deb6cfecf760a09bacd59271b7187402",
+    "kind": "artifact",
+    "members": 56,
+    "run_id": 46286482159,
+    "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "zip_members": 56
+  },
+  "relay": {
+    "commit": "67a846dcf4b78553528ce0061b422a6f67508652",
+    "run": 46296971545,
+    "job": 141453054811,
+    "tool_blob": "995ea3f8512d24991619e1ecc07b26e029c13a5a",
+    "decoded_log": {
+      "sha256": "1de9c207d79347ff7b5e6b683edce84e0b280d23112dfb83f239620dff33a2db",
+      "characters": 385675,
+      "utf8_bytes": 385677,
+      "records": 79,
+      "scope": "Exact UTF-8 bytes of the connector-decoded complete relay job log; not the original zipped log representation. Independently hashed by Specialist C without numerical reserialization."
+    },
+    "evidence_artifact": {
+      "id": 15323683619,
+      "bytes": 2629183,
+      "sha256": "0bc66515b2cb6ae2a9f8ec9de6105bd5c67861deba4220ede9fffb92f56f7696"
+    }
+  },
+  "outputs": [
+    {
+      "name": "markdown",
+      "git_blob": "4481b2c87ff37e93c8064cc24472fe8fef63506d",
+      "bytes": 9516,
+      "sha256": "21609ae4f8ba22e086f4c37f3269608f0c798e8b0b0642aedfe6746a205de754",
+      "readback_exact": true
+    },
+    {
+      "name": "json",
+      "git_blob": "87d1e7ebb2c4a38217b71e59daae6fe7052a34a4",
+      "bytes": 143068,
+      "sha256": "155ff889302acbc8a357ff93a05906625ff6906255277ea27e6d058fc7e42c9b",
+      "readback_exact": true
+    }
+  ],
+  "independent_review": {
+    "arms": 12,
+    "canonical_original_arrays": 36,
+    "metric_or_hash_discrepancies": 0,
+    "off_arms_absolute_and_delta_zero": 6,
+    "enabled_arms_full96_histories": 6
+  },
+  "scope": "Two balanced pairs per workload, descriptive only. All six observer means below unchanged .25 ms budget; adverse large2048/publication tails and inconclusive large2048 native-throughput loss remain. Original zero-window failed attempt1 is preserved separately. No new measurement, engine execution, source change or acceptance inference.",
+  "preserved_original_failure": {
+    "artifact_id": 15320520902,
+    "bytes": 38669,
+    "sha256": "24a8b4536ab6741cdd5f34158e8856533caa11c5752e571bd9fc3f0ef19e52cc",
+    "recorded_arms": 1,
+    "planned_arms": 12,
+    "valid_measurement_windows": 0,
+    "first_arm": "paused_small-pair1-off",
+    "exit_code": 1,
+    "timed_out": false,
+    "process_seconds": 105.453,
+    "scope": "Initial ordinary native Workbench readiness was not admitted before any workload setup, warmup or measurement. The missing readiness component and cause were not recorded. Later successful admission neither replaces this failure nor proves its cause."
+  }
+}

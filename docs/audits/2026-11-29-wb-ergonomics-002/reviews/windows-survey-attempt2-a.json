@@ -1,0 +1,290 @@
+{
+  "schema": "wb002-independent-windows-survey-attempt2-review-v1",
+  "source": {
+    "application": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+  },
+  "original": {
+    "run_id": 46286482159,
+    "run_attempt": 2,
+    "job_id": 141445516070,
+    "artifact_id": 15323824189,
+    "archive_bytes": 1295653,
+    "archive_sha256": "4d441a6ebcbe012d198cee4b37db9b4896734f289d4d62ebd7e6a07c3910383b",
+    "summary_sha256": "219e5fce016841f591d8fd0225ce4c1fc91aef8b16d942c2004fb63f79d5a72c"
+  },
+  "relay": {
+    "run_id": 46296971545,
+    "job_id": 141453054811,
+    "reader_sha256": "000fe0590e066e54f7369b7e06c083a0c246455b6d52d409b3ce7966e6802a13"
+  },
+  "independent_checks": {
+    "arrays_sha256_matched": 36,
+    "arms": 12,
+    "paired_workloads": 3,
+    "discrepancies": 0,
+    "actual_number_tokens_preserved": true,
+    "all_enabled_history_start_end_count96": true,
+    "all_absolute_off_counters_zero": true,
+    "all_warmups_ge60_seconds": true,
+    "all_windows_ge12_seconds": true,
+    "all_world_generations_stable": true,
+    "source_inputs": 560,
+    "native_inputs": 119
+  },
+  "reductions": [
+    {
+      "workload": "paused_small",
+      "pairs": [
+        {
+          "pair": 1,
+          "observer": 0.09013609467455622,
+          "p50": -0.26130568550595257,
+          "p95": -0.76181885940515,
+          "p99": -1.3966904104923294,
+          "native": null
+        },
+        {
+          "pair": 2,
+          "observer": 0.09256287425149701,
+          "p50": -2.1730006363304133,
+          "p95": -2.2108703305965927,
+          "p99": -2.4013803387162747,
+          "native": null
+        }
+      ],
+      "result": {
+        "p50": {
+          "values": [
+            -0.26130568550595257,
+            -2.1730006363304133
+          ],
+          "range": [
+            -2.1730006363304133,
+            -0.26130568550595257
+          ],
+          "bootstrap95": [
+            -2.101312075674496,
+            -0.33299424616187
+          ]
+        },
+        "p95": {
+          "values": [
+            -0.76181885940515,
+            -2.2108703305965927
+          ],
+          "range": [
+            -2.2108703305965927,
+            -0.76181885940515
+          ],
+          "bootstrap95": [
+            -2.1565309004269135,
+            -0.8161582895748293
+          ]
+        },
+        "p99": {
+          "values": [
+            -1.3966904104923294,
+            -2.4013803387162747
+          ],
+          "range": [
+            -2.4013803387162747,
+            -1.3966904104923294
+          ],
+          "bootstrap95": [
+            -2.3637044664078766,
+            -1.4343662828007275
+          ]
+        },
+        "native": null
+      },
+      "observer_max": 0.09256287425149701,
+      "targets": {
+        "acceptance": "not_qualified_two_pair_descriptive_survey",
+        "frame_p50": "within_sample_diagnostic_target",
+        "native_throughput": "not_applicable_paused_control",
+        "observer_cpu": "within_budget"
+      }
+    },
+    {
+      "workload": "large2048",
+      "pairs": [
+        {
+          "pair": 1,
+          "observer": 0.14036274509803923,
+          "p50": -0.7279979444763995,
+          "p95": 55.55385822363079,
+          "p99": 8.200849219381134,
+          "native": -13.861303271282456
+        },
+        {
+          "pair": 2,
+          "observer": 0.1661938775510204,
+          "p50": -1.3737027337036634,
+          "p95": 51.45821750986155,
+          "p99": 6.495859783914404,
+          "native": 6.224464166498301
+        }
+      ],
+      "result": {
+        "p50": {
+          "values": [
+            -0.7279979444763995,
+            -1.3737027337036634
+          ],
+          "range": [
+            -1.3737027337036634,
+            -0.7279979444763995
+          ],
+          "bootstrap95": [
+            -1.349488804107641,
+            -0.752211874072422
+          ]
+        },
+        "p95": {
+          "values": [
+            55.55385822363079,
+            51.45821750986155
+          ],
+          "range": [
+            51.45821750986155,
+            55.55385822363079
+          ],
+          "bootstrap95": [
+            51.611804036627895,
+            55.40027169686444
+          ]
+        },
+        "p99": {
+          "values": [
+            8.200849219381134,
+            6.495859783914404
+          ],
+          "range": [
+            6.495859783914404,
+            8.200849219381134
+          ],
+          "bootstrap95": [
+            6.559796887744406,
+            8.13691211555113
+          ]
+        },
+        "native": {
+          "values": [
+            -13.861303271282456,
+            6.224464166498301
+          ],
+          "range": [
+            -13.861303271282456,
+            6.224464166498301
+          ],
+          "bootstrap95": [
+            -13.108086992365678,
+            5.471247887581521
+          ]
+        }
+      },
+      "observer_max": 0.1661938775510204,
+      "targets": {
+        "acceptance": "not_qualified_two_pair_descriptive_survey",
+        "frame_p50": "within_sample_diagnostic_target",
+        "native_throughput": "inconclusive_interval_crosses_target",
+        "observer_cpu": "within_budget"
+      }
+    },
+    {
+      "workload": "active_publication",
+      "pairs": [
+        {
+          "pair": 1,
+          "observer": 0.08148993288590604,
+          "p50": -0.005623980653501892,
+          "p95": 17.909626100333554,
+          "p99": 78.25182407742295,
+          "native": -0.005681791200506936
+        },
+        {
+          "pair": 2,
+          "observer": 0.08495302013422819,
+          "p50": 0.054979382731468185,
+          "p95": 17.49837195810402,
+          "p99": 54.63554495477136,
+          "native": 0.037947163211382584
+        }
+      ],
+      "result": {
+        "p50": {
+          "values": [
+            -0.005623980653501892,
+            0.054979382731468185
+          ],
+          "range": [
+            -0.005623980653501892,
+            0.054979382731468185
+          ],
+          "bootstrap95": [
+            -0.003351354526565514,
+            0.0527067566045318
+          ]
+        },
+        "p95": {
+          "values": [
+            17.909626100333554,
+            17.49837195810402
+          ],
+          "range": [
+            17.49837195810402,
+            17.909626100333554
+          ],
+          "bootstrap95": [
+            17.513793988437627,
+            17.894204069999947
+          ]
+        },
+        "p99": {
+          "values": [
+            78.25182407742295,
+            54.63554495477136
+          ],
+          "range": [
+            54.63554495477136,
+            78.25182407742295
+          ],
+          "bootstrap95": [
+            55.521155421870795,
+            77.36621361032351
+          ]
+        },
+        "native": {
+          "values": [
+            -0.005681791200506936,
+            0.037947163211382584
+          ],
+          "range": [
+            -0.005681791200506936,
+            0.037947163211382584
+          ],
+          "bootstrap95": [
+            -0.004045705410061079,
+            0.03631107742093673
+          ]
+        }
+      },
+      "observer_max": 0.08495302013422819,
+      "targets": {
+        "acceptance": "not_qualified_two_pair_descriptive_survey",
+        "frame_p50": "within_sample_diagnostic_target",
+        "native_throughput": "within_sample_diagnostic_target",
+        "observer_cpu": "within_budget"
+      }
+    }
+  ],
+  "interpretation": [
+    "The complete two-pair survey is descriptive only. No acceptance, physicalGPU or equivalence claim is made.",
+    "All six enabled-arm observer means are below0.25ms; this does not override adverse large-world/publication tails or inconclusive2048native loss.",
+    "Paused native throughput is0 and paired native-loss inference is not applicable.",
+    "Raw pair ranges and descriptive bootstrap intervals differ for two pairs and are kept separate.",
+    "The separately retained original attempt1 failed before any numerical window; its failure is neither replaced nor explained by this completed attempt2.",
+    "Source,protocol,budgets and finite repetition registration remain unchanged; no selective arm stitching or further repeats."
+  ]
+}

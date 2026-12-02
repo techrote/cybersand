@@ -1,0 +1,752 @@
+{
+  "schema": "wb-ergonomics-002-final-distribution-review-c-v1",
+  "status": "PASS_SOURCE_MATCHED_HOSTED_DISTRIBUTION_WITH_PORTABILITY_LIMIT",
+  "mission_recommendation": "REPAIR; retain Draft/HOLD pending explicit owner acceptance",
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "reviewed_by": "Specialist C",
+  "raw_original_receipt_review": {
+    "artifact": {
+      "id": 15326982704,
+      "bytes": 8326318,
+      "sha256": "d9fdf6c262e511cab79778669ce177ea4876c4b477e89bab9f575673f339b73e",
+      "members": 188,
+      "expanded_bytes": 15098127,
+      "all_original_members_match": true
+    },
+    "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "record_sha256": "2d5ed20a7f5b42c4dbcf3ec51182fe9229855c628c3cacfcaf0b02cf4ceb9369",
+    "admission_sha256": "5a54c3871f9d5ca1327f0483da86c99d8e83623bb20ceba06dab436c7dda38bd",
+    "owner_artifact": {
+      "id": 15325528873,
+      "bytes": 1490360045,
+      "digest": "sha256:035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88",
+      "source": "421376abe3ce60b33368c9822f6b25c3d3765edd"
+    },
+    "manifest_sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225",
+    "manifest_matches_producer_bytes": true,
+    "inner_archive_sha256": "507f81079af3e273c731b8879d881e25d386fb342252a92a51fbc41e313cb746",
+    "payload_file_count": 25910,
+    "payload_expanded_bytes": 2520795202,
+    "source_index_sha256": "e85dc428442af8508f013c9ddbd31e28143e4d8299bf5485b458934aa6edc183",
+    "complete_extracted_evidence_index": 163,
+    "complete_qualification_index": 109,
+    "png_count": 63,
+    "commands": [
+      {
+        "name": "verify",
+        "filename": "Verify Evaluator.cmd",
+        "pid": 2820,
+        "seconds": 16.608999999999924,
+        "exit_code": 0,
+        "lifetimes": 5,
+        "admitted_identity_count": 5,
+        "identity_sets_equal": true,
+        "root_identity": [
+          2820,
+          "134404539849704608"
+        ],
+        "held_not_admitted": [],
+        "admitted_not_held": [],
+        "held_before_root": [],
+        "observation_errors": [],
+        "persistent_close_identity": null,
+        "persistent_close_admitted": null,
+        "process_sha256": "a5ce8670c98319d5cd960607a2574e405db0d3462071cde634806bd37220de00",
+        "resources_sha256": "028b49449048710c10809e532323cc926042faa76d938c8198028b1e393fa2a4",
+        "lifetimes_sha256": "140a1554202650af999f8e7c961aa7be4eb275b7a871a6ba97a654480fe10d64"
+      },
+      {
+        "name": "ordinary",
+        "filename": "Open Workbench.cmd",
+        "pid": 3420,
+        "seconds": 96.34400000000005,
+        "exit_code": 0,
+        "lifetimes": 10,
+        "admitted_identity_count": 10,
+        "identity_sets_equal": true,
+        "root_identity": [
+          3420,
+          "134404540015795246"
+        ],
+        "held_not_admitted": [],
+        "admitted_not_held": [],
+        "held_before_root": [],
+        "observation_errors": [],
+        "persistent_close_identity": null,
+        "persistent_close_admitted": null,
+        "process_sha256": "872adfb7c37edef201de69911707edac7cf542db29c74ae4b06947e74ab24045",
+        "resources_sha256": "bb569f79960c75c0fad842d07291ab8af65c099616043350095faf113a74ac98",
+        "lifetimes_sha256": "f3a7b90024528499bee8431e8c85640289919d248875a27bb85e74e4463361af"
+      },
+      {
+        "name": "water512",
+        "filename": "Open Water 512.cmd",
+        "pid": 7516,
+        "seconds": 33.46900000000005,
+        "exit_code": 0,
+        "lifetimes": 10,
+        "admitted_identity_count": 10,
+        "identity_sets_equal": true,
+        "root_identity": [
+          7516,
+          "134404540979531408"
+        ],
+        "held_not_admitted": [],
+        "admitted_not_held": [],
+        "held_before_root": [],
+        "observation_errors": [
+          "process_observation_unavailable:2072:PermissionError"
+        ],
+        "persistent_close_identity": null,
+        "persistent_close_admitted": null,
+        "process_sha256": "131b5b5435b01ce69e7ad0cf6387e7bef6a094a28199a0675d5333666ceaeb71",
+        "resources_sha256": "250d9bdf782e4952c6b73118ce993be972230292de82127cb283dfe518d88412",
+        "lifetimes_sha256": "60956d9281dce147f2f159e7f6263bede5a96bd781a46725c9ee5c23bd8a2856"
+      },
+      {
+        "name": "workshop",
+        "filename": "Open Actor Workshop.cmd",
+        "pid": 1076,
+        "seconds": 33.687000000000126,
+        "exit_code": 0,
+        "lifetimes": 9,
+        "admitted_identity_count": 9,
+        "identity_sets_equal": true,
+        "root_identity": [
+          1076,
+          "134404541314245418"
+        ],
+        "held_not_admitted": [],
+        "admitted_not_held": [],
+        "held_before_root": [],
+        "observation_errors": [],
+        "persistent_close_identity": null,
+        "persistent_close_admitted": null,
+        "process_sha256": "df21f1d4d61f7256a07d91524672adbd27301c596897430a8ad996d1646ba81b",
+        "resources_sha256": "bc0ecad45c201f5d3d7c326de92fb3f5532411312affa4027bd1aaa1551b2ef6",
+        "lifetimes_sha256": "c550ecef5e4b1c44c1a2e368791250b3504a53cae15a8492c93a3a9598c894c4"
+      },
+      {
+        "name": "persistent",
+        "filename": "Open Persistent Areas.cmd",
+        "pid": 2792,
+        "seconds": 39.922000000000025,
+        "exit_code": 0,
+        "lifetimes": 9,
+        "admitted_identity_count": 9,
+        "identity_sets_equal": true,
+        "root_identity": [
+          2792,
+          "134404541651172853"
+        ],
+        "held_not_admitted": [],
+        "admitted_not_held": [],
+        "held_before_root": [],
+        "observation_errors": [],
+        "persistent_close_identity": [
+          4952,
+          "134404541857736311"
+        ],
+        "persistent_close_admitted": true,
+        "process_sha256": "7d3ee70b3ab8c999540dcccdddaec7b025b3853e6ff0853e35df26443165293e",
+        "resources_sha256": "142d08a011bfa581a60531a8882cf864a7e428e09864cc58f28d84d4fd2f1b4f",
+        "lifetimes_sha256": "f0098fcca703963524740edceecea355178f3f4a47a78881ae21845e9ac3ece9"
+      },
+      {
+        "name": "diagnostics",
+        "filename": "Open Diagnostics.cmd",
+        "pid": 5852,
+        "seconds": 31.921999999999798,
+        "exit_code": 0,
+        "lifetimes": 8,
+        "admitted_identity_count": 8,
+        "identity_sets_equal": true,
+        "root_identity": [
+          5852,
+          "134404542050267752"
+        ],
+        "held_not_admitted": [],
+        "admitted_not_held": [],
+        "held_before_root": [],
+        "observation_errors": [
+          "process_observation_unavailable:3488:OSError"
+        ],
+        "persistent_close_identity": null,
+        "persistent_close_admitted": null,
+        "process_sha256": "514badafe104e969261332b15429a6ee905f7c1d0127f5e1853d0b8584fcbe7c",
+        "resources_sha256": "76b49dd52fb0eeb63cb679d0dc6ac23466d972f26cd1cc8436c4f14765abc17d",
+        "lifetimes_sha256": "e23d34b99fdf9eaebc0999487f92e9395ac6d5d37f2a485519eb23ea341d17c2"
+      },
+      {
+        "name": "blueprint",
+        "filename": "Open Blueprint Inspection.cmd",
+        "pid": 5616,
+        "seconds": 32.016000000000076,
+        "exit_code": 0,
+        "lifetimes": 9,
+        "admitted_identity_count": 9,
+        "identity_sets_equal": true,
+        "root_identity": [
+          5616,
+          "134404542369563783"
+        ],
+        "held_not_admitted": [],
+        "admitted_not_held": [],
+        "held_before_root": [],
+        "observation_errors": [
+          "process_observation_unavailable:7664:PermissionError"
+        ],
+        "persistent_close_identity": null,
+        "persistent_close_admitted": null,
+        "process_sha256": "09c0d800eabaa22ac37e84ffe5418734f93afe6b684299b8a3895518d9ebc70e",
+        "resources_sha256": "e7bde7c60116028d700c2b4d5512cbc739a41882fa205ac69529375f5c8efa5b",
+        "lifetimes_sha256": "445990c6acbcdbe38e8bae944582b1bacf968f538b7fc642d44ba13abe091d89"
+      }
+    ],
+    "identity_discrepancies": [],
+    "qualification": {
+      "sha256": "31e833d959cc43d98a5bbfe5222f0eff436ee46d4267a6f5a7c350f40bc629e4",
+      "scope": "independent-extracted",
+      "platform": "windows",
+      "cases": 25,
+      "checks": 4416,
+      "rows": [
+        {
+          "name": "numeric-focus",
+          "checks": 29,
+          "seconds": 3.8129999999998745,
+          "pid": 840,
+          "script_sha256": "edd03fe1543db3d3b12f8d4f60fe6bd1745308eefcee7421b37af5dfe64da759"
+        },
+        {
+          "name": "input-camera",
+          "checks": 80,
+          "seconds": 78.28099999999995,
+          "pid": 776,
+          "script_sha256": "2f74c4bc0457cf7e5752b3c809ae74284b785f5a61ee12a4785de0cc3a3d79ad"
+        },
+        {
+          "name": "native-pixel-camera",
+          "checks": 1728,
+          "seconds": 85.53100000000018,
+          "pid": 3684,
+          "script_sha256": "9c8189614f31ded84e2d504dc83a1bfce5b2cf0c071adaeb68b3e53f02b4d267"
+        },
+        {
+          "name": "observation-lab",
+          "checks": 60,
+          "seconds": 98.3119999999999,
+          "pid": 1480,
+          "script_sha256": "f0c60afa7e04fc908c3ad682eb9058ee543f0c04f5bd9158120c02f49eb8d759"
+        },
+        {
+          "name": "commands",
+          "checks": 108,
+          "seconds": 80.5619999999999,
+          "pid": 7968,
+          "script_sha256": "afecbc4ee4eb9cb8eb92a492b947abc66b0588d6af7539e13d54c05c39f6b182"
+        },
+        {
+          "name": "observation-capture",
+          "checks": 20,
+          "seconds": 3.438000000000102,
+          "pid": 5304,
+          "script_sha256": "ceb2a1e1860154ee1f62de74343f77106fcda016bf8f8176c7f77bd12f51b472"
+        },
+        {
+          "name": "professional-workspace",
+          "checks": 202,
+          "seconds": 205.01600000000008,
+          "pid": 5824,
+          "script_sha256": "1a607f1a651df3c50657a611e76e4088f700f9e9295d037c86540150d276c940"
+        },
+        {
+          "name": "preferences-seed",
+          "checks": 35,
+          "seconds": 67.03200000000015,
+          "pid": 768,
+          "script_sha256": "b907c2d3d04525bb0fcc880684c3ddeb94d3dc180dc48bcbec8ecbdfc65cc4c7"
+        },
+        {
+          "name": "preferences-reopen",
+          "checks": 33,
+          "seconds": 10.860000000000127,
+          "pid": 7352,
+          "script_sha256": "b907c2d3d04525bb0fcc880684c3ddeb94d3dc180dc48bcbec8ecbdfc65cc4c7"
+        },
+        {
+          "name": "liquid-edges",
+          "checks": 345,
+          "seconds": 166.4380000000001,
+          "pid": 7204,
+          "script_sha256": "d6804339b946c757246c6f12bd9156c91428af6675fa6e077b26c85e702348f2"
+        },
+        {
+          "name": "workspace-layout",
+          "checks": 79,
+          "seconds": 155.8119999999999,
+          "pid": 4440,
+          "script_sha256": "0d2c36891a27d6f2e1071e3c134a2bc238c9a7330dc86e121ea0d269dc22b590"
+        },
+        {
+          "name": "netgraph-modes",
+          "checks": 154,
+          "seconds": 3.905999999999949,
+          "pid": 7300,
+          "script_sha256": "9d817010ad2c92096d7b8d3afcaaf60775744f927b372147ed9c750e5ab60988"
+        },
+        {
+          "name": "netgraph",
+          "checks": 161,
+          "seconds": 4.110000000000127,
+          "pid": 7508,
+          "script_sha256": "b72337199c743da7730adbd290188bc169bdc2315ae922937f3bce3e3eb96425"
+        },
+        {
+          "name": "canvas-save-load",
+          "checks": 199,
+          "seconds": 248.53200000000015,
+          "pid": 2752,
+          "script_sha256": "327eb1d04f327721c3795b22f75afa997262e28f55a8d2f2824fa5c0400078aa"
+        },
+        {
+          "name": "canvas-reopen",
+          "checks": 37,
+          "seconds": 14.436999999999898,
+          "pid": 2780,
+          "script_sha256": "258eb18c6cb3f8c63eb31b2c0283e6dc9efa9d493ca3f04f50af2c780cc45e40"
+        },
+        {
+          "name": "deferred-paint",
+          "checks": 49,
+          "seconds": 67.75,
+          "pid": 6220,
+          "script_sha256": "045aebeb8f740d94d3bcdd9dd1da6e0185d5b8e8fbae7041149a719e9b8731ec"
+        },
+        {
+          "name": "actor-interaction",
+          "checks": 92,
+          "seconds": 99.60899999999992,
+          "pid": 6444,
+          "script_sha256": "afc4e6200e95667a996900e878e1622a2ef10784a2d395775058284f121f6bcc"
+        },
+        {
+          "name": "actor-manipulation",
+          "checks": 78,
+          "seconds": 4.655999999999949,
+          "pid": 4632,
+          "script_sha256": "a69bf5c61ad5e2323580506239f2a64ea19b20a5cf634c504abc641e764ed100"
+        },
+        {
+          "name": "strata-document",
+          "checks": 176,
+          "seconds": 4.3279999999999745,
+          "pid": 4008,
+          "script_sha256": "ed1bfa3513810b9a282d46b779e98ac39e635072c22609e9163f31ce74c962b0"
+        },
+        {
+          "name": "art-architecture",
+          "checks": 85,
+          "seconds": 74.8119999999999,
+          "pid": 3712,
+          "script_sha256": "106d31702368d6f25d7d380e6cd27bac77035f710e750a058f59970d21d6a370"
+        },
+        {
+          "name": "persistent-launcher",
+          "checks": 105,
+          "seconds": 67.42099999999982,
+          "pid": 6936,
+          "script_sha256": "ecffd39a9f10e0ad0c7844b2682afabd4d53ac6ebcdbd1bd2f802cc2d79bbf9d"
+        },
+        {
+          "name": "persistent-reflow",
+          "checks": 11,
+          "seconds": 77.84400000000005,
+          "pid": 7276,
+          "script_sha256": "016fd094b4ac3f95dd28dac2d197f3d363f7a27570cedbf7737c1bc6bb1f936e"
+        },
+        {
+          "name": "persistent-travel-refusal",
+          "checks": 299,
+          "seconds": 204.26499999999987,
+          "pid": 7316,
+          "script_sha256": "ad9f7246eb84bba58b317b2758677b1cf6d57b52bb53446214e872c55fe1132d"
+        },
+        {
+          "name": "ramcache-strata-boundaries",
+          "checks": 172,
+          "seconds": 102.64100000000008,
+          "pid": 2372,
+          "script_sha256": "b1cb1d575fc79ddc9394cd4faf2e803107b43173d2b1512f068684b85dc28974"
+        },
+        {
+          "name": "failure-containment",
+          "checks": 79,
+          "seconds": 70.01499999999987,
+          "pid": 568,
+          "script_sha256": "40ed4ec4f2fe4c87bc90f36bcfd05a02cc177c71b81406e126812d3294ac37dc"
+        }
+      ],
+      "engine": {
+        "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "runtime": {
+        "godot/addons/cybersand_native/runtime-provenance.json": {
+          "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+          "bytes": 6901760,
+          "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+          "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "unchanged_source_inputs": 115
+        },
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+          "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+          "bytes": 9987072,
+          "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+          "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+          "unchanged_source_inputs": 4
+        }
+      }
+    },
+    "qualification_process": {
+      "argv": [
+        "D:\\a\\_temp\\Workbench Evaluator\\dependencies\\python\\python.exe",
+        "D:\\a\\_temp\\Workbench Evaluator\\source\\tools\\wb_ergonomics\\qualification.py",
+        "run",
+        "--source",
+        "D:\\a\\_temp\\Workbench Evaluator\\source",
+        "--engine",
+        "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+        "--output",
+        "D:\\a\\_temp\\wb-extracted-evidence\\qualification",
+        "--scope",
+        "independent-extracted"
+      ],
+      "seconds": 2006.735,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "a573afb1e04f078118f811cbaa51fc798897f506aad1b530bd566154d4a47661"
+    },
+    "immutable_manifest_pending_field": "pending separate Windows job",
+    "scope": "Original small artifact/receipts and full evidence indexes independently hashed/read. Original Windows worker performs full owner payload rehash; this local reader does not acquire the large evaluator."
+  },
+  "copied_diagnostic_continuity": {
+    "matched_master_diagnostic_directories": [
+      {
+        "command": "ordinary",
+        "master_directory": "Workbench Evaluator/diagnostics/20261129T192657Z-90fc21f2",
+        "files": 4,
+        "launch_sha256": "7584c1ddabdc62b3c312c3428598a11c2a5d45d9e21193c75d82be8aa0705a1b"
+      },
+      {
+        "command": "water512",
+        "master_directory": "Workbench Evaluator/diagnostics/20261129T192834Z-3cde7530",
+        "files": 4,
+        "launch_sha256": "fa0132abf59d0a1b748441b9a39fada9653d7c2865b70dee7ef6c5b6fbb6503d"
+      },
+      {
+        "command": "workshop",
+        "master_directory": "Workbench Evaluator/diagnostics/20261129T192907Z-3a705850",
+        "files": 4,
+        "launch_sha256": "efe13189c27a50650cfe41e7a17f11f8c6267be8a095a1c3b22b227b3f71c303"
+      },
+      {
+        "command": "persistent",
+        "master_directory": "Workbench Evaluator/diagnostics/20261129T192941Z-8708e3ee",
+        "files": 3,
+        "launch_sha256": "5146e7f55bfe99d10657df2ed762281acaa2601613a6e408f0ffb597e6e390b6"
+      },
+      {
+        "command": "diagnostics",
+        "master_directory": "Workbench Evaluator/diagnostics/20261129T193021Z-ec2ee600",
+        "files": 4,
+        "launch_sha256": "48a28a7a8f3b03512af7271a1ce1f50d1ed2cb7edaaafcf09a97821fa2caddcd"
+      },
+      {
+        "command": "blueprint",
+        "master_directory": "Workbench Evaluator/diagnostics/20261129T193053Z-64d7a7a6",
+        "files": 4,
+        "launch_sha256": "e854c65d7d142d510b5afdfc4358402400594804d26e81e0278d8ae094645af9"
+      }
+    ],
+    "matched_original_diagnostic_files": 23,
+    "separate_process_restart_chains": {
+      "canvas-save-load": {
+        "writer_pid": 2752,
+        "reader_pid": 2780,
+        "writer_profile": "D:\\a\\_temp\\wb-extracted-evidence\\qualification\\profiles\\canvas-save-load\\roaming\\Godot\\app_userdata\\Cyber Sand Reference Sandbox",
+        "closed_file_sha256": "cbc5d07bd8b62a4c3220770e3846867c15d87f2d1509788061542b3cd9123f60",
+        "closed_file_bytes": 1288,
+        "reader_passed": true
+      },
+      "preferences-seed": {
+        "writer_pid": 768,
+        "reader_pid": 7352,
+        "writer_profile": "D:\\a\\_temp\\wb-extracted-evidence\\qualification\\profiles\\preferences-seed\\roaming\\Godot\\app_userdata\\Cyber Sand Reference Sandbox",
+        "closed_file_sha256": "1d7658ba8353d1b6778700d8daceafffa86095470f393c3e8c7779288090fc45",
+        "closed_file_bytes": 346,
+        "reader_passed": true
+      }
+    },
+    "original_extracted_scope": "independent-extracted"
+  },
+  "original_worker_log": {
+    "bytes": 155122,
+    "sha256": "8a5a3d8495091261c94e6c82137aea39946ec79af75361d23699240cf3c54432",
+    "scope": "Original completed job decoded text encoded as UTF-8, including any framing BOM",
+    "blob_sha": "d4b44476693d866344d35c5c6132cf2c63591d60",
+    "readback_exact": true,
+    "job_id": 141464478043
+  },
+  "original_producer_review": {
+    "blob_sha": "c39845185efdb260657da7de9f16665d0cd800ff",
+    "bytes": 12924,
+    "sha256": "dd69713b9844b64d77d2c711baa5a6df0c17492c9e83e8545aefb5ade408de54",
+    "readback_exact": true
+  },
+  "original_producer_cross_review_A": {
+    "blob": "e9783d511f26d2a9bd28ef6a4dcd8f2d1612fe5b",
+    "sha256": "24d5267a9320025082d88339dd0632c0ca9da2cf54561a1ed046007f8fa64aa1",
+    "scope": "Producer manifest/command templates/helper/index/copied numerical originals and actual 1920 visual independent review; no large evaluator payload hash."
+  },
+  "complete_graphical_gallery": {
+    "blob_sha": "9dfefc6f3c512de6e298de1e484c3413f82258a7",
+    "bytes": 27460,
+    "sha256": "f87403fa5e4d2b90cafd543e413306227a6cd0fef9d0ca5efc79c43a92c2b0cb",
+    "readback_exact": true,
+    "current_images": 10,
+    "predecessor_images": 3,
+    "includes_1920": true
+  },
+  "fresh_extracted_visual": {
+    "member": "professional-workspace/workspace-professional-architecture-960.png",
+    "bytes": 107624,
+    "sha256": "3d99523bfc2a3cd9637ef22f0b8cbebb7f01360bf313e7d4da01b7df6e3b4873",
+    "dimensions": [
+      960,
+      640
+    ],
+    "reviewed_original": true,
+    "findings": "Fresh extracted Architecture960 keeps Commands visibly wrapped onto its second row, Controls and Stop / Cancel available, and native-coordinate/actor labels readable. No new visual blocker. This original is not substituted for the source graphical gallery and is not physical-DPI certification."
+  },
+  "final_metadata": {
+    "pr": {
+      "number": 796,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "auto_merge": null,
+      "head_sha": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "base_sha": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "updated_at": "2026-11-29T19:44:36Z"
+    },
+    "run": {
+      "id": 46286482159,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "head_branch": "feat/wb-ergonomics-netgraph-001",
+      "run_started_at": "2026-11-29T18:19:27Z",
+      "updated_at": "2026-11-29T20:05:17Z"
+    },
+    "observed_at": "2026-11-29 20:12:24 UTC"
+  },
+  "scope": "C independently authenticates the original small ZIP, all original members, download admission, unchanged producer manifest, all extracted/graphical evidence indexes and exact integer process admission/lifetime identities. The actual independent Windows worker performs the large owner archive download, full payload extraction, seven unchanged command executions, 25 fresh graphical processes and full original-payload/source-index verification after use. No local large evaluator acquisition or engine execution is claimed.",
+  "actual_worker_completion": {
+    "job_id": 141464478043,
+    "conclusion": "success",
+    "outer_download_sha256": "035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88",
+    "outer_download_digest_log_time_utc": "2026-11-29T19:25:25.3330984Z",
+    "graphical_marker": "WB_QUALIFICATION_VERIFIED 25 complete graphical processes",
+    "graphical_marker_time_utc": "2026-11-29T20:05:08.6795564Z",
+    "final_marker": "WB_EXTRACTED_VERIFIED 7 shipped commands and 25 new graphical processes",
+    "final_marker_time_utc": "2026-11-29T20:05:08.8421077Z",
+    "source_verification_sequence": [
+      "Committed extracted.run enforces fresh, separate destinations and hashes/extracts the supplied inner archive; it requires the producer manifest digest and exact CI source/tree.",
+      "Pristine evaluator.verify checks the entire immutable payload before use, including pinned engine/native/tool/source identities.",
+      "Seven unchanged shipped CMD commands run with isolated system-only incoming PATH and no ambient portable-tool selectors. Their real importer/application processes and clean exits are recorded.",
+      "The bundled Python and packaged source execute the complete 25-case independent-extracted graphical population with private profiles and explicit writer/reader chains.",
+      "After all runtime use, evaluator.verify hashes every one of the 25,910 original indexed files, checks expanded bytes, source/Git/index/native/dependency identity and exact command bytes.",
+      "The final committed replay repeats archive/manifest/source/payload verification, all seven original command readers, the complete graphical reader and exact evidence index before printing the final verification marker."
+    ],
+    "payload_indexed_files": 25910,
+    "payload_expanded_bytes": 2520795202,
+    "source_index_sha256": "e85dc428442af8508f013c9ddbd31e28143e4d8299bf5485b458934aa6edc183",
+    "unchanged_manifest_sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225",
+    "immutable_manifest_pending_label": "The original construction-time 'pending separate Windows job' field remains unchanged. The separate source/archive-bound execution receipt closes the gate; no archive or manifest rewrite is required or permitted by this review."
+  },
+  "source_bound_readers": {
+    "workflow": {
+      "path": ".github/workflows/wb-ergonomics-netgraph.yml",
+      "sha256": "125d069b5b21a06df38889ba6c5a70067c53bef466b9b9b0e950b03b40e73297"
+    },
+    "extracted": {
+      "path": "tools/wb_ergonomics/extracted.py",
+      "git_blob": "82e4313d96352280dbddeaab03781144ab15e6a0",
+      "sha256": "895c8c32656c5d5a28ea76ea5bf04b3cbb20c045495cfa87db4cb597705d0a1d"
+    },
+    "evaluator": {
+      "path": "tools/wb_ergonomics/evaluator.py",
+      "git_blob": "a4cdebac7258be6123b2b8283b6a8afb18028061",
+      "sha256": "552ac24f5c2ccf48526aa2c93c1bc4928466449dce90c27fa337a997d94605c2"
+    },
+    "qualification": {
+      "path": "tools/wb_ergonomics/qualification.py",
+      "git_blob": "543c3c6e88b463c382939283eb27946a567ba5ff",
+      "sha256": "9dfc17d6ce0d070168d673541f71f54b42ba727b19832f64a1ead317ad032ace"
+    },
+    "process_metrics": {
+      "path": "tools/ci/strata_process_metrics.py",
+      "git_blob": "d9cd56f3fa649d9985480e683d7bbbf20b2a72e6",
+      "sha256": "347763198ccb5f27f198cef9ae02e02cd4a7205a05c58dc4d9277a94775e2fb9"
+    },
+    "cold_launcher": {
+      "path": "tools/ci/strata3_cold_launcher.py",
+      "git_blob": "f6494d23fcabd996803cc615d8ecfabc0394ae21",
+      "sha256": "7b25c2756252e74e21d3ea3a981b671c5623daeb6b6ceeb16b1508cf1bc3a897"
+    }
+  },
+  "additional_admission_check": {
+    "context": "A later Draft programme identified a shared held-query versus admitted-process hazard in the preceding helper bytes. No new helper or API was imported into this frozen application.",
+    "comparison": "Exact Python integer (pid,start_id) pairs from all original lifetime rows were compared with resources.json process_identities, including root birth identity and the persistent close target.",
+    "held_identity_count": 60,
+    "all_seven_sets_equal": true,
+    "held_before_root_rows": 0,
+    "held_not_admitted_rows": 0,
+    "admitted_not_held_rows": 0,
+    "persistent_close_admitted": true,
+    "unavailable_sampler_observations": [
+      {
+        "command": "water512",
+        "original": "process_observation_unavailable:2072:PermissionError"
+      },
+      {
+        "command": "diagnostics",
+        "original": "process_observation_unavailable:3488:OSError"
+      },
+      {
+        "command": "blueprint",
+        "original": "process_observation_unavailable:7664:PermissionError"
+      }
+    ],
+    "interpretation": "These original availability diagnostics remain explicit. They are not observed held/admitted mismatches and do not invalidate the required recorded command/import/application identities. No claim that every short-lived descendant or every instantaneous process query was observed."
+  },
+  "owner_download_url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15325528873",
+  "original_extracted_evidence_url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15326982704",
+  "owner_route": [
+    "Extract the outer GitHub artifact ZIP, then fully extract CyberSand-WB-Ergonomics-Windows-421376abe3ce.zip into a short writable folder.",
+    "Run Verify Evaluator.cmd and use the six normal Workbench/Water/Workshop/Persistent/Diagnostics/Blueprint launchers.",
+    "For physical benchmark work, launch Workbench once, wait for a ready World, exit normally, close all CyberSand windows and use the packaged matched procedure with fresh outputs, fixed configuration and the full registered population.",
+    "Run Verify Evaluator.cmd again after use. Preserve failures and full frame/native/observer distributions; a valid evidence job is not a numerical acceptance pass."
+  ],
+  "remaining_limits": [
+    "Windows observer-budget failures and adverse/inconclusive tails remain unresolved; distribution success does not change the overall REPAIR recommendation.",
+    "Original failed Windows graphical and survey attempts remain preserved independently of the one registered unchanged-source repeat.",
+    "Physical Windows/NVIDIA behavior, operating-system DPI/input feel, broad accessibility and human several-hour use remain unqualified.",
+    "The single registered continuous lifecycle soak did not execute; this short functional population does not replace it.",
+    "Fresh command tests use the existing registered hosted-smoke routes except Persistent Areas, which uses its normal product route and owned-window WM_CLOSE. New portable native compilation is outside this ergonomics execution population.",
+    "The ordinary import used an observed host Java keytool executable outside the package. A machine with no Java/Android SDK tooling was not tested; the need for that helper is unclassified. The package contains its declared portable tools, but completely clean-host SDK independence remains unproved."
+  ],
+  "no_application_changes": true,
+  "no_package_mutation": true,
+  "no_extra_run_or_retry": true,
+  "no_merge_or_auto_merge": true,
+  "distribution_gate": {
+    "fresh_uploaded_archive_execution": "PASS",
+    "seven_shipped_commands": "PASS",
+    "fresh_25_case_graphical_population": "PASS",
+    "complete_original_payload_and_source_index_after_use": "PASS_BY_ACTUAL_WINDOWS_WORKER",
+    "clean_host_without_external_SDK_tools": "NOT_ESTABLISHED_BY_THIS_POPULATION"
+  },
+  "independent_A_original_function_replay": {
+    "blob": "ae0462cda3db7edaf8223ba1a04746f57c568cdb",
+    "bytes": 134066,
+    "sha256": "6e8dee2540218ef94baf51095850d4e306b9ae524fb4123f0d1d56294b029248",
+    "original_text_readback_verified": true,
+    "scope": "Independent exact-source original-function receipt replay, fresh restart/native routes, artifact/index closure, worker-log binding and additional process-admission cross-check; no local full evaluator payload acquisition."
+  },
+  "host_tool_observation": {
+    "host_keytool": [
+      {
+        "pid": 7228,
+        "image_path": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\8.0.512-9\\x64\\bin\\keytool.exe",
+        "start_id_decimal": "134404540183887445",
+        "exit_filetime_100ns_decimal": "134404540212518965",
+        "lifetime_seconds": 2.863152,
+        "exit_code": 0,
+        "exited": true,
+        "resource_parent_pids": [
+          6256
+        ],
+        "parents": [
+          {
+            "pid": 6256,
+            "image_path": "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64.exe",
+            "birth_decimal": "134404540178723123"
+          }
+        ],
+        "observed_samples": 6
+      }
+    ],
+    "import_process": {
+      "argv": [
+        "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+        "--path",
+        "D:\\a\\_temp\\Workbench Evaluator\\source\\godot",
+        "--render-thread",
+        "safe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--editor",
+        "--quit"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b150ed861017f4d07bf075aeb668ac50c7dd532495be4f1ed05834c11bdf65",
+      "observed_bytes": 73285,
+      "pid": 3764,
+      "saved_bytes": 73285,
+      "seconds": 12.687000000000126,
+      "timed_out": false,
+      "truncated": false
+    },
+    "application_process": {
+      "argv": [
+        "D:\\a\\_temp\\Workbench Evaluator\\Godot_v4.7-stable_win64_console.exe",
+        "--path",
+        "D:\\a\\_temp\\Workbench Evaluator\\source\\godot",
+        "--render-thread",
+        "safe",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--script",
+        "D:\\a\\_temp\\Workbench Evaluator\\source\\tools\\wb_ergonomics\\owner_start.gd",
+        "--",
+        "--workbench"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d7cbcfe48adb56226749c1176206c3358d39ca42e89d542f9a5288c9609895d4",
+      "observed_bytes": 1496,
+      "pid": 4440,
+      "saved_bytes": 1496,
+      "seconds": 67.25,
+      "timed_out": false,
+      "truncated": false
+    },
+    "classification": "The ordinary headless editor import spawned an actual admitted host Java keytool process outside the package. Purpose and dependency necessity are unclassified by the original logs/receipts. This does not invalidate the recorded execution or immutable-payload verification, but it prevents a blanket clean-host/no-external-SDK qualification claim.",
+    "recorded_log_search": "Original ordinary process and import logs contain no Java/keytool/Android/keystore text; no purpose is assigned from the executable name alone.",
+    "original_log_keyword_scan": {
+      "process.log": [],
+      "diagnostics/import.log": []
+    }
+  }
+}

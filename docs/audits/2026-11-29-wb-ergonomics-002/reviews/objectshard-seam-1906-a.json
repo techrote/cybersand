@@ -1,0 +1,130 @@
+{
+  "schema": "wb002-a-integration-ref-review-v1",
+  "observed_at_utc": "2026-11-29T19:06:18Z",
+  "application": {
+    "commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+  },
+  "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "programmes": [
+    {
+      "pr": 797,
+      "head": "f4b37fa1ecf44ee1f5b95670ba12083f3b69291f",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "state": "open",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "pr": 798,
+      "head": "d7e4f15521ee0821361d787a7e2ae0dc13a749bf",
+      "base": "ac17b84c269614e161a387eca255b3d8d199de12",
+      "state": "open",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "pr": 800,
+      "head": "f52153cef93a50a35ba68aaed86b0c6e2a08214d",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "state": "open",
+      "draft": true,
+      "merged": false
+    }
+  ],
+  "changed_programme": {
+    "pr": 797,
+    "previous_head": "1da0644b171cc303589d02e5719bd56e02febb6f",
+    "head": "f4b37fa1ecf44ee1f5b95670ba12083f3b69291f",
+    "compare_url": "https://github.com/techrote/cybersand/compare/1da0644b171cc303589d02e5719bd56e02febb6f...f4b37fa1ecf44ee1f5b95670ba12083f3b69291f",
+    "ahead_commits": 1,
+    "behind_commits": 0,
+    "total_changed_files": 3,
+    "files": [
+      {
+        "path": ".github/objectshard-mainline-run.json",
+        "git_blob": "baad73a49415c3ab34657a0fee146b0f8831d30b",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1
+      },
+      {
+        "path": "tools/ci/readonly_git.py",
+        "git_blob": "c4dccb4bc6a3e0a116ac16f6f25a71b2ca371040",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 0
+      },
+      {
+        "path": "tools/objectshard_mainline/test_readonly_source.py",
+        "git_blob": "52736c9020c3472459b2d61ae648fb3708ad173d",
+        "status": "modified",
+        "additions": 27,
+        "deletions": 0
+      }
+    ],
+    "exact_production_tree_identities": [
+      {
+        "tree": "f0a9d55c3f472f464e57822e6d64a4bf04c0efc7",
+        "entries": [
+          {
+            "path": "godot",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "066c740ab02ededa26a4431ff10f65477c7183ca"
+          },
+          {
+            "path": "native",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b7c176ec4bd598fe0b0c948b58d42143af1e9bff"
+          },
+          {
+            "path": "third_party",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+          }
+        ]
+      },
+      {
+        "tree": "2acead9d6ff07028951bd96de2868c7df3de2d90",
+        "entries": [
+          {
+            "path": "godot",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "066c740ab02ededa26a4431ff10f65477c7183ca"
+          },
+          {
+            "path": "native",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b7c176ec4bd598fe0b0c948b58d42143af1e9bff"
+          },
+          {
+            "path": "third_party",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+          }
+        ]
+      }
+    ],
+    "direct_overlap_with_wb002_accepted_main_delta": [],
+    "findings": [
+      "The sole new commit changes the campaign request sequence, the external private-index Git query helper, and its focused test. No Godot, native or third-party tree changed.",
+      "The helper now preserves the original index mtime on its outside-tree copy so Git's racy-entry rule can still detect same-size/same-mtime dirty files; it refuses if the copied timestamp cannot be preserved.",
+      "The added test compares an actual same-size/same-mtime mutation with the original Git query and checks copied index bytes and mtime. This is a source-custody seam rather than a new Workbench control, transaction or simulation API.",
+      "No product/runtime change is inferred from an unrelated programme's Git metadata or PR body; the subtree identities above independently establish the bounded no-product-delta statement.",
+      "The frozen 421 source and its existing qualification/evaluator readers remain unchanged. This helper is not imported or substituted into current evidence."
+    ]
+  },
+  "unchanged_seam_reference": {
+    "git_blob": "3ea606c79d243869b8ef4cd28065d1979fe7a35b",
+    "sha256": "a234662282839a6673dcfcacfac9beea64c88076a965c4b9a8a126c4d91e9f66",
+    "scope": "#800 f52153ce physical-admission diagnostic token/type changes remain the latest reviewed seams; #798 is unchanged."
+  },
+  "disposition": "No new direct WB002 file/API conflict from this latest delta; retain existing Draft integration boundaries and independently admit any future source-custody helper change.",
+  "no_import_merge_source_edit_or_ref_mutation": true
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "wb002-final-windows-modes-b-closure-v1",
+  "application": {
+    "commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "run_id": 46286482159
+  },
+  "relay": {
+    "commit": "f3f7673b2920deb54a30c07a7dc805d60a47458e",
+    "tool_blob": "2d1105e6bf79f276a111d0544d5472bec01b5036",
+    "run_id": 46292017910,
+    "job_id": 141437513391,
+    "evidence_artifact_id": 15322641144,
+    "decoded_log": {
+      "characters": 793556,
+      "utf8_bytes": 793599,
+      "sha256": "20aae6f4e7912a623101d9556692de222f122e37e961061ba842b0d816bc3219",
+      "scope": "Exact UTF-8 bytes of the connector-decoded complete job log; independently hashed by specialist C, not GitHub's zipped log bytes"
+    }
+  },
+  "report_git_blob": "60384f6477f6370dea039614ee2cd33b6ee359e8",
+  "original_artifacts": [
+    {
+      "id": 15322001136,
+      "run_id": 46286482159,
+      "sha256": "aa9071d508cf83a9223bca11b39808650e8c4f6cf89435ef08de445b9794dc5e",
+      "bytes": 2656334
+    },
+    {
+      "id": 15321866899,
+      "run_id": 46286482159,
+      "sha256": "9b35ccf54a7bb12511b61e81ca36f8e2b3597bb9885a83b46101855925618650",
+      "bytes": 2477086
+    },
+    {
+      "id": 15321622190,
+      "run_id": 46286482159,
+      "sha256": "f6148021ce955d463a8628434527bdfdc79550554bb1704fb730fe050e1eee14",
+      "bytes": 2724841
+    },
+    {
+      "id": 15321558902,
+      "run_id": 46286482159,
+      "sha256": "137c5ca1b41a8666a1e59f84bf8f9e7e526fc68bbdc7e1b01675009edc856b3b",
+      "bytes": 6848004
+    },
+    {
+      "id": 15320520902,
+      "run_id": 46286482159,
+      "sha256": "24a8b4536ab6741cdd5f34158e8856533caa11c5752e571bd9fc3f0ef19e52cc",
+      "bytes": 38669
+    }
+  ],
+  "source_inputs_sha256": "351a8f7a65f22246fe667e0ed80bbf4fe3c1c3f70840f8ae836787acc0f428a1",
+  "source_inputs": 560,
+  "native_source_inputs": 119,
+  "valid_mode_arms": 51,
+  "original_arrays": 153,
+  "independent_discrepancies": [],
+  "unchanged_primary_observer_budget_failures": 5,
+  "original_survey_valid_windows": 0,
+  "graphical_scope": "The original ZIP was authenticated, but exporting the large liquid-edge summary exceeded the unchanged 128 KiB log-record bound after nine cases. This apparatus refusal does not identify the original failed graphical case. A separately committed graphical-only export repair preserves the first relay.",
+  "root_review": {
+    "git_blob": "e9427740270a2051c858d583723f5fb9cd1ea9ed",
+    "sha256": "93915b57ad96ac35f4523bb9382c31eb24b16fccbd596dfa8776853cf1357094"
+  }
+}

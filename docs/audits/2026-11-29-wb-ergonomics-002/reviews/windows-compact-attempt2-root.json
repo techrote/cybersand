@@ -1,0 +1,837 @@
+{
+  "artifact_id": 15326105655,
+  "artifact_sha256": "bb795f355f4ce956b91fbdc7c9d91b4bba9ca488fcc2591b8a53ee191da4b157",
+  "attempt": 2,
+  "checks": [
+    {
+      "arm": "ordinary-pair1-off",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "ordinary-pair1-on",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "actors-pair1-on",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "actors-pair1-off",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "ordinary-pair2-on",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "ordinary-pair2-off",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "actors-pair2-off",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "actors-pair2-on",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "ordinary-pair3-off",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "ordinary-pair3-on",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "actors-pair3-on",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "actors-pair3-off",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "ordinary-pair4-on",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "ordinary-pair4-off",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "actors-pair4-off",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "actors-pair4-on",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    },
+    {
+      "arm": "separated-native2hz-on",
+      "verified_fields": [
+        "frame_count",
+        "frame_p50_ms",
+        "frame_p95_ms",
+        "frame_p99_ms",
+        "frame_max_ms",
+        "engine_process_callbacks_per_second",
+        "native_steps_per_second",
+        "material_publications_per_second",
+        "observer_cpu_mean_ms_per_frame"
+      ]
+    }
+  ],
+  "history_population_limits": [
+    {
+      "arm": "actors-pair1-on",
+      "interval_capacity": 512,
+      "interval_end": 512,
+      "interval_start": 429,
+      "owner_end": 96,
+      "owner_start": 96
+    },
+    {
+      "arm": "actors-pair2-on",
+      "interval_capacity": 512,
+      "interval_end": 512,
+      "interval_start": 466,
+      "owner_end": 96,
+      "owner_start": 96
+    },
+    {
+      "arm": "actors-pair3-on",
+      "interval_capacity": 512,
+      "interval_end": 512,
+      "interval_start": 452,
+      "owner_end": 96,
+      "owner_start": 96
+    },
+    {
+      "arm": "actors-pair4-on",
+      "interval_capacity": 512,
+      "interval_end": 512,
+      "interval_start": 458,
+      "owner_end": 96,
+      "owner_start": 96
+    }
+  ],
+  "limitations": [
+    "Elapsed wall regions do not identify CPU execution, scheduling or GPU causes.",
+    "Cadence control is separate from the eight primary enabled arms.",
+    "Original and repeated campaigns remain separate; no pooled performance acceptance.",
+    "Do not claim all callback interval rings were full before measurement."
+  ],
+  "off_arms_absolute_zero": [
+    "ordinary-pair1-off",
+    "actors-pair1-off",
+    "ordinary-pair2-off",
+    "actors-pair2-off",
+    "ordinary-pair3-off",
+    "actors-pair3-off",
+    "ordinary-pair4-off",
+    "actors-pair4-off"
+  ],
+  "original_files_sha256": {
+    "wb-windows-benchmark/actors-pair1-off/measurement.json": "f79298ca11d54a9bab7bc5080801a7c2a97bd204c974c1ae623c745a080f79c6",
+    "wb-windows-benchmark/actors-pair1-off/process.log": "f4fb5d703628b705d623c62910da8b0282e031664c4f47cba24128d69849c840",
+    "wb-windows-benchmark/actors-pair1-off/receipt.json": "649d4fda63790cc4f49377eda4420977af7df14574ba2dc192126217f9a2dd25",
+    "wb-windows-benchmark/actors-pair1-off/workload.png": "1f73d59b0b07c257c7c89a1942e4f52736016bff1b78a09e7994be39d52db0ed",
+    "wb-windows-benchmark/actors-pair1-on/measurement.json": "15d93e92d3b8b03943d140ea9954fb442047abfb4b46f09772ed2fe14313c882",
+    "wb-windows-benchmark/actors-pair1-on/process.log": "dd092bd1460bc951c49b203ff0bfb10d0e211e3b446e442d4691cb47b6ea5eb3",
+    "wb-windows-benchmark/actors-pair1-on/receipt.json": "04d5af52035f24fe27fa30e111652c13362d3e54c147bba0dd94dc3afd946bff",
+    "wb-windows-benchmark/actors-pair1-on/workload.png": "8c63b3e3192452697fd3f07515fe2f00b4f1326997722e378201e612bd26c3ab",
+    "wb-windows-benchmark/actors-pair2-off/measurement.json": "6736378cce1501e4dd4be41622a2d7c07a6a0fbe3b9fd88b2592d57482a07445",
+    "wb-windows-benchmark/actors-pair2-off/process.log": "f4fb5d703628b705d623c62910da8b0282e031664c4f47cba24128d69849c840",
+    "wb-windows-benchmark/actors-pair2-off/receipt.json": "1964882880fb66ad2a857998a04f199ac908f2e59c8bad71553d14f2b927f45b",
+    "wb-windows-benchmark/actors-pair2-off/workload.png": "40fdcd6eaf62015113fe1ca01d371a4fc5164c178dacb6a491f0e350c089099f",
+    "wb-windows-benchmark/actors-pair2-on/measurement.json": "0fd84eb2f73f52ea3e1f7f5659a8bec6b2fe1ad60125b908de7e57ffa80c1061",
+    "wb-windows-benchmark/actors-pair2-on/process.log": "dd092bd1460bc951c49b203ff0bfb10d0e211e3b446e442d4691cb47b6ea5eb3",
+    "wb-windows-benchmark/actors-pair2-on/receipt.json": "ddb532463b562d96ecb0a04f49126cef388666384a5c7e5ead53d93a08442deb",
+    "wb-windows-benchmark/actors-pair2-on/workload.png": "363777a2929a3f42f87e0de04c4c7d66e1f7938a68d176840ecf4bb2b518dfcb",
+    "wb-windows-benchmark/actors-pair3-off/measurement.json": "b36a13d01dab4974a38f5a0bb5ae4dace498a14e073eda5184ace47452c27381",
+    "wb-windows-benchmark/actors-pair3-off/process.log": "f4fb5d703628b705d623c62910da8b0282e031664c4f47cba24128d69849c840",
+    "wb-windows-benchmark/actors-pair3-off/receipt.json": "1bce3532e041b506d7d8ac7ac436a8dc9924f6c8d018a5e199d8d98b485d6e84",
+    "wb-windows-benchmark/actors-pair3-off/workload.png": "63a91fb049e0e698da1d8350940f8baa917ca869ef41b28a12f5d3a0f6dacba7",
+    "wb-windows-benchmark/actors-pair3-on/measurement.json": "06b405db6eb0d66a4fd24cf4a922525af3dc12695ab165c5b5826e99b51f32fe",
+    "wb-windows-benchmark/actors-pair3-on/process.log": "dd092bd1460bc951c49b203ff0bfb10d0e211e3b446e442d4691cb47b6ea5eb3",
+    "wb-windows-benchmark/actors-pair3-on/receipt.json": "4c8fae30f08a43566874164fde6d87117306954e3af655443d1c202326070fcb",
+    "wb-windows-benchmark/actors-pair3-on/workload.png": "8ca75c80e441f49e18100edba02baa01dbadb6a1559af1039883c49901f47441",
+    "wb-windows-benchmark/actors-pair4-off/measurement.json": "e26e19db8eb26b991fe2198b76c20eb92cfd180444f56d95cda8d667bc86528d",
+    "wb-windows-benchmark/actors-pair4-off/process.log": "f4fb5d703628b705d623c62910da8b0282e031664c4f47cba24128d69849c840",
+    "wb-windows-benchmark/actors-pair4-off/receipt.json": "2ecab665d1c57579abd0f83053091bf107dd5493fd76700207d7df591f5b8f88",
+    "wb-windows-benchmark/actors-pair4-off/workload.png": "a469d77ac47ee2bfbc46341e37df1457cee69e21a5d932da31b1392d8cc8d159",
+    "wb-windows-benchmark/actors-pair4-on/measurement.json": "0c3fb914868efafbaa384624bb04e129367b62178e99fb5528a6c7a81fb2511a",
+    "wb-windows-benchmark/actors-pair4-on/process.log": "dd092bd1460bc951c49b203ff0bfb10d0e211e3b446e442d4691cb47b6ea5eb3",
+    "wb-windows-benchmark/actors-pair4-on/receipt.json": "b1583b0a761bd48f65d0ad36d3491382cd597e63a4a0e38dd271ad026cc2ec03",
+    "wb-windows-benchmark/actors-pair4-on/workload.png": "f9198a40f4e298bcbf25e067ecd9ac99ce4d0047c141e2f596b0f96882d290eb",
+    "wb-windows-benchmark/campaign.json": "5566084fe8df0672c09622badb8615377b39f8b49957f2688fef7dd2886af900",
+    "wb-windows-benchmark/ordinary-pair1-off/measurement.json": "60a4892f954862936cb22a7e7e9aa426bffc9a18409d78ae996f87b8cebe2534",
+    "wb-windows-benchmark/ordinary-pair1-off/process.log": "7e638bb93f62a34b235d956d4d68c9ba67f4f54de0e1692cd3641f5fed5ab792",
+    "wb-windows-benchmark/ordinary-pair1-off/receipt.json": "42c45026eb1bff18ab74050f1273b92117296a75009fda815ab8b7325ce8d1cb",
+    "wb-windows-benchmark/ordinary-pair1-off/workload.png": "0351770c53a5c0aee88c94002ec712ba8214f941ce912449d5beae43fbf31a2c",
+    "wb-windows-benchmark/ordinary-pair1-on/measurement.json": "06925f711abd30e530485bca2701078a7859c3a8e4fccf3abd0c2222ef7809fe",
+    "wb-windows-benchmark/ordinary-pair1-on/process.log": "9b31a815761f4ecef65513333f75a7e7d6e3d5cdbc8e93c1b6e413563aae6276",
+    "wb-windows-benchmark/ordinary-pair1-on/receipt.json": "2c84693066e5d25d1f344cc05d6141df58a46a1f8cf4ef320453bdb18a51dfe3",
+    "wb-windows-benchmark/ordinary-pair1-on/workload.png": "fde51329f3526087b9a9ae3dc1a10b41716a2d3e285066b4a790c5bc3c563c70",
+    "wb-windows-benchmark/ordinary-pair2-off/measurement.json": "f04bde1a0504f124dc3e9578eae9b9e2014d539521c8ddc1e6139da1274cfdc0",
+    "wb-windows-benchmark/ordinary-pair2-off/process.log": "7e638bb93f62a34b235d956d4d68c9ba67f4f54de0e1692cd3641f5fed5ab792",
+    "wb-windows-benchmark/ordinary-pair2-off/receipt.json": "491678aa17ff2b627b13c74fe88745ef1f9edbf2bf0141c5db1cd97189a796c9",
+    "wb-windows-benchmark/ordinary-pair2-off/workload.png": "08829052e2e17c6bcd701d011089a4490a80fb173841466bdfa1fa9146c5963d",
+    "wb-windows-benchmark/ordinary-pair2-on/measurement.json": "b88ad0e9be9b678548cd9cbc46afe7e0c8c04fdedd4df0d99b6692f10f06ef8c",
+    "wb-windows-benchmark/ordinary-pair2-on/process.log": "9b31a815761f4ecef65513333f75a7e7d6e3d5cdbc8e93c1b6e413563aae6276",
+    "wb-windows-benchmark/ordinary-pair2-on/receipt.json": "92719d0d9bce1454a3d0577380f4d90bee855508201c4071d5a3c1185848aa43",
+    "wb-windows-benchmark/ordinary-pair2-on/workload.png": "6568f0c1d11e878d068dd3795c8056e4f9abdc3264e8e5739f73912de8ce0cc1",
+    "wb-windows-benchmark/ordinary-pair3-off/measurement.json": "6c685679ac7aa76cafe0a6bb20ac28b2cf6d3422fc31963817bf3c81d4fb068d",
+    "wb-windows-benchmark/ordinary-pair3-off/process.log": "7e638bb93f62a34b235d956d4d68c9ba67f4f54de0e1692cd3641f5fed5ab792",
+    "wb-windows-benchmark/ordinary-pair3-off/receipt.json": "67bdb79225dbe8af5e745ebcefd7cfc5e7d25963aa4cda61690b6acb81abd2c5",
+    "wb-windows-benchmark/ordinary-pair3-off/workload.png": "a972ecc3256f12c420fdbaef1f7fd0f7691dcb0c152a201f3b06f9ac28f506d8",
+    "wb-windows-benchmark/ordinary-pair3-on/measurement.json": "367ae135f6c4c10752f748d893459962267b88cec279b30dd8696f750131e1c9",
+    "wb-windows-benchmark/ordinary-pair3-on/process.log": "9b31a815761f4ecef65513333f75a7e7d6e3d5cdbc8e93c1b6e413563aae6276",
+    "wb-windows-benchmark/ordinary-pair3-on/receipt.json": "f75253a31398fd97a3b842f37da1ebb85328524ede9fc1ad1dc912d0396364ea",
+    "wb-windows-benchmark/ordinary-pair3-on/workload.png": "1878db016fa293c881d9233fa6a2ded3d42fb31cc93842add40080732752582a",
+    "wb-windows-benchmark/ordinary-pair4-off/measurement.json": "2e629f47c315d713cd723daa9c410df0970d96d735d453294719a70e4d5ae249",
+    "wb-windows-benchmark/ordinary-pair4-off/process.log": "7e638bb93f62a34b235d956d4d68c9ba67f4f54de0e1692cd3641f5fed5ab792",
+    "wb-windows-benchmark/ordinary-pair4-off/receipt.json": "e0dec510289191ba859cbfd78293bce817e0d3956d74fb6b3819b041ac3545a0",
+    "wb-windows-benchmark/ordinary-pair4-off/workload.png": "433a387d4a640706245b44d9cdc029d0161dee3291216ffcfbc8306005f54af5",
+    "wb-windows-benchmark/ordinary-pair4-on/measurement.json": "e111c701898527ad74743ed8a745a5a1e9e58f20779d58ad44cf23c507000652",
+    "wb-windows-benchmark/ordinary-pair4-on/process.log": "9b31a815761f4ecef65513333f75a7e7d6e3d5cdbc8e93c1b6e413563aae6276",
+    "wb-windows-benchmark/ordinary-pair4-on/receipt.json": "75c5a472dae2830458438560054089e83e22dd7f02ab0ef01ae31487f148b222",
+    "wb-windows-benchmark/ordinary-pair4-on/workload.png": "ad7694da0258733009b9ec7df5bb9eb00c805895a2ef988c7202f9163355d2b9",
+    "wb-windows-benchmark/registration.json": "9c7ec5c25424daf5d1b06fa994d90af5d5573ad83eff2e728289dcfa2d6cd706",
+    "wb-windows-benchmark/separated-native2hz-on/measurement.json": "5a4f83f03fe0d7d2b04acbe62c3855dc53ba870a6ddd3cd851d8e56575dc250c",
+    "wb-windows-benchmark/separated-native2hz-on/process.log": "612a06a9cb66072410e1d10626d9e17c8309805bb21a0950a48141ff88e532aa",
+    "wb-windows-benchmark/separated-native2hz-on/receipt.json": "32db687249d9bc39887380589d78977913393c7a483d6b29e1b438c96f49fc62",
+    "wb-windows-benchmark/separated-native2hz-on/workload.png": "0049092b88059ebf0d60885a39df4b5b2e8c25a5538e5030961eb00707509cad",
+    "wb-windows-benchmark/summary.json": "39163a5ca61a722766e8587e8a44f3b4e261ce1d005861eb18e625408603557e",
+    "wb-windows-benchmark/summary.md": "ea505d21b5b3c4024896218d8c6c3b9736723402af039866ef463f656dc15976",
+    "wb-windows-blueprint/blueprint-pilot-off/measurement.json": "182366600fce102efb03a1082d60ddb86501e87fa6b6e865d8f6c94c9838ae42",
+    "wb-windows-blueprint/blueprint-pilot-off/process.log": "7e638bb93f62a34b235d956d4d68c9ba67f4f54de0e1692cd3641f5fed5ab792",
+    "wb-windows-blueprint/blueprint-pilot-off/receipt.json": "a1380e312caf6647b017cb7cc5a9f249634598182e85027ae44d08f6ce1537e2",
+    "wb-windows-blueprint/blueprint-pilot-off/workload.png": "6a76d186611db542859a6d16fa6da42a3bb07f56eae2c438f3afece61e56e588",
+    "wb-windows-blueprint/blueprint-pilot-on/measurement.json": "637277cdecd0fbc001b435fd4dc703aa076a0400458eedfd5828a26fb6e2865f",
+    "wb-windows-blueprint/blueprint-pilot-on/process.log": "7314e10a2e783806ddfc834837b18219acdac964bbcba5beadc818b83a268369",
+    "wb-windows-blueprint/blueprint-pilot-on/receipt.json": "49cd0961c9b8abfe0bae5fd73ac4f9bbce78ea289696c4821eb6db6706d1dc82",
+    "wb-windows-blueprint/blueprint-pilot-on/workload.png": "5d3d6db007787add58e807cf9a56c107a5eb1dc02016aa9392c5109a53687be0",
+    "wb-windows-blueprint/campaign.json": "6e1646db5896a5bb2e05f6ddc585e87060ea9cffc2c5fb7b2b017ebcf54da968",
+    "wb-windows-blueprint/registration.json": "3f488ab601be3ad23e14e52fb0d35fc4586d8615dfc741e63a493f35f7ad5586",
+    "wb-windows-blueprint/summary.json": "2c341310ea7c63c65485ef725b71a6bb22a806403880551f8884ca50f0958896",
+    "wb-windows-blueprint/summary.md": "59ff22248665bcad08cb0fb7aaf206b13b359c491359ded7ed710f16b7bc237b"
+  },
+  "original_files_unchanged_count": 84,
+  "retained_review_refusal": {
+    "disposition": "Corrected the review description to report actual populations; no original application, protocol, threshold, source evidence or measurement changed. Full-history-at-start qualification remains an explicit limitation.",
+    "initial_helper_assumption": "Both callback interval rings are fully populated at 512 entries throughout every enabled measurement",
+    "observed": "Owner histories are full at 96; four actor interval rings start below 512 and fill during measurement",
+    "result": "Assertion stopped at actors-pair1-on before publishing a review"
+  },
+  "rows": [
+    {
+      "arm": "ordinary-pair1-off",
+      "callback_rate": 10.956197123898653,
+      "delta": {
+        "draw_calls": 0,
+        "draw_submission_cpu_usec": 0,
+        "presentation_calls": 0,
+        "presentation_cpu_usec": 0,
+        "processing_calls": 0,
+        "processing_cpu_usec": 0,
+        "sampling_calls": 0,
+        "sampling_cpu_usec": 0
+      },
+      "elapsed_seconds": 12.047976,
+      "frame_count": 132,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 0,
+        "interval_start": 0,
+        "owner_end": 0,
+        "owner_start": 0
+      },
+      "max_interval_ms": 151.193,
+      "native_steps_per_second": 59.927078207991116,
+      "observer_mean_ms_per_callback": 0.0
+    },
+    {
+      "arm": "ordinary-pair1-on",
+      "callback_rate": 11.197220965875598,
+      "delta": {
+        "draw_calls": 12,
+        "draw_submission_cpu_usec": 3926,
+        "presentation_calls": 12,
+        "presentation_cpu_usec": 5018,
+        "processing_calls": 135,
+        "processing_cpu_usec": 10773,
+        "sampling_calls": 45,
+        "sampling_cpu_usec": 4555
+      },
+      "elapsed_seconds": 12.056563,
+      "frame_count": 135,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 512,
+        "interval_start": 512,
+        "owner_end": 96,
+        "owner_start": 96
+      },
+      "max_interval_ms": 176.038,
+      "native_steps_per_second": 58.889088042753144,
+      "observer_mean_ms_per_callback": 0.10888148148148148
+    },
+    {
+      "arm": "actors-pair1-on",
+      "callback_rate": 7.06051316640342,
+      "delta": {
+        "draw_calls": 11,
+        "draw_submission_cpu_usec": 2616,
+        "presentation_calls": 11,
+        "presentation_cpu_usec": 5020,
+        "processing_calls": 85,
+        "processing_cpu_usec": 10418,
+        "sampling_calls": 41,
+        "sampling_cpu_usec": 4612
+      },
+      "elapsed_seconds": 12.038785,
+      "frame_count": 85,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 512,
+        "interval_start": 429,
+        "owner_end": 96,
+        "owner_start": 96
+      },
+      "max_interval_ms": 384.47,
+      "native_steps_per_second": 13.207312864213456,
+      "observer_mean_ms_per_callback": 0.15334117647058823
+    },
+    {
+      "arm": "actors-pair1-off",
+      "callback_rate": 7.486049746297774,
+      "delta": {
+        "draw_calls": 0,
+        "draw_submission_cpu_usec": 0,
+        "presentation_calls": 0,
+        "presentation_cpu_usec": 0,
+        "processing_calls": 0,
+        "processing_cpu_usec": 0,
+        "sampling_calls": 0,
+        "sampling_cpu_usec": 0
+      },
+      "elapsed_seconds": 12.022362,
+      "frame_count": 90,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 0,
+        "interval_start": 0,
+        "owner_end": 0,
+        "owner_start": 0
+      },
+      "max_interval_ms": 243.886,
+      "native_steps_per_second": 10.563647975331303,
+      "observer_mean_ms_per_callback": 0.0
+    },
+    {
+      "arm": "ordinary-pair2-on",
+      "callback_rate": 11.330511346804126,
+      "delta": {
+        "draw_calls": 12,
+        "draw_submission_cpu_usec": 3755,
+        "presentation_calls": 12,
+        "presentation_cpu_usec": 5147,
+        "processing_calls": 137,
+        "processing_cpu_usec": 10855,
+        "sampling_calls": 46,
+        "sampling_cpu_usec": 4522
+      },
+      "elapsed_seconds": 12.091246,
+      "frame_count": 137,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 512,
+        "interval_start": 512,
+        "owner_end": 96,
+        "owner_start": 96
+      },
+      "max_interval_ms": 166.679,
+      "native_steps_per_second": 59.87803076705246,
+      "observer_mean_ms_per_callback": 0.10664233576642336
+    },
+    {
+      "arm": "ordinary-pair2-off",
+      "callback_rate": 12.099482274755706,
+      "delta": {
+        "draw_calls": 0,
+        "draw_submission_cpu_usec": 0,
+        "presentation_calls": 0,
+        "presentation_cpu_usec": 0,
+        "processing_calls": 0,
+        "processing_cpu_usec": 0,
+        "sampling_calls": 0,
+        "sampling_cpu_usec": 0
+      },
+      "elapsed_seconds": 12.066632,
+      "frame_count": 146,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 0,
+        "interval_start": 0,
+        "owner_end": 0,
+        "owner_start": 0
+      },
+      "max_interval_ms": 161.284,
+      "native_steps_per_second": 60.24879187498218,
+      "observer_mean_ms_per_callback": 0.0
+    },
+    {
+      "arm": "actors-pair2-off",
+      "callback_rate": 7.733209912411835,
+      "delta": {
+        "draw_calls": 0,
+        "draw_submission_cpu_usec": 0,
+        "presentation_calls": 0,
+        "presentation_cpu_usec": 0,
+        "processing_calls": 0,
+        "processing_cpu_usec": 0,
+        "sampling_calls": 0,
+        "sampling_cpu_usec": 0
+      },
+      "elapsed_seconds": 12.026054,
+      "frame_count": 93,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 0,
+        "interval_start": 0,
+        "owner_end": 0,
+        "owner_start": 0
+      },
+      "max_interval_ms": 259.75,
+      "native_steps_per_second": 12.140308034539009,
+      "observer_mean_ms_per_callback": 0.0
+    },
+    {
+      "arm": "actors-pair2-on",
+      "callback_rate": 7.928031313741681,
+      "delta": {
+        "draw_calls": 12,
+        "draw_submission_cpu_usec": 2177,
+        "presentation_calls": 12,
+        "presentation_cpu_usec": 5083,
+        "processing_calls": 96,
+        "processing_cpu_usec": 10129,
+        "sampling_calls": 45,
+        "sampling_cpu_usec": 4205
+      },
+      "elapsed_seconds": 12.108933,
+      "frame_count": 96,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 512,
+        "interval_start": 466,
+        "owner_end": 96,
+        "owner_start": 96
+      },
+      "max_interval_ms": 354.462,
+      "native_steps_per_second": 10.81845939687667,
+      "observer_mean_ms_per_callback": 0.12818749999999998
+    },
+    {
+      "arm": "ordinary-pair3-off",
+      "callback_rate": 11.382529512115704,
+      "delta": {
+        "draw_calls": 0,
+        "draw_submission_cpu_usec": 0,
+        "presentation_calls": 0,
+        "presentation_cpu_usec": 0,
+        "processing_calls": 0,
+        "processing_cpu_usec": 0,
+        "sampling_calls": 0,
+        "sampling_cpu_usec": 0
+      },
+      "elapsed_seconds": 12.035989,
+      "frame_count": 137,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 0,
+        "interval_start": 0,
+        "owner_end": 0,
+        "owner_start": 0
+      },
+      "max_interval_ms": 155.255,
+      "native_steps_per_second": 59.98676137041999,
+      "observer_mean_ms_per_callback": 0.0
+    },
+    {
+      "arm": "ordinary-pair3-on",
+      "callback_rate": 11.584915777662296,
+      "delta": {
+        "draw_calls": 12,
+        "draw_submission_cpu_usec": 3770,
+        "presentation_calls": 12,
+        "presentation_cpu_usec": 4857,
+        "processing_calls": 140,
+        "processing_cpu_usec": 10418,
+        "sampling_calls": 46,
+        "sampling_cpu_usec": 4309
+      },
+      "elapsed_seconds": 12.08468,
+      "frame_count": 140,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 512,
+        "interval_start": 512,
+        "owner_end": 96,
+        "owner_start": 96
+      },
+      "max_interval_ms": 168.643,
+      "native_steps_per_second": 59.7450656533727,
+      "observer_mean_ms_per_callback": 0.10134285714285715
+    },
+    {
+      "arm": "actors-pair3-on",
+      "callback_rate": 7.532951696892566,
+      "delta": {
+        "draw_calls": 11,
+        "draw_submission_cpu_usec": 2764,
+        "presentation_calls": 11,
+        "presentation_cpu_usec": 5386,
+        "processing_calls": 91,
+        "processing_cpu_usec": 11372,
+        "sampling_calls": 44,
+        "sampling_cpu_usec": 5119
+      },
+      "elapsed_seconds": 12.080258,
+      "frame_count": 91,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 512,
+        "interval_start": 452,
+        "owner_end": 96,
+        "owner_start": 96
+      },
+      "max_interval_ms": 264.707,
+      "native_steps_per_second": 12.499733035503048,
+      "observer_mean_ms_per_callback": 0.15534065934065933
+    },
+    {
+      "arm": "actors-pair3-off",
+      "callback_rate": 7.337708036389755,
+      "delta": {
+        "draw_calls": 0,
+        "draw_submission_cpu_usec": 0,
+        "presentation_calls": 0,
+        "presentation_cpu_usec": 0,
+        "processing_calls": 0,
+        "processing_cpu_usec": 0,
+        "sampling_calls": 0,
+        "sampling_cpu_usec": 0
+      },
+      "elapsed_seconds": 12.129128,
+      "frame_count": 89,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 0,
+        "interval_start": 0,
+        "owner_end": 0,
+        "owner_start": 0
+      },
+      "max_interval_ms": 244.235,
+      "native_steps_per_second": 11.377569764289733,
+      "observer_mean_ms_per_callback": 0.0
+    },
+    {
+      "arm": "ordinary-pair4-on",
+      "callback_rate": 11.230018054541619,
+      "delta": {
+        "draw_calls": 12,
+        "draw_submission_cpu_usec": 3672,
+        "presentation_calls": 12,
+        "presentation_cpu_usec": 4848,
+        "processing_calls": 135,
+        "processing_cpu_usec": 10686,
+        "sampling_calls": 45,
+        "sampling_cpu_usec": 4607
+      },
+      "elapsed_seconds": 12.021352,
+      "frame_count": 135,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 512,
+        "interval_start": 512,
+        "owner_end": 96,
+        "owner_start": 96
+      },
+      "max_interval_ms": 181.483,
+      "native_steps_per_second": 59.56068834853185,
+      "observer_mean_ms_per_callback": 0.10635555555555556
+    },
+    {
+      "arm": "ordinary-pair4-off",
+      "callback_rate": 10.831238391307814,
+      "delta": {
+        "draw_calls": 0,
+        "draw_submission_cpu_usec": 0,
+        "presentation_calls": 0,
+        "presentation_cpu_usec": 0,
+        "processing_calls": 0,
+        "processing_cpu_usec": 0,
+        "sampling_calls": 0,
+        "sampling_cpu_usec": 0
+      },
+      "elapsed_seconds": 12.002321,
+      "frame_count": 130,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 0,
+        "interval_start": 0,
+        "owner_end": 0,
+        "owner_start": 0
+      },
+      "max_interval_ms": 168.496,
+      "native_steps_per_second": 58.98859062343025,
+      "observer_mean_ms_per_callback": 0.0
+    },
+    {
+      "arm": "actors-pair4-off",
+      "callback_rate": 7.8311072517949105,
+      "delta": {
+        "draw_calls": 0,
+        "draw_submission_cpu_usec": 0,
+        "presentation_calls": 0,
+        "presentation_cpu_usec": 0,
+        "processing_calls": 0,
+        "processing_cpu_usec": 0,
+        "sampling_calls": 0,
+        "sampling_cpu_usec": 0
+      },
+      "elapsed_seconds": 12.131107,
+      "frame_count": 95,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 0,
+        "interval_start": 0,
+        "owner_end": 0,
+        "owner_start": 0
+      },
+      "max_interval_ms": 361.003,
+      "native_steps_per_second": 11.375713692081028,
+      "observer_mean_ms_per_callback": 0.0
+    },
+    {
+      "arm": "actors-pair4-on",
+      "callback_rate": 7.523386985830238,
+      "delta": {
+        "draw_calls": 12,
+        "draw_submission_cpu_usec": 219803,
+        "presentation_calls": 12,
+        "presentation_cpu_usec": 5547,
+        "processing_calls": 91,
+        "processing_cpu_usec": 11079,
+        "sampling_calls": 46,
+        "sampling_cpu_usec": 4715
+      },
+      "elapsed_seconds": 12.095616,
+      "frame_count": 91,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 512,
+        "interval_start": 458,
+        "owner_end": 96,
+        "owner_start": 96
+      },
+      "max_interval_ms": 344.955,
+      "native_steps_per_second": 10.99571944082881,
+      "observer_mean_ms_per_callback": 2.5371648351648353
+    },
+    {
+      "arm": "separated-native2hz-on",
+      "callback_rate": 13.414490165637293,
+      "delta": {
+        "draw_calls": 12,
+        "draw_submission_cpu_usec": 158250,
+        "presentation_calls": 12,
+        "presentation_cpu_usec": 5460,
+        "processing_calls": 161,
+        "processing_cpu_usec": 10808,
+        "sampling_calls": 47,
+        "sampling_cpu_usec": 4289
+      },
+      "elapsed_seconds": 12.001947,
+      "frame_count": 161,
+      "history_population": {
+        "interval_capacity": 512,
+        "interval_end": 512,
+        "interval_start": 512,
+        "owner_end": 96,
+        "owner_start": 96
+      },
+      "max_interval_ms": 229.405,
+      "native_steps_per_second": 1.999675552641584,
+      "observer_mean_ms_per_callback": 1.0500496894409936
+    }
+  ],
+  "run_id": 46286482159,
+  "schema": "wb002-root-windows-compact-attempt2-replay-v1",
+  "scope": "Independent arithmetic replay of original 17-arm Compact frames, native/publication rates, observer means and Off boundaries. No engine execution and no local invocation of the absent committed verifier. B/A separately replay all paired reductions and Blueprint.",
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+}

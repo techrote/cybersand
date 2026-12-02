@@ -1,0 +1,148 @@
+{
+  "schema": "wb002-final-linux-draw-historical-closure-inventory-v1",
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "original_run": 46286482159,
+  "artifacts": [
+    {
+      "id": 15321545778,
+      "platform": "Linux",
+      "campaigns": [
+        {
+          "kind": "Micro",
+          "arms": 17,
+          "review_sha256": "8b6667968683433c6deb40057951c67107b4e2f387091f7dc945e4a7718a4e00"
+        }
+      ],
+      "bytes": 2467421,
+      "sha256": "94a5c29b955719da1ac452bd1800a91c13407b793f29ef9e60b2a0ccee633232",
+      "original_name": "wb-modes-linux-micro-46286482159-1",
+      "artifact_created_utc": "2026-11-29T17:17:26Z",
+      "metadata_readback_matches": true,
+      "original_archive_downloaded_now": false,
+      "historical_review_bytes_recovered_now": false
+    },
+    {
+      "id": 15320792457,
+      "platform": "Linux",
+      "campaigns": [
+        {
+          "kind": "Expanded",
+          "arms": 17,
+          "review_sha256": "d71422f856b3fc6bf37fe7dc975f0c9e85be040ba5b2d4061e7dbc8420288f9c"
+        }
+      ],
+      "bytes": 2652144,
+      "sha256": "36251c7766f97b91c8680b29fd078a873f24389d2b6ea72cd78d57219b9ae26c",
+      "original_name": "wb-modes-linux-expanded-46286482159-1",
+      "artifact_created_utc": "2026-11-29T17:17:25Z",
+      "metadata_readback_matches": true,
+      "original_archive_downloaded_now": false,
+      "historical_review_bytes_recovered_now": false
+    },
+    {
+      "id": 15321520987,
+      "platform": "Linux",
+      "campaigns": [
+        {
+          "kind": "Laboratory",
+          "arms": 17,
+          "review_sha256": "4977f0f20c137fa94e1719ae86a37146168311dd133c899aea14547a107686e0"
+        }
+      ],
+      "bytes": 2734552,
+      "sha256": "038d22d7a567058d91774b3027cfbd1e3db0c942173c982a8d50cced77efd03f",
+      "original_name": "wb-modes-linux-laboratory-46286482159-1",
+      "artifact_created_utc": "2026-11-29T17:17:26Z",
+      "metadata_readback_matches": true,
+      "original_archive_downloaded_now": false,
+      "historical_review_bytes_recovered_now": false
+    },
+    {
+      "id": 15321517243,
+      "platform": "Linux",
+      "campaigns": [
+        {
+          "kind": "Compact",
+          "arms": 17,
+          "review_sha256": "c6fd1862e2da292c128de50fa16fc53870f04abd79577dbc16dc43ffd6822b7d"
+        },
+        {
+          "kind": "Blueprint",
+          "arms": 2,
+          "review_sha256": "2dc7a5a33f4716e09f1b3f097d69c06ad7717f6c84856601a645681bf5aec0ee"
+        }
+      ],
+      "bytes": 9781615,
+      "sha256": "09a68122c2e96307ab7e53f1819f638e4b839e85a7ab4621f30d9a29d8975024",
+      "original_name": "wb-ergonomics-linux-46286482159-1",
+      "artifact_created_utc": "2026-11-29T17:25:15Z",
+      "metadata_readback_matches": true,
+      "original_archive_downloaded_now": false,
+      "historical_review_bytes_recovered_now": false
+    },
+    {
+      "id": 15321395943,
+      "platform": "Linux",
+      "campaigns": [
+        {
+          "kind": "Survey",
+          "arms": 12,
+          "review_sha256": "4e337df303a4ef1b10fa0e9c603cb052c55b07c7783248bb442f2a3ea80b7039"
+        }
+      ],
+      "bytes": 1297929,
+      "sha256": "0d690b070bfd8a29505f716107cd1772c4e79fe02b4616f400168e12ee79af83",
+      "original_name": "wb-modes-linux-survey-46286482159-1",
+      "artifact_created_utc": "2026-11-29T17:10:48Z",
+      "metadata_readback_matches": true,
+      "original_archive_downloaded_now": false,
+      "historical_review_bytes_recovered_now": false
+    },
+    {
+      "id": 15320864451,
+      "platform": "Windows",
+      "campaigns": [
+        {
+          "kind": "Draw diagnostic",
+          "arms": 10,
+          "review_sha256": "3300f817fab3ec47565d71f84f6fb3b9d2ed3d81bf8362426a0a7e318f3caa46",
+          "principal_review_sha256": "d53e9da934e754fd83ed98275f4555087d59f5a6960e3fd3b79e129592903f43"
+        }
+      ],
+      "bytes": 808277,
+      "sha256": "65dfdd1ac60712c3005bb934a8404d352ce82f1d410f7e731ddffbcb78313864",
+      "original_name": "wb-draw-diagnostics-windows-46286482159-1",
+      "artifact_created_utc": "2026-11-29T17:21:50Z",
+      "metadata_readback_matches": true,
+      "original_archive_downloaded_now": false,
+      "historical_review_bytes_recovered_now": false
+    }
+  ],
+  "scope": {
+    "historical": "These numerical campaigns were closed before the execution-environment outage using their exact source-bound committed readers, original artifact hashes and independent reductions. The recorded review digests identify those historical review files; the review file bytes have not been recovered in this check.",
+    "current": "Current GitHub metadata was reread and matches each recorded original artifact ID, size, digest and exact application SHA. No original ZIP was downloaded, no original-array replay was repeated, and no engine, measurement, relay or source mutation ran for this inventory.",
+    "source_runtime": "The historical checks covered the complete registered 560 application-input population for numerical campaigns and 563 for the draw probe, 119 native-source inputs, original runtime provenance and pinned Godot 4.7 identities. This inventory does not independently reconstruct those checks from absent review bytes.",
+    "distribution": "Original artifacts remain the authoritative recovery route. A future read-only carrier can authenticate ZIP bytes and repeat the exact committed numerical readers without starting Godot or changing application source."
+  },
+  "preserved_counts": {
+    "linux_primary_mode_arms": 68,
+    "linux_survey_arms": 12,
+    "linux_blueprint_arms": 2,
+    "linux_total_valid_windows": 82,
+    "windows_draw_diagnostic_arms": 10
+  },
+  "prior_engineering_archive": {
+    "filename": "CyberSand-WB002-engineering-evidence-2026-11-29.zip",
+    "bytes": 13524487,
+    "sha256": "25e1bc0483f3b6a0a13c241daeb255b2912e562faace4a6725b89e2756da3ada",
+    "recorded_creation_utc_approx": "2026-11-29T16:42:00Z",
+    "application_publication_utc_approx": "2026-11-29T16:53:00Z",
+    "downloaded_or_scanned_now": false,
+    "reason": "The recorded archive creation predates the final application publication and every listed artifact creation. It cannot contain these later final numerical review bytes. This is a time-bound exclusion, not an assertion that its central directory was inspected."
+  },
+  "remaining_findings": {
+    "linux": "All observed primary observer means were within their mode budgets. Laboratory ordinary paired p50 remains inconclusive because its descriptive interval reaches +5.316762%. Expanded and Laboratory ordinary p95/p99 effects were positive in every pair. Survey remains two-pair descriptive; Blueprint remains one fixed-order pair.",
+    "windows_draw": "The 10-arm probe remains diagnostic-only. Two measured long draws of 319,157 and 315,773 microseconds localized 318,674 and 315,184 microseconds to the first chart-label region, respectively. That region includes lookup, canvas handle and cached-ascent/baseline arithmetic plus TextLine.draw; it does not isolate CPU execution, scheduling, glyph/font work, backend work or GPU cause. No acceptance conclusion follows."
+  }
+}

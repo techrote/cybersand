@@ -4,11 +4,26 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-29
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## Workbench ergonomics and Netgraph 002 — 29 November 2026
+
+**Draft/HOLD, PR #796:** the [interaction/observation contract](../systems/workbench-interaction-and-observation.md)
+continues the qualified 001 source on accepted main `2e8d81dd`, with one guarded
+command palette, camera return/bookmarks, six recoverable workspace presentations,
+explicit interface settings, opt-in precision guides, five telemetry levels and
+passive Engine Lab observations. [Prospective qualification and source custody](../audits/2026-11-29-wb-ergonomics-002/README.md)
+retain original Windows observer and frame-tail failures. Native algorithms and
+unaccepted #797/#798/#800 source are not imported. Physical acceptance and the
+future unified Workbench release remain separate.
+The retained `7219ebc2` candidate passed 25 Linux graphical cases but only
+23 on Windows; its new Windows observer and tail failures remain recorded.
+Bounded native-ACK/popup apparatus repairs and true indexed chart batching
+require another exact-source qualification before an evaluator can be admitted.
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

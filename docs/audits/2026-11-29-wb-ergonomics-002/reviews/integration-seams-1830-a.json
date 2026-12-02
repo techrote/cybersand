@@ -1,0 +1,115 @@
+{
+  "schema": "wb002-independent-integration-seam-review-v1",
+  "application": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "observed_at_utc": "2026-11-29T18:18:51.608Z",
+  "main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "programme_heads": {
+    "797": "1da0644b171cc303589d02e5719bd56e02febb6f",
+    "798": "d7e4f15521ee0821361d787a7e2ae0dc13a749bf",
+    "800": "f52153cef93a50a35ba68aaed86b0c6e2a08214d"
+  },
+  "programme_states": "All three Draft/open/unmerged. No intake or source mutation performed.",
+  "reviewed_delta": {
+    "pr": 800,
+    "base": "2ef4dcc776a3df1b7aacce543738d6a77e253e82",
+    "head": "f52153cef93a50a35ba68aaed86b0c6e2a08214d",
+    "commits": [
+      {
+        "sha": "349d3a16ead7da9348b302d2e8d0fd0c9b26b8e1",
+        "message": "Qualify which SHA-256 compression runs and its parity with the portable path\n\nWB800-R03: the native suite prints whether Sha256::of executes the x86 SHA\nextensions or the portable compression and adds 9 MiB and random-split\naccelerated-vs-portable parity. CyberDemoBridge exposes the executed\ncompression and a digest through either path, and test_native_sha256_paths\nchecks both against Godot's independent HashingContext on 37 lengths.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+      },
+      {
+        "sha": "f52153cef93a50a35ba68aaed86b0c6e2a08214d",
+        "message": "Type, bind and bound the spawn-admission diagnostics\n\nWB800-R04: every diagnostic declares its kind (*_at_usec, *_duration_usec,\n*_count, *_flag, *_id); the native cell count is no longer suffixed as a\nduration. Tower and water installs now set the admission host and every\nlatch clears it, so a different host's earlier marks cannot be merged.\nCommit observations carry their preparation token and result, refused\ncommits retire them, and Main attaches only its own token's marks. Ready\ntime is read under the worker mutex, ordinary snapshots test one boolean,\nand Main copies nothing without an attached observer. Regressions check\ntyping, token binding, ordering, stripped-identity readiness and receipt\nexclusion across refused, superseded, reset and accepted transactions. The\naudit reconciles residuals with the latest build, corrects the terrain-copy\nattribution and records 32-bit, SHA and overhead evidence.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+      }
+    ],
+    "files": [
+      {
+        "path": "docs/audits/2026-11-29-workbench-native-admission-phases.md",
+        "sha": "76d357c13aa9034608c3ca74fb1857c98a9c4362",
+        "additions": 130,
+        "deletions": 23,
+        "patch_available": true
+      },
+      {
+        "path": "godot/native_extension/cyber_demo_bridge.hpp",
+        "sha": "5d54d20e924dcaa891f9993bc8e4fce08c11705f",
+        "additions": 13,
+        "deletions": 0,
+        "patch_available": true
+      },
+      {
+        "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "sha": "2da77245f37569f107b3501d7fbd689561b4fb41",
+        "additions": 21,
+        "deletions": 16,
+        "patch_available": true
+      },
+      {
+        "path": "godot/scripts/main.gd",
+        "sha": "687faa95b79fed5791aa15f1efcccf9ca573831c",
+        "additions": 3,
+        "deletions": 2,
+        "patch_available": true
+      },
+      {
+        "path": "godot/scripts/microscenario_host.gd",
+        "sha": "d82ba37ce6ac96f889ab01f3453ccd9f1623165a",
+        "additions": 13,
+        "deletions": 9,
+        "patch_available": true
+      },
+      {
+        "path": "godot/scripts/prepared_physical_session.gd",
+        "sha": "1e44e8712b9a50449603f9a746f18aac41017750",
+        "additions": 25,
+        "deletions": 13,
+        "patch_available": true
+      },
+      {
+        "path": "godot/scripts/simulation_worker.gd",
+        "sha": "b8b4b0facc5f70cf696d0ded0ec3866a7b7424ec",
+        "additions": 39,
+        "deletions": 21,
+        "patch_available": true
+      },
+      {
+        "path": "godot/tests/test_liquid_physical_transaction.gd",
+        "sha": "64f456dbb97a027fda3c762a09ea76a4e88233c8",
+        "additions": 64,
+        "deletions": 1,
+        "patch_available": true
+      },
+      {
+        "path": "godot/tests/test_native_sha256_paths.gd",
+        "sha": "524d3a74a2f6c403b094a86fcaa513e995cbaf87",
+        "additions": 45,
+        "deletions": 0,
+        "patch_available": true
+      },
+      {
+        "path": "native/tests/test_liquid_solver_policy.cpp",
+        "sha": "57fd9ffc43c03525ab1a38581f7a87081052f395",
+        "additions": 23,
+        "deletions": 0,
+        "patch_available": true
+      }
+    ]
+  },
+  "direct_changed_file_overlap": [
+    "godot/scripts/main.gd"
+  ],
+  "seams": [
+    "Main prepared-physical admission reads renamed publication worker_admission_diagnostics; observe_worker_commit now requires the current preparation token.",
+    "PreparedPhysicalSession retains at most48 integer scalars with typed time/count/flag/identity suffixes, only with an attached diagnostic observer; commit diagnostics require token equality.",
+    "Worker commit marks retire on refusal and use a pending-publication flag. These fields remain diagnostic, outside readiness, native identity, adoption and transaction receipts.",
+    "New native SHA compression/path APIs and native phase diagnostics require separately admitted binaries and provenance; current421 native/source remains unchanged.",
+    "Main hunk locations are physical preparation/adoption rather than WB002 text/modifier guards, but future integration must reconcile the shared file and preserve both sets of native and focus fences."
+  ],
+  "limits": [
+    "Metadata and changed-hunk review only; no build, import, qualification or acceptance of Draft source.",
+    "Draft programme physical-performance statements are not WB002 measurements and were not incorporated.",
+    "PR797 and798 have no newly observed head change in this refresh."
+  ]
+}
