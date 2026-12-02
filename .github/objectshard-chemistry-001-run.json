@@ -1,0 +1,7 @@
+{
+  "schema": "objectshard-m4-chemistry-campaign-v1",
+  "phase": "build",
+  "runtime_source": null,
+  "runtime_publication": false,
+  "merge_authorized": false
+}

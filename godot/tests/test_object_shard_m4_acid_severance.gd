@@ -138,7 +138,7 @@ func _step(label: String) -> bool:
 	_sample(label)
 	return f.failures.is_empty()
 
-func _stamp_acid(point: Vector2i) -> bool:
+func _stamp_acid(point: Vector2i, allow_covered_refusal: bool = false) -> bool:
 	var material: int = _material_at(point,f.host.image.get_data())
 	if not f.expect(material in [0,Setup.ACID] and int(f.runtime().visible_target(point).get("owner",0))==0,
 		"Acid placement is on actual ordinary Empty/Acid, not an owned cell or Wood"): return false
@@ -159,6 +159,11 @@ func _stamp_acid(point: Vector2i) -> bool:
 	evidence.acid_stamps.append({"stage":stage,"position":[point.x,point.y],"previous_material":material,
 		"tick_before":tick_before,"tick_after":f.tick(),"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD),
 		"acid_before":acid_before,"acid_after":f.material_count(Setup.ACID),"native_edit":receipt})
+	if allow_covered_refusal and receipt.get("status")=="refused" and str(receipt.get("reason","")).contains("covered cells"):
+		f.expect(int(receipt.get("applied",-1))==0 and int(receipt.get("changed",-1))==0
+			and f.material_count(Setup.WOOD)==wood_before and f.material_count(Setup.ACID)==acid_before
+			and f.tick()==tick_before,"covered-cell refusal leaves both inventories and native tick unchanged")
+		return false
 	if not f.expect(receipt.get("status")=="completed" and receipt.get("kind")=="edit" \
 		and int(receipt.get("requested_cells",-1))==1 and int(receipt.get("applied",-1))==1 \
 		and receipt.get("cells")==PackedInt32Array([point.x,point.y,Setup.ACID]) \
@@ -215,8 +220,10 @@ func _release(point: Vector2i,label: String) -> bool:
 		"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD),"bodies":f.body_count()})
 	return f.expect(false,"bounded Acid specimen did not establish release; not proof of lost collision")
 
-func _find_exposure() -> Dictionary:
+func _find_exposures() -> Array[Dictionary]:
 	var pixels: PackedByteArray = f.host.image.get_data()
+	var candidates: Array[Dictionary] = []
+	var seen: Dictionary = {}
 	for row: Dictionary in f.frame().get("shards",[]):
 		if not row.get("owns_inventory",false) or not row.get("has_body",false): continue
 		var transform := Transform2D(float(row.rotation),Vector2(float(row.position_x),float(row.position_y)))
@@ -226,9 +233,20 @@ func _find_exposure() -> Dictionary:
 			var point := Vector2i((transform*local).floor())
 			for offset: Vector2i in NEIGHBOURS:
 				var candidate: Vector2i = point+offset
-				if _material_at(candidate,pixels)==0 and int(f.runtime().visible_target(candidate).get("owner",0))==0:
-					return {"owner":int(row.id),"position":candidate,"cell":cell,"geometry_revision":row.geometry_revision}
-	return {}
+				if seen.has(candidate) or _material_at(candidate,pixels)!=0: continue
+				if int(f.runtime().visible_target(candidate).get("owner",0))!=0: continue
+				seen[candidate]=true
+				# Prefer sources naturally obstructed below and beside a body.
+				# The native editor fence remains authoritative; the display
+				# can miss conservative sub-cell mask coverage.
+				var score: int = 0
+				for down: Vector2i in [Vector2i(0,1),Vector2i(-1,1),Vector2i(1,1)]:
+					var p: Vector2i = candidate+down
+					if _material_at(p,pixels)>0 or int(f.runtime().visible_target(p).get("owner",0))!=0: score+=3
+				candidates.append({"owner":int(row.id),"position":candidate,"cell":cell,
+					"geometry_revision":row.geometry_revision,"score":score})
+	candidates.sort_custom(func(x: Dictionary,y: Dictionary) -> bool: return int(x.score)>int(y.score))
+	return candidates
 
 func _owned_wood(owner: int) -> int:
 	for row: Dictionary in f.frame().get("shards",[]):
@@ -241,28 +259,56 @@ func _owned_wood(owner: int) -> int:
 
 func _post_separation() -> bool:
 	stage="post_separation_acid"
-	var candidate: Dictionary = _find_exposure()
-	if candidate.is_empty():
-		evidence.post_separation={"outcome":"exposure_not_established"}
-		return f.expect(false,"no actual accessible Wood/ordinary Empty boundary was found")
-	var owner: int = int(candidate.owner)
-	var wood_before: int = _owned_wood(owner)
+	var corrected: bool = OS.get_environment("CYBERSAND_EXPECT_ACID_OWNERSHIP_CONTINUITY")=="1"
 	var total_wood_before: int = f.material_count(Setup.WOOD)
 	var authored_before: int = _accounted("authored_destroyed",Setup.WOOD)
+	var destroyed_before: int = _accounted("destroyed",Setup.WOOD)
 	var exposure_before: int = acid_adjacent_samples
+	var admitted: int = 0
+	var attempts: int = 0
+	var tried: Dictionary = {}
+	var candidate: Dictionary = {}
 	track_acid=true
-	if not await _stamp_acid(Vector2i(candidate.position)): return false
-	for interval: int in range(32):
-		if not await _step(stage): return false
+	# Finite probe, not an authoring override: each refused source is retained
+	# and each admitted source is a genuine World Acid cell. Re-sample actual
+	# current geometry before each new source; never use an old pose or ID.
+	for batch: int in range(24):
+		var stamped: bool = false
+		for choice: Dictionary in _find_exposures():
+			var p: Vector2i = choice.position
+			if tried.has(p): continue
+			tried[p]=true
+			attempts+=1
+			if await _stamp_acid(p,true):
+				candidate=choice
+				admitted+=1
+				stamped=true
+				break
+			if not f.failures.is_empty(): return false
+			if attempts>=192: break
+		if not stamped: break
+		for interval: int in range(16):
+			if not await _step(stage): return false
+		if corrected and _accounted("destroyed",Setup.WOOD)>destroyed_before: break
+		if not corrected and acid_adjacent_samples>exposure_before: break
+		if attempts>=192: break
 	track_acid=false
 	var exposed: int = acid_adjacent_samples-exposure_before
-	var wood_after: int = _owned_wood(owner)
 	var total_wood_after: int = f.material_count(Setup.WOOD)
-	evidence.post_separation={"candidate":candidate,"adjacent_completed_samples":exposed,
-		"owner_wood_before":wood_before,"owner_wood_after":wood_after,
-		"total_wood_before":total_wood_before,"total_wood_after":total_wood_after,
+	var destroyed_after: int = _accounted("destroyed",Setup.WOOD)
+	evidence.post_separation={"candidate":candidate,"attempts":attempts,"admitted":admitted,
+		"adjacent_completed_samples":exposed,"total_wood_before":total_wood_before,"total_wood_after":total_wood_after,
+		"owned_destroyed_before":destroyed_before,"owned_destroyed_after":destroyed_after,
 		"authored_wood_before":authored_before,"authored_wood_after":_accounted("authored_destroyed",Setup.WOOD),
-		"outcome":"exposure_not_established" if exposed==0 else ("no_observed_owned_erosion" if wood_after==wood_before else "owner_inventory_changed_requires_lineage_review")}
+		"outcome":"owned_corrosion_observed" if destroyed_after>destroyed_before else ("exposure_not_established" if exposed==0 else "no_observed_owned_erosion")}
+	if not f.expect(admitted>0,"at least one actual native Acid source admitted beside detached body"): return false
+	if corrected:
+		if not f.expect(destroyed_before>=0 and destroyed_after>destroyed_before
+			and total_wood_before-total_wood_after==destroyed_after-destroyed_before
+			and _accounted("authored_destroyed",Setup.WOOD)==authored_before,
+			"actual detached Acid corrosion debits owner Wood, with no authored Wood deletion"): return false
+	else:
+		if not f.expect(exposed>0 or destroyed_after>destroyed_before,"frozen detached Acid opportunity observed"): return false
 	# Finite non-erosion is not proof of collision loss or of a general material law.
 	# A separate explicit Cut confirms the existing native edit/rebuild control.
 	stage="authored_cut_control"
