@@ -11,7 +11,8 @@ const SPECIMENS: Dictionary = {
 	"fragments": {"label":"Coherent fragments", "count":64, "goal":"Let the fragment pile settle, then launch it. Look for persistent jitter, tunnelling or lost bodies."},
 	"mechanism": {"label":"Articulated mechanism", "count":8, "goal":"Eight pinned links hang from a fixed anchor. Look for stretching or broken constraint behavior."},
 	"vehicle": {"label":"Vehicle proxy", "count":3, "goal":"A hull and two pinned wheels move across native terrain. Check wheel attachment and smooth movement."},
-	"breakup": {"label":"Breakup proxy", "count":8, "goal":"Release the eight real pins. Detached bodies should keep their motion and collide with terrain."}
+	"breakup": {"label":"Breakup proxy", "count":8, "goal":"Release the eight real pins. Detached bodies should keep their motion and collide with terrain."},
+	"water": {"label":"Body in Water", "count":1, "goal":"Watch a rotating body displace Water in a closed basin. Record the motion, fluid contact and exact Water quantity."}
 }
 const LEASES_META: StringName = &"_cybersand_physics_space_leases_v1"
 const RETIREMENT_META: StringName = &"_cybersand_physics_retirement_custody_v1"
@@ -48,6 +49,8 @@ var _bodies: Array[RigidBody2D] = []
 var _sizes := PackedVector2Array()
 var _pending_response := PackedFloat32Array()
 var _pending_tick: int = -1
+var _pending_sample_serial: int = -1
+var _native_response_outcome: Dictionary = {}
 var _publication: Dictionary = {}
 var _sequence: int = 0
 var _count: int = 32
@@ -105,6 +108,7 @@ var _native_workers: int = 1
 var _query_status: Dictionary = {}
 var _capture_status: Dictionary = {}
 var _retirements: Array[RefCounted] = []
+var _water_statistics: Dictionary = {}
 
 func _ready() -> void:
 	_retry_retirements()
@@ -143,11 +147,11 @@ func _make_ui() -> void:
 	column.add_theme_constant_override("separation", 9)
 	margin.add_child(column)
 	var title := Label.new()
-	title.text = "CYBERSAND / PHYSICS OWNER"
+	title.text = "CYBERSAND / PHYSICS WORKSHOP"
 	title.add_theme_font_size_override("font_size", 28)
 	column.add_child(title)
 	var subtitle := Label.new()
-	subtitle.text = "DRAFT / HOLD    Main-thread physics owner · independent worker pools    F2 returns to launcher"
+	subtitle.text = "DRAFT / HOLD    Native matter · rigid bodies · reconstruction    F2 returns to launcher"
 	subtitle.modulate = Color(0.65, 0.77, 0.87)
 	column.add_child(subtitle)
 	var row := HBoxContainer.new()
@@ -237,12 +241,16 @@ func _button(row: HBoxContainer, text: String, action: Callable) -> Button:
 
 func _layout_world() -> void:
 	var size: Vector2 = get_viewport_rect().size
-	_world_scale = maxf(0.1, minf((size.x - 64.0) / EXTENT.x, (size.y - 384.0) / EXTENT.y))
-	_world_origin = Vector2((size.x - EXTENT.x * _world_scale) * 0.5, 320)
+	var extent: Vector2i = _extent()
+	_world_scale = maxf(0.1, minf((size.x - 64.0) / extent.x, (size.y - 384.0) / extent.y))
+	_world_origin = Vector2((size.x - extent.x * _world_scale) * 0.5, 320)
 	if _sprite != null:
 		_sprite.position = _world_origin
 		_sprite.scale = Vector2.ONE * _world_scale
 	queue_redraw()
+
+func _extent() -> Vector2i:
+	return Vector2i(128,128) if _specimen == "water" else EXTENT
 
 func select_specimen(key: String) -> bool:
 	if not SPECIMENS.has(key) or not _failures.is_empty(): return false
@@ -276,12 +284,22 @@ func _replace_world() -> void:
 	var old_generation: int = _session.generation() if _session != null else 0
 	_retire_world()
 	_world = ClassDB.instantiate(&"CyberNativeCellWorld")
-	if not _world.diagnostic_reset({"workers":_native_workers, "extent":EXTENT}):
+	var extent: Vector2i = _extent()
+	if not _world.diagnostic_reset({"workers":_native_workers, "extent":extent}):
 		_fail("Native World admission failed")
 		return
 	_world.simulation_window_enabled = false
-	var floor_y: int = 400 if _specimen == "vehicle" else 476
-	_world.diagnostic_fill_rect(Vector2i(0, floor_y), Vector2i(1024, 12), 1)
+	_water_statistics = {}
+	if _specimen == "water":
+		_world.diagnostic_fill_rect(Vector2i(8,8),Vector2i(1,83),1)
+		_world.diagnostic_fill_rect(Vector2i(87,8),Vector2i(1,83),1)
+		_world.diagnostic_fill_rect(Vector2i(8,90),Vector2i(80,1),1)
+		_world.diagnostic_fill_rect(Vector2i(9,55),Vector2i(78,35),3)
+		_water_statistics = {"initial_water_integer":int(_world.water_experiment_observation(Vector2i.ZERO,extent).water_integer),
+			"native_contact_reports":0,"absolute_native_impulse":0.0,"displaced_cells":0,"unresolved_cells":0}
+	else:
+		var floor_y: int = 400 if _specimen == "vehicle" else 476
+		_world.diagnostic_fill_rect(Vector2i(0, floor_y), Vector2i(1024, 12), 1)
 	_support = _specimen in ["bodies", "terrain"]
 	if _specimen == "bodies":
 		_world.diagnostic_fill_rect(Vector2i(128, 370), Vector2i(768, 6), 1)
@@ -300,8 +318,8 @@ func _replace_world() -> void:
 	if _session.initialize(_viewport.world_2d.space, _bodies, _sizes) != OK:
 		_fail("Physics owner admission failed")
 		return
-	_session.rebuild_hard_surface_colliders_from_rectangles_chunked(_world.get_hard_surface_rectangles(), EXTENT.x, EXTENT.y)
-	for index: int in range(_bodies.size()): _session.reset_body(index, _bodies[index].position, 0.0)
+	_session.rebuild_hard_surface_colliders_from_rectangles_chunked(_world.get_hard_surface_rectangles(), extent.x, extent.y)
+	for index: int in range(_bodies.size()): _session.reset_body(index, _bodies[index].position, _bodies[index].rotation)
 	if _specimen in ["mechanism", "breakup"]:
 		_static_anchor = PhysicsServer2D.body_create()
 		PhysicsServer2D.body_set_mode(_static_anchor, PhysicsServer2D.BODY_MODE_STATIC)
@@ -343,6 +361,7 @@ func _replace_world() -> void:
 	_replacement_us = Time.get_ticks_usec() - start
 	_notice.text = str(SPECIMENS[_specimen].goal) + " Record PASS after at least 180 steps; FAIL is available immediately."
 	_publish_cells()
+	_layout_world()
 	_update_status()
 	queue_redraw()
 
@@ -362,12 +381,20 @@ func _make_body(index: int) -> void:
 	elif _specimen == "vehicle":
 		dimensions = Vector2(30, 8) if index == 0 else Vector2(8, 8)
 		body.position = Vector2(400, 380) if index == 0 else Vector2(390 + (index - 1) * 20, 387)
+	elif _specimen == "water":
+		dimensions = Vector2(8,14)
+		body.position = Vector2(48,52)
+		body.rotation = 0.23
+		body.gravity_scale = 0.094
 	body.mass = 2.0 if _specimen == "vehicle" and index == 0 else 1.0
 	body.max_contacts_reported = 8
 	body.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
 	body.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
 	body.linear_damp = 0.0
 	body.angular_damp = 0.0
+	if _specimen == "water":
+		body.linear_damp = 0.15
+		body.angular_damp = 0.35
 	var collision := CollisionShape2D.new()
 	if _specimen == "vehicle" and index > 0:
 		var circle := CircleShape2D.new()
@@ -434,9 +461,22 @@ func _tick() -> void:
 		return
 	# Retain completed native effects across terrain/owner admission holds.
 	if _pending_tick >= 0:
-		_session.apply_cellular_results(_pending_tick, _pending_response)
+		var refusal: String = _pending_response_refusal()
+		if not refusal.is_empty():
+			_native_response_outcome = {"accepted":false,"reason":refusal,"tick":_pending_tick,"phase":"preflight"}
+			_fail("Native response refused: " + refusal)
+			return
+		var affected: int = _session.apply_cellular_results(_pending_tick, _pending_response)
+		var stale: int = _session.last_stale_results_rejected()
+		_native_response_outcome = {"accepted":stale==0,"validated_rows":_count,"affected_bodies":affected,
+			"stale_rejections":stale,"tick":_pending_tick,"phase":"applied" if stale==0 else "quarantined",
+			"count_scope":"affected bodies have a nonzero applied correction or impulse; valid zero-effect rows are consumed"}
+		if stale>0:
+			_fail("Native response quarantined after stale sample refusal")
+			return
 		_pending_response = PackedFloat32Array()
 		_pending_tick = -1
+		_pending_sample_serial = -1
 	if _break_requested:
 		_release_joints()
 		for body: RigidBody2D in _bodies:
@@ -444,6 +484,8 @@ func _tick() -> void:
 			PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
 		_break_requested = false
 	var commands: Array = []
+	if _specimen == "water" and _session.manual_step_count() == 0:
+		commands.append({"kind":"velocity","body_id":1,"linear":Vector2(3,12),"angular":0.35})
 	if _sleep_request >= 0:
 		for index: int in range(_count):
 			commands.append({"kind":"sleep", "body_id":index + 1, "sleeping":_sleep_request == 1})
@@ -474,7 +516,9 @@ func _tick() -> void:
 	_publication_us = int(receipt.get("publication_usec", 0)) + _observation_us
 	_command_latency_us = int(receipt.get("command_latency_usec", 0))
 	var exchange_started: int = Time.get_ticks_usec()
-	_world.prepare_rigid_body_coupling(_session.pack_body_states())
+	var packed: PackedFloat32Array = _session.pack_body_states()
+	_pending_sample_serial = int(packed[CyberRigidBodyCoupling.INPUT_SAMPLE_SERIAL])
+	_world.prepare_rigid_body_coupling(packed)
 	_native_exchange_us = Time.get_ticks_usec() - exchange_started
 	var native_started: int = Time.get_ticks_usec()
 	if not _world.simulation_tick():
@@ -486,6 +530,18 @@ func _tick() -> void:
 	_native_exchange_us += Time.get_ticks_usec() - exchange_started
 	_pending_tick = int(_world.get_tick_index())
 	_total_steps += 1
+	var received_refusal: String = _pending_response_refusal()
+	if not received_refusal.is_empty():
+		_native_response_outcome = {"accepted":false,"reason":received_refusal,"tick":_pending_tick,
+			"phase":"received","completed_turn":true}
+		_fail("Completed native response refused: " + received_refusal)
+		return
+	if _specimen == "water":
+		for offset: int in range(0,_pending_response.size(),CyberRigidBodyCoupling.RESULT_STRIDE):
+			_water_statistics.native_contact_reports += int(_pending_response[offset+CyberRigidBodyCoupling.RESULT_CONTACT_COUNT])
+			_water_statistics.absolute_native_impulse += absf(_pending_response[offset+CyberRigidBodyCoupling.RESULT_IMPULSE_X])+absf(_pending_response[offset+CyberRigidBodyCoupling.RESULT_IMPULSE_Y])
+			_water_statistics.displaced_cells += int(_pending_response[offset+CyberRigidBodyCoupling.RESULT_DISPLACED_COUNT])
+			_water_statistics.unresolved_cells += int(_pending_response[offset+CyberRigidBodyCoupling.RESULT_UNRESOLVED_COUNT])
 	if int(_publication.get("generation", -1)) != _session.generation() or int(_publication.get("step", -1)) != _pending_tick:
 		_fail("Physics/native publication identity diverged")
 		return
@@ -506,6 +562,18 @@ func _tick() -> void:
 	if _total_steps % 3 == 0: _publish_cells()
 	_update_status()
 	queue_redraw()
+
+func _pending_response_refusal() -> String:
+	if _pending_tick != int(_world.get_tick_index()) or _pending_tick != _session.manual_step_count(): return "completed_frontier"
+	if _native_response_outcome.get("accepted",false) and int(_native_response_outcome.get("tick",-1))==_pending_tick: return "already_consumed"
+	if _pending_response.size() != _count*CyberRigidBodyCoupling.RESULT_STRIDE: return "row_count"
+	for value: float in _pending_response:
+		if not is_finite(value): return "nonfinite"
+	for index: int in range(_count):
+		var offset: int = index*CyberRigidBodyCoupling.RESULT_STRIDE
+		if _pending_response[offset+CyberRigidBodyCoupling.RESULT_BODY_ID] != float(index+1): return "body_identity"
+		if _pending_response[offset+CyberRigidBodyCoupling.RESULT_SAMPLE_SERIAL] != float(_pending_sample_serial): return "sample_identity"
+	return ""
 
 func _observe_diagnostics() -> void:
 	_sleeping_count = 0
@@ -539,11 +607,12 @@ func _release_joints() -> void:
 
 func _publish_cells() -> void:
 	var bytes: PackedByteArray = _world.get_cells()
-	if bytes.size() != EXTENT.x * EXTENT.y:
+	var extent: Vector2i = _extent()
+	if bytes.size() != extent.x * extent.y:
 		_fail("Native render projection has wrong extent")
 		return
-	var image := Image.create_from_data(EXTENT.x, EXTENT.y, false, Image.FORMAT_R8, bytes)
-	if _texture == null:
+	var image := Image.create_from_data(extent.x, extent.y, false, Image.FORMAT_R8, bytes)
+	if _texture == null or _texture.get_size() != Vector2(extent):
 		_texture = ImageTexture.create_from_image(image)
 		_sprite.texture = _texture
 	else:
@@ -635,7 +704,17 @@ func evaluation_status() -> Dictionary:
 		"timing":_timing_status(),
 		"recent_timings":{"step_us":_step_samples.duplicate(), "frame_interval_us":_frame_samples.duplicate()},
 		"observation_statistics":_session.observation_statistics() if _session != null else {},
+		"water_interaction":water_interaction_status(),
+		"native_response":_native_response_outcome.duplicate(true),
 		"observations":_case_observations.duplicate(true)}
+
+func water_interaction_status() -> Dictionary:
+	if _specimen != "water" or _world == null: return {}
+	var result: Dictionary = _water_statistics.duplicate(true)
+	result.water_integer = int(_world.water_experiment_observation(Vector2i.ZERO,_extent()).water_integer)
+	result.quantity_preserved = result.water_integer == result.initial_water_integer
+	result.scope = "Current default Water policy; observed contact, displacement and native response. No equilibrium or reciprocal-energy claim."
+	return result
 
 func _load_package_identity() -> void:
 	var executable: String = OS.get_executable_path()
@@ -714,14 +793,18 @@ func _update_status(force: bool = false) -> void:
 	_status.text = "Generation %d    Physics / native ticks %d / %d    Bodies %d    Joints %d    Terrain queue %d    Late commands refused %d    %.1f native ticks/s    %d FPS" % [
 		_session.generation(), _session.manual_step_count(), int(_world.get_tick_index()), _count, _joints.size(),
 		_session.pending_hard_surface_chunks(), _stale_refusals, _native_ticks_per_second, Engine.get_frames_per_second()]
+	if _specimen == "water":
+		var water: Dictionary = water_interaction_status()
+		_status.text += "\nWater quantity %d / %d    Native contact reports %d    Displaced / unresolved cells %d / %d" % [
+			water.water_integer,water.initial_water_integer,water.native_contact_reports,water.displaced_cells,water.unresolved_cells]
 	if not _diagnostics_enabled: return
 	var timing: Dictionary = _timing_status()
-	_metrics.text = "Step p50 / p95 / p99 / max %.2f / %.2f / %.2f / %.2f ms    Rapier %.2f ms    Native %.2f ms    Observe %.2f ms    Flush %.2f ms\nNative workers %d    Active / sleeping %d / %d    Contact reports %d (cap 8/body)    Pin error / max %.3f / %.3f px    Records %d / 6" % [
+	_metrics.text = "Step p50 / p95 / p99 / max %.2f / %.2f / %.2f / %.2f ms    Rapier %.2f ms    Native %.2f ms    Observe %.2f ms    Flush %.2f ms\nNative workers %d    Active / sleeping %d / %d    Contact reports %d (cap 8/body)    Pin error / max %.3f / %.3f px    Records %d / %d" % [
 		timing.coupled_step_p50_us/1000.0, timing.coupled_step_p95_us/1000.0,
 		timing.coupled_step_p99_us/1000.0, timing.coupled_step_max_us/1000.0,
 		timing.rapier_step_us/1000.0, _native_step_us/1000.0, _observation_us/1000.0, timing.query_flush_us/1000.0,
 		int(_world.get_worker_threads()), _count-_sleeping_count, _sleeping_count, _contacts,
-		_joint_error, _joint_error_max, _case_observations.size()]
+		_joint_error, _joint_error_max, _case_observations.size(), SPECIMENS.size()]
 
 func _draw_cohort(values: PackedFloat64Array, origin: Vector2, zoom: float) -> void:
 	for offset: int in range(0, values.size(), Session.OBSERVATION_STRIDE):
@@ -760,6 +843,8 @@ func _draw() -> void:
 func _retire_world() -> void:
 	_pending_response = PackedFloat32Array()
 	_pending_tick = -1
+	_pending_sample_serial = -1
+	_native_response_outcome = {}
 	_publication = {}
 	_release_joints()
 	if _static_anchor.is_valid(): PhysicsServer2D.free_rid(_static_anchor)

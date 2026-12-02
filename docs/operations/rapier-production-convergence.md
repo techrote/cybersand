@@ -31,6 +31,48 @@ actual observation cost at each tested cadence. Fresh cumulative Linux/Windows,
 runtime publication and extracted evaluator evidence are required for the final
 completion candidate; predecessor passes alone do not qualify later changes.
 
+The [machine-readable admission register](../../tools/rapier_production/completion-admission-register.json)
+separates authenticated passes, preserved failures, corrective successors,
+incomplete requirements, unsupported capabilities and physical-owner acceptance.
+The [completion runtime selection](../../tools/rapier_production/COMPLETION-RUNTIME-SELECTION.md)
+records actual backend source `42bcd6e3167a09e59a39877024dac6d6090f72f8`
+and native source `86499bdab5bb281b8eae8b338675f9d3fcb87b26`; their inputs
+remain independently bound to the application source. Selection does not publish
+new committed runtime bytes. The unchanged strict published-runtime gate must
+pass after the final publication, even when a candidate-overlay campaign passes.
+
+The fresh [native campaign](https://github.com/techrote/cybersand/actions/runs/46963575232)
+passes all five jobs, including Linux normal and ASan/UBSan, both native builds,
+and actual Windows MSVC. Independent readback verifies 192 native tests, all 16
+Windows process controls, the default 1 MiB/4 KiB executable stack and empty
+current non-breakaway Job membership for the native process and all four compiler
+stages. The historical retained-handle census remains explicitly incomplete;
+the [current Job seal](../../tools/rapier_production/MSVC-CURRENT-JOB-RETIREMENT.md)
+does not relabel that different claim. Original stack-exhaustion and surviving
+compiler-service failures remain preserved.
+
+The fresh [selected backend campaign](https://github.com/techrote/cybersand/actions/runs/46967366206)
+passes the unchanged 162-row and required 108-row gates, lifetime controls and
+six new cross-World contact lifetimes on both desktop platforms. Pair-contact
+queries now refuse different Worlds before interpreting local body handles.
+This fixes false cross-World impulses without changing collision solving. Four
+exploratory transverse CCD failures remain on this selected build; isolated CCD
+corrections require their own selection and fresh exact-source qualification.
+
+The [inclusive observation campaign](../../tools/rapier_production/COMPLETION-OBSERVATION-COST-46965942922.md)
+authenticates 768 measured processes, 138,240 semantic ticks and 96 profiles per
+desktop platform, plus eight controls each. It includes actual consumer work:
+no-read/sampled/every-step medians are 1.010539/1.014377/0.996568 on Linux and
+1.018260/1.018925/0.994001 on Windows. These isolate the observation change,
+not cumulative/mainline parity. Adverse profile tails and cost shifting remain
+explicit. Headless semantic throughput is never graphical FPS.
+
+The [downstream handover](../../research/rapier-production-completion-003/downstream-integration.md)
+and its exact Git map distinguish verified ancestry from recommended foundation-first
+sequencing, shared-file conflicts from runtime compatibility, and isolated donor
+mechanics from full feature admission. ObjectShard, material/Megaflora, tanks,
+flyers and mainline convergence remain separately owned programmes.
+
 ## Source selection
 
 | Input | Selected checkpoint | Adoption |
@@ -70,7 +112,7 @@ its focused diagnostic passes do not qualify the selected production runtime.
 Their correction remains separate from the selected
 runtime; current native coupling does not gain authority from a plausible getter.
 
-The current exact hosted backend/native build checkpoint is
+The predecessor exact hosted backend/native build checkpoint is
 `8ff43e35fb03c53ec469dced2e7cd9b66a006e41`, tree
 `f8eacf2d23da53dbe12a66c1996602acea505a00`. The
 [backend run](https://github.com/techrote/cybersand/actions/runs/46845567488)
@@ -359,5 +401,33 @@ on every physics turn. Explicit owner reports retain at most 360 raw samples per
 window, plus separate Rapier integration, query flush, native tick, native exchange,
 observation and diagnostic costs. The publication measurement includes completed
 snapshot capture **and** the actual observation flatten/copy; deferred work is not
-removed from the displayed cost. The six retained interactive specimens and their
-objective conditions are unchanged.
+removed from the displayed cost. The six retained specimens keep their objective
+conditions. An additive **Body in Water** specimen uses a 128-by-128 closed basin
+and the existing default Water policy; it reports actual motion, native contact,
+displaced/unresolved cells and exact Water quantity. Its local 180-turn witness
+preserves quantity 696150 and positive reaction, with unresolved displacement
+still visible. It does not establish floating equilibrium or reciprocal energy
+conservation. The [local receipt](../../research/rapier-production-completion-003/water-response-local.json)
+separates this source-specific Linux result from fresh hosted graphical and final
+runtime requirements.
+
+The additive collision bench exposes fixed-wall circle/box, moving-target crossing
+and true near-miss cases through exactly one 1/60-second physical turn per step.
+Slow replay presents five turns per wall second and stops after eight; stored
+traces contain at most nine completed observations. Numerical limitations remain
+failed individual predicates even when scene operation passes. The shipped
+**Open Collision Bench.cmd** is separately executed from the extracted package,
+including graphical captures and natural window-close shutdown.
+
+The stricter independent default-Workbench launch review exposed a real readiness
+contract failure in run 46965942733: Main's receipt omitted `ok:true`, so the
+unchanged terminal parser correctly refused it after graphical startup. The
+[original failure](../../research/rapier-production-completion-003/archive-readiness-failure.json)
+is retained. Main now affirms readiness only after its existing installed-World
+and completed-frame checks; both real local Workbench routes pass the same strict
+parser. Fresh shipped Windows execution, not that local result, closes the
+package-review requirement.
+
+### Independent extracted startup failure retained
+
+The successor archive review at source `85cefdd76458ec95c3ed47016fd93e1e74dcc8eb`, run `46973099689`, reached the actual graphical ordinary Workbench entry point but never emitted its installed-World receipt within the unchanged 90-second deadline. Its headless ordinary Workbench passed 30 checks; that does not qualify graphical startup or natural shutdown. The reviewer correctly failed and recorded scoped forced cleanup. The original receipt is retained in `research/rapier-production-completion-003/archive-startup-failure.json`. Bounded, opt-in startup phase diagnostics now make a subsequent failure attributable; they do not relax the readiness or retirement contract. Cause and fresh Windows closure remain pending.

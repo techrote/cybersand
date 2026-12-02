@@ -10,6 +10,10 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Rapier production completion
+
+The [production runbook](../operations/rapier-production-convergence.md) owns source/runtime selection, mandatory qualification, explicit limitations and physical owner acceptance. The [owned-session contract](../architecture/rapier-owned-physics-sessions.md) owns command, completed observation, native response and reconstruction semantics. [Completion questions](retrieval-questions-rapier-completion.json) are additive to the unchanged frozen evaluation set; original negative evidence remains separately attributed.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

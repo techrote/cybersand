@@ -4,7 +4,7 @@ extends SceneTree
 const Workshop = preload("res://rapier_synthesis.tscn")
 const STEPS: int = 180
 const CASES: Dictionary = {"bodies":32, "terrain":2, "fragments":64,
-	"mechanism":8, "vehicle":3, "breakup":8}
+	"mechanism":8, "vehicle":3, "breakup":8, "water":1}
 const OBSERVATION_STRIDE: int = 10
 # Same mechanical tolerances as tools/rapier_synthesis/workload_probe.gd.
 const MAX_PIN_ERROR_PX: float = 2.0
@@ -144,6 +144,10 @@ func _exercise_case(scene: Node, key: String, count: int) -> void:
 			_check(_server_states(scene) == body_state_before and _real_joint_count(scene, "queued breakup") == 8,
 				"breakup admission preserves pose, velocity and joints until its owner turn")
 		scene.call("_tick")
+		if key == "water":
+			var water: Dictionary = scene.call("water_interaction_status")
+			_check(water.quantity_preserved and water.initial_water_integer>0,"closed Water basin keeps its exact quantity on every completed turn")
+			_check(session.last_stale_results_rejected()==0,"Water response stays on its admitted sample frontier")
 		if index == 0 and key == "terrain":
 			terrain_after_first_step = [_terrain_hits(scene, Vector2(400, 312)), _terrain_hits(scene, Vector2(432, 312))]
 			_check(terrain_after_first_step == [1, 1], "first real owner step publishes both native support queries")
@@ -189,6 +193,13 @@ func _exercise_case(scene: Node, key: String, count: int) -> void:
 			# Workload terrain fixture translated down 110 pixels: >220/<201 becomes >330/<311.
 			_check(final_values[1] > 330.0 and final_values[OBSERVATION_STRIDE + 1] < 311.0,
 				"left body falls through removed support while right body stays supported")
+	if key == "water":
+		mechanics.water = final_status.water_interaction
+		_check(mechanics.water.native_contact_reports>0 and mechanics.water.absolute_native_impulse>0.0,
+			"actual moving body receives nonzero native Water contact and reaction")
+		_check(Vector2(final_values[0],final_values[1]).distance_to(Vector2(initial_values[0],initial_values[1]))>0.1
+			and absf(final_values[2]-initial_values[2])>0.01,"Water specimen visibly translates and rotates")
+		_check(scene.get("_texture").get_size()==Vector2(128,128),"Water specimen renders its exact smaller extent")
 	rows.append({"specimen":key, "body_count":count, "generation":generation,
 		"owner_calls":STEPS, "completed_steps":previous_step - initial_step,
 		"joints_before":joints_before, "joints_after":joints_after,
@@ -299,10 +310,16 @@ func _run() -> void:
 	scene.set_physics_process(false)
 	for key: String in CASES:
 		_exercise_case(scene, key, int(CASES[key]))
+		if key=="water" and not OS.get_environment("CYBERSAND_PRODUCTION_CAPTURE").is_empty() and DisplayServer.get_name()!="headless":
+			await process_frame
+			await RenderingServer.frame_post_draw
+			var water_capture: String = OS.get_environment("CYBERSAND_PRODUCTION_CAPTURE")
+			DirAccess.make_dir_recursive_absolute(water_capture)
+			_check(root.get_texture().get_image().save_png(water_capture.path_join("physics-workshop-water.png"))==OK,"actual rendered Water specimen captured")
 	await _replacement(scene)
 	if scene.get("_session") != null:
 		_record_observations(scene)
-	_check(rows.size() == CASES.size(), "all six specimens completed their bounded calls")
+	_check(rows.size() == CASES.size(), "all declared specimens completed their bounded calls")
 	var last_session: RefCounted = scene.get("_session")
 	var last_bodies: Array[WeakRef] = []
 	for body: RigidBody2D in scene.get("_bodies"):

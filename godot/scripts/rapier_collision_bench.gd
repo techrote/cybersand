@@ -183,7 +183,7 @@ func _update_status() -> void:
 		_outcome.text = "Ready. No collision result has been inferred from the initial picture."
 		_outcome.modulate = Color(0.65,0.77,0.87)
 	else:
-		_outcome.text = ("Observed condition met. " if result.predicate_met else "Observed limitation. ")+str(result.expectation)
+		_outcome.text = ("Observed condition met. Target: " if result.predicate_met else "Observed limitation. Target: ")+str(result.expectation)
 		if result.has("penetration_px"): _outcome.text += "    Maximum penetration %.4f px" % result.penetration_px
 		else: _outcome.text += "    Mover velocity %s · target velocity %s" % [str(result.first_mover_velocity),str(result.first_target_velocity)]
 		_outcome.modulate = Color(0.45,0.87,0.70) if result.predicate_met else Color(1.0,0.63,0.34)

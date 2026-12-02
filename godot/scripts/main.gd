@@ -2168,6 +2168,7 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
+	_launcher_ready_progress("main_ready_begin",true)
 	if _flight_pacing:
 		simulation_worker.workbench_sample_completed.connect(_service_held_flight_callback, CONNECT_DEFERRED)
 		RenderingServer.frame_post_draw.connect(_service_held_flight_callback)
@@ -2271,6 +2272,7 @@ func _ready() -> void:
 	if rapier_start_error != OK:
 		for body: RigidBody2D in rigid_bodies:
 			body.freeze = true
+	_launcher_ready_progress("reference_owner_initialized",true)
 	camera_origin = clamped_camera_origin(character_centre() - Vector2(current_view_size) * 0.5)
 	# Pacing is fixed before the worker starts; the worker refuses later changes.
 	lockstep_coupling_enabled = (lockstep_coupling_requested()
@@ -2280,6 +2282,7 @@ func _ready() -> void:
 	_publish_physical_body_state()
 	simulation_worker.set_render_snapshot_hz(render_snapshot_hz)
 	worker_start_error = simulation_worker.start_worker(CHARACTER_SPAWN)
+	_launcher_ready_progress("native_worker_started",true)
 	if worker_start_error != OK:
 		for body: RigidBody2D in rigid_bodies:
 			body.freeze = true
@@ -2315,6 +2318,7 @@ func _ready() -> void:
 			latest_snapshot.render_channels
 		)
 	create_render_textures()
+	_launcher_ready_progress("render_textures_created",true)
 	material_appearance_lut = CyberMaterialAppearanceLut.create_texture()
 	material_appearance_program = CyberMaterialAppearanceLut.create_program_texture()
 	world_view.texture = texture
@@ -2341,6 +2345,7 @@ func _ready() -> void:
 		reject_render_snapshot(latest_snapshot)
 	update_shader_parameters()
 	update_status()
+	_launcher_ready_progress("presentation_initialized",true)
 	if recovery.has("selection"):
 		_restore_failed_playable_selection.call_deferred(recovery)
 		return
@@ -2348,6 +2353,7 @@ func _ready() -> void:
 	if feature == "shared_workbench":
 		shared_workbench = load("res://scripts/shared_workbench.gd").new()
 		shared_workbench.setup(self,recovery.get("workbench",{}))
+		_launcher_ready_progress("workbench_requested",true)
 		# These legacy launchers are normally hidden behind the Workbench. If a
 		# caller reveals either, refresh its text and enabled state immediately.
 		actor_prototype_button.visibility_changed.connect(refresh_actor_prototypes)
@@ -2407,6 +2413,8 @@ func _exit_tree() -> void:
 var _publication_detail_trace: bool = OS.get_environment("CYBERSAND_DIAG_COMMON_OBSERVER") != "1"
 var _launcher_ready_receipt: String = OS.get_environment("CYBERSAND_LAUNCH_READY_RECEIPT")
 var _launcher_ready_frames: int = 0
+var _launcher_ready_progress_count: int = 0
+var _launcher_ready_progress_next_msec: int = 0
 
 func _process(delta: float) -> void:
 	_retry_physics_retirements()
@@ -2512,7 +2520,29 @@ func _process(delta: float) -> void:
 
 # Opt-in installed-launcher qualification. Ordinary sessions never enter this
 # path. A loaded extension banner alone does not prove Workbench installation.
+func _launcher_ready_progress(phase: String, immediate: bool = false) -> void:
+	if _launcher_ready_receipt.is_empty() or _launcher_ready_progress_count >= 16: return
+	var now: int = Time.get_ticks_msec()
+	if not immediate and now < _launcher_ready_progress_next_msec: return
+	_launcher_ready_progress_count += 1
+	_launcher_ready_progress_next_msec = now + 5000
+	# Bounded diagnostics for the original strict readiness deadline. These
+	# copied counters never admit the launch or modify native/physical state.
+	print("WORKBENCH_LAUNCH_PROGRESS ",JSON.stringify({"phase":phase,"elapsed_msec":now,
+		"scene_path":scene_file_path,"worker_start_error":worker_start_error,"rapier_start_error":rapier_start_error,
+		"workbench_exists":shared_workbench != null,"workbench_installed":shared_workbench != null and not shared_workbench.applied.is_empty(),
+		"pending_apply":not pending_microscenario_apply.is_empty(),"pending_physical":_pending_physical_candidate != null,
+		"worker_failed":simulation_worker.has_failed(),"snapshot_serial":latest_snapshot.serial if latest_snapshot != null else -1,
+		"snapshot_failed":latest_snapshot.simulation_failed if latest_snapshot != null else false,
+		"snapshot_world_generation":latest_snapshot.render_world_generation if latest_snapshot != null else -1,
+		"uploaded_world_generation":last_uploaded_world_generation,"uploaded_revision":last_uploaded_revision,
+		"pending_hard_chunks":rapier_bridge.pending_hard_surface_chunks(),"physical_owner":physical_actor_session != null,
+		"actor_reset_receipt":_actor_reset_receipt,"physical_terrain_ready":_physical_terrain_ready,
+		"paused":paused,"error":microscenario_error,"ready_frames":_launcher_ready_frames}))
+
+
 func _write_launcher_ready_receipt() -> void:
+	_launcher_ready_progress("awaiting_installed_world")
 	if shared_workbench == null or shared_workbench.applied.is_empty() \
 		or not pending_microscenario_apply.is_empty() or _pending_physical_candidate != null \
 		or worker_start_error != OK or rapier_start_error != OK \

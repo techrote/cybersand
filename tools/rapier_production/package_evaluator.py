@@ -35,7 +35,7 @@ Open Ordinary Workbench. Paint and erase ordinary native matter, pause, step and
 
 ## Physics workshop
 
-The specimen selector offers bodies with sand, terrain removal, coherent fragments, an articulated mechanism, a vehicle proxy and a breakup proxy. The proxies are representative fixtures; they do not certify downstream Pixelboats, PixelTanks, PixelFlyers or ObjectShard applications.
+The specimen selector offers bodies with sand, terrain removal, coherent fragments, an articulated mechanism, a vehicle proxy, a breakup proxy and **Body in Water**. The proxies are representative fixtures; they do not certify downstream PixelBoats, PixelTanks, PixelFlyers or ObjectShard applications.
 
 Try populations 1, 3, 6, 12, 32, 64, 128 and 256. The native-worker selector controls the native World pool. The selected Rapier backend chooses its solver workers automatically; this selector does not change that pool. Compare active, settled and sleeping bodies. Use **Pause**, **Single step**, **Launch bodies**, **Sleep/Wake** and **Replace World**. Single step should advance one semantic physics turn. Repeat replacement and check that the old generation retires without lost controls or accumulating activity.
 
@@ -44,6 +44,8 @@ For terrain removal, press **Remove support** and watch only the unsupported bod
 **Query current bodies** checks immediate spatial visibility without advancing physical time. **Capture frontier** reports whether the completed host state is currently capturable. Refusal with a pending native response or incomplete turn is intentional; it must preserve the pending work. Telemetry separates semantic step rate and latency percentiles from frame presentation. It is diagnostic evidence from this run, not a universal body limit.
 
 Enable **Live diagnostics** for optional contact reports and phase timings. The display refreshes at most four times per second; the saved report retains the most recent 360 step/frame samples. Native ticks/s counts actual completed native turns per elapsed wall second. Graphical FPS is reported separately. Observation timing includes the work of flattening and copying completed state.
+
+**Body in Water** starts a rotating body partly immersed in a closed basin. Observe displacement, contact and continued motion. The display and saved report retain the exact Water quantity, accumulated native contact reports, displaced cells and unresolved cells. Unresolved displacement stays visible. This specimen demonstrates the current native interaction route; it does not assert floating equilibrium, complete material continuity or reciprocal energy conservation. A refused native response stops the scene and records its frontier instead of silently advancing.
 
 ## Collision bench
 

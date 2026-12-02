@@ -1,0 +1,39 @@
+{
+  "schema": "cybersand.rapier-production.archive-startup-failure.v1",
+  "source": "85cefdd76458ec95c3ed47016fd93e1e74dcc8eb",
+  "run": 46973099689,
+  "artifact_id": 15657132568,
+  "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46973099689/artifacts/15657132568",
+  "artifact_sha256": "3668ccfa800788035e8ea25d6dff6839186c8b38262642f7022d13ab28aae45c",
+  "original_verdict": "FAIL",
+  "original_process_receipt": {
+    "command": [
+      "C:\\Windows\\system32\\cmd.exe",
+      "/d",
+      "/c",
+      "D:\\a\\cybersand\\cybersand\\build\\rapier-production-archive-review\\review\\fresh physics ZIP with spaces\\Open Ordinary Workbench.cmd"
+    ],
+    "cwd": "D:\\a\\cybersand\\cybersand\\build\\rapier-production-archive-review\\review\\unrelated physics working directory",
+    "diagnostics": [],
+    "forced_cleanup": true,
+    "joined": true,
+    "log_sha256": "8ee52c303c9f87cccf5f7ded080a88a343a140d30cd753ad036026eda98876be",
+    "mode": "actual no-argument owner CMD",
+    "ok": false,
+    "owner_physical_acceptance": false,
+    "pid": 5000,
+    "returncode": 1,
+    "scope": "Hosted default-window launch/WM_CLOSE; owner Windows 11 GPU evaluation remains pending",
+    "seconds": 90.125,
+    "timed_out": true,
+    "timeout_seconds": 90,
+    "tree_cleanup_returncode": 0,
+    "unsupported_renderer_reported": false,
+    "wm_close": []
+  },
+  "archive_sha256": "0ae6519635ff43f92251f0876c9b66f13e182e937a7263002bd48161a4771e10",
+  "scope": "Independently downloaded and extracted archive, actual ordinary no-argument CMD, unrelated working directory, graphical ANGLE/D3D11 startup. The functional headless Workbench process passed 30 checks, but it does not supersede this timeout.",
+  "cause": "Not yet established. Engine initialized and feature routing printed SHARED_WORKBENCH_LAUNCH_READY; no actual installed-World WORKBENCH_LAUNCH_READY receipt was emitted within the unchanged 90-second deadline. No unsupported renderer or script error was reported.",
+  "corrective_scope": "Add bounded opt-in startup phase and pending-admission diagnostics, retain the original timeout/cleanup failure, and obtain fresh actual Windows execution. The deadline and strict installed-World/WM_CLOSE success requirements remain unchanged.",
+  "owner_physical_acceptance": false
+}
