@@ -31,6 +31,17 @@ class LifetimeRig extends Node:
 		return result
 
 
+class ValueRig extends RefCounted:
+	var parts: Array = []
+	var rectangles: Variant = [{"center":Vector2.ZERO,"size":Vector2(9,9)}]
+	var return_expired_bodies: bool = false
+	var expired: Variant
+	func bodies() -> Variant:
+		return expired if return_expired_bodies else parts
+	func collision_rects(_part: int) -> Variant:
+		return rectangles
+
+
 func private_roster(bridge: RefCounted) -> Dictionary:
 	return {"members":bridge._members.duplicate(true),"rects":bridge._rects.duplicate(true),
 		"geometry":bridge._geometry.duplicate(),"offsets":bridge._actor_body_offsets.duplicate(),
@@ -106,11 +117,69 @@ func lifetime_specimen(treatment: String, owned: bool) -> void:
 	view.free()
 
 
+func value_specimen(treatment: String, owned: bool) -> void:
+	var label := "expired_value/%s/owned%s" % [treatment,owned]
+	var view := SubViewport.new()
+	view.world_2d = World2D.new()
+	root.add_child(view)
+	PhysicsServer2D.space_set_active(view.world_2d.space,false)
+	var bodies: Array[RigidBody2D] = [create_body(view,Vector2(50.5,50.5)),create_body(view,Vector2(90.5,50.5))]
+	var bridge: RefCounted = Bridge.new()
+	bridge.production_owned_requested = owned
+	check(bridge.initialize(view.world_2d.space,bodies,PackedVector2Array([SIZE,SIZE])) == OK,
+		label + ": real owner initializes")
+	var expired: Variant = Node.new()
+	expired.free()
+	check(not is_instance_valid(expired),label + ": stale authoring Object actually retired")
+	var definitions: Array = []
+	var rigs: Array = []
+	for index: int in range(2):
+		var rig := ValueRig.new()
+		rig.parts = [bodies[index]]
+		rig.expired = expired
+		rigs.append(rig)
+		definitions.append({"instance_id":73 + index,"workbench_options":{"response":"LA-SELECTIVE","budget":20.0}})
+	var healthy_definitions: Array = definitions.duplicate(true)
+	match treatment:
+		"definition": definitions[1] = expired
+		"options": definitions[1].workbench_options = expired
+		"response": definitions[1].workbench_options.response = expired
+		"bodies": rigs[1].return_expired_bodies = true
+		"rectangles": rigs[1].rectangles = expired
+		"rectangle": rigs[1].rectangles = [expired]
+		"center": rigs[1].rectangles = [{"center":expired,"size":SIZE}]
+		"size": rigs[1].rectangles = [{"center":Vector2.ZERO,"size":expired}]
+	var before: Dictionary = private_roster(bridge)
+	var session_before: int = int(get_meta(Bridge.SESSION_META,0))
+	var returned: int = bridge.configure_instances(definitions,rigs,1)
+	check(returned == ERR_INVALID_DATA,label + ": stale Object in value slot returns ordinary refusal")
+	check(not bridge._configuring_instances and private_roster(bridge) == before
+		and int(get_meta(Bridge.SESSION_META,0)) == session_before,
+		label + ": invalid value preserves complete roster and allocator")
+	rigs[1].return_expired_bodies = false
+	rigs[1].rectangles = [{"center":Vector2.ZERO,"size":SIZE}]
+	var retried: int = bridge.configure_instances(healthy_definitions,rigs,1)
+	check(retried == OK,label + ": corrected authoring values retry the unchanged owner")
+	if retried == OK:
+		var result: Dictionary = response(bridge,2)
+		if not result.is_empty():
+			check(bridge.apply_packet(1,result.packet) == 2,label + ": corrected values admit actual native response")
+			bridge.step()
+			check(bridge.manual_step_count() == 1 and Vector2(movement(bodies[0]).linear).length() > EPS,
+				label + ": corrected values continue mechanical activity")
+	records.append({"case":label,"returned":returned,"retried":retried,"members":bridge._members.size(),
+		"steps":bridge.manual_step_count()})
+	bridge.shutdown()
+	view.free()
+
+
 func run() -> void:
 	for owned: bool in [false,true]:
 		for treatment: String in ["unchanged","bodies_self","rectangles_self","bodies_part","rectangles_part",
 			"bodies_rig","rectangles_rig","bodies_part_queued","rectangles_part_queued"]:
 			lifetime_specimen(treatment,owned)
+		for treatment: String in ["definition","options","response","bodies","rectangles","rectangle","center","size"]:
+			value_specimen(treatment,owned)
 	await process_frame
 	check((get_meta(Bridge.LEASES_META,{}) as Dictionary).is_empty(), "all callback-lifetime owner leases retire")
 	print("RAPIER_NATIVE_ROSTER_LIFETIME ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,
