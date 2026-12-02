@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 import shutil
 import stat
 import zipfile
+from archive_io import open_archive
 
 ROOT = Path(__file__).resolve().parent
 
@@ -40,10 +41,10 @@ def main():
     for artifact in artifacts:
         archive = ROOT / artifact['file']
         receipt = json.loads((ROOT / (str(artifact['id']) + '-inventory.json')).read_text())
-        if digest(archive) != artifact['sha256'] or receipt['archive_sha256'] != artifact['sha256']:
+        if receipt['archive_sha256'] != artifact['sha256']:
             raise ValueError('Original archive identity differs')
         expected = {row['path']: row for row in receipt['members']}
-        with zipfile.ZipFile(archive) as packed:
+        with open_archive(archive, artifact['sha256'], artifact['bytes']) as source, zipfile.ZipFile(source) as packed:
             seen = set()
             expanded = 0
             for item in packed.infolist():

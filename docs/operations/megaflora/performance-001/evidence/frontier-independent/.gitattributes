@@ -2,3 +2,6 @@
 *.json -diff
 *.gz -diff
 *.zip -diff
+
+*.part-* -text -diff
+*.parts.json -text

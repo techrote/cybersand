@@ -47,3 +47,7 @@ The atlas can then be regenerated with `tools/megaflora_performance/atlas.py --t
 `memory-summary.json` stores both OS wait4 RSS observations and distinct native owned/resident estimates. `phase-comparison.png` and `.svg` explicitly display the slower AMD ordinary-rest phase alongside the improved total rest cost; their hashes are in `supplemental-figure-identities.json`. No Windows application RSS or presentation-memory result is inferred.
 
 This packet contains native component and comparative evidence. It does not establish complete inherited cost-campaign closure, independently extracted ordinary Windows application acceptance, physical owner approval, or Wave Flow live-state continuation. Draft/HOLD remains in force.
+
+## Multipart publication custody
+
+Large logical archive names may be represented by `<archive>.parts.json` and fixed 4 MiB `.part-NNNN` files because the publication transport rejected larger single blobs. Concatenating the authenticated parts reconstructs the exact original archive, including its original SHA-256 and size. No native observation or ZIP member is recompressed or changed. `archive_io.py` is the exact shared evidence-archive helper retained with this standalone packet. When a manifest exists, it requires every part and never falls back to a complete local ZIP. Missing or corrupt parts fail verification, including after a fresh Git export. The older archive-retention receipts describe the earlier local Git checkpoint; the multipart correction records the final transport form.

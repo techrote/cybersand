@@ -36,3 +36,7 @@ A separate new 192×256 Oak fixture removes one aerial stem at (96,219) after 32
 To reconstruct the original relative paths for review, run `python3 extract_raw.py NEW_DIRECTORY` from this folder. The script refuses existing destinations, changed archive identity, invalid paths or mismatched file bytes. The independently executed ordinary runner is retained verbatim as `ordinary_review_executed.py`; its original workspace paths intentionally remain in the receipt.
 
 Disposition: **Draft/HOLD; physical owner acceptance pending.**
+
+## Multipart publication custody
+
+Large logical archive names may be represented by `<archive>.parts.json` and fixed 4 MiB `.part-NNNN` files because the publication transport rejected larger single blobs. Concatenating the authenticated parts reconstructs the exact original archive, including its original SHA-256 and size. No native observation or ZIP member is recompressed or changed. `archive_io.py` is the exact shared evidence-archive helper retained with this standalone packet. When a manifest exists, it requires every part and never falls back to a complete local ZIP. Missing or corrupt parts fail verification, including after a fresh Git export. The older archive-retention receipts describe the earlier local Git checkpoint; the multipart correction records the final transport form.

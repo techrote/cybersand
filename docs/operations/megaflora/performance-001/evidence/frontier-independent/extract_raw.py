@@ -4,6 +4,7 @@ import json
 from pathlib import Path, PurePosixPath
 import sys
 import zipfile
+from archive_io import open_archive
 
 root = Path(__file__).resolve().parent
 if len(sys.argv) != 2:
@@ -13,9 +14,7 @@ if target.exists():
     raise SystemExit('Existing destinations are refused; keep original evidence intact')
 archive = root / 'raw-evidence.zip'
 identity = json.loads((root / 'archive-identity.json').read_text())
-if archive.stat().st_size != identity['bytes'] or hashlib.sha256(archive.read_bytes()).hexdigest() != identity['sha256']:
-    raise SystemExit('Archive identity differs')
-with zipfile.ZipFile(archive) as zipped:
+with open_archive(archive, identity['sha256'], identity['bytes']) as source, zipfile.ZipFile(source) as zipped:
     manifest_bytes = zipped.read('raw-inventory.json')
     if manifest_bytes != (root / 'raw-inventory.json').read_bytes():
         raise SystemExit('Member inventory differs')
