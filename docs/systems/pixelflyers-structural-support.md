@@ -101,6 +101,26 @@ is conserved by the cellular representation. Child owners remain eligible for
 subsequent admitted impacts. Body retirement, repeated fragments, physical contact
 and acknowledged native placement remain ordinary host responsibilities.
 
+## Ordinary application qualification
+
+`godot/tests/pixelflyers/test_airframe_coupled_destruction.gd` exercises the actual
+launcher, Main, cellular worker and coupled Rapier host. Its three matched cases
+cover an observed native-wall contact changing real aircraft cells, installed
+mass and inertia; refused native placement retained across owner reconstruction
+and subsequently acknowledged after explicitly accounted obstruction clearance;
+and an engine-support cut followed by reserved admission of a coherent child.
+The separation case checks both surviving-parent and child centre-of-mass
+velocities against the pre-separation translational and angular motion, then runs
+both owners for another 48 coupled steps. Material planes are copied through the
+existing worker mailbox, with retry if an acknowledgement changes custody while
+the copy is in progress. The test never accesses the mutable World directly.
+
+These fixtures disable gravity and aerodynamic loading to attribute the measured
+effects to actual contact, structural reconstruction and transfer. They complement
+the separate aerodynamic envelopes and two-impact fragment fixture; they do not
+establish arbitrary damaged landing or universal collision protection. A local
+development result does not qualify the final packaged Linux or Windows runtime.
+
 ## Capacity and limitations
 
 The existing 4,096-cell, 64-cell-side, 16-region, 128-rectangle and eight-fragment
@@ -108,6 +128,14 @@ limits remain. Support traversal is bounded by the aircraft-local roster and
 cached on geometry revisions; unchanged reads perform no topology scan. This is
 an authored planar connectivity abstraction, not calibrated elasticity, fatigue,
 finite-element stress or three-dimensional airframe analysis.
+
+The current parcel representation retains material identity and local position,
+not native fractional fluid content, temperature, condition bytes or reaction
+history. Native return uses the existing default-condition placement operation.
+World placement and source acknowledgement cross two stores and are not an atomic
+crash-recovery transaction. Duplicate receipts are idempotent within their active
+owner generation; a blocked destination remains retained. These limitations are
+not changed by topology or the source-bound breakup reservation.
 
 Native regression covers occupied-but-unsupported surfaces, linkage loss,
 independent engine support, fragment clipping, reconstruction, invalid support
