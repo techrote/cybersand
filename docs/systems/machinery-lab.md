@@ -297,6 +297,40 @@ a subpixel visibility floor. This display adds no cells, masses or native querie
 during drawing. `tether_mount_point()` exposes the actual current cable origin
 so ordinary mouse aiming can use the same attachment point as the physical ray.
 
+## Ordinary blade and independent-object work
+
+The selected Terraformer now has an actual ordinary-Quarry operating witness.
+It approaches the original borrow bank with its powered blade raised, lowers
+the blade against the material, and authors a local grade through the same L
+action exposed by the Workshop. Full keyboard actuator axes and the existing
+quarter-demand Precision drive then advance the machine 87.77 cells through
+the work area. Native receipts acknowledge 181 blade relocations; 368 blocked
+attempts remain visible. All nine original material totals, including 39,943
+Sand cells, survive the work and semantic reconstruction. The fixed grade
+coordinates persist across a subsequent real scene frame. This is local
+conservative earthmoving, not a guarantee of a perfectly level finished road.
+
+The ordinary Atlas on the firm Mechanical Proving Ground lifts an independently
+placed mass-2 Cargo crate by 28.48 cells using its actual supports and powered
+boom/jib/hook. Maximum hook-anchor error is 0.00104 cells, within the inherited
+two-cell bound. N removes the physical joint while preserving the same object
+and mass; the object falls under ordinary gravity. A saved lifted object also
+retains its semantic identity, pose and motion across reconstruction and a later
+scene frame, with the live hook explicitly released. The independent crate
+survives subsequent crane retirement. These observations do not qualify the
+crane's full numerical hook rating or every mobile support configuration.
+
+The separate authored admission negative sets `equipment.hook_max_mass` to 2
+through the existing vehicle-definition contract. The ordinary mass-6 Heavy
+crate is refused before a joint is constructed and retains its own body and
+mass. The default rating remains 48; no production parameters change for this
+qualification. The [complete operator and source receipt](../research/pixeltanks-mechanogenesis-001/gamma-implements-qualification.json)
+binds frozen integration `ba30caa8e`, the current native binary and exact script
+digests. Its additive [fixture](../../godot/tests/machinery_lab/mechanogenesis_implements.gd)
+completes 69 checks and 3,396 actual coupled turns on cloud Linux. Final
+integration Windows, graphical controls and physical owner acceptance remain
+separate gates. Existing Machinery Lab heavy-load negatives remain unchanged.
+
 ## Attachments and unusual manoeuvres
 
 The small socket contract requires sockets within two cells, a live independent
