@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [cell-activity-sleep-wake, simulation-render-dirty-state]
 status: Current
 scope: Native activity and dirty-state lifecycle; separate fallback behavior and future wake requirements
-last-reviewed: 2026-11-04
+last-reviewed: 2026-11-30
 related-documents: [world-storage-and-interest-region.md, materials-and-rule-kernels.md, ../architecture/chunk-tile-and-buffer-model.md, ../architecture/rendering-and-gameplay-bridges.md]
 ---
 
@@ -66,6 +66,31 @@ and neither owner resizes during ticks. The
 records setup storage and clear/reduction work; the
 [dated native evidence](../audits/2026-10-25-water-inertial-native.md#worker-activity-publication-repair--2026-10-25)
 preserves the Linux TSan failure and the repair's exact local scope.
+
+### Derived resident bookkeeping
+
+**Current candidate source, 2026-11-30:** inactive chunks skip `finish_tick`'s
+per-block loop because every block activation also marks its owning chunk active.
+The unchanged epilogue still accounts for quiet time and render dirtiness. This
+includes PressureFlow row wakes, which publish the chunk flag at the owner barrier.
+
+Each chunk also carries `earliest_interaction_tick`, a derived conservative lower
+bound of its nonzero block deadlines. Both the direct owner deadline writer and
+the owner merge of job deadlines lower this bound. `begin_tick` may skip a chunk's
+block metadata only when the chunk is inactive and unchanged, no region transition
+is being applied, and the bound is absent or strictly in the future. A full pass
+recomputes the bound after servicing included deadlines. An excluded overdue
+deadline stays pending and keeps the bound overdue. A stale earlier bound adds
+work; a later bound that conceals pending work is invalid.
+
+Physical restoration reconstructs authoritative block metadata and forces one
+full pass to rebuild the bound. The summary is never hashed or serialized; no
+material cadence, cell epoch, physical receipt or save format changes.
+`CYBERSAND_VERIFY_ACTIVITY_SUMMARIES` independently checks every skipped block
+for active/changed/due state during qualification. Ordinary release builds omit
+the verifier. The separate `persistent-area-test` and
+`persistent-area-residency-test` targets enable this check and the resident-order
+check; their sanitizer and thread-sanitizer counterparts exercise the same source.
 
 ## What wakes a region?
 

@@ -1,4 +1,5 @@
 #include "cyber_native_cell_world.hpp"
+#include "worker_poll_wait.hpp"
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/default_demo_recipe.hpp"
@@ -156,6 +157,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_liquid_construction_attempt"), &CyberNativeCellWorld::get_liquid_construction_attempt);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("auto_worker_threads", "logical_threads"), &CyberNativeCellWorld::auto_worker_threads);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("logical_processor_count"), &CyberNativeCellWorld::logical_processor_count);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("precise_delay_usec", "usec"),
+                                &CyberNativeCellWorld::precise_delay_usec);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("create_gameplay_world"),
                                 &CyberNativeCellWorld::create_gameplay_world);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("gameplay_water_options"),
@@ -304,6 +307,10 @@ std::int64_t CyberNativeCellWorld::auto_worker_threads(std::int64_t logical_thre
 
 std::int64_t CyberNativeCellWorld::logical_processor_count() {
     return std::max(1U, std::thread::hardware_concurrency());
+}
+
+void CyberNativeCellWorld::precise_delay_usec(std::int64_t usec) {
+    cybersand::host::precise_delay_usec(usec);
 }
 
 void CyberNativeCellWorld::create_world() {
