@@ -294,6 +294,14 @@ is an alternative when invoking the packaged Godot engine directly; **Open
 Workbench.cmd** uses its fixed qualified launch arguments. The checkbox is the
 normal portable-evaluator control.
 
+The open Structures panel also shows inexpensive one-second observations of
+native ticks, physical substeps, bodies, geometry and recovery. Its native and
+snapshot-publication costs describe the latest copied worker tick; Rapier cost
+is a recent average of actual shared-space step and flush calls. Occupancy and
+geometry costs have their own per-native-tick scopes. These durations overlap
+and must not be added into a frame-time total. Closing the panel stops this
+sampling; it does not enable the optional performance recorder.
+
 **Save diagnostics** writes a local JSON snapshot of the current scene, camera,
 source identity, renderer and native/physics receipts, together with the
 recorded timings when available. Editing retains at most 256 recent events with

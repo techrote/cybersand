@@ -1,0 +1,50 @@
+{
+  "schema": "objectshard-m4-live-timing-correction-v1",
+  "status": "passed",
+  "prior_application": "30757148f417b980800f2e5015972afe88c5c2fc",
+  "runtime_build_source": "143efa63636497039c700d6c4a7782abddd123c4",
+  "runtime_sha256": "95eba2fd7d8e3ff609dfa920ef8d4cd0f0ee1f6b42a2404a3d7c64ed511d2081",
+  "toolchain_scope": "Fresh development native runtime GCC14.2; pinned Godot4.7/godot-cpp/Rapier; hosted graphical correction pending",
+  "input_control": {
+    "returncode": 1,
+    "seconds": 10.6282123029996,
+    "prior_panel_sha256": "72f36c64eb15a9d4182e3045f5c1acb8375a23defa687e0d16b1c0e67bdcae63",
+    "corrected_panel_sha256": "96544452ab11fe81aac72db4fed275d0fc9a8e7f2281a3497edb143d2f341e7c",
+    "test_sha256": "94bc98fc91e1ba326401c30566c071e7813f08b38edbc5c778c5eb38f0354938",
+    "native_sha256": "95eba2fd7d8e3ff609dfa920ef8d4cd0f0ee1f6b42a2404a3d7c64ed511d2081",
+    "expected_failures_observed": true
+  },
+  "originals": {
+    "live-timing-negative.log": {
+      "sha256": "c9c4ae590cb45c80925b17c22d237430d090b7b6d6108311de13afdaff0c6e9d",
+      "checks": 41,
+      "failures": [
+        "live native timing comes from the actual current copied worker tick",
+        "live publication timing preserves its explicit latest-snapshot scope",
+        "live mechanical average covers the actual shared-space step and flush calls"
+      ],
+      "live_timing": {
+        "mechanical_calls": 88,
+        "mechanical_ms_per_substep": 0.177079545454545,
+        "native_tick": 23,
+        "native_tick_ms": 5.277226,
+        "publication_ms": 0.719,
+        "text": "Native 5.4 ticks/s \u00b7 physics 21.7 substeps/s\nBodies 0 \u00b7 published awake 0 / asleep 0 \u00b7 rectangles 0 \u00b7 max geometry revision 0\nRecent average: native 0.00 ms/tick \u00b7 occupancy 0.11 ms/tick \u00b7 geometry 0.00 ms/tick\nRecoveries +0 (0 total) \u00b7 recovery failures 0 \u00b7 Paused"
+      }
+    },
+    "live-timing-correction.log": {
+      "sha256": "7c2ed03da663325401ca18080087a2923e140ede807fe699dae1b7a8fc0c4d92",
+      "checks": 41,
+      "failures": [],
+      "live_timing": {
+        "mechanical_calls": 52,
+        "mechanical_ms_per_substep": 0.137942307692308,
+        "native_tick": 23,
+        "native_tick_ms": 7.608712,
+        "publication_ms": 0.615,
+        "text": "Native 5.9 ticks/s \u00b7 physics 23.4 substeps/s\nBodies 0 \u00b7 published awake 0 / asleep 0 \u00b7 rectangles 0 \u00b7 max geometry revision 0\nLatest published tick 23: native 7.61 ms \u00b7 snapshot publication 0.61 ms\nRecent averages: Rapier 0.14 ms/substep \u00b7 occupancy 0.09 ms/tick \u00b7 geometry 0.00 ms/tick\nRecoveries +0 (0 total) \u00b7 recovery failures 0 \u00b7 Paused"
+      }
+    }
+  },
+  "scope": "Actual ordinary worker/native/Rapier and UI label/recording control. The test advances the explicit UI refresh timestamp; displayed rate in these receipts is not a performance benchmark."
+}

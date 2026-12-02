@@ -2318,13 +2318,15 @@ func _refresh_object_shard_live_status(now_ms: int) -> void:
 	var runtime: RefCounted = host.object_shard_m4_runtime
 	var frame: Dictionary = runtime.frame
 	var metrics: Dictionary = frame.get("metrics",{})
+	var mechanical: Dictionary = runtime._costs.get("rapier_segment",{})
 	var current := {"at":now_ms,"world":int(frame.get("world_generation",-1)),
 		"tick":int(frame.get("tick",0)),"steps":runtime.physical_steps,
-		"world_ns":int(metrics.get("world_ns",0)),"occupancy_ns":int(metrics.get("occupancy_ns",0)),
+		"rapier_usec":int(mechanical.get("usec",0)),"rapier_calls":int(mechanical.get("calls",0)),
+		"occupancy_ns":int(metrics.get("occupancy_ns",0)),
 		"geometry_ns":int(metrics.get("geometry_ns",0)),"recoveries":runtime.motion_recoveries}
 	var native_rate: float = 0.0
 	var physics_rate: float = 0.0
-	var native_ms: float = 0.0
+	var mechanical_ms: float = 0.0
 	var occupancy_ms: float = 0.0
 	var geometry_ms: float = 0.0
 	var recovery_delta: int = 0
@@ -2334,8 +2336,10 @@ func _refresh_object_shard_live_status(now_ms: int) -> void:
 		var ticks: int = current.tick-int(_object_shard_live_origin.tick)
 		native_rate = ticks/elapsed
 		physics_rate = maxi(0,current.steps-int(_object_shard_live_origin.steps))/elapsed
+		var mechanical_calls: int = current.rapier_calls-int(_object_shard_live_origin.rapier_calls)
+		if mechanical_calls>0:
+			mechanical_ms = maxi(0,current.rapier_usec-int(_object_shard_live_origin.rapier_usec))/1000.0/mechanical_calls
 		if ticks>0:
-			native_ms = maxi(0,current.world_ns-int(_object_shard_live_origin.world_ns))/1000000.0/ticks
 			occupancy_ms = maxi(0,current.occupancy_ns-int(_object_shard_live_origin.occupancy_ns))/1000000.0/ticks
 			geometry_ms = maxi(0,current.geometry_ns-int(_object_shard_live_origin.geometry_ns))/1000000.0/ticks
 		recovery_delta = maxi(0,current.recoveries-int(_object_shard_live_origin.recoveries))
@@ -2350,10 +2354,17 @@ func _refresh_object_shard_live_status(now_ms: int) -> void:
 		awake += int(not shard.get("sleeping",true))
 		rectangles += shard.get("rectangles",PackedInt32Array()).size()/4
 		revision = maxi(revision,int(shard.get("geometry_revision",0)))
-	_object_shard_live_label.text = "Native %.1f ticks/s · physics %.1f substeps/s\nBodies %d · published awake %d / asleep %d · rectangles %d · max geometry revision %d\nRecent average: native %.2f ms/tick · occupancy %.2f ms/tick · geometry %.2f ms/tick\nRecoveries +%d (%d total) · recovery failures %d · %s" % [
-		native_rate,physics_rate,bodies,awake,bodies-awake,rectangles,revision,native_ms,occupancy_ms,geometry_ms,
+	# Attached coordinator world_ns does not include the ordinary worker tick.
+	# Use its already copied snapshot, and label this one publication explicitly.
+	var native_cost: String = "Native tick and publication timings awaiting a current World snapshot."
+	var snapshot: CyberSimulationSnapshot = host.latest_snapshot
+	if snapshot != null and snapshot.render_world_generation==current.world and snapshot.tick_index>0:
+		native_cost = "Latest published tick %d: native %.2f ms · snapshot publication %.2f ms" % [
+			snapshot.tick_index,snapshot.simulation_time_ms,snapshot.snapshot_publication_time_ms]
+	_object_shard_live_label.text = "Native %.1f ticks/s · physics %.1f substeps/s\nBodies %d · published awake %d / asleep %d · rectangles %d · max geometry revision %d\n%s\nRecent averages: Rapier %.2f ms/substep · occupancy %.2f ms/tick · geometry %.2f ms/tick\nRecoveries +%d (%d total) · recovery failures %d · %s" % [
+		native_rate,physics_rate,bodies,awake,bodies-awake,rectangles,revision,native_cost,mechanical_ms,occupancy_ms,geometry_ms,
 		recovery_delta,runtime.motion_recoveries,runtime.motion_recovery_failures,object_shard_user_status()]
-	_object_shard_live_label.tooltip_text = "One-second observations of completed native publications and actual physical step counters. Costs have different scopes and must not be added. These rates are separate from renderer FPS. Record timings and Save diagnostics for bounded percentiles and exact counters."
+	_object_shard_live_label.tooltip_text = "One-second observations of completed native publications and actual physical step counters. Native and publication costs describe the latest copied tick; Rapier averages actual shared-space step and flush calls. Costs have different scopes and must not be added. These rates are separate from renderer FPS. Record timings and Save diagnostics for bounded percentiles and exact counters."
 
 func set_object_shard_diagnostics_enabled(recording: bool) -> bool:
 	if host == null or not host.has_method("set_object_shard_diagnostics_enabled"): return false

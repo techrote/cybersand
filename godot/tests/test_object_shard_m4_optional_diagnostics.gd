@@ -40,6 +40,8 @@ func _run() -> void:
 	await f.pause()
 	f.expect(not probe.enabled and probe.events.size() == disabled_count,"disabled recording collects no events during ordinary play")
 	f.bench.open_object_shard_controls()
+	f.bench._refresh_object_shard_live_status(Time.get_ticks_msec())
+	var live_origin: Dictionary = f.bench._object_shard_live_origin.duplicate(true)
 	toggle.button_pressed = true
 	f.bench._object_shard_window.hide()
 	f.expect(probe.enabled and RenderingServer.frame_post_draw.is_connected(f.host._object_shard_m4_post_draw),
@@ -53,6 +55,25 @@ func _run() -> void:
 		and not recorded.cadence.native_progress_delivery.is_empty(),"enabled recording contains real stage events and semantic delivery intervals")
 	if DisplayServer.get_name() != "headless":
 		f.expect(not recorded.cadence.post_draw_intervals.is_empty(),"graphical recording contains actual post-draw intervals")
+	# Reuse the visible panel's previous sample across actual completed intervals.
+	# The coordinator's world_ns does not measure this attached worker World.
+	f.bench._object_shard_window.show()
+	f.bench._refresh_object_shard_live_status(Time.get_ticks_msec()+2000)
+	var copied: CyberSimulationSnapshot = f.host.latest_snapshot
+	var mechanical: Dictionary = f.runtime()._costs.get("rapier_segment",{})
+	var calls: int = int(mechanical.get("calls",0))-int(live_origin.get("rapier_calls",0))
+	var mechanical_average: float = float(int(mechanical.get("usec",0))-int(live_origin.get("rapier_usec",0)))/1000.0/maxi(1,calls)
+	live_text = f.bench._object_shard_live_label.text
+	f.expect(copied.render_world_generation==int(f.frame().world_generation) and copied.tick_index>0 \
+		and live_text.contains("Latest published tick %d: native %.2f ms" % [copied.tick_index,copied.simulation_time_ms]),
+		"live native timing comes from the actual current copied worker tick")
+	f.expect(live_text.contains("snapshot publication %.2f ms" % copied.snapshot_publication_time_ms),
+		"live publication timing preserves its explicit latest-snapshot scope")
+	f.expect(calls>0 and live_text.contains("Rapier %.2f ms/substep" % mechanical_average),
+		"live mechanical average covers the actual shared-space step and flush calls")
+	observations.live_timing = {"text":live_text,"native_tick":copied.tick_index,
+		"native_tick_ms":copied.simulation_time_ms,"publication_ms":copied.snapshot_publication_time_ms,
+		"mechanical_calls":calls,"mechanical_ms_per_substep":mechanical_average}
 	f.bench.open_object_shard_controls()
 	toggle.button_pressed = false
 	f.bench._object_shard_window.hide()
