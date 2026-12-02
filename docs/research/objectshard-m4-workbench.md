@@ -638,6 +638,18 @@ visibly. The candidate does not claim durable exact live-state persistence.
 
 ## Performance evidence has separate clocks
 
+The [2 December admission dynamics investigation](../audits/objectshard-m4-admission-closure-001/DYNAMICS.md)
+adds bounded touched-index clearing for attached overlap scratch, an actual
+terrain-removal release witness, compiler-matched ABBA comparisons and the
+complete 0/1/3/6/12-body dry/Water/Sand/Lava matrix. Occupancy work decreases in
+most matched windows; semantic throughput remains mixed and large callback
+stalls remain unresolved. Sleeping bodies still require their exact native
+pose acknowledgements. The optional targeted stall trace uses copied counters
+and reports its observer cost. Pump, worker delivery, publication and native
+substage durations overlap and must not be added into a purported frame cost.
+Local headless evidence remains separate from cumulative hosted qualification
+and physical owner acceptance.
+
 Compact owner publications omit the redundant World raster already supplied by
 the ordinary worker. Packed shard cells and colours are reused until their
 material revision changes. Hard terrain rebuilds follow its source revision.
