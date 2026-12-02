@@ -165,9 +165,16 @@ def qualify_streaming(directory: Path, url: str, port: int, checks: list[dict]) 
     checks.append({'name':'actual-powershell-idle-connection-does-not-block-files','ok':True})
     oversized = ('GET / HTTP/1.1\r\n'+host+'X-Owned-Header: '+'a'*17000+'\r\n\r\n').encode('ascii')
     status,headers,body = raw_http(port,oversized)
-    if status != 431:
-        raise RuntimeError('Oversized request headers were not bounded')
-    checks.append({'name':'actual-powershell-header-limit-refused','ok':True,'http_status':status})
+    expected_refusal = b'Request Header Fields Too Large\n'
+    if status != 431 or body != expected_refusal or int(headers.get('content-length','-1')) != len(body):
+        raise RuntimeError('Oversized request headers lacked the complete bounded 431 refusal')
+    checks.append({'name':'actual-powershell-header-limit-refused','ok':True,'http_status':status,
+        'request_bytes':len(oversized),'body_bytes':len(body),
+        'body_sha256':hashlib.sha256(body).hexdigest(),'content_length':int(headers['content-length'])})
+    with urllib.request.urlopen(url,timeout=2) as response:
+        if response.read() != (directory/'index.html').read_bytes():
+            raise RuntimeError('Header-limit refusal interfered with the following ordinary request')
+    checks.append({'name':'actual-powershell-file-served-after-header-refusal','ok':True})
 
 
 

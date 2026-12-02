@@ -1,0 +1,168 @@
+{
+  "schema": "cybersand-web-desktop-scout-source-custody-v1",
+  "date": "2026-12-02",
+  "disposition": "Draft/HOLD",
+  "sources": {
+    "main": "7b991938a2b66e3d82e062873eac654eada02282",
+    "common_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "web805_qualified": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+    "web805_delivery": "f37defc435dba44f3beaaf931df187728be195e9",
+    "web824_qualified": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+    "web824_delivery": "e0d87528017e79a7457cca60b883976281a433f0",
+    "perf830": "e68f27ccbda5268007e4dd8891b7484a5ab620f2",
+    "ux834_previous": "4809c59c1e6f7bfa0307039fe87ed1f4918974b0",
+    "ux834_20job": "63bbcf0a77209a2a411672e87089a99714f04415",
+    "ux834_24job": "fe9b8b579596db10dd4e1ed6413824e2b8d57d19",
+    "ux834_delivery": "df7f83c1f7a79f59d5381ca5641262d234ed1ad3",
+    "ux834_reconciliation": "08f94b0867200eda80dbcc9dd4f8ace47022aee7",
+    "native815": "dcb3d450e14232cea143ff8b2227b9e9f2792c05",
+    "native815_runtime": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+    "admission800": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+    "rapier863": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+    "rapier863_runtime": "f041acc599ef20703e899c8d0a70b0dff75dde1b",
+    "rapier863_application": "42d238f01da84b87838061343f34aecb57c8c981",
+    "material843": "16a333b2544a03347e428602854a86bd004f97c3",
+    "material862": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+    "material862_execution": "e098bbf679189432328120f0b064029af3fe7bc0",
+    "botanical864": "bb6134be20232ea3754ba0879decb312113aa7f5",
+    "botanical864_execution": "359ef65a8f754528cda3207ade903454ec6f436c",
+    "object797": "5b24b77d59fca3893a20defb04e50022a4dd036a",
+    "object850": "58fd48665d9af24c09a448087f8ab44a20047f3c",
+    "object851": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+    "object852": "9698891ebf902cbacf8adff538f3752b347084d0",
+    "boat816": "e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6",
+    "tanks860": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+    "flyers861": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+    "machinery858": "dc6ddb39eab889b654915554e05e80f66926aa25",
+    "ergonomics796": "16ec87059af34637e33e438fa556a6f6792d2689",
+    "art798": "137db8046a5fc7a52c11683e78317c82051d6425",
+    "save848": "d3465c549d0e11ec964e4f7c627de77cbb4def62",
+    "observer849": "8f44c4fda235bdf9b845cc4792b37e524d078694",
+    "artifact845": "2f8380cba228b0d5d131d605c25483ec49787a16",
+    "shader_donor": "7d58049e0e47247154bb725cb498d16471a73e3d",
+    "typed_worker_donor": "0e2a6f9f79e384224656ab32b379bc486bfe73a2",
+    "typed_worker_campaign_source": "245ee32ba875680ef3fdd79d4a8296f985340403",
+    "scout_shader": "bce3a008ac4b015e4e579a59904342cfcfd5c6e7",
+    "scout_catalogue": "6e924146da7146ae7965eee0f6cff83f03e4bb07"
+  },
+  "trees": {
+    "main": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+    "web805_qualified": "0c52bb99807771275cac73b2d3e838cb944ce24a",
+    "web824_qualified": "c71e0961b92046783b4ed3a7b932abdd225673f1",
+    "web824_delivery": "f86543401fa0d460f0746e168274c3cd464c7f88",
+    "ux834_24job": "a68bb396ca89796d900020408a4abe13287cc73f",
+    "rapier863_runtime": "d31bd7b5631db92d46764bfc6d71a6d5ab496cd9",
+    "botanical864_execution": "ce2d0c33753865ac3b504d6fab95b7e3fe1e065",
+    "scout_shader": "142657e284cb82d87666a2a2ef9ed4865c4b9ce6",
+    "scout_catalogue": "e9de5ab762bbac88e9ec1c56e471b71882d3e6c7"
+  },
+  "tree_comparison": {
+    "method": "Recursive complete Git leaf maps; changed blob or mode vs common_base; independently changed paths intersected with web824_delivery; divergent content not a textual merge-conflict count",
+    "base_leaves": 7492,
+    "web_leaves": 7662,
+    "web_changed_paths": 245,
+    "rows": [
+      {
+        "source": "main",
+        "leaves": 7495,
+        "changed": 56,
+        "intersection": 1,
+        "divergent": 1,
+        "implementation": 0,
+        "review_surfaces": []
+      },
+      {
+        "source": "native815",
+        "leaves": 7546,
+        "changed": 81,
+        "intersection": 7,
+        "divergent": 7,
+        "implementation": 2,
+        "review_surfaces": [
+          "godot/scripts/simulation_worker.gd",
+          "tools/material_catalogue/compatibility.py"
+        ]
+      },
+      {
+        "source": "admission800",
+        "leaves": 7520,
+        "changed": 60,
+        "intersection": 4,
+        "divergent": 4,
+        "implementation": 4,
+        "review_surfaces": [
+          "godot/scripts/main.gd",
+          "godot/scripts/shared_workbench.gd",
+          "godot/scripts/simulation_worker.gd",
+          "tools/material_catalogue/compatibility.py"
+        ]
+      },
+      {
+        "source": "rapier863",
+        "leaves": 7762,
+        "changed": 416,
+        "intersection": 9,
+        "divergent": 9,
+        "implementation": 3,
+        "review_surfaces": [
+          "godot/scripts/main.gd",
+          "godot/scripts/simulation_worker.gd",
+          "generated class metadata"
+        ]
+      },
+      {
+        "source": "material862",
+        "leaves": 9553,
+        "changed": 2223,
+        "intersection": 13,
+        "divergent": 13,
+        "implementation": 6,
+        "review_surfaces": [
+          "godot/scripts/main.gd",
+          "godot/scripts/material_lab_panel.gd",
+          "godot/scripts/shared_workbench.gd",
+          "godot/shaders/material_palette.gdshader",
+          "test_palette_shader_compile_bounds.gd",
+          "tools/material_catalogue/compatibility.py"
+        ]
+      },
+      {
+        "source": "botanical864",
+        "leaves": 12732,
+        "changed": 5406,
+        "intersection": 14,
+        "divergent": 14,
+        "implementation": 6,
+        "review_surfaces": [
+          "same six implementation paths as material862"
+        ]
+      },
+      {
+        "source": "ux834_delivery",
+        "leaves": 7699,
+        "changed": 334,
+        "intersection": 245,
+        "divergent": 26,
+        "implementation": 19,
+        "review_surfaces": [
+          "separate UX integration; accepted-main reconciliation"
+        ]
+      },
+      {
+        "source": "object851",
+        "leaves": 9346,
+        "changed": 1966,
+        "intersection": 17,
+        "divergent": 17,
+        "implementation": 10,
+        "review_surfaces": [
+          "shared Workbench, native worker, launcher, structural editing, Strata"
+        ]
+      }
+    ]
+  },
+  "scout_base": "e0d87528017e79a7457cca60b883976281a433f0",
+  "desktop_donors_imported": false,
+  "accepted_main_reconciled_in_scout": false,
+  "qualified_combined_runtime": null
+}

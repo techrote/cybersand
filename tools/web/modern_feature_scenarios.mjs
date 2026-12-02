@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
+import {sourceBoundPickerReceipt} from './material_catalogue_identity.mjs';
 
 // Capture the scenario module when loaded, before an independent lane can
 // edit the working tree while a long browser run is already in flight.
@@ -111,15 +112,20 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
     await page.waitForFunction(before=>window.cybersand.process_frames>before,clickedFrame,limit(30000));
   }
 
-  async function selectOption(predicate,choice) {
+  async function selectOption(predicate,choice,materialIdentity=false) {
     const {item}=await observedOption(page,deadline,predicate);
+    if(materialIdentity) check('modern-material-picker-source-identity',true,
+      sourceBoundPickerReceipt(item.options,report.build_info));
     const index=typeof choice==='number'?choice:item.options.findIndex(choice);
     if(index<0||index>=item.options.length)throw new Error('Required option is unavailable: '+String(choice));
     if(item.selected===index)return item;
     await clickItem(item);
     // A mouse-opened Godot PopupMenu starts with no focused row. Home is
     // not a supported menu action; the first Down focuses index zero.
-    for(let i=0;i<=index;i++)await page.keyboard.press('ArrowDown');
+    const up=item.options.length-index,down=index+1;
+    const key=materialIdentity&&up<down?'ArrowUp':'ArrowDown';
+    const presses=key==='ArrowUp'?up:down;
+    for(let i=0;i<presses;i++)await page.keyboard.press(key);
     await page.keyboard.press('Enter');
     await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
       value=>value.path===path&&value.selected===index),{path:item.path,index},limit(30000));
@@ -250,7 +256,7 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
     await selectOption(item=>item.options.includes('Rear architecture'),text=>text==='Rear architecture');
     await clickControl(/^Close Strata Theatre$/);
     await waitState(()=>window.cybersand.strata?.active==='scripted');
-    await selectOption(item=>item.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text));
+    await selectOption(item=>item.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text),true);
     const beforeRear=await snapshot('modern-strata-before-rear-brush');
     await canvasStroke();
     await page.waitForFunction(revision=>window.cybersand.strata?.owner.layers.scripted.native_revision>revision,
@@ -1093,8 +1099,10 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
     sha256:scenarioSourceSha256,
     scope:'Real GEN-007 Deepworks 1024 and native strata-natural 2048 previews, installation, pointer painting and simulation; read-only telemetry'};
 
-  async function select(predicate,wanted) {
+  async function select(predicate,wanted,materialIdentity=false) {
     const {state,item}=await observedOption(page,deadline,predicate);
+    if(materialIdentity) check('envelope-material-picker-source-identity',true,
+      sourceBoundPickerReceipt(item.options,report.build_info));
     const index=item.options.findIndex(wanted);
     if(index<0)throw new Error('World envelope option is unavailable');
     if(item.selected===index)return;
@@ -1159,7 +1167,7 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
       installed.generated_map.receipt_hashes.length>0&&!installed.native.failed,
       {extent:installed.extent,profile,sha256:installed.generated_map.sha256,
         generator_fingerprint:installed.generated_map.generator_fingerprint});
-    await select(row=>row.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text));
+    await select(row=>row.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text),true);
     const before=await snapshot(`envelope-${side}-before-brush`),canvas=await page.locator('canvas').boundingBox();
     const [vx,vy,vw,vh]=before.world_view_rect,viewport=before.viewport;
     const point=(x,y)=>({x:canvas.x+(vx+vw*x)*canvas.width/viewport[0],

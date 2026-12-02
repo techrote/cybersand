@@ -1,0 +1,60 @@
+{
+  "source": "fe9b8b579596db10dd4e1ed6413824e2b8d57d19",
+  "tree": "a68bb396ca89796d900020408a4abe13287cc73f",
+  "run": 46808848188,
+  "scope": "historical #834 exact packages only",
+  "godot": "4.7.stable.official.5b4e0cb0f",
+  "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+  "emscripten": "4.0.20",
+  "sealed_files_per_profile": 41,
+  "profiles": {
+    "compat": {
+      "artifact": 15570750777,
+      "outer_sha256": "4b5be0445b1187262768a123e381cdba4d0d64ad94a6a53831db83abb02fb7ee",
+      "inner_sha256": "7a0da8c4e1f3570dbfd86d65a7d02b5b4472b18c4e11f52699f70c44501ebda1",
+      "native_sha256": "586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34",
+      "rapier_sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2",
+      "pck_sha256": "e312c1a10a50b7562ab0ada55fc0aaf8689ad8472278432da0cb96282ac6ea04",
+      "engine_sha256": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a",
+      "shell_sha256": "891618d36bbbfef029c7600c47fc42b1966f793b1267a6a2750c71abdb75edfd"
+    },
+    "threaded": {
+      "artifact": 15570626180,
+      "outer_sha256": "10a293580f7dd07865f62d1715806ffa43ae76771d31ac2e756dd21da0acae86",
+      "inner_sha256": "d677829cc9aba027ca47cb725e8c89a5b72a2491616cb1dec78391b295c7f362",
+      "native_sha256": "c4a52f31c6ad5538aed15d5e4e967a632bcf0dbe5d822ee55befd65c016d9ada",
+      "rapier_sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528",
+      "pck_sha256": "cc6f4e92999940ae02709a25fe2973ed7b3e64496d462d609feef605c2fe1381",
+      "engine_sha256": "eb7ab9dcb2c2c484f4dca0acaad466b7fd8448fb86a0a552b5c3e5291952115f",
+      "shell_sha256": "8b8a11af6fc41464e8f7cfc431a4068958eddb2c6d342ef6888a6295494a1156"
+    }
+  },
+  "preview_tests": [
+    {
+      "profile": "compat",
+      "isolation": false,
+      "closed_set": true,
+      "preview_headers": true,
+      "actual_browser": "NOT RUN",
+      "navigation_error": "net::ERR_BLOCKED_BY_ADMINISTRATOR"
+    },
+    {
+      "profile": "threaded",
+      "isolation": false,
+      "closed_set": true,
+      "preview_headers": true,
+      "actual_browser": "NOT RUN",
+      "navigation_error": "net::ERR_BLOCKED_BY_ADMINISTRATOR"
+    },
+    {
+      "profile": "threaded",
+      "isolation": true,
+      "closed_set": true,
+      "preview_headers": true,
+      "actual_browser": "NOT RUN",
+      "navigation_error": "net::ERR_BLOCKED_BY_ADMINISTRATOR"
+    }
+  ],
+  "new_scout_packages": [],
+  "owner_acceptance": false
+}

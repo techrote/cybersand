@@ -1,0 +1,35 @@
+{
+  "artifact": 15571275604,
+  "job": 143215578689,
+  "run": 46808848188,
+  "source": "fe9b8b579596db10dd4e1ed6413824e2b8d57d19",
+  "tree": "a68bb396ca89796d900020408a4abe13287cc73f",
+  "archive_sha256": "d1659d2f762d81c191f7311772c35fc69d7645c146c18ed3713677ad5a7f628d",
+  "archive_crc_verified": true,
+  "original_status": "failed",
+  "classification": "prelaunch-stall-after-observed-downloads",
+  "positive_receipts": 1,
+  "altered_observation_refusals": 9,
+  "passed_original_checks": 9,
+  "initial_tick": [
+    34,
+    78
+  ],
+  "initial_durable_generation": [
+    3,
+    4
+  ],
+  "progress_bytes": [
+    17530589,
+    17530589
+  ],
+  "observed_requests": 16,
+  "omitted_requests": 0,
+  "observed_workers_created": 0,
+  "contender_navigated_ms": 68487.3648,
+  "contender_timeout_observation_ms": 188509.67510000002,
+  "launcher_gate_ms": 120000,
+  "root_cause": null,
+  "persistence_failure_proven": false,
+  "contender_storage_assertions_reached": false
+}

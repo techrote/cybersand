@@ -1,0 +1,38 @@
+{
+  "schema": "cybersand-web-desktop-scout-retry-v1",
+  "failed_source": "aad4406ec43823e5951166cd57214d91b13f5a23",
+  "failed_tree": "a5363b9e5983aec2efdae35fba9f0876d4f8371f",
+  "run": 46975770174,
+  "job": 143806286642,
+  "artifact": 15656838459,
+  "archive_sha256": "886d24e494f224b0c11282158146edcc2441c5703ede619c22c152b8ed39f7fc",
+  "archive_crc_verified": true,
+  "original_status": "failed",
+  "successful_standard_user_actual_transport_checks": 13,
+  "error": "[WinError 10054] An existing connection was forcibly closed by the remote host",
+  "failure_boundary": "after idle connection check, before oversized-header refusal receipt; browser application was not entered",
+  "historical_donor": "22e35a3d7170612d1c66560674193a7cf3a7d2fb",
+  "diagnosis": "Matches #834 historical Windows header refusal failure; immediate disposal with unread request tail is a source-supported explanation, not packet-level proof",
+  "correction": "Reapply exact donor hunk, preserve original admission limits and strengthen complete refusal/follow-on request checks; no retry-based pass",
+  "builds": [
+    {
+      "profile": "compat",
+      "artifact": 15656168546,
+      "outer_sha256": "82febae6afbdb89515d0858ee71a112e3e7798ad747325db4dcc3e77df835dcd",
+      "inner_sha256": "d7af00176515bcd2cf9d7b7a3f607b78034767ea542bcb6c79f9f732b812db9c",
+      "native_sha256": "586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34",
+      "sealed_files": 31
+    },
+    {
+      "profile": "threaded",
+      "artifact": 15657963020,
+      "outer_sha256": "8543c60d39f75c529842af5334d06f6fd3d4878df915e85c894e6a9f97a698b3",
+      "inner_sha256": "7f758e8c0abe2ad83e3d4655931d8735b823189d55d665710729567d22d4978e",
+      "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "sealed_files": 31
+    }
+  ],
+  "new_source_qualification": "pending",
+  "local_dependency_install": "apt-get update and normal git transport fail DNS; no policy bypass; hosted build toolchain installed successfully",
+  "owner_acceptance": false
+}
