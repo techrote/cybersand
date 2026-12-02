@@ -70,7 +70,8 @@ func run_cycle(index: int) -> void:
 			"failed allocation immediately closes physical authority")
 		await process_frame
 		await process_frame
-		check(failing.resources().body_nodes == 0 and failing.resources().joint_rids == 0 and failing.resources().viewport == 0,
+		check(failing.resources().body_nodes == 0 and failing.resources().joint_rids == 0 and failing.resources().viewport == 0
+			and failing.resources().terrain_rids == 0 and failing.resources().retained_worlds == 0 and failing.resources().retirement_complete,
 			"partial body resources retired %d/%d" % [index, body_failure])
 		check(root.get_child_count() == initial_children and get_meta(Owner.LEASES_META, {}) == initial_leases,
 			"independent scene and lease accounting %d/%d" % [index, body_failure])
@@ -84,7 +85,8 @@ func run_cycle(index: int) -> void:
 			and failing.resources().joint_rids == 0, "joint refusal immediately closes authority and joint resources")
 		await process_frame
 		await process_frame
-		check(failing.resources().body_nodes == 0 and failing.resources().joint_rids == 0 and failing.resources().viewport == 0,
+		check(failing.resources().body_nodes == 0 and failing.resources().joint_rids == 0 and failing.resources().viewport == 0
+			and failing.resources().terrain_rids == 0 and failing.resources().retained_worlds == 0 and failing.resources().retirement_complete,
 			"earlier allocated joint and all bodies retired")
 		check(root.get_child_count() == initial_children and get_meta(Owner.LEASES_META, {}) == initial_leases,
 			"independent partial joint accounting")
@@ -121,9 +123,11 @@ func run_cycle(index: int) -> void:
 	replacement.retire()
 	await process_frame
 	await process_frame
-	check(live.resources().body_nodes == 0 and live.resources().viewport == 0 and live.resources().retirement_complete
+	check(live.resources().body_nodes == 0 and live.resources().viewport == 0 and live.resources().joint_rids == 0
+		and live.resources().terrain_rids == 0 and live.resources().retained_worlds == 0 and live.resources().retirement_complete
 		and replacement.resources().body_nodes == 0 and replacement.resources().viewport == 0
-		and replacement.resources().joint_rids == 0 and replacement.resources().retirement_complete,
+		and replacement.resources().joint_rids == 0 and replacement.resources().terrain_rids == 0
+		and replacement.resources().retained_worlds == 0 and replacement.resources().retirement_complete,
 		"all old and replacement resources actually destroyed before final accounting")
 	check(root.get_child_count() == initial_children - 1 and (get_meta(Owner.LEASES_META, {}) as Dictionary).is_empty(), "cycle ends with no owned resources or leases")
 
