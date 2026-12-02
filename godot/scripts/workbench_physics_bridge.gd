@@ -1,4 +1,4 @@
-extends "res://scripts/rapier_physics_bridge.gd"
+extends "res://scripts/rapier_owned_session.gd"
 
 # Each physical part has one response owner; authored actors retain independent
 # stable identity above this bounded body map. Compound proxies own occupancy
@@ -26,6 +26,25 @@ var _history: Array[Dictionary] = []
 var _accepted_samples := PackedInt64Array()
 var _last_snapshot: int = -1
 var last_application: Dictionary = {}
+var production_owned_requested: bool = false
+
+
+func initialize(space: RID, bodies: Array[RigidBody2D], body_sizes: PackedVector2Array) -> Error:
+	# One adapter owns this space in either route; compatibility keeps the old step.
+	if production_owned_requested:
+		return super.initialize(space, bodies, body_sizes)
+	return initialize_compatibility(space, bodies, body_sizes)
+
+
+func production_owner_active() -> bool:
+	return production_owned_requested and is_initialized()
+
+
+func step() -> void:
+	if production_owned_requested:
+		super.step()
+	else:
+		step_compatibility()
 
 
 func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
@@ -286,4 +305,7 @@ func shutdown() -> void:
 	_actor_body_offsets.clear()
 	_actor_body_counts.clear()
 	_actor_instance_ids.clear()
-	super.shutdown()
+	if production_owned_requested:
+		super.shutdown()
+	else:
+		shutdown_compatibility()

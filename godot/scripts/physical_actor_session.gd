@@ -232,6 +232,7 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 	_definitions = definitions.duplicate(true)
 	if _definitions[0].has("workbench_options"):
 		bridge = WorkbenchBridge.new()
+		bridge.production_owned_requested = OS.get_cmdline_user_args().has("--rapier-production-owned")
 	var all_bodies: Array[RigidBody2D] = []
 	var sizes := PackedVector2Array()
 	for index: int in range(definitions.size()):
@@ -1125,6 +1126,23 @@ func set_suspended(value: bool) -> void:
 			_flight_prepared = false
 
 
+func can_prepare_physics_turn(delta: float) -> Dictionary:
+	# Main checks this before spending input edges, native responses or actuators.
+	if not _active or not bridge.is_initialized():
+		return {"accepted": false, "reason": "retired_actor_session"}
+	if _suspended:
+		return {"accepted": false, "reason": "actor_session_suspended"}
+	if not is_finite(delta) or delta <= 0.0:
+		return {"accepted": false, "reason": "invalid_delta"}
+	if bridge.manual_step_count() != _ambient_completed_physics_step:
+		return {"accepted": false, "reason": "actor_completion_pending"}
+	if _has_flight and (not _flight_step_fault.is_empty() or _flight_prepared
+			or bridge.manual_step_count() != _flight_completed_step
+			or absf(delta - Flight.FIXED_DELTA) > 0.000000001):
+		return {"accepted": false, "reason": "flight_turn_not_ready"}
+	return {"accepted": true, "reason": "ready", "next_step": bridge.manual_step_count() + 1}
+
+
 func advance(delta: float) -> void:
 	if not _active or _suspended:
 		return
@@ -1249,6 +1267,10 @@ func _fault_flight_step(reason: String) -> void:
 
 func complete_step() -> void:
 	if not _active:
+		return
+	# Every rig family must observe a new actual integration before completion.
+	if bridge.manual_step_count() <= _ambient_completed_physics_step:
+		last_error = "physics_step_not_completed"
 		return
 	if _has_flight:
 		if not _flight_step_fault.is_empty():

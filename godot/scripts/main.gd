@@ -68,6 +68,9 @@ var physical_trial_input = PhysicalTrial.new()
 var physical_rig_id: StringName = &""
 var physical_actor_session: CyberPhysicalActorSession
 var physical_actor_overlay: CyberPhysicalActorOverlay
+var production_physics_turn: Dictionary = {}
+var _production_physics_owner: int = 0
+var _production_physics_fault: String = ""
 # The evaluator can finish scheduled fixed steps as native samples become ready.
 # No worker touches a RID. At most four recent callbacks are retained and the
 # ordinary transaction still consumes exactly one new native result per step.
@@ -2633,6 +2636,22 @@ func _physics_process(_delta: float) -> void:
 # The same sole Main owner completes a callback using its original admission
 # and manual Rapier transaction. The continuation never calls _physics_process,
 # publishes fresh keyboard/usable input, installs terrain or starts rendezvous.
+func _production_physics_admission() -> Dictionary:
+	if not _production_physics_fault.is_empty():
+		return {"accepted": false, "reason": _production_physics_fault}
+	var owned_bridge: WorkbenchBridge = rapier_bridge as WorkbenchBridge
+	if owned_bridge == null or not owned_bridge.production_owner_active():
+		return {"accepted": false, "reason": "owned_bridge_unavailable"}
+	var admission: Dictionary = owned_bridge.can_advance()
+	if bool(admission.get("accepted", false)) and physical_actor_session != null:
+		return physical_actor_session.can_prepare_physics_turn(rapier_bridge.fixed_delta())
+	return admission
+
+
+func _advance_production_physics() -> void:
+	rapier_bridge.step()
+
+
 func _complete_physics_callback(_delta: float, single_step: bool,
 		physics_snapshot: CyberSimulationSnapshot) -> void:
 	if paused or simulation_worker.has_failed():
@@ -2661,6 +2680,19 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				return # Skip this physics frame: no step and no new publication.
 			elif fenced_snapshot != null:
 				physics_snapshot = fenced_snapshot
+		var owned_turn: bool = rapier_bridge is WorkbenchBridge and rapier_bridge.production_owner_active()
+		if owned_turn:
+			if _production_physics_owner != rapier_bridge.get_instance_id():
+				_production_physics_owner = rapier_bridge.get_instance_id()
+				_production_physics_fault = ""
+			var admission: Dictionary = _production_physics_admission()
+			if not bool(admission.get("accepted", false)):
+				production_physics_turn = {"accepted": false, "phase": "preflight",
+					"reason": admission.get("reason", "unavailable"),
+					"manual_step": rapier_bridge.manual_step_count()}
+				_cadence_physics_hold("owned_turn_preflight", physics_snapshot)
+				return
+		var manual_step_before: int = rapier_bridge.manual_step_count()
 		var cadence_step_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active else 0
 		if _pubpres_trace_enabled and shared_workbench != null and physical_actor_session != null:
 			_pubpres_packet_observed("transaction_entry", Time.get_ticks_usec(), physics_snapshot,
@@ -2676,7 +2708,24 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 			physical_actor_session.advance(rapier_bridge.fixed_delta())
 		else:
 			apply_barrel_player_control(_delta)
-		rapier_bridge.step()
+		if owned_turn:
+			_advance_production_physics()
+		else:
+			rapier_bridge.step()
+		if owned_turn:
+			var completed: bool = rapier_bridge.is_initialized() and rapier_bridge.manual_step_count() == manual_step_before + 1
+			production_physics_turn = {"accepted": completed,
+				"phase": "completed" if completed else "quarantined",
+				"reason": "stepped" if completed else "physical_step_not_completed",
+				"manual_step_before": manual_step_before, "manual_step": rapier_bridge.manual_step_count(),
+				"outcome": rapier_bridge.outcome()}
+			if not completed:
+				# A partly mutated turn cannot be retried; retain it for inspection.
+				_production_physics_fault = "physical_step_not_completed"
+				paused = true
+				microscenario_error = "Owned physics turn did not complete; replace the World to recover"
+				if physical_actor_session != null: physical_actor_session.set_suspended(true)
+				return
 		if physical_actor_session != null:
 			var before_completed_tick: int = physical_actor_session.tick
 			physical_actor_session.complete_step()
@@ -6357,6 +6406,9 @@ func _activate_articulated_actor_rigs(spawn: Vector2) -> bool:
 
 
 func _close_physical_actors() -> void:
+	_production_physics_owner = 0
+	_production_physics_fault = ""
+	production_physics_turn = {}
 	_workbench_submission_notification_pending = false
 	if _workbench_submission != null: _workbench_submission.retire("physical_owner_closed")
 	_material_deadline.cancel("physical_owner_closed")
