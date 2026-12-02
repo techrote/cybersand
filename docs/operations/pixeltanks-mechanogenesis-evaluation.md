@@ -38,6 +38,14 @@ For a Scout crossing the first loose Expedition bank, hold **Ctrl + D** on appro
 
 Actuator and support efforts are finite. Saturated equipment can stall; stability remains an operating constraint. The blade relocates admitted loose material and does not silently delete rock.
 
+## Recovery and longer exploration
+
+For powered recovery, aim at a reachable firm surface with a useful pulling direction, press **C**, then hold **V** to shorten the line while applying careful drive. The mouse aims from the physical socket. Press C again to release, let the key up, then choose another attachment if needed. X deploys a passive terrain anchor; it does not operate the winch motor. A short line to ground immediately below an obstacle can pull the machine into the obstacle.
+
+The deeper Quarry route has a qualified supported cut around x620, followed by a loaded climb to the upper bank around x400 using three actual powered terrain attachments. Use the compact Carry pose, stow supports for travel, Precision reverse plus Shift, and aim roughly 160 cells uphill. The operation carried 58 native cells, preserved all 39,943 sand cells and reached the winch's finite power limit during the last pull. Its unassisted version remains outside the demonstrated envelope. Stop, deploy supports and position the mouth clear of the chassis before unloading.
+
+A Scout has also completed more than 3,440 cells of continuous Expedition travel, using Pump at the first borrow bank and three powered terrain attachments around the later dune and escarpment. Save/Reopen at the far position preserves it across subsequent scene frames, and actual driving continues from there. This demonstrates a sustained route through the large world; it is not a claim that every route or the entire map is traversable without engineering work.
+
 ## Controls
 
 | Action | Control |

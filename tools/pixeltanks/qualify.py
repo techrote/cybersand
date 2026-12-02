@@ -47,8 +47,10 @@ MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
 # The ordinary Genesis corpus remains mandatory. Integrated cases add stronger
 # product evidence instead of substituting component-only success.
 MECHANOGENESIS = {
+    "mechanogenesis_journey": ("pixeltanks/test_mechanogenesis_journey.gd", "MECHANOGENESIS_JOURNEY "),
     "mechanogenesis_frame_restore": ("pixeltanks/test_mechanogenesis_frame_restore.gd", "MECHANOGENESIS_FRAME_RESTORE "),
     "mechanogenesis_catalogue": ("pixeltanks/test_mechanogenesis_catalogue.gd", "MECHANOGENESIS_CATALOGUE "),
+    "mechanogenesis_quarry_recovery": ("machinery_lab/mechanogenesis_quarry.gd", "MECHANOGENESIS_QUARRY_RESULT "),
     "mechanogenesis_quarry": ("machinery_lab/mechanogenesis_quarry.gd", "MECHANOGENESIS_QUARRY_RESULT "),
     "mechanogenesis_workshop_job": ("pixeltanks/test_mechanogenesis_workshop_job.gd", "MECHANOGENESIS_WORKSHOP_JOB "),
     "mechanogenesis_ballast": ("pixeltanks/test_mechanogenesis_ballast.gd", "MECHANOGENESIS_BALLAST "),
@@ -87,6 +89,8 @@ def completion(name: str, output: str) -> dict:
         rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
         if len(rows) != 1 or rows[0].get("failures") != [] or rows[0].get("checks", 0) <= 0:
             raise ValueError("Incomplete or failed " + name + " assertions")
+        if name == "mechanogenesis_quarry_recovery" and (rows[0].get("grade_case") is not True or rows[0].get("assisted_grade") is not True or not rows[0].get("grade_recovery")):
+            raise ValueError("Loaded grade recovery was not exercised")
         return rows[0]
     return {}
 
@@ -184,6 +188,11 @@ def main() -> int:
                        CYBERSAND_PIXELTANKS_TRACK_REPORT=str(artifacts / "tracks.json"),
                        CYBERSAND_SOURCE_REVISION=source, MECHANOGENESIS_SOURCE_SHA=source, GODOT_SILENCE_ROOT_WARNING="1")
             env.update({key: str(profile) for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+            if case.name in ("mechanogenesis_quarry", "mechanogenesis_quarry_recovery"):
+                env.update(CYBERSAND_QUARRY_WORK_FACE="grade" if case.name.endswith("_recovery") else "upper",
+                           CYBERSAND_QUARRY_ASSISTED="1" if case.name.endswith("_recovery") else "0",
+                           CYBERSAND_QUARRY_COUNTERWEIGHT="0", CYBERSAND_QUARRY_TARGET_CARGO="48",
+                           CYBERSAND_QUARRY_SUPPORT_SPEED="14")
             row, bad = runner.run_case(str(engine), case, args.output, "pixeltanks", env=env)
             try:
                 row["completion"] = completion(case.name, (args.output / row["log"]).read_text(encoding="utf-8", errors="replace"))
