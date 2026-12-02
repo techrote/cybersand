@@ -2,7 +2,8 @@ extends Node2D
 ## Opt-in real World evaluator; all scene/server calls stay on the main owner.
 const Session = preload("res://scripts/rapier_owned_session.gd")
 const EXTENT := Vector2i(1024, 512)
-const COUNTS: Array[int] = [1, 2, 3, 8, 32, 64, 256]
+const COUNTS: Array[int] = [1, 2, 3, 6, 8, 12, 32, 64, 128, 256]
+const WORKERS: Array[int] = [1, 2, 4, 6]
 const SPECIMENS: Dictionary = {
 	"bodies": {"label":"Bodies + sand", "count":32, "goal":"Watch coherent bodies meet native sand. Try 32, then 256 bodies; launch, pause and single-step."},
 	"terrain": {"label":"Terrain removal", "count":2, "goal":"Remove the left support. The left body should fall; the right body should remain supported."},
@@ -89,6 +90,9 @@ var _notes: LineEdit
 var _metrics: Label
 var _world_origin := Vector2(32, 280)
 var _world_scale: float = 1.0
+var _native_workers: int = 1
+var _query_status: Dictionary = {}
+var _capture_status: Dictionary = {}
 
 func _ready() -> void:
 	_smoke = OS.get_cmdline_user_args().has("--rapier-synthesis-smoke")
@@ -175,6 +179,21 @@ func _make_ui() -> void:
 		var directory: String = ProjectSettings.globalize_path("user://rapier-synthesis-evaluation")
 		DirAccess.make_dir_recursive_absolute(directory)
 		OS.shell_open(directory))
+	var diagnostics := HBoxContainer.new()
+	diagnostics.add_theme_constant_override("separation", 10)
+	column.add_child(diagnostics)
+	var workers := OptionButton.new()
+	for count: int in WORKERS: workers.add_item("%d native workers" % count)
+	workers.item_selected.connect(func(index: int) -> void:
+		_native_workers = WORKERS[index]
+		_replace_world())
+	diagnostics.add_child(workers)
+	_button(diagnostics, "Query current bodies", query_current_bodies)
+	_button(diagnostics, "Capture frontier", inspect_capture_frontier)
+	_button(diagnostics, "Reconstruction bench", func() -> void: get_tree().change_scene_to_file("res://rapier_continuity.tscn"))
+	_button(diagnostics, "Ordinary Workbench", func() -> void:
+		get_tree().set_meta("cybersand_feature", "shared_workbench")
+		get_tree().change_scene_to_file("res://main.tscn"))
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size", 16)
 	column.add_child(_status)
@@ -196,8 +215,8 @@ func _button(row: HBoxContainer, text: String, action: Callable) -> Button:
 
 func _layout_world() -> void:
 	var size: Vector2 = get_viewport_rect().size
-	_world_scale = maxf(0.1, minf((size.x - 64.0) / EXTENT.x, (size.y - 344.0) / EXTENT.y))
-	_world_origin = Vector2((size.x - EXTENT.x * _world_scale) * 0.5, 280)
+	_world_scale = maxf(0.1, minf((size.x - 64.0) / EXTENT.x, (size.y - 384.0) / EXTENT.y))
+	_world_origin = Vector2((size.x - EXTENT.x * _world_scale) * 0.5, 320)
 	if _sprite != null:
 		_sprite.position = _world_origin
 		_sprite.scale = Vector2.ONE * _world_scale
@@ -235,7 +254,7 @@ func _replace_world() -> void:
 	var old_generation: int = _session.generation() if _session != null else 0
 	_retire_world()
 	_world = ClassDB.instantiate(&"CyberNativeCellWorld")
-	if not _world.diagnostic_reset({"workers":1, "extent":EXTENT}):
+	if not _world.diagnostic_reset({"workers":_native_workers, "extent":EXTENT}):
 		_fail("Native World admission failed")
 		return
 	_world.simulation_window_enabled = false
@@ -282,6 +301,8 @@ func _replace_world() -> void:
 	_sleeping_count = 0
 	_contacts = 0
 	_command_latency_us = 0
+	_query_status = {}
+	_capture_status = {}
 	_step_samples.clear()
 	_frame_samples.clear()
 	_previous_frame_usec = 0
@@ -365,11 +386,6 @@ func _process(_delta: float) -> void:
 func _tick() -> void:
 	if _world == null or _session == null or not _failures.is_empty(): return
 	var start: int = Time.get_ticks_usec()
-	# Consume this World's completed response at its ordinary owner turn.
-	if _pending_tick >= 0:
-		_session.apply_cellular_results(_pending_tick, _pending_response)
-		_pending_response = PackedFloat32Array()
-		_pending_tick = -1
 	if _remove_requested and _support:
 		if _specimen == "terrain":
 			_world.diagnostic_fill_rect(Vector2i(396, 310), Vector2i(8, 4), 0)
@@ -384,6 +400,15 @@ func _tick() -> void:
 	if _session.pending_hard_surface_chunks() > 0:
 		_update_status()
 		return
+	var preflight: Dictionary = _session.can_advance()
+	if not preflight.get("accepted", false):
+		_fail("Owner preflight refused: " + str(preflight.get("reason")))
+		return
+	# Retain completed native effects across terrain/owner admission holds.
+	if _pending_tick >= 0:
+		_session.apply_cellular_results(_pending_tick, _pending_response)
+		_pending_response = PackedFloat32Array()
+		_pending_tick = -1
 	if _break_requested:
 		_release_joints()
 		for body: RigidBody2D in _bodies:
@@ -491,6 +516,35 @@ func _sample_tail(samples: Array[int], percentile: float) -> int:
 	sorted.sort()
 	return sorted[clampi(int(ceil(percentile * sorted.size())) - 1, 0, sorted.size() - 1)]
 
+func query_current_bodies() -> void:
+	if _session == null or _viewport == null: return
+	var before: int = _session.manual_step_count()
+	var started: int = Time.get_ticks_usec()
+	var misses: Array[int] = []
+	var count: int = mini(_bodies.size(), 32)
+	for index: int in range(count):
+		var body: RigidBody2D = _bodies[index]
+		var query := PhysicsPointQueryParameters2D.new()
+		var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+		query.position = pose.origin
+		var found: bool = false
+		for hit: Dictionary in _viewport.world_2d.direct_space_state.intersect_point(query, 4096):
+			if hit.get("rid") == body.get_rid(): found = true
+		if not found: misses.append(index + 1)
+	_query_status = {"sampled_bodies":count, "missed_ids":misses, "elapsed_usec":Time.get_ticks_usec()-started,
+		"manual_step_unchanged":before == _session.manual_step_count(), "scope":"point query at current body origin; at most 32 bodies"}
+	_notice.text = "Current-position queries: %d / %d bodies found, %.3f ms; physical step unchanged: %s" % [
+		count-misses.size(),count,float(_query_status.elapsed_usec)/1000.0,str(_query_status.manual_step_unchanged)]
+	if not _query_status.manual_step_unchanged: _fail("Query advanced physical time")
+
+func inspect_capture_frontier() -> void:
+	if _session == null or _world == null: return
+	_capture_status = _session.capture_frontier({"generation":_session.generation(),
+		"physics_step":_session.manual_step_count(), "native_tick":int(_world.get_tick_index()),
+		"native_pending":false, "response_pending":_pending_tick >= 0,
+		"material_pending":_remove_requested, "replacing":false})
+	_notice.text = "Capture frontier: " + str(_capture_status.get("reason", "unknown")) + ". Coupled native responses must be represented; use the separate mechanical bench for supported reconstruction."
+
 func evaluation_status() -> Dictionary:
 	var values: PackedFloat64Array = _publication.get("states", PackedFloat64Array())
 	var ids: PackedInt64Array = _publication.get("body_ids", PackedInt64Array())
@@ -512,10 +566,13 @@ func evaluation_status() -> Dictionary:
 		"publication_us":_publication_us, "replacement_us":_replacement_us,
 		"replacements":_replacements, "stale_refusals":_stale_refusals,
 		"main_thread_owner":OS.get_thread_caller_id() == OS.get_main_thread_id(),
-		"native_workers":1, "worker_relationship":"independent native and Rapier pools",
+		"native_workers":int(_world.get_worker_threads()) if _world != null else 0, "worker_relationship":"independent native and Rapier pools",
+		"query_diagnostics":_query_status.duplicate(true), "capture_frontier":_capture_status.duplicate(true),
+		"command_status":_session.command_status() if _session != null else {},
 		"paused":_paused, "total_steps":_total_steps,
 		"timing":{"window":360, "step_samples":_step_samples.size(), "frame_samples":_frame_samples.size(),
 			"coupled_step_p50_us":_sample_tail(_step_samples, 0.5), "coupled_step_p95_us":_sample_tail(_step_samples, 0.95),
+			"coupled_step_p99_us":_sample_tail(_step_samples, 0.99), "frame_p99_us":_sample_tail(_frame_samples, 0.99),
 			"coupled_step_max_us":_sample_tail(_step_samples, 1.0), "frame_p95_us":_sample_tail(_frame_samples, 0.95),
 			"frame_max_us":_sample_tail(_frame_samples, 1.0),
 			"scope":"step includes owner, native and diagnostics; excludes cell texture refresh/render. Frame is wall time between process callbacks.",
@@ -589,10 +646,11 @@ func _update_status() -> void:
 	_status.text = "Generation %d    Physics / native ticks %d / %d    Bodies %d    Joints %d    Terrain queue %d    Late commands refused %d" % [
 		_session.generation(), _session.manual_step_count(), int(_world.get_tick_index()), _count, _joints.size(),
 		_session.pending_hard_surface_chunks(), _stale_refusals]
-	_metrics.text = "Step p95 / max %.2f / %.2f ms    Frame p95 / max %.2f / %.2f ms    Publish %.2f ms    Replace %.2f ms\nSleeping %d    Contact reports %d (cap 8/body)    Pin error / max %.3f / %.3f px    Records %d / 6" % [
-		_sample_tail(_step_samples, 0.95) / 1000.0, _sample_tail(_step_samples, 1.0) / 1000.0,
+	_metrics.text = "Step p50 / p95 / p99 / max %.2f / %.2f / %.2f / %.2f ms    Frame p95 / max %.2f / %.2f ms    Publish %.2f ms\nNative workers %d    Sleeping %d    Contact reports %d (cap 8/body)    Pin error / max %.3f / %.3f px    Records %d / 6" % [
+		_sample_tail(_step_samples, 0.5) / 1000.0, _sample_tail(_step_samples, 0.95) / 1000.0,
+		_sample_tail(_step_samples, 0.99) / 1000.0, _sample_tail(_step_samples, 1.0) / 1000.0,
 		_sample_tail(_frame_samples, 0.95) / 1000.0, _sample_tail(_frame_samples, 1.0) / 1000.0,
-		_publication_us / 1000.0, _replacement_us / 1000.0, _sleeping_count, _contacts, _joint_error, _joint_error_max, _case_observations.size()]
+		_publication_us / 1000.0, int(_world.get_worker_threads()), _sleeping_count, _contacts, _joint_error, _joint_error_max, _case_observations.size()]
 
 func _draw_cohort(values: PackedFloat64Array, origin: Vector2, zoom: float) -> void:
 	for offset: int in range(0, values.size(), Session.OBSERVATION_STRIDE):
