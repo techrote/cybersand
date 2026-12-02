@@ -104,7 +104,7 @@ and acknowledged native placement remain ordinary host responsibilities.
 ## Ordinary application qualification
 
 `godot/tests/pixelflyers/test_airframe_coupled_destruction.gd` exercises the actual
-launcher, Main, cellular worker and coupled Rapier host. Its three matched cases
+launcher, Main, cellular worker and coupled Rapier host. Its four matched cases
 cover an observed native-wall contact changing real aircraft cells, installed
 mass and inertia; refused native placement retained across owner reconstruction
 and subsequently acknowledged after explicitly accounted obstruction clearance;
@@ -114,6 +114,11 @@ velocities against the pre-separation translational and angular motion, then run
 both owners for another 48 coupled steps. Material planes are copied through the
 existing worker mailbox, with retry if an acknowledgement changes custody while
 the copy is in progress. The test never accesses the mutable World directly.
+The final course carries an admitted engine child through two separately observed
+damage-causing contacts and ordinary geometry replacements, checking its reduced
+mass, finite continuing motion and complete per-material custody. The course
+contains both native terrain and the surviving parent; its application history
+does not classify the collider for each contact.
 
 These fixtures disable gravity and aerodynamic loading to attribute the measured
 effects to actual contact, structural reconstruction and transfer. They complement

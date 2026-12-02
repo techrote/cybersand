@@ -206,13 +206,69 @@ func refused_native_return() -> bool:
 		"scope":"Four real native parcels initially target an occupied Stone seam, remain source-owned across retained-World reconstruction, then return after a bounded worker command clears the obstruction. Four intentionally erased Stone cells are separately accounted. No synthetic acknowledgement or direct mutable-World access."})
 	return failures.is_empty()
 
+func continuing_fragment_impacts() -> bool:
+	print("PIXELFLYERS_COUPLED_DESTRUCTION_STAGE continuing fragment impacts")
+	var candidate := _new_case(Vector2(100,100),Vector2(180,100),0.35,[[256,0,2,300,58],[0,300,512,2,58]])
+	if not await _install_case(candidate,"coherent fragment second-impact course"): return false
+	if not await edit("cut_engine") or not await edit("fragment"): return false
+	if not check(ui.applied.actors.size()==2,"second-impact course admits one coherent engine child"): return false
+	var fragment_id: int = ui.applied.actors[1].id
+	var before: Dictionary = host.physical_actor_session.capture_aircraft_state(fragment_id)
+	var before_body: Dictionary = ui.body_state(fragment_id).duplicate(true)
+	var before_ledger: Dictionary = await material_ledger("before continuing fragment impacts")
+	if before_ledger.is_empty(): return false
+	var history_begin: int = ui.pixel_flight.damage_history.size()
+	var contact_records: Array = []
+	var observed_history := history_begin
+	var initial_epoch: int = host._physical_epoch
+	if not check(ui.toggle_pause(),"fly coherent child through the ordinary contact course"): return false
+	var deadline := Time.get_ticks_msec()+30000
+	while Time.get_ticks_msec()<deadline:
+		if ui.pixel_flight.damage_history.size()>observed_history:
+			for receipt: Dictionary in ui.pixel_flight.damage_history.slice(observed_history):
+				if int(receipt.get("instance_id",-1))!=fragment_id or int(receipt.get("changed_cells",0))<=0: continue
+				contact_records.append({"receipt":receipt.duplicate(true),"epoch":host._physical_epoch,
+					"body_at_admission":ui.body_state(fragment_id).duplicate(true)})
+			observed_history = ui.pixel_flight.damage_history.size()
+		if contact_records.size()>=2 and ready(): break
+		if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty(): break
+		await process_frame
+	if not check(contact_records.size()>=2,"admitted coherent child produces two actual damage-causing contacts"):
+		coupled_stages.append({"stage":"fragment_second_impact_failure","contacts":contact_records,
+			"history":ui.pixel_flight.damage_history.slice(history_begin),"body":ui.body_state(fragment_id)})
+		return false
+	if not await pause(): return false
+	var after: Dictionary = host.physical_actor_session.capture_aircraft_state(fragment_id)
+	var after_body: Dictionary = ui.body_state(fragment_id).duplicate(true)
+	var after_ledger: Dictionary = await material_ledger("after continuing fragment impacts")
+	if after_ledger.is_empty(): return false
+	var initial_cells := 0
+	var remaining_cells := 0
+	for material: int in before.structure.cells:
+		if material!=0: initial_cells += 1
+	for material: int in after.structure.cells:
+		if material!=0: remaining_cells += 1
+	check(remaining_cells>0 and remaining_cells<initial_cells,"repeated damage retains a valid nonempty coherent owner")
+	check(float(after_body.mass)<float(before_body.mass),"second-impact child geometry installs its reduced physical mass")
+	check(int(after.structure.revision)>int(before.structure.revision),"continued fragment damage advances authoritative geometry revisions")
+	check(host._physical_epoch>initial_epoch and Vector2(after_body.position).distance_to(Vector2(before_body.position))>20.0,
+		"coherent child traverses native environment across real owner replacements")
+	check(before_ledger.total==after_ledger.total,"two fragment impacts preserve all native/body/outbox material identities")
+	check(Vector2(after_body.linear_velocity).is_finite() and is_finite(float(after_body.angular_velocity)),"twice-damaged child remains physically finite")
+	coupled_stages.append({"stage":"ordinary_continuing_fragment_impacts","fragment_id":fragment_id,
+		"before_body":before_body,"after_body":after_body,"initial_cells":initial_cells,"remaining_cells":remaining_cells,
+		"contacts":contact_records,"ledger_before":before_ledger,"ledger_after":after_ledger,
+		"scope":"A reserved native engine child continues in an ordinary coupled course containing native walls and its surviving parent. Two separately admitted measured impulses change its authoritative material and physical geometry through ordinary host reconstruction. This fixture does not classify each contact collider; no test-authored contact or postlaunch body mutation."})
+	return failures.is_empty()
+
 func run() -> void:
 	started_usec = Time.get_ticks_usec()
 	native_sha256_start = FileAccess.get_sha256(native_path())
 	root.size = Vector2i(1920,1080)
 	root.gui_embed_subwindows = true
 	if await launcher():
-		if await ordinary_impact() and await refused_native_return(): await reserved_separation()
+		if "--fragment-impact-only" in OS.get_cmdline_user_args(): await continuing_fragment_impacts()
+		elif await ordinary_impact() and await refused_native_return() and await reserved_separation(): await continuing_fragment_impacts()
 	await finish()
 
 func finish() -> void:
