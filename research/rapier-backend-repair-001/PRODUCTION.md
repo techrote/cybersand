@@ -139,3 +139,57 @@ For repeated local source-exact builds, `build.py --target-cache PATH` can reuse
 Cargo's compilation cache. Source and final artifact directories must still be
 new; all source, dependency-lock, patch, engine, core and join checks still run.
 The cache is not a runtime artifact and cannot replace a build receipt.
+
+## Shared geometry and repeated World retirement
+
+`core_lifetime.py` compiles a separate executable using the already-built addon's
+exact dependency graph, patched selected core, compiler, and release settings.
+Its 12 World lifetimes cover shared compound primitives, disabled colliders,
+replacement, ordinary detachment, body-generation reuse, prepared but unadmitted
+colliders, a cloned collider observation, and retirement. Weak references verify
+that geometry payloads remain alive while a legitimate observation owns them
+and are released after their final owner retires. Six deliberate retained-owner
+controls detect live geometry even with zero registered body/collider rows.
+
+This is a scoped raw-core ownership witness. It is separate from actual Godot
+addon ownership tests and from host RSS. The selected Parry constructor rejects
+arbitrary nested composite shapes; applications must admit supported primitive
+compound children or separate body shape slots. The fixture does not fabricate
+support for nested composites or simulate an actual out-of-memory failure.
+
+```sh
+python3 research/rapier-backend-repair-001/core_lifetime.py \
+  --workspace BUILD --backend BACKEND --godot GODOT --output CORE_LIFETIME
+```
+
+Pass the same `--target-cache PATH` if the original build used one. The runner
+checks exact source and dependency identities before compilation, requires a
+complete positive/retained-owner census, and verifies that the probe did not
+change the runtime library or lock. This executable is not shipped as Godot.
+
+`tools/rapier_backend_resource/production_churn.py` runs the original #856
+`churn.gd` and `monitor.py` unchanged against the qualified cumulative backend
+and the exact production candidate in ABBA order. Its default eight processes
+cover 192 World lifetimes and 122,880 admitted body lifetimes at populations 256
+and 1,024. Every World has live, refreshed, and retired observation phases;
+immediate and integrated query footprints and complete retirement are required.
+
+```sh
+python3 tools/rapier_backend_resource/production_churn.py \
+  --godot GODOT --baseline CUMULATIVE_LIBRARY --candidate BACKEND \
+  --expected-build-source SOURCE_SHA --workers 4 --output RESOURCE
+```
+
+The runner verifies the original artifact hashes and current build-input blobs
+against the exact build source. The apparatus itself must match its committed
+source. Deliberate input drift must refuse execution. It retains raw process-tree
+RSS, per-thread CPU samples, phase distributions, and post-retirement slopes.
+These descriptive observations have no arbitrary leak threshold and are not
+throughput results; allocator retention and shared-page accounting remain
+possible explanations. Configured or present threads do not establish solver
+participation.
+
+`resource-donor-consumption.json` records the intact completed Linux and Windows
+donor resource campaigns from run 46792623677. Each had 112 instrumented coupled
+processes, 28 paired profiles and 192 additional World lifetimes. Those original
+runtime identities remain distinct from subsequent production repairs.
