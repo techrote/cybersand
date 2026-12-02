@@ -78,6 +78,57 @@ const readable=async()=>{
   await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
 };
 const frame=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+// Deliberately narrow: known opaque sRGB DOM surfaces, not canvas text,
+// anti-aliasing, an OS widget popup or a general WCAG conformance claim.
+const textContrast=async(label,selectors)=>{
+  const result=await page.evaluate(selectors=>{
+    const rgb=value=>{
+      const match=value.match(/^rgba?\(([^)]+)\)$/);
+      if(!match||match[1].includes('%'))throw new Error('Unsupported computed color: '+value);
+      const channels=match[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+      if(channels.length===3)channels.push(1);
+      if(channels.length!==4||channels.some(value=>!Number.isFinite(value)))throw new Error('Invalid computed color: '+value);
+      return channels;
+    };
+    const luminance=channels=>channels.slice(0,3).map(value=>{
+      const s=value/255;return s<=.04045?s/12.92:((s+.055)/1.055)**2.4;
+    }).reduce((sum,value,index)=>sum+value*[.2126,.7152,.0722][index],0);
+    const ratio=(a,b)=>{
+      const x=luminance(a),y=luminance(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+    };
+    const rows=selectors.map(selector=>{
+      const element=document.querySelector(selector);
+      if(!element||![...element.getClientRects()].some(rect=>rect.width>0&&rect.height>0)||element.matches(':disabled'))
+        throw new Error('Contrast target is missing, hidden or disabled: '+selector);
+      const style=getComputedStyle(element),foreground=rgb(style.color);
+      if(style.visibility!=='visible'||!String(element.value||element.textContent||'').trim())
+        throw new Error('Contrast target has no visible text: '+selector);
+      if(element instanceof HTMLInputElement&&element.selectionStart!==element.selectionEnd)
+        throw new Error('Selected input text needs a separate color measurement: '+selector);
+      if(foreground[3]!==1||style.textShadow!=='none')throw new Error('Unsupported text effect: '+selector);
+      let background=null,backgroundOwner=null;
+      for(let node=element;node;node=node.parentElement){
+        const layer=getComputedStyle(node);
+        if(Number(layer.opacity)!==1||layer.filter!=='none'||layer.mixBlendMode!=='normal')
+          throw new Error('Unsupported compositing layer: '+selector);
+        if(background)continue;
+        if(layer.backgroundImage!=='none')throw new Error('Unsupported background image: '+selector);
+        const color=rgb(layer.backgroundColor);
+        if(color[3]!==0&&color[3]!==1)throw new Error('Unsupported translucent background: '+selector);
+        if(color[3]===1){background=color;backgroundOwner=node.id||node.tagName.toLowerCase();}
+      }
+      if(!background)throw new Error('No declared opaque background: '+selector);
+      return{selector,foreground:style.color,background_rgb:background.slice(0,3),background_owner:backgroundOwner,
+        ratio:ratio(foreground,background),font_px:parseFloat(style.fontSize),font_weight:style.fontWeight};
+    });
+    return{rows,reference_black_white:ratio([0,0,0],[255,255,255]),reference_same_color:ratio([17,30,39],[17,30,39])};
+  },selectors);
+  const detail={label,threshold:4.5,minimum_ratio:Math.min(...result.rows.map(row=>row.ratio)),...result,
+    scope:'Unrounded specified sRGB text/background contrast on named normal-theme DOM surfaces with unselected text. This is not an occlusion/onscreen-placement check. Disabled controls, native canvas, platform popups and physical readability are outside this measurement.',
+    reference:'https://www.w3.org/TR/WCAG22/#dfn-relative-luminance'};
+  check('normal-theme-text-contrast-'+label,result.rows.length===selectors.length&&
+    result.reference_black_white===21&&result.reference_same_color===1&&result.rows.every(row=>row.ratio>=4.5),detail);
+};
 const focusPixels=async(bytes,rect,color,windowSize)=>{
   const witness=await page.evaluate(async({image,rect,color,windowSize})=>{
     const data=Uint8Array.from(atob(image),character=>character.charCodeAt(0));
@@ -107,6 +158,30 @@ try{
   report.browser_version=browser.version();
   let context=await browser.newContext({viewport:{width:960,height:700}});
   page=errors(await context.newPage());page.setDefaultTimeout(10000);
+  await page.goto(url);await page.waitForFunction(()=>window.fixtureReady);
+  await textContrast('closed-toolbar',['#cybersand-ux-profile','#cybersand-ux-storage',
+    '#cybersand-ux-focus','#cybersand-ux-open']);
+  await open();
+  await textContrast('display',['#cybersand-ux-title','#cybersand-ux-tab-display','#cybersand-ux-tab-files',
+    '#cybersand-ux-launch-heading','#cybersand-ux-launch-detail','#cybersand-ux-scale',
+    '#cybersand-ux-display-note','#cybersand-ux-touch-note']);
+  await page.locator('#cybersand-ux-close').hover();
+  await textContrast('hovered-control',['#cybersand-ux-close']);
+  await open('files');
+  await textContrast('files-and-recovery',['.cyux-files-staged','.cyux-files-instructions',
+    '.cyux-files-recovery-title','.cyux-files-recovery']);
+  await open('share');
+  await page.locator('#cybersand-ux-make-link').click();
+  await page.locator('#cybersand-ux-share-link').evaluate(input=>{input.setSelectionRange(0,0);input.blur();});
+  await textContrast('share-preview',['#cybersand-ux-share-title','#cybersand-ux-make-link',
+    '#cybersand-ux-share-link','#cybersand-ux-link-detail']);
+  await open('about');
+  await page.locator('#cybersand-ux-capabilities summary').click();
+  await textContrast('about',['#cybersand-ux-pane-about .cybersand-ux-muted',
+    '#cybersand-ux-capabilities summary','#cybersand-ux-capabilities dt','#cybersand-ux-capabilities dd']);
+  await page.evaluate(()=>document.getElementById('cybersand-ux-lab').dispatchEvent(new CustomEvent('cybersand-ux-download-requested')));
+  await textContrast('notification',['#cybersand-ux-notice']);
+  // Restore the original fresh-fixture precondition for the focus/input cases.
   await page.goto(url);await page.waitForFunction(()=>window.fixtureReady);
   check('ordinary-canvas-keeps-owner-accessible-name',await page.locator('canvas').getAttribute('aria-label')==='CyberSand simulation canvas');
   await readable();await frame();

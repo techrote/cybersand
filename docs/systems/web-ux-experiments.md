@@ -127,6 +127,16 @@ physical tablet support nor desktop-equivalent mobile authoring.
 See the [display/input experiment](../research/web-ux-experiments-001/display-input.md)
 for executed cases and remaining ergonomic gates.
 
+The browser controls expose labels, keyboard tab navigation and a focus border
+that stays visible inside the clipped canvas viewport. The styles support
+forced colors and reduced motion. The accessibility fixture measures 26 named
+normal-theme text/background pairs against the
+[WCAG sRGB contrast formula](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance),
+using an unrounded 4.5:1 threshold. This is a specified-color check for opaque
+DOM surfaces and unselected text. It does not measure native-canvas text,
+screen-reader behavior, occlusion, monitor quality or whole-application
+accessibility conformance.
+
 ## Files, save acknowledgement and reload recovery
 
 The file inbox stages one opaque, nonempty file of at most 64 MiB. It accepts
@@ -182,6 +192,16 @@ opening an extracted HTML file through `file://` is not a supported launch.
 Keep that server running and retain the evaluator beside native checkpoints
 that depend on its runtime. A page once loaded from a remote host is not a
 verified offline package. The status panel does not independently verify files.
+
+The separate `resident-offline` qualification route tests an already loaded,
+source-identified native session under browser-context offline emulation. It
+requires a unique uncached HTTP request to fail, then uses the original controls
+for a new world, paint, play/pause and an authored download. It attempts online
+restoration even after a failure and compares the complete release identity
+before the ordinary warm reload. This route does not qualify cold offline
+startup, a PWA, unrestricted network isolation or an operating-system
+disconnection. Its actual platform results belong to the source-bound lane
+record; the existence of the test is not a support claim.
 
 **No PWA or service worker is installed.** The opt-in bootstrap refuses engine
 startup when an existing controlling worker is present or worker ownership

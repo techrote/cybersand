@@ -142,6 +142,44 @@
         "../tools/web/ux_app_scenario.mjs"
       ],
       "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-DELAYED-READINESS",
+      "query": "CyberSand has not reported readiness after 30 seconds. Does the Web UX notice mean loading is continuing or startup has failed, and what should I check?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "One informational deadline points to the original startup message and Web tools About diagnostics; it does not poll, reload, force a dialog, infer native readiness or promise continuing progress.",
+        "Observed readiness clears only the owned startup notice and preserves a separate download notice. An observed native refusal retains the existing failure priority.",
+        "Readiness, refusal or destruction cancels the pending deadline. Loading and native readiness never acknowledge a profile save.",
+        "The controlled-clock generated-shell fixture qualifies notice lifecycle, not native startup speed or recovery from a failed engine."
+      ],
+      "sources": [
+        "../tools/web/ux_lab.mjs",
+        "../tools/web/test_ux_lab_dom.mjs"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-RESIDENT-OFFLINE-SCOPE",
+      "query": "What does the CyberSand resident-offline experiment prove, and does it qualify a cold offline start, PWA installation or an operating-system disconnection?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "The route starts with an already loaded source-identified native application and uses explicit browser-context offline emulation.",
+        "It requires one unique uncached same-origin HTTP request to fail, then uses original controls for a new world, paint, play/pause and an authored download.",
+        "Online restoration is attempted even after failure. The complete release identity is checked before the ordinary warm reload.",
+        "Cold offline startup, PWA installability, general network isolation, operating-system disconnection and durable owner-disk saving are outside this route.",
+        "Actual browser/profile results require their own exact source, sealed package and harness receipts; a fixture or test implementation is not native support."
+      ],
+      "sources": [
+        "../tools/web/resident_offline_scenario.mjs",
+        "../tools/web/browser_smoke.mjs",
+        "research/web-ux-experiments-001/offline-share.md"
+      ],
+      "revision_sensitive": true
     }
   ],
   "last_extended_date": "2026-12-02"
