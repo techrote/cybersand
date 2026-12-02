@@ -87,6 +87,9 @@ def verify_build(root, manifest_path, expected_source, godot):
     require(m.get("source_sha") == expected_source, "Backend build-source mismatch")
     variant = m.get("variant")
     require(variant in VARIANTS, "Unsupported backend variant")
+    build_tree = git(root, "rev-parse", expected_source + "^{tree}")
+    if "source_tree" in m or variant == "production-repair":
+        require(m.get("source_tree") == build_tree, "Backend build tree mismatch")
     platform = "windows" if sys.platform == "win32" else "linux" if sys.platform.startswith("linux") else "unsupported"
     require(m.get("platform") == platform and platform != "unsupported", "Backend platform mismatch")
     require(type(m.get("join_regression_exit")) is int and m["join_regression_exit"] == 0, "Cooperative join was not successfully qualified")
@@ -123,7 +126,8 @@ def verify_build(root, manifest_path, expected_source, godot):
         require(m.get("production_applicability_sha256") == inputs[APPARATUS + "/production-applicability.json"], "Production applicability hash")
         require(m.get("core_probe_variant") == "boundary-repair", "Production backend must retain unchanged corrected-core oracle")
         results = m.get("production_addon_result_sha256")
-        require(isinstance(results, dict) and bool(results) and all(isinstance(x, str) and SHA256.fullmatch(x) for x in results.values()), "Production result hashes missing")
+        require(isinstance(results, dict) and set(results) == set(production["addon_sources"])
+                and all(isinstance(x, str) and SHA256.fullmatch(x) for x in results.values()), "Production result hashes missing")
     name = "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if platform == "windows" else "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
     library = manifest_path.parent / name
     artifacts = m.get("artifacts", {})
@@ -136,7 +140,7 @@ def verify_build(root, manifest_path, expected_source, godot):
     require(library.stat().st_size > 1024, "Backend artifact is incomplete or a pointer")
     return {"schema": "cybersand.rapier-production.runtime-admission.v1", "candidate_source": candidate,
             "candidate_tree": git(root, "rev-parse", "HEAD^{tree}"), "backend_build_source": expected_source,
-            "backend_build_tree": git(root, "rev-parse", expected_source + "^{tree}"),
+            "backend_build_tree": build_tree,
             "backend_input_sha256": inputs, "variant": variant, "platform": platform,
             "manifest_sha256": digest(manifest_path), "manifest": m,
             "runtime_path": "addons/godot-rapier2d/bin/" + name,

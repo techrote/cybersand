@@ -94,6 +94,15 @@ class AdmissionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Build artifact mismatch"):
             self.verify()
 
+    def test_declared_backend_tree_must_match_exact_source(self):
+        self.manifest["source_tree"] = "0" * 40
+        self.write_manifest()
+        with self.assertRaisesRegex(ValueError, "Backend build tree mismatch"):
+            self.verify()
+        self.manifest["source_tree"] = self.git("rev-parse", "HEAD^{tree}")
+        self.write_manifest()
+        self.assertEqual(self.verify()["backend_build_tree"], self.manifest["source_tree"])
+
     def test_uncommitted_backend_input_refused(self):
         (self.root / candidate.APPARATUS / "build.py").write_text("changed builder\n")
         with self.assertRaisesRegex(ValueError, "Uncommitted backend"):
