@@ -523,6 +523,75 @@ original audit retention. Its result is pending. It is a provider regression,
 separate from the new actual browser Cancel/prepare/download route.
 
 
+## 2 December 2026 first continuation recovery campaign and harness corrections
+
+The first continuation campaign is
+[46798541098, attempt 1](https://github.com/techrote/cybersand/actions/runs/46798541098),
+at source `d698dc5d9aca994ac19d88101938ae708d97c9f3`, tree
+`f6ba692b982be250424e24f0b30d4ba54e22ac5b`. Its recovery results are separate
+from the additional file-family and Art panel follow-on above.
+
+All four **persistent-backup** cells passed 36 checks, including seven recovery
+UX assertions per cell. The original downloaded archive hashes, package
+`build_info`, all three imported native checkpoint records, and unchanged
+default-profile records were independently joined to their sealed packages.
+The original artifacts are Chromium Compatibility
+[15566041914](https://github.com/techrote/cybersand/actions/runs/46798541098/artifacts/15566041914),
+Chromium Threaded
+[15565922878](https://github.com/techrote/cybersand/actions/runs/46798541098/artifacts/15565922878),
+Windows Firefox Compatibility
+[15566146206](https://github.com/techrote/cybersand/actions/runs/46798541098/artifacts/15566146206),
+and Windows Firefox Threaded
+[15564619329](https://github.com/techrote/cybersand/actions/runs/46798541098/artifacts/15564619329).
+Both Chromium reports have no console errors. Each Firefox report retains 26
+exact `InvalidStateError: Navigated away from page` messages during intentional
+reload; these are narrowly classified teardown messages, not a claim of an
+empty console. All four reports have no page exceptions.
+
+The new pre-acknowledgement route exposed an incorrect harness expectation.
+Chromium Compatibility
+[15566316409](https://github.com/techrote/cybersand/actions/runs/46798541098/artifacts/15566316409)
+and Windows Firefox Compatibility
+[15564984205](https://github.com/techrote/cybersand/actions/runs/46798541098/artifacts/15564984205)
+each recorded 45 positive checks and then failed the 46th: the held committed
+manifest was revision 11, but the reopened application reported revision 13.
+Both original failure reports retain the same session/runtime identity and all
+three exact committed native SHA, physical hash and completed-tick records.
+These original runs remain **failed**.
+
+Source tracing explains the precise transition. The existing
+`persistent_areas_controller.gd::_open_profile()` calls `_restore_target()`;
+startup first publishes the validated candidate, then publishes its active
+selection before reporting ready. Those are two actual atomic publications.
+The harness correction requires exactly committed revision **plus two**, equal
+manifest/status revisions, the same session/runtime/selection, an `open`
+operation with no catch-up debt or executed catch-up ticks, and the same native
+checkpoint frontier. The three separate exact native-record comparisons remain
+unchanged. No production storage, validator or controller behavior is changed.
+
+Windows Firefox Threaded
+[15565033887](https://github.com/techrote/cybersand/actions/runs/46798541098/artifacts/15565033887)
+recorded nine positive checks, then timed out after 120 seconds waiting for the
+second tab's launcher. Its original report has no contender console, page-error
+or failed-request evidence, but did not capture that tab's launch state. The
+route now explicitly activates the new tab with the documented
+[Playwright `bringToFront()` operation](https://playwright.dev/docs/api/class-page#page-bring-to-front)
+and records bounded visibility, focus, document readiness, bootstrap refusal and
+application-launch observations. The deadline is unchanged. Missing activation
+was a source-level harness gap; the original report does not establish that it
+was the sole cause of the timeout. Fresh runtime qualification is required.
+
+Original artifact ZIPs, API metadata, digest-checked custody receipts and decoded
+failure job logs are retained under
+`continuation-20261202/hosted/46798541098/` outside the source repository.
+Extracting the Chromium Compatibility backup briefly exhausted local scratch
+space; only that incomplete extracted duplicate was removed. Its complete
+API-digest-verified ZIP remained intact and was inspected directly. This event
+does not replace or erase the earlier lost-`/tmp` custody disclosure. Local
+syntax, nine Files unit checks and whitespace checks passed for the corrected
+harness; these are source checks, not new exported-application results. The
+Threaded Chromium adversarial cell was still pending at this checkpoint.
+
 ## Disposition and selective adoption
 
 **PROMOTE candidate:** request-only download wording, explicit two-tab guidance,

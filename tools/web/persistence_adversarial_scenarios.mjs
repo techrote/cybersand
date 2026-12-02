@@ -185,8 +185,39 @@ export async function runPersistenceAdversarialScenarios({
   for (const key of ['web_native_test', 'web_residency_test', 'web_memory_test'])
     contenderUrl.searchParams.delete(key);
   setPhase('persistent-contending-tab');
-  await contender.goto(contenderUrl.toString(), {waitUntil: 'load', timeout: bound()});
-  await launcher(contender);
+  report.contender_launch = {activated: false, observations: []};
+  const observeContenderLaunch = async label => {
+    let timer;
+    try {
+      const state = await Promise.race([
+        contender.evaluate(() => ({ready_state: document.readyState,
+          visibility: document.visibilityState, focused: document.hasFocus(),
+          scene: window.cybersand?.scene || null,
+          process_frames: window.cybersand?.process_frames ?? null,
+          native_available: window.cybersand?.capabilities?.native_available ?? null,
+          bootstrap_refusal: String(window.CyberSandUXBootstrap?.refusal || '').slice(0,512),
+          visible_text: String(document.body?.innerText || '').slice(0,1024)})),
+        new Promise((_,reject) => { timer = setTimeout(() =>
+          reject(new Error('Contender launch diagnostic exceeded its five-second bound.')),bound(5000)); }),
+      ]);
+      report.contender_launch.observations.push({label,elapsed_ms:performance.now()-begun,...state});
+    } catch (error) {
+      report.contender_launch.observations.push({label,error:String(error).slice(0,1024)});
+    } finally { clearTimeout(timer); }
+  };
+  try {
+    // Headed multi-tab runs must explicitly activate the tab whose native
+    // launcher is awaited. A new Page alone does not assert that it is visible.
+    await contender.bringToFront();
+    report.contender_launch.activated = true;
+    await contender.goto(contenderUrl.toString(), {waitUntil: 'load', timeout: bound()});
+    await observeContenderLaunch('navigated');
+    await launcher(contender);
+    await observeContenderLaunch('launcher-ready');
+  } catch (error) {
+    await observeContenderLaunch('launcher-failed');
+    throw error;
+  }
   await uxRecovery(contender, 'contender-lab-mounted', 'session');
   await clickControl(/^Persistent areas/, contender);
   await terminal(contender);
@@ -363,14 +394,25 @@ export async function runPersistenceAdversarialScenarios({
   await terminal(page);
   await setPaused(true,page);
   const recovered=await snapshot('pre-ack-native-profile-reopened',page);
+  // Original _restore_target startup publishes the validated candidate, then
+  // its active selection. Both are real atomic commits before readiness; they
+  // advance metadata by exactly two without changing these checkpoint bytes.
+  const expectedRestoredRevision=committed.manifest.revision+2;
+  const restoreOperation=recovered.persistent_areas.operation;
   check('pre-ack-reopen-accepts-complete-committed-manifest-through-original-loader',
     recovered.persistent_areas.ready&&!recovered.persistent_areas.quarantined&&
-    recovered.persistent_areas.durable_generation===committed.manifest.revision&&
+    recovered.persistent_areas.durable_generation===expectedRestoredRevision&&
+    recovered.persistent_manifest.revision===expectedRestoredRevision&&
     recovered.persistent_areas.session_id===committed.manifest.session_id&&
+    recovered.persistent_manifest.active_area===committed.manifest.active_area&&
     recovered.persistent_manifest.compatibility===committed.manifest.compatibility&&
+    restoreOperation?.kind==='open'&&restoreOperation.native_ticks_executed===0&&
+    restoreOperation.plan_source_debt_ticks===0&&
+    restoreOperation.plan_source_native_tick===committed.areas[committed.manifest.active_area].record.completed_tick&&
     !recovered.native.failed,
     {restored_generation:recovered.persistent_areas.durable_generation,
-      committed_manifest:committed.manifest});
+      committed_manifest:committed.manifest,expected_restored_revision:expectedRestoredRevision,
+      startup_publications:['validated-candidate','active-selection'],restore_operation:restoreOperation});
   for(const id of ['a','b','c']){
     const before=committed.areas[id].record,after=retained(recovered)[id];
     check('pre-ack-reload-preserves-exact-committed-native-checkpoint-'+id,
