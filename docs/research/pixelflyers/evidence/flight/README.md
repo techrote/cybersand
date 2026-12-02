@@ -85,6 +85,20 @@ endpoints compare exactly unchanged. This qualifies the discrete isolated-drag
 defect and its correction without changing catalogue coefficients or loosening
 existing acceptance thresholds.
 
+The [ordinary glider-launch receipt](aerogenesis-002-ordinary-glider-launch.json)
+adds the actual production CLI, full 8192×1024 Thermal Frontier and ordinary
+native/Rapier host. Its 1,715 checks pass against fourteen source files and
+engine/native/Rapier hashes that remain unchanged during execution. The stock
+ZEPHYR travels 785.31 cells in the first 360 physical steps, encounters rising
+air reaching −42.10 cells/s, and retains its material structure. Its engine and
+translational assistance remain zero. Live owner controls then run 120 steps
+at half assistance and 60 in manual; the common weather clock reaches nine
+seconds and both production-launch and focused-headless owners fully retire.
+The source-hash overlay uses the principal integration worktree and its same
+GCC14 development native build; this is not a final hosted exact-commit or
+physical Windows acceptance claim. The 31.72-second elapsed run includes two
+launcher constructions and teardown, not a rendering-FPS measurement.
+
 ## Helper invariants
 
 [Force and atmosphere results](force-and-atmosphere-results.json) record 7,264

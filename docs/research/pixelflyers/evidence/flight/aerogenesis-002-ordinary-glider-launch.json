@@ -1,0 +1,390 @@
+{
+	"checks": 1715,
+	"diagnostics": [],
+	"engine": "4.7-stable (official)",
+	"failures": [],
+	"identity_end": {
+		"engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+		"native_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+		"rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+		"source_files_sha256": {
+			"/workspace/scratch/98a0b9af7268/alpha/godot/tests/pixelflyers/test_glider_launch.gd": "f534ce96f5b0bf893f4900a615177110f8c4aa9528f3a02d5df61f9dbc94c28d",
+			"res://scripts/feature_launcher.gd": "e84426c969393cc457c54b845be1f0d459dca3ad5b3aacf02953b4ae02d3cdc4",
+			"res://scripts/main.gd": "54b532b6295e9cf41a0025216ce07d3bd7650de26e96bf61561b1ac6e687ead1",
+			"res://scripts/physical_actor_session.gd": "93ad80ed616db1c902aca1501f6e92b2c8c0a7088195e8fa27df4d79eb90b5d3",
+			"res://scripts/pixelflyers/aircraft_rig.gd": "63cf23fc468dc6b8dbedea345f91bbf5090213233466a5f4f2423c644e4891a4",
+			"res://scripts/pixelflyers/atmosphere.gd": "169ca57d9e548dfe3a7955834baa3ca524bb1c0bd9847916f0b83ddedb01ca1f",
+			"res://scripts/pixelflyers/atmosphere_runtime.gd": "644949c299a31db860260802c76b39624ff9a85da66806f2886ab18e676a2d42",
+			"res://scripts/pixelflyers/catalogue.gd": "636fcc9630a51e538509ab400adcf745160a051b80ea78d9d1e1c952978c7f09",
+			"res://scripts/pixelflyers/environments.gd": "77d3a49895e66307a74f9e7906ffefc1dd72cd8769fa818ce0f1acdd57aa1e6f",
+			"res://scripts/pixelflyers/flight_lab_panel.gd": "5fa9fa5d1482faafe57245d3e228aa35d3e7057caf86897bc8e3791b1c5a4452",
+			"res://scripts/pixelflyers/flight_model.gd": "403cffd3296a43c6968357fbf75a5b2ba78630017184dd725800277ba0b226e9",
+			"res://scripts/pixelflyers/workbench_flight.gd": "d3bf0ce49ac4c864fa8d707a845b1b0a743d8fe283131501b77c0871e2897509",
+			"res://scripts/shared_workbench.gd": "31b0a2b800cb17547cbd2a8271db6c413d009909db83253645e6f3dae1ef1ca6",
+			"res://tests/pixelflyers/test_flight_workbench.gd": "ff8482b5ec5e3f230a3854cc101431c0251ac82904dc6a40fa729c8c3013cfaa"
+		}
+	},
+	"identity_start": {
+		"engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+		"native_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+		"rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+		"source_files_sha256": {
+			"/workspace/scratch/98a0b9af7268/alpha/godot/tests/pixelflyers/test_glider_launch.gd": "f534ce96f5b0bf893f4900a615177110f8c4aa9528f3a02d5df61f9dbc94c28d",
+			"res://scripts/feature_launcher.gd": "e84426c969393cc457c54b845be1f0d459dca3ad5b3aacf02953b4ae02d3cdc4",
+			"res://scripts/main.gd": "54b532b6295e9cf41a0025216ce07d3bd7650de26e96bf61561b1ac6e687ead1",
+			"res://scripts/physical_actor_session.gd": "93ad80ed616db1c902aca1501f6e92b2c8c0a7088195e8fa27df4d79eb90b5d3",
+			"res://scripts/pixelflyers/aircraft_rig.gd": "63cf23fc468dc6b8dbedea345f91bbf5090213233466a5f4f2423c644e4891a4",
+			"res://scripts/pixelflyers/atmosphere.gd": "169ca57d9e548dfe3a7955834baa3ca524bb1c0bd9847916f0b83ddedb01ca1f",
+			"res://scripts/pixelflyers/atmosphere_runtime.gd": "644949c299a31db860260802c76b39624ff9a85da66806f2886ab18e676a2d42",
+			"res://scripts/pixelflyers/catalogue.gd": "636fcc9630a51e538509ab400adcf745160a051b80ea78d9d1e1c952978c7f09",
+			"res://scripts/pixelflyers/environments.gd": "77d3a49895e66307a74f9e7906ffefc1dd72cd8769fa818ce0f1acdd57aa1e6f",
+			"res://scripts/pixelflyers/flight_lab_panel.gd": "5fa9fa5d1482faafe57245d3e228aa35d3e7057caf86897bc8e3791b1c5a4452",
+			"res://scripts/pixelflyers/flight_model.gd": "403cffd3296a43c6968357fbf75a5b2ba78630017184dd725800277ba0b226e9",
+			"res://scripts/pixelflyers/workbench_flight.gd": "d3bf0ce49ac4c864fa8d707a845b1b0a743d8fe283131501b77c0871e2897509",
+			"res://scripts/shared_workbench.gd": "31b0a2b800cb17547cbd2a8271db6c413d009909db83253645e6f3dae1ef1ca6",
+			"res://tests/pixelflyers/test_flight_workbench.gd": "ff8482b5ec5e3f230a3854cc101431c0251ac82904dc6a40fa729c8c3013cfaa"
+		}
+	},
+	"launches": [
+		{
+			"assistance": "glide",
+			"body": {
+				"angular_velocity": 0.0,
+				"budget": 20.0,
+				"center_of_mass": "(7.052269, -0.090646)",
+				"control_generation": 2,
+				"controller": {},
+				"definition_hash": "",
+				"force_limit": 0.0,
+				"gravity": 155.999992787838,
+				"inertia": 252.961654663086,
+				"instance_id": 1,
+				"linear_velocity": "(140.0, 0.0)",
+				"mass": 1.70000004768372,
+				"model": "pxf_zephyr",
+				"position": "(532.48, 573.44)",
+				"retained_parts": [
+					{
+						"angular_velocity": 0.0,
+						"linear_velocity": "(140.0, 0.0)",
+						"position": "(532.48, 573.44)",
+						"rotation": 0.0
+					}
+				],
+				"rotation": 0.0,
+				"torque_limit": 0.0
+			},
+			"extent": [
+				8192,
+				1024
+			],
+			"label": "production glider launch",
+			"model": "pxf_zephyr",
+			"weather_seconds": 0.0
+		},
+		{
+			"assistance": "glide",
+			"body": {
+				"angular_velocity": 0.0,
+				"budget": 20.0,
+				"center_of_mass": "(7.052269, -0.090646)",
+				"control_generation": 2,
+				"controller": {},
+				"definition_hash": "",
+				"force_limit": 0.0,
+				"gravity": 155.999992787838,
+				"inertia": 252.961654663086,
+				"instance_id": 1,
+				"linear_velocity": "(140.0, 0.0)",
+				"mass": 1.70000004768372,
+				"model": "pxf_zephyr",
+				"position": "(532.48, 573.44)",
+				"retained_parts": [
+					{
+						"angular_velocity": 0.0,
+						"linear_velocity": "(140.0, 0.0)",
+						"position": "(532.48, 573.44)",
+						"rotation": 0.0
+					}
+				],
+				"rotation": 0.0,
+				"torque_limit": 0.0
+			},
+			"extent": [
+				8192,
+				1024
+			],
+			"label": "focused headless glider launch",
+			"model": "pxf_zephyr",
+			"weather_seconds": 0.0
+		}
+	],
+	"native_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+	"native_sha256_start": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+	"passed": true,
+	"scope": "Actual launcher and full 8192x1024 Thermal Frontier, ordinary native World/Rapier, stock ZEPHYR and live assistance controls; only OS focus overridden for headless flight; no rendered or owner physical acceptance claim",
+	"source_commit_declared": "",
+	"stages": [
+		{
+			"assistance": "glide",
+			"assistance_scale": 1.0,
+			"final": "(1317.793, 665.9424)",
+			"initial": "(532.48, 573.44)",
+			"native_steps": 361,
+			"physical_steps": 360,
+			"stage": "stock launch glide",
+			"strongest_updraft": -42.1024131774902,
+			"valid_samples": 359,
+			"wall_seconds": 14.467793,
+			"weather_seconds": 5.99999999999998
+		},
+		{
+			"epoch_after": 1,
+			"epoch_before": 1,
+			"operation": "flight",
+			"retune": true,
+			"stage": "aircraft_edit",
+			"wall_seconds": 0.017417,
+			"world_generation_after": 2,
+			"world_generation_before": 2
+		},
+		{
+			"assistance": "glide",
+			"assistance_scale": 0.5,
+			"final": "(1595.373, 744.9759)",
+			"initial": "(1317.793, 665.9424)",
+			"native_steps": 121,
+			"physical_steps": 120,
+			"stage": "half-strength glide",
+			"strongest_updraft": -0.12254061549902,
+			"valid_samples": 119,
+			"wall_seconds": 2.109183,
+			"weather_seconds": 7.99999999999998
+		},
+		{
+			"epoch_after": 1,
+			"epoch_before": 1,
+			"operation": "assistance",
+			"retune": true,
+			"stage": "aircraft_edit",
+			"wall_seconds": 0.024898,
+			"world_generation_after": 2,
+			"world_generation_before": 2
+		},
+		{
+			"assistance": "manual",
+			"assistance_scale": 0.5,
+			"final": "(1745.864, 792.7858)",
+			"initial": "(1595.373, 744.9759)",
+			"native_steps": 61,
+			"physical_steps": 60,
+			"stage": "manual glide",
+			"strongest_updraft": -1.795325756073,
+			"valid_samples": 59,
+			"wall_seconds": 1.058131,
+			"weather_seconds": 9.00000000000003
+		}
+	],
+	"suite": "pixelflyers_ordinary_glider_launch",
+	"trace": [
+		{
+			"assistance": "glide",
+			"body": {
+				"angular_velocity": 0.135043635964394,
+				"budget": 20.0,
+				"center_of_mass": "(7.052269, -0.090646)",
+				"control_generation": 7,
+				"controller": {},
+				"definition_hash": "",
+				"force_limit": 0.0,
+				"gravity": 155.999992787838,
+				"inertia": 252.961654663086,
+				"instance_id": 1,
+				"linear_velocity": "(121.481, 18.92047)",
+				"mass": 1.70000004768372,
+				"model": "pxf_zephyr",
+				"position": "(660.6703, 583.123)",
+				"retained_parts": [
+					{
+						"angular_velocity": 0.135043635964394,
+						"linear_velocity": "(121.481, 18.92047)",
+						"position": "(660.6703, 583.123)",
+						"rotation": 0.138202741742134
+					}
+				],
+				"rotation": 0.138202741742134,
+				"torque_limit": 0.0
+			},
+			"label": "stock launch glide",
+			"lift": "(38.22504, -236.2269)",
+			"tick": 60,
+			"wind": "(14.67442, 0.886487)"
+		},
+		{
+			"assistance": "glide",
+			"body": {
+				"angular_velocity": 0.0153176933526993,
+				"budget": 20.0,
+				"center_of_mass": "(7.052269, -0.090646)",
+				"control_generation": 7,
+				"controller": {},
+				"definition_hash": "",
+				"force_limit": 0.0,
+				"gravity": 155.999992787838,
+				"inertia": 252.961654663086,
+				"instance_id": 1,
+				"linear_velocity": "(133.115, -7.564033)",
+				"mass": 1.70000004768372,
+				"model": "pxf_zephyr",
+				"position": "(786.2822, 592.595)",
+				"retained_parts": [
+					{
+						"angular_velocity": 0.0153176933526993,
+						"linear_velocity": "(133.115, -7.564033)",
+						"position": "(786.2822, 592.595)",
+						"rotation": 0.23159570991993
+					}
+				],
+				"rotation": 0.23159570991993,
+				"torque_limit": 0.0
+			},
+			"label": "stock launch glide",
+			"lift": "(82.44374, -304.593)",
+			"tick": 120,
+			"wind": "(14.36721, -39.30271)"
+		},
+		{
+			"assistance": "glide",
+			"body": {
+				"angular_velocity": -0.0172939244657755,
+				"budget": 20.0,
+				"center_of_mass": "(7.052269, -0.090646)",
+				"control_generation": 7,
+				"controller": {},
+				"definition_hash": "",
+				"force_limit": 0.0,
+				"gravity": 155.999992787838,
+				"inertia": 252.961654663086,
+				"instance_id": 1,
+				"linear_velocity": "(131.6087, 9.427487)",
+				"mass": 1.70000004768372,
+				"model": "pxf_zephyr",
+				"position": "(920.6801, 586.0488)",
+				"retained_parts": [
+					{
+						"angular_velocity": -0.0172939244657755,
+						"linear_velocity": "(131.6087, 9.427487)",
+						"position": "(920.6801, 586.0488)",
+						"rotation": 0.209591880440712
+					}
+				],
+				"rotation": 0.209591880440712,
+				"torque_limit": 0.0
+			},
+			"label": "stock launch glide",
+			"lift": "(32.39381, -168.5668)",
+			"tick": 180,
+			"wind": "(14.0935, -12.24263)"
+		},
+		{
+			"assistance": "glide",
+			"body": {
+				"angular_velocity": 0.014487586915493,
+				"budget": 20.0,
+				"center_of_mass": "(7.052269, -0.090646)",
+				"control_generation": 7,
+				"controller": {},
+				"definition_hash": "",
+				"force_limit": 0.0,
+				"gravity": 155.999992787838,
+				"inertia": 252.961654663086,
+				"instance_id": 1,
+				"linear_velocity": "(130.7656, 28.68062)",
+				"mass": 1.70000004768372,
+				"model": "pxf_zephyr",
+				"position": "(1050.525, 609.9648)",
+				"retained_parts": [
+					{
+						"angular_velocity": 0.014487586915493,
+						"linear_velocity": "(130.7656, 28.68062)",
+						"position": "(1050.525, 609.9648)",
+						"rotation": 0.221840411424637
+					}
+				],
+				"rotation": 0.221840411424637,
+				"torque_limit": 0.0
+			},
+			"label": "stock launch glide",
+			"lift": "(59.32733, -249.5969)",
+			"tick": 240,
+			"wind": "(15.21917, 1.139452)"
+		},
+		{
+			"assistance": "glide",
+			"body": {
+				"angular_velocity": -0.00919333286583424,
+				"budget": 20.0,
+				"center_of_mass": "(7.052269, -0.090646)",
+				"control_generation": 7,
+				"controller": {},
+				"definition_hash": "",
+				"force_limit": 0.0,
+				"gravity": 155.999992787838,
+				"inertia": 252.961654663086,
+				"instance_id": 1,
+				"linear_velocity": "(134.1918, 28.00677)",
+				"mass": 1.70000004768372,
+				"model": "pxf_zephyr",
+				"position": "(1183.189, 638.5909)",
+				"retained_parts": [
+					{
+						"angular_velocity": -0.00919333286583424,
+						"linear_velocity": "(134.1918, 28.00677)",
+						"position": "(1183.189, 638.5909)",
+						"rotation": 0.223056212067604
+					}
+				],
+				"rotation": 0.223056212067604,
+				"torque_limit": 0.0
+			},
+			"label": "stock launch glide",
+			"lift": "(59.97161, -255.4079)",
+			"tick": 300,
+			"wind": "(13.88717, -0.154697)"
+		},
+		{
+			"assistance": "glide",
+			"body": {
+				"angular_velocity": 0.0659298747777939,
+				"budget": 20.0,
+				"center_of_mass": "(7.052269, -0.090646)",
+				"control_generation": 12,
+				"controller": {},
+				"definition_hash": "",
+				"force_limit": 0.0,
+				"gravity": 155.999992787838,
+				"inertia": 252.961654663086,
+				"instance_id": 1,
+				"linear_velocity": "(137.5041, 41.63828)",
+				"mass": 1.70000004768372,
+				"model": "pxf_zephyr",
+				"position": "(1452.852, 700.0099)",
+				"retained_parts": [
+					{
+						"angular_velocity": 0.0659298747777939,
+						"linear_velocity": "(137.5041, 41.63828)",
+						"position": "(1452.852, 700.0099)",
+						"rotation": 0.320598572492599
+					}
+				],
+				"rotation": 0.320598572492599,
+				"torque_limit": 0.0
+			},
+			"label": "half-strength glide",
+			"lift": "(75.44254, -226.8474)",
+			"tick": 420,
+			"wind": "(14.00765, 0.281228)"
+		}
+	],
+	"wall_seconds": 31.717673
+}

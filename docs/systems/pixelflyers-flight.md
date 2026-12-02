@@ -189,10 +189,13 @@ real-world pressure-driven control-surface mechanics.
 Pump/Unweight leave inertial mass and global gravity unchanged. Their force is
 excluded from propulsion saturation so a high throttle cannot silently weaken
 the requested gravity multiplier. Telemetry reports actual additive gravity
-force and effective weight separately from base gravity. The owner must call
-`cancel()` on focus loss, pause, destruction or input cancellation; this clears
-throttle, boost and assistance memory. Neutral controls still compute passive
-aerodynamics and damping.
+force and effective weight separately from base gravity. Input cancellation must
+clear held controls and active propulsion. The force helper's `cancel()` resets
+all response and controller memory. The ordinary aircraft owner's cancellation
+boundary preserves a validated copy of assistance targets and boost cooldown
+while clearing throttle and active boost; those retained values are semantic
+aircraft state, not held input. Manual aircraft replacement starts with fresh
+actuator state. Neutral controls still compute passive aerodynamics and damping.
 
 Assistance can be `manual`, `attitude`, `velocity`, `hover`, `altitude`, or `glide`.
 Attitude mode retains a target attitude and advances it through the same steering
@@ -311,3 +314,16 @@ loss and progressive recoverable wing damage. Those fixtures preserve removed
 cells in the native outbox and qualify reconstruction of functional observations.
 They do not qualify native terrain contacts, fragment adoption or owner flight
 feel, which remain the combined host's gates.
+
+`test_glider_launch.gd` separately opens the ordinary production launcher with
+`--pixelflyers --pixelflyers-environment=thermal_frontier --pixelflyers-aircraft=pxf_zephyr`.
+It checks the full 8192×1024 World, stock unpowered ZEPHYR, authored initial
+airspeed and all ten catalogue identities, then flies 360 ordinary coupled steps
+through the first thermal. The owner-facing controls subsequently select half
+assistance for 120 steps and manual for 60. Both changes retain physical motion
+and the shared weather clock; manual removes optional stabilization. This
+[development witness](../research/pixelflyers/evidence/flight/aerogenesis-002-ordinary-glider-launch.json)
+binds unchanged source and runtime hashes at both ends. It overrides OS focus
+for headless execution only, preserves native terrain work and joins both
+launcher owners on teardown. It is separate from rendered and physical Windows
+acceptance.
