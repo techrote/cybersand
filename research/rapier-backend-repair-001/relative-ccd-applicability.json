@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "status": "EXPERIMENTAL_NOT_ADOPTED",
+  "core_version": "0.35.1",
+  "requires_variant": "production-repair",
+  "core_sources": {
+    "src/dynamics/ccd/sweeps.rs": "c4d301b8d72ee7c3c93cd843d00ee224357392d6",
+    "src/dynamics/ccd/ccd_solver.rs": "4afc05574ccfbd155d32e3da83e5d6bce3155df2",
+    "src/pipeline/physics_pipeline/substep.rs": "e1eb9bc152a0fca6cec1c63aa8563098857080f3"
+  },
+  "patches": [
+    "experimental-rapier-0.35.1-relative-translational-ccd.patch"
+  ],
+  "patch_sha256": {
+    "experimental-rapier-0.35.1-relative-translational-ccd.patch": "618ce2243cafc4e6bc38a4225040efe66a480ca46eb620dbb6365ab34b4f0bfb"
+  },
+  "scope": "Isolated presolve relative translational moving-target CCD within existing substep budget. Convex 2D fast bullet versus translated nonbullet dynamic/kinematic target, initially separated. No selected runtime publication; actual-addon, negative-control, lifecycle and performance qualification pending."
+}
