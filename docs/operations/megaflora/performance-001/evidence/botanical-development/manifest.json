@@ -1,0 +1,2431 @@
+{
+  "date_utc": "2026-12-02",
+  "scope": "Local development on a shared cloud AMD EPYC9V74; not full acceptance or owner physical Windows evidence",
+  "baseline": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "sources": {
+    "control": {
+      "native_base_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "native_overrides": {},
+      "build_inputs": "sources/control/build-inputs.json",
+      "native_input_key": "3ca366b121201a5f06244436c5ed3f6c116b40f6b1dac9e87041b28d0476c1df",
+      "binary_sha256": "8577926b575564002005fce7599d58d6fa3b17960ce7300d875398c44c32ce36",
+      "target_source_matches_base": true
+    },
+    "a1": {
+      "native_base_commit": "c69a237fb6898a6912f28af3d0a70034089d4be8",
+      "native_overrides": {},
+      "build_inputs": "sources/a1/build-inputs.json",
+      "native_input_key": "9030c7cb4500ab3cb6917752f870dddd77855479dcab82c94fed17019299861e",
+      "binary_sha256": "1654eb17ee335cbafeebf7c1594e78c065c0f73d14d3ed894a620120a4f642f5",
+      "target_source_matches_base": true
+    },
+    "a2": {
+      "native_base_commit": "50930bc5359caae1490924ef3e413137da88d4c7",
+      "native_overrides": {
+        "native/include/cybersand/megaflora.hpp": "sources/a2/overrides/native/include/cybersand/megaflora.hpp",
+        "native/include/cybersand/megaflora_woody.hpp": "sources/a2/overrides/native/include/cybersand/megaflora_woody.hpp",
+        "native/src/world_megaflora.inc": "sources/a2/overrides/native/src/world_megaflora.inc"
+      },
+      "build_inputs": "sources/a2/build-inputs.json",
+      "native_input_key": "9e8bc947a28ec06ce954fd2aacf1c9514315580bf6cde9427744b3c3e362f284",
+      "binary_sha256": "cbca628910075d92d6907a3dce66270edf20fe53090425b61689265207cbedbf",
+      "target_source_matches_base": true
+    },
+    "a3a": {
+      "native_base_commit": "50930bc5359caae1490924ef3e413137da88d4c7",
+      "native_overrides": {
+        "native/src/world_megaflora.inc": "sources/a3a/overrides/native/src/world_megaflora.inc"
+      },
+      "build_inputs": "sources/a3a/build-inputs.json",
+      "native_input_key": "b6db473260e09d9f698cdb751ac77123304aac10630053b91e1cdd56398bab2f",
+      "binary_sha256": "ca1d583b4e0a7fb53c7be02041fb5ff87d47dc34a82fc6bd5803ffd720ca5803",
+      "target_source_matches_base": true
+    },
+    "a3b": {
+      "native_base_commit": "251c8cf1edc8c9a75d1797ef1b7a11a4d87238ba",
+      "native_overrides": {},
+      "build_inputs": "sources/a3b/build-inputs.json",
+      "native_input_key": "f9f9978208d2b75199d0f4b00ce8c423d2e41981c94621ad8e75745a716ae274",
+      "binary_sha256": "d024c03783df6aac8dc4c4add81c39984ce20aada217e7fdb553703428a9adc7",
+      "target_source_matches_base": true
+    },
+    "a4": {
+      "native_base_commit": "2d6ad6610e22fe9931a786fc5883dbfca908feeb",
+      "native_overrides": {},
+      "build_inputs": "sources/a4/build-inputs.json",
+      "native_input_key": "e327c4578384e86716f071709000f3888af5370ac763a12690fa329cbf19e18c",
+      "binary_sha256": "7e00d30842e6c988fe22a76f6a804358b8caf348444302035caa30d5a4358fd0",
+      "target_source_matches_base": true
+    },
+    "a5": {
+      "native_base_commit": "4010b90b9668169485878f52ac209647609ea3f1",
+      "native_overrides": {},
+      "build_inputs": "sources/a5/build-inputs.json",
+      "native_input_key": "4de616c134153d1fa766d65462cdac4ed5cd0c1451ae6537266d84a33915f9e1",
+      "binary_sha256": "3f23017c668a80652a55ac4e0d951669a17ed361febc1b0ca88a0ab67845c041",
+      "target_source_matches_base": true
+    },
+    "a1-census": {
+      "native_base_commit": "cadef3a96c99a0210dcc2093eaff7f1a31de3ffc",
+      "native_overrides": {},
+      "build_inputs": "sources/a1-census-build.json",
+      "binary_sha256": "d2a079d778ab8befd71c70d62e5d1360838ca2de1feb61035c613c5407acc458",
+      "scope": "optional observer-bearing diagnostic, excluded from production timing ratios"
+    }
+  },
+  "raw_files": [
+    {
+      "file": "campaigns/a1-development-abba/analysis.json",
+      "sha256": "b367652ef90041d25fa4b9dbdcf5a16c0e3f22f5a14c2ed50d58794115f4b7a0",
+      "bytes": 931,
+      "original_sha256": "b367652ef90041d25fa4b9dbdcf5a16c0e3f22f5a14c2ed50d58794115f4b7a0",
+      "original_bytes": 931
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-1-control/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-1-control/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-1-control/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-1-control/botanical-forest-512x512/summary.json",
+      "sha256": "75123ba16ba9ac18e4cdc943dd0a29020fb7e8658c5ebb2729cb8ef57e0545ae",
+      "bytes": 2010,
+      "original_sha256": "75123ba16ba9ac18e4cdc943dd0a29020fb7e8658c5ebb2729cb8ef57e0545ae",
+      "original_bytes": 2010
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-1-control/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "e0a3198048ef61e12152e745d17326d9aeb905fbecf8df1c24a1b5ef5615b520",
+      "bytes": 182553,
+      "original_sha256": "6f042d49338c08c1d1949227537baf6d8f7743a070e390b58348cb950b8ad905",
+      "original_bytes": 1478031
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-1-control/measurement-contract.txt",
+      "sha256": "47da24687eae11db606b5ce3611216c71e3345194fe05e737b994777e17ec46f",
+      "bytes": 2723,
+      "original_sha256": "47da24687eae11db606b5ce3611216c71e3345194fe05e737b994777e17ec46f",
+      "original_bytes": 2723
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-2-candidate/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-2-candidate/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-2-candidate/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-2-candidate/botanical-forest-512x512/summary.json",
+      "sha256": "674022e68d124f90d386b8963f7487fea7358edd1d97616b46f79b2dd92656d1",
+      "bytes": 2011,
+      "original_sha256": "674022e68d124f90d386b8963f7487fea7358edd1d97616b46f79b2dd92656d1",
+      "original_bytes": 2011
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-2-candidate/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "b434f23e91401b4a2103fbc988fe42f596e2e0048d6fcc05929b6d635e08a2ab",
+      "bytes": 185438,
+      "original_sha256": "45adedf5dc819ac59a28a9239f84eee7db76ff9780ec19dc6b0b0d3f44fc021e",
+      "original_bytes": 1481519
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-2-candidate/measurement-contract.txt",
+      "sha256": "bd71818de394fcb3475a383a10ca4b4cd4e423bcc9e51703193150a3988eccf1",
+      "bytes": 2725,
+      "original_sha256": "bd71818de394fcb3475a383a10ca4b4cd4e423bcc9e51703193150a3988eccf1",
+      "original_bytes": 2725
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-3-candidate/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-3-candidate/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-3-candidate/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-3-candidate/botanical-forest-512x512/summary.json",
+      "sha256": "45a5326c0e57f6ee29edbb19997c8055411be02906c024c3faa32fc5960e6f20",
+      "bytes": 2010,
+      "original_sha256": "45a5326c0e57f6ee29edbb19997c8055411be02906c024c3faa32fc5960e6f20",
+      "original_bytes": 2010
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-3-candidate/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "e29615ce098f9f86239d7b945fe93ca5eb5d04e260beef0671a38fb539fa2148",
+      "bytes": 186908,
+      "original_sha256": "48f22dfc9a0a131ddb1ed33df8159046dadc2b694061667860d29eab81bdebeb",
+      "original_bytes": 1481191
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-3-candidate/measurement-contract.txt",
+      "sha256": "bd71818de394fcb3475a383a10ca4b4cd4e423bcc9e51703193150a3988eccf1",
+      "bytes": 2725,
+      "original_sha256": "bd71818de394fcb3475a383a10ca4b4cd4e423bcc9e51703193150a3988eccf1",
+      "original_bytes": 2725
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-4-control/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-4-control/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-4-control/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-4-control/botanical-forest-512x512/summary.json",
+      "sha256": "2b57d0b2a55204ec76c394df7b795a701d5952152e179d596bb7fbf59368c9cf",
+      "bytes": 2012,
+      "original_sha256": "2b57d0b2a55204ec76c394df7b795a701d5952152e179d596bb7fbf59368c9cf",
+      "original_bytes": 2012
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-4-control/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "f3a5d4b56a22def0cf60ce9b8e5d0632bf2072bd3a60763cb233c84df693eb43",
+      "bytes": 191626,
+      "original_sha256": "dc3ef6d375072dc111dda045c1a92f6315779f5bd32e29455a80560d30e5cb05",
+      "original_bytes": 1492556
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-forest-512x512-4-control/measurement-contract.txt",
+      "sha256": "47da24687eae11db606b5ce3611216c71e3345194fe05e737b994777e17ec46f",
+      "bytes": 2723,
+      "original_sha256": "47da24687eae11db606b5ce3611216c71e3345194fe05e737b994777e17ec46f",
+      "original_bytes": 2723
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-1-control/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-1-control/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-1-control/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-1-control/botanical-fungal-512x512/summary.json",
+      "sha256": "5edf7b02dc5e92d9a6fc19853feaa43cf947779ca86f25771694d64f36e131a5",
+      "bytes": 1993,
+      "original_sha256": "5edf7b02dc5e92d9a6fc19853feaa43cf947779ca86f25771694d64f36e131a5",
+      "original_bytes": 1993
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-1-control/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "8f67404750573bb3035b2301179c14e8222516fdba6ce3422b5addbd2fbe51b7",
+      "bytes": 41028,
+      "original_sha256": "28c26d44aaaa8baa6da8d364fae35740eeb97b49b42fb122912044cd15d82b18",
+      "original_bytes": 347248
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-1-control/measurement-contract.txt",
+      "sha256": "47da24687eae11db606b5ce3611216c71e3345194fe05e737b994777e17ec46f",
+      "bytes": 2723,
+      "original_sha256": "47da24687eae11db606b5ce3611216c71e3345194fe05e737b994777e17ec46f",
+      "original_bytes": 2723
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-2-candidate/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-2-candidate/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-2-candidate/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-2-candidate/botanical-fungal-512x512/summary.json",
+      "sha256": "71e3a46830cf82f4f56dded54de40aeec2d71453d508b13335f79f03a6bc326b",
+      "bytes": 1997,
+      "original_sha256": "71e3a46830cf82f4f56dded54de40aeec2d71453d508b13335f79f03a6bc326b",
+      "original_bytes": 1997
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-2-candidate/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "e1d1667eaa692cf4db4891a3d744f0b1fe2ff6a274e2dcceee42e251c8eb8e3f",
+      "bytes": 39129,
+      "original_sha256": "ed092108c128342c1730fa8ece011fd4d23fa1b61d5c3d615e27bd38e49ed8e6",
+      "original_bytes": 345015
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-2-candidate/measurement-contract.txt",
+      "sha256": "bd71818de394fcb3475a383a10ca4b4cd4e423bcc9e51703193150a3988eccf1",
+      "bytes": 2725,
+      "original_sha256": "bd71818de394fcb3475a383a10ca4b4cd4e423bcc9e51703193150a3988eccf1",
+      "original_bytes": 2725
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-3-candidate/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-3-candidate/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-3-candidate/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-3-candidate/botanical-fungal-512x512/summary.json",
+      "sha256": "69a8e546674143eff4c1d1bfb4fb4124dc6ae4321f7aba778738a19e7e6bc18a",
+      "bytes": 1993,
+      "original_sha256": "69a8e546674143eff4c1d1bfb4fb4124dc6ae4321f7aba778738a19e7e6bc18a",
+      "original_bytes": 1993
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-3-candidate/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "91dd6f042085deffa985f16dae6478c715d1a7dd7cce7944e3557f116859ecdd",
+      "bytes": 37810,
+      "original_sha256": "1ec76a11e6e441e90bc6978d1fc300e980ac01525e80e75c05d69d127bfc8f6c",
+      "original_bytes": 344248
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-3-candidate/measurement-contract.txt",
+      "sha256": "bd71818de394fcb3475a383a10ca4b4cd4e423bcc9e51703193150a3988eccf1",
+      "bytes": 2725,
+      "original_sha256": "bd71818de394fcb3475a383a10ca4b4cd4e423bcc9e51703193150a3988eccf1",
+      "original_bytes": 2725
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-4-control/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-4-control/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-4-control/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-4-control/botanical-fungal-512x512/summary.json",
+      "sha256": "b389bcdc7a8e898adab51dc4126453970470df8d6dfda4b93b599c4308ad7c7f",
+      "bytes": 1993,
+      "original_sha256": "b389bcdc7a8e898adab51dc4126453970470df8d6dfda4b93b599c4308ad7c7f",
+      "original_bytes": 1993
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-4-control/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "85bfb99d916d701d545dd3164d54fb5decba51682ef77eec418f7b9c4805c108",
+      "bytes": 38864,
+      "original_sha256": "6923b3c20790d4dd5432f358f65271d88359bd578da0eb8f45b682e61bd4fdcd",
+      "original_bytes": 344269
+    },
+    {
+      "file": "campaigns/a1-development-abba/botanical-fungal-512x512-4-control/measurement-contract.txt",
+      "sha256": "47da24687eae11db606b5ce3611216c71e3345194fe05e737b994777e17ec46f",
+      "bytes": 2723,
+      "original_sha256": "47da24687eae11db606b5ce3611216c71e3345194fe05e737b994777e17ec46f",
+      "original_bytes": 2723
+    },
+    {
+      "file": "campaigns/a1-development-abba/host.json",
+      "sha256": "3c872f10baaaa5377eab075254afcbf5c16155121f6773fc68c68255fed2dddb",
+      "bytes": 5834,
+      "original_sha256": "3c872f10baaaa5377eab075254afcbf5c16155121f6773fc68c68255fed2dddb",
+      "original_bytes": 5834
+    },
+    {
+      "file": "campaigns/a1-development-abba/results.json",
+      "sha256": "adfbdb446e89ecb35e70f6adc44628bf3650cfa2ad58dbdddf85317bcf22c6bc",
+      "bytes": 26079,
+      "original_sha256": "adfbdb446e89ecb35e70f6adc44628bf3650cfa2ad58dbdddf85317bcf22c6bc",
+      "original_bytes": 26079
+    },
+    {
+      "file": "campaigns/a2-development-abba/analysis.json",
+      "sha256": "803291359561f089b4f16acc08293b92db1cee23e1268777216daa6b0d9bf127",
+      "bytes": 579,
+      "original_sha256": "803291359561f089b4f16acc08293b92db1cee23e1268777216daa6b0d9bf127",
+      "original_bytes": 579
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-1-a1/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-1-a1/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-1-a1/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-1-a1/botanical-forest-512x512/summary.json",
+      "sha256": "afee9cd966c22b65da81ee3133b498e9753410b0db38c67915ce8b19c94dfbcd",
+      "bytes": 2001,
+      "original_sha256": "afee9cd966c22b65da81ee3133b498e9753410b0db38c67915ce8b19c94dfbcd",
+      "original_bytes": 2001
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-1-a1/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "4c0a76f2652c4557eba0a49e09ba4cf038be6a908d6998371cb83c31ddea3748",
+      "bytes": 180867,
+      "original_sha256": "7494acc45a7189ca9dd7c56b52d011ea95f111d32dbe2651c0cc213ee80b5c18",
+      "original_bytes": 1471019
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-1-a1/measurement-contract.txt",
+      "sha256": "1c06b21549affe007c5c8c87b2815d996bd4fcb6395bff4425c88a7f1fff57b6",
+      "bytes": 2718,
+      "original_sha256": "1c06b21549affe007c5c8c87b2815d996bd4fcb6395bff4425c88a7f1fff57b6",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-2-a2/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-2-a2/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-2-a2/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-2-a2/botanical-forest-512x512/summary.json",
+      "sha256": "336c742e063feb9f18108aeda801605a9ef402ec0193d433c5818cefe33c8b26",
+      "bytes": 2001,
+      "original_sha256": "336c742e063feb9f18108aeda801605a9ef402ec0193d433c5818cefe33c8b26",
+      "original_bytes": 2001
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-2-a2/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "76140709c3808ba95f3922fbcaf8a27dbaee7d4bc4786e421712e59610460928",
+      "bytes": 176473,
+      "original_sha256": "557671c158a4f4017e392cfa67a6f375bd3342f1107882962154490cc4205415",
+      "original_bytes": 1467319
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-2-a2/measurement-contract.txt",
+      "sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "bytes": 2718,
+      "original_sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-3-a2/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-3-a2/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-3-a2/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-3-a2/botanical-forest-512x512/summary.json",
+      "sha256": "399f7b0f573bd94415644059d49d05bc269d2156394916256ca4e06915e0ec85",
+      "bytes": 2002,
+      "original_sha256": "399f7b0f573bd94415644059d49d05bc269d2156394916256ca4e06915e0ec85",
+      "original_bytes": 2002
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-3-a2/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "f089a7e32469915c16cdb1aa21c461f3ee788c577e88a2683e8f20e570abaa1a",
+      "bytes": 182256,
+      "original_sha256": "c1b55477814109dc11664905dc73a57fc2d7925a481dd80cc82f67567893380f",
+      "original_bytes": 1481441
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-3-a2/measurement-contract.txt",
+      "sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "bytes": 2718,
+      "original_sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-4-a1/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-4-a1/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-4-a1/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-4-a1/botanical-forest-512x512/summary.json",
+      "sha256": "95d592307eafca5874a077476ecc30a930c113c57580919de5bc3c10892887b3",
+      "bytes": 2002,
+      "original_sha256": "95d592307eafca5874a077476ecc30a930c113c57580919de5bc3c10892887b3",
+      "original_bytes": 2002
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-4-a1/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "92ef90518cd853a0dc6e75ae774032196ca765fee9f862955d020eb34109a23c",
+      "bytes": 183313,
+      "original_sha256": "ce46be415fdb44f01bfc4b8a62b2db2cc5a8b4b3d5377758af3ad2925ab73323",
+      "original_bytes": 1484506
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-forest-512x512-4-a1/measurement-contract.txt",
+      "sha256": "1c06b21549affe007c5c8c87b2815d996bd4fcb6395bff4425c88a7f1fff57b6",
+      "bytes": 2718,
+      "original_sha256": "1c06b21549affe007c5c8c87b2815d996bd4fcb6395bff4425c88a7f1fff57b6",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-1-a1/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-1-a1/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-1-a1/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-1-a1/botanical-fungal-512x512/summary.json",
+      "sha256": "b439f6a8228764fdd3faf899bb67b2aec60b5331e314f63c05a839fa6e683089",
+      "bytes": 1989,
+      "original_sha256": "b439f6a8228764fdd3faf899bb67b2aec60b5331e314f63c05a839fa6e683089",
+      "original_bytes": 1989
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-1-a1/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "7e8fe2b528fd0c97105e20b4925bc77d902407e70c71e1cff0817b0ce6c512b4",
+      "bytes": 39318,
+      "original_sha256": "51a3d247fffc9229461cfef0c0ac2fe6408df9b1b7fd8e71c8a64c2712d4d9c6",
+      "original_bytes": 348191
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-1-a1/measurement-contract.txt",
+      "sha256": "1c06b21549affe007c5c8c87b2815d996bd4fcb6395bff4425c88a7f1fff57b6",
+      "bytes": 2718,
+      "original_sha256": "1c06b21549affe007c5c8c87b2815d996bd4fcb6395bff4425c88a7f1fff57b6",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-2-a2/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-2-a2/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-2-a2/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-2-a2/botanical-fungal-512x512/summary.json",
+      "sha256": "6e0106acdcae4c4ed31f97d0ebd98f51f363a9f3f2149026994e65cd233b4a9d",
+      "bytes": 1987,
+      "original_sha256": "6e0106acdcae4c4ed31f97d0ebd98f51f363a9f3f2149026994e65cd233b4a9d",
+      "original_bytes": 1987
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-2-a2/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "be428096d5ddb4ce7573fee5bb1fcd3ecc92c6a5b4c5034ed3995f5d09b3053a",
+      "bytes": 38406,
+      "original_sha256": "8e68faacabd33b4d5db36a5b83b36c2a8087211c5612d113466b1dba3f0c46cc",
+      "original_bytes": 344263
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-2-a2/measurement-contract.txt",
+      "sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "bytes": 2718,
+      "original_sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-3-a2/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-3-a2/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-3-a2/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-3-a2/botanical-fungal-512x512/summary.json",
+      "sha256": "40b9ba120e4ea81c1628b5b8b554752f8c09965ad37cb98094e9705f10325636",
+      "bytes": 1989,
+      "original_sha256": "40b9ba120e4ea81c1628b5b8b554752f8c09965ad37cb98094e9705f10325636",
+      "original_bytes": 1989
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-3-a2/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "aa07e44c71a7492df3e82d71187e8e45cc548e7fe701899d5d2d3e2a48d28f74",
+      "bytes": 37720,
+      "original_sha256": "270cb2dcb315b4d2bd04b7f06e30783f39bcf171d6db4efeefe2874f764be9f5",
+      "original_bytes": 344023
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-3-a2/measurement-contract.txt",
+      "sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "bytes": 2718,
+      "original_sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-4-a1/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-4-a1/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-4-a1/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-4-a1/botanical-fungal-512x512/summary.json",
+      "sha256": "b7a5b8203ed5a6e7fa40a3233dccbd9e629b425d571c4bb6df32a98444cb8bef",
+      "bytes": 1984,
+      "original_sha256": "b7a5b8203ed5a6e7fa40a3233dccbd9e629b425d571c4bb6df32a98444cb8bef",
+      "original_bytes": 1984
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-4-a1/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "6535f3d624d09ca16991c6a34ece5a212425f26f4b78bd273310e157230d8859",
+      "bytes": 37688,
+      "original_sha256": "b3fcc0acf6aa115c73b861fcbc1e7b87c65bb097cc345e75b95632f841c2fe57",
+      "original_bytes": 344189
+    },
+    {
+      "file": "campaigns/a2-development-abba/botanical-fungal-512x512-4-a1/measurement-contract.txt",
+      "sha256": "1c06b21549affe007c5c8c87b2815d996bd4fcb6395bff4425c88a7f1fff57b6",
+      "bytes": 2718,
+      "original_sha256": "1c06b21549affe007c5c8c87b2815d996bd4fcb6395bff4425c88a7f1fff57b6",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a2-development-abba/results.json",
+      "sha256": "7564796bd6c6c6d7a39e586d0040487a5a60f2815524a24981249da4fd1ae028",
+      "bytes": 25852,
+      "original_sha256": "7564796bd6c6c6d7a39e586d0040487a5a60f2815524a24981249da4fd1ae028",
+      "original_bytes": 25852
+    },
+    {
+      "file": "campaigns/a3-development-abba/analysis.json",
+      "sha256": "aeddf11b300fe2cac6bb47d23e1e664423b1fad4788a100a577465f1cbcc9f3c",
+      "bytes": 9022,
+      "original_sha256": "aeddf11b300fe2cac6bb47d23e1e664423b1fad4788a100a577465f1cbcc9f3c",
+      "original_bytes": 9022
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-1-a2/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-1-a2/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-1-a2/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-1-a2/botanical-forest-512x512/summary.json",
+      "sha256": "342e3f1a04f092e7c963ef42907f8540f54850febd86559b27cad86c9a45ff60",
+      "bytes": 2004,
+      "original_sha256": "342e3f1a04f092e7c963ef42907f8540f54850febd86559b27cad86c9a45ff60",
+      "original_bytes": 2004
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-1-a2/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "bdc732c759f756ec8ba2c55903e80c5eed2106cde4bf3463af10df601e52e5e1",
+      "bytes": 176382,
+      "original_sha256": "a6022c9e12650b31d8dc1ea1fdc0d1e02c94981421cd5df72951a3e233d95150",
+      "original_bytes": 1467521
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-1-a2/measurement-contract.txt",
+      "sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "bytes": 2718,
+      "original_sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-2-a3/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-2-a3/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-2-a3/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-2-a3/botanical-forest-512x512/summary.json",
+      "sha256": "4b0f750bab756eebe64b71553e47f37d50d9ee04e8aa35d3ce8edcf02a74c821",
+      "bytes": 2003,
+      "original_sha256": "4b0f750bab756eebe64b71553e47f37d50d9ee04e8aa35d3ce8edcf02a74c821",
+      "original_bytes": 2003
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-2-a3/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "f3290eb8fdbd47bd525413e6f26b622611f3f776d91e500276bc023c37e03a7c",
+      "bytes": 175995,
+      "original_sha256": "d71370485c32c9474474c55f87ad6da6b5276823a5fea0941f47d5121128d093",
+      "original_bytes": 1466486
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-2-a3/measurement-contract.txt",
+      "sha256": "248488ffc4de774aef3ed0689680e8b76549bc74add21ae9a1a15ec7a9f03112",
+      "bytes": 2718,
+      "original_sha256": "248488ffc4de774aef3ed0689680e8b76549bc74add21ae9a1a15ec7a9f03112",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-3-a3/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-3-a3/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-3-a3/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-3-a3/botanical-forest-512x512/summary.json",
+      "sha256": "44bbff93859bc1dcd2c47347a3e49a786d1c20e6669f3a87fd9668a82c11caf5",
+      "bytes": 2002,
+      "original_sha256": "44bbff93859bc1dcd2c47347a3e49a786d1c20e6669f3a87fd9668a82c11caf5",
+      "original_bytes": 2002
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-3-a3/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "ae60b51fd52eca9a1c48d4babd1f2b354a66ae917352897e3ce242eb83d7e00e",
+      "bytes": 180155,
+      "original_sha256": "4009b69ff93ad1739d990103112417b225737bc501e529119f56e6ab9d6092cd",
+      "original_bytes": 1471666
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-3-a3/measurement-contract.txt",
+      "sha256": "248488ffc4de774aef3ed0689680e8b76549bc74add21ae9a1a15ec7a9f03112",
+      "bytes": 2718,
+      "original_sha256": "248488ffc4de774aef3ed0689680e8b76549bc74add21ae9a1a15ec7a9f03112",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-4-a2/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-4-a2/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-4-a2/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-4-a2/botanical-forest-512x512/summary.json",
+      "sha256": "9899f37f0535f4d4c72fc4156c61f07523a6084cba50374fc41eace852b69f17",
+      "bytes": 2004,
+      "original_sha256": "9899f37f0535f4d4c72fc4156c61f07523a6084cba50374fc41eace852b69f17",
+      "original_bytes": 2004
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-4-a2/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "14ad3f44853e10dffdaab8a2ba645d9091d19d2191a8710e2e1f1b7b4a01143d",
+      "bytes": 179850,
+      "original_sha256": "a407d8d4dec1ffb0661d9b539f733318d8a89f28bf2092a7bf170b963a816d37",
+      "original_bytes": 1469845
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-forest-512x512-4-a2/measurement-contract.txt",
+      "sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "bytes": 2718,
+      "original_sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-1-a2/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-1-a2/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-1-a2/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-1-a2/botanical-fungal-512x512/summary.json",
+      "sha256": "5676f521562bb1c2b54c861265117221b52a1380997ef13ef5e83e4509d388b5",
+      "bytes": 1987,
+      "original_sha256": "5676f521562bb1c2b54c861265117221b52a1380997ef13ef5e83e4509d388b5",
+      "original_bytes": 1987
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-1-a2/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "e94d28d14fe35579b02674e00cf4ebeb2d7caa713a517660b368f5e61114ed08",
+      "bytes": 40101,
+      "original_sha256": "8d14556d314986d48fd4363d8d969ac7a15fbb832d3eab458fa72a6140fbfc41",
+      "original_bytes": 348148
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-1-a2/measurement-contract.txt",
+      "sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "bytes": 2718,
+      "original_sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-2-a3/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-2-a3/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-2-a3/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-2-a3/botanical-fungal-512x512/summary.json",
+      "sha256": "498906b62e6e54159f8c405fcd651aa4f0351d5132a5c282de08d166b631209a",
+      "bytes": 1989,
+      "original_sha256": "498906b62e6e54159f8c405fcd651aa4f0351d5132a5c282de08d166b631209a",
+      "original_bytes": 1989
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-2-a3/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "220f1c441e2d30863c069e719c17bdba9dcdfc54ca2a8957779fc16b75f73c7c",
+      "bytes": 39208,
+      "original_sha256": "37a0a0a03c7facf1d247ae79e162a2149f590efa4ccd5f0cda6de3663f1dcd10",
+      "original_bytes": 346234
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-2-a3/measurement-contract.txt",
+      "sha256": "248488ffc4de774aef3ed0689680e8b76549bc74add21ae9a1a15ec7a9f03112",
+      "bytes": 2718,
+      "original_sha256": "248488ffc4de774aef3ed0689680e8b76549bc74add21ae9a1a15ec7a9f03112",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-3-a3/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-3-a3/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-3-a3/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-3-a3/botanical-fungal-512x512/summary.json",
+      "sha256": "233a94924bfc29b271cc083103f011d1ae3a29dbe59c5422039f1e426686a4ec",
+      "bytes": 1989,
+      "original_sha256": "233a94924bfc29b271cc083103f011d1ae3a29dbe59c5422039f1e426686a4ec",
+      "original_bytes": 1989
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-3-a3/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "165ffd5fc69a69dd4627bed9475d676e5dd156c5d8c210e4349903cffb61d7cc",
+      "bytes": 38142,
+      "original_sha256": "946d6e106bb9511b7fe20bbb4ffbb17e67c1545be32cbac7de3c434b0b514e11",
+      "original_bytes": 345291
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-3-a3/measurement-contract.txt",
+      "sha256": "248488ffc4de774aef3ed0689680e8b76549bc74add21ae9a1a15ec7a9f03112",
+      "bytes": 2718,
+      "original_sha256": "248488ffc4de774aef3ed0689680e8b76549bc74add21ae9a1a15ec7a9f03112",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-4-a2/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-4-a2/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-4-a2/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-4-a2/botanical-fungal-512x512/summary.json",
+      "sha256": "ccd89adc1fbaa0c8d957a600921baf9427a07741fb648ba411704297836f789a",
+      "bytes": 1987,
+      "original_sha256": "ccd89adc1fbaa0c8d957a600921baf9427a07741fb648ba411704297836f789a",
+      "original_bytes": 1987
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-4-a2/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "6916c421c7beb6f5b47c2da51767241c41618cb7c663427771c9e38c10bf5a3c",
+      "bytes": 39711,
+      "original_sha256": "4f759a23ecb2a398cc8b21b3dd6307c03746d00d3257b719e8937a22608de1f2",
+      "original_bytes": 348427
+    },
+    {
+      "file": "campaigns/a3-development-abba/botanical-fungal-512x512-4-a2/measurement-contract.txt",
+      "sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "bytes": 2718,
+      "original_sha256": "32f4f06ca73f681b2422f5625549b9d4b3af77bf1534a355cdd2611e1ed37d06",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a3-development-abba/results.json",
+      "sha256": "26f3451678e62f4ec0c060257963f11099e788d5ea51f0be53f5de0d8867a581",
+      "bytes": 25833,
+      "original_sha256": "26f3451678e62f4ec0c060257963f11099e788d5ea51f0be53f5de0d8867a581",
+      "original_bytes": 25833
+    },
+    {
+      "file": "campaigns/a3b-development-abba/analysis.json",
+      "sha256": "82917bb1e681d465f420835078d6ee32381f1dde9386c9a963edb618011bee14",
+      "bytes": 9061,
+      "original_sha256": "82917bb1e681d465f420835078d6ee32381f1dde9386c9a963edb618011bee14",
+      "original_bytes": 9061
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-1-a3a/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-1-a3a/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-1-a3a/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-1-a3a/botanical-forest-512x512/summary.json",
+      "sha256": "978af014b7a78985c42d1eb31c9111544d5625e39f98fb171b5d60ca4ad89f03",
+      "bytes": 2003,
+      "original_sha256": "978af014b7a78985c42d1eb31c9111544d5625e39f98fb171b5d60ca4ad89f03",
+      "original_bytes": 2003
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-1-a3a/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "009fed9c87f1ab2c002520e0171d05509906bc2c0494dff5dda0e043a5bd9802",
+      "bytes": 178625,
+      "original_sha256": "7d6e52469722833dac286822f4b5cf487bfd76f9799c131299374305cf7099f8",
+      "original_bytes": 1468222
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-1-a3a/measurement-contract.txt",
+      "sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "bytes": 2719,
+      "original_sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-2-a3b/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-2-a3b/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-2-a3b/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-2-a3b/botanical-forest-512x512/summary.json",
+      "sha256": "39fb37f5a78edf6933f115aad649558c77e8d8d51272146f70fec8b2faa37346",
+      "bytes": 2001,
+      "original_sha256": "39fb37f5a78edf6933f115aad649558c77e8d8d51272146f70fec8b2faa37346",
+      "original_bytes": 2001
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-2-a3b/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "c573bfc989340599ff10225e4ef6968b971acdd6e6ce624ceae448979026aae2",
+      "bytes": 177053,
+      "original_sha256": "ff6232eff310b66199d5e1b4c713e229085db6e2ff27d023e596c6ed0228a075",
+      "original_bytes": 1466587
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-2-a3b/measurement-contract.txt",
+      "sha256": "5b7087aa15ad7a2e187f9b33bde9f10d06760fb22cca6266c87b752282a17948",
+      "bytes": 2719,
+      "original_sha256": "5b7087aa15ad7a2e187f9b33bde9f10d06760fb22cca6266c87b752282a17948",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-3-a3b/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-3-a3b/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-3-a3b/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-3-a3b/botanical-forest-512x512/summary.json",
+      "sha256": "7318bcb64c2ee1bf88ffed5b94f84673fc84df2ba575ab5cdc8cad602fdd4691",
+      "bytes": 2002,
+      "original_sha256": "7318bcb64c2ee1bf88ffed5b94f84673fc84df2ba575ab5cdc8cad602fdd4691",
+      "original_bytes": 2002
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-3-a3b/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "d973442620b33949209ab2bf2d0d61e70d254597f932ea409c72c1900b3d847a",
+      "bytes": 176673,
+      "original_sha256": "3a449ccb860b0bf0fed8cc29ac72b1a674fc7211f5c5cc845a183631d1d66955",
+      "original_bytes": 1466248
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-3-a3b/measurement-contract.txt",
+      "sha256": "5b7087aa15ad7a2e187f9b33bde9f10d06760fb22cca6266c87b752282a17948",
+      "bytes": 2719,
+      "original_sha256": "5b7087aa15ad7a2e187f9b33bde9f10d06760fb22cca6266c87b752282a17948",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-4-a3a/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-4-a3a/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-4-a3a/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-4-a3a/botanical-forest-512x512/summary.json",
+      "sha256": "670799fb518a0545d2bf4043537ef1c8ab4a1a4c2a76e339ebd334b8341b7cda",
+      "bytes": 2004,
+      "original_sha256": "670799fb518a0545d2bf4043537ef1c8ab4a1a4c2a76e339ebd334b8341b7cda",
+      "original_bytes": 2004
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-4-a3a/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "a8c604dcebfb091a4267635d5ec9b286537b968c5b7b77445b95a96fb2e10a8b",
+      "bytes": 185466,
+      "original_sha256": "31cf574f30b12aab33ab06ca20dfbc6ee10c38fbf862b40f32198917ebeb21b3",
+      "original_bytes": 1484164
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-forest-512x512-4-a3a/measurement-contract.txt",
+      "sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "bytes": 2719,
+      "original_sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-1-a3a/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-1-a3a/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-1-a3a/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-1-a3a/botanical-fungal-512x512/summary.json",
+      "sha256": "6e419539430c1f117df52031057c098b10b5441a4fcc382777520f67415024f4",
+      "bytes": 1987,
+      "original_sha256": "6e419539430c1f117df52031057c098b10b5441a4fcc382777520f67415024f4",
+      "original_bytes": 1987
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-1-a3a/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "1a97f0a5a566cad6e060d6a7be373e9e8e4a5368fc28cec31e7bd06d8a46ff56",
+      "bytes": 40232,
+      "original_sha256": "da19b4a1fdfa56b42ba7086183d65fc731558a674c7030491d56faf477bc8985",
+      "original_bytes": 350052
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-1-a3a/measurement-contract.txt",
+      "sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "bytes": 2719,
+      "original_sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-2-a3b/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-2-a3b/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-2-a3b/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-2-a3b/botanical-fungal-512x512/summary.json",
+      "sha256": "1c04948072601e4d1a3ddc34fe7ac995020f026001ee8274da4abae47f67c8a5",
+      "bytes": 1990,
+      "original_sha256": "1c04948072601e4d1a3ddc34fe7ac995020f026001ee8274da4abae47f67c8a5",
+      "original_bytes": 1990
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-2-a3b/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "1407564b7888037cd10f5aef46f945984560e8e35c1a3c39575d89c0668a95bb",
+      "bytes": 41958,
+      "original_sha256": "240d61e791a4177b2e77c0bc39f7288c0493666d1a0909933b744298812900a2",
+      "original_bytes": 350307
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-2-a3b/measurement-contract.txt",
+      "sha256": "5b7087aa15ad7a2e187f9b33bde9f10d06760fb22cca6266c87b752282a17948",
+      "bytes": 2719,
+      "original_sha256": "5b7087aa15ad7a2e187f9b33bde9f10d06760fb22cca6266c87b752282a17948",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-3-a3b/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-3-a3b/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-3-a3b/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-3-a3b/botanical-fungal-512x512/summary.json",
+      "sha256": "1bad46987c6d9501fafbc175d6956f92057d607a061e67020b04a76c0a6370a3",
+      "bytes": 1990,
+      "original_sha256": "1bad46987c6d9501fafbc175d6956f92057d607a061e67020b04a76c0a6370a3",
+      "original_bytes": 1990
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-3-a3b/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "8ccdc7fd910140400fa2e9acc91b8682f570b15d8166fa3bcc2bd6e792222b2b",
+      "bytes": 37642,
+      "original_sha256": "2fa14bcbf127243595f4ac230b923b46119200d71aa318e5b4a76149203a8dd8",
+      "original_bytes": 343818
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-3-a3b/measurement-contract.txt",
+      "sha256": "5b7087aa15ad7a2e187f9b33bde9f10d06760fb22cca6266c87b752282a17948",
+      "bytes": 2719,
+      "original_sha256": "5b7087aa15ad7a2e187f9b33bde9f10d06760fb22cca6266c87b752282a17948",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-4-a3a/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-4-a3a/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-4-a3a/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-4-a3a/botanical-fungal-512x512/summary.json",
+      "sha256": "6703200693d59ec270acce803c5c4452ff449e3f2a7237479e6634e3d1e8ef67",
+      "bytes": 1990,
+      "original_sha256": "6703200693d59ec270acce803c5c4452ff449e3f2a7237479e6634e3d1e8ef67",
+      "original_bytes": 1990
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-4-a3a/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "0797e80c70eb77ec45eb462d4e6b9ea2fa26bd55522d51ec8a7c757443e7d8d9",
+      "bytes": 37383,
+      "original_sha256": "6e7bb8983a25718f0a9e12b16043cd33c030bc74484b92bc529fb768a6f38e6c",
+      "original_bytes": 343781
+    },
+    {
+      "file": "campaigns/a3b-development-abba/botanical-fungal-512x512-4-a3a/measurement-contract.txt",
+      "sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "bytes": 2719,
+      "original_sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a3b-development-abba/results.json",
+      "sha256": "36300f4a5987f6658d141608c44e55ce2afd46f98416721e122a7d42e1a4b1bf",
+      "bytes": 25876,
+      "original_sha256": "36300f4a5987f6658d141608c44e55ce2afd46f98416721e122a7d42e1a4b1bf",
+      "original_bytes": 25876
+    },
+    {
+      "file": "campaigns/a3b-development-abba/run-manifest.json",
+      "sha256": "fdcac755db73f2d78e7732e64d9a24400d298dee5799da220cc64271cba47059",
+      "bytes": 608,
+      "original_sha256": "fdcac755db73f2d78e7732e64d9a24400d298dee5799da220cc64271cba47059",
+      "original_bytes": 608
+    },
+    {
+      "file": "campaigns/a4-development-abba/analysis.json",
+      "sha256": "ca9643303c9cbf05513ff1ed9f496428be289d250467f7efbdfe5dc5148ddafe",
+      "bytes": 9080,
+      "original_sha256": "ca9643303c9cbf05513ff1ed9f496428be289d250467f7efbdfe5dc5148ddafe",
+      "original_bytes": 9080
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-1-a3a/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-1-a3a/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-1-a3a/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-1-a3a/botanical-forest-512x512/summary.json",
+      "sha256": "4db1e12f325ae2ab5c41389ef2c9b7afc056527290992654989da61a087d8d29",
+      "bytes": 2005,
+      "original_sha256": "4db1e12f325ae2ab5c41389ef2c9b7afc056527290992654989da61a087d8d29",
+      "original_bytes": 2005
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-1-a3a/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "2f59479c750cb7adb159202e6f53657a7fa008176b4074d1bbb97f8237f9a4da",
+      "bytes": 185210,
+      "original_sha256": "711a114390465b9e4a920d37c86d80a203824051aa3876a359c14dfa8dfaf7d4",
+      "original_bytes": 1482146
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-1-a3a/measurement-contract.txt",
+      "sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "bytes": 2719,
+      "original_sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-2-a4/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-2-a4/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-2-a4/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-2-a4/botanical-forest-512x512/summary.json",
+      "sha256": "7acc7421a2731e6ecf78a0c8aa8df54acb0d4a49966fa2b9737d36ba203a1df8",
+      "bytes": 2004,
+      "original_sha256": "7acc7421a2731e6ecf78a0c8aa8df54acb0d4a49966fa2b9737d36ba203a1df8",
+      "original_bytes": 2004
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-2-a4/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "afe68456c67f70b662b619e80ea68ca1b4d82a1c4fbaa6ef3d5736fe9e9561a6",
+      "bytes": 176224,
+      "original_sha256": "c6206b624e8e4389fe91175361a95efe2862b2c0975e75f4c52f446133c74bbf",
+      "original_bytes": 1466781
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-2-a4/measurement-contract.txt",
+      "sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "bytes": 2718,
+      "original_sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-3-a4/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-3-a4/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-3-a4/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-3-a4/botanical-forest-512x512/summary.json",
+      "sha256": "b19306850df1850d922973cae0648f7a7b04ef39262ecf61b2473876c3eae0b1",
+      "bytes": 2004,
+      "original_sha256": "b19306850df1850d922973cae0648f7a7b04ef39262ecf61b2473876c3eae0b1",
+      "original_bytes": 2004
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-3-a4/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "fe76e935baf90bd5e914478d96e2f9cb837f71bb980f8f009e3e9849267aa22a",
+      "bytes": 177394,
+      "original_sha256": "96dfb1c80416b7aea77568fc144733b88c6a8c8d867f8d2ae90ebcc6855b6eae",
+      "original_bytes": 1466819
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-3-a4/measurement-contract.txt",
+      "sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "bytes": 2718,
+      "original_sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-4-a3a/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-4-a3a/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-4-a3a/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-4-a3a/botanical-forest-512x512/summary.json",
+      "sha256": "3582f0774505bed0df887cedbf963b01dece96bf7455ee8578ecac44853cd14f",
+      "bytes": 2004,
+      "original_sha256": "3582f0774505bed0df887cedbf963b01dece96bf7455ee8578ecac44853cd14f",
+      "original_bytes": 2004
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-4-a3a/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "f9386908b308b1ddf52f755d333039f5fad2771811dbb47ff97032899b9306b3",
+      "bytes": 183584,
+      "original_sha256": "875c2bd99091095df8627b92c31531d4f686b99a3880b8f2e7ed7a7e1fd9eb4b",
+      "original_bytes": 1486906
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-forest-512x512-4-a3a/measurement-contract.txt",
+      "sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "bytes": 2719,
+      "original_sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-1-a3a/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-1-a3a/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-1-a3a/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-1-a3a/botanical-fungal-512x512/summary.json",
+      "sha256": "f16da83de080e142be9c5230393d8b71b23cdc30a08971223007666970caf145",
+      "bytes": 1987,
+      "original_sha256": "f16da83de080e142be9c5230393d8b71b23cdc30a08971223007666970caf145",
+      "original_bytes": 1987
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-1-a3a/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "074163476dd2b9b7a5ee9ffe8d58568cc28d480a2a9043c9bb946b631b9cbfac",
+      "bytes": 37654,
+      "original_sha256": "63b7f73ef01597fb80f02999f95bc6dcbeddff5c21fe4cab5fb46f6b110d308a",
+      "original_bytes": 343815
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-1-a3a/measurement-contract.txt",
+      "sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "bytes": 2719,
+      "original_sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-2-a4/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-2-a4/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-2-a4/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-2-a4/botanical-fungal-512x512/summary.json",
+      "sha256": "f85766561ebf279dc71aa3a7c97bb16fca39957df27e1f571904fdf69a3646d8",
+      "bytes": 1989,
+      "original_sha256": "f85766561ebf279dc71aa3a7c97bb16fca39957df27e1f571904fdf69a3646d8",
+      "original_bytes": 1989
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-2-a4/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "3fac48ffac3c390e5877b04ca9f71ce7e4b6a2f9b572bf17e1c63b1c7461bf0c",
+      "bytes": 37177,
+      "original_sha256": "7b20cfe8e430f3bfee2a8c43a059eb919588b7a1dfde04d3c11927c4c87a2992",
+      "original_bytes": 343444
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-2-a4/measurement-contract.txt",
+      "sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "bytes": 2718,
+      "original_sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-3-a4/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-3-a4/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-3-a4/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-3-a4/botanical-fungal-512x512/summary.json",
+      "sha256": "194e06a5cdc4d7047c095b7edf28aaaeb3b10919b4a61a252d9f37c7841cbd4d",
+      "bytes": 1990,
+      "original_sha256": "194e06a5cdc4d7047c095b7edf28aaaeb3b10919b4a61a252d9f37c7841cbd4d",
+      "original_bytes": 1990
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-3-a4/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "86ce462e3a192814318d65ed5afd0474f182778819e940946e8cb2e4fbf6224f",
+      "bytes": 37845,
+      "original_sha256": "1850b81242adcc1377a010afeaf15b6c43792f69cad4e31258c45e7b22b0d4de",
+      "original_bytes": 343810
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-3-a4/measurement-contract.txt",
+      "sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "bytes": 2718,
+      "original_sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-4-a3a/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-4-a3a/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-4-a3a/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-4-a3a/botanical-fungal-512x512/summary.json",
+      "sha256": "b3ccbbcd562bded7d637f57e1a08b583c5747df3fede5a14228d707a0b7de131",
+      "bytes": 1990,
+      "original_sha256": "b3ccbbcd562bded7d637f57e1a08b583c5747df3fede5a14228d707a0b7de131",
+      "original_bytes": 1990
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-4-a3a/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "ff8d356bd7635d12c5a59b697d02a01e0b904df20059b4722f959fb0b63e6408",
+      "bytes": 38735,
+      "original_sha256": "66b5b7ca3109e95c32561a2420d473bd440cbe0cb4c708c0e520f4cd8dd4609f",
+      "original_bytes": 344191
+    },
+    {
+      "file": "campaigns/a4-development-abba/botanical-fungal-512x512-4-a3a/measurement-contract.txt",
+      "sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "bytes": 2719,
+      "original_sha256": "f5ca8e4c87b6d11690984c59398f7409e45150608cd31076bf7108e9def2f2f0",
+      "original_bytes": 2719
+    },
+    {
+      "file": "campaigns/a4-development-abba/results.json",
+      "sha256": "8695ea5182b1117ef360c623fbc3732f5be965397b9d2e95b991c8285bf284e7",
+      "bytes": 25885,
+      "original_sha256": "8695ea5182b1117ef360c623fbc3732f5be965397b9d2e95b991c8285bf284e7",
+      "original_bytes": 25885
+    },
+    {
+      "file": "campaigns/a4-development-abba/run-manifest.json",
+      "sha256": "ff53959553ba46c810ebfeca4053607213d5d703628db9a9588ff28ff0b06dab",
+      "bytes": 605,
+      "original_sha256": "ff53959553ba46c810ebfeca4053607213d5d703628db9a9588ff28ff0b06dab",
+      "original_bytes": 605
+    },
+    {
+      "file": "campaigns/a5-development-abba/analysis.json",
+      "sha256": "6012e1370b7f82313c692377d4af7467961a2d2bbd791dc561447698d9e347f1",
+      "bytes": 9082,
+      "original_sha256": "6012e1370b7f82313c692377d4af7467961a2d2bbd791dc561447698d9e347f1",
+      "original_bytes": 9082
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-1-a4/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-1-a4/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-1-a4/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-1-a4/botanical-forest-512x512/summary.json",
+      "sha256": "2df9e104adb15af3e339e4a86c19608c1fc2ac43becf7b466236684a3877da29",
+      "bytes": 2002,
+      "original_sha256": "2df9e104adb15af3e339e4a86c19608c1fc2ac43becf7b466236684a3877da29",
+      "original_bytes": 2002
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-1-a4/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "7d4abb7d58f8a53cc928557e57db6b59214dd8e301d8bb6a475e387dc9a748fd",
+      "bytes": 177669,
+      "original_sha256": "52dffde0ad2e9148bb015893009ab2a07b67586eaa31d7de747a75a835a08c5c",
+      "original_bytes": 1467142
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-1-a4/measurement-contract.txt",
+      "sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "bytes": 2718,
+      "original_sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-2-a5/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-2-a5/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-2-a5/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-2-a5/botanical-forest-512x512/summary.json",
+      "sha256": "cc35715ae44befe08b98cc7a6cccb07226afd9a9b01882c99d743deda3a3f1e0",
+      "bytes": 2002,
+      "original_sha256": "cc35715ae44befe08b98cc7a6cccb07226afd9a9b01882c99d743deda3a3f1e0",
+      "original_bytes": 2002
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-2-a5/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "8ce5cfe8e789fee89415eefb1911f259e4e67ad9b37bbab85ae0675d0bec9cf7",
+      "bytes": 182848,
+      "original_sha256": "179791f2940a2dfa6273ca69aad62d6fe05216c0d1eb4dabb2f674b061d54348",
+      "original_bytes": 1488867
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-2-a5/measurement-contract.txt",
+      "sha256": "932f0afdeac8fb1c6c9a0df2f04730ba42b4efb85d53da78afdf2100287d9322",
+      "bytes": 2718,
+      "original_sha256": "932f0afdeac8fb1c6c9a0df2f04730ba42b4efb85d53da78afdf2100287d9322",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-3-a5/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-3-a5/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-3-a5/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-3-a5/botanical-forest-512x512/summary.json",
+      "sha256": "0ca0acf24d1be8fc6f9b5f53665a9144b13009788d49fb2335c8819dbdf96d52",
+      "bytes": 2003,
+      "original_sha256": "0ca0acf24d1be8fc6f9b5f53665a9144b13009788d49fb2335c8819dbdf96d52",
+      "original_bytes": 2003
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-3-a5/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "e2a71ed0c2712e5b0b39e498ef3161d37cdbbec88e2100745ba446ad0f7afbad",
+      "bytes": 176880,
+      "original_sha256": "8e7f35bb136db936173225403b94a3660c03ef97b07f9194396a015deb7dc5f2",
+      "original_bytes": 1465878
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-3-a5/measurement-contract.txt",
+      "sha256": "932f0afdeac8fb1c6c9a0df2f04730ba42b4efb85d53da78afdf2100287d9322",
+      "bytes": 2718,
+      "original_sha256": "932f0afdeac8fb1c6c9a0df2f04730ba42b4efb85d53da78afdf2100287d9322",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-4-a4/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-4-a4/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-4-a4/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-4-a4/botanical-forest-512x512/summary.json",
+      "sha256": "d542d9f92b63c12f4c1bc552c4b862e544cea3ee3b2ef17401a5be49fee63a8f",
+      "bytes": 2003,
+      "original_sha256": "d542d9f92b63c12f4c1bc552c4b862e544cea3ee3b2ef17401a5be49fee63a8f",
+      "original_bytes": 2003
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-4-a4/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "47447da48a05055edba6e25ddae0aec5b1e2de36a4b0cc4991698ee77bc0c23e",
+      "bytes": 176569,
+      "original_sha256": "cfcf05b7a7719398cabd199ade55102f70b9c05d8315a787a345e479474fb4fd",
+      "original_bytes": 1465880
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-forest-512x512-4-a4/measurement-contract.txt",
+      "sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "bytes": 2718,
+      "original_sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-1-a4/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-1-a4/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-1-a4/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-1-a4/botanical-fungal-512x512/summary.json",
+      "sha256": "fd6aac1740fdb8231a3f546ea233e6aec10c6973135a1e2c913ae8b69ead1e79",
+      "bytes": 1990,
+      "original_sha256": "fd6aac1740fdb8231a3f546ea233e6aec10c6973135a1e2c913ae8b69ead1e79",
+      "original_bytes": 1990
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-1-a4/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "aba8423938baab58739c55e6759367f4c7c8f7f14f7eb9a6838d3ce3386ed76c",
+      "bytes": 37625,
+      "original_sha256": "366e14f1b7554e35ed65413445152a7aa8cbcca9d046f0729e3d895428a8a833",
+      "original_bytes": 343919
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-1-a4/measurement-contract.txt",
+      "sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "bytes": 2718,
+      "original_sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-2-a5/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-2-a5/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-2-a5/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-2-a5/botanical-fungal-512x512/summary.json",
+      "sha256": "76696bc6619a3517c3a2bbc411ad30cadda5e85ecd3296db682ebeeb655f9f6c",
+      "bytes": 1989,
+      "original_sha256": "76696bc6619a3517c3a2bbc411ad30cadda5e85ecd3296db682ebeeb655f9f6c",
+      "original_bytes": 1989
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-2-a5/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "abd358b00d395800a3f405dc9197452c24e5ca5a60c9e779a6967aaff351cad2",
+      "bytes": 37329,
+      "original_sha256": "c8fc6a2fc30ff1621758c8f44874da472891afcefe2427a39ac5e31be9ff2ef1",
+      "original_bytes": 343296
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-2-a5/measurement-contract.txt",
+      "sha256": "932f0afdeac8fb1c6c9a0df2f04730ba42b4efb85d53da78afdf2100287d9322",
+      "bytes": 2718,
+      "original_sha256": "932f0afdeac8fb1c6c9a0df2f04730ba42b4efb85d53da78afdf2100287d9322",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-3-a5/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-3-a5/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-3-a5/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-3-a5/botanical-fungal-512x512/summary.json",
+      "sha256": "bb3e9f12e7e6fd4fe7b1984f0da18442f39030792f4072f216bb013d46b97dc9",
+      "bytes": 1990,
+      "original_sha256": "bb3e9f12e7e6fd4fe7b1984f0da18442f39030792f4072f216bb013d46b97dc9",
+      "original_bytes": 1990
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-3-a5/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "4fb789bbd39757895e55609d1686bf21ba98310c82f6ad32dee2b84fa7ec4f93",
+      "bytes": 37772,
+      "original_sha256": "80de112e49f3020ae12fc65ef56c906e55d4a44e5605766821670e08ed2787e5",
+      "original_bytes": 343510
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-3-a5/measurement-contract.txt",
+      "sha256": "932f0afdeac8fb1c6c9a0df2f04730ba42b4efb85d53da78afdf2100287d9322",
+      "bytes": 2718,
+      "original_sha256": "932f0afdeac8fb1c6c9a0df2f04730ba42b4efb85d53da78afdf2100287d9322",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-4-a4/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-4-a4/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-4-a4/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-4-a4/botanical-fungal-512x512/summary.json",
+      "sha256": "87e53ed0109b777171a54fe65f63b28d9bcd11c9cb80a8030529c58b62f21366",
+      "bytes": 1988,
+      "original_sha256": "87e53ed0109b777171a54fe65f63b28d9bcd11c9cb80a8030529c58b62f21366",
+      "original_bytes": 1988
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-4-a4/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "68bc25ab91328ec6ce8cc9d906092f2cfccd5a5f0fa006ae6ed683b4819e13ff",
+      "bytes": 38093,
+      "original_sha256": "0c143f20578a91336b18707d0b230ff46d5ab4f5229240cbe38fe97c1ef748a7",
+      "original_bytes": 343755
+    },
+    {
+      "file": "campaigns/a5-development-abba/botanical-fungal-512x512-4-a4/measurement-contract.txt",
+      "sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "bytes": 2718,
+      "original_sha256": "ebc641b497c7bf2acfa7ec27a509f7399c89cbdfd9b5a6411fa802c10ecfebc3",
+      "original_bytes": 2718
+    },
+    {
+      "file": "campaigns/a5-development-abba/results.json",
+      "sha256": "321dd9ba400756d46910d5d4a9aaba106acc2132a4f2f4fe31ee3a8ba682e390",
+      "bytes": 25858,
+      "original_sha256": "321dd9ba400756d46910d5d4a9aaba106acc2132a4f2f4fe31ee3a8ba682e390",
+      "original_bytes": 25858
+    },
+    {
+      "file": "campaigns/a5-development-abba/run-manifest.json",
+      "sha256": "199b59734bc54202386ca327af9d3ef0907c6bc3db3d94cb7e0829f3664fd7cc",
+      "bytes": 602,
+      "original_sha256": "199b59734bc54202386ca327af9d3ef0907c6bc3db3d94cb7e0829f3664fd7cc",
+      "original_bytes": 602
+    },
+    {
+      "file": "campaigns/a1-census-observation/analysis.json",
+      "sha256": "35d06e3c731fd29028010d507a7d8b60c2464ab27553df9a49baec4370a9ab9c",
+      "bytes": 2825,
+      "original_sha256": "35d06e3c731fd29028010d507a7d8b60c2464ab27553df9a49baec4370a9ab9c",
+      "original_bytes": 2825
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-forest-512x512-census/botanical-forest-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-forest-512x512-census/botanical-forest-512x512/seed-recipe.rects",
+      "sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "bytes": 711,
+      "original_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+      "original_bytes": 711
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-forest-512x512-census/botanical-forest-512x512/snapshots.jsonl.gz",
+      "sha256": "65b7e4f30b76cbdc370ad508cc46211c76f1dac3a889d9449ab7241072697cee",
+      "bytes": 1585,
+      "original_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "original_bytes": 13467
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-forest-512x512-census/botanical-forest-512x512/summary.json",
+      "sha256": "c14df8091f4046f6c8ba97b9f957395bf7ad11ace24dabdd3d7cb5550f25f92b",
+      "bytes": 2008,
+      "original_sha256": "c14df8091f4046f6c8ba97b9f957395bf7ad11ace24dabdd3d7cb5550f25f92b",
+      "original_bytes": 2008
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-forest-512x512-census/botanical-forest-512x512/ticks.csv.gz",
+      "sha256": "69fd68745ad54ff67b4e82a6e2e0f527f72d9f612b104ce36439324172570569",
+      "bytes": 182059,
+      "original_sha256": "dd18b91ecc2ea42c7d5df83834d265f3d12177e6c27cde77066ba43d6491a118",
+      "original_bytes": 1475120
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-forest-512x512-census/measurement-contract.txt",
+      "sha256": "4ea34b09af25cf315bb6ea40d8b11250fc8cd491c777898962b176b526f09bff",
+      "bytes": 2722,
+      "original_sha256": "4ea34b09af25cf315bb6ea40d8b11250fc8cd491c777898962b176b526f09bff",
+      "original_bytes": 2722
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-1-normal/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-1-normal/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-1-normal/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-1-normal/botanical-fungal-512x512/summary.json",
+      "sha256": "0df4605163e48f4d61cf65146aaca594258e825b6cf90636908f222d8f745b8f",
+      "bytes": 1992,
+      "original_sha256": "0df4605163e48f4d61cf65146aaca594258e825b6cf90636908f222d8f745b8f",
+      "original_bytes": 1992
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-1-normal/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "a374e43e69993bcf42eb9e5cdc9db58e3fa7bd23f6ff29ac74e0d6cea627080d",
+      "bytes": 37509,
+      "original_sha256": "4ff063ea582843b146f9772f5d29efff20be8f34362b410570d264bebfb55e95",
+      "original_bytes": 344244
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-1-normal/measurement-contract.txt",
+      "sha256": "958e043ccd91f98652015cb49ad60f50a53b3a7efe0a698513133f413072b081",
+      "bytes": 2722,
+      "original_sha256": "958e043ccd91f98652015cb49ad60f50a53b3a7efe0a698513133f413072b081",
+      "original_bytes": 2722
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-2-census/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-2-census/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-2-census/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-2-census/botanical-fungal-512x512/summary.json",
+      "sha256": "6c9b417c149309cb7bb49d065bd77adc6f8afcce591d2dad99594cb9d853a1cb",
+      "bytes": 1992,
+      "original_sha256": "6c9b417c149309cb7bb49d065bd77adc6f8afcce591d2dad99594cb9d853a1cb",
+      "original_bytes": 1992
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-2-census/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "a99f59081955a56943662cf5521f37846e44d296e33a2c78e16d5345a567244b",
+      "bytes": 37657,
+      "original_sha256": "382568299039b3e971870a63619e459db9b7d756dd5b61219fd6e01a96eb461f",
+      "original_bytes": 344117
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-2-census/measurement-contract.txt",
+      "sha256": "4ea34b09af25cf315bb6ea40d8b11250fc8cd491c777898962b176b526f09bff",
+      "bytes": 2722,
+      "original_sha256": "4ea34b09af25cf315bb6ea40d8b11250fc8cd491c777898962b176b526f09bff",
+      "original_bytes": 2722
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-3-census/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-3-census/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-3-census/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-3-census/botanical-fungal-512x512/summary.json",
+      "sha256": "acd6ca7e39258121c7da3e11ddd0b5ade2841741a95a5e33f22ceb20bb6495ad",
+      "bytes": 1992,
+      "original_sha256": "acd6ca7e39258121c7da3e11ddd0b5ade2841741a95a5e33f22ceb20bb6495ad",
+      "original_bytes": 1992
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-3-census/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "e3eddc87a9f7537b971efe979ce428aa355ce7a9759ee6c384eb9c252b0af37c",
+      "bytes": 38069,
+      "original_sha256": "407783b3ff0712bb01fa60309cd5fb8bedcc9a9f2d4e061696bbe00c54b88263",
+      "original_bytes": 344227
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-3-census/measurement-contract.txt",
+      "sha256": "4ea34b09af25cf315bb6ea40d8b11250fc8cd491c777898962b176b526f09bff",
+      "bytes": 2722,
+      "original_sha256": "4ea34b09af25cf315bb6ea40d8b11250fc8cd491c777898962b176b526f09bff",
+      "original_bytes": 2722
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-4-normal/botanical-fungal-512x512/events.jsonl.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-4-normal/botanical-fungal-512x512/seed-recipe.rects",
+      "sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "bytes": 614,
+      "original_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+      "original_bytes": 614
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-4-normal/botanical-fungal-512x512/snapshots.jsonl.gz",
+      "sha256": "e56674124459535a08f2fcb67770c050c6c7ac9f2d97ffafa4720d56f126489a",
+      "bytes": 1223,
+      "original_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "original_bytes": 12685
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-4-normal/botanical-fungal-512x512/summary.json",
+      "sha256": "a8ac65bb1597736a03a6278f3411dff606da1c614be3ffebcbd4e6826ecd217f",
+      "bytes": 1991,
+      "original_sha256": "a8ac65bb1597736a03a6278f3411dff606da1c614be3ffebcbd4e6826ecd217f",
+      "original_bytes": 1991
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-4-normal/botanical-fungal-512x512/ticks.csv.gz",
+      "sha256": "bd9a97dc4649f0cb8ef0b578f35b05978064ce7f39c0f006b3e077854c7c6071",
+      "bytes": 38042,
+      "original_sha256": "0095b050988b3332cd312efd53531257946a8e4d3f710f6d6ec023dfca3c551a",
+      "original_bytes": 344478
+    },
+    {
+      "file": "campaigns/a1-census-observation/botanical-fungal-512x512-4-normal/measurement-contract.txt",
+      "sha256": "958e043ccd91f98652015cb49ad60f50a53b3a7efe0a698513133f413072b081",
+      "bytes": 2722,
+      "original_sha256": "958e043ccd91f98652015cb49ad60f50a53b3a7efe0a698513133f413072b081",
+      "original_bytes": 2722
+    },
+    {
+      "file": "campaigns/a1-census-observation/results.json",
+      "sha256": "927cf7daa44f39cee0852ac69a5b80b4d608a206c345e391f208b932c5319c94",
+      "bytes": 18132,
+      "original_sha256": "927cf7daa44f39cee0852ac69a5b80b4d608a206c345e391f208b932c5319c94",
+      "original_bytes": 18132
+    }
+  ],
+  "policy": "All run orders, full tick windows, phases, raw timings and adverse observations retained. No pooled cross-campaign final speed claim. Binaries and toolchains excluded."
+}
