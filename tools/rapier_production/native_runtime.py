@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 import run_candidate_adversarial as admission
 ROOT = Path(__file__).resolve().parents[2]
@@ -37,18 +38,36 @@ def verify_executable(library, target):
     admission.require(valid, 'Native executable format or architecture mismatch')
 
 
-def verify_toolchain(toolchain):
+def verify_toolchain(toolchain, target=None):
     admission.require(isinstance(toolchain, dict) and isinstance(toolchain.get('compiler'), str)
                       and bool(toolchain['compiler'].strip())
                       and toolchain.get('godot_cpp_commit') == '101ae38034304346a46ea9ea84ae156d3e860496',
                       'Native compiler/dependency identity absent')
+    platform = toolchain.get('platform')
+    admission.require(platform in NAMES and (target is None or platform == target)
+                      and toolchain.get('scons') == '4.10.1'
+                      and toolchain.get('toolchain_drift') is False
+                      and isinstance(toolchain.get('godot_cpp_library_sha256'), str)
+                      and re.fullmatch('[0-9a-f]{64}', toolchain['godot_cpp_library_sha256']) is not None,
+                      'Native production toolchain scope is missing or drifted')
+    first_line = toolchain['compiler'].splitlines()[0]
+    if platform == 'linux':
+        admission.require(re.search(r'^g\+\+(?:-13)?\s.*\b13\.3\.0\b', first_line) is not None
+                          and toolchain.get('windows_toolchain_archive_sha256') is None,
+                          'Linux native candidate requires the pinned GCC13.3 toolchain')
+    else:
+        admission.require(first_line.startswith('clang version 23.1.0 ')
+                          and 'Target: x86_64-w64-windows-gnu' in toolchain['compiler']
+                          and toolchain.get('windows_toolchain_archive_sha256') ==
+                          'cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65',
+                          'Windows native candidate requires the pinned LLVM-MinGW23.1 archive')
 
 
 def create(root, library, target, toolchain):
     source, tree, sources = native_candidate_identity.source(root)
     admission.require(library.name == NAMES[target], 'Native filename/platform mismatch')
     verify_executable(library, target)
-    verify_toolchain(toolchain)
+    verify_toolchain(toolchain, target)
     build_inputs = inputs(root, source)
     for relative, expected in build_inputs.items():
         admission.require(admission.digest(root / relative) == expected,
@@ -78,7 +97,7 @@ def verify(root, manifest_path, target):
     admission.require(admission.digest(library) == m.get('sha256') and library.stat().st_size == m.get('size') and library.stat().st_size > 1024, 'Native library hash/size mismatch')
     verify_executable(library, target)
     toolchain = m.get('toolchain', {})
-    verify_toolchain(toolchain)
+    verify_toolchain(toolchain, target)
     return {'manifest': m, 'manifest_sha256': admission.digest(manifest_path), 'library': str(library),
             'candidate_source': source, 'candidate_tree': tree, 'source_inputs_match': True,
             'runtime_path': 'addons/cybersand_native/bin/'+library.name,
