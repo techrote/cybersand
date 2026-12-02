@@ -22,7 +22,7 @@ The Expedition opens paused. Press **P** to run. **F1** opens the operator refer
 
 ## First environmental job
 
-1. Start the Expedition with the Excavator. Drive right with D toward the borrow bank; brake with S.
+1. Start the Expedition with the Excavator. Drive right with D toward the borrow bank; brake with S in drive mode or Down in either mode.
 2. Stop near the bank and press O to deploy the physical outriggers. Let the feet settle. An unbraced machine can pitch under a loaded boom.
 3. Press Tab for equipment control. W/S moves the boom, A/D the stick and Q/E the bucket. Select equipment camera framing and use mouse-wheel zoom.
 4. Lower the cutting mouth into loose matter. Hold M to collect. The HUD counts native cargo; the bucket acquires corresponding physical mass.

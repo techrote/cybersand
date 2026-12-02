@@ -67,6 +67,15 @@ func _run() -> void:
 	workshop._help_dialog.hide()
 	workshop._toggle_equipment()
 	check(workshop._equipment_mode,"ordinary equipment control mode")
+	workshop._rearm=false
+	key(KEY_DOWN,true)
+	var equipment_hold: Dictionary=workshop._input_state()
+	check(equipment_hold.get("brake",false) and equipment_hold.get("drive",1.0)==0.0,"Down holds the chassis during powered equipment operation")
+	key(KEY_DOWN,false)
+	key(KEY_S,true)
+	var boom_action: Dictionary=workshop._input_state()
+	check(not boom_action.get("brake",true) and boom_action.get("equipment_axis",Vector3.ZERO).x<0.0,"equipment S remains the independent boom control")
+	key(KEY_S,false)
 	workshop._camera_mode.select(1)
 	workshop._follow=true
 	for i: int in range(5): await process_frame

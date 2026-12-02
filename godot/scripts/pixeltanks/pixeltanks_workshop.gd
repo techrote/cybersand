@@ -381,7 +381,7 @@ func _input_state() -> Dictionary:
 	if Input.is_physical_key_pressed(KEY_LEFT): drive = -1.0
 	if Input.is_physical_key_pressed(KEY_RIGHT): drive = 1.0
 	var action: Dictionary = {"drive":0.0 if _equipment_mode else drive,
-		"brake":not _equipment_mode and (Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)),
+		"brake":Input.is_physical_key_pressed(KEY_DOWN) or (not _equipment_mode and Input.is_physical_key_pressed(KEY_S)),
 		"pump":Input.is_physical_key_pressed(KEY_CTRL),"unweight":Input.is_physical_key_pressed(KEY_SPACE),
 		"brace":Input.is_physical_key_pressed(KEY_SHIFT),"ballast":Input.is_physical_key_pressed(KEY_B),
 		"trim":0.0 if _equipment_mode else _axis(KEY_Q,KEY_E),
@@ -444,7 +444,7 @@ func _process(delta: float) -> void:
 	_refresh_clock = 0.0
 	runtime.refresh_render()
 	_pause.text = "Play · P" if runtime.paused else "Pause · P"
-	_controls.text = "EQUIPMENT: W/S boom · A/D stick · Q/E bucket · M dig / hook · N release · Tab drive" if _equipment_mode else "DRIVE: A/D · S brake · Ctrl Pump · Space Unweight · B ballast · Q/E trim · Shift Brace · F Kick · G drop · R/T height"
+	_controls.text = "EQUIPMENT: W/S boom · A/D stick · Q/E bucket · Down brake · M dig / hook · N release · Tab drive" if _equipment_mode else "DRIVE: A/D · S brake · Ctrl Pump · Space Unweight · Q/E trim · Shift Brace · F Kick · G drop · R/T height"
 	_status.text = ("PAINT ON · left paint / right erase · " if _painting else "")+("SLOW ¼ · " if _slow else "")+_message
 	if runtime.failed: _status.text = "HOLD: "+runtime.last_error
 	if _fleet_picker.item_count!=state.fleet.size():
@@ -880,7 +880,7 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 	if _mechanogenesis and not _equipment_mode:
 		_controls.text = "A/D drive · S brake · Ctrl Pump · Space Unweight · Q/E trim · Shift Brace · F Kick · R/T ride · Tab equipment · F1 controls"
 	elif _mechanogenesis:
-		_controls.text = "W/S boom · A/D stick · Q/E bucket · M dig / hook · N deposit / release · O outriggers · Tab drive · F1 controls"
+		_controls.text = "W/S boom · A/D stick · Q/E bucket · Down brake · M dig / hook · N deposit / release · O outriggers · Tab drive · F1 controls"
 
 func _show_help() -> void:
 	runtime.set_paused(true)
@@ -898,6 +898,7 @@ Raycast manoeuvres use finite suspension forces. Airborne controls cannot create
 
 POWERED EQUIPMENT — Tab switches drive / equipment
 W / S   Boom or first axis       A / D   Stick or telescope       Q / E   Bucket
+Down   Brake and hold in either mode; S operates the boom in equipment mode
 M   Excavate / blade work / hook         N   Deposit cargo / release hook
 O   Outriggers         L   Set blade grade plane at its current position
 Captured matter remains native-owned and adds physical bucket mass.
