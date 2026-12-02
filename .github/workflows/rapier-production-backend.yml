@@ -61,6 +61,9 @@ jobs:
       - name: Run analytical mass, query reuse and CCD applicability witnesses
         if: always() && steps.build.outcome == 'success'
         run: python research/rapier-backend-repair-001/production_run.py --godot "$GODOT_BIN" --library "build/rapier-production/backend/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --output build/rapier-production/production-supplement --variant production-repair --workers 1,4 --repeat 2
+      - name: Verify compound geometry ownership beyond registered handles
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/core_lifetime.py --workspace "$RUNNER_TEMP/rapier" --backend build/rapier-production/backend --godot "$GODOT_BIN" --output build/rapier-production/core-lifetime
       - name: Preserve original source-exact builds and all observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -108,6 +111,9 @@ jobs:
       - name: Run analytical mass, query reuse and CCD applicability witnesses
         if: always() && steps.build.outcome == 'success'
         run: python research/rapier-backend-repair-001/production_run.py --godot "$GODOT_BIN" --library "build/rapier-production/backend/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" --output build/rapier-production/production-supplement --variant production-repair --workers 1,4 --repeat 2
+      - name: Verify compound geometry ownership beyond registered handles
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/core_lifetime.py --workspace "$RUNNER_TEMP/rapier" --backend build/rapier-production/backend --godot "$GODOT_BIN" --output build/rapier-production/core-lifetime
       - name: Preserve original source-exact builds and all observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
