@@ -417,8 +417,8 @@ class FocusedExecutionTests(unittest.TestCase):
 
     def test_selected_rapier_backport_pins_match_the_current_provenance(self):
         expected = {
-            "linux":"566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
-            "windows":"b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+            "linux":"e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
+            "windows":"8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf",
         }
         for platform, digest in expected.items():
             with self.subTest(platform=platform):
