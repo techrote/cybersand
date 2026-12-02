@@ -5131,6 +5131,835 @@
           "count": 1
         }
       ]
+    },
+    "wrench_direct_reference": {
+      "required_checks": [
+        {
+          "code": "wrench_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "wrench_duration",
+          "count": 1
+        },
+        {
+          "code": "wrench_state_available",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        }
+      ]
+    },
+    "wrench_owned_reference": {
+      "required_checks": [
+        {
+          "code": "wrench_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "wrench_duration",
+          "count": 1
+        },
+        {
+          "code": "wrench_state_available",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "wrench_generation",
+          "count": 1
+        },
+        {
+          "code": "wrench_submission_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_consumption",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_schema",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_shape",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_publication_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_admission",
+          "count": 2
+        },
+        {
+          "code": "wrench_deferred",
+          "count": 2
+        }
+      ]
+    },
+    "wrench_owned_omit_control": {
+      "required_checks": [
+        {
+          "code": "wrench_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "wrench_duration",
+          "count": 1
+        },
+        {
+          "code": "wrench_state_available",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "wrench_generation",
+          "count": 1
+        },
+        {
+          "code": "wrench_submission_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_consumption",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_schema",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_shape",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_publication_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_admission",
+          "count": 1
+        },
+        {
+          "code": "wrench_deferred",
+          "count": 1
+        },
+        {
+          "code": "wrench_control_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_control_witness",
+          "count": 1
+        }
+      ]
+    },
+    "wrench_owned_refuse_control": {
+      "required_checks": [
+        {
+          "code": "wrench_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "wrench_duration",
+          "count": 1
+        },
+        {
+          "code": "wrench_state_available",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "wrench_generation",
+          "count": 1
+        },
+        {
+          "code": "wrench_submission_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_consumption",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_schema",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_shape",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_publication_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_admission",
+          "count": 1
+        },
+        {
+          "code": "wrench_deferred",
+          "count": 2
+        },
+        {
+          "code": "wrench_refusal_exercised",
+          "count": 1
+        },
+        {
+          "code": "wrench_control_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_control_witness",
+          "count": 1
+        }
+      ]
+    },
+    "wrench_owned_wrong_body_control": {
+      "required_checks": [
+        {
+          "code": "wrench_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "wrench_duration",
+          "count": 1
+        },
+        {
+          "code": "wrench_state_available",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "wrench_generation",
+          "count": 1
+        },
+        {
+          "code": "wrench_submission_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_consumption",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_schema",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_shape",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_publication_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_admission",
+          "count": 2
+        },
+        {
+          "code": "wrench_deferred",
+          "count": 2
+        },
+        {
+          "code": "wrench_control_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_control_witness",
+          "count": 1
+        }
+      ]
+    },
+    "wrench_owned_late_control": {
+      "required_checks": [
+        {
+          "code": "wrench_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "wrench_duration",
+          "count": 1
+        },
+        {
+          "code": "wrench_state_available",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "wrench_generation",
+          "count": 1
+        },
+        {
+          "code": "wrench_submission_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_consumption",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_schema",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_shape",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_publication_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_admission",
+          "count": 2
+        },
+        {
+          "code": "wrench_deferred",
+          "count": 2
+        },
+        {
+          "code": "wrench_control_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_control_witness",
+          "count": 2
+        }
+      ]
+    },
+    "wrench_owned_stale_control": {
+      "required_checks": [
+        {
+          "code": "wrench_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "wrench_duration",
+          "count": 1
+        },
+        {
+          "code": "wrench_state_available",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "wrench_generation",
+          "count": 1
+        },
+        {
+          "code": "wrench_submission_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_consumption",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_schema",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_shape",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "wrench_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_publication_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "wrench_admission",
+          "count": 2
+        },
+        {
+          "code": "wrench_deferred",
+          "count": 2
+        },
+        {
+          "code": "wrench_control_coverage",
+          "count": 1
+        },
+        {
+          "code": "wrench_control_witness",
+          "count": 1
+        }
+      ]
     }
   },
   "schema": "cybersand.rapier-adversarial.oracles.v1",

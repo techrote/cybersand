@@ -5,7 +5,7 @@ name: Rapier adversarial laboratory (research only)
 # Failed physical specimens remain failing steps; independent evidence continues.
 on:
   push:
-    branches: [research/rapier-adversarial-lab-001]
+    branches: [research/rapier-adversarial-lab-001, fix/rapier-adversarial-closure-001]
     paths:
       - .github/workflows/rapier-adversarial-lab.yml
       - godot/qualification/rapier_adversarial/**
@@ -25,9 +25,9 @@ on:
   workflow_dispatch:
     inputs:
       coverage:
-        description: Smoke only, or smoke plus full corpus, pathological matrix and soak
+        description: Focused closure, smoke only, or full corpus, matrix and soak
         type: choice
-        options: [full, smoke]
+        options: [full, smoke, focused]
         default: full
         required: true
       adapter:
@@ -55,7 +55,7 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
   PYTHONUNBUFFERED: '1'
   PYTHONDONTWRITEBYTECODE: '1'
-  RAPIER_COVERAGE: ${{ inputs.coverage || 'full' }}
+  RAPIER_COVERAGE: ${{ inputs.coverage || (github.ref_name == 'fix/rapier-adversarial-closure-001' && 'focused' || 'full') }}
   RAPIER_TARGET_COMMIT: ${{ inputs.target_commit || '98e8bd06eca11b4ef47d6bad99cc9492c37f1d15' }}
 
 jobs:
@@ -187,10 +187,18 @@ jobs:
         id: smoke
         timeout-minutes: 10
         run: |
-          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
-            --target-root ../target --adapter "$RAPIER_ADAPTER" \
-            --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
-            --output build/rapier-adversarial/smoke
+          if [ "$RAPIER_COVERAGE" = focused ]; then
+            python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+              --target-root ../target --adapter "$RAPIER_ADAPTER" \
+              --cases wrench_direct_reference,wrench_owned_reference,wrench_owned_omit_control,wrench_owned_refuse_control,wrench_owned_wrong_body_control,wrench_owned_late_control,wrench_owned_stale_control \
+              --bodies 2 --seed 1701 --repeat 2 --timeout 180 \
+              --output build/rapier-adversarial/smoke
+          else
+            python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+              --target-root ../target --adapter "$RAPIER_ADAPTER" \
+              --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
+              --output build/rapier-adversarial/smoke
+          fi
       # A physical FAIL must stay a failing step, while the remaining independent
       # workloads still run. Do not add continue-on-error or mask the exit code.
       - name: Actual partial-write sensitivity
@@ -374,10 +382,18 @@ jobs:
         id: smoke
         timeout-minutes: 10
         run: |
-          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
-            --target-root ../target --adapter "$RAPIER_ADAPTER" \
-            --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
-            --output build/rapier-adversarial/smoke
+          if [ "$RAPIER_COVERAGE" = focused ]; then
+            python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+              --target-root ../target --adapter "$RAPIER_ADAPTER" \
+              --cases wrench_direct_reference,wrench_owned_reference,wrench_owned_omit_control,wrench_owned_refuse_control,wrench_owned_wrong_body_control,wrench_owned_late_control,wrench_owned_stale_control \
+              --bodies 2 --seed 1701 --repeat 2 --timeout 180 \
+              --output build/rapier-adversarial/smoke
+          else
+            python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+              --target-root ../target --adapter "$RAPIER_ADAPTER" \
+              --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
+              --output build/rapier-adversarial/smoke
+          fi
       - name: Actual Windows child-memory sensitivity
         if: ${{ always() && steps.ready.outcome == 'success' && matrix.adapter == 'direct' }}
         timeout-minutes: 2
