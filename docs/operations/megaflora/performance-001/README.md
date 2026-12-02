@@ -16,6 +16,11 @@ Its purpose is to reduce the work required for the same living landscapes.
 The [registration](registration.json) fixes the baseline, original campaigns,
 storage contracts and unchanged acceptance criteria before optimisation.
 
+The [performance and preservation atlas](performance-atlas.md) is the review
+entry point for source-specific results, plots, original raw evidence, retained
+failures, morphological comparisons and practical operating limits. Its
+underlying independent reports keep each execution identity separate.
+
 ## Source and evidence custody
 
 The inherited hosted runtime is `e098bbf679189432328120f0b064029af3fe7bc0`.
