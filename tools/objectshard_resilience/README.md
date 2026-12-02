@@ -9,7 +9,8 @@ dynamics, obstruction release and
 detached Lava continuity, all ten shipped admission specimens, an actual
 refused child-reconstruction plus backend resource-retirement control, optional
 diagnostic/default controls, Oil contact, and separate 1024-square Water/Sand
-mixed-population specimens. The complete successor inventory has twenty-two
+mixed-population specimens, real settled fragment return and capacity reuse with
+continued child motion or supported contact. The complete successor inventory has twenty-four
 cases; the first cumulative source ran eighteen and retains that exact scope.
 The separate fixed twenty-case performance matrix is unchanged. The exact
 selected inventory, required Acid continuity expectation, runtime, original logs

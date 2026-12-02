@@ -13,7 +13,7 @@ related-documents: [objectshard-m3-preflight-playtest.md, ../research/objectshar
 ## Current cumulative evaluator — admission closure
 
 The [current #851 candidate and delivery ledger](../audits/objectshard-m4-admission-closure-001/README.md)
-combines the three corrective donors into one complete portable Windows ZIP.
+combines the three corrective donors and prepares one complete portable Windows evaluator.
 The package supplies its matching engine, native extension, selected Rapier and
 app-local dependencies. No Python installation, compiler, SDK or older evaluator
 is needed to launch. Extract to a new directory and preserve existing owner saves.
@@ -47,6 +47,8 @@ thermal checkpoint. Continue to use the existing controls and protected Wall
 semantics described below. Physical Windows 11/Ryzen 5600X/TITAN RTX acceptance
 at 1920×1080 remains the owner's decision; hosted graphics do not establish it.
 The following earlier delivery details retain their original archive scope.
+
+## Historical #754 delivery and launcher defaults
 
 For the dedicated accepted-main integration, use the
 [convergence guide](objectshard-mainline-convergence.md) and its own evidence and

@@ -50,7 +50,7 @@ Exceptional process cleanup independently attempts every admitted resource, aggr
 | Lava native baseline | Eight detached failures reproduced with passing grounded controls. |
 | Chemistry ordinary and ASan/UBSan | Six-suite 149,223 checks passed before added mixed-source cases; LeakSanitizer exclusion remains explicit. |
 | Mixed Lava/Acid native | Expanded coordinator 16,205 checks passed; serial/phased, grounded/detached, same/distinct target controls. |
-| Fresh combined local runtime | Source a7285e8a594f71c8efb3d3b89d418fbcdef1c134; SHA-256 ace8bda8dd874ce2c0318e966f829af345ff83e7fd51b7eb94356056786f2fd8. GCC14.2 drift recorded; pinned Godot4.7, godot-cpp and Rapier. |
+| Historical combined local runtime | Source a7285e8a594f71c8efb3d3b89d418fbcdef1c134; SHA-256 ace8bda8dd874ce2c0318e966f829af345ff83e7fd51b7eb94356056786f2fd8. GCC14.2 drift recorded; pinned Godot4.7, godot-cpp and Rapier. |
 | Combined actual Lava | 1,401 checks passed; natural Acid release, terrain contact, detached ignition, continuing combustion and retained Lava quantity. |
 | Combined actual obstruction | 1,356 checks passed; four specimens, six bodies travel about 48.68 cells after removal, zero further recoveries. |
 | Combined editable scenes | 1,602 checks passed across ten actual Workbench scenes, including matched 0/1/3/6/12 populations and continued post-release geometry edits. Headless local scope. |
@@ -107,11 +107,36 @@ fixtures overwrote raw inventory names. These are failed campaigns, with all
 original logs and captures retained. Packaging was correctly withheld and the
 independent extracted job skipped. Producer corrections retain the strict
 unknown-file and conflicting-byte predicates. The successor expands closure to
-twenty-two fixed cases and repeats fresh builds and actual execution.
+twenty-four fixed cases and repeats fresh builds and actual execution, including
+real settled return and subsequent capacity-reuse motion.
 
 The ordinary Windows regression campaign also exposed a prefetch-concurrency
-assertion in shard 25; its investigation and disposition are explicit in the
-admission ledger. A passing focused apparatus does not replace that gate.
+assertion in shard 25. A matching real retryable authoring-busy refusal was
+reproduced locally. The corrected fixture retains the reply and boundedly
+retries the same generation/operation only before admission; twelve ordinary
+replays and a real queued-authoring positive control pass. Its original Windows
+reason was not logged, so only the matching reproduced mechanism is established.
+The full current-source hosted regression remains mandatory. The admission
+ledger retains the exact failure and scope; a focused pass cannot replace it.
+
+The subsequent [shared reservation-scratch investigation](REABSORPTION-SCRATCH.md)
+found a production defect after successful, refused and cancelled return
+preparation. Quantity remained conserved, but stale destination marks displaced
+three Sand payloads to different cells. The corrected authoring writer fences
+the next sparse reset before it can leave marks. Fresh source passes 42,172
+ordinary native checks and 14,080 ASan/UBSan checks; all three complete Worlds
+and twelve-probe results equal the independent dense-clear control. The failed
+first sanitizer compilation is retained. Fresh local runtime
+`1ced4525833c794ad60ef96d735c5e5edbe5a5cc67b8a425a0826a7519818bc9`
+is built from original development source
+`f8aa63de0c8c185d1e544b31f957e010d0505d00`. Actual return/capacity tests pass
+149/394 checks, and natural RedBrick Acid separation passes 1,571 checks with
+continuing terrain/body contact and a separate detached native reaction. The
+six-material protected/reaction-boundary replay passes 1,160 checks on these
+same fresh runtime bytes. The
+later extended capacity witness and all final hosted outcomes retain their own
+exact application identities; earlier performance measurements are not
+retroactively attributed to this repair.
 
 The independent [dynamics findings](DYNAMICS.md) retain mixed throughput and
 callback stalls, and identify the active shared-backend successor
@@ -122,3 +147,12 @@ inspected; its backend changes are not adopted by this candidate.
 ## Publication identity
 
 The connected repository API published the ordered implementation history with provider commit metadata. The [publication map](publication-map.json) records every original local commit, published commit, identical tree and ordered parent. It retains both original donor parents. Local execution receipts keep their original source IDs; final hosted builds use the exact published source. Only new admission and Lava-transition ancestry pins are bound to published IDs. No historical qualified checkpoint or old receipt was rewritten.
+
+The [development checkpoint bundle](development-checkpoints.bundle) preserves
+fifty-seven original local Git refs, including the otherwise unpublished native
+baseline and application/test checkpoints named by development receipts. Its
+[inventory and verification](development-checkpoints.json) records the exact
+9,967,431-byte archive, SHA-256, prerequisites and recovery command. It is an
+incremental Git bundle for an existing complete admission checkout. Preserving
+an experiment's original source does not adopt that experiment as production
+behavior; the external #863 successor is deliberately excluded.
