@@ -1,6 +1,7 @@
 extends Node2D
 ## Opt-in real World evaluator; all scene/server calls stay on the main owner.
 const Session = preload("res://scripts/rapier_owned_session.gd")
+const ActorSession = preload("res://scripts/physical_actor_session.gd")
 const EXTENT := Vector2i(1024, 512)
 const COUNTS: Array[int] = [1, 2, 3, 6, 8, 12, 32, 64, 128, 256]
 const WORKERS: Array[int] = [1, 2, 4, 6]
@@ -13,6 +14,7 @@ const SPECIMENS: Dictionary = {
 	"breakup": {"label":"Breakup proxy", "count":8, "goal":"Release the eight real pins. Detached bodies should keep their motion and collide with terrain."}
 }
 const LEASES_META: StringName = &"_cybersand_physics_space_leases_v1"
+const RETIREMENT_META: StringName = &"_cybersand_physics_retirement_custody_v1"
 
 class ExitWitness extends Node:
 	var report: Dictionary
@@ -93,8 +95,10 @@ var _world_scale: float = 1.0
 var _native_workers: int = 1
 var _query_status: Dictionary = {}
 var _capture_status: Dictionary = {}
+var _retirements: Array[RefCounted] = []
 
 func _ready() -> void:
+	_retry_retirements()
 	_smoke = OS.get_cmdline_user_args().has("--rapier-synthesis-smoke")
 	_load_package_identity()
 	_make_ui()
@@ -377,6 +381,7 @@ func _physics_process(_delta: float) -> void:
 	if not _paused: _tick()
 
 func _process(_delta: float) -> void:
+	_retry_retirements()
 	var now: int = Time.get_ticks_usec()
 	if _previous_frame_usec > 0:
 		_frame_samples.append(now - _previous_frame_usec)
@@ -568,6 +573,7 @@ func evaluation_status() -> Dictionary:
 		"main_thread_owner":OS.get_thread_caller_id() == OS.get_main_thread_id(),
 		"native_workers":int(_world.get_worker_threads()) if _world != null else 0, "worker_relationship":"independent native and Rapier pools",
 		"query_diagnostics":_query_status.duplicate(true), "capture_frontier":_capture_status.duplicate(true),
+		"retirements":retirement_rows(),
 		"command_status":_session.command_status() if _session != null else {},
 		"paused":_paused, "total_steps":_total_steps,
 		"timing":{"window":360, "step_samples":_step_samples.size(), "frame_samples":_frame_samples.size(),
@@ -603,6 +609,9 @@ func record_observation(verdict: String, note: String, output_dir: String = "") 
 		return {"ok":false, "accepted":false, "reason":"note exceeds 4096 characters"}
 	var state: Dictionary = evaluation_status()
 	if verdict == "PASS":
+		for custody: Dictionary in state.retirements:
+			if not custody.get("complete", false):
+				return {"ok":false, "accepted":false, "reason":"Prior resource retirement remains pending"}
 		if not _failures.is_empty() or int(state.physics_steps) < 180:
 			return {"ok":false, "accepted":false, "reason":"PASS requires 180 completed steps and no diagnostic failure"}
 		if _specimen == "terrain" and _support:
@@ -694,13 +703,42 @@ func _retire_world() -> void:
 	if _static_anchor.is_valid(): PhysicsServer2D.free_rid(_static_anchor)
 	_static_anchor = RID()
 	if _session != null:
-		_session.shutdown()
+		var custody := ActorSession.RetirementCustody.new(_session,
+			_viewport.world_2d if is_instance_valid(_viewport) else null)
+		if not custody.retry().get("complete", false): _retirements.append(custody)
 		_session = null
 	if is_instance_valid(_viewport): _viewport.free()
 	_viewport = null
 	_bodies.clear()
 	_sizes = PackedVector2Array()
 	_world = null
+
+func _retry_retirements() -> void:
+	# The same value custody protocol is consumed by ordinary Main. Retrying
+	# closes old resources only; it never changes a successor space or steps it.
+	var tree: SceneTree = get_tree()
+	if tree.has_meta(RETIREMENT_META):
+		for custody: RefCounted in tree.get_meta(RETIREMENT_META):
+			if not _retirements.has(custody): _retirements.append(custody)
+		tree.remove_meta(RETIREMENT_META)
+	var pending: Array[RefCounted] = []
+	for custody: RefCounted in _retirements:
+		if not custody.retry().get("complete", false): pending.append(custody)
+	_retirements = pending
+
+func retirement_rows() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for custody: RefCounted in _retirements: result.append(custody.rows())
+	return result
+
+func _handoff_retirements() -> void:
+	_retry_retirements()
+	if _retirements.is_empty(): return
+	get_tree().set_meta(RETIREMENT_META, _retirements.duplicate())
+	# A scene handoff is not final process retirement. Keep exact pending rows
+	# visible and owned for the next Main/workshop, including failed cleanup.
+	print("RAPIER_EVALUATOR_RETIREMENT_HANDOFF ", JSON.stringify(retirement_rows()))
+	_retirements.clear()
 
 func _finish_smoke() -> void:
 	_smoke_finishing = true
@@ -726,3 +764,4 @@ func _fail(message: String) -> void:
 
 func _exit_tree() -> void:
 	_retire_world()
+	_handoff_retirements()

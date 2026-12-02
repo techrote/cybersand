@@ -3,7 +3,32 @@ extends Node2D
 const Candidate = preload("res://scripts/rapier_semantic_reconstruction.gd")
 const STRIDE: int = 10
 const MODES: Array[String] = ["Free body", "Limited pin", "Pin motor", "Damped spring"]
+const RETIREMENT_META: StringName = &"_cybersand_physics_retirement_custody_v1"
+
+# Adapt the existing semantic owner's strict resource rows to Main's existing
+# value-custody handoff. This owns no scheduler, commands or physical stepping.
+class CandidateCustody extends RefCounted:
+	var _candidate: RefCounted
+	var _id: int
+	var _receipt: Dictionary = {}
+	func _init(candidate: RefCounted) -> void:
+		_candidate = candidate
+		_id = candidate.get_instance_id()
+	func retry() -> Dictionary:
+		if _candidate != null:
+			_receipt = _candidate.retire()
+			if _receipt.get("complete", false): _candidate = null
+		return rows()
+	func rows() -> Dictionary:
+		var resources: Dictionary = _candidate.resources() if _candidate != null else _receipt.get("after", {})
+		return {"owner_id":_id, "complete":resources.get("retirement_complete", false),
+			"terrain_rids":int(resources.get("terrain_rids", 0)),
+			"retained_worlds":int(resources.get("retained_worlds", 0)),
+			"resources":resources, "terrain":_receipt.get("terrain", {}).duplicate(true),
+			"scope":"retired semantic owner, raw resources and actual deferred node retirement"}
+
 var _candidate: RefCounted
+var _retirements: Array[RefCounted] = []
 var _observation: Dictionary = {}
 var _snapshot: Dictionary = {}
 var _mode: int = 1
@@ -19,6 +44,7 @@ var _pause: Button
 var _failed: bool = false
 
 func _ready() -> void:
+	_retry_retirements()
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var margin := MarginContainer.new()
@@ -105,8 +131,8 @@ func select_mode(mode: int) -> bool:
 	var result: Dictionary = prepared.stage(get_tree(),authored(mode))
 	if result.get("ok",false): result = prepared.activate()
 	if not result.get("ok",false):
-		prepared.retire(); record("new_assembly",result); return false
-	if _candidate != null: _candidate.retire()
+		_retire_candidate(prepared); record("new_assembly",result); return false
+	_retire_candidate(_candidate)
 	_candidate = prepared; _mode = mode; _sequence = 0; _snapshot = {}; _failed = false
 	_observation = _candidate.observe()
 	record("new_assembly",result)
@@ -135,7 +161,8 @@ func reconstruct() -> Dictionary:
 	var result: Dictionary = prepared.stage(get_tree(),_snapshot)
 	if result.get("ok",false): result = prepared.activate(_candidate,frontier())
 	if not result.get("ok",false):
-		prepared.retire(); record("reconstruct",result); return result
+		_retire_candidate(prepared); record("reconstruct",result); return result
+	_retire_candidate(_candidate)
 	_candidate = prepared; _sequence = 0; _replacements += 1; _snapshot = {}
 	_observation = _candidate.observe()
 	record("reconstruct",result)
@@ -202,7 +229,8 @@ func structural_change(kind: String) -> Dictionary:
 	var result: Dictionary = prepared.stage_transaction(get_tree(),expected,replacement)
 	if result.get("ok",false): result = prepared.activate(_candidate,frontier())
 	if not result.get("ok",false):
-		prepared.retire(); record("structural_"+kind,result); return result
+		_retire_candidate(prepared); record("structural_"+kind,result); return result
+	_retire_candidate(_candidate)
 	_candidate = prepared; _sequence = 0; _replacements += 1; _snapshot = {}
 	_observation = _candidate.observe()
 	record("structural_"+kind,result)
@@ -232,6 +260,7 @@ func status() -> Dictionary:
 		"step":int(_observation.get("step",0)),"total_steps":_total_steps,"replacements":_replacements,
 		"paused":_paused,"captured":not _snapshot.is_empty(),"last_step_usec":_last_usec,
 		"observations":_observation.duplicate(true),"history":_history.duplicate(true),
+		"retirements":retirement_rows(),
 		"scope":"mechanical-only authored assembly; no native World or material ownership"}
 
 func update_status() -> void:
@@ -240,7 +269,36 @@ func update_status() -> void:
 		_candidate.generation() if _candidate != null else 0,int(_observation.get("step",0)),_total_steps,_replacements,str(not _snapshot.is_empty()),float(_last_usec)/1000.0]
 
 func _physics_process(_delta: float) -> void:
+	_retry_retirements()
 	if not _paused and not _failed: step_once()
+
+func _retire_candidate(candidate: RefCounted) -> void:
+	if candidate == null: return
+	var custody := CandidateCustody.new(candidate)
+	if not custody.retry().get("complete", false): _retirements.append(custody)
+
+func _retry_retirements() -> void:
+	var tree: SceneTree = get_tree()
+	if tree.has_meta(RETIREMENT_META):
+		for custody: RefCounted in tree.get_meta(RETIREMENT_META):
+			if not _retirements.has(custody): _retirements.append(custody)
+		tree.remove_meta(RETIREMENT_META)
+	var pending: Array[RefCounted] = []
+	for custody: RefCounted in _retirements:
+		if not custody.retry().get("complete", false): pending.append(custody)
+	_retirements = pending
+
+func retirement_rows() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for custody: RefCounted in _retirements: result.append(custody.rows())
+	return result
+
+func _handoff_retirements() -> void:
+	_retry_retirements()
+	if _retirements.is_empty(): return
+	get_tree().set_meta(RETIREMENT_META, _retirements.duplicate())
+	print("RAPIER_EVALUATOR_RETIREMENT_HANDOFF ", JSON.stringify(retirement_rows()))
+	_retirements.clear()
 
 func _draw() -> void:
 	var size: Vector2 = get_viewport_rect().size
@@ -264,5 +322,6 @@ func _draw() -> void:
 		draw_line(origin+points[101]*zoom,origin+points[102]*zoom,Color(0.9,0.75,0.45,0.5),2.0)
 
 func _exit_tree() -> void:
-	if _candidate != null: _candidate.retire()
+	_retire_candidate(_candidate)
 	_candidate = null
+	_handoff_retirements()
