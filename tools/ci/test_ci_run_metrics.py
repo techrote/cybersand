@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 import ci_run_metrics as metrics
 
 
@@ -16,6 +17,44 @@ def job(number, start, end, *, created="2026-11-01T00:10:00Z", conclusion="succe
 
 
 class MetricsTests(unittest.TestCase):
+    def test_current_and_historical_windows_names(self):
+        self.assertEqual(metrics.platform_group("windows regression shard 33"), "windows_regression")
+        self.assertEqual(metrics.platform_group("windows headless regression shard 22"), "windows_regression")
+        self.assertEqual(metrics.platform_group("windows sharded execution coverage"), "other")
+
+    def test_latest_run_conclusion_cannot_label_an_earlier_attempt(self):
+        jobs = [job(1, "2026-11-01T00:10:00Z", "2026-11-01T00:11:00Z", conclusion="failure")]
+        with self.assertRaisesRegex(ValueError, "requested attempt"):
+            metrics.summarize({"id": 10, "run_attempt": 2, "conclusion": "success"}, jobs, 1)
+
+    def test_foreign_job_source_refused(self):
+        jobs = [job(1, "2026-11-01T00:10:00Z", "2026-11-01T00:11:00Z")]
+        jobs[0]["head_sha"] = "b" * 40
+        with self.assertRaisesRegex(ValueError, "API source"):
+            metrics.summarize({"id": 10, "head_sha": "a" * 40}, jobs, 1)
+
+    def test_unavailable_execution_clock_is_not_zero_cost(self):
+        jobs = [job(1, "2026-11-01T00:10:00Z", None)]
+        result = metrics.summarize({"id": 10}, jobs, 1)
+        self.assertFalse(result["metrics_complete"])
+        self.assertIsNone(result["total_runner_execution_seconds"])
+        self.assertIsNone(result["successful_runner_execution_seconds"])
+        self.assertIsNone(result["unsuccessful_runner_execution_seconds"])
+
+    def test_online_collection_fetches_selected_attempt_metadata(self):
+        jobs = [job(1, "2026-11-01T00:10:00Z", "2026-11-01T00:11:00Z", conclusion="failure")]
+        with tempfile.TemporaryDirectory() as directory:
+            args = ["metrics", "--run-id", "10", "--attempt", "1", "--raw-directory", directory,
+                    "--output", str(Path(directory) / "result.json")]
+            with mock.patch("sys.argv", args), mock.patch.object(metrics, "gh_json", side_effect=[
+                {"id": 10, "run_attempt": 2, "conclusion": "success"},
+                {"id": 10, "run_attempt": 1, "conclusion": "failure"},
+                [{"total_count": 1, "jobs": jobs}], [{"total_count": 0, "artifacts": []}]
+            ]) as get, mock.patch("builtins.print"):
+                self.assertEqual(metrics.main(), 0)
+            self.assertEqual(get.call_args_list[1].args, ("repos/techrote/cybersand/actions/runs/10/attempts/1",))
+            self.assertEqual(json.loads((Path(directory) / "result.json").read_text())["run"]["conclusion"], "failure")
+
     def test_full_pagination_required(self):
         pages = [{"total_count": 3, "jobs": [{"id": 1}, {"id": 2}]},
                  {"total_count": 3, "jobs": [{"id": 3}]}]

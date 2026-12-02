@@ -55,6 +55,7 @@ jobs:
           "$RUNNER_TEMP/ci-audit/bin/python" tools/ci/test_ci_scheduling_policy.py
           "$RUNNER_TEMP/ci-audit/bin/python" tools/ci/check_ci_scheduling_policy.py --output build/ci-workflow-inventory.json
           python3 tools/ci/test_ci_run_metrics.py
+          python3 tools/ci/test_ci_retry_metrics.py
       - name: Retain machine-readable workflow inventory
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

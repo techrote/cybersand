@@ -18,7 +18,7 @@ import re
 import statistics
 import subprocess
 
-SCHEMA = "github-actions-scheduling-v1"
+SCHEMA = "github-actions-scheduling-v2"
 
 
 def stamp(value: str | None) -> float | None:
@@ -48,7 +48,8 @@ def distribution(values: list[float]) -> dict:
 
 
 def platform_group(name: str) -> str:
-    if re.fullmatch(r"windows headless regression shard \d+", name):
+    # Both names occur in original hosted history. Current jobs omit headless.
+    if re.fullmatch(r"windows (?:headless )?regression shard \d+", name):
         return "windows_regression"
     if re.fullmatch(r"linux regression shard \d+", name):
         return "linux_regression"
@@ -93,12 +94,18 @@ def flatten_pages(pages: list[dict], key: str) -> list[dict]:
 
 
 def summarize(run: dict, jobs: list[dict], attempt: int) -> dict:
+    if type(attempt) is not int or attempt < 1:
+        raise ValueError("Invalid attempt")
+    if run.get("run_attempt") is not None and run["run_attempt"] != attempt:
+        raise ValueError("Run metadata differs from requested attempt; collect its attempt endpoint")
     if not jobs or len({job["id"] for job in jobs}) != len(jobs):
         raise ValueError("Empty or duplicate job inventory")
     if any(job.get("run_id") != run["id"] or job.get("run_attempt") != attempt for job in jobs):
         raise ValueError("Mixed run/attempt job inventory")
     if any(job.get("status") != "completed" for job in jobs):
         raise ValueError("Only completed attempt metrics are comparable")
+    if run.get("head_sha") and any(job.get("head_sha") != run["head_sha"] for job in jobs):
+        raise ValueError("Job API source differs from run metadata")
     records, groups = [], defaultdict(list)
     for job in jobs:
         skipped = job.get("conclusion") == "skipped"
@@ -125,8 +132,12 @@ def summarize(run: dict, jobs: list[dict], attempt: int) -> dict:
             "phase_seconds": {phase: distribution([r["phase_seconds"][phase] for r in rows if r["conclusion"] != "skipped"])
                               for phase in ("preparation_and_controls", "regression_step", "publication_and_teardown")},
             "peak_active_jobs": peak_active([job for job in jobs if platform_group(job["name"]) == key])}
-    first_created = min((j["created_at"] for j in jobs if stamp(j.get("created_at")) is not None), default=None)
-    last_completed = max((j["completed_at"] for j in jobs if stamp(j.get("completed_at")) is not None), default=None)
+    executed = [j for j in jobs if j.get("conclusion") != "skipped"]
+    # Retried skipped jobs can have impossible rewritten clocks. They consume
+    # no observed runner time and must not move either execution boundary.
+    first_created = min((j["created_at"] for j in executed if stamp(j.get("created_at")) is not None), key=stamp, default=None)
+    last_completed = max((j["completed_at"] for j in executed if stamp(j.get("completed_at")) is not None), key=stamp, default=None)
+    clocks_complete = all(r["execution_seconds"] is not None for r in records if r["conclusion"] != "skipped")
     return {"schema": SCHEMA,
             "run": {key: run.get(key) for key in ("id", "run_number", "head_sha", "head_branch", "event", "html_url", "created_at", "run_started_at", "updated_at", "conclusion")},
             "attempt": attempt, "job_records": len(jobs),
@@ -135,15 +146,18 @@ def summarize(run: dict, jobs: list[dict], attempt: int) -> dict:
             "pre_dispatch_seconds": elapsed(run.get("created_at"), first_created) if attempt == 1 else None,
             "workflow_created_to_last_job_seconds": elapsed(run.get("created_at"), last_completed) if attempt == 1 else None,
             "jobs_created_to_last_completed_seconds": elapsed(first_created, last_completed),
-            "total_runner_execution_seconds": round(sum(r["execution_seconds"] or 0 for r in records), 3),
-            "successful_runner_execution_seconds": round(sum(r["execution_seconds"] or 0 for r in records if r["conclusion"] == "success"), 3),
-            "unsuccessful_runner_execution_seconds": round(sum(r["execution_seconds"] or 0 for r in records if r["conclusion"] not in ("success", "skipped")), 3),
+            "metrics_complete": clocks_complete,
+            "accounting_scope": "API attempt representation; retained jobs may describe earlier executions",
+            "total_runner_execution_seconds": round(sum(r["execution_seconds"] or 0 for r in records), 3) if clocks_complete else None,
+            "successful_runner_execution_seconds": round(sum(r["execution_seconds"] for r in records if r["conclusion"] == "success"), 3) if clocks_complete else None,
+            "unsuccessful_runner_execution_seconds": round(sum(r["execution_seconds"] for r in records if r["conclusion"] not in ("success", "skipped")), 3) if clocks_complete else None,
             "peak_active_jobs": peak_active(jobs), "groups": group_metrics,
             "limitations": ["Pre-dispatch interval includes workflow scheduling; concurrency causation needs other run evidence.",
                 "Job creation-to-start includes matrix admission, dispatch and runner capacity; API does not distinguish them.",
                 "Regression step includes import, evidence and readbacks; use case telemetry for useful process execution.",
                 "Peak is this workflow only; other repositories and account capacity are not observed.",
                 "API head_sha is a PR head; checkout may execute its merge SHA. Original artifacts own tested source identity.",
+                "Summing attempt reports double-counts retained jobs; use complete attempt-history accounting.",
                 "Step timestamps have one-second precision; phase sums exclude inter-step gaps."],
             "jobs": sorted(records, key=lambda row: row["id"])}
 
@@ -245,6 +259,9 @@ def main() -> int:
     else:
         run = gh_json(base)
         attempt = args.attempt or run["run_attempt"]
+        # The latest-run endpoint reports the latest conclusion, even when
+        # reducing an earlier failed attempt. Bind the metadata as well as jobs.
+        run = gh_json(f"{base}/attempts/{attempt}")
         pages = gh_json(f"{base}/attempts/{attempt}/jobs?per_page=100", True)
         artifacts = gh_json(f"{base}/artifacts?per_page=100", True)
         for name, data in (("run", run), ("job-pages", pages), ("artifact-pages", artifacts)):

@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Independent scheduling estimates, Godot and native watchdogs, hosted safety boundaries, retained failures and comparable performance history
 canonical-for: [ci-execution-watchdogs, advisory-performance-history, ci-scheduling]
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-02
 related-documents: [github-development-and-release.md, profiling-observability-and-performance.md, testing-validation-and-replay.md, ../audits/2026-10-31-execution-watchdog-modernization.md, ../audits/2026-11-03-linux-display-mesa-utils-removal.md]
 ---
 
@@ -64,9 +64,10 @@ only when that case's full allowance fits the remaining execution boundary.
 Unstarted cases are explicitly incomplete and fail coverage; an underestimate
 never shortens a running case's watchdog or silently counts missing work.
 
-The source inventory at intake is 246 Linux cases, including 13 rendered cases,
-and 233 applicable Windows cases. Machine discovery remains authoritative as
-the game expands. The dated [scheduling qualification](../audits/2026-11-01-ci-scheduling-qualification.md)
+The 2026-12-02 accepted-main intake at `7b991938a2b6` contains 565 Linux and 533
+applicable Windows cases in 36 and 34 shards. These are a dated observation,
+not hard-coded coverage totals; machine discovery remains authoritative as the
+game expands. The earlier [scheduling qualification](../audits/2026-11-01-ci-scheduling-qualification.md)
 records estimator inputs, selected counts, original results and limitations.
 The [hosted job limit](https://docs.github.com/en/actions/reference/limits) remains
 six hours; an individual case that cannot fit or an oversized matrix is rejected.
@@ -287,6 +288,45 @@ small artifact window may contain fewer than three distinct runs, so the first
 qualified runs intentionally report insufficient history.
 
 ## Reproducing the apparatus checks
+
+### Complete attempt-history cost accounting
+
+[`ci_run_metrics.py`](../../tools/ci/ci_run_metrics.py) binds both run metadata and
+complete paginated job inventories to the selected attempt. It recognizes the
+current and historical Windows shard names and leaves total cost unknown when
+execution clocks are missing. Its result describes an API representation, not
+necessarily work newly executed in that attempt. GitHub may assign new job IDs,
+creation clocks and attempt numbers to retained jobs whose execution clocks,
+runner and steps are unchanged.
+
+Use [`ci_retry_metrics.py`](../../tools/ci/ci_retry_metrics.py) for retry costs.
+Supply consecutive complete attempt records starting with attempt 1, explicit
+attempt-endpoint metadata, every original job page and the exact required job
+names to observe. The input schema is `github-actions-attempt-history-v1`, with
+`repository`, `required_jobs` and `attempts`; each attempt has `run` and
+`job_pages`. The tool hashes the input bytes, applies the accepted rerun execution
+identity, counts actual executions once and retains every original non-success.
+Contradictory retained metadata, incomplete pagination, unresolved old execution
+clocks and changing source identity are rejected.
+
+```sh
+python3 tools/ci/test_ci_run_metrics.py
+python3 tools/ci/test_ci_retry_metrics.py
+python3 tools/ci/ci_retry_metrics.py \
+  --history build/complete-attempt-history.json \
+  --output build/retry-cost.json
+```
+
+The report separates new and retained runner time, workflow-only peak occupancy,
+first observed failed step and time to explicitly registered required metadata.
+Runner-seconds are unweighted API-clock observations, not billing charges. Queue
+timestamps cannot distinguish matrix admission, dispatch, provisioning and shared
+account contention. A successful metadata report never establishes runtime,
+source-tree, case, package or physical-owner qualification; original independent
+reducers remain authoritative. Missing requirements or an unsuccessful final
+workflow cannot produce a reported-success requirements observation.
+
+### Execution and evidence controls
 
 ```sh
 python3 tools/ci/test_execution_policy.py
