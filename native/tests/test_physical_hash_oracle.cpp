@@ -334,6 +334,150 @@ void test_wave() {
     }
 }
 
+// The admission reader and the fingerprint evaluator must remain exact after
+// the resident-view, epoch and Wave-certificate shortcuts have run. Use scalar
+// stored readers as an independent oracle, including absent chunks on each side
+// of the requested rectangle. Readback must not acknowledge dirtiness or wake
+// sleeping cells merely to obtain a capture.
+void compare_stored_capture(const World& world, RectI64 region, const std::string& label) {
+    const auto physical = world.physical_state_hash();
+    const auto state = world.state_hash();
+    const auto dirty = world.dirty_chunk_count();
+    const auto active = world.active_chunk_count();
+    const auto surface = world.hard_surface_revision();
+    const auto completed = world.completed_tick_index();
+    std::vector<World::StoredCellValue> copied(
+        static_cast<std::size_t>(region.width * region.height));
+    world.copy_stored_cells(region, copied);
+    std::size_t index = 0;
+    for (auto y = region.y; y < region.y + region.height; ++y) {
+        for (auto x = region.x; x < region.x + region.width; ++x, ++index) {
+            const auto& value = copied[index];
+            require(value.material == world.stored_material(x, y) &&
+                    value.state_a == world.stored_state_a(x, y) &&
+                    value.state_b == world.stored_state_b(x, y) &&
+                    value.temperature == world.stored_temperature(x, y),
+                    label + " stored capture lane at " + std::to_string(x) + "," + std::to_string(y));
+        }
+    }
+    require(world.physical_state_hash() == physical && world.state_hash() == state &&
+            world.dirty_chunk_count() == dirty && world.active_chunk_count() == active &&
+            world.hard_surface_revision() == surface && world.completed_tick_index() == completed,
+            label + " stored capture changed World state");
+    compare(world, label);
+}
+
+void test_converged_deadline_epoch_capture() {
+    for (const unsigned workers : {1U, 4U, 12U}) {
+        auto cfg = small_config(workers);
+        cfg.sleep_after_quiet_ticks = 1;
+        World reference(cfg);
+        // Exactly 64 directory slots enter EP1v2's parallel-clear path where
+        // workers are available; the negative chunk remains an owner outlier.
+        const RectI64 reserved{0, 0, 512, 512};
+        reference.reserve_region(reserved);
+        reference.set_simulation_region(reserved);
+        rect(reference, 7, 7, 4, 3, Material::Wall);
+        reference.set(8, 8, Material::Ice);
+        reference.set(9, 8, Material::Water);
+        reference.set(-1, -1, Material::Stone);
+        reference.set_temperature(-1, -1, std::int16_t{-17});
+        tick(reference, 1);
+        require(reference.stored_material(9, 8) == Material::Water,
+                "converged pending contact reacted before capture");
+        const auto saved = reference.save_physical_state();
+        auto restored = World::restore_physical_state(cfg, saved);
+        require(restored->physical_state_hash() == reference.physical_state_hash(),
+                "converged restore changed captured physical state");
+        (void)reference.take_dirty_chunks();
+        (void)restored->take_dirty_chunks();
+        // Re-reservation without insertion must invalidate any cached map order.
+        reference.reserve_region(reserved);
+        restored->reserve_region(reserved);
+        const auto label = "converged deadline/epoch w" + std::to_string(workers);
+        const RectI64 observed{-65, -65, 132, 132};
+        compare_stored_capture(reference, observed, label + " source capture");
+        compare_stored_capture(*restored, observed, label + " restored capture");
+        for (unsigned step = 1; step <= 512U; ++step) {
+            if (step == 1U || step == 65U) {
+                const auto selected = step == 1U ? RectI64{512, 512, 64, 64} : reserved;
+                reference.set_simulation_region(selected);
+                restored->set_simulation_region(selected);
+            }
+            const auto left = reference.tick();
+            const auto right = restored->tick();
+            require(!reference.has_failed() && !restored->has_failed(), label + " tick failed");
+            require(reference.physical_state_hash() == restored->physical_state_hash(),
+                    label + " physical divergence at tick " + std::to_string(step + 1U));
+            require(left.active_chunks_before == right.active_chunks_before &&
+                    left.active_chunks_after == right.active_chunks_after &&
+                    left.active_blocks_after == right.active_blocks_after &&
+                    left.scheduled_cores == right.scheduled_cores &&
+                    left.dirty_chunks == right.dirty_chunks,
+                    label + " activity/dirtiness divergence");
+            if (step <= 64U)
+                require(reference.stored_material(9, 8) == Material::Water,
+                        label + " excluded pending contact advanced");
+            if (step == 64U || step == 253U || step == 254U || step == 255U ||
+                step == 256U || step == 509U || step == 510U || step == 511U || step == 512U) {
+                compare_stored_capture(reference, observed, label + " source t" + std::to_string(step + 1U));
+                compare_stored_capture(*restored, observed, label + " restored t" + std::to_string(step + 1U));
+                require(reference.save_physical_state() == restored->save_physical_state(),
+                        label + " serialized continuation differs");
+            }
+        }
+        require(reference.stored_material(9, 8) == Material::Ice,
+                label + " pending contact did not resume after re-entry");
+    }
+}
+
+void test_converged_wave_capture() {
+    for (const unsigned workers : {1U, 4U, 12U}) {
+        World world(wave_config(workers, true));
+        const RectI64 bounds{-128, -128, 256, 256};
+        const RectI64 observed{-129, -129, 258, 258};
+        world.reserve_region(bounds);
+        world.configure_transient_obstacles(bounds, true);
+        require(world.set_transient_obstacle(0, 0, 1), "converged Wave initial mask refused");
+        const auto label = "converged Wave capture w" + std::to_string(workers);
+        compare_stored_capture(world, observed, label + " cold");
+        tick(world, 3);
+        compare_stored_capture(world, observed, label + " empty-derived warm");
+        rect(world, -128, 127, 256, 1, Material::Wall);
+        rect(world, -128, -128, 1, 256, Material::Wall);
+        rect(world, 127, -128, 1, 256, Material::Wall);
+        // Owner edits invalidate the warmed certificates, including a seam and
+        // non-ambient Empty cell. Keep actual stored Water independent of masks.
+        require(world.set_cell_state(-65, -65, Material::Water, 65535U, 0U),
+                "converged Wave overfill write refused");
+        world.set(-64, -64, Material::Oil);
+        world.set_temperature(-63, -63, std::int16_t{-19});
+        compare_stored_capture(world, observed, label + " owner edit");
+        for (unsigned step = 4; step <= 520U; ++step) {
+            if (step == 7U || step == 128U || step == 254U) {
+                world.clear_transient_obstacles();
+                if (step != 128U)
+                    require(world.set_transient_obstacle(step == 7U ? -64 : 63, 64, 1),
+                            "converged Wave relocated mask refused");
+            }
+            tick(world, 1);
+            if (step == 7U || step == 128U || step == 254U || step == 255U ||
+                step == 256U || step == 510U || step == 511U || step == 520U)
+                compare_stored_capture(world, observed, label + " t" + std::to_string(step));
+        }
+        // A cleared World keeps reserved directory capacity but no old cells or
+        // certificate authority. Re-admission exercises resident cache rebuilding.
+        world.clear();
+        world.reserve_region(bounds);
+        compare_stored_capture(world, observed, label + " clear/re-reserve");
+        world.set(-64, -64, Material::Water);
+        tick(world, 3);
+        compare_stored_capture(world, observed, label + " reused");
+        require(world.physical_state_format_version() == 0U,
+                "Wave fixture must not imply supported live-state serialization");
+    }
+}
+
 } // namespace
 
 void test_physical_hash_oracle() {
@@ -344,9 +488,25 @@ void test_physical_hash_oracle() {
     test_dense();
     test_pressure_and_inertial();
     test_wave();
+    test_converged_deadline_epoch_capture();
+    test_converged_wave_capture();
     std::cout << "physical hash oracle: " << g_world_checks << " direct World comparisons";
 #ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
     std::cout << ", " << physical_state_hash_oracle_checks() << " oracle-checked production hashes so far";
 #endif
     std::cout << '\n';
 }
+
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE_STANDALONE
+int main() {
+    std::cout << std::unitbuf;
+    try {
+        test_physical_hash_oracle();
+        std::cout << "[pass] exact fingerprint and cumulative capture witnesses\n";
+        return 0;
+    } catch (const std::exception& error) {
+        std::cerr << "[fail] " << error.what() << '\n';
+        return 1;
+    }
+}
+#endif

@@ -16,7 +16,7 @@ TARGETS = {"engine_bench": ["tools/simulation_qualification/engine_bench.cpp"]}
 TARGETS["world_lifecycle"] = ["native/bench/world_lifecycle.cpp"]
 for name in ("wave_flow", "wave_spill", "wave_empty_derived", "wave_body_boundary", "epoch_wrap",
              "wave_mask_extremes", "persistent_area_continuation", "persistent_area_residency_lifetime",
-             "stage3b_sparse_activity_deadline"):
+             "stage3b_sparse_activity_deadline", "physical_hash_oracle"):
     TARGETS["test_" + name] = ["native/tests/test_" + name + ".cpp"]
 
 
@@ -45,7 +45,11 @@ def main():
                         default="windows" if sys.platform == "win32" else "linux")
     parser.add_argument("--mode", choices=("release", "normal", "verify", "asan", "tsan", "tsan-verify", "fallback"), default="release")
     parser.add_argument("--targets", nargs="+", choices=sorted(TARGETS), default=["engine_bench"])
+    parser.add_argument("--physical-hash-oracle", action="store_true",
+                        help="Compare every production fingerprint with the independent per-byte oracle; qualification only")
     args = parser.parse_args()
+    if "test_physical_hash_oracle" in args.targets and not args.physical_hash_oracle:
+        parser.error("test_physical_hash_oracle requires --physical-hash-oracle")
     source = args.source_root.resolve()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -60,6 +64,8 @@ def main():
     else:
         flags += ["-O2", "-g1"]
     flags += ["-D" + define for define in verification_defines(args.mode)]
+    if args.physical_hash_oracle:
+        flags += ["-DCYBERSAND_PHYSICAL_HASH_ORACLE"]
     if args.mode == "fallback":
         flags += ["-DCYBERSAND_WAVE_FORCE_RECTANGULAR_MASK"]
     def input_hashes():
@@ -74,6 +80,7 @@ def main():
     identity = {"source_commit": subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip(),
                 "source_inputs": inputs, "flags": flags, "compiler": subprocess.check_output([args.cxx, "--version"], text=True),
                 "targets": args.targets, "mode": args.mode, "target_platform": args.target_platform,
+                "physical_hash_oracle": args.physical_hash_oracle,
                 "harness_commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
                 "source_worktree_status": subprocess.check_output(["git", "-C", str(source), "status", "--porcelain", "--", "native/include", "native/src"], text=True),
                 "commands": [], "status": "building"}
@@ -92,6 +99,8 @@ def main():
             sources = [str(ROOT / path) for path in TARGETS[target]]
             libraries = ["-lpsapi"] if args.target_platform == "windows" and target in ("engine_bench", "world_lifecycle") else []
             source_define = ['-DCYBERSAND_BENCH_SOURCE="' + identity["source_commit"] + '"']
+            if target == "test_physical_hash_oracle":
+                source_define += ["-DCYBERSAND_PHYSICAL_HASH_ORACLE_STANDALONE"]
             execute([args.cxx, *flags, *source_define, *objects, *sources, *link_flags, *libraries, "-o", str(out / (target + suffix))])
         if inputs != input_hashes():
             raise RuntimeError("source or qualification inputs changed during compilation")

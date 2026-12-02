@@ -35,6 +35,18 @@ exercise production paths with the same four diagnostics as the Python builder.
 The mode regression expands the actual Make recipes and checks their diagnostic
 and sanitizer flags against the source-bound modes.
 
+For cumulative native/admission qualification, add `--physical-hash-oracle` to
+the builder. This explicitly records the extra test-only flag and checks every
+production physical/projection fingerprint against the retained serial per-byte
+evaluation while running the selected invariant fixtures. The optional target
+`test_physical_hash_oracle` requires that flag and builds the existing fingerprint
+suite as a standalone executable, sharing the same source-bound core objects.
+Its cumulative witnesses compare scalar and bulk stored captures after Wave
+certificate warming and invalidation, mask relocation, clear/re-reservation,
+literal epoch wraps, and supported Current-mode save/restore with pending wakes
+at 1/4/12 workers. Wave live-state continuation remains unsupported. Leave this
+option off for release performance measurements; oracle overhead is diagnostic.
+
 `differential.py <baseline> <candidate> --verify <verified-candidate> --set all
 --jobs 1 --out <results.jsonl>` compares physical hash, state hash, both liquid
 projections, Water quantity, body/contact impulses, render-dirty digest and
