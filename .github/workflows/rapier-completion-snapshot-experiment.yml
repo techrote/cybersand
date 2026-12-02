@@ -1,0 +1,211 @@
+name: Rapier completion completed-state snapshot experiment
+
+on:
+  push:
+    branches: [research/rapier-completion-003-snapshot-experiment]
+    paths:
+      - '.github/workflows/rapier-completion-snapshot-experiment.yml'
+      - 'godot/scripts/rapier_owned_session.gd'
+      - 'research/rapier-backend-repair-001/production-applicability.json'
+      - 'research/rapier-backend-repair-001/patches/experimental-addon-0.35.2-completed-snapshot.patch'
+      - 'tools/rapier_production/run_observation_cost.py'
+      - 'tools/rapier_production/observation_cost_probe.gd'
+      - 'tools/rapier_production/inspect_observation_cost.py'
+      - 'tools/rapier_production/test_observation_cost.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: rapier-completion-snapshot-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CANDIDATE_SOURCE: '81ea29dc0e2d66bb2c4505780e2c10a5a76a5258'
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify additive reader controls
+        run: python -m unittest discover -s tools/rapier_production -p test_observation_cost.py -v
+      - name: Prepare exact Godot and frozen source/runtime inputs
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.98.0 --profile minimal
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes libclang-dev clang
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/observation-godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          root = Path.cwd()
+          for relative in ('third_party/godot-runtime.lock.json',):
+              path = root / relative
+              if path.read_bytes() != Path(relative).read_bytes():
+                  raise ValueError('Frozen engine lock differs: ' + relative)
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'observation-godot.zip')
+          output = Path('build/rapier-completed-snapshot').resolve()
+          output.mkdir(parents=True, exist_ok=False)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          (output / 'runtime-selection.json').write_bytes((root / 'tools/rapier_production/runtime-selection.json').read_bytes())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Build exact API backend shared by both owner variants
+        id: backend
+        run: python research/rapier-backend-repair-001/build.py --variant production-repair --workspace "$RUNNER_TEMP/rapier-snapshot-build" --output build/rapier-completed-snapshot/backend --godot "$GODOT_BIN" --target-cache "$RUNNER_TEMP/rapier-target-cache"
+      - name: Fetch and authenticate both pinned runtime archives
+        id: inputs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection build/rapier-completed-snapshot/runtime-selection.json --platform linux --output build/rapier-completed-snapshot/candidates
+      - name: Prepare exact candidate checkout and retained runtime references
+        id: candidate
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/rapier-snapshot-candidate" "$CANDIDATE_SOURCE"
+          python tools/ci/materialize_lfs.py --root "$RUNNER_TEMP/rapier-snapshot-candidate" --expected-source "$CANDIDATE_SOURCE" --output build/rapier-completed-snapshot/lfs --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal
+          chmod +x "$RUNNER_TEMP/rapier-snapshot-candidate/godot/tools/gentek_reciprocal"
+      - name: Qualify complete application registry and snapshot cleanup fault controls
+        if: always() && steps.candidate.outcome == 'success'
+        run: |
+          python "$RUNNER_TEMP/rapier-snapshot-candidate/tools/rapier_production/qualify_application.py" --godot "$GODOT_BIN" --expected-source "$CANDIDATE_SOURCE" --expected-build-source "$GITHUB_SHA" --rapier-build "$GITHUB_WORKSPACE/build/rapier-completed-snapshot/backend/rapier-build.json" --native-build "$GITHUB_WORKSPACE/build/rapier-completed-snapshot/candidates/native/native-candidate.json" --output "$GITHUB_WORKSPACE/build/rapier-completed-snapshot/application" --wall-budget 3600
+      - name: Run unchanged original backend boundary controls
+        if: always() && steps.backend.outcome == 'success'
+        run: python research/rapier-backend-repair-001/run.py --godot "$GODOT_BIN" --library build/rapier-completed-snapshot/backend/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --output build/rapier-completed-snapshot/original-162 --label completed-snapshot-experiment --library-origin source-build --expect boundary-repair
+      - name: Measure actual observer work with balanced source order
+        id: performance
+        if: always() && steps.candidate.outcome == 'success'
+        run: |
+          python tools/rapier_production/run_observation_cost.py \
+            --target-root "$GITHUB_WORKSPACE" \
+            --reference-source "$GITHUB_SHA" --candidate-source "$CANDIDATE_SOURCE" \
+            --rapier-build build/rapier-completed-snapshot/backend/rapier-build.json \
+            --native-build build/rapier-completed-snapshot/candidates/native/native-candidate.json \
+            --expected-build-source "$GITHUB_SHA" --godot "$GODOT_BIN" \
+            --workers 1 2 4 6 --populations 16 64 128 256 --phases active sleeping \
+            --modes none sampled every_step --repetitions 4 --wall-budget 7200 \
+            --output build/rapier-completed-snapshot/paired
+      - name: Reopen every original and recompute all timing comparisons
+        if: always() && steps.performance.outcome != 'skipped'
+        run: |
+          python tools/rapier_production/inspect_observation_cost.py \
+            --campaign build/rapier-completed-snapshot/paired \
+            --expected-reference "$GITHUB_SHA" --expected-candidate "$CANDIDATE_SOURCE" \
+            --expected-apparatus "$GITHUB_SHA" \
+            --output build/rapier-completed-snapshot/independent-readback.json
+      - name: Preserve original latencies, controls and source/runtime custody
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-completion-snapshot-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-completed-snapshot/
+          retention-days: 90
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify additive reader controls
+        run: python -m unittest discover -s tools/rapier_production -p test_observation_cost.py -v
+      - name: Prepare exact Godot and frozen source/runtime inputs
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.98.0 --profile minimal
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/observation-godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          root = Path.cwd()
+          for relative in ('third_party/godot-runtime.lock.json',):
+              path = root / relative
+              if path.read_bytes() != Path(relative).read_bytes():
+                  raise ValueError('Frozen engine lock differs: ' + relative)
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'observation-godot.zip')
+          output = Path('build/rapier-completed-snapshot').resolve()
+          output.mkdir(parents=True, exist_ok=False)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          (output / 'runtime-selection.json').write_bytes((root / 'tools/rapier_production/runtime-selection.json').read_bytes())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Build exact API backend shared by both owner variants
+        id: backend
+        run: python research/rapier-backend-repair-001/build.py --variant production-repair --workspace "$RUNNER_TEMP/rapier-snapshot-build" --output build/rapier-completed-snapshot/backend --godot "$GODOT_BIN" --target-cache "$RUNNER_TEMP/rapier-target-cache"
+      - name: Fetch and authenticate both pinned runtime archives
+        id: inputs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection build/rapier-completed-snapshot/runtime-selection.json --platform windows --output build/rapier-completed-snapshot/candidates
+      - name: Prepare exact candidate checkout and retained runtime references
+        id: candidate
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/rapier-snapshot-candidate" "$CANDIDATE_SOURCE"
+          python tools/ci/materialize_lfs.py --root "$RUNNER_TEMP/rapier-snapshot-candidate" --expected-source "$CANDIDATE_SOURCE" --output build/rapier-completed-snapshot/lfs --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe
+      - name: Qualify complete application registry and snapshot cleanup fault controls
+        if: always() && steps.candidate.outcome == 'success'
+        run: |
+          python "$RUNNER_TEMP/rapier-snapshot-candidate/tools/rapier_production/qualify_application.py" --godot "$GODOT_BIN" --expected-source "$CANDIDATE_SOURCE" --expected-build-source "$GITHUB_SHA" --rapier-build "$GITHUB_WORKSPACE/build/rapier-completed-snapshot/backend/rapier-build.json" --native-build "$GITHUB_WORKSPACE/build/rapier-completed-snapshot/candidates/native/native-candidate.json" --output "$GITHUB_WORKSPACE/build/rapier-completed-snapshot/application" --wall-budget 3600
+      - name: Run unchanged original backend boundary controls
+        if: always() && steps.backend.outcome == 'success'
+        run: python research/rapier-backend-repair-001/run.py --godot "$GODOT_BIN" --library build/rapier-completed-snapshot/backend/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --output build/rapier-completed-snapshot/original-162 --label completed-snapshot-experiment --library-origin source-build --expect boundary-repair
+      - name: Measure actual observer work with balanced source order
+        id: performance
+        if: always() && steps.candidate.outcome == 'success'
+        run: |
+          python tools/rapier_production/run_observation_cost.py \
+            --target-root "$GITHUB_WORKSPACE" \
+            --reference-source "$GITHUB_SHA" --candidate-source "$CANDIDATE_SOURCE" \
+            --rapier-build build/rapier-completed-snapshot/backend/rapier-build.json \
+            --native-build build/rapier-completed-snapshot/candidates/native/native-candidate.json \
+            --expected-build-source "$GITHUB_SHA" --godot "$GODOT_BIN" \
+            --workers 1 2 4 6 --populations 16 64 128 256 --phases active sleeping \
+            --modes none sampled every_step --repetitions 4 --wall-budget 7200 \
+            --output build/rapier-completed-snapshot/paired
+      - name: Reopen every original and recompute all timing comparisons
+        if: always() && steps.performance.outcome != 'skipped'
+        run: |
+          python tools/rapier_production/inspect_observation_cost.py \
+            --campaign build/rapier-completed-snapshot/paired \
+            --expected-reference "$GITHUB_SHA" --expected-candidate "$CANDIDATE_SOURCE" \
+            --expected-apparatus "$GITHUB_SHA" \
+            --output build/rapier-completed-snapshot/independent-readback.json
+      - name: Preserve original latencies, controls and source/runtime custody
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-completion-snapshot-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-completed-snapshot/
+          retention-days: 90
+          if-no-files-found: error

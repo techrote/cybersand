@@ -36,10 +36,6 @@ var _last_outcome: Dictionary = {}
 var _compatibility_mode: bool = false
 var _published_sequence: int = 0
 var _lease_space_id: int = 0
-var _snapshot_batch_enabled: bool = false
-var _snapshot_batch_step: int = -1
-var _snapshot_batch_reads: int = 0
-var _snapshot_batch_error: String = ""
 
 
 # Existing Workbench consumers can retain the accepted bridge route while one
@@ -139,22 +135,10 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 	var previous: int = int(loop.get_meta(GENERATION_META, 0))
 	if previous < 0 or previous >= MAX_ID:
 		return ERR_OUT_OF_MEMORY
-	_snapshot_batch_enabled = ClassDB.class_has_method(EXPECTED_SERVER_CLASS,&"space_get_bodies_snapshot")
-	_snapshot_batch_step = -1
-	_snapshot_batch_reads = 0
-	_snapshot_batch_error = ""
 	var error: Error = super.initialize(space, bodies, body_sizes)
 	if error != OK:
-		_snapshot_batch_enabled = false
 		return error
-	# Base acquisition has allocated raw terrain even if the completed read
-	# now refuses. Reserve custody before cleanup, and keep that lease until
-	# every refused resource is actually retired.
 	_acquire_space_lease(loop, space, previous + 1)
-	if _snapshot_batch_enabled and not _snapshot_batch_error.is_empty():
-		_manual_step_count = 0
-		shutdown()
-		return ERR_INVALID_DATA
 	_logical_ids = logical_ids.duplicate()
 	_logical_slots = slots
 	_queued_commands.clear()
@@ -167,7 +151,6 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 	_observation_materializations = 0
 	_last_observation_pack_usec = 0
 	_manual_step_count = 0
-	if _snapshot_batch_enabled: _snapshot_batch_step = 0
 	_sample_serial = 0
 	_last_result_snapshot_serial = -1
 	_last_outcome = {"accepted": true, "reason": "initialized", "generation": _generation}
@@ -336,12 +319,6 @@ func advance() -> Dictionary:
 		_last_outcome = {"accepted": true, "reason": "retired_after_step",
 			"generation": _generation, "step": completed_step, "retired": true}
 		return _last_outcome.duplicate(true)
-	if _snapshot_batch_enabled and (_snapshot_batch_step != completed_step or not _snapshot_batch_error.is_empty()):
-		var failure: String = _snapshot_batch_error if not _snapshot_batch_error.is_empty() else "snapshot_frontier"
-		shutdown()
-		_last_outcome = {"accepted":false,"reason":failure,"phase":"quarantined","advanced":true,
-			"generation":_generation,"step":completed_step,"retired":true}
-		return _last_outcome.duplicate(true)
 	var publication_start: int = Time.get_ticks_usec()
 	_publish()
 	_last_outcome = {"accepted": true, "reason": "stepped", "generation": _generation,
@@ -422,60 +399,6 @@ func observation_statistics() -> Dictionary:
 		"last_flattening_usec": _last_observation_pack_usec}
 
 
-func completed_snapshot_statistics() -> Dictionary:
-	if not _on_owner_thread(): return {}
-	return {"enabled":_snapshot_batch_enabled,"reads":_snapshot_batch_reads,
-		"completed_step":_snapshot_batch_step,"error":_snapshot_batch_error}
-
-
-func _read_completed_snapshot() -> Variant:
-	return ClassDB.class_call_static(EXPECTED_SERVER_CLASS,&"space_get_bodies_snapshot",_space,_body_rids)
-
-
-func refresh_dynamic_states() -> void:
-	if not _snapshot_batch_enabled:
-		super.refresh_dynamic_states()
-		return
-	# The selected godot-rust binding is itself main-thread-only. Its native
-	# method guard cannot run before the binding rejects an off-thread call.
-	# Refuse here before mutating the completed frontier or entering Rust.
-	if not _on_owner_thread(): return
-	_snapshot_batch_step = -1
-	_snapshot_batch_error = "snapshot_schema"
-	var snapshot: Variant = _read_completed_snapshot()
-	if typeof(snapshot) != TYPE_DICTIONARY or snapshot.get("schema") != 1 \
-		or snapshot.get("accepted") != true: return
-	for name: String in ["transforms","sleeping","linear","angular","masses"]:
-		if not snapshot.has(name): return
-	if typeof(snapshot.transforms) != TYPE_ARRAY or not snapshot.transforms.is_typed() \
-		or snapshot.transforms.get_typed_builtin() != TYPE_TRANSFORM2D \
-		or typeof(snapshot.sleeping) != TYPE_ARRAY or not snapshot.sleeping.is_typed() \
-		or snapshot.sleeping.get_typed_builtin() != TYPE_BOOL \
-		or typeof(snapshot.linear) != TYPE_PACKED_VECTOR2_ARRAY \
-		or typeof(snapshot.angular) != TYPE_PACKED_FLOAT32_ARRAY \
-		or typeof(snapshot.masses) != TYPE_PACKED_FLOAT32_ARRAY: return
-	_snapshot_batch_error = "snapshot_count"
-	for name: String in ["transforms","sleeping","linear","angular","masses"]:
-		if snapshot[name].size() != _body_rids.size(): return
-	_snapshot_batch_error = "snapshot_values"
-	var transforms: Array[Transform2D] = snapshot.transforms
-	var linear: PackedVector2Array = snapshot.linear
-	var angular: PackedFloat32Array = snapshot.angular
-	var masses: PackedFloat32Array = snapshot.masses
-	for slot: int in range(_body_rids.size()):
-		if not transforms[slot].is_finite() or not linear[slot].is_finite() \
-			or not is_finite(angular[slot]) or not is_finite(masses[slot]) or masses[slot] <= 0.0: return
-	# All fields become visible together, after the same completed query flush.
-	_transforms = transforms
-	_linear_velocities = linear
-	_angular_velocities = angular
-	_body_masses = masses
-	_sleeping = snapshot.sleeping
-	_snapshot_batch_error = ""
-	_snapshot_batch_step = _manual_step_count
-	_snapshot_batch_reads += 1
-
-
 func outcome() -> Dictionary:
 	return _last_outcome.duplicate(true) if _on_owner_thread() else {}
 
@@ -499,8 +422,6 @@ func shutdown() -> void:
 	_logical_slots.clear()
 	_logical_ids = PackedInt64Array()
 	_clear_completed_values()
-	_snapshot_batch_enabled = false
-	_snapshot_batch_step = -1
 	_publication = {"schema": 1, "generation": _generation, "step": _manual_step_count,
 		"retired": true, "body_ids": PackedInt64Array(), "states": PackedFloat64Array(),
 		"stride": OBSERVATION_STRIDE, "applied_sequence": _applied_sequence}
@@ -536,10 +457,9 @@ func _publish() -> void:
 	# sample instead of issuing three identical server reads per body again.
 	# Read every transform here: sleeping edits and query-flush callbacks can
 	# change poses after the base adapter's active-body transform batch.
-	if not _snapshot_batch_enabled:
-		for slot: int in range(_body_rids.size()):
-			var pose: Transform2D = PhysicsServer2D.body_get_state(_body_rids[slot],PhysicsServer2D.BODY_STATE_TRANSFORM)
-			_transforms[slot] = pose
+	for slot: int in range(_body_rids.size()):
+		var pose: Transform2D = PhysicsServer2D.body_get_state(_body_rids[slot],PhysicsServer2D.BODY_STATE_TRANSFORM)
+		_transforms[slot] = pose
 	_completed_transforms = _transforms.duplicate()
 	_completed_linear = _linear_velocities.duplicate()
 	_completed_angular = _angular_velocities.duplicate()
