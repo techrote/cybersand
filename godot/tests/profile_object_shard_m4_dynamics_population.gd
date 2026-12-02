@@ -8,13 +8,25 @@ const TerrainCut = preload("res://tests/support/object_shard_m4_dynamics_cut.gd"
 var f: RefCounted
 var requested: int = 0
 var seconds: float = 4.0
+var medium: String = "dry"
+var structural_material: int = Setup.WOOD
 var result: Dictionary = {}
 
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--bodies="): requested=int(arg.trim_prefix("--bodies="))
 		elif arg.begins_with("--seconds="): seconds=clampf(float(arg.trim_prefix("--seconds=")),3.0,10.0)
+		elif arg.begins_with("--medium="): medium=arg.trim_prefix("--medium=")
+	# Existing inert RedBrick gives Lava a stable owned-population control.
+	# Destructive Wood/Lava chemistry is qualified by its separate corpus.
+	if medium=="lava": structural_material=43
 	_run.call_deferred()
+
+func _initial_structural_count() -> int:
+	return 972 if structural_material==Setup.WOOD else 960
+
+func _initial_wood_count() -> int:
+	return 972 if structural_material==Setup.WOOD else 12
 
 func _counts() -> Dictionary:
 	var owned: int = 0
@@ -92,7 +104,7 @@ func _mutate_population() -> bool:
 		if not row.is_empty():
 			var transform := Transform2D(float(row.rotation),Vector2(float(row.position_x),float(row.position_y)))
 			for cell: int in range(row.materials.size()):
-				if int(row.roles[cell])!=1 or int(row.materials[cell])!=Setup.WOOD: continue
+				if int(row.roles[cell])!=1 or int(row.materials[cell])!=structural_material: continue
 				var position := Vector2i((transform*Vector2(cell%int(row.width)+0.5,floorf(float(cell)/int(row.width))+0.5)).floor())
 				var visible: Dictionary = f.runtime().visible_target(position)
 				if int(visible.get("owner",0))==owner and int(visible.get("cell",-1))==cell:
@@ -122,7 +134,8 @@ func _mutate_population() -> bool:
 	var costs: Array = []
 	for mutation: Dictionary in result.mutations: costs.append(mutation.elapsed_usec)
 	result["mutation_latency_usec"]=_distribution(costs)
-	return f.expect(f.material_count(Setup.WOOD)==972-requested*2,
+	result["final_structural_material_count"]=f.material_count(structural_material)
+	return f.expect(int(result.final_structural_material_count)==_initial_structural_count()-requested*(2 if structural_material==Setup.WOOD else 1),
 		"one structural cell per admitted body is the only mutation material debit")
 
 func _control_deltas(after: Dictionary,before: Dictionary) -> Dictionary:
@@ -143,11 +156,14 @@ func _install() -> bool:
 	var generation: int = int(f.frame().world_generation)
 	var authored: Dictionary = Setup.fresh(PackedInt32Array(f.bench.applied.liquid_policy),Vector2i(512,512))
 	authored.edits = [[0,464,512,48,1],[0,0,3,512,1],[509,0,3,512,1]]
+	if medium!="dry":
+		var material: int = {"water":Setup.WATER,"sand":Setup.SAND,"lava":Setup.LAVA}[medium]
+		authored.edits.append([3,432,506,32,material])
 	# Same twelve assemblies even in the zero-body control. Empty actor roster
 	# avoids an unrelated rigid actor changing the contact workload.
 	for i: int in range(12):
 		var x: int = 16+i*40
-		authored.edits.append([x,420,20,4,Setup.WOOD])
+		authored.edits.append([x,420,20,4,structural_material])
 		authored.edits.append([x+20,421,1,1,Setup.WOOD])
 		authored.edits.append([x+21,421,3,43,1])
 	if not f.expect(f.bench.apply(authored),"matched twelve grounded planks admitted"): return false
@@ -157,7 +173,8 @@ func _install() -> bool:
 	if not await f.until(func(): return int(f.frame().get("world_generation",0))>generation and f.runtime().owns_terrain(),
 		"new matched native World attached"): return false
 	if not await f.pause(): return false
-	return f.expect(f.body_count()==0 and f.material_count(Setup.WOOD)==972,
+	return f.expect(f.body_count()==0 and f.material_count(structural_material)==_initial_structural_count() \
+		and f.material_count(Setup.WOOD)==_initial_wood_count(),
 		"same intact authored material population before all cohort cuts")
 
 func _window(label: String) -> bool:
@@ -248,8 +265,8 @@ func _exercise() -> bool:
 	var admitted: Dictionary = _boundary()
 	result["admission"]=_summarize(before,admitted,Time.get_ticks_usec()-start)
 	result["admission_wood"]=f.material_count(Setup.WOOD)
-	if not f.expect(admitted.actual.owned==requested and int(result.admission_wood)==972-requested,
-		"exact body count and authored connector material debits before sampling: "+str({"wood":result.admission_wood,"expected":972-requested,"actual":admitted.actual})): return false
+	if not f.expect(admitted.actual.owned==requested and int(result.admission_wood)==_initial_wood_count()-requested,
+		"exact body count and authored connector material debits before sampling: "+str({"wood":result.admission_wood,"expected":_initial_wood_count()-requested,"actual":admitted.actual})): return false
 	# Do not charge deep independent fixture diagnostics to the measured window.
 	if process_frame.is_connected(f._observe_callback): process_frame.disconnect(f._observe_callback)
 	if RenderingServer.frame_post_draw.is_connected(f._observe_draw): RenderingServer.frame_post_draw.disconnect(f._observe_draw)
@@ -266,10 +283,19 @@ func _exercise() -> bool:
 	if not await f.pause(): return false
 	result["warmup_ticks"]=f.tick()-warm_start
 	result["settled_established"]=f.tick()>=warm_start+120 and _actual_counts()=={"owned":requested,"awake":0}
-	if not f.expect(result.settled_established,"settled opportunity established by real backend sleep and >=120 warmup ticks"): return false
-	if not await _window("settled"): return false
-	if not f.expect(result.settled.cohorts.size()==1 and result.settled.cohorts.has("%d/0"%requested) \
-		and _actual_counts()=={"owned":requested,"awake":0},"whole settled window retains natural sleeping population"): return false
+	result["settled_opportunity"]={"established":result.settled_established,"warmup_ticks":result.warmup_ticks,
+		"actual_backend_counts":_actual_counts(),"maximum_ticks":480}
+	if medium=="dry" and not f.expect(result.settled_established,
+		"settled opportunity established by real backend sleep and >=120 warmup ticks"): return false
+	if result.settled_established:
+		if not await _window("settled"): return false
+		if not f.expect(result.settled.cohorts.size()==1 and result.settled.cohorts.has("%d/0"%requested) \
+			and _actual_counts()=={"owned":requested,"awake":0},"whole settled window retains natural sleeping population"): return false
+	else:
+		# A liquid/granular contact can remain legitimately awake. Preserve the
+		# failed sleep opportunity and label the measured actual cohort; never
+		# relabel it as settled or force an artificial sleep for a better rate.
+		if not await _window("persistent_contact"): return false
 	if not await _mutate_population(): return false
 	if not await _window("post_mutation"): return false
 	f.validate_physics()
@@ -280,11 +306,12 @@ func _run() -> void:
 	f=Fixture.new(self)
 	if DisplayServer.get_name()=="headless": root.size=Vector2i(1920,1080)
 	result={"schema":"objectshard-m4-dynamics-population-v1","requested_bodies":requested,
+		"medium":medium,"structural_material":structural_material,
 		"source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"requested_window_seconds":seconds,
 		"display":DisplayServer.get_name(),"platform":OS.get_name(),"engine":Engine.get_version_info(),
 		"scope":"post-admission cold and solver-settled populations; native published awake cohorts, actual backend readback at window boundaries; optional diagnostics OFF"}
 	var passed: bool = false
-	if f.expect(requested in [0,1,3,6,12],"explicit bounded cohort") and await f.open("tower"):
+	if f.expect(requested in [0,1,3,6,12] and medium in ["dry","water","sand","lava"],"explicit bounded cohort and material environment") and await f.open("tower"):
 		passed=await _exercise()
 	result["checks"]=f.checks
 	result["failures"]=f.failures

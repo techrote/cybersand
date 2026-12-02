@@ -104,6 +104,35 @@ func _capture(label: String) -> Dictionary:
 	f.expect(error==OK,"actual graphical obstruction frame saved")
 	return {"rendered":error==OK,"path":path,"sha256":FileAccess.get_sha256(path) if error==OK else ""}
 
+func _mutate_obstructed(item: Dictionary) -> bool:
+	var target: Dictionary = f.moving_target(Setup.WOOD)
+	if not f.expect(not target.is_empty(),"current obstructed structural cell remains editable"): return false
+	var before: Dictionary = _sample()
+	var owner: int = int(target.owner)
+	var wood: int = f.material_count(Setup.WOOD)
+	var request: Dictionary = f.bench.object_shard_m4_action(target.position,"erase",f.runtime().visible_observation(),target)
+	if not f.expect(request.get("ok",false),"geometry mutation admitted while materially obstructed"): return false
+	if not await f.until(func(): return f.bench.object_shard_m4_port.pending_count()==0,"obstructed mutation drains"): return false
+	if not await f.pause(): return false
+	var receipt: Dictionary = {}
+	for row: Dictionary in f.bench.object_shard_m4_port.results:
+		if row.get("action_id")==request.action_id and row.get("port_generation")==request.port_generation:
+			receipt=row.duplicate(true)
+	var after: Dictionary = _sample()
+	var body: Dictionary = after.bodies.get(owner,{})
+	item["obstructed_mutation"]={"target":target,"before":before,"after":after,"receipt":receipt}
+	if not f.expect(receipt.get("outcome")=="Applied" and not body.is_empty() \
+		and body.rid==before.bodies[owner].rid and body.geometry_revision>before.bodies[owner].geometry_revision \
+		and body.shapes>0 and f.material_count(Setup.WOOD)==wood-1 \
+		and after.tick==before.tick and after.steps==before.steps,
+		"obstructed geometry replaces its collider on the same physical owner with one exact material debit"): return false
+	for i: int in range(8):
+		if not await _step(): return false
+		item.trace.append(_sample())
+	f.validate_physics()
+	return f.expect(f.runtime().motion_recovery_failures==0 and f.runtime().held_reason.is_empty(),
+		"geometry mutation preserves continued bounded native/physical recovery")
+
 func _case(kind: String, count: int) -> bool:
 	if not await _install(kind,count): return false
 	var item: Dictionary = {"kind":kind,"count":count,"start":_sample(),"trace":[]}
@@ -116,6 +145,10 @@ func _case(kind: String, count: int) -> bool:
 	item["obstructed_capture"]=await _capture(kind+"-%d-before"%count)
 	if not f.expect(int(obstructed.recoveries)>int(item.start.recoveries) and int(obstructed.failures)==0,
 		"real native displacement exhaustion produces acknowledged bounded recovery"): return false
+	if kind=="mixed":
+		if not await _mutate_obstructed(item): return false
+		obstructed=_sample()
+		item["obstructed_after_mutation"]=obstructed
 	var wood: int = f.material_count(Setup.WOOD)
 	item["inventory_before"]=await f.validate_quantity_ledger()
 	item["release_receipt"]=await _erase_native_space(obstructed)
