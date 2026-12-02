@@ -2,7 +2,8 @@
 // Synthetic contract model only. No engine or native library is loaded.
 // Run: node tools/objectshard_rapier_scout/frontier_witness.mjs
 function makeModel() {
-  const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+  const canonical = v => Array.isArray(v) ? v.map(canonical) : v !== null && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])) : v;
+  const same = (a,b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
   const copy = v => JSON.parse(JSON.stringify(v));
   class Leases {
     constructor(){this.next=0;this.spaces=new Map()}
@@ -11,32 +12,62 @@ function makeModel() {
   }
   class Frontier {
     constructor(generation,roster){
-      this.generation=generation;this.roster=copy(roster);this.turn=0;this.steps=0;this.nativeTicks=0;this.actorTicks=0;this.effects=0;this.state="idle";this.pending=null;this.usedLeases=new Set()
+      this.generation=generation;this.roster=copy(roster);this.turn=0;this.steps=0;this.nativeTicks=0;this.actorTicks=0;this.effects=0;this.state="idle";this.pending=null;this.lastLease=0;this.planned=null
     }
     begin(p){
-      if(this.state!=="idle"||p.generation!==this.generation||p.turn!==this.turn+1||p.nativeTick!==this.nativeTicks||!Number.isSafeInteger(p.lease)||p.lease<=0||this.usedLeases.has(p.lease)||!p.terrainReady||!p.nativeReady||!same(p.roster,this.roster))return false;
-      this.usedLeases.add(p.lease);this.lease=p.lease;this.activeTurn=p.turn;this.total=0;this.segments=0;this.effects++;this.state="ready";return true
+      if(this.state!=="idle"||p.generation!==this.generation||p.turn!==this.turn+1||p.nativeTick!==this.nativeTicks||!Number.isSafeInteger(p.lease)||p.lease<=this.lastLease||!p.terrainReady||!p.nativeReady||!same(p.roster,this.roster))return false;
+      this.lastLease=p.lease;this.lease=p.lease;this.activeTurn=p.turn;this.total=0;this.segments=0;this.effects++;this.state="ready";return true
     }
-    // Call after a real owner step. The externally supplied step/pose receipt is
-    // a fixture input here, not a physical solver or source of mechanical authority.
-    segment(q,receipt){
-      if(this.state!=="ready")return false;
-      if(!Number.isSafeInteger(q)||q<=0||q>16-this.total||this.segments>=16)return false;
-      const expected={generation:this.generation,turn:this.activeTurn,lease:this.lease,segment:this.segments+1,step:this.steps+1,quanta:q,roster:this.roster};
-      if(!receipt||!same(receipt.identity,expected)||typeof receipt.poseDigest!=="string"||!receipt.poseDigest||receipt.actualStepCount!==this.steps+1){this.state="quarantined";return false}
-      this.steps++;this.segments++;this.pending=copy({identity:expected,poseDigest:receipt.poseDigest});this.state="awaiting_ack";return true
+    // Plan BEFORE the solver is called. A rejected plan consumes no physical time.
+    planSegment(q){
+      if(this.state!=="ready"||!Number.isSafeInteger(q)||q<=0||q>16-this.total||this.segments>=16)return false;
+      this.planned=this.expected(q);this.state="dispatched";return true
     }
+    // Record AFTER the solver returns. Unexpected or invalid actual receipts are
+    // never treated as harmless planning refusals. Fixture-supplied actualStepCount
+    // is deliberately not a claim of real engine observation.
+    recordSegment(receipt){
+      if(this.state!=="dispatched"||!receipt||!same(receipt.identity,this.planned)||typeof receipt.poseDigest!=="string"||!receipt.poseDigest||receipt.actualStepCount!==this.steps+1){this.state="quarantined";return false}
+      this.steps++;this.segments++;this.pending=copy({identity:this.planned,poseDigest:receipt.poseDigest});this.planned=null;this.state="awaiting_ack";return true
+    }
+    segment(q,receipt){return this.planSegment(q)&&this.recordSegment(receipt)}
     expected(q){return {generation:this.generation,turn:this.activeTurn,lease:this.lease,segment:this.segments+1,step:this.steps+1,quanta:q,roster:copy(this.roster)}}
     acknowledge(a){
       if(this.state!=="awaiting_ack")return false;
-      if(!a||a.accepted!==true||!same(a.identity,this.pending.identity)||a.poseDigest!==this.pending.poseDigest){this.state="quarantined";return false}
+      if(!a||!same(a.identity,this.pending.identity)||a.poseDigest!==this.pending.poseDigest){this.state="quarantined";return false}
+      if(a.accepted!==true){
+        // Proposed recovery gate mirrors the existing M4 reversible-displacement
+        // exception; synthetic booleans below stand in for independently verified
+        // native/contact proofs, not a production proof implementation.
+        if(a.accepted===false&&a.reversible===true&&a.noCommit===true&&a.proofId){this.recoveryProof=a.proofId;this.state="awaiting_recovery";return false}
+        this.state="quarantined";return false
+      }
       this.total+=this.pending.identity.quanta;this.pending=null;
-      if(this.total===16){this.turn=this.activeTurn;this.nativeTicks++;this.actorTicks++;this.state="idle"}else this.state="ready";
+      if(this.total===16){this.turn=this.activeTurn;this.actorTicks++;this.state="awaiting_complete"}
+      else this.state="ready";
       return true
+    }
+    recover(a){
+      if(this.state!=="awaiting_recovery")return false;
+      if(!a||a.proofId!==this.recoveryProof||!same(a.identity,this.pending.identity)||a.originalPoseDigest!==this.pending.poseDigest||typeof a.correctedPoseDigest!=="string"||!a.correctedPoseDigest||a.actualStepCount!==this.steps||a.verifiedSweep!==true||a.nativeUncommitted!==true){this.state="quarantined";return false}
+      this.pending.poseDigest=a.correctedPoseDigest;this.state="awaiting_ack";return true
+    }
+    // M4 final motion ACK completes the actor interval, not the native tick.
+    // Completion must bind the actual final actor sample, then a later native
+    // completed tick publication closes the coupled frontier.
+    completeMotion(a){
+      if(this.state!=="awaiting_complete")return false;
+      if(!a||a.accepted!==true||a.generation!==this.generation||a.turn!==this.turn||a.lease!==this.lease||a.nativeTick!==this.nativeTicks||typeof a.actorSampleDigest!=="string"||!a.actorSampleDigest){this.state="quarantined";return false}
+      this.state="awaiting_native_tick";return true
+    }
+    publishNativeTick(a){
+      if(this.state!=="awaiting_native_tick")return false;
+      if(!a||a.generation!==this.generation||a.turn!==this.turn||a.lease!==this.lease||a.nativeTick!==this.nativeTicks+1){this.state="quarantined";return false}
+      this.nativeTicks++;this.state="idle";return true
     }
     capture(){return this.state==="idle"?copy({generation:this.generation,turn:this.turn,steps:this.steps,nativeTicks:this.nativeTicks,roster:this.roster}):null}
     mutateRoster(roster){if(this.state!=="idle")return false;this.roster=copy(roster);return true}
-    failAfterDispatch(){if(this.state==="ready"||this.state==="awaiting_ack"){this.state="quarantined";return true}return false}
+    failAfterDispatch(){if(this.state!=="idle"&&this.state!=="quarantined"){this.state="quarantined";return true}return false}
   }
   class Promotion {
     constructor(){this.state="world";this.cells={world:12,shard:0};this.geometry=1}
@@ -65,7 +96,10 @@ function runWitnesses() {
   const receipt=(f,q,over={})=>({identity:f.expected(q),poseDigest:"pose-"+(f.steps+1),actualStepCount:f.steps+1,...over});
   const step=(f,q)=>assert(f.segment(q,receipt(f,q)));
   const ack=(f,over={})=>({accepted:true,...copy(f.pending),...over});
-  const advance=(f,q)=>{step(f,q);assert(f.acknowledge(ack(f)))};
+  const complete=(f,over={})=>({accepted:true,generation:f.generation,turn:f.turn,lease:f.lease,nativeTick:f.nativeTicks,actorSampleDigest:"final-actor-"+f.turn,...over});
+  const native=(f,over={})=>({generation:f.generation,turn:f.turn,lease:f.lease,nativeTick:f.nativeTicks+1,...over});
+  const close=(f)=>{assert(f.completeMotion(complete(f)));assert(f.publishNativeTick(native(f)))};
+  const advance=(f,q)=>{step(f,q);assert(f.acknowledge(ack(f)));if(f.state==="awaiting_complete")close(f)};
   test("one space one lease; successor not removed by stale release",()=>{const l=new Leases();let a=l.acquire("s");assert(l.acquire("s")===null);assert(!l.release("s",a,false));assert(l.acquire("s")===null);assert(l.release("s",a,true));let b=l.acquire("s");assert(b>a);assert(!l.release("s",a,true));assert(l.acquire("s")===null)});
   test("four segments, one semantic tick, one effect consumption",()=>{const f=fresh();assert(f.begin(permit(f)));for(let i=0;i<4;i++)advance(f,4);assert(f.state==="idle"&&f.turn===1&&f.steps===4&&f.actorTicks===1&&f.nativeTicks===1&&f.effects===1)});
   test("ordinary one segment remains possible",()=>{const f=fresh();assert(f.begin(permit(f)));advance(f,16);assert(f.steps===1&&f.turn===1)});
@@ -92,6 +126,14 @@ function runWitnesses() {
   test("reabsorption freeze then native return then retirement",()=>{const p=new Promotion();for(const a of ["prepare","reserve","commit","terrain","activate"])assert(p.transition(a));assert(!p.transition("return"));assert(p.transition("freeze")&&!p.canStep());assert(!p.transition("retire"));assert(p.transition("return"));assert(p.cells.world===12&&p.cells.shard===0);assert(p.transition("retire")&&!p.canStep())});
   test("COM shift preserves storage-origin velocity",()=>{const old=comVelocity(2,3,4,1,0);const now=comVelocity(old[0],old[1],4,2,1);assert(same(now,[-2,15]));assert(same(comVelocity(now[0],now[1],4,-3,-1),[2,3]))});
   test("off-centre moment sign, mirror, centered",()=>{assert(angularImpulse([3,2],[1,2],[0,5])===10);assert(angularImpulse([-1,2],[1,2],[0,5])===-10);assert(angularImpulse([1,2],[1,2],[0,5])===0)});
+  test("motion ACK is not completed native tick",()=>{const f=fresh();assert(f.begin(permit(f)));step(f,16);assert(f.acknowledge(ack(f)));assert(f.state==="awaiting_complete"&&f.actorTicks===1&&f.nativeTicks===0&&f.capture()===null&&!f.begin(permit(f)));assert(f.completeMotion(complete(f)));assert(f.state==="awaiting_native_tick"&&f.capture()===null);assert(f.publishNativeTick(native(f)));assert(f.capture()!==null&&f.nativeTicks===1)});
+  test("completion with stale actor sample refuses after mutation",()=>{const f=fresh();assert(f.begin(permit(f)));step(f,16);assert(f.acknowledge(ack(f)));assert(!f.completeMotion(complete(f,{actorSampleDigest:""})));assert(f.state==="quarantined"&&f.nativeTicks===0)});
+  test("native completion wrong tick quarantines",()=>{const f=fresh();assert(f.begin(permit(f)));step(f,16);assert(f.acknowledge(ack(f)));assert(f.completeMotion(complete(f)));assert(!f.publishNativeTick(native(f,{nativeTick:2})));assert(f.state==="quarantined"&&f.nativeTicks===0)});
+  test("post-dispatch unplanned receipt is not a safe refusal",()=>{const f=fresh();assert(f.begin(permit(f)));assert(!f.planSegment(17));assert(f.state==="ready"&&f.steps===0);assert(!f.recordSegment(receipt(f,17)));assert(f.state==="quarantined")});
+  test("proven reversible recovery consumes no extra solver time",()=>{const f=fresh();assert(f.begin(permit(f)));step(f,4);const a=ack(f,{accepted:false,reversible:true,noCommit:true,proofId:"p"});assert(!f.acknowledge(a)&&f.state==="awaiting_recovery");assert(!f.planSegment(4));assert(f.recover({proofId:"p",identity:a.identity,originalPoseDigest:a.poseDigest,correctedPoseDigest:"corrected",actualStepCount:1,verifiedSweep:true,nativeUncommitted:true}));assert(f.acknowledge(ack(f)));assert(f.steps===1&&f.total===4);advance(f,12);assert(f.steps===2&&f.nativeTicks===1)});
+  test("wrong recovery proof or additional solver step quarantines",()=>{for(const bad of [{proofId:"wrong"},{actualStepCount:2},{verifiedSweep:false}]){const f=fresh();assert(f.begin(permit(f)));step(f,4);const a=ack(f,{accepted:false,reversible:true,noCommit:true,proofId:"p"});assert(!f.acknowledge(a));assert(!f.recover({proofId:"p",identity:a.identity,originalPoseDigest:a.poseDigest,correctedPoseDigest:"corrected",actualStepCount:1,verifiedSweep:true,nativeUncommitted:true,...bad}));assert(f.state==="quarantined")}});
+  test("monotonic native lease permits gaps but rejects older unspent IDs",()=>{const f=fresh();assert(f.begin(permit(f,{lease:20})));advance(f,16);assert(!f.begin(permit(f,{lease:19})));assert(f.begin(permit(f,{lease:25})))});
+  test("identity key ordering does not alter value identity",()=>{const f=fresh();const p=permit(f);p.roster=[Object.fromEntries(Object.entries(p.roster[0]).reverse())];assert(f.begin(p))});
   return results;
 }
 const results=runWitnesses(); for(const row of results) console.log(JSON.stringify(row));
