@@ -77,16 +77,20 @@ def stage(source, candidate, destination, repaired, build):
         original = source / "godot/.godot" / filename
         if original.exists():
             shutil.copy2(original, project / ".godot" / filename)
-    # Legacy executes only accepted-main bridge source. The shared probe also
-    # preloads Session; this unused parser dependency is disclosed explicitly.
+    # Legacy executes only accepted-main bridge source. Its unused Session
+    # preload must resolve without importing current owner/bridge changes.
     overlays = {}
-    owner_path = "scripts/rapier_owned_session.gd"
-    if not (project / owner_path).exists():
-        shutil.copy2(candidate / "godot" / owner_path, project / owner_path)
-        overlays[owner_path] = admission.digest(project / owner_path)
     probe = destination / "tools/rapier_synthesis/workload_probe.gd"
     probe.parent.mkdir(parents=True)
-    shutil.copy2(ROOT / "tools/rapier_synthesis/workload_probe.gd", probe)
+    source_probe = (ROOT / "tools/rapier_synthesis/workload_probe.gd").read_bytes()
+    if not (project / "scripts/rapier_owned_session.gd").exists():
+        original = b'const Session = preload("res://scripts/rapier_owned_session.gd")'
+        replacement = b'const Session = preload("res://scripts/rapier_physics_bridge.gd")'
+        admission.require(source_probe.count(original) == 1, "Unexpected legacy probe preload")
+        source_probe = source_probe.replace(original, replacement)
+        overlays["unused_Session_preload"] = {"original": original.decode(), "replacement": replacement.decode(),
+                                              "executed_backend": "legacy"}
+    probe.write_bytes(source_probe)
     if repaired:
         binary = project / build["runtime_path"]
         binary.unlink()  # May be hardlinked to selected source bytes.
