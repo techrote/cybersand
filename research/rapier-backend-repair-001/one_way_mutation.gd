@@ -53,6 +53,7 @@ func specimen(cycle: int, dual: bool, operation: String, direction: float, delay
 	for rid: RID in [mover, free, solid]:
 		if rid.is_valid():
 			PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(0.0, 120.0 * direction))
+			PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
 	var authored := {"mover":state_of(mover),"free":state_of(free),"solid":state_of(solid) if solid.is_valid() else []}
 	var approach: Array = []
 	for index in range(delay):
