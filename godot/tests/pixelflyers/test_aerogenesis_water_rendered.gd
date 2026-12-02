@@ -7,25 +7,54 @@ extends "res://tests/pixelflyers/test_airframe_coupled_destruction.gd"
 var water_stages: Array = []
 var water_sources := {}
 
-func _water_observed_step(epoch: int, target: int, deadline: int) -> bool:
-	# Rendering can publish several physical steps between process_frame signals.
-	# Use the ordinary paused Step control so every copied observation is read
-	# after its physical/native acknowledgement and before another step is asked
-	# for. Main and the existing cellular worker retain all scheduling authority.
-	if not host.paused or not ui.step_once():
-		return check(false,"ordinary paused Water observation step is admitted")
-	var serial: int = ui.step_serial
-	while Time.get_ticks_msec()<deadline:
-		if host._physical_epoch!=epoch or host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty():
-			return check(false,"Water observation retains its healthy physical owner")
-		if host.physical_actor_session.tick>target:
-			return check(false,"one Water Step request cannot skip a completed physical boundary")
-		if host.physical_actor_session.tick==target and not ui.step_pending and host.latest_snapshot!=null \
-				and host.latest_snapshot.paused and int(host.tower_context.get("workbench_step_serial",-1))==serial:
-			host.apply_latest_rigid_body_results(host.latest_snapshot)
-			return true
-		await process_frame
-	return check(false,"ordinary Water Step reaches its physical and native acknowledgement before the deadline")
+class WaterStepObserver extends Node:
+	var observe: Callable
+	func _physics_process(_delta: float) -> void:
+		observe.call()
+
+func _observe_water_step(samples: Dictionary, epoch: int, first_step: int) -> void:
+	# This read-only test observer runs after Main's ordinary physics callback.
+	# process_frame can miss several completed steps on a slow graphical host.
+	# No clock, force, World operation or step request belongs to this observer.
+	if host._physical_epoch!=epoch or host.physical_actor_session==null: return
+	var completed: int = host.physical_actor_session.tick-first_step
+	if completed<=int(samples.last_step) or completed>120: return
+	samples.contiguous = bool(samples.contiguous) and completed==int(samples.last_step)+1
+	samples.owner_completed = bool(samples.owner_completed) \
+		and host._workbench_completed_step==host.physical_actor_session.tick \
+		and host._workbench_completed_step_usec>int(samples.last_completed_usec)
+	samples.last_completed_usec = host._workbench_completed_step_usec
+	samples.last_step = completed
+	samples.physical_observations = int(samples.physical_observations)+1
+	var current: Dictionary = ui.pixelflyers_snapshot()
+	var body: Dictionary = ui.body_state(1)
+	samples.finite = bool(samples.finite) and not body.is_empty() and Vector2(body.position).is_finite() \
+		and Vector2(body.linear_velocity).is_finite() and is_finite(float(body.angular_velocity))
+	var copied: Dictionary = current.observation.get("pixelflyers",{}).get("hydromechanics",{})
+	var sample := int(copied.get("sample",-1))
+	var hydro: Dictionary = copied.get("native",{})
+	if sample<0 or sample==int(samples.last_sample) or hydro.is_empty(): return
+	samples.unique = int(samples.unique)+1
+	samples.last_sample = sample
+	var wet := float(hydro.get("wet_area",0.0))
+	var area := float(hydro.get("area",0.0))
+	var impulse: Vector2 = hydro.get("impulse",Vector2.ZERO)
+	var buoyancy: Vector2 = hydro.get("buoyancy_impulse",Vector2.ZERO)
+	var resistance: Vector2 = hydro.get("resistance_impulse",Vector2.ZERO)
+	samples.finite = bool(samples.finite) and impulse.is_finite() and buoyancy.is_finite() and resistance.is_finite() and is_finite(wet) and is_finite(area)
+	samples.bounded = bool(samples.bounded) and wet>=0.0 and wet<=area+0.00001
+	samples.impulses_sum_once = bool(samples.impulses_sum_once) and impulse.distance_to(buoyancy+resistance)<0.0001
+	if wet>0.01: samples.wet = int(samples.wet)+1
+	if wet>float(samples.maximum_wet):
+		samples.maximum_wet = wet
+		samples.peak = {"copied":copied.duplicate(true),"body":body.duplicate(true),"physical_step":host.physical_actor_session.tick}
+	samples.maximum_upward = maxf(float(samples.maximum_upward),-buoyancy.y)
+	samples.maximum_total = maxf(float(samples.maximum_total),impulse.length())
+	samples.maximum_age = maxi(int(samples.maximum_age),int(copied.get("age",0)))
+	if int(samples.unique)==1 or int(samples.unique)%20==0:
+		samples.trace.append({"physical_step":host.physical_actor_session.tick,"native_tick":host.latest_snapshot.tick_index,
+			"main_completed_step":host._workbench_completed_step,"main_completed_usec":host._workbench_completed_step_usec,
+			"physics_frame":Engine.get_physics_frames(),"copied":copied.duplicate(true),"body":body.duplicate(true)})
 
 func _water_case(model: String, position: Vector2, velocity: Vector2, edits: Array) -> Dictionary:
 	var candidate := Setup.fresh(PackedInt32Array(ui.applied.liquid_policy),Vector2i(512,512))
@@ -77,74 +106,46 @@ func pelican_native_water() -> bool:
 	var epoch: int = host._physical_epoch
 	var first_step: int = host.physical_actor_session.tick
 	var first_native: int = host.latest_snapshot.tick_index
-	var maximum_wet := 0.0
-	var maximum_upward := 0.0
-	var maximum_total := 0.0
-	var wet_samples := 0
-	var unique_samples := 0
-	var last_sample := -1
-	var maximum_age := 0
-	var peak: Dictionary = {}
-	var trace: Array = []
-	var finite := true
-	var bounded := true
-	var impulses_sum_once := true
-	var requested_steps := 0
-	if not check(host.paused and ready(),"observe ordinary unpowered PELICAN from its acknowledged paused boundary"): return false
+	var samples := {"maximum_wet":0.0,"maximum_upward":0.0,"maximum_total":0.0,
+		"wet":0,"unique":0,"last_sample":-1,"maximum_age":0,"peak":{},"trace":[],
+		"finite":true,"bounded":true,"impulses_sum_once":true,"last_step":0,
+		"physical_observations":0,"contiguous":true,"owner_completed":true,"last_completed_usec":0}
+	var observer := WaterStepObserver.new()
+	observer.process_physics_priority = host.process_physics_priority+1
+	observer.observe = _observe_water_step.bind(samples,epoch,first_step)
+	root.add_child(observer)
+	if not check(ui.toggle_pause(),"run ordinary unpowered PELICAN Water approach"):
+		observer.free()
+		return false
 	var deadline := Time.get_ticks_msec()+60000
 	while host._physical_epoch==epoch and host.physical_actor_session.tick-first_step<120 and Time.get_ticks_msec()<deadline:
-		if not await _water_observed_step(epoch,host.physical_actor_session.tick+1,deadline): break
-		requested_steps += 1
-		var current: Dictionary = ui.pixelflyers_snapshot()
-		var body: Dictionary = ui.body_state(1)
-		finite = finite and not body.is_empty() and Vector2(body.position).is_finite() \
-			and Vector2(body.linear_velocity).is_finite() and is_finite(float(body.angular_velocity))
-		var copied: Dictionary = current.observation.get("pixelflyers",{}).get("hydromechanics",{})
-		var sample := int(copied.get("sample",-1))
-		var hydro: Dictionary = copied.get("native",{})
-		if sample>=0 and sample!=last_sample and not hydro.is_empty():
-			unique_samples += 1
-			last_sample = sample
-			var wet := float(hydro.get("wet_area",0.0))
-			var area := float(hydro.get("area",0.0))
-			var impulse: Vector2 = hydro.get("impulse",Vector2.ZERO)
-			var buoyancy: Vector2 = hydro.get("buoyancy_impulse",Vector2.ZERO)
-			var resistance: Vector2 = hydro.get("resistance_impulse",Vector2.ZERO)
-			finite = finite and impulse.is_finite() and buoyancy.is_finite() and resistance.is_finite() and is_finite(wet) and is_finite(area)
-			bounded = bounded and wet>=0.0 and wet<=area+0.00001
-			impulses_sum_once = impulses_sum_once and impulse.distance_to(buoyancy+resistance)<0.0001
-			if wet>0.01: wet_samples += 1
-			if wet>maximum_wet:
-				maximum_wet = wet
-				peak = {"copied":copied.duplicate(true),"body":body.duplicate(true),"physical_step":host.physical_actor_session.tick}
-			maximum_upward = maxf(maximum_upward,-buoyancy.y)
-			maximum_total = maxf(maximum_total,impulse.length())
-			maximum_age = maxi(maximum_age,int(copied.get("age",0)))
-			if unique_samples==1 or unique_samples%20==0:
-				trace.append({"physical_step":host.physical_actor_session.tick,"native_tick":host.latest_snapshot.tick_index,
-					"copied":copied.duplicate(true),"body":body.duplicate(true)})
-		if not finite or host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty(): break
+		if not bool(samples.finite) or host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty(): break
+		await process_frame
+	observer.free()
 	if not await pause(): return false
 	var after: Dictionary = ui.pixelflyers_snapshot()
 	var completed: int = host.physical_actor_session.tick-first_step
-	check(host._physical_epoch==epoch and completed>=120 and completed==requested_steps,
-		"PELICAN completes at least120 ordinary coupled physical steps in one owner without skipped observations")
+	check(host._physical_epoch==epoch and completed>=120 and int(samples.physical_observations)==120 \
+		and bool(samples.contiguous) and bool(samples.owner_completed),
+		"PELICAN completes at least120 ordinary coupled physical steps observed after their owner callback")
 	check(int(host.latest_snapshot.tick_index)-first_native>=completed-2,"PELICAN physical progress advances the actual cellular World")
-	check(unique_samples>=60 and wet_samples>=20,"copied native hydromechanics report sustained actual Water contact")
-	check(maximum_wet>5.0 and maximum_upward>0.01 and maximum_total>0.01,"actual Water yields positive wet area and native fluid impulse")
-	check(finite and bounded and impulses_sum_once,"native Water observations stay finite, bounded and component-consistent")
+	check(int(samples.unique)>=60 and int(samples.wet)>=20,"copied native hydromechanics report sustained actual Water contact")
+	check(float(samples.maximum_wet)>5.0 and float(samples.maximum_upward)>0.01 and float(samples.maximum_total)>0.01,"actual Water yields positive wet area and native fluid impulse")
+	check(bool(samples.finite) and bool(samples.bounded) and bool(samples.impulses_sum_once),"native Water observations stay finite, bounded and component-consistent")
 	check(Vector2(after.observation.position).distance_to(Vector2(initial.observation.position))>1.0,"PELICAN moves through actual unsteered physics")
 	check(after.state.structure==initial.state.structure and after.state.payload==initial.state.payload,
 		"Water specimen retains native aircraft structure and cargo without synthetic repair or resupply")
 	check(not host.simulation_worker.has_failed() and host._workbench_frame_error.is_empty(),"native Water specimen preserves worker and presentation ownership")
 	if not await _water_capture("pelican-native-water-contact"): return false
 	water_stages.append({"stage":"ordinary_pelican_native_water","physical_steps":completed,
-		"sampling_mode":"ordinary_paused_single_step","acknowledged_step_requests":requested_steps,
-		"native_steps":int(host.latest_snapshot.tick_index)-first_native,"epoch":epoch,"unique_native_samples":unique_samples,
-		"wet_samples":wet_samples,"maximum_wet_area":maximum_wet,"maximum_upward_buoyancy_impulse":maximum_upward,
-		"maximum_total_hydro_impulse":maximum_total,"maximum_copied_sample_age":maximum_age,
-		"before":initial,"after":after,"initial_world":before_ledger,"peak":peak,"trace":trace,
-		"scope":"Actual ordinary Main/Workbench, stock PELICAN native hull and opt-in existing hydromechanics, actual cellular Water, copied native impulse observations and at least120 coupled steps. Each step uses the ordinary paused Step control and awaits physical/native acknowledgement, so rendering cadence cannot discard observations. Initial pose/velocity authored once; no subsequent pose steering, extra fluid force, fake Water or automatic repair. This does not establish calibrated seaplane behaviour or full flooding physics."})
+		"sampling_mode":"read_only_after_main_physics_callback","physical_observations":samples.physical_observations,
+		"observed_steps_contiguous":samples.contiguous,"observed_after_completed_owner":samples.owner_completed,
+		"host_physics_priority":host.process_physics_priority,"observer_physics_priority":host.process_physics_priority+1,
+		"native_steps":int(host.latest_snapshot.tick_index)-first_native,"epoch":epoch,"unique_native_samples":samples.unique,
+		"wet_samples":samples.wet,"maximum_wet_area":samples.maximum_wet,"maximum_upward_buoyancy_impulse":samples.maximum_upward,
+		"maximum_total_hydro_impulse":samples.maximum_total,"maximum_copied_sample_age":samples.maximum_age,
+		"before":initial,"after":after,"initial_world":before_ledger,"peak":samples.peak,"trace":samples.trace,
+		"scope":"Actual ordinary Main/Workbench, stock PELICAN native hull and opt-in existing hydromechanics, actual cellular Water, copied native impulse observations and at least120 coupled steps. A read-only test physics callback ordered after Main observes each completed owner step without submitting steps or forces; rendering cadence cannot discard observations. Initial pose/velocity authored once; no subsequent pose steering, extra fluid force, fake Water or automatic repair. This does not establish calibrated seaplane behaviour or full flooding physics."})
 	return failures.is_empty()
 
 func native_water_cargo() -> bool:
