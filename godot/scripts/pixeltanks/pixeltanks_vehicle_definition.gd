@@ -113,7 +113,7 @@ static func entry(id: String, architecture: String = "sampled") -> Dictionary:
 				"tint": Color(0.26, 0.67, 0.78),
 				"description": "Experimental native-buoyancy crawler with water-gated stern propulsion"}, true)
 	if architecture=="raycast_virtual":
-		var profiles: Dictionary={"scout":Vector2(14,92),"mammoth":Vector2(8,35),"terraformer":Vector2(12,30),
+		var profiles: Dictionary={"scout":Vector2(14,46),"mammoth":Vector2(8,35),"terraformer":Vector2(12,30),
 			"excavator":Vector2(10,22),"atlas":Vector2(9,24),"proteus":Vector2(14,76),"centipede":Vector2(10,45),"amphibian":Vector2(12,60)}
 		result["drive_response"]=profiles[id].x
 		result["drive_slew"]=profiles[id].y
