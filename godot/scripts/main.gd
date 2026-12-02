@@ -1212,7 +1212,10 @@ func _apply_microscenario_definition(definition: Dictionary, mode: String, actor
 			if _owner_gameplay != null and staged is PreparedPhysical:
 				staged.diagnostic_observer = _owner_gameplay.spawn_phase.bind(_microscenario_request_serial+1,self)
 			if not staged.prepare(self,definitions,_physical_epoch+1):
-				microscenario_error = staged.last_error;staged.close();return false
+				microscenario_error = staged.last_error
+				staged.close()
+				_retain_physics_custody(staged.retirement_custody())
+				return false
 		# Signal connection and all rig/equipment/space construction precede the
 		# native preparation. The exact same graph survives successful adoption.
 		if staged.owner_kind()=="articulated": staged.session.input_cancelled.connect(_on_physical_actor_input_cancelled)
@@ -6297,7 +6300,10 @@ func _close_pending_physical_candidate() -> void:
 func _retain_physics_retirement(session: CyberPhysicalActorSession) -> void:
 	if session == null: return
 	session.close()
-	var custody: RefCounted = session.retirement_custody()
+	_retain_physics_custody(session.retirement_custody())
+
+
+func _retain_physics_custody(custody: RefCounted) -> void:
 	if custody != null and not bool(custody.rows().get("complete",false)) \
 			and not _physics_retirements.has(custody):
 		_physics_retirements.append(custody)
