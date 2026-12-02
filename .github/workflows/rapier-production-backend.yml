@@ -67,6 +67,9 @@ jobs:
       - name: Verify pair-contact World identity and read-only observation
         if: always() && steps.build.outcome == 'success'
         run: python research/rapier-backend-repair-001/cross_space_contact.py --godot "$GODOT_BIN" --backend build/rapier-production/backend --expected-build-source "$GITHUB_SHA" --output build/rapier-production/contact-space-isolation
+      - name: Verify scoped runtime timeout and descendant retirement controls
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/one_way_process_controls.py --output build/rapier-production/one-way-process-controls
       - name: Verify live one-way mutation and shared-child isolation
         if: always() && steps.build.outcome == 'success'
         run: python research/rapier-backend-repair-001/one_way_mutation.py --godot "$GODOT_BIN" --backend build/rapier-production/backend --expected-build-source "$GITHUB_SHA" --output build/rapier-production/one-way-mutation
@@ -145,6 +148,9 @@ jobs:
       - name: Verify pair-contact World identity and read-only observation
         if: always() && steps.build.outcome == 'success'
         run: python research/rapier-backend-repair-001/cross_space_contact.py --godot "$GODOT_BIN" --backend build/rapier-production/backend --expected-build-source "$GITHUB_SHA" --output build/rapier-production/contact-space-isolation
+      - name: Verify scoped runtime timeout and descendant retirement controls
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/one_way_process_controls.py --output build/rapier-production/one-way-process-controls
       - name: Verify live one-way mutation and shared-child isolation
         if: always() && steps.build.outcome == 'success'
         run: python research/rapier-backend-repair-001/one_way_mutation.py --godot "$GODOT_BIN" --backend build/rapier-production/backend --expected-build-source "$GITHUB_SHA" --output build/rapier-production/one-way-mutation
