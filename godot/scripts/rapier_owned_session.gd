@@ -23,22 +23,30 @@ var _publication: Dictionary = {}
 var _last_outcome: Dictionary = {}
 var _compatibility_mode: bool = false
 var _published_sequence: int = 0
+var _lease_space_id: int = 0
 
 
 # Existing Workbench consumers can retain the accepted bridge route while one
-# derived adapter adds opt-in ownership. These delegates never acquire a second
-# owner or call advance() implicitly. A live owned session cannot use them.
+# derived adapter adds opt-in ownership. Both routes reserve the same exclusive
+# space lease. These delegates never call advance() implicitly.
 func initialize_compatibility(space: RID, bodies: Array[RigidBody2D], body_sizes: PackedVector2Array) -> Error:
 	if not _on_owner_thread():
 		return ERR_UNAUTHORIZED
-	if _initialized or _stepping:
+	if _initialized or _stepping or _lease_space_id != 0:
 		return ERR_ALREADY_IN_USE
 	var loop: MainLoop = Engine.get_main_loop()
-	if loop != null and (loop.get_meta(LEASES_META, {}) as Dictionary).has(space.get_id()):
+	if loop == null or not space.is_valid():
+		return ERR_INVALID_PARAMETER
+	if (loop.get_meta(LEASES_META, {}) as Dictionary).has(space.get_id()):
 		return ERR_ALREADY_IN_USE
+	var previous: int = int(loop.get_meta(GENERATION_META, 0))
+	if previous < 0 or previous >= MAX_ID:
+		return ERR_OUT_OF_MEMORY
 	var error: Error = super.initialize(space, bodies, body_sizes)
 	if error == OK:
+		_acquire_space_lease(loop, space, previous + 1)
 		_compatibility_mode = true
+		_retire_requested = false
 	return error
 
 
@@ -64,6 +72,7 @@ func shutdown_compatibility() -> void:
 		_retire_requested = true
 		return
 	super.shutdown()
+	_release_space_lease_if_retired()
 	_compatibility_mode = false
 	_retire_requested = false
 
@@ -81,7 +90,7 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 		logical_ids: PackedInt64Array) -> Error:
 	if not _on_owner_thread():
 		return ERR_UNAUTHORIZED
-	if _initialized or _stepping:
+	if _initialized or _stepping or _lease_space_id != 0:
 		return ERR_ALREADY_IN_USE
 	var loop: MainLoop = Engine.get_main_loop()
 	if (loop == null or not space.is_valid() or bodies.is_empty()
@@ -109,11 +118,7 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 	var error: Error = super.initialize(space, bodies, body_sizes)
 	if error != OK:
 		return error
-	_generation = previous + 1
-	loop.set_meta(GENERATION_META, _generation)
-	# Only scalars live in process metadata; no script/object survives via a lease.
-	leases[space.get_id()] = _generation
-	loop.set_meta(LEASES_META, leases)
+	_acquire_space_lease(loop, space, previous + 1)
 	_logical_ids = logical_ids.duplicate()
 	_logical_slots = slots
 	_queued_commands.clear()
@@ -375,21 +380,40 @@ func shutdown() -> void:
 		# after the backend returns, never free RIDs inside an active step.
 		_retire_requested = true
 		return
-	var loop: MainLoop = Engine.get_main_loop()
-	if loop != null and _space.is_valid():
-		var leases: Dictionary = loop.get_meta(LEASES_META, {})
-		if int(leases.get(_space.get_id(), 0)) == _generation:
-			leases.erase(_space.get_id())
-			loop.set_meta(LEASES_META, leases)
 	_queued_commands.clear()
 	_queued_at_usec = 0
 	_retire_requested = false
 	super.shutdown()
+	_release_space_lease_if_retired()
 	_logical_slots.clear()
 	_logical_ids = PackedInt64Array()
 	_publication = {"schema": 1, "generation": _generation, "step": _manual_step_count,
 		"retired": true, "body_ids": PackedInt64Array(), "states": PackedFloat64Array(),
 		"stride": OBSERVATION_STRIDE, "applied_sequence": _applied_sequence}
+
+
+func _acquire_space_lease(loop: MainLoop, space: RID, value: int) -> void:
+	_generation = value
+	_lease_space_id = space.get_id()
+	loop.set_meta(GENERATION_META, _generation)
+	# Only scalar identities live in process metadata; no object is retained.
+	var leases: Dictionary = loop.get_meta(LEASES_META, {})
+	leases[_lease_space_id] = _generation
+	loop.set_meta(LEASES_META, leases)
+
+
+func _release_space_lease_if_retired() -> void:
+	# Base shutdown can report independent release refusals. Keep authority over
+	# their old space until a later shutdown closes every remaining resource.
+	if _lease_space_id == 0 or not _terrain_unreleased.is_empty():
+		return
+	var loop: MainLoop = Engine.get_main_loop()
+	if loop != null:
+		var leases: Dictionary = loop.get_meta(LEASES_META, {})
+		if int(leases.get(_lease_space_id, 0)) == _generation:
+			leases.erase(_lease_space_id)
+			loop.set_meta(LEASES_META, leases)
+	_lease_space_id = 0
 
 
 func _publish() -> void:

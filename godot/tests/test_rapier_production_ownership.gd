@@ -88,6 +88,51 @@ func sleep_and_compatibility() -> void:
 		check(report.created_bodies == report.released_bodies and report.created_shapes == report.released_shapes
 			and report.unreleased.is_empty(), kind + " raw terrain accounting closes")
 
+
+func lease_admission() -> void:
+	for first_compatibility: bool in [false, true]:
+		for second_compatibility: bool in [false, true]:
+			var label: String = "%s then %s" % ["compatibility" if first_compatibility else "owned",
+				"compatibility" if second_compatibility else "owned"]
+			var w: Dictionary = world()
+			var first: RefCounted = Session.new()
+			var second: RefCounted = Session.new()
+			check(initialize(first, w, first_compatibility) == OK, label + " first acquires")
+			var old_generation: int = first.generation()
+			var before: Array = state(w)
+			check(initialize(second, w, second_compatibility) == ERR_ALREADY_IN_USE, label + " competing admission refuses")
+			second.shutdown()
+			check(first.is_initialized() and state(w) == before and first.manual_step_count() == 0,
+				label + " refused claimant cannot mutate or retire the owner")
+			check(int((get_meta(Session.LEASES_META, {}) as Dictionary).get(w.space.get_id(), 0)) == old_generation,
+				label + " original scalar lease survives")
+			first.shutdown()
+			check(initialize(second, w, second_compatibility) == OK and second.generation() > old_generation,
+				label + " completed retirement permits fresh generation")
+			first.shutdown()
+			check(int((get_meta(Session.LEASES_META, {}) as Dictionary).get(w.space.get_id(), 0)) == second.generation(),
+				label + " repeated old shutdown cannot release successor lease")
+			second.shutdown()
+	var w: Dictionary = world()
+	var first: RefCounted = Fault.new()
+	check(initialize(first, w, true) == OK, "compatibility cleanup fixture acquires")
+	check(first.queue_hard_surface_chunk_snapshot(PackedInt32Array([1, 3, 7, 0, 50, 16, 2]))
+		and first.process_hard_surface_collider_budget(1, 0) == 1, "compatibility cleanup fixture owns terrain")
+	first.refuse_release_count = 1
+	first.shutdown()
+	check(first.terrain_resource_accounting().unreleased.size() == 1, "compatibility cleanup refusal is retained")
+	check(initialize(Session.new(), w, false) == ERR_ALREADY_IN_USE
+		and initialize(Session.new(), w, true) == ERR_ALREADY_IN_USE,
+		"unretired compatibility resources keep both routes excluded")
+	first.shutdown()
+	check(first.terrain_resource_accounting().unreleased.is_empty()
+		and not (get_meta(Session.LEASES_META, {}) as Dictionary).has(w.space.get_id()),
+		"retry closes independent cleanup and releases compatibility lease")
+	var successor: RefCounted = Session.new()
+	check(initialize(successor, w) == OK, "closed compatibility cleanup admits successor")
+	successor.shutdown()
+
+
 func frontiers() -> void:
 	var w: Dictionary = world()
 	var owner: RefCounted = Session.new()
@@ -149,6 +194,8 @@ func allocation_and_retirement() -> void:
 	check(first.unreleased.size() == 1 and first.release_failures == 1, "one release refusal remains visible")
 	check(first.released_bodies + first.released_shapes == first.created_bodies + first.created_shapes - 1, "one release refusal does not block unrelated cleanup")
 	check(initialize(owner, w) == ERR_ALREADY_IN_USE, "unretired resource prevents reuse")
+	check(initialize(Session.new(), w) == ERR_ALREADY_IN_USE and initialize(Session.new(), w, true) == ERR_ALREADY_IN_USE,
+		"unretired owned resource prevents competing ownership on both routes")
 	owner.shutdown()
 	var final: Dictionary = owner.terrain_resource_accounting()
 	check(final.unreleased.is_empty() and final.registered_bodies == 0 and final.registered_shapes == 0
@@ -178,6 +225,7 @@ func terrain_admission() -> void:
 
 func _run() -> void:
 	sleep_and_compatibility()
+	lease_admission()
 	frontiers()
 	allocation_and_retirement()
 	terrain_admission()
