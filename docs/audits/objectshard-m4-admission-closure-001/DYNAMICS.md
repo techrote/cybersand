@@ -136,6 +136,20 @@ totals 43.747 ms, worker delivery 45.746 ms, while actual Rapier step/flush tota
 identify delivery/readback/publication and scheduling as further investigation
 targets; they do not establish a backend defect.
 
+A subsequent optimization experiment removed four duplicate backend reads per
+body inside the synchronous Main pose capture. Two independent adapters observed
+the exact same actual Rapier RIDs after each physical step, with balanced ABBA
+call order. Across 0/1/3/6/12 bodies, naturally sleeping and repeatedly woken,
+1,024 measured captures per cohort passed 350,805 packet/retained-proof equality
+checks. This is a component oracle, not a native World campaign. Twelve-body
+p50 changed from 185 to 186 µs sleeping and 193 to 194 µs woken; smaller medians
+tied or differed by 1 µs, and tails were mixed. Cached dictionary access offsets
+the saved queries. **The patch was not adopted:** production capture remains
+unchanged. `readback-negative.tar.gz` and `readback-negative.json` retain its
+source diff, exact original/candidate bytes, samples, process receipt and two
+apparatus failures (historical class-name collision and a three-body default
+capacity used in the first larger-population attempt).
+
 **Stage durations are overlapping elapsed wall spans, not additive CPU costs.**
 The pump includes its stage calls and waits; worker publication and Main delivery
 may overlap; native occupancy includes relocation. Do not sum them into total
