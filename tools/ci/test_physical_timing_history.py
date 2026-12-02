@@ -114,6 +114,15 @@ class TimingExportTests(unittest.TestCase):
         self.assertIsNone(value["p95_s"])
         self.assertIsNone(value["max_s"])
 
+    def test_retained_linux_observation_keeps_actual_producer_attempt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "timings.json"
+            path.write_text(json.dumps({"identity": {"source_sha": "a" * 40, "run_id": "42",
+                "run_attempt": "1"}, "results": [{"role": "case", "name": "test_physical_actor_arena",
+                "seconds": 3, "status": "failed", "timeout_seconds": 180}]}))
+            row = timing.rows_from_json(path, "42", "2")[0]
+            self.assertEqual((row["run_id"], row["run_attempt"], row["status"]), ("42", "1", "failed"))
+
     def test_exports_actual_runtime_identities_for_all_json_formats(self):
         identity = {"godot_version": "4.7.stable.fixture", "cybersand_runtime": {"sha256": "b" * 64},
                     "rapier_runtime": {"sha256": "c" * 64}}

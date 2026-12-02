@@ -10,6 +10,7 @@ import re
 import subprocess
 
 import execution_policy
+import godot_attempt_custody
 import verify_godot_shard_command
 import run_godot_regressions as runner
 import verify_retained_play_readback
@@ -36,7 +37,7 @@ def local_file(directory: Path, relative: object) -> Path:
 def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
            run_id: str, attempt: str, shard_count: int, godot_version: str,
            tested_inputs: dict[str, str],
-           readback_output: Path | None = None) -> dict:
+           readback_output: Path | None = None, custody: dict | None = None) -> dict:
     paths = sorted(root.rglob("timings.json"))
     require(len(paths) == shard_count, "Original Linux shard count mismatch")
     plans, _ = runner.build_shard_plan(cases, shard_count)
@@ -51,7 +52,7 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
                 "Duplicate or invalid Linux shard index")
         seen.add(index)
         for key, expected in {"source_sha": source, "source_tree": tree, "shard_count": shard_count,
-                "run_id": run_id, "run_attempt": attempt, "godot_version": godot_version,
+                "run_id": run_id, "run_attempt": godot_attempt_custody.shard_attempt(custody, path, root, index, attempt), "godot_version": godot_version,
                 "tested_inputs": tested_inputs,
                 "execution_policy": execution_policy.identity(), **runtime}.items():
             require(identity.get(key) == expected, f"Linux {key} identity mismatch")
@@ -96,7 +97,8 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
         "source_tree": tree, "run_id": run_id, "run_attempt": attempt, "shard_count": shard_count,
         "case_count": len(observed), "cases": observed, "originals": originals,
         "source_inputs_verified": len(tested_inputs),
-        "execution_policy": execution_policy.identity()}
+        "execution_policy": execution_policy.identity(),
+        **({"artifact_custody": custody} if custody is not None else {})}
 
 
 def main() -> int:
@@ -109,6 +111,8 @@ def main() -> int:
     parser.add_argument("--shard-count", type=int, required=True)
     parser.add_argument("--godot-version", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--custody", type=Path)
+    parser.add_argument("--execution-plan", type=Path)
     args = parser.parse_args()
     result = {"status": "failed"}
     try:
@@ -123,10 +127,13 @@ def main() -> int:
             ("cybersand_runtime", "godot/addons/cybersand_native/bin/", "libcybersand_native.linux.x86_64.so"),
             ("rapier_runtime", "godot/addons/godot-rapier2d/bin/", "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so")):
             runtime[key] = {"path": relative + filename, "sha256": digest(args.runtime / filename)}
+        require(bool(args.custody) == bool(args.execution_plan), "Custody and execution plan must be supplied together")
+        custody = godot_attempt_custody.verify_plan(args.custody, args.execution_plan, platform="linux",
+            source=args.source_sha, run_id=args.run_id, attempt=args.attempt, shard_count=args.shard_count) if args.custody else None
         result = verify(args.root, cases=runner.discover_cases(), source=args.source_sha, tree=git("rev-parse", "HEAD^{tree}"),
             runtime=runtime, run_id=args.run_id, attempt=args.attempt, shard_count=args.shard_count, godot_version=args.godot_version,
             tested_inputs=runner.tested_inputs(execution_policy.ROOT),
-            readback_output=args.output.parent / "linux-play-readback")
+            readback_output=args.output.parent / "linux-play-readback", custody=custody)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result["error"] = f"{type(error).__name__}: {error}"
     args.output.parent.mkdir(parents=True, exist_ok=True)
