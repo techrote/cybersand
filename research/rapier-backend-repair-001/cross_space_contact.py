@@ -50,6 +50,8 @@ def main():
         source = subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT, text=True).strip()
         inputs = [HERE / n for n in ("cross_space_contact.py", "cross_space_contact.gd", "probe.gd", "project.godot", "backend.gdextension")]
         inputs.append(admission_path)
+        engine_lock = ROOT / "third_party/workbench-godot.lock.json"
+        inputs.append(engine_lock)
         for path in inputs:
             relative = path.relative_to(ROOT).as_posix()
             require(path.read_bytes() == subprocess.check_output(["git","show",source+":"+relative], cwd=ROOT), "Uncommitted apparatus: "+relative)
@@ -57,10 +59,21 @@ def main():
         manifest = a.backend.resolve() / "rapier-build.json"
         admitted = module.verify_build(ROOT, manifest, a.expected_build_source, engine)
         require(admitted["variant"] == "production-repair", "Expected selected production backend")
+        executed_engine = engine
+        if sys.platform == "win32":
+            # The official console launcher owns the process tree, but Godot's
+            # OS.get_executable_path() identifies its separate GUI executable.
+            # Bind both files to committed official hashes before launching.
+            official = json.loads(engine_lock.read_text())["official_reference"]
+            require(engine.name == official["console"] and sha(engine) == official["console_sha256"],
+                    "Expected the pinned official Windows console launcher")
+            executed_engine = engine.parent / official["gui"]
+            require(sha(executed_engine) == official["gui_sha256"], "Windows process executable identity differs")
         report.update(apparatus_source=source, apparatus_tree=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],cwd=ROOT,text=True).strip(),
                       apparatus_sha256={x.relative_to(ROOT).as_posix():sha(x) for x in inputs},
                       backend_build_source=admitted["backend_build_source"], runtime_sha256=admitted["runtime_sha256"],
-                      manifest_sha256=sha(manifest), engine_sha256=sha(engine))
+                      manifest_sha256=sha(manifest), engine_sha256=sha(engine), engine_filename=engine.name,
+                      executed_engine_sha256=sha(executed_engine), executed_engine_filename=executed_engine.name)
         shutil.copy2(manifest,out / "rapier-build.json")
         for path in inputs:
             shutil.copy2(path,out / path.name)
@@ -80,7 +93,8 @@ def main():
         require(done.returncode==0 and not any(x in log for x in ("SCRIPT ERROR:","Parse Error:","ERROR:","FATAL:","panicked at")),"Runtime failed")
         raw=json.loads((out/"raw.json").read_text())
         require(raw["schema"]=="rapier-contact-space-isolation/v1" and not raw["failures"] and len(raw["cases"])==6,"Incomplete specimen census")
-        require(raw["engine_sha256"]==sha(engine) and raw["fixture_sha256"]==sha(HERE/"cross_space_contact.gd"),"Executed fixture identity mismatch")
+        require(sha(engine) == report["engine_sha256"] and sha(executed_engine) == report["executed_engine_sha256"], "Engine changed during execution")
+        require(raw["engine_sha256"]==report["executed_engine_sha256"] and raw["fixture_sha256"]==sha(HERE/"cross_space_contact.gd"),"Executed fixture identity mismatch")
         for cycle,row in enumerate(raw["cases"]):
             require(row["cycle"]==cycle and row["manual_steps"]==2 and row["retired_resources"]==0 and row["retired_space"] is True,"Lifetime/time census failed")
             require(row["states_unchanged"] is True and row["snapshots_unchanged"] is True and min(row["snapshot_bytes"])>0,"Pair read mutated physical state")
