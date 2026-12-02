@@ -42,8 +42,14 @@ def main():
     if digest(patch) != lock["patch_sha256"]:
         raise RuntimeError("Candidate patch differs from its lock")
     workspace, output = args.workspace.resolve(), args.output.resolve()
+    if workspace == output or workspace in output.parents or output in workspace.parents:
+        raise RuntimeError("Use separate new workspace and artifact directories")
+    if ROOT == workspace or ROOT in workspace.parents or ROOT == output or ROOT in output.parents:
+        # An output directory in the repository is permitted only under build/.
+        if ROOT == workspace or ROOT in workspace.parents or not (ROOT / "build") in output.parents:
+            raise RuntimeError("Use an external workspace and output, or output under repository build/")
     workspace.mkdir(parents=True, exist_ok=False)
-    output.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=False)
     source, crate = workspace / "addon", workspace / "rapier2d"
     run(["git", "init", source], workspace)
     run(["git", "remote", "add", "origin", lock["addon_repository"]], source)
@@ -53,6 +59,9 @@ def main():
     actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
     if actual != lock["addon_commit"]:
         raise RuntimeError("Wrong addon source")
+    godot_version = subprocess.check_output([str(args.godot.resolve()), "--version"], text=True, timeout=30).strip()
+    if godot_version != "4.7.stable.official.5b4e0cb0f":
+        raise RuntimeError("Wrong Godot API generation input: " + godot_version)
     shape_source = source / "src/bodies/rapier_collision_object_impl.rs"
     source_blob = subprocess.check_output(["git", "hash-object", str(shape_source)], cwd=source, text=True).strip()
     if source_blob != "eb098da26fbeb7df3960926cfe734342b0fa686b":
@@ -138,6 +147,7 @@ def main():
     if windows:
         shutil.copy2(source / "target/release/godot_rapier.pdb", output / "godot_rapier.pdb")
     shutil.copy2(source / "Cargo.lock", output / "Cargo.lock")
+    shutil.copy2(addon_patch, output / addon_patch.name)
     manifest = {"schema_version": 1, "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "variant": args.variant, "platform": "windows" if windows else "linux", "build_inputs": lock,
                 "addon_patch_blob": patch_blob, "addon_patch_sha256": digest(addon_patch),
@@ -145,11 +155,10 @@ def main():
                 "addon_base_source_blob": source_blob, "addon_result_source_sha256": shape_source_sha,
                 "build_lock_sha256": digest(LOCK), "upstream_cargo_lock_sha256": hashlib.sha256(upstream_lock.encode()).hexdigest(),
                 "resolved_cargo_lock_sha256": digest(source / "Cargo.lock"), "join_source_sha256": digest(join),
-                "godot_version": subprocess.check_output([str(args.godot), "--version"], text=True, timeout=30).strip(),
+                "godot_version": godot_version, "godot_sha256": digest(args.godot.resolve()),
                 "rustc": subprocess.check_output(["rustc", toolchain, "-Vv"], text=True),
                 "join_regression_exit": regression.returncode,
                 "artifacts": {p.name: digest(p) for p in output.iterdir() if p.is_file()}}
-    shutil.copy2(addon_patch, output / addon_patch.name)
     (output / "rapier-build.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 

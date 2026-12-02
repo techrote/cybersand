@@ -100,9 +100,14 @@ def main():
     p.add_argument("--only", help="One fixture name, for a smoke check")
     p.add_argument("--require-removal-correct", action="store_true")
     p.add_argument("--require-all-correct", action="store_true")
+    p.add_argument("--expect", choices=["selected-control", "shape-repair"], help="Gate the complete paired campaign; expected negatives must be valid observations")
     a = p.parse_args()
     if a.repeat < 1 or any(int(n) < 1 for n in a.workers.split(",")):
         p.error("Use positive repeat and worker counts")
+    if a.expect and a.only:
+        p.error("--expect requires the complete case matrix")
+    if len(set(a.workers.split(","))) != len(a.workers.split(",")):
+        p.error("Worker request labels must be unique")
     a.godot, a.library, a.output = [x.resolve() for x in (a.godot, a.library, a.output)]
     a.output.mkdir(parents=True, exist_ok=False)
     report = {"schema": 1, "mission": "RAPIER-BACKEND-REPAIR-001",
@@ -172,10 +177,20 @@ def main():
                                         for r in report["rows"] if r["scope"] == "removal")
     report["row_count"] = len(report["rows"])
     report["all_cases_correct"] = all(r.get("topology_correct", False) for r in report["rows"])
+    if a.expect:
+        expected_ids = {f"{name}-t{workers}-r{attempt}" for workers in map(int, a.workers.split(","))
+                        for name, _, _ in cases() for attempt in range(a.repeat)}
+        actual_ids = {r["id"] for r in report["rows"]}
+        report["expected_variant"] = a.expect
+        report["case_census_ok"] = actual_ids == expected_ids and len(report["rows"]) == len(expected_ids)
+        report["expected_signature_ok"] = report["case_census_ok"] and all(
+            r["execution_ok"] and r.get("topology_correct") is (a.expect == "shape-repair" or r["scope"] != "replacement")
+            for r in report["rows"])
     (a.output / "campaign.json").write_text(json.dumps(report, indent=2) + "\n")
     return 0 if (report["apparatus_ok"] and report["rows"] and
                  (not a.require_removal_correct or report["removal_cases_correct"]) and
-                 (not a.require_all_correct or report["all_cases_correct"])) else 1
+                 (not a.require_all_correct or report["all_cases_correct"]) and
+                 (not a.expect or report["expected_signature_ok"])) else 1
 
 
 if __name__ == "__main__":

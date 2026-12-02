@@ -1,0 +1,46 @@
+# RAPIER-BACKEND-REPAIR-001 — selected-backend candidate (Draft/HOLD)
+
+## Scope and exact identities
+
+Base accepted main `7b991938a2b66e3d82e062873eac654eada02282`. Architecture authority #825; production admission #840. Donor #836 at `fa3236fffa1688b6f087eba8373586bc7341ea79`.
+
+The selected addon is v0.35.2 / `172c66f5a88bf1164c2b8cf2d775ed889edefd75`, core rapier2d 0.35.1. The immutable selected build lock remains `third_party/rapier-bvh-build.lock.json` and the desktop selection remains `godot/third_party/rapier2d.lock.json`. Both variants use the existing cooperative deferred-BVH join, the same locked dependency graph, Rust 1.98.0, Godot 4.7, features and release overrides. The Web release libraries are unchanged. This is a candidate, not a runtime pin update or a reproduction claim about byte-identical release artifacts.
+
+## Corrective change
+
+Selected addon source [set_shape and remove_shape_idx](https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/bodies/rapier_collision_object_impl.rs) (blob `eb098da26fbeb7df3960926cfe734342b0fa686b`) removes the previous resource's owner, changes the slot ID, then adds the owner to the **previous** ID and constructs the collider from the old copied record. The subsequent transform setter resolves the new slot's shape ID, potentially hiding the error in a one-shot replacement footprint. Resource edits notify the owners of the edited shape; free_rid also enumerates the resource's owners. A replacement resource with no recorded owner therefore cannot reliably notify or retire its attached slot.
+
+Patch `patches/addon-0.35.2-shape-replacement-ownership.patch` re-reads the slot immediately after ID assignment. It changes one file, three lines, no new API. It preserves the previous owner removal, disabled flag, local transform, collider filters, wake and mass-property paths. The source hunk was matched exactly against the pinned upstream blob; compile/runtime evidence is pending.
+
+## Applicability and residual-defect register
+
+| Finding | Selected backend status | Disposition |
+| --- | --- | --- |
+| 0.36.1 nested compound anchor lost during removal | Selected 0.35.2 uses independent per-slot colliders, already passed donor Linux 90/90 | Do not backport newer compound implementation or cumulative patch; retain original fixture. |
+| 0.36.1 excluded-child stale handle and refresh | Different implementation; donor selected runtime passes initial placement, resize and one-shot replacement | Protect original behavior. No transfer of newer compound helper. |
+| Selected 0.35.2 replacement ownership | Source-confirmed old-ID registration; new resource edits and retirement not tested by donor | Candidate patch; paired new fixtures. |
+| Immediate queries | Selected space_flush_queries flushes callbacks; it has no space_update_queries API. Queries consume broadphase, and ray fallback only covers empty tree | Retain existing contract. Measure pre-step observations, do not pretend flush or positive step is query-only refresh. Separate overlay investigation required. |
+| Pending joint edits | Core 0.35.1 raw snapshot pending queues can be omitted; donor experimental patch changes opaque wire layout | Hold; no application save schema or opaque snapshot changes. |
+| CCD cache | Donor reproduces 1→0→1 CCD substep sequence in raw core; selected addon caches settings at startup | No constant-setting addon failure proven. Retain witness, investigate separately before adoption. |
+| 0.36.x zero-dt deferred tree | New early return absent in selected core | Not applicable. Preserve selected cooperative receive. |
+| Query-only collision step | Donor shows events/contact changes and joint filter divergence | Do not use as neutral query refresh. |
+| General liveness, workload, mass/inertia, actual Web build, synthesis compatibility | Not established by this first patch | Explicit residual qualification; no promotion. |
+
+## Reproduction
+
+Fresh external workspace and fresh output directory, Python 3.12, Git, Rust 1.98.0 and pinned Godot 4.7 console executable. Use Linux x86_64 or Windows x64. On Windows supply the console executable, not the GUI process. Example:
+
+```sh
+python research/rapier-backend-repair-001/build.py --variant selected-control --workspace /tmp/rapier-control-source --output /tmp/rapier-control-build --godot /path/to/godot
+python research/rapier-backend-repair-001/build.py --variant shape-repair --workspace /tmp/rapier-repair-source --output /tmp/rapier-repair-build --godot /path/to/godot
+python research/rapier-backend-repair-001/run.py --godot /path/to/godot --library /tmp/rapier-control-build/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --output /tmp/rapier-control-observations --label selected-control --library-origin source-build --expect selected-control
+python research/rapier-backend-repair-001/run.py --godot /path/to/godot --library /tmp/rapier-repair-build/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --output /tmp/rapier-repair-observations --label shape-repair --library-origin source-build --expect shape-repair
+```
+
+The Windows library name is `libgodot_rapier.windows.x86_64-pc-windows-msvc.dll`. The existing builder's exact dependency lock and cooperative-join regression harness are reused in a separate research copy; no changes to its historical provenance inputs. The new runner adapts #836's 15 original cases and adds two new replacement lifecycle cases (enabled/disabled). The requested worker labels 1/4 are repetitions for the selected addon, which does not expose the newer thread-count setting. They are not worker participation evidence.
+
+The strict matrix gate expects the historical 15 cases positive for both variants, both new cases negative for the control and positive for the repair, in six repetitions each. These are **registered expectations, not results**. A runtime failure or missing/malformed receipt is not a passing negative. Preserve raw output, exact built runtime hashes, lock and source identities.
+
+## Integration handoff
+
+#840 may consider the narrowly scoped shape ownership correction only after independent runtime qualification and application compatibility. Do not copy the 0.36.1 cumulative patch into 0.35.2. Do not replace selected libraries, modify ObjectShard, reopen architecture selection or mark the candidate Ready.
