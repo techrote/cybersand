@@ -18,6 +18,7 @@ This candidate remains **Draft/HOLD**. Automated Linux and Windows execution,
 native simulation qualification, performance acceptance and your physical
 Windows acceptance are separate outcomes. Read the evidence associated with the
 specific candidate source before treating any outcome as established.
+See the [qualification and delivery ledger](botanical-renaissance-qualification.md) for the current candidate and its completed, failed and outstanding checks.
 
 ## Opening the evaluator
 

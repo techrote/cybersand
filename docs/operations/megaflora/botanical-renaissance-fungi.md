@@ -25,7 +25,7 @@ support, nutrients and Water admission permit those proposals.
 | Identity | Anatomy and useful habitat |
 |---|---|
 | Myco Network, 180 | Continuous substrate-following runners, irregular descending feeders and spatially jittered fruiting origins. A continuous finite soil bank allows wide colonies. |
-| Tower Fungus, 181 | Paid lateral stalk walls, finite solid parabolic caps, differentiated gills and four developmental classes. Allow up to 4,096 ticks for well-funded monumental specimens; an earlier equal-time capture can show an immature stalk. |
+| Tower Fungus, 181 | Paid lateral stalk walls, finite solid parabolic caps, a pale cap underside and four developmental classes. Allow up to 4,096 ticks for well-funded monumental specimens; an earlier equal-time capture can show an immature stalk. |
 | Fan Coral, 182 | Wandering axis, staggered unequal limbs, secondary antlers and broad finite polyp lobes. Soil knuckles at water margins provide resource and local displacement space. |
 | Prism Flora, 183 | Alternating unequal solid facets, darker internal crystal bodies and bounded apical spires. Its geometric outline and internal body are paid tissue. |
 | Weave Flora, 184 | Two spreading leaders, bounded crossings, lateral rosettes and colored bands. Touching strands retain their exact parents and resource accounts. |

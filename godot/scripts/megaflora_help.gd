@@ -11,7 +11,7 @@ const RECIPES: Dictionary = {
 	168: [
 		"Plant Spire Tree in a tall open bay with a generous soil bed.",
 		"A substantial tapered trunk rises through layered branches and irregular foliage masses.",
-		"Its height costs real resources; a tiny seed on a bare shelf cannot fund a giant tree.",
+		"Finite supply can leave thin upper leaders even after growth rests; a bare shelf cannot fund a giant tree.",
 	],
 	169: [
 		"Space Blue Conifer seeds across a soil bank and run the scene.",
@@ -26,7 +26,7 @@ const RECIPES: Dictionary = {
 	171: [
 		"Dab Mangrove Tree on a soil bank beside Water, with room for spreading roots.",
 		"Several stems, broad roots and green branches form a tangled shoreline stand.",
-		"Water guides nearby roots but is not food; solid obstacles still block woody growth.",
+		"Water can guide nearby roots but is not food. Woody tissue needs Empty space and cannot displace Water.",
 	],
 	172: [
 		"Plant Lattice Tree in soil and leave open space on both sides.",
@@ -75,7 +75,7 @@ const RECIPES: Dictionary = {
 	],
 	181: [
 		"Plant Tower Fungus above soil, leaving broad open space around the eventual cap.",
-		"A thick pale stalk rises into a wide pink cap with real hanging gills.",
+		"A thick pale stalk rises into a wide, filled pink cap with a pale underside.",
 		"A long stalk needs enough food left for its cap. Add Feed beside connected tissue to continue.",
 	],
 	182: [
@@ -89,7 +89,7 @@ const RECIPES: Dictionary = {
 		"Occupied joins stop new cells; crystal-like appearance does not grant unlimited mineral supply.",
 	],
 	184: [
-		"Plant Weave Flora with a clear upward bay and small finite Feed deposits nearby.",
+		"Plant Weave Flora above soil with a clear upward bay and small finite Nano Feed deposits nearby.",
 		"Two diagonal strands repeatedly turn and branch into a geometric woven lattice.",
 		"A visual crossing does not restore a severed support path. New strands still need resource.",
 	],
@@ -98,15 +98,15 @@ const RECIPES: Dictionary = {
 		"A dark upright stem carries short shoulders and closed golden pendant lobes.",
 		"The pendants are real finite tissue; cutting their shoulder removes their living support.",
 	],
-	186: ["Plant Giant Redwood above a deep, broad Packed Earth bed with a tall clear bay.", "Paid cambium builds a massive tapered bole, layered branches and irregular needle clusters.", "Large crowns take thousands of native ticks and compete for finite soil and open space."],
+	186: ["Plant Giant Redwood above a deep, broad Packed Earth bed with a tall clear bay.", "Paid cambium builds a massive tapered bole, layered branches and irregular needle clusters.", "Large crowns take thousands of native ticks. Limited local supply can leave upper leaders sparse after growth rests."],
 	187: ["Give Banyan Tree deep soil and broad open ground on both sides.", "Spreading limbs, substantial collars and secondary axes build a wide multi-layer crown.", "Every root and branch consumes finite resources; a drawn mature trunk is not required."],
 	188: ["Plant Weeping Willow on a generous soil bank with open space beneath its branches.", "Wide limbs carry long drooping sprays and overlapping green leaf lobes.", "Hanging growth depends on its exact supporting branch; severed tissue loses viability."],
 	189: ["Place Umbrella Acacia above soil in a broad, unobstructed bay.", "Tapered woody limbs spread into an elevated, flatter umbrella crown.", "Location and obstacles vary the crown; the dry appearance is not a climate simulation."],
 	190: ["Dab Fern Bracken on deep soil with room for a low colony.", "Rhizomes feed pinnate fronds, broad leaf fans and a layered prehistoric understory.", "Frond length, soil and occupied space bound growth; roots do not replenish food."],
 	191: ["Plant Bamboo Reed on a deep broad soil bed with tall clear space.", "Thick canes, distinct nodes and leafy branches form a substantial grove.", "This is a dry-land bamboo form; its name does not impose the Marsh Reed wet-contact rule."],
 	192: ["Dab Water Lily directly above a real free Water surface.", "Paid surface runners raise shallow pads and flowers above short hanging roots.", "Plants remain stationary; growth preserves Water and a sealed filled pool can block it."],
-	193: ["Dab Hanging Epiphyte directly below stone or deadwood, or beside living woody skeleton.", "Finite supplied credit extends a hanging axis with branching leaf fans.", "The host is never consumed. Cutting the supporting lineage removes the dependent drape."],
-	194: ["Place Shelf Fungus beside a woody ledge, deadwood or a finite soil face.", "Substantial amber shelves overlap around a locally attached fruiting axis.", "It consumes only admitted finite food; detached shelves do not regain support from appearance alone."],
+	193: ["Place Hanging Epiphyte below a supported ledge with adjacent Packed Earth humus or finite Nano Feed, or beside living woody skeleton with food.", "Finite supplied credit extends a hanging axis with branching leaf fans.", "The host is never consumed. Cutting the supporting lineage removes the dependent drape."],
+	194: ["Place Shelf Fungus beside Wood, Driftwood or Charred Timber, or on a finite soil face.", "Amber brackets climb actual deadwood through paid surface runners; soil-only seeds make low shelves.", "Admitted deadwood is consumed. Living trees and Oak Timber are not food hosts; depleted cut Wood cannot fund regrowth."],
 	195: ["Plant Puffball Colony on soil with space for rounded fruits.", "Low networks raise broad pale lobes and irregular clusters of substantial fungal tissue.", "Each cell is paid; crowded or depleted patches stop without an automatic refill."],
 	196: ["Dab Spiral Coral above substrate beside Water and nearby open space.", "Bounded curling arms and fine terminal branches form a strange coral silhouette.", "Underwater displacement needs capacity; neither Water nor nutrient is invented."],
 	197: ["Plant Living Lattice above soil with a tall open bay and small finite Feed deposits.", "Separated leaders support interwoven-looking meshes of real structural and luminous tissue.", "Crossings do not create new support or credit; repair requires a surviving funded connection."],

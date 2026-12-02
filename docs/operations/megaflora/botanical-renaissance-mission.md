@@ -151,6 +151,8 @@ physical acceptance claims.
 
 ## Qualification and remaining HOLD
 
+The [qualification and delivery ledger](botanical-renaissance-qualification.md) separates completed native checks, all thirteen local application scenes, current hosted jobs and owner-only acceptance.
+
 Final native lane logs record **271 woody, 158 colony and 7,901 fungal checks**,
 with additional planner, compact-state, worker-parity and continuation probes.
 Image manifests preserve input key `08b37ec1a5de6062`; the atlas binds the four

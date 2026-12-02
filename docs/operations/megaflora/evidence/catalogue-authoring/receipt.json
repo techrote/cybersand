@@ -1,0 +1,85 @@
+{
+  "schema": "cybersand.megaflora002.catalogue-authoring-retention.v1",
+  "disposition": "Draft/HOLD",
+  "scope": "Owner-facing copy correction after candidate e098bbf679189432328120f0b064029af3fe7bc0; read-only identity/habitat audit and focused local parse only",
+  "candidate_source": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "old_help_sha256": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+  "new_help_sha256": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+  "reviewed_ids": [
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197
+  ],
+  "appended_ids": [
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197
+  ],
+  "corrected_help_ids": [
+    168,
+    171,
+    181,
+    184,
+    186,
+    193,
+    194
+  ],
+  "application_receipt_boundary": "The existing source-bound 647-check application receipt is retained unchanged. This copy correction is not a rerun, replacement, extension or relabeling of that graphical qualification. Its previous help hash remains authoritative for that run.",
+  "native_boundary": "No native source, provider recipe, compiled candidate or existing capture receipt was changed by this audit. The hosted candidate keeps its distinct source and artifact identity.",
+  "focused_parse": {
+    "exit_code": 0,
+    "runtime": "Godot4.7.2 local development",
+    "log": "parse-help-verified.log",
+    "log_sha256": "9ca1cb1b16c094aadf681e7460ecaa94992bb690e953ff66f9543f606df30adb",
+    "help_sha256": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193"
+  },
+  "files": [
+    {
+      "path": "audit.json",
+      "bytes": 32661,
+      "sha256": "6fbe5a3b7d6ec724ac9547e4166e6cca2640b8838d87e7935f4aebfd3a295ffc"
+    },
+    {
+      "path": "parse-help-verified.log",
+      "bytes": 225,
+      "sha256": "9ca1cb1b16c094aadf681e7460ecaa94992bb690e953ff66f9543f606df30adb"
+    }
+  ]
+}

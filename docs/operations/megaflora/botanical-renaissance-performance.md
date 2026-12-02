@@ -92,6 +92,49 @@ because the scheduler has no work; that is not four-worker speedup.
 
 ## Botanical scale, maturity and memory
 
+The first completed [botanical cost campaign](evidence/botanical-costs/README.md),
+at source `a7927aad`, **fails**. It retains 42 raw windows, 37 completed windows,
+and two explicit refusals without completed summaries. Sixteen of eighteen
+required one-worker extent/family windows complete. The 4096×1024 forest stops
+at 15,221/32,768 ticks and the 8192×1024 forest at 5,818/32,768 ticks when each
+reaches the unchanged 600-second native-time budget. The latter's two-worker
+run also stops early, at 17,002 ticks. These are meaningful incomplete results,
+not evidence of mature rest.
+
+The four-worker 8192×1024 forest completes all 32,768 ticks with 812,661
+botanical cells and 11,522 consecutive final ticks with both zero visits and
+zero active blocks. Its active-window throughput is 38.93 ticks/second with
+54.008 ms p95; mature-rest p95 is approximately 0.024 ms. Incomplete one- and
+two-worker windows prevent a full-window scaling or parity claim for that
+forest. Complete 2048×1024 forest and 8192×1024 fungal windows do match final
+content across one, two and four workers, with four-worker active speedups
+of 2.05× and 2.08× respectively.
+
+Equal authored historical wide-forest starts improve active throughput from
+19.09 to 20.55 ticks/second at one worker and from 43.82 to 48.49 at four,
+while final population falls from 365,599 to 335,278. This is an equivalent-start
+comparison, not equal-work kernel acceleration. Conversely, the successor
+grove increases population from 31,356 to 80,611 and one-worker active
+throughput falls from 258.23 to 74.95 ticks/second. Increased morphology has
+a measurable cost.
+
+The historical successor cut fixture refuses at tick 8,192 because it has
+not met the existing pre-cut rest requirement. The separate longer fixture
+establishes 128 quiet pre-cut ticks, removes 2,670 cells at tick 32,768, wakes
+50 directly edited blocks in its instrumented twin, and eventually returns
+to rest. The matching final content hash verifies observer independence.
+This measures wakeup and processing, including tissue retirement, rather
+than claiming that all removed mass regrows.
+
+Small rest p95 values coexist with periodic tails. The 8192×1024 one-worker
+fungal world records a 0.024847 ms rest p95 and a 7.552356 ms maximum. All
+20 rest ticks above 1 ms coincide with the inherited 255-tick epoch-reset
+boundary and account for 55.7% of rest native time. This is a source-scoped
+timing correlation; the report does not claim an implemented repair.
+Original CSVs, recipe equivalence, compiler/apparatus identities, storage
+estimates, failed logs and reproducible analysis are retained in the linked
+campaign. Later source campaigns retain their own status.
+
 The source-bound native campaign exercises 512×512, 1024×512, 1024×1024,
 2048×1024, 4096×1024 and 8192×1024 with monumental trees, forests and fungal
 colonies. Its apparatus records every native tick and defines a resting tick
