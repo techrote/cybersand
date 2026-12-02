@@ -266,3 +266,8 @@ locomotion or powered machinery. Those remain the ordinary combined application
 specimen's responsibility. Local/hosted results and any compiler/runtime drift
 must be recorded against their own exact source and binary identities; owner
 physical Windows acceptance remains outstanding.
+
+The [2 December specialist evidence record](../audits/2026-12-02-mechanogenesis-terramechanics-specialist.md)
+binds the native component results, actual binding checks, performance scope and
+retained negative results to their exact source inventories. It remains separate
+from the principal's combined application and final Windows delivery gates.

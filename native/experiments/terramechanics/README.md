@@ -19,7 +19,7 @@ The optimized campaign contains 35 specimens and independently qualifies actual
 1024-wide × 8192-high Worlds. Later documentation delivery does not relabel
 its implementation source.
 
-The later Mechanogenesis candidate extends the current source to36 specimens,
+The later Mechanogenesis candidate extends the current source to 36 specimens,
 including existing native Ice as a rigid low-friction surface. It also supports
 full finite landscape admission, four-machine shared budgets and localized
 unloaded recovery through the same native owner. These extensions have their own
