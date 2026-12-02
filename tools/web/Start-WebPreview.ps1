@@ -230,7 +230,7 @@ namespace CyberSandPreview {
                 ThreadPool.QueueUserWorkItem(delegate(object ignored) { Serve(client); });
             }
         }
-        private static string ReadHeader(NetworkStream stream) {
+        private static string ReadHeader(NetworkStream stream, Socket socket) {
             byte[] bytes = new byte[HeaderLimit];
             int used = 0;
             Stopwatch clock = Stopwatch.StartNew();
@@ -258,6 +258,23 @@ namespace CyberSandPreview {
                 }
             }
             Error(stream, 431, false);
+            // A close with unread oversized-header bytes can reset the peer
+            // before it receives the refusal. Finish sending, then discard a
+            // bounded tail; this never admits or parses any additional header.
+            socket.Shutdown(SocketShutdown.Send);
+            byte[] discard = new byte[1024];
+            int remaining = HeaderLimit;
+            Stopwatch draining = Stopwatch.StartNew();
+            while (remaining > 0) {
+                int left = 1000 - (int)draining.ElapsedMilliseconds;
+                if (left <= 0) break;
+                stream.ReadTimeout = left;
+                int read;
+                try { read = stream.Read(discard, 0, Math.Min(discard.Length, remaining)); }
+                catch (IOException) { break; }
+                if (read == 0) break;
+                remaining -= read;
+            }
             return null;
         }
         private bool LocalHost(string value) {
@@ -304,7 +321,7 @@ namespace CyberSandPreview {
                 using (client)
                 using (NetworkStream stream = client.GetStream()) {
                     stream.WriteTimeout = 5000;
-                    string header = ReadHeader(stream);
+                    string header = ReadHeader(stream, client.Client);
                     if (header == null) return;
                     string[] lines = header.Split(new string[] {"\r\n"}, StringSplitOptions.None);
                     string[] request = lines[0].Split(' ');
