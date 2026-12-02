@@ -213,7 +213,11 @@ class PublicationGuards(unittest.TestCase):
                 paths.append(path)
             def reviewed(path, repository, source):
                 self.assertEqual(source, SOURCE)
-                return {"groups": [{"qualified_comparison": True}]}
+                return {"source_inputs": {"candidate": {"commit": SOURCE}}, "hardware": {"cpu_model": "AMD EPYC 7763"},
+                        "groups": [{"case": json.loads(path.read_text())["cases"][0], "workers": 1,
+                        "qualified_comparison": True, "speedups": {"rest_nonwrap": {
+                        "comparable": True, "control_ticks_per_second": [100, 100],
+                        "candidate_ticks_per_second": [100, 100], "candidate_over_control": 1.0}}}]}
             with patch.object(pub.review, "review", side_effect=reviewed):
                 self.assertEqual(len(pub.verify_matched(paths, SOURCE)), 7)
                 with self.assertRaises(ValueError): pub.verify_matched(paths[:-1], SOURCE)
@@ -222,6 +226,36 @@ class PublicationGuards(unittest.TestCase):
                 with self.assertRaises(ValueError): pub.verify_matched(paths, SOURCE)
                 write(paths[0], {"cases": [pub.timing.FULL[0]], "workers": [1, 2, 4, 6], "status": "failed"})
                 with self.assertRaises(ValueError): pub.verify_matched(paths, SOURCE)
+
+    def test_mature_rest_requires_actual_amd_coverage_and_preserves_nonwrap_floor(self):
+        def report(model="AMD EPYC 7763", ratio=1.0, workers=1, case="botanical-forest-2048x1024"):
+            return {"source_inputs": {"candidate": {"commit": SOURCE}}, "hardware": {"cpu_model": model},
+                "report_sha256": NATIVE, "groups": [{"case": case, "workers": workers,
+                "qualified_comparison": True, "speedups": {"rest_nonwrap": {"comparable": True,
+                "control_ticks_per_second": [100, 100], "candidate_ticks_per_second": [100 * ratio, 100 * ratio],
+                "candidate_over_control": ratio}}}]}
+        self.assertEqual(pub.mature_rest_screen([report(ratio=0.95)], SOURCE)["status"], "passed")
+        for changed in (report(model="Intel Xeon"), report(model="unknown"), report(workers=4),
+                        report(case="botanical-fungal-8192x1024"), report(ratio=0.949999)):
+            with self.subTest(changed=changed):
+                self.assertEqual(pub.mature_rest_screen([changed], SOURCE)["status"], "failed")
+        # A successful AMD profile cannot erase an adverse Intel or other-worker profile.
+        result = pub.mature_rest_screen([report(), report(model="Intel Xeon", ratio=0.80)], SOURCE)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["profiles"][1]["retention"], 0.80)
+        self.assertEqual(result["profiles"][1]["cpu_model"], "Intel Xeon")
+        for mode, status in (("empty", "unsupported"), ("incomplete", "incomplete"), ("forged", "invalid")):
+            changed = report()
+            group = changed["groups"][0]
+            if mode == "empty": group["speedups"]["rest_nonwrap"] = None
+            if mode == "incomplete": group["qualified_comparison"] = False
+            if mode == "forged": group["speedups"]["rest_nonwrap"]["candidate_over_control"] = 2.0
+            result = pub.mature_rest_screen([changed], SOURCE)
+            self.assertEqual(result["status"], "failed")
+            self.assertEqual(result["profiles"][0]["status"], status)
+        changed = report(); changed["source_inputs"]["candidate"]["commit"] = "f" * 40
+        with self.assertRaisesRegex(ValueError, "another source"):
+            pub.mature_rest_screen([changed], SOURCE)
 
     def test_failed_admission_stops_before_runtime_staging(self):
         args = SimpleNamespace(source_sha=SOURCE, admission=Path("admission"), snapshot=[Path("snapshot")], findings=None)

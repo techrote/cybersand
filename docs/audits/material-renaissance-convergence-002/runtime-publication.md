@@ -70,6 +70,7 @@ The publisher additionally re-reads the following bytes and receipts:
 | Native material execution | All six Renaissance suites on Linux normal, Linux ASan/UBSan and Windows; original compiler logs, execution receipts, exact test source/binary identities and positive completion markers |
 | Ordinary material performance | Original registered raw intervals and reduction, 95% retention threshold, exact tuple/worker parity and unresolved tail review |
 | Matched botanical performance | All seven original families, workers 1/2/4/6, original 600-second native budgets, complete windows, ABBA order, native input custody, complete raw work ledgers and intermediate semantic census |
+| Mature ordinary rest | Every completed non-wrap rest comparison must retain at least 95% median native throughput; one completed AMD one-worker forest or rested-cut profile is mandatory. CPU models, original throughput samples and every retention remain recorded. Missing AMD coverage, unknown CPU identity and incomplete windows cannot pass. This additional mission screen does not change the original ordinary-material gate. |
 | Relocated evaluator | Original inherited application checks and additional complete botanical execution from the delivered ZIP |
 | Independent Windows delivery | Downloaded ZIP and every original payload member rehashed after execution; actual shipped launcher and commands; source-bound diagnostics; full quick native comparison; complete botanical and mature application receipts |
 
