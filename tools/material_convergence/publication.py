@@ -16,6 +16,7 @@ import os
 from pathlib import Path, PureWindowsPath
 import re
 import shutil
+import statistics
 import sys
 import tempfile
 import zipfile
@@ -267,6 +268,65 @@ def retained_manifest(source: str, platform: str, candidate_directory: Path, evi
     return value, candidate
 
 
+def mature_rest_screen(reports: list[dict], source: str) -> dict:
+    """Additional mission screen; never substitutes for ordinary-material gates.
+
+    Inputs are the exact-source raw-ledger reductions returned by review.review.
+    Empty phases and incomplete windows carry distinct dispositions and never
+    supply the required AMD one-worker mature-forest observation.
+    """
+    profiles = []
+    for report in reports:
+        custody.require(report.get("source_inputs", {}).get("candidate", {}).get("commit") == source,
+                        "Mature-rest evidence belongs to another source")
+        model = report.get("hardware", {}).get("cpu_model")
+        known_cpu = isinstance(model, str) and bool(model.strip()) and model.strip().lower() not in {
+            "unknown", "unavailable", "n/a", "none"}
+        amd = known_cpu and re.search(r"\b(?:AMD|AuthenticAMD)\b", model, re.I) is not None
+        for group in report["groups"]:
+            row = {"case": group.get("case"), "workers": group.get("workers"),
+                   "cpu_model": model, "amd": bool(amd), "phase": "rest_nonwrap",
+                   "report_sha256": report.get("report_sha256"), "retention": None}
+            phase = group.get("speedups", {}).get("rest_nonwrap")
+            if not group.get("qualified_comparison"):
+                row.update(status="incomplete", reason="Full native comparison did not complete")
+            elif not known_cpu:
+                row.update(status="invalid", reason="CPU model is unknown")
+            elif phase is None:
+                row.update(status="unsupported", reason="Complete workload contains no ordinary-rest observation")
+            elif not isinstance(phase, dict) or phase.get("comparable") is not True:
+                row.update(status="invalid", reason="Ordinary-rest semantic populations differ")
+            else:
+                control, candidate = phase.get("control_ticks_per_second"), phase.get("candidate_ticks_per_second")
+                valid = all(isinstance(values, list) and len(values) >= 2 and
+                    all(type(value) in (int, float) and math.isfinite(value) and value > 0 for value in values)
+                    for values in (control, candidate))
+                if not valid:
+                    row.update(status="invalid", reason="Missing complete positive ABBA throughput observations")
+                else:
+                    retention = statistics.median(candidate) / statistics.median(control)
+                    declared = phase.get("candidate_over_control")
+                    row.update(retention=retention, control_ticks_per_second=control,
+                               candidate_ticks_per_second=candidate)
+                    if type(declared) not in (int, float) or not math.isfinite(declared) or not math.isclose(
+                            declared, retention, rel_tol=1e-12, abs_tol=0):
+                        row.update(status="invalid", reason="Rest ratio differs from retained observations")
+                    else:
+                        row.update(status="passed" if retention >= 0.95 else "failed",
+                                   reason="Additional 95% median ordinary-rest throughput screen")
+            profiles.append(row)
+    eligible = [row for row in profiles if row["amd"] and row["workers"] == 1 and
+                isinstance(row["case"], str) and (row["case"].startswith("botanical-forest-") or
+                row["case"] == "botanical-rested-cut-recovery-2048x1024") and row["status"] == "passed"]
+    blockers = [row for row in profiles if row["status"] in {"failed", "invalid", "incomplete"}]
+    return {"schema": "cybersand.material-convergence.mature-rest-screen.v1", "source_commit": source,
+            "status": "passed" if eligible and not blockers else "failed",
+            "minimum_median_retention": 0.95, "required_amd_one_worker_mature_profiles": 1,
+            "eligible_amd_one_worker_mature_profiles": len(eligible), "profiles": profiles,
+            "blocking_profiles": len(blockers), "physical_owner_acceptance": False,
+            "scope": "Additional mission mature-rest screen; original ordinary-material retention is unchanged"}
+
+
 def verify_matched(paths: list[Path], source: str) -> list[dict]:
     custody.require(len(paths) == len(timing.FULL), "All seven original matched botanical families are required")
     results = []
@@ -283,6 +343,12 @@ def verify_matched(paths: list[Path], source: str) -> list[dict]:
         results.append(result)
     custody.require(len(set(cases)) == len(timing.FULL) and set(cases) == set(timing.FULL),
                     "Matched evidence duplicates or omits an original botanical family")
+    screen = mature_rest_screen(results, source)
+    custody.require(screen["status"] == "passed",
+                    "Mature-rest screen requires complete AMD one-worker forest coverage and >=95% retention: " +
+                    json.dumps(screen, sort_keys=True))
+    for result in results:
+        result["mature_rest_screen"] = screen
     return results
 
 
@@ -445,6 +511,7 @@ def stage(args: argparse.Namespace) -> None:
         "material_performance_sha256": custody.sha(args.performance / "performance.json"),
         "material_performance_runs_sha256": custody.sha(args.performance / "performance.runs.jsonl"),
         "matched_performance_sha256": {row["groups"][0]["case"]: row["report_sha256"] for row in matched},
+        "mature_rest_screen": matched[0]["mature_rest_screen"],
         "windows_archive_sha256": custody.sha(args.windows_archive),
         "windows_independent_execution_sha256": custody.sha(args.independent_evidence / "independent-execution.json"),
         "windows_relocated_execution_sha256": custody.sha(args.relocated_evidence / "package-execution.json"),
