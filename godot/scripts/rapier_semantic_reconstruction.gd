@@ -480,14 +480,18 @@ func _verify_configuration() -> String:
 				return "shape_configuration_drift"
 			if (expected is Vector2 and (not data is Vector2 or not Vector2(data).is_equal_approx(expected))) or (not expected is Vector2 and (not _number(data, 0.0, MAX_VALUE) or not is_equal_approx(float(data), float(expected)))):
 				return "shape_data_drift"
+		# Fixed colliders still own contact material; a capture may not silently
+		# reconstruct stale friction or bounce merely because mass is unused.
+		var parameters: Array = [[PhysicsServer2D.BODY_PARAM_FRICTION, body.friction],
+			[PhysicsServer2D.BODY_PARAM_BOUNCE, body.bounce]]
 		if not body.static:
-			var parameters: Array = [[PhysicsServer2D.BODY_PARAM_MASS, body.mass], [PhysicsServer2D.BODY_PARAM_INERTIA, body.inertia],
+			parameters.append_array([[PhysicsServer2D.BODY_PARAM_MASS, body.mass], [PhysicsServer2D.BODY_PARAM_INERTIA, body.inertia],
 				[PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE, body.gravity], [PhysicsServer2D.BODY_PARAM_LINEAR_DAMP, body.linear_damp],
-				[PhysicsServer2D.BODY_PARAM_ANGULAR_DAMP, body.angular_damp], [PhysicsServer2D.BODY_PARAM_FRICTION, body.friction],
-				[PhysicsServer2D.BODY_PARAM_BOUNCE, body.bounce]]
-			for pair: Array in parameters:
-				if not is_equal_approx(float(PhysicsServer2D.body_get_param(rid, pair[0])), float(pair[1])):
-					return "body_parameter_drift"
+				[PhysicsServer2D.BODY_PARAM_ANGULAR_DAMP, body.angular_damp]])
+		for pair: Array in parameters:
+			if not is_equal_approx(float(PhysicsServer2D.body_get_param(rid, pair[0])), float(pair[1])):
+				return "body_parameter_drift"
+		if not body.static:
 			var center: Variant = PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS)
 			if not center is Vector2 or not Vector2(center).is_equal_approx(body.com) or PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_CAN_SLEEP) != body.can_sleep:
 				return "body_mass_or_sleep_drift"
