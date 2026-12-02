@@ -469,7 +469,7 @@ are also recorded. A completion message cannot make an empty receipt acceptable.
 
 ## Hosted research campaigns
 
-The [research workflow](../../.github/workflows/rapier-adversarial-lab.yml) pins
+The [research workflow](https://github.com/techrote/cybersand/blob/c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e/.github/workflows/rapier-adversarial-lab.yml) pins
 synthesis `98e8bd06eca11b4ef47d6bad99cc9492c37f1d15` for the follow-up. Research
 pushes run direct and owned on hosted Linux and Windows: independent smoke,
 corpus, matrix and 128-body/36,000-step soak steps. Direct jobs also run the
