@@ -98,6 +98,18 @@ binary happened to be faster in that shared-host observation; compiler layout
 and host variation prevent interpreting this as negative intrinsic observer
 cost. Instrumented timings are excluded from production speed comparisons.
 
+The final A5 census preserves every visit, planner call, proposed bud, growth
+attempt/write, relay write/credit and dependency check in these fixtures. It
+classifies 1,288,827 fungal visits and 29,514,610 forest visits as terminal;
+those exact counts previously took A1's unfunded/no-donor path. Consequently,
+A4's measured benefit here comes from cheaper material-only observation, not
+from fewer planner calls or reduced biological work. The remaining unfunded
+path counts are 501,515 and 24,572,116. A5's two enabled fungal counts match
+exactly, no counter overflows, and all observer work/snapshot columns match
+normal runs. Its final enabled/normal ABBA duration ratio is 0.9896; the
+overlapping short-run ranges do not establish a precise intrinsic counter cost.
+The 60.032-second forest diagnostic is a count run, not a matched speed claim.
+
 ## Matched development observations
 
 All comparisons below use GCC 14.2, C++20, `-O2 -g0`, one native worker, the
@@ -142,6 +154,36 @@ forest result demonstrates no additional improvement; its benefit in this
 campaign is confined to the fungal workload. Both negative observations remain
 in the evidence manifest.
 
+### Direct original-to-A5 comparison
+
+A separate final ABBA directly compares the original source with A5, with all
+counters and read-verification instrumentation disabled. It retains the same
+8,614,610 fungal native visits and 226,780,225 forest native visits. All
+non-timing columns and snapshot JSONL bytes match across all four runs of each
+fixture. Independent C qualification additionally passed exact physical and
+canonical snapshot bytes through A5 with the local-read oracle enabled.
+
+| Complete original fixture | Original mean active seconds | A5 mean active seconds | Active speed ratio | Original mean whole-window seconds | A5 mean whole-window seconds |
+|---|---:|---:|---:|---:|---:|
+| Forest 512×512, 32,768 ticks | 111.691 | 57.786 | **1.9328×** | 111.717 | 57.817 |
+| Fungal 512×512, 8,192 ticks | 2.8776 | 1.6879 | **1.7048×** | 2.8843 | 1.7271 |
+
+Forest active p95 ranges from 21.318–25.403 ms in the two original runs and
+11.702–12.594 ms in A5; active p99 ranges are 26.118–44.701 ms and
+13.839–14.678 ms. Fungal active p95 ranges are 2.271–2.759 ms and
+1.524–1.829 ms; active p99 ranges are 3.441–4.009 ms and 1.773–2.026 ms.
+These are two-run observations on the shared host, not confidence intervals.
+
+**Adverse mature tails remain in this botanical-only comparison.** One A5
+fungal repeat records zero-visit ticks of 28.113 ms at tick 3,571, 21.891 ms at
+3,826 and 13.330 ms at 1,786. All three satisfy `tick % 255 == 1`, the inherited
+epoch-clear cadence, and schedule no cores. A forest repeat records a
+1.518-ms rest tick at 26,266 on the same cadence. Their magnitude is not
+explained away as cloud noise. They remain in whole-window times, distributions
+and the raw data. The separate B1 native mechanism in the first combined hosted
+checkpoint targets epoch clearing; these A5-only runs cannot establish its
+effect or claim mature-tail closure.
+
 ## Qualification and remaining work
 
 A1 passed five botanical native suites, 74,860 checks in total. A2's two planner
@@ -150,9 +192,9 @@ including the terminal projection, exact direction mapping, finite nutrient
 carrier, host support, physical restoration and dependency-path tests.
 A5 passed 162,968 checks after adding exhaustive contact projection checks for
 all 256 material byte values against the original predicates and descriptors.
-Independent source comparisons for A1, A2 and A3 passed the complete quick
+Independent source comparisons for A1, A2, A3, A4 and A5 passed the complete quick
 matrix of 16 control/candidate comparisons and 16 worker-parity comparisons.
-A3 also passed the direct-neighbour reference oracle. These observations do not
+A3, A4 and A5 also passed the direct-neighbour reference oracle. These observations do not
 substitute for the combined candidate's native, sanitizer, MSVC, large-world,
 material-retention and application gates.
 
@@ -187,6 +229,14 @@ output directory. The manifest includes recoverable overrides for intermediate
 development sources and the binary hash actually used. The optional census
 wrapper is `native/bench/megaflora_work_census.cpp` and requires
 `CYBERSAND_BOTANICAL_WORK_CENSUS` consistently at build time.
+
+Every native variant also has a lossless patch from the public control commit,
+with compressed and original patch hashes. Apply that patch in a fresh control
+checkout, then apply the explicitly recorded source overrides. This recovery
+route does not require private specialist branch commits to remain reachable.
+The public-source recovery check reconstructs each variant outside the working
+repository and verifies every native input hash and each recorded apparatus
+hash. No executable or toolchain is embedded in the evidence.
 
 These mechanisms are botanical-specific exact optimisation candidates. The
 source-local stencil pattern can inform other radius-one kernels, provided
