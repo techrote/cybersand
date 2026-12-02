@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import hashlib
 import math
 import os
 from pathlib import Path
@@ -62,6 +63,7 @@ def main():
         source = git("rev-parse", "HEAD")
         inputs = [HERE / name for name in ("ccd_completion_cost.py", "ccd_completion_cost_probe.gd", "ccd_completion.py",
                                           "probe.gd", "project.godot", "backend.gdextension")]
+        inputs += [ROOT / "third_party/workbench-godot.lock.json", ROOT / "tools/rapier_production/run_candidate_adversarial.py"]
         report.update(apparatus_source=source, apparatus_tree=git("rev-parse", "HEAD^{tree}"),
             apparatus_sha256={str(x.relative_to(ROOT)): committed(x, source) for x in inputs},
             engine_sha256=sha(engine), executed_engine_sha256=sha(process), host=platform.platform(),
@@ -100,6 +102,14 @@ def main():
                         raw = json.loads((out / (key + ".json")).read_text())
                         require(raw["schema"] == "rapier-ccd-completion-phase-cost/v1" and raw["config"] == config
                                 and not raw["failures"] and len(raw["step_us"]) == a.steps, "Incomplete workload: " + key)
+                        require(raw["semantic_steps"] == a.warmup + a.steps and raw["measured_steps"] == a.steps, "Step accounting differs")
+                        require(json.loads(raw["trace_digest_json"]) == raw["trace_rows"]
+                                and hashlib.sha256(raw["trace_digest_json"].encode()).hexdigest() == raw["trace_sha256"], "Unreproducible trace digest")
+                        require([r["measured_tick"] for r in raw["trace_rows"]] ==
+                                [n-a.warmup for n in range(a.warmup,a.warmup+a.steps) if n % 20 == 0], "Sample timeline differs")
+                        for states in [r["states"] for r in raw["trace_rows"]] + [raw["final_states"]]:
+                            require(len(states) == count and all(len(s) == 7 and all(math.isfinite(v) for v in s[:6])
+                                    and type(s[6]) is bool for s in states), "Invalid sampled state population")
                         require(raw["engine_sha256"] == sha(process) and raw["fixture_sha256"] == sha(HERE / "ccd_completion_cost_probe.gd"), "Executed identity differs")
                         require(raw["retired_resources"] == 0 and raw["retired_space"] is True, "Unretired workload")
                         expected_sleep = count if profile == "sleeping" else count // 2 if profile == "mixed" else 0
