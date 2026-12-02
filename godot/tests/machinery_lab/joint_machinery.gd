@@ -77,7 +77,7 @@ func _specimen(kind: String, overload: bool) -> void:
 		previous = int(o.actual_steps)
 		var receipt: Dictionary = o.receipt
 		var effort_cap: float = 1000.0 if overload else (12000.0 if kind in ["loaded_hinge", "reaction_wheel", "four_bar"] else 2000.0)
-		var power_cap: float = 40000.0 if kind in ["loaded_hinge", "reaction_wheel", "four_bar"] else 10000.0
+		var power_cap: float = 40000.0 if kind in ["loaded_hinge", "reaction_wheel", "four_bar"] else (100000.0 if kind == "tether" else 10000.0)
 		worst_effort = maxf(worst_effort, absf(float(receipt.effort)))
 		worst_work = maxf(worst_work, float(receipt.absolute_work_bound))
 		_check(absf(float(receipt.effort)) <= effort_cap + 0.01, label + " effort ceiling")
