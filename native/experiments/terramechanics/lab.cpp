@@ -98,7 +98,7 @@ Surface surface(NativeStore& store, const LabConfig& cfg, std::int64_t x,
 }
 PressureLaw pressure_law(const SoilProfile& p, TerrainClass terrain) {
     return {p.base_bearing, p.stiffness_per_cell, p.compaction_strength,
-            p.max_sinkage_cells, p.compaction_rate, terrain == TerrainClass::Rock};
+            p.max_sinkage_cells, p.compaction_rate, rigid_terrain(terrain)};
 }
 ShearParameters shear_law(const SoilProfile& p) {
     return {p.friction_q8, static_cast<std::uint16_t>(p.cohesion * 256U),
@@ -305,9 +305,9 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit) {
         if (!sh.valid) { sample.blocked = true; continue; }
         sum_traction += sh.traction_proxy_q8; sum_capacity += sh.traction_limit_q8;
         sum_resistance += sh.resistance_proxy_q8;
-        sample.shear_requests = s.terrain == TerrainClass::Rock ? 0U : sh.requested_cells;
+        sample.shear_requests = rigid_terrain(s.terrain) ? 0U : sh.requested_cells;
         result.saturated_requests += sh.saturated_cells;
-        if (s.terrain == TerrainClass::Rock) sample.pressure_requests = 0;
+        if (rigid_terrain(s.terrain)) sample.pressure_requests = 0;
     }
     result.pressure_q8 = static_cast<std::uint32_t>(sum_pressure / count);
     result.support_q8 = static_cast<std::uint32_t>(sum_support / count);

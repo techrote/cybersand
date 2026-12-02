@@ -97,11 +97,16 @@ claim new native material identities or change ordinary material behavior.
 | Clay | RawClay, PackedEarth, RammedEarth | Cohesive response and slow local recovery |
 | Wet sediment | Sand with existing Water observed beside or above its surface | Reduced bearing and wet recovery; Water quantity stays native |
 | Vegetation cover | Plant or Fungus | Cohesion/cover metadata, conservative biomass displacement |
+| Ice | Ice | Rigid support with finite low friction; no compaction, soil excavation or slump |
 
 PackedSnow and RawClay remain hard construction materials under ordinary native
 kernels. Stone's native state is rechecked for every excavated layer, so granular
 Stone above brace-aware Stone cannot make the latter into gravel. Unknown
 materials, Water itself and unsupported carriers do not become soil by fallback.
+Ice uses an authored friction coefficient of 20/256, matching the existing
+mechanical probe's approximately 0.08 character. Its native material identity,
+temperature, phase transitions and fracture remain unchanged. The profile table
+is part of the private companion configuration binding.
 
 Moisture is an environmental indicator, not another water store. The model
 observes existing native Water without consuming or synthesizing it. A Water

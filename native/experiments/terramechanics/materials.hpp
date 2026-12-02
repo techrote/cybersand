@@ -16,10 +16,10 @@
 namespace cybersand::terramechanics {
 
 enum class TerrainClass : std::uint8_t {
-    Rock, Gravel, Sand, Mud, Snow, Clay, WetSediment, Vegetation,
+    Rock, Gravel, Sand, Mud, Snow, Clay, WetSediment, Vegetation, Ice,
 };
 
-inline constexpr std::size_t kTerrainClassCount = 8;
+inline constexpr std::size_t kTerrainClassCount = 9;
 inline constexpr std::uint16_t kMaximumHistoryCompactionQ8 = 255U * 256U;
 inline constexpr std::uint32_t kMaximumRecoveryTicks = 64;
 
@@ -54,10 +54,17 @@ inline constexpr std::array<SoilProfile, kTerrainClassCount> kSoilProfiles{{
     {"clay",              28,     8, 160, 16,  3, 144,  40, 768,    16, 112, 64, 4,   0},
     {"wet-sediment",      12,     6,  64, 24,  3, 100,   4, 384,     3, 192,  4, 1,  64},
     {"vegetation",        32,    10, 128, 16,  4, 200,  32, 512,     8, 160, 16, 2,   0},
+    // Existing native Ice: rigid bearing and roughly0.08 finite friction.
+    // Melting/fracture belong to native materials, never track soil erosion.
+    {"ice",            65535, 65535,   0,  0,  0,  20,   0, 256, 65535,   0,  0, 0,   0},
 }};
 
 [[nodiscard]] constexpr bool valid_terrain_class(TerrainClass terrain) noexcept {
     return static_cast<std::size_t>(terrain) < kTerrainClassCount;
+}
+
+[[nodiscard]] constexpr bool rigid_terrain(TerrainClass terrain) noexcept {
+    return terrain == TerrainClass::Rock || terrain == TerrainClass::Ice;
 }
 
 [[nodiscard]] constexpr const SoilProfile& soil_profile(TerrainClass terrain) noexcept {
@@ -92,6 +99,8 @@ inline constexpr std::array<SoilProfile, kTerrainClassCount> kSoilProfiles{{
         return TerrainClass::Rock;
     case Material::Sand:
         return water_adjacent ? TerrainClass::WetSediment : TerrainClass::Sand;
+    case Material::Ice:
+        return TerrainClass::Ice;
     case Material::Paste:
         return TerrainClass::Mud;
     case Material::PackedSnow:

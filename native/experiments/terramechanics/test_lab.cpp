@@ -1137,6 +1137,34 @@ void canonical_continuation_preserves_soil_across_reconstructed_masks() {
     require(!wrong->restore_state(companion,error),"live-hash and canonical binding modes cannot be confused");
 }
 
+void native_ice_has_rigid_support_and_low_finite_traction() {
+    terrain::LabConfig config;
+    World ice(world_config()),rock(world_config());
+    seed_bed(ice,config,Material::Ice,true);
+    seed_bed(rock,config,Material::GraniteBlock,true);
+    auto frozen=std::make_unique<terrain::TerrainLab>(ice,config);
+    auto rigid=std::make_unique<terrain::TerrainLab>(rock,config);
+    const auto before=census(ice,config.prepared_region);
+    const auto geometry=positions(ice,config.prepared_region);
+    terrain::Contact contact;
+    contact.width=16; contact.normal_load=8192; contact.slip_q8=4096; contact.velocity_q8=512;
+    for (unsigned turn=0;turn<24;++turn) {
+        const auto a=frozen->apply(contact),b=rigid->apply(contact);
+        require(a.outcome==terrain::ContactOutcome::Applied && a.supported_columns==16 &&
+            a.metrics_complete && a.support_q8==256,"existing native Ice remains load bearing");
+        require(a.removed_cells==0 && a.max_sinkage_q8==0 && a.mean_compaction_q8==0,
+            "Ice cannot become excavatable or compactable soil through track slip");
+        require(a.traction_capacity_q8>0 && a.traction_capacity_q8*8U<b.traction_capacity_q8,
+            "Ice has low finite authored friction distinct from rigid rock");
+        check_receipt(a,config);
+    }
+    contact.width=1; contact.normal_load=1'000'000;
+    require(frozen->apply(contact).support_q8==256,"maximum admitted load preserves rigid Ice support");
+    require(frozen->recover(64,64).moved_cells==0,"Ice has no soil-slump recovery");
+    require(census(ice,config.prepared_region)==before && positions(ice,config.prepared_region)==geometry,
+        "Ice state/temperature tuples and geometry stay owned by ordinary native phase physics");
+}
+
 std::uint32_t failed_groups = 0;
 template <class Function>
 void group(std::string_view name, Function function) {
@@ -1175,11 +1203,12 @@ int main() {
         group("measured stepped Scout contact overlap", measured_step_station_overlap_is_conservative);
         group("localized recovery load and endpoint protection", recovery_protects_loaded_sources_and_destinations);
         group("canonical native continuation with reconstructed occupancy", canonical_continuation_preserves_soil_across_reconstructed_masks);
+        group("native Ice rigid bearing and finite low friction", native_ice_has_rigid_support_and_low_finite_traction);
         if (failed_groups != 0) {
             std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
             return 1;
         }
-        std::cout << "terramechanics native lab: 23 integration groups passed\n";
+        std::cout << "terramechanics native lab: 24 integration groups passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics native lab failure: " << error.what() << '\n';

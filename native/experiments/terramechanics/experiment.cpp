@@ -87,6 +87,7 @@ Material carrier(TerrainClass soil) {
     case TerrainClass::Clay: return Material::RawClay;
     case TerrainClass::WetSediment: return Material::Sand;
     case TerrainClass::Vegetation: return Material::Sand;
+    case TerrainClass::Ice: return Material::Ice;
     }
     return Material::Sand;
 }
@@ -484,7 +485,7 @@ void result_json(std::ostream& out, const Result& r) {
 }
 std::vector<Spec> specimens(bool quick, std::uint32_t long_ticks) {
     std::vector<Spec> result;
-    for (std::uint8_t i=0;i<8;++i) {
+    for (std::uint8_t i=0;i<kTerrainClassCount;++i) {
         Spec s; s.soil=static_cast<TerrainClass>(i);
         s.name=std::string(soil_profile(s.soil).name)+"-load";
         s.wet=s.soil==TerrainClass::WetSediment;

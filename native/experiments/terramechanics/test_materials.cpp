@@ -25,6 +25,9 @@ void mapping() {
     check(classify_terrain(Material::Sand, true, true) == TerrainClass::WetSediment, "wet Sand");
     check(classify_terrain(Material::Paste, true) == TerrainClass::Mud, "Paste mud proxy");
     check(classify_terrain(Material::PackedSnow, true) == TerrainClass::Snow, "existing snow ID");
+    check(classify_terrain(Material::Ice, true) == TerrainClass::Ice, "existing native Ice ID");
+    check(rigid_terrain(TerrainClass::Ice) && !rigid_terrain(TerrainClass::Snow),
+          "rigid Ice and compactable PackedSnow remain mechanically distinct");
     check(classify_terrain(Material::RawClay, true) == TerrainClass::Clay, "existing clay ID");
     check(classify_terrain(Material::Plant, true) == TerrainClass::Vegetation, "existing cover ID");
     check(classify_terrain(Material::Concrete, true) == TerrainClass::Rock, "concrete remains rigid");
@@ -48,6 +51,9 @@ void mapping() {
     const auto& mud = soil_profile(TerrainClass::Mud);
     const auto& snow = soil_profile(TerrainClass::Snow);
     const auto& clay = soil_profile(TerrainClass::Clay);
+    const auto& ice = soil_profile(TerrainClass::Ice);
+    check(ice.max_sinkage_cells==0 && ice.recovery_interval==0 && ice.cohesion==0 &&
+          ice.friction_q8>0 && ice.friction_q8*8<rock.friction_q8,"Ice has rigid low finite friction profile");
     check(rock.max_sinkage_cells == 0 && rock.recovery_interval == 0, "rock static");
     check(gravel.base_bearing > sand.base_bearing && sand.base_bearing > mud.base_bearing &&
           mud.base_bearing > snow.base_bearing, "bearing classes are distinct");
@@ -109,6 +115,9 @@ void recovery() {
     const auto no_rock = recover_history(initial_history(Material::Concrete, TerrainClass::Rock, 100),
                                          {64, true, false});
     check(!no_rock.slump_due, "rock does not recover/move");
+    const auto no_ice = recover_history(initial_history(Material::Ice, TerrainClass::Ice, 100),
+                                        {64,true,false});
+    check(!no_ice.slump_due && no_ice.state.compaction_q8==0,"native Ice neither slumps nor compacts as soil");
     // Catch-up and splitting yield identical metadata for constant local inputs;
     // slump_due remains an eligibility bit, never a count of completed moves.
     for (const bool adjacent : {false, true}) {

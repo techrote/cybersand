@@ -55,7 +55,7 @@ checkpoint refusal. The runner's specimen corpus independently checks native
 material/state/temperature census, Water quantity, deterministic reauthor replay
 and midpoint checkpoint continuation.
 
-Specimens include eight soil interpretations, four footprints at equal load,
+The retained campaign's specimens include eight soil interpretations, four footprints at equal load,
 loose/compacted Sand, one/five/twenty passes, pivot, stationary spinning, reversal,
 slope, wet ground, vegetation, recovery and a long spinning sequence. Surface
 profiles and density assumptions are authored experimental choices. Ordinary
@@ -216,7 +216,10 @@ Godot runtime qualification and no automatic production/merge decision.
 
 The current Mechanogenesis source adds the paired raycast projection suite to the
 four retained laboratory suites. It retains the original specimen runner and
-adds an opt-in performance/custody probe:
+adds a ninth interpretation for existing native Ice: rigid support, finite low
+friction and no soil deformation. The current full campaign consequently has
+36 specimens; the historical 35-specimen receipts above remain bound to their
+original source. It also adds an opt-in performance/custody probe:
 
 ```sh
 python3 native/experiments/terramechanics/run.py --tests-only --fleet-performance --output /tmp/mechanogenesis-terrain-fleet --build-dir /tmp/terrain-build

@@ -19,6 +19,12 @@ The optimized campaign contains 35 specimens and independently qualifies actual
 1024-wide × 8192-high Worlds. Later documentation delivery does not relabel
 its implementation source.
 
+The later Mechanogenesis candidate extends the current source to36 specimens,
+including existing native Ice as a rigid low-friction surface. It also supports
+full finite landscape admission, four-machine shared budgets and localized
+unloaded recovery through the same native owner. These extensions have their own
+source-bound qualification; they do not inherit the earlier campaign's pass.
+
 - [Final evidence, measurements, hashes and limits](../../../docs/audits/2026-12-01-terramechanics-lab-001-cloud-qualification.md)
 - [Native before/after specimen sheet](../../../docs/images/terramechanics-lab-001.png)
 - [Canonical evaluation and reproduction guide](../../../docs/operations/terramechanics-lab-evaluation.md)
