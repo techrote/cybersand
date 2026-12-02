@@ -12,10 +12,14 @@ var _hook_reason: String = "not_attached"
 var _support_max_force: float = 100.0
 var _support_max_power: float = 100.0
 var _support_speed: float = 14.0
+var _support_stow_retraction: float = 8.0
 var _support_work: Dictionary = {}
 
 func configure(chassis: RigidBody2D, specification: Dictionary,
 		space: RID = RID(), bucket_id: int = 1) -> Error:
+	var stow: Variant = specification.get("support_stow_retraction",8.0)
+	if not _finite_number(stow) or float(stow)<0.0 or float(stow)>12.0: return ERR_INVALID_PARAMETER
+	_support_stow_retraction = float(stow)
 	for key: String in ["max_actuator_power", "hook_max_mass"]:
 		if specification.has(key) and (not _finite_number(specification[key])
 			or float(specification[key]) <= 0.0
@@ -36,6 +40,11 @@ func configure(chassis: RigidBody2D, specification: Dictionary,
 	_support_speed = float(specification.get("support_speed", 14.0))
 	_support_max_power = float(specification.get("max_support_power", _support_max_force * _support_speed * maxi(1, _legs.size()) * 4.0))
 	return OK
+
+func _outrigger_target_bounds() -> Vector2:
+	# The inherited constructor builds these guides before attaching their bodies.
+	# During operation only finite reciprocal actuator impulses move the feet.
+	return Vector2(-_support_stow_retraction,14.0)
 
 func bind_terrain(terrain: RefCounted) -> Error:
 	excavation = Excavation.new()
@@ -79,6 +88,7 @@ func operation_descriptor() -> Dictionary:
 		"native_cargo": kind == "excavator", "grade": kind == "blade",
 		"focus": tool_focus_point(), "max_actuator_power": _actuator_max_power,
 		"max_support_force": _support_max_force, "max_support_power": _support_max_power,
+		"support_stow_retraction": _support_stow_retraction,
 		"hook_max_mass": _hook_max_mass, "power_units": "model energy / second; not SI"}
 
 func retirement_refusal() -> String:
@@ -155,7 +165,7 @@ func _drive_supports(delta: float) -> void:
 		var mount: Vector2 = chassis_pose * Vector2(leg.mount)
 		var position: Vector2 = _pose(foot).origin
 		var extension: float = (position - mount).dot(axis)
-		leg.target = move_toward(float(leg.target), 14.0 if _outriggers_deployed else 0.0, _support_speed * delta)
+		leg.target = move_toward(float(leg.target), 14.0 if _outriggers_deployed else -_support_stow_retraction, _support_speed * delta)
 		var reduced_mass: float = 1.0 / (1.0 / _chassis.mass + 1.0 / foot.mass)
 		var stiffness: float = minf(maxf(40.0, _chassis.mass * _gravity * 0.65), 0.35 * reduced_mass / (delta * delta))
 		var damping: float = 1.6 * sqrt(stiffness * reduced_mass)
@@ -192,6 +202,7 @@ func _drive_supports(delta: float) -> void:
 		PhysicsServer2D.body_apply_central_impulse(foot.get_rid(), impulse)
 		PhysicsServer2D.body_apply_impulse(_chassis.get_rid(), -impulse, mount - chassis_pose.origin)
 	_support_work = {"max_force": _support_max_force, "max_power": _support_max_power, "speed": _support_speed,
+		"stow_retraction": _support_stow_retraction,
 		"scale": scale, "energy_budget": budget, "power_limited": scale < 1.0,
 		"positive_work_bound": linear_positive * scale + quadratic * scale * scale,
 		"kinetic_work": signed_work * scale + quadratic * scale * scale,
@@ -309,6 +320,7 @@ func export_state() -> Dictionary:
 	result.machinery_drive["max_support_force"] = _support_max_force
 	result.machinery_drive["max_support_power"] = _support_max_power
 	result.machinery_drive["support_speed"] = _support_speed
+	result.machinery_drive["support_stow_retraction"] = _support_stow_retraction
 	return result
 
 func restore_state(state: Dictionary) -> Error:
@@ -320,7 +332,8 @@ func restore_state(state: Dictionary) -> Error:
 			or not _finite_number(drive.get("max_actuator_power")) or not _finite_number(drive.get("hook_max_mass")) \
 			or not is_equal_approx(float(drive.max_actuator_power), _actuator_max_power) \
 			or not is_equal_approx(float(drive.hook_max_mass), _hook_max_mass): return ERR_INVALID_DATA
-		var supports: Dictionary = {"max_support_force": _support_max_force, "max_support_power": _support_max_power, "support_speed": _support_speed}
+		var supports: Dictionary = {"max_support_force": _support_max_force, "max_support_power": _support_max_power,
+			"support_speed": _support_speed, "support_stow_retraction": _support_stow_retraction}
 		for key: String in supports:
 			if drive.has(key) and (not _finite_number(drive[key]) or not is_equal_approx(float(drive[key]), float(supports[key]))): return ERR_INVALID_DATA
 	var saved: Variant = state.get("machinery_grade")

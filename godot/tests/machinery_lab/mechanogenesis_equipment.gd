@@ -57,11 +57,17 @@ func _beveled_mount_case() -> void:
 		and is_equal_approx(Vector2(runtime.equipment._legs[1].mount).x,32.0),"mount geometry: physical support spread remains64 cells")
 	for index: int in range(60): runtime.step({"brake":true},true)
 	_check(not runtime.failed and runtime.tick==60,"mount geometry: actual native and Rapier clocks advance")
+	var stowed: Dictionary = runtime.equipment.refresh_observation()
+	_check(float(stowed.outriggers[0].extension)<-7.0 and float(stowed.outriggers[1].extension)<-7.0,
+		"mount geometry: finite actual support stroke stows both feet above their mounts")
 	var saved: Dictionary = runtime.capture_state()
 	var prior: Object = runtime.world
 	var broken: Dictionary = saved.duplicate(true)
 	broken.equipment.chassis_mount_half_extent = 12.0
 	_check(not runtime.restore_state(broken) and runtime.world==prior,"mount geometry: contradictory saved socket frame refused atomically")
+	broken = saved.duplicate(true)
+	broken.equipment.machinery_drive.support_stow_retraction = 0.0
+	_check(not runtime.restore_state(broken) and runtime.world==prior,"mount geometry: contradictory saved stow travel refused atomically")
 	_check(runtime.restore_state(saved),"mount geometry: exact admitted socket frame reconstructs")
 	rows.append({"case":"beveled_chassis_mounts","chassis_width":48.0,"boom_socket_x":21.0,
 		"support_span":64.0,"half_width":runtime.equipment._half_width,"native_ticks":runtime.tick})
@@ -248,9 +254,9 @@ func _support_case() -> void:
 	var maximum_work: float = 0.0
 	var maximum_momentum_error: float = 0.0
 	var maximum_extension: float = 0.0
-	for tick: int in range(240):
+	for tick: int in range(480):
 		var before: Vector3 = _kinetic_state(bodies)
-		equipment.advance({"outriggers":tick==0},DT)
+		equipment.advance({"outriggers":tick in [0,240]},DT)
 		var after: Vector3 = _kinetic_state(bodies)
 		var work: Dictionary = equipment.refresh_observation().support_work
 		bounded = bounded and equipment.fault.is_empty() and before.is_finite() and after.is_finite() \
@@ -267,8 +273,10 @@ func _support_case() -> void:
 	_check(limited>0,"supports: finite hydraulic work limit engaged")
 	_check(maximum_momentum_error<0.001,"supports: reciprocal physical reactions conserve momentum")
 	_check(maximum_extension>2.0,"supports: low-power bounded feet actually extend")
-	rows.append({"case":"support_energy","steps":240,"limited_steps":limited,"maximum_work":maximum_work,
-		"budget":DT,"momentum_error":maximum_momentum_error,"maximum_extension":maximum_extension})
+	var final_extension: float = float(equipment.refresh_observation().outriggers[0].extension)
+	_check(final_extension<maximum_extension-2.0,"supports: same finite work and force budgets physically retract the feet")
+	rows.append({"case":"support_energy","steps":480,"limited_steps":limited,"maximum_work":maximum_work,
+		"budget":DT,"momentum_error":maximum_momentum_error,"maximum_extension":maximum_extension,"final_extension":final_extension})
 	bridge.shutdown()
 	equipment.shutdown()
 	owner.free()

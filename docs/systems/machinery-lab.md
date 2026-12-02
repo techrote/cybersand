@@ -222,6 +222,20 @@ contradictory reconstructed frame. The
 exercises actual native/Rapier operation and atomic refusal, alongside finite
 support/rotary work and cargo-facing machinery controls.
 
+Mechanogenesis support guides now include eight cells of upward stow travel.
+The guides are constructed with that travel before their joints attach; the
+ordinary actuator then retracts each foot using the same reciprocal force,
+speed and positive-work limits used for deployment. Nothing rewrites a foot's
+physical pose. This prevents a nominally retracted support from remaining at
+track level and dragging during transport. The authored stow range is bounded
+to 0–12 cells; legacy Genesis equipment retains its original zero-cell setting.
+New snapshots capture the admitted range and refuse contradictory continuation
+settings before replacing the live assembly. The
+[stow qualification](../research/pixeltanks-mechanogenesis-001/gamma-stow-qualification.json)
+checks both actual feet above their mounts, low-power extension and retraction,
+reciprocal momentum, loaded support behavior and the combined native cargo
+operation. Loaded stability on every Quarry slope is a separate qualification.
+
 ## Attachments and unusual manoeuvres
 
 The small socket contract requires sockets within two cells, a live independent

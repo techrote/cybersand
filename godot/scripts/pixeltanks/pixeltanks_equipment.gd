@@ -246,6 +246,7 @@ func _attach_constraint(node: Joint2D, a: RigidBody2D, b: RigidBody2D) -> void:
 
 
 func _build_outriggers(origin: Transform2D) -> void:
+	var retraction: float = maxf(0.0,-_outrigger_target_bounds().x)
 	for side: float in [-1.0, 1.0]:
 		var local_mount := Vector2(side * (_half_width + float(_spec.outrigger_mount_outset)), 6.0)
 		var pivot: Vector2 = origin * local_mount
@@ -253,13 +254,16 @@ func _build_outriggers(origin: Transform2D) -> void:
 			origin.get_rotation(), Vector2(7.0, 2.0), maxf(0.15, _chassis.mass * 0.06))
 		for spacing: float in [-1.0, 1.0]:
 			var groove := GrooveJoint2D.new()
-			groove.position = to_local(pivot + Vector2(spacing, -2.0).rotated(origin.get_rotation()))
+			groove.position = to_local(pivot + Vector2(spacing, -2.0-retraction).rotated(origin.get_rotation()))
 			groove.rotation = origin.get_rotation() - global_rotation
-			groove.length = 18.0
-			groove.initial_offset = 2.0
+			groove.length = 18.0+retraction
+			groove.initial_offset = 2.0+retraction
 			_attach_constraint(groove, _chassis, foot)
 		_legs.append({"body": foot, "mount": local_mount, "target": 0.0,
 			"extension": 0.0, "force": 0.0})
+
+func _outrigger_target_bounds() -> Vector2:
+	return Vector2(0.0,14.0)
 
 
 func bodies() -> Array[RigidBody2D]:
@@ -825,8 +829,9 @@ func restore_state(state: Dictionary) -> Error:
 	var leg_targets: Variant = state.get("leg_targets")
 	if not leg_targets is Array or leg_targets.size() != _legs.size():
 		return ERR_INVALID_DATA
+	var support_bounds: Vector2 = _outrigger_target_bounds()
 	for value: Variant in leg_targets:
-		if not _finite_number(value) or float(value) < 0.0 or float(value) > 14.0:
+		if not _finite_number(value) or float(value) < support_bounds.x or float(value) > support_bounds.y:
 			return ERR_INVALID_DATA
 	if not parts is Array or parts.size() != _parts.size() or not targets is Array or targets.size() != _rotary.size():
 		return ERR_INVALID_DATA
