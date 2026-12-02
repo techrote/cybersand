@@ -1,0 +1,10 @@
+{
+  "mission": "MEGAFLORA-PERFORMANCE-001",
+  "attempt": "first-combined-a5-b1-native-profile",
+  "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "native_implementation_source": "09e0496158d21e97116f2c79c89bf12cc5c7b21d",
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": "PENDING",
+  "purpose": "Fresh native, exact, matched ABBA, historical gates, graphical and independently downloaded owner evaluation",
+  "registered_thresholds_changed": false
+}

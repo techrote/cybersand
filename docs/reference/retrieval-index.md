@@ -14,6 +14,7 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 | Question | Current route |
 | --- | --- |
+| How is landscape-scale botanical computation optimised without weakening biology or performance gates? | [Performance mission and exact-source policy](../operations/megaflora/performance-001/README.md), [physical owner and ready comparison route](../operations/megaflora/performance-001/owner-evaluation.md) |
 | Which giant trees, understory colonies and exotic organisms are available, and what actually grew? | [Expedition](../operations/megaflora/botanical-renaissance-mission.md), [unified 31-species morphology and scale atlas](../operations/megaflora/botanical-renaissance-atlas.md), [woody development](../operations/megaflora/botanical-renaissance-woody.md), [landscape botany](../operations/megaflora/botanical-renaissance-colonies.md), [fungal and exotic morphology](../operations/megaflora/botanical-renaissance-fungi.md) |
 | How do finite nutrients, local structural dependencies and dormant tissue fit in eight bytes per cell? | [Shared developmental state and scope](../operations/megaflora/botanical-renaissance-mission.md#implementation) |
 | How do I open the botanical habitats and distinguish authored starts, live continuation and physical Windows acceptance? | [Owner evaluation](../operations/megaflora/botanical-renaissance-owner.md), including wide-canvas limits and the unresolved Wave Flow continuation boundary |

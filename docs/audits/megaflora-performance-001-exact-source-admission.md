@@ -167,3 +167,21 @@ one optional counter, still absent from ordinary runtime builds.
 - from_lf_sha256: `d0f7e2ea8bfc461f21b8366eb2917362736d0276051c50efb57c7d03d4294023`
 - to_lf_sha256: `b206792052c2769251d579ca6b606a2e05702a835b02406ee062c5620d9a4fa3`
 
+
+## Immutable contact projection admission
+
+A constexpr 256-byte table projects existing material definitions and contact
+predicates. Live depletion and organ support still use current tuples. Every
+material ID is checked against the original descriptor/predicate contract.
+This is executable data, not per-cell or per-World biological state.
+
+- path: `native/include/cybersand/megaflora.hpp`
+- source_commit: `09e0496158d21e97116f2c79c89bf12cc5c7b21d`
+- from_lf_sha256: `61a8e7a88d5caac4b7cbaf4ea860ae0c58b6baba8e3433b13711449b6db195a0`
+- to_lf_sha256: `9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4`
+
+- path: `native/src/world_megaflora.inc`
+- source_commit: `09e0496158d21e97116f2c79c89bf12cc5c7b21d`
+- from_lf_sha256: `b206792052c2769251d579ca6b606a2e05702a835b02406ee062c5620d9a4fa3`
+- to_lf_sha256: `5ac149832d033ae08670e22950f3d6bd6648aaf20a9a6cc76700e84374585c09`
+
