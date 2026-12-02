@@ -12,9 +12,11 @@ var _totals := {"moved":0,"collected":0,"released":0,"blocked":0,"unsupported":0
 var _rut_phase := 0
 var _terramechanics_receipt: Dictionary = {}
 var _track_relocated: int = 0
-# One monotonic local sequence for each bounded equipment custody owner.
-# A new facade/world resets these; attachment replacement needs a generation.
+# One monotonic local sequence per admitted custody owner generation. Reusing an
+# empty slot cannot authorize an old owner's delayed material request.
 var _equipment_sequences: Dictionary = {}
+var _equipment_generations: Dictionary = {}
+var _equipment_active: Dictionary = {}
 
 func configure(world: Object, world_extent: Vector2i) -> void:
 	native_world = world
@@ -25,10 +27,30 @@ func configure(world: Object, world_extent: Vector2i) -> void:
 	_terramechanics_receipt.clear()
 	_track_relocated = 0
 	_equipment_sequences.clear()
+	_equipment_generations.clear()
+	_equipment_active.clear()
 	_sequence = 0
 	if is_instance_valid(native_world) and native_world.has_method("mechanical_cargo_state"):
 		var state: Dictionary = native_world.mechanical_cargo_state()
 		_sequence = int(state.get("last_request_id",0))
+
+func admit_equipment_owner(bucket: int, generation: int) -> bool:
+	if bucket<1 or bucket>4 or generation<1 or generation>2147483647: return false
+	var previous: int = int(_equipment_generations.get(bucket,0))
+	if bool(_equipment_active.get(bucket,false)): return previous==generation
+	if generation<=previous: return false
+	_equipment_generations[bucket] = generation
+	_equipment_active[bucket] = true
+	_equipment_sequences[bucket] = 0
+	return true
+
+func equipment_owner_is_current(bucket: int, generation: int) -> bool:
+	return bool(_equipment_active.get(bucket,false)) and int(_equipment_generations.get(bucket,0))==generation
+
+func withdraw_equipment_owner(bucket: int, generation: int) -> bool:
+	if not equipment_owner_is_current(bucket,generation): return false
+	_equipment_active[bucket] = false
+	return true
 
 func probe(from: Vector2, to: Vector2) -> Dictionary:
 	if not is_instance_valid(native_world) or not native_world.has_method("mechanical_terrain_probe"):
@@ -60,19 +82,26 @@ func apply_requests(requests: Array) -> Array[Dictionary]:
 			if request.has("request_id"):
 				var local_id: Variant = request["request_id"]
 				var bucket: Variant = request.get("bucket_id",0)
+				var generation: Variant = request.get("assembly_generation",1)
 				var reason := ""
-				if not local_id is int or int(local_id) <= 0 or not bucket is int or int(bucket) < 0 or int(bucket) >= 8:
+				if not local_id is int or int(local_id) <= 0 or not bucket is int or int(bucket) < 0 or int(bucket) >= 8 \
+					or not generation is int or int(generation)<1 or int(generation)>2147483647:
 					reason = "invalid_equipment_identity"
+				elif _equipment_generations.has(int(bucket)) and not equipment_owner_is_current(int(bucket),int(generation)):
+					reason = "stale_equipment_generation"
+				elif not _equipment_generations.has(int(bucket)) and (not _equipment_generations.is_empty() or int(generation)!=1):
+					reason = "unadmitted_equipment_generation"
 				elif int(local_id) <= int(_equipment_sequences.get(int(bucket),0)):
 					reason = "stale_equipment_request"
 				if not reason.is_empty():
 					receipts.append({"ok":false,"reason":reason,"equipment_request_id":local_id,
-						"bucket_id":bucket,"moved":0,"collected":0,"released":0})
+						"bucket_id":bucket,"assembly_generation":generation,"moved":0,"collected":0,"released":0})
 					continue
 				_equipment_sequences[int(bucket)] = int(local_id)
 			var receipt := command(request)
 			if request.has("request_id"):
 				receipt["equipment_request_id"] = request["request_id"]
+				receipt["assembly_generation"] = request.get("assembly_generation",1)
 			receipts.append(receipt)
 	return receipts
 

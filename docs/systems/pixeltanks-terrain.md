@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: PIXELTANKS-GENESIS-001 opt-in terrain adapter, material custody, bounded support probes and qualification limits
 canonical-for: [pixeltanks-terrain-coupling]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [../architecture/rigid-body-and-cellular-coupling.md, ../architecture/simulation-tick-and-threading.md, ../reference/level-saves-and-replay.md]
 ---
 
@@ -75,9 +75,15 @@ equipment_request_id. Duplicate or older native IDs are refused without
 repeating material transfer. Equipment-local IDs are also checked before the
 facade allocates a native ID: each of the eight bucket owners admits only
 strictly increasing positive integer IDs for its current equipment lifetime.
-Replaying a collected request cannot transfer a second set of cells. A new
-configured World resets this local guard; future equipment replacement within
-the same World must introduce an explicit generation or custody handoff.
+Replaying a collected request cannot transfer a second set of cells. The bounded
+ordinary fleet now admits four explicit owners by slot and `assembly_generation`.
+Requests and receipts carry that generation; withdrawn and previous generations
+are refused before any global native command ID is allocated. Empty-slot reuse
+starts its local sequence at one under a strictly newer generation. Semantic
+continuation retains generation counters for both active and retired slots and
+reconstructs their admission. A fresh World resets the facade lifetime. Legacy
+standalone facade callers without registered fleet owners retain generation-one
+request behavior; they do not gain access to an unadmitted ordinary fleet slot.
 
 | Bound | Value |
 | --- | ---: |
@@ -86,6 +92,7 @@ the same World must introduce an explicit generation or custody handoff.
 | Changes per native command | 1–64 cells |
 | Candidate footprint | At most 625 cells |
 | Native cargo buckets | 8 |
+| Admitted ordinary fleet owners | 4 |
 | Cells per bucket | 512 |
 | Facade batch | At most 8 commands |
 | Recorded receipt history | 240 |

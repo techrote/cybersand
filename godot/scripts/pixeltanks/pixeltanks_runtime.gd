@@ -12,6 +12,7 @@ const DT: float = 1.0/60.0
 const HISTORY_LIMIT: int = 600
 const RECTANGLE_CAP: int = 32768
 const FLEET_LIMIT: int = 4
+const FLEET_GENERATION_LIMIT: int = 2147483647
 
 class PartOwner extends RefCounted:
 	var body: RigidBody2D
@@ -27,6 +28,7 @@ var equipment: Node2D
 var objects: Node2D
 var fleet: Array[Dictionary] = []
 var selected_vehicle: int = 0
+var _slot_generations := PackedInt32Array([0,0,0,0])
 var _body_members := PackedInt32Array()
 var _chassis_indices := PackedInt32Array()
 var terrain: RefCounted
@@ -78,6 +80,10 @@ func _terramechanics_region(_layout: Dictionary, extent: Vector2i) -> Rect2i:
 
 func configure(value: Dictionary) -> bool:
 	if not is_inside_tree(): return _refuse("Workshop needs a scene owner.")
+	var assembly_id: Variant = value.get("assembly_id",1)
+	var assembly_generation: Variant = value.get("assembly_generation",1)
+	if not _valid_assembly_identity(assembly_id,assembly_generation):
+		return _refuse("Invalid mechanical assembly identity.")
 	var extent: Variant = value.get("extent",Vector2i(1024,512))
 	var model: String = str(value.get("vehicle","scout"))
 	var architecture: String = str(value.get("architecture","sampled"))
@@ -123,7 +129,7 @@ func configure(value: Dictionary) -> bool:
 	next_viewport.add_child(next_equipment)
 	var equipment_spec: Dictionary = definition.equipment.duplicate(true)
 	equipment_spec["gravity"] = float(definition.gravity)
-	if next_equipment.configure(next_vehicle.chassis_body(),equipment_spec,next_viewport.world_2d.space,1) != OK:
+	if next_equipment.configure(next_vehicle.chassis_body(),equipment_spec,next_viewport.world_2d.space,int(assembly_id)) != OK:
 		next_vehicle.shutdown()
 		next_viewport.free()
 		return _refuse("Equipment construction refused.")
@@ -135,10 +141,15 @@ func configure(value: Dictionary) -> bool:
 	objects = Objects.new()
 	viewport.add_child(objects)
 	objects.configure(float(definition.gravity))
-	fleet = [{"id":1,"definition":definition.duplicate(true),"vehicle":vehicle,"equipment":equipment}]
+	fleet = [{"id":int(assembly_id),"generation":int(assembly_generation),
+		"definition":definition.duplicate(true),"vehicle":vehicle,"equipment":equipment}]
+	_slot_generations = PackedInt32Array([0,0,0,0])
+	_slot_generations[int(assembly_id)-1] = int(assembly_generation)
 	selected_vehicle = 0
 	terrain = Terrain.new()
 	terrain.configure(world,extent)
+	if not _bind_fleet_material_owners():
+		return _refuse("Material owner admission refused.")
 	config = value.duplicate(true)
 	config.merge({"extent":extent,"vehicle":model,"architecture":architecture,
 		"environment":env_id,"definition":definition},true)
@@ -292,11 +303,14 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		return observation()
 	var material_start: int = Time.get_ticks_usec()
 	var requests: Array[Dictionary] = []
-	for member: Dictionary in fleet: requests.append_array(member.equipment.material_requests())
+	for member: Dictionary in fleet:
+		for request: Dictionary in member.equipment.material_requests():
+			request["assembly_generation"] = int(member.generation)
+			requests.append(request)
 	for receipt: Dictionary in terrain.apply_requests(requests):
 		var admitted: bool = false
 		for member: Dictionary in fleet:
-			if int(member.id)==int(receipt.get("bucket_id",-1)):
+			if int(member.id)==int(receipt.get("bucket_id",-1)) and int(member.generation)==int(receipt.get("assembly_generation",-1)):
 				admitted = member.equipment.accept_material_receipt(receipt)
 				break
 		if not admitted:
@@ -487,7 +501,8 @@ func fleet_observation() -> Array[Dictionary]:
 		var member: Dictionary = fleet[index]
 		var body: RigidBody2D = member.vehicle.chassis_body()
 		var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
-		result.append({"id":member.id,"name":str(member.definition.name),"position":pose.origin,
+		result.append({"id":member.id,"generation":int(member.get("generation",1)),
+			"name":str(member.definition.name),"position":pose.origin,
 			"selected":index==selected_vehicle,"body_count":member.vehicle.bodies().size()+member.equipment.bodies().size()})
 	return result
 
@@ -528,7 +543,7 @@ func _construct_member(definition: Dictionary, position: Vector2, id: int) -> Di
 		_refuse("Equipment construction refused.")
 		return {}
 	crawler.topology_changed.connect(func() -> void: _topology_dirty = true)
-	return {"id":id,"definition":definition.duplicate(true),"vehicle":crawler,"equipment":apparatus}
+	return {"id":id,"generation":1,"definition":definition.duplicate(true),"vehicle":crawler,"equipment":apparatus}
 
 func _overlaps_registered(pose: Transform2D, size_value: Vector2) -> bool:
 	# Rapier broadphase publication can lag a newly authored body until a step.
@@ -577,12 +592,127 @@ func _empty_assembly_space(member: Dictionary) -> bool:
 		if not PhysicsServer2D.space_get_direct_state(viewport.world_2d.space).intersect_shape(query,1).is_empty(): return false
 	return true
 
+static func _valid_assembly_identity(id: Variant, generation: Variant) -> bool:
+	return id is int and int(id)>=1 and int(id)<=FLEET_LIMIT \
+		and generation is int and int(generation)>=1 and int(generation)<=FLEET_GENERATION_LIMIT
+
+func _member_index_for_id(id: int) -> int:
+	for index: int in range(fleet.size()):
+		if int(fleet[index].id)==id: return index
+	return -1
+
+func _available_fleet_slot() -> int:
+	for id: int in range(1,FLEET_LIMIT+1):
+		if _member_index_for_id(id)<0 and _slot_generations[id-1]<FLEET_GENERATION_LIMIT: return id
+	return 0
+
+func _bind_fleet_material_owners() -> bool:
+	for id: int in range(1,FLEET_LIMIT+1):
+		var generation: int = int(_slot_generations[id-1])
+		if generation==0: continue
+		if not terrain.admit_equipment_owner(id,generation): return false
+		if _member_index_for_id(id)<0 and not terrain.withdraw_equipment_owner(id,generation): return false
+	return true
+
+func _native_bucket_retirement_refusal(id: int) -> String:
+	var cargo: Dictionary = world.mechanical_cargo_state()
+	if not bool(cargo.get("ok",false)) or not cargo.get("buckets") is Array \
+		or not cargo.get("parcels") is PackedInt32Array or cargo.parcels.size()%5!=0:
+		return "Native cargo custody is unavailable; retain the machine."
+	var matches: int = 0
+	for bank: Variant in cargo.buckets:
+		if not bank is Dictionary or not bank.get("bucket_id") is int:
+			return "Malformed native cargo custody; retain the machine."
+		if int(bank.bucket_id)!=id: continue
+		matches += 1
+		if bank.get("remaining",-1)!=0 or bank.get("carried_density",-1)!=0 or bank.get("carried_mass",-1.0)!=0.0:
+			return "Deposit every native cargo cell before retiring or reusing this machinery slot."
+	if matches!=1: return "Native cargo slot is unavailable or ambiguous."
+	for offset: int in range(0,cargo.parcels.size(),5):
+		if int(cargo.parcels[offset])==id:
+			return "Native cargo parcels still belong to this machinery slot."
+	return ""
+
+func vehicle_retirement_refusal(index: int = -1) -> String:
+	if not active() or failed: return "No healthy mechanical World is available."
+	if fleet.size()<=1: return "Keep at least one machine in the Workshop."
+	if index==-1: index = selected_vehicle
+	if index<0 or index>=fleet.size(): return "Unknown machinery selection."
+	var member: Dictionary = fleet[index]
+	if not terrain.equipment_owner_is_current(int(member.id),int(member.generation)):
+		return "Material ownership has changed; retain this machine for recovery."
+	var custody: String = _native_bucket_retirement_refusal(int(member.id))
+	if not custody.is_empty(): return custody
+	var apparatus: Node2D = member.equipment
+	if apparatus.has_method("retirement_refusal"):
+		var reason: String = str(apparatus.retirement_refusal())
+		if not reason.is_empty(): return reason
+	var observed: Dictionary = apparatus.refresh_observation()
+	if int(observed.get("bucket_cells",0))!=0 or float(observed.get("bucket_mass_estimate",0.0))!=0.0:
+		return "The equipment still carries material; deposit it before retirement."
+	if int(observed.get("pending_material_requests",0))!=0:
+		return "Finish the pending material transaction before retiring this machine."
+	if bool(observed.get("grapple_attached",false)) or not apparatus.attached_payload_bodies().is_empty():
+		return "Release the independent payload before retiring this machine."
+	if bool(observed.get("tether",{}).get("active",false)):
+		return "Release the anchor or winch before retiring this machine."
+	var owned: Array[RigidBody2D] = member.vehicle.bodies()
+	var connected: Array[RigidBody2D] = member.vehicle.assembly_bodies()
+	for body: RigidBody2D in owned:
+		if body not in connected:
+			return "This machine owns released ballast; retain it until World replacement."
+	owned.append_array(apparatus.bodies())
+	for other: Dictionary in fleet:
+		if int(other.id)==int(member.id): continue
+		for payload: RigidBody2D in other.equipment.attached_payload_bodies():
+			if payload in owned: return "Another machine holds this assembly; release its hook first."
+		# Same main-thread owner boundary as the existing grapple admission. A
+		# weak target reference never becomes a serialized or native body handle.
+		var tether: Variant = other.equipment.get("_tether")
+		if tether is Dictionary and not tether.is_empty():
+			var target: Variant = tether.get("target_ref")
+			if target is WeakRef and target.get_ref() in owned:
+				return "Another machine is towing this assembly; release its tether first."
+	return ""
+
+func retire_vehicle(index: int = -1) -> bool:
+	if index==-1: index = selected_vehicle
+	var reason: String = vehicle_retirement_refusal(index)
+	if not reason.is_empty(): return _refuse(reason)
+	var selected_id: int = int(fleet[selected_vehicle].id)
+	var member: Dictionary = fleet[index]
+	if not terrain.withdraw_equipment_owner(int(member.id),int(member.generation)):
+		return _refuse("Material owner retirement refused.")
+	clear_actions()
+	# All admission completes before the bridge, constraints or bodies change.
+	# The empty native bank and monotonic slot generation remain in the World.
+	if bridge != null:
+		bridge.shutdown()
+		bridge = null
+	member.equipment.shutdown()
+	member.vehicle.shutdown()
+	member.equipment.free()
+	member.vehicle.free()
+	fleet.remove_at(index)
+	var next_index: int = _member_index_for_id(selected_id)
+	if next_index<0: next_index = mini(index,fleet.size()-1)
+	select_vehicle(next_index)
+	if not _rebuild_body_map() or not _sync_terrain(): return false
+	_refresh_grapple_targets()
+	refresh_render(true)
+	last_error = ""
+	return true
+
 func spawn_vehicle(definition: Dictionary, position: Vector2) -> bool:
 	if not active() or failed or fleet.size()>=FLEET_LIMIT:
 		return _refuse("Build a World with space for at most four machines.")
 	if (str(fleet[0].definition.track_architecture)=="raycast_virtual") != (str(definition.get("track_architecture",""))=="raycast_virtual"):
 		return _refuse("Keep the selected traction architecture consistent within a fleet.")
-	var member: Dictionary = _construct_member(definition,position,fleet.size()+1)
+	var slot: int = _available_fleet_slot()
+	if slot < 1: return _refuse("All reusable machinery slots are occupied or exhausted.")
+	var custody: String = _native_bucket_retirement_refusal(slot)
+	if not custody.is_empty(): return _refuse(custody)
+	var member: Dictionary = _construct_member(definition,position,slot)
 	if member.is_empty(): return false
 	if not _empty_assembly_space(member):
 		member.equipment.shutdown()
@@ -590,6 +720,14 @@ func spawn_vehicle(definition: Dictionary, position: Vector2) -> bool:
 		member.equipment.free()
 		member.vehicle.free()
 		return _refuse("Place the complete machine in clear space inside the World.")
+	member.generation = int(_slot_generations[slot-1])+1
+	if not terrain.admit_equipment_owner(slot,int(member.generation)):
+		member.equipment.shutdown()
+		member.vehicle.shutdown()
+		member.equipment.free()
+		member.vehicle.free()
+		return _refuse("Material owner generation admission refused.")
+	_slot_generations[slot-1] = int(member.generation)
 	fleet.append(member)
 	if not _rebuild_body_map() or not _sync_terrain(): return false
 	select_vehicle(fleet.size()-1)
@@ -635,7 +773,7 @@ func capture_state() -> Dictionary:
 	var extra: Array[Dictionary] = []
 	for index: int in range(1,fleet.size()):
 		var member: Dictionary = fleet[index]
-		extra.append({"id":member.id,"definition":member.definition.duplicate(true),
+		extra.append({"id":member.id,"generation":int(member.get("generation",1)),"definition":member.definition.duplicate(true),
 			"vehicle":member.vehicle.capture_state(),"equipment":member.equipment.export_state()})
 	var state: Dictionary = {"ok":true,"schema":1,"kind":"pixeltanks-continuation",
 		"extent":config.extent,"environment":config.environment,
@@ -643,6 +781,8 @@ func capture_state() -> Dictionary:
 		"cargo":world.mechanical_cargo_state(),"vehicle":primary.vehicle.capture_state(),
 		"equipment":primary.equipment.export_state(),"objects":objects.capture_state(),"tick":tick,"view":view,
 		"fleet_extra":extra,"selected_vehicle":selected_vehicle,
+		"fleet_identity":{"schema":1,"primary_id":int(primary.id),
+			"primary_generation":int(primary.get("generation",1)),"slot_generations":_slot_generations.duplicate()},
 		"constraints":"live recovery tethers released; articulated constraints reconstructed",
 		"replay":"native continuation and mechanical poses; Rapier solver caches are not serialized"}
 	if str(primary.definition.track_architecture) == "raycast_virtual":
@@ -651,15 +791,49 @@ func capture_state() -> Dictionary:
 		state["terramechanics"] = soil
 	return state
 
+static func _continuation_fleet_identity(state: Dictionary) -> Dictionary:
+	var raw: Variant = state.get("fleet_identity")
+	var primary_id: Variant = 1
+	var primary_generation: Variant = 1
+	var counters := PackedInt32Array([0,0,0,0])
+	var explicit: bool = state.has("fleet_identity")
+	if explicit:
+		if not raw is Dictionary or raw.get("schema")!=1 or not raw.get("slot_generations") is PackedInt32Array:
+			return {}
+		primary_id = raw.get("primary_id")
+		primary_generation = raw.get("primary_generation")
+		counters = raw.slot_generations.duplicate()
+		if counters.size()!=FLEET_LIMIT: return {}
+		for generation: int in counters:
+			if generation<0 or generation>FLEET_GENERATION_LIMIT: return {}
+	if not _valid_assembly_identity(primary_id,primary_generation): return {}
+	if explicit and counters[int(primary_id)-1]!=int(primary_generation): return {}
+	counters[int(primary_id)-1] = int(primary_generation)
+	var seen: Dictionary = {int(primary_id):true}
+	var extra: Variant = state.get("fleet_extra",[])
+	if not extra is Array or extra.size()>FLEET_LIMIT-1: return {}
+	for record: Variant in extra:
+		if not record is Dictionary: return {}
+		var id: Variant = record.get("id")
+		var generation: Variant = record.get("generation",1)
+		if not _valid_assembly_identity(id,generation) or seen.has(int(id)): return {}
+		if explicit and counters[int(id)-1]!=int(generation): return {}
+		seen[int(id)] = true
+		counters[int(id)-1] = int(generation)
+	return {"primary_id":int(primary_id),"primary_generation":int(primary_generation),"slot_generations":counters}
+
 func _restore_extra_members(value: Variant) -> bool:
 	if not value is Array or value.size()>FLEET_LIMIT-1: return false
 	for record: Variant in value:
 		if not record is Dictionary or not record.get("definition") is Dictionary or not record.get("id") is int:
 			return false
-		if int(record.id)!=fleet.size()+1: return false
+		var generation: Variant = record.get("generation",1)
+		if not _valid_assembly_identity(record.id,generation) or _member_index_for_id(int(record.id))>=0: return false
+		if _slot_generations[int(record.id)-1]!=int(generation): return false
 		if (str(fleet[0].definition.track_architecture)=="raycast_virtual") != (str(record.definition.get("track_architecture",""))=="raycast_virtual"): return false
 		var member: Dictionary = _construct_member(record.definition,environment.spawn,int(record.id))
 		if member.is_empty(): return false
+		member.generation = int(generation)
 		fleet.append(member)
 		if not member.vehicle.restore_state(record.get("vehicle",{})): return false
 		if member.equipment.restore_state(record.get("equipment",{}))!=OK: return false
@@ -696,6 +870,8 @@ func restore_state(state: Dictionary) -> bool:
 		or not state.get("fleet_extra",[]) is Array or not state.get("selected_vehicle",0) is int \
 		or not state.get("view",Rect2i(0,0,512,288)) is Rect2i:
 		return _refuse("Malformed continuation fields; running workshop retained.")
+	var identity: Dictionary = _continuation_fleet_identity(state)
+	if identity.is_empty(): return _refuse("Malformed fleet identity; running Workshop retained.")
 	var restored_view: Rect2i = state.get("view",Rect2i(0,0,512,288))
 	var definition: Dictionary = state.definition
 	var raycast: bool = str(definition.get("track_architecture","")) == "raycast_virtual"
@@ -708,11 +884,13 @@ func restore_state(state: Dictionary) -> bool:
 	add_child(candidate)
 	var settings := {"extent":state.extent,"environment":str(state.get("environment","suspension")),
 		"vehicle":str(definition.get("id","scout")),"architecture":str(definition.get("track_architecture","sampled")),
-		"definition":definition,"workers":int(state.get("workers",1))}
+		"definition":definition,"workers":int(state.get("workers",1)),
+		"assembly_id":int(identity.primary_id),"assembly_generation":int(identity.primary_generation)}
 	if not candidate.configure(settings):
 		last_error = candidate.last_error
 		candidate.free()
 		return false
+	candidate._slot_generations = identity.slot_generations.duplicate()
 	var persistence: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	var stage: String = "native physical state"
 	var admitted: bool = persistence.import_physical_state(candidate.world,state.native)
@@ -753,6 +931,9 @@ func restore_state(state: Dictionary) -> bool:
 		return _refuse("Continuation refused at "+stage+"; running workshop retained.")
 	candidate.bridge.refresh_all_states()
 	candidate.terrain.configure(candidate.world,state.extent)
+	if not candidate._bind_fleet_material_owners():
+		candidate.free()
+		return _refuse("Restored material ownership refused.")
 	candidate._terrain_revision = -1
 	if not candidate._sync_terrain():
 		candidate.free()
@@ -769,6 +950,7 @@ func restore_state(state: Dictionary) -> bool:
 	objects = candidate.objects
 	fleet = candidate.fleet
 	selected_vehicle = candidate.selected_vehicle
+	_slot_generations = candidate._slot_generations.duplicate()
 	_body_members = candidate._body_members
 	_chassis_indices = candidate._chassis_indices
 	terrain = candidate.terrain
@@ -840,6 +1022,7 @@ func close() -> void:
 	_body_members.clear()
 	_chassis_indices.clear()
 	selected_vehicle = 0
+	_slot_generations = PackedInt32Array([0,0,0,0])
 
 func _exit_tree() -> void:
 	close()

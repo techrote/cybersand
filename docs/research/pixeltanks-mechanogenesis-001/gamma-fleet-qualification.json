@@ -1,0 +1,290 @@
+{
+  "mission": "PIXELTANKS-MECHANOGENESIS-001",
+  "specialist": "Gamma",
+  "date": "2026-12-02T02:08:55.921081+00:00",
+  "source_base": "fd7d7bbeb78bb9101f78e26edf14cf6c8db78a40",
+  "source_delta_sha256": {
+    "godot/scripts/pixeltanks/pixeltanks_runtime.gd": "d886f8534bd37172e791b21c2eb159cca5313cc30ca309f9de440d944d56c043",
+    "godot/scripts/pixeltanks/pixeltanks_terrain.gd": "ca3a1551d0b7f6b11cee279383a18bcedb350f1da7fb900ac44f527b4d48c2c4",
+    "godot/tests/machinery_lab/mechanogenesis_fleet.gd": "41a509eb315985318689a975c6dd426f99a4b65aa39bb8f7b1c3546b2c4e22fa"
+  },
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "5acb361d2416c11cfd324c9d1b9401442d3c669ca3f272cefc39d6c26da25fb4",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "scope": "Linux x86_64 hosted; actual native World and production Rapier. No renderer performance claim. Owner Windows acceptance outstanding.",
+  "commands": {
+    "fixture": "timeout 120s Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/machinery_lab/mechanogenesis_fleet.gd",
+    "regressions": [
+      "res://tests/pixeltanks/test_fleet.gd",
+      "res://tests/pixeltanks/test_fleet_cargo.gd",
+      "res://tests/pixeltanks/test_terrain.gd",
+      "res://tests/pixeltanks/test_mechanogenesis.gd"
+    ]
+  },
+  "retained_negative_results": [
+    "A last-frame contact assertion incorrectly assumed all admitted assemblies must project a soil footprint even when settled onto firm substrate. Final fixture records all four actual initial footprint generations, complete four-assembly batches, and real replacement footprints without inventing missing loads.",
+    "Initial independent crate placement intersected the authored Sand cutting bank and was correctly refused. The crane lifecycle case now uses the ordinary firm Articulation working pad; placement admission is unchanged."
+  ],
+  "lifecycle_contract": [
+    "At least one machine remains. Native cargo count, mass, density and every parcel must be empty before retirement/reuse.",
+    "Pending requests/receipts, outgoing and incoming attachments and released owned ballast prevent retirement. Explicit release preserves independent objects.",
+    "Stable slots1..4 retain monotonic generations through gaps, arbitrary primary identity, order and semantic continuation. Exhausted counters refuse reuse.",
+    "Old owner material requests are rejected before native mutation, including retired slots restored without active machinery. Legacy no-metadata continuation remains supported."
+  ],
+  "reports": [
+    {
+      "label": "initial_final_frame_assumption",
+      "log_sha256": "57fd93ba8eec2680e02eda70113612cff198a300114eafb6dec8c3a1dabf71d9",
+      "report": {
+        "checks": 102,
+        "failures": [
+          "actual native raycast footprint carries every current slot generation"
+        ],
+        "owner_physical_acceptance": false,
+        "rows": [
+          {
+            "case": "stable_slots",
+            "final_ids": [
+              3
+            ],
+            "final_native_sand": 3216,
+            "native_contact_generations": {},
+            "native_sand": 3216,
+            "slot_generations": [
+              2,
+              2147483647,
+              1,
+              1
+            ]
+          },
+          {
+            "case": "native_cargo_slot_reuse",
+            "final_native_sand": 3229,
+            "first_collected": 53,
+            "first_serial": 13,
+            "second_collected": 64,
+            "total_after_second_paint": 3229
+          },
+          {
+            "case": "tether_lifecycle",
+            "distance_after": 62.7348213195801,
+            "distance_before": 84.8575897216797,
+            "peak_tension": 109.123383496201
+          }
+        ],
+        "schema": 1,
+        "scope": "actual native World, finite Rapier assemblies, custody and semantic reconstruction",
+        "semantic_ticks": 1677,
+        "wall_ms": 10315.312
+      }
+    },
+    {
+      "label": "settled_firm_bearing_assumption",
+      "log_sha256": "3e0fce91f6876453357911dbae53fe3486ad5547fbed0c65114f74c8cd92d035",
+      "report": {
+        "checks": 104,
+        "failures": [
+          "actual native raycast footprint carries every current slot generation"
+        ],
+        "owner_physical_acceptance": false,
+        "rows": [
+          {
+            "case": "stable_slots",
+            "final_ids": [
+              3
+            ],
+            "final_native_sand": 12624,
+            "native_contact_generations": {
+              "1": 2,
+              "2": 2
+            },
+            "native_sand": 12624,
+            "slot_generations": [
+              2,
+              2147483647,
+              1,
+              1
+            ]
+          },
+          {
+            "case": "native_cargo_slot_reuse",
+            "final_native_sand": 3229,
+            "first_collected": 53,
+            "first_serial": 13,
+            "second_collected": 64,
+            "total_after_second_paint": 3229
+          },
+          {
+            "case": "tether_lifecycle",
+            "distance_after": 62.7348213195801,
+            "distance_before": 84.8575897216797,
+            "peak_tension": 109.123383496201
+          }
+        ],
+        "schema": 1,
+        "scope": "actual native World, finite Rapier assemblies, custody and semantic reconstruction",
+        "semantic_ticks": 1767,
+        "wall_ms": 11238.405
+      }
+    },
+    {
+      "label": "overlapping_crate_placement",
+      "log_sha256": "76a3669850fa7cdcb567f113a8c28a3cddcdb6e0118c54a74663a19ae8b8ec93",
+      "report": {
+        "checks": 117,
+        "failures": [
+          "independent crate authored under actual crane hook"
+        ],
+        "owner_physical_acceptance": false,
+        "rows": [
+          {
+            "all_replacement_batches_include_four_assemblies": true,
+            "case": "stable_slots",
+            "final_ids": [
+              3
+            ],
+            "final_native_sand": 12624,
+            "initial_native_contact_generations": {
+              "1": 1,
+              "2": 1,
+              "3": 1,
+              "4": 1
+            },
+            "native_sand": 12624,
+            "replacement_native_contact_generations": {
+              "1": 2,
+              "2": 2
+            },
+            "slot_generations": [
+              2,
+              2147483647,
+              1,
+              1
+            ]
+          },
+          {
+            "case": "native_cargo_slot_reuse",
+            "final_native_sand": 3229,
+            "first_collected": 53,
+            "first_serial": 13,
+            "second_collected": 64,
+            "total_after_second_paint": 3229
+          },
+          {
+            "case": "tether_lifecycle",
+            "distance_after": 62.7348213195801,
+            "distance_before": 84.8575897216797,
+            "peak_tension": 109.123383496201
+          }
+        ],
+        "schema": 1,
+        "scope": "actual native World, finite Rapier assemblies, custody and semantic reconstruction",
+        "semantic_ticks": 1770,
+        "wall_ms": 9572.609
+      }
+    },
+    {
+      "label": "qualified_fleet",
+      "log_sha256": "a653860af629ebaa0f8bb143af41cd7647aad58593533e3118e366997604339b",
+      "report": {
+        "checks": 120,
+        "failures": [],
+        "owner_physical_acceptance": false,
+        "rows": [
+          {
+            "all_replacement_batches_include_four_assemblies": true,
+            "case": "stable_slots",
+            "final_ids": [
+              3
+            ],
+            "final_native_sand": 12624,
+            "initial_native_contact_generations": {
+              "1": 1,
+              "2": 1,
+              "3": 1,
+              "4": 1
+            },
+            "native_sand": 12624,
+            "replacement_native_contact_generations": {
+              "1": 2,
+              "2": 2
+            },
+            "slot_generations": [
+              2,
+              2147483647,
+              1,
+              1
+            ]
+          },
+          {
+            "case": "native_cargo_slot_reuse",
+            "final_native_sand": 3229,
+            "first_collected": 53,
+            "first_serial": 13,
+            "second_collected": 64,
+            "total_after_second_paint": 3229
+          },
+          {
+            "case": "tether_lifecycle",
+            "distance_after": 62.7348213195801,
+            "distance_before": 84.8575897216797,
+            "peak_tension": 109.123383496201
+          },
+          {
+            "case": "hook_lifecycle",
+            "loose_objects": 1,
+            "retained_payload_mass": 2.0
+          }
+        ],
+        "schema": 1,
+        "scope": "actual native World, finite Rapier assemblies, custody and semantic reconstruction",
+        "semantic_ticks": 1831,
+        "wall_ms": 9869.014
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "label": "legacy fleet",
+      "log_sha256": "13458a43345a3bf26b28c79c36888985c4f8b7744e2626ad7529932e04e049b9",
+      "summary": {
+        "checks": 49,
+        "failures": [],
+        "semantic_ticks": 1201
+      }
+    },
+    {
+      "label": "loaded fleet cargo",
+      "log_sha256": "0ff8aa2573790a8611d185ecccc2640b00cdcee2db4f2c93f48d0723537d531f",
+      "summary": {
+        "checks": 74,
+        "failures": [],
+        "semantic_ticks": 720
+      }
+    },
+    {
+      "label": "combined braced excavation",
+      "log_sha256": "82f75b80f803b29c7ad24fc887e203269034d5d1e78c3d55205d9bd0c306d969",
+      "summary": {
+        "checks": 26,
+        "failures": [],
+        "actual_native_rapier_ticks": 664
+      }
+    },
+    {
+      "label": "legacy terrain binding",
+      "log_sha256": "e276fa9d2ffc95e5f3b25fef4ac376ab22a19cc3f14feb3c34f77544f314306c",
+      "summary": {
+        "terminal": "checks=123 failures=0"
+      }
+    }
+  ],
+  "repository_checks": {
+    "documentation": "Seven existing integration errors remain: six frozen Q-source paths and unregistered Alpha locomotion.md. Both new qualification links resolve.",
+    "m11": "Passed:18 records,28 source hashes; no historical modification.",
+    "repository": "Fails existing/source-overlay provenance: current source-native library differs from committed old LFS/provenance; final source-bound packaging belongs principal.",
+    "retrieval": "ration-and-capacity-budgets.md :: Configuration and capacity budgets > Explosion queue rejection and exhausted simulation space\nQ21 rank=4 systems/material-audition-consumers.md :: Scene-local material audition consumers > Capability map > Descriptor and capability consumers\nQ22 rank=1 systems/water-design.md :: Water design > Coherent emission and surface adhesion\nQ23 rank=1 systems/water-design.md :: Water design > How should I diagnose a shimmering pool?\nQ24 rank=3 reference/invariants.md :: Architectural and simulation invariants > Fidelity invariants\nQ25 rank=1 architecture/principles-and-non-goals.md :: Architectural principles and non-goals > Can materials run on GPU compute or arbitrary JavaScript?\nQ26 rank=2 architecture/overview.md :: Architecture overview > Are the named production modules already separate classes?\nQ27 rank=1 systems/smoke-heat-pressure-roadmap.md :: Smoke, heat, and pressure roadmap\nQ28 rank=1 operations/local-build-and-validation.md :: Local build and validation > Windows development commands\nQ29 rank=3 operations/source-checkpoint-and-recovery.md :: Source checkpoint and recovery > Which earlier identity statements are historical?\nQ30 rank=1 reference/validation-evidence.md :: Validation evidence ledger > Which gates remain absent or failing?\nQ31 rank=1 operations/current-and-historical-validation.md :: Current validation and retained M11 integrity > Why did the old consistency check report hash mismatches?\nQ32 rank=None operations/microscenarios-programme.md :: CyberSand MicroScenarios and intermaterial-interactions programme > Agent checkpoint protocol\nCI-CLOSURE-001 rank=1 operations/ci-engineering-closure-001/FINAL-DECISION-PACKET.md :: CI-ENGINEERING-CLOSURE-001 \u2014 final decision packet > Shared capacity and operational interpretation\n"
+  }
+}

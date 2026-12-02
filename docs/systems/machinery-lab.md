@@ -241,6 +241,17 @@ checks repeated creation, operation, malformed-state refusal, fresh-owner adopti
 and retired body/World identities. No complete native allocator leak proof is
 inferred from object-identity checks alone.
 
+The ordinary fleet now offers individual empty-machine retirement through
+`vehicle_retirement_refusal` / `retire_vehicle`. Native custody, queued material
+work, incoming and outgoing attachments, and released owned ballast must all be
+resolved first. Slots 1–4 are reused with increasing generations shared by native
+soil submissions and material request admission. Retired-generation requests are
+rejected before allocation of a global native command identity, including after
+semantic reconstruction. The
+[fleet qualification](../research/pixeltanks-mechanogenesis-001/gamma-fleet-qualification.json)
+uses actual repeated cargo capture, powered deposition and a physically loaded
+winch; it does not infer Windows owner acceptance from hosted Linux execution.
+
 Telemetry retains at most 4,096 samples and reports nearest-rank p50/p95/p99,
 body/joint populations, capped reported contacts and sleep/wake transitions. The
 tool fixture keeps a separate 3,600-sample control-plus-bridge window. Rapier

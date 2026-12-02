@@ -4,7 +4,7 @@ status: Approved design
 document-kind: contract
 scope: Tracked vehicle composition, native terrain authority and experimental machinery
 canonical-for: [pixeltanks-mechanical-workshop]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [../operations/pixeltanks-programme.md, pixeltanks-mobility.md, pixeltanks-terrain.md, pixeltanks-equipment.md, ../operations/pixeltanks-evaluation.md]
 ---
 
@@ -46,7 +46,7 @@ A native refusal, stale packet, non-finite pose or collider-capacity violation p
 
 Each physical part is registered through a small owner adapter, preserving the inherited per-owner part bound. There are no per-cell rigid bodies.
 
-Up to four complete machines share the actual World and clock. Their append-only identities own separate native cargo banks. The selected machine receives transient input; other machines continue suspension, servo, contact and native coupling. Equipment requests are batched once and routed by bank. Flattened body maps rebuild at explicit topology boundaries. Crane hooks target eligible loose objects and detached weights; another machine remains available to the recovery winch. Current hooks retain their own eligible target while competing hooks exclude it. Assembly collision exclusions are replaced before and after equipment advancement and after topology changes. Released payloads regain physical contacts and remain eligible for reacquisition; historical body ownership is not current attachment.
+Up to four complete machines share the actual World and clock. Stable slots 1–4 own separate native cargo banks; an empty retired slot can be reused with a monotonically increasing generation. The selected machine receives transient input; other machines continue suspension, servo, contact and native coupling. Equipment requests are batched once and routed by bank and generation. Flattened body maps rebuild at explicit topology boundaries. Crane hooks target eligible loose objects and detached weights; another machine remains available to the recovery winch. Current hooks retain their own eligible target while competing hooks exclude it. Assembly collision exclusions are replaced before and after equipment advancement and after topology changes. Released payloads regain physical contacts and remain eligible for reacquisition; historical body ownership is not current attachment.
 
 ## Mobility fidelity
 
@@ -68,7 +68,7 @@ The local bridge samples geometry relative to actual centre of mass. Mechanical 
 
 Native MechanicalTerrainAccess is the sole authority for push, collect and release. It validates bounded regions and request identities, moves real cell tuples, activates affected regions and preserves material/state/temperature. Hard obstacles and unsupported classes are refused rather than erased.
 
-Collected grains live in bounded native cargo banks. GDScript owns receipt bookkeeping and the corresponding density-model mass only. Receipt correlation retains the equipment-local identity while the facade allocates global native request IDs. Replayed local requests are rejected before native mutation. An obstructed release retains its cargo.
+Collected grains live in bounded native cargo banks. GDScript owns receipt bookkeeping and the corresponding density-model mass only. Receipt correlation retains the equipment-local identity and assembly generation while the facade allocates global native request IDs. Replayed local requests and requests from retired generations are rejected before native mutation. Reusing an empty slot starts a fresh local sequence under the next generation; it does not reset the global native sequence. An obstructed release retains its cargo.
 
 Rut work uses actual sampled contacts and loading, with bounded cadence and per-tick budgets. Displacement changes support and leaves persistent native cells. There is no density compaction state and no downward chassis teleport. Pressure, friction, support and slip are model quantities; no SI pressure or calibrated soil constitutive law is claimed.
 
@@ -112,11 +112,30 @@ Mechanical history is capped at 600 observations and terrain receipts at 240. Se
 
 A paused continuation binds canvas, native physical bytes, native cargo, vehicle definition, poses/velocities, ballast/trim, detached weights, articulated targets, support deployment and independent objects. The envelope has a length bound and SHA-256 integrity check; object deserialization is disabled.
 
+The additive `fleet_identity` record preserves active slots, their generations,
+and all four generation counters, including retired slots. Active slots may have
+gaps or arbitrary array order, and the primary saved machine need not own slot
+one. Older schema-one saves without this record derive their original generation
+one identities. Counter exhaustion at 2,147,483,647 refuses reuse rather than
+wrapping. Soil contact submissions and equipment receipts carry the same current
+assembly generation.
+
 Restore prevalidates typed envelope fields, constructs a fresh candidate, admits native extent/tick identity, validates every assembly and reconciles every native/equipment cargo bank before adoption. Refusal retains the running World. The admitted viewport stays in its original subtree because reparenting invokes body exit callbacks.
 
 Live recovery tethers and hooks are intentionally released on reopen. Articulated constraints are reconstructed; Rapier warm-start caches are not serialized. Held controls clear on pause, focus loss, reset, load and destruction. Restoration preserves the complete serialized CYPS bytes and native cargo. Transient occupancy and native granular observer history are reconstructed. Full live physical hashes are compared only at matching coupling phases.
 
 Teardown retires bridge handles, equipment constraints, vehicles, passive rigs, colliders, textures and the private viewport. Lifecycle tests exercise topology changes and loaded continuation, not merely fresh startup.
+
+Individual retirement retains at least one machine. Admission checks the actual
+native cargo bank and parcels, copied equipment custody, pending material work,
+outgoing hooks/tethers and incoming attachments from peers before retiring any
+body or constraint. Every native grain must be deposited and every attachment
+explicitly released. A carrier that still owns a dropped ballast body is retained
+until World replacement; individual retirement cannot erase that independent
+mass. Empty retirement preserves the current World, native clock, other machines
+and selected identity. The actual Linux
+[fleet lifecycle witness](../research/pixeltanks-mechanogenesis-001/gamma-fleet-qualification.json)
+records stable-slot reconstruction, cargo reuse, physical towing and refusals.
 
 ## Evidence and release boundaries
 
