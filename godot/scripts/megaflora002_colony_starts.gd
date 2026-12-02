@@ -28,8 +28,10 @@ static func create(id: String,policy: PackedInt32Array) -> Dictionary:
 		if scene.id == id: description = scene
 	if description.is_empty(): return {}
 	var data := Setup.fresh(policy,Vector2i(int(description.width),int(description.height)))
-	data.brush = 0
-	data.material = int(description.selected_material)
+	# The legacy setup envelope has a restricted material and brush domain.
+	# The demo descriptor applies the botanical selection and one-cell brush.
+	data.brush = 2
+	data.material = 2
 	var edits: Array = data.edits
 	_r(edits,8,8,2032,3,100)
 	_r(edits,8,11,3,1002,100)

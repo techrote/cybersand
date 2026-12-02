@@ -21,8 +21,10 @@ static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 			break
 	if description.is_empty(): return {}
 	var data := Setup.fresh(policy,Vector2i(int(description.width),int(description.height)))
-	data.brush = 0
-	data.material = int(description.selected_material)
+	# Setup-v2 keeps its legacy construction brush/material fields. The
+	# ordinary audition installer selects the descriptor's one-cell botanical
+	# brush after the native World has been installed, as MEGAFLORA-001 does.
+	data.brush = 2
 	var edits: Array = data.edits
 	_frame(edits,int(description.width),int(description.height))
 	match id:

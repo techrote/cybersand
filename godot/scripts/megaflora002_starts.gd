@@ -27,8 +27,10 @@ static func create(id: String,policy: PackedInt32Array) -> Dictionary:
 		if row.id == id: descriptor = row
 	if descriptor.is_empty(): return {}
 	var data := Setup.fresh(policy,Vector2i(int(descriptor.width),int(descriptor.height)))
-	data.material = int(descriptor.selected_material)
-	data.brush = 0
+	# Setup-v2 retains its legacy construction selector; the installed scene
+	# descriptor selects the native botanical ID and one-cell PAINT brush.
+	data.material = 2
+	data.brush = 2
 	if id == "megaflora002-megatransect": _transect(data.edits)
 	else: _recovery(data.edits)
 	return data

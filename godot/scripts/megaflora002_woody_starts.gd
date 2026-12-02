@@ -32,8 +32,10 @@ static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 	var width := int(descriptor.width)
 	var height := int(descriptor.height)
 	var data := Setup.fresh(policy,Vector2i(width,height))
-	data.brush = 0
-	data.material = int(descriptor.selected_material)
+	# Legacy setup fields remain schema-valid; the demo descriptor supplies
+	# the modern botanical selection and single-cell brush independently.
+	data.brush = 2
+	data.material = 2
 	var edits: Array = data.edits
 	_frame(edits,width,height)
 	match id:
