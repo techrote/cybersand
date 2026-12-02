@@ -18,6 +18,14 @@ inline constexpr std::uint64_t kSmokePeriod = 8;
 inline constexpr std::uint32_t kSmokeStream = 193;
 inline constexpr std::uint16_t kWoodFireLifetime = 32;
 
+// Shared broad Acid kernel (explicit pair reactions retain precedence).
+[[nodiscard]] constexpr bool acid_susceptible(Material target) noexcept {
+    return target != Material::Empty && target != Material::Wall && target != Material::Acid;
+}
+[[nodiscard]] constexpr std::uint8_t acid_remaining(std::uint16_t strength) noexcept {
+    return strength > 24U ? static_cast<std::uint8_t>(strength - 24U) : std::uint8_t{0};
+}
+
 struct NeighbourOffset {
     std::int8_t x = 0;
     std::int8_t y = 0;

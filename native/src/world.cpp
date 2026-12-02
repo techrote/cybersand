@@ -1991,6 +1991,8 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
     // Any admitted non-transport write retires provenance, including no-op paint.
     if (chunk->granular_arrivals) (*chunk->granular_arrivals)[target.index] = 0;
     const auto before = cell.material_value();
+    if (object_shard_mutations_ && (before==Material::Acid || material==Material::Acid))
+        object_shard_mutations_->invalidate_acid(x,y);
     if (effects == nullptr && (external || reaction_product || before != material)) reset_wave_cell(x, y);
     const auto old_overfill = chunk->pressure == nullptr ? std::uint16_t{0}
         : chunk->pressure->cells[target.index].overfill;
@@ -2242,6 +2244,8 @@ void World::set_with_quantity_kind(std::int64_t x, std::int64_t y, Material mate
     reset_wave_cell(x, y);
     if (chunk.granular_arrivals) (*chunk.granular_arrivals)[target.index] = 0;
     const auto previous_material = chunk.cells[target.index].material_value();
+    if (object_shard_mutations_ && (previous_material==Material::Acid || material==Material::Acid))
+        object_shard_mutations_->invalidate_acid(x,y);
     const auto previous_overfill = chunk.pressure == nullptr ? std::uint16_t{0}
         : chunk.pressure->cells[target.index].overfill;
     const auto new_visible = previous_material == material ? chunk.cells[target.index].state_a_value()
@@ -3273,6 +3277,10 @@ void World::move_cell(std::int64_t from_x, std::int64_t from_y, std::int64_t to_
         if (!inertial_family(source_material)) b = {};
         if (!inertial_family(swap ? destination_material : Material::Empty)) a = {};
     }
+    if (object_shard_mutations_ && (source_material==Material::Acid || destination_material==Material::Acid)) {
+        object_shard_mutations_->invalidate_acid(from_x,from_y);
+        object_shard_mutations_->invalidate_acid(to_x,to_y);
+    }
     destination.cells[destination_address.index] = source_cell;
     record_physics(!tick_in_progress_ ? PhysicsEvent::BodyDisplacement :
                    swap ? swap_event : PhysicsEvent::EmptyMove,
@@ -4166,15 +4174,17 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
 
             if (!lifecycle_due) return false;
             const auto strength = state_a(x, y);
-            const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 40U));
+            const auto direction_index=static_cast<std::uint8_t>(deterministic_random(x,y,40U)%kMooreNeighbours.size());
+            const auto [target_x, target_y] = neighbour(direction_index);
             const auto target = cursor.visible(target_x, target_y);
-            if (target == Material::Empty || target == Material::Wall ||
-                target == Material::Acid) {
+            if (!material_lifecycle::acid_susceptible(target)) {
+                // Never expose shard material to ordinary World collision/transport.
+                // Only this consuming kernel can offer an owner-boundary transaction.
+                if (target==Material::Wall && object_shard_mutations_ && transient_obstacle_at(target_x,target_y))
+                    object_shard_mutations_->stage_acid(x,y,tick_index_,direction_index);
                 return false;
             }
-            const auto remaining = strength > 24U
-                                       ? static_cast<std::uint8_t>(strength - 24U)
-                                       : std::uint8_t{0};
+            const auto remaining=material_lifecycle::acid_remaining(strength);
             bool changed = write_kernel_cell(target_x, target_y, Material::Empty, 0, 0, effects);
             changed = write_kernel_cell(x, y, remaining == 0U ? Material::Empty : Material::Acid,
                                  remaining, 0, effects) ||
