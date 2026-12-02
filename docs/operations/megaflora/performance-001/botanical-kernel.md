@@ -198,6 +198,13 @@ A3, A4 and A5 also passed the direct-neighbour reference oracle. These observati
 substitute for the combined candidate's native, sanitizer, MSVC, large-world,
 material-retention and application gates.
 
+The combined `85fcad8363` checkpoint also preserves the original long-horizon
+Oak, Redwood, Banyan and Willow fixtures in 84 complete paired native render,
+physical and canonical files through 32,768 ticks. The separate
+[woody preservation record](woody-preservation.md) retains all original captures,
+recipes, exact build identities and byte verification. Its observer-bearing
+times are not added to the matched performance claims above.
+
 An exact dirty-frontier cache remains a separate research direction. A previous
 no-op cannot safely suppress a later visit unless all relevant same-tick local
 writes invalidate it, masked geometry changes invalidate it, and periodic
@@ -206,6 +213,9 @@ support and opportunities exposed by earlier commitments all require fresh
 state. A global organism graph and unconditional slow biological polling were
 not introduced. Current source-local reads deliberately avoid stale planner
 snapshots after growth, donor debit or Water displacement.
+The [frontier eligibility review](frontier-eligibility-review.md) records the
+precise exclusions, mutation paths and resident-memory tradeoff in the
+separately compiled native experiment; it does not change the default kernel.
 
 The historical 8,192-tick cutting refusal is immutable equal-trajectory
 evidence. Faster computation cannot move biological maturity to an earlier
