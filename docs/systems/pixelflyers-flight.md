@@ -99,9 +99,27 @@ intermediate overflow in optional assistance as well as aerodynamics.
 
 A copied material view may contain `aerodynamic_surfaces`, each with `id`,
 `area_fraction` and local `center`, plus `propulsion_fraction`. The native material
-owner derives those values from actual occupied authored regions. Matching surface
-area scales by `area_fraction`; distributed surface force application points move
-to occupied material centroids. The default lumped model retains its explicit
+owner derives those values from actual occupied authored regions. Optional
+`supported_fraction` separates functional lifting matter from retained occupancy;
+optional `attached_fraction` separates matter still attached to the aircraft from
+disconnected matter awaiting custody transfer. They obey
+`0 <= supported_fraction <= attached_fraction <= area_fraction <= 1`.
+Without support metadata, the original occupied-area behavior remains.
+
+Supported area supplies lift and lift-associated drag. Attached unsupported skin
+retains parasite and separated-flow drag; disconnected matter contributes neither
+parent lift nor parent surface drag. A regional `control_authority` in 0–1 scales
+active trim, flap lift/drag and surface airbraking, leaving passive supported
+aerodynamics intact. The global `control_authority` separately scales the manual
+steering and stabilisation torques. An optional bounded `drag_multiplier` in 1–4
+models authored roughness in the regional observation; it is not a fracture law.
+An optional `body_drag_multiplier` has the same bounds. The force helper never
+infers those changes from an invented health score.
+
+Distributed surface force application points move to the supplied material
+centroid. Lift and regional drag currently share that point and its atmospheric
+sample; a separately reported drag centroid is not yet a separate force point.
+The default lumped model retains its explicit
 whole-aircraft force-at-COM approximation. Missing or zero-area material therefore changes lift and
 torque without an abstract hull-health multiplier. The caller supplies actual
 current mass, center of mass and inertia separately. All local geometry must use

@@ -234,13 +234,23 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		var local_relative: Vector2 = _limited(_limited(velocity - local_wind, 10000.0) + rotational_velocity, 10000.0)
 		var speed: float = _length(local_relative)
 		var area: float = float(surface.area) * fraction
-		var incidence: float = float(surface.incidence) + trim * float(_profile.trim_angle)
+		var regional: Dictionary = material_surfaces.get(id, {})
+		var surface_authority: float = float(regional.get("control_authority", 1.0))
+		var drag_area: float = float(surface.area) * float(regional.get("attached_fraction", fraction))
+		var drag_multiplier: float = float(regional.get("drag_multiplier", 1.0))
+		var incidence: float = float(surface.incidence) + trim * float(_profile.trim_angle) * surface_authority
 		var alpha: float = wrapf(local_relative.angle() - angle - incidence, -PI, PI) if speed > 0.000001 else 0.0
-		var coefficients: Dictionary = aerodynamic_coefficients(alpha, surface, flaps, airbrake)
+		var coefficients: Dictionary = aerodynamic_coefficients(alpha, surface, flaps * surface_authority, airbrake * surface_authority)
 		var dynamic_pressure: float = 0.5 * local_density * speed * speed * float(_profile.aero_scale)
 		var direction: Vector2 = local_relative / speed if speed > 0.000001 else Vector2.ZERO
 		var lift: Vector2 = Vector2(direction.y, -direction.x) * dynamic_pressure * area * float(coefficients.lift)
-		var raw_drag: float = dynamic_pressure * area * float(coefficients.drag)
+		var induced_coefficient: float = float(surface.induced_drag) * float(coefficients.lift) * float(coefficients.lift)
+		# Attached unsupported skin retains parasite/separated-flow drag, while
+		# lift-associated drag belongs only to supported lifting area.
+		var effective_drag_coefficient: float = float(coefficients.drag)
+		if drag_area > area and drag_area > 0.0:
+			effective_drag_coefficient -= induced_coefficient * (1.0 - area / drag_area)
+		var raw_drag: float = dynamic_pressure * drag_area * effective_drag_coefficient * drag_multiplier
 		# Share a no-overshoot linear drag budget by authored area. A force can
 		# transfer wind energy but cannot reverse relative flow in one dt alone.
 		var drag_limit: float = 0.8 * mass * speed / dt * float(surface.area) / total_area
@@ -250,15 +260,16 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		force_entries.append({"force": lift, "offset": offset, "kind": "lift", "id": id})
 		force_entries.append({"force": drag, "offset": offset, "kind": "drag", "id": id})
 		surface_receipts.append({"id": id, "area": area, "area_fraction": fraction, "retained_area_fraction": retained_fraction, "center": local_offset, "material_center": material_center,
+			"drag_area": drag_area, "drag_multiplier": drag_multiplier, "control_authority": surface_authority,
 			"alpha": alpha, "stalled": bool(coefficients.stalled), "stall_blend": coefficients.stall_blend,
-			"lift_coefficient": coefficients.lift, "drag_coefficient": coefficients.drag,
+			"lift_coefficient": coefficients.lift, "drag_coefficient": effective_drag_coefficient,
 			"airspeed": speed, "lift": lift, "drag": drag, "offset": offset,
 			"point_velocity": velocity + rotational_velocity, "relative_velocity": local_relative,
 			"wind": local_wind, "density": local_density, "spatial_air_sample": surface_air.has(id)})
 	var airspeed: float = _length(sampled_relative)
 	var body_drag_coefficient: float = float(_profile.body_drag_coefficient) + airbrake * float(_profile.airbrake_drag)
 	var body_drag_magnitude: float = 0.5 * density * airspeed * airspeed * float(_profile.aero_scale) \
-		* float(_profile.body_drag_area) * body_drag_coefficient
+		* float(_profile.body_drag_area) * body_drag_coefficient * float(material.get("body_drag_multiplier", 1.0))
 	var body_drag_limit: float = 0.8 * mass * airspeed / dt * float(_profile.body_drag_area) / total_area
 	var body_drag: Vector2 = -sampled_relative / airspeed * minf(body_drag_magnitude, body_drag_limit) if airspeed > 0.000001 else Vector2.ZERO
 	drag_force += body_drag
@@ -421,6 +432,9 @@ func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictio
 	var authority: Variant = material.get("control_authority", 1.0)
 	if not _number(authority) or float(authority) < 0.0 or float(authority) > 1.0:
 		return "invalid material control authority"
+	var body_drag_multiplier: Variant = material.get("body_drag_multiplier", 1.0)
+	if not _number(body_drag_multiplier) or float(body_drag_multiplier) < 1.0 or float(body_drag_multiplier) > 4.0:
+		return "invalid material body drag multiplier"
 	var surfaces: Variant = material.get("aerodynamic_surfaces", [])
 	if not surfaces is Array or surfaces.size() > MAX_SURFACES:
 		return "material aerodynamic surface capacity"
@@ -434,6 +448,12 @@ func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictio
 			return "material aerodynamic geometry"
 		if surface.has("supported_fraction") and (not _number(surface.supported_fraction) or float(surface.supported_fraction) < 0.0 or float(surface.supported_fraction) > float(surface.area_fraction)):
 			return "invalid supported area fraction"
+		if surface.has("attached_fraction") and (not _number(surface.attached_fraction) or float(surface.attached_fraction) < float(surface.get("supported_fraction", surface.area_fraction)) or float(surface.attached_fraction) > float(surface.area_fraction)):
+			return "invalid attached area fraction"
+		if surface.has("control_authority") and (not _number(surface.control_authority) or float(surface.control_authority) < 0.0 or float(surface.control_authority) > 1.0):
+			return "invalid regional control authority"
+		if surface.has("drag_multiplier") and (not _number(surface.drag_multiplier) or float(surface.drag_multiplier) < 1.0 or float(surface.drag_multiplier) > 4.0):
+			return "invalid regional drag multiplier"
 	var availability: Variant = material.get("surface_availability", {})
 	if not availability is Dictionary or availability.size() > MAX_SURFACES:
 		return "invalid surface availability"

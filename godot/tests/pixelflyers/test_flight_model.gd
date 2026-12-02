@@ -224,6 +224,50 @@ func test_wind_lab_preflight() -> void:
 	measurements.wind_lab_preflight = {"cases":force_cases,"interpolated_wind":middle.wind}
 
 
+func test_regional_control_and_drag() -> void:
+	var flight = Flight.new()
+	check(flight.configure({"model": "surfaces", "max_thrust": 0.0}), "functional-damage force profile")
+	var regions: Array = [
+		{"id": "main_wing", "area_fraction": 1.0, "supported_fraction": 1.0, "attached_fraction": 1.0, "center": Vector2.ZERO, "control_authority": 1.0},
+		{"id": "tail", "area_fraction": 1.0, "supported_fraction": 1.0, "attached_fraction": 1.0, "center": Vector2(-8.0, 0.0), "control_authority": 1.0}]
+	var intact: Dictionary = {"aerodynamic_surfaces": regions, "control_authority": 1.0}
+	var passive: Dictionary = flight.advance(motion(), {}, air(), DT, intact)
+	var active: Dictionary = flight.advance(motion(), {"trim": -0.5, "flaps": true, "torque": 0.5}, air(), DT, intact)
+	var broken: Dictionary = intact.duplicate(true)
+	broken.aerodynamic_surfaces[1].control_authority = 0.0
+	broken.control_authority = 0.0
+	var loss: Dictionary = flight.advance(motion(), {"trim": -0.5, "flaps": true, "torque": 0.5}, air(), DT, broken)
+	check(loss.valid and loss.steering_torque == 0.0, "native linkage loss removes active steering")
+	check(loss.surfaces[1].lift == passive.surfaces[1].lift and loss.surfaces[1].drag == passive.surfaces[1].drag,
+		"disconnected tail control cannot change trim or flaps but retains passive supported aerodynamics")
+	check(loss.surfaces[0].lift == active.surfaces[0].lift, "tail linkage loss preserves independently available main-wing control")
+	var unsupported: Dictionary = intact.duplicate(true)
+	unsupported.aerodynamic_surfaces[0].supported_fraction = 0.0
+	var skin: Dictionary = flight.advance(motion(), {}, air(), DT, unsupported)
+	var dynamic_pressure: float = 0.5 * 100.0 * 100.0 * 0.002
+	var expected_drag: float = dynamic_pressure * 28.0 * 0.035
+	check(skin.surfaces[0].lift == Vector2.ZERO and absf(Vector2(skin.surfaces[0].drag).x + expected_drag) < 0.001,
+		"attached unsupported skin retains parasite drag without fictional induced drag or lift")
+	unsupported.aerodynamic_surfaces[0].attached_fraction = 0.0
+	var detached: Dictionary = flight.advance(motion(), {}, air(), DT, unsupported)
+	check(detached.surfaces[0].lift == Vector2.ZERO and detached.surfaces[0].drag == Vector2.ZERO,
+		"detached pending-custody matter contributes no parent surface force")
+	var rough: Dictionary = intact.duplicate(true)
+	rough.aerodynamic_surfaces[0].drag_multiplier = 2.0
+	var damaged: Dictionary = flight.advance(motion(), {}, air(), DT, rough)
+	check(damaged.surfaces[0].lift == passive.surfaces[0].lift
+		and Vector2(damaged.surfaces[0].drag).distance_to(Vector2(passive.surfaces[0].drag) * 2.0) < 0.001,
+		"bounded roughness changes regional drag without inventing lift loss")
+	for mutation: Dictionary in [{"control_authority": -0.1}, {"control_authority": NAN}, {"attached_fraction": 0.5}, {"attached_fraction": 1.1}, {"drag_multiplier": 4.1}, {"drag_multiplier": INF}]:
+		var invalid: Dictionary = intact.duplicate(true)
+		invalid.aerodynamic_surfaces[0].merge(mutation, true)
+		check(not flight.advance(motion(), {}, air(), DT, invalid).valid, "invalid regional function/drag observation refuses whole step")
+	check(not flight.advance(motion(), {}, air(), DT, {"body_drag_multiplier": -1.0}).valid,
+		"invalid hull drag multiplier refused")
+	measurements.regional_function = {"passive_tail": passive.surfaces[1], "broken_tail": loss.surfaces[1],
+		"unsupported_skin": skin.surfaces[0], "detached_surface": detached.surfaces[0], "rough_surface": damaged.surfaces[0]}
+
+
 func test_surface_atmosphere() -> void:
 	var flight = Flight.new()
 	check(flight.configure({"model": "surfaces", "max_thrust": 0.0}), "spatial-surface flight configures")
@@ -330,6 +374,7 @@ func run() -> void:
 	test_controls()
 	test_atmosphere()
 	test_wind_lab_preflight()
+	test_regional_control_and_drag()
 	test_surface_atmosphere()
 	test_bounded_stress()
 	var report: Dictionary = {"suite": "pixelflyers_flight_model", "engine": Engine.get_version_info().string,
