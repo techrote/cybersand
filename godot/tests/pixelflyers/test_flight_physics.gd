@@ -77,9 +77,15 @@ func state() -> Dictionary:
 		"angle": transform.get_rotation(), "angular_velocity": PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY),
 		"mass": body.mass, "inertia": body.inertia, "center_of_mass": body.center_of_mass}
 
-func step(controls: Dictionary = {}, material: Dictionary = {}) -> Dictionary:
+func step(controls: Dictionary = {}, material: Dictionary = {}, spatial_air: bool = false) -> Dictionary:
 	var before: Dictionary = state()
 	var field: Dictionary = atmosphere.sample(before.position, semantic_tick * DT)
+	if spatial_air:
+		field["surface_samples"] = []
+		for point: Dictionary in flight.sampling_points(before, material):
+			var local: Dictionary = atmosphere.sample(point.position, semantic_tick * DT)
+			local["id"] = point.id
+			field.surface_samples.append(local)
 	receipt = flight.advance(before, controls, field, DT, material)
 	if not receipt.valid:
 		check(false, "valid runtime forces: " + str(receipt.reason))
@@ -169,6 +175,50 @@ func test_thermal_and_airbrake() -> void:
 		"rising air physically supports glider versus identical calm start")
 	check(Vector2(endpoints.airbrake.position).x < Vector2(endpoints.clear.position).x * 0.7,
 		"airbrake reduces forward travel through aerodynamic forces")
+
+func test_spatial_surface_forces() -> void:
+	var profile: Dictionary = Flight.default_profile("surfaces")
+	profile.gravity = 0.0
+	profile.max_thrust = 0.0
+	profile.surfaces[0].offset = [8.0, -6.0]
+	profile.surfaces[1].offset = [-8.0, 6.0]
+	var endpoints: Dictionary = {}
+	for spatial: bool in [false, true]:
+		setup(profile, Vector2(120.0, 0.0), 0.2, {"wind": [12.0, 0.0], "shear": [300.0, 0.0]})
+		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.7)
+		var maximum_linear_error: float = 0.0
+		var maximum_angular_error: float = 0.0
+		var max_sample_separation: float = 0.0
+		var first: Dictionary = {}
+		var result: Dictionary
+		for tick: int in range(180):
+			var before: Dictionary = state()
+			result = step({}, {}, spatial)
+			if tick == 0: first = receipt.duplicate(true)
+			var expected_velocity: Vector2 = Vector2(before.velocity) + Vector2(receipt.total_force) * DT / float(before.mass)
+			var expected_omega: float = float(before.angular_velocity) + float(receipt.total_torque) * DT / float(before.inertia)
+			maximum_linear_error = maxf(maximum_linear_error, Vector2(result.velocity).distance_to(expected_velocity))
+			maximum_angular_error = maxf(maximum_angular_error, absf(float(result.angular_velocity) - expected_omega))
+			if spatial:
+				max_sample_separation = maxf(max_sample_separation, Vector2(receipt.surfaces[0].wind).distance_to(receipt.surfaces[1].wind))
+				for region: Dictionary in receipt.surfaces:
+					check(region.spatial_air_sample, "actual distributed flight consumes each local atmospheric sample")
+		check(maximum_linear_error < 0.002 and maximum_angular_error < 0.001,
+			"spatial-force integration agrees with independent actual F*dt/m and torque*dt/I")
+		if spatial:
+			check(max_sample_separation > 1.0, "rotating aircraft encounters distinct spatial shear across surfaces")
+			check(Vector2(first.surfaces[0].point_velocity) != Vector2(first.surfaces[1].point_velocity),
+				"actual rotating surface-point velocities are distinct")
+		endpoints[str(spatial)] = result
+		cases.append({"name": "distributed_local_air" if spatial else "distributed_centre_air_reference",
+			"steps": semantic_tick, "end": result, "first_forces": first,
+			"maximum_linear_step_error": maximum_linear_error, "maximum_angular_step_error": maximum_angular_error,
+			"max_local_wind_separation": max_sample_separation,
+			"scope": "same authored body/profile in actual Rapier; bounded analytic shear; local sampling is the only differing policy"})
+		await close_fixture()
+	check(Vector2(endpoints["true"].position).distance_to(endpoints["false"].position) > 0.1,
+		"local atmospheric structure changes the physical trajectory versus centre-sampled reference")
+
 
 func test_thin_wall_ccd() -> void:
 	setup({"model": "thrust", "gravity": 0.0, "max_thrust": 0.0, "body_drag_area": 0.0}, Vector2(1000.0, 0.0))
@@ -378,6 +428,7 @@ func run() -> void:
 	await test_gravity_controls()
 	await test_model_comparison_and_glide()
 	await test_thermal_and_airbrake()
+	await test_spatial_surface_forces()
 	await test_thin_wall_ccd()
 	await test_sustained_flight()
 	await test_mixed_population()

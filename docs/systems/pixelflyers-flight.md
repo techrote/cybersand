@@ -219,3 +219,11 @@ Force-only route calibration supplies measured inputs for integrated traversal.
 These Linux-host results have pinned source/runtime identities. They do not
 establish rendered large-world throughput, combined aircraft lifecycle, Windows
 packaging or physical TITAN RTX playability. Those remain integrated mission gates.
+
+The Aerogenesis II force suite retains the original uniform-flow cases and adds
+independent per-surface wind/density, rotating-point velocity, regional linkage
+and attached-skin drag oracles. The actual Rapier suite compares the same rotating
+aircraft in centre-sampled and spatially sampled shear, checks the resulting
+trajectory difference, and verifies each applied velocity/rotation increment
+against `F * dt / mass` and `torque * dt / inertia`. This is evidence of actual
+local-air force integration, not a calibrated flight-handling claim.
