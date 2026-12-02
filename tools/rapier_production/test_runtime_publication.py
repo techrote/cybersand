@@ -93,6 +93,16 @@ class PublicationControls(unittest.TestCase):
         self.assertTrue(result['application_qualification_matches_current'])
         self.assertFalse(result['owner_physical_acceptance'])
 
+    def test_native_development_alias_does_not_confer_owner_acceptance(self):
+        self.manifest['status'] = 'validated-development-runtime'
+        self.assertFalse(self.verify()['owner_physical_acceptance'])
+        self.manifest['owner_physical_acceptance'] = True
+        with self.assertRaisesRegex(ValueError, 'disposition'): self.verify()
+
+    def test_wrong_native_development_alias_is_refused(self):
+        self.manifest['status'] = 'owner-accepted-production-runtime'
+        with self.assertRaisesRegex(ValueError, 'qualification status'): self.verify()
+
     def test_exact_unmaterialized_pointer_is_bound_without_execution_claim(self):
         self.runtime.write_text(self.pointer)
         self.assertIn('pinned LFS identity', self.verify()['materialization'])

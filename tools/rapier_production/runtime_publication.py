@@ -300,6 +300,9 @@ def _verify_provenance(root, manifest, platform, kind, installed=True):
         and manifest.get('kind') == KINDS[kind] and manifest.get('platform') == platform
         and manifest.get('disposition') == 'Draft/HOLD' and manifest.get('owner_physical_acceptance') is False
         and manifest.get('mainline_promotion') is False, 'Unsupported runtime publication identity or disposition')
+    if kind == 'native' and 'status' in manifest:
+        require(manifest['status'] == 'validated-development-runtime',
+                'Native development qualification status differs')
     require(manifest.get('artifact') == RUNTIMES[kind][platform] and type(manifest.get('size')) is int
         and manifest['size'] > 1024, 'Published runtime path or size mismatch')
     sha_value(manifest.get('sha256'), 'published runtime')
@@ -616,6 +619,11 @@ def prepare(root, archive_path, metadata, platform, output, member='application/
             'godot_version': evidence['engine']['version'], 'godot_sha256': evidence['engine']['sha256'],
             'application_qualification': evidence, 'preparation_frontier': frontier,
             'qualification_scope': 'Recorded application source only; subsequent application changes require fresh qualification.'}
+        if kind == 'native':
+            # Compatibility with existing hosted-development consumers. This
+            # label does not replace the stricter source/runtime evidence above
+            # or imply physical owner acceptance or mainline promotion.
+            manifest['status'] = 'validated-development-runtime'
         _verify_provenance(root, manifest, platform, kind, installed=False)
         manifests[kind] = manifest
     # Recheck the frontier after reading originals before writing review files.
