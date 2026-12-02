@@ -300,19 +300,11 @@ std::uint64_t cut(World&w,const Case&c){
 void csv_header(std::ostream&out){
  out<<"tick,native_ns,visited_cells,moved_cells,active_chunks_before,active_chunks_after,active_blocks_after,dirty_chunks,scheduled_cores,chunk_allocations,temperature_field_allocations,deferred_events,observed_workers";
  for(unsigned i=0;i<SchedulerGeometry::kPhaseCount;++i)out<<",phase_"<<i<<"_jobs";
-#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
- for(const auto name:kNativeWorkProfileColumns)out<<",work_"<<name;
- for(unsigned i=0;i<SchedulerGeometry::kPhaseCount;++i)out<<",work_phase_"<<i<<"_execute_ns";
-#endif
  out<<'\n';
 }
 void csv_row(std::ostream&out,const TickStats&s,std::uint64_t ns){
  out<<s.tick<<','<<ns<<','<<s.visited_cells<<','<<s.moved_cells<<','<<s.active_chunks_before<<','<<s.active_chunks_after<<','<<s.active_blocks_after<<','<<s.dirty_chunks<<','<<s.scheduled_cores<<','<<s.chunk_allocations<<','<<s.temperature_field_allocations<<','<<s.deferred_events<<','<<s.worker_threads_observed;
  for(const auto jobs:s.phase_jobs)out<<','<<jobs;
-#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
- for(const auto value:s.native_work.values())out<<','<<value;
- for(const auto value:s.native_work.phase_execute_ns)out<<','<<value;
-#endif
  out<<'\n';
 }
 void replay(World&w,const WorldConfig&cfg,std::ostream&out){
@@ -427,11 +419,6 @@ bool run(const Options&o,const Case&c){
 }
 void metadata(const Options&o){
  std::ofstream out(o.output/"measurement-contract.txt");
-#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
- out<<"Native work profile ENABLED. Diagnostic timers/counters and larger job-local TickStats are included in cost; compare overhead separately.\n"
-  <<"begin_ns includes epoch/event/pressure/Wave subintervals. job_sum_ns overlaps across workers and is not elapsed tick time or CPU utilization.\n"
-  <<"phase_execute_ns includes dispatch/barrier waiting. No exact hardware cache, branch or bandwidth counters are inferred.\n";
-#endif
  out<<"MEGAFLORA-001 retained recipes and MEGAFLORA-002 botanical scale workload; Draft/HOLD; no owner physical acceptance.\n"
   <<"Source label supplied by caller: "<<o.source_label<<". Retain binary/source SHA externally.\n"
   <<"Scale is a nominal tier, not literal clearance or an asserted organism size; physiology does not change with the tier. Actual organism extent is measured.\n"

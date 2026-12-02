@@ -85,11 +85,14 @@ original failed botanical campaigns remain unchanged in the predecessor report.
 
 ## Optional phase and work profile
 
-`make build/megaflora_work_profile` builds the existing scale workload with
+`make build/megaflora_work_profile` builds a separate diagnostic copy of the scale workload with
 `CYBERSAND_NATIVE_WORK_PROFILE`. Ordinary native builds contain none of these
 fields, timers or counters. This standalone diagnostic appends `work_` columns
-to the unchanged per-tick CSV and declares the extra work in its measurement
-contract. Every translation unit sharing `TickStats` must use the same define;
+to the diagnostic per-tick CSV and declares the extra work in its measurement
+contract. The ordinary `native/bench/megaflora_scale.cpp` remains byte-identical
+to the #862 control; the instrumented driver is
+`native/bench/megaflora_scale_profile.cpp` and is not used for acceptance.
+Every translation unit sharing `TickStats` must use the same define;
 this is not a runtime or ordinary Workbench setting.
 
 The profile separates tick entry, epoch clearing, queued events and ballistic
@@ -172,3 +175,9 @@ heavy-growth retention observation. All 36,306,944 predicate comparisons passed,
 but timing results were inconsistent across interleaved runs. The classifier is
 not selected into the ordinary candidate; exact predicates alone are insufficient
 performance justification. No threshold or workload was changed to select it.
+
+The first profile receipt binds the instrumented driver under its development
+filename before this diagnostic copy was separated. That historical source hash
+is retained unchanged. The follow-up restores the ordinary acceptance driver
+exactly and moves the identical measurement logic into the explicitly guarded
+profile driver; no historical result is relabelled as an acceptance run.

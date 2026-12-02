@@ -67,8 +67,8 @@ epoch-clear-certificate-sanitize: $(BUILD_DIR)/test_epoch_clear_certificate_sani
 
 # Optional native phase/work observations; never enabled by ordinary builds.
 # Every translation unit uses the same define because TickStats gains fields.
-$(BUILD_DIR)/megaflora_work_profile: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/megaflora_scale.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O2 -DNDEBUG -pthread -DCYBERSAND_NATIVE_WORK_PROFILE $(SIMULATION_SOURCES) native/bench/megaflora_scale.cpp -o $@
+$(BUILD_DIR)/megaflora_work_profile: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/megaflora_scale_profile.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -DNDEBUG -pthread -DCYBERSAND_NATIVE_WORK_PROFILE $(SIMULATION_SOURCES) native/bench/megaflora_scale_profile.cpp -o $@
 
 $(BUILD_DIR)/test_native_work_profile: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_native_work_profile.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -DCYBERSAND_NATIVE_WORK_PROFILE $(SIMULATION_SOURCES) native/tests/test_native_work_profile.cpp -o $@
