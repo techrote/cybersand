@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 65
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         variant: [selected-control, shape-repair, ownership-repair]
     steps:
@@ -55,6 +56,7 @@ jobs:
     timeout-minutes: 65
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         variant: [selected-control, shape-repair, ownership-repair]
     defaults:
