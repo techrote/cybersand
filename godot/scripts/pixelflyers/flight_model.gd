@@ -9,7 +9,8 @@ extends RefCounted
 const VERSION: int = 1
 const MAX_SURFACES: int = 16
 const MODELS: Array[String] = ["thrust", "lumped", "surfaces"]
-const ASSISTANCE: Array[String] = ["manual", "attitude", "velocity", "hover", "altitude"]
+const ASSISTANCE: Array[String] = ["manual", "attitude", "velocity", "hover", "altitude", "glide"]
+const GLIDE_ASSIST_REFERENCE_SPEED: float = 80.0
 const CONTINUATION_KEYS: Array[String] = ["version", "thrust_level", "boost_remaining", "boost_cooldown", "assist_mode", "assist_angle", "assist_altitude"]
 const CONTROL_KEYS: Array[String] = ["thrust", "torque", "pump", "unweight", "brace", "boost", "airbrake", "flaps", "glide", "trim", "assistance", "target_velocity", "target_altitude", "powered"]
 const SURFACE_KEYS: Array[String] = ["id", "offset", "area", "incidence", "lift_slope", "camber", "drag_coefficient", "induced_drag", "stall_angle"]
@@ -328,7 +329,7 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 	var commanded_torque: float = steering * float(_profile.torque) * control_authority
 	var damping: float = float(_profile.angular_damping) + (float(_profile.brace_damping) if bool(controls.get("brace", false)) else 0.0)
 	var damping_torque: float = -angular_velocity * inertia * minf(damping, 0.8 / dt)
-	var assist: Dictionary = _assistance(motion, controls, weight, dt, powered)
+	var assist: Dictionary = _assistance(motion, controls, weight, dt, powered, airspeed, density)
 	# Damage limits active rotation, not passive angular damping or base gravity.
 	assist.torque = float(assist.torque) * control_authority
 	# Manual propulsion and optional game assistance share one available engine
@@ -377,6 +378,7 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		"surfaces": surface_receipts, "throttle": _thrust_level, "powered": powered,
 		"boost_active": _boost_remaining > 0.0 and powered, "boost_remaining": _boost_remaining,
 		"boost_cooldown": _boost_cooldown, "assistance": _assist_mode, "assistance_force": Vector2(assist.force) * scale,
+		"assistance_control_scale": float(assist.control_scale) * control_authority,
 		"center_of_mass_world_offset": com, "mass": mass, "inertia": inertia,
 		"airbrake": airbrake > 0.0, "flaps": flaps > 0.0, "trim": trim,
 		"aerodynamic_usec": Time.get_ticks_usec() - start_usec}
@@ -396,7 +398,8 @@ func aerodynamic_coefficients(alpha: float, surface: Dictionary, flaps: float = 
 	return {"lift": lift, "drag": maxf(0.0, drag), "stalled": absf(alpha) > stall_angle, "stall_blend": blend}
 
 
-func _assistance(motion: Dictionary, controls: Dictionary, weight: Vector2, dt: float, powered: bool) -> Dictionary:
+func _assistance(motion: Dictionary, controls: Dictionary, weight: Vector2, dt: float, powered: bool,
+		airspeed: float, density: float) -> Dictionary:
 	var mode: String = str(controls.get("assistance", _profile.assistance))
 	var angle: float = float(motion.angle)
 	var position: Vector2 = motion.position
@@ -404,12 +407,17 @@ func _assistance(motion: Dictionary, controls: Dictionary, weight: Vector2, dt: 
 		_assist_angle = wrapf(angle, -PI, PI)
 		_assist_altitude = -position.y
 	_assist_mode = mode
-	if mode == "manual" or not powered:
-		return {"force": Vector2.ZERO, "torque": 0.0}
+	if mode == "manual" or (not powered and mode != "glide"):
+		return {"force": Vector2.ZERO, "torque": 0.0, "control_scale": 0.0}
 	_assist_angle = wrapf(_assist_angle + float(controls.get("torque", 0.0)) * float(_profile.assist_turn_rate) * dt, -PI, PI)
 	var angular_error: float = wrapf(_assist_angle - angle, -PI, PI)
 	var torque: float = float(motion.inertia) * (angular_error * float(_profile.assist_strength)
 		- float(motion.angular_velocity) * float(_profile.assist_damping))
+	# Optional gliding stabilisation uses the existing bounded game actuator,
+	# scaled by relative dynamic pressure and native control authority. It has
+	# no translational force and does not require or invent engine thrust.
+	var control_scale: float = clampf(density * airspeed * airspeed / (GLIDE_ASSIST_REFERENCE_SPEED * GLIDE_ASSIST_REFERENCE_SPEED), 0.0, 1.0) if mode == "glide" else 1.0
+	torque *= control_scale
 	var force := Vector2.ZERO
 	if mode in ["velocity", "hover", "altitude"]:
 		var target: Vector2 = Vector2(controls.get("target_velocity", Vector2.ZERO)) if mode == "velocity" else Vector2.ZERO
@@ -423,7 +431,7 @@ func _assistance(motion: Dictionary, controls: Dictionary, weight: Vector2, dt: 
 		# Assistance is an explicitly measured game force. It shares the final
 		# envelope with manual propulsion, and never writes velocity/position.
 		force = _limited(force, float(_profile.max_thrust))
-	return {"force": force, "torque": torque}
+	return {"force": force, "torque": torque, "control_scale": control_scale}
 
 
 func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary, dt: float, material: Dictionary) -> String:

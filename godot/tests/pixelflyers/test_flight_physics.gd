@@ -176,6 +176,37 @@ func test_thermal_and_airbrake() -> void:
 	check(Vector2(endpoints.airbrake.position).x < Vector2(endpoints.clear.position).x * 0.7,
 		"airbrake reduces forward travel through aerodynamic forces")
 
+func test_glide_attitude_assistance() -> void:
+	var results: Dictionary = {}
+	for mode: String in ["manual", "glide", "broken_control"]:
+		setup({"model": "surfaces", "max_thrust": 0.0}, Vector2(160.0, 0.0), -0.1,
+			{"wind": [12.0, 0.0], "shear": [20.0, 0.0]})
+		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.8)
+		var angle_error_sum: float = 0.0
+		var result: Dictionary
+		var peak_angle_error: float = 0.0
+		for tick: int in range(600):
+			result = step({"glide": true, "assistance": "manual" if mode == "manual" else "glide"},
+				{"control_authority": 0.0 if mode == "broken_control" else 1.0}, true)
+			var error: float = absf(wrapf(float(result.angle) + 0.1, -PI, PI))
+			angle_error_sum += error * DT
+			peak_angle_error = maxf(peak_angle_error, error)
+			check(receipt.thrust == Vector2.ZERO and receipt.assistance_force == Vector2.ZERO,
+				"actual glide-assistance witness has no engine or translational assistance")
+			if mode == "broken_control":
+				check(receipt.stabilisation_torque == 0.0, "lost native authority disables actual glide-assist torque")
+		results[mode] = {"end": result, "integrated_pitch_error": angle_error_sum,
+			"peak_pitch_error": peak_angle_error, "max_angular_speed": maximum_angular_speed}
+		cases.append({"name": "unpowered_attitude_" + mode, "steps": semantic_tick,
+			"measurements": results[mode], "scope": "actual Rapier and per-surface air samples; optional bounded game stabilisation, no translational actuation"})
+		await close_fixture()
+	check(float(results.glide.integrated_pitch_error) < float(results.manual.integrated_pitch_error) * 0.75,
+		"glide assistance materially reduces accumulated pitch disturbance")
+	check(Vector2(results.broken_control.end.position).distance_to(results.manual.end.position) < 0.0001
+		and absf(float(results.broken_control.integrated_pitch_error) - float(results.manual.integrated_pitch_error)) < 0.00001,
+		"disabled glide assistance exactly retains the unassisted physical trajectory")
+
+
 func test_spatial_surface_forces() -> void:
 	var profile: Dictionary = Flight.default_profile("surfaces")
 	profile.gravity = 0.0
@@ -429,6 +460,7 @@ func run() -> void:
 	await test_model_comparison_and_glide()
 	await test_thermal_and_airbrake()
 	await test_spatial_surface_forces()
+	await test_glide_attitude_assistance()
 	await test_thin_wall_ccd()
 	await test_sustained_flight()
 	await test_mixed_population()

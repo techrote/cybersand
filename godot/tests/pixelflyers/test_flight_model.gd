@@ -224,6 +224,51 @@ func test_wind_lab_preflight() -> void:
 	measurements.wind_lab_preflight = {"cases":force_cases,"interpolated_wind":middle.wind}
 
 
+func test_glide_assistance() -> void:
+	var flight = Flight.new()
+	check(flight.configure({"model": "surfaces", "max_thrust": 0.0, "angular_damping": 0.0}),
+		"unpowered glide assistance configures without changing profile schema")
+	var input: Dictionary = {"glide": true, "assistance": "glide"}
+	var state: Dictionary = motion(Vector2(80.0, 0.0), -0.1)
+	state.angular_velocity = 0.5
+	var full: Dictionary = flight.advance(state, input, air(), DT)
+	check(full.valid and not full.powered and full.thrust == Vector2.ZERO and full.assistance_force == Vector2.ZERO,
+		"glide assistance creates no propulsion or translational force")
+	check(absf(float(full.stabilisation_torque) + 700.0) < 0.001 and full.assistance_control_scale == 1.0,
+		"unpowered rotation damping follows bounded inertia-times-gain oracle")
+	flight.reset()
+	state.velocity = Vector2(40.0, 0.0)
+	var slow: Dictionary = flight.advance(state, input, air(), DT)
+	check(absf(float(slow.stabilisation_torque) - float(full.stabilisation_torque) * 0.25) < 0.001,
+		"half airspeed provides quarter glide-assist dynamic-pressure authority")
+	flight.reset()
+	state.velocity = Vector2(80.0, 0.0)
+	var thin: Dictionary = flight.advance(state, input, air(0.5), DT)
+	check(absf(float(thin.stabilisation_torque) - float(full.stabilisation_torque) * 0.5) < 0.001,
+		"half density halves glide-assist pressure authority")
+	for field: Dictionary in [air(0.0), air(1.0, state.velocity)]:
+		flight.reset()
+		var no_air: Dictionary = flight.advance(state, input, field, DT)
+		check(no_air.stabilisation_torque == 0.0 and no_air.assistance_control_scale == 0.0,
+			"vacuum or co-moving air supplies no fictional aerodynamic assistance")
+	flight.reset()
+	var broken: Dictionary = flight.advance(state, input, air(), DT, {"control_authority": 0.0, "propulsion_fraction": 0.0})
+	check(broken.stabilisation_torque == 0.0 and broken.assistance_force == Vector2.ZERO,
+		"lost native control linkage disables gliding assistance")
+	flight.reset()
+	var damaged: Dictionary = flight.advance(state, input, air(), DT, {"control_authority": 0.25, "propulsion_fraction": 0.0})
+	check(absf(float(damaged.stabilisation_torque) - float(full.stabilisation_torque) * 0.25) < 0.001,
+		"remaining native controls retain bounded gliding assistance after engine loss")
+	check(Flight.validate_continuation(flight.continuation_state(), flight.configuration()).is_empty(),
+		"new glide controller targets retain validated continuation compatibility")
+	flight.reset()
+	var prior_mode: Dictionary = flight.advance(state, {"glide": true, "assistance": "attitude"}, air(), DT)
+	check(prior_mode.stabilisation_torque == 0.0 and prior_mode.assistance_force == Vector2.ZERO,
+		"existing powered assistance mode preserves its original unpowered baseline")
+	measurements.glide_assistance = {"full_torque": full.stabilisation_torque, "half_speed_torque": slow.stabilisation_torque,
+		"half_density_torque": thin.stabilisation_torque, "quarter_control_torque": damaged.stabilisation_torque}
+
+
 func test_actuator_continuation() -> void:
 	var flight = Flight.new()
 	check(flight.configure({"model": "surfaces", "thrust_response_seconds": 0.6, "assistance": "altitude"}),
@@ -426,6 +471,7 @@ func run() -> void:
 	test_controls()
 	test_atmosphere()
 	test_wind_lab_preflight()
+	test_glide_assistance()
 	test_actuator_continuation()
 	test_regional_control_and_drag()
 	test_surface_atmosphere()

@@ -169,6 +169,7 @@ real-world pressure-driven control-surface mechanics.
 | Flaps | Modified attached lift and drag coefficients |
 | Aerodynamic trim | Adjusted incidence, distinct from physical ballast redistribution |
 | Glide | No propulsion or powered assistance; aerodynamic forces continue |
+| Glide attitude assistance | Optional bounded rotational stabilisation while unpowered; no translational force |
 
 Pump/Unweight leave inertial mass and global gravity unchanged. Their force is
 excluded from propulsion saturation so a high throttle cannot silently weaken
@@ -178,7 +179,7 @@ force and effective weight separately from base gravity. The owner must call
 throttle, boost and assistance memory. Neutral controls still compute passive
 aerodynamics and damping.
 
-Assistance can be `manual`, `attitude`, `velocity`, `hover`, or `altitude`.
+Assistance can be `manual`, `attitude`, `velocity`, `hover`, `altitude`, or `glide`.
 Attitude mode retains a target attitude and advances it through the same steering
 input. Velocity/hover modes apply bounded velocity feedback and local weight
 compensation. Altitude mode adds a bounded vertical target velocity from a retained
@@ -187,6 +188,17 @@ retained setpoint until the assistance mode changes or is cancelled; releasing
 that command does not silently return to the mode-entry altitude. All assistance uses forces or torque. Hover
 holds velocity, not position: wind and transients may cause finite accumulated
 drift, which the physical five-minute witness records rather than conceals.
+
+The explicit `glide` assistance mode retains the same attitude target and applies
+only torque. It works with the Glide switch or a failed engine, but still needs
+available native controls. Its pressure factor is
+`clamp(density * airspeed^2 / 80^2, 0, 1)`, multiplied by native control authority;
+zero relative airspeed, vacuum or a severed control linkage gives no assistance.
+The 80-cells/s reference is an authored game parameter, not a calibrated aircraft
+control-surface law. This mode creates no extra lift, thrust or altitude-hold
+force. Existing assistance modes and the manual reference retain their original
+behavior. Receipts expose `assistance_control_scale` separately from the available
+structural authority.
 
 `continuation_state()` exports a versioned seven-field actuator value containing
 smoothed throttle, active boost duration, boost cooldown, assistance mode and
