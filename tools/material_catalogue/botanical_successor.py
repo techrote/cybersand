@@ -126,16 +126,27 @@ def check(root,lock,targets,repository,g):
         for name,data in before.items():
             p=retained/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
         prior=g.megaflora_catalogue_successor(retained,lock,targets,repository)
-    current={};record=[predecessor,commit,route['mission'],'Draft/HOLD',prior['source_commit']]
+    current={};frozen={};record=[predecessor,commit,route['mission'],'Draft/HOLD',prior['source_commit']]
+    import botanical_optimizations
+    optimization = (botanical_optimizations.admitted(root,repository,route,g)
+                    if botanical_optimizations.TRANSITIONS else None)
     for name,expected in sorted(pins.items()):
         p=root/name
         require(isinstance(expected,str) and re.fullmatch('[0-9a-f]{64}',expected),'invalid digest '+name)
-        require(g.sha(g._retained_file(repository,commit,name))==expected,'retained source pin mismatch '+name)
+        frozen[name]=g._retained_file(repository,commit,name)
+        require(g.sha(frozen[name])==expected,'retained source pin mismatch '+name)
         require(not p.is_symlink() and p.is_file(),'source must be a regular file '+name)
-        current[name]=p.read_bytes();require(g.sha(current[name])==expected,'source-byte drift requires a further reviewed checkpoint: '+name)
+        current[name]=p.read_bytes()
+        if optimization is None:
+            require(g.sha(current[name])==expected,'source-byte drift requires a further reviewed checkpoint: '+name)
+        else:
+            require(current[name]==optimization['sources'][name],'source changed during reviewed optimisation verification: '+name)
         record.extend([name,expected,g.sha(before[name])])
     g._successor_record(repository,route['record'],record)
-    identity=facts(before,current,g)
+    # Authenticate the original schema transition against its original source.
+    # Separately reviewed native optimisations cannot repin descriptors, storage,
+    # liquid laws or these historical facts; their exact chain was checked above.
+    identity=facts(before,frozen if optimization is not None else current,g)
     require(g.native_capability_consumers(root)==[g.NATIVE_CAPABILITY_CONSUMER],'unadmitted capability consumer')
     catalogue=g._catalogue_json(current['materials/catalogue/catalogue.json']);generated=g.lf(current[g.NATIVE_CAPABILITY_HEADER]).decode()
     for field,symbol in (('hard_surface','kHardSurface'),('granular_support','kGranularSupport')):
@@ -145,4 +156,9 @@ def check(root,lock,targets,repository,g):
         match=re.search(rf'\b{symbol}\s*\{{\{{(.*?)\}}\}};',generated,re.S)
         actual=[] if match is None else re.findall(r'0x([0-9a-fA-F]{16})ULL',match[1])
         require([int(word,16) for word in actual]==words,'stale generated '+field)
-    return {**identity,'predecessor_commit':predecessor,'source_commit':commit,'input_count':len(pins),'record':route['record'],'mission':route['mission'],'disposition':'Draft/HOLD','runtime_execution':False,'prior_identity_successor':prior}
+    result={**identity,'predecessor_commit':predecessor,'source_commit':commit,'input_count':len(pins),'record':route['record'],'mission':route['mission'],'disposition':'Draft/HOLD','runtime_execution':False,'prior_identity_successor':prior}
+    if optimization is not None:
+        result['identity_source_commit']=commit
+        result['source_commit']=optimization['source_commit']
+        result['reviewed_optimizations']={key:value for key,value in optimization.items() if key!='sources'}
+    return result

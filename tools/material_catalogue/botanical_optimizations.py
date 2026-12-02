@@ -1,0 +1,121 @@
+"""Explicit exact-source optimisation transitions over frozen MEGAFLORA-002.
+
+The schema-5 identity checkpoint and its original byte-level law tests remain
+frozen. This separate owner-authorised route admits only reviewed source bytes
+in botanical computation and World scheduling. It cannot change material rows,
+cell carriers, liquid laws, generated capabilities or historical evidence.
+Runtime equivalence and performance still require independent execution.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+import re
+
+BASE_SOURCE = "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
+MISSION = "MEGAFLORA-PERFORMANCE-001"
+ALLOWED_PATHS = frozenset((
+    "native/src/world.cpp",
+    "native/src/world_megaflora.inc",
+    "native/include/cybersand/world.hpp",
+    "native/include/cybersand/megaflora.hpp",
+    "native/include/cybersand/megaflora_woody.hpp",
+    "native/include/cybersand/megaflora_colonies.hpp",
+    "native/include/cybersand/megaflora_fungal.hpp",
+    "native/include/cybersand/megaflora_work_census.hpp",
+    "native/include/cybersand/native_work_profile.hpp",
+))
+ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
+                         "native/include/cybersand/native_work_profile.hpp"))
+ABSENT = "0" * 64
+FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
+
+# Filled only after reviewed implementation commits exist in retained ancestry.
+# There is deliberately no refresh, accept, wildcard or working-tree admission.
+TRANSITIONS: tuple[dict, ...] = (
+    {'path': 'native/src/world.cpp', 'source_commit': 'a52f9f16510283c35d332e6edab9024d47e6a6c0', 'from_lf_sha256': '72c02ca9174392daca812b4f521ae73fbaaac21d228fdea6bbbbc7589e24896b', 'to_lf_sha256': '919591b3243a245f3d4c136aaaaec633a5fddb8324dd2fa2809d7282ab166e5a', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world_megaflora.inc', 'source_commit': 'a45b299bfbcbb96b9bda9c5bdc15436b15e9b660', 'from_lf_sha256': '22a0fb3bbdd55782c7453043c4054711edc5dad6d6b46c0e070d299b23393ccb', 'to_lf_sha256': 'eac2c31a8570202055fe3c9b5963487b9895333c3cf90f64f6caeaa2af20bcf8', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/megaflora.hpp', 'source_commit': '44c5ae87ee123b4e1cff986619f1e48a66dd798f', 'from_lf_sha256': '65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d', 'to_lf_sha256': '684c59de7646802a9f9e798075ba38970262b193d7e2b9e221e6cbfa95b58dda', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/megaflora_work_census.hpp', 'source_commit': '44c5ae87ee123b4e1cff986619f1e48a66dd798f', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': 'dc55edd7bc2a9a00a6b33b1e08ea3c2fa001c029020443f9023a241d71159f2d', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world_megaflora.inc', 'source_commit': '44c5ae87ee123b4e1cff986619f1e48a66dd798f', 'from_lf_sha256': 'eac2c31a8570202055fe3c9b5963487b9895333c3cf90f64f6caeaa2af20bcf8', 'to_lf_sha256': '053187d4f575c04195cfe42a136cda6d4d2989a63ed0367d76d830eefe19a157', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/megaflora.hpp', 'source_commit': 'efb048e2effb0c27667a7aa295dc187bd134c6a2', 'from_lf_sha256': '684c59de7646802a9f9e798075ba38970262b193d7e2b9e221e6cbfa95b58dda', 'to_lf_sha256': '1dca4d6f9d13c5f25b58615babc50523b07ae107c5f85608ea3c38e560cd5ab4', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/megaflora_fungal.hpp', 'source_commit': 'efb048e2effb0c27667a7aa295dc187bd134c6a2', 'from_lf_sha256': '09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5', 'to_lf_sha256': 'e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/megaflora_woody.hpp', 'source_commit': 'efb048e2effb0c27667a7aa295dc187bd134c6a2', 'from_lf_sha256': 'e1caccd738a6d1fce7dd646164d4222bbd249d8d0a46fc7e3ec2aabbf6575085', 'to_lf_sha256': 'ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world_megaflora.inc', 'source_commit': 'efb048e2effb0c27667a7aa295dc187bd134c6a2', 'from_lf_sha256': '053187d4f575c04195cfe42a136cda6d4d2989a63ed0367d76d830eefe19a157', 'to_lf_sha256': '84d79096683170d34a1a01b7cc2a0b8ba5ff9bffe8c3c4b9c83b97ac9fbf494e', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/native_work_profile.hpp', 'source_commit': 'a063bbd79a964b330daa2786d37764602b522701', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': '68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/world.hpp', 'source_commit': 'a063bbd79a964b330daa2786d37764602b522701', 'from_lf_sha256': 'e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d', 'to_lf_sha256': '464a18114c585cd72efce43d05d8bae36f871b0e4005d1e3dc91eb4bcb1e2783', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world.cpp', 'source_commit': 'a063bbd79a964b330daa2786d37764602b522701', 'from_lf_sha256': '919591b3243a245f3d4c136aaaaec633a5fddb8324dd2fa2809d7282ab166e5a', 'to_lf_sha256': 'ab3df5b881a17c8e18bd923bf62073e72326eaedfa28c1f3359a1f0246d03846', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world_megaflora.inc', 'source_commit': '1643fb9188efd301d4a068c2cd5e643c5e81a0b5', 'from_lf_sha256': '84d79096683170d34a1a01b7cc2a0b8ba5ff9bffe8c3c4b9c83b97ac9fbf494e', 'to_lf_sha256': 'd0f7e2ea8bfc461f21b8366eb2917362736d0276051c50efb57c7d03d4294023', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/megaflora.hpp', 'source_commit': 'bd2aec0bdbf73f4cb377a2f7896986a81845b1bf', 'from_lf_sha256': '1dca4d6f9d13c5f25b58615babc50523b07ae107c5f85608ea3c38e560cd5ab4', 'to_lf_sha256': '61a8e7a88d5caac4b7cbaf4ea860ae0c58b6baba8e3433b13711449b6db195a0', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/megaflora_work_census.hpp', 'source_commit': 'bd2aec0bdbf73f4cb377a2f7896986a81845b1bf', 'from_lf_sha256': 'dc55edd7bc2a9a00a6b33b1e08ea3c2fa001c029020443f9023a241d71159f2d', 'to_lf_sha256': '560a2f7d7b1bb8df7a65d59baa8d935a6b621c87ea711b949124a0381ddb3843', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world_megaflora.inc', 'source_commit': 'bd2aec0bdbf73f4cb377a2f7896986a81845b1bf', 'from_lf_sha256': 'd0f7e2ea8bfc461f21b8366eb2917362736d0276051c50efb57c7d03d4294023', 'to_lf_sha256': 'b206792052c2769251d579ca6b606a2e05702a835b02406ee062c5620d9a4fa3', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+)
+
+
+def admitted(root: Path, repository: Path, successor: dict, guard, *, transitions=None) -> dict:
+    """Authenticate the complete frozen inventory, then a narrow exact chain."""
+    def require(ok, why):
+        if not ok:
+            raise guard.CompatibilityError("botanical optimisation: " + why)
+
+    records = TRANSITIONS if transitions is None else transitions
+    require(isinstance(records, (tuple, list)), "transitions must be an ordered sequence")
+    frozen = successor["inputs_lf_sha256"]
+    require(guard._is_ancestor(repository, successor["source_commit"], BASE_SOURCE)
+            and guard._is_ancestor(repository, BASE_SOURCE, "HEAD"),
+            "frozen control must remain in retained ancestry")
+    expected = dict(frozen)
+    # World.hpp was outside the earlier descriptor-only inventory. Its baseline
+    # is authenticated at the fixed complete control commit, never read from a
+    # mutable branch or inferred from the candidate's working tree.
+    world_header = "native/include/cybersand/world.hpp"
+    expected[world_header] = guard.sha(guard._retained_file(repository, BASE_SOURCE, world_header))
+    for name in ADDED_PATHS:
+        baseline = guard._git(repository, "ls-tree", BASE_SOURCE, "--", name)
+        require(baseline.returncode == 0 and baseline.stdout == b"",
+                "explicitly added input was not absent from frozen control: " + name)
+        expected[name] = ABSENT
+    for name, digest in frozen.items():
+        require(guard.sha(guard._retained_file(repository, BASE_SOURCE, name)) == digest,
+                "control differs from frozen schema-5 checkpoint: " + name)
+
+    latest = BASE_SOURCE
+    for index, entry in enumerate(records):
+        where = f"transition {index}: "
+        require(isinstance(entry, dict) and set(entry) == FIELDS, where + "exact fields required")
+        name, commit, record = entry["path"], entry["source_commit"], entry["record"]
+        require(isinstance(name, str) and name in ALLOWED_PATHS and name in expected,
+                where + "path is outside reviewed botanical/scheduling computation")
+        require(entry["mission"] == MISSION, where + "wrong mission")
+        require(isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit),
+                where + "full source commit required")
+        require(isinstance(record, str) and re.fullmatch(r"docs/audits/[A-Za-z0-9._/-]+\.md", record)
+                and ".." not in record.split("/"), where + "committed audit record required")
+        for key in ("from_lf_sha256", "to_lf_sha256"):
+            require(isinstance(entry[key], str) and re.fullmatch(r"[0-9a-f]{64}", entry[key]),
+                    where + "full lowercase SHA-256 required")
+        require(entry["from_lf_sha256"] == expected[name], where + "disconnected source chain")
+        require(entry["to_lf_sha256"] != entry["from_lf_sha256"], where + "no-op transition")
+        require(guard._is_ancestor(repository, latest, commit)
+                and guard._is_ancestor(repository, commit, "HEAD"),
+                where + "source commit is outside ordered retained ancestry")
+        require(guard.sha(guard._retained_file(repository, commit, name)) == entry["to_lf_sha256"],
+                where + "target bytes differ from committed implementation")
+        guard._successor_record(repository, record,
+            [MISSION, "Draft/HOLD", BASE_SOURCE, name, entry["from_lf_sha256"], entry["to_lf_sha256"], commit])
+        expected[name] = entry["to_lf_sha256"]
+        latest = commit
+
+    current = {}
+    for name, digest in sorted(expected.items()):
+        path = root / name
+        if digest == ABSENT:
+            require(not path.exists() and not path.is_symlink(),
+                    "new source input has no committed admission: " + name)
+            continue
+        require(path.is_file() and not path.is_symlink(), "required regular input missing: " + name)
+        data = path.read_bytes()
+        require(guard.sha(data) == digest, "unreviewed source-byte drift: " + name)
+        current[name] = data
+    return {"source_commit": latest, "base_source_commit": BASE_SOURCE,
+            "mission": MISSION, "disposition": "Draft/HOLD", "transitions": list(records),
+            "input_count": len(current), "sources": current, "runtime_execution": False}
