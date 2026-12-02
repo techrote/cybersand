@@ -427,3 +427,82 @@ The successor capture then used its declared 600-second woody watchdog while
 preserving the full tick target. Completing that longer bounded window does
 not erase the earlier timeout or clear the unchanged 95% material-performance
 gate.
+
+## Optional finite-reserve Redwood experiment
+
+The [paired final frames](images/megaflora002-woody/reserve/reserve-comparison.png)
+test whether a larger finite nutrient reserve fills the sparse upper leaders
+in the published Redwood Forest. **The result is mixed, and the published scene
+is unchanged.** Additional food improves four upper-crown regions and reduces
+four others. Summed upper foliage increases, while total Redwood tissue and
+foliage decrease. This is a retained resource-allocation experiment, not a
+catalogue upgrade or an equal-resource comparison.
+
+Both arms use the original 2048×1024 terrain occupancy, all 64 authored
+rectangles, all 28 seeds, and the same eight Redwood positions. The optional
+arm appends 4,660 one-cell NanoFeed deposits, replacing only existing PackedEarth
+on a four-cell grid below each Redwood. Material composition changes; occupied
+terrain geometry does not. NanoFeed contributes 200 potential per cell in
+place of 64 from PackedEarth, an explicitly additional **633,760 finite
+potential**. There are no emitters, mature-tissue paintings, or post-start
+injections. Its 4,724 rectangles remain within ordinary authoring limits.
+
+| Native measure at 32,768 ticks | Published control | Optional finite reserve |
+| --- | ---: | ---: |
+| Initial total resource potential | 12,797,340 | 13,431,100 |
+| All living botanical cells | 356,869 | 344,729 |
+| Redwood cells | 332,786 | 319,106 |
+| Redwood roots | 11,766 | 11,023 |
+| Redwood stems, branches and twigs | 150,056 | 141,417 |
+| Redwood foliage | 170,956 | 166,658 |
+| Redwood foliage in upper spatial regions | 57,885 | 64,991 |
+| Redwood stored credits | 426,492 | 540,256 |
+| Unfunded Redwood leaf fronts | 868 | 753 |
+| Remaining NanoFeed cells | 0 | 3,317 |
+| Visits in the subsequent 256 rest ticks | 0 | 0 |
+
+Upper regions count Redwood cells more than 400 cells above the original seed
+in each horizontal partition. Partition boundaries lie halfway between seed
+x coordinates. This is a spatial census, not persistent organism ownership.
+The exact eight-region counts and every growth stage are in the
+[machine results](images/megaflora002-woody/reserve/results.json).
+
+The [growth-stage contact sheet](images/megaflora002-woody/reserve/reserve-stages.png)
+shows the actual 4,096, 16,384 and 32,768-tick frames. Visually, the reserve arm
+fills several previously sparse upper leaders, especially the fifth and eighth
+regions, but leaves a much larger gap in the first tree, which had a nearly
+continuous control crown. The fifth region grows from 2,722 to 11,626 upper
+foliage cells; the first drops from 15,440 to 736. Resource placement is
+therefore not interchangeable with usable transport to every growth front.
+The combination of unused deposits, more stored credits and fewer roots
+motivates further allocation and accessibility experiments; it does not isolate
+a single proven cause. Both populations become dormant with unfinished fronts.
+
+The native-policy exporter passes 19 checks, including ordinary named
+authored-start save and exact reopen. The optional starts are retained as
+[control](images/megaflora002-woody/reserve/setup-redwood-reserve-control.json)
+and [reserve](images/megaflora002-woody/reserve/setup-redwood-reserve-enriched.json).
+Copy either file, retaining its filename, into the application's
+`user://workbench` folder to make its name available to the ordinary named-start
+loader. These are initial-condition files; they do not contain the grown
+landscape. Their save/reopen is qualified against the actual local native
+policy. Graphical loading of these optional variants is not claimed.
+
+The [provenance receipt](images/megaflora002-woody/reserve/provenance.json)
+retains the exporter, source-keyed probe manifest, resource counts, original
+logs, and ten full-resolution native PNGs. The control reproduces the published
+32,768-tick content hash `aedc3ce7b5f7695b` exactly. Both arms use four observed
+workers and the same native input key
+`3ca366b121201a5f06244436c5ed3f6c116b40f6b1dac9e87041b28d0476c1df`;
+all sampled potential stays below its arm's initial bound. Their concurrent
+development elapsed times are not controlled performance measurements.
+
+To reproduce the optional experiment, run
+`tools/megaflora002/redwood_reserve_export.gd` through the actual Godot project
+with `MEGAFLORA_REDWOOD_RESERVE_OUTPUT` set to an explicit output directory and
+an isolated development user-data directory. Build
+`native/bench/megaflora002_woody_reserve.cpp` with the shared source-keyed builder.
+Its arguments are recipe path, tick count, output directory and workers. Replay
+each retained `.rects` file for 32,768 ticks with four workers; the probe adds
+256 measured rest ticks. No shared planner, ordinary scene provider or runtime
+law was changed for this experiment.

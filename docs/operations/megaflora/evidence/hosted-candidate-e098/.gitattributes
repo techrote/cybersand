@@ -1,0 +1,2 @@
+# Preserve original target-OS evidence bytes, including CRLF.
+msvc/** -text
