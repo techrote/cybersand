@@ -4,6 +4,7 @@ extends SceneTree
 # Rapier and completed native boundaries. No Acid or injected pose/velocity.
 const Fixture = preload("res://tests/support/object_shard_m4_workbench_fixture.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const TerrainCut = preload("res://tests/support/object_shard_m4_dynamics_cut.gd")
 var f: RefCounted
 var trace: Array[Dictionary] = []
 var edits: Array[Dictionary] = []
@@ -144,10 +145,9 @@ func _install() -> bool:
 
 func _release(point: Vector2i, expected: int, stage: String) -> bool:
 	var before: int = f.material_count(Setup.WOOD)
-	f.bench._brush.value=0
-	if not f.expect(int(f.bench.applied.brush)==0 and f.bench.paint(point,0),"ordinary exact support Cut admitted"): return false
-	await process_frame
-	if not await f.pause(): return false
+	var cut: Dictionary = await TerrainCut.erase(f,[point])
+	if cut.is_empty(): return false
+	gates[stage+"_cut_receipt"]=cut
 	for i: int in range(32):
 		if f.body_count()==expected: break
 		if not await _step(stage): return false
@@ -185,14 +185,18 @@ func _cut(id: int, neck: bool, stage: String) -> bool:
 	var target: Dictionary = _target(id,neck)
 	if not f.expect(not before.is_empty() and not target.is_empty(),"current exact visible structural target established for "+stage): return false
 	var count: int = f.body_count()
+	var prior_ids: Array = f.runtime().bridge.bodies.keys()
 	var wood: int = f.material_count(Setup.WOOD)
 	var request: Dictionary = f.bench.object_shard_m4_action(target.position,"erase",f.runtime().visible_observation(),target)
 	if not f.expect(request.get("ok",false),"exact native Cut request admitted"): return false
 	if not await f.until(func(): return f.bench.object_shard_m4_port.pending_count()==0,"Cut receipt drains"): return false
 	if not await f.pause(): return false
 	var receipt: Dictionary = f.bench.object_shard_m4_port.results.back().duplicate(true)
-	if not f.expect(receipt.get("outcome")=="Applied" and f.material_count(Setup.WOOD)==wood-1,
-		"exactly one actual Wood cell removed by native Cut"): return false
+	var native: Dictionary = receipt.get("native_receipt",{})
+	if not f.expect(receipt.get("action_id")==request.action_id and receipt.get("port_generation")==request.port_generation
+		and receipt.get("outcome")=="Applied" and native.get("source_target",{})==target
+		and int(native.get("transaction_id",0))>0 and f.material_count(Setup.WOOD)==wood-1,
+		"exactly one actual Wood cell removed by source-bound native Cut"): return false
 	for i: int in range(32):
 		if f.body_count()==count+(1 if neck else 0) and int(_row(id).get("geometry_revision",-1))>int(before.revision): break
 		if not await _step(stage+"_synchronizing"): return false
@@ -215,11 +219,10 @@ func _cut(id: int, neck: bool, stage: String) -> bool:
 				f.expect(bool(before.sleeping) and event.detail.get("was_sleeping")==true \
 					and event.detail.get("wake_for_changed_physics")==true,
 					"actual sleeping geometry replacement requests wake on changed contact graph")
-		if neck and event.get("kind")=="BodyActivated" and int(event.id)!=id and after.has(int(event.id)):
+		if neck and event.get("kind")=="BodyActivated" and not prior_ids.has(int(event.id)) and after.has(int(event.id)):
 			var other: int = int(event.id)
-			# The new child is not the previously released lower plate.
-			if int(after[other].rid)!=int(before.rid) and int(event.get("physics_step",-1))>=int(events[maxi(0,geometry_index)].get("physics_step",0)):
-				if geometry_index>=0 and index>geometry_index: child_activation_index=index
+			if int(after[other].rid)!=int(before.rid):
+				child_activation_index=index
 	f.expect(geometry_index>=0,"actual changed-geometry installation event retained")
 	if neck: f.expect(child_activation_index>geometry_index,"parent collider reconstruction precedes new child activation")
 	f.validate_physics()
