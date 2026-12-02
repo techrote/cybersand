@@ -9,6 +9,9 @@ const VERSION: int = 1
 const MAX_REGIONS: int = 16
 const MAX_WIND: float = 320.0
 const REGION_KEYS: Array[String] = ["id", "center", "radius", "wind", "updraft", "density_multiplier"]
+const TRANSPORT_DEFAULTS: Dictionary = {"enabled": true, "cloud_cover": 0.22,
+	"humidity": 0.30, "cloud_layer_fraction": 0.30, "cloud_depth_fraction": 0.22,
+	"particle_capacity": 512}
 
 var last_error: String = ""
 var _config: Dictionary = default_config()
@@ -30,6 +33,8 @@ static func preset(id: String, world_size: Vector2 = Vector2(8192, 1024)) -> Dic
 	match id:
 		"clear":
 			pass
+		"expedition", "thermal_frontier", "canyon", "archipelago", "storm_front", "stratos":
+			value = _expedition_preset(id, world_size)
 		"lab_clear", "lab_headwind", "lab_tailwind", "lab_crosswind", "lab_gust_damage":
 			# Presence of this key opts in; existing fields remain editable by the Lab sliders.
 			value["lab_primitives"] = []
@@ -99,7 +104,7 @@ func configuration() -> Dictionary:
 static func validate(value: Dictionary) -> String:
 	var defaults: Dictionary = default_config()
 	for key: Variant in value:
-		if not key is String or (not defaults.has(key) and key != "lab_primitives"):
+		if (not key is String and not key is StringName) or (not defaults.has(key) and key not in ["lab_primitives", "transport"]):
 			return "unknown atmosphere field: " + str(key)
 	for key: Variant in defaults:
 		if not value.has(key):
@@ -146,7 +151,97 @@ static func validate(value: Dictionary) -> String:
 		var field = WindLab.new()
 		if not field.configure(_lab_config(value)):
 			return str(field.last_error)
+	if value.has("transport"):
+		var transport_error: String = validate_transport(value.transport)
+		if not transport_error.is_empty(): return transport_error
 	return ""
+
+
+static func transport_config(value: Dictionary) -> Dictionary:
+	var result: Dictionary = TRANSPORT_DEFAULTS.duplicate(true)
+	if value.get("transport", {}) is Dictionary: result.merge(value.get("transport", {}), true)
+	return result
+
+
+static func validate_transport(candidate: Variant) -> String:
+	if not candidate is Dictionary: return "atmosphere transport must be a dictionary"
+	for key: Variant in candidate:
+		if (not key is String and not key is StringName) or not TRANSPORT_DEFAULTS.has(key): return "unknown atmosphere transport field: " + str(key)
+	var value: Dictionary = TRANSPORT_DEFAULTS.duplicate(true)
+	value.merge(candidate, true)
+	if not value.enabled is bool: return "atmosphere transport enabled must be boolean"
+	for key: String in ["cloud_cover", "humidity", "cloud_layer_fraction", "cloud_depth_fraction"]:
+		if not _number(value[key]): return "nonfinite atmosphere transport field: " + key
+	if float(value.cloud_cover) < 0.0 or float(value.cloud_cover) > 3.0: return "atmosphere cloud cover range"
+	if float(value.humidity) < 0.0 or float(value.humidity) > 2.0: return "atmosphere humidity range"
+	if float(value.cloud_layer_fraction) < 0.0 or float(value.cloud_layer_fraction) > 1.0: return "atmosphere cloud layer range"
+	if float(value.cloud_depth_fraction) < 0.02 or float(value.cloud_depth_fraction) > 1.0: return "atmosphere cloud depth range"
+	if not _number(value.particle_capacity) or float(value.particle_capacity) != floorf(float(value.particle_capacity)) \
+		or int(value.particle_capacity) < 1 or int(value.particle_capacity) > 2048: return "atmosphere particle capacity"
+	return ""
+
+
+static func _expedition_preset(id: String, world_size: Vector2) -> Dictionary:
+	var value: Dictionary = default_config()
+	value.reference_y = world_size.y
+	value.lab_primitives = []
+	value.transport = TRANSPORT_DEFAULTS.duplicate(true)
+	value.wind = [14.0, 0.0]
+	value.shear = [9.0, 0.0]
+	value.turbulence = 3.5
+	value.turbulence_scale = 220.0
+	value.turbulence_period = 13.0
+	var primitives: Array = value.lab_primitives
+	match id:
+		"expedition":
+			for index: int in 5:
+				var center := Vector2(world_size.x * (0.18 + 0.15 * index), world_size.y * 0.63)
+				primitives.append(WindLab.make_primitive("thermal", center, Vector2(150, world_size.y * 0.40), 34.0 + index * 4.0, "expedition-thermal-" + str(index)))
+			primitives.append(WindLab.make_primitive("ridge", world_size * Vector2(0.53, 0.73), Vector2(420, 220), 28.0, "expedition-ridge"))
+		"thermal_frontier":
+			value.wind = [11.0, 0.0]
+			value.turbulence = 2.0
+			value.transport.cloud_cover = 0.35
+			for index: int in 7:
+				var center := Vector2(world_size.x * (0.10 + 0.13 * index), world_size.y * (0.56 + 0.04 * sin(float(index))))
+				primitives.append(WindLab.make_primitive("thermal", center, Vector2(155, world_size.y * 0.45), 42.0 + 3.0 * index, "frontier-thermal-" + str(index)))
+			primitives.append(WindLab.make_primitive("downdraft", world_size * Vector2(0.57, 0.48), Vector2(170, world_size.y * 0.40), 24.0, "frontier-sink"))
+		"canyon":
+			value.wind = [22.0, 0.0]
+			value.turbulence = 6.0
+			value.transport.cloud_cover = 0.16
+			for index: int in 4:
+				primitives.append(WindLab.make_primitive("valley", world_size * Vector2(0.20 + index * 0.20, 0.63), Vector2(420, 160), 22.0, "canyon-corridor-" + str(index)))
+				primitives.append(WindLab.make_primitive("ridge", world_size * Vector2(0.15 + index * 0.22, 0.56), Vector2(190, 160), 24.0, "canyon-ridge-" + str(index)))
+		"archipelago":
+			value.wind = [18.0, 0.0]
+			value.transport.cloud_cover = 0.40
+			value.transport.humidity = 0.55
+			for index: int in 4:
+				primitives.append(WindLab.make_primitive("sea_breeze", world_size * Vector2(0.17 + index * 0.22, 0.76), Vector2(410, 190), 22.0, "island-breeze-" + str(index)))
+		"storm_front":
+			value.wind = [32.0, 0.0]
+			value.shear = [-28.0, 3.0]
+			value.turbulence = 18.0
+			value.transport.cloud_cover = 1.10
+			value.transport.humidity = 0.90
+			value.transport.cloud_depth_fraction = 0.48
+			for index: int in 4:
+				var gust: Dictionary = WindLab.make_primitive("gust", world_size * Vector2(0.10 + index * 0.23, 0.42), Vector2(440, world_size.y * 0.45), 50.0, "storm-gust-" + str(index))
+				gust.propagation = [34.0, 0.0]
+				gust.lifetime_ticks = 3600
+				gust.start_tick = index * 300
+				primitives.append(gust)
+			primitives.append(WindLab.make_primitive("downdraft", world_size * Vector2(0.61, 0.48), Vector2(200, world_size.y * 0.40), 42.0, "storm-sink"))
+		"stratos":
+			value.wind = [6.0, 0.0]
+			value.shear = [30.0, 0.0]
+			value.transport.cloud_cover = 0.65
+			value.transport.cloud_layer_fraction = 0.43
+			value.transport.cloud_depth_fraction = 0.18
+			for index: int in 4:
+				primitives.append(WindLab.make_primitive("thermal", world_size * Vector2(0.24 + 0.17 * sin(float(index)), 0.80 - index * 0.21), Vector2(230, world_size.y * 0.25), 55.0, "stratos-lift-" + str(index)))
+	return value
 
 
 static func _lab_config(value: Dictionary) -> Dictionary:
@@ -159,7 +254,7 @@ static func _lab_config(value: Dictionary) -> Dictionary:
 
 
 func _sample_lab(position: Vector2, seconds: float, start_usec: int) -> Dictionary:
-	# Aircraft elapsed semantic seconds are authoritative. The donor uses 30 Hz.
+	# The caller's shared semantic weather seconds are authoritative. The donor uses 30 Hz.
 	# Interpolate adjacent samples; never advance a second simulation clock.
 	var clock: float = seconds * WindLab.HZ
 	if not is_finite(clock) or clock > float(WindLab.MAX_TICK):
