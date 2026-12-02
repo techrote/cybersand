@@ -451,6 +451,78 @@ staged importer families and physical-device evaluation are not established by
 the local transport/probe fixtures.
 
 
+## 2 December follow-on: additional native file families, awaiting execution
+
+This is a separate follow-on after the transport/recovery checkpoint. It began
+as a qualification-only route and then received the narrow Art cancellation UI
+correction described below. It does not inherit the earlier hosted passes. The new
+[`ux_file_family_scenarios.mjs`](../../../tools/web/ux_file_family_scenarios.mjs)
+uses ordinary application controls, browser choosers, explicit staged-file
+confirmation and original browser downloads. Browser evaluation reads existing
+observations; it does not invoke an importer, validator, controller or World.
+
+| Family | Implemented qualification route | Deliberate limit |
+|---|---|---|
+| Material Audition | Reuse the complete existing material capability/edit/export/reset/draft/Apply sequence; send a digest-altered copy and then the original export through the staged inbox. Require original refusal to preserve the native profile and draft, then original explicit Apply acknowledgement. | The optional `importFile` seam changes only this test's transport; ordinary feature scenarios keep their original chooser. One admitted property and same-runtime profile only. |
+| Architecture | Inspect and approve one original native construction stage; download its session; refuse an altered plan digest; reopen the original through the staged inbox. Preserve actual native result evidence while requiring reopened stages to be unapproved historical records. | One representative stage/session; no automatic promotion of imported execution history and no all-plan claim. |
+| Strata | Export the original 128×80 Rear truss bay native-ID module; refuse a changed content digest; inspect the staged original and request the existing zero-write preview. Compare the Play observation and all three static decorative owners before/after. | Stops before placement approval. The inspector's exact file-byte digest and the plan's retained provenance digest are separate identities. PNG, other modules and physical dragging remain outside this route. |
+| Art | Perform one ordinary Direct JSON native draw; prepare the original redacted traffic archive; cancel through the original control; prepare again; observe no premature download; explicitly download it and retain its native receipt with no provider request. | Export-only. There is no browser Art file importer in this route; JSONL is not routed into another importer. A download event/file in apparatus custody is not an owner disk-durability guarantee. |
+
+The negative fixtures alter only a named digest in a copy of an actual exported
+document. The original downloaded bytes and both hashes are retained. No test
+replacement for the original parser or native validation is introduced.
+
+The source review identified a bounded Art UX gap: the existing
+`_cancel_traffic_export()` handled a prepared browser archive, but the visible
+**Cancel export** control was enabled only while `provider.export_active` was
+true. After preparation completed, that control and ordinary Stop could be
+disabled. The follow-on changes that one enablement condition so **Cancel
+export** remains available for the prepared copy, and adds a clear status in
+the existing cancellation branch explaining how to prepare again.
+
+The existing [provider contract](../../systems/workbench-art-providers.md#verified-closed-storage-in-the-mergedown-candidate)
+keeps these states separate. `art_provider.gd` validates the original journal,
+writes and verifies a separate export, then atomically publishes that export
+destination and clears `export_active`. The panel's prepared browser copy is
+then owned by the existing `_browser_export_ready` / `_browser_export_path`
+pair. Cancelling it removes only that copy and retires those fields; the
+original journal, native drawing receipt and provider result remain intact.
+Active-provider cancellation still uses the original `cancel_export()` path.
+Provider parsing, archive verification, atomic replacement and native model
+behavior are unchanged.
+
+The pending application scenario now requires an enabled ordinary Cancel
+control, its cancellation status, no browser download and unchanged native
+observations, followed by successful fresh preparation and explicit download
+with the original native audit receipt. It does not invoke the cancellation
+method through browser evaluation. These assertions are implemented, not yet
+executed.
+
+Before that Art UI correction, local syntax, module-import and whitespace checks
+passed, with the ten referenced production validator/adapter/storage files
+byte-identical to the current source HEAD during those checks. Original receipts are under
+`qualification/continuation-20261202/file-families-source-01/` and its separately
+numbered follow-up outside the source repository. These are source checks only.
+The focused route is now wired through the Python/JavaScript dispatcher and four
+Compatibility/Threaded × Chromium/Windows Firefox workflow cells. It retains
+the ordinary core interaction, console, navigation and warm-reload gates; core
+interaction cannot be skipped for this route. Windows uses the original
+bundled preview server, and each route has a bounded 1,800-second deadline. A
+fresh actual exported-application campaign is still required; **no browser or
+native family result is claimed here**.
+
+The local engine discovery for the Art follow-up found Godot
+`4.7.2.stable.official.ed1daf0bf`; this repository pins
+`4.7.stable.official.5b4e0cb0f`, and both required Linux extension paths remain
+unmaterialized Git LFS pointers in the local checkout. No native test was run
+with the wrong engine or missing binaries. The focused existing
+`test_art_storage_integrity.gd` control is now wired into the hosted build's
+pinned, materialized source project under its existing strict error-log gate to
+recheck provider cancellation during closed-file verification and byte-identical
+original audit retention. Its result is pending. It is a provider regression,
+separate from the new actual browser Cancel/prepare/download route.
+
+
 ## Disposition and selective adoption
 
 **PROMOTE candidate:** request-only download wording, explicit two-tab guidance,

@@ -800,7 +800,7 @@ func _process(_delta: float) -> void:
 	draw.disabled = executor.active or provider.active or capturing or remaining_turns != 0 \
 		or provider.export_active or provider.resume_active or conversation_apply_pending() or (wb.paint_editor != null and wb.paint_editor.busy())
 	export_button.disabled = not history_block_reason().is_empty()
-	export_cancel.disabled = not provider.export_active
+	export_cancel.disabled = not provider.export_active and not _browser_export_ready
 	conversation_button.disabled = provider.resume_active
 	var history_blocked := not history_block_reason().is_empty() or wb.paint_editor == null
 	undo_button.disabled = history_blocked or not wb.paint_editor.history_available("undo")
@@ -1209,6 +1209,8 @@ func _cancel_traffic_export() -> void:
 		_browser_export_path = ""
 		_browser_export_ready = false
 		export_button.text = "Save full JSONL…"
+		export_message = "Prepared browser download cancelled. The original Art session is unchanged; choose Save full JSONL to prepare it again."
+		_set_traffic_path(export_message)
 	if not provider.export_active: return
 	provider.cancel_export()
 	if not _browser_export_path.is_empty():

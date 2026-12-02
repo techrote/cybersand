@@ -17,6 +17,7 @@ on:
       - tools/requirements-build.txt
       - third_party/web-toolchain.lock.json
       - godot/scripts/web_platform.gd
+      - godot/scripts/art_batch_panel.gd
 
 permissions:
   contents: read
@@ -153,7 +154,7 @@ jobs:
         run: |
           source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
           "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$WEB_PROFILE" 2>&1 | tee build/web-ux-evidence/build.log
-      - name: Verify unchanged native checkpoint and shared focus contracts
+      - name: Verify native checkpoint, shared focus and original Art storage contracts
         if: matrix.profile == 'compat'
         run: |
           check_godot_log() {
@@ -175,6 +176,8 @@ jobs:
           check_godot_log build/web-ux-evidence/web-focus-input.log
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_synchronous_owner.gd 2>&1 | tee build/web-ux-evidence/web-synchronous-owner.log
           check_godot_log build/web-ux-evidence/web-synchronous-owner.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_art_storage_integrity.gd 2>&1 | tee build/web-ux-evidence/art-storage-integrity.log
+          check_godot_log build/web-ux-evidence/art-storage-integrity.log
       - name: Audit the closed payload and package the portable evaluator
         run: |
           if [ "$WEB_PROFILE" = threaded ]; then export_dir=build/web-threaded; else export_dir=build/web; fi
@@ -430,6 +433,109 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: web-ux-recovery-firefox-windows-${{ matrix.profile }}-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  native-workflows-chromium-linux:
+    needs: build
+    name: Native workflow (Chromium, ${{ matrix.profile }}, ${{ matrix.scenario }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scenario: [ux-file-families]
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      UX_SCENARIO: ${{ matrix.scenario }}
+      WEB_PROFILE: ${{ matrix.profile }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Chromium
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Exercise the original native workflow with the UX experiment enabled
+        run: |
+          mkdir -p evidence/delivery
+          cp downloaded/*.manifest.json evidence/delivery/
+          python3 -m zipfile -e "downloaded/CyberSand-Web-$WEB_PROFILE.zip" extracted
+          python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" \
+            --browser chromium --scenario "$UX_SCENARIO" --ux-lab --skip-native-probe \
+            --output "evidence/native-workflow-chromium-$WEB_PROFILE-$UX_SCENARIO" --timeout-seconds 1800 \
+            --observation-note 'Original core interaction, selected native workflow and ordinary warm reload. Original native commands, validators and storage remain authoritative; no owner-device acceptance.'
+      - name: Retain original workflow downloads, reports and partial failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-ux-native-workflow-chromium-${{ matrix.profile }}-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  native-workflows-firefox-windows:
+    needs: build
+    name: Native workflow (Firefox Windows, ${{ matrix.profile }}, ${{ matrix.scenario }})
+    runs-on: windows-2022
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scenario: [ux-file-families]
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      UX_SCENARIO: ${{ matrix.scenario }}
+      WEB_PROFILE: ${{ matrix.profile }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Exercise the original native workflow with the UX experiment enabled
+        run: |
+          New-Item -ItemType Directory -Force evidence/delivery | Out-Null
+          Copy-Item downloaded/*.manifest.json evidence/delivery/
+          python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --windows-preview --scenario $env:UX_SCENARIO --ux-lab --skip-native-probe --output "evidence/native-workflow-firefox-$env:WEB_PROFILE-$env:UX_SCENARIO" --timeout-seconds 1800 --observation-note 'Original core interaction, selected native workflow and ordinary warm reload through the bundled preview on hosted Windows. Original native commands, validators and storage remain authoritative; no physical owner acceptance.'
+      - name: Retain original workflow downloads, reports and partial failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-ux-native-workflow-firefox-windows-${{ matrix.profile }}-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
           path: evidence
           retention-days: 90
           compression-level: 0
