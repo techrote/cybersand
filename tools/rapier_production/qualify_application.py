@@ -19,6 +19,7 @@ import tarfile
 import tempfile
 import time
 import run_candidate_adversarial as admission
+import native_runtime
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/rapier_synthesis'))
 import qualify
@@ -63,7 +64,7 @@ def source_custody():
     return result
 
 
-def stage_project(destination, build):
+def stage_project(destination, build, native_build=None):
     raw = subprocess.check_output(['git', '-C', str(ROOT), 'archive', '--format=tar', 'HEAD', 'godot'])
     with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as archive:
         for member in archive.getmembers():
@@ -75,11 +76,13 @@ def stage_project(destination, build):
               else 'addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so')
     source = admission.git(ROOT, 'rev-parse', 'HEAD')
     retained = admission.committed_runtime(ROOT, ROOT / 'godot', source, native)
-    shutil.copy2(ROOT / 'godot' / native, project / native)
+    shutil.copy2(native_build['library'] if native_build else ROOT / 'godot' / native, project / native)
+    if native_build:
+        admission.require(admission.digest(project / native) == native_build['runtime_sha256'], 'Staged native candidate differs')
     selected = admission.committed_runtime(ROOT, ROOT / 'godot', source, build['runtime_path'])
     shutil.copy2(build['library'], project / build['runtime_path'])
     admission.require(admission.digest(project / build['runtime_path']) == build['runtime_sha256'], 'Staged backend differs')
-    return project, {'native': retained, 'retained_rapier': selected,
+    return project, {'native': native_build if native_build else retained, 'retained_native': retained, 'retained_rapier': selected,
                      'candidate_rapier': {'sha256': build['runtime_sha256'], 'size': build['runtime_size']}}
 
 
@@ -89,6 +92,7 @@ def main():
     parser.add_argument('--rapier-build', type=Path, required=True)
     parser.add_argument('--expected-build-source', required=True)
     parser.add_argument('--expected-source', required=True)
+    parser.add_argument('--native-build', type=Path, help='Source-exact candidate manifest; never replaces retained provenance')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--cases', help='Explicit subset; cannot qualify a distributable package')
     parser.add_argument('--wall-budget', type=float, default=3600)
@@ -115,7 +119,8 @@ def main():
         admission.require(args.wall_budget > 0, 'Wall budget must be positive')
         admission.require(admission.git(ROOT, 'rev-parse', 'HEAD') == args.expected_source, 'Unexpected application source')
         report['custody'] = source_custody()
-        report['native_source'] = qualify.native_sources()
+        native_build = native_runtime.verify(ROOT, args.native_build, 'windows' if os.name == 'nt' else 'linux') if args.native_build else None
+        report['native_source'] = native_build if native_build else qualify.native_sources()
         godot = args.godot.resolve(strict=True)
         report['runtime_admission'] = admission.verify_build(ROOT, args.rapier_build, args.expected_build_source, godot)
         report['engine'] = {'sha256': admission.digest(godot), 'version': subprocess.check_output([str(godot), '--version'], text=True).strip()}
@@ -124,7 +129,7 @@ def main():
         plan = [row for row in CASES if row[0] in selected]
         report['plan'] = plan; save()
         with tempfile.TemporaryDirectory(prefix='cybersand-production-app-') as temporary:
-            project, report['runtime'] = stage_project(Path(temporary), report['runtime_admission'])
+            project, report['runtime'] = stage_project(Path(temporary), report['runtime_admission'], native_build)
             initial = inventory(project); report['project_sha256'] = initial; save()
             base = [str(godot), '--headless', '--audio-driver', 'Dummy', '--path', str(project)]
             imported = execute('import', base + ['--editor', '--quit'])

@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Source-exact native candidate identity, separate from retained runtime custody."""
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+import sys
+import run_candidate_adversarial as admission
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools/ci'))
+import native_candidate_identity
+NAMES = {'linux': 'libcybersand_native.linux.x86_64.so', 'windows': 'cybersand_native.windows.x86_64.dll'}
+INPUTS = ['third_party/native-toolchain.lock.json', 'tools/build_pinned_godot_cpp.sh',
+          'tools/build_native_extension.sh', 'tools/build_native_extension_windows.sh',
+          'tools/requirements-build.txt', 'tools/toolchains/g++']
+
+
+def inputs(root, source):
+    return {p: admission.sha(admission.blob(root, source, p)) for p in INPUTS}
+
+
+def create(root, library, target, toolchain):
+    source, tree, sources = native_candidate_identity.source(root)
+    admission.require(library.name == NAMES[target], 'Native filename/platform mismatch')
+    magic = library.read_bytes()[:4]
+    admission.require(magic == b'\x7fELF' if target == 'linux' else magic[:2] == b'MZ', 'Native executable format mismatch')
+    admission.require(isinstance(toolchain, dict) and toolchain.get('compiler') and toolchain.get('godot_cpp_commit') == '101ae38034304346a46ea9ea84ae156d3e860496', 'Native build toolchain identity missing')
+    return {'schema': 'cybersand.rapier-production.native-candidate.v1', 'platform': target,
+            'source_commit': source, 'source_tree': tree, 'source_inputs': sources,
+            'build_inputs': inputs(root, source), 'artifact': library.name,
+            'sha256': admission.digest(library), 'size': library.stat().st_size, 'toolchain': toolchain,
+            'accepted_runtime_publication': False}
+
+
+def verify(root, manifest_path, target):
+    m = admission.strict_json(manifest_path)
+    admission.require(m.get('schema') == 'cybersand.rapier-production.native-candidate.v1' and m.get('platform') == target, 'Native manifest platform/schema mismatch')
+    source, tree, current = native_candidate_identity.source(root)
+    build = m.get('source_commit', '')
+    admission.require(bool(admission.SHA1.fullmatch(build)), 'Native build source must be exact')
+    admission.require(admission.git(root, 'rev-parse', build+'^{tree}') == m.get('source_tree'), 'Native build tree mismatch')
+    admission.require(m.get('source_inputs') == current, 'Native source input mismatch')
+    for relative, expected in current.items():
+        admission.require(admission.sha(admission.blob(root, build, relative).replace(b'\r\n', b'\n')) == expected, 'Native build source does not match declared inputs: '+relative)
+    admission.require(m.get('build_inputs') == inputs(root, build) == inputs(root, source), 'Native build tooling differs')
+    for relative, expected in m['build_inputs'].items():
+        admission.require(admission.digest(root / relative) == expected, 'Uncommitted native build input: '+relative)
+    admission.require(m.get('artifact') == NAMES[target], 'Unexpected native artifact name')
+    library = manifest_path.parent / m['artifact']
+    admission.require(admission.digest(library) == m.get('sha256') and library.stat().st_size == m.get('size') and library.stat().st_size > 1024, 'Native library hash/size mismatch')
+    toolchain = m.get('toolchain', {})
+    admission.require(isinstance(toolchain, dict) and toolchain.get('compiler') and toolchain.get('godot_cpp_commit') == '101ae38034304346a46ea9ea84ae156d3e860496', 'Native compiler/dependency identity absent')
+    return {'manifest': m, 'manifest_sha256': admission.digest(manifest_path), 'library': str(library),
+            'candidate_source': source, 'candidate_tree': tree, 'source_inputs_match': True,
+            'runtime_path': 'addons/cybersand_native/bin/'+library.name,
+            'runtime_sha256': m['sha256'], 'runtime_size': m['size'], 'accepted_runtime_publication': False}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--create', action='store_true')
+    p.add_argument('--manifest', type=Path, required=True)
+    p.add_argument('--library', type=Path)
+    p.add_argument('--platform', choices=NAMES, required=True)
+    p.add_argument('--toolchain', type=Path)
+    a = p.parse_args()
+    if a.create:
+        admission.require(a.library is not None and a.toolchain is not None and not a.manifest.exists(), 'Create requires new manifest, library and toolchain record')
+        record = create(ROOT, a.library, a.platform, admission.strict_json(a.toolchain))
+        a.manifest.write_text(json.dumps(record, indent=2, sort_keys=True)+'\n')
+    else:
+        record = verify(ROOT, a.manifest, a.platform)
+    print(json.dumps(record))
+
+
+if __name__ == '__main__': main()
