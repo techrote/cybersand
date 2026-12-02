@@ -117,7 +117,8 @@ int main(int argc,char** argv) {
             tick_seconds+=elapsed; visits+=latest.visited_cells;
             observed=std::max(observed,latest.worker_threads_observed);
             if(tick>duration*3U/4U) {late_seconds+=elapsed;late_visits+=latest.visited_cells;}
-            if(tick==64U||tick==256U||tick==1024U||tick==duration) {
+            if(tick==64U||tick==256U||tick==1024U||tick==4096U||
+               tick==8192U||tick==16384U||tick==duration) {
                 capture(world,recipe,output/("tick-"+std::to_string(tick)+".ppm"));
                 census(world,recipe,tick,latest);
             }

@@ -134,6 +134,11 @@ static func _grotto(edits: Array) -> void:
 		var y := int(row[1])
 		var width := int(row[2])
 		_soil_shelf(edits,x,y,width,24)
+		# Real underside humus funds hanging plants; the basalt supplies
+		# support while each holdfast consumes its own finite soil pocket.
+		for hanging: int in [width/3,2*width/3]:
+			_r(edits,x+hanging-14,y+46,29,4,56)
+			_seed(edits,x+hanging,y+50,193)
 		_deadwood(edits,x+18,y-5,72)
 		for offset: int in range(30,width-28,83):
 			_seed(edits,x+offset,y-9 if offset < 90 else y-1,185)

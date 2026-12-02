@@ -37,10 +37,11 @@ def digest(path: Path) -> str:
 
 
 def font(size: int):
-    for name in ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-                 "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"):
-        if Path(name).is_file():
+    for name in ("DejaVuSans.ttf", "LiberationSans-Regular.ttf"):
+        try:
             return ImageFont.truetype(name, size)
+        except OSError:
+            pass
     return ImageFont.load_default()
 
 
@@ -49,6 +50,8 @@ def main() -> None:
     ap.add_argument("--predecessor", type=Path, required=True)
     ap.add_argument("--successor", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--compaction-receipt", type=Path, action="append", default=[],
+                    help="verified lossless PPM-to-PNG receipt; repeat for multiple source folders")
     args = ap.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     manifest_path = args.successor / "source-inputs.json"
@@ -57,18 +60,52 @@ def main() -> None:
     if digest(binary) != manifest["binary_sha256"]:
         raise SystemExit("successor binary does not match its recorded source manifest")
     records = []
+    receipt_rows = []
+    receipt_records = []
+    for path in args.compaction_receipt:
+        body = json.loads(path.read_text())
+        rows = body if isinstance(body, list) else body.get("verified_lossless", [])
+        receipt_hash = digest(path)
+        name = "compaction-" + receipt_hash[:12] + ".json"
+        (args.output / name).write_bytes(path.read_bytes())
+        receipt_records.append({"file": name, "sha256": receipt_hash})
+        receipt_rows.extend((row, name) for row in rows)
+
+    def load_capture(folder: Path, name: str):
+        source = folder / (name + ".ppm")
+        if source.is_file():
+            return Image.open(source).convert("RGB"), {
+                "capture": source.name, "capture_format": "PPM",
+                "capture_sha256": digest(source), "original_ppm_sha256": digest(source),
+                "pixel_transform": "lossless RGB PPM to PNG"}
+        source = folder / (name + ".png")
+        if not source.is_file():
+            raise SystemExit("missing native capture: " + str(source))
+        image = Image.open(source).convert("RGB")
+        png_hash = digest(source)
+        rgb_hash = hashlib.sha256(image.tobytes()).hexdigest()
+        for row, receipt in receipt_rows:
+            retained = row.get("retained", row.get("png", ""))
+            original = row.get("original_sha256", row.get("ppm_sha256"))
+            pixels = row.get("pixel_sha256", row.get("rgb_sha256"))
+            if Path(retained).name != source.name or row.get("png_sha256") != png_hash:
+                continue
+            if not original or pixels != rgb_hash:
+                raise SystemExit("invalid native pixel receipt: " + str(source))
+            return image, {"capture": source.name, "capture_format": "PNG",
+                "capture_sha256": png_hash, "original_ppm_sha256": original,
+                "lossless_compaction_receipt": receipt,
+                "pixel_transform": "verified lossless PNG retained; original PPM hash preserved"}
+        raise SystemExit("PNG fallback requires a matching --compaction-receipt: " + str(source))
 
     def retain(folder: Path, source_name: str, output_name: str, ticks: int,
                authority: str) -> Image.Image:
-        source = folder / (source_name + ".ppm")
-        image = Image.open(source).convert("RGB")
+        image, origin = load_capture(folder, source_name)
         destination = args.output / (output_name + ".png")
         image.save(destination, optimize=True)
-        records.append({"image": destination.name, "capture": source.name,
-                        "capture_sha256": digest(source), "png_sha256": digest(destination),
+        records.append({**origin, "image": destination.name, "png_sha256": digest(destination),
                         "width": image.width, "height": image.height, "ticks": ticks,
-                        "source": authority, "projection": "native World::copy_rgba",
-                        "pixel_transform": "lossless RGB PPM to PNG"})
+                        "source": authority, "projection": "native World::copy_rgba"})
         return image
 
     contact = Image.new("RGB", (1536, 1048), (16, 20, 25))
@@ -123,8 +160,7 @@ def main() -> None:
     for slug, source in (("bracken", "fern-bracken"), ("bamboo", "bamboo-reed")):
         frames = []
         for tick in (0, 128, 512, 3072):
-            path = args.successor / f"{source}-{'start' if tick == 0 else tick}.ppm"
-            frame = Image.open(path).convert("RGB")
+            frame, _ = load_capture(args.successor, f"{source}-{'start' if tick == 0 else tick}")
             annotated = Image.new("RGB", (frame.width, frame.height + 30), (16, 20, 25))
             ImageDraw.Draw(annotated).text((8, 7), f"{source} | native tick {tick}",
                                           font=font(14), fill="white")
@@ -144,6 +180,7 @@ def main() -> None:
                   "comparison": "unchanged original seven fixture geometries and seed/resource placements",
                   "contact_sheet_transform": "nearest-neighbor preview; all full native RGB frames retained separately",
                   "animations": "four actual captured stages with tick labels; GIF palette is a display derivative",
+                  "lossless_compaction_receipts": receipt_records,
                   "records": records}
     (args.output / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
     print(args.output / "native-colony-comparison.png")
