@@ -1,0 +1,69 @@
+{
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "production": {
+    "pr": 863,
+    "head": "0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8",
+    "tree": "2a649a6823523e0743eca2b355d0cc820cda22ad",
+    "qualified_application": "42d238f01da84b87838061343f34aecb57c8c981",
+    "published_runtime": "f041acc599ef20703e899c8d0a70b0dff75dde1b",
+    "runs": [
+      {
+        "id": 46845567488,
+        "source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+        "conclusion": "success"
+      },
+      {
+        "id": 46849176866,
+        "source": "42d238f01da84b87838061343f34aecb57c8c981",
+        "conclusion": "success"
+      },
+      {
+        "id": 46849176820,
+        "source": "42d238f01da84b87838061343f34aecb57c8c981",
+        "conclusion": "failure"
+      },
+      {
+        "id": 46849176823,
+        "source": "42d238f01da84b87838061343f34aecb57c8c981",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "vehicles": [
+    {
+      "family": "PixelBoats",
+      "pr": 816,
+      "head": "e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6",
+      "application": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+      "run": 46567484613,
+      "conclusion": "success",
+      "merge_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "ahead": 18,
+      "behind": 174
+    },
+    {
+      "family": "PixelTanks",
+      "pr": 860,
+      "head": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+      "application": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+      "run": 46815591088,
+      "conclusion": "success",
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "ahead": 141,
+      "behind": 142
+    },
+    {
+      "family": "PixelFlyers",
+      "pr": 861,
+      "head": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "application": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "run": 46811760618,
+      "conclusion": "success",
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "ahead": 63,
+      "behind": 142
+    }
+  ],
+  "comparisons": "GitHub compare pinned production base to vehicle head; no merge performed",
+  "owner_acceptance": false
+}

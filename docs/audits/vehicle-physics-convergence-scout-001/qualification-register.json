@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "checks": 94,
+  "cases": {
+    "boats": 4,
+    "tanks": 6,
+    "flyers": 64,
+    "refusals": 16,
+    "bounds": 4
+  },
+  "failures": [],
+  "scope": "synthetic interface-level JavaScript reference; no Godot, Rapier, native World or vehicle execution",
+  "execution": "V8 functions from the same definitions serialized to vehicle_command_witness.mjs; no Node/Godot execution",
+  "engine_linux": "NOT-RUN",
+  "engine_windows": "NOT-RUN",
+  "native": "NOT-RUN",
+  "performance": "NOT-RUN",
+  "vehicle_migrations": "NOT-RUN",
+  "package": "NOT-RUN",
+  "physical_owner_acceptance": false
+}
