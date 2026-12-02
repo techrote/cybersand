@@ -180,15 +180,15 @@ class OptimizationCustody(unittest.TestCase):
     def test_repeated_or_disconnected_chain_refused(self):
         self.refuse([self.entry, self.entry])
 
-    def added_header(self):
-        name = "native/include/cybersand/megaflora_work_census.hpp"
+    def added_header(self, name="native/include/cybersand/megaflora_work_census.hpp",
+                     mission=optimization.MISSION):
         self.write(name, b"optional bounded diagnostic counters\n")
         commit = self.commit("new optional instrumentation input")
         entry = {**self.entry, "path": name, "source_commit": commit,
                  "from_lf_sha256": optimization.ABSENT,
                  "to_lf_sha256": guard.sha((self.root / name).read_bytes()),
-                 "record": "docs/audits/fixture-added-input.md"}
-        self.write(entry["record"], ("\n".join([optimization.MISSION, "Draft/HOLD", self.base,
+                 "record": "docs/audits/fixture-added-input.md", "mission": mission}
+        self.write(entry["record"], ("\n".join([mission, "Draft/HOLD", self.base,
             name, entry["from_lf_sha256"], entry["to_lf_sha256"], commit]) + "\n").encode())
         self.commit("bind new instrumentation input")
         return entry
@@ -209,6 +209,18 @@ class OptimizationCustody(unittest.TestCase):
         entry = self.added_header()
         self.refuse([self.entry, {**entry, "from_lf_sha256": "1" * 64}])
         self.refuse([self.entry, entry, entry])
+
+    def test_compact_cache_header_requires_exact_convergence_admission(self):
+        entry = self.added_header("native/include/cybersand/botanical_noop_cache.hpp",
+                                  optimization.CONVERGENCE_MISSION)
+        self.refuse()
+        value = self.check([self.entry, entry])
+        self.assertEqual(value["mission"], optimization.CONVERGENCE_MISSION)
+        self.assertIn(entry["path"], value["sources"])
+        self.refuse([self.entry, {**entry, "mission": optimization.MISSION}])
+        self.refuse([self.entry, {**entry, "from_lf_sha256": "1" * 64}])
+        self.write(entry["path"], b"unreviewed compact cache\n")
+        self.refuse([self.entry, entry])
 
 
 class WavePublicationBoundary(unittest.TestCase):

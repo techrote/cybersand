@@ -23,8 +23,9 @@ remain reachable and unchanged.
 | `native/src/world.cpp` | `b43fef382efd9a167336b853cdb821f1edc07ee2cc29aacf5516811351bdabc6` | `976d7f776f773c3059866b754f6048bd346e2cfc75355be05131daa3ae93b6a5` |
 | `native/include/cybersand/world.hpp` | `226c5c329c49fc3c11c29cc3136998e78484c5530d18382a4419b7c0282bf3ba` | `579c341dc5b996eb638b63bf14b62327705623d50f7a5dee8665ab37fa7e8b14` |
 
-The convergence route is restricted to these two World paths. Other botanical
-headers, descriptors, persistent carriers, catalogue outputs, and Wave source
+This first convergence checkpoint admits exactly these two World paths. The
+subsequent compact-frontier review separately admits its cache header and kernel
+call site. Descriptors, persistent carriers, catalogue outputs, and Wave source
 retain their existing exact-source requirements. The original mission label
 remains attached to every historical entry. A cumulative entry must name this
 mission in its committed review; a legacy entry cannot resume after the
