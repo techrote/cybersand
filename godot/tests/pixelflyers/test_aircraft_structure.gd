@@ -3,6 +3,7 @@ extends SceneTree
 const Structure = preload("res://scripts/pixelflyers/aircraft_structure.gd")
 const Bridge = preload("res://scripts/rapier_physics_bridge.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
+const Aircraft = preload("res://scripts/pixelflyers/catalogue.gd")
 var assertions: int = 0
 var failures: int = 0
 var host: Node2D
@@ -153,6 +154,73 @@ func test_actual_physics() -> void:
 		"individually finite inertias cannot overflow their accumulated property")
 
 
+
+func test_native_support_topology() -> void:
+	for model: String in Aircraft.ids():
+		var state: Dictionary = Aircraft.initial_state(model)
+		expect(not state.is_empty(), "catalogue with authored support configures: "+model)
+		if state.is_empty(): continue
+		var owner: RefCounted = Structure.new()
+		expect(owner.restore(state.structure).accepted, "native catalogue support restores: "+model)
+		var observed: Dictionary = owner.mechanical_state()
+		expect(bool(observed.get("support_topology",false)) and state.structure.version==2,
+			"fresh catalogue uses one authoritative version-two topology: "+model)
+		expect(is_equal_approx(float(observed.get("control_authority",-1)),1.0),"intact control authority retained: "+model)
+		expect(is_equal_approx(float(observed.propulsion_fraction),1.0),"intact propulsion retained: "+model)
+		for surface: Dictionary in observed.aerodynamic_surfaces:
+			expect(is_equal_approx(float(surface.supported_fraction),1.0) and is_equal_approx(float(surface.attached_fraction),1.0),
+				"intact supported and attached area retained: "+model+"/"+str(surface.id))
+	var state: Dictionary = Aircraft.initial_state("pxf_kestrel")
+	if state.is_empty(): return
+	var material: RefCounted = Structure.new()
+	expect(material.restore(state.structure).accepted,"Kestrel topology fixture restores")
+	var before: Dictionary = material.snapshot()
+	expect(material.remove_rect(Rect2i(12,13,1,1)).accepted,"actual one-cell linkage edit")
+	var after: Dictionary = material.mechanical_state()
+	var tail: Dictionary = after.aerodynamic_surfaces[1]
+	expect(tail.id=="tail" and is_equal_approx(float(tail.area_fraction),1.0) and bool(tail.root_connected),
+		"fully occupied supported tail survives linkage cut")
+	expect(not bool(tail.linkage_connected) and is_zero_approx(float(after.control_authority)) and after.component_count==1,
+		"materially connected aircraft loses actual control-chain continuity")
+	expect(after.mass<before.mass and not is_equal_approx(float(after.inertia),float(before.inertia)),
+		"single native cell removal updates mass and inertia")
+	var saved: Variant = JSON.parse_string(JSON.stringify(material.export_state()))
+	var reopened: RefCounted = Structure.new()
+	expect(reopened.restore(saved).accepted and is_zero_approx(float(reopened.mechanical_state().control_authority)),
+		"JSON reconstruction rederives lost control authority")
+	var invalid: Dictionary = saved.duplicate(true)
+	invalid.support.bindings[5*48+2] = 5*48+4
+	invalid.support.bindings[5*48+4] = 5*48+2
+	expect(not reopened.restore(invalid).accepted,"cyclic authored support refuses before replacement")
+	expect(reopened.snapshot().cells==material.snapshot().cells,"refused support restore retains native cells")
+	var legacy: Dictionary = state.structure.duplicate(true)
+	legacy.version = 1
+	legacy.erase("support")
+	for region: Dictionary in legacy.regions:
+		region.erase("root")
+		region.erase("linkage")
+	expect(reopened.restore(legacy).accepted and not reopened.mechanical_state().support_topology,
+		"version-one material snapshots retain historical occupancy semantics")
+	expect(material.restore(state.structure).accepted and material.remove_rect(Rect2i(8,12,1,1)).accepted,
+		"actual one-cell tail spar edit")
+	tail = material.mechanical_state().aerodynamic_surfaces[1]
+	expect(tail.area_fraction==1.0 and tail.attached_fraction==1.0 and is_equal_approx(float(tail.supported_fraction),11.0/40.0) and not bool(tail.root_connected),
+		"severed tail spar leaves only the eleven separately connected linkage cells supported")
+	expect(material.restore(state.structure).accepted and material.remove_rect(Rect2i(36,11,1,4)).accepted,
+		"sever actual propulsion attachment")
+	expect(is_zero_approx(float(material.mechanical_state().propulsion_fraction)),
+		"unadmitted disconnected engine cannot continue propelling parent")
+	var fragments: Array = material.extract_fragments(1,4)
+	expect(fragments.size()==1,"coherent detached engine admitted to one native owner")
+	if fragments.size()==1:
+		expect(fragments[0].export_state().version==2 and fragments[0].export_state().support.anchors.is_empty(),
+			"child does not regenerate missing parent support anchors")
+		expect(is_zero_approx(float(fragments[0].mechanical_state().propulsion_fraction)),
+			"detached engine remains unavailable after ownership transfer")
+		expect(absf(float(fragments[0].snapshot().mass_balance_error))<0.000001 and
+			absf(float(material.snapshot().mass_balance_error))<0.000001,"native fragment and parent ledgers remain balanced")
+	metrics["native_support_topology"] = {"catalogue_count":Aircraft.ids().size(),"linkage_cut_cells":1,"spar_cut_cells":1,"spar_cut_supported_cells":tail.supported_cells,"spar_cut_authored_cells":tail.authored_cells}
+
 func test_fragment_momentum() -> void:
 	var structure: RefCounted = fixture()
 	expect(structure.remove_rect(Rect2i(10, 0, 1, 20)).accepted, "cut structural connection")
@@ -265,6 +333,7 @@ func run() -> void:
 	host = Node2D.new()
 	root.add_child(host)
 	test_value_lifecycle()
+	test_native_support_topology()
 	test_actual_physics()
 	test_fragment_momentum()
 	test_material_flight_consequence()

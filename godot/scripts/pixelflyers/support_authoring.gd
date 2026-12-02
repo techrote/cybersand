@@ -44,8 +44,8 @@ static func catalogue(size: Vector2i, cells: PackedByteArray, regions: Array) ->
 			for x: int in [12,32]: _line(roles,cells,size,Vector2i(x,12),Vector2i(x,19),RIB)
 		# This cell chain is separate from the spar; surrounding skin cannot
 		# restore control after a cell in the linkage has been removed.
-		for y: int in range(6,13): _link(roles,bindings,cells,size,Vector2i(4,y),Vector2i(4,y+1))
-		for x: int in range(4,23): _link(roles,bindings,cells,size,Vector2i(x,13),Vector2i(x+1,13))
+		for y: int in range(6,13): _link(roles,bindings,cells,size,Vector2i(2,y),Vector2i(2,y+1))
+		for x: int in range(2,23): _link(roles,bindings,cells,size,Vector2i(x,13),Vector2i(x+1,13))
 		_link(roles,bindings,cells,size,Vector2i(23,13),anchor)
 	for region: Dictionary in regions:
 		if str(region.get("kind","")) != "propulsion": continue
@@ -69,7 +69,7 @@ static func catalogue(size: Vector2i, cells: PackedByteArray, regions: Array) ->
 		var linkage := -1
 		if str(region.get("id","")) == "tail":
 			root = 12*size.x+3
-			linkage = 6*size.x+4
+			linkage = 6*size.x+2
 		definitions.append({"id":str(region.id),"root":root,"linkage":linkage})
 	return {"roles":roles,"bindings":bindings,"anchors":[anchor.y*size.x+anchor.x],"regions":definitions}
 
