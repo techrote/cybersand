@@ -40,6 +40,7 @@ CASES = [
     ('membership', 'test_rapier_production_membership.gd', 'RAPIER_PRODUCTION_MEMBERSHIP', False),
     ('native-property-frontier', 'test_rapier_native_property_frontier.gd', 'RAPIER_NATIVE_PROPERTY_FRONTIER', False),
     ('native-roster-admission', 'test_rapier_native_roster_admission.gd', 'RAPIER_NATIVE_ROSTER_ADMISSION', False),
+    ('native-space-authority', 'test_rapier_native_space_authority.gd', 'RAPIER_NATIVE_SPACE_AUTHORITY', False),
     ('mass-publication', 'test_rapier_mass_publication.gd', 'RAPIER_MASS_PUBLICATION', False),
     ('production-evaluator', 'test_rapier_production_evaluator.gd', 'RAPIER_PRODUCTION_EVALUATOR_TEST', False),
     ('collision-evaluator', 'test_rapier_collision_bench.gd', 'RAPIER_COLLISION_BENCH', False),
