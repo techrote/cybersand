@@ -236,6 +236,27 @@ checks both actual feet above their mounts, low-power extension and retraction,
 reciprocal momentum, loaded support behavior and the combined native cargo
 operation. Loaded stability on every Quarry slope is a separate qualification.
 
+The full 4096 × 1024 authored Quarry now has a complete upper-bank work witness:
+approach from x220 to x340, deploy supports, excavate 48 existing Sand cells,
+raise the mouth by about 66 cells, retract the supports, and carry the load more
+than 200 cells to the clear receiving pad at x130. Loaded semantic continuation
+preserves every cargo material/state/temperature tuple. Deposition restores the
+original 39,943-cell native Sand total. The supported excavator then reels an
+independent Scout from about 125 to 85 cells separation, releases the tether,
+and retires that empty peer through the ordinary fleet API. The
+[Quarry work qualification](../research/pixeltanks-mechanogenesis-001/gamma-quarry-qualification.json)
+records the source, finite effort, exact material receipts, stages and operating
+recipe. The fixture can write existing-format continuations for actual graphical
+inspection through `CYBERSAND_QUARRY_SAVE_PREFIX`.
+
+This completed transport uses the level upper lane. Earlier 12.5% descent-face
+return attempts pitched and stalled with 26–60 carried cells, including a
+compact boom, slower support retraction and cautious drive. Those failed grade
+attempts retained native custody and are preserved in the same receipt. An
+initial receiving target at x100 also met the existing depot shed; x130 clears
+its physical roof and supports while retaining the greater-than-200-cell haul
+requirement. Neither obstacle was erased or bypassed by a body-pose edit.
+
 ## Attachments and unusual manoeuvres
 
 The small socket contract requires sockets within two cells, a live independent
