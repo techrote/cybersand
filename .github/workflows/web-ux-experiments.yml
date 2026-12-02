@@ -57,6 +57,8 @@ jobs:
           paths = [*Path('tools/web').glob('ux_*.mjs'), *Path('tools/web').glob('ux_*.css'),
                    *Path('tools/web').glob('test_ux*.mjs'),
                    Path('tools/web/browser_shell.py'), Path('tools/web/audit_static_deployment.py'),
+                   Path('tools/web/resident_offline_scenario.mjs'),
+                   Path('tools/web/test_resident_offline.mjs'), Path('tools/web/test_resident_offline_browser.mjs'),
                    Path('godot/scripts/web_platform.gd'), Path('godot/scripts/web_persistent_storage.gd'),
                    Path('.github/workflows/web-ux-experiments.yml')]
           receipt = {'schema': 'cybersand-web-ux-contract-source-v1',
@@ -69,6 +71,7 @@ jobs:
           Path('evidence/source/receipt.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
           PY
           cp tools/web/ux_*.mjs tools/web/ux_*.css tools/web/test_ux*.mjs evidence/source/
+          cp tools/web/resident_offline_scenario.mjs tools/web/test_resident_offline*.mjs evidence/source/
       - name: Prepare pinned Node runtime
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -85,7 +88,7 @@ jobs:
           python3 -m unittest discover -s tools/web -p 'test_*.py' -v 2>&1 | tee evidence/python-contracts.log
       - name: Verify explicit presentation and transport unit contracts
         run: |
-          node --test tools/web/test_ux_lab.mjs tools/web/test_ux_display_input.mjs tools/web/test_ux_files.mjs tools/web/test_ux_offline_share.mjs 2>&1 | tee evidence/javascript-contracts.log
+          node --test tools/web/test_ux_lab.mjs tools/web/test_ux_display_input.mjs tools/web/test_ux_files.mjs tools/web/test_ux_offline_share.mjs tools/web/test_resident_offline.mjs 2>&1 | tee evidence/javascript-contracts.log
       - name: Exercise generated laboratory shell and launch refusal
         run: node tools/web/test_ux_lab_dom.mjs --browser "$UX_BROWSER" --output evidence/ux-shell
       - name: Exercise display, focus, pointer and bounded touch
@@ -96,6 +99,8 @@ jobs:
         run: node tools/web/test_ux_files_browser.mjs --browser "$UX_BROWSER" --output evidence/ux-files
       - name: Exercise presentation sharing and real cache-controller refusal
         run: node tools/web/test_ux_offline_share_dom.mjs --browser "$UX_BROWSER" --output evidence/ux-offline-share
+      - name: Exercise bounded resident-session HTTP controls in a labelled browser fixture
+        run: node tools/web/test_resident_offline_browser.mjs --browser "$UX_BROWSER" --output evidence/resident-offline-helper
       - name: Retain original contract outcomes and exact harness sources
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -447,7 +452,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        scenario: [ux-file-families]
+        scenario: [ux-file-families, resident-offline]
         profile: [compat, threaded]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
@@ -499,7 +504,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        scenario: [ux-file-families]
+        scenario: [ux-file-families, resident-offline]
         profile: [compat, threaded]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'

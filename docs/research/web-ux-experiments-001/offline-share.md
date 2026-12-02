@@ -28,6 +28,7 @@ ownership, the ordinary launcher or accepted main.
 | Generic PWA export toggle or cache-first fallback | REJECT | It supplies no qualified whole-version admission or invalidation contract for this application. |
 | Immutable, fully verified PWA installation | LAB proposal only | No installer, manifest, service worker or offline browser cache is shipped by this experiment. |
 | Context-routing gate for native offline qualification | REJECT gate; LAB counterexample retained | Chromium can omit a followed redirect from automation events and falsely attribute the final response to the permitted origin. No application or offline claim is based on this apparatus. |
+| Already-loaded session under browser offline emulation | LAB qualification candidate | Bounded helpers pass both browsers; the separate native Workbench route still needs exact-source application execution. No cold offline or OS-disconnection claim. |
 
 These are selective-adoption recommendations, not mainline promotions or
 owner-device acceptance.
@@ -813,3 +814,75 @@ the strengthened Python helper SHA-256 is
 `a68962d41f0cf498dbddefd8275f6f4c8f5505a559f737beda6e8bf21b92e11f`.
 No local C# compiler or Windows PowerShell runtime was available. The transport
 correction therefore remains pending fresh actual hosted Windows execution.
+
+### Bounded resident-session experiment
+
+[`resident_offline_scenario.mjs`](../../../tools/web/resident_offline_scenario.mjs)
+provides a narrower qualification route after the ordinary native Workbench
+roundtrip. It compares the complete browser-fetched release identity with the
+runner's already verified identity, then requests `context.setOffline(true)`.
+A unique same-origin, no-store HTTP request must actually reject, emit an
+observed request failure and finish without its timeout firing while the browser
+reports offline. This is a browser emulation control; it makes no assertion that
+the operating system or every network protocol has been disconnected.
+
+The new native route uses ordinary New blank, trusted mouse paint, Play/Pause
+and Download start controls. It requires the observed native generation,
+revision, render submission, tick and pause transitions, retains the original
+download bytes, and never injects native commands or substitutes a validator.
+The exported file is labelled an authored start, not an evolved native
+checkpoint or a durable owner-disk save. A `finally` scope restores the context
+online even if an operation fails. The passing route must then fetch the same
+complete identity and the same response bytes without reloading the session.
+It does not qualify a cold offline launch, installed PWA, cache eviction,
+physical network disconnection or browser restart.
+
+The deliberate HTTP failure is preserved in the report. Chromium's observed
+resource error is classified only with its exact unique probe URL, known
+transport-error text, phase and successful failure-control receipt. The ordinary
+error gate still rejects any unrelated error. Firefox's helper run returned
+`NS_ERROR_OFFLINE` and no console error. The dispatcher must retain console
+locations and the exact predicate; a generic offline-error exclusion is not
+part of this experiment.
+
+At 03:19 UTC on 2026-12-02, fresh pinned Chromium 141.0.7390.37 and Firefox
+142.0.1 helper fixtures each passed **13/13**, with no page exceptions. They used
+only owned loopback HTML/JSON and explicitly synthetic Blob bytes. Controls
+covered a positive online request, the fresh offline request's absence from the
+server, resident fixture editing/download, online identity restoration, changed
+served-identity detection and cleanup after an injected callback failure. They
+did **not** execute CyberSand, Godot or a native World. The six pure controls also
+passed, including entry/restoration failures and exact console classification.
+
+Evidence is retained under `../qualification/2026-12-02/` in
+`resident-offline-chromium-01`, `resident-offline-firefox-01` and
+`resident-offline-pure-01`. The original browser report SHA-256 values are
+`91664f4577cd377d82225babf433ce2f98ae3ecc8e46a34ad97b6dd33a40c2a1`
+and `ce1cc298ed23282872da03849cdaf3a0f6890ac1f9f72088c2c27803a91bc9c6`.
+The module SHA-256 at these controls is
+`5db48448d42a78061e6dc10120fdbadc09adca27671ed376441c1ed9eb14d5fe`,
+the browser helper fixture is
+`739e54bcba178a83f2a1c6b946f773c3d6026eb4ec6bc15bd557d28ced2386f1`,
+and the pure controls are
+`97cd6ab1b3ba6aa879c0b520dd4ff72d5527e7cb08bdf021f79892050339f65d`.
+Actual native execution and current evaluator identity remain a separate gate.
+
+Independent display-lane review added three native-route guards before its
+integration: require a fresh observation after pointer release together with
+Workbench readiness; refuse any clipped/non-Fit canvas, open browser tools or
+noncanvas topmost hit target; and preserve both causes if an operation and
+online restoration fail. The revised helper and pure controls were replayed at
+03:25 UTC in fresh `resident-offline-{chromium,firefox,pure}-02` directories:
+**13/13** in each browser and **6/6** pure controls. The first-run receipts above
+remain bound to their original bytes. The revised module SHA-256 is
+`6b62a500fe3b4a105779cbabc0c07e03355f5af2e830925444a54502df1056a2`,
+the revised pure controls are
+`f751db78c2111ad0559a9b27ec69a440db4dc16d32aa7cd0cc23e36de25e2328`,
+and the browser helper fixture is unchanged. These synthetic replays qualify
+the helper lifecycle at the revised source; the added native readiness and
+canvas preconditions still need the actual application route.
+The revised original browser report hashes are
+`65e7a24d97251bed11b4e39f9e1149e0b4e5deb197e697d7c499bbdca707b4dc`
+(Chromium) and
+`f36c7f38da5316b3d3cc00232033803cbc50f0e4e96beda9df090d38c68bb712`
+(Firefox).
