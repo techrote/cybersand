@@ -5,7 +5,7 @@ document-kind: guide
 scope: MEGAFLORA-002 integrated morphology, authored landscapes and Draft/HOLD qualification boundaries
 canonical-for: [megaflora002-mission]
 last-reviewed: 2026-12-02
-related-documents: [mission.md, botanical-renaissance-atlas.md, botanical-renaissance-woody.md, botanical-renaissance-colonies.md, botanical-renaissance-fungi.md, botanical-renaissance-owner.md]
+related-documents: [mission.md, botanical-renaissance-atlas.md, botanical-renaissance-woody.md, botanical-renaissance-colonies.md, botanical-renaissance-fungi.md, botanical-renaissance-owner.md, botanical-renaissance-performance.md]
 ---
 
 # Botanical Renaissance — MEGAFLORA-002
@@ -109,6 +109,14 @@ Tropical Megaforest. Fungal Undercity reaches 166,479. Their retained final
 samples rest. Prehistoric Understory remains active at 16,384 ticks. These
 native landscape renders are distinct from actual application screenshots.
 
+The exact [8192×1024 native megatransect](images/megaflora002-principal/README.md)
+reaches 354,445 botanical cells at 16,384 ticks, preserving Water quantity
+19,702,320 at all seven recorded checkpoints. Its final 178 active blocks
+make continuing work explicit. The recovery nursery reaches 50,250 cells at
+8,192 ticks and also remains active; its capture records establishment without
+injected damage. Complete local Workbench growth windows have been captured
+for all thirteen scenes across separately identified development runs.
+
 The ordinary Materials Lab route selects each scene's botanical material and
 one-cell brush. Real Setup validation exposed legacy start-file fields that
 differ from editor selection; providers now preserve that contract. Woody
@@ -160,6 +168,12 @@ Controlled performance separates active growth from mature rest, verifies
 compiler and apparatus equivalence, and retains unsuccessful windows.
 Concurrent gallery timings are not benchmark gains. The inherited
 **94.3084% sparse-rest result remains below the unchanged 95% criterion**.
+The [registered performance report](botanical-renaissance-performance.md)
+retains three additional campaigns. Candidate `e098bbf6` passes its registered
+numeric and identity gates on its Intel runner, while the preceding
+`edb56fd8` campaign records a 93.3524% active-liquid result on an AMD runner
+using the same benchmark binary. That cross-run difference remains unresolved;
+the passing campaign does not erase either negative observation.
 Exact live-state continuation with **Wave Flow remains unqualified**. Neither
 botanical dormancy nor hosted compilation resolves these limits or substitutes
 for physical Windows acceptance.

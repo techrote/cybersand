@@ -389,3 +389,41 @@ tick intervals; animation durations do not represent measured execution time.
 These native images are not presented as
 application screenshots. Workbench graphical operation and hosted Windows
 compilation are qualified separately by the principal mission.
+
+## Actual Workbench development capture
+
+The [before/after contact sheet](images/megaflora002-woody/application/woody-workbench-contact.png)
+contains three real ordinary Workbench runs, with all six full-resolution
+1600×900 screenshots retained. The application suite passes **647 checks** for
+these selected scenes, all 31 native species endpoints, authored paint,
+undo/redo and authored-start save/reopen. Scene installation asserts the exact
+declared extent, and Play retains its native World. This is a **partial three
+of thirteen scene development run**, using local Godot 4.7.2, GCC 14 and Linux
+llvmpipe; it does not establish pinned hosted or physical Windows acceptance.
+
+| Scene and full application frame | Actual extent | Actual ticks | Living cells, before → after | Play seconds |
+| --- | --- | ---: | ---: | ---: |
+| [Redwood Forest](images/megaflora002-woody/application/megaflora002-redwood-forest.png) | 2048×1024 | 4,096 | 28 → 134,752 | 431.885 |
+| [Temperate Woodland](images/megaflora002-woody/application/megaflora002-temperate-woodland.png) | 1024×1024 | 4,102 | 15 → 70,553 | 249.318 |
+| [Tropical Megaforest](images/megaflora002-woody/application/megaflora002-tropical-megaforest.png) | 2048×1024 | 4,096 | 36 → 171,623 | 461.474 |
+
+The [source and frame receipt](images/megaflora002-woody/application/provenance.json)
+binds native runtime `90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6`,
+original development build inputs and exact application scripts. Runtime and
+scripts remained unchanged during the process. The complete log and native
+readback are retained beside the images. Temperate Play overshoots its 4,096
+minimum by six ticks; its row reports the observed window.
+
+These captures expose substantial boles, root systems and understory, alongside
+thin upper Redwood and Spire leaders and unfinished crowns. They show young
+4,096-tick environments; the native 16,384–32,768-tick landscape renders above
+remain separate. Software frame medians were 456.433, 295.817 and 283.045 ms,
+respectively, under concurrent development workloads. These observations are
+not controlled performance comparisons or a smooth-interaction claim.
+
+The [original 240-second timeout](images/megaflora002-woody/application/retained-240s-timeout/application-readback.json)
+remains retained: Redwood reached 2,758 of 4,096 ticks in 240.289 seconds.
+The successor capture then used its declared 600-second woody watchdog while
+preserving the full tick target. Completing that longer bounded window does
+not erase the earlier timeout or clear the unchanged 95% material-performance
+gate.

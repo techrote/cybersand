@@ -264,7 +264,25 @@ structural support around the root pocket matters. The four Workbench habitats
 already retain supporting Wood above their pockets; their frozen recipes were
 not changed by this diagnostic correction.
 
+The [principal native atlas](images/megaflora002-principal/README.md) adds the
+exact 8192×1024 megatransect at 16,384 ticks and 1024×512 recovery nursery at
+8,192 ticks. They contain 354,445 and 50,250 botanical cells respectively,
+retain exact Water at every capture checkpoint, and both remain active at
+the end of those windows. Their separate fresh-source ledger preserves the
+short competitive Oak, sparse upper giant-tree leaders and other visual
+limitations as observed.
+
 ## Reproduction and use
+
+The [actual Workbench gallery](images/megaflora002-colonies/workbench/README.md)
+retains six full-resolution screenshots, source/runtime receipts and native
+publication witnesses for the understory, wetland and shoreline starts.
+The local Linux / Godot 4.7.2 software-rendered run passes 789 checks and
+completes the full 2,048-tick Play target for each scene. It is separate from
+the longer native captures above and from the pinned hosted qualification.
+The young woody crowns and artificial retained stream columns remain visible
+in that evidence; no mature-canopy or natural submerged-forest claim follows
+from an application screenshot alone.
 
 Use the ordinary Development Workbench Materials Lab scene selector for the
 four named starts. Their selected material and one-cell brush are already set.
