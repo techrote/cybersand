@@ -310,6 +310,9 @@ void csv_header(std::ostream&out){
  for(const auto name:kNativeWorkProfileColumns)out<<",work_"<<name;
  for(unsigned i=0;i<SchedulerGeometry::kPhaseCount;++i)out<<",work_phase_"<<i<<"_execute_ns";
 #endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+ out<<",botanical_cache_hits,botanical_cache_certifications,botanical_cache_invalidated_slots";
+#endif
  out<<'\n';
 }
 void csv_row(std::ostream&out,const TickStats&s,std::uint64_t ns){
@@ -318,6 +321,9 @@ void csv_row(std::ostream&out,const TickStats&s,std::uint64_t ns){
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
  for(const auto value:s.native_work.values())out<<','<<value;
  for(const auto value:s.native_work.phase_execute_ns)out<<','<<value;
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+ out<<','<<s.botanical_cache_hits<<','<<s.botanical_cache_certifications<<','<<s.botanical_cache_invalidated_slots;
 #endif
  out<<'\n';
 }

@@ -212,6 +212,7 @@ struct World::PressureChunk {
         if (dormant) rest_certificate.resize(count);
     }
     std::vector<Cell> cells;
+
     std::vector<std::int32_t> head;
     std::vector<std::uint32_t> visit;
     std::vector<std::int32_t> base_head;
@@ -238,12 +239,22 @@ struct World::Chunk {
                 Cell::for_material(Material::Empty)),
           activity_blocks_per_axis((size + activity_block_size - 1) / activity_block_size),
           activity_blocks(static_cast<std::size_t>(activity_blocks_per_axis) *
-                          static_cast<std::size_t>(activity_blocks_per_axis)) {}
+                          static_cast<std::size_t>(activity_blocks_per_axis)) {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        botanical_noop.resize(cells.size(), 0);
+#endif
+    }
 
     // Eight-byte PrecisionStorage hot cell: material ID, two material-specific
     // registers (including 16-bit state_a), and update epoch. Temperature remains an optional
     // structure-of-arrays field rather than consuming every resident cell.
     std::vector<Cell> cells;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    // Derived, disposable research cache. Bytes permit independent same-phase
+    // source writes without shared packed-word read/modify/write races.
+    std::vector<std::uint8_t> botanical_noop;
+    bool botanical_cache_populated = false;
+#endif
     std::unique_ptr<std::vector<std::int16_t>> temperatures;
     std::unique_ptr<PressureChunk> pressure;
     std::unique_ptr<WaveChunk> wave;
@@ -331,6 +342,9 @@ struct World::KernelReadCursor {
 
 struct World::JobEffects {
     quantity_ledger_detail::JobDelta quantity{};
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    std::uint64_t botanical_cache_hits = 0, botanical_cache_certifications = 0;
+#endif
     struct ChunkEffect {
         ChunkCoord chunk;
         std::int32_t minimum_x = 0;
@@ -465,6 +479,9 @@ struct World::JobEffects {
     }
 
     void reset() noexcept {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        botanical_cache_hits = botanical_cache_certifications = 0;
+#endif
         quantity = {};
         inertial = {};
         pf_overfill_converted = 0;
@@ -2116,6 +2133,11 @@ void World::mark_cell_dirty(Chunk& chunk, std::int32_t local_x, std::int32_t loc
 
 void World::wake_cell_neighborhood(std::int64_t x, std::int64_t y,
                                    bool reconcile_discovery) {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    // Direct authoring, state/temperature edits, serial moves and mask changes
+    // already publish here. Phased effects are invalidated in their merge.
+    invalidate_botanical_noops(x, y, x, y);
+#endif
     const auto centre = address(x, y);
     const auto block_x = centre.local_x / config_.activity_block_size;
     const auto block_y = centre.local_y / config_.activity_block_size;
@@ -3052,6 +3074,9 @@ void World::clear() {
     completed_tick_index_ = 0;
     applied_core_region_.reset();
     update_epoch_ = 0;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    botanical_cache_ever_populated_ = false;
+#endif
     tick_in_progress_ = false;
     tick_chunk_allocations_ = 0;
     tick_temperature_field_allocations_ = 0;
@@ -3605,7 +3630,11 @@ bool World::update_water_cellular_yield(std::int64_t x, std::int64_t y, JobEffec
 
 bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                                std::int64_t x, std::int64_t y,
-                               JobEffects* effects, const KernelReadCursor& cursor) {
+                               JobEffects* effects, const KernelReadCursor& cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+                               , bool* botanical_write_attempted
+#endif
+                               ) {
     if (pressure_ != nullptr && source_material != Material::Water &&
         MaterialRules::descriptor(source_material).state == MaterialState::Liquid) {
         auto& work = effects != nullptr && effects->pressure_work != nullptr
@@ -3716,6 +3745,9 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
 
     const auto write_kernel_cell = [&](std::int64_t wx, std::int64_t wy, Material product,
         std::uint16_t a, std::uint8_t b, JobEffects* job) {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        if (botanical_write_attempted != nullptr) *botanical_write_attempted = true;
+#endif
         return write_cell(wx, wy, product, a, b, job, false, false,
             {QuantityKind::KernelConversion, quantity_kernel_rule(kernel)});
     };
@@ -4445,6 +4477,70 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
     }
 }
 
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+void World::invalidate_botanical_noops(std::int64_t min_x, std::int64_t min_y,
+                                      std::int64_t max_x, std::int64_t max_y) noexcept {
+    if (!botanical_cache_ever_populated_) return;
+    // Expand the published mutation by the botanical read radius, including
+    // neighbouring storage chunks. No worker calls this shared invalidation.
+    if (min_x != std::numeric_limits<std::int64_t>::min()) --min_x;
+    if (min_y != std::numeric_limits<std::int64_t>::min()) --min_y;
+    if (max_x != std::numeric_limits<std::int64_t>::max()) ++max_x;
+    if (max_y != std::numeric_limits<std::int64_t>::max()) ++max_y;
+    const auto first = address(min_x, min_y), last = address(max_x, max_y);
+    for (auto cy = first.chunk.y; cy <= last.chunk.y; ++cy) {
+        for (auto cx = first.chunk.x; cx <= last.chunk.x; ++cx) {
+            auto* chunk = find_chunk({cx, cy});
+            if (chunk == nullptr || !chunk->botanical_cache_populated) continue;
+            const auto left = cx == first.chunk.x ? first.local_x : 0;
+            const auto right = cx == last.chunk.x ? last.local_x : config_.chunk_size - 1;
+            const auto top = cy == first.chunk.y ? first.local_y : 0;
+            const auto bottom = cy == last.chunk.y ? last.local_y : config_.chunk_size - 1;
+            for (auto y = top; y <= bottom; ++y) {
+                const auto begin = static_cast<std::size_t>(y) * static_cast<std::size_t>(config_.chunk_size) +
+                    static_cast<std::size_t>(left);
+                const auto count = static_cast<std::size_t>(right - left + 1);
+                std::fill_n(chunk->botanical_noop.begin() + static_cast<std::ptrdiff_t>(begin), count, 0);
+                botanical_cache_invalidated_slots_ += count;
+            }
+        }
+    }
+}
+
+bool World::botanical_cache_clean(const Address& source, const JobEffects* effects) const noexcept {
+    if (effects == nullptr) return true; // Serial writes invalidate immediately.
+    // Earlier writes in THIS job have not reached the coordinator. They must
+    // veto a hit now, not only at the later phase barrier. Bounding boxes can
+    // conservatively veto untouched cells; they cannot miss a recorded write.
+    for (std::size_t i = 0; i < effects->chunk_count; ++i) {
+        const auto& dirty = effects->chunks[i];
+        const auto dx = dirty.chunk.x - source.chunk.x;
+        const auto dy = dirty.chunk.y - source.chunk.y;
+        if (dx < -1 || dx > 1 || dy < -1 || dy > 1) continue;
+        const auto left = dx * config_.chunk_size + dirty.minimum_x;
+        const auto right = dx * config_.chunk_size + dirty.maximum_x;
+        const auto top = dy * config_.chunk_size + dirty.minimum_y;
+        const auto bottom = dy * config_.chunk_size + dirty.maximum_y;
+        if (source.local_x + 1 >= left && source.local_x - 1 <= right &&
+            source.local_y + 1 >= top && source.local_y - 1 <= bottom) return false;
+    }
+    return true;
+}
+
+bool World::botanical_cacheable(const KernelReadCursor& cursor, Material material) const noexcept {
+    // Aquatic displacement also depends on prepared destination/temperature
+    // storage. Leave that family on the literal kernel in this first experiment.
+    if (megaflora::is_aquatic(material) || material == Material::MarshReed ||
+        MaterialRules::has_pair_reactions(material)) return false;
+    for (const auto offset : kMooreNeighbours) {
+        const auto neighbour = cursor.visible(cursor.source_x + offset.x, cursor.source_y + offset.y);
+        if (is_hot(neighbour) || neighbour == Material::Acid || neighbour == Material::ToxicSludge)
+            return false; // Hot/chemical no-ops retain a future temporal opportunity.
+    }
+    return true;
+}
+#endif
+
 bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     const auto source_address = address(x, y);
     auto* source_chunk = find_chunk(source_address.chunk);
@@ -4460,7 +4556,38 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     if (transient_obstacle_at(x, y) != 0U) return false;
     const auto& definition = MaterialRules::descriptor(material);
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
-    const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    const bool botanical = definition.kernel == RuleKernel::Megaflora;
+    auto& certificate = source_chunk->botanical_noop[source_address.index];
+    if (botanical && certificate != 0 && botanical_cache_clean(source_address, effects)) {
+#if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
+        bool attempted = false;
+        if (update_rule_kernel(definition.kernel, material, x, y, effects, cursor, &attempted) ||
+            attempted || !botanical_cacheable(cursor, material)) std::terminate();
+#endif
+        if (effects != nullptr) ++effects->botanical_cache_hits;
+        else ++botanical_serial_cache_hits_;
+        return false;
+    }
+    if (botanical) certificate = 0;
+    bool botanical_write_attempted = false;
+#endif
+    const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        , botanical ? &botanical_write_attempted : nullptr
+#endif
+        );
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    if (botanical && !changed && !botanical_write_attempted && botanical_cacheable(cursor, material)) {
+        certificate = 1;
+        if (effects != nullptr) ++effects->botanical_cache_certifications;
+        else {
+            ++botanical_serial_cache_certifications_;
+            botanical_cache_ever_populated_ = true;
+            source_chunk->botanical_cache_populated = true;
+        }
+    }
+#endif
     // Source writes/motion already keep their block active. A neighbour-only
     // success can leave this source unchanged, so the kernel result alone is
     // insufficient to decide whether its next opportunity survives sleep.
@@ -4471,6 +4598,10 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 }
 
 void World::begin_tick(TickStats& stats) {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    botanical_serial_cache_hits_ = botanical_serial_cache_certifications_ = 0;
+    botanical_cache_invalidated_slots_ = 0;
+#endif
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
     NativePhaseTimer begin_timer(stats.native_work.begin_ns);
 #endif
@@ -4512,6 +4643,18 @@ void World::begin_tick(TickStats& stats) {
     active_chunk_scratch_.clear();
     const auto previous_core_region = applied_core_region_;
     const bool coverage_transition = selected_core_region_ != previous_core_region;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    if (coverage_transition) {
+        botanical_cache_ever_populated_ = false;
+        for (auto& [coord, chunk] : chunks_) {
+            (void)coord;
+            if (!chunk->botanical_cache_populated) continue;
+            std::fill(chunk->botanical_noop.begin(), chunk->botanical_noop.end(), 0);
+            botanical_cache_invalidated_slots_ += chunk->botanical_noop.size();
+            chunk->botanical_cache_populated = false;
+        }
+    }
+#endif
     const bool transition =
         config_.backend == SimulationBackend::PhasedInPlace && coverage_transition;
     // Requested and applied inclusion are independently generation-witnessed.
@@ -4642,6 +4785,11 @@ World::CoreRange World::clip_core_range(CoreRange block, std::optional<CoreRange
 }
 
 void World::finish_tick(TickStats& stats) {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    stats.botanical_cache_hits += botanical_serial_cache_hits_;
+    stats.botanical_cache_certifications += botanical_serial_cache_certifications_;
+    stats.botanical_cache_invalidated_slots = botanical_cache_invalidated_slots_;
+#endif
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
     NativePhaseTimer finish_timer(stats.native_work.finish_ns);
     stats.native_work.metadata_chunks += chunks_.size();
@@ -4977,6 +5125,12 @@ void World::merge_job_effects(const JobEffects& effects) {
     // so an activity wake cannot create a second revision for the same mutation.
     for (std::size_t effect_index = 0; effect_index < effects.chunk_count; ++effect_index) {
         const auto& effect = effects.chunks[effect_index];
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        const auto botanical_x = effect.chunk.x * config_.chunk_size;
+        const auto botanical_y = effect.chunk.y * config_.chunk_size;
+        invalidate_botanical_noops(botanical_x + effect.minimum_x, botanical_y + effect.minimum_y,
+            botanical_x + effect.maximum_x, botanical_y + effect.maximum_y);
+#endif
         invalidate_pressure_input(effect.chunk, effect.minimum_x, effect.minimum_y,
                                   effect.maximum_x, effect.maximum_y, effects.pressure_gas_changed);
         auto* chunk = find_chunk(effect.chunk);
@@ -5266,10 +5420,29 @@ TickStats World::tick_phased() {
         stats.native_work.phase_execute_ns[phase] += phase_elapsed;
         const auto merge_started = NativeProfileClock::now();
 #endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        // Publish EVERY source chunk with newly created flags before any job's
+        // invalidation. Workers own source bytes, never these shared summaries.
+        for (const auto core_index : parallel_->phase_job_indices) {
+            if (parallel_->results[core_index].effects.botanical_cache_certifications == 0) continue;
+            botanical_cache_ever_populated_ = true;
+            const auto core_rect = scheduler_geometry_.core_rect(active_core_scratch_[core_index]);
+            const auto first = address(core_rect.x, core_rect.y);
+            const auto last = address(core_rect.x + core_rect.width - 1, core_rect.y + core_rect.height - 1);
+            for (auto cy = first.chunk.y; cy <= last.chunk.y; ++cy)
+                for (auto cx = first.chunk.x; cx <= last.chunk.x; ++cx)
+                    if (auto* chunk = find_chunk({cx, cy}); chunk != nullptr)
+                        chunk->botanical_cache_populated = true;
+        }
+#endif
         for (const auto core_index : parallel_->phase_job_indices) {
             const auto& result = parallel_->results[core_index];
             stats.visited_cells += result.stats.visited_cells;
             stats.moved_cells += result.stats.moved_cells;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+            stats.botanical_cache_hits += result.effects.botanical_cache_hits;
+            stats.botanical_cache_certifications += result.effects.botanical_cache_certifications;
+#endif
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
             stats.native_work.scanned_cells += result.stats.native_work.scanned_cells;
             stats.native_work.botanical_visits += result.stats.native_work.botanical_visits;
@@ -5374,6 +5547,9 @@ std::size_t World::current_resident_storage_bytes() const noexcept {
     for (const auto& [coord, chunk] : chunks_) {
         (void)coord;
         result += sizeof(Chunk) + chunk->cells.capacity() * sizeof(Chunk::Cell);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        result += chunk->botanical_noop.capacity();
+#endif
         result += chunk->activity_blocks.capacity() * sizeof(Chunk::ActivityBlock);
         if (chunk->temperatures)
             result += sizeof(*chunk->temperatures) + chunk->temperatures->capacity() * sizeof(std::int16_t);
@@ -5414,6 +5590,10 @@ std::size_t World::current_resident_reservation_bytes() const noexcept {
     result+=missing*(sizeof(Chunk)+cells*(sizeof(Chunk::Cell)+sizeof(std::int16_t)+sizeof(std::uint64_t))+
         activity*sizeof(Chunk::ActivityBlock)+2*sizeof(std::vector<std::uint8_t>)+
         sizeof(decltype(chunks_)::value_type)+6*sizeof(void*));
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    // Missing chunks also reserve their bounded one-byte-per-cell cache.
+    result += missing * cells;
+#endif
     // Growth headroom for finite-area coordinate/hash indexing and allocator
     // size rounding is explicit. Thread stacks and host values remain separate.
     result+=1024U*1024U;
