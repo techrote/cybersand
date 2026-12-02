@@ -1,0 +1,2495 @@
+{
+  "schema": "pixelflyers-aerogenesis-002-alpha-handling-evidence-v1",
+  "recorded_utc": "2026-12-02T02:33:04.948611+00:00",
+  "base_source_commit": "6be1d75d1a538ffed0ab63edef2afa6e942cb118",
+  "local_source_delta": [
+    "godot/tests/pixelflyers/test_material_flight.gd",
+    "godot/tests/pixelflyers/test_spatial_rig_samples.gd"
+  ],
+  "source_identity_scope": "Base commit plus exact changed/new test hashes below; flight helper and other executed scripts are committed. The material test adds COM sampling, matched wind frames and actual stall recovery. The new ordinary-rig test executes against principal sources, identified independently below.",
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "native_runtime_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+  "rapier_runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "runtime_scope": "Same principal-supplied local GCC14 native development overlay documented in aerogenesis-002-alpha-development.json. No new release provenance or owner acceptance.",
+  "execution": {
+    "passed": true,
+    "assertions": 204329,
+    "tests": [
+      {
+        "test": "test_flight_model.gd",
+        "passed": true,
+        "assertions": 7515,
+        "failures": [],
+        "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/pixelflyers/test_flight_model.gd",
+        "test_sha256": "d03bf7ccd91645bc6033e03fd1382db0585b2dd780a2adb3cb73bc476af25875",
+        "flight_source_sha256": "e3c7944178992ddb7e5a6c04c83fcdbce847b260d0e100f0a27d0e8525acf111",
+        "log_sha256": "70a49a484a4b3159632ec904a4d8da1fbbc2d26fe3683a2afe82a803b8ab68f8"
+      },
+      {
+        "test": "test_flight_physics.gd",
+        "passed": true,
+        "assertions": 103726,
+        "failures": [],
+        "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/pixelflyers/test_flight_physics.gd",
+        "test_sha256": "6a35dcd4029ab4c8b2e8e0a5898ee3059448a7aff3308d313a49786653562a34",
+        "flight_source_sha256": "e3c7944178992ddb7e5a6c04c83fcdbce847b260d0e100f0a27d0e8525acf111",
+        "log_sha256": "7d7a86e1d625c48cf331e288b02955aca46cff629380337872616112f525f779"
+      },
+      {
+        "test": "test_catalogue_flight.gd",
+        "passed": true,
+        "assertions": 55364,
+        "failures": [],
+        "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/pixelflyers/test_catalogue_flight.gd",
+        "test_sha256": "c5f737024e631b4ec91eab25fd7781b642b1260fb07f5d5b35ceb9a3d4c4aba9",
+        "flight_source_sha256": "e3c7944178992ddb7e5a6c04c83fcdbce847b260d0e100f0a27d0e8525acf111",
+        "log_sha256": "72c05d3cbdffbfa1c911c96d719c644c1ccdb3d0f153e78432a6cbc23db4efd4"
+      },
+      {
+        "test": "test_material_flight.gd",
+        "passed": true,
+        "assertions": 37724,
+        "failures": [],
+        "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/pixelflyers/test_material_flight.gd",
+        "test_sha256": "c1e0630b517d6c07a0383701b063701797cfc04048a5cff5b4725af6a66047e8",
+        "flight_source_sha256": "e3c7944178992ddb7e5a6c04c83fcdbce847b260d0e100f0a27d0e8525acf111",
+        "log_sha256": "192725b3071c431764587f09446b7ca5d58c5aa4d377897eea89fc935e1a859d"
+      }
+    ]
+  },
+  "source_inputs_sha256": {
+    "atmosphere_source_sha256": "0c16ebbb0c00db49e3591b53d2e502bd5c7e58cfa3296555c3f9c7029598451f",
+    "flight_source_sha256": "e3c7944178992ddb7e5a6c04c83fcdbce847b260d0e100f0a27d0e8525acf111",
+    "mass_sync_source_sha256": "cb7e0560d6e0a25e48f4c1a9e393c69f75316058a20a74032a4cdb7221e7cea7",
+    "native_runtime_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+    "structure_adapter_sha256": "90ebe7c4ee358b491eadc6fca213f700e76900ce2415485adde85826e5386848",
+    "test_source_sha256": "c1e0630b517d6c07a0383701b063701797cfc04048a5cff5b4725af6a66047e8",
+    "wind_lab_source_sha256": "3fe4cb033b60aa30e3ffe0b68df44b809c5afca55cfec9da566144eacd83ac8e"
+  },
+  "assistance_strength": {
+    "altitude": {
+      "full_force": [
+        0.0,
+        -578.666625976562
+      ],
+      "full_torque": -700.0,
+      "half_force": [
+        0.0,
+        -289.333312988281
+      ],
+      "half_torque": -350.0,
+      "zero_control_scale": 0.0
+    },
+    "attitude": {
+      "full_force": [
+        0.0,
+        0.0
+      ],
+      "full_torque": -700.0,
+      "half_force": [
+        0.0,
+        0.0
+      ],
+      "half_torque": -350.0,
+      "zero_control_scale": 0.0
+    },
+    "glide": {
+      "full_force": [
+        0.0,
+        0.0
+      ],
+      "full_torque": -700.0,
+      "half_force": [
+        0.0,
+        0.0
+      ],
+      "half_torque": -350.0,
+      "zero_control_scale": 0.0
+    },
+    "hover": {
+      "full_force": [
+        -266.666656494141,
+        -312.0
+      ],
+      "full_torque": -700.0,
+      "half_force": [
+        -133.33332824707,
+        -156.0
+      ],
+      "half_torque": -350.0,
+      "zero_control_scale": 0.0
+    },
+    "velocity": {
+      "full_force": [
+        -133.33332824707,
+        -378.666656494141
+      ],
+      "full_torque": -700.0,
+      "half_force": [
+        -66.6666641235352,
+        -189.33332824707
+      ],
+      "half_torque": -350.0,
+      "zero_control_scale": 0.0
+    }
+  },
+  "actual_glide_assistance": [
+    {
+      "measurements": {
+        "end": {
+          "angle": 0.17138047516346,
+          "angular_velocity": -0.078835740685463,
+          "center_of_mass": [
+            0.0,
+            0.0
+          ],
+          "inertia": 200.0,
+          "mass": 2.0,
+          "position": [
+            1748.36047363281,
+            563.272888183594
+          ],
+          "velocity": [
+            171.60400390625,
+            42.5870742797852
+          ]
+        },
+        "integrated_pitch_error": 3.07008389782568,
+        "max_angular_speed": 0.790732204914093,
+        "peak_pitch_error": 0.479635334014893
+      },
+      "name": "unpowered_attitude_manual",
+      "scope": "actual Rapier and per-surface air samples; optional bounded game stabilisation, no translational actuation",
+      "steps": 600
+    },
+    {
+      "measurements": {
+        "end": {
+          "angle": -0.0400513559579849,
+          "angular_velocity": 6.33677382211317e-06,
+          "center_of_mass": [
+            0.0,
+            0.0
+          ],
+          "inertia": 200.0,
+          "mass": 2.0,
+          "position": [
+            1288.68811035156,
+            249.223602294922
+          ],
+          "velocity": [
+            110.982780456543,
+            16.7859115600586
+          ]
+        },
+        "integrated_pitch_error": 0.55919510666281,
+        "max_angular_speed": 0.697398722171783,
+        "peak_pitch_error": 0.0702295698225498
+      },
+      "name": "unpowered_attitude_glide",
+      "scope": "actual Rapier and per-surface air samples; optional bounded game stabilisation, no translational actuation",
+      "steps": 600
+    },
+    {
+      "measurements": {
+        "end": {
+          "angle": 0.17138047516346,
+          "angular_velocity": -0.078835740685463,
+          "center_of_mass": [
+            0.0,
+            0.0
+          ],
+          "inertia": 200.0,
+          "mass": 2.0,
+          "position": [
+            1748.36047363281,
+            563.272888183594
+          ],
+          "velocity": [
+            171.60400390625,
+            42.5870742797852
+          ]
+        },
+        "integrated_pitch_error": 3.07008389782568,
+        "max_angular_speed": 0.790732204914093,
+        "peak_pitch_error": 0.479635334014893
+      },
+      "name": "unpowered_attitude_broken_control",
+      "scope": "actual Rapier and per-surface air samples; optional bounded game stabilisation, no translational actuation",
+      "steps": 600
+    },
+    {
+      "measurements": {
+        "end": {
+          "angle": 0.17138047516346,
+          "angular_velocity": -0.078835740685463,
+          "center_of_mass": [
+            0.0,
+            0.0
+          ],
+          "inertia": 200.0,
+          "mass": 2.0,
+          "position": [
+            1748.36047363281,
+            563.272888183594
+          ],
+          "velocity": [
+            171.60400390625,
+            42.5870742797852
+          ]
+        },
+        "integrated_pitch_error": 3.07008389782568,
+        "max_angular_speed": 0.790732204914093,
+        "peak_pitch_error": 0.479635334014893
+      },
+      "name": "unpowered_attitude_zero_strength",
+      "scope": "actual Rapier and per-surface air samples; optional bounded game stabilisation, no translational actuation",
+      "steps": 600
+    },
+    {
+      "measurements": {
+        "end": {
+          "angle": 0.00367535906843841,
+          "angular_velocity": -7.32621447241399e-06,
+          "center_of_mass": [
+            0.0,
+            0.0
+          ],
+          "inertia": 200.0,
+          "mass": 2.0,
+          "position": [
+            1369.56518554688,
+            279.044708251953
+          ],
+          "velocity": [
+            120.657836914062,
+            19.352783203125
+          ]
+        },
+        "integrated_pitch_error": 0.981735962569308,
+        "max_angular_speed": 0.744065582752228,
+        "peak_pitch_error": 0.116875226050615
+      },
+      "name": "unpowered_attitude_half_strength",
+      "scope": "actual Rapier and per-surface air samples; optional bounded game stabilisation, no translational actuation",
+      "steps": 600
+    }
+  ],
+  "native_weather_and_stall": [
+    {
+      "atmosphere_and_points_usec": {
+        "p50": 101,
+        "p95": 199,
+        "p99": 340
+      },
+      "case": "native_glide_calm",
+      "end": {
+        "angle": 0.175570636987686,
+        "angular_velocity": 0.000230698758969083,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          1154.26550292969,
+          274.150634765625
+        ],
+        "velocity": [
+          106.172149658203,
+          20.6866912841797
+        ]
+      },
+      "force_usec": {
+        "p50": 94,
+        "p95": 150,
+        "p99": 250
+      },
+      "frame_wind": 0.0,
+      "initial": {
+        "angle": -0.100000001490116,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          145.0,
+          0.0
+        ]
+      },
+      "max_surface_wind_difference": 0.0,
+      "max_wind": 0.0,
+      "peak_target_angle_error": 0.301945289969444,
+      "scope": "same stock native ZEPHYR airframe/profile; head/tailwind starts share air-relative velocity, other cases share world velocity; actual donor wind plus torque-only glide assistance; no native World/rendering or owner-PC performance claim",
+      "semantic_seconds": 10.0,
+      "steps": 600,
+      "weather": {
+        "density": 1.0,
+        "density_scale_height": 1000000.0,
+        "gust_amplitude": 0.0,
+        "gust_period": 7.0,
+        "lab_primitives": [],
+        "minimum_density": 1.0,
+        "reference_y": 100.0,
+        "regions": [],
+        "seed": 1,
+        "shear": [
+          0.0,
+          0.0
+        ],
+        "turbulence": 0.0,
+        "turbulence_period": 4.0,
+        "turbulence_scale": 128.0,
+        "version": 1,
+        "wind": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "atmosphere_and_points_usec": {
+        "p50": 110,
+        "p95": 174,
+        "p99": 217
+      },
+      "case": "native_glide_thermal",
+      "end": {
+        "angle": 0.171289011836052,
+        "angular_velocity": 0.00242182309739292,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          1159.18896484375,
+          -45.7253303527832
+        ],
+        "velocity": [
+          104.7099609375,
+          -27.7496700286865
+        ]
+      },
+      "force_usec": {
+        "p50": 77,
+        "p95": 141,
+        "p99": 180
+      },
+      "frame_wind": 0.0,
+      "initial": {
+        "angle": -0.100000001490116,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          145.0,
+          0.0
+        ]
+      },
+      "max_surface_wind_difference": 1.78865432739258,
+      "max_wind": 50.5377159118652,
+      "peak_target_angle_error": 0.295329293608665,
+      "scope": "same stock native ZEPHYR airframe/profile; head/tailwind starts share air-relative velocity, other cases share world velocity; actual donor wind plus torque-only glide assistance; no native World/rendering or owner-PC performance claim",
+      "semantic_seconds": 10.0,
+      "steps": 600,
+      "weather": {
+        "density": 1.0,
+        "density_scale_height": 1000000.0,
+        "gust_amplitude": 0.0,
+        "gust_period": 7.0,
+        "lab_primitives": [
+          {
+            "center": [
+              1100.0,
+              400.0
+            ],
+            "direction": [
+              1.0,
+              0.0
+            ],
+            "humidity_delta": 0.0,
+            "id": "thermal",
+            "kind": "thermal",
+            "lifetime_ticks": 0,
+            "propagation": [
+              0.0,
+              0.0
+            ],
+            "radius": [
+              1100.0,
+              1200.0
+            ],
+            "start_tick": 0,
+            "strength": 65.0,
+            "temperature_delta": 0.18
+          }
+        ],
+        "minimum_density": 1.0,
+        "reference_y": 100.0,
+        "regions": [],
+        "seed": 1,
+        "shear": [
+          0.0,
+          0.0
+        ],
+        "turbulence": 0.0,
+        "turbulence_period": 4.0,
+        "turbulence_scale": 128.0,
+        "version": 1,
+        "wind": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "atmosphere_and_points_usec": {
+        "p50": 132,
+        "p95": 226,
+        "p99": 411
+      },
+      "case": "native_glide_downdraft",
+      "end": {
+        "angle": 0.180865198373795,
+        "angular_velocity": -0.00171082548331469,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          1143.03979492188,
+          647.01708984375
+        ],
+        "velocity": [
+          107.400024414062,
+          81.0718994140625
+        ]
+      },
+      "force_usec": {
+        "p50": 99,
+        "p95": 145,
+        "p99": 194
+      },
+      "frame_wind": 0.0,
+      "initial": {
+        "angle": -0.100000001490116,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          145.0,
+          0.0
+        ]
+      },
+      "max_surface_wind_difference": 1.85712814331055,
+      "max_wind": 62.400691986084,
+      "peak_target_angle_error": 0.30715394616127,
+      "scope": "same stock native ZEPHYR airframe/profile; head/tailwind starts share air-relative velocity, other cases share world velocity; actual donor wind plus torque-only glide assistance; no native World/rendering or owner-PC performance claim",
+      "semantic_seconds": 10.0,
+      "steps": 600,
+      "weather": {
+        "density": 1.0,
+        "density_scale_height": 1000000.0,
+        "gust_amplitude": 0.0,
+        "gust_period": 7.0,
+        "lab_primitives": [
+          {
+            "center": [
+              1100.0,
+              400.0
+            ],
+            "direction": [
+              1.0,
+              0.0
+            ],
+            "humidity_delta": 0.0,
+            "id": "downdraft",
+            "kind": "downdraft",
+            "lifetime_ticks": 0,
+            "propagation": [
+              0.0,
+              0.0
+            ],
+            "radius": [
+              1100.0,
+              1200.0
+            ],
+            "start_tick": 0,
+            "strength": 65.0,
+            "temperature_delta": -0.06
+          }
+        ],
+        "minimum_density": 1.0,
+        "reference_y": 100.0,
+        "regions": [],
+        "seed": 1,
+        "shear": [
+          0.0,
+          0.0
+        ],
+        "turbulence": 0.0,
+        "turbulence_period": 4.0,
+        "turbulence_scale": 128.0,
+        "version": 1,
+        "wind": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "atmosphere_and_points_usec": {
+        "p50": 130,
+        "p95": 223,
+        "p99": 572
+      },
+      "case": "native_glide_finite_gust",
+      "end": {
+        "angle": 0.171329379081726,
+        "angular_velocity": -0.00272881984710693,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          1109.14233398438,
+          276.353454589844
+        ],
+        "velocity": [
+          107.408569335938,
+          20.3007965087891
+        ]
+      },
+      "force_usec": {
+        "p50": 106,
+        "p95": 158,
+        "p99": 390
+      },
+      "frame_wind": 0.0,
+      "initial": {
+        "angle": -0.100000001490116,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          145.0,
+          0.0
+        ]
+      },
+      "max_surface_wind_difference": 3.17301177978516,
+      "max_wind": 30.9502944946289,
+      "peak_target_angle_error": 0.320318764448166,
+      "scope": "same stock native ZEPHYR airframe/profile; head/tailwind starts share air-relative velocity, other cases share world velocity; actual donor wind plus torque-only glide assistance; no native World/rendering or owner-PC performance claim",
+      "semantic_seconds": 10.0,
+      "steps": 600,
+      "weather": {
+        "density": 1.0,
+        "density_scale_height": 1000000.0,
+        "gust_amplitude": 0.0,
+        "gust_period": 7.0,
+        "lab_primitives": [
+          {
+            "center": [
+              900.0,
+              200.0
+            ],
+            "direction": [
+              -1.0,
+              0.0
+            ],
+            "humidity_delta": 0.0,
+            "id": "traversed_gust",
+            "kind": "gust",
+            "lifetime_ticks": 180,
+            "propagation": [
+              -30.0,
+              0.0
+            ],
+            "radius": [
+              450.0,
+              600.0
+            ],
+            "start_tick": 0,
+            "strength": 45.0,
+            "temperature_delta": 0.0
+          }
+        ],
+        "minimum_density": 1.0,
+        "reference_y": 100.0,
+        "regions": [],
+        "seed": 1,
+        "shear": [
+          0.0,
+          0.0
+        ],
+        "turbulence": 0.0,
+        "turbulence_period": 4.0,
+        "turbulence_scale": 128.0,
+        "version": 1,
+        "wind": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "atmosphere_and_points_usec": {
+        "p50": 96,
+        "p95": 176,
+        "p99": 318
+      },
+      "case": "native_glide_headwind",
+      "end": {
+        "angle": 0.175570577383041,
+        "angular_velocity": 0.000230623758397996,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          954.268615722656,
+          274.150665283203
+        ],
+        "velocity": [
+          86.1721496582031,
+          20.6866855621338
+        ]
+      },
+      "force_usec": {
+        "p50": 82,
+        "p95": 158,
+        "p99": 330
+      },
+      "frame_wind": -20.0,
+      "initial": {
+        "angle": -0.100000001490116,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          125.0,
+          0.0
+        ]
+      },
+      "max_surface_wind_difference": 0.0,
+      "max_wind": 20.0,
+      "peak_target_angle_error": 0.301945289969444,
+      "scope": "same stock native ZEPHYR airframe/profile; head/tailwind starts share air-relative velocity, other cases share world velocity; actual donor wind plus torque-only glide assistance; no native World/rendering or owner-PC performance claim",
+      "semantic_seconds": 10.0,
+      "steps": 600,
+      "weather": {
+        "density": 1.0,
+        "density_scale_height": 1000000.0,
+        "gust_amplitude": 0.0,
+        "gust_period": 7.0,
+        "lab_primitives": [],
+        "minimum_density": 1.0,
+        "reference_y": 100.0,
+        "regions": [],
+        "seed": 1,
+        "shear": [
+          0.0,
+          0.0
+        ],
+        "turbulence": 0.0,
+        "turbulence_period": 4.0,
+        "turbulence_scale": 128.0,
+        "version": 1,
+        "wind": [
+          -20.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "atmosphere_and_points_usec": {
+        "p50": 101,
+        "p95": 162,
+        "p99": 232
+      },
+      "case": "native_glide_tailwind",
+      "end": {
+        "angle": 0.175570666790009,
+        "angular_velocity": 0.000230685574933887,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          1354.26892089844,
+          274.150604248047
+        ],
+        "velocity": [
+          126.17212677002,
+          20.6866912841797
+        ]
+      },
+      "force_usec": {
+        "p50": 91,
+        "p95": 139,
+        "p99": 218
+      },
+      "frame_wind": 20.0,
+      "initial": {
+        "angle": -0.100000001490116,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          165.0,
+          0.0
+        ]
+      },
+      "max_surface_wind_difference": 0.0,
+      "max_wind": 20.0,
+      "peak_target_angle_error": 0.301945066452026,
+      "scope": "same stock native ZEPHYR airframe/profile; head/tailwind starts share air-relative velocity, other cases share world velocity; actual donor wind plus torque-only glide assistance; no native World/rendering or owner-PC performance claim",
+      "semantic_seconds": 10.0,
+      "steps": 600,
+      "weather": {
+        "density": 1.0,
+        "density_scale_height": 1000000.0,
+        "gust_amplitude": 0.0,
+        "gust_period": 7.0,
+        "lab_primitives": [],
+        "minimum_density": 1.0,
+        "reference_y": 100.0,
+        "regions": [],
+        "seed": 1,
+        "shear": [
+          0.0,
+          0.0
+        ],
+        "turbulence": 0.0,
+        "turbulence_period": 4.0,
+        "turbulence_scale": 128.0,
+        "version": 1,
+        "wind": [
+          20.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "case": "native_stall_target_held",
+      "end": {
+        "angle": -0.050360094755888,
+        "angular_velocity": 0.00806522276252508,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          949.060791015625,
+          205.866577148438
+        ],
+        "velocity": [
+          57.2863922119141,
+          7.07951641082764
+        ]
+      },
+      "final_stall_steps": 0,
+      "peak_angular_speed": 2.53981971740723,
+      "pitch_command": {
+        "steps": 0,
+        "torque": 0.0
+      },
+      "scope": "matched actual stock native ZEPHYR at initial 1.07-rad main-wing incidence; bounded pilot pitch input and optional glide torque, no thrust or pose/velocity override after initialization; both cases can naturally recover",
+      "semantic_seconds": 15.0,
+      "steps": 900,
+      "sustained_recovery_start_step": 115
+    },
+    {
+      "case": "native_stall_pitch_down",
+      "end": {
+        "angle": 0.175368070602417,
+        "angular_velocity": 3.19097744068131e-05,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          1610.07177734375,
+          400.907623291016
+        ],
+        "velocity": [
+          106.251251220703,
+          20.6707572937012
+        ]
+      },
+      "final_stall_steps": 0,
+      "peak_angular_speed": 2.62195754051208,
+      "pitch_command": {
+        "steps": 80,
+        "torque": 0.5
+      },
+      "scope": "matched actual stock native ZEPHYR at initial 1.07-rad main-wing incidence; bounded pilot pitch input and optional glide torque, no thrust or pose/velocity override after initialization; both cases can naturally recover",
+      "semantic_seconds": 15.0,
+      "steps": 900,
+      "sustained_recovery_start_step": 9
+    }
+  ],
+  "catalogue_cases": [
+    {
+      "collider_count": 7,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          -7.11236625150491e-17,
+          -0.632221579551697
+        ],
+        "inertia": 144.098342895508,
+        "mass": 2.0,
+        "position": [
+          100.0,
+          5662.9697265625
+        ],
+        "velocity": [
+          0.0,
+          297.715179443359
+        ]
+      },
+      "id": "pxf_wisp",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          -7.11236625150491e-17,
+          -0.632221579551697
+        ],
+        "inertia": 144.098342895508,
+        "mass": 2.0,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        0.0,
+        0.0
+      ],
+      "model": "thrust",
+      "peak_omega": 0.0,
+      "peak_speed": 297.715179443359,
+      "peak_vertical_displacement": 5562.9697265625,
+      "powered": false,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 7,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          -7.11236625150491e-17,
+          -0.632221579551697
+        ],
+        "inertia": 144.098342895508,
+        "mass": 2.0,
+        "position": [
+          100.0,
+          266.082305908203
+        ],
+        "velocity": [
+          0.0,
+          7.22517013549805
+        ]
+      },
+      "id": "pxf_wisp",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          -7.11236625150491e-17,
+          -0.632221579551697
+        ],
+        "inertia": 144.098342895508,
+        "mass": 2.0,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        0.0,
+        0.0
+      ],
+      "model": "thrust",
+      "peak_omega": 0.0,
+      "peak_speed": 9.60136985778809,
+      "peak_vertical_displacement": 166.082305908203,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": 0.311277657747269,
+        "angular_velocity": -0.000231716854614206,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 418.115570068359,
+        "mass": 2.79999995231628,
+        "position": [
+          3383.34814453125,
+          1110.54553222656
+        ],
+        "velocity": [
+          166.759094238281,
+          51.8094139099121
+        ]
+      },
+      "id": "pxf_albatross",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 418.115570068359,
+        "mass": 2.79999995231628,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        123.78791809082,
+        -398.430908203125
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.230798333883286,
+      "peak_speed": 187.191207885742,
+      "peak_vertical_displacement": 1010.54553222656,
+      "powered": false,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": -0.0920023620128632,
+        "angular_velocity": 0.00201426260173321,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 418.115570068359,
+        "mass": 2.79999995231628,
+        "position": [
+          3671.931640625,
+          -235.508163452148
+        ],
+        "velocity": [
+          177.287841796875,
+          -18.1253318786621
+        ]
+      },
+      "id": "pxf_albatross",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 418.115570068359,
+        "mass": 2.79999995231628,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        -44.2930183410645,
+        -433.064361572266
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.0759821310639381,
+      "peak_speed": 192.986801147461,
+      "peak_vertical_displacement": 335.508163452148,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": -0.575054883956909,
+        "angular_velocity": -0.114324763417244,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 418.115570068359,
+        "mass": 2.79999995231628,
+        "position": [
+          2892.27124023438,
+          -1597.01208496094
+        ],
+        "velocity": [
+          153.581237792969,
+          -103.585083007812
+        ]
+      },
+      "id": "pxf_albatross",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 418.115570068359,
+        "mass": 2.79999995231628,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        -238.244506835938,
+        -355.013061523438
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.345587223768234,
+      "peak_speed": 239.459289550781,
+      "peak_vertical_displacement": 1697.01208496094,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017013072968
+        ],
+        "inertia": 358.384765625,
+        "mass": 2.40000009536743,
+        "position": [
+          1656.82885742188,
+          234.126968383789
+        ],
+        "velocity": [
+          69.2973937988281,
+          8.55442428588867
+        ]
+      },
+      "id": "pxf_kestrel",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017013072968
+        ],
+        "inertia": 358.384765625,
+        "mass": 2.40000009536743,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        45.5240707397461,
+        -368.779815673828
+      ],
+      "model": "lumped",
+      "peak_omega": 0.0,
+      "peak_speed": 170.0,
+      "peak_vertical_displacement": 134.126968383789,
+      "powered": false,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017013072968
+        ],
+        "inertia": 358.384765625,
+        "mass": 2.40000009536743,
+        "position": [
+          10380.333984375,
+          -764.981811523438
+        ],
+        "velocity": [
+          528.8251953125,
+          -44.7057037353516
+        ]
+      },
+      "id": "pxf_kestrel",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017013072968
+        ],
+        "inertia": 358.384765625,
+        "mass": 2.40000009536743,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        -38.8769760131836,
+        -459.877014160156
+      ],
+      "model": "lumped",
+      "peak_omega": 0.0,
+      "peak_speed": 530.711486816406,
+      "peak_vertical_displacement": 864.981811523438,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": 0.300148665904999,
+        "angular_velocity": -0.000392892863601446,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 522.644470214844,
+        "mass": 3.5,
+        "position": [
+          3386.35473632812,
+          1072.18957519531
+        ],
+        "velocity": [
+          166.911804199219,
+          49.8246383666992
+        ]
+      },
+      "id": "pxf_stratus",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 522.644470214844,
+        "mass": 3.5,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        149.710388183594,
+        -501.514831542969
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.22064945101738,
+      "peak_speed": 186.867645263672,
+      "peak_vertical_displacement": 972.189575195312,
+      "powered": false,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": -0.114638611674309,
+        "angular_velocity": 0.00282058212906122,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 522.644470214844,
+        "mass": 3.5,
+        "position": [
+          3648.123046875,
+          -310.771423339844
+        ],
+        "velocity": [
+          175.697875976562,
+          -21.979549407959
+        ]
+      },
+      "id": "pxf_stratus",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 522.644470214844,
+        "mass": 3.5,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        -67.3475799560547,
+        -538.104248046875
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.0864184349775314,
+      "peak_speed": 194.358734130859,
+      "peak_vertical_displacement": 410.771423339844,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": -0.466128617525101,
+        "angular_velocity": -0.167900413274765,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 522.644470214844,
+        "mass": 3.5,
+        "position": [
+          2693.68896484375,
+          -1599.00024414062
+        ],
+        "velocity": [
+          178.615219116211,
+          -94.7374420166016
+        ]
+      },
+      "id": "pxf_stratus",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.39400053024292,
+          0.123017020523548
+        ],
+        "inertia": 522.644470214844,
+        "mass": 3.5,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        -285.040283203125,
+        -541.777954101562
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.462319403886795,
+      "peak_speed": 243.04426574707,
+      "peak_vertical_displacement": 1699.00024414062,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 7,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          -5.24836734980362e-17,
+          -0.0957178175449371
+        ],
+        "inertia": 220.512115478516,
+        "mass": 3.76799988746643,
+        "position": [
+          100.0,
+          7533.830078125
+        ],
+        "velocity": [
+          0.0,
+          408.640502929688
+        ]
+      },
+      "id": "pxf_helix",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          -5.24836734980362e-17,
+          -0.0957178175449371
+        ],
+        "inertia": 220.512115478516,
+        "mass": 3.76799988746643,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        0.0,
+        0.0
+      ],
+      "model": "thrust",
+      "peak_omega": 0.0,
+      "peak_speed": 408.640502929688,
+      "peak_vertical_displacement": 7433.830078125,
+      "powered": false,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 7,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          -5.24836734980362e-17,
+          -0.0957178175449371
+        ],
+        "inertia": 220.512115478516,
+        "mass": 3.76799988746643,
+        "position": [
+          100.0,
+          277.309844970703
+        ],
+        "velocity": [
+          0.0,
+          8.19805240631104
+        ]
+      },
+      "id": "pxf_helix",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          -5.24836734980362e-17,
+          -0.0957178175449371
+        ],
+        "inertia": 220.512115478516,
+        "mass": 3.76799988746643,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        0.0,
+        0.0
+      ],
+      "model": "thrust",
+      "peak_omega": 0.0,
+      "peak_speed": 9.63038349151611,
+      "peak_vertical_displacement": 177.309844970703,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          5.30474662780762,
+          0.653378665447235
+        ],
+        "inertia": 862.347473144531,
+        "mass": 7.2480001449585,
+        "position": [
+          1788.77502441406,
+          227.377685546875
+        ],
+        "velocity": [
+          74.1046600341797,
+          8.55940818786621
+        ]
+      },
+      "id": "pxf_atlas",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          5.30474662780762,
+          0.653378665447235
+        ],
+        "inertia": 862.347473144531,
+        "mass": 7.2480001449585,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          180.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        128.879745483398,
+        -1115.80029296875
+      ],
+      "model": "lumped",
+      "peak_omega": 0.0,
+      "peak_speed": 180.0,
+      "peak_vertical_displacement": 127.377685546875,
+      "powered": false,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          5.30474662780762,
+          0.653378665447235
+        ],
+        "inertia": 862.347473144531,
+        "mass": 7.2480001449585,
+        "position": [
+          7177.4326171875,
+          -459.367034912109
+        ],
+        "velocity": [
+          366.956024169922,
+          -29.3253421783447
+        ]
+      },
+      "id": "pxf_atlas",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          5.30474662780762,
+          0.653378665447235
+        ],
+        "inertia": 862.347473144531,
+        "mass": 7.2480001449585,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          180.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        -97.7178802490234,
+        -1222.7705078125
+      ],
+      "model": "lumped",
+      "peak_omega": 0.0,
+      "peak_speed": 368.125915527344,
+      "peak_vertical_displacement": 559.367034912109,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          4.50853681564331,
+          0.855498194694519
+        ],
+        "inertia": 550.859619140625,
+        "mass": 5.2480001449585,
+        "position": [
+          1688.10107421875,
+          225.158004760742
+        ],
+        "velocity": [
+          70.288330078125,
+          8.20032978057861
+        ]
+      },
+      "id": "pxf_nimbus",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          4.50853681564331,
+          0.855498194694519
+        ],
+        "inertia": 550.859619140625,
+        "mass": 5.2480001449585,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        94.2311859130859,
+        -807.693420410156
+      ],
+      "model": "lumped",
+      "peak_omega": 0.0,
+      "peak_speed": 170.0,
+      "peak_vertical_displacement": 125.158004760742,
+      "powered": false,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          4.50853681564331,
+          0.855498194694519
+        ],
+        "inertia": 550.859619140625,
+        "mass": 5.2480001449585,
+        "position": [
+          6551.119140625,
+          -404.555450439453
+        ],
+        "velocity": [
+          333.642150878906,
+          -26.3904819488525
+        ]
+      },
+      "id": "pxf_nimbus",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          4.50853681564331,
+          0.855498194694519
+        ],
+        "inertia": 550.859619140625,
+        "mass": 5.2480001449585,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        -69.6389236450195,
+        -880.411315917969
+      ],
+      "model": "lumped",
+      "peak_omega": 0.0,
+      "peak_speed": 334.684234619141,
+      "peak_vertical_displacement": 504.555450439453,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 6,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          3.4600145816803,
+          2.89374041557312
+        ],
+        "inertia": 740.575378417969,
+        "mass": 5.02400016784668,
+        "position": [
+          1688.71179199219,
+          225.725082397461
+        ],
+        "velocity": [
+          70.3403701782227,
+          8.22576808929443
+        ]
+      },
+      "id": "pxf_pelican",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          3.4600145816803,
+          2.89374041557312
+        ],
+        "inertia": 740.575378417969,
+        "mass": 5.02400016784668,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        90.4162673950195,
+        -773.169555664062
+      ],
+      "model": "lumped",
+      "peak_omega": 0.0,
+      "peak_speed": 170.0,
+      "peak_vertical_displacement": 125.725082397461,
+      "powered": false,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 6,
+      "end": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          3.4600145816803,
+          2.89374041557312
+        ],
+        "inertia": 740.575378417969,
+        "mass": 5.02400016784668,
+        "position": [
+          6695.607421875,
+          -418.464294433594
+        ],
+        "velocity": [
+          341.137542724609,
+          -27.1103572845459
+        ]
+      },
+      "id": "pxf_pelican",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          3.4600145816803,
+          2.89374041557312
+        ],
+        "inertia": 740.575378417969,
+        "mass": 5.02400016784668,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        -67.2279815673828,
+        -845.949340820312
+      ],
+      "model": "lumped",
+      "peak_omega": 0.0,
+      "peak_speed": 342.213073730469,
+      "peak_vertical_displacement": 518.464294433594,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": 0.265520691871643,
+        "angular_velocity": -0.000399848446249962,
+        "center_of_mass": [
+          6.16973924636841,
+          0.573782384395599
+        ],
+        "inertia": 456.16943359375,
+        "mass": 3.21199989318848,
+        "position": [
+          3432.8681640625,
+          991.389038085938
+        ],
+        "velocity": [
+          169.084411621094,
+          45.2854614257812
+        ]
+      },
+      "id": "pxf_icarus",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          6.16973924636841,
+          0.573782384395599
+        ],
+        "inertia": 456.16943359375,
+        "mass": 3.21199989318848,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        125.263366699219,
+        -467.689422607422
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.204821407794952,
+      "peak_speed": 188.481704711914,
+      "peak_vertical_displacement": 891.389038085938,
+      "powered": false,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": -0.0468382239341736,
+        "angular_velocity": 0.00226690853014588,
+        "center_of_mass": [
+          6.16973924636841,
+          0.573782384395599
+        ],
+        "inertia": 456.16943359375,
+        "mass": 3.21199989318848,
+        "position": [
+          3665.67236328125,
+          -60.4031105041504
+        ],
+        "velocity": [
+          177.426940917969,
+          -8.96438217163086
+        ]
+      },
+      "id": "pxf_icarus",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          6.16973924636841,
+          0.573782384395599
+        ],
+        "inertia": 456.16943359375,
+        "mass": 3.21199989318848,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        -25.2399959564209,
+        -499.105499267578
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.051623422652483,
+      "peak_speed": 187.651168823242,
+      "peak_vertical_displacement": 160.40311050415,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 3,
+      "end": {
+        "angle": -0.461795926094055,
+        "angular_velocity": 0.0165697000920773,
+        "center_of_mass": [
+          6.16973924636841,
+          0.573782384395599
+        ],
+        "inertia": 456.16943359375,
+        "mass": 3.21199989318848,
+        "position": [
+          3326.25708007812,
+          -1182.60583496094
+        ],
+        "velocity": [
+          147.313446044922,
+          -73.7255477905273
+        ]
+      },
+      "id": "pxf_icarus",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          6.16973924636841,
+          0.573782384395599
+        ],
+        "inertia": 456.16943359375,
+        "mass": 3.21199989318848,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          170.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        -196.355499267578,
+        -391.955810546875
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.244751915335655,
+      "peak_speed": 224.83122253418,
+      "peak_vertical_displacement": 1282.60583496094,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 4,
+      "end": {
+        "angle": 0.315262168645859,
+        "angular_velocity": 0.000288360140984878,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          2768.72802734375,
+          925.061401367188
+        ],
+        "velocity": [
+          135.2783203125,
+          42.6555709838867
+        ]
+      },
+      "id": "pxf_zephyr",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          145.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        76.0386123657227,
+        -241.154800415039
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.254321217536926,
+      "peak_speed": 152.270782470703,
+      "peak_vertical_displacement": 825.061401367188,
+      "powered": false,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    },
+    {
+      "collider_count": 4,
+      "end": {
+        "angle": 0.315262168645859,
+        "angular_velocity": 0.000288360140984878,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          2768.72802734375,
+          925.061401367188
+        ],
+        "velocity": [
+          135.2783203125,
+          42.6555709838867
+        ]
+      },
+      "id": "pxf_zephyr",
+      "initial": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "center_of_mass": [
+          7.05226945877075,
+          -0.0906464904546738
+        ],
+        "inertia": 252.961654663086,
+        "mass": 1.70000004768372,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          145.0,
+          0.0
+        ]
+      },
+      "last_lift": [
+        76.0386123657227,
+        -241.154800415039
+      ],
+      "model": "surfaces",
+      "peak_omega": 0.254321217536926,
+      "peak_speed": 152.270782470703,
+      "peak_vertical_displacement": 825.061401367188,
+      "powered": true,
+      "semantic_seconds": 20.0,
+      "steps": 1200
+    }
+  ],
+  "ordinary_rig_sampling": {
+    "command": "Godot_v4.7-stable_linux.x86_64 --headless --path /workspace/scratch/98a0b9af7268/cybersand/godot --script /workspace/scratch/98a0b9af7268/alpha/godot/tests/pixelflyers/test_spatial_rig_samples.gd",
+    "principal_context_commit_at_recording": "deb11e33e07293d9922c67d0b8a191f094ba6536",
+    "source_scope": "Principal rig plus this new Alpha test; exact source hashes in report. Context commit is not substituted for those hashes.",
+    "log_sha256": "1fa21955dc998658856c3e541ab98f9558881830ba7d628b460a21a788d32396",
+    "report": {
+      "assertions": 65,
+      "cases": [
+        {
+          "after": {
+            "angle": 0.474216431379318,
+            "angular_velocity": 0.0147778987884521,
+            "center_of_mass": [
+              7.05226945877075,
+              -0.0906464904546738
+            ],
+            "inertia": 252.961654663086,
+            "mass": 1.70000004768372,
+            "position": [
+              302.138305664062,
+              399.890197753906
+            ],
+            "velocity": [
+              126.011459350586,
+              -0.782186985015869
+            ]
+          },
+          "angular_step_error": 2.39173413296712e-08,
+          "before": {
+            "angle": 0.469999998807907,
+            "angular_velocity": 0.649999976158142,
+            "center_of_mass": [
+              7.05226945877075,
+              -0.0906464904546738
+            ],
+            "inertia": 252.961654663086,
+            "mass": 1.70000004768372,
+            "position": [
+              300.0,
+              400.0
+            ],
+            "velocity": [
+              130.0,
+              -12.0
+            ]
+          },
+          "case": "intact",
+          "central_wind": [
+            41.5986595153809,
+            6.93466329574585
+          ],
+          "control_authority": 1.0,
+          "linear_step_error": 7.76234628574457e-06,
+          "native_revision": 2,
+          "sample_count": 3,
+          "sampled_com": [
+            306.328643798828,
+            403.113067626953
+          ],
+          "surface_points": [
+            {
+              "id": "main_wing",
+              "point": [
+                302.028015136719,
+                397.557922363281
+              ],
+              "point_velocity": [
+                133.61083984375,
+                -14.7954006195068
+              ],
+              "wind": [
+                41.0198554992676,
+                6.84147644042969
+              ]
+            },
+            {
+              "id": "tail",
+              "point": [
+                283.074401855469,
+                389.159149169922
+              ],
+              "point_velocity": [
+                139.070053100586,
+                -27.1152458190918
+              ],
+              "wind": [
+                39.2731666564941,
+                7.07413387298584
+              ]
+            }
+          ]
+        },
+        {
+          "after": {
+            "angle": 0.481554716825485,
+            "angular_velocity": 0.719250798225403,
+            "center_of_mass": [
+              -7.66194534301758,
+              3.15870237350464
+            ],
+            "inertia": 865.715087890625,
+            "mass": 4.69999980926514,
+            "position": [
+              302.1455078125,
+              399.949493408203
+            ],
+            "velocity": [
+              128.747314453125,
+              -6.80845260620117
+            ]
+          },
+          "angular_step_error": 1.14498972969557e-07,
+          "before": {
+            "angle": 0.469999998807907,
+            "angular_velocity": 0.649999976158142,
+            "center_of_mass": [
+              -7.66194534301758,
+              3.15870237350464
+            ],
+            "inertia": 865.715087890625,
+            "mass": 4.69999980926514,
+            "position": [
+              300.0,
+              400.0
+            ],
+            "velocity": [
+              130.0,
+              -12.0
+            ]
+          },
+          "case": "shifted_ballast",
+          "central_wind": [
+            40.3889923095703,
+            7.22169971466064
+          ],
+          "control_authority": 1.0,
+          "linear_step_error": 1.52662378241075e-05,
+          "native_revision": 2,
+          "sample_count": 3,
+          "sampled_com": [
+            291.738311767578,
+            399.346221923828
+          ],
+          "surface_points": [
+            {
+              "id": "main_wing",
+              "point": [
+                302.028015136719,
+                397.557922363281
+              ],
+              "point_velocity": [
+                131.162384033203,
+                -5.3116979598999
+              ],
+              "wind": [
+                41.0198554992676,
+                6.84147644042969
+              ]
+            },
+            {
+              "id": "tail",
+              "point": [
+                283.074401855469,
+                389.159149169922
+              ],
+              "point_velocity": [
+                136.621597290039,
+                -17.6315422058105
+              ],
+              "wind": [
+                39.2731666564941,
+                7.07413387298584
+              ]
+            }
+          ]
+        },
+        {
+          "after": {
+            "angle": 0.474196463823318,
+            "angular_velocity": 0.0128611624240875,
+            "center_of_mass": [
+              7.06193161010742,
+              -0.0310006998479366
+            ],
+            "inertia": 252.58251953125,
+            "mass": 1.67077028751373,
+            "position": [
+              302.138732910156,
+              399.889892578125
+            ],
+            "velocity": [
+              126.036193847656,
+              -0.836952209472656
+            ]
+          },
+          "angular_step_error": 5.62508616352986e-08,
+          "before": {
+            "angle": 0.469999998807907,
+            "angular_velocity": 0.649999976158142,
+            "center_of_mass": [
+              7.06193161010742,
+              -0.0310006998479366
+            ],
+            "inertia": 252.58251953125,
+            "mass": 1.67077028751373,
+            "position": [
+              300.0,
+              400.0
+            ],
+            "velocity": [
+              130.0,
+              -12.0
+            ]
+          },
+          "case": "native_wing_cut",
+          "central_wind": [
+            41.6002464294434,
+            6.93751764297485
+          ],
+          "control_authority": 1.0,
+          "linear_step_error": 7.62939453125e-06,
+          "native_revision": 3,
+          "sample_count": 3,
+          "sampled_com": [
+            306.310241699219,
+            403.170623779297
+          ],
+          "surface_points": [
+            {
+              "id": "main_wing",
+              "point": [
+                301.8515625,
+                397.483245849609
+              ],
+              "point_velocity": [
+                133.696792602539,
+                -14.8981342315674
+              ],
+              "wind": [
+                41.0037727355957,
+                6.84378290176392
+              ]
+            },
+            {
+              "id": "tail",
+              "point": [
+                283.074401855469,
+                389.159149169922
+              ],
+              "point_velocity": [
+                139.107452392578,
+                -27.1032867431641
+              ],
+              "wind": [
+                39.2731666564941,
+                7.07413387298584
+              ]
+            }
+          ]
+        },
+        {
+          "after": {
+            "angle": 0.481043636798859,
+            "angular_velocity": 0.670192837715149,
+            "center_of_mass": [
+              -4.70634460449219,
+              2.64559435844421
+            ],
+            "inertia": 1253.17407226562,
+            "mass": 5.80000019073486,
+            "position": [
+              302.157012939453,
+              399.911407470703
+            ],
+            "velocity": [
+              128.863525390625,
+              -7.02349853515625
+            ]
+          },
+          "angular_step_error": 8.84032376191612e-08,
+          "before": {
+            "angle": 0.469999998807907,
+            "angular_velocity": 0.649999976158142,
+            "center_of_mass": [
+              -4.70634460449219,
+              2.64559435844421
+            ],
+            "inertia": 1253.17407226562,
+            "mass": 5.80000019073486,
+            "position": [
+              300.0,
+              400.0
+            ],
+            "velocity": [
+              130.0,
+              -12.0
+            ]
+          },
+          "case": "lumped_ballast",
+          "central_wind": [
+            40.6337699890137,
+            7.17091751098633
+          ],
+          "control_authority": 1.0,
+          "linear_step_error": 4.76837158203125e-07,
+          "native_revision": 2,
+          "sample_count": 3,
+          "sampled_com": [
+            294.605804443359,
+            400.227294921875
+          ],
+          "surface_points": [
+            {
+              "id": "main_wing",
+              "point": [
+                302.023773193359,
+                398.223968505859
+              ],
+              "point_velocity": [
+                131.302154541016,
+                -7.17832279205322
+              ],
+              "wind": [
+                41.052864074707,
+                6.86824560165405
+              ]
+            },
+            {
+              "id": "tail",
+              "point": [
+                283.074401855469,
+                389.159149169922
+              ],
+              "point_velocity": [
+                137.194305419922,
+                -19.4954166412354
+              ],
+              "wind": [
+                39.2731666564941,
+                7.07413387298584
+              ]
+            }
+          ]
+        },
+        {
+          "after": {
+            "angle": 0.480793833732605,
+            "angular_velocity": 0.64620840549469,
+            "center_of_mass": [
+              -7.11236625150491e-17,
+              -0.632221579551697
+            ],
+            "inertia": 144.098342895508,
+            "mass": 2.0,
+            "position": [
+              302.158416748047,
+              399.824432373047
+            ],
+            "velocity": [
+              129.790954589844,
+              -9.35544586181641
+            ]
+          },
+          "angular_step_error": 9.58641369619428e-08,
+          "before": {
+            "angle": 0.469999998807907,
+            "angular_velocity": 0.649999976158142,
+            "center_of_mass": [
+              -7.11236625150491e-17,
+              -0.632221579551697
+            ],
+            "inertia": 144.098342895508,
+            "mass": 2.0,
+            "position": [
+              300.0,
+              400.0
+            ],
+            "velocity": [
+              130.0,
+              -12.0
+            ]
+          },
+          "case": "thrust_only",
+          "central_wind": [
+            40.9918594360352,
+            6.96886396408081
+          ],
+          "control_authority": 1.0,
+          "linear_step_error": 3.05771245621145e-05,
+          "native_revision": 2,
+          "sample_count": 1,
+          "sampled_com": [
+            300.286315917969,
+            399.436340332031
+          ],
+          "surface_points": []
+        }
+      ],
+      "catalogue_source_sha256": "636fcc9630a51e538509ab400adcf745160a051b80ea78d9d1e1c952978c7f09",
+      "engine": "4.7-stable (official)",
+      "failures": [],
+      "flight_source_sha256": "e3c7944178992ddb7e5a6c04c83fcdbce847b260d0e100f0a27d0e8525acf111",
+      "native_runtime_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+      "passed": true,
+      "rapier_runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "rig_source_sha256": "cfde724c3d9f50c37b9d3e730548f156d0cee95f6b77ac0e2642fac978bed0c9",
+      "scope": "ordinary AircraftRig, actual native structure and selected Rapier; bounded copied sampler fixture, no cellular World or independent atmosphere scheduler",
+      "suite": "pixelflyers_spatial_rig_sampling",
+      "test_source_sha256": "8c15f2d6b817eab55283db900fa59de8dd21fbaa625955e7d05455a50fe96420"
+    }
+  },
+  "invariants": [
+    "Optional assistance_scale absent means 1; accepted range 0..1; zero retains direct controls and passive physics.",
+    "No catalogue coefficient or retained acceptance threshold changed.",
+    "Central airflow sample follows actual COM; surface airflow follows each actual aerodynamic point.",
+    "Head/tailwind comparisons preserve initial air-relative speed 145 cells/s; expected ten-second world displacement difference is -200/+200 cells.",
+    "Stall cases begin at 1.07 radians main-wing incidence with fully separated coefficients and use only force/torque after setup. Both cases can recover naturally."
+  ],
+  "limitations": [
+    "No cellular World, ground or Water landing, fragments or full combined Workbench in this aerodynamic lane.",
+    "No owner-machine rendering or pacing claim.",
+    "The explicit glide torque remains authored game assistance, not a calibrated flight-control law.",
+    "Post-stall response is the established bounded planar coefficient model, not empirical aircraft calibration.",
+    "Final hosted source-bound native/platform/package qualification remains separate."
+  ]
+}

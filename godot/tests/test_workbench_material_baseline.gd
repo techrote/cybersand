@@ -85,10 +85,15 @@ func capture_refusals() -> void:
 	bad = valid.duplicate(true)
 	bad.erase("cells")
 	check(store.stage(bad,valid.extent).has("error"),"incomplete capture refuses")
-	for extent: Vector2i in [Vector2i(0,0),Vector2i(511,512),Vector2i(513,512),Vector2i(2112,512)]:
+	for extent: Vector2i in [Vector2i(0,0),Vector2i(511,512),Vector2i(513,512),Vector2i(8256,512),Vector2i(8192,4096)]:
 		bad = valid.duplicate(true)
 		bad.extent = extent
 		check(store.stage(bad,extent).has("error"),"invalid dimensions refuse: "+str(extent))
+	bad = valid.duplicate(true)
+	bad.extent = Vector2i(2112,512)
+	check(store.stage(bad,bad.extent).has("error"),"admitted expanded extent rejects a compact plane with the wrong byte length")
+	var expanded := capture(Vector2i(2112,512))
+	check(store.stage(expanded,expanded.extent).has("baseline"),"expanded aligned extent admits its complete actual native-ID plane")
 	check(store.stage(valid,Vector2i(1024,1024)).has("error"),"capture cannot change the author's admitted canvas")
 	check(staged.baseline.cells == valid.cells,"all failed staging leaves prior baseline bytes intact")
 	var copied: PackedByteArray = valid.cells

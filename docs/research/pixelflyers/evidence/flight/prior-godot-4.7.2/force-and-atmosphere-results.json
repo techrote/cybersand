@@ -1,0 +1,78 @@
+{
+	"assertions": 7262,
+	"atmosphere_source_sha256": "0058404a290d7e4e2a8fbabfc67fa5879ca9bc9f1334ed8e909f04623d48a8cd",
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"flight_source_sha256": "9567e34f5ef36e75597df4998f83184e8646755be9920e9374468a1cd6a5ea54",
+	"measurements": {
+		"aerodynamics": {
+			"airbrake_drag": [
+				-517.360595703125,
+				0.0
+			],
+			"half_density_lift": [
+				0.0,
+				-100.800003051758
+			],
+			"ordinary_drag": [
+				-37.3606414794922,
+				0.0
+			],
+			"ordinary_lift": [
+				0.0,
+				-201.600006103516
+			],
+			"stall_drag": [
+				-533.538391113281,
+				0.0
+			],
+			"stall_lift": [
+				0.0,
+				-84.2157669067383
+			],
+			"tailwind_lift": [
+				0.0,
+				-129.024002075195
+			]
+		},
+		"atmosphere": {
+			"median_usec": 2,
+			"one_scale_height_density": 0.367879441171442,
+			"p95_usec": 3,
+			"reference_density": 1.0,
+			"sampling_calls": 2000,
+			"storm_sample": [
+				40.065990447998,
+				-1.86407661437988
+			],
+			"thermal_core": [
+				0.0,
+				-75.0
+			]
+		},
+		"compound": {
+			"duration_semantic_seconds": 60.0,
+			"max_usec": 963,
+			"median_usec": 59,
+			"p95_usec": 86,
+			"scope": "force-helper stress; not actual-body or native-world soak",
+			"steps": 3600
+		},
+		"material_geometry": {
+			"changed_lift": [
+				0.0,
+				-72.5
+			],
+			"changed_torque": -113.641280174255,
+			"com_shift_torque": 454.712026238441,
+			"intact_lift": [
+				0.0,
+				-141.800003051758
+			],
+			"intact_torque": 26.4802551269531
+		}
+	},
+	"passed": true,
+	"suite": "pixelflyers_flight_model",
+	"wall_seconds": 0.305811
+}

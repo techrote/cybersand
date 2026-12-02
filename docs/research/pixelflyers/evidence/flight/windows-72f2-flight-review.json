@@ -1,0 +1,640 @@
+{
+  "schema": "pixelflyers-flight-evidence-review-v1",
+  "reviewed_utc": "2026-12-01",
+  "source_commit": "72f2a1b7022e3a3a71c061ba2c25fd018b4847d7",
+  "workflow_run": 46554436424,
+  "workflow_job": 142328315778,
+  "job_url": "https://github.com/techrote/cybersand/actions/runs/46554436424/job/142328315778",
+  "scope": "Independent extraction from the original successful Windows job log. Automated pinned Godot 4.7 and application scope only; owner physical evaluation remains HOLD.",
+  "engine": "4.7-stable (official)",
+  "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+  "native_sha256": "64579da6827e9f981df9d09de777ee85e1ee16784a3ff568fe5a315068c03fe6",
+  "native_sha256_start": "64579da6827e9f981df9d09de777ee85e1ee16784a3ff568fe5a315068c03fe6",
+  "flight_source_sha256": "fb5793e9ef2cb57f87f6e33c1b3cfa7bfa39b21d41b13c23450311ab9af71733",
+  "atmosphere_source_sha256": "0058404a290d7e4e2a8fbabfc67fa5879ca9bc9f1334ed8e909f04623d48a8cd",
+  "test_receipts": [
+    {
+      "suite": "pixelflyers/test_flight_physics.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 4.656,
+      "test_sha256": "2b2312866f18da4d5facdc386bd0709fe3dfe4eb6025be10051b29ce11d2af89",
+      "log_sha256": "281d0ac6527732315d5c84a5e76e3246d84d37a65515e3ededdd0a2364f987ac",
+      "executed_assertions": 23753
+    },
+    {
+      "suite": "pixelflyers/test_flight_workbench.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 263.938,
+      "test_sha256": "c4cfe297fa99dab555f92837f0e0dcac68188155f147ede3572e51e91e488ca6",
+      "log_sha256": "2bd9ff7b41c6cc20b4df70813e81bedb86da0c193d9bc51d73ea73e3ef3892ce",
+      "executed_assertions": 239
+    }
+  ],
+  "flight_assertions": 23753,
+  "flight_failures": [],
+  "host_checks": 239,
+  "host_failures": [],
+  "common_start": {
+    "position": [
+      100,
+      100
+    ],
+    "velocity": [
+      160,
+      0
+    ],
+    "angle": -0.1,
+    "mass": 2,
+    "inertia": 200,
+    "models": [
+      {
+        "model": "thrust",
+        "steps": 1200,
+        "seconds": 20,
+        "travel_x": 648.196655273438,
+        "travel_down": 7917.96337890625,
+        "final_velocity": [
+          0.238294169306755,
+          439.977020263672
+        ],
+        "final_angle": -0.100000001490116,
+        "maximum_angular_speed": 0,
+        "maximum_speed": 440.543304443359
+      },
+      {
+        "model": "lumped",
+        "steps": 1200,
+        "seconds": 20,
+        "travel_x": 1741.57836914063,
+        "travel_down": 243.5966796875,
+        "final_velocity": [
+          81.6372833251953,
+          14.0979881286621
+        ],
+        "final_angle": -0.100000001490116,
+        "maximum_angular_speed": 0,
+        "maximum_speed": 160
+      },
+      {
+        "model": "surfaces",
+        "steps": 1200,
+        "seconds": 20,
+        "travel_x": 3104.42065429688,
+        "travel_down": 852.489196777344,
+        "final_velocity": [
+          155.738693237305,
+          36.9169311523438
+        ],
+        "final_angle": 0.150498747825623,
+        "maximum_angular_speed": 0.251962304115295,
+        "maximum_speed": 189.562545776367
+      }
+    ],
+    "step_seconds": 0.016666666666666666
+  },
+  "native_terrain_ccd": [
+    {
+      "axis": "x",
+      "barrier": false,
+      "barrier_thickness_cells": 0,
+      "case": "x_clear_control",
+      "collider_counts": {
+        "body_collider_count": 7,
+        "body_count": 1,
+        "collider_count": 7,
+        "terrain_collider_count": 0
+      },
+      "extent": [
+        512,
+        512
+      ],
+      "final_position": [
+        491.312408447266,
+        256.807739257813
+      ],
+      "final_velocity": [
+        3910,
+        15.4524564743042
+      ],
+      "finite": true,
+      "initial_collider_axis_extent": 38,
+      "initial_position": [
+        96,
+        256
+      ],
+      "initial_velocity": [
+        4000,
+        0
+      ],
+      "material": 0,
+      "maximum_axis_position": 491.312408447266,
+      "maximum_leading_edge": 510.312408447266,
+      "maximum_step_translation": 66.5104370117188,
+      "missing_poses": 0,
+      "native_steps": 6,
+      "observed_poses": 5,
+      "peak_speed": 4000,
+      "physical_steps": 6,
+      "scope": "Authored initial velocity, then ordinary stock WISP forces, real native material terrain, measured per-step travel beyond aircraft extent, actual Rapier shape CCD and Workbench publication. No test-authored postlaunch transform or velocity corrections; this qualifies combined native response and Rapier collision handling.",
+      "stage": "native_terrain_ccd",
+      "unobserved_step_gaps": 0,
+      "wall_seconds": 0.110452
+    },
+    {
+      "axis": "x",
+      "barrier": true,
+      "barrier_thickness_cells": 1,
+      "case": "x_native_wall",
+      "collider_counts": {
+        "body_collider_count": 7,
+        "body_count": 1,
+        "collider_count": 15,
+        "terrain_collider_count": 8
+      },
+      "extent": [
+        512,
+        512
+      ],
+      "final_position": [
+        230.905075073242,
+        247.669158935547
+      ],
+      "final_velocity": [
+        -108.368476867676,
+        -136.965072631836
+      ],
+      "finite": true,
+      "initial_collider_axis_extent": 38,
+      "initial_position": [
+        96,
+        256
+      ],
+      "initial_velocity": [
+        4000,
+        0
+      ],
+      "material": 58,
+      "maximum_axis_position": 236.539840698242,
+      "maximum_leading_edge": 255.975570678711,
+      "maximum_step_translation": 66.5104370117188,
+      "missing_poses": 0,
+      "native_steps": 6,
+      "observed_poses": 5,
+      "peak_speed": 4000,
+      "physical_steps": 6,
+      "scope": "Authored initial velocity, then ordinary stock WISP forces, real native material terrain, measured per-step travel beyond aircraft extent, actual Rapier shape CCD and Workbench publication. No test-authored postlaunch transform or velocity corrections; this qualifies combined native response and Rapier collision handling.",
+      "stage": "native_terrain_ccd",
+      "unobserved_step_gaps": 0,
+      "wall_seconds": 0.103728
+    },
+    {
+      "axis": "y",
+      "barrier": false,
+      "barrier_thickness_cells": 0,
+      "case": "y_clear_control",
+      "collider_counts": {
+        "body_collider_count": 7,
+        "body_count": 1,
+        "collider_count": 7,
+        "terrain_collider_count": 0
+      },
+      "extent": [
+        512,
+        512
+      ],
+      "final_position": [
+        256,
+        492.124938964844
+      ],
+      "final_velocity": [
+        0,
+        3925.59765625
+      ],
+      "finite": true,
+      "initial_collider_axis_extent": 11,
+      "initial_position": [
+        256,
+        96
+      ],
+      "initial_velocity": [
+        0,
+        4000
+      ],
+      "material": 0,
+      "maximum_axis_position": 492.124938964844,
+      "maximum_leading_edge": 497.124938964844,
+      "maximum_step_translation": 66.5375061035156,
+      "missing_poses": 0,
+      "native_steps": 6,
+      "observed_poses": 5,
+      "peak_speed": 4000,
+      "physical_steps": 6,
+      "scope": "Authored initial velocity, then ordinary stock WISP forces, real native material terrain, measured per-step travel beyond aircraft extent, actual Rapier shape CCD and Workbench publication. No test-authored postlaunch transform or velocity corrections; this qualifies combined native response and Rapier collision handling.",
+      "stage": "native_terrain_ccd",
+      "unobserved_step_gaps": 0,
+      "wall_seconds": 0.104013
+    },
+    {
+      "axis": "y",
+      "barrier": true,
+      "barrier_thickness_cells": 1,
+      "case": "y_native_wall",
+      "collider_counts": {
+        "body_collider_count": 7,
+        "body_count": 1,
+        "collider_count": 15,
+        "terrain_collider_count": 8
+      },
+      "extent": [
+        512,
+        512
+      ],
+      "final_position": [
+        263.590026855469,
+        245.226684570313
+      ],
+      "final_velocity": [
+        119.892852783203,
+        -109.527526855469
+      ],
+      "finite": true,
+      "initial_collider_axis_extent": 11,
+      "initial_position": [
+        256,
+        96
+      ],
+      "initial_velocity": [
+        0,
+        4000
+      ],
+      "material": 58,
+      "maximum_axis_position": 250.926422119141,
+      "maximum_leading_edge": 256.199737548828,
+      "maximum_step_translation": 66.5375061035156,
+      "missing_poses": 0,
+      "native_steps": 6,
+      "observed_poses": 5,
+      "peak_speed": 4000,
+      "physical_steps": 6,
+      "scope": "Authored initial velocity, then ordinary stock WISP forces, real native material terrain, measured per-step travel beyond aircraft extent, actual Rapier shape CCD and Workbench publication. No test-authored postlaunch transform or velocity corrections; this qualifies combined native response and Rapier collision handling.",
+      "stage": "native_terrain_ccd",
+      "unobserved_step_gaps": 0,
+      "wall_seconds": 0.096671
+    }
+  ],
+  "integrated_mixed_operation": {
+    "aircraft": [
+      "pxf_wisp",
+      "pxf_albatross",
+      "pxf_nimbus",
+      "pxf_icarus"
+    ],
+    "extent": [
+      512,
+      512
+    ],
+    "faults": [],
+    "final_collider_counts": {
+      "body_collider_count": 17,
+      "body_count": 5,
+      "collider_count": 77,
+      "terrain_collider_count": 60
+    },
+    "finite": true,
+    "godot_tracked_static_final_bytes": 151264495,
+    "godot_tracked_static_initial_bytes": 147876293,
+    "godot_tracked_static_peak_bytes": 151361785,
+    "identity_stable": true,
+    "initial_collider_counts": {
+      "body_collider_count": 17,
+      "body_count": 5,
+      "collider_count": 67,
+      "terrain_collider_count": 50
+    },
+    "maximum_body_count": 5,
+    "maximum_speed": 253.910110473633,
+    "minimum_body_count": 5,
+    "missing_pose_observations": 0,
+    "native_steps": 6001,
+    "observed_samples": 5997,
+    "payload_after": {
+      "capacity": 256,
+      "collected": 0,
+      "local_offset": [
+        0,
+        2
+      ],
+      "mass_per_cell": 0.008,
+      "material": 3,
+      "released": 256,
+      "revision": 65,
+      "stock": 0,
+      "supplied": 256,
+      "version": 1
+    },
+    "payload_before": {
+      "capacity": 256,
+      "collected": 0,
+      "local_offset": [
+        0,
+        2
+      ],
+      "mass_per_cell": 0.008,
+      "material": 3,
+      "released": 0,
+      "revision": 1,
+      "stock": 256,
+      "supplied": 256,
+      "version": 1
+    },
+    "physical_epoch": 14,
+    "physical_steps": 6000,
+    "scope": "Actual Main, native cellular AEROLAB, seeded atmosphere, four authored aircraft, detached native material fragments, actual cargo and Rapier/PUBPRES.100simulated seconds; measured wall duration, not a long-wall soak or owner-PC performance claim. Static allocator is not process RSS.",
+    "seed": 713,
+    "semantic_steps_per_wall_second": 51.7735423875341,
+    "session_instance_id": 687563867691,
+    "simulated_seconds": 100,
+    "stage": "integrated_mixed_operation",
+    "timings": {
+      "rapier_step_ms": {
+        "maximum": 0.344,
+        "p50": 0.119,
+        "p95": 0.167,
+        "p99": 0.19,
+        "samples": 5997
+      },
+      "worker_step_ms": {
+        "maximum": 11.768,
+        "p50": 7.049,
+        "p95": 8.169,
+        "p99": 8.76,
+        "samples": 5997
+      }
+    },
+    "trace": [
+      {
+        "active_blocks": 18,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 69,
+          "terrain_collider_count": 52
+        },
+        "godot_tracked_static_bytes": 149628503,
+        "native_tick": 299,
+        "physical_tick": 300,
+        "worker_step_ms": 0.261
+      },
+      {
+        "active_blocks": 22,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 149672995,
+        "native_tick": 600,
+        "physical_tick": 600,
+        "worker_step_ms": 0.25
+      },
+      {
+        "active_blocks": 13,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 150097251,
+        "native_tick": 900,
+        "physical_tick": 900,
+        "worker_step_ms": 7.577
+      },
+      {
+        "active_blocks": 11,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 150369511,
+        "native_tick": 1200,
+        "physical_tick": 1200,
+        "worker_step_ms": 7.516
+      },
+      {
+        "active_blocks": 11,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 150596215,
+        "native_tick": 1499,
+        "physical_tick": 1500,
+        "worker_step_ms": 0.24
+      },
+      {
+        "active_blocks": 11,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 150849613,
+        "native_tick": 1799,
+        "physical_tick": 1800,
+        "worker_step_ms": 0.245
+      },
+      {
+        "active_blocks": 11,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151030607,
+        "native_tick": 2100,
+        "physical_tick": 2100,
+        "worker_step_ms": 7.226
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151118953,
+        "native_tick": 2399,
+        "physical_tick": 2400,
+        "worker_step_ms": 7.882
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151087191,
+        "native_tick": 2700,
+        "physical_tick": 2700,
+        "worker_step_ms": 7.469
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151083305,
+        "native_tick": 3000,
+        "physical_tick": 3000,
+        "worker_step_ms": 6.991
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151086651,
+        "native_tick": 3300,
+        "physical_tick": 3300,
+        "worker_step_ms": 7.239
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151213391,
+        "native_tick": 3599,
+        "physical_tick": 3600,
+        "worker_step_ms": 0.246
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151183649,
+        "native_tick": 3900,
+        "physical_tick": 3900,
+        "worker_step_ms": 7.988
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151182653,
+        "native_tick": 4200,
+        "physical_tick": 4200,
+        "worker_step_ms": 7.151
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151214069,
+        "native_tick": 4499,
+        "physical_tick": 4500,
+        "worker_step_ms": 0.333
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151215171,
+        "native_tick": 4799,
+        "physical_tick": 4800,
+        "worker_step_ms": 0.3
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151178121,
+        "native_tick": 5100,
+        "physical_tick": 5100,
+        "worker_step_ms": 7.251
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151347967,
+        "native_tick": 5399,
+        "physical_tick": 5400,
+        "worker_step_ms": 0.303
+      },
+      {
+        "active_blocks": 7,
+        "collider_counts": {
+          "body_collider_count": 17,
+          "body_count": 5,
+          "collider_count": 77,
+          "terrain_collider_count": 60
+        },
+        "godot_tracked_static_bytes": 151323751,
+        "native_tick": 5699,
+        "physical_tick": 5700,
+        "worker_step_ms": 0.293
+      }
+    ],
+    "wall_seconds": 115.889308,
+    "weather": "gusts"
+  },
+  "caveats": [
+    "The model comparison uses the same starting body, state and atmosphere with retained default model definitions. It is not real-aircraft calibration or a steady-state lift-to-drag measurement. Lumped lift acts at COM and retains the initial attitude; distributed surfaces create aerodynamic torque and change pitch.",
+    "The 4,000-cell/s contact cases qualify combined native material response and Rapier shape CCD against already admitted terrain. They do not establish collider preparation during late region entry, all contact orientations, or optimal global timestep/CCD settings.",
+    "The vertical case reaches a leading edge of 256.199737548828 inside the one-cell [256,257] wall. This is 0.199737548828 cell of contact penetration; it does not cross the far face. Do not describe this result as zero penetration.",
+    "Each six-step contact case retains five pose observations inside the loop and a final body/bounds observation. The zero-missing-pose claim covers those observed publications.",
+    "The mixed case covers 100 simulated seconds and 115.889308 wall seconds of actual integrated World operation. It does not prove that all four aircraft remain airborne throughout, or that material is emitted throughout all 6,000 steps. The finite stock of 256 Water cells is exhausted.",
+    "The mixed case observes 5,997 of 6,000 completed physical ticks. Finite-state, body and publication checks cover these sampled completed states and final state, rather than every transient solver substep.",
+    "Body shapes stay at 17, while mutable-terrain colliders change from 50 to 60. Do not treat total collider count as constant or this change alone as an orphan-body result.",
+    "Godot tracked allocation grows by 3,388,202 bytes and is sampled, not process RSS. Bounded fixture histories and engine caches are included; this run alone does not establish an asymptotic memory plateau.",
+    "The measured 51.773542 semantic steps per wall second describe this GitHub-hosted Windows workload. This is not rendered FPS or performance on the owner's Ryzen 5600X/TITAN RTX machine.",
+    "The new ten-aircraft isolated population extension is not present at 72f2 and therefore is not qualified by this job. Its Godot 4.7.2 compatibility record remains separate."
+  ]
+}

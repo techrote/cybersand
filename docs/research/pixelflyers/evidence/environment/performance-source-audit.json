@@ -1,0 +1,212 @@
+{
+  "schema": "pixelflyers-performance-source-audit-v1",
+  "source_commit": "72bdd54d154520fe40944d00aa50cbd2754b51d1",
+  "scope": "Read-only source audit of the qualified application. This record adds no benchmark, performance improvement, owner-hardware measurement or dominant-cost attribution.",
+  "qualified_baseline": {
+    "linux": {
+      "workflow_run": 46549165217,
+      "job": 142307717002,
+      "fullhost_checks": 155,
+      "fullhost_failures": 0,
+      "stock_skyline_physical_steps": 561,
+      "stock_skyline_wall_seconds": 25.264491,
+      "stock_skyline_semantic_steps_per_wall_second": 22.2050782658,
+      "native_sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978"
+    },
+    "windows": {
+      "workflow_run": 46549165217,
+      "job": 142311450394,
+      "fullhost_checks": 155,
+      "fullhost_failures": 0,
+      "stock_skyline_physical_steps": 561,
+      "stock_skyline_wall_seconds": 15.946117,
+      "stock_skyline_semantic_steps_per_wall_second": 35.18097854,
+      "native_sha256": "a635994a78d65f0bd63896d3ac348364bf0b94caa3c7bad24f76bd9a081b63cb"
+    },
+    "interpretation": "These are completed Rapier steps divided by actual route wall time on hosted CI. They are neither render FPS nor the principal owner's Ryzen/TITAN performance."
+  },
+  "source_confirmed": [
+    {
+      "id": "native_tick",
+      "field": "performance.native_usec",
+      "source": "godot/native_extension/cyber_native_cell_world.cpp:520-541",
+      "meaning": "Wall duration of the last CyberNativeCellWorld::simulation_tick call, enclosing World::tick and its completion/error bookkeeping. It remains the previous value during paused/status-only worker turns.",
+      "excludes": [
+        "worker coupling preparation",
+        "worker payload/emitter operations",
+        "snapshot rendering/collider extraction",
+        "main-thread Rapier step",
+        "scheduler or sample-fence wait"
+      ]
+    },
+    {
+      "id": "worker_turn",
+      "field": "performance.worker_step_usec",
+      "source": "godot/scripts/simulation_worker.gd:3767-4148",
+      "meaning": "The current worker iteration from step_start_usec through exclusive-owner commands, coupling, emissions, any native tick, result capture, painting and material capture. Captured before _publish_snapshot.",
+      "excludes": [
+        "pre-latch lockstep hold",
+        "_publish_snapshot",
+        "subsequent deadline/sample waits"
+      ],
+      "caution": "A short paused turn and an older 10ms native tick may legitimately be displayed together. The native duration must not be subtracted from such a turn."
+    },
+    {
+      "id": "snapshot_copy",
+      "field": "performance.snapshot_copy_usec",
+      "source": "godot/scripts/simulation_worker.gd:4402-4526",
+      "meaning": "Worker publication preamble, acknowledgement handling, due native material-render capture and hard-surface extraction. It is not a pure memory-copy or GPU upload measurement.",
+      "includes_subtimings": [
+        "render_exchange_time_ms",
+        "hard_surface_packet_time_ms"
+      ],
+      "caution": "Do not sum those subtimings again with snapshot_copy_time_ms."
+    },
+    {
+      "id": "snapshot_publication",
+      "field": "snapshot.snapshot_publication_time_ms",
+      "source": "godot/scripts/simulation_worker.gd:4526-4790",
+      "meaning": "Subsequent snapshot/value assembly, copied observations and native status getters. Measured separately after snapshot_copy_time_ms.",
+      "caution": "Neither handoff timestamp proves GPU presentation. End-of-function mailbox/trace work is outside this recorded span."
+    },
+    {
+      "id": "rapier_step",
+      "field": "performance.step_usec",
+      "source": "godot/scripts/rapier_physics_bridge.gd:744-768",
+      "meaning": "Only the space_step call. Active-body transform batch readback follows outside this timer; space_flush_queries has its separate flush timer, and dynamic-state refresh follows that.",
+      "caution": "A 0.1ms Rapier step is not the complete main-thread physics callback."
+    },
+    {
+      "id": "terrain_rebuild",
+      "field": "performance.collider_update_usec",
+      "source": "godot/scripts/rapier_physics_bridge.gd:461-514",
+      "meaning": "Most recent bridge terrain-shape build/budget pass; not native rectangle extraction. Can retain an earlier operation or become zero when no pending chunks."
+    },
+    {
+      "id": "scheduled_core_jobs",
+      "field": "performance.active_blocks",
+      "source": "godot/native_extension/cyber_native_cell_world.cpp:1932-1944",
+      "meaning": "Legacy-named adapter getter sums last_stats_.phase_jobs. For this native backend it reports cellular scheduling-core jobs, not the number of active activity blocks or every active simulation region.",
+      "label": "cellular core jobs"
+    },
+    {
+      "id": "kernel_cells",
+      "field": "performance.scanned_cells",
+      "source": "godot/native_extension/cyber_native_cell_world.cpp:1928-1930; native/src/world.cpp:5063-5125",
+      "meaning": "Material-kernel visited_cells accumulated from scheduled cellular core scans. Does not include separate Wave, pressure-head, gas-topology, ballistic, metadata or presentation work.",
+      "label": "kernel cells"
+    },
+    {
+      "id": "publication_identity",
+      "source": "godot/scripts/simulation_snapshot.gd:7-28; godot/scripts/simulation_worker.gd:4542-4553",
+      "meaning": "Existing snapshot serial, physics World generation, rigid epoch, tick, last-native start/completion, native body sample and publication IDs distinguish a newly completed material tick from a repeated status observation. Minus one means no completion for that World."
+    },
+    {
+      "id": "quantity_readback",
+      "source": "native/src/world_quantity.inc:146-151,341-449; godot/native_extension/water_spray_coupling.inc:138-170; godot/native_extension/cyber_native_cell_world.cpp:2665-2685",
+      "meaning": "Status getters use cached quantity_ledger with validate_quantity_ledger(false). They validate bounded ledger/rule totals; they do not request the full authority scan. A pair of status getters is not evidence of two whole-World cell scans."
+    },
+    {
+      "id": "resident_work",
+      "source": "native/src/world.cpp:4423-4523,4538-4571",
+      "meaning": "begin_tick and finish_tick traverse resident chunk/activity metadata independently of the count of scheduled material cores. The 8-bit update-epoch wrap additionally clears epoch bits in all resident cells.",
+      "unmeasured_hypothesis": "Epoch-wrap or resident metadata work may explain part of a tail; correlate fresh per-tick timings with tick identity and resident count before attributing measured spikes."
+    },
+    {
+      "id": "wave_work",
+      "source": "native/src/world_wave.inc:1386-1606",
+      "meaning": "Wave prepares its own active/neighbor chunk set, contiguous column tasks, and column/flux/apply rounds. Material-core activity counts do not describe these jobs.",
+      "unmeasured_hypothesis": "Large/tall solved Water columns and pool/barrier overhead are candidates to measure, not established bottlenecks."
+    },
+    {
+      "id": "historical_fullhost_maximum_label",
+      "field": "72bdd fullhost principal result.maximum_native_step_ms",
+      "source": "godot/tests/pixelflyers/test_flight_workbench.gd:539,578",
+      "meaning": "This historical result key is populated from latest_snapshot.worker_step_time_ms. It is the maximum observed worker-turn duration, not the maximum standalone native tick duration.",
+      "disposition": "Preserve the original qualified receipt. Describe the old key correctly and use maximum_worker_step_ms for future evidence."
+    }
+  ],
+  "available_diagnostics": {
+    "wave_stages": {
+      "setting": "cybersand/pubpres_wave_column_probe",
+      "set_before": "Native World construction",
+      "source": "godot/native_extension/cyber_native_cell_world.cpp:319-323,2795-2814",
+      "published_path": "latest_snapshot.lab_context.wave_flow.column_probe",
+      "fields": [
+        "ticks",
+        "prepare_ns",
+        "column_ns",
+        "flux_ns",
+        "apply_ns",
+        "merge_ns",
+        "launch_ns"
+      ],
+      "method": "Take cumulative counter differences over a World-generation-stable interval and divide by the difference in Wave ticks. Do not combine cumulative totals as if they were the last tick. Keep ordinary simulation settings unchanged.",
+      "related_fields": [
+        "wave_flow.enabled",
+        "wave_flow.last_tasks",
+        "wave_flow.last_solved_chunks",
+        "wave_flow.chunks",
+        "wave_flow.active_chunks",
+        "wave_flow.resident_cell_bytes",
+        "wave_flow.spill.parcels_live",
+        "wave_flow.spill.parcel_advance_ms"
+      ]
+    },
+    "pressure_stages": {
+      "method": "inspect_pressure_optimization",
+      "source": "godot/native_extension/pressure_optimization_inspection.inc:24-157",
+      "owner": "Exclusive native worker only",
+      "fields": [
+        "counters.preparation_nanoseconds",
+        "counters.gas_nanoseconds",
+        "counters.head_nanoseconds",
+        "counters.reference_fallbacks",
+        "counters.fallback_resident_cells",
+        "observed.dirty_column_groups",
+        "observed.dirty_row_groups"
+      ],
+      "method_scope": "Only relevant when the selected actual World has pressure_flow enabled. Use bounded low-frequency owner sampling; no main-thread World access."
+    },
+    "causal_trace": {
+      "switch": "CYBERSAND_DIAG_PHYSICS_CAUSAL_TRACE=1",
+      "source": "godot/scripts/simulation_worker.gd:1324,2454-2504,3960-4104,4733-4818",
+      "methods": [
+        "begin_render_cadence_trace",
+        "take_render_cadence_events",
+        "finish_render_cadence_trace"
+      ],
+      "events": [
+        "coupling_prepare",
+        "native_tick",
+        "coupling_results",
+        "native_observations_ready",
+        "physics_publication",
+        "render_publication"
+      ],
+      "method_scope": "Generation-bound existing buffer with explicit dropped count. Drain bounded records periodically and fail an intended complete capture if dropped is nonzero. Do not enable alternate scheduling/publication treatments while measuring the production default."
+    },
+    "worker_participation": {
+      "method": "set_worker_participation_sampling(true)",
+      "source": "godot/scripts/simulation_worker.gd:1388-1442",
+      "cadence": "Existing at-most4Hz owner-only statistics readback",
+      "scope": "Maximum distinct participants in one dispatch, not simultaneous execution or CPU utilization."
+    }
+  },
+  "recommended_bounded_next_witness": [
+    "Repeat the already-qualified stock SKYLINE and vertical STRATOS routes on the exact source/native identity. Keep world dimensions, actual material fields, offscreen simulation contracts, control inputs and production scheduling unchanged.",
+    "Capture current configuration and Wave/pressure enablement first. Record World generation, epoch, native tick, body sample and publication serial alongside every measured value.",
+    "Aggregate native duration only when the last-native completion identity advances. Record paused/status turns separately. Report Rapier semantic steps/wall-second, native ticks/wall-second, render frames/wall-second and material uploads/wall-second as distinct rates.",
+    "Expose existing render_exchange, hard_surface_packet and snapshot_publication measurements without adding them twice to snapshot_copy. Measure main callback and native-to-physics handoff gaps using existing causal timestamps rather than summing unrelated last-value fields.",
+    "Use actual resident chunk counts, Wave solved-chunk/task counts, epoch-wrap positions and fixed-seed material counts to compare tail samples. Retain raw outliers and explicit trace drops.",
+    "Report p50/p95/p99/max for fresh-tick stage durations and handoff latency over a stated tick count and wall duration. CI hosts do not establish owner Windows performance."
+  ],
+  "safe_presentational_change": {
+    "files": [
+      "godot/scripts/pixelflyers/flight_lab_panel.gd",
+      "godot/tests/pixelflyers/test_flight_lab_panel.gd"
+    ],
+    "change": "Correct legacy active_blocks/scanned_cells labels and distinguish last-native from latest-worker timing. Preserve raw compatibility keys. Add a supplied-observation regression proving native11111us and worker100us are displayed independently.",
+    "validation": "Prepared after the local executor disconnected. New56-check panel source is not yet executed; the predecessor55-check owner-flow panel gate passed locally with clean shutdown."
+  }
+}

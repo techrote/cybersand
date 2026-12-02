@@ -1,0 +1,231 @@
+{
+  "schema": "cybersand.aerogenesis-002.water-observation-checkpoint.v1",
+  "source_commit": "d7b89012480f1d0e3046427753829e37968d8d2c",
+  "tree": "1d3bca3c5c135f2c974271b0b45ef63677190ebb",
+  "campaign_url": "https://github.com/techrote/cybersand/actions/runs/46806863098",
+  "campaign_conclusion": "failure",
+  "jobs": {
+    "linux-qualification": {
+      "id": 143206954618,
+      "conclusion": "success"
+    },
+    "build-windows": {
+      "id": 143206954131,
+      "conclusion": "success"
+    },
+    "windows-evaluator": {
+      "id": 143209998411,
+      "conclusion": "failure"
+    },
+    "runtime-publication": {
+      "id": 143217429388,
+      "conclusion": "skipped"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15570358798,
+      "role": "windows-evidence",
+      "bytes": 2395773,
+      "sha256": "a15cf4fed16a88bf2c935a41f99b10f75320039cbbf69b8dcd4e623416cc7849"
+    },
+    {
+      "id": 15569369197,
+      "role": "linux-evidence",
+      "bytes": 2469834,
+      "sha256": "cf19e6a801e580d94f1966ee57286781fbf85492ecb6ae1155a33a65e3e440c7"
+    },
+    {
+      "id": 15568279221,
+      "role": "windows-native-runtime",
+      "bytes": 2608676,
+      "sha256": "3f2de34191cf52755ecc878ec5dec1869eaef01e6652e15f6cc930ba02bbb01d"
+    }
+  ],
+  "passed": {
+    "linux_application_cases": 29,
+    "windows_application_cases": 29,
+    "linux_native_modes": 10,
+    "windows_reference_rendered_frames": 8,
+    "windows_atmosphere_frames": 3,
+    "windows_destruction_checks": 120,
+    "windows_destruction_frames": 2
+  },
+  "runtime": {
+    "linux_native_sha256": "18d5e6e45dbe12af48c6721b10d66be97ad3a5372de91148ac50c8136f3263df",
+    "windows_native_sha256": "2761d5859128f1439b4c824fb6702bfec280fdbee2e5a6b06e40ca6b9888689e",
+    "actual_windows_engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+  },
+  "water_failure": {
+    "checks": 44,
+    "failures": [
+      "copied native hydromechanics report sustained actual Water contact"
+    ],
+    "wall_seconds": 42.015811,
+    "receipt_sha256": "a018a1e4725295fa3126a061fe1adef9d4444d476b07dbc348ae0fd1d671fc29",
+    "observations": {
+      "physical_steps": 120,
+      "native_steps": 121,
+      "unique_native_samples": 52,
+      "wet_samples": 44,
+      "maximum_wet_area": 359.634521460136,
+      "maximum_upward_buoyancy_impulse": 18.7009944915771,
+      "maximum_total_hydro_impulse": 22.175235748291,
+      "maximum_copied_sample_age": 0
+    },
+    "retained_minimums": {
+      "physical_steps": 120,
+      "unique_native_samples": 60,
+      "wet_samples": 20,
+      "wet_area": 5.0,
+      "upward_buoyancy_impulse": 0.01,
+      "total_hydro_impulse": 0.01
+    }
+  },
+  "diagnosis": "The fixture polled a latest-observation slot once per rendered process_frame. Several completed physical steps could occur between polls; 52 distinct observations did not meet the retained 60-observation gate. Positive native Water contact and forces do not convert this failed coverage gate into a pass.",
+  "correction": {
+    "specialist_commit": "d433f1a4bd69dc24ba5e136c511c9849e490e79e",
+    "test_sha256": "ccddf761234332d9166300354d0c063a4ed745db735e0f25b89543981c91a34d",
+    "scope": "Read-only test Node physics callback ordered after Main, with each observation requiring contiguous completed physical tick and increasing Main completion timestamp. It copies ordinary hydromechanics and body observations. No step request, force, apply_latest_rigid_body_results call, native write or production-runtime edit. Original60-second/120-physical/60-unique/20-wet/positive-force/custody gates retained. The continuous ordinary scheduler remains authoritative.",
+    "local_graphical_regression": {
+      "display": "X11",
+      "frame_cap_argument": "--max-fps20",
+      "checks": 74,
+      "failures": [],
+      "wall_seconds": 26.049761,
+      "receipt_sha256": "05a1fad7af50d689d9ee00fbdc1234042f88d4153077e426dec92f5a39de1121",
+      "observations": {
+        "physical_steps": 121,
+        "native_steps": 122,
+        "physical_observations": 120,
+        "unique_native_samples": 120,
+        "wet_samples": 99,
+        "observed_steps_contiguous": true,
+        "observed_after_completed_owner": true,
+        "host_physics_priority": 0,
+        "observer_physics_priority": 1,
+        "maximum_wet_area": 361.34107853279,
+        "maximum_upward_buoyancy_impulse": 18.7897357940674,
+        "maximum_total_hydro_impulse": 22.175235748291,
+        "maximum_copied_sample_age": 0,
+        "sampling_mode": "read_only_after_main_physics_callback"
+      },
+      "captures": [
+        {
+          "file": "pelican-native-water-contact.png",
+          "sha256": "321a321398231ab57bb00a1c409d916d9077d4faeb4bb037e6bdf7f70ea4f798"
+        },
+        {
+          "file": "nimbus-actual-water-delivery.png",
+          "sha256": "b334e1b8d6c2106015568341eccd5dd0cf71d1a9afd5bce4debe02ada0b2bda6"
+        }
+      ]
+    },
+    "superseded_development_attempt": {
+      "commit": "c20a880020e6010dd91b8f5fe67b43c34c997f13",
+      "result": "Headless passed, but paused single-step pacing exceeded the retained graphical deadline at20FPS. Replaced before release qualification; not counted as a pass."
+    },
+    "qualification_boundary": "Local development witness with exact source-file hash and actual pinned X11 Compatibility rendering. The final exact-commit Linux/Windows extracted application campaign remains a separate release gate."
+  },
+  "performance_scope": "Completed semantic steps per wall second; not rendering FPS. Same authored scenarios. Shared-host latency variation precludes causal attribution to the source-only fixture/checker changes. Candidate03/04 values and paired local negatives remain retained.",
+  "windows_semantic_performance": [
+    {
+      "stage": "integrated_mixed_operation",
+      "extent": [
+        512,
+        512
+      ],
+      "physical_steps": 6000,
+      "native_steps": 6001,
+      "wall_seconds": 152.538506,
+      "semantic_steps_per_wall_second": 39.3343304411281,
+      "weather_transport_enabled": false
+    },
+    {
+      "stage": "principal_world_traversal",
+      "case": "skyline_horizontal",
+      "extent": [
+        8192,
+        1024
+      ],
+      "physical_steps": 1812,
+      "native_steps": 1813,
+      "wall_seconds": 68.507209,
+      "semantic_steps_per_wall_second": 26.4497711474423
+    },
+    {
+      "stage": "principal_world_traversal",
+      "case": "skyline_stock_high_speed",
+      "extent": [
+        8192,
+        1024
+      ],
+      "physical_steps": 561,
+      "native_steps": 561,
+      "wall_seconds": 26.946406,
+      "semantic_steps_per_wall_second": 20.819102926008
+    },
+    {
+      "stage": "principal_world_traversal",
+      "case": "stratos_vertical",
+      "extent": [
+        4096,
+        2048
+      ],
+      "physical_steps": 270,
+      "native_steps": 271,
+      "wall_seconds": 17.11256,
+      "semantic_steps_per_wall_second": 15.7778847817042
+    }
+  ],
+  "linux_semantic_performance": [
+    {
+      "stage": "integrated_mixed_operation",
+      "extent": [
+        512,
+        512
+      ],
+      "physical_steps": 6000,
+      "native_steps": 6001,
+      "wall_seconds": 151.269851,
+      "semantic_steps_per_wall_second": 39.6642157068033,
+      "weather_transport_enabled": false
+    },
+    {
+      "stage": "principal_world_traversal",
+      "case": "skyline_horizontal",
+      "extent": [
+        8192,
+        1024
+      ],
+      "physical_steps": 1812,
+      "native_steps": 1813,
+      "wall_seconds": 66.383963,
+      "semantic_steps_per_wall_second": 27.2957491254326
+    },
+    {
+      "stage": "principal_world_traversal",
+      "case": "skyline_stock_high_speed",
+      "extent": [
+        8192,
+        1024
+      ],
+      "physical_steps": 561,
+      "native_steps": 562,
+      "wall_seconds": 26.940901,
+      "semantic_steps_per_wall_second": 20.8233570213557
+    },
+    {
+      "stage": "principal_world_traversal",
+      "case": "stratos_vertical",
+      "extent": [
+        4096,
+        2048
+      ],
+      "physical_steps": 270,
+      "native_steps": 271,
+      "wall_seconds": 17.446562,
+      "semantic_steps_per_wall_second": 15.4758284182293
+    }
+  ]
+}

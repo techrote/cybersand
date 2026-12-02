@@ -1,0 +1,26 @@
+[
+  {
+    "test": "test_workbench_input",
+    "exit": 0,
+    "seconds": 9.075188185001025,
+    "tail": "receipts\":{\"1/main-fire/inserted\":{\"changed_cells\":1,\"epoch\":1,\"generation\":4,\"instance_id\":1,\"material\":6,\"nozzle\":\"main-fire\",\"point\":\"(244, 233)\",\"reason\":\"\",\"sample\":20,\"sequence\":18,\"session\":1,\"tick\":18},\"1/s-rear/blocked\":{\"changed_cells\":0,\"epoch\":1,\"generation\":4,\"instance_id\":1,\"material\":26,\"nozzle\":\"s-rear\",\"point\":\"(247, 234)\",\"reason\":\"blocked\",\"sample\":20,\"sequence\":18,\"session\":1,\"tick\":18},\"1/s-rear/inserted\":{\"changed_cells\":1,\"epoch\":1,\"generation\":4,\"instance_id\":1,\"material\":26,\"nozzle\":\"s-rear\",\"point\":\"(251, 235)\",\"reason\":\"\",\"sample\":14,\"sequence\":12,\"session\":1,\"tick\":12},\"1/side-fire/inserted\":{\"changed_cells\":1,\"epoch\":1,\"generation\":8,\"instance_id\":1,\"material\":6,\"nozzle\":\"side-fire\",\"point\":\"(218, 213)\",\"reason\":\"\",\"sample\":44,\"sequence\":30,\"session\":1,\"tick\":42},\"2/e-right/inserted\":{\"changed_cells\":1,\"epoch\":2,\"generation\":4,\"instance_id\":2,\"material\":8,\"nozzle\":\"e-right\",\"point\":\"(329, 232)\",\"reason\":\"\",\"sample\":20,\"sequence\":17,\"session\":2,\"tick\":18},\"2/q-left/blocked\":{\"changed_cells\":0,\"epoch\":2,\"generation\":4,\"instance_id\":2,\"material\":12,\"nozzle\":\"q-left\",\"point\":\"(321, 230)\",\"reason\":\"blocked\",\"sample\":20,\"sequence\":17,\"session\":2,\"tick\":18}}}\n"
+  },
+  {
+    "test": "test_workbench_fleet_session",
+    "exit": 0,
+    "seconds": 0.9337428169965278,
+    "tail": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nWORKBENCH_FLEET checks=88 failures=0\n"
+  },
+  {
+    "test": "test_workbench_presentation_coherence",
+    "exit": 0,
+    "seconds": 0.2646990409994032,
+    "tail": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nPR593_SWEEP_COUNTEREXAMPLE {\"cell\":[94,100],\"cell_centre\":[94.5,100.5],\"end\":[98,98,0.75],\"result\":{\"dilation_cells\":0.957317153612773,\"reason\":\"material_in_swept_mask\",\"safe\":false,\"scanned\":158,\"steps\":3},\"start\":[100,100,0.25],\"witness_local\":[-4.54623413085938,2.53653717041016],\"witness_t\":0.183333333333333}\nPR593_SWEEP_DILATION_FALSE_REFUSAL {\"dilation_cells\":0.5,\"reason\":\"material_in_swept_mask\",\"safe\":false,\"scanned\":45,\"steps\":2}\nWORKBENCH_PRESENTATION_COHERENCE_RESULT {\"checks\":43,\"failures\":[],\"production_source\":\"res://scripts/workbench_presentation_coherence.gd\",\"schema\":\"workbench-presentation-coherence-v1\"}\n"
+  },
+  {
+    "test": "test_physical_flight_physics",
+    "exit": 0,
+    "seconds": 1.4780810629890766,
+    "tail": "402.081939697266},{\"tick\":420,\"vy\":-0.00000391302091884427,\"y\":402.081939697266},{\"tick\":480,\"vy\":-0.00000372224985767389,\"y\":402.081939697266},{\"tick\":540,\"vy\":-0.00000354077928932384,\"y\":402.081939697266},{\"tick\":600,\"vy\":-0.00000336815583068528,\"y\":402.081939697266}],\"late_hover_displacement\":0.0,\"peak_spool_drop\":2.08193969726562,\"upward_velocity\":-35.555347442627},{\"after_omega\":34.9264640808105,\"after_vx\":499.454345703125,\"before_omega\":34.9999961853027,\"before_vx\":500.0,\"case\":\"external_impulse_accounting_zero_gravity_drag\",\"force\":[-39.2906494140625,0.0],\"torque\":-60.0},{\"case\":\"attitude_recovery\",\"final_angle\":0.00000000130412913801337,\"final_omega\":-0.0000000110612345949335,\"peak_angle\":0.953035473823547,\"peak_torque\":300.0},{\"case\":\"power_off\",\"fall\":77.0880126953125,\"maximum_force\":0.0,\"ticks\":60,\"velocity_y\":152.147003173828},{\"case\":\"underpowered_saturation\",\"fall\":72.1546936035156,\"maximum_force\":150.0,\"peak_force\":149.999969482422,\"saturated_ticks\":120,\"velocity_y\":64.8799362182617},{\"case\":\"native_wall\",\"contact_ticks\":162,\"desired_vx\":48.0,\"final_vx\":-0.00000000977074421371071,\"maximum_x\":445.063262939453}]\n4LY physical flight physics: 9892 assertions, 0 failures\n"
+  }
+]

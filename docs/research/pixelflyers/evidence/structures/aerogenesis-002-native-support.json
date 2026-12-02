@@ -1,0 +1,143 @@
+{
+  "schema": "pixelflyers-aerogenesis-002-structural-development-evidence-v1",
+  "recorded_utc": "2026-12-02T02:16:39.950558+00:00",
+  "base_source_commit": "16d08b264c86cd37f7a8161dea2923bf6d1f035f",
+  "source_identity_scope": "Base commit plus exact local test/helper hashes below. Principal local builder supplied this runtime after adopting 16d08b264; old tracked runtime provenance is deliberately not reattested. Final hosted exact-source gates remain required.",
+  "inputs_sha256": {
+    "native/include/cybersand/aircraft_structure.hpp": "0b3edc912ea4555b00ca214af5718bbb5f2388a0eab83092816e3b5aba781cd4",
+    "godot/native_extension/cyber_aircraft_structure.hpp": "0b59a4961dec07642effc9ef3dce6b673272e53f676bf0bc8c7a887888feb452",
+    "godot/scripts/pixelflyers/aircraft_structure.gd": "33e7d234ab687452c503b8e1e75e77ed9557ef040b0a3404ee9fd619186b718f",
+    "godot/scripts/pixelflyers/support_authoring.gd": "8f6db7ac6404a09496163d66c0c168b1dc8bcc5b4f20dc106a369fa3abfdbe59",
+    "godot/tests/pixelflyers/test_aircraft_structure.gd": "6ad07ca691103a750df8c9a00725f404655c41f85746cd0491bf3eb3b6b0badb",
+    "godot/tests/pixelflyers/fragment_contact_fixture.gd": "427eed37ccf598e26e6d2b37c503405b569929930b21ea61ab4603f9d1879e1a",
+    "native/tests/pixelflyers/test_aircraft_structure.cpp": "cb97edea0dfda57a76e442f3054aa622a81cf917136c866537df9e1a0ad3c322"
+  },
+  "runtime_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "rapier": "0.35.2",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "local_toolchain_drift": "GCC14 used for development only; hosted pinned compiler qualification remains separate.",
+  "normal_native": {
+    "passed": true,
+    "assertions": 5735730,
+    "command": "g++ -std=c++20 -O2 -Wall -Wextra -Werror -Inative/include native/tests/pixelflyers/test_aircraft_structure.cpp native/src/material_rules.cpp -o /tmp/pxf-gamma-structure && /tmp/pxf-gamma-structure",
+    "executable_sha256": "137ae7f696dba6a0ccb77e6c5dfc746aa0b40305f52467e68cf7274f5d92faa7"
+  },
+  "asan_ubsan_native": {
+    "passed": true,
+    "assertions": 5735730,
+    "asan_options": "detect_leaks=0:halt_on_error=1",
+    "ubsan_options": "halt_on_error=1:print_stacktrace=1",
+    "executable_sha256": "bf987286446836cb48a7d1793442ba9d334d970bf6f8039ac8c53018f648851f",
+    "leak_check_passed": false
+  },
+  "runtime_command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/pixelflyers/test_aircraft_structure.gd",
+  "runtime_report": {
+    "assertions": 216,
+    "failures": 0,
+    "metrics": {
+      "fragment_actual_contacts": {
+        "body_revisions": [
+          3,
+          4
+        ],
+        "distance": 179.314422607422,
+        "events": [
+          {
+            "after_cells": 26,
+            "after_mass": 1.16988751081626,
+            "before_cells": 28,
+            "before_mass": 1.25987885780213,
+            "collider": "wall",
+            "grid_point": "(44.00001, 11.00001)",
+            "impulse": "(189.0581, 0.0)",
+            "revision": 3,
+            "tick": 35,
+            "world_point": "(245.3554, 158.2693)"
+          },
+          {
+            "after_cells": 24,
+            "after_mass": 1.0798961638304,
+            "before_cells": 26,
+            "before_mass": 1.16988751081626,
+            "collider": "floor",
+            "grid_point": "(37.0, 14.99999)",
+            "impulse": "(0.0, 65.24926)",
+            "revision": 4,
+            "tick": 93,
+            "world_point": "(204.5944, 253.8267)"
+          }
+        ],
+        "pending_material_cells": 4,
+        "scope": "ordinary AircraftRig and actual Rapier contacts; no native World placement"
+      },
+      "fragment_cells": 28,
+      "fragment_count": 1,
+      "geometry_after": {
+        "aerodynamic_area_fraction": 0.619047619047619,
+        "cells": 207,
+        "inertia": 680.427633962263,
+        "mass": 4.77000000000001
+      },
+      "geometry_before": {
+        "cells": 231,
+        "inertia": 692.074384615384,
+        "mass": 4.91400000000001
+      },
+      "material_flight": {
+        "lift_after": "(0.0, -85.8)",
+        "lift_before": "(0.0, -138.6)",
+        "remaining_area_fraction": 0.619047619047619,
+        "torque_after": 202.371036529541,
+        "torque_before": -197.505485534668
+      },
+      "native_contact_probes": {
+        "cyclic_faces_observed": 20,
+        "geometry_rebuilds_during_reads": 0,
+        "initial_faces": 20,
+        "pending_products": 1
+      },
+      "native_support_topology": {
+        "catalogue_count": 10,
+        "linkage_cut_cells": 1,
+        "spar_cut_authored_cells": 40,
+        "spar_cut_cells": 1,
+        "spar_cut_supported_cells": 11
+      },
+      "rapier_backend": "Rapier2D",
+      "rapier_impulse_after_speed": 2.09643602371216,
+      "rapier_impulse_before_speed": 2.03500199317932,
+      "reserved_breakup": {
+        "children": 1,
+        "generation": 37,
+        "second_impact_cells": 2,
+        "source_signature": "e2a0b07b874805d1"
+      }
+    },
+    "passed": true,
+    "suite": "pixelflyers_structure_runtime"
+  },
+  "negative_results": [
+    {
+      "kind": "environment_unavailable",
+      "operation": "LeakSanitizer detect_leaks=1",
+      "observed": "LeakSanitizer has encountered a fatal error; LeakSanitizer does not work under ptrace."
+    },
+    {
+      "kind": "test_expectation_corrected",
+      "operation": "Tail spar support expectation",
+      "observed": "Raw supported count remains 11 of 40 because the separate control-chain cells remain connected; root is lost. Initial zero/eight-cell expectations were incorrect. The accepted exact oracle is 11/40; Alpha gates actual passive lift on root connectivity."
+    },
+    {
+      "kind": "source_defect_corrected",
+      "operation": "Catalogue tail topology authoring",
+      "observed": "The first descriptor routed linkage through a spar cell. c3297a470 moves the chain to x=2 and qualifies all ten initial aircraft at full supported/control/propulsion authority."
+    }
+  ],
+  "limitations": [
+    "No owner physical Windows acceptance.",
+    "Local structure/actual-Rapier contact witness does not contain native World placement.",
+    "Full World return uses existing acknowledged transfer and default-condition-byte limits.",
+    "No general fatigue, calibrated fracture, full thermodynamics or conserved airborne tiny-parcel velocity."
+  ]
+}

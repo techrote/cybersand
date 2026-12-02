@@ -1,0 +1,1915 @@
+{
+	"checks": 1550,
+	"engine": "4.7-stable (official)",
+	"failures": [],
+	"momentum_scope": "remaining rigid material point velocity continuous; whole-cell World transfer starts at rest",
+	"passed": true,
+	"records": [
+		{
+			"accepted": true,
+			"after": {
+				"angle": 0.0,
+				"com": [
+					4.5361967086792,
+					0.848476648330688
+				],
+				"inertia": 550.157653808594,
+				"mass": 5.21600008010864,
+				"omega": 1.29999995231628,
+				"position": [
+					96.0,
+					96.0
+				],
+				"velocity": [
+					170.009124755859,
+					0.035957857966423
+				]
+			},
+			"before": {
+				"angle": 0.0,
+				"com": [
+					4.50853681564331,
+					0.855498194694519
+				],
+				"inertia": 550.859619140625,
+				"mass": 5.2480001449585,
+				"omega": 1.29999995231628,
+				"position": [
+					96.0,
+					96.0
+				],
+				"velocity": [
+					170.0,
+					0.0
+				]
+			},
+			"label": "before_wrap",
+			"outcomes": [
+				{
+					"accepted": 4,
+					"halt_required": false,
+					"instance_id": 1,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 1020,
+					"operation": "release",
+					"refusal": "",
+					"remaining": 252,
+					"requested": 4,
+					"revision": 2
+				}
+			],
+			"payload": {
+				"capacity": 256,
+				"collected": 0,
+				"configured": true,
+				"last": {
+					"accepted": 4,
+					"halt_required": false,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 1020,
+					"operation": "release",
+					"refusal": "",
+					"remaining": 252,
+					"requested": 4,
+					"revision": 2
+				},
+				"ledger_closed": true,
+				"mass": 2.016,
+				"material": 3,
+				"released": 4,
+				"revision": 2,
+				"stock": 252,
+				"supplied": 256,
+				"water_unit": 255
+			},
+			"point_velocity_error": 0.0000152587890625,
+			"sample": 999998
+		},
+		{
+			"accepted": true,
+			"after": {
+				"angle": 0.0215872228145599,
+				"com": [
+					4.56419801712036,
+					0.841368496417999
+				],
+				"inertia": 549.447082519531,
+				"mass": 5.18400001525879,
+				"omega": 1.29239344596863,
+				"position": [
+					98.8493881225586,
+					95.8758392333984
+				],
+				"velocity": [
+					169.684768676758,
+					-2.52376508712769
+				]
+			},
+			"before": {
+				"angle": 0.0215872228145599,
+				"com": [
+					4.5361967086792,
+					0.848476648330688
+				],
+				"inertia": 550.157653808594,
+				"mass": 5.21600008010864,
+				"omega": 1.29239344596863,
+				"position": [
+					98.8493881225586,
+					95.8758392333984
+				],
+				"velocity": [
+					169.676361083984,
+					-2.56014370918274
+				]
+			},
+			"label": "last_sample",
+			"outcomes": [
+				{
+					"accepted": 4,
+					"halt_required": false,
+					"instance_id": 1,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 1020,
+					"operation": "release",
+					"refusal": "",
+					"remaining": 248,
+					"requested": 4,
+					"revision": 3
+				}
+			],
+			"payload": {
+				"capacity": 256,
+				"collected": 0,
+				"configured": true,
+				"last": {
+					"accepted": 4,
+					"halt_required": false,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 1020,
+					"operation": "release",
+					"refusal": "",
+					"remaining": 248,
+					"requested": 4,
+					"revision": 3
+				},
+				"ledger_closed": true,
+				"mass": 1.984,
+				"material": 3,
+				"released": 8,
+				"revision": 3,
+				"stock": 248,
+				"supplied": 256,
+				"water_unit": 255
+			},
+			"point_velocity_error": 0.0000157283993758028,
+			"sample": 999999
+		},
+		{
+			"accepted": true,
+			"after": {
+				"angle": 0.0430475957691669,
+				"com": [
+					4.57832860946655,
+					0.837781429290771
+				],
+				"inertia": 549.088562011719,
+				"mass": 5.16800022125244,
+				"omega": 1.28477931022644,
+				"position": [
+					101.698120117188,
+					95.7318344116211
+				],
+				"velocity": [
+					169.634521484375,
+					-2.94963026046753
+				]
+			},
+			"before": {
+				"angle": 0.0430475957691669,
+				"com": [
+					4.56419801712036,
+					0.841368496417999
+				],
+				"inertia": 549.447082519531,
+				"mass": 5.18400001525879,
+				"omega": 1.28477931022644,
+				"position": [
+					101.698120117188,
+					95.7318344116211
+				],
+				"velocity": [
+					169.63069152832,
+					-2.96796655654907
+				]
+			},
+			"label": "wrapped_zero",
+			"outcomes": [
+				{
+					"accepted": 2,
+					"halt_required": false,
+					"instance_id": 1,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 510,
+					"operation": "release",
+					"refusal": "occupied",
+					"remaining": 246,
+					"requested": 4,
+					"revision": 4
+				}
+			],
+			"payload": {
+				"capacity": 256,
+				"collected": 0,
+				"configured": true,
+				"last": {
+					"accepted": 2,
+					"halt_required": false,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 510,
+					"operation": "release",
+					"refusal": "occupied",
+					"remaining": 246,
+					"requested": 4,
+					"revision": 4
+				},
+				"ledger_closed": true,
+				"mass": 1.968,
+				"material": 3,
+				"released": 10,
+				"revision": 4,
+				"stock": 246,
+				"supplied": 256,
+				"water_unit": 255
+			},
+			"point_velocity_error": 0.0000152587890625,
+			"sample": 0
+		},
+		{
+			"accepted": true,
+			"after": {
+				"angle": 0.0643811225891113,
+				"com": [
+					4.59968948364258,
+					0.83235889673233
+				],
+				"inertia": 548.546569824219,
+				"mass": 5.14400005340576,
+				"omega": 1.2771680355072,
+				"position": [
+					104.549880981445,
+					95.5962219238281
+				],
+				"velocity": [
+					169.777313232422,
+					-1.95016264915466
+				]
+			},
+			"before": {
+				"angle": 0.0643811225891113,
+				"com": [
+					4.57832860946655,
+					0.837781429290771
+				],
+				"inertia": 549.088562011719,
+				"mass": 5.16800022125244,
+				"omega": 1.2771680355072,
+				"position": [
+					104.549880981445,
+					95.5962219238281
+				],
+				"velocity": [
+					169.772155761719,
+					-1.97783315181732
+				]
+			},
+			"label": "wrapped_one",
+			"outcomes": [
+				{
+					"accepted": 3,
+					"halt_required": false,
+					"instance_id": 1,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 765,
+					"operation": "release",
+					"refusal": "occupied",
+					"remaining": 243,
+					"requested": 4,
+					"revision": 5
+				}
+			],
+			"payload": {
+				"capacity": 256,
+				"collected": 0,
+				"configured": true,
+				"last": {
+					"accepted": 3,
+					"halt_required": false,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 765,
+					"operation": "release",
+					"refusal": "occupied",
+					"remaining": 243,
+					"requested": 4,
+					"revision": 5
+				},
+				"ledger_closed": true,
+				"mass": 1.944,
+				"material": 3,
+				"released": 13,
+				"revision": 5,
+				"stock": 243,
+				"supplied": 256,
+				"water_unit": 255
+			},
+			"point_velocity_error": 0.0000019073486328125,
+			"sample": 1
+		},
+		{
+			"accepted": true,
+			"after": {
+				"angle": 0.0643811225891113,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": 1.2771680355072,
+				"position": [
+					104.549880981445,
+					95.5962219238281
+				],
+				"velocity": [
+					169.770446777344,
+					-1.98699951171875
+				]
+			},
+			"before": {
+				"angle": 0.0643811225891113,
+				"com": [
+					4.59968948364258,
+					0.83235889673233
+				],
+				"inertia": 548.546569824219,
+				"mass": 5.14400005340576,
+				"omega": 1.2771680355072,
+				"position": [
+					104.549880981445,
+					95.5962219238281
+				],
+				"velocity": [
+					169.777313232422,
+					-1.95016264915466
+				]
+			},
+			"label": "native_recollection",
+			"outcomes": [
+				{
+					"accepted": 4,
+					"halt_required": false,
+					"instance_id": 1,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 1020,
+					"operation": "collect",
+					"refusal": "",
+					"remaining": 247,
+					"requested": 4,
+					"revision": 6
+				}
+			],
+			"payload": {
+				"capacity": 256,
+				"collected": 4,
+				"configured": true,
+				"last": {
+					"accepted": 4,
+					"halt_required": false,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 1020,
+					"operation": "collect",
+					"refusal": "",
+					"remaining": 247,
+					"requested": 4,
+					"revision": 6
+				},
+				"ledger_closed": true,
+				"mass": 1.976,
+				"material": 3,
+				"released": 13,
+				"revision": 6,
+				"stock": 247,
+				"supplied": 256,
+				"water_unit": 255
+			},
+			"point_velocity_error": 0.0000152587890625,
+			"sample": 2
+		},
+		{
+			"after": {
+				"angle": 0.284884840250015,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": -0.00274563627317548,
+				"position": [
+					550.872131347656,
+					183.381607055664
+				],
+				"velocity": [
+					268.397705078125,
+					57.5422592163086
+				]
+			},
+			"atmosphere": {
+				"active_regions": 0,
+				"altitude": 329.577026367188,
+				"density": 0.92268891216037,
+				"gust": [
+					0.0,
+					0.0
+				],
+				"reason": "",
+				"regional_wind": [
+					0.0,
+					0.0
+				],
+				"regions_sampled": 0,
+				"sample_usec": 7,
+				"thermal": [
+					0.0,
+					0.0
+				],
+				"turbulence": [
+					0.0,
+					0.0
+				],
+				"valid": true,
+				"wind": [
+					0.0,
+					0.0
+				],
+				"wind_limited": false
+			},
+			"before": {
+				"angle": 0.0643811225891113,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": 1.2771680355072,
+				"position": [
+					104.549880981445,
+					95.5962219238281
+				],
+				"velocity": [
+					169.770446777344,
+					-1.98699951171875
+				]
+			},
+			"forces": {
+				"aerodynamic_torque": 0.0,
+				"aerodynamic_usec": 69,
+				"airbrake": false,
+				"airspeed": 273.87956201704,
+				"assistance": "manual",
+				"assistance_force": [
+					0.0,
+					0.0
+				],
+				"boost_active": false,
+				"boost_cooldown": 0.0,
+				"boost_remaining": 0.0,
+				"center_of_mass_world_offset": [
+					4.15094709396362,
+					2.09066414833069
+				],
+				"control_torque": 8.06329138045302,
+				"damping_torque": 8.06329138045302,
+				"density": 0.92268891216037,
+				"drag": [
+					-475.492797851562,
+					-102.000640869141
+				],
+				"effective_weight": [
+					0.0,
+					807.455993652344
+				],
+				"flaps": false,
+				"force_scale": 1.0,
+				"forces": [
+					{
+						"force": [
+							489.437408447266,
+							143.356323242188
+						],
+						"id": "propulsion",
+						"kind": "thrust",
+						"offset": [
+							15.5942659378052,
+							5.45900392532349
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "effective_weight",
+						"kind": "gravity_modifier",
+						"offset": [
+							4.15094709396362,
+							2.09066414833069
+						]
+					},
+					{
+						"force": [
+							175.577926635742,
+							-818.485412597656
+						],
+						"id": "main_wing",
+						"kind": "lift",
+						"offset": [
+							4.15094709396362,
+							2.09066414833069
+						]
+					},
+					{
+						"force": [
+							-421.355682373047,
+							-90.3873825073242
+						],
+						"id": "main_wing",
+						"kind": "drag",
+						"offset": [
+							4.15094709396362,
+							2.09066414833069
+						]
+					},
+					{
+						"force": [
+							-54.1371269226074,
+							-11.613260269165
+						],
+						"id": "fuselage",
+						"kind": "body_drag",
+						"offset": [
+							4.15094709396362,
+							2.09066414833069
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "assistance",
+						"kind": "assistance",
+						"offset": [
+							4.15094709396362,
+							2.09066414833069
+						]
+					}
+				],
+				"gravity_modifier": [
+					0.0,
+					0.0
+				],
+				"gravity_multiplier": 1.0,
+				"inertia": 549.26806640625,
+				"lift": [
+					175.577926635742,
+					-818.485412597656
+				],
+				"mass": 5.17600011825562,
+				"model": "lumped",
+				"offset_torque": -8.1192626953125,
+				"powered": true,
+				"propulsion_force_scale": 1.0,
+				"reason": "",
+				"relative_velocity": [
+					267.787475585938,
+					57.4446029663086
+				],
+				"stabilisation_torque": 0.0,
+				"steering_torque": 0.0,
+				"surfaces": [
+					{
+						"airspeed": 273.87956201704,
+						"alpha": -0.0736174285411835,
+						"area": 88.0,
+						"area_fraction": 1.0,
+						"center": [
+							4.57125234603882,
+							0.839577734470367
+						],
+						"drag": [
+							-421.355682373047,
+							-90.3873825073242
+						],
+						"drag_coefficient": 0.0353778123518655,
+						"id": "main_wing",
+						"lift": [
+							175.577926635742,
+							-818.485412597656
+						],
+						"lift_coefficient": 0.0687215715646744,
+						"material_center": [
+							1.0,
+							-2.5
+						],
+						"offset": [
+							4.15094709396362,
+							2.09066414833069
+						],
+						"stall_blend": 0.0,
+						"stalled": false
+					}
+				],
+				"throttle": 0.299999999999914,
+				"thrust": [
+					489.437408447266,
+					143.356323242188
+				],
+				"torque_limited": false,
+				"total_force": [
+					189.522506713867,
+					-777.129760742188
+				],
+				"total_torque": -0.0559713148594838,
+				"trim": 0.0,
+				"valid": true,
+				"wind": [
+					0.0,
+					0.0
+				]
+			},
+			"label": "cargo_and_field",
+			"steps": 120,
+			"weather": "clear"
+		},
+		{
+			"after": {
+				"angle": 0.279363125562668,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": -0.00276304455474019,
+				"position": [
+					1152.2060546875,
+					295.420715332031
+				],
+				"velocity": [
+					320.080078125,
+					59.736442565918
+				]
+			},
+			"atmosphere": {
+				"active_regions": 0,
+				"altitude": 217.574829101562,
+				"density": 0.948267299700818,
+				"gust": [
+					0.0,
+					0.0
+				],
+				"reason": "",
+				"regional_wind": [
+					0.0,
+					0.0
+				],
+				"regions_sampled": 0,
+				"sample_usec": 7,
+				"thermal": [
+					0.0,
+					0.0
+				],
+				"turbulence": [
+					0.0,
+					0.0
+				],
+				"valid": true,
+				"wind": [
+					30.1247539520264,
+					0.0
+				],
+				"wind_limited": false
+			},
+			"before": {
+				"angle": 0.284884840250015,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": -0.00274563627317548,
+				"position": [
+					550.872131347656,
+					183.381607055664
+				],
+				"velocity": [
+					268.397705078125,
+					57.5422592163086
+				]
+			},
+			"forces": {
+				"aerodynamic_torque": 0.0,
+				"aerodynamic_usec": 82,
+				"airbrake": false,
+				"airspeed": 295.753846046943,
+				"assistance": "manual",
+				"assistance_force": [
+					0.0,
+					0.0
+				],
+				"boost_active": false,
+				"boost_cooldown": 0.0,
+				"boost_remaining": 0.0,
+				"center_of_mass_world_offset": [
+					4.16242742538452,
+					2.06771302223206
+				],
+				"control_torque": 8.1194088444067,
+				"damping_torque": 8.1194088444067,
+				"density": 0.948267299700818,
+				"drag": [
+					-569.166809082031,
+					-117.300010681152
+				],
+				"effective_weight": [
+					0.0,
+					807.455993652344
+				],
+				"flaps": false,
+				"force_scale": 1.0,
+				"forces": [
+					{
+						"force": [
+							490.221527099609,
+							140.651733398438
+						],
+						"id": "propulsion",
+						"kind": "thrust",
+						"offset": [
+							15.6241703033447,
+							5.37281799316406
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "effective_weight",
+						"kind": "gravity_modifier",
+						"offset": [
+							4.16242742538452,
+							2.06771302223206
+						]
+					},
+					{
+						"force": [
+							168.731811523438,
+							-818.725891113281
+						],
+						"id": "main_wing",
+						"kind": "lift",
+						"offset": [
+							4.16242742538452,
+							2.06771302223206
+						]
+					},
+					{
+						"force": [
+							-504.176452636719,
+							-103.906097412109
+						],
+						"id": "main_wing",
+						"kind": "drag",
+						"offset": [
+							4.16242742538452,
+							2.06771302223206
+						]
+					},
+					{
+						"force": [
+							-64.9903793334961,
+							-13.3939151763916
+						],
+						"id": "fuselage",
+						"kind": "body_drag",
+						"offset": [
+							4.16242742538452,
+							2.06771302223206
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "assistance",
+						"kind": "assistance",
+						"offset": [
+							4.16242742538452,
+							2.06771302223206
+						]
+					}
+				],
+				"gravity_modifier": [
+					0.0,
+					0.0
+				],
+				"gravity_multiplier": 1.0,
+				"inertia": 549.26806640625,
+				"lift": [
+					168.731811523438,
+					-818.725891113281
+				],
+				"mass": 5.17600011825562,
+				"model": "lumped",
+				"offset_torque": -8.1197509765625,
+				"powered": true,
+				"propulsion_force_scale": 1.0,
+				"reason": "",
+				"relative_velocity": [
+					289.666259765625,
+					59.6975326538086
+				],
+				"stabilisation_torque": 0.0,
+				"steering_torque": 0.0,
+				"surfaces": [
+					{
+						"airspeed": 295.753846046943,
+						"alpha": -0.0761639922857285,
+						"area": 88.0,
+						"area_fraction": 1.0,
+						"center": [
+							4.57125234603882,
+							0.839577734470367
+						],
+						"drag": [
+							-504.176452636719,
+							-103.906097412109
+						],
+						"drag_coefficient": 0.035262315249569,
+						"id": "main_wing",
+						"lift": [
+							168.731811523438,
+							-818.725891113281
+						],
+						"lift_coefficient": 0.057262034714222,
+						"material_center": [
+							1.0,
+							-2.5
+						],
+						"offset": [
+							4.16242742538452,
+							2.06771302223206
+						],
+						"stall_blend": 0.0,
+						"stalled": false
+					}
+				],
+				"throttle": 0.3,
+				"thrust": [
+					490.221527099609,
+					140.651733398438
+				],
+				"torque_limited": false,
+				"total_force": [
+					89.7865371704102,
+					-795.374145507812
+				],
+				"total_torque": -0.000342132155800812,
+				"trim": 0.0,
+				"valid": true,
+				"wind": [
+					30.1247539520264,
+					0.0
+				]
+			},
+			"label": "cargo_and_field",
+			"steps": 120,
+			"weather": "crosswind"
+		},
+		{
+			"after": {
+				"angle": 0.27383679151535,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": -0.002763029653579,
+				"position": [
+					1778.51782226562,
+					416.705291748047
+				],
+				"velocity": [
+					309.675537109375,
+					60.014778137207
+				]
+			},
+			"atmosphere": {
+				"active_regions": 0,
+				"altitude": 96.2951354980469,
+				"density": 0.976764642063043,
+				"gust": [
+					0.0,
+					0.0
+				],
+				"reason": "",
+				"regional_wind": [
+					0.0,
+					0.0
+				],
+				"regions_sampled": 1,
+				"sample_usec": 8,
+				"thermal": [
+					0.0,
+					0.0
+				],
+				"turbulence": [
+					0.0,
+					0.0
+				],
+				"valid": true,
+				"wind": [
+					8.0,
+					0.0
+				],
+				"wind_limited": false
+			},
+			"before": {
+				"angle": 0.279363125562668,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": -0.00276304455474019,
+				"position": [
+					1152.2060546875,
+					295.420715332031
+				],
+				"velocity": [
+					320.080078125,
+					59.736442565918
+				]
+			},
+			"forces": {
+				"aerodynamic_torque": 0.0,
+				"aerodynamic_usec": 71,
+				"airbrake": false,
+				"airspeed": 307.523789418608,
+				"assistance": "manual",
+				"assistance_force": [
+					0.0,
+					0.0
+				],
+				"boost_active": false,
+				"boost_cooldown": 0.0,
+				"boost_remaining": 0.0,
+				"center_of_mass_world_offset": [
+					4.1737904548645,
+					2.04467868804932
+				],
+				"control_torque": 8.11938421347885,
+				"damping_torque": 8.11938421347885,
+				"density": 0.976764642063043,
+				"drag": [
+					-633.93310546875,
+					-126.148742675781
+				],
+				"effective_weight": [
+					0.0,
+					807.455993652344
+				],
+				"flaps": false,
+				"force_scale": 1.0,
+				"forces": [
+					{
+						"force": [
+							490.991302490234,
+							137.940505981445
+						],
+						"id": "propulsion",
+						"kind": "thrust",
+						"offset": [
+							15.6536235809326,
+							5.28639316558838
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "effective_weight",
+						"kind": "gravity_modifier",
+						"offset": [
+							4.1737904548645,
+							2.04467868804932
+						]
+					},
+					{
+						"force": [
+							163.257507324219,
+							-820.415100097656
+						],
+						"id": "main_wing",
+						"kind": "lift",
+						"offset": [
+							4.1737904548645,
+							2.04467868804932
+						]
+					},
+					{
+						"force": [
+							-561.455383300781,
+							-111.726127624512
+						],
+						"id": "main_wing",
+						"kind": "drag",
+						"offset": [
+							4.1737904548645,
+							2.04467868804932
+						]
+					},
+					{
+						"force": [
+							-72.4777145385742,
+							-14.4226140975952
+						],
+						"id": "fuselage",
+						"kind": "body_drag",
+						"offset": [
+							4.1737904548645,
+							2.04467868804932
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "assistance",
+						"kind": "assistance",
+						"offset": [
+							4.1737904548645,
+							2.04467868804932
+						]
+					}
+				],
+				"gravity_modifier": [
+					0.0,
+					0.0
+				],
+				"gravity_multiplier": 1.0,
+				"inertia": 549.26806640625,
+				"lift": [
+					163.257507324219,
+					-820.415100097656
+				],
+				"mass": 5.17600011825562,
+				"model": "lumped",
+				"offset_torque": -8.1195068359375,
+				"powered": true,
+				"propulsion_force_scale": 1.0,
+				"reason": "",
+				"relative_velocity": [
+					301.610107421875,
+					60.0185317993164
+				],
+				"stabilisation_torque": 0.0,
+				"steering_torque": 0.0,
+				"surfaces": [
+					{
+						"airspeed": 307.523789418608,
+						"alpha": -0.077454999089241,
+						"area": 88.0,
+						"area_fraction": 1.0,
+						"center": [
+							4.57125234603882,
+							0.839577734470367
+						],
+						"drag": [
+							-561.455383300781,
+							-111.726127624512
+						],
+						"drag_coefficient": 0.0352117888142398,
+						"id": "main_wing",
+						"lift": [
+							163.257507324219,
+							-820.415100097656
+						],
+						"lift_coefficient": 0.0514525040984154,
+						"material_center": [
+							1.0,
+							-2.5
+						],
+						"offset": [
+							4.1737904548645,
+							2.04467868804932
+						],
+						"stall_blend": 0.0,
+						"stalled": false
+					}
+				],
+				"throttle": 0.3,
+				"thrust": [
+					490.991302490234,
+					137.940505981445
+				],
+				"torque_limited": false,
+				"total_force": [
+					20.3156814575195,
+					-808.623352050781
+				],
+				"total_torque": -0.000122622458651023,
+				"trim": 0.0,
+				"valid": true,
+				"wind": [
+					8.0,
+					0.0
+				]
+			},
+			"label": "cargo_and_field",
+			"steps": 120,
+			"weather": "thermals"
+		},
+		{
+			"after": {
+				"angle": 0.268314301967621,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": -0.00276303524151444,
+				"position": [
+					2384.1962890625,
+					541.365844726562
+				],
+				"velocity": [
+					294.095458984375,
+					69.4038238525391
+				]
+			},
+			"atmosphere": {
+				"active_regions": 0,
+				"altitude": -28.2166748046875,
+				"density": 1.12774213354588,
+				"gust": [
+					-21.6710300445557,
+					-4.37981986999512
+				],
+				"reason": "",
+				"regional_wind": [
+					0.0,
+					0.0
+				],
+				"regions_sampled": 0,
+				"sample_usec": 7,
+				"thermal": [
+					0.0,
+					0.0
+				],
+				"turbulence": [
+					19.5081024169922,
+					17.4381713867188
+				],
+				"valid": true,
+				"wind": [
+					28.5259552001953,
+					18.0583515167236
+				],
+				"wind_limited": false
+			},
+			"before": {
+				"angle": 0.27383679151535,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": -0.002763029653579,
+				"position": [
+					1778.51782226562,
+					416.705291748047
+				],
+				"velocity": [
+					309.675537109375,
+					60.014778137207
+				]
+			},
+			"forces": {
+				"aerodynamic_torque": 0.0,
+				"aerodynamic_usec": 109,
+				"airbrake": false,
+				"airspeed": 270.215159561316,
+				"assistance": "manual",
+				"assistance_force": [
+					0.0,
+					0.0
+				],
+				"boost_active": false,
+				"boost_cooldown": 0.0,
+				"boost_remaining": 0.0,
+				"center_of_mass_world_offset": [
+					4.18501853942871,
+					2.02159786224365
+				],
+				"control_torque": 8.11940337086718,
+				"damping_torque": 8.11940337086718,
+				"density": 1.12774213354588,
+				"drag": [
+					-564.311401367188,
+					-106.479377746582
+				],
+				"effective_weight": [
+					0.0,
+					807.455993652344
+				],
+				"flaps": false,
+				"force_scale": 1.0,
+				"forces": [
+					{
+						"force": [
+							491.745544433594,
+							135.226913452148
+						],
+						"id": "propulsion",
+						"kind": "thrust",
+						"offset": [
+							15.682578086853,
+							5.19986581802368
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "effective_weight",
+						"kind": "gravity_modifier",
+						"offset": [
+							4.18501853942871,
+							2.02159786224365
+						]
+					},
+					{
+						"force": [
+							84.946533203125,
+							-450.193267822266
+						],
+						"id": "main_wing",
+						"kind": "lift",
+						"offset": [
+							4.18501853942871,
+							2.02159786224365
+						]
+					},
+					{
+						"force": [
+							-499.578887939453,
+							-94.2650604248047
+						],
+						"id": "main_wing",
+						"kind": "drag",
+						"offset": [
+							4.18501853942871,
+							2.02159786224365
+						]
+					},
+					{
+						"force": [
+							-64.7325134277344,
+							-12.2143154144287
+						],
+						"id": "fuselage",
+						"kind": "body_drag",
+						"offset": [
+							4.18501853942871,
+							2.02159786224365
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "assistance",
+						"kind": "assistance",
+						"offset": [
+							4.18501853942871,
+							2.02159786224365
+						]
+					}
+				],
+				"gravity_modifier": [
+					0.0,
+					0.0
+				],
+				"gravity_multiplier": 1.0,
+				"inertia": 549.26806640625,
+				"lift": [
+					84.946533203125,
+					-450.193267822266
+				],
+				"mass": 5.17600011825562,
+				"model": "lumped",
+				"offset_torque": -8.1195068359375,
+				"powered": true,
+				"propulsion_force_scale": 1.0,
+				"reason": "",
+				"relative_velocity": [
+					265.529602050781,
+					50.1025238037109
+				],
+				"stabilisation_torque": 0.0,
+				"steering_torque": 0.0,
+				"surfaces": [
+					{
+						"airspeed": 270.215159561316,
+						"alpha": -0.0818639695644379,
+						"area": 88.0,
+						"area_fraction": 1.0,
+						"center": [
+							4.57125234603882,
+							0.839577734470367
+						],
+						"drag": [
+							-499.578887939453,
+							-94.2650604248047
+						],
+						"drag_coefficient": 0.0350799461762544,
+						"id": "main_wing",
+						"lift": [
+							84.946533203125,
+							-450.193267822266
+						],
+						"lift_coefficient": 0.0316121369600296,
+						"material_center": [
+							1.0,
+							-2.5
+						],
+						"offset": [
+							4.18501853942871,
+							2.02159786224365
+						],
+						"stall_blend": 0.0,
+						"stalled": false
+					}
+				],
+				"throttle": 0.3,
+				"thrust": [
+					491.745544433594,
+					135.226913452148
+				],
+				"torque_limited": false,
+				"total_force": [
+					12.3806762695312,
+					-421.445770263672
+				],
+				"total_torque": -0.000103465070322883,
+				"trim": 0.0,
+				"valid": true,
+				"wind": [
+					28.5259552001953,
+					18.0583515167236
+				]
+			},
+			"label": "cargo_and_field",
+			"steps": 120,
+			"weather": "storm"
+		},
+		{
+			"after": {
+				"angle": 0.262786567211151,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": -0.00276305014267564,
+				"position": [
+					2953.49438476562,
+					655.234497070312
+				],
+				"velocity": [
+					276.752563476562,
+					58.6332397460938
+				]
+			},
+			"atmosphere": {
+				"active_regions": 0,
+				"altitude": -142.253234863281,
+				"density": 1.0353399155992,
+				"gust": [
+					0.0,
+					0.0
+				],
+				"reason": "",
+				"regional_wind": [
+					0.0,
+					0.0
+				],
+				"regions_sampled": 0,
+				"sample_usec": 7,
+				"thermal": [
+					0.0,
+					0.0
+				],
+				"turbulence": [
+					-4.56545495986938,
+					2.11281275749207
+				],
+				"valid": true,
+				"wind": [
+					-24.9843921661377,
+					2.11281275749207
+				],
+				"wind_limited": false
+			},
+			"before": {
+				"angle": 0.268314301967621,
+				"com": [
+					4.57125234603882,
+					0.839577734470367
+				],
+				"inertia": 549.26806640625,
+				"mass": 5.17600011825562,
+				"omega": -0.00276303524151444,
+				"position": [
+					2384.1962890625,
+					541.365844726562
+				],
+				"velocity": [
+					294.095458984375,
+					69.4038238525391
+				]
+			},
+			"forces": {
+				"aerodynamic_torque": 0.0,
+				"aerodynamic_usec": 72,
+				"airbrake": false,
+				"airspeed": 307.06647173424,
+				"assistance": "manual",
+				"assistance_force": [
+					0.0,
+					0.0
+				],
+				"boost_active": false,
+				"boost_cooldown": 0.0,
+				"boost_remaining": 0.0,
+				"center_of_mass_world_offset": [
+					4.19612979888916,
+					1.99843347072601
+				],
+				"control_torque": 8.11944989595312,
+				"damping_torque": 8.11944989595312,
+				"density": 1.0353399155992,
+				"drag": [
+					-672.371337890625,
+					-127.343727111816
+				],
+				"effective_weight": [
+					0.0,
+					807.455993652344
+				],
+				"flaps": false,
+				"force_scale": 1.0,
+				"forces": [
+					{
+						"force": [
+							492.485534667969,
+							132.506607055664
+						],
+						"id": "propulsion",
+						"kind": "thrust",
+						"offset": [
+							15.7110824584961,
+							5.11309719085693
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "effective_weight",
+						"kind": "gravity_modifier",
+						"offset": [
+							4.19612979888916,
+							1.99843347072601
+						]
+					},
+					{
+						"force": [
+							190.408966064453,
+							-1005.35400390625
+						],
+						"id": "main_wing",
+						"kind": "lift",
+						"offset": [
+							4.19612979888916,
+							1.99843347072601
+						]
+					},
+					{
+						"force": [
+							-595.637817382812,
+							-112.810791015625
+						],
+						"id": "main_wing",
+						"kind": "drag",
+						"offset": [
+							4.19612979888916,
+							1.99843347072601
+						]
+					},
+					{
+						"force": [
+							-76.7335052490234,
+							-14.53293800354
+						],
+						"id": "fuselage",
+						"kind": "body_drag",
+						"offset": [
+							4.19612979888916,
+							1.99843347072601
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "assistance",
+						"kind": "assistance",
+						"offset": [
+							4.19612979888916,
+							1.99843347072601
+						]
+					}
+				],
+				"gravity_modifier": [
+					0.0,
+					0.0
+				],
+				"gravity_multiplier": 1.0,
+				"inertia": 549.26806640625,
+				"lift": [
+					190.408966064453,
+					-1005.35400390625
+				],
+				"mass": 5.17600011825562,
+				"model": "lumped",
+				"offset_torque": -8.1195068359375,
+				"powered": true,
+				"propulsion_force_scale": 1.0,
+				"reason": "",
+				"relative_velocity": [
+					301.703033447266,
+					57.1410331726074
+				],
+				"stabilisation_torque": 0.0,
+				"steering_torque": 0.0,
+				"surfaces": [
+					{
+						"airspeed": 307.06647173424,
+						"alpha": -0.0756546556949615,
+						"area": 88.0,
+						"area_fraction": 1.0,
+						"center": [
+							4.57125234603882,
+							0.839577734470367
+						],
+						"drag": [
+							-595.637817382812,
+							-112.810791015625
+						],
+						"drag_coefficient": 0.0352837347837346,
+						"id": "main_wing",
+						"lift": [
+							190.408966064453,
+							-1005.35400390625
+						],
+						"lift_coefficient": 0.0595540493726731,
+						"material_center": [
+							1.0,
+							-2.5
+						],
+						"offset": [
+							4.19612979888916,
+							1.99843347072601
+						],
+						"stall_blend": 0.0,
+						"stalled": false
+					}
+				],
+				"throttle": 0.3,
+				"thrust": [
+					492.485534667969,
+					132.506607055664
+				],
+				"torque_limited": false,
+				"total_force": [
+					10.5232086181641,
+					-1000.19116210938
+				],
+				"total_torque": -0.0000569399843826091,
+				"trim": 0.0,
+				"valid": true,
+				"wind": [
+					-24.9843921661377,
+					2.11281275749207
+				]
+			},
+			"label": "cargo_and_field",
+			"steps": 120,
+			"weather": "shear"
+		},
+		{
+			"first": {
+				"actors": [
+					{
+						"contacts": [],
+						"debris_accepted": [
+							1
+						],
+						"debris_refused": [],
+						"generation": 1,
+						"instance_id": 1,
+						"receipt": {},
+						"state": {
+							"capacity": 64,
+							"collected": 0,
+							"local_offset": [
+								0.0,
+								2.0
+							],
+							"mass_per_cell": 0.008,
+							"material": 3,
+							"released": 0,
+							"revision": 1,
+							"stock": 64,
+							"supplied": 64,
+							"version": 1
+						},
+						"telemetry": {
+							"capacity": 64,
+							"collected": 0,
+							"configured": true,
+							"last": {},
+							"ledger_closed": true,
+							"mass": 0.512,
+							"material": 3,
+							"released": 0,
+							"revision": 1,
+							"stock": 64,
+							"supplied": 64,
+							"water_unit": 0
+						}
+					}
+				],
+				"contact_reads": 0,
+				"epoch": 1,
+				"halt_required": false,
+				"outcomes": [
+					{
+						"instance_id": 1,
+						"refusal": ""
+					}
+				],
+				"refusal": "",
+				"sample": 50,
+				"session": 1
+			},
+			"label": "mixed_material_acknowledgement",
+			"mixed": {
+				"actors": [
+					{
+						"contacts": [],
+						"debris_accepted": [
+							1,
+							2
+						],
+						"debris_refused": [],
+						"generation": 1,
+						"instance_id": 1,
+						"receipt": {},
+						"state": {
+							"capacity": 64,
+							"collected": 0,
+							"local_offset": [
+								0.0,
+								2.0
+							],
+							"mass_per_cell": 0.008,
+							"material": 3,
+							"released": 0,
+							"revision": 1,
+							"stock": 64,
+							"supplied": 64,
+							"version": 1
+						},
+						"telemetry": {
+							"capacity": 64,
+							"collected": 0,
+							"configured": true,
+							"last": {},
+							"ledger_closed": true,
+							"mass": 0.512,
+							"material": 3,
+							"released": 0,
+							"revision": 1,
+							"stock": 64,
+							"supplied": 64,
+							"water_unit": 0
+						}
+					}
+				],
+				"contact_reads": 0,
+				"epoch": 1,
+				"halt_required": false,
+				"outcomes": [
+					{
+						"instance_id": 1,
+						"refusal": ""
+					}
+				],
+				"refusal": "",
+				"sample": 51,
+				"session": 1
+			},
+			"released_cells": 2,
+			"released_mass": 0.00934525526391691,
+			"remaining_pending": 0,
+			"unchanged_aircraft_mass": 3.20265483856201,
+			"world_verified_cells": 2
+		},
+		{
+			"energy_after_one": 0.00896,
+			"energy_before": 0.01,
+			"energy_exhausted": 0.0,
+			"label": "limited_energy_and_cancel",
+			"passive_forces": {
+				"aerodynamic_torque": 0.0,
+				"aerodynamic_usec": 50,
+				"airbrake": false,
+				"airspeed": 231.956665039062,
+				"assistance": "manual",
+				"assistance_force": [
+					0.0,
+					0.0
+				],
+				"boost_active": false,
+				"boost_cooldown": 0.0,
+				"boost_remaining": 0.0,
+				"center_of_mass_world_offset": [
+					-0.0000000000000000711236625150491,
+					-0.632221579551697
+				],
+				"control_torque": 0.0,
+				"damping_torque": 0.0,
+				"density": 0.845248288690743,
+				"drag": [
+					0.0,
+					-160.081329345703
+				],
+				"effective_weight": [
+					0.0,
+					312.0
+				],
+				"flaps": false,
+				"force_scale": 1.0,
+				"forces": [
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "propulsion",
+						"kind": "thrust",
+						"offset": [
+							-0.0000000000000000711236625150491,
+							-5.0
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "effective_weight",
+						"kind": "gravity_modifier",
+						"offset": [
+							-0.0000000000000000711236625150491,
+							-0.632221579551697
+						]
+					},
+					{
+						"force": [
+							0.0,
+							-160.081329345703
+						],
+						"id": "fuselage",
+						"kind": "body_drag",
+						"offset": [
+							-0.0000000000000000711236625150491,
+							-0.632221579551697
+						]
+					},
+					{
+						"force": [
+							0.0,
+							0.0
+						],
+						"id": "assistance",
+						"kind": "assistance",
+						"offset": [
+							-0.0000000000000000711236625150491,
+							-0.632221579551697
+						]
+					}
+				],
+				"gravity_modifier": [
+					0.0,
+					0.0
+				],
+				"gravity_multiplier": 1.0,
+				"inertia": 144.098342895508,
+				"lift": [
+					0.0,
+					0.0
+				],
+				"mass": 2.0,
+				"model": "thrust",
+				"offset_torque": 0.0,
+				"powered": false,
+				"propulsion_force_scale": 1.0,
+				"reason": "",
+				"relative_velocity": [
+					0.0,
+					231.956665039062
+				],
+				"stabilisation_torque": 0.0,
+				"steering_torque": 0.0,
+				"surfaces": [],
+				"throttle": 0.0,
+				"thrust": [
+					0.0,
+					0.0
+				],
+				"torque_limited": false,
+				"total_force": [
+					0.0,
+					-160.081329345703
+				],
+				"total_torque": 0.0,
+				"trim": 0.0,
+				"valid": true,
+				"wind": [
+					0.0,
+					0.0
+				]
+			}
+		}
+	],
+	"scope": "actual AircraftRig, native cellular World/PayloadOwner, and Rapier; no rendered Workbench or World/body contact",
+	"sources": {
+		"res://scripts/pixelflyers/aircraft_rig.gd": "92afa780a7a9e9f91289fd6a0a162ffe4e48334265aba66a8742e3230b05aa2d",
+		"res://scripts/pixelflyers/aircraft_structure.gd": "3e2684df26c94a3bd3ae1d2ab25703197067a74905044477738afe9f40f6f689",
+		"res://scripts/pixelflyers/flight_model.gd": "fb5793e9ef2cb57f87f6e33c1b3cfa7bfa39b21d41b13c23450311ab9af71733",
+		"res://scripts/pixelflyers/payload.gd": "3df173c86efcccb2f7169f8b87c5d20aa6e5a7e8b94f0b4c226334b57bed90df",
+		"res://scripts/pixelflyers/payload_owner.gd": "76e6cc88f4bb668c5ce1f4f1e82291b6ccfe8c84d7de7b5429f46b69cd338563"
+	},
+	"suite": "pixelflyers_live_flight_mass",
+	"wall_seconds": 0.574278
+}

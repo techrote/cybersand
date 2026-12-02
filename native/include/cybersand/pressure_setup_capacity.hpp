@@ -39,6 +39,7 @@ inline InitialPressureCapacity initial_pressure_capacity(const World& world,
         throw std::invalid_argument("initial pressure capacity requires a fresh prepared World");
     if (maximum_side > setup::kMaximumFiniteSetupSide || domain.width == 0U || domain.height == 0U || domain.width > maximum_side ||
         domain.height > maximum_side ||
+        std::uint64_t{domain.width} * domain.height > setup::kMaximumFiniteSetupCells ||
         domain.x > std::numeric_limits<std::int64_t>::max() - (domain.width - 1U) ||
         domain.y > std::numeric_limits<std::int64_t>::max() - (domain.height - 1U))
         throw std::invalid_argument("invalid initial pressure capacity domain");

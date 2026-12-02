@@ -1,0 +1,791 @@
+{
+	"checks": 2821,
+	"elapsed_ms": 598.165,
+	"engine": {
+		"build": "official",
+		"hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+		"hex": 263936,
+		"major": 4,
+		"minor": 7,
+		"patch": 0,
+		"status": "stable",
+		"string": "4.7-stable (official)",
+		"timestamp": 0
+	},
+	"failures": 1,
+	"platform": "Linux",
+	"records": [
+		{
+			"kind": "native_transfer",
+			"partial_quantity": 127,
+			"telemetry": {
+				"capacity": 64,
+				"collected": 2,
+				"configured": true,
+				"last": {
+					"accepted": 1,
+					"halt_required": false,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 255,
+					"operation": "release",
+					"refusal": "",
+					"remaining": 15,
+					"requested": 1,
+					"revision": 4
+				},
+				"ledger_closed": true,
+				"mass": 0.375,
+				"material": 3,
+				"released": 3,
+				"revision": 4,
+				"stock": 15,
+				"supplied": 16,
+				"water_unit": 255
+			},
+			"water_unit": 255,
+			"wave": false
+		},
+		{
+			"kind": "native_transfer",
+			"partial_quantity": 127,
+			"telemetry": {
+				"capacity": 64,
+				"collected": 2,
+				"configured": true,
+				"last": {
+					"accepted": 1,
+					"halt_required": false,
+					"ledger_closed": true,
+					"material": 3,
+					"native_water_quantity": 255,
+					"operation": "release",
+					"refusal": "",
+					"remaining": 15,
+					"requested": 1,
+					"revision": 4
+				},
+				"ledger_closed": true,
+				"mass": 0.375,
+				"material": 3,
+				"released": 3,
+				"revision": 4,
+				"stock": 15,
+				"supplied": 16,
+				"water_unit": 255
+			},
+			"water_unit": 255,
+			"wave": true
+		},
+		{
+			"control_fire": 6,
+			"kind": "native_fire_suppression",
+			"ledger_closed": true,
+			"released": 1,
+			"steps": 3,
+			"treated": [
+				4,
+				22
+			]
+		},
+		{
+			"first": {
+				"actors": [
+					{
+						"generation": 1,
+						"instance_id": 1,
+						"receipt": {
+							"accepted": 4,
+							"halt_required": false,
+							"ledger_closed": true,
+							"material": 2,
+							"native_water_quantity": 0,
+							"operation": "release",
+							"refusal": "",
+							"remaining": 12,
+							"requested": 4,
+							"revision": 2
+						},
+						"state": {
+							"capacity": 64,
+							"collected": 0,
+							"local_offset": [
+								3.0,
+								4.0
+							],
+							"mass_per_cell": 0.025,
+							"material": 2,
+							"released": 4,
+							"revision": 2,
+							"stock": 12,
+							"supplied": 16,
+							"version": 1
+						},
+						"telemetry": {
+							"capacity": 64,
+							"collected": 0,
+							"configured": true,
+							"last": {
+								"accepted": 4,
+								"halt_required": false,
+								"ledger_closed": true,
+								"material": 2,
+								"native_water_quantity": 0,
+								"operation": "release",
+								"refusal": "",
+								"remaining": 12,
+								"requested": 4,
+								"revision": 2
+							},
+							"ledger_closed": true,
+							"mass": 0.3,
+							"material": 2,
+							"released": 4,
+							"revision": 2,
+							"stock": 12,
+							"supplied": 16,
+							"water_unit": 0
+						}
+					}
+				],
+				"epoch": 1,
+				"halt_required": false,
+				"outcomes": [
+					{
+						"accepted": 4,
+						"halt_required": false,
+						"instance_id": 1,
+						"ledger_closed": true,
+						"material": 2,
+						"native_water_quantity": 0,
+						"operation": "release",
+						"refusal": "",
+						"remaining": 12,
+						"requested": 4,
+						"revision": 2
+					}
+				],
+				"refusal": "",
+				"sample": 1,
+				"session": 1
+			},
+			"kind": "production_worker_material_owner",
+			"retained": {
+				"actors": [
+					{
+						"generation": 1,
+						"instance_id": 1,
+						"receipt": {},
+						"state": {
+							"capacity": 64,
+							"collected": 0,
+							"local_offset": [
+								3.0,
+								4.0
+							],
+							"mass_per_cell": 0.025,
+							"material": 2,
+							"released": 4,
+							"revision": 2,
+							"stock": 12,
+							"supplied": 16,
+							"version": 1
+						},
+						"telemetry": {
+							"capacity": 64,
+							"collected": 0,
+							"configured": true,
+							"last": {},
+							"ledger_closed": true,
+							"mass": 0.3,
+							"material": 2,
+							"released": 4,
+							"revision": 2,
+							"stock": 12,
+							"supplied": 16,
+							"water_unit": 0
+						}
+					}
+				],
+				"epoch": 1,
+				"halt_required": false,
+				"outcomes": [
+					{
+						"instance_id": 1,
+						"refusal": ""
+					}
+				],
+				"refusal": "",
+				"sample": 1,
+				"session": 2
+			}
+		},
+		{
+			"cases": [
+				{
+					"construction_cells": 59530,
+					"extent": [
+						512,
+						512
+					],
+					"id": "skyline",
+					"rectangles": 54,
+					"volatile_material_cells": 9139
+				},
+				{
+					"construction_cells": 215142,
+					"extent": [
+						1024,
+						1024
+					],
+					"id": "skyline",
+					"rectangles": 54,
+					"volatile_material_cells": 33952
+				},
+				{
+					"construction_cells": 226842,
+					"extent": [
+						2048,
+						512
+					],
+					"id": "skyline",
+					"rectangles": 54,
+					"volatile_material_cells": 33296
+				},
+				{
+					"construction_cells": 438931,
+					"extent": [
+						2048,
+						1024
+					],
+					"id": "skyline",
+					"rectangles": 54,
+					"volatile_material_cells": 66752
+				},
+				{
+					"construction_cells": 864292,
+					"extent": [
+						4096,
+						1024
+					],
+					"id": "skyline",
+					"rectangles": 54,
+					"volatile_material_cells": 132252
+				},
+				{
+					"construction_cells": 1735076,
+					"extent": [
+						8192,
+						1024
+					],
+					"id": "skyline",
+					"rectangles": 54,
+					"volatile_material_cells": 263252
+				},
+				{
+					"construction_cells": 1703763,
+					"extent": [
+						4096,
+						2048
+					],
+					"id": "skyline",
+					"rectangles": 54,
+					"volatile_material_cells": 267285
+				},
+				{
+					"construction_cells": 3422178,
+					"extent": [
+						8192,
+						2048
+					],
+					"id": "skyline",
+					"rectangles": 54,
+					"volatile_material_cells": 533215
+				},
+				{
+					"construction_cells": 80256,
+					"extent": [
+						512,
+						512
+					],
+					"id": "stratos",
+					"rectangles": 94,
+					"volatile_material_cells": 2332
+				},
+				{
+					"construction_cells": 310532,
+					"extent": [
+						1024,
+						1024
+					],
+					"id": "stratos",
+					"rectangles": 94,
+					"volatile_material_cells": 7208
+				},
+				{
+					"construction_cells": 313194,
+					"extent": [
+						2048,
+						512
+					],
+					"id": "stratos",
+					"rectangles": 94,
+					"volatile_material_cells": 7024
+				},
+				{
+					"construction_cells": 612482,
+					"extent": [
+						2048,
+						1024
+					],
+					"id": "stratos",
+					"rectangles": 94,
+					"volatile_material_cells": 13648
+				},
+				{
+					"construction_cells": 1230179,
+					"extent": [
+						4096,
+						1024
+					],
+					"id": "stratos",
+					"rectangles": 94,
+					"volatile_material_cells": 26598
+				},
+				{
+					"construction_cells": 2469041,
+					"extent": [
+						8192,
+						1024
+					],
+					"id": "stratos",
+					"rectangles": 94,
+					"volatile_material_cells": 52358
+				},
+				{
+					"construction_cells": 2435312,
+					"extent": [
+						4096,
+						2048
+					],
+					"id": "stratos",
+					"rectangles": 94,
+					"volatile_material_cells": 52797
+				},
+				{
+					"construction_cells": 4889248,
+					"extent": [
+						8192,
+						2048
+					],
+					"id": "stratos",
+					"rectangles": 94,
+					"volatile_material_cells": 104685
+				},
+				{
+					"construction_cells": 41110,
+					"extent": [
+						512,
+						512
+					],
+					"id": "velocity_range",
+					"rectangles": 22,
+					"volatile_material_cells": 0
+				},
+				{
+					"construction_cells": 155788,
+					"extent": [
+						1024,
+						1024
+					],
+					"id": "velocity_range",
+					"rectangles": 22,
+					"volatile_material_cells": 0
+				},
+				{
+					"construction_cells": 160924,
+					"extent": [
+						2048,
+						512
+					],
+					"id": "velocity_range",
+					"rectangles": 22,
+					"volatile_material_cells": 0
+				},
+				{
+					"construction_cells": 311132,
+					"extent": [
+						2048,
+						1024
+					],
+					"id": "velocity_range",
+					"rectangles": 22,
+					"volatile_material_cells": 0
+				},
+				{
+					"construction_cells": 624016,
+					"extent": [
+						4096,
+						1024
+					],
+					"id": "velocity_range",
+					"rectangles": 22,
+					"volatile_material_cells": 0
+				},
+				{
+					"construction_cells": 1247820,
+					"extent": [
+						8192,
+						1024
+					],
+					"id": "velocity_range",
+					"rectangles": 22,
+					"volatile_material_cells": 0
+				},
+				{
+					"construction_cells": 1224319,
+					"extent": [
+						4096,
+						2048
+					],
+					"id": "velocity_range",
+					"rectangles": 22,
+					"volatile_material_cells": 0
+				},
+				{
+					"construction_cells": 2448661,
+					"extent": [
+						8192,
+						2048
+					],
+					"id": "velocity_range",
+					"rectangles": 22,
+					"volatile_material_cells": 0
+				},
+				{
+					"construction_cells": 52102,
+					"extent": [
+						512,
+						512
+					],
+					"id": "tempest",
+					"rectangles": 61,
+					"volatile_material_cells": 5172
+				},
+				{
+					"construction_cells": 201298,
+					"extent": [
+						1024,
+						1024
+					],
+					"id": "tempest",
+					"rectangles": 61,
+					"volatile_material_cells": 13928
+				},
+				{
+					"construction_cells": 207426,
+					"extent": [
+						2048,
+						512
+					],
+					"id": "tempest",
+					"rectangles": 61,
+					"volatile_material_cells": 13616
+				},
+				{
+					"construction_cells": 399368,
+					"extent": [
+						2048,
+						1024
+					],
+					"id": "tempest",
+					"rectangles": 61,
+					"volatile_material_cells": 25552
+				},
+				{
+					"construction_cells": 795459,
+					"extent": [
+						4096,
+						1024
+					],
+					"id": "tempest",
+					"rectangles": 61,
+					"volatile_material_cells": 48730
+				},
+				{
+					"construction_cells": 1587885,
+					"extent": [
+						8192,
+						1024
+					],
+					"id": "tempest",
+					"rectangles": 61,
+					"volatile_material_cells": 95226
+				},
+				{
+					"construction_cells": 1566821,
+					"extent": [
+						4096,
+						2048
+					],
+					"id": "tempest",
+					"rectangles": 61,
+					"volatile_material_cells": 95811
+				},
+				{
+					"construction_cells": 3130365,
+					"extent": [
+						8192,
+						2048
+					],
+					"id": "tempest",
+					"rectangles": 61,
+					"volatile_material_cells": 189459
+				},
+				{
+					"construction_cells": 33703,
+					"extent": [
+						512,
+						512
+					],
+					"id": "aerolab",
+					"rectangles": 16,
+					"volatile_material_cells": 6292
+				},
+				{
+					"construction_cells": 126386,
+					"extent": [
+						1024,
+						1024
+					],
+					"id": "aerolab",
+					"rectangles": 16,
+					"volatile_material_cells": 25640
+				},
+				{
+					"construction_cells": 132450,
+					"extent": [
+						2048,
+						512
+					],
+					"id": "aerolab",
+					"rectangles": 16,
+					"volatile_material_cells": 25129
+				},
+				{
+					"construction_cells": 251621,
+					"extent": [
+						2048,
+						1024
+					],
+					"id": "aerolab",
+					"rectangles": 16,
+					"volatile_material_cells": 51200
+				},
+				{
+					"construction_cells": 502248,
+					"extent": [
+						4096,
+						1024
+					],
+					"id": "aerolab",
+					"rectangles": 16,
+					"volatile_material_cells": 102400
+				},
+				{
+					"construction_cells": 1003382,
+					"extent": [
+						8192,
+						1024
+					],
+					"id": "aerolab",
+					"rectangles": 16,
+					"volatile_material_cells": 204780
+				},
+				{
+					"construction_cells": 980920,
+					"extent": [
+						4096,
+						2048
+					],
+					"id": "aerolab",
+					"rectangles": 16,
+					"volatile_material_cells": 208036
+				},
+				{
+					"construction_cells": 1960088,
+					"extent": [
+						8192,
+						2048
+					],
+					"id": "aerolab",
+					"rectangles": 16,
+					"volatile_material_cells": 416031
+				},
+				{
+					"construction_cells": 44002,
+					"extent": [
+						512,
+						512
+					],
+					"id": "archipelago",
+					"rectangles": 28,
+					"volatile_material_cells": 22434
+				},
+				{
+					"construction_cells": 164583,
+					"extent": [
+						1024,
+						1024
+					],
+					"id": "archipelago",
+					"rectangles": 28,
+					"volatile_material_cells": 90484
+				},
+				{
+					"construction_cells": 170826,
+					"extent": [
+						2048,
+						512
+					],
+					"id": "archipelago",
+					"rectangles": 28,
+					"volatile_material_cells": 88682
+				},
+				{
+					"construction_cells": 326578,
+					"extent": [
+						2048,
+						1024
+					],
+					"id": "archipelago",
+					"rectangles": 28,
+					"volatile_material_cells": 180584
+				},
+				{
+					"construction_cells": 650683,
+					"extent": [
+						4096,
+						1024
+					],
+					"id": "archipelago",
+					"rectangles": 28,
+					"volatile_material_cells": 360884
+				},
+				{
+					"construction_cells": 1298372,
+					"extent": [
+						8192,
+						1024
+					],
+					"id": "archipelago",
+					"rectangles": 28,
+					"volatile_material_cells": 721384
+				},
+				{
+					"construction_cells": 1278264,
+					"extent": [
+						4096,
+						2048
+					],
+					"id": "archipelago",
+					"rectangles": 28,
+					"volatile_material_cells": 732199
+				},
+				{
+					"construction_cells": 2551458,
+					"extent": [
+						8192,
+						2048
+					],
+					"id": "archipelago",
+					"rectangles": 28,
+					"volatile_material_cells": 1464014
+				},
+				{
+					"construction_cells": 39306,
+					"extent": [
+						512,
+						512
+					],
+					"id": "relay",
+					"rectangles": 28,
+					"volatile_material_cells": 6914
+				},
+				{
+					"construction_cells": 148714,
+					"extent": [
+						1024,
+						1024
+					],
+					"id": "relay",
+					"rectangles": 28,
+					"volatile_material_cells": 27737
+				},
+				{
+					"construction_cells": 154980,
+					"extent": [
+						2048,
+						512
+					],
+					"id": "relay",
+					"rectangles": 28,
+					"volatile_material_cells": 27761
+				},
+				{
+					"construction_cells": 296715,
+					"extent": [
+						2048,
+						1024
+					],
+					"id": "relay",
+					"rectangles": 28,
+					"volatile_material_cells": 55850
+				},
+				{
+					"construction_cells": 593117,
+					"extent": [
+						4096,
+						1024
+					],
+					"id": "relay",
+					"rectangles": 28,
+					"volatile_material_cells": 111672
+				},
+				{
+					"construction_cells": 1184182,
+					"extent": [
+						8192,
+						1024
+					],
+					"id": "relay",
+					"rectangles": 28,
+					"volatile_material_cells": 223081
+				},
+				{
+					"construction_cells": 1166382,
+					"extent": [
+						4096,
+						2048
+					],
+					"id": "relay",
+					"rectangles": 28,
+					"volatile_material_cells": 225186
+				},
+				{
+					"construction_cells": 2329144,
+					"extent": [
+						8192,
+						2048
+					],
+					"id": "relay",
+					"rectangles": 28,
+					"volatile_material_cells": 449849
+				}
+			],
+			"kind": "recipe_admission_only"
+		}
+	],
+	"scope": "Actual native transfers/fire and production worker consumer; large-world recipes are admission only.",
+	"suite": "pixelflyers-payload-environment/v1"
+}

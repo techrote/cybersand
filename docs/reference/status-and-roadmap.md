@@ -10,6 +10,8 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+**PixelFlyers AEROGENESIS — Draft/HOLD:** [programme, architecture and evidence boundary](../operations/pixelflyers-programme.md) establishes the additive aerial mechanics mission. Physical Windows evaluation remains required.
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.

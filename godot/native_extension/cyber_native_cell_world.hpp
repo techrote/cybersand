@@ -4,6 +4,7 @@
 #include "cybersand/world.hpp"
 #include "cybersand/prepared_world.hpp"
 #include "cybersand/granular_contact_response.hpp"
+#include "cybersand/hydromechanics.hpp"
 #include <godot_cpp/variant/packed_float64_array.hpp>
 
 #include <godot_cpp/classes/ref_counted.hpp>
@@ -275,11 +276,19 @@ private:
     // Configured authored actors can own multiple real parts, including released
     // equipment. Each physical body retains its own response and mask budget.
     static constexpr std::size_t kWorkbenchBodies = cybersand::World::kMaximumTransientBodies;
+    // Material aircraft alone admit larger exact unions and bounded dynamic
+    // mass/COM. Legacy authored owners retain their original eight proxies.
+    static constexpr std::size_t kWorkbenchMaterialRectangles = 128;
+    static constexpr double kWorkbenchMaterialSweepExtent = 128.0;
+    static constexpr double kWorkbenchMaterialSweepSpacing = 0.5;
     struct WorkbenchBody {
         std::int64_t instance = 0, generation = 0;
         std::int32_t first = 0, count = 0;
         double budget = 20, gravity = 0;
         bool external_drive = false;
+        bool material_geometry = false;
+        cybersand::hydro::Config hydro{};
+        Vector2 hydro_probe{};
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -342,6 +351,7 @@ private:
     bool authored_entry_normal(std::uint16_t proxy, std::int32_t x, std::int32_t y,
         Vector2& outward, double& penetration) const;
     Dictionary workbench_body_result(std::size_t id) const;
+    Dictionary workbench_hydromechanics(std::size_t id) const;
     struct PendingLiquidWorld {
         std::unique_ptr<Workbench> workbench;
         Vector2i extent{kWorldWidth,kWorldHeight};

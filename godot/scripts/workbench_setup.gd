@@ -34,6 +34,12 @@ static func native_rectangle_budget() -> int:
 	return clampi(int(bridge.call(&"workbench_start_rectangle_capacity")),4096,MAX_RUNS)
 
 
+static func native_large_canvas_supported() -> bool:
+	if not ClassDB.class_exists(&"CyberDemoBridge"): return false
+	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
+	return bridge != null and bridge.has_method(&"workbench_canvas_cell_capacity") and int(bridge.call(&"workbench_canvas_cell_capacity")) >= 16777216
+
+
 static func fresh(policy: PackedInt32Array, extent := Vector2i(2048,2048)) -> Dictionary:
 	return {"version":2,"extent":[extent.x,extent.y],"actors":[],"next_id":1,"selected":0,"edits":[],
 		"response":"LA-SELECTIVE","liquid_policy":Array(policy),"normalize":false,"rule_radius":2,
@@ -465,6 +471,7 @@ static func instance(model: String, id: int, pos: Vector2) -> Dictionary:
 	# explicitly edited. New physical models author their controller at creation.
 	if Fleet.index_for_id(model) < 0 and model != BARREL:
 		actor["control"] = ActorCatalog.default_control(model)
+	if ActorCatalog.PixelFlyers.has_model(model): actor["pixelflyers"] = ActorCatalog.PixelFlyers.initial_state(model)
 	return actor
 
 static func extent_of(setup: Dictionary) -> Vector2i:
@@ -487,12 +494,20 @@ static func _integer(value: Variant, low: int, high: int) -> bool:
 
 static func _actor_error(a: Variant, size: Vector2i, response: String) -> String:
 	if not a is Dictionary or not _keys(a,["id","model","hash","spawn","options"] + (["control"] if a.has("control") else []) \
-			+ (["spawn_rotation_degrees"] if a.has("spawn_rotation_degrees") else [])) \
+			+ (["spawn_rotation_degrees"] if a.has("spawn_rotation_degrees") else []) + (["pixelflyers"] if a.has("pixelflyers") else []) + (["pixelflyers_motion"] if a.has("pixelflyers_motion") else [])) \
 			or not _integer(a.id,1,2147483646) or not a.model is String:
 		return "Invalid actor fields or instance ID."
 	var model := str(a.model)
 	if not ActorCatalog.has_model(model):
 		return "Unavailable actor definition: " + model
+	if ActorCatalog.PixelFlyers.has_model(model):
+		var aircraft_error: String = ActorCatalog.PixelFlyers.validate_state(a.get("pixelflyers",{}),model)
+		if not aircraft_error.is_empty(): return aircraft_error
+	elif a.has("pixelflyers") or a.has("pixelflyers_motion"): return "Aircraft state belongs only to PixelFlyers."
+	if a.has("pixelflyers_motion"):
+		var motion: Variant = a.pixelflyers_motion
+		if not _keys(motion,["velocity","angular_velocity"]) or not motion.velocity is Array or motion.velocity.size()!=2: return "Aircraft saved motion fields."
+		if not _number(motion.velocity[0],-100000.0,100000.0) or not _number(motion.velocity[1],-100000.0,100000.0) or not _number(motion.angular_velocity,-1000.0,1000.0): return "Aircraft saved motion range."
 	if a.hash != ActorCatalog.definition_hash(model):
 		return "Definition changed for " + model + ". Reload definitions or use its original authoring records."
 	if a.has("control"):
@@ -502,7 +517,7 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
 		return "Invalid saved spawn."
 	if not _number(a.get("spawn_rotation_degrees",0.0),-180.0,180.0):
 		return "Saved actor orientation must be finite and between -180 and 180 degrees."
-	if not spawn_inside(model,point(a.spawn),deg_to_rad(float(a.get("spawn_rotation_degrees",0.0))),size):
+	if not spawn_inside(model,point(a.spawn),deg_to_rad(float(a.get("spawn_rotation_degrees",0.0))),size,a.get("pixelflyers",{})):
 		return "Place the whole body inside the canvas."
 	if not _keys(a.options,DEFAULT_OPTIONS.keys()):
 		return "Missing or unknown body settings."
@@ -524,8 +539,8 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
 
 # Validate every prepared collider, including equipment, at the authored angle.
 # A rotated artwork bounding box is not a substitute for physical geometry.
-static func spawn_inside(model: String, origin: Vector2, angle: float, size: Vector2i) -> bool:
-	var prepared := ActorCatalog.definition(model)
+static func spawn_inside(model: String, origin: Vector2, angle: float, size: Vector2i, aircraft_state: Dictionary = {}) -> bool:
+	var prepared := ActorCatalog.definition(model,aircraft_state)
 	for part: Dictionary in prepared.get("parts",[]):
 		var pose := Transform2D(angle + float(part.get("angle",0.0)),origin + Vector2(part.offset).rotated(angle))
 		for rectangle: Dictionary in part.get("collision_rects",[{"center":Vector2.ZERO,"size":part.size}]):
@@ -570,19 +585,30 @@ static func _stamp_material(value: Variant) -> bool:
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
 	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
-			+ (["ambient_authoring"] if value.has("ambient_authoring") else [])) \
+			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
+			+ (["pixelflyers_weather"] if value.has("pixelflyers_weather") else [])) \
 			or not _integer(value.version,2,2):
 		return "Unsupported starting setup format."
 	if not value.extent is Array or value.extent.size() != 2:
 		return "Invalid canvas extent."
 	for side: Variant in value.extent:
-		if not _integer(side,512,2048) or int(side) % 64 != 0:
-			return "Each canvas side must be 512–2048 cells in multiples of 64."
+		if not _integer(side,512,8192) or int(side) % 64 != 0:
+			return "Each canvas side must be 512–8192 cells in multiples of 64."
 	var size := extent_of(value)
+	if int(size.x) * int(size.y) > 16777216: return "Canvas exceeds the explicit 16,777,216-cell budget."
+	if value.has("pixelflyers_weather"):
+		var weather_error := preload("res://scripts/pixelflyers/atmosphere_runtime.gd").validate_snapshot(value.pixelflyers_weather)
+		if not weather_error.is_empty(): return "Invalid shared weather: "+weather_error
+		if Vector2(float(value.pixelflyers_weather.world_size[0]),float(value.pixelflyers_weather.world_size[1])) != Vector2(size): return "Shared weather canvas does not match this World."
+	if (size.x > 2048 or size.y > 2048) and not native_large_canvas_supported():
+		return "Rebuild the native extension before opening a large flight canvas."
 	if value.response not in RESPONSES or not value.normalize is bool or not value.fire is bool:
 		return "Invalid response, normalization or fire setting."
 	if not _integer(value.rule_radius,2,3) or not _integer(value.brush,2,24) or not _material(value.material):
 		return "Invalid brush, material or execution radius."
+	if value.has("pixelflyers_environment"):
+		var environment: Variant = value.pixelflyers_environment
+		if not _keys(environment,["version","id","seed"]) or environment.version!=1 or environment.id not in preload("res://scripts/pixelflyers/environments.gd").IDS or not _integer(environment.seed,0,2147483647): return "Invalid PixelFlyers environment metadata."
 	var capacity_format_error := SandboxCapacity.error(value.get("sandbox_capacity",SandboxCapacity.defaults()))
 	if not capacity_format_error.is_empty(): return capacity_format_error
 	var capacity: Dictionary = value.get("sandbox_capacity",SandboxCapacity.defaults())
@@ -630,6 +656,9 @@ static func physical_definitions(setup: Dictionary) -> Array:
 			"spawn_rotation":deg_to_rad(float(actor.get("spawn_rotation_degrees",0.0))),
 			"workbench_capacity":setup.get("sandbox_capacity",SandboxCapacity.defaults()).duplicate(true),
 			"workbench_control":control,"usable_index":int(control.usable_index)})
+		if actor.has("pixelflyers"): result[-1]["pixelflyers"] = actor.pixelflyers.duplicate(true)
+		if actor.has("pixelflyers_motion"):
+			result[-1]["retained_motion"] = {"rotation":deg_to_rad(float(actor.get("spawn_rotation_degrees",0.0))),"linear_velocity":point(actor.pixelflyers_motion.velocity),"angular_velocity":float(actor.pixelflyers_motion.angular_velocity)}
 	return result
 
 # Discs use the same integer circle and clipped extent as native paint_disc.

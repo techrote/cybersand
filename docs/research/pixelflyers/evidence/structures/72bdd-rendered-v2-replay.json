@@ -1,0 +1,61 @@
+{
+  "schema": "pixelflyers-rendered-v2-custody-replay-v1",
+  "original_source_commit": "72bdd54d154520fe40944d00aa50cbd2754b51d1",
+  "reader_prepared_commit": "4d580b012b2b9de0c372baeb8f3e19f515896320",
+  "run_id": 46549165217,
+  "windows_evaluator_job_id": 142311450394,
+  "failed_publisher_job_id": 142314698264,
+  "artifact_id": 15440908494,
+  "artifact_sha256": "0a3efdaae3b0445e71f58106fb77921332c710da365f5ddafc5cda110ff0544c",
+  "native_sha256": "a635994a78d65f0bd63896d3ac348364bf0b94caa3c7bad24f76bd9a081b63cb",
+  "passed": true,
+  "verification": {
+    "verified_sha256": "77a52c7bf195fba691a6772de2691b9e57bd5f9ec33a3ae6216f9f19335996b9",
+    "receipt_sha256": "2d167fbd253cd4eb78e5f36a986ece839f27c32569e5f7c6d7e8cd28f10a8de9",
+    "log_sha256": "41c4ace70665d8ae9d064cc7090cb55ea046cd8dc9f0f98759c70d40075220fc",
+    "capture_count": 8,
+    "context": {
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "display": "Windows",
+      "engine": "4.7-stable (official)",
+      "vendor": "Google Inc. (Microsoft)"
+    },
+    "schema": "pixelflyers-rendered-application-v2",
+    "principal_runs": [
+      {
+        "aircraft": "pxf_kestrel",
+        "environment": "skyline",
+        "extent": [
+          8192,
+          1024
+        ],
+        "native_steps": 60,
+        "paused": true,
+        "physical_steps": 60,
+        "scope": "Actual native World and force-driven Rapier simulation followed by a paused real renderer capture; no high-speed traversal or owner-hardware performance claim.",
+        "wall_seconds": 19.831406
+      },
+      {
+        "aircraft": "pxf_helix",
+        "environment": "stratos",
+        "extent": [
+          4096,
+          2048
+        ],
+        "native_steps": 61,
+        "paused": true,
+        "physical_steps": 60,
+        "scope": "Actual native World and force-driven Rapier simulation followed by a paused real renderer capture; no high-speed traversal or owner-hardware performance claim.",
+        "wall_seconds": 22.069724
+      }
+    ],
+    "principal_material_probe_count": 12
+  },
+  "reader_files": {
+    "tools/pixelflyers/gate_records.py": "c76c40d2c3253848ffb269efb771590a7c955d9c64984b8fcc459ba881cbf120",
+    "tools/pixelflyers/stage_runtimes.py": "24f68828d2f83696fe8ba550064e8fffca663007c564992f0f4c2abefb42ea1b",
+    "tools/pixelflyers/run_rendered.py": "010c04de3a8b5e6ee09257671eed2977f9f431859bf0e93a8871713ff5ec42e3",
+    "tools/pixelflyers/test_stage_runtimes.py": "0635c9d8e838c5a82c96387a118625b49af7897ab08e1071f25e3357debcfe5f"
+  },
+  "scope": "Actual unchanged Windows artifact replayed through the corrected strict v2 reader. This is not a fresh application run, current-head qualification, owner-PC evaluation or proof of runtime publication. The original source run built and exercised its evaluator; its publisher failed before commit on a v1/v2 receipt-reader mismatch."
+}

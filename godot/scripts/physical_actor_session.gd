@@ -12,6 +12,9 @@ const WorkbenchBridge = preload("res://scripts/workbench_physics_bridge.gd")
 const WorkbenchEmitter = preload("res://scripts/workbench_emitter.gd")
 const Manipulator = preload("res://scripts/workbench_actor_manipulator.gd")
 const Catalog = preload("res://scripts/physical_actor_catalog.gd")
+const Aircraft = preload("res://scripts/pixelflyers/catalogue.gd")
+const AircraftRig = preload("res://scripts/pixelflyers/aircraft_rig.gd")
+const AircraftMassSync = preload("res://scripts/pixelflyers/mass_properties_sync.gd")
 const Rig = preload("res://scripts/physical_actor_rig.gd")
 const Scripted = preload("res://scripts/physical_actor_script.gd")
 const Equipment = preload("res://scripts/physical_usable_equipment.gd")
@@ -28,7 +31,7 @@ const VERSION: int = 2
 const MAX_BUTTON_EDGES: int = 24
 const BUTTON_KEYS: Array[String] = ["primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable"]
 const PRODUCERS: Array[StringName] = [&"human", &"demo", &"policy"]
-const ACTION_KEYS: Array[String] = ["move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
+const ACTION_KEYS: Array[String] = ["move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment", "pixelflyers"]
 const COMMAND_KEYS: Array[String] = ["version", "kind", "run_id", "actor_id", "epoch", "sequence", "observed_tick", "observation_id", "lease_ticks", "action"]
 
 var bridge: CyberRapierPhysicsBridge = CyberRapierPhysicsBridge.new()
@@ -86,6 +89,63 @@ var _ambient_peer_tick := -1
 var _ambient_slots: Dictionary = {}
 var _ambient_peer_observations: Array[Dictionary] = []
 var _workbench_group_applying := false
+var pixelflyers_weather: RefCounted
+var _weather_focus_instance := 0
+
+func bind_pixelflyers_weather(weather: RefCounted, focus_instance: int = 0) -> void:
+	# The Workbench environment retains this object across actor reconstruction.
+	# The session advances it only after actual completed fixed physical steps.
+	pixelflyers_weather = weather
+	_weather_focus_instance = focus_instance
+	var sampler := Callable(weather,"sample") if weather!=null else Callable()
+	for rig in _rigs:
+		if rig is AircraftRig: rig.bind_weather_sampler(sampler,weather.configuration() if weather!=null else {})
+
+func set_weather_focus(instance_id: int) -> void:
+	_weather_focus_instance = instance_id
+
+func _advance_pixelflyers_weather(delta: float) -> void:
+	if pixelflyers_weather==null or delta<=0.0: return
+	var focus := Vector2.ZERO
+	var slot := slot_for_instance(_weather_focus_instance)
+	if slot>=0 and not _rigs[slot].bodies().is_empty():
+		focus = _rigs[slot].bodies()[0].global_position
+	else:
+		for rig in _rigs:
+			if rig is AircraftRig and not rig.bodies().is_empty():
+				focus = rig.bodies()[0].global_position
+				break
+	var advanced: Dictionary = pixelflyers_weather.advance(delta,focus)
+	if not bool(advanced.get("accepted",false)):
+		last_error = "Shared weather stopped: "+str(advanced.get("reason",pixelflyers_weather.last_error))
+		for rig in _rigs:
+			if rig is AircraftRig:
+				rig.fault = last_error
+				rig.cancel()
+		return
+	# Bounded source admission derives from actual current engine forces. These
+	# transported exhaust/heat proxies never create or consume native material.
+	if pixelflyers_weather.transport_enabled and tick%6==0:
+		var admitted := 0
+		for rig in _rigs:
+			if not rig is AircraftRig or rig.bodies().is_empty(): continue
+			var thrust: Vector2 = rig._flight_forces.get("thrust",Vector2.ZERO)
+			if thrust.length()<0.5: continue
+			var mechanics: Dictionary = rig.structure.mechanical_state()
+			var body: RigidBody2D = rig.bodies()[0]
+			var local: Array = rig._aircraft_state.flight.thrust_offset
+			var point := Vector2(float(local[0]),float(local[1]))
+			var lever := (point-body.center_of_mass).rotated(body.global_rotation)
+			var position := body.global_position+point.rotated(body.global_rotation)
+			var velocity := body.linear_velocity+Vector2(-lever.y,lever.x)*body.angular_velocity
+			var wind: Vector2 = pixelflyers_weather.sample(position).wind
+			var receipt := preload("res://scripts/pixelflyers/flight_source_bridge.gd").submit_engine(pixelflyers_weather,
+				{"id":"engine-%d-%d" % [epoch,rig.actor_slot],"position":position,"point_velocity":velocity,"wind":wind,
+				"thrust":thrust,"reference_thrust":maxf(0.01,float(rig._aircraft_state.flight.max_thrust)),
+				"propulsion_fraction":float(mechanics.get("propulsion_fraction",1.0)),"interval_ticks":3})
+			pixelflyers_weather.last_source_receipt = receipt
+			admitted += 1
+			if admitted>=8: break
 
 
 static func _valid_retained_motion(value: Variant) -> bool:
@@ -163,7 +223,7 @@ static func valid_definitions(definitions: Array) -> bool:
 		var prepared: Dictionary
 		if workbench:
 			if not WorkbenchCatalog.supports_producer(str(model), str(producer)): return false
-			prepared = WorkbenchCatalog.definition(str(model))
+			prepared = WorkbenchCatalog.definition(str(model),value.get("pixelflyers",{}))
 			if not _integer(value.get("instance_id"), 1, 9007199254740991) or identities.has(int(value.instance_id)): return false
 			identities[int(value.instance_id)] = true
 			if not value.workbench_options is Dictionary or value.workbench_options.is_empty() or not Rig.valid_review_options(value.workbench_options): return false
@@ -172,7 +232,7 @@ static func valid_definitions(definitions: Array) -> bool:
 			if not value.get("canvas_extent") is Vector2i: return false
 			if extent != Vector2i.ZERO and extent != value.canvas_extent: return false
 			extent = value.canvas_extent
-			if extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048: return false
+			if extent.x < 1 or extent.y < 1 or extent.x > 8192 or extent.y > 8192 or int(extent.x) * int(extent.y) > 16777216: return false
 			if value.has("workbench_control"):
 				if not WorkbenchCatalog.control_error(str(model), value.workbench_control).is_empty(): return false
 				if value.workbench_control.policy == "ambient": ambient_slots += 1
@@ -184,7 +244,7 @@ static func valid_definitions(definitions: Array) -> bool:
 			if value.has("spawn_rotation") and (not _finite_scalar(value.spawn_rotation) or absf(float(value.spawn_rotation)) > TAU): return false
 			if model in Flight.IDS and (float(value.workbench_options.mass_multiplier) != 1.0 or float(value.workbench_options.inertia_multiplier) != 1.0): return false
 			if prepared.is_empty() or not _prepared_inside(value, prepared): return false
-			proxies += WorkbenchCatalog.proxy_count(str(model))
+			proxies += WorkbenchCatalog.proxy_count(str(model),value.get("pixelflyers",{}))
 		else:
 			if not Catalog.has_rig(model): return false
 			if model == Catalog.PASSIVE_BARREL:
@@ -239,7 +299,7 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 		var definition: Dictionary = definitions[index]
 		_has_flight = _has_flight or StringName(str(definition.model)) in Flight.IDS
 		var loadout: Dictionary = Loadouts.entry(StringName(str(definition.model)))
-		var data: Dictionary = WorkbenchCatalog.definition(str(definition.model)) if definition.has("workbench_options") else Equipment.definition(Catalog.entry(StringName(str(definition.model))), loadout)
+		var data: Dictionary = WorkbenchCatalog.definition(str(definition.model),definition.get("pixelflyers",{})) if definition.has("workbench_options") else Equipment.definition(Catalog.entry(StringName(str(definition.model))), loadout)
 		var fleet_index: int = Fleet.index_for_id(str(definition.model)) if definition.has("workbench_options") else -1
 		if fleet_index >= 0:
 			data = Equipment.definition(Fleet.definition(fleet_index))
@@ -247,7 +307,7 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 		if diagnostic_observer.is_valid():
 			diagnostic_observer.call("actor_definition",actor_started,{"slot":index,"model":str(definition.model)})
 		var rig_started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
-		var rig = Rig.new()
+		var rig = AircraftRig.new() if Aircraft.has_model(str(definition.model)) else Rig.new()
 		add_child(rig)
 		_body_offsets.append(all_bodies.size())
 		_rigs.append(rig)
@@ -659,7 +719,7 @@ func workbench_actor_state(instance_id: int) -> Dictionary:
 	var linear: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
 	var angular: float = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
 	return {"instance_id":instance_id, "model":str(_definitions[slot].model), "position":pose.origin,
-		"rotation":pose.get_rotation(), "linear_velocity":linear, "angular_velocity":angular, "mass":body.mass, "inertia":body.inertia,
+		"rotation":pose.get_rotation(), "linear_velocity":linear, "angular_velocity":angular, "mass":body.mass, "inertia":body.inertia, "center_of_mass":body.center_of_mass,
 		"gravity":body.gravity_scale * float(ProjectSettings.get_setting("physics/2d/default_gravity")),
 		"force_limit":float(rig._profile.get("fleet_force",0.0)), "torque_limit":float(rig._profile.get("fleet_torque",0.0)),
 		"budget":float(_definitions[slot].workbench_options.budget),
@@ -797,6 +857,13 @@ func adopt_retained_motion() -> void:
 			body.angular_velocity = motion.angular_velocity
 			PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, motion.linear_velocity)
 			PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, motion.angular_velocity)
+		if _rigs[slot] is AircraftRig:
+			for body: RigidBody2D in actor_bodies:
+				if not AircraftMassSync.synchronize(body):
+					_rigs[slot].fault = "Retained aircraft mass properties could not synchronize after thaw."
+					body.freeze = true
+					_rigs[slot].cancel()
+			_rigs[slot].reseed_motion_observation()
 	bridge.refresh_all_states()
 	for rig in _rigs: rig.refresh_observation()
 
@@ -812,6 +879,10 @@ func pack_workbench_sample() -> Dictionary:
 			drives.append(grabbed or (driven and not rig._detached.has(part)))
 	var packet: Dictionary = bridge.pack_sample(drives)
 	if packet.is_empty(): return packet
+	packet["pixelflyers"] = []
+	for slot: int in range(_rigs.size()):
+		if not Aircraft.has_model(str(_definitions[slot].model)): continue
+		packet.pixelflyers.append(_rigs[slot].payload_intent(int(_definitions[slot].instance_id),epoch,not _suspended and not _commands[slot].is_empty() and tick<_deadlines[slot],not _suspended))
 	packet["emitters"] = []
 	packet["equipment_frame"] = equipment_frame()
 	packet["equipment_requests"] = drain_equipment_requests()
@@ -829,6 +900,45 @@ func pack_workbench_sample() -> Dictionary:
 		packet.emitters.append_array(WorkbenchEmitter.intents(_rigs[slot], bridge.body_transform(_body_offsets[slot]), binding, identity))
 	return packet
 
+
+func capture_aircraft_state(instance_id: int) -> Dictionary:
+	var slot := slot_for_instance(instance_id)
+	if slot<0 or not Aircraft.has_model(str(_definitions[slot].model)): return {}
+	return _rigs[slot].capture_aircraft_state()
+
+func retune_pixelflyers(instance_id: int, state: Dictionary) -> String:
+	var slot := slot_for_instance(instance_id)
+	if not _active or not _suspended or slot<0 or not Aircraft.has_model(str(_definitions[slot].model)):
+		return "Live retuning requires the paused aircraft owner."
+	var error: String = _rigs[slot].retune(state)
+	if not error.is_empty(): return error
+	_definitions[slot].pixelflyers = state.duplicate(true)
+	return ""
+
+func ingest_pixelflyers_payload(packet: Dictionary) -> void:
+	if not _active or not bridge is WorkbenchBridge or packet.get("session",-1)!=bridge._session or packet.get("epoch",-1)!=epoch: return
+	for receipt: Dictionary in packet.get("actors",[]):
+		var slot := slot_for_instance(int(receipt.get("instance_id",0)))
+		if slot<0 or not Aircraft.has_model(str(_definitions[slot].model)) or int(receipt.get("generation",-1))!=epoch: continue
+		_rigs[slot].accept_payload(receipt,int(packet.get("sample",-1)))
+
+func drain_pixelflyers_contacts() -> Array:
+	var result: Array = []
+	if not _active or _suspended: return result
+	for slot: int in range(_rigs.size()):
+		if not Aircraft.has_model(str(_definitions[slot].model)): continue
+		var contacts: Array = _rigs[slot].drain_environment_contacts()
+		if not contacts.is_empty(): result.append({"instance_id":int(_definitions[slot].instance_id),"contacts":contacts})
+	return result
+
+func drain_pixelflyers_impacts() -> Array:
+	var result: Array = []
+	if not _active or _suspended: return result
+	for slot: int in range(_rigs.size()):
+		if not _rigs[slot] is AircraftRig: continue
+		var contacts: Array = _rigs[slot].drain_impact_contacts()
+		if not contacts.is_empty(): result.append({"instance_id":int(_definitions[slot].instance_id),"generation":epoch,"contacts":contacts})
+	return result
 
 func apply_workbench_results(snapshot_serial: int, packet: Dictionary) -> int:
 	if not _active or not bridge is WorkbenchBridge: return 0
@@ -865,6 +975,8 @@ func _view(actor_id: int, issue: bool) -> Dictionary:
 		result["controller_enabled"] = bool(_workbench_configuration(actor_id).enabled)
 		result["policy_adapter"] = str(_definitions[actor_id].get("workbench_control", {}).get("policy", "fixture"))
 		result["simulation_time_seconds"] = _completed_time_seconds
+		if result.get("pixelflyers") is Dictionary:
+			result.pixelflyers["hydromechanics"] = bridge.hydromechanical_observation(actor_id)
 		if not result.controller_enabled: result.suspended = true
 	result["equipment"] = _equipment[actor_id].observation()
 	result["cell_patch"] = result.equipment.get("cell_patch", {}).duplicate(true)
@@ -929,7 +1041,10 @@ static func normalized_action(value: Variant) -> Dictionary:
 		if name not in ACTION_KEYS:
 			return {}
 		var item: Variant = value[key]
-		if name == "equipment":
+		if name == "pixelflyers":
+			if not Aircraft.input_valid(item): return {}
+			result[name] = item.duplicate(true)
+		elif name == "equipment":
 			var equipment_action: Dictionary = Equipment.normalized_action(item)
 			if equipment_action.is_empty():
 				return {}
@@ -1269,7 +1384,9 @@ func complete_step() -> void:
 		tick += 1
 		var completed_physics_step: int = bridge.manual_step_count()
 		# Actual completed fixed Rapier steps, never requested delta or wall time.
-		_completed_time_seconds += maxi(0, completed_physics_step - _ambient_completed_physics_step) * bridge.fixed_delta()
+		var completed_delta: float = maxi(0, completed_physics_step - _ambient_completed_physics_step) * bridge.fixed_delta()
+		_completed_time_seconds += completed_delta
+		_advance_pixelflyers_weather(completed_delta)
 		_ambient_completed_physics_step = completed_physics_step
 		for index: int in range(_rigs.size()):
 			_capture_flight_step(index)
@@ -1391,6 +1508,12 @@ func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary
 					presentation_poses[body_index] if presentation_poses.has(body_index)
 					else (bridge.display_pose(body_index,display_frame)
 						if bridge is WorkbenchBridge else bridge.body_transform(body_index)))
+			if Aircraft.has_model(str(_definitions[index].model)):
+				var run_index := 0
+				for run: Dictionary in _catalogue[index].material_runs:
+					result.append({"actor_id":index,"part_id":"material_%d" % run_index,"physical_part_id":str(parts[part_index].id),"physical_body_index":body_index,"water_body_index":body_index,"transform":physical_pose*Transform2D(0.0,run.center),"size":run.size,"color":run.color,"shape":"rectangle"})
+					run_index+=1
+				continue
 			if str(parts[part_index].get("shape","rectangle"))=="rectangle_union":
 				var shape_index: int=0
 				for child in body.get_children():
@@ -1432,6 +1555,8 @@ func snapshot() -> Dictionary:
 
 
 func close() -> void:
+	pixelflyers_weather = null
+	_weather_focus_instance = 0
 	if _manipulator != null: _manipulator.end_grab("session_closed")
 	_manipulated_actor = -1
 	_active = false

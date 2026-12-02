@@ -183,7 +183,7 @@ var _world_change_inflight := false
 # GEN-008-FLAT-001: a single owned immutable material readback, retained until
 # the main authoring owner adopts or cancels it. Simulation continues normally;
 # only construction/edit admission is fenced. Never expose the mutable World.
-const MATERIAL_CAPTURE_MAX_BYTES := 2048*2048*2
+const MATERIAL_CAPTURE_MAX_BYTES := 16777216 * 2 # Largest admitted PixelFlyers RG8 baseline.
 const MATERIAL_CAPTURE_TIMEOUT_USEC := 15000000
 var _material_capture_sequence := 0
 var _material_capture_request: Dictionary = {}
@@ -503,6 +503,10 @@ var _workbench_source := preload("res://scripts/workbench_powder_source.gd").new
 # the device owner itself runs only on this worker against its native World.
 var _workbench_equipment_commands: Array = []
 var _workbench_equipment := preload("res://scripts/workbench_liquid_equipment.gd").new()
+# PixelFlyers inventories remain wholly native-worker owned; only values cross.
+var _pixelflyers_payloads := preload("res://scripts/pixelflyers/payload_owner.gd").new()
+var _pixelflyers_payload_cancelled: bool = false
+var _pixelflyers_cancelled_instances: Dictionary = {}
 # WCX/BW-001 experimental Water spray: requested settings are applied by the
 # exclusive owner at the next tick boundary; the native receipt is published.
 var _water_spray_requests: Array = []
@@ -749,6 +753,9 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 		# commands queued for the previous World are discarded here.
 		_workbench_equipment_commands.clear()
 		_workbench_equipment.reset()
+		_pixelflyers_payloads.reset()
+		_pixelflyers_payload_cancelled = false
+		_pixelflyers_cancelled_instances.clear()
 		_published_physics_snapshot = null
 		_workbench_result = {}
 		_workbench_consumed_sample = {}
@@ -1850,6 +1857,8 @@ func set_workbench_sample(value: Dictionary) -> Dictionary:
 	else:
 		result = {"status":"no_requests","reason":""}
 	_workbench_sample = value.duplicate(true)
+	_pixelflyers_payload_cancelled = false
+	_pixelflyers_cancelled_instances.clear()
 	# Requests belong to their bounded queues, never to repeatedly reused body
 	# samples. Their generation is checked again at the native consume boundary.
 	_workbench_sample.erase("equipment_requests")
@@ -1881,6 +1890,7 @@ func cancel_workbench_emission() -> void:
 
 func _cancel_workbench_emission_locked() -> void:
 	if _persistent_lease: return
+	_pixelflyers_payload_cancelled = true
 	_workbench_emitters.clear()
 	_workbench_source_commands = _workbench_source_commands.filter(func(v: Dictionary) -> bool: return v.command == "configure")
 	if _workbench_extent != Vector2i.ZERO:
@@ -1979,7 +1989,8 @@ func _interstitial_workbench_response(sample: int) -> bool:
 			return false
 	_mutex.lock()
 	var clear: bool = _workbench_emitters.is_empty() and _workbench_source_commands.is_empty() \
-		and _workbench_equipment_commands.is_empty() and _water_spray_requests.is_empty()
+		and _workbench_equipment_commands.is_empty() and _water_spray_requests.is_empty() \
+		and not _pixelflyers_payloads.pending(_workbench_consumed_sample,not _pixelflyers_payload_cancelled)
 	_mutex.unlock()
 	return clear
 
@@ -1995,6 +2006,16 @@ func _consume_workbench_emissions(paused: bool, sample: Dictionary) -> void:
 	for request: Dictionary in _workbench_equipment_commands:
 		_workbench_equipment.command(_world,request,_workbench_extent)
 	_workbench_equipment_commands.clear()
+	var payload_sample: Dictionary = sample
+	if not _pixelflyers_cancelled_instances.is_empty():
+		payload_sample = sample.duplicate(true)
+		for entry: Dictionary in payload_sample.get("pixelflyers",[]):
+			if _pixelflyers_cancelled_instances.has(int(entry.get("instance_id",-1))): entry["operation"] = ""
+	var payload_receipt: Dictionary = _pixelflyers_payloads.consume(_world,_workbench_extent,payload_sample,
+		not paused and not _paused and not _pixelflyers_payload_cancelled,not paused and not _paused)
+	if payload_receipt.get("halt_required",false):
+		_simulation_failed = true
+		_workbench_refusal = "PixelFlyers material transfer requires quarantine."
 	if _world.has_method(&"set_water_spray"):
 		for request: Dictionary in _water_spray_requests:
 			_water_spray_receipt = _world.set_water_spray(request)
@@ -2366,6 +2387,11 @@ func cancel_physical_actor_effects(epoch: int, actor_id: int = -1) -> bool:
 	for actor: int in range(PhysicalEffects.MAX_ACTORS):
 		if actor_id == -1 or actor_id == actor:
 			_physical_effect_generations[actor] += 1
+	# Cancel already-copied payload requests at the same fence as equipment.
+	# Other aircraft retain their own material/control authority.
+	for body: Dictionary in _workbench_sample.get("bodies",[]):
+		if actor_id == -1 or int(body.get("actor_slot",-1)) == actor_id:
+			_pixelflyers_cancelled_instances[int(body.get("actor_instance_id",body.get("instance_id",-1)))] = true
 	_workbench_emitters = _workbench_emitters.filter(func(intent: Dictionary) -> bool:
 		return actor_id != -1 and int(intent.actor_slot) != actor_id)
 	_pending_physical_effects = _pending_physical_effects.filter(func(packet: Dictionary) -> bool:
@@ -2937,7 +2963,7 @@ func material_capture_request(expected_generation: int, capacity_bytes: int = MA
 		reason = "Wait for the native canvas transaction."
 	elif not _workbench_refusal.is_empty(): reason = _workbench_refusal
 	elif capacity_bytes < _workbench_extent.x*_workbench_extent.y*2 or capacity_bytes > MATERIAL_CAPTURE_MAX_BYTES:
-		reason = "Insufficient or unsupported material staging capacity (maximum 8 MiB)."
+		reason = "Insufficient or unsupported material staging capacity (maximum 32 MiB)."
 	if reason.is_empty():
 		_material_capture_sequence += 1
 		_material_capture_request = {"token":_material_capture_sequence,"generation":_world_generation,
@@ -4292,6 +4318,7 @@ func _publish_workbench_physics_snapshot(source: CyberSimulationSnapshot,
 	}
 	_mutex.lock()
 	snapshot.lab_context["workbench_emitters"] = _workbench_emitter_receipts.duplicate(true)
+	snapshot.lab_context["pixelflyers_payload"] = _pixelflyers_payloads.receipt()
 	_mutex.unlock()
 	_freeze_capture(snapshot.lab_context)
 	_mutex.lock()
@@ -4689,6 +4716,7 @@ func _publish_snapshot(
 		snapshot.lab_context["workbench_equipment"] = _workbench_equipment.receipt()
 		_mutex.lock()
 		snapshot.lab_context["workbench_emitters"] = _workbench_emitter_receipts.duplicate(true)
+		snapshot.lab_context["pixelflyers_payload"] = _pixelflyers_payloads.receipt()
 		_mutex.unlock()
 		snapshot.lab_context["workbench_step_serial"] = _workbench_step_serial
 		snapshot.lab_context["workbench_pause_ack_serial"] = _workbench_pause_ack_serial

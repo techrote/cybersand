@@ -1,0 +1,24 @@
+{
+  "asan_ubsan": "passed",
+  "checks": 10,
+  "contact_bins": 1024,
+  "contact_nodes": 2048,
+  "energy_after": 26.8088,
+  "energy_before": 1055,
+  "failures": 0,
+  "leak_sanitizer": "unavailable under ptrace; disabled explicitly",
+  "legacy_runtime_regression": {
+    "actors": 6,
+    "actual_equipment_material_writes": 59,
+    "checks": 351,
+    "collider_masks": 20,
+    "failures": 0,
+    "native_sha256": "3765aa9dc806eb9fe5722f4ab0ae5517c5659ab509f43fba78549be4d59a345f",
+    "native_steps": 300,
+    "physical_bodies": 16,
+    "suite": "test_workbench_actor_composition_native.gd"
+  },
+  "rectangles": 128,
+  "scope": "Actual independently compiled C++20 contact-workspace unit test; synthetic contact bins, not flight",
+  "workspace_bytes": 147456
+}

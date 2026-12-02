@@ -60,10 +60,14 @@ struct Writer {
     }
 };
 } // namespace encoding
-inline constexpr std::uint32_t kMaximumFiniteSetupSide = 2048;
+// Long flight canvases and vertical laboratories share a finite total area.
+// Raising the side bound must not implicitly admit an 8192-square allocation.
+inline constexpr std::uint32_t kMaximumFiniteSetupSide = 8192;
+inline constexpr std::uint64_t kMaximumFiniteSetupCells = 16'777'216;
 inline void validate_setup_descriptor(const SetupDescriptor& value) {
     const auto& d = value.domain;
     if (d.width == 0 || d.width > kMaximumFiniteSetupSide || d.height == 0 || d.height > kMaximumFiniteSetupSide ||
+        std::uint64_t{d.width} * d.height > kMaximumFiniteSetupCells ||
         d.x > std::numeric_limits<std::int64_t>::max() - (d.width - 1U) ||
         d.y > std::numeric_limits<std::int64_t>::max() - (d.height - 1U))
         throw std::invalid_argument("invalid finite setup domain");

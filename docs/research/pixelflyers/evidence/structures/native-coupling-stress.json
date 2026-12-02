@@ -1,0 +1,46 @@
+{
+  "checks": 12340,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0; local diagnostic toolchain drift allowed",
+  "failures": 0,
+  "godot": "4.7-stable (official)",
+  "limitations": [
+    "Controlled native pose publication, not Rapier flight or render throughput",
+    "2.50-second stress workload is not a flight soak",
+    "Native contact capacity and no-NaN evidence does not claim Windows hardware performance"
+  ],
+  "native_sha256": "3765aa9dc806eb9fe5722f4ab0ae5517c5659ab509f43fba78549be4d59a345f",
+  "scope": "controlled actual native coupling; no flight or desktop claims",
+  "stress": {
+    "collider_proxies": 128,
+    "completed_native_steps": 4096,
+    "coupling_max_us": 1579,
+    "coupling_p50_us": 314,
+    "coupling_p95_us": 392,
+    "largest_contact_impulse": 0.0,
+    "native_steps_per_wall_second": 1639.87588829947,
+    "native_tick_seconds": 0.275788,
+    "physical_owners": 1,
+    "requested_steps": 4096,
+    "scope": "controlled native publication stress with actual material ticks; no Rapier flight/render/soak claim",
+    "wall_seconds": 2.49775
+  },
+  "sweeps": [
+    {
+      "coupling_us": 14995,
+      "displaced": 0,
+      "distance_cells": 64,
+      "material_geometry": false,
+      "sand_after": 24,
+      "sand_before": 24
+    },
+    {
+      "coupling_us": 244,
+      "displaced": 4,
+      "distance_cells": 64,
+      "material_geometry": true,
+      "sand_after": 24,
+      "sand_before": 24
+    }
+  ],
+  "test_source_sha256": "b34b6a4b6acd3020f9a044207836c3506c8f055b1ff5d6f043f3f151222de5f0"
+}

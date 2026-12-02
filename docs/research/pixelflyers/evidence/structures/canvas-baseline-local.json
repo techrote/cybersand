@@ -1,0 +1,142 @@
+{
+  "schema": "pixelflyers-legacy-admission-local-v1",
+  "prepared_commit": "51c92d92683db9cd48e0a4ec8799aa23415f9342",
+  "checkout_base": "72bdd54d154520fe40944d00aa50cbd2754b51d1",
+  "scope": "Focused existing tests; dynamic-library native witness is separate from mandatory fresh-core normal/sanitizer CI",
+  "native_sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
+  "native_input_count": 119,
+  "native_inputs_sha256": "10276455ba87a05b406b5c2e7c1d539b98d9579b40e6bc232959520c522d7c56",
+  "godot_tests": [
+    {
+      "suite": "test_workbench_material_baseline.gd",
+      "command": [
+        "/tmp/pixelflyers-godot47/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_workbench_material_baseline.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.675897646000067,
+      "peak_child_rss_kib": 170232,
+      "test_sha256": "0a3b3562cfb15386e47b4f31690d40c38b6fd7e39140537a74ab99b1ac10ae92",
+      "log_sha256": "e87932e4ff36cc8b61e2a9717ad8e5458340834e08c260b90a1d413eb8602986",
+      "original_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nMATERIAL_BASELINE_FORMAT_PERF {\"file_bytes\":525042,\"raw_bytes\":524288,\"read_usec\":20395,\"save_usec\":12466,\"side\":512,\"stage_usec\":2597}\nMATERIAL_BASELINE_FORMAT_PERF {\"file_bytes\":2097911,\"raw_bytes\":2097152,\"read_usec\":47139,\"save_usec\":47026,\"side\":1024,\"stage_usec\":15753}\nMATERIAL_BASELINE_FORMAT_PERF {\"file_bytes\":8389367,\"raw_bytes\":8388608,\"read_usec\":94151,\"save_usec\":98232,\"side\":2048,\"stage_usec\":60670}\nWORKBENCH_MATERIAL_BASELINE checks=105 failures=0\n",
+      "rss_note": "RUSAGE_CHILDREN maximum within the driver; the first two suites share that driver."
+    },
+    {
+      "suite": "test_workbench_host_claim_capacity.gd",
+      "command": [
+        "/tmp/pixelflyers-godot47/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_workbench_host_claim_capacity.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.9136266069999692,
+      "peak_child_rss_kib": 170232,
+      "test_sha256": "402c819840ed7ff1a3dd6ace9f1074a06faaf2eb95a63cf31420274e76616142",
+      "log_sha256": "1e6cdadd0ae8e163f95a65a48d7ce106702b216ad8d74210f0a0821875561f7e",
+      "original_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nWORKBENCH_HOST_CLAIMS: 97 assertions, 0 failures\n",
+      "rss_note": "RUSAGE_CHILDREN maximum within the driver; the first two suites share that driver."
+    },
+    {
+      "suite": "test_workbench_host_claim_native.gd",
+      "command": [
+        "/tmp/pixelflyers-godot47/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_workbench_host_claim_native.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.337746033999792,
+      "peak_child_rss_kib": 356392,
+      "test_sha256": "74ed46eaaafa3917dfdbac2016d07d39ceaab350eb6b2582c77625b6069db509",
+      "log_sha256": "cc8035026f3951bb60d41a76b26fc023002964fef594b8a9ad774f3a48be6670",
+      "original_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nWORKBENCH_HOST_CLAIMS_NATIVE_CASE: {\"accepted\":true,\"checks\":15,\"complete_definition_sha256\":\"e35ac61f3db678ec8f278ec442b5c16180014f6accdab1b89ced45d0fef29d6f\",\"evolved_material_plane_sha256\":\"3286f872b917e18593e81df259f60b46f1647652ec05e184fdb01df9288aa7f7\",\"extent\":[2048,1024],\"failures\":0,\"generation\":2,\"host_projected\":false,\"material_plane_sha256\":\"e744e8a27df4497c84dd58697932e304ad1d6afc1b3ea56c76a92b120af94cd6\",\"native_payload_sha256\":\"f8dcd9bbbd2507821e749c1cbcc2bf3474287ee34f60c10c502bf52564aea550\",\"native_prepared_setup_sha256\":\"94f9a9a1269d1542d540fd783d620758eb7e144083f34acc78f4651a756b79a4\",\"native_receipt_sha256\":\"60b048d84535356af9cb673d0e646a3aec2065ceca7132f1be656e21819a65de\",\"native_ticks\":4,\"passed\":true,\"rectangle_count\":6553}\nWORKBENCH_HOST_CLAIMS_NATIVE_CASE: {\"accepted\":true,\"checks\":15,\"complete_definition_sha256\":\"4e5b88723d88c31f8cb07f281ab9f9c44c62d92e6063d0ead630226d8752c6fb\",\"evolved_material_plane_sha256\":\"ed30208092e403a0a8d6cb1efc44c5858f0b2e9ea6de3e36a4b362af0e6ef31c\",\"extent\":[2048,1024],\"failures\":0,\"generation\":3,\"host_projected\":true,\"material_plane_sha256\":\"aaddcffe300ae04c7a4e261a61d55431d27932b0304fb2635bf049ff235319d1\",\"native_payload_sha256\":\"ab313b4d34efba6661c3995b4ad7004c3c3ff2d74a76ed12f16d0f2447e1963f\",\"native_prepared_setup_sha256\":\"10e476f70e1f988cd3c513a5d777676e7d78326aee14efad0ec160cceb277847\",\"native_receipt_sha256\":\"1ca4bca36990411ac857a516ec48612fbbf8ebee7133cfb8ea2d38fc0d8a1dd6\",\"native_ticks\":4,\"passed\":true,\"rectangle_count\":6554}\nWORKBENCH_HOST_CLAIMS_NATIVE_CASE: {\"accepted\":true,\"checks\":15,\"complete_definition_sha256\":\"d4044b6c9c559ef91af316f0567115dedd21c2be754226fe17657d132f949156\",\"evolved_material_plane_sha256\":\"c2138c5e0a679ed969915e2795d1071f1b7c7294e9d3d9dff8915cd43f965a56\",\"extent\":[2048,1024],\"failures\":0,\"generation\":4,\"host_projected\":true,\"material_plane_sha256\":\"a0b16fa9e95634fe9b47a82bea2129d5542c6c190e8428722c081d0ff5beb52a\",\"native_payload_sha256\":\"2f03fff80ae29a51c5229be1549b298ff03396aa0c99f5a99ac46c2e769cb252\",\"native_prepared_setup_sha256\":\"ae037ea2c301463abae0e093d18cb0bda6fdb89ac970ae1a301dbadca801a975\",\"native_receipt_sha256\":\"f01ab18647557c287cd5a9f15267eb5c1754a58ce7d83406efa94f976e289812\",\"native_ticks\":4,\"passed\":true,\"rectangle_count\":9167}\nWORKBENCH_HOST_CLAIMS_NATIVE_CASE: {\"accepted\":true,\"checks\":15,\"complete_definition_sha256\":\"5a4b34962567bbfca8c4a5ac9b8f7a82bb1402077573f51f2479a253a631e5ee\",\"evolved_material_plane_sha256\":\"a6a3a3bb9c5886601bc887088295b6ff13d4d23ece00d3ccaae5269ac2b8e3e2\",\"extent\":[2048,1024],\"failures\":0,\"generation\":5,\"host_projected\":true,\"material_plane_sha256\":\"a6218d44397fe23da3b678142997f530be851a3a2baf105cdc1094349e5ccba0\",\"native_payload_sha256\":\"de319c82c422082ddc011e28f21581d104906e177cbc39fbe24b15db41f683da\",\"native_prepared_setup_sha256\":\"5886f4b97888662bee6fb17f2656309ec33ba647af9fbb674b9ec26c660b3f3f\",\"native_receipt_sha256\":\"38c03760c3c739ce4d9d540dc27774e5408a406466cf88d37b6b0fd55d506198\",\"native_ticks\":4,\"passed\":true,\"rectangle_count\":13839}\nWORKBENCH_HOST_CLAIMS_NATIVE_CASE: {\"accepted\":true,\"checks\":15,\"complete_definition_sha256\":\"a076a93623478fea250d84f6d2beeaf130cad6fab46197347e022b9da4ca7f20\",\"evolved_material_plane_sha256\":\"20497ca4280ec586ad03a99454ff0bda69e5b96cdbaaac3bb03d0d560192d8a3\",\"extent\":[2048,1024],\"failures\":0,\"generation\":6,\"host_projected\":true,\"material_plane_sha256\":\"e5760d050c99df9be6d00297839631ef8e45af3c6a6f545313847cd960b114ef\",\"native_payload_sha256\":\"6d054c32b39b27794af1991b5885a0c47049957608844edd13644a7dad537f5f\",\"native_prepared_setup_sha256\":\"bcbc95ee7e780e1828faea07b710b78a86061a17b5bab9f453143de27add4866\",\"native_receipt_sha256\":\"60575c5d4d76871a9fdd95b2a11f207b0cd307af2c9f500dd507457381f4fbad\",\"native_ticks\":4,\"passed\":true,\"rectangle_count\":32768}\nWORKBENCH_HOST_CLAIMS_NATIVE: 112 assertions, 0 failures\n",
+      "rss_note": "RUSAGE_CHILDREN maximum within the driver; the first two suites share that driver."
+    }
+  ],
+  "native_linked": {
+    "scope": "Original native baseline test linked to the source-matched pinned CI extension; not a fresh standalone core build or sanitizer result",
+    "command": [
+      "/tmp/pixelflyers-baseline-audit/material_baseline-linked"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.22528598200005945,
+    "peak_child_rss_kib": 277244,
+    "native_sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
+    "test_sha256": "30b9cacfdd4cf37d892e7e6bafa46f76e6c8ea70e8d1a72d39b3384252b71953",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "executable_sha256": "ce182fa59118fe5d78c7de365415480651c9948e8617530bdb9d3805c15777df",
+    "log_sha256": "99a3a80d852506fae490f24f9caf9e4280b732a506a3bd05a22d481286938942",
+    "terminal": {
+      "suite": "material_baseline",
+      "checks": 262186,
+      "failures": 0,
+      "passed": true
+    },
+    "original_log": "MATERIAL_BASELINE_PERF side=512 bytes=524288 copy_us=1898 validate_us=209\nMATERIAL_BASELINE_PERF side=1024 bytes=2097152 copy_us=10407 validate_us=1080\nMATERIAL_BASELINE_PERF side=2048 bytes=8388608 copy_us=39208 validate_us=4392\nPASS material baseline native contracts\nMATERIAL_BASELINE_NATIVE_REPORT={\"suite\":\"material_baseline\",\"checks\":262186,\"failures\":0,\"passed\":true}\n",
+    "rss_note": "RUSAGE_CHILDREN maximum includes compilation of the test consumer and its later execution."
+  },
+  "failed_full_core_compile": {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-I",
+      "native/include",
+      "native/tests/test_material_baseline.cpp",
+      "native/src/world.cpp",
+      "native/src/material_rules.cpp",
+      "native/src/scheduler_geometry.cpp",
+      "native/src/settled_world_discovery.cpp",
+      "-o",
+      "/tmp/pixelflyers-baseline-audit/material_baseline-normal"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 6.734644585999831,
+    "peak_child_rss_kib": 379968,
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "original_log": "g++: fatal error: Killed signal terminated program cc1plus\ncompilation terminated.\n",
+    "limitation": "cc1plus was killed; resource limitation is inferred. This is not a passed standalone native build."
+  },
+  "required_native_suites": [
+    "aircraft_structure",
+    "aircraft_compound_capacity",
+    "flight_world_admission",
+    "hydromechanics",
+    "material_baseline"
+  ],
+  "required_native_runs": 10,
+  "fresh_standalone_local_pass": false,
+  "local_sanitizer_pass": false,
+  "owner_physical_acceptance": false,
+  "stager_unit_tests": {
+    "tests": 14,
+    "failures": 0,
+    "wall_seconds": 0.085,
+    "scope": "Synthetic custody/refusal tests only"
+  },
+  "native_manifest_unit_tests": {
+    "tests": 18,
+    "failures": 0,
+    "wall_seconds": 2.096,
+    "scope": "Earlier publication-identity validation of exact81b03 files"
+  }
+}

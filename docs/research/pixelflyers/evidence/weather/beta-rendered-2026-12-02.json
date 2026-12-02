@@ -1,0 +1,465 @@
+{
+  "schema": "pixelflyers-weather-rendered-specialist-v1",
+  "date": "2026-12-02",
+  "source_scope": "Frozen copy of combined working tree, with Beta renderer/test delta. Local integration evidence, not immutable exact-head release qualification.",
+  "reported_source": "68561cb37bbad042083a3f1b4a70a008e731cbeb+beta-gallery-local-delta",
+  "beta_base_commit": "fcf46dee4",
+  "source_manifest_sha256": "9a0586bcd5d5d84251ed2a505176b2362a2c8f2ab99c86efb1a15f2408c58f50",
+  "source_manifest_entries": 2519,
+  "selected_source_sha256": {
+    "scripts/pixelflyers/atmosphere.gd": "169ca57d9e548dfe3a7955834baa3ca524bb1c0bd9847916f0b83ddedb01ca1f",
+    "scripts/pixelflyers/atmosphere_runtime.gd": "644949c299a31db860260802c76b39624ff9a85da66806f2886ab18e676a2d42",
+    "scripts/pixelflyers/atmosphere_view.gd": "10893b73ca2e25d1f04ca7d3a881df252090e44a6dbeb0eb774920175c37b255",
+    "scripts/pixelflyers/flight_source_bridge.gd": "28512da5b3752eebbabdb42b5f572cfa47477ba4b467778e4baab9b1b25a6d42",
+    "scripts/shared_workbench.gd": "a268106455c455fbf615422c8f0e26568a4465d35df5bbd650cb7f1f192b4fcd",
+    "tests/pixelflyers/test_aerogenesis_atmosphere_rendered.gd": "c2578803079adc30f4c2a7c3495d8c55c02ffdd745b0ca8328e736f1a5d67415",
+    "tests/pixelflyers/test_flight_rendered.gd": "bc0a0828c7de84d883a9febcd33609d5bac514cb3831e024021de668b9f4dabb",
+    "scripts/physical_actor_session.gd": "93ad80ed616db1c902aca1501f6e92b2c8c0a7088195e8fa27df4d79eb90b5d3",
+    "scripts/pixelflyers/aircraft_rig.gd": "cfde724c3d9f50c37b9d3e730548f156d0cee95f6b77ac0e2642fac978bed0c9",
+    "scripts/pixelflyers/workbench_flight.gd": "5d2acd9d29c599b6d96449cb0e8c73bf9bbccfcfabf18e5d71a9c2c928755679",
+    "scripts/feature_launcher.gd": "e84426c969393cc457c54b845be1f0d459dca3ad5b3aacf02953b4ae02d3cdc4"
+  },
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "native_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+  "native_sha256_at_end": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+  "test_source_sha256": "c2578803079adc30f4c2a7c3495d8c55c02ffdd745b0ca8328e736f1a5d67415",
+  "context": {
+    "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "display": "X11",
+    "engine": "4.7-stable (official)",
+    "vendor": "Mesa"
+  },
+  "display_size": [
+    1920,
+    1080
+  ],
+  "command": "Godot_v4.7-stable_linux.x86_64 --path frozen-combined-project --rendering-method gl_compatibility --audio-driver Dummy --script res://tests/pixelflyers/test_aerogenesis_atmosphere_rendered.gd -- --pixelflyers",
+  "passed": true,
+  "failures": [],
+  "receipt_sha256": "bc2f5029000c92fc364a22c7e3b49618e692402529d28c92f9cd7516eb99da45",
+  "checks": [
+    "Three ordinary production-launcher specimens use authored initial pose followed by 60 force-driven Rapier steps; no tick-time pose overrides.",
+    "Clock follows completed coupled steps; visible renderer makes zero clock advances and zero native writes.",
+    "Cloud scalar state changes, engine puff identities move, source admission is acknowledged.",
+    "Independent full-weather and puff-only viewport readback comparisons hold camera, physical tick and weather time unchanged.",
+    "No sampled letterbox pixel changes; six actual near/middle/far GPU material probes retained per scene.",
+    "Native library identity unchanged during full gallery; native worker joins on teardown.",
+    "All three final PNGs visually inspected."
+  ],
+  "scenes": [
+    {
+      "label": "skyline-cloud-bank",
+      "environment": "skyline",
+      "aircraft": "pxf_kestrel",
+      "extent": [
+        8192,
+        1024
+      ],
+      "initial_position": [
+        4300.0,
+        280.0
+      ],
+      "initial_velocity": [
+        100.0,
+        0.0
+      ],
+      "actual_thrust": [
+        1364.9991455078125,
+        0.0
+      ],
+      "wind": [
+        22.13368034362793,
+        -0.5440106987953186
+      ],
+      "physical_steps": 60,
+      "native_steps": 61,
+      "weather_seconds": 1.0000000000000013,
+      "engine_puffs": 20,
+      "matching_puff_motion": 104.0549087524414,
+      "cloud_cells_over_002": 189,
+      "weather_pixels": {
+        "changed_pixels": 13206,
+        "letterbox_changed_pixels": 0,
+        "maximum_rgb_delta": 0.5903171300888062,
+        "particle_changed_pixels": 81,
+        "particle_maximum_rgb_delta": 0.07894165813922882,
+        "sampled_pixels": 26352,
+        "scope": "Actual paused viewport readback with only atmospheric cloud/puff visibility toggled; physical state unchanged."
+      },
+      "view_diagnostics": {
+        "active": true,
+        "clock_advances": 0,
+        "cloud_texture_samples": 1440,
+        "culled_puffs": 0,
+        "last_cloud_build_usec": 5367,
+        "last_draw_submit_usec": 277,
+        "last_present_usec": 6,
+        "native_material_writes": 0,
+        "rendered_puffs": 20,
+        "texture_rebuilds": 13,
+        "timing_scope": "CPU elapsed preparation/draw submission; not GPU completion or rendering FPS"
+      },
+      "png_sha256": "d430f43c75d9b72f2ac05283f6fe80b7e4910d64019d1d5f0cb0e382b001da63",
+      "gpu_material_probe": {
+        "samples": [
+          {
+            "cell": [
+              4,
+              4
+            ],
+            "cpu_material": 0,
+            "expected_material": 0,
+            "gpu_material": 0
+          },
+          {
+            "cell": [
+              4,
+              1022
+            ],
+            "cpu_material": 58,
+            "expected_material": 58,
+            "gpu_material": 58
+          },
+          {
+            "cell": [
+              4096,
+              4
+            ],
+            "cpu_material": 0,
+            "expected_material": 0,
+            "gpu_material": 0
+          },
+          {
+            "cell": [
+              4096,
+              1022
+            ],
+            "cpu_material": 58,
+            "expected_material": 58,
+            "gpu_material": 58
+          },
+          {
+            "cell": [
+              8187,
+              4
+            ],
+            "cpu_material": 0,
+            "expected_material": 0,
+            "gpu_material": 0
+          },
+          {
+            "cell": [
+              8187,
+              1022
+            ],
+            "cpu_material": 58,
+            "expected_material": 58,
+            "gpu_material": 58
+          }
+        ],
+        "scope": "Six actual GPU material-history readback samples spanning near/middle/far world columns; no full-world scan or live World read.",
+        "valid": true
+      },
+      "source_refusals": 0,
+      "actual_pose": {
+        "origin": [
+          4611.41455078125,
+          260.91796875
+        ],
+        "x": [
+          1.0,
+          0.0
+        ],
+        "y": [
+          0.0,
+          1.0
+        ]
+      },
+      "worker_teardown": "joined",
+      "visually_inspected": true
+    },
+    {
+      "label": "thermal-frontier-glide",
+      "environment": "thermal_frontier",
+      "aircraft": "pxf_zephyr",
+      "extent": [
+        8192,
+        1024
+      ],
+      "initial_position": [
+        2949.0,
+        430.0
+      ],
+      "initial_velocity": [
+        90.0,
+        0.0
+      ],
+      "actual_thrust": [
+        0.0,
+        0.0
+      ],
+      "wind": [
+        17.33926773071289,
+        -8.052810668945312
+      ],
+      "physical_steps": 60,
+      "native_steps": 61,
+      "weather_seconds": 1.0000000000000013,
+      "engine_puffs": 0,
+      "matching_puff_motion": 0.0,
+      "cloud_cells_over_002": 285,
+      "weather_pixels": {
+        "changed_pixels": 12712,
+        "letterbox_changed_pixels": 0,
+        "maximum_rgb_delta": 0.7248106598854065,
+        "particle_changed_pixels": 0,
+        "particle_maximum_rgb_delta": 0.0,
+        "sampled_pixels": 26352,
+        "scope": "Actual paused viewport readback with only atmospheric cloud/puff visibility toggled; physical state unchanged."
+      },
+      "view_diagnostics": {
+        "active": true,
+        "clock_advances": 0,
+        "cloud_texture_samples": 1440,
+        "culled_puffs": 0,
+        "last_cloud_build_usec": 5597,
+        "last_draw_submit_usec": 8,
+        "last_present_usec": 7,
+        "native_material_writes": 0,
+        "rendered_puffs": 0,
+        "texture_rebuilds": 26,
+        "timing_scope": "CPU elapsed preparation/draw submission; not GPU completion or rendering FPS"
+      },
+      "png_sha256": "9b0abcec8511136435d3c3e37394b7c27d625a67c7ecb16aaa31b76802a04e7a",
+      "gpu_material_probe": {
+        "samples": [
+          {
+            "cell": [
+              4,
+              4
+            ],
+            "cpu_material": 0,
+            "expected_material": 0,
+            "gpu_material": 0
+          },
+          {
+            "cell": [
+              4,
+              1022
+            ],
+            "cpu_material": 58,
+            "expected_material": 58,
+            "gpu_material": 58
+          },
+          {
+            "cell": [
+              4096,
+              4
+            ],
+            "cpu_material": 0,
+            "expected_material": 0,
+            "gpu_material": 0
+          },
+          {
+            "cell": [
+              4096,
+              1022
+            ],
+            "cpu_material": 58,
+            "expected_material": 58,
+            "gpu_material": 58
+          },
+          {
+            "cell": [
+              8187,
+              4
+            ],
+            "cpu_material": 0,
+            "expected_material": 0,
+            "gpu_material": 0
+          },
+          {
+            "cell": [
+              8187,
+              1022
+            ],
+            "cpu_material": 58,
+            "expected_material": 58,
+            "gpu_material": 58
+          }
+        ],
+        "scope": "Six actual GPU material-history readback samples spanning near/middle/far world columns; no full-world scan or live World read.",
+        "valid": true
+      },
+      "source_refusals": 0,
+      "actual_pose": {
+        "origin": [
+          3049.919189453125,
+          443.24981689453125
+        ],
+        "x": [
+          0.8184918165206909,
+          0.574519157409668
+        ],
+        "y": [
+          -0.574519157409668,
+          0.8184918165206909
+        ]
+      },
+      "worker_teardown": "joined",
+      "visually_inspected": true
+    },
+    {
+      "label": "canyon-air-corridor",
+      "environment": "canyon_run",
+      "aircraft": "pxf_kestrel",
+      "extent": [
+        8192,
+        1024
+      ],
+      "initial_position": [
+        1900.0,
+        480.0
+      ],
+      "initial_velocity": [
+        85.0,
+        0.0
+      ],
+      "actual_thrust": [
+        1364.9991455078125,
+        0.0
+      ],
+      "wind": [
+        25.495746612548828,
+        0.6196673512458801
+      ],
+      "physical_steps": 60,
+      "native_steps": 61,
+      "weather_seconds": 1.0000000000000013,
+      "engine_puffs": 20,
+      "matching_puff_motion": 100.29163360595703,
+      "cloud_cells_over_002": 136,
+      "weather_pixels": {
+        "changed_pixels": 9006,
+        "letterbox_changed_pixels": 0,
+        "maximum_rgb_delta": 0.4964968264102936,
+        "particle_changed_pixels": 62,
+        "particle_maximum_rgb_delta": 0.03596871718764305,
+        "sampled_pixels": 26352,
+        "scope": "Actual paused viewport readback with only atmospheric cloud/puff visibility toggled; physical state unchanged."
+      },
+      "view_diagnostics": {
+        "active": true,
+        "clock_advances": 0,
+        "cloud_texture_samples": 1440,
+        "culled_puffs": 0,
+        "last_cloud_build_usec": 3353,
+        "last_draw_submit_usec": 284,
+        "last_present_usec": 7,
+        "native_material_writes": 0,
+        "rendered_puffs": 20,
+        "texture_rebuilds": 38,
+        "timing_scope": "CPU elapsed preparation/draw submission; not GPU completion or rendering FPS"
+      },
+      "png_sha256": "989ed113563d681698d7da097a1c50130e03c649b861d693ef4e3d574a0e2029",
+      "gpu_material_probe": {
+        "samples": [
+          {
+            "cell": [
+              4,
+              4
+            ],
+            "cpu_material": 0,
+            "expected_material": 0,
+            "gpu_material": 0
+          },
+          {
+            "cell": [
+              4,
+              1022
+            ],
+            "cpu_material": 58,
+            "expected_material": 58,
+            "gpu_material": 58
+          },
+          {
+            "cell": [
+              4096,
+              4
+            ],
+            "cpu_material": 0,
+            "expected_material": 0,
+            "gpu_material": 0
+          },
+          {
+            "cell": [
+              4096,
+              1022
+            ],
+            "cpu_material": 58,
+            "expected_material": 58,
+            "gpu_material": 58
+          },
+          {
+            "cell": [
+              8187,
+              4
+            ],
+            "cpu_material": 0,
+            "expected_material": 0,
+            "gpu_material": 0
+          },
+          {
+            "cell": [
+              8187,
+              1022
+            ],
+            "cpu_material": 58,
+            "expected_material": 58,
+            "gpu_material": 58
+          }
+        ],
+        "scope": "Six actual GPU material-history readback samples spanning near/middle/far world columns; no full-world scan or live World read.",
+        "valid": true
+      },
+      "source_refusals": 0,
+      "actual_pose": {
+        "origin": [
+          2199.44091796875,
+          466.06756591796875
+        ],
+        "x": [
+          1.0,
+          0.0
+        ],
+        "y": [
+          0.0,
+          1.0
+        ]
+      },
+      "worker_teardown": "joined",
+      "visually_inspected": true
+    }
+  ],
+  "retained_negative_attempts": [
+    {
+      "attempt": "beta-01",
+      "finding": "First rendered integrated gate failed visible engine puffs: clean-engine heat was transparent and stationary recurring emitter identity caused one refused observation. Moving finite exhaust observations corrected the host contract. Cloud halo visibly tinted outside the world content; renderer now crops to content."
+    },
+    {
+      "attempt": "beta-02",
+      "finding": "Root UI transient parse failure referenced missing Catalogue.IDS; root replaced it with catalogue.has_model. No atmospheric specimen reached execution."
+    },
+    {
+      "attempt": "beta-04",
+      "finding": "Frozen-copy test apparatus omitted Godot extension_list.cfg; native class registration was absent. Copy bootstrap corrected, then beta-05 passed. This was an apparatus setup failure, not a product weather defect."
+    }
+  ],
+  "limits": [
+    "Hosted software rendering and forced-step elapsed time do not establish owner hardware FPS.",
+    "Puff exposure affects presentation only; no native exhaust material, fuel consumption or momentum conservation is claimed.",
+    "Thermal glider specimen demonstrates actual updraft sampling and unpowered flight, not a matched thermal-lift improvement campaign.",
+    "Dynamic remote weather still retires outside the bounded active region.",
+    "Root final immutable-source Linux/Windows campaign and physical owner acceptance remain separate."
+  ]
+}

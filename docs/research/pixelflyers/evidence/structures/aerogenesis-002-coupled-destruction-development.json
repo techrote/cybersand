@@ -1,0 +1,843 @@
+{
+  "schema": "pixelflyers-aerogenesis-002-coupled-destruction-development-v1",
+  "recorded_utc": "2026-12-02T02:50:59.877638+00:00",
+  "principal_head_at_recording": "68561cb37bbad042083a3f1b4a70a008e731cbeb",
+  "gamma_head_before_test_commit": "cf6de679a93323c3a437eaeb096d216e191eede1",
+  "source_identity_scope": "Principal integration working tree plus new Gamma fixture. Exact relevant file hashes were captured after this local run; this is development evidence, not a final source-bound package qualification. Hosted exact-source Linux and Windows gates remain required.",
+  "inputs_sha256": {
+    "godot/scripts/shared_workbench.gd": "a268106455c455fbf615422c8f0e26568a4465d35df5bbd650cb7f1f192b4fcd",
+    "godot/scripts/physical_actor_session.gd": "93ad80ed616db1c902aca1501f6e92b2c8c0a7088195e8fa27df4d79eb90b5d3",
+    "godot/scripts/pixelflyers/workbench_flight.gd": "5d2acd9d29c599b6d96449cb0e8c73bf9bbccfcfabf18e5d71a9c2c928755679",
+    "godot/scripts/pixelflyers/aircraft_rig.gd": "cfde724c3d9f50c37b9d3e730548f156d0cee95f6b77ac0e2642fac978bed0c9",
+    "godot/scripts/pixelflyers/catalogue.gd": "636fcc9630a51e538509ab400adcf745160a051b80ea78d9d1e1c952978c7f09",
+    "godot/scripts/pixelflyers/flight_model.gd": "403cffd3296a43c6968357fbf75a5b2ba78630017184dd725800277ba0b226e9",
+    "godot/scripts/pixelflyers/payload_owner.gd": "f05235be323dea93cd36ec6a56dd7e4d1077cefa75d91639218cd6531122ee1b",
+    "godot/scripts/pixelflyers/aircraft_structure.gd": "33e7d234ab687452c503b8e1e75e77ed9557ef040b0a3404ee9fd619186b718f",
+    "godot/tests/pixelflyers/test_flight_workbench.gd": "ff8482b5ec5e3f230a3854cc101431c0251ac82904dc6a40fa729c8c3013cfaa",
+    "native/include/cybersand/aircraft_structure.hpp": "0b3edc912ea4555b00ca214af5718bbb5f2388a0eab83092816e3b5aba781cd4",
+    "godot/native_extension/cyber_aircraft_structure.hpp": "0b59a4961dec07642effc9ef3dce6b673272e53f676bf0bc8c7a887888feb452"
+  },
+  "fixture_sha256": "5f917bf464dd3a2d2217185a2d5da2a9b72208eb0496a1e926acbbdfe4cdf08d",
+  "local_toolchain_drift": "Native runtime built with GCC14 locally; hosted pinned toolchain remains separate.",
+  "negative_development_results": [
+    {
+      "case": "blocked return with attempted torque clearance",
+      "result": "Fixture physically pinned the aircraft around a four-cell Stone seam; actual bounded control torque600 did not rotate it clear. All four parcels remained retained. This was an invalid assumption about available physical movement, not material loss. Final witness uses explicitly accounted bounded native obstruction clearance."
+    },
+    {
+      "case": "paused duplicate receipt selection",
+      "result": "Paused replay may report duplicate_or_stale_sample; final witness waits for a fresh actual occupied refusal before testing retained ownership."
+    }
+  ],
+  "result": {
+    "checks": 90,
+    "complete": true,
+    "diagnostics": [],
+    "display": "headless",
+    "failures": [],
+    "native_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+    "native_sha256_start": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+    "rendered_captures": [],
+    "runtime": "4.7-stable (official)",
+    "scope": "Actual ordinary-host coupled structural-destruction and material-return witness; local or hosted runtime identity is supplied independently. No claim of owner physical Windows acceptance.",
+    "stages": [
+      {
+        "after": {
+          "acceleration": "(0.0, 0.0)",
+          "airbrake": false,
+          "assistance": "manual",
+          "atmosphere": {},
+          "ballast": 0.0,
+          "center_of_mass": "(3.568635, -0.112828)",
+          "elapsed": 0.333333333333333,
+          "energy": 100.0,
+          "environment_damage": false,
+          "flaps": false,
+          "flight_model": "lumped",
+          "forces": {},
+          "glide": false,
+          "held": {},
+          "hydromechanics": {},
+          "inertia": 257.777679443359,
+          "leaking": false,
+          "mass": 1.77006053924561,
+          "mass_revision": 0,
+          "model": "pxf_kestrel",
+          "payload": {
+            "capacity": 0,
+            "collected": 0,
+            "local_offset": [
+              0.0,
+              2.0
+            ],
+            "mass_per_cell": 0.008,
+            "material": 3,
+            "released": 0,
+            "revision": 1,
+            "stock": 0,
+            "supplied": 0,
+            "version": 1
+          },
+          "payload_receipt": {},
+          "structure": {
+            "aerodynamic_surfaces": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 66,
+                "attached_fraction": 1.0,
+                "authored_cells": 66,
+                "breached": true,
+                "center": "(1.0, -2.5)",
+                "control_authority": 1.0,
+                "drag_center": "(1.0, -2.5)",
+                "id": "main_wing",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 66,
+                "rect": "[P: (10, 7), S: (28, 4)]",
+                "root_connected": true,
+                "supported_cells": 66,
+                "supported_fraction": 1.0
+              },
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 40,
+                "attached_fraction": 1.0,
+                "authored_cells": 40,
+                "breached": false,
+                "center": "(-20.0, -2.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-20.0, -2.0)",
+                "id": "tail",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 40,
+                "rect": "[P: (2, 5), S: (4, 10)]",
+                "root_connected": true,
+                "supported_cells": 40,
+                "supported_fraction": 1.0
+              }
+            ],
+            "cell_balance_error": 0,
+            "center_of_mass": "(3.568635, -0.112828)",
+            "compartments": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 56,
+                "attached_fraction": 1.0,
+                "authored_cells": 56,
+                "breached": false,
+                "center": "(-1.0, 1.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-1.0, 1.0)",
+                "id": "cargo",
+                "kind": "compartment",
+                "linkage_connected": true,
+                "occupied_cells": 56,
+                "rect": "[P: (16, 11), S: (14, 4)]",
+                "root_connected": true,
+                "supported_cells": 56,
+                "supported_fraction": 1.0
+              }
+            ],
+            "component_count": 1,
+            "configured": true,
+            "contact_probe_count": 106,
+            "control_authority": 1.0,
+            "control_authority_source": "native_support_topology",
+            "detached_material_mass": 0.0,
+            "geometry_rebuilds": 1,
+            "geometry_update_us": 30.736,
+            "inertia": 257.777666312206,
+            "initial_cells": 258,
+            "mass": 1.77006057109893,
+            "mass_balance_error": -4.44089209850063e-16,
+            "occupancy_fraction": 0.945736434108527,
+            "occupied_cells": 244,
+            "pending_material_cells": 6,
+            "pending_material_mass": 0.2699740409576,
+            "propulsion_fraction": 0.0,
+            "revision": 4,
+            "signature": "2e392fb789e80611",
+            "support_topology": true
+          },
+          "trim": 0.0,
+          "unlimited_energy": true
+        },
+        "before": {
+          "acceleration": "(0.0, 0.0)",
+          "airbrake": false,
+          "assistance": "manual",
+          "atmosphere": {},
+          "ballast": 0.0,
+          "center_of_mass": "(7.394001, 0.123017)",
+          "elapsed": 0.0,
+          "energy": 100.0,
+          "environment_damage": false,
+          "flaps": false,
+          "flight_model": "lumped",
+          "forces": {},
+          "glide": false,
+          "held": {},
+          "hydromechanics": {},
+          "inertia": 358.384765625,
+          "leaking": false,
+          "mass": 2.40000009536743,
+          "mass_revision": 0,
+          "model": "pxf_kestrel",
+          "payload": {
+            "capacity": 0,
+            "collected": 0,
+            "local_offset": [
+              0.0,
+              2.0
+            ],
+            "mass_per_cell": 0.008,
+            "material": 3,
+            "released": 0,
+            "revision": 1,
+            "stock": 0,
+            "supplied": 0,
+            "version": 1
+          },
+          "payload_receipt": {},
+          "structure": {
+            "aerodynamic_surfaces": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 66,
+                "attached_fraction": 1.0,
+                "authored_cells": 66,
+                "breached": true,
+                "center": "(1.0, -2.5)",
+                "control_authority": 1.0,
+                "drag_center": "(1.0, -2.5)",
+                "id": "main_wing",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 66,
+                "rect": "[P: (10, 7), S: (28, 4)]",
+                "root_connected": true,
+                "supported_cells": 66,
+                "supported_fraction": 1.0
+              },
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 40,
+                "attached_fraction": 1.0,
+                "authored_cells": 40,
+                "breached": false,
+                "center": "(-20.0, -2.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-20.0, -2.0)",
+                "id": "tail",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 40,
+                "rect": "[P: (2, 5), S: (4, 10)]",
+                "root_connected": true,
+                "supported_cells": 40,
+                "supported_fraction": 1.0
+              }
+            ],
+            "cell_balance_error": 0,
+            "center_of_mass": "(7.394001, 0.123017)",
+            "compartments": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 56,
+                "attached_fraction": 1.0,
+                "authored_cells": 56,
+                "breached": false,
+                "center": "(-1.0, 1.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-1.0, 1.0)",
+                "id": "cargo",
+                "kind": "compartment",
+                "linkage_connected": true,
+                "occupied_cells": 56,
+                "rect": "[P: (16, 11), S: (14, 4)]",
+                "root_connected": true,
+                "supported_cells": 56,
+                "supported_fraction": 1.0
+              }
+            ],
+            "component_count": 1,
+            "configured": true,
+            "contact_probe_count": 110,
+            "control_authority": 1.0,
+            "control_authority_source": "native_support_topology",
+            "detached_material_mass": 0.0,
+            "geometry_rebuilds": 1,
+            "geometry_update_us": 26.48,
+            "inertia": 358.384767317445,
+            "initial_cells": 258,
+            "mass": 2.39999999999999,
+            "mass_balance_error": 0.0,
+            "occupancy_fraction": 1.0,
+            "occupied_cells": 258,
+            "pending_material_cells": 0,
+            "pending_material_mass": 0.0,
+            "propulsion_fraction": 1.0,
+            "revision": 2,
+            "signature": "33f54907f50dd2c4",
+            "support_topology": true
+          },
+          "trim": 0.0,
+          "unlimited_energy": true
+        },
+        "ledger_after": {
+          "aircraft_and_pending": {
+            "7": 212,
+            "28": 14,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "after actual impact and native return",
+          "native_tick": 49,
+          "total": {
+            "7": 212,
+            "28": 28,
+            "35": 18,
+            "58": 1024
+          },
+          "world": {
+            "28": 14,
+            "58": 1024
+          },
+          "world_generation": 4,
+          "world_sha256": "8399587578cf2dfac33f83ebe72c43e7e8819ec339c3c8aab42b0c60d632786e"
+        },
+        "ledger_before": {
+          "aircraft_and_pending": {
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "before actual impact",
+          "native_tick": 0,
+          "total": {
+            "7": 212,
+            "28": 28,
+            "35": 18,
+            "58": 1024
+          },
+          "world": {
+            "58": 1024
+          },
+          "world_generation": 3,
+          "world_sha256": "a6676a9b8da764deedebb04cfd56a84c81346e6b832af4ec4f3ad416e751e7a5"
+        },
+        "new_epoch": 3,
+        "old_epoch": 2,
+        "pending_after_continuation": 0,
+        "pending_after_reconstruction": 6,
+        "receipts": [
+          {
+            "accepted": true,
+            "changed_cells": 14,
+            "impulse": 425.709564208984,
+            "instance_id": 1,
+            "reaction_rule": 0,
+            "reason": "",
+            "removed_mass": 0.629939428901065,
+            "revision": 3,
+            "semantic_elapsed": 0.333333333333333,
+            "severity": 177.37897803867,
+            "tick": 20,
+            "world_point": "(256.0, 179.0)"
+          }
+        ],
+        "returned_after_continuation": 14,
+        "returned_after_reconstruction": 8,
+        "scope": "Ordinary Main/Workbench, real native Stone wall, measured Rapier contact impulse, production deferred damage/reconstruction and actual acknowledged native placement. Gravity and aerodynamic forces disabled for attribution; no postlaunch pose or velocity injection.",
+        "stage": "ordinary_native_wall_impact"
+      },
+      {
+        "after_body": {
+          "angular_velocity": 0.0,
+          "budget": 20.0,
+          "center_of_mass": "(7.358409, 0.116904)",
+          "control_generation": 6,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 0.0,
+          "inertia": 357.912170410156,
+          "instance_id": 1,
+          "linear_velocity": "(0.0, 0.0)",
+          "mass": 2.38338613510132,
+          "model": "pxf_kestrel",
+          "position": "(210.0, 210.0)",
+          "retained_parts": [
+            {
+              "angular_velocity": 0.0,
+              "linear_velocity": "(0.0, 0.0)",
+              "position": "(210.0, 210.0)",
+              "rotation": 0.0
+            }
+          ],
+          "rotation": 0.0,
+          "torque_limit": 0.0
+        },
+        "before_body": {
+          "angular_velocity": 0.0,
+          "budget": 20.0,
+          "center_of_mass": "(7.358409, 0.116904)",
+          "control_generation": 2,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 0.0,
+          "inertia": 357.912170410156,
+          "instance_id": 1,
+          "linear_velocity": "(0.0, 0.0)",
+          "mass": 2.38338613510132,
+          "model": "pxf_kestrel",
+          "position": "(210.0, 210.0)",
+          "retained_parts": [
+            {
+              "angular_velocity": 0.0,
+              "linear_velocity": "(0.0, 0.0)",
+              "position": "(210.0, 210.0)",
+              "rotation": 0.0
+            }
+          ],
+          "rotation": 0.0,
+          "torque_limit": 0.0
+        },
+        "explicit_terrain_consumption": {
+          "cells": 4,
+          "material": 58
+        },
+        "ledger_blocked": {
+          "aircraft_and_pending": {
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "blocked native material return",
+          "native_tick": 1,
+          "total": {
+            "7": 212,
+            "28": 28,
+            "35": 18,
+            "58": 4
+          },
+          "world": {
+            "58": 4
+          },
+          "world_generation": 5,
+          "world_sha256": "66cd60da2a8abf8bfaf111c54ee42bf0d5d72cb0d7fdbaf6577b0ff894d5be9d"
+        },
+        "ledger_placed": {
+          "aircraft_and_pending": {
+            "7": 208,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "blocked parcels subsequently placed",
+          "native_tick": 2,
+          "total": {
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "world": {
+            "7": 4
+          },
+          "world_generation": 6,
+          "world_sha256": "d6f57a574cd8e5da74da1e4066dde2f0703664edfe68ac69842c7a249094fa89"
+        },
+        "ledger_reconstructed": {
+          "aircraft_and_pending": {
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "blocked return after reconstruction",
+          "native_tick": 0,
+          "total": {
+            "7": 212,
+            "28": 28,
+            "35": 18,
+            "58": 4
+          },
+          "world": {
+            "58": 4
+          },
+          "world_generation": 6,
+          "world_sha256": "66cd60da2a8abf8bfaf111c54ee42bf0d5d72cb0d7fdbaf6577b0ff894d5be9d"
+        },
+        "refusals": [
+          {
+            "reason": "occupied",
+            "serial": 1
+          },
+          {
+            "reason": "occupied",
+            "serial": 2
+          },
+          {
+            "reason": "occupied",
+            "serial": 3
+          },
+          {
+            "reason": "occupied",
+            "serial": 4
+          }
+        ],
+        "scope": "Four real native parcels initially target an occupied Stone seam, remain source-owned across retained-World reconstruction, then return after a bounded worker command clears the obstruction. Four intentionally erased Stone cells are separately accounted. No synthetic acknowledgement or direct mutable-World access.",
+        "stage": "ordinary_refused_native_return"
+      },
+      {
+        "before_body": {
+          "angular_velocity": 0.699999988079071,
+          "budget": 20.0,
+          "center_of_mass": "(7.394001, 0.123017)",
+          "control_generation": 2,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 0.0,
+          "inertia": 358.384765625,
+          "instance_id": 1,
+          "linear_velocity": "(30.0, -8.0)",
+          "mass": 2.40000009536743,
+          "model": "pxf_kestrel",
+          "position": "(210.0, 210.0)",
+          "retained_parts": [
+            {
+              "angular_velocity": 0.699999988079071,
+              "linear_velocity": "(30.0, -8.0)",
+              "position": "(210.0, 210.0)",
+              "rotation": 0.0
+            }
+          ],
+          "rotation": 0.0,
+          "torque_limit": 0.0
+        },
+        "before_structure_version": 2,
+        "ledger_after": {
+          "aircraft_and_pending": {
+            "7": 208,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "after reserved separation",
+          "native_tick": 0,
+          "total": {
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "world": {
+            "7": 4
+          },
+          "world_generation": 9,
+          "world_sha256": "d6f57a574cd8e5da74da1e4066dde2f0703664edfe68ac69842c7a249094fa89"
+        },
+        "ledger_before": {
+          "aircraft_and_pending": {
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "before reserved separation",
+          "native_tick": 0,
+          "total": {
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "world": {},
+          "world_generation": 7,
+          "world_sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+        },
+        "scope": "Ordinary cut-engine and fragment operations with actual native topology, source-bound reservation, two real Rapier bodies, COM velocity inheritance and acknowledged material custody. Continued forty-eight coupled steps; no solver-state injection.",
+        "stage": "ordinary_reserved_separation",
+        "states_after_separation": [
+          {
+            "body": {
+              "angular_velocity": 0.699999988079071,
+              "budget": 20.0,
+              "center_of_mass": "(-2.892791, -0.873383)",
+              "control_generation": 2,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0.0,
+              "gravity": 0.0,
+              "inertia": 125.650993347168,
+              "instance_id": 1,
+              "linear_velocity": "(30.69748, -15.20075)",
+              "mass": 1.12350738048553,
+              "model": "pxf_kestrel",
+              "position": "(210.0, 210.0)",
+              "retained_parts": [
+                {
+                  "angular_velocity": 0.699999988079071,
+                  "linear_velocity": "(30.69748, -15.20075)",
+                  "position": "(210.0, 210.0)",
+                  "rotation": 0.0
+                }
+              ],
+              "rotation": 0.0,
+              "torque_limit": 0.0
+            },
+            "id": 1,
+            "model": "pxf_kestrel",
+            "structure_revision": 5,
+            "supported_anchors": [
+              600
+            ]
+          },
+          {
+            "body": {
+              "angular_velocity": 0.699999988079071,
+              "budget": 20.0,
+              "center_of_mass": "(16.5, 1.0)",
+              "control_generation": 1,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0.0,
+              "gravity": 0.0,
+              "inertia": 6.82434368133545,
+              "instance_id": 2,
+              "linear_velocity": "(29.38611, -1.6258)",
+              "mass": 1.25987887382507,
+              "model": "pxf_fragment",
+              "position": "(210.0, 210.0)",
+              "retained_parts": [
+                {
+                  "angular_velocity": 0.699999988079071,
+                  "linear_velocity": "(29.38611, -1.6258)",
+                  "position": "(210.0, 210.0)",
+                  "rotation": 0.0
+                }
+              ],
+              "rotation": 0.0,
+              "torque_limit": 0.0
+            },
+            "id": 2,
+            "model": "pxf_fragment",
+            "structure_revision": 2,
+            "supported_anchors": []
+          }
+        ]
+      },
+      {
+        "after_body": {
+          "angular_velocity": 3.03751373291016,
+          "budget": 20.0,
+          "center_of_mass": "(13.7, 0.7)",
+          "control_generation": 3,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 0.0,
+          "inertia": 0.379463523626328,
+          "instance_id": 2,
+          "linear_velocity": "(0.169923, 1.188457)",
+          "mass": 0.224978372454643,
+          "model": "pxf_fragment",
+          "position": "(235.1073, 281.2698)",
+          "retained_parts": [
+            {
+              "angular_velocity": 3.03751373291016,
+              "linear_velocity": "(0.169923, 1.188457)",
+              "position": "(235.1073, 281.2698)",
+              "rotation": 1.39493191242218
+            }
+          ],
+          "rotation": 1.39493191242218,
+          "torque_limit": 0.0
+        },
+        "before_body": {
+          "angular_velocity": 0.349999994039536,
+          "budget": 20.0,
+          "center_of_mass": "(16.5, 1.0)",
+          "control_generation": 1,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 0.0,
+          "inertia": 6.82434368133545,
+          "instance_id": 2,
+          "linear_velocity": "(179.6931, 103.1871)",
+          "mass": 1.25987887382507,
+          "model": "pxf_fragment",
+          "position": "(100.0, 100.0)",
+          "retained_parts": [
+            {
+              "angular_velocity": 0.349999994039536,
+              "linear_velocity": "(179.6931, 103.1871)",
+              "position": "(100.0, 100.0)",
+              "rotation": 0.0
+            }
+          ],
+          "rotation": 0.0,
+          "torque_limit": 0.0
+        },
+        "contacts": [
+          {
+            "body_at_admission": {
+              "angular_velocity": -26.0674476623535,
+              "budget": 20.0,
+              "center_of_mass": "(16.5, 1.0)",
+              "control_generation": 3,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0.0,
+              "gravity": 0.0,
+              "inertia": 6.82434368133545,
+              "instance_id": 2,
+              "linear_velocity": "(23.07261, 107.1659)",
+              "mass": 1.25987887382507,
+              "model": "pxf_fragment",
+              "position": "(235.4287, 178.7361)",
+              "retained_parts": [
+                {
+                  "angular_velocity": -26.0674476623535,
+                  "linear_velocity": "(23.07261, 107.1659)",
+                  "position": "(235.4287, 178.7361)",
+                  "rotation": -0.000989496940746903
+                }
+              ],
+              "rotation": -0.000989496940746903,
+              "torque_limit": 0.0
+            },
+            "epoch": 12,
+            "receipt": {
+              "accepted": true,
+              "changed_cells": 13,
+              "impulse": 197.322784423828,
+              "instance_id": 2,
+              "reaction_rule": 0,
+              "reason": "",
+              "removed_mass": 0.584943755408132,
+              "revision": 3,
+              "semantic_elapsed": 0.766666666666667,
+              "severity": 156.620440681526,
+              "tick": 45,
+              "world_point": "(255.4277, 177.7163)"
+            }
+          },
+          {
+            "body_at_admission": {
+              "angular_velocity": 3.03751373291016,
+              "budget": 20.0,
+              "center_of_mass": "(14.96667, 1.233333)",
+              "control_generation": 3,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0.0,
+              "gravity": 0.0,
+              "inertia": 1.9423131942749,
+              "instance_id": 2,
+              "linear_velocity": "(-3.943114, 0.473804)",
+              "mass": 0.674935102462769,
+              "model": "pxf_fragment",
+              "position": "(234.418, 281.3539)",
+              "retained_parts": [
+                {
+                  "angular_velocity": 3.03751373291016,
+                  "linear_velocity": "(-3.943114, 0.473804)",
+                  "position": "(234.418, 281.3539)",
+                  "rotation": 1.34430932998657
+                }
+              ],
+              "rotation": 1.34430932998657,
+              "torque_limit": 0.0
+            },
+            "epoch": 13,
+            "receipt": {
+              "accepted": true,
+              "changed_cells": 10,
+              "impulse": 84.7168045043945,
+              "instance_id": 2,
+              "reaction_rule": 0,
+              "reason": "",
+              "removed_mass": 0.449956734929333,
+              "revision": 6,
+              "semantic_elapsed": 1.7,
+              "severity": 125.518444951628,
+              "tick": 56,
+              "world_point": "(235.5366, 299.5678)"
+            }
+          }
+        ],
+        "fragment_id": 2,
+        "initial_cells": 28,
+        "ledger_after": {
+          "aircraft_and_pending": {
+            "7": 195,
+            "28": 6,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "after continuing fragment impacts",
+          "native_tick": 1,
+          "total": {
+            "7": 212,
+            "28": 28,
+            "35": 18,
+            "58": 1624
+          },
+          "world": {
+            "7": 17,
+            "28": 22,
+            "58": 1624
+          },
+          "world_generation": 15,
+          "world_sha256": "531bbfe590fa8e213a82d75d2c1aad481e43b4b99c0122e9ccf9c1dd5492202d"
+        },
+        "ledger_before": {
+          "aircraft_and_pending": {
+            "7": 208,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "before continuing fragment impacts",
+          "native_tick": 0,
+          "total": {
+            "7": 212,
+            "28": 28,
+            "35": 18,
+            "58": 1624
+          },
+          "world": {
+            "7": 4,
+            "58": 1624
+          },
+          "world_generation": 12,
+          "world_sha256": "755d1367ff0d1ddbd783d4ebe9175a09d8f951e9f276a9744b2fae07b17b9e34"
+        },
+        "remaining_cells": 5,
+        "scope": "A reserved native engine child continues in an ordinary coupled course containing native walls and its surviving parent. Two separately admitted measured impulses change its authoritative material and physical geometry through ordinary host reconstruction. This fixture does not classify each contact collider; no test-authored contact or postlaunch body mutation.",
+        "stage": "ordinary_continuing_fragment_impacts"
+      }
+    ],
+    "wall_seconds": 13.865436
+  },
+  "earlier_three_case_result": {
+    "source_commit": "1096cac2a",
+    "checks": 72,
+    "wall_seconds": 9.049216,
+    "failures": []
+  },
+  "earlier_four_case_result": {
+    "source_commit": "b27ae2cf3",
+    "checks": 88,
+    "wall_seconds": 14.248273,
+    "failures": [],
+    "remaining_fragment_cells": 12,
+    "note": "Before principal per-aircraft semantic cooldown survived cohort reconstruction."
+  }
+}

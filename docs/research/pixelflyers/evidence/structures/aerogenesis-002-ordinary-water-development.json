@@ -1,0 +1,1022 @@
+{
+  "schema": "pixelflyers-aerogenesis-002-ordinary-water-development-v1",
+  "recorded_utc": "2026-12-02T03:19:51.770884+00:00",
+  "principal_head_at_recording": "e76e4a04d14b83e3fa34452263f1a2182d93a93b",
+  "source_identity_scope": "Principal working tree and the new Gamma Water test, whose exact input hashes were captured before the run and verified unchanged afterward. Local development runtime uses GCC14 and requires final pinned hosted/source-bound qualification.",
+  "command": "Godot --headless --path godot --script res://tests/pixelflyers/test_aerogenesis_water_rendered.gd -- --pixelflyers",
+  "full_runtime_report_sha256": "edb8470eb948c7423c609668ae6ccfd29944c70974f0c48db99a1a112939c088",
+  "rendered_capture_count": 0,
+  "graphical_qualification": "Requested captures remain to be run by the principal on an actual graphical display.",
+  "owner_physical_windows_acceptance": "outstanding",
+  "result": {
+    "checks": 46,
+    "complete": true,
+    "diagnostics": [],
+    "display": "headless",
+    "engine": "4.7-stable (official)",
+    "failures": [],
+    "headless_focus_predicate_override": true,
+    "native_runtime_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+    "platform": "Linux",
+    "scope": "Actual ordinary-host PELICAN/native Water hydromechanics and finite native Water cargo delivery. Rendered frames exist only when explicitly requested on an actual graphical display. Owner physical Windows acceptance remains outstanding.",
+    "source_commit_declared": "",
+    "source_files_sha256": {
+      "/workspace/scratch/98a0b9af7268/gamma/godot/tests/pixelflyers/test_aerogenesis_water_rendered.gd": "f4429bf6333b7aa7507ac028680db64b40fa02b18d4c653482fc36639b1e78ee",
+      "res://authoring/pixelflyers/catalogue.json": "761db8bf9ce9c689e92e7c2cae26370c9c347341a7568469b466221294c34ecf",
+      "res://scripts/physical_actor_session.gd": "93ad80ed616db1c902aca1501f6e92b2c8c0a7088195e8fa27df4d79eb90b5d3",
+      "res://scripts/pixelflyers/aircraft_rig.gd": "63cf23fc468dc6b8dbedea345f91bbf5090213233466a5f4f2423c644e4891a4",
+      "res://scripts/pixelflyers/catalogue.gd": "636fcc9630a51e538509ab400adcf745160a051b80ea78d9d1e1c952978c7f09",
+      "res://scripts/pixelflyers/payload.gd": "3df173c86efcccb2f7169f8b87c5d20aa6e5a7e8b94f0b4c226334b57bed90df",
+      "res://scripts/pixelflyers/payload_owner.gd": "f05235be323dea93cd36ec6a56dd7e4d1077cefa75d91639218cd6531122ee1b",
+      "res://scripts/workbench_physics_bridge.gd": "94f13a37968a6fd67088e143599d4d0040c96d4d04c07e980e7d631656be4022",
+      "res://tests/pixelflyers/test_airframe_coupled_destruction.gd": "5f917bf464dd3a2d2217185a2d5da2a9b72208eb0496a1e926acbbdfe4cdf08d",
+      "res://tests/pixelflyers/test_flight_workbench.gd": "d69158ceb5cf246f073cd11a161e0ffc44c0baaf0fc0b12d7ee94810c867680b"
+    },
+    "suite": "aerogenesis_ordinary_water_and_cargo",
+    "wall_seconds": 8.450955,
+    "stages": [
+      {
+        "epoch": 2,
+        "initial_world": {
+          "aircraft_and_pending": {
+            "3": 128,
+            "7": 564,
+            "28": 32,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "before PELICAN actual Water contact",
+          "native_tick": 0,
+          "total": {
+            "3": 40256,
+            "7": 564,
+            "28": 32,
+            "35": 18,
+            "58": 4896
+          },
+          "world": {
+            "3": 40128,
+            "58": 4896
+          },
+          "world_generation": 3,
+          "world_sha256": "1b135f8f793d92f9482e56e58291dd2911a8fcf50bfcbfec7a48493a4c6ca4f0"
+        },
+        "maximum_copied_sample_age": 0,
+        "maximum_total_hydro_impulse": 22.175235748291,
+        "maximum_upward_buoyancy_impulse": 18.7897357940674,
+        "maximum_wet_area": 361.34107853279,
+        "native_steps": 121,
+        "peak": {
+          "body": {
+            "angular_velocity": -0.252351373434067,
+            "budget": 20.0,
+            "center_of_mass": "(3.460015, 2.89374)",
+            "control_generation": 4,
+            "controller": {},
+            "definition_hash": "",
+            "force_limit": 0.0,
+            "gravity": 155.999992787838,
+            "inertia": 740.575378417969,
+            "instance_id": 1,
+            "linear_velocity": "(4.206897, -13.31082)",
+            "mass": 5.02400016784668,
+            "model": "pxf_pelican",
+            "position": "(285.0812, 263.4305)",
+            "retained_parts": [
+              {
+                "angular_velocity": -0.252351373434067,
+                "linear_velocity": "(4.206897, -13.31082)",
+                "position": "(285.0812, 263.4305)",
+                "rotation": 0.43811422586441
+              }
+            ],
+            "rotation": 0.43811422586441,
+            "torque_limit": 0.0
+          },
+          "copied": {
+            "age": 0,
+            "fixed_delta": 0.0166666666666667,
+            "native": {
+              "area": 614.0,
+              "buoyancy_impulse": "(0.0, -18.78974)",
+              "buoyancy_torque": -16.8918430594599,
+              "capacity_scale": 1.0,
+              "impulse": "(-0.704939, -17.19802)",
+              "mean_flow": "(4.142024, 0.0)",
+              "model": "displaced-volume/wet-surface-v1",
+              "propulsor_wetness": 0.0387799564270152,
+              "resistance_impulse": "(-0.704939, 1.591718)",
+              "resistance_scale": 1.0,
+              "resistance_torque": 13.7785669944255,
+              "sample_rows": 42,
+              "surface_samples": 108,
+              "torque": -3.11327606503439,
+              "version": 1,
+              "volume_samples": 160,
+              "wet_area": 361.34107853279,
+              "wetted_surface": 112.723744790609
+            },
+            "response_scale": 1.0,
+            "sample": 118,
+            "snapshot": 224
+          },
+          "physical_step": 117
+        },
+        "physical_steps": 120,
+        "scope": "Actual ordinary Main/Workbench, stock PELICAN native hull and opt-in existing hydromechanics, actual cellular Water, copied native impulse observations and at least120 coupled steps. Initial pose/velocity authored once; no subsequent pose steering, extra fluid force, fake Water or automatic repair. This does not establish calibrated seaplane behaviour or full flooding physics.",
+        "stage": "ordinary_pelican_native_water",
+        "trace": [
+          {
+            "body": {
+              "angular_velocity": 0.0,
+              "budget": 20.0,
+              "center_of_mass": "(3.460015, 2.89374)",
+              "control_generation": 4,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0.0,
+              "gravity": 155.999992787838,
+              "inertia": 740.575378417969,
+              "instance_id": 1,
+              "linear_velocity": "(18.01989, 6.352234)",
+              "mass": 5.02400016784668,
+              "model": "pxf_pelican",
+              "position": "(256.3002, 250.0912)",
+              "retained_parts": [
+                {
+                  "angular_velocity": 0.0,
+                  "linear_velocity": "(18.01989, 6.352234)",
+                  "position": "(256.3002, 250.0912)",
+                  "rotation": 0.0
+                }
+              ],
+              "rotation": 0.0,
+              "torque_limit": 0.0
+            },
+            "copied": {
+              "age": 0,
+              "fixed_delta": 0.0166666666666667,
+              "native": {
+                "area": 614.0,
+                "buoyancy_impulse": "(0.0, 0.0)",
+                "buoyancy_torque": 0.0,
+                "capacity_scale": 1.0,
+                "impulse": "(0.0, 0.0)",
+                "mean_flow": "(0.0, 0.0)",
+                "model": "displaced-volume/wet-surface-v1",
+                "propulsor_wetness": 0.0,
+                "resistance_impulse": "(0.0, 0.0)",
+                "resistance_scale": 1.0,
+                "resistance_torque": 0.0,
+                "sample_rows": 24,
+                "surface_samples": 108,
+                "torque": 0.0,
+                "version": 1,
+                "volume_samples": 160,
+                "wet_area": 0.0,
+                "wetted_surface": 0.0
+              },
+              "response_scale": 1.0,
+              "sample": 2,
+              "snapshot": 36
+            },
+            "native_tick": 1,
+            "physical_step": 1
+          },
+          {
+            "body": {
+              "angular_velocity": 0.0619967952370644,
+              "budget": 20.0,
+              "center_of_mass": "(3.460015, 2.89374)",
+              "control_generation": 4,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0.0,
+              "gravity": 155.999992787838,
+              "inertia": 740.575378417969,
+              "instance_id": 1,
+              "linear_velocity": "(19.6017, 37.16137)",
+              "mass": 5.02400016784668,
+              "model": "pxf_pelican",
+              "position": "(262.1862, 258.1508)",
+              "retained_parts": [
+                {
+                  "angular_velocity": 0.0619967952370644,
+                  "linear_velocity": "(19.6017, 37.16137)",
+                  "position": "(262.1862, 258.1508)",
+                  "rotation": 0.00103555340319872
+                }
+              ],
+              "rotation": 0.00103555340319872,
+              "torque_limit": 0.0
+            },
+            "copied": {
+              "age": 0,
+              "fixed_delta": 0.0166666666666667,
+              "native": {
+                "area": 614.0,
+                "buoyancy_impulse": "(0.0, 0.0)",
+                "buoyancy_torque": 0.0,
+                "capacity_scale": 1.0,
+                "impulse": "(-0.105577, -13.06965)",
+                "mean_flow": "(0.0, 0.0)",
+                "model": "displaced-volume/wet-surface-v1",
+                "propulsor_wetness": 0.0,
+                "resistance_impulse": "(-0.105577, -13.06965)",
+                "resistance_scale": 1.0,
+                "resistance_torque": 46.1826967786277,
+                "sample_rows": 25,
+                "surface_samples": 108,
+                "torque": 46.1826967786277,
+                "version": 1,
+                "volume_samples": 160,
+                "wet_area": 0.0,
+                "wetted_surface": 23.8624267578125
+              },
+              "response_scale": 1.0,
+              "sample": 21,
+              "snapshot": 67
+            },
+            "native_tick": 19,
+            "physical_step": 20
+          },
+          {
+            "body": {
+              "angular_velocity": 0.475994557142258,
+              "budget": 20.0,
+              "center_of_mass": "(3.460015, 2.89374)",
+              "control_generation": 4,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0.0,
+              "gravity": 155.999992787838,
+              "inertia": 740.575378417969,
+              "instance_id": 1,
+              "linear_velocity": "(19.76991, 14.47847)",
+              "mass": 5.02400016784668,
+              "model": "pxf_pelican",
+              "position": "(269.2205, 264.7074)",
+              "retained_parts": [
+                {
+                  "angular_velocity": 0.475994557142258,
+                  "linear_velocity": "(19.76991, 14.47847)",
+                  "position": "(269.2205, 264.7074)",
+                  "rotation": 0.125643610954285
+                }
+              ],
+              "rotation": 0.125643610954285,
+              "torque_limit": 0.0
+            },
+            "copied": {
+              "age": 0,
+              "fixed_delta": 0.0166666666666667,
+              "native": {
+                "area": 614.0,
+                "buoyancy_impulse": "(0.0, -12.92465)",
+                "buoyancy_torque": 20.9417745146747,
+                "capacity_scale": 1.0,
+                "impulse": "(-0.801699, -16.21819)",
+                "mean_flow": "(0.161851, 0.0)",
+                "model": "displaced-volume/wet-surface-v1",
+                "propulsor_wetness": 0.110675381263617,
+                "resistance_impulse": "(-0.801699, -3.293543)",
+                "resistance_scale": 1.0,
+                "resistance_torque": -13.2160121264935,
+                "sample_rows": 31,
+                "surface_samples": 108,
+                "torque": 7.72576238818118,
+                "version": 1,
+                "volume_samples": 160,
+                "wet_area": 248.550955093348,
+                "wetted_surface": 61.7350556190069
+              },
+              "response_scale": 1.0,
+              "sample": 41,
+              "snapshot": 99
+            },
+            "native_tick": 40,
+            "physical_step": 40
+          },
+          {
+            "body": {
+              "angular_velocity": 0.560444414615631,
+              "budget": 20.0,
+              "center_of_mass": "(3.460015, 2.89374)",
+              "control_generation": 4,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0.0,
+              "gravity": 155.999992787838,
+              "inertia": 740.575378417969,
+              "instance_id": 1,
+              "linear_velocity": "(16.23961, 7.105165)",
+              "mass": 5.02400016784668,
+              "model": "pxf_pelican",
+              "position": "(276.0098, 267.2419)",
+              "retained_parts": [
+                {
+                  "angular_velocity": 0.560444414615631,
+                  "linear_velocity": "(16.23961, 7.105165)",
+                  "position": "(276.0098, 267.2419)",
+                  "rotation": 0.308044999837875
+                }
+              ],
+              "rotation": 0.308044999837875,
+              "torque_limit": 0.0
+            },
+            "copied": {
+              "age": 0,
+              "fixed_delta": 0.0166666666666667,
+              "native": {
+                "area": 614.0,
+                "buoyancy_impulse": "(0.0, -14.64318)",
+                "buoyancy_torque": 12.1614918510667,
+                "capacity_scale": 1.0,
+                "impulse": "(-1.419052, -16.03816)",
+                "mean_flow": "(1.989872, 0.0)",
+                "model": "displaced-volume/wet-surface-v1",
+                "propulsor_wetness": 0.24400871459695,
+                "resistance_impulse": "(-1.419052, -1.394988)",
+                "resistance_scale": 1.0,
+                "resistance_torque": -2.01211547425196,
+                "sample_rows": 38,
+                "surface_samples": 108,
+                "torque": 10.1493763768147,
+                "version": 1,
+                "volume_samples": 160,
+                "wet_area": 281.599552233485,
+                "wetted_surface": 83.8715847468653
+              },
+              "response_scale": 1.0,
+              "sample": 61,
+              "snapshot": 131
+            },
+            "native_tick": 59,
+            "physical_step": 60
+          },
+          {
+            "body": {
+              "angular_velocity": 0.332191497087479,
+              "budget": 20.0,
+              "center_of_mass": "(3.460015, 2.89374)",
+              "control_generation": 4,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0.0,
+              "gravity": 155.999992787838,
+              "inertia": 740.575378417969,
+              "instance_id": 1,
+              "linear_velocity": "(9.703049, -0.206495)",
+              "mass": 5.02400016784668,
+              "model": "pxf_pelican",
+              "position": "(280.8424, 267.5841)",
+              "retained_parts": [
+                {
+                  "angular_velocity": 0.332191497087479,
+                  "linear_velocity": "(9.703049, -0.206495)",
+                  "position": "(280.8424, 267.5841)",
+                  "rotation": 0.460833698511124
+                }
+              ],
+              "rotation": 0.460833698511124,
+              "torque_limit": 0.0
+            },
+            "copied": {
+              "age": 0,
+              "fixed_delta": 0.0166666666666667,
+              "native": {
+                "area": 614.0,
+                "buoyancy_impulse": "(0.0, -16.13213)",
+                "buoyancy_torque": -6.86605354940318,
+                "capacity_scale": 1.0,
+                "impulse": "(-1.164485, -16.61587)",
+                "mean_flow": "(-1.12467, 0.0)",
+                "model": "displaced-volume/wet-surface-v1",
+                "propulsor_wetness": 0.231808278867102,
+                "resistance_impulse": "(-1.164485, -0.483739)",
+                "resistance_scale": 1.0,
+                "resistance_torque": 2.55626764853338,
+                "sample_rows": 43,
+                "surface_samples": 108,
+                "torque": -4.3097859008698,
+                "version": 1,
+                "volume_samples": 160,
+                "wet_area": 310.233297374657,
+                "wetted_surface": 99.204144399834
+              },
+              "response_scale": 1.0,
+              "sample": 81,
+              "snapshot": 164
+            },
+            "native_tick": 79,
+            "physical_step": 80
+          },
+          {
+            "body": {
+              "angular_velocity": -0.14559543132782,
+              "budget": 20.0,
+              "center_of_mass": "(3.460015, 2.89374)",
+              "control_generation": 4,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0.0,
+              "gravity": 155.999992787838,
+              "inertia": 740.575378417969,
+              "instance_id": 1,
+              "linear_velocity": "(6.999958, -5.294372)",
+              "mass": 5.02400016784668,
+              "model": "pxf_pelican",
+              "position": "(283.6565, 266.3419)",
+              "retained_parts": [
+                {
+                  "angular_velocity": -0.14559543132782,
+                  "linear_velocity": "(6.999958, -5.294372)",
+                  "position": "(283.6565, 266.3419)",
+                  "rotation": 0.492796897888184
+                }
+              ],
+              "rotation": 0.492796897888184,
+              "torque_limit": 0.0
+            },
+            "copied": {
+              "age": 0,
+              "fixed_delta": 0.0166666666666667,
+              "native": {
+                "area": 614.0,
+                "buoyancy_impulse": "(0.0, -16.49286)",
+                "buoyancy_torque": -16.3191113656305,
+                "capacity_scale": 1.0,
+                "impulse": "(-0.307984, -16.03061)",
+                "mean_flow": "(1.434407, 0.0)",
+                "model": "displaced-volume/wet-surface-v1",
+                "propulsor_wetness": 0.0174291938997821,
+                "resistance_impulse": "(-0.307984, 0.462254)",
+                "resistance_scale": 1.0,
+                "resistance_torque": 4.92664995352646,
+                "sample_rows": 44,
+                "surface_samples": 108,
+                "torque": -11.392461412104,
+                "version": 1,
+                "volume_samples": 160,
+                "wet_area": 317.170428430665,
+                "wetted_surface": 102.988675265518
+              },
+              "response_scale": 1.0,
+              "sample": 101,
+              "snapshot": 195
+            },
+            "native_tick": 100,
+            "physical_step": 100
+          }
+        ],
+        "unique_native_samples": 119,
+        "wet_samples": 98,
+        "before": {
+          "position": "(256.0, 250.0)",
+          "velocity": "(18.0, 4.0)",
+          "rotation": 0.0,
+          "mass": 5.02400016784668,
+          "inertia": 740.575378417969,
+          "center_of_mass": "(3.460015, 2.89374)",
+          "structure": {
+            "aerodynamic_surfaces": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 66,
+                "attached_fraction": 1.0,
+                "authored_cells": 66,
+                "breached": true,
+                "center": "(1.0, -2.5)",
+                "control_authority": 1.0,
+                "drag_center": "(1.0, -2.5)",
+                "id": "main_wing",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 66,
+                "rect": "[P: (10, 7), S: (28, 4)]",
+                "root_connected": true,
+                "supported_cells": 66,
+                "supported_fraction": 1.0
+              },
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 40,
+                "attached_fraction": 1.0,
+                "authored_cells": 40,
+                "breached": false,
+                "center": "(-20.0, -2.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-20.0, -2.0)",
+                "id": "tail",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 40,
+                "rect": "[P: (2, 5), S: (4, 10)]",
+                "root_connected": true,
+                "supported_cells": 40,
+                "supported_fraction": 1.0
+              }
+            ],
+            "cell_balance_error": 0,
+            "center_of_mass": "(4.345778, 3.122538)",
+            "compartments": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 56,
+                "attached_fraction": 1.0,
+                "authored_cells": 56,
+                "breached": false,
+                "center": "(-1.0, 1.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-1.0, 1.0)",
+                "id": "cargo",
+                "kind": "compartment",
+                "linkage_connected": true,
+                "occupied_cells": 56,
+                "rect": "[P: (16, 11), S: (14, 4)]",
+                "root_connected": true,
+                "supported_cells": 56,
+                "supported_fraction": 1.0
+              }
+            ],
+            "component_count": 1,
+            "configured": true,
+            "contact_probe_count": 172,
+            "control_authority": 1.0,
+            "control_authority_source": "native_support_topology",
+            "detached_material_mass": 0.0,
+            "geometry_rebuilds": 1,
+            "geometry_update_us": 33.611,
+            "inertia": 723.980040478963,
+            "initial_cells": 614,
+            "mass": 4.00000000000002,
+            "mass_balance_error": 0.0,
+            "occupancy_fraction": 1.0,
+            "occupied_cells": 614,
+            "pending_material_cells": 0,
+            "pending_material_mass": 0.0,
+            "propulsion_fraction": 1.0,
+            "revision": 2,
+            "signature": "e17c8e48d18716cb",
+            "support_topology": true
+          },
+          "structure_export_sha256": "f2d689bbda6410f656b845f07670620824ab3d3b738d7de0062ffcd2e4717f31",
+          "payload": {
+            "capacity": 128,
+            "collected": 0,
+            "local_offset": [
+              0.0,
+              2.0
+            ],
+            "mass_per_cell": 0.008,
+            "material": 3,
+            "released": 0,
+            "revision": 1,
+            "stock": 128,
+            "supplied": 128,
+            "version": 1
+          },
+          "payload_receipt": {},
+          "hydromechanics": {},
+          "semantic_tick": 0,
+          "native_tick": 0
+        },
+        "after": {
+          "position": "(285.2076, 262.711)",
+          "velocity": "(3.306174, -14.09369)",
+          "rotation": 0.42411071062088,
+          "mass": 5.02400016784668,
+          "inertia": 740.575378417969,
+          "center_of_mass": "(3.460015, 2.89374)",
+          "structure": {
+            "aerodynamic_surfaces": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 66,
+                "attached_fraction": 1.0,
+                "authored_cells": 66,
+                "breached": true,
+                "center": "(1.0, -2.5)",
+                "control_authority": 1.0,
+                "drag_center": "(1.0, -2.5)",
+                "id": "main_wing",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 66,
+                "rect": "[P: (10, 7), S: (28, 4)]",
+                "root_connected": true,
+                "supported_cells": 66,
+                "supported_fraction": 1.0
+              },
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 40,
+                "attached_fraction": 1.0,
+                "authored_cells": 40,
+                "breached": false,
+                "center": "(-20.0, -2.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-20.0, -2.0)",
+                "id": "tail",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 40,
+                "rect": "[P: (2, 5), S: (4, 10)]",
+                "root_connected": true,
+                "supported_cells": 40,
+                "supported_fraction": 1.0
+              }
+            ],
+            "cell_balance_error": 0,
+            "center_of_mass": "(4.345778, 3.122538)",
+            "compartments": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 56,
+                "attached_fraction": 1.0,
+                "authored_cells": 56,
+                "breached": false,
+                "center": "(-1.0, 1.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-1.0, 1.0)",
+                "id": "cargo",
+                "kind": "compartment",
+                "linkage_connected": true,
+                "occupied_cells": 56,
+                "rect": "[P: (16, 11), S: (14, 4)]",
+                "root_connected": true,
+                "supported_cells": 56,
+                "supported_fraction": 1.0
+              }
+            ],
+            "component_count": 1,
+            "configured": true,
+            "contact_probe_count": 172,
+            "control_authority": 1.0,
+            "control_authority_source": "native_support_topology",
+            "detached_material_mass": 0.0,
+            "geometry_rebuilds": 1,
+            "geometry_update_us": 33.611,
+            "inertia": 723.980040478963,
+            "initial_cells": 614,
+            "mass": 4.00000000000002,
+            "mass_balance_error": 0.0,
+            "occupancy_fraction": 1.0,
+            "occupied_cells": 614,
+            "pending_material_cells": 0,
+            "pending_material_mass": 0.0,
+            "propulsion_fraction": 1.0,
+            "revision": 2,
+            "signature": "e17c8e48d18716cb",
+            "support_topology": true
+          },
+          "structure_export_sha256": "f2d689bbda6410f656b845f07670620824ab3d3b738d7de0062ffcd2e4717f31",
+          "payload": {
+            "capacity": 128,
+            "collected": 0,
+            "local_offset": [
+              0.0,
+              2.0
+            ],
+            "mass_per_cell": 0.008,
+            "material": 3,
+            "released": 0,
+            "revision": 1,
+            "stock": 128,
+            "supplied": 128,
+            "version": 1
+          },
+          "payload_receipt": {},
+          "hydromechanics": {
+            "age": 0,
+            "fixed_delta": 0.0166666666666667,
+            "native": {
+              "area": 614.0,
+              "buoyancy_impulse": "(0.0, -18.36533)",
+              "buoyancy_torque": -17.1720218598627,
+              "capacity_scale": 1.0,
+              "impulse": "(-0.710019, -16.61964)",
+              "mean_flow": "(4.175445, 0.0)",
+              "model": "displaced-volume/wet-surface-v1",
+              "propulsor_wetness": 0.0222222222222222,
+              "resistance_impulse": "(-0.710019, 1.745689)",
+              "resistance_scale": 1.0,
+              "resistance_torque": 12.3730229351855,
+              "sample_rows": 41,
+              "surface_samples": 108,
+              "torque": -4.79899892467712,
+              "version": 1,
+              "volume_samples": 160,
+              "wet_area": 353.179437443679,
+              "wetted_surface": 108.855019843201
+            },
+            "response_scale": 1.0,
+            "sample": 122,
+            "snapshot": 231
+          },
+          "semantic_tick": 120,
+          "native_tick": 121
+        }
+      },
+      {
+        "expected_body_mass_debit": 0.544,
+        "last_native_transfer": {
+          "accepted": 4,
+          "halt_required": false,
+          "ledger_closed": true,
+          "material": 3,
+          "native_water_quantity": 1020,
+          "operation": "release",
+          "refusal": "",
+          "remaining": 188,
+          "requested": 4,
+          "revision": 18
+        },
+        "ledger_after": {
+          "aircraft_and_pending": {
+            "3": 188,
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "after actual Water cargo delivery",
+          "native_tick": 21,
+          "total": {
+            "3": 290,
+            "7": 212,
+            "28": 28,
+            "35": 18,
+            "58": 3200
+          },
+          "world": {
+            "3": 102,
+            "58": 3200
+          },
+          "world_generation": 4,
+          "world_sha256": "910c7396a5966f73900a3c00657c8779ee27ed4a7309879932376dc13f6187f1"
+        },
+        "ledger_before": {
+          "aircraft_and_pending": {
+            "3": 256,
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "before actual Water cargo delivery",
+          "native_tick": 0,
+          "total": {
+            "3": 256,
+            "7": 212,
+            "28": 28,
+            "35": 18,
+            "58": 3200
+          },
+          "world": {
+            "58": 3200
+          },
+          "world_generation": 4,
+          "world_sha256": "0d3a557f3f1a6f8027cd6318acf049af9ca449e241d372c374fd4e8b557ff172"
+        },
+        "observed_body_mass_debit": 0.544000148773193,
+        "released_units": 68,
+        "scope": "Ordinary V input releases finite carried Water through the existing native transfer owner. Source stock is debited only after acknowledgement; an independent worker-owned material-plane copy proves actual World Water increase. Gravity/aerodynamics are disabled only for the carrier body to isolate transfer. Material-ID counts do not claim measurement or persistence of all fractional fluid quantities.",
+        "stage": "ordinary_actual_water_cargo",
+        "stock_debit": 68,
+        "world_water_cell_increase": 102,
+        "before": {
+          "position": "(256.0, 210.0)",
+          "velocity": "(0.0, 0.0)",
+          "rotation": 0.0,
+          "mass": 5.2480001449585,
+          "inertia": 550.859619140625,
+          "center_of_mass": "(4.508537, 0.855498)",
+          "structure": {
+            "aerodynamic_surfaces": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 66,
+                "attached_fraction": 1.0,
+                "authored_cells": 66,
+                "breached": true,
+                "center": "(1.0, -2.5)",
+                "control_authority": 1.0,
+                "drag_center": "(1.0, -2.5)",
+                "id": "main_wing",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 66,
+                "rect": "[P: (10, 7), S: (28, 4)]",
+                "root_connected": true,
+                "supported_cells": 66,
+                "supported_fraction": 1.0
+              },
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 40,
+                "attached_fraction": 1.0,
+                "authored_cells": 40,
+                "breached": false,
+                "center": "(-20.0, -2.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-20.0, -2.0)",
+                "id": "tail",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 40,
+                "rect": "[P: (2, 5), S: (4, 10)]",
+                "root_connected": true,
+                "supported_cells": 40,
+                "supported_fraction": 1.0
+              }
+            ],
+            "cell_balance_error": 0,
+            "center_of_mass": "(7.394001, 0.123017)",
+            "compartments": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 56,
+                "attached_fraction": 1.0,
+                "authored_cells": 56,
+                "breached": false,
+                "center": "(-1.0, 1.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-1.0, 1.0)",
+                "id": "cargo",
+                "kind": "compartment",
+                "linkage_connected": true,
+                "occupied_cells": 56,
+                "rect": "[P: (16, 11), S: (14, 4)]",
+                "root_connected": true,
+                "supported_cells": 56,
+                "supported_fraction": 1.0
+              }
+            ],
+            "component_count": 1,
+            "configured": true,
+            "contact_probe_count": 110,
+            "control_authority": 1.0,
+            "control_authority_source": "native_support_topology",
+            "detached_material_mass": 0.0,
+            "geometry_rebuilds": 1,
+            "geometry_update_us": 24.367,
+            "inertia": 477.846356423262,
+            "initial_cells": 258,
+            "mass": 3.2,
+            "mass_balance_error": 0.0,
+            "occupancy_fraction": 1.0,
+            "occupied_cells": 258,
+            "pending_material_cells": 0,
+            "pending_material_mass": 0.0,
+            "propulsion_fraction": 1.0,
+            "revision": 2,
+            "signature": "e0ba316e80dd4e82",
+            "support_topology": true
+          },
+          "structure_export_sha256": "389be6a9cff6283d1453f6eb68d88d13a146a3c627a517843c4091aa7f59eff5",
+          "payload": {
+            "capacity": 256,
+            "collected": 0,
+            "local_offset": [
+              0.0,
+              2.0
+            ],
+            "mass_per_cell": 0.008,
+            "material": 3,
+            "released": 0,
+            "revision": 1,
+            "stock": 256,
+            "supplied": 256,
+            "version": 1
+          },
+          "payload_receipt": {},
+          "hydromechanics": {},
+          "semantic_tick": 0,
+          "native_tick": 0
+        },
+        "after": {
+          "position": "(256.0, 210.0)",
+          "velocity": "(0.0, 0.0)",
+          "rotation": 0.0,
+          "mass": 4.7039999961853,
+          "inertia": 537.637329101562,
+          "center_of_mass": "(5.029932, 0.723141)",
+          "structure": {
+            "aerodynamic_surfaces": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 66,
+                "attached_fraction": 1.0,
+                "authored_cells": 66,
+                "breached": true,
+                "center": "(1.0, -2.5)",
+                "control_authority": 1.0,
+                "drag_center": "(1.0, -2.5)",
+                "id": "main_wing",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 66,
+                "rect": "[P: (10, 7), S: (28, 4)]",
+                "root_connected": true,
+                "supported_cells": 66,
+                "supported_fraction": 1.0
+              },
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 40,
+                "attached_fraction": 1.0,
+                "authored_cells": 40,
+                "breached": false,
+                "center": "(-20.0, -2.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-20.0, -2.0)",
+                "id": "tail",
+                "kind": "aerodynamic",
+                "linkage_connected": true,
+                "occupied_cells": 40,
+                "rect": "[P: (2, 5), S: (4, 10)]",
+                "root_connected": true,
+                "supported_cells": 40,
+                "supported_fraction": 1.0
+              }
+            ],
+            "cell_balance_error": 0,
+            "center_of_mass": "(7.394001, 0.123017)",
+            "compartments": [
+              {
+                "area_fraction": 1.0,
+                "attached_cells": 56,
+                "attached_fraction": 1.0,
+                "authored_cells": 56,
+                "breached": false,
+                "center": "(-1.0, 1.0)",
+                "control_authority": 1.0,
+                "drag_center": "(-1.0, 1.0)",
+                "id": "cargo",
+                "kind": "compartment",
+                "linkage_connected": true,
+                "occupied_cells": 56,
+                "rect": "[P: (16, 11), S: (14, 4)]",
+                "root_connected": true,
+                "supported_cells": 56,
+                "supported_fraction": 1.0
+              }
+            ],
+            "component_count": 1,
+            "configured": true,
+            "contact_probe_count": 110,
+            "control_authority": 1.0,
+            "control_authority_source": "native_support_topology",
+            "detached_material_mass": 0.0,
+            "geometry_rebuilds": 1,
+            "geometry_update_us": 24.367,
+            "inertia": 477.846356423262,
+            "initial_cells": 258,
+            "mass": 3.2,
+            "mass_balance_error": 0.0,
+            "occupancy_fraction": 1.0,
+            "occupied_cells": 258,
+            "pending_material_cells": 0,
+            "pending_material_mass": 0.0,
+            "propulsion_fraction": 1.0,
+            "revision": 2,
+            "signature": "e0ba316e80dd4e82",
+            "support_topology": true
+          },
+          "structure_export_sha256": "389be6a9cff6283d1453f6eb68d88d13a146a3c627a517843c4091aa7f59eff5",
+          "payload": {
+            "capacity": 256,
+            "collected": 0,
+            "local_offset": [
+              0.0,
+              2.0
+            ],
+            "mass_per_cell": 0.008,
+            "material": 3,
+            "released": 68,
+            "revision": 18,
+            "stock": 188,
+            "supplied": 256,
+            "version": 1
+          },
+          "payload_receipt": {
+            "accepted": 4,
+            "halt_required": false,
+            "ledger_closed": true,
+            "material": 3,
+            "native_water_quantity": 1020,
+            "operation": "release",
+            "refusal": "",
+            "remaining": 188,
+            "requested": 4,
+            "revision": 18
+          },
+          "hydromechanics": {},
+          "semantic_tick": 20,
+          "native_tick": 21
+        }
+      }
+    ]
+  }
+}

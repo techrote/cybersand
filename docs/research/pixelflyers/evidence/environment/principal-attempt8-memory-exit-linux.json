@@ -1,0 +1,20 @@
+{
+  "exit_code": -9,
+  "wall_seconds": 25.281044381001266,
+  "maximum_resident_kib": 916616,
+  "user_seconds": 54.478309,
+  "system_seconds": 4.258128,
+  "minor_faults": 400787,
+  "major_faults": 52,
+  "scope": "Linux getrusage(RUSAGE_CHILDREN) for the single actual Godot child; GNU time executable unavailable.",
+  "case": "principal_main_scene_skyline",
+  "extent": [
+    8192,
+    1024
+  ],
+  "native_sha256": "8225d836469c391130b58601938e7993f6024e0f66d650da82c69485a5cdf9c6",
+  "disposition": "unqualified_memory_pressure_exit",
+  "recorded_at_utc": "2026-11-30T23:38:19.464906+00:00",
+  "source_test_sha256": "529c53dc296ceebde25acdd2882d19f7fc79fcb593a9f9e52dd5ac9faad71384",
+  "qualification": "Reached actual SKYLINE admission and live retuning; process was killed during flight. No completed traversal or performance target is claimed. Test digest is checkpoint source after adding contact trace; the running attempt did not execute that optional failure-only branch."
+}

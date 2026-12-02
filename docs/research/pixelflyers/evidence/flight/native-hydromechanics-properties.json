@@ -1,0 +1,28 @@
+{
+  "suite": "pixelflyers_hydromechanics_native_property_qualification",
+  "checks_per_execution": 6019,
+  "plain": {
+    "passed": true,
+    "command": "g++ -std=c++20 -O2 -Wall -Wextra -Werror -I native/include native/tests/pixelflyers/test_hydromechanics.cpp",
+    "log": "HYDROMECHANICS: 6019 checks, 0 failures\nPIXELFLYERS_NATIVE_HYDROMECHANICS_REPORT={\"suite\":\"pixelflyers_native_hydromechanics\",\"checks\":6019,\"failures\":0,\"passed\":true}\n"
+  },
+  "asan_ubsan": {
+    "passed": true,
+    "detect_leaks": false,
+    "command": "g++ -std=c++20 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -Wall -Wextra -Werror -I native/include native/tests/pixelflyers/test_hydromechanics.cpp",
+    "log": "HYDROMECHANICS: 6019 checks, 0 failures\nPIXELFLYERS_NATIVE_HYDROMECHANICS_REPORT={\"suite\":\"pixelflyers_native_hydromechanics\",\"checks\":6019,\"failures\":0,\"passed\":true}\n"
+  },
+  "leak_sanitizer": {
+    "passed": false,
+    "unavailable": true,
+    "reason": "Executor ptrace is incompatible with LeakSanitizer. This is not a leak pass.",
+    "log": "==11==LeakSanitizer has encountered a fatal error.\n==11==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==11==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "toolchain_status": "Diagnostic host compiler differs from pinned release compiler; exact release CI remains required.",
+  "recorded_utc": "2026-11-30T23:33:21.646029+00:00",
+  "sources": {
+    "native/include/cybersand/hydromechanics.hpp": "cae9feea721638c5c6e50babddbf90bf09f8afb0c84a131282a968be6556bbc8",
+    "native/tests/pixelflyers/test_hydromechanics.cpp": "0b9962a00aaaff586872d3164bd5a09a9d55c27ed50b2e9c05b1a7a2d2ab4edd"
+  }
+}
