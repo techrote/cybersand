@@ -177,17 +177,40 @@ func _release(point: Vector2i,label: String) -> bool:
 	var wood_before: int = f.material_count(Setup.WOOD)
 	var authored_before: int = _accounted("authored_destroyed",Setup.WOOD)
 	var start: int = f.tick()
-	for attempt: int in range(4):
-		if not await _stamp_acid(point): return false
-		for interval: int in range(40):
-			if not await _step(label): return false
-			if f.body_count()>count_before:
-				evidence.releases.append({"stage":label,"ticks":f.tick()-start,"bodies_before":count_before,
-					"bodies_after":f.body_count(),"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD),
-					"authored_wood_debit_before":authored_before,"authored_wood_debit_after":_accounted("authored_destroyed",Setup.WOOD)})
-				return f.expect(f.material_count(Setup.WOOD)<wood_before and authored_before>=0 \
-					and _accounted("authored_destroyed",Setup.WOOD)==authored_before,
-					"natural Acid severance releases real native inventory without authored Wood deletion")
+	# These are precomputed native stream-40/lifecycle-191 samples for the
+	# actual two neck coordinates, NOT extra chemistry or supplied poses.
+	# Fresh Acid is authored immediately before a known legal opportunity.
+	# The previous retained frozen campaign demonstrated missed-lane sleep:
+	# repeated no-op Acid paint never reactivated the trapped source.
+	var due_ticks: Array[int] = [42,58,70,78,80,90,102,154,160,168,220,222,224,234,252,272,274,276,290,294,302,358,378,418,422,430,448,454,518,542,558,622,624,626,628,630,666,688,690] if point==Vector2i(250,442) else [3,43,61,71,91,125,145,155,205,271,277,281,345,351,359,363,385,395,399,405,443,451,455,459,469,497,519,525,537,551,577,587,591,609,651,655,657,665]
+	var due: int = -1
+	for t: int in due_ticks:
+		if t>f.tick():
+			due=t
+			break
+	if not f.expect(due>f.tick(),"bounded fresh Acid neck opportunity available"): return false
+	while f.tick()<due-1:
+		if not await _step(label+"_await_selected_lane"): return false
+	var neck: Vector2i = point+Vector2i(-1,0) if point==Vector2i(250,442) else point+Vector2i(1,0)
+	if not f.expect(_material_at(neck,f.host.image.get_data())==Setup.WOOD,"selected grounded neck is ordinary Wood"): return false
+	if not await _stamp_acid(point): return false
+	if not await _step(label): return false
+	var neck_after: int = _material_at(neck,f.host.image.get_data())
+	evidence.releases.append({"stage":label+"_selected_kernel_tick","tick":f.tick(),"neck":[neck.x,neck.y],
+		"neck_after":neck_after,"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD),
+		"authored_wood_debit_before":authored_before,"authored_wood_debit_after":_accounted("authored_destroyed",Setup.WOOD)})
+	if not f.expect(f.tick()==due and neck_after!=Setup.WOOD and f.material_count(Setup.WOOD)==wood_before-1 \
+		and _accounted("authored_destroyed",Setup.WOOD)==authored_before,
+		"ordinary selected Acid kernel removes precisely the grounded neck before discovery"): return false
+	for interval: int in range(160):
+		if f.body_count()>count_before:
+			evidence.releases.append({"stage":label,"ticks":f.tick()-start,"bodies_before":count_before,
+				"bodies_after":f.body_count(),"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD),
+				"authored_wood_debit_before":authored_before,"authored_wood_debit_after":_accounted("authored_destroyed",Setup.WOOD)})
+			return f.expect(f.material_count(Setup.WOOD)<wood_before and authored_before>=0 \
+				and _accounted("authored_destroyed",Setup.WOOD)==authored_before,
+				"natural Acid severance releases real native inventory without authored Wood deletion")
+		if not await _step(label): return false
 	evidence.releases.append({"stage":label,"outcome":"release_not_established","ticks":f.tick()-start,
 		"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD),"bodies":f.body_count()})
 	return f.expect(false,"bounded Acid specimen did not establish release; not proof of lost collision")
