@@ -291,3 +291,12 @@ The a8949036 Linux archive passed this audit. Its Windows counterpart correctly
 refused the unexecuted lifetime gate described above; a deliberate wrong-digest
 control also refused. An archive audit is distinct from fresh engine execution
 and from the owner's physical graphical acceptance.
+
+The source-exact successor at `5543d7208e9f0b3c741facaae33416a2820ba317`, run
+46837920524, passed the complete independent audit on both Linux and Windows.
+Each original ZIP contains 162 passing original observations, 108 required
+supplemental passes, 16 exploratory CCD clamps, four retained transverse CCD
+misses, 12 passing core lifetimes, and six detected held-owner controls. The
+actual core executable is now archived and its digest verified on both hosts.
+`production-hosted-evidence.json` retains both the earlier failed apparatus
+disposition and these successful successor identities; no receipt is replaced.
