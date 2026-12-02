@@ -1,6 +1,6 @@
 --- a/src/dynamics/ccd/sweeps.rs
 +++ b/src/dynamics/ccd/sweeps.rs
-@@ -348,6 +348,85 @@
+@@ -348,5 +348,84 @@
              max_fraction = fraction;
          }
      }
@@ -85,4 +85,3 @@
 +    }
      best
  }
- 

@@ -51,8 +51,11 @@ def main():
     require(not workspace.exists() and not output.exists(), "Use new source and output directories")
     require(workspace != output and workspace not in output.parents and output not in workspace.parents,
             "Source and output directories must be separate")
-    require(ROOT not in workspace.parents and ROOT not in output.parents and ROOT not in target.parents,
-            "Keep diagnostic source, output and cache outside the checkout")
+    require(ROOT != workspace and ROOT not in workspace.parents
+            and ROOT != target and ROOT not in target.parents,
+            "Keep diagnostic source and cache outside the checkout")
+    require(ROOT != output and (ROOT not in output.parents or (ROOT / "build") in output.parents),
+            "Use external output or the checkout build directory")
     workspace.mkdir(parents=True)
     output.mkdir(parents=True)
     record = {"schema": "rapier-core-ccd-execution/v1", "execution_ok": False,
