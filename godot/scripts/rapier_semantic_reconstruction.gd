@@ -139,6 +139,12 @@ func _new_body() -> RigidBody2D:
 func _new_joint() -> RID:
 	return PhysicsServer2D.joint_create()
 
+func _new_owner() -> RefCounted:
+	# Consumer adapters may specialize value sampling while retaining this
+	# assembly's single owned lease. The factory must return a fresh owner;
+	# an already-used external session never becomes this candidate's custody.
+	return Owner.new()
+
 func _construct_body(description: Dictionary) -> bool:
 	var body: RigidBody2D = _new_body()
 	if body == null:
@@ -256,7 +262,13 @@ func stage(tree: SceneTree, value: Dictionary) -> Dictionary:
 			bound = rect if first else bound.merge(rect)
 			first = false
 		sizes.append(bound.size)
-	_owner = Owner.new()
+	var prepared_owner: RefCounted = _new_owner()
+	if not prepared_owner is Owner or prepared_owner.is_initialized() or prepared_owner.generation() != 0:
+		# Retire only the nodes/joints created here. A foreign live owner remains
+		# with its existing caller and must never be shut down by our refusal.
+		retire()
+		return {"ok": false, "reason": "owner_factory"}
+	_owner = prepared_owner
 	var initialized: int = _owner.initialize_owned(_view.world_2d.space, bodies, sizes, ids)
 	if initialized != OK:
 		retire()
