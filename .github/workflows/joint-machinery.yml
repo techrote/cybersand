@@ -6,8 +6,9 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - 'godot/scripts/joint_machinery/**'
-      - 'godot/tests/machinery_lab/joint_machinery.gd'
-      - 'godot/joint_machinery.tscn'
+      - 'godot/tests/machinery_lab/joint_machinery*.gd'
+      - 'godot/scripts/machinery_lab/laboratory.gd'
+      - 'godot/joint_machinery*.tscn'
       - 'tools/machinery_lab/qualify.py'
       - '.github/workflows/joint-machinery.yml'
 
@@ -28,7 +29,7 @@ env:
 
 jobs:
   linux:
-    name: Exact-source Linux native, sequential machinery and graphical evidence
+    name: Exact-source Linux mechanical, native-work and population evidence
     if: github.head_ref == 'research/rapier-joint-machinery-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 110
@@ -80,10 +81,10 @@ jobs:
           chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
           bash tools/ci/prepare_linux_display.sh > evidence/display-provision.log 2>&1
-      - name: Execute seven registered real-engine cases
+      - name: Execute all four registered real-engine suites
         run: |
           set -euo pipefail
-          python3 tools/machinery_lab/qualify.py --godot "$GODOT_BIN" --candidate build/candidate-linux --output evidence/linux --suite joint_machinery
+          python3 tools/machinery_lab/qualify.py --godot "$GODOT_BIN" --candidate build/candidate-linux --output evidence/linux --suite joint_machinery --suite joint_machinery_advanced --suite joint_machinery_population --suite joint_machinery_native
       - name: Retain native candidate, logs, receipts and graphical PNGs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -199,7 +200,7 @@ jobs:
       - name: Execute seven registered real-engine cases on Windows
         shell: pwsh
         run: |
-          python tools/machinery_lab/qualify.py --godot $env:GODOT_EXE --candidate build/candidate-windows --output evidence/windows --suite joint_machinery
+          python tools/machinery_lab/qualify.py --godot $env:GODOT_EXE --candidate build/candidate-windows --output evidence/windows --suite joint_machinery --suite joint_machinery_advanced --suite joint_machinery_population --suite joint_machinery_native
           if ($LASTEXITCODE -ne 0) { throw 'Windows joint machinery qualification failed' }
       - name: Retain original Windows engine evidence
         if: always()
