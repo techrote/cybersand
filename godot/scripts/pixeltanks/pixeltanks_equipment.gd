@@ -131,10 +131,21 @@ func configure(chassis: RigidBody2D, specification: Dictionary, space: RID = RID
 
 
 func _chassis_half_extent() -> float:
+	var half_extent: float = 0.0
 	for child: Node in _chassis.get_children():
-		if child is CollisionShape2D and child.shape is RectangleShape2D:
-			return clampf(float(child.shape.size.x) * 0.5, 4.0, 48.0)
-	return 12.0
+		if not child is CollisionShape2D or child.disabled: continue
+		var points := PackedVector2Array()
+		if child.shape is RectangleShape2D:
+			var half: Vector2 = child.shape.size * 0.5
+			points = PackedVector2Array([Vector2(-half.x,-half.y),Vector2(half.x,-half.y),
+				Vector2(half.x,half.y),Vector2(-half.x,half.y)])
+		elif child.shape is ConvexPolygonShape2D:
+			points = child.shape.points
+		for point: Vector2 in points:
+			half_extent = maxf(half_extent,absf((child.transform*point).x))
+	# Equipment mounts follow the real hull, including the selected beveled
+	# raycast chassis. Unknown collision representations retain the donor fallback.
+	return clampf(half_extent,4.0,48.0) if half_extent>0.0 else 12.0
 
 
 func _make_part(part_name: String, centre: Vector2, angle: float, size: Vector2, mass_value: float) -> RigidBody2D:
@@ -794,6 +805,7 @@ func export_state() -> Dictionary:
 		parts.append({"position": [pose.origin.x, pose.origin.y], "angle": pose.get_rotation(),
 			"velocity": [velocity.x, velocity.y], "angular_velocity": _omega(body)})
 	return {"version": VERSION, "kind": str(_spec.get("kind", "none")), "parts": parts,
+		"chassis_mount_half_extent": _half_width,
 		"targets": targets, "leg_targets": leg_targets, "outriggers_deployed": _outriggers_deployed,
 		"outrigger_mount_outset": float(_spec.get("outrigger_mount_outset", 8.0)),
 		"bucket_id": _bucket_id, "bucket_cells": _bucket_count, "bucket_mass": _bucket_mass,
@@ -802,6 +814,9 @@ func export_state() -> Dictionary:
 
 func restore_state(state: Dictionary) -> Error:
 	if not configured or state.get("version") != VERSION or state.get("kind") != _spec.kind:
+		return ERR_INVALID_DATA
+	if state.has("chassis_mount_half_extent") and (not _finite_number(state.chassis_mount_half_extent)
+		or not is_equal_approx(float(state.chassis_mount_half_extent),_half_width)):
 		return ERR_INVALID_DATA
 	if not _legs.is_empty() and (not _finite_number(state.get("outrigger_mount_outset")) or not is_equal_approx(float(state.outrigger_mount_outset), float(_spec.outrigger_mount_outset))):
 		return ERR_INVALID_DATA

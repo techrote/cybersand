@@ -28,6 +28,7 @@ func _run() -> void:
 		await _support_case()
 		await _hook_case()
 		await _grade_case()
+		await _beveled_mount_case()
 	var result: Dictionary = {"suite":"mechanogenesis-equipment-v1", "checks":checks,
 		"failures":failures, "rows":rows, "wall_ms":(Time.get_ticks_usec()-start)/1000.0,
 		"godot":Engine.get_version_info().string, "owner_physically_qualified":false}
@@ -37,6 +38,36 @@ func _run() -> void:
 			var output := FileAccess.open(argument.trim_prefix("--pixeltanks-output="),FileAccess.WRITE)
 			if output != null: output.store_string(JSON.stringify(result)+"\n")
 	quit(0 if failures.is_empty() else 1)
+
+func _beveled_mount_case() -> void:
+	var runtime := Runtime.new()
+	root.add_child(runtime)
+	_check(runtime.configure({"vehicle":"excavator","architecture":"raycast_virtual",
+		"environment":"articulation","extent":Vector2i(512,512),"workers":1}),"mount geometry: actual beveled excavator admitted")
+	if not runtime.active():
+		runtime.free()
+		return
+	var polygon_found: bool = false
+	for child: Node in runtime.vehicle.chassis_body().get_children():
+		if child is CollisionShape2D and child.shape is ConvexPolygonShape2D: polygon_found = true
+	_check(polygon_found,"mount geometry: selected chassis is actual convex beveled geometry")
+	_check(is_equal_approx(float(runtime.equipment._half_width),24.0),"mount geometry: full hull width retained")
+	_check(is_equal_approx(Vector2(runtime.equipment._rotary[0].anchor_a).x,21.0),"mount geometry: boom pivot remains at actual front chassis socket")
+	_check(is_equal_approx(Vector2(runtime.equipment._legs[0].mount).x,-32.0)
+		and is_equal_approx(Vector2(runtime.equipment._legs[1].mount).x,32.0),"mount geometry: physical support spread remains64 cells")
+	for index: int in range(60): runtime.step({"brake":true},true)
+	_check(not runtime.failed and runtime.tick==60,"mount geometry: actual native and Rapier clocks advance")
+	var saved: Dictionary = runtime.capture_state()
+	var prior: Object = runtime.world
+	var broken: Dictionary = saved.duplicate(true)
+	broken.equipment.chassis_mount_half_extent = 12.0
+	_check(not runtime.restore_state(broken) and runtime.world==prior,"mount geometry: contradictory saved socket frame refused atomically")
+	_check(runtime.restore_state(saved),"mount geometry: exact admitted socket frame reconstructs")
+	rows.append({"case":"beveled_chassis_mounts","chassis_width":48.0,"boom_socket_x":21.0,
+		"support_span":64.0,"half_width":runtime.equipment._half_width,"native_ticks":runtime.tick})
+	runtime.close()
+	runtime.free()
+	await process_frame
 
 func _body(owner: Node2D, position: Vector2, size: Vector2, mass: float) -> RigidBody2D:
 	var body := RigidBody2D.new()

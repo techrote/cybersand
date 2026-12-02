@@ -211,6 +211,17 @@ operating sequence is retained as a failed lifting case in the
 [Gamma combined qualification](../research/pixeltanks-mechanogenesis-001/gamma-combined-qualification.json).
 This one operating case does not establish general deformable-footing capacity.
 
+Equipment socket and outrigger spread now derive from actual rectangle or
+convex-polygon chassis geometry, including local shape transforms. The selected
+beveled raycast hull therefore retains its intended 48-cell excavator width,
+21-cell forward boom socket and 64-cell support spread. Previously the generic
+equipment helper fell back to a 24-cell hull for a polygon, moving the socket
+and feet inward. New continuations capture the mounting half-width and refuse a
+contradictory reconstructed frame. The
+[mounting qualification](../research/pixeltanks-mechanogenesis-001/gamma-mount-qualification.json)
+exercises actual native/Rapier operation and atomic refusal, alongside finite
+support/rotary work and cargo-facing machinery controls.
+
 ## Attachments and unusual manoeuvres
 
 The small socket contract requires sockets within two cells, a live independent
