@@ -364,7 +364,10 @@ def replay(args):
     write(output, result)
     print("WB_Q5_ORIGINAL_REPLAY " + json.dumps(
         {"scope": result["scope"], "source_commit": SOURCE, "source_tree": TREE,
-         "passed": True, "engine_processes_started": 0, "components": result["components"],
+         "passed": True, "engine_processes_started": 0,
+         "projection_scope": "Compact summary of the unchanged full original-reader replay receipt",
+         "replay_receipt_sha256": digest(output), "replay_receipt_bytes": output.stat().st_size,
+         "components": result["components"],
          "retirement": result["retirement"]}, sort_keys=True))
 
 

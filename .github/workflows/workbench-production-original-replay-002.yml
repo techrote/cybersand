@@ -105,6 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           python - "$WPC_REPORT" <<'PY'
+          import hashlib
           import json
           from pathlib import Path
           import sys
@@ -121,6 +122,10 @@ jobs:
           compact['pe_imports'] = report['pe_imports']
           compact['visual_c_runtime'] = {
               key: value for key, value in report['visual_c_runtime'].items() if key != 'producer_record'}
+          full = root / 'package-original-custody.json'
+          compact['projection_scope'] = 'Bounded projection of the unchanged full supplemental report'
+          compact['full_report'] = {'path': full.name, 'bytes': full.stat().st_size,
+                                    'sha256': hashlib.sha256(full.read_bytes()).hexdigest()}
           raw = json.dumps(compact, sort_keys=True)
           if len(raw) > 65536:
               raise ValueError('Bounded audit log summary exceeded its registered limit')
