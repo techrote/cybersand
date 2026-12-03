@@ -1,0 +1,57 @@
+{
+  "schema": "cybersand.ball-ccd.apparatus-pilot.v1",
+  "source_base": "8f1ffb77d05aeddfd006a948cf1e08eeafdc1e2d",
+  "candidate_compiled": false,
+  "scope": "Uncommitted new apparatus exercised against authentic unchanged selected ec375537 backend. No candidate correction result or performance admission.",
+  "backend_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+  "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "probe_sha256": "ad543cb8ccc99c35f915484b90ab318495fd08b19a2ea3f54cc249dd76376c76",
+  "reader_sha256": "a71f287bf946a6801774e78ff52af1c8d8045d32436379386e04081b7451467b",
+  "rows": [
+    {
+      "id": "ball-missing_barrier",
+      "physical_ok": false,
+      "result_sha256": "55b7029c08e9fc8ef6425475e7e65bfb17eff5fe59221d95610ce7dc2512f57b",
+      "process_log_sha256": "1ccd0155a2a5b1dde93121d084e9c1fd26cf7ac51fc94031f9be8d1691844199",
+      "trace_sha256": "59efe8fcb7193ec1e4cc79d89570b7ff52b11200d95e56c1f8b6ec38bdf25891",
+      "max_penetration": 4689.5,
+      "completed_steps": 744,
+      "positive_contact_impulses": 0,
+      "response_misses": 992
+    },
+    {
+      "id": "ball-normal",
+      "physical_ok": false,
+      "result_sha256": "8d97fafbf9a11a82fbe32e7cfb097df67a1cc32cc0b9af73dacaeefb1e670acd",
+      "process_log_sha256": "1ccd0155a2a5b1dde93121d084e9c1fd26cf7ac51fc94031f9be8d1691844199",
+      "trace_sha256": "86d459df0b8cc946241216a64427d9b6ef543ae0f2e60256bcc97e69c052e3e3",
+      "max_penetration": 1.52305603027344,
+      "completed_steps": 744,
+      "positive_contact_impulses": 992,
+      "response_misses": 0
+    },
+    {
+      "id": "ball-omit_step",
+      "physical_ok": false,
+      "result_sha256": "0f3f05767f4525ee620dde6855de9b6e239ce55f26af26ab10c84bd41cb9e09d",
+      "process_log_sha256": "1ccd0155a2a5b1dde93121d084e9c1fd26cf7ac51fc94031f9be8d1691844199",
+      "trace_sha256": "0188775492d2b31ca8bbcea1fadbf47b9f0efca15e64ad1c9b0edd18c5effdc7",
+      "max_penetration": -110.5,
+      "completed_steps": 0,
+      "positive_contact_impulses": 0,
+      "response_misses": 992
+    },
+    {
+      "id": "box-normal",
+      "physical_ok": true,
+      "result_sha256": "502a561fcab4cef5f8d455378c38de295e014ab5dbacfda95130baee10024635",
+      "process_log_sha256": "1ccd0155a2a5b1dde93121d084e9c1fd26cf7ac51fc94031f9be8d1691844199",
+      "trace_sha256": "151fc1c1722955989f4d2f8b1d6e86ff14e1df56716a84529a9a033cf0a7cb74",
+      "max_penetration": 0.0,
+      "completed_steps": 744,
+      "positive_contact_impulses": 1984,
+      "response_misses": 0
+    }
+  ]
+}

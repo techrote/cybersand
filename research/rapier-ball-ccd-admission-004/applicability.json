@@ -1,0 +1,14 @@
+{
+  "schema": "cybersand.rapier-ball-fixed-experiment.v1",
+  "status": "EXPERIMENTAL_NOT_ADOPTED",
+  "requires_variant": "production-repair",
+  "addon_tag": "v0.35.2",
+  "core_version": "0.35.1",
+  "core_path": "src/dynamics/ccd/sweeps.rs",
+  "base_sha256": "1523b56e9c9cd7fe95918be84e721f12977abfbc6f8f3d4ccb1ce154263c2ab9",
+  "result_sha256": "d99fb3ef4be064c576ac9513e119cfcf028b61bfb75cc572be77aba07c31fc85",
+  "patch_sha256": "22f37051a688240c5a2d8e1659f8bc697589e9649b9e4f4efca2076723eff4dc",
+  "scope": "Accepted non-pseudo ball proxy hits against fixed targets; zero fast-body angular velocity and torque; separated initial geometry. Original overlap, non-ball, moving-target and rotational algorithms remain.",
+  "prior_experiment_source": "c079bee0dadf9486a180008f822a1a8a03b9ec05",
+  "prior_unselected_patch_sha256": "511c360b46cc9e4893a2e6a9d547188973fe34a8397259ef6b8f5e48905a4867"
+}

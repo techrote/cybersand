@@ -1,0 +1,129 @@
+name: Rapier isolated ball fixed-target CCD admission experiment
+
+on:
+  push:
+    branches: [research/rapier-thin-wall-admission-004]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: rapier-ball-ccd-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare the selected compiler and authenticated Godot
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.98.0 --profile minimal
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes libclang-dev clang
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/rapier-ball-ccd')
+          output.mkdir(parents=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Materialize retained source-bound controls
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-ball-ccd/retained-lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+      - name: Acquire exact selected native archive and retained custody
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection tools/rapier_production/runtime-selection.json --platform linux --output build/rapier-ball-ccd/candidates
+      - name: Build and execute complete isolated comparison
+        run: |
+          python research/rapier-ball-ccd-admission-004/hosted.py --godot "$GODOT_BIN" \
+            --workspace "$RUNNER_TEMP/ball-ccd" --output build/rapier-ball-ccd/comparison \
+            --native-build build/rapier-ball-ccd/candidates/native/native-candidate.json
+      - name: Preserve exact-attempt original experiments and all adverse evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-ball-ccd-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-ball-ccd/
+          retention-days: 90
+          if-no-files-found: error
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare the selected compiler and authenticated Godot
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.98.0 --profile minimal
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/rapier-ball-ccd')
+          output.mkdir(parents=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Materialize retained source-bound controls
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-ball-ccd/retained-lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      - name: Acquire exact selected native archive and retained custody
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection tools/rapier_production/runtime-selection.json --platform windows --output build/rapier-ball-ccd/candidates
+      - name: Build and execute complete isolated comparison
+        run: |
+          python research/rapier-ball-ccd-admission-004/hosted.py --godot "$GODOT_BIN" \
+            --workspace "$RUNNER_TEMP/ball-ccd" --output build/rapier-ball-ccd/comparison \
+            --native-build build/rapier-ball-ccd/candidates/native/native-candidate.json
+      - name: Preserve exact-attempt original experiments and all adverse evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-ball-ccd-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-ball-ccd/
+          retention-days: 90
+          if-no-files-found: error
