@@ -1,0 +1,80 @@
+{
+  "schema": "cybersand.material-convergence.principal-owner-receipt-review.v1",
+  "observed_at": "2026-12-03T03:45:59.147814+00:00",
+  "record_reconstructed_after_executor_outage": true,
+  "record_scope": "Retained principal tool observations plus independently published original compact observer archive; not a newly repeated full-archive download.",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "status": "passed_with_explicit_scope",
+  "original_compact_artifact": {
+    "id": 15681019462,
+    "bytes": 1264127,
+    "sha256": "905dbf356b07d7a1ec6f6a677913aedf0a31eb38e42cb5cf1aeea9d40cec9701",
+    "public_blob": "ccf24afdf7c38f7b68ea7233c83fd80bbab2d34d",
+    "public_commit": "415b6237e9ec0d8fde72955efd28e27872c82757"
+  },
+  "principal_observed_checks": [
+    "Original compact ZIP SHA-256 and unique inventory",
+    "Original compact ZIP CRC validation",
+    "Complete package manifest SHA-256",
+    "Original sidecar SHA-256",
+    "Source commit and tree equality",
+    "Original producer job143961756172 success in run47004333542 attempt1",
+    "Provider outer-artifact digest equality",
+    "All five shipped-launcher hashes in complete manifest",
+    "Both recorded Windows DLL path hashes",
+    "Longest complete payload path and short-root extraction bound"
+  ],
+  "root_full_2187244905_byte_archive_download": false,
+  "root_compact_archive_download_and_rehash": true,
+  "hosted_full_archive_review": {
+    "run_id": 47027802282,
+    "job_id": 143985076642,
+    "actual_windows_execution": false
+  },
+  "payload_summary": {
+    "file_count": 31363,
+    "bytes": 3260552848,
+    "manifest_bytes": 4657428,
+    "manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+    "maximum_relative_path_characters": 242,
+    "paths_over_240_characters": 32,
+    "paths_over_260_characters": 0,
+    "recommended_extraction_root": "C:\\CS Eval",
+    "maximum_full_path_characters_at_recommended_root": 253
+  },
+  "windows_dll_paths": [
+    "qualification/candidate/cybersand_native.windows.x86_64.dll",
+    "source/godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+  ],
+  "native_sha256": "0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc",
+  "sealed_identity": {
+    "archive_bytes": 2196277725,
+    "archive_revalidation": {
+      "all_original_members_rehashed": true,
+      "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+      "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+      "payload_bytes": 3260552848,
+      "payload_files": 31363,
+      "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+    "disposition": "Draft/HOLD",
+    "execution_status": "RELOCATED_AND_INDEPENDENT_EXECUTION_PENDING",
+    "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+    "physical_owner_acceptance": false,
+    "runtime_publication_eligible": false,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  "consumer_execution_status_at_this_observation": "incomplete",
+  "physical_owner_acceptance": false,
+  "runtime_lfs_publication": false,
+  "lost_local_receipt": "The principal wrote a more verbose local receipt before the later executor outage. That unpublished local file is inaccessible; its survival is not assumed. The original compact archive is independently retained in public Git evidence.",
+  "limitations": [
+    "This receipt authenticates the principal's compact-receipt cross-check, not a principal download of the2.187GB archive.",
+    "Final Windows consumer execution must be taken from separate immutable exact-attempt receipts.",
+    "The original sealed sidecar records its pending stage and must not be rewritten."
+  ]
+}
