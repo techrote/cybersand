@@ -143,7 +143,7 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 				options.workbench_material_baseline = controlled_setup.workbench_material_baseline
 			if controlled_setup.has("pressure_gas_compartment_capacity"):
 				options.pressure_gas_compartment_capacity = controlled_setup.pressure_gas_compartment_capacity
-			for key: String in ["pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells"]:
+			for key: String in ["pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells","pressure_bulk_transport"]:
 				if controlled_setup.has(key): options[key] = controlled_setup[key]
 			if controlled_setup.has("workbench_worker_threads"):
 				options.workbench_worker_threads = controlled_setup.workbench_worker_threads

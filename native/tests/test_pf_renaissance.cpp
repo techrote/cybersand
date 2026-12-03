@@ -6,6 +6,9 @@
 //  * G2/G3/G4 approximate gas modes: deterministic across worker counts,
 //    closed gas/Water ledgers, live labels only, save/restore continuity with
 //    the same execution configuration, and refusal outside the admitted ranges.
+//  * B2 pressure bulk transport: exact Water conservation and ledger closure,
+//    worker-count determinism, trapped air resisting deep pressure in a
+//    diving bell, restore continuity and refusals.
 #include "cybersand/world.hpp"
 
 #include <array>
@@ -196,10 +199,79 @@ void out_of_range_approximations_refuse() {
         check(a->physical_state_hash() == b->physical_state_hash(), "explicit defaults changed physics");
     }
 }
+// B2 pressure bulk transport: a 64x64 diving bell under a deep pool.
+std::unique_ptr<World> bell(bool gas, std::uint32_t workers, bool bulk) {
+    auto config = base_config(2, workers);
+    if (!gas) {
+        auto request = LiquidSolverPolicy::default_request();
+        request[21] = 3; request[22] = 2;
+        const auto at = request.size() - 2U;
+        request[at] = 1;
+        request.insert(request.begin() + static_cast<std::ptrdiff_t>(at) + 1, {3, 1, 2, 0, 32});
+        config.liquid_solver_policy = *LiquidSolverPolicy::decode(std::span<const std::int32_t>(request)).policy;
+    }
+    config.pressure_bulk_transport = bulk;
+    auto w = std::make_unique<World>(config);
+    const RectI64 extent{0, 0, 128, 128};
+    w->reserve_region(extent);
+    w->configure_transient_obstacles(extent);
+    fill(*w, 0, 120, 128, 8, Material::Wall);
+    fill(*w, 0, 0, 2, 120, Material::Wall);
+    fill(*w, 126, 0, 2, 120, Material::Wall);
+    fill(*w, 2, 24, 124, 96, Material::Water);
+    fill(*w, 48, 40, 32, 2, Material::Wall);        // bell roof
+    fill(*w, 48, 40, 2, 60, Material::Wall);        // bell walls, open below y=100
+    fill(*w, 78, 40, 2, 60, Material::Wall);
+    fill(*w, 50, 42, 28, 50, Material::Empty);      // trapped air
+    return w;
+}
+
+std::uint64_t water_in(const World& w) { return w.water_quantity({50, 42, 28, 58}); }
+
+void bulk_transport_conserves_and_resists() {
+    auto one = bell(true, 1, true), four = bell(true, 4, true), open = bell(false, 4, true);
+    const auto water = one->water_quantity({0, 0, 128, 128});
+    const auto start_inside = water_in(*one);
+    for (int tick = 1; tick <= 400; ++tick) {
+        for (auto* w : {one.get(), four.get(), open.get()}) (void)w->tick();
+        check(!one->has_failed() && !four->has_failed() && !open->has_failed(), "bulk transport quarantined");
+        check(one->physical_state_hash() == four->physical_state_hash(),
+              "bulk transport differs between one and four workers at tick " + std::to_string(tick));
+        for (auto* w : {one.get(), open.get()}) {
+            check(w->water_quantity({0, 0, 128, 128}) == water, "bulk transport changed the Water quantity");
+            const auto q = w->quantity_ledger();
+            std::uint64_t produced = q.baseline_water, consumed = 0;
+            for (const auto& flow : q.kinds) { produced += flow.produced; consumed += flow.consumed; }
+            check(q.water_visible + q.water_overfill == produced - consumed, "bulk Water ledger did not close");
+        }
+        const auto g = one->gas_ledger();
+        check(g.created + g.absorbed == g.vented + g.collapsed + g.amount_live, "bulk gas balance does not close");
+    }
+    // Deep pressure pushes Water up into the bell; trapped air resists it.
+    check(water_in(*open) > start_inside, "pressure never lifted Water into the gas-free bell");
+    check(water_in(*one) + 4U * 255U < water_in(*open), "trapped air did not resist the rising Water");
+    check(!one->gas_compartments().empty(), "the bell's air was not kept as a pocket");
+    // Restore continuity with the same execution configuration.
+    const auto bytes = one->save_physical_state();
+    auto restored = World::restore_physical_state(one->config(), bytes);
+    for (int tick = 0; tick < 40; ++tick) {
+        (void)one->tick(); (void)restored->tick();
+        check(one->physical_state_hash() == restored->physical_state_hash(), "restored bulk transport diverged");
+    }
+    // Refusals: no Wave beside it, PressureFlow Water required.
+    bool refused = false;
+    try { auto c = base_config(2, 1); c.pressure_bulk_transport = true; c.wave_flow.enabled = true; World w(c); }
+    catch (const std::invalid_argument&) { refused = true; }
+    check(refused, "bulk transport accepted wave_flow");
+    refused = false;
+    try { WorldConfig c; c.pressure_bulk_transport = true; World w(c); } catch (const std::invalid_argument&) { refused = true; }
+    check(refused, "bulk transport accepted a non-PressureFlow Water policy");
+}
 } // namespace
 
 void test_pf_renaissance_gas_modes() {
     fixed_point_pass_keeps_exact_equivalence();
     approximate_modes_are_deterministic_and_restorable();
     out_of_range_approximations_refuse();
+    bulk_transport_conserves_and_resists();
 }

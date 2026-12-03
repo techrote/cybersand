@@ -193,11 +193,12 @@ WorldConfig make_config(const Args& a, int w, int h) {
     if (variant == "wave") cfg.wave_flow.enabled = true;  // contextual bulk-law reference
 #ifndef PF_RENAISSANCE_BASELINE
     if (variant == "bulk") { cfg.wave_flow.enabled = true; cfg.bulk_pressure_pockets = true; }
+    if (variant == "b2") cfg.pressure_bulk_transport = true;
 #endif
     if (variant != "fm" && variant != "wave") {
         auto request = LiquidSolverPolicy::default_request();
         request[21] = 3;
-        request[22] = variant == "bulk" ? 2 : std::stoi(variant);
+        request[22] = (variant == "bulk" || variant == "b2") ? 2 : std::stoi(variant);
         const auto family_count_at = request.size() - 2U;
         request[family_count_at] = 1;
         request.insert(request.begin() + static_cast<std::ptrdiff_t>(family_count_at) + 1,

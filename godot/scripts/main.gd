@@ -811,7 +811,8 @@ func workbench_restart(candidate: Dictionary) -> bool:
 	var construction_keys: Array = FACE_TUNING + WAVE_TUNING + WAVE_SPILL_SWITCHES + WAVE_SPILL_TUNING + [
 		"workbench_wave_flow","workbench_ballistic","workbench_face_release",
 		"workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads",
-		"pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells"]
+		"pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells",
+		"pressure_bulk_transport"]
 	for key: String in construction_keys:
 		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
@@ -972,7 +973,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	var wave_requested := bool(settings.get("workbench_wave_flow",false))
 	var check_authored_law := not preserve_cells and apply_staged_water and wave_requested
 	var has_pressure_capacity := false
-	for key: String in ["pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells"]:
+	for key: String in ["pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells","pressure_bulk_transport"]:
 		has_pressure_capacity = has_pressure_capacity or water_options.has(key)
 	var water_family := ""
 	if check_authored_law or (not wave_requested and has_pressure_capacity):
@@ -990,7 +991,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	if has_pressure_capacity and water_family == "pressure_flow_v1":
 		settings["pressure_gas_compartment_capacity"] = water_options.pressure_gas_compartment_capacity
 	# PF renaissance approximate gas modes (all default-exact when absent).
-	for key: String in ["pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells"]:
+	for key: String in ["pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells","pressure_bulk_transport"]:
 		if water_options.has(key) and water_family == "pressure_flow_v1": settings[key] = water_options[key]
 	if settings.get("workbench_face_release",false) and settings.get("workbench_ballistic",false):
 		for key: String in FACE_TUNING:

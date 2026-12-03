@@ -353,6 +353,11 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         if (atmosphere < 256 || atmosphere > cybersand::PressureFlowParameters::kCompartmentVolumeLimit)
             throw std::invalid_argument("Pressure gas atmosphere threshold outside 256..16384");
         config->pressure_gas_atmosphere_cells = static_cast<std::uint32_t>(atmosphere);
+        // PF renaissance B2: experimental bulk transport on PressureFlow heads.
+        if (options.has("pressure_bulk_transport") && options["pressure_bulk_transport"].get_type() != Variant::BOOL)
+            throw std::invalid_argument("pressure_bulk_transport must be boolean");
+        config->pressure_bulk_transport = destination_pressure &&
+            static_cast<bool>(options.get("pressure_bulk_transport", false));
         config->workbench_parallel_pressure_heads = workbench;
         // Bound the finite reservation, halo, eligible chunks and active task list.
         // Ordinary controlled/demo replacements keep their established limits.

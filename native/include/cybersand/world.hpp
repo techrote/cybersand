@@ -119,6 +119,14 @@ struct WorldConfig {
     // policy; PressureFlow heads, certificates and the per-cell PF kernel do
     // not run. Gas cadence/atmosphere options apply. Hash domain, not saved.
     bool bulk_pressure_pockets = false;
+    // PF renaissance B2 "pressure bulk transport" (experimental, opt-in, NOT
+    // PressureFlow-exact): PressureFlow's prepared head field (hydrostatic
+    // runs, lids and gas gauges) drives a bulk, conservative, strip-parallel
+    // Water transport (column gravity pass, row momentum/levelling pass) that
+    // replaces the per-cell PressureFlow kernel. Requires a PressureFlow Water
+    // policy and no wave_flow; at most 16 activity blocks per chunk. Hash
+    // domain, not serialized.
+    bool pressure_bulk_transport = false;
 };
 
 struct WorkerPoolDiagnostics {
@@ -664,6 +672,10 @@ private:
     std::unique_ptr<soliding::SettledWorldDiscoveryCoordinator> settled_discovery_;
     std::unique_ptr<PressureState> pressure_;
     std::unique_ptr<WaveState> wave_;
+    struct PressureBulkState;
+    std::unique_ptr<PressureBulkState> pressure_bulk_;
+    void reserve_pressure_bulk();
+    void advance_pressure_bulk(TickStats& stats);
     void validate_wave_flow_config() const;
     void advance_wave_flow(TickStats& stats);
     void advance_floating_oil();
@@ -675,6 +687,7 @@ private:
     void wake_wave_chunk(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
     void apply_wave_population(std::int64_t delta);
+    void apply_pressure_bulk_quantity(std::int64_t population, std::int64_t visible_to_overfill);
     void hash_wave_state(std::uint64_t& hash) const;
     void wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, std::int32_t after,
                          WaveHalf& half) noexcept;

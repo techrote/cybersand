@@ -688,6 +688,11 @@ World::World(WorldConfig config)
         (!config_.wave_flow.enabled || !pressure_requested ||
          !pressure_parameters_from(config_.liquid_solver_policy).gas_enabled))
         throw std::invalid_argument("bulk pressure pockets require wave_flow and gas-enabled PressureFlow Water");
+    if (config_.pressure_bulk_transport &&
+        (!pressure_requested || config_.wave_flow.enabled || config_.bulk_pressure_pockets ||
+         config_.activity_block_size <= 0 ||
+         (config_.chunk_size + config_.activity_block_size - 1) / config_.activity_block_size > 4))
+        throw std::invalid_argument("pressure bulk transport requires PressureFlow Water, no wave_flow and <= 4x4 activity blocks per chunk");
     for (const auto& item : config_.liquid_solver_policy.assignments()) {
         if (item.family != LiquidSolverFamily::InertialCellularV1) continue;
         inertial_materials_[item.material] = true;
@@ -852,6 +857,7 @@ World::World(WorldConfig config)
         wave_->tasks.reserve(config_.maximum_chunk_count * 2U);
         wave_->scratch.reserve(config_.maximum_chunk_count * 2U);
     }
+    if (config_.pressure_bulk_transport) reserve_pressure_bulk();
     initialize_settled_discovery();
 }
 
@@ -1914,7 +1920,7 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
     if (!definition.current_rule_available) return false;
     const auto kernel = definition.kernel;
     // wave_flow_v1 owns Water motion in bulk; the per-cell kernel never runs.
-    if (kernel == RuleKernel::Water && wave_ != nullptr) return false;
+    if (kernel == RuleKernel::Water && (wave_ != nullptr || pressure_bulk_ != nullptr)) return false;
     switch (kernel) {
         case RuleKernel::None:
             return false;
@@ -4528,6 +4534,8 @@ void World::begin_tick(TickStats& stats) {
     // Serial, deterministic gas topology and head preparation. It may wake
     // sleeping blocks, so it precedes the active-chunk list for this tick.
     if (pressure_ != nullptr) prepare_pressure_tick();
+    // PF renaissance B2: bulk Water transport from the just-prepared heads.
+    if (pressure_bulk_ != nullptr) advance_pressure_bulk(stats);
     // Bulk strip-parallel Water rounds; they may wake blocks for other materials.
     if (wave_ != nullptr) advance_wave_flow(stats);
 
@@ -5666,6 +5674,7 @@ void World::copy_rgba(RectI64 region, std::span<std::uint8_t> destination, std::
 #include "world_pressure_cache.inc"
 #include "world_pressure_gas_cache.inc"
 #include "world_pressure.inc"
+#include "world_pressure_bulk.inc"
 #include "world_inertial.inc"
 #include "world_ballistic.inc"
 

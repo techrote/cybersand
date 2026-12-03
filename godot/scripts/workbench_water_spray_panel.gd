@@ -15,6 +15,7 @@ var _jet := CheckButton.new()
 var _pf_gas := CheckButton.new()
 var _pf_c2048 := CheckButton.new()
 var _pf_fast_gas := CheckButton.new()
+var _pf_bulk := CheckButton.new()
 var _face := CheckButton.new()
 var _fine := CheckButton.new()
 var _wave := CheckButton.new()
@@ -307,10 +308,14 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	_pf_fast_gas.toggled.connect(func(on: bool) -> void:
 		host.workbench_water_options["pressure_gas_cadence"] = 4 if on else 1
 		host.workbench_water_options["pressure_gas_atmosphere_recheck"] = 8 if on else 0)
+	_pf_bulk.text = "PF bulk"
+	_pf_bulk.tooltip_text = "Experimental (PF renaissance B2): keep PressureFlow's pressure field and air pockets but move Water with a fast bulk transport instead of the per-cell PressureFlow kernel. About 1.5-2.5x faster on large moving Water; behaviour differs in detail (Water no longer reacts or mixes through its own kernel, no diagonal falls). Needs PressureFlow Water. Staged until Apply solver / tuning."
+	_pf_bulk.button_pressed = bool(host.workbench_water_options.get("pressure_bulk_transport",false))
+	_pf_bulk.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_transport"] = on)
 	_fine.text = "Fine cores"
 	_fine.tooltip_text = "32-cell scheduling cores (default 64). Changes deterministic update geometry. Staged until Apply solver / tuning or an explicit Load."
 	_fine.toggled.connect(func(on: bool) -> void: _construction("workbench_fine_cores", on))
-	for toggle: CheckButton in [_ballistic, _signed, _face, _spray, _jet, _pf_gas, _pf_c2048, _pf_fast_gas, _fine]:
+	for toggle: CheckButton in [_ballistic, _signed, _face, _spray, _jet, _pf_gas, _pf_c2048, _pf_fast_gas, _pf_bulk, _fine]:
 		toggle.focus_mode = Control.FOCUS_NONE
 		row.add_child(toggle)
 	for spec: Array in SPINS:
@@ -770,7 +775,7 @@ func _update_wave_controls() -> void:
 	_face.disabled = spill_on
 	# These settings belong to the non-Wave laws and stay staged for returning
 	# to them. Wave tuning never rewrites their stored numeric values.
-	for toggle: CheckButton in [_signed,_pf_gas,_pf_c2048,_pf_fast_gas]:
+	for toggle: CheckButton in [_signed,_pf_gas,_pf_c2048,_pf_fast_gas,_pf_bulk]:
 		toggle.disabled = enabled
 	if _workbench != null and _workbench._liquids != null:
 		_workbench._liquids.normalize_water.disabled = enabled
