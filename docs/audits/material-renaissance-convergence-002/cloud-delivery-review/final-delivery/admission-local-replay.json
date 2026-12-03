@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "artifact_id": 15689795472,
+  "artifact_bytes": 25158,
+  "artifact_sha256": "7554ceb3ced6840e693f57fc0f9ad154589dc301e3634e2a793074959b84ac7c",
+  "exact_frozen_reduction_equality": true,
+  "requirements": 45,
+  "counts": {
+    "passed": 33,
+    "failed": 6,
+    "incomplete": 2,
+    "skipped": 1,
+    "invalid": 1,
+    "unsupported": 2
+  },
+  "blocking_requirements": [
+    "botanical-original-costs",
+    "matched-botanical-forest-8192x1024",
+    "ordinary-material-tail",
+    "original-early-cut-rest-precondition",
+    "final-runtime-lfs-publication",
+    "documentation-and-provenance",
+    "frozen-publication-source-contract"
+  ],
+  "inventory": {
+    "additional-findings.json": {
+      "bytes": 18778,
+      "sha256": "2285bba220b6de84a7047af4e439e870c1d08366d59e7382a4481cdce5010618"
+    },
+    "admission-register.json": {
+      "bytes": 65028,
+      "sha256": "c939a6fca7c1087c988de7c64e526c549f247f4a7bb8fbed0ee25933b9a45915"
+    },
+    "attempt-1.json": {
+      "bytes": 131556,
+      "sha256": "d3d8b91b43eceb3e3afe9ae51877ad349488546dce469821a14e005a40feb3d8"
+    }
+  },
+  "scope": "Independent local replay of the exact original hosted metadata snapshot and findings; no artifact execution transfer or admission waiver."
+}

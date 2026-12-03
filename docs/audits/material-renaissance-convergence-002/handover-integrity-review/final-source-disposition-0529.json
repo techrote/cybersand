@@ -1,0 +1,15 @@
+{
+  "schema": "cybersand.material-convergence.final-source-disposition-review.v1",
+  "observed_at": "2026-12-03 05:29:32 UTC",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "integration_head": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "pr": 876,
+  "pr_head": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "pr_base": "main",
+  "pr_state": "open",
+  "draft": true,
+  "merged": false,
+  "scope": "Read-only current provider identity snapshot; not source qualification of an evidence/documentation head or owner acceptance.",
+  "provider_merge_commit_sha": "f3b34dc85e383c429eda2ebb450fcb0c17aea9f4",
+  "provider_merge_commit_scope": "This provider field is not an accepted merge; PR merged remains false and main is unchanged."
+}

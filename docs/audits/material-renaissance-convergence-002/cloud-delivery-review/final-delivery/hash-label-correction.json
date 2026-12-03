@@ -1,0 +1,22 @@
+{
+  "change": "Two hash labels only; no requirement status, source, evidence, scope or snapshot changes.",
+  "changes": [
+    {
+      "after": "The original 8192x1024 forest candidate completed 32,768 ticks in 357.212206412 native seconds within its unchanged 600-second budget. It reached 812,661 botanical cells, 11,522 rest ticks and content hash 417c0de03731a2d1. This candidate-only cost completion does not establish a completed matched-control ratio; the containing cost job still failed on two original early-cut assertions.",
+      "before": "The original 8192x1024 forest candidate completed 32,768 ticks in 357.212206412 native seconds within its unchanged 600-second budget. It reached 812,661 botanical cells, 11,522 rest ticks and state 417c0de03731a2d1. This candidate-only cost completion does not establish a completed matched-control ratio; the containing cost job still failed on two original early-cut assertions.",
+      "id": "original-largest-candidate-single-worker"
+    },
+    {
+      "after": "All eight registered matched 8192x1024 forest candidate windows on AMD EPYC 7763 completed 32,768 ticks inside the original 600-native-second budget. One-worker repeats took 526.612124130 and 513.757774410 seconds; all candidate windows retained 812,661 botanical cells, content hash 417c0de03731a2d1 and 11,522 resting ticks. All eight original control windows exhausted the unchanged budget, so the mandatory matched comparison remains failed and no complete-window speedup is claimed at any worker count.",
+      "before": "All eight registered matched 8192x1024 forest candidate windows on AMD EPYC 7763 completed 32,768 ticks inside the original 600-native-second budget. One-worker repeats took 526.612124130 and 513.757774410 seconds; all candidate windows retained 812,661 botanical cells, state hash 417c0de03731a2d1 and 11,522 resting ticks. All eight original control windows exhausted the unchanged budget, so the mandatory matched comparison remains failed and no complete-window speedup is claimed at any worker count.",
+      "id": "final-largest-amd-candidate-window-completion"
+    }
+  ],
+  "corrected_register_sha256": "17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd",
+  "frozen_reducer_sha256": "07a60c66d7b879644401b9f4e0e395b5cb58eeb8478f813f278d5103ee311d85",
+  "original_artifact_id": 15689795472,
+  "original_register_sha256": "c939a6fca7c1087c988de7c64e526c549f247f4a7bb8fbed0ee25933b9a45915",
+  "qualification_scope": "Exact original attempt snapshot reduced locally by unchanged6571 admission.py; not another hosted run and no admission waiver.",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "passed"
+}

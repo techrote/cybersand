@@ -1,0 +1,23 @@
+{
+  "schema": "cybersand.material-convergence.final-evidence-merge.v1",
+  "observed_at": "2026-12-03 05:35:22 UTC",
+  "first_parent": "52ce91157cc7e47db08eccaf5373ded4f5cedd24",
+  "additional_parents": [
+    "45bfe9b7a11c9414e447f85bb7dc6739390bab43",
+    "cb6359aaee99c458739925828d6a98c021cb5169"
+  ],
+  "normal_merge": true,
+  "selected_implementation": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "selected_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "independent_evidence_files": 21,
+  "modified_preimages_verified": true,
+  "new_paths_verified_absent": true,
+  "admission_register": "https://github.com/techrote/cybersand/blob/cb6359aaee99c458739925828d6a98c021cb5169/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/final-delivery/final-admission-register.json",
+  "admission_register_sha256": "17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd",
+  "source_contract_diagnostic": "https://github.com/techrote/cybersand/blob/cb6359aaee99c458739925828d6a98c021cb5169/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/final-delivery/source-contract-diagnostic.json",
+  "source_contract_diagnostic_sha256": "eb92aaaa6f5dddad7c3ff1b135d3bcd389c997fdefe1de5965fa361343eaef45",
+  "production_source_or_runtime_changed": false,
+  "full_modified_publication_executed": false,
+  "automatic_promotion_authorized": false,
+  "scope": "Normal cumulative evidence merge and final principal handover only. This evidence commit is not the source of the already qualified native/application/package execution."
+}

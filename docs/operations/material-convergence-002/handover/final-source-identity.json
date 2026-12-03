@@ -1,0 +1,16 @@
+{
+  "schema": "cybersand.material-convergence.final-identity.v1",
+  "observed_at": "2026-12-03 05:35:22 UTC",
+  "repository": "techrote/cybersand",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "integration_branch": "integration/material-renaissance-convergence-002",
+  "integration_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "integration_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "pr_number": 876,
+  "pr_state": "open",
+  "draft": true,
+  "merged": false,
+  "physical_owner_acceptance": false,
+  "runtime_lfs_publication_completed": false,
+  "disposition": "HOLD — CORRECTIVE ENGINEERING REQUIRED"
+}

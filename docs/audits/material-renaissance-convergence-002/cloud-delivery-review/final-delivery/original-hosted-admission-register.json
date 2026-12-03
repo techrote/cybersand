@@ -1,0 +1,1317 @@
+{
+  "automatic_promotion_authorized": false,
+  "blocking_requirements": [
+    "botanical-original-costs",
+    "matched-botanical-forest-8192x1024",
+    "ordinary-material-tail",
+    "original-early-cut-rest-precondition",
+    "final-runtime-lfs-publication",
+    "documentation-and-provenance",
+    "frozen-publication-source-contract"
+  ],
+  "disposition": "Draft/HOLD",
+  "hosted_execution_gates_passed": false,
+  "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+  "physical_owner_acceptance": "incomplete",
+  "requirements": [
+    {
+      "id": "registration",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:b00254a07b1fc5a205962b43866251776b0b27be0d0ce81e8203dc91436ac7ea",
+              "id": 15671806526,
+              "name": "megaflora-performance-001-registration-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 850
+            }
+          ],
+          "job_id": 143905229181,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143905229181",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143905229181,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:b00254a07b1fc5a205962b43866251776b0b27be0d0ce81e8203dc91436ac7ea",
+            "id": 15671806526,
+            "name": "megaflora-performance-001-registration-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 850
+          }
+        ],
+        "job_id": 143905229181,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143905229181",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143905229181,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "native-materials",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:a77a60d957f8dbb1089bf8820ae2f8de8eb845bfa333d90e6b3963304e606bca",
+              "id": 15674386768,
+              "name": "megaflora-performance-001-source-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 4266833
+            }
+          ],
+          "job_id": 143906277361,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277361",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277361,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:a77a60d957f8dbb1089bf8820ae2f8de8eb845bfa333d90e6b3963304e606bca",
+            "id": 15674386768,
+            "name": "megaflora-performance-001-source-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 4266833
+          }
+        ],
+        "job_id": 143906277361,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277361",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277361,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "material-retention",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:f5b587879908fd479c8ddd5738770a34a2ff70c008af3ec6b54fb93b24e13105",
+              "id": 15672553848,
+              "name": "megaflora-performance-001-performance-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 184311
+            }
+          ],
+          "job_id": 143906277549,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277549",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277549,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:f5b587879908fd479c8ddd5738770a34a2ff70c008af3ec6b54fb93b24e13105",
+            "id": 15672553848,
+            "name": "megaflora-performance-001-performance-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 184311
+          }
+        ],
+        "job_id": 143906277549,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277549",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277549,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "native-exactness",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:dbf108f06526121f671cc9ace3f712e4d01b7c34512b25a51aeca7585c8ed400",
+              "id": 15672884038,
+              "name": "megaflora-performance-001-exact-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 102833796
+            }
+          ],
+          "job_id": 143906277525,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277525",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277525,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:dbf108f06526121f671cc9ace3f712e4d01b7c34512b25a51aeca7585c8ed400",
+            "id": 15672884038,
+            "name": "megaflora-performance-001-exact-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 102833796
+          }
+        ],
+        "job_id": 143906277525,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277525",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277525,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "windows-build",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5",
+              "id": 15671616836,
+              "name": "megaflora-performance-001-windows-build-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 11430645
+            }
+          ],
+          "job_id": 143906277372,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277372",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277372,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5",
+            "id": 15671616836,
+            "name": "megaflora-performance-001-windows-build-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 11430645
+          }
+        ],
+        "job_id": 143906277372,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277372",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277372,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "windows-msvc",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:580704d13ea1932b84862d50556f3c43bfcb4dc74bc9228e630a97508181acdd",
+              "id": 15671333088,
+              "name": "megaflora-performance-001-msvc-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 27322067
+            },
+            {
+              "digest": "sha256:d42b39cfbc5fa53ca7ff2468b3abc60e79e7ba72e72a64118c8637cdacefe41e",
+              "id": 15672536440,
+              "name": "megaflora-performance-001-native-comparison-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 1070956
+            }
+          ],
+          "job_id": 143906277434,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277434",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277434,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:580704d13ea1932b84862d50556f3c43bfcb4dc74bc9228e630a97508181acdd",
+            "id": 15671333088,
+            "name": "megaflora-performance-001-msvc-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 27322067
+          },
+          {
+            "digest": "sha256:d42b39cfbc5fa53ca7ff2468b3abc60e79e7ba72e72a64118c8637cdacefe41e",
+            "id": 15672536440,
+            "name": "megaflora-performance-001-native-comparison-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 1070956
+          }
+        ],
+        "job_id": 143906277434,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277434",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277434,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "linux-build",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:95e15ea91ccb843a5d3a30a6b4dd45925ad74e5039728d3b6e8e2f5e3d4b4595",
+              "id": 15671474633,
+              "name": "megaflora-performance-001-linux-build-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 2328295
+            }
+          ],
+          "job_id": 143906277431,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277431",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277431,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:95e15ea91ccb843a5d3a30a6b4dd45925ad74e5039728d3b6e8e2f5e3d4b4595",
+            "id": 15671474633,
+            "name": "megaflora-performance-001-linux-build-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 2328295
+          }
+        ],
+        "job_id": 143906277431,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277431",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277431,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "linux-application",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:af115aa6f8725d6deba4464f56d5201927680601e2e07672a135ea0756f2fde7",
+              "id": 15677891606,
+              "name": "megaflora-performance-001-linux-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 51022435
+            }
+          ],
+          "job_id": 143911212403,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143911212403",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143911212403,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:af115aa6f8725d6deba4464f56d5201927680601e2e07672a135ea0756f2fde7",
+            "id": 15677891606,
+            "name": "megaflora-performance-001-linux-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 51022435
+          }
+        ],
+        "job_id": 143911212403,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143911212403",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143911212403,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "windows-application",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:549472b2c2b45e916e7b5a525c9f4ae9c8afaba1b404161b60706034d98fb2b7",
+              "id": 15679485723,
+              "name": "megaflora-performance-001-windows-application-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 41800191
+            }
+          ],
+          "job_id": 143911157758,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143911157758",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143911157758,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:549472b2c2b45e916e7b5a525c9f4ae9c8afaba1b404161b60706034d98fb2b7",
+            "id": 15679485723,
+            "name": "megaflora-performance-001-windows-application-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 41800191
+          }
+        ],
+        "job_id": 143911157758,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143911157758",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143911157758,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "linux-legacy-application",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:b9ae5fe35ad90e62fb00f8751aeca8aacf658a91c4c9e91c0a7c59bf383621d0",
+              "id": 15673601289,
+              "name": "megaflora-performance-001-linux-legacy-botanical-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 6386337
+            }
+          ],
+          "job_id": 143911212398,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143911212398",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143911212398,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:b9ae5fe35ad90e62fb00f8751aeca8aacf658a91c4c9e91c0a7c59bf383621d0",
+            "id": 15673601289,
+            "name": "megaflora-performance-001-linux-legacy-botanical-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 6386337
+          }
+        ],
+        "job_id": 143911212398,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143911212398",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143911212398,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "windows-legacy-application",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:e79a022968994d3085deb4f2f9ae280cd20dda451af1aace8975a810853bb173",
+              "id": 15672348330,
+              "name": "megaflora-performance-001-windows-legacy-botanical-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 9632088
+            }
+          ],
+          "job_id": 143911157738,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143911157738",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143911157738,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:e79a022968994d3085deb4f2f9ae280cd20dda451af1aace8975a810853bb173",
+            "id": 15672348330,
+            "name": "megaflora-performance-001-windows-legacy-botanical-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 9632088
+          }
+        ],
+        "job_id": 143911157738,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143911157738",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143911157738,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "botanical-original-costs",
+      "observations": [
+        {
+          "artifacts": [],
+          "job_id": 143906277537,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277537",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Job concluded failure",
+          "represented_job_id": 143906277537,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "failed"
+        }
+      ],
+      "reason": "Job concluded failure",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [],
+        "job_id": 143906277537,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277537",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Job concluded failure",
+        "represented_job_id": 143906277537,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "failed"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "windows-package",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:2560a8d9f1d6f424d98a794c302637fd26916491a04a4b3bc348d7dc11fbd4c7",
+              "id": 15680430930,
+              "name": "megaflora-performance-001-owner-windows-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 2187244905
+            }
+          ],
+          "job_id": 143961756172,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143961756172",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143961756172,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:2560a8d9f1d6f424d98a794c302637fd26916491a04a4b3bc348d7dc11fbd4c7",
+            "id": 15680430930,
+            "name": "megaflora-performance-001-owner-windows-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 2187244905
+          }
+        ],
+        "job_id": 143961756172,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143961756172",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143961756172,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "windows-assembly",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:f2d1649ffffc8d916dad52dd8962f06c2ba8f1e34e316ac140c9fe415a2fe346",
+              "id": 15683704197,
+              "name": "megaflora-performance-001-windows-evidence-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 37673834
+            }
+          ],
+          "job_id": 143965664230,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143965664230",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143965664230,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:f2d1649ffffc8d916dad52dd8962f06c2ba8f1e34e316ac140c9fe415a2fe346",
+            "id": 15683704197,
+            "name": "megaflora-performance-001-windows-evidence-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 37673834
+          }
+        ],
+        "job_id": 143965664230,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143965664230",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143965664230,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "windows-independent-extraction",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991",
+              "id": 15687761134,
+              "name": "megaflora-performance-001-independent-windows-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 33029320
+            }
+          ],
+          "job_id": 143965664130,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143965664130",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143965664130,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991",
+            "id": 15687761134,
+            "name": "megaflora-performance-001-independent-windows-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 33029320
+          }
+        ],
+        "job_id": 143965664130,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143965664130",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143965664130,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "matched-botanical-monument-512x512",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:5fde55153a94a1b9fe9fac14d88adff467bb60a4399da8a073cbde2421a94f54",
+              "id": 15671752649,
+              "name": "megaflora-performance-001-matched-botanical-monument-512x512-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 3269958
+            }
+          ],
+          "job_id": 143906277612,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277612",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277612,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:5fde55153a94a1b9fe9fac14d88adff467bb60a4399da8a073cbde2421a94f54",
+            "id": 15671752649,
+            "name": "megaflora-performance-001-matched-botanical-monument-512x512-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 3269958
+          }
+        ],
+        "job_id": 143906277612,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277612",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277612,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "matched-botanical-forest-512x512",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:8e3ea3a132423c404f2bcfce052da2b14e8cf469370bf095ef7badc90ae6d3dc",
+              "id": 15673695644,
+              "name": "megaflora-performance-001-matched-botanical-forest-512x512-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 4615699
+            }
+          ],
+          "job_id": 143906277619,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277619",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277619,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:8e3ea3a132423c404f2bcfce052da2b14e8cf469370bf095ef7badc90ae6d3dc",
+            "id": 15673695644,
+            "name": "megaflora-performance-001-matched-botanical-forest-512x512-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 4615699
+          }
+        ],
+        "job_id": 143906277619,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277619",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277619,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "matched-botanical-fungal-512x512",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:f2427ee5e396a7a5317f8cb564f2c4b7cf9bc9fbb1f522323ba9c2fde75d1a55",
+              "id": 15671844343,
+              "name": "megaflora-performance-001-matched-botanical-fungal-512x512-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 1178500
+            }
+          ],
+          "job_id": 143906277607,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277607",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277607,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:f2427ee5e396a7a5317f8cb564f2c4b7cf9bc9fbb1f522323ba9c2fde75d1a55",
+            "id": 15671844343,
+            "name": "megaflora-performance-001-matched-botanical-fungal-512x512-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 1178500
+          }
+        ],
+        "job_id": 143906277607,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277607",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277607,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "matched-botanical-forest-2048x1024",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:8f4f764a6958838642aed7fde93239472e6e25ac560399e8e4df529abd1fef1c",
+              "id": 15675024015,
+              "name": "megaflora-performance-001-matched-botanical-forest-2048x1024-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 13118177
+            }
+          ],
+          "job_id": 143906277613,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277613",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277613,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:8f4f764a6958838642aed7fde93239472e6e25ac560399e8e4df529abd1fef1c",
+            "id": 15675024015,
+            "name": "megaflora-performance-001-matched-botanical-forest-2048x1024-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 13118177
+          }
+        ],
+        "job_id": 143906277613,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277613",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277613,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "matched-botanical-forest-8192x1024",
+      "observations": [
+        {
+          "artifacts": [],
+          "job_id": 143906277638,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277638",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Job concluded failure",
+          "represented_job_id": 143906277638,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "failed"
+        }
+      ],
+      "reason": "Job concluded failure",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [],
+        "job_id": 143906277638,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277638",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Job concluded failure",
+        "represented_job_id": 143906277638,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "failed"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "matched-botanical-fungal-8192x1024",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:67c9568b38cf6ff5ae45acfd2eb3e13139b01773a45b196c1a1a15132838c213",
+              "id": 15672486937,
+              "name": "megaflora-performance-001-matched-botanical-fungal-8192x1024-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 9977795
+            }
+          ],
+          "job_id": 143906277636,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277636",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277636,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:67c9568b38cf6ff5ae45acfd2eb3e13139b01773a45b196c1a1a15132838c213",
+            "id": 15672486937,
+            "name": "megaflora-performance-001-matched-botanical-fungal-8192x1024-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 9977795
+          }
+        ],
+        "job_id": 143906277636,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277636",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277636,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "matched-botanical-rested-cut-recovery-2048x1024",
+      "observations": [
+        {
+          "artifacts": [
+            {
+              "digest": "sha256:e019548e6af38655ef0bc1aaa8dcfb16cc7ba07c42621f1c816cc297938714d9",
+              "id": 15671938779,
+              "name": "megaflora-performance-001-matched-botanical-rested-cut-recovery-2048x1024-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+              "size_in_bytes": 8010233
+            }
+          ],
+          "job_id": 143906277590,
+          "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277590",
+          "observed_at": "2026-12-03T05:27:28.585661+00:00",
+          "reason": "Exact-source job, required steps and retained producer artifacts agree",
+          "represented_job_id": 143906277590,
+          "represented_run_attempt": 1,
+          "run_attempt": 1,
+          "run_id": 47004333542,
+          "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "status": "passed"
+        }
+      ],
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true,
+      "selected_observation": {
+        "artifacts": [
+          {
+            "digest": "sha256:e019548e6af38655ef0bc1aaa8dcfb16cc7ba07c42621f1c816cc297938714d9",
+            "id": 15671938779,
+            "name": "megaflora-performance-001-matched-botanical-rested-cut-recovery-2048x1024-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+            "size_in_bytes": 8010233
+          }
+        ],
+        "job_id": 143906277590,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277590",
+        "observed_at": "2026-12-03T05:27:28.585661+00:00",
+        "reason": "Exact-source job, required steps and retained producer artifacts agree",
+        "represented_job_id": 143906277590,
+        "represented_run_attempt": 1,
+        "run_attempt": 1,
+        "run_id": 47004333542,
+        "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "status": "passed"
+      },
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "docs/operations/material-convergence-002/final-evidence/ordinary-tail-causal-review.json",
+        "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-ordinary-registered-review.json"
+      ],
+      "id": "ordinary-material-tail",
+      "reason": "The original AMD EPYC 7763 campaign passes the 95% median floor (minimum 96.132792568%) but active_liquids 512/four workers has a p99 ratio of 1.1119136211877647, above the unchanged 1.10 review trigger. All three candidate repeat p99 values exceed all three controls. The failing window has no epoch rollover and identical counted work. The tail HOLD remains unresolved.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "failed"
+    },
+    {
+      "evidence": [
+        "docs/audits/material-renaissance-convergence-002/final-linux-exact-review/README.md",
+        "docs/audits/material-renaissance-convergence-002/final-linux-exact-review/manifest.json"
+      ],
+      "id": "independent-linux-exact-byte-review",
+      "reason": "The final-source artifact was independently rehashed: 40 source and 60 worker comparisons, 2,700 literal snapshot pairs and 27,400 trace pairs. ASan/UBSan separately passed 16 source and 16 worker comparisons, 864 snapshot pairs and 2,688 trace pairs. Actual worker participation is retained per case.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "docs/audits/material-renaissance-convergence-002/final-msvc-review/README.md",
+        "docs/audits/material-renaissance-convergence-002/final-msvc-review/manifest.json"
+      ],
+      "id": "independent-msvc-native-byte-review",
+      "reason": "Actual Windows/MSVC 19.44 ran 19 native test executables; two gallery/scale executables were build-only. Quick 16 source and 16 worker comparisons, 864 literal snapshot pairs and 2,688 trace pairs were authenticated. The extension cross-build is not counted as target execution.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-costs-independent-review.json",
+        "docs/operations/megaflora/performance-002/final-hosted-6571/cost-review.md"
+      ],
+      "id": "original-largest-candidate-single-worker",
+      "reason": "The original 8192x1024 forest candidate completed 32,768 ticks in 357.212206412 native seconds within its unchanged 600-second budget. It reached 812,661 botanical cells, 11,522 rest ticks and state 417c0de03731a2d1. This candidate-only cost completion does not establish a completed matched-control ratio; the containing cost job still failed on two original early-cut assertions.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "docs/operations/megaflora/performance-002/final-hosted-6571/cost-review.md",
+        "docs/operations/material-convergence-002/intake/early-rest/README.md"
+      ],
+      "id": "original-early-cut-rest-precondition",
+      "reason": "Both original one-/four-worker early-cut cases refuse because the fixed tick-8192 cut precedes rest. The same refusal occurs in the historical control. The separate 49,152-tick rested-cut witness does not replace or waive this requirement.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "failed"
+    },
+    {
+      "evidence": [
+        "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut/producer.json"
+      ],
+      "id": "amd-mature-rest-coverage",
+      "reason": "The original 49,152-tick rested-cut workload completed all one-, two-, four- and six-worker ABBA windows on AMD EPYC 7763 with exact native work and state. One-worker active throughput is 3.309870 times control; ordinary non-wrap rest is 4.004624 times and total rest 6.581415 times. This is not physical Ryzen 5600X acceptance.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "docs/audits/material-renaissance-convergence-002/woody-renewal/manifest.json",
+        "docs/audits/material-renaissance-convergence-002/megatransect-renewal/manifest.json"
+      ],
+      "id": "renewed-monumental-native-preservation",
+      "reason": "Four original 32,768-tick woody specimens retain 84 literal file pairs and 24 complete censuses. The original 8192x1024 Megatransect retains 21 literal file pairs and seven complete censuses at 16,384 ticks with four actual workers. Counts: Redwood 58,323 and 744-cell height; Oak 18,799; Banyan 36,214; Willow 17,950; Megatransect 354,445. The Megatransect still has 178 active blocks; dormancy is not claimed.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "docs/operations/material-convergence-002/final-evidence/residency-renewal/independent-review.json",
+        "docs/operations/material-convergence-002/final-evidence/residency-renewal/report.json"
+      ],
+      "id": "renewed-native-world-residency",
+      "reason": "The final-source ABBA renewal completed 112 World lifetimes with identical physical hashes, actual one/four workers and natural exits. Each destruction leaves one process thread and zero malloc mappings. The ordinary native storage estimate falls by 8,384,512 bytes and maximum reservation estimate by 29,343,744 bytes. Process RSS and allocator capacity are separately reported; application/driver leak freedom is not inferred.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "docs/audits/material-renaissance-convergence-002/final-delivery-evidence-01"
+      ],
+      "id": "source-bound-desktop-runtime-custody",
+      "reason": "Linux SO and Windows DLL producer artifacts independently bind the final source/tree, 128 native and 2,907 execution inputs, and exact attempt 1. DLL SHA-256: 0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc. SO SHA-256: 2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56. Build custody does not by itself establish complete application qualification.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "tools/material_convergence/publication.py",
+        "https://github.com/techrote/cybersand/actions/runs/47004333542"
+      ],
+      "id": "final-runtime-lfs-publication",
+      "reason": "Strict final-source runtime LFS publication remains incomplete and ineligible because the original-cost, matched largest-control, ordinary-material tail, documentation/provenance and frozen publication source-contract requirements remain failed. The original runtime publication job 144022793311 was skipped after admission refused. Both original Windows consumers passed; no final runtime LFS publication or relabelled predecessor binary is claimed.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "incomplete"
+    },
+    {
+      "evidence": [
+        "https://github.com/techrote/cybersand/actions/runs/47004351014",
+        "https://github.com/techrote/cybersand/actions/runs/47018272646"
+      ],
+      "id": "documentation-and-provenance",
+      "reason": "The exact-source Documentation/provenance campaign 47004351014, attempt 1, failed because seven new documentation files were unregistered. The separate documentation-only correction ba8df97 qualified in auxiliary run 47018272646 (242 documents, 403 claims and 5,244 links), with unchanged rank outputs. Primary 6571 remains failed: the established exact-head custody contract does not transfer final application/package qualification to that documentation-only successor.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "failed"
+    },
+    {
+      "evidence": [
+        "https://github.com/techrote/cybersand/actions/runs/47004351019",
+        "https://github.com/techrote/cybersand/actions/runs/47004351255",
+        "https://github.com/techrote/cybersand/actions/runs/47004351011",
+        "https://github.com/techrote/cybersand/actions/runs/47004351056",
+        "https://github.com/techrote/cybersand/actions/runs/47004351083"
+      ],
+      "id": "standard-draft-suppressed-pr-gates",
+      "reason": "Five standard PR campaigns were skipped in Draft state: native C++, GDExtension/Godot, Wave Flow, Megaflora native and Megaflora graphical. They are not counted as passes. The explicitly executed cumulative source campaign supplies separate scoped evidence.",
+      "required_for_hosted_admission": false,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "skipped"
+    },
+    {
+      "evidence": [
+        "docs/operations/material-convergence-002/final-evidence/executor-reset.json",
+        "docs/operations/material-convergence-002/final-evidence/residency-renewal/report.json"
+      ],
+      "id": "pre-reset-unpublished-raw-custody",
+      "reason": "The initial reset's unpublished supplemental and temporary raw bundle gap remains INVALID: surviving numerical checkpoints cannot authenticate those unavailable bytes. Durable workspace has since been restored, including the exact original compact-owner receipt. Specific recovered c9 evidence and freshly reauthenticated portable build receipts are recorded separately. Fresh woody, Megatransect, six-level, residency and full hosted exactness witnesses are separate renewals and do not recreate the initially lost raw observations.",
+      "required_for_hosted_admission": false,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "invalid"
+    },
+    {
+      "evidence": [
+        "docs/operations/material-convergence-002/cross-programme/README.md"
+      ],
+      "id": "exact-live-wave-save-continuation",
+      "reason": "Supported persistence reconstructs authored start and recorded edits. Exact live Wave Flow continuation is outside the current supported contract and is not claimed by Save/Reopen qualification.",
+      "required_for_hosted_admission": false,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "unsupported"
+    },
+    {
+      "evidence": [
+        "docs/operations/material-convergence-002/cross-programme/README.md"
+      ],
+      "id": "cumulative-wasm-runtime-execution",
+      "reason": "The cumulative native 198-slot implementation has not been qualified as a browser/WASM runtime. The separate Web programme is not imported.",
+      "required_for_hosted_admission": false,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "unsupported"
+    },
+    {
+      "evidence": [
+        "https://github.com/techrote/cybersand/pull/876"
+      ],
+      "id": "physical-owner-windows-acceptance",
+      "reason": "No physical Windows 11/Ryzen 5600X/TITAN RTX/1920x1080 owner execution or acceptance is available. Hosted Windows qualification remains separate. Draft/HOLD and explicit owner acceptance are preserved.",
+      "required_for_hosted_admission": false,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "incomplete"
+    },
+    {
+      "evidence": [
+        "https://github.com/techrote/cybersand/actions/runs/47020679718/job/143961383626",
+        "https://github.com/techrote/cybersand/actions/runs/47020984506/job/143962826027",
+        "https://github.com/techrote/cybersand/blob/cef50c89a46390c2d7a484665de2fa7fefe11698/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/desktop-application-closure.md"
+      ],
+      "id": "independent-desktop-application-byte-review",
+      "reason": "Both actual final-source Linux and Windows application producer chains completed; separate hosted observers rehashed all six original build/current/legacy ZIPs and all 1,055 member files, then ran unchanged 6571 validators for 128 native and 2,907 execution inputs, all 23 scenes, 198-slot presentation, mature growth/cut and authored reopening. These receipt replays do not establish the separately required shipped-archive consumer passes.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "https://github.com/techrote/cybersand/actions/runs/47020520931/job/143960795812",
+        "https://github.com/techrote/cybersand/blob/8202739cd66700c52b056abf72d2d661f82c366c/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/independent-causal-review.json"
+      ],
+      "id": "independent-intel-tail-causal-byte-review",
+      "reason": "All three original causal-observer ZIPs, 1,827 members, 192 native process observations and 24,576 intervals independently replayed against the frozen observer and complete role-specific source/build inputs. Each role's compiled binary SHA matched across all three Intel Xeon 6975P-C producers. This closes raw-byte review of that bounded experiment; it adds no AMD coverage and does not replace the complete registered ordinary-material matrix or erase its AMD p99 HOLD.",
+      "required_for_hosted_admission": false,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "https://github.com/techrote/cybersand/commit/ccf94a165dc2d89ced036ebcf60def33f384160d"
+      ],
+      "id": "restored-c9-unselected-evidence-custody",
+      "reason": "The previously pending seven-file rejected c9 experiment checkpoint survived in the workspace and is now published with its exact original tree 0833f5d5a6d23fa989b48be3f37832ef63492fb9 after all 95 raw archive members and every Git blob were rehashed. It remains inactive and does not restore earlier unavailable raw supplements or alter selected 6571.",
+      "required_for_hosted_admission": false,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277638",
+        "https://github.com/techrote/cybersand/actions/runs/47004333542/artifacts/15680532843"
+      ],
+      "id": "final-largest-amd-candidate-window-completion",
+      "reason": "All eight registered matched 8192x1024 forest candidate windows on AMD EPYC 7763 completed 32,768 ticks inside the original 600-native-second budget. One-worker repeats took 526.612124130 and 513.757774410 seconds; all candidate windows retained 812,661 botanical cells, state hash 417c0de03731a2d1 and 11,522 resting ticks. All eight original control windows exhausted the unchanged budget, so the mandatory matched comparison remains failed and no complete-window speedup is claimed at any worker count.",
+      "required_for_hosted_admission": false,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "https://github.com/techrote/cybersand/actions/runs/47020868305/job/143976378601",
+        "https://github.com/techrote/cybersand/blob/fe658aa63d79d7bd4ace18c02e088bafc3c91ffd/docs/audits/material-renaissance-convergence-002/largest-literal/independent-stream-review.json"
+      ],
+      "id": "largest-forest-literal-state-and-supported-restore",
+      "reason": "The original 8192x1024 one-worker 32,768-tick forest now has an independently authenticated functional comparison against complete Megaflora II control867b31fc. All 26 complete cell-tuple/CYPS pairs across 13 checkpoints (1,312,594,694 logical bytes per role), all 32,768 semantic-work rows and every required census/hash agree. Both roles end at 812,661 flora with 21,246 active and 11,522 rest ticks; supported Restore matches for 64 additional ticks. The observer uses a separate 3,600-second wall watchdog and deliberately records no native timing; it neither executes nor replaces the original failed 600-native-second matched performance gate.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "https://github.com/techrote/cybersand/actions/runs/47027802282/job/143985076642",
+        "https://github.com/techrote/cybersand/blob/c84934ce37b34e88bf4aaa24d128cf552c4b9bec/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/sealed-owner-archive/owner-archive-independent-review.json"
+      ],
+      "id": "independent-sealed-owner-archive-byte-review",
+      "reason": "A separate hosted observer downloaded and rehashed the actual published 2,187,244,905-byte owner artifact 15680430930, its exact two-member outer inventory, the complete 2,196,277,725-byte inner ZIP and all 31,363 payload files (3,260,552,848 bytes) through unchanged 6571 validators. The source/tree, final Windows runtime, all five shipped launchers and package manifest match. This authenticates delivered bytes; actual relocated and independent Windows execution remain separate mandatory gates.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "https://github.com/techrote/cybersand/actions/runs/47040170858/job/144026307457",
+        "docs/audits/material-renaissance-convergence-002/cloud-delivery-review/source-contract-correction/README.md",
+        "https://github.com/techrote/cybersand/commit/5e1e0653dc45d1c1c8cacc9f690d93910754a3d4"
+      ],
+      "id": "frozen-publication-source-contract",
+      "reason": "Both original Windows consumers and complete owner ZIP byte validation pass, but an additional frozen publication.verify_independent replay fails in run 47040170858/job 144026307457. Its guard directly compares raw package-member hashes with canonical execution-input hashes. Exactly 34 of 2,907 inputs differ only by the already-registered CRLF-to-LF policy (30 PowerShell files and four retained raw-CRLF fixtures); no input is missing. Independent raw-member/Git/candidate proof establishes this validator contract defect. The narrow separately reviewed helper and unapplied patch do not pass or modify frozen 6571, and no complete corrected publication replay or runtime publication is claimed.",
+      "required_for_hosted_admission": true,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "failed"
+    }
+  ],
+  "schema": "cybersand.material-convergence.admission.v1",
+  "scope": "Hosted execution register only. Artifact bytes, performance data, final runtime publication and physical owner assessment require separate authenticated receipts. Prior-source observations are retained without result transfer.",
+  "snapshot_sha256": [
+    "3fd1d093b314faabf0fa7156d5e87504a5b8712f10d2ab167d9498358642512a"
+  ],
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+}

@@ -124,10 +124,47 @@
     ],
     "original_95_percent_gate_evaluated": false
   },
-  "full_frozen_same_archive_validator_replay": "pending separate hosted observer",
+  "full_frozen_same_archive_validator_replay": {
+    "status": "failed",
+    "observer_source": "1de4dd70919ecb3532eac2e0c555d80e69126516",
+    "run_id": 47040170858,
+    "run_attempt": 1,
+    "job_id": 144026307457,
+    "frozen_validator_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "error": "Independent archive source inputs differ from the authenticated candidate",
+    "failure_receipt_sha256": "15f9098dc87889aaf8c6f74794f7ec97e266e37f542248e7b982928141ac8ef9",
+    "cause": "Raw package hashes were compared directly to canonical registered-text source hashes; all34 differences are exactly the already-defined CRLF-to-LF source normalization."
+  },
   "source_head_transfer": false,
   "runtime_publication_performed": false,
   "physical_owner_acceptance": false,
   "new_native_or_windows_execution": false,
-  "disposition": "Draft/HOLD"
+  "disposition": "Draft/HOLD",
+  "previously_pending_status": {
+    "retained_at_commit": "5e1e0653dc45d1c1c8cacc9f690d93910754a3d4",
+    "scope": "The independent original-receipt byte review completed before the frozen full replay. That historical pending observation is superseded by the recorded failure, not by a retrospective success."
+  },
+  "canonical_source_successor": {
+    "status": "passed_bounded_source_contract_only",
+    "observer_source": "a3a21b03eb082c9ed6db2e7cad7b02110528b891",
+    "run_id": 47042668073,
+    "run_attempt": 1,
+    "job_id": 144034741765,
+    "artifact": {
+      "bytes": 259566,
+      "id": 15688603344,
+      "sha256": "b7a10ee7af4d7931a8df2d2e9b84246c4eec4a30320ef640b4609510acbb838c"
+    },
+    "source_inputs": 2907,
+    "checked_source_bytes": 44519014,
+    "native_inputs": 128,
+    "normalizations": 34,
+    "helper_sha256": "b88f3e925b1e357a8f44a9d36ce5d216b743fdda3756a96ce192847e2ca0f607",
+    "patch_sha256": "6b9a2c469eb19e736e0c74264f2d9e5c23ae30cc4786030e84cf2c5a6304bf5d",
+    "patch_applied": false,
+    "complete_modified_publication_replay": "not executed",
+    "runtime_publication_eligible": false,
+    "source_head_transfer_to_primary": false
+  },
+  "current_review_scope": "Original Windows execution receipt/member/persistence review passed. Frozen complete publication replay failed. The separately executed canonical source-contract helper passed for actual archive bytes; downstream modified-publication checks were not executed."
 }

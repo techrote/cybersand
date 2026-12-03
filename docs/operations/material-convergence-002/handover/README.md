@@ -1,12 +1,12 @@
 # MATERIAL-RENAISSANCE-CONVERGENCE-002 — principal handover
 
-**Checkpoint: 2026-12-03 04:54:49 UTC. Relocated Windows execution and its original artifact byte review pass. Independent Windows execution and the final two-consumer receipt replay remain pending.**
+**Final evidence checkpoint: 2026-12-03 05:35:22 UTC. Both original Windows consumers and the separately scoped source-contract diagnostic pass. The frozen publication guard remains failed. Draft/HOLD.**
 
 ## Purpose and disposition
 
-Complete the cumulative Material Renaissance under #839 while preserving the full #813/#823/#827/#843/#862/#864/#868 history and accepted main.
+This cumulative implementation for [#839](https://github.com/techrote/cybersand/issues/839) is delivered through [Draft PR #876](https://github.com/techrote/cybersand/pull/876), preserving the full #813/#823/#827/#843/#862/#864/#868 history and accepted main.
 
-**Draft/HOLD. The frozen candidate has fresh native correctness, memory and substantial performance evidence, but unresolved admission failures remain. No merge, Ready transition or physical-owner acceptance is authorized by this PR.**
+**HOLD — CORRECTIVE ENGINEERING REQUIRED.** The frozen candidate has fresh native correctness, memory, application, portable-delivery and substantial performance evidence, but mandatory admission failures remain. The integration stays Draft and unmerged. Physical owner acceptance has not occurred.
 
 ## Frozen implementation
 
@@ -49,9 +49,9 @@ The full Linux campaign passes 40 source and 60 worker comparisons, with all thr
 
 **Actual application qualification:** both complete Linux and Windows application routes now pass independent original-byte replay, including all 23 established landscapes, the 198-slot presentation, mature growth, cutting and authored reopening. Windows Tropical completes 4,097 observed ticks in 302.738582 seconds under the original 600-second watchdog; Linux completes 4,100 in 168.459145 seconds. Windows Megatransect completes 2,048 ticks in 373.443017 seconds; Linux 2,049 in 207.599846 seconds, each under the unchanged 1,200-second watchdog. Natural exits and the actual frame/source/runtime inventories were verified.
 
-The distinct graphical mature-cut exercise records 1,961 recolonized erased coordinates on Windows and 2,005 on Linux. These are fixture-specific positive results, not a replacement for the original native cutting fixture's zero-regrowth observation. Authored reopening is not exact live Wave continuation.
+The distinct graphical mature-cut exercise records 1,961 recolonized erased coordinates on Windows and 2,005 on Linux. The final independent Windows consumer cuts at tick 33,033 and records 2,010 recolonized coordinates; its 723 response steps include 32 rest-confirmation ticks. These fixture-specific positive observations do not replace the original native cutting fixture's zero-regrowth result. Reopening reconstructs the 62-cell authored start, not the preceding 130,711-cell mature World or exact live Wave state.
 
-**Portable delivery:** immutable archive assembly and relocated Windows execution pass. Relocated job 143965664230 completed naturally at 04:08:56 UTC; its original receipt artifact 15683704197 is 37,673,834 bytes with SHA-256 `f2d1649ffffc8d916dad52dd8962f06c2ba8f1e34e316ac140c9fe415a2fe346`. The independently downloaded consumer remains running against the same sealed archive. Separate receipt-byte replay remains pending.
+**Portable delivery:** immutable archive assembly and relocated Windows execution pass. Relocated job 143965664230 completed naturally at 04:08:56 UTC; its original receipt artifact 15683704197 is 37,673,834 bytes with SHA-256 `f2d1649ffffc8d916dad52dd8962f06c2ba8f1e34e316ac140c9fe415a2fe346`. Independent Windows job 143965664130 completed successfully at 04:57:41 UTC after executing that same archive. Its original artifact 15687761134 is 33,029,320 bytes, SHA-256 `73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991`; principal byte review rehashed all 343 evidence files, totaling 48,427,811 logical bytes, and authenticated six command receipts plus the shipped launcher, their logs and four linked execution reports. The full frozen publication replay failed its source-input comparison: it compared raw archive hashes with the canonical text hashes used by source_identity. The exact 34-file diagnosis and separately reviewed successor are recorded below.
 
 ## Native performance observations
 
@@ -68,7 +68,7 @@ These are completed source- and host-specific native measurements, not graphical
 
 The AMD rested-cut campaign completes all original one-, two-, four- and six-worker ABBA windows. One-worker total-rest improvement is 6.581415× and isolated damage response 2.255056×.
 
-The original **8192×1024 candidate-only forest** completes all **32,768 ticks in 357.212206412 native seconds**, within the unchanged 600-second budget, on Intel Xeon 6975P-C. Two/four workers complete in 190.680293199 / 166.519182199 seconds. All reach 812,661 botanical cells, 11,522 rest ticks and hash `417c0de03731a2d1`. The full matched largest job completed with failure at 02:53 UTC on 3 December. Independent original-byte review establishes that **all eight candidate windows pass** on AMD EPYC 7763: one-worker 526.612124130 / 513.757774410 seconds; two-worker 276.086344572 / 287.701670079; four-worker 245.813889619 / 246.086370188; six-worker 247.945264170 / 251.314870999. All eight pinned-control windows exceed 600 seconds, at 4,351–10,286 ticks depending on configuration. There is **no qualified full-window speedup ratio at any worker count**. Every available control prefix/shared census agrees with the candidate, and all complete candidate work/census streams agree across workers. [Original archive, raw review and complete seven-profile table](https://github.com/techrote/cybersand/tree/ee178bf8e5d4a65cc12274ccb6e038ae56630583/docs/operations/megaflora/performance-002/final-hosted-largest).
+The original **8192×1024 candidate-only forest** completes all **32,768 ticks in 357.212206412 native seconds**, within the unchanged 600-second budget, on Intel Xeon 6975P-C. Two/four workers complete in 190.680293199 / 166.519182199 seconds. All reach 812,661 botanical cells, 11,522 rest ticks and content hash `417c0de03731a2d1`. The full matched largest job completed with failure at 02:53 UTC on 3 December. Independent original-byte review establishes that **all eight candidate windows pass** on AMD EPYC 7763: one-worker 526.612124130 / 513.757774410 seconds; two-worker 276.086344572 / 287.701670079; four-worker 245.813889619 / 246.086370188; six-worker 247.945264170 / 251.314870999. All eight pinned-control windows exceed 600 seconds, at 4,351–10,286 ticks depending on configuration. There is **no qualified full-window speedup ratio at any worker count**. Every available control prefix/shared census agrees with the candidate, and all complete candidate work/census streams agree across workers. [Original archive, raw review and complete seven-profile table](https://github.com/techrote/cybersand/tree/ee178bf8e5d4a65cc12274ccb6e038ae56630583/docs/operations/megaflora/performance-002/final-hosted-largest).
 
 **Full largest-state witness:** a separate original-extent functional campaign completes all 32,768 ticks for both sources. Independent streamed replay compares all 26 dense Empty-inclusive tuple/CYPS pairs directly (1,312,594,694 logical bytes per role), all 13 literal state checkpoints and all 32,768 work rows. Final native state hash is `2104c6a17af9e1e7`; the separate 64-tick post-Restore physical-hash continuation also agrees. Its functional wall budget is explicitly distinct from the unchanged 600-native-second timing gate. [Retained full literal evidence](https://github.com/techrote/cybersand/tree/7e9d038eddfe9fa710e21b98c0958edf78b65142/docs/audits/material-renaissance-convergence-002/largest-literal).
 
@@ -82,40 +82,35 @@ The registered ordinary-material campaign compares against historical ordinary b
 1. **Ordinary latency tail:** active liquids 512/four workers has p99 ratio **1.111913621**, above the unchanged 1.10 review trigger. All three candidate repeat p99 values exceed all three controls. The original ticks 33–160 include no epoch rollover and identical counted work. No trimming, waiver or causal explanation unsupported by evidence has been applied.
 2. **Original early-cut fixture:** both original one-/four-worker cases still refuse the tick-8,192 rest precondition. The same refusal is established in the unoptimized control; first zero-work rest occurs later. The separate successful long rested-cut fixture does not replace this original requirement.
 3. **Documentation/provenance:** [47004351014](https://github.com/techrote/cybersand/actions/runs/47004351014) fails on seven unregistered operations documents before runtime provenance executes. A narrow two-guide/five-explicit-exclusion correction passes separately at `ba8df97caebeb1701ebdbc3814bbdfb201f3eeec`, with unchanged checker and preserved existing corpus entries. The exact-source primary remains frozen and its original failure is not relabelled. Corrected corpus checks report 242 documents, 403 claims and 5,244 links; unchanged retrieval rankings and strict missing-entry refusal are retained in [qualified correction evidence](https://github.com/techrote/cybersand/tree/264ab0aaa4cbd5ac64de179fab1d1f598da178d0/docs/audits/material-renaissance-convergence-002/documentation-correction).
-4. **Largest matched comparison and delivery:** complete application jobs, largest full-state comparison and immutable ZIP assembly pass. The original matched largest timing job remains failed because every control exceeded its budget; all candidate windows passed. Relocated Windows execution passes; the independent download consumer remains running.
-5. **Runtime publication:** final-source binaries exist, but strict LFS publication remains ineligible while the required failures/pending gates remain. No predecessor runtime is relabelled.
-6. **Owner acceptance:** no physical Windows 11/Ryzen 5600X/TITAN RTX evaluation is claimed.
+4. **Largest matched comparison and delivery:** complete application jobs, largest full-state comparison and immutable ZIP assembly pass. The original matched largest timing job remains failed because every control exceeded its budget; all candidate windows passed. Both original relocated and independently downloaded Windows consumers pass. The full frozen publication replay retains a separate raw-versus-canonical source-ledger failure.
+5. **Frozen archive/source publication guard:** the completed strict replay refuses 34 raw text hashes that differ from the canonical hashes used by the established source_identity contract. All 34 raw hashes match the sealed manifest; applying precisely the existing CRLF-to-LF rule matches the frozen Git/source canonical ledger. No input is missing. The frozen guard remains failed; a narrow, separately qualified corrective helper does not change the primary source or relabel that failure.
+6. **Runtime publication:** final-source binaries exist, but strict LFS publication remains ineligible while the required original-cost, matched-control, AMD-tail and exact-primary documentation gates remain failed. The original publication job 144022793311 was skipped. No predecessor runtime is relabelled.
+7. **Owner acceptance:** no physical Windows 11/Ryzen 5600X/TITAN RTX evaluation is claimed.
 
 The standard Draft-suppressed PR native/GDExtension/Wave/Megaflora jobs are recorded as skipped, not passed. Their explicitly executed cumulative counterparts have separately scoped evidence.
 
 Historical negatives remain, including a569's AMD 9V45 median failure at 94.7906265%, older p99 failures, incomplete largest controls and rejected fast paths. Positive newer observations do not erase them.
 
-## Memory and World retirement
-
-Compared with eager v3, the ordinary native storage estimate decreases by **8,384,512 bytes** for 8,388,608 resident entries. Sixteen allocated packed certificate payloads require **32,768 bytes**; 512 require **1,048,576 bytes**. Maximum reservation estimate decreases by **29,343,744 bytes**.
-
-The renewed final-source ABBA process study completes **112 World lifetimes** with exact physical state, natural exits, one remaining thread and zero malloc mappings after each destruction. Measured RSS reductions are reported separately from native estimates and allocator-retained free arenas. No blanket Godot, driver or unrelated physics leak claim follows.
-
 ## Source-bound runtime custody
 
 | Runtime | Binary SHA-256 |
 |---|---|
-| Windows DLL | `0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc` |
-| Linux SO | `2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56` |
+| Windows DLL, 7,030,272 bytes | `0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc` |
+| Linux SO, 5,770,104 bytes | `2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56` |
 
-Both independently bind the frozen source/tree, compiler/toolchain, 128 native and 2,907 execution inputs and exact producer attempt. Build custody alone is not application or owner acceptance.
+The Windows extension uses LLVM-MinGW clang/LLD 23.1.0; the Linux extension uses GCC 13.3/binutils 2.42. Both independently bind the frozen source/tree, compiler/toolchain, 128 native and 2,907 execution inputs and exact producer attempt. Actual MSVC native qualification has its own receipts. Build custody alone is not application or owner acceptance.
 
 ## Evidence and downstream handover
 
-[Consolidated evidence branch](https://github.com/techrote/cybersand/tree/evidence/material-convergence-002-final) preserves normal merge ancestry for independent correctness, delivery and performance receipts. [The 04:02 exact-attempt admission register](https://github.com/techrote/cybersand/blob/8f88ea6765c9ff9165ea700ff2dcf805c7598141/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/admission-register-0402.json) combines the 22 workflow gates and typed findings, including largest functional closure and the sealed archive's full byte review. Its 44 requirements comprise 31 passed, 5 failed, 4 incomplete, 1 skipped, 1 invalid and 2 unsupported at that snapshot; later actual consumer results belong in the final snapshot.
+[Consolidated evidence branch](https://github.com/techrote/cybersand/tree/evidence/material-convergence-002-final) preserves normal merge ancestry for independent correctness, delivery and performance receipts. The [final typed admission register](https://github.com/techrote/cybersand/blob/cb6359aaee99c458739925828d6a98c021cb5169/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/final-delivery/final-admission-register.json) combines the original 22 execution gates and independently authenticated findings. Its 45 requirements comprise 33 passed, 6 failed, 2 incomplete, 1 skipped, 1 invalid and 2 unsupported. The original hosted export remains immutable; a separately labelled local reduction corrects only two content-hash descriptions, with identical requirement identities, statuses and blockers.
 
 A local executor reset destroyed several newest unpublished temporary raw bundles. Surviving numerical checkpoints are not substitutes for those bytes. Woody, Megatransect, six-level, residency and full hosted exactness witnesses were freshly renewed and published. A later executor outage temporarily interrupted local work and was followed by recovery of the durable workspace. A third outage again made local execution unavailable. Still-inaccessible unpublished receipts are not claimed as retained raw evidence; reconstructed summaries explicitly identify their original retained tool observations and public source artifacts. The local executor later returned, and the exact original 3,576-byte principal compact-owner receipt was recovered with SHA-256 `4d167443f385bbe9d860a77967b66723ad346141723c976c70634d2abe2a5bfc`; this recovery does not restore the separate lost temporary bundles. Hosted campaigns continued independently.
 
-[Cross-programme interfaces](https://github.com/techrote/cybersand/tree/integration/material-renaissance-convergence-002/docs/operations/material-convergence-002/cross-programme) cover prepared Worlds, bulk writes, one epoch authority, masks, wake and retirement. [Mechanical seam review](https://github.com/techrote/cybersand/tree/evidence/material-convergence-002-final/docs/audits/material-renaissance-convergence-002/mechanical-seams) records the ObjectShard Acid/MoltenGlass deadline merge hazard and excludes unexecuted combined-feature claims. Existing authored-start persistence and truthful unsupported live Wave continuation remain unchanged.
+[Cross-programme interfaces](https://github.com/techrote/cybersand/tree/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/docs/operations/material-convergence-002/cross-programme) cover prepared Worlds, bulk writes, one epoch authority, masks, wake and retirement. [Mechanical seam review](https://github.com/techrote/cybersand/tree/0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f/docs/audits/material-renaissance-convergence-002/mechanical-seams) records the ObjectShard Acid/MoltenGlass deadline merge hazard and excludes unexecuted combined-feature claims. Existing authored-start persistence and truthful unsupported live Wave continuation remain unchanged.
 
 A focused auxiliary composition is now published at [`0900f608`](https://github.com/techrote/cybersand/commit/0900f6088d95d213681f99d895604fb66e18e87b), with normal parents `6571e79c` and frozen native candidate `20f74864`. It resolves shared epoch/deadline/resident-order seams while preserving every non-native path from the material candidate. [Eight focused source-bound checks and independent review](https://github.com/techrote/cybersand/tree/e21af10306329c64ab2b5d4b0f8645ddc2e314e7/docs/audits/material-renaissance-convergence-002/native-composition) pass, including the physical-hash oracle and worker-retirement witnesses. This is not a production selection, combined performance claim or replacement evaluator.
 
-The sealed evaluator's exact download and identities are given below. Relocated execution passes; independent execution and separate receipt replays are still pending at this checkpoint. The evaluator carries the unresolved performance/admission limitations and remains separate from physical owner acceptance.
+The sealed evaluator's exact download and identities are given below. Both original Windows execution consumers pass, and the principal original-artifact receipt review passes. The full frozen publication replay failed its source-input comparison: it compared raw archive hashes with the canonical text hashes used by source_identity. The exact 34-file diagnosis and separately reviewed successor are recorded below. The evaluator carries the unresolved performance/admission limitations and remains separate from physical owner acceptance.
 
 
 ### Additional auxiliary native comparisons
@@ -147,11 +142,25 @@ A5+B1's adverse 90.69% ordinary-rest retention is preserved despite its faster r
 The selected implementation has the broader complete native, application, memory and hosted performance evidence. The original three Intel causal jobs and one bounded additional Intel repeat remain separately retained. The additional repeat keeps the original binary identities and fixture; it does not provide AMD coverage or erase the original AMD p99 HOLD.
 
 
-Two further dispatch alternatives remain inactive: the explicit ordinary-return implementation (`cdc2ebc2`) passed exactness but materially reduced ordinary-liquid throughput; the one-expression inline descriptor variant underperformed the compact projection, including 94.808937% legacy retention in its 1024/four-worker diagnostic. The retained [selection record](https://github.com/techrote/cybersand/blob/evidence/material-convergence-002-final/docs/operations/megaflora/performance-002/dispatch-selection.json) records all adverse blocks and does not claim a proven compiler/cache cause. The compact predecessor's actual registered AMD median failure at 94.7906265% is another reason it was not simply restored after its favorable local botanical sample.
+Two further dispatch alternatives remain inactive: the explicit ordinary-return implementation (`cdc2ebc2`) passed exactness but materially reduced ordinary-liquid throughput; the one-expression inline descriptor variant underperformed the compact projection, including 94.808937% legacy retention in its 1024/four-worker diagnostic. The retained [selection record](https://github.com/techrote/cybersand/blob/0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f/docs/operations/megaflora/performance-002/dispatch-selection.json) records all adverse blocks and does not claim a proven compiler/cache cause. The compact predecessor's actual registered AMD median failure at 94.7906265% is another reason it was not simply restored after its favorable local botanical sample.
+
+## Shipped Windows native comparison
+
+The actual independently extracted `Compare native performance.cmd` completes twelve original ABBA processes on Windows Server 2022 / AMD EPYC 7763: two virtual cores and four logical processors, with one configured and observed active native worker. Monument and forest each retain 32,768 ticks per process; the original quick fungi case retains 8,192. All **294,912** native work rows agree. Every active tick observes one worker and every sleeping tick zero.
+
+| Original quick case | Active ratio | Non-wrap rest ratio | Total-rest ratio |
+|---|---:|---:|---:|
+| Monument 512×512 | 3.801542× | 5.227855× | 6.430322× |
+| Forest 512×512 | 3.540164× | 5.598561× | 6.922718× |
+| Fungi 512×512 | 3.464439× | 5.426760× | 6.720872× |
+
+[Complete shipped-native assurance and original raw subset](https://github.com/techrote/cybersand/tree/52ca475bba718c22fe1eb5014fccb2a845de0b8e/docs/operations/megaflora/performance-002/shipped-native-assurance) retains all sixty per-process phase records, each with p50/p95/p99/maximum, plus exact source/build/executable/output bindings. It uses the unchanged frozen raw reader. A supplemental literal Windows-path check initially refused the recorded short/long profile spelling; the separate successful helper admits only the authenticated original expansion, with exact drive/extraction suffix/role paths and three refusal controls. The original refusal is retained.
+
+This is an independently qualified native quick comparison, without a damage, largest-world, worker-scaling, registered ordinary-material or physical-owner acceptance claim. It does not close the separate failed full publication guard.
 
 ## Detailed timing and scaling boundaries
 
-The complete original seven-profile reduction distinguishes 24 completed worker groups from four incomplete largest comparison groups. The [percentile annex](https://github.com/techrote/cybersand/blob/evidence/material-convergence-002-final/docs/operations/megaflora/performance-002/final-hosted-largest/percentile-annex.json) retains p50/p95/p99/worst for 26 completed one-worker processes and 124 available phase records, with explicit raw field pointers and nearest-rank calculations. The largest candidate contributes absolute latency observations only; the full underlying reviews retain the other worker configurations. Percentiles are not pooled or averaged into invented observations.
+The complete original seven-profile reduction distinguishes 24 completed worker groups from four incomplete largest comparison groups. The [percentile annex](https://github.com/techrote/cybersand/blob/0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f/docs/operations/megaflora/performance-002/final-hosted-largest/percentile-annex.json) retains p50/p95/p99/worst for 26 completed one-worker processes and 124 available phase records, with explicit raw field pointers and nearest-rank calculations. The largest candidate contributes absolute latency observations only; the full underlying reviews retain the other worker configurations. Percentiles are not pooled or averaged into invented observations.
 
 For one expressly individual-process AMD rested-cut example, the first control/candidate active p50/p95/p99/worst are 16.384969/32.530580/33.639533/46.044214 ms and 4.566893/10.559540/11.094156/14.359216 ms. Corresponding non-wrap-rest p99 values are 0.006573/0.001493 ms. These examples supplement the repeated-process analysis; they do not replace it.
 
@@ -174,7 +183,16 @@ Four original woody comparisons retain 84 literal file pairs and 24 censuses. Th
 
 The original 288-image/ten-GIF predecessor gallery remains retained. Actual final-source Windows Redwood, Tropical and complete 198-slot catalogue images were inspected without generated or resized replacements. The 4,096-tick developing views are not called 32,768-tick mature specimens.
 
+The final independent Windows consumer also supplies this unmodified 1600×900 capture of the settled 2048×1024 forest at native tick 33,033. Its uploaded and native World generation/revision agree. [Original capture identity](https://github.com/techrote/cybersand/blob/b3a3559ae7b9a72615cbe9912cc1f62702a296ac/docs/operations/material-convergence-002/handover/final-consumer/performance-settled.identity.json).
+
+![Actual settled Windows Workbench forest](https://raw.githubusercontent.com/techrote/cybersand/b3a3559ae7b9a72615cbe9912cc1f62702a296ac/docs/operations/material-convergence-002/handover/final-consumer/performance-settled.png)
+
+
 ## Native storage and retirement measurements
+
+Compared with eager v3, the ordinary native storage estimate decreases by **8,384,512 bytes** for 8,388,608 resident entries. Sixteen allocated packed certificate payloads require **32,768 bytes**; 512 require **1,048,576 bytes**. Maximum reservation estimate decreases by **29,343,744 bytes**.
+
+The renewed final-source ABBA process study completes **112 World lifetimes** with exact physical state, natural exits, one remaining thread and zero malloc mappings after each destruction. Measured RSS reductions are reported separately from native estimates and allocator-retained free arenas. No blanket Godot, driver or unrelated physics leak claim follows.
 
 The packed representation is used when workers==1 or both chunk/core sizes have byte-aligned ownership; other supported geometry uses a byte fallback. Allocation is coordinated after worker writes drain. A failed allocation retains literal evaluation and suppresses repeated allocation attempts. Temporal hazards, same-job mutation vetoes, masks, direct/worker writes, cross-chunk changes, coverage, Wave bulk writes, native installation, prepared storage, capture/restore and replacement preserve invalidation.
 
@@ -185,29 +203,6 @@ The 112-World-lifetime renewal reports measured RSS separately from native estim
 The full schema 5 identity contract, all 256 capability and appearance entries, eight-byte cells, native World authority, finite nutrient accounting, radius-one planning and maximum-four proposal limit remain intact. The complete lineage keeps rejected crystals, dissipative conduits, inhibition bypasses, weak Oil/Foam layouts, activity/source-address experiments and unsuccessful reserve work inactive.
 
 Historical schema 2 authored policies with stale capability matrices retain truthful refusal. Stored cell tuples and supported authored-start reconstruction are distinct from exact live continuation. Save/Reopen qualification does not establish exact live Wave Flow state continuation. The original native rested-cut fixture retains 24,474 preceding rest ticks, 2,670 removed cells, 691 active response ticks, eventual rest and its zero-regrowth result; the narrow Oak paid-repair witness and later positive graphical recolonization remain separate.
-
-## Physical owner route and acceptance
-
-Use the actual hosted download described below. Extract the inner evaluator directly to `C:\CS Eval`, avoiding an extra filename-derived parent directory. The longest authenticated relative path is 242 characters; this root keeps the complete path at 253. All engine, native runtime, source and comparison folders must remain together.
-
-Run **Verify performance package.cmd**, then **Collect performance diagnostics.cmd** and **Open Workbench.cmd**. Ordinary use requires no separate compiler, Python, Godot or previous evaluator. The optional native comparisons use bundled engineering tools. The scene route is **Materials Lab → Current scene → Demonstration scene → Botanical Renaissance**. **Exercise mature forest.cmd** provides an authored large-world route; **Compare native performance.cmd** preserves source identity and incomplete-window refusal. Its bundled quick comparison is a scoped owner diagnostic, not a replacement for the complete registered 95% ordinary-material gate or physical owner acceptance.
-
-Physical Windows 11/Ryzen 5 5600X/TITAN RTX/1920×1080/Compatibility acceptance remains unexecuted. Record package/source/runtime identities and actual native ticks/s separately from graphical FPS. Evaluate all material categories, representative monumental scenes, initial growth, ordinary rest and rollover latency, damage/wake, ordinary liquids/granular/combustion, consistent-geometry worker scaling, authored Save/Reopen, repeated World replacement and natural shutdown. Hosted Windows results do not substitute for this machine.
-
-## Correction priorities
-
-The preserved production blockers require corrective follow-through: explain and resolve the original AMD p99 finding; qualify a narrow resolution of the historical early-cut precondition without relabelling its failed original window; retain the failed largest-control timing status while using complete functional evidence truthfully; apply the qualified documentation correction in a source-bound successor campaign; and complete strict runtime publication only after required gates admit it. Source/tree validators do not transfer desktop or package qualification to a documentation-only new head.
-
-The current immutable source remains reviewable and the mainline remains unchanged. The recommendation is **HOLD — CORRECTIVE ENGINEERING REQUIRED**, including when the package consumers eventually pass.
-
-## Sealed package custody and exact download
-
-
-The implementation remains `6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b`, tree
-`b73f3d399a52b0877a0cd9c9733215dea3058cfc`. The candidate remains **Draft/HOLD**.
-This observation authenticates the actual published bytes. It does not mark
-either Windows consumer complete, authorize runtime publication, or establish
-physical owner acceptance.
 
 ## Original archive and independent review
 
@@ -278,14 +273,40 @@ does not promise continuation of the mature live World or exact live Wave Flow
 state. Existing stale-policy refusals remain intact. Hosted execution does not
 establish physical Windows 11 / Ryzen 5600X/TITAN RTX acceptance.
 
+Physical owner evaluation should record the exact package/source/runtime identities on Windows 11, Ryzen 5 5600X, TITAN RTX, 1920×1080 and the Compatibility renderer. Exercise material categories and monumental scenes, growth, non-wrap rest and periodic tails, damage/wake, ordinary liquids/granular/combustion, fixed-geometry worker scaling, authored Save/Reopen, repeated World replacement and natural shutdown. Hosted Windows observations do not substitute for that machine.
+
 ## Final admission evidence
 
-The consolidated admission register is refreshed from the exact campaign attempt and separately authenticated findings. The preserved 04:02 snapshot has 44 requirements: 31 passed, 5 failed, 4 incomplete, 1 skipped, 1 invalid and 2 unsupported. It predates the completed relocated consumer and is retained as a historical checkpoint, not presented as the final outcome.
+The [final register](https://github.com/techrote/cybersand/blob/cb6359aaee99c458739925828d6a98c021cb5169/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/final-delivery/final-admission-register.json) retains **45 requirements: 33 passed, 6 failed, 2 incomplete, 1 skipped, 1 invalid and 2 unsupported**. Seven requirements block hosted admission: the six failures and incomplete final runtime publication. Physical owner acceptance is separately incomplete. Automatic promotion remains false. Original hosted register bytes and earlier checkpoints remain retained; the two corrected content-hash labels change no outcome.
 
-Relocated Windows job 143965664230 completed successfully at 04:08:56 UTC. A separate download of its original artifact verified all 664 payload files, totaling 95,873,309 logical bytes, and the original execution receipt binds the unchanged inner evaluator and 31,363-file package manifest. Independent job 143965664130 is still executing its original mandatory commands. Final comparison of both consumer receipts remains pending.
+Relocated Windows job 143965664230 completed successfully at 04:08:56 UTC. A separate download of its original artifact verified all 664 payload files, totaling 95,873,309 logical bytes, and the original execution receipt binds the unchanged inner evaluator and 31,363-file package manifest. Independent job 143965664130 completed successfully at 04:57:41 UTC. Principal review authenticates its original 343-file artifact and linked receipts; the full frozen two-consumer comparison has a separately preserved raw-versus-canonical source-ledger failure.
 
-The original AMD ordinary-material p99 finding, historical early-cut precondition failure, incomplete matched largest-control windows, exact-primary Documentation/provenance failure and blocked runtime publication remain distinct requirements. The qualified documentation correction belongs to an auxiliary successor and cannot inherit 6571 desktop or package qualification. Physical owner acceptance remains unexecuted.
+The original AMD ordinary-material p99 finding, historical early-cut precondition failure, incomplete matched largest-control windows, exact-primary documentation/provenance failure, frozen source-ledger failure and blocked runtime publication remain distinct requirements. The qualified documentation correction belongs to an auxiliary successor and cannot inherit 6571 desktop or package qualification. Physical owner acceptance remains unexecuted.
 
 The actual hosted evaluator link above is the delivery artifact. Its sealed sidecar records its original assembly stage; later authenticated receipts establish subsequent execution without rewriting the package.
 
 [Fresh independent handover and frozen-catalogue review](https://github.com/techrote/cybersand/tree/92c16b5abb2a4e1dcac47f2476b35120debfbc91/docs/audits/material-renaissance-convergence-002/handover-integrity-review) confirms the static identity/generated projection, authored persistence boundary and separately scoped execution counts. Its exact-public helper receipt also reconstructs and verifies the unchanged original auxiliary seam archive from the retained parts, without running a native simulation.
+
+## Final original campaign closure
+
+The completed principal workflow has **24 jobs: 20 successful, three failed and one skipped**. Its 22 execution gates comprise 20 passed and the two preserved original botanical-cost/largest-control failures. The additional admission-controller job 144022507328 exits 1 after explicitly reporting those two blockers; it has no apparatus exception. The dependent runtime-publication job 144022793311 is skipped. The original final admission artifact 15688026899 is 14,273 bytes, SHA-256 `ccf0a3baddbd0ec037b96261a0e30f29f53f3f7f6c419c50ba5323faa07dcae2`. These workflow counts are distinct from the broader typed admission register and its independent tail, documentation, owner and unsupported findings.
+
+[Principal original final-consumer review](https://github.com/techrote/cybersand/tree/69dbe749b9a6c858ca3df147ca467adb722cd695/docs/operations/material-convergence-002/handover/final-consumer) retains its read-only helper, executed receipt, original provider job metadata and complete original independent-job log. [Renewed portable comparison custody](https://github.com/techrote/cybersand/tree/eb0db4bf00ccc2ebd2f670a5dbf34faaa659cd1b/docs/operations/megaflora/performance-002/shipped-native-assurance) independently binds the shipped executables to 95 control and 98 candidate inputs and all ten successful original MSVC build logs.
+
+## Frozen publication source-ledger defect
+
+The corrected complete-checkout observer authenticated all 2,907 execution inputs and 128 native inputs, all original runtime/consumer artifacts, and the complete original owner archive. The unchanged `verify_independent` then failed because it compared raw `files_sha256` values with `candidate.execution_inputs`, whose established source_identity contract canonicalizes CRLF in registered text files. Exactly 34 files differ: 30 `.ps1` files and four deliberately retained Windows `.json`/`.txt` fixtures. The other 2,873 raw hashes match directly, and no source input is missing.
+
+Independent principal and specialist checks verify that each of the 34 raw byte sequences hashes exactly to the sealed package manifest, and applying only the existing CRLF-to-LF rule gives both the frozen input hash and immutable Git-source canonical hash. The four retained fixtures are deliberately tracked with `-text`; their canonical treatment comes from source_identity's explicit suffix contract, not from a Git checkout assumption. [Original frozen refusal and principal exact diagnosis](https://github.com/techrote/cybersand/tree/35ebb169197a7a66bb949d1558c6fe2d9c843084/docs/operations/material-convergence-002/handover/final-consumer).
+
+The raw archive inventory, file hashes, original bytes, candidate record and executable source remain unchanged. The strict frozen publication guard is **FAILED**.
+
+The [separate actual-archive diagnostic](https://github.com/techrote/cybersand/blob/cb6359aaee99c458739925828d6a98c021cb5169/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/final-delivery/source-contract-diagnostic.json) passed in [run 47042668073, attempt 1, job 144034741765](https://github.com/techrote/cybersand/actions/runs/47042668073/job/144034741765). Its standalone helper checked all 2,907 actual source members, totaling 44,519,014 bytes, against their raw manifest hashes before applying exactly the established canonical text policy. It reproduced precisely the 34 normalization differences and rehashed the complete unchanged inner ZIP afterward. The original 24,136-byte receipt hashes to `eb92aaaa6f5dddad7c3ff1b135d3bcd389c997fdefe1de5965fa361343eaef45`.
+
+Independent reviews exercised six adversarial tests; the proposed patch also passed all 48 existing material-convergence tests in an isolated complete-input fixture. It is retained as an **unapplied production patch**, with exact helper/patch identity and original failures. This qualifies the narrow correction only. It does not execute the remaining modified publication checks, change frozen 6571, publish runtimes, repeat target-platform execution or transfer source-head qualification.
+## Correction priorities
+
+The preserved production blockers require corrective follow-through: correct the frozen raw-versus-canonical publication guard in a source-bound successor; explain and resolve the original AMD p99 finding; qualify a narrow resolution of the historical early-cut precondition without relabelling its failed original window; retain the failed largest-control timing status while using complete functional evidence truthfully; apply the qualified documentation correction in a source-bound successor campaign; and complete strict runtime publication only after required gates admit it. Source/tree validators do not transfer desktop or package qualification to a documentation-only new head.
+
+The current immutable source remains reviewable and accepted main remains unchanged. The [final provider identity check](final-source-identity.json) confirms primary `6571`, main `7b991938`, and PR #876 open, Draft and unmerged. The recommendation is **HOLD — CORRECTIVE ENGINEERING REQUIRED** after both package consumers passed.
+

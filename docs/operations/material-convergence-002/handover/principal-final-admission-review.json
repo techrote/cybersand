@@ -1,0 +1,36 @@
+{
+  "schema": "cybersand.material-convergence.principal-final-register-review.v1",
+  "observed_at": "2026-12-03 05:35:22 UTC",
+  "status": "passed",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "requirements": 45,
+  "unique_requirements": 45,
+  "status_counts": {
+    "passed": 33,
+    "failed": 6,
+    "incomplete": 2,
+    "skipped": 1,
+    "invalid": 1,
+    "unsupported": 2
+  },
+  "mandatory_blockers": [
+    "botanical-original-costs",
+    "matched-botanical-forest-8192x1024",
+    "ordinary-material-tail",
+    "original-early-cut-rest-precondition",
+    "final-runtime-lfs-publication",
+    "documentation-and-provenance",
+    "frozen-publication-source-contract"
+  ],
+  "original_hosted_register_retained": true,
+  "corrected_only_paths": [
+    "register.requirements.25.reason",
+    "register.requirements.41.reason"
+  ],
+  "canonical_source_receipt_identical_to_original_job_export": true,
+  "automatic_promotion_authorized": false,
+  "disposition": "Draft/HOLD",
+  "frozen_source_contract_receipt_sha256": "eb92aaaa6f5dddad7c3ff1b135d3bcd389c997fdefe1de5965fa361343eaef45",
+  "final_register_sha256": "17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd",
+  "original_hosted_register_sha256": "c939a6fca7c1087c988de7c64e526c549f247f4a7bb8fbed0ee25933b9a45915"
+}
