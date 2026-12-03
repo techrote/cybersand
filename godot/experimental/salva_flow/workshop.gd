@@ -572,14 +572,19 @@ func _run_probe() -> void:
 	var initial_y := _mean_y()
 	var times: Array[int] = []
 	var reads: Array[int] = []
+	var frames: Array[int] = []
+	var uploads: Array[int] = []
 	for i in range(60):
+		var frame_begin := Time.get_ticks_usec()
 		_step()
 		if not fault.is_empty():
 			break
 		times.append(last_step_us)
 		reads.append(last_observe_us)
 		if probe_graphical:
+			uploads.append(last_render_us)
 			await get_tree().process_frame
+			frames.append(Time.get_ticks_usec() - frame_begin)
 	var gravity_ok := probe_count == 0 or _mean_y() > initial_y + 1.0
 	var angular_speed := 0.0
 	if is_instance_valid(wheel):
@@ -599,6 +604,8 @@ func _run_probe() -> void:
 	var reset_ok := generation == first_generation + 1 and points.is_empty() and not is_instance_valid(fluid)
 	times.sort()
 	reads.sort()
+	frames.sort()
+	uploads.sort()
 	var ok := pause_ok and gravity_ok and ledger_ok and reset_ok and measured_steps == 60 and prior_fault.is_empty() and fault.is_empty()
 	var receipt := {"status": "PASS" if ok else "FAIL", "particles": probe_count, "wheel": probe_wheel,
 		"graphical": probe_graphical, "pause_ok": pause_ok, "gravity_ok": gravity_ok,
@@ -610,6 +617,13 @@ func _run_probe() -> void:
 		"step_us_p99": _percentile(times, 0.99) if not times.is_empty() else -1,
 		"step_us_max": times.back() if not times.is_empty() else -1,
 		"read_us_p50": _percentile(reads, 0.5) if not reads.is_empty() else -1,
+		"graphical_frame_us_p50": _percentile(frames, 0.5) if not frames.is_empty() else -1,
+		"graphical_frame_us_p95": _percentile(frames, 0.95) if not frames.is_empty() else -1,
+		"graphical_frame_us_p99": _percentile(frames, 0.99) if not frames.is_empty() else -1,
+		"graphical_frame_us_max": frames.back() if not frames.is_empty() else -1,
+		"render_upload_us_p50": _percentile(uploads, 0.5) if not uploads.is_empty() else -1,
+		"project_path": ProjectSettings.globalize_path("res://"),
+		"executable_path": OS.get_executable_path(),
 		"scope": "external particle count; manual space step + flush; no native ticks, mass or force qualification"}
 	print("SALVA_GENESIS_RESULT " + JSON.stringify(receipt))
 	get_tree().quit(0 if ok else 1)

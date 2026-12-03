@@ -180,7 +180,9 @@ def review(args):
         text = (out / (label + ".log")).read_text(errors="replace")
         if label.startswith("fluid"):
             records = [json.loads(line[len(marker):]) for line in text.splitlines() if line.startswith(marker)]
-            if len(records) != 1 or records[0]["status"] != "PASS" or records[0]["steps"] != 60:
+            if (len(records) != 1 or records[0]["status"] != "PASS" or records[0]["steps"] != 60
+                    or Path(records[0]["project_path"]).resolve() != (extracted / "godot").resolve()
+                    or Path(records[0]["executable_path"]).resolve() != (extracted / GUI).resolve()):
                 raise ValueError("Extracted launcher did not complete real fluid steps")
         elif marker not in text:
             raise ValueError("Ordinary Workbench completion marker absent")

@@ -53,3 +53,13 @@ The source and destination APIs in `cyber_native_cell_world.cpp` are experimenta
 ## Portable evaluator path
 
 The Windows workflow assembles a candidate only after both exact-source Windows probe receipts pass, stages committed project files and verified redistributables, seals the immutable inventory, then downloads and extracts the candidate in a separate job. The extracted CMD launchers must complete headless and graphical fluid smoke and ordinary Workbench smoke before it is qualified for physical evaluation. Candidate artifacts are not qualified merely by upload.
+
+
+## Retained executed evidence (2026-12-03)
+
+- 47226391331 / f16e32a4: Linux hybrid PASS, 8160 native integer units initially and finally, 4080 nominal per particle, 6 transfers, 3 refusal controls, 20 invariant observations, final particle and escrow zero. Native frozen. Windows blocked by console/GUI identity comparison. Linux workshop invalidated by HUD formatting error. Original receipts retained.
+- 47227016614 / 5898e8ac: headless 12/12 Linux and 12/12 Windows PASS. Includes 0/64/128/256/512/1024/2048 basin, 0/64/128 rotor, frozen exchange and paired rotor reaction. Dry rotor 0 rad/s, wet 64/128: Linux -2.5764/-2.1085 rad/s; Windows -2.5763/-2.2606 rad/s. Actual fluid-driven rotation under matched dry control, not energy qualification. Linux 2048 step+flush p50/p95/max 1.155/7.330/8.176 ms; Windows 2.671/14.515/17.477 ms; 60 physical steps per process, 1 simulated second. Not total graphical or native-coupled cost. Graphical probes internally completed but failed strict log gate on unavailable ALSA/WASAPI devices; subsequent hosted route explicitly selects Dummy audio. No renderer acceptance from those failed runs.
+- [Initial retained run](https://github.com/techrote/cybersand/actions/runs/47226391331)
+- [Corrected headless run](https://github.com/techrote/cybersand/actions/runs/47227016614)
+
+Physical owner qualification remains outstanding.

@@ -76,7 +76,7 @@ def main():
         report["runtime"] = identity(engine, info)
         report["source"] = {str(p.relative_to(ROOT)): sha(p) for p in (ROOT / "godot/experimental/salva_flow").glob("*")
                             if p.suffix in {".gd", ".tscn"}}
-        base = [engine, "--path", ROOT / "godot"]
+        base = [engine, "--audio-driver", "Dummy", "--path", ROOT / "godot"]
         code, log, elapsed = run(base + ["--headless", "--editor", "--import"], out / "import.log", 180)
         report["import"] = {"exit": code, "seconds": elapsed}
         # Import may report unrelated LFS placeholders. Do not mistake import
