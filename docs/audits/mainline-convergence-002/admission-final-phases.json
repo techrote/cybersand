@@ -1,0 +1,4198 @@
+{
+  "schema": "mainline-final-admission-phase-interpretation-v1",
+  "implementation": "1d92833f4429a88b2e798f54a9c3758193657da2",
+  "publication": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+  "observation_run": 47020087514,
+  "readback": {
+    "run": 47025572568,
+    "job": 143977510025,
+    "source": "73e5ced2443de1421392d602e96574231da9eb5f",
+    "code": "c9cce957babba37a31d4464fcd0aaa7c8b7f6637",
+    "combined_sha256": "492ecc0b4ba065091b032cb5fd512f58f8edb42124224f08566a4d81f1b68552",
+    "artifact": {
+      "id": 15681765817,
+      "name": "mainline-final-published-workbench-readback-73e5ced2443de1421392d602e96574231da9eb5f-47025572568-1",
+      "size_in_bytes": 2324404,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15681765817",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15681765817/zip",
+      "expired": false,
+      "created_at": "2026-12-03T03:11:43Z",
+      "expires_at": "2027-03-03T03:10:23Z",
+      "updated_at": "2026-12-03T03:11:43Z",
+      "digest": "sha256:2a4051f5846ba6689e912ba81161c1313ced6234c5316bd709408db1449addea",
+      "workflow_run": {
+        "id": 47025572568,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "qualification/mainline-convergence-002-evidence-001",
+        "head_sha": "73e5ced2443de1421392d602e96574231da9eb5f"
+      }
+    }
+  },
+  "workloads": [
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "recording": "on",
+      "repeat": 1,
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "render_driver": "opengl3",
+      "authored_actors": 4,
+      "extent": [
+        2048,
+        2048
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 121344,
+      "resident_cell_bytes": 53167104,
+      "wave_storage_bytes": 69408008
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "recording": "off",
+      "repeat": 1,
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "render_driver": "opengl3",
+      "authored_actors": 4,
+      "extent": [
+        2048,
+        2048
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 121344,
+      "resident_cell_bytes": 53167104,
+      "wave_storage_bytes": 69408008
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "recording": "on",
+      "repeat": 1,
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "render_driver": "opengl3",
+      "authored_actors": 1,
+      "extent": [
+        512,
+        512
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 39424,
+      "resident_cell_bytes": 5907456,
+      "wave_storage_bytes": 7746312
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "recording": "off",
+      "repeat": 1,
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "render_driver": "opengl3",
+      "authored_actors": 1,
+      "extent": [
+        512,
+        512
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 39424,
+      "resident_cell_bytes": 5907456,
+      "wave_storage_bytes": 7746312
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "recording": "off",
+      "repeat": 2,
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "render_driver": "opengl3",
+      "authored_actors": 4,
+      "extent": [
+        2048,
+        2048
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 121344,
+      "resident_cell_bytes": 53167104,
+      "wave_storage_bytes": 69408008
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "recording": "on",
+      "repeat": 2,
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "render_driver": "opengl3",
+      "authored_actors": 4,
+      "extent": [
+        2048,
+        2048
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 121344,
+      "resident_cell_bytes": 53167104,
+      "wave_storage_bytes": 69408008
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "recording": "off",
+      "repeat": 2,
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "render_driver": "opengl3",
+      "authored_actors": 1,
+      "extent": [
+        512,
+        512
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 39424,
+      "resident_cell_bytes": 5907456,
+      "wave_storage_bytes": 7746312
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "recording": "on",
+      "repeat": 2,
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "render_driver": "opengl3",
+      "authored_actors": 1,
+      "extent": [
+        512,
+        512
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 39424,
+      "resident_cell_bytes": 5907456,
+      "wave_storage_bytes": 7746312
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "recording": "on",
+      "repeat": 1,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "render_driver": "opengl3_angle",
+      "authored_actors": 4,
+      "extent": [
+        2048,
+        2048
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 121344,
+      "resident_cell_bytes": 53167104,
+      "wave_storage_bytes": 69408008
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "recording": "off",
+      "repeat": 1,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "render_driver": "opengl3_angle",
+      "authored_actors": 4,
+      "extent": [
+        2048,
+        2048
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 121344,
+      "resident_cell_bytes": 53167104,
+      "wave_storage_bytes": 69408008
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "recording": "on",
+      "repeat": 1,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "render_driver": "opengl3_angle",
+      "authored_actors": 1,
+      "extent": [
+        512,
+        512
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 39424,
+      "resident_cell_bytes": 5907456,
+      "wave_storage_bytes": 7746312
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "recording": "off",
+      "repeat": 1,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "render_driver": "opengl3_angle",
+      "authored_actors": 1,
+      "extent": [
+        512,
+        512
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 39424,
+      "resident_cell_bytes": 5907456,
+      "wave_storage_bytes": 7746312
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "recording": "off",
+      "repeat": 2,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "render_driver": "opengl3_angle",
+      "authored_actors": 4,
+      "extent": [
+        2048,
+        2048
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 121344,
+      "resident_cell_bytes": 53167104,
+      "wave_storage_bytes": 69408008
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "recording": "on",
+      "repeat": 2,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "render_driver": "opengl3_angle",
+      "authored_actors": 4,
+      "extent": [
+        2048,
+        2048
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 121344,
+      "resident_cell_bytes": 53167104,
+      "wave_storage_bytes": 69408008
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "recording": "off",
+      "repeat": 2,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "render_driver": "opengl3_angle",
+      "authored_actors": 1,
+      "extent": [
+        512,
+        512
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 39424,
+      "resident_cell_bytes": 5907456,
+      "wave_storage_bytes": 7746312
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "recording": "on",
+      "repeat": 2,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "render_driver": "opengl3_angle",
+      "authored_actors": 1,
+      "extent": [
+        512,
+        512
+      ],
+      "wave_enabled": true,
+      "workers": 4,
+      "substeps": 2,
+      "ballistic": true,
+      "water_cells": 39424,
+      "resident_cell_bytes": 5907456,
+      "wave_storage_bytes": 7746312
+    }
+  ],
+  "hosts": [
+    {
+      "platform": "linux",
+      "host": {
+        "MemAvailable_kB": 14901716,
+        "MemTotal_kB": 16078392,
+        "cpu_models": [
+          "Intel(R) Xeon(R) 6975P-C"
+        ],
+        "logical_processors": 4,
+        "machine": "x86_64",
+        "observed_at_utc": "2026-12-03T02:53:56.860948+00:00",
+        "processor": "x86_64",
+        "release": "7.0.0-1018-aws",
+        "scope": "Execution host observation, not owner hardware or graphical performance",
+        "source_sha": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+        "system": "Linux"
+      },
+      "scope": "Cumulative-only hosted graphical1280x720 ordinary Workbench. Two reversed recording-order repeats; no predecessor/owner250ms inference. Recorder-off completion sampling is an upper bound; actual recorder gaps require recorder-on. CPU callbacks are not GPU time or display scanout. Whole-process memory/CPU include setup/capture; samples are not aligned to Godot case clocks. Godot static bytes are distinct from RSS/commit and do not measure native allocation. No leak inference."
+    },
+    {
+      "platform": "windows",
+      "host": {
+        "logical_processors": 4,
+        "machine": "AMD64",
+        "observed_at_utc": "2026-12-03T02:54:36.016771+00:00",
+        "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+        "release": "2022Server",
+        "scope": "Execution host observation, not owner hardware or graphical performance",
+        "source_sha": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+        "system": "Windows",
+        "windows": {
+          "caption": "Microsoft Windows Server 2022 Datacenter",
+          "free_physical_memory_kib": 14025500,
+          "processors": [
+            {
+              "Manufacturer": "GenuineIntel",
+              "Name": "Intel(R) Xeon(R) 6973P-C",
+              "NumberOfCores": 2,
+              "NumberOfLogicalProcessors": 4
+            }
+          ],
+          "total_visible_memory_kib": 16771836
+        }
+      },
+      "scope": "Cumulative-only hosted graphical1280x720 ordinary Workbench. Two reversed recording-order repeats; no predecessor/owner250ms inference. Recorder-off completion sampling is an upper bound; actual recorder gaps require recorder-on. CPU callbacks are not GPU time or display scanout. Whole-process memory/CPU include setup/capture; samples are not aligned to Godot case clocks. Godot static bytes are distinct from RSS/commit and do not measure native allocation. No leak inference."
+    }
+  ],
+  "extraction": {
+    "units": "milliseconds (original microseconds divided by1000)",
+    "identity": "platform+scene+operation label+repeat; all detailed rows are recording-on",
+    "host_prepared": "terrain_packet.details.host_observed_at_usec - host_observation_started_at_usec",
+    "host_commit": "physical_adopted.details.commit_host_observed_at_usec - commit_host_observation_started_at_usec",
+    "native_prepare": "terrain_packet.details.host_native_prepared_at_usec - host_native_prepare_started_at_usec",
+    "native_components": "terrain_packet.details.native_<component>_duration_usec",
+    "commit_components": "physical_adopted.details.native_commit_<component>_duration_usec",
+    "snapshot": "physical_adopted.details.worker_snapshot_published_at_usec - worker_snapshot_started_at_usec",
+    "terrain_work": "Sum of original terrain_budget.duration_usec for this request; not the terrain wall interval",
+    "terrain_interval": "Last terrain_budget.completed_offset_usec - terrain_packet.completed_offset_usec",
+    "adoption_observation_interval": "owner_admission_observed_usec - physical_adopted.completed_offset_usec",
+    "scope": "Do not sum overlapping/nested fields. Two repeats per group; no imputed recording-off phases or predecessor/owner inference."
+  },
+  "recorded_phase_rows": [
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 563.814,
+      "native_prepare_ms": 344.834,
+      "host_prepared_ms": 15.211,
+      "host_commit_ms": 16.375,
+      "snapshot_ms": 16.901,
+      "terrain_ms": 4.191,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 513.919,
+      "native_total_ms": 344.811,
+      "native_input_ms": 78.628,
+      "native_builder_ms": 115.599,
+      "native_builder_setup_ms": 17.675,
+      "native_builder_install_ms": 43.114,
+      "native_builder_capture_ms": 20.763,
+      "native_builder_ledger_ms": 34.039,
+      "native_candidate_owner_ms": 24.63,
+      "native_pressure_capacity_and_exchange_ms": 10.199,
+      "native_candidate_capture_ms": 73.811,
+      "native_receipt_ms": 0.238,
+      "native_retained_hash_ms": 41.498,
+      "commit_total_ms": 36.321,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 35.223,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.113,
+      "commit_retired_release_ms": 0.969,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.003,
+      "commit_retired_release_world_ms": 0.963,
+      "commit_retired_release_workbench_ms": 0,
+      "input_cells": 259132,
+      "request_return_phase_ms": 9.252,
+      "request_call_observed_ms": 9.339,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 26.414,
+      "owner_adopted_to_observed_ms": 49.895,
+      "main_ready_to_snapshot_published_ms": 73.076
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat": 1,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 546.578,
+      "native_prepare_ms": 332.537,
+      "host_prepared_ms": 15.713,
+      "host_commit_ms": 14.643,
+      "snapshot_ms": 15.647,
+      "terrain_ms": 3.741,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 498.542,
+      "native_total_ms": 332.518,
+      "native_input_ms": 74.088,
+      "native_builder_ms": 118.962,
+      "native_builder_setup_ms": 17.973,
+      "native_builder_install_ms": 43.831,
+      "native_builder_capture_ms": 21.594,
+      "native_builder_ledger_ms": 35.558,
+      "native_candidate_owner_ms": 20.271,
+      "native_pressure_capacity_and_exchange_ms": 10.192,
+      "native_candidate_capture_ms": 67.233,
+      "native_receipt_ms": 0.204,
+      "native_retained_hash_ms": 41.394,
+      "commit_total_ms": 37.425,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 36.561,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.107,
+      "commit_retired_release_ms": 0.747,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.732,
+      "commit_retired_release_workbench_ms": 0.009,
+      "input_cells": 258524,
+      "request_return_phase_ms": 13.4,
+      "request_call_observed_ms": 13.436,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 25.015,
+      "owner_adopted_to_observed_ms": 48.036,
+      "main_ready_to_snapshot_published_ms": 72.02
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat": 1,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 559.012,
+      "native_prepare_ms": 346.058,
+      "host_prepared_ms": 14.962,
+      "host_commit_ms": 16.438,
+      "snapshot_ms": 16.546,
+      "terrain_ms": 3.865,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 512.041,
+      "native_total_ms": 346.038,
+      "native_input_ms": 80.34,
+      "native_builder_ms": 120.411,
+      "native_builder_setup_ms": 17.292,
+      "native_builder_install_ms": 43.488,
+      "native_builder_capture_ms": 25.289,
+      "native_builder_ledger_ms": 34.336,
+      "native_candidate_owner_ms": 19.52,
+      "native_pressure_capacity_and_exchange_ms": 4.854,
+      "native_candidate_capture_ms": 75.454,
+      "native_receipt_ms": 0.171,
+      "native_retained_hash_ms": 45.099,
+      "commit_total_ms": 36.918,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 36.057,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.105,
+      "commit_retired_release_ms": 0.744,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.731,
+      "commit_retired_release_workbench_ms": 0.008,
+      "input_cells": 258782,
+      "request_return_phase_ms": 9.624,
+      "request_call_observed_ms": 9.646,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 25.662,
+      "owner_adopted_to_observed_ms": 46.971,
+      "main_ready_to_snapshot_published_ms": 73.794
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 6,
+      "retained_cells": true,
+      "admission_ms": 649.064,
+      "native_prepare_ms": 343.49,
+      "host_prepared_ms": 16.082,
+      "host_commit_ms": 14.898,
+      "snapshot_ms": 26.382,
+      "terrain_ms": 3.982,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 575.674,
+      "native_total_ms": 343.463,
+      "native_input_ms": 86.952,
+      "native_builder_ms": 119.907,
+      "native_builder_setup_ms": 17.362,
+      "native_builder_install_ms": 44.729,
+      "native_builder_capture_ms": 22.214,
+      "native_builder_ledger_ms": 35.594,
+      "native_candidate_owner_ms": 17.415,
+      "native_pressure_capacity_and_exchange_ms": 2.277,
+      "native_candidate_capture_ms": 73.929,
+      "native_receipt_ms": 0.182,
+      "native_retained_hash_ms": 42.604,
+      "commit_total_ms": 41.711,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 40.46,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.115,
+      "commit_retired_release_ms": 1.071,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 1.057,
+      "commit_retired_release_workbench_ms": 0.009,
+      "input_cells": 259221,
+      "request_return_phase_ms": 11.437,
+      "request_call_observed_ms": 11.586,
+      "installed_actor_count": 6,
+      "terrain_packet_to_last_budget_ms": 43.335,
+      "owner_adopted_to_observed_ms": 73.39,
+      "main_ready_to_snapshot_published_ms": 87.224
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat": 1,
+      "admission_ms": 542.289,
+      "native_prepare_ms": 249.827,
+      "host_prepared_ms": 15.635,
+      "host_commit_ms": 16.045,
+      "snapshot_ms": 16.625,
+      "terrain_ms": 3.886,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 493.408,
+      "native_total_ms": 249.803,
+      "native_input_ms": 13.659,
+      "native_builder_ms": 115.117,
+      "native_builder_setup_ms": 17.586,
+      "native_builder_install_ms": 40.829,
+      "native_builder_capture_ms": 22.78,
+      "native_builder_ledger_ms": 33.913,
+      "native_candidate_owner_ms": 5.766,
+      "native_pressure_capacity_and_exchange_ms": 2.211,
+      "native_candidate_capture_ms": 69.964,
+      "native_receipt_ms": 0.192,
+      "native_retained_hash_ms": 42.745,
+      "commit_total_ms": 41.331,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 40.289,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.11,
+      "commit_retired_release_ms": 0.906,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.003,
+      "commit_retired_release_world_ms": 0.892,
+      "commit_retired_release_workbench_ms": 0.007,
+      "input_cells": 258432,
+      "request_return_phase_ms": null,
+      "request_call_observed_ms": 14.367,
+      "installed_actor_count": 6,
+      "terrain_packet_to_last_budget_ms": 45.666,
+      "owner_adopted_to_observed_ms": 48.881,
+      "main_ready_to_snapshot_published_ms": 79.368
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 7,
+      "retained_cells": true,
+      "admission_ms": 542.09,
+      "native_prepare_ms": 323.154,
+      "host_prepared_ms": 17.043,
+      "host_commit_ms": 16.241,
+      "snapshot_ms": 15.969,
+      "terrain_ms": 3.789,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 494.459,
+      "native_total_ms": 323.138,
+      "native_input_ms": 70.613,
+      "native_builder_ms": 119.109,
+      "native_builder_setup_ms": 17.487,
+      "native_builder_install_ms": 44.022,
+      "native_builder_capture_ms": 21.81,
+      "native_builder_ledger_ms": 35.783,
+      "native_candidate_owner_ms": 18.049,
+      "native_pressure_capacity_and_exchange_ms": 2.191,
+      "native_candidate_capture_ms": 71.182,
+      "native_receipt_ms": 0.189,
+      "native_retained_hash_ms": 41.662,
+      "commit_total_ms": 37.834,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 36.706,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.109,
+      "commit_retired_release_ms": 0.983,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.972,
+      "commit_retired_release_workbench_ms": 0.006,
+      "input_cells": 258765,
+      "request_return_phase_ms": 13.206,
+      "request_call_observed_ms": 13.312,
+      "installed_actor_count": 7,
+      "terrain_packet_to_last_budget_ms": 29.139,
+      "owner_adopted_to_observed_ms": 47.631,
+      "main_ready_to_snapshot_published_ms": 74.791
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 199.505,
+      "native_prepare_ms": 46.994,
+      "host_prepared_ms": 16.086,
+      "host_commit_ms": 16.174,
+      "snapshot_ms": 1.778,
+      "terrain_ms": 0.437,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 164.435,
+      "native_total_ms": 46.976,
+      "native_input_ms": 10.115,
+      "native_builder_ms": 19.907,
+      "native_builder_setup_ms": 3.488,
+      "native_builder_install_ms": 10.646,
+      "native_builder_capture_ms": 3.279,
+      "native_builder_ledger_ms": 2.489,
+      "native_candidate_owner_ms": 4.497,
+      "native_pressure_capacity_and_exchange_ms": 0.139,
+      "native_candidate_capture_ms": 7.672,
+      "native_receipt_ms": 0.154,
+      "native_retained_hash_ms": 4.325,
+      "commit_total_ms": 6.377,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 5.153,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.089,
+      "commit_retired_release_ms": 1.109,
+      "commit_retired_release_candidate_storage_ms": 0.002,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 1.101,
+      "commit_retired_release_workbench_ms": 0.001,
+      "input_cells": 65481,
+      "request_return_phase_ms": 7.424,
+      "request_call_observed_ms": 7.508,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 22.987,
+      "owner_adopted_to_observed_ms": 35.07,
+      "main_ready_to_snapshot_published_ms": 27.999
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat": 1,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 203.806,
+      "native_prepare_ms": 45.769,
+      "host_prepared_ms": 17.526,
+      "host_commit_ms": 17.056,
+      "snapshot_ms": 1.754,
+      "terrain_ms": 0.453,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 164.729,
+      "native_total_ms": 45.749,
+      "native_input_ms": 7.856,
+      "native_builder_ms": 20.73,
+      "native_builder_setup_ms": 3.398,
+      "native_builder_install_ms": 11.614,
+      "native_builder_capture_ms": 2.97,
+      "native_builder_ledger_ms": 2.743,
+      "native_candidate_owner_ms": 4.384,
+      "native_pressure_capacity_and_exchange_ms": 0.142,
+      "native_candidate_capture_ms": 7.155,
+      "native_receipt_ms": 0.117,
+      "native_retained_hash_ms": 5.191,
+      "commit_total_ms": 6.391,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 5.198,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.111,
+      "commit_retired_release_ms": 1.051,
+      "commit_retired_release_candidate_storage_ms": 0.003,
+      "commit_retired_release_render_exchange_ms": 0.003,
+      "commit_retired_release_world_ms": 1.042,
+      "commit_retired_release_workbench_ms": 0.001,
+      "input_cells": 64921,
+      "request_return_phase_ms": 6.089,
+      "request_call_observed_ms": 6.119,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 22.816,
+      "owner_adopted_to_observed_ms": 39.077,
+      "main_ready_to_snapshot_published_ms": 29.069
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat": 1,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 175.433,
+      "native_prepare_ms": 50.678,
+      "host_prepared_ms": 16.568,
+      "host_commit_ms": 16.215,
+      "snapshot_ms": 1.667,
+      "terrain_ms": 0.45,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 139.41,
+      "native_total_ms": 50.662,
+      "native_input_ms": 12.033,
+      "native_builder_ms": 21.527,
+      "native_builder_setup_ms": 4.757,
+      "native_builder_install_ms": 10.7,
+      "native_builder_capture_ms": 3.354,
+      "native_builder_ledger_ms": 2.71,
+      "native_candidate_owner_ms": 4.318,
+      "native_pressure_capacity_and_exchange_ms": 0.144,
+      "native_candidate_capture_ms": 7.746,
+      "native_receipt_ms": 0.131,
+      "native_retained_hash_ms": 4.61,
+      "commit_total_ms": 5.705,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 5.3,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.092,
+      "commit_retired_release_ms": 0.293,
+      "commit_retired_release_candidate_storage_ms": 0.02,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.268,
+      "commit_retired_release_workbench_ms": 0.001,
+      "input_cells": 65315,
+      "request_return_phase_ms": 6.13,
+      "request_call_observed_ms": 6.149,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 22.897,
+      "owner_adopted_to_observed_ms": 36.023,
+      "main_ready_to_snapshot_published_ms": 26.775
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 3,
+      "retained_cells": true,
+      "admission_ms": 242.045,
+      "native_prepare_ms": 55.94,
+      "host_prepared_ms": 16.873,
+      "host_commit_ms": 14.864,
+      "snapshot_ms": 1.862,
+      "terrain_ms": 0.484,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 185.096,
+      "native_total_ms": 55.921,
+      "native_input_ms": 11.975,
+      "native_builder_ms": 25.589,
+      "native_builder_setup_ms": 7.218,
+      "native_builder_install_ms": 13.392,
+      "native_builder_capture_ms": 2.4,
+      "native_builder_ledger_ms": 2.573,
+      "native_candidate_owner_ms": 4.243,
+      "native_pressure_capacity_and_exchange_ms": 0.138,
+      "native_candidate_capture_ms": 7.98,
+      "native_receipt_ms": 0.15,
+      "native_retained_hash_ms": 5.675,
+      "commit_total_ms": 6.925,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 5.163,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.086,
+      "commit_retired_release_ms": 1.65,
+      "commit_retired_release_candidate_storage_ms": 0.015,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 1.63,
+      "commit_retired_release_workbench_ms": 0,
+      "input_cells": 65471,
+      "request_return_phase_ms": 8.307,
+      "request_call_observed_ms": 8.386,
+      "installed_actor_count": 3,
+      "terrain_packet_to_last_budget_ms": 39.378,
+      "owner_adopted_to_observed_ms": 56.949,
+      "main_ready_to_snapshot_published_ms": 27.022
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat": 1,
+      "admission_ms": 234.301,
+      "native_prepare_ms": 39.525,
+      "host_prepared_ms": 11.741,
+      "host_commit_ms": 23.485,
+      "snapshot_ms": 2.929,
+      "terrain_ms": 0.456,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 196.521,
+      "native_total_ms": 39.506,
+      "native_input_ms": 1.139,
+      "native_builder_ms": 21.986,
+      "native_builder_setup_ms": 4.149,
+      "native_builder_install_ms": 11.542,
+      "native_builder_capture_ms": 3.2,
+      "native_builder_ledger_ms": 3.089,
+      "native_candidate_owner_ms": 1.626,
+      "native_pressure_capacity_and_exchange_ms": 0.14,
+      "native_candidate_capture_ms": 8.676,
+      "native_receipt_ms": 0.151,
+      "native_retained_hash_ms": 5.622,
+      "commit_total_ms": 14.551,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 8.312,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.088,
+      "commit_retired_release_ms": 6.114,
+      "commit_retired_release_candidate_storage_ms": 0.018,
+      "commit_retired_release_render_exchange_ms": 2.515,
+      "commit_retired_release_world_ms": 3.578,
+      "commit_retired_release_workbench_ms": 0.001,
+      "input_cells": 65152,
+      "request_return_phase_ms": null,
+      "request_call_observed_ms": 8.978,
+      "installed_actor_count": 3,
+      "terrain_packet_to_last_budget_ms": 40.915,
+      "owner_adopted_to_observed_ms": 37.78,
+      "main_ready_to_snapshot_published_ms": 45.169
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 4,
+      "retained_cells": true,
+      "admission_ms": 200.677,
+      "native_prepare_ms": 48.043,
+      "host_prepared_ms": 15.559,
+      "host_commit_ms": 17.598,
+      "snapshot_ms": 1.79,
+      "terrain_ms": 0.522,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 164.306,
+      "native_total_ms": 48.005,
+      "native_input_ms": 9.705,
+      "native_builder_ms": 20.897,
+      "native_builder_setup_ms": 3.818,
+      "native_builder_install_ms": 11.632,
+      "native_builder_capture_ms": 3.028,
+      "native_builder_ledger_ms": 2.413,
+      "native_candidate_owner_ms": 4.51,
+      "native_pressure_capacity_and_exchange_ms": 0.135,
+      "native_candidate_capture_ms": 7.959,
+      "native_receipt_ms": 0.13,
+      "native_retained_hash_ms": 4.482,
+      "commit_total_ms": 6.887,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 5.722,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.108,
+      "commit_retired_release_ms": 1.03,
+      "commit_retired_release_candidate_storage_ms": 0.018,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 1.007,
+      "commit_retired_release_workbench_ms": 0.001,
+      "input_cells": 64901,
+      "request_return_phase_ms": 9.845,
+      "request_call_observed_ms": 9.945,
+      "installed_actor_count": 4,
+      "terrain_packet_to_last_budget_ms": 26.807,
+      "owner_adopted_to_observed_ms": 36.371,
+      "main_ready_to_snapshot_published_ms": 29.525
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 575.926,
+      "native_prepare_ms": 347.591,
+      "host_prepared_ms": 15.445,
+      "host_commit_ms": 15.842,
+      "snapshot_ms": 15.592,
+      "terrain_ms": 4.098,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 529.425,
+      "native_total_ms": 347.572,
+      "native_input_ms": 77.453,
+      "native_builder_ms": 118.807,
+      "native_builder_setup_ms": 17.068,
+      "native_builder_install_ms": 43.35,
+      "native_builder_capture_ms": 22.395,
+      "native_builder_ledger_ms": 35.987,
+      "native_candidate_owner_ms": 21.582,
+      "native_pressure_capacity_and_exchange_ms": 10.221,
+      "native_candidate_capture_ms": 69.278,
+      "native_receipt_ms": 0.165,
+      "native_retained_hash_ms": 49.902,
+      "commit_total_ms": 37.99,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 36.936,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.114,
+      "commit_retired_release_ms": 0.929,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.003,
+      "commit_retired_release_world_ms": 0.923,
+      "commit_retired_release_workbench_ms": 0,
+      "input_cells": 259042,
+      "request_return_phase_ms": 20.538,
+      "request_call_observed_ms": 20.656,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 25.776,
+      "owner_adopted_to_observed_ms": 46.501,
+      "main_ready_to_snapshot_published_ms": 73.204
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat": 2,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 563.558,
+      "native_prepare_ms": 345.837,
+      "host_prepared_ms": 20.973,
+      "host_commit_ms": 15.641,
+      "snapshot_ms": 16.324,
+      "terrain_ms": 3.807,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 515.877,
+      "native_total_ms": 345.817,
+      "native_input_ms": 76.175,
+      "native_builder_ms": 118.983,
+      "native_builder_setup_ms": 18.941,
+      "native_builder_install_ms": 43.762,
+      "native_builder_capture_ms": 22.608,
+      "native_builder_ledger_ms": 33.665,
+      "native_candidate_owner_ms": 21.583,
+      "native_pressure_capacity_and_exchange_ms": 10.229,
+      "native_candidate_capture_ms": 76.816,
+      "native_receipt_ms": 0.216,
+      "native_retained_hash_ms": 41.635,
+      "commit_total_ms": 37.179,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 36.175,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.115,
+      "commit_retired_release_ms": 0.877,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.873,
+      "commit_retired_release_workbench_ms": 0,
+      "input_cells": 258576,
+      "request_return_phase_ms": 9.72,
+      "request_call_observed_ms": 9.742,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 25.079,
+      "owner_adopted_to_observed_ms": 47.681,
+      "main_ready_to_snapshot_published_ms": 72.45
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat": 2,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 523.522,
+      "native_prepare_ms": 313.075,
+      "host_prepared_ms": 16.189,
+      "host_commit_ms": 15.132,
+      "snapshot_ms": 15.708,
+      "terrain_ms": 3.763,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 477.812,
+      "native_total_ms": 313.054,
+      "native_input_ms": 68.394,
+      "native_builder_ms": 111.795,
+      "native_builder_setup_ms": 15.685,
+      "native_builder_install_ms": 44.456,
+      "native_builder_capture_ms": 21.512,
+      "native_builder_ledger_ms": 30.136,
+      "native_candidate_owner_ms": 17.772,
+      "native_pressure_capacity_and_exchange_ms": 4.872,
+      "native_candidate_capture_ms": 68.319,
+      "native_receipt_ms": 0.122,
+      "native_retained_hash_ms": 41.58,
+      "commit_total_ms": 37.691,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 36.757,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.113,
+      "commit_retired_release_ms": 0.779,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.774,
+      "commit_retired_release_workbench_ms": 0,
+      "input_cells": 258819,
+      "request_return_phase_ms": 9.641,
+      "request_call_observed_ms": 9.659,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 24.697,
+      "owner_adopted_to_observed_ms": 45.71,
+      "main_ready_to_snapshot_published_ms": 72.166
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 6,
+      "retained_cells": true,
+      "admission_ms": 636.068,
+      "native_prepare_ms": 349.86,
+      "host_prepared_ms": 17.001,
+      "host_commit_ms": 16.599,
+      "snapshot_ms": 16.152,
+      "terrain_ms": 6.705,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 562.416,
+      "native_total_ms": 349.838,
+      "native_input_ms": 77.403,
+      "native_builder_ms": 124.899,
+      "native_builder_setup_ms": 17.111,
+      "native_builder_install_ms": 46.834,
+      "native_builder_capture_ms": 24.578,
+      "native_builder_ledger_ms": 36.368,
+      "native_candidate_owner_ms": 26.592,
+      "native_pressure_capacity_and_exchange_ms": 5.208,
+      "native_candidate_capture_ms": 73.361,
+      "native_receipt_ms": 0.177,
+      "native_retained_hash_ms": 42.028,
+      "commit_total_ms": 45.429,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 44.424,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.115,
+      "commit_retired_release_ms": 0.877,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.871,
+      "commit_retired_release_workbench_ms": 0,
+      "input_cells": 259152,
+      "request_return_phase_ms": 16.621,
+      "request_call_observed_ms": 16.787,
+      "installed_actor_count": 6,
+      "terrain_packet_to_last_budget_ms": 45.335,
+      "owner_adopted_to_observed_ms": 73.652,
+      "main_ready_to_snapshot_published_ms": 82.192
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat": 2,
+      "admission_ms": 563.962,
+      "native_prepare_ms": 259.604,
+      "host_prepared_ms": 16.628,
+      "host_commit_ms": 15.515,
+      "snapshot_ms": 15.521,
+      "terrain_ms": 3.8,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 516.297,
+      "native_total_ms": 259.586,
+      "native_input_ms": 12.97,
+      "native_builder_ms": 121.065,
+      "native_builder_setup_ms": 17.201,
+      "native_builder_install_ms": 43.905,
+      "native_builder_capture_ms": 21.486,
+      "native_builder_ledger_ms": 38.467,
+      "native_candidate_owner_ms": 5.946,
+      "native_pressure_capacity_and_exchange_ms": 2.254,
+      "native_candidate_capture_ms": 72.492,
+      "native_receipt_ms": 0.173,
+      "native_retained_hash_ms": 44.533,
+      "commit_total_ms": 45.743,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 43.877,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.147,
+      "commit_retired_release_ms": 1.7,
+      "commit_retired_release_candidate_storage_ms": 0.002,
+      "commit_retired_release_render_exchange_ms": 0.003,
+      "commit_retired_release_world_ms": 1.661,
+      "commit_retired_release_workbench_ms": 0.03,
+      "input_cells": 258432,
+      "request_return_phase_ms": null,
+      "request_call_observed_ms": 19.037,
+      "installed_actor_count": 6,
+      "terrain_packet_to_last_budget_ms": 53.315,
+      "owner_adopted_to_observed_ms": 47.665,
+      "main_ready_to_snapshot_published_ms": 81.264
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 7,
+      "retained_cells": true,
+      "admission_ms": 562.991,
+      "native_prepare_ms": 326.639,
+      "host_prepared_ms": 17.046,
+      "host_commit_ms": 16.304,
+      "snapshot_ms": 16.35,
+      "terrain_ms": 3.801,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 513.852,
+      "native_total_ms": 326.619,
+      "native_input_ms": 73.147,
+      "native_builder_ms": 119.07,
+      "native_builder_setup_ms": 17.474,
+      "native_builder_install_ms": 44.369,
+      "native_builder_capture_ms": 22.59,
+      "native_builder_ledger_ms": 34.63,
+      "native_candidate_owner_ms": 20.336,
+      "native_pressure_capacity_and_exchange_ms": 2.183,
+      "native_candidate_capture_ms": 69.708,
+      "native_receipt_ms": 0.13,
+      "native_retained_hash_ms": 41.894,
+      "commit_total_ms": 38.024,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 36.912,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.109,
+      "commit_retired_release_ms": 0.967,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.957,
+      "commit_retired_release_workbench_ms": 0.006,
+      "input_cells": 258750,
+      "request_return_phase_ms": 13.247,
+      "request_call_observed_ms": 13.354,
+      "installed_actor_count": 7,
+      "terrain_packet_to_last_budget_ms": 29.185,
+      "owner_adopted_to_observed_ms": 49.139,
+      "main_ready_to_snapshot_published_ms": 74.299
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 196.392,
+      "native_prepare_ms": 46.364,
+      "host_prepared_ms": 16.423,
+      "host_commit_ms": 16.136,
+      "snapshot_ms": 2.04,
+      "terrain_ms": 0.429,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 160.884,
+      "native_total_ms": 46.346,
+      "native_input_ms": 9.28,
+      "native_builder_ms": 21.151,
+      "native_builder_setup_ms": 3.794,
+      "native_builder_install_ms": 11.695,
+      "native_builder_capture_ms": 3.277,
+      "native_builder_ledger_ms": 2.38,
+      "native_candidate_owner_ms": 4.588,
+      "native_pressure_capacity_and_exchange_ms": 0.134,
+      "native_candidate_capture_ms": 6.533,
+      "native_receipt_ms": 0.144,
+      "native_retained_hash_ms": 4.354,
+      "commit_total_ms": 5.533,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 4.987,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.071,
+      "commit_retired_release_ms": 0.456,
+      "commit_retired_release_candidate_storage_ms": 0.002,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.45,
+      "commit_retired_release_workbench_ms": 0,
+      "input_cells": 65481,
+      "request_return_phase_ms": 5.622,
+      "request_call_observed_ms": 5.707,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 23.258,
+      "owner_adopted_to_observed_ms": 35.508,
+      "main_ready_to_snapshot_published_ms": 26.98
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat": 2,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 201.53,
+      "native_prepare_ms": 51.328,
+      "host_prepared_ms": 16.318,
+      "host_commit_ms": 16.547,
+      "snapshot_ms": 1.785,
+      "terrain_ms": 0.448,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 164.295,
+      "native_total_ms": 51.312,
+      "native_input_ms": 11.97,
+      "native_builder_ms": 22.061,
+      "native_builder_setup_ms": 4.394,
+      "native_builder_install_ms": 11.906,
+      "native_builder_capture_ms": 3.333,
+      "native_builder_ledger_ms": 2.423,
+      "native_candidate_owner_ms": 4.314,
+      "native_pressure_capacity_and_exchange_ms": 0.136,
+      "native_candidate_capture_ms": 8.06,
+      "native_receipt_ms": 0.14,
+      "native_retained_hash_ms": 4.483,
+      "commit_total_ms": 5.963,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 5.21,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.086,
+      "commit_retired_release_ms": 0.641,
+      "commit_retired_release_candidate_storage_ms": 0.001,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.634,
+      "commit_retired_release_workbench_ms": 0.001,
+      "input_cells": 64921,
+      "request_return_phase_ms": 6.119,
+      "request_call_observed_ms": 6.137,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 22.39,
+      "owner_adopted_to_observed_ms": 37.235,
+      "main_ready_to_snapshot_published_ms": 27.823
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat": 2,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 195.995,
+      "native_prepare_ms": 48.599,
+      "host_prepared_ms": 16.969,
+      "host_commit_ms": 16.478,
+      "snapshot_ms": 1.498,
+      "terrain_ms": 0.488,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 160.768,
+      "native_total_ms": 48.58,
+      "native_input_ms": 10.314,
+      "native_builder_ms": 21.51,
+      "native_builder_setup_ms": 3.726,
+      "native_builder_install_ms": 11.6,
+      "native_builder_capture_ms": 3.678,
+      "native_builder_ledger_ms": 2.501,
+      "native_candidate_owner_ms": 4.312,
+      "native_pressure_capacity_and_exchange_ms": 0.133,
+      "native_candidate_capture_ms": 7.056,
+      "native_receipt_ms": 0.113,
+      "native_retained_hash_ms": 4.979,
+      "commit_total_ms": 6.724,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 5.161,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.097,
+      "commit_retired_release_ms": 1.424,
+      "commit_retired_release_candidate_storage_ms": 0.017,
+      "commit_retired_release_render_exchange_ms": 0.003,
+      "commit_retired_release_world_ms": 1.399,
+      "commit_retired_release_workbench_ms": 0.002,
+      "input_cells": 65309,
+      "request_return_phase_ms": 5.972,
+      "request_call_observed_ms": 5.99,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 22.609,
+      "owner_adopted_to_observed_ms": 35.227,
+      "main_ready_to_snapshot_published_ms": 28.104
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 3,
+      "retained_cells": true,
+      "admission_ms": 240.763,
+      "native_prepare_ms": 44.602,
+      "host_prepared_ms": 16.823,
+      "host_commit_ms": 15.546,
+      "snapshot_ms": 5.257,
+      "terrain_ms": 0.473,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 185.612,
+      "native_total_ms": 44.584,
+      "native_input_ms": 5.623,
+      "native_builder_ms": 22.062,
+      "native_builder_setup_ms": 4.619,
+      "native_builder_install_ms": 11.105,
+      "native_builder_capture_ms": 3.231,
+      "native_builder_ledger_ms": 3.103,
+      "native_candidate_owner_ms": 4.586,
+      "native_pressure_capacity_and_exchange_ms": 0.133,
+      "native_candidate_capture_ms": 7.402,
+      "native_receipt_ms": 0.112,
+      "native_retained_hash_ms": 4.532,
+      "commit_total_ms": 8.969,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 5.253,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.101,
+      "commit_retired_release_ms": 3.581,
+      "commit_retired_release_candidate_storage_ms": 0.015,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 3.56,
+      "commit_retired_release_workbench_ms": 0.001,
+      "input_cells": 65484,
+      "request_return_phase_ms": 9.013,
+      "request_call_observed_ms": 9.096,
+      "installed_actor_count": 3,
+      "terrain_packet_to_last_budget_ms": 39.238,
+      "owner_adopted_to_observed_ms": 55.151,
+      "main_ready_to_snapshot_published_ms": 33.262
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat": 2,
+      "admission_ms": 234.986,
+      "native_prepare_ms": 38.777,
+      "host_prepared_ms": 14.544,
+      "host_commit_ms": 16.52,
+      "snapshot_ms": 2.025,
+      "terrain_ms": 0.462,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 196.431,
+      "native_total_ms": 38.757,
+      "native_input_ms": 1.191,
+      "native_builder_ms": 21.206,
+      "native_builder_setup_ms": 4.111,
+      "native_builder_install_ms": 11.288,
+      "native_builder_capture_ms": 3.322,
+      "native_builder_ledger_ms": 2.48,
+      "native_candidate_owner_ms": 1.612,
+      "native_pressure_capacity_and_exchange_ms": 0.139,
+      "native_candidate_capture_ms": 8.567,
+      "native_receipt_ms": 0.153,
+      "native_retained_hash_ms": 5.729,
+      "commit_total_ms": 6.406,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 5.356,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.096,
+      "commit_retired_release_ms": 0.941,
+      "commit_retired_release_candidate_storage_ms": 0.026,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 0.91,
+      "commit_retired_release_workbench_ms": 0.001,
+      "input_cells": 65152,
+      "request_return_phase_ms": null,
+      "request_call_observed_ms": 10.852,
+      "installed_actor_count": 3,
+      "terrain_packet_to_last_budget_ms": 41.496,
+      "owner_adopted_to_observed_ms": 38.555,
+      "main_ready_to_snapshot_published_ms": 28.202
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 4,
+      "retained_cells": true,
+      "admission_ms": 195.32,
+      "native_prepare_ms": 52.321,
+      "host_prepared_ms": 15.786,
+      "host_commit_ms": 15.448,
+      "snapshot_ms": 1.899,
+      "terrain_ms": 0.422,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 159.085,
+      "native_total_ms": 52.302,
+      "native_input_ms": 13.07,
+      "native_builder_ms": 21.517,
+      "native_builder_setup_ms": 5.144,
+      "native_builder_install_ms": 10.547,
+      "native_builder_capture_ms": 3.353,
+      "native_builder_ledger_ms": 2.467,
+      "native_candidate_owner_ms": 4.279,
+      "native_pressure_capacity_and_exchange_ms": 0.137,
+      "native_candidate_capture_ms": 8.316,
+      "native_receipt_ms": 0.15,
+      "native_retained_hash_ms": 4.675,
+      "commit_total_ms": 6.381,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 5.182,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.089,
+      "commit_retired_release_ms": 1.097,
+      "commit_retired_release_candidate_storage_ms": 0.012,
+      "commit_retired_release_render_exchange_ms": 0.002,
+      "commit_retired_release_world_ms": 1.08,
+      "commit_retired_release_workbench_ms": 0.001,
+      "input_cells": 64928,
+      "request_return_phase_ms": 9.107,
+      "request_call_observed_ms": 9.189,
+      "installed_actor_count": 4,
+      "terrain_packet_to_last_budget_ms": 25.981,
+      "owner_adopted_to_observed_ms": 36.235,
+      "main_ready_to_snapshot_published_ms": 26.827
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 1304.838,
+      "native_prepare_ms": 428.477,
+      "host_prepared_ms": 31.206,
+      "host_commit_ms": 26.621,
+      "snapshot_ms": 171.464,
+      "terrain_ms": 8.687,
+      "terrain_frames": 3,
+      "physical_adopted_offset_ms": 1081.464,
+      "native_total_ms": 428.446,
+      "native_input_ms": 50.971,
+      "native_builder_ms": 183.047,
+      "native_builder_setup_ms": 12.287,
+      "native_builder_install_ms": 124.649,
+      "native_builder_capture_ms": 19.747,
+      "native_builder_ledger_ms": 26.356,
+      "native_candidate_owner_ms": 39.088,
+      "native_pressure_capacity_and_exchange_ms": 7.077,
+      "native_candidate_capture_ms": 100.992,
+      "native_receipt_ms": 0.268,
+      "native_retained_hash_ms": 46.287,
+      "commit_total_ms": 166.788,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 45.359,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.126,
+      "commit_retired_release_ms": 121.264,
+      "commit_retired_release_candidate_storage_ms": 0.009,
+      "commit_retired_release_render_exchange_ms": 0.887,
+      "commit_retired_release_world_ms": 120.193,
+      "commit_retired_release_workbench_ms": 0.171,
+      "input_cells": 259134,
+      "request_return_phase_ms": 14.286,
+      "request_call_observed_ms": 14.456,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 171.274,
+      "owner_adopted_to_observed_ms": 223.374,
+      "main_ready_to_snapshot_published_ms": 371.036
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat": 1,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 1151.223,
+      "native_prepare_ms": 459.62,
+      "host_prepared_ms": 25.487,
+      "host_commit_ms": 24.101,
+      "snapshot_ms": 118.488,
+      "terrain_ms": 6.64,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 874.128,
+      "native_total_ms": 459.594,
+      "native_input_ms": 52.26,
+      "native_builder_ms": 165.576,
+      "native_builder_setup_ms": 11.244,
+      "native_builder_install_ms": 111.383,
+      "native_builder_capture_ms": 17.574,
+      "native_builder_ledger_ms": 25.367,
+      "native_candidate_owner_ms": 69.431,
+      "native_pressure_capacity_and_exchange_ms": 6.852,
+      "native_candidate_capture_ms": 119.129,
+      "native_receipt_ms": 0.266,
+      "native_retained_hash_ms": 45.313,
+      "commit_total_ms": 102.457,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 43.238,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.124,
+      "commit_retired_release_ms": 59.058,
+      "commit_retired_release_candidate_storage_ms": 0.012,
+      "commit_retired_release_render_exchange_ms": 0.891,
+      "commit_retired_release_world_ms": 57.998,
+      "commit_retired_release_workbench_ms": 0.155,
+      "input_cells": 258610,
+      "request_return_phase_ms": 18.6,
+      "request_call_observed_ms": 18.671,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 57.54,
+      "owner_adopted_to_observed_ms": 277.095,
+      "main_ready_to_snapshot_published_ms": 252.121
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat": 1,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 1166.625,
+      "native_prepare_ms": 461.088,
+      "host_prepared_ms": 23.088,
+      "host_commit_ms": 25.239,
+      "snapshot_ms": 85.569,
+      "terrain_ms": 6.416,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 886.449,
+      "native_total_ms": 461.02,
+      "native_input_ms": 49.5,
+      "native_builder_ms": 158.072,
+      "native_builder_setup_ms": 9.161,
+      "native_builder_install_ms": 103.499,
+      "native_builder_capture_ms": 18.429,
+      "native_builder_ledger_ms": 26.974,
+      "native_candidate_owner_ms": 97.963,
+      "native_pressure_capacity_and_exchange_ms": 6.943,
+      "native_candidate_capture_ms": 103.071,
+      "native_receipt_ms": 0.245,
+      "native_retained_hash_ms": 44.495,
+      "commit_total_ms": 111.756,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 45.061,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.126,
+      "commit_retired_release_ms": 66.528,
+      "commit_retired_release_candidate_storage_ms": 0.02,
+      "commit_retired_release_render_exchange_ms": 0.855,
+      "commit_retired_release_world_ms": 65.463,
+      "commit_retired_release_workbench_ms": 0.187,
+      "input_cells": 258677,
+      "request_return_phase_ms": 15.651,
+      "request_call_observed_ms": 15.682,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 59.727,
+      "owner_adopted_to_observed_ms": 280.176,
+      "main_ready_to_snapshot_published_ms": 228.586
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 6,
+      "retained_cells": true,
+      "admission_ms": 1095.243,
+      "native_prepare_ms": 452.99,
+      "host_prepared_ms": 26.563,
+      "host_commit_ms": 24.349,
+      "snapshot_ms": 27.011,
+      "terrain_ms": 6.915,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 825.448,
+      "native_total_ms": 452.952,
+      "native_input_ms": 52.052,
+      "native_builder_ms": 215.797,
+      "native_builder_setup_ms": 12.258,
+      "native_builder_install_ms": 158.513,
+      "native_builder_capture_ms": 18.804,
+      "native_builder_ledger_ms": 26.211,
+      "native_candidate_owner_ms": 39.93,
+      "native_pressure_capacity_and_exchange_ms": 6.959,
+      "native_candidate_capture_ms": 90.72,
+      "native_receipt_ms": 0.257,
+      "native_retained_hash_ms": 46.444,
+      "commit_total_ms": 95.242,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 48.807,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.147,
+      "commit_retired_release_ms": 46.25,
+      "commit_retired_release_candidate_storage_ms": 0.015,
+      "commit_retired_release_render_exchange_ms": 1.005,
+      "commit_retired_release_world_ms": 45.059,
+      "commit_retired_release_workbench_ms": 0.168,
+      "input_cells": 258833,
+      "request_return_phase_ms": 20.826,
+      "request_call_observed_ms": 20.982,
+      "installed_actor_count": 6,
+      "terrain_packet_to_last_budget_ms": 62.958,
+      "owner_adopted_to_observed_ms": 269.795,
+      "main_ready_to_snapshot_published_ms": 156.861
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat": 1,
+      "admission_ms": 1181.443,
+      "native_prepare_ms": 380.981,
+      "host_prepared_ms": 53.097,
+      "host_commit_ms": 26.936,
+      "snapshot_ms": 18.348,
+      "terrain_ms": 6.156,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 856.205,
+      "native_total_ms": 380.948,
+      "native_input_ms": 22.068,
+      "native_builder_ms": 203.139,
+      "native_builder_setup_ms": 12.462,
+      "native_builder_install_ms": 87.076,
+      "native_builder_capture_ms": 75.112,
+      "native_builder_ledger_ms": 28.481,
+      "native_candidate_owner_ms": 25.909,
+      "native_pressure_capacity_and_exchange_ms": 7.395,
+      "native_candidate_capture_ms": 76.035,
+      "native_receipt_ms": 0.249,
+      "native_retained_hash_ms": 45.363,
+      "commit_total_ms": 85.338,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 43.039,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.136,
+      "commit_retired_release_ms": 42.133,
+      "commit_retired_release_candidate_storage_ms": 0.017,
+      "commit_retired_release_render_exchange_ms": 0.878,
+      "commit_retired_release_world_ms": 41.059,
+      "commit_retired_release_workbench_ms": 0.177,
+      "input_cells": 258432,
+      "request_return_phase_ms": null,
+      "request_call_observed_ms": 21.36,
+      "installed_actor_count": 6,
+      "terrain_packet_to_last_budget_ms": 94.454,
+      "owner_adopted_to_observed_ms": 325.238,
+      "main_ready_to_snapshot_published_ms": 137.134
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 7,
+      "retained_cells": true,
+      "admission_ms": 1034.465,
+      "native_prepare_ms": 428.523,
+      "host_prepared_ms": 60.411,
+      "host_commit_ms": 25.563,
+      "snapshot_ms": 18.568,
+      "terrain_ms": 7.138,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 862.622,
+      "native_total_ms": 428.494,
+      "native_input_ms": 48.373,
+      "native_builder_ms": 155.588,
+      "native_builder_setup_ms": 12.239,
+      "native_builder_install_ms": 88.695,
+      "native_builder_capture_ms": 17.81,
+      "native_builder_ledger_ms": 36.833,
+      "native_candidate_owner_ms": 41.695,
+      "native_pressure_capacity_and_exchange_ms": 7.3,
+      "native_candidate_capture_ms": 128.636,
+      "native_receipt_ms": 0.263,
+      "native_retained_hash_ms": 45.878,
+      "commit_total_ms": 116.507,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 44.167,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.126,
+      "commit_retired_release_ms": 72.18,
+      "commit_retired_release_candidate_storage_ms": 0.017,
+      "commit_retired_release_render_exchange_ms": 0.94,
+      "commit_retired_release_world_ms": 71.02,
+      "commit_retired_release_workbench_ms": 0.2,
+      "input_cells": 258791,
+      "request_return_phase_ms": 22.333,
+      "request_call_observed_ms": 22.468,
+      "installed_actor_count": 7,
+      "terrain_packet_to_last_budget_ms": 63.389,
+      "owner_adopted_to_observed_ms": 171.843,
+      "main_ready_to_snapshot_published_ms": 165.632
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 468.576,
+      "native_prepare_ms": 55.313,
+      "host_prepared_ms": 26.69,
+      "host_commit_ms": 77.003,
+      "snapshot_ms": 2.587,
+      "terrain_ms": 0.801,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 332.727,
+      "native_total_ms": 55.282,
+      "native_input_ms": 4.248,
+      "native_builder_ms": 25.949,
+      "native_builder_setup_ms": 3.321,
+      "native_builder_install_ms": 18.27,
+      "native_builder_capture_ms": 2.465,
+      "native_builder_ledger_ms": 1.887,
+      "native_candidate_owner_ms": 8.17,
+      "native_pressure_capacity_and_exchange_ms": 0.762,
+      "native_candidate_capture_ms": 9.282,
+      "native_receipt_ms": 0.228,
+      "native_retained_hash_ms": 6.148,
+      "commit_total_ms": 22.402,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 6.487,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.135,
+      "commit_retired_release_ms": 15.755,
+      "commit_retired_release_candidate_storage_ms": 0.007,
+      "commit_retired_release_render_exchange_ms": 0.129,
+      "commit_retired_release_world_ms": 15.422,
+      "commit_retired_release_workbench_ms": 0.194,
+      "input_cells": 65503,
+      "request_return_phase_ms": 8.812,
+      "request_call_observed_ms": 8.909,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 49.182,
+      "owner_adopted_to_observed_ms": 135.849,
+      "main_ready_to_snapshot_published_ms": 107.173
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat": 1,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 533.227,
+      "native_prepare_ms": 63.952,
+      "host_prepared_ms": 26.649,
+      "host_commit_ms": 26.085,
+      "snapshot_ms": 3.621,
+      "terrain_ms": 0.707,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 338.806,
+      "native_total_ms": 63.923,
+      "native_input_ms": 4.584,
+      "native_builder_ms": 37.967,
+      "native_builder_setup_ms": 3.013,
+      "native_builder_install_ms": 17.114,
+      "native_builder_capture_ms": 16.073,
+      "native_builder_ledger_ms": 1.761,
+      "native_candidate_owner_ms": 8.678,
+      "native_pressure_capacity_and_exchange_ms": 0.628,
+      "native_candidate_capture_ms": 5.911,
+      "native_receipt_ms": 0.194,
+      "native_retained_hash_ms": 5.517,
+      "commit_total_ms": 39.396,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 6.394,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.126,
+      "commit_retired_release_ms": 32.845,
+      "commit_retired_release_candidate_storage_ms": 0.008,
+      "commit_retired_release_render_exchange_ms": 0.551,
+      "commit_retired_release_world_ms": 32.108,
+      "commit_retired_release_workbench_ms": 0.175,
+      "input_cells": 64867,
+      "request_return_phase_ms": 9.641,
+      "request_call_observed_ms": 9.671,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 69.235,
+      "owner_adopted_to_observed_ms": 194.421,
+      "main_ready_to_snapshot_published_ms": 122.618
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat": 1,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 468.491,
+      "native_prepare_ms": 56.999,
+      "host_prepared_ms": 26.32,
+      "host_commit_ms": 25.326,
+      "snapshot_ms": 2.42,
+      "terrain_ms": 0.785,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 332.346,
+      "native_total_ms": 56.966,
+      "native_input_ms": 5.205,
+      "native_builder_ms": 26.239,
+      "native_builder_setup_ms": 3.093,
+      "native_builder_install_ms": 18.66,
+      "native_builder_capture_ms": 2.802,
+      "native_builder_ledger_ms": 1.677,
+      "native_candidate_owner_ms": 7.979,
+      "native_pressure_capacity_and_exchange_ms": 0.701,
+      "native_candidate_capture_ms": 9.229,
+      "native_receipt_ms": 0.226,
+      "native_retained_hash_ms": 6.987,
+      "commit_total_ms": 41.345,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 6.735,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.127,
+      "commit_retired_release_ms": 34.457,
+      "commit_retired_release_candidate_storage_ms": 0.007,
+      "commit_retired_release_render_exchange_ms": 0.531,
+      "commit_retired_release_world_ms": 33.722,
+      "commit_retired_release_workbench_ms": 0.195,
+      "input_cells": 65161,
+      "request_return_phase_ms": 10.224,
+      "request_call_observed_ms": 10.254,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 60.537,
+      "owner_adopted_to_observed_ms": 136.145,
+      "main_ready_to_snapshot_published_ms": 74.107
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 3,
+      "retained_cells": true,
+      "admission_ms": 469.969,
+      "native_prepare_ms": 53.943,
+      "host_prepared_ms": 26.059,
+      "host_commit_ms": 26.606,
+      "snapshot_ms": 2.451,
+      "terrain_ms": 0.807,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 281.993,
+      "native_total_ms": 53.91,
+      "native_input_ms": 4.514,
+      "native_builder_ms": 25.472,
+      "native_builder_setup_ms": 3.159,
+      "native_builder_install_ms": 18.138,
+      "native_builder_capture_ms": 2.478,
+      "native_builder_ledger_ms": 1.691,
+      "native_candidate_owner_ms": 7.863,
+      "native_pressure_capacity_and_exchange_ms": 0.837,
+      "native_candidate_capture_ms": 8.366,
+      "native_receipt_ms": 0.24,
+      "native_retained_hash_ms": 6.196,
+      "commit_total_ms": 10.768,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 6,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.149,
+      "commit_retired_release_ms": 4.595,
+      "commit_retired_release_candidate_storage_ms": 0.003,
+      "commit_retired_release_render_exchange_ms": 0.014,
+      "commit_retired_release_world_ms": 4.375,
+      "commit_retired_release_workbench_ms": 0.2,
+      "input_cells": 65482,
+      "request_return_phase_ms": 13.447,
+      "request_call_observed_ms": 13.578,
+      "installed_actor_count": 3,
+      "terrain_packet_to_last_budget_ms": 72.692,
+      "owner_adopted_to_observed_ms": 187.976,
+      "main_ready_to_snapshot_published_ms": 45.888
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat": 1,
+      "admission_ms": 664.026,
+      "native_prepare_ms": 48.976,
+      "host_prepared_ms": 25.508,
+      "host_commit_ms": 29.34,
+      "snapshot_ms": 2.645,
+      "terrain_ms": 0.763,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 398.204,
+      "native_total_ms": 48.893,
+      "native_input_ms": 2.61,
+      "native_builder_ms": 25.674,
+      "native_builder_setup_ms": 3.147,
+      "native_builder_install_ms": 17.685,
+      "native_builder_capture_ms": 2.386,
+      "native_builder_ledger_ms": 2.45,
+      "native_candidate_owner_ms": 4.84,
+      "native_pressure_capacity_and_exchange_ms": 0.76,
+      "native_candidate_capture_ms": 9.034,
+      "native_receipt_ms": 0.249,
+      "native_retained_hash_ms": 5.329,
+      "commit_total_ms": 61.211,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 56.705,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.154,
+      "commit_retired_release_ms": 4.302,
+      "commit_retired_release_candidate_storage_ms": 0.005,
+      "commit_retired_release_render_exchange_ms": 0.037,
+      "commit_retired_release_world_ms": 4.063,
+      "commit_retired_release_workbench_ms": 0.194,
+      "input_cells": 65152,
+      "request_return_phase_ms": null,
+      "request_call_observed_ms": 13.673,
+      "installed_actor_count": 3,
+      "terrain_packet_to_last_budget_ms": 14.555,
+      "owner_adopted_to_observed_ms": 265.822,
+      "main_ready_to_snapshot_published_ms": 100.584
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat": 1,
+      "actors": 4,
+      "retained_cells": true,
+      "admission_ms": 553.547,
+      "native_prepare_ms": 51.514,
+      "host_prepared_ms": 25.202,
+      "host_commit_ms": 75.481,
+      "snapshot_ms": 2.684,
+      "terrain_ms": 0.726,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 398.115,
+      "native_total_ms": 51.482,
+      "native_input_ms": 4.241,
+      "native_builder_ms": 23.971,
+      "native_builder_setup_ms": 2.966,
+      "native_builder_install_ms": 16.689,
+      "native_builder_capture_ms": 2.313,
+      "native_builder_ledger_ms": 1.997,
+      "native_candidate_owner_ms": 8.733,
+      "native_pressure_capacity_and_exchange_ms": 0.742,
+      "native_candidate_capture_ms": 8.602,
+      "native_receipt_ms": 0.214,
+      "native_retained_hash_ms": 4.574,
+      "commit_total_ms": 54.149,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 5.739,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.137,
+      "commit_retired_release_ms": 48.244,
+      "commit_retired_release_candidate_storage_ms": 0.007,
+      "commit_retired_release_render_exchange_ms": 0.157,
+      "commit_retired_release_world_ms": 47.902,
+      "commit_retired_release_workbench_ms": 0.175,
+      "input_cells": 64993,
+      "request_return_phase_ms": 16.258,
+      "request_call_observed_ms": 16.387,
+      "installed_actor_count": 4,
+      "terrain_packet_to_last_budget_ms": 58.965,
+      "owner_adopted_to_observed_ms": 155.432,
+      "main_ready_to_snapshot_published_ms": 138.222
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 1245.803,
+      "native_prepare_ms": 455.776,
+      "host_prepared_ms": 28.969,
+      "host_commit_ms": 27.208,
+      "snapshot_ms": 93.097,
+      "terrain_ms": 8.284,
+      "terrain_frames": 3,
+      "physical_adopted_offset_ms": 987.106,
+      "native_total_ms": 455.743,
+      "native_input_ms": 53.453,
+      "native_builder_ms": 202.313,
+      "native_builder_setup_ms": 11.6,
+      "native_builder_install_ms": 142.085,
+      "native_builder_capture_ms": 19.438,
+      "native_builder_ledger_ms": 29.183,
+      "native_candidate_owner_ms": 42.385,
+      "native_pressure_capacity_and_exchange_ms": 8.814,
+      "native_candidate_capture_ms": 76.74,
+      "native_receipt_ms": 0.236,
+      "native_retained_hash_ms": 70.953,
+      "commit_total_ms": 113.637,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 47.062,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.131,
+      "commit_retired_release_ms": 66.401,
+      "commit_retired_release_candidate_storage_ms": 0.02,
+      "commit_retired_release_render_exchange_ms": 0.913,
+      "commit_retired_release_world_ms": 65.281,
+      "commit_retired_release_workbench_ms": 0.185,
+      "input_cells": 259087,
+      "request_return_phase_ms": 16.762,
+      "request_call_observed_ms": 16.912,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 121.997,
+      "owner_adopted_to_observed_ms": 258.697,
+      "main_ready_to_snapshot_published_ms": 240.778
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat": 2,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 1267.062,
+      "native_prepare_ms": 442.203,
+      "host_prepared_ms": 24.382,
+      "host_commit_ms": 28.423,
+      "snapshot_ms": 18.697,
+      "terrain_ms": 7.559,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 970.923,
+      "native_total_ms": 442.163,
+      "native_input_ms": 45.381,
+      "native_builder_ms": 213.102,
+      "native_builder_setup_ms": 12.866,
+      "native_builder_install_ms": 154.919,
+      "native_builder_capture_ms": 19.518,
+      "native_builder_ledger_ms": 25.791,
+      "native_candidate_owner_ms": 39.922,
+      "native_pressure_capacity_and_exchange_ms": 6.72,
+      "native_candidate_capture_ms": 89.581,
+      "native_receipt_ms": 0.322,
+      "native_retained_hash_ms": 46.257,
+      "commit_total_ms": 172.966,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 46.059,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.124,
+      "commit_retired_release_ms": 126.737,
+      "commit_retired_release_candidate_storage_ms": 0.016,
+      "commit_retired_release_render_exchange_ms": 1.051,
+      "commit_retired_release_world_ms": 125.487,
+      "commit_retired_release_workbench_ms": 0.18,
+      "input_cells": 258599,
+      "request_return_phase_ms": 17.836,
+      "request_call_observed_ms": 17.87,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 15.281,
+      "owner_adopted_to_observed_ms": 296.139,
+      "main_ready_to_snapshot_published_ms": 271.251
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat": 2,
+      "actors": 5,
+      "retained_cells": true,
+      "admission_ms": 1043.045,
+      "native_prepare_ms": 448.886,
+      "host_prepared_ms": 26.882,
+      "host_commit_ms": 27.381,
+      "snapshot_ms": 19.228,
+      "terrain_ms": 7.427,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 785.335,
+      "native_total_ms": 448.851,
+      "native_input_ms": 52.142,
+      "native_builder_ms": 191.699,
+      "native_builder_setup_ms": 12.731,
+      "native_builder_install_ms": 125.273,
+      "native_builder_capture_ms": 24.534,
+      "native_builder_ledger_ms": 29.154,
+      "native_candidate_owner_ms": 51.356,
+      "native_pressure_capacity_and_exchange_ms": 7.89,
+      "native_candidate_capture_ms": 98.472,
+      "native_receipt_ms": 0.227,
+      "native_retained_hash_ms": 46.25,
+      "commit_total_ms": 126.89,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 99.915,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.128,
+      "commit_retired_release_ms": 26.799,
+      "commit_retired_release_candidate_storage_ms": 0.011,
+      "commit_retired_release_render_exchange_ms": 0.954,
+      "commit_retired_release_world_ms": 25.657,
+      "commit_retired_release_workbench_ms": 0.175,
+      "input_cells": 258666,
+      "request_return_phase_ms": 16.103,
+      "request_call_observed_ms": 16.136,
+      "installed_actor_count": 5,
+      "terrain_packet_to_last_budget_ms": 64.985,
+      "owner_adopted_to_observed_ms": 257.71,
+      "main_ready_to_snapshot_published_ms": 188.771
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 6,
+      "retained_cells": true,
+      "admission_ms": 1022.75,
+      "native_prepare_ms": 423.387,
+      "host_prepared_ms": 26.259,
+      "host_commit_ms": 50.879,
+      "snapshot_ms": 19.818,
+      "terrain_ms": 6.979,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 882.113,
+      "native_total_ms": 423.35,
+      "native_input_ms": 81.576,
+      "native_builder_ms": 151.507,
+      "native_builder_setup_ms": 16.496,
+      "native_builder_install_ms": 88.575,
+      "native_builder_capture_ms": 19.694,
+      "native_builder_ledger_ms": 26.735,
+      "native_candidate_owner_ms": 62.271,
+      "native_pressure_capacity_and_exchange_ms": 6.944,
+      "native_candidate_capture_ms": 75.968,
+      "native_receipt_ms": 0.184,
+      "native_retained_hash_ms": 44.127,
+      "commit_total_ms": 137.906,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 44.048,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.127,
+      "commit_retired_release_ms": 93.686,
+      "commit_retired_release_candidate_storage_ms": 0.003,
+      "commit_retired_release_render_exchange_ms": 0.911,
+      "commit_retired_release_world_ms": 92.584,
+      "commit_retired_release_workbench_ms": 0.186,
+      "input_cells": 259162,
+      "request_return_phase_ms": 20.863,
+      "request_call_observed_ms": 21.024,
+      "installed_actor_count": 6,
+      "terrain_packet_to_last_budget_ms": 80.689,
+      "owner_adopted_to_observed_ms": 140.637,
+      "main_ready_to_snapshot_published_ms": 214.223
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat": 2,
+      "admission_ms": 1234.301,
+      "native_prepare_ms": 419.065,
+      "host_prepared_ms": 28.162,
+      "host_commit_ms": 27.743,
+      "snapshot_ms": 18.648,
+      "terrain_ms": 7.784,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 912.464,
+      "native_total_ms": 419.018,
+      "native_input_ms": 21.683,
+      "native_builder_ms": 220.443,
+      "native_builder_setup_ms": 12.139,
+      "native_builder_install_ms": 164.397,
+      "native_builder_capture_ms": 19.002,
+      "native_builder_ledger_ms": 24.899,
+      "native_candidate_owner_ms": 26.014,
+      "native_pressure_capacity_and_exchange_ms": 8.723,
+      "native_candidate_capture_ms": 95.126,
+      "native_receipt_ms": 0.189,
+      "native_retained_hash_ms": 45.954,
+      "commit_total_ms": 143.939,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 47.029,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.127,
+      "commit_retired_release_ms": 96.735,
+      "commit_retired_release_candidate_storage_ms": 0.005,
+      "commit_retired_release_render_exchange_ms": 1.07,
+      "commit_retired_release_world_ms": 95.464,
+      "commit_retired_release_workbench_ms": 0.194,
+      "input_cells": 258432,
+      "request_return_phase_ms": null,
+      "request_call_observed_ms": 20.077,
+      "installed_actor_count": 6,
+      "terrain_packet_to_last_budget_ms": 94.355,
+      "owner_adopted_to_observed_ms": 321.837,
+      "main_ready_to_snapshot_published_ms": 251.381
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 7,
+      "retained_cells": true,
+      "admission_ms": 909.784,
+      "native_prepare_ms": 422.707,
+      "host_prepared_ms": 25.758,
+      "host_commit_ms": 28.868,
+      "snapshot_ms": 54.781,
+      "terrain_ms": 6.813,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 822.791,
+      "native_total_ms": 422.668,
+      "native_input_ms": 53.732,
+      "native_builder_ms": 163.091,
+      "native_builder_setup_ms": 8.928,
+      "native_builder_install_ms": 108.128,
+      "native_builder_capture_ms": 18.869,
+      "native_builder_ledger_ms": 27.157,
+      "native_candidate_owner_ms": 42.942,
+      "native_pressure_capacity_and_exchange_ms": 7.033,
+      "native_candidate_capture_ms": 106.739,
+      "native_receipt_ms": 0.269,
+      "native_retained_hash_ms": 48.057,
+      "commit_total_ms": 116.482,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 45.935,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.125,
+      "commit_retired_release_ms": 70.38,
+      "commit_retired_release_candidate_storage_ms": 0.02,
+      "commit_retired_release_render_exchange_ms": 0.826,
+      "commit_retired_release_world_ms": 69.35,
+      "commit_retired_release_workbench_ms": 0.182,
+      "input_cells": 258806,
+      "request_return_phase_ms": 23.399,
+      "request_call_observed_ms": 23.567,
+      "installed_actor_count": 7,
+      "terrain_packet_to_last_budget_ms": 65.43,
+      "owner_adopted_to_observed_ms": 86.993,
+      "main_ready_to_snapshot_published_ms": 209.599
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 460.742,
+      "native_prepare_ms": 51.743,
+      "host_prepared_ms": 26.156,
+      "host_commit_ms": 25.255,
+      "snapshot_ms": 27.103,
+      "terrain_ms": 0.725,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 273.74,
+      "native_total_ms": 51.721,
+      "native_input_ms": 2.767,
+      "native_builder_ms": 24.368,
+      "native_builder_setup_ms": 2.058,
+      "native_builder_install_ms": 17.835,
+      "native_builder_capture_ms": 2.381,
+      "native_builder_ledger_ms": 2.088,
+      "native_candidate_owner_ms": 8.244,
+      "native_pressure_capacity_and_exchange_ms": 0.777,
+      "native_candidate_capture_ms": 8.712,
+      "native_receipt_ms": 0.226,
+      "native_retained_hash_ms": 6.308,
+      "commit_total_ms": 10.394,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 6.116,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.125,
+      "commit_retired_release_ms": 4.131,
+      "commit_retired_release_candidate_storage_ms": 0.006,
+      "commit_retired_release_render_exchange_ms": 0.644,
+      "commit_retired_release_world_ms": 3.314,
+      "commit_retired_release_workbench_ms": 0.165,
+      "input_cells": 65499,
+      "request_return_phase_ms": 9.309,
+      "request_call_observed_ms": 9.425,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 57.386,
+      "owner_adopted_to_observed_ms": 187.002,
+      "main_ready_to_snapshot_published_ms": 66.726
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat": 2,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 378.235,
+      "native_prepare_ms": 53.688,
+      "host_prepared_ms": 25.665,
+      "host_commit_ms": 25.629,
+      "snapshot_ms": 23.265,
+      "terrain_ms": 0.74,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 265.171,
+      "native_total_ms": 53.658,
+      "native_input_ms": 4.576,
+      "native_builder_ms": 24.236,
+      "native_builder_setup_ms": 3.021,
+      "native_builder_install_ms": 16.633,
+      "native_builder_capture_ms": 2.479,
+      "native_builder_ledger_ms": 2.097,
+      "native_candidate_owner_ms": 9.299,
+      "native_pressure_capacity_and_exchange_ms": 0.716,
+      "native_candidate_capture_ms": 8.294,
+      "native_receipt_ms": 0.222,
+      "native_retained_hash_ms": 5.932,
+      "commit_total_ms": 11.319,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 6.336,
+      "commit_resident_staging_ms": 0,
+      "commit_swap_ms": 0.124,
+      "commit_retired_release_ms": 4.837,
+      "commit_retired_release_candidate_storage_ms": 0.003,
+      "commit_retired_release_render_exchange_ms": 0.01,
+      "commit_retired_release_world_ms": 4.654,
+      "commit_retired_release_workbench_ms": 0.167,
+      "input_cells": 64874,
+      "request_return_phase_ms": 10.143,
+      "request_call_observed_ms": 10.174,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 57.381,
+      "owner_adopted_to_observed_ms": 113.064,
+      "main_ready_to_snapshot_published_ms": 66.307
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat": 2,
+      "actors": 2,
+      "retained_cells": true,
+      "admission_ms": 420.472,
+      "native_prepare_ms": 50.979,
+      "host_prepared_ms": 25.112,
+      "host_commit_ms": 24.361,
+      "snapshot_ms": 2.78,
+      "terrain_ms": 0.606,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 326.31,
+      "native_total_ms": 50.958,
+      "native_input_ms": 4.986,
+      "native_builder_ms": 24.522,
+      "native_builder_setup_ms": 2.968,
+      "native_builder_install_ms": 17.102,
+      "native_builder_capture_ms": 2.464,
+      "native_builder_ledger_ms": 1.983,
+      "native_candidate_owner_ms": 8.004,
+      "native_pressure_capacity_and_exchange_ms": 0.672,
+      "native_candidate_capture_ms": 7.884,
+      "native_receipt_ms": 0.191,
+      "native_retained_hash_ms": 4.359,
+      "commit_total_ms": 45.082,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 41.535,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.147,
+      "commit_retired_release_ms": 3.374,
+      "commit_retired_release_candidate_storage_ms": 0.007,
+      "commit_retired_release_render_exchange_ms": 0.138,
+      "commit_retired_release_world_ms": 3.079,
+      "commit_retired_release_workbench_ms": 0.147,
+      "input_cells": 65184,
+      "request_return_phase_ms": 9.646,
+      "request_call_observed_ms": 9.677,
+      "installed_actor_count": 2,
+      "terrain_packet_to_last_budget_ms": 55.796,
+      "owner_adopted_to_observed_ms": 94.162,
+      "main_ready_to_snapshot_published_ms": 76.981
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 3,
+      "retained_cells": true,
+      "admission_ms": 400.845,
+      "native_prepare_ms": 54.378,
+      "host_prepared_ms": 25.099,
+      "host_commit_ms": 26.576,
+      "snapshot_ms": 3.739,
+      "terrain_ms": 0.788,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 295.567,
+      "native_total_ms": 54.348,
+      "native_input_ms": 4.626,
+      "native_builder_ms": 25.528,
+      "native_builder_setup_ms": 3.14,
+      "native_builder_install_ms": 17.733,
+      "native_builder_capture_ms": 2.392,
+      "native_builder_ledger_ms": 2.257,
+      "native_candidate_owner_ms": 8.179,
+      "native_pressure_capacity_and_exchange_ms": 0.696,
+      "native_candidate_capture_ms": 8.847,
+      "native_receipt_ms": 0.249,
+      "native_retained_hash_ms": 5.805,
+      "commit_total_ms": 81.749,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 5.222,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.181,
+      "commit_retired_release_ms": 76.306,
+      "commit_retired_release_candidate_storage_ms": 0.01,
+      "commit_retired_release_render_exchange_ms": 0.011,
+      "commit_retired_release_world_ms": 76.114,
+      "commit_retired_release_workbench_ms": 0.168,
+      "input_cells": 65458,
+      "request_return_phase_ms": 12.259,
+      "request_call_observed_ms": 12.406,
+      "installed_actor_count": 3,
+      "terrain_packet_to_last_budget_ms": 55,
+      "owner_adopted_to_observed_ms": 105.278,
+      "main_ready_to_snapshot_published_ms": 116.685
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat": 2,
+      "admission_ms": 336.054,
+      "native_prepare_ms": 47.583,
+      "host_prepared_ms": 26.09,
+      "host_commit_ms": 26.302,
+      "snapshot_ms": 44.196,
+      "terrain_ms": 0.72,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 204.182,
+      "native_total_ms": 47.551,
+      "native_input_ms": 2.473,
+      "native_builder_ms": 24.866,
+      "native_builder_setup_ms": 3.001,
+      "native_builder_install_ms": 17.943,
+      "native_builder_capture_ms": 2.272,
+      "native_builder_ledger_ms": 1.643,
+      "native_candidate_owner_ms": 4.342,
+      "native_pressure_capacity_and_exchange_ms": 0.719,
+      "native_candidate_capture_ms": 8.467,
+      "native_receipt_ms": 0.249,
+      "native_retained_hash_ms": 5.98,
+      "commit_total_ms": 10.594,
+      "commit_preconditions_ms": 0,
+      "commit_retained_guard_ms": 6.103,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.126,
+      "commit_retired_release_ms": 4.343,
+      "commit_retired_release_candidate_storage_ms": 0.009,
+      "commit_retired_release_render_exchange_ms": 0.007,
+      "commit_retired_release_world_ms": 4.127,
+      "commit_retired_release_workbench_ms": 0.198,
+      "input_cells": 65152,
+      "request_return_phase_ms": null,
+      "request_call_observed_ms": 12.928,
+      "installed_actor_count": 3,
+      "terrain_packet_to_last_budget_ms": 13.357,
+      "owner_adopted_to_observed_ms": 131.872,
+      "main_ready_to_snapshot_published_ms": 86.211
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat": 2,
+      "actors": 4,
+      "retained_cells": true,
+      "admission_ms": 417.585,
+      "native_prepare_ms": 52.382,
+      "host_prepared_ms": 26.519,
+      "host_commit_ms": 26.182,
+      "snapshot_ms": 2.558,
+      "terrain_ms": 0.714,
+      "terrain_frames": 2,
+      "physical_adopted_offset_ms": 274.973,
+      "native_total_ms": 52.357,
+      "native_input_ms": 4.972,
+      "native_builder_ms": 24.58,
+      "native_builder_setup_ms": 3.053,
+      "native_builder_install_ms": 17.005,
+      "native_builder_capture_ms": 2.447,
+      "native_builder_ledger_ms": 2.069,
+      "native_candidate_owner_ms": 8.332,
+      "native_pressure_capacity_and_exchange_ms": 0.764,
+      "native_candidate_capture_ms": 8.285,
+      "native_receipt_ms": 0.238,
+      "native_retained_hash_ms": 4.765,
+      "commit_total_ms": 10.751,
+      "commit_preconditions_ms": 0.001,
+      "commit_retained_guard_ms": 6.266,
+      "commit_resident_staging_ms": 0.001,
+      "commit_swap_ms": 0.14,
+      "commit_retired_release_ms": 4.322,
+      "commit_retired_release_candidate_storage_ms": 0.005,
+      "commit_retired_release_render_exchange_ms": 0.161,
+      "commit_retired_release_world_ms": 3.957,
+      "commit_retired_release_workbench_ms": 0.197,
+      "input_cells": 64943,
+      "request_return_phase_ms": 16.159,
+      "request_call_observed_ms": 16.312,
+      "installed_actor_count": 4,
+      "terrain_packet_to_last_budget_ms": 63.296,
+      "owner_adopted_to_observed_ms": 142.612,
+      "main_ready_to_snapshot_published_ms": 46.011
+    }
+  ],
+  "total_admission_groups": [
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        552958,
+        569948
+      ],
+      "request_call_usec": [
+        9163,
+        9817
+      ],
+      "first_coherent_draw_usec": [
+        547664,
+        564627
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        608947,
+        615973
+      ],
+      "request_call_usec": [
+        11695,
+        11181
+      ],
+      "first_coherent_draw_usec": [
+        603036,
+        605698
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        549786,
+        551569
+      ],
+      "request_call_usec": [
+        13027,
+        13395
+      ],
+      "first_coherent_draw_usec": [
+        543712,
+        545475
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        568965,
+        540009
+      ],
+      "request_call_usec": [
+        16018,
+        15817
+      ],
+      "first_coherent_draw_usec": [
+        568519,
+        539551
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        560074,
+        556793
+      ],
+      "request_call_usec": [
+        9573,
+        9707
+      ],
+      "first_coherent_draw_usec": [
+        555362,
+        550242
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        557190,
+        548075
+      ],
+      "request_call_usec": [
+        10403,
+        9526
+      ],
+      "first_coherent_draw_usec": [
+        552192,
+        542568
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        563814,
+        575926
+      ],
+      "request_call_usec": [
+        9339,
+        20656
+      ],
+      "first_coherent_draw_usec": [
+        558712,
+        570706
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        649064,
+        636068
+      ],
+      "request_call_usec": [
+        11586,
+        16787
+      ],
+      "first_coherent_draw_usec": [
+        643300,
+        629916
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        542090,
+        562991
+      ],
+      "request_call_usec": [
+        13312,
+        13354
+      ],
+      "first_coherent_draw_usec": [
+        536071,
+        556962
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        542289,
+        563962
+      ],
+      "request_call_usec": [
+        14367,
+        19037
+      ],
+      "first_coherent_draw_usec": [
+        541774,
+        563580
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        546578,
+        563558
+      ],
+      "request_call_usec": [
+        13436,
+        9742
+      ],
+      "first_coherent_draw_usec": [
+        541459,
+        558149
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        559012,
+        523522
+      ],
+      "request_call_usec": [
+        9646,
+        9659
+      ],
+      "first_coherent_draw_usec": [
+        553459,
+        518077
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        178310,
+        198994
+      ],
+      "request_call_usec": [
+        6007,
+        6556
+      ],
+      "first_coherent_draw_usec": [
+        174072,
+        197144
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        241412,
+        240831
+      ],
+      "request_call_usec": [
+        9246,
+        8989
+      ],
+      "first_coherent_draw_usec": [
+        238226,
+        237333
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        209425,
+        201015
+      ],
+      "request_call_usec": [
+        9634,
+        9484
+      ],
+      "first_coherent_draw_usec": [
+        205800,
+        197579
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        231378,
+        266453
+      ],
+      "request_call_usec": [
+        9152,
+        9890
+      ],
+      "first_coherent_draw_usec": [
+        231099,
+        266017
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        198632,
+        180346
+      ],
+      "request_call_usec": [
+        6175,
+        6060
+      ],
+      "first_coherent_draw_usec": [
+        196159,
+        177867
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        202052,
+        200786
+      ],
+      "request_call_usec": [
+        5789,
+        5929
+      ],
+      "first_coherent_draw_usec": [
+        199368,
+        198201
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        199505,
+        196392
+      ],
+      "request_call_usec": [
+        7508,
+        5707
+      ],
+      "first_coherent_draw_usec": [
+        197309,
+        193927
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        242045,
+        240763
+      ],
+      "request_call_usec": [
+        8386,
+        9096
+      ],
+      "first_coherent_draw_usec": [
+        237136,
+        237151
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        200677,
+        195320
+      ],
+      "request_call_usec": [
+        9945,
+        9189
+      ],
+      "first_coherent_draw_usec": [
+        197416,
+        192333
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        234301,
+        234986
+      ],
+      "request_call_usec": [
+        8978,
+        10852
+      ],
+      "first_coherent_draw_usec": [
+        234065,
+        234684
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        203806,
+        201530
+      ],
+      "request_call_usec": [
+        6119,
+        6137
+      ],
+      "first_coherent_draw_usec": [
+        198072,
+        196870
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        175433,
+        195995
+      ],
+      "request_call_usec": [
+        6149,
+        5990
+      ],
+      "first_coherent_draw_usec": [
+        173077,
+        193583
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        923741,
+        1079621
+      ],
+      "request_call_usec": [
+        16921,
+        16488
+      ],
+      "first_coherent_draw_usec": [
+        913353,
+        998515
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        1202225,
+        1070021
+      ],
+      "request_call_usec": [
+        19347,
+        20318
+      ],
+      "first_coherent_draw_usec": [
+        1051811,
+        939168
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        930019,
+        1061354
+      ],
+      "request_call_usec": [
+        22564,
+        22856
+      ],
+      "first_coherent_draw_usec": [
+        885141,
+        1026263
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        1078017,
+        1175539
+      ],
+      "request_call_usec": [
+        19008,
+        20648
+      ],
+      "first_coherent_draw_usec": [
+        1022690,
+        1119151
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        1035209,
+        1105629
+      ],
+      "request_call_usec": [
+        15237,
+        15323
+      ],
+      "first_coherent_draw_usec": [
+        954456,
+        1000433
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "off",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        972565,
+        1141533
+      ],
+      "request_call_usec": [
+        15640,
+        16545
+      ],
+      "first_coherent_draw_usec": [
+        882339,
+        1049847
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        1304838,
+        1245803
+      ],
+      "request_call_usec": [
+        14456,
+        16912
+      ],
+      "first_coherent_draw_usec": [
+        1214725,
+        1129085
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        1095243,
+        1022750
+      ],
+      "request_call_usec": [
+        20982,
+        21024
+      ],
+      "first_coherent_draw_usec": [
+        1082522,
+        992566
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        1034465,
+        909784
+      ],
+      "request_call_usec": [
+        22468,
+        23567
+      ],
+      "first_coherent_draw_usec": [
+        943557,
+        897237
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        1181443,
+        1234301
+      ],
+      "request_call_usec": [
+        21360,
+        20077
+      ],
+      "first_coherent_draw_usec": [
+        1128153,
+        1179027
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        1151223,
+        1267062
+      ],
+      "request_call_usec": [
+        18671,
+        17870
+      ],
+      "first_coherent_draw_usec": [
+        1048964,
+        1162095
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "on",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        1166625,
+        1043045
+      ],
+      "request_call_usec": [
+        15682,
+        16136
+      ],
+      "first_coherent_draw_usec": [
+        1067821,
+        924360
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        485699,
+        405554
+      ],
+      "request_call_usec": [
+        8542,
+        9074
+      ],
+      "first_coherent_draw_usec": [
+        416285,
+        345803
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        740066,
+        643824
+      ],
+      "request_call_usec": [
+        12845,
+        12548
+      ],
+      "first_coherent_draw_usec": [
+        652560,
+        550843
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        515186,
+        414909
+      ],
+      "request_call_usec": [
+        17907,
+        16092
+      ],
+      "first_coherent_draw_usec": [
+        440628,
+        350691
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        730043,
+        370885
+      ],
+      "request_call_usec": [
+        13701,
+        12572
+      ],
+      "first_coherent_draw_usec": [
+        676537,
+        314283
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        424337,
+        573053
+      ],
+      "request_call_usec": [
+        10096,
+        9679
+      ],
+      "first_coherent_draw_usec": [
+        351595,
+        510861
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "off",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        532873,
+        460935
+      ],
+      "request_call_usec": [
+        10002,
+        9528
+      ],
+      "first_coherent_draw_usec": [
+        468584,
+        401298
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "first-air-fire-off",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        468576,
+        460742
+      ],
+      "request_call_usec": [
+        8909,
+        9425
+      ],
+      "first_coherent_draw_usec": [
+        403281,
+        399430
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "near-material-fire-on",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        469969,
+        400845
+      ],
+      "request_call_usec": [
+        13578,
+        12406
+      ],
+      "first_coherent_draw_usec": [
+        381252,
+        388395
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "post-replacement-spawn",
+      "kind": "place",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        553547,
+        417585
+      ],
+      "request_call_usec": [
+        16387,
+        16312
+      ],
+      "first_coherent_draw_usec": [
+        543436,
+        352540
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "scene-replacement",
+      "kind": "restore",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        664026,
+        336054
+      ],
+      "request_call_usec": [
+        13673,
+        12928
+      ],
+      "first_coherent_draw_usec": [
+        604321,
+        300197
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "warm-air-fire-off",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        533227,
+        378235
+      ],
+      "request_call_usec": [
+        9671,
+        10174
+      ],
+      "first_coherent_draw_usec": [
+        463563,
+        337237
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "on",
+      "label": "warm-air-fire-on",
+      "kind": "reset",
+      "repeat_count": 2,
+      "owner_admission_usec": [
+        468491,
+        420472
+      ],
+      "request_call_usec": [
+        10254,
+        9677
+      ],
+      "first_coherent_draw_usec": [
+        405926,
+        397416
+      ]
+    }
+  ],
+  "observed_total_ranges": [
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "recording": "on",
+      "count": 12,
+      "min": 523.522,
+      "max": 649.064
+    },
+    {
+      "os": "linux",
+      "scene": "mixed2048",
+      "recording": "off",
+      "count": 12,
+      "min": 540.009,
+      "max": 615.973
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "recording": "on",
+      "count": 12,
+      "min": 175.433,
+      "max": 242.045
+    },
+    {
+      "os": "linux",
+      "scene": "wave512",
+      "recording": "off",
+      "count": 12,
+      "min": 178.31,
+      "max": 266.453
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "recording": "on",
+      "count": 12,
+      "min": 909.784,
+      "max": 1304.838
+    },
+    {
+      "os": "windows",
+      "scene": "mixed2048",
+      "recording": "off",
+      "count": 12,
+      "min": 923.741,
+      "max": 1202.225
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "recording": "on",
+      "count": 12,
+      "min": 336.054,
+      "max": 664.026
+    },
+    {
+      "os": "windows",
+      "scene": "wave512",
+      "recording": "off",
+      "count": 12,
+      "min": 370.885,
+      "max": 740.066
+    }
+  ],
+  "excluded_research": {
+    "baseline": "The native-only view repairs the cumulative full-ledger/observer mismatch and restores #800's existing observation contract. Its large paired scan savings are not additional savings against the owner's native-only410–420ms predecessor. Selected payload capture has separate native-builder evidence (~7–10ms one-worker total benefit), with adverse six-worker totals retained. No new owner result or250ms success.",
+    "phase_rules": [
+      "Keep OS, scene, six operation labels, recording mode and repeat.",
+      "48 admissions/OS;24 recording-on cases carry phases. Missing off phases are unknown, never zero.",
+      "Two host-observation intervals use actual timestamp differences at preparation and final commit.",
+      "Builder setup/install/capture/ledger are nested in builder; release subphases are nested in retired_release. Native laps exclude measured dictionary bookkeeping; total includes lap/put overhead.",
+      "Native, host and owner-admission windows overlap and include different hand-offs. Do not sum mixed scopes.",
+      "Completed windows only; retain coherence/input/cadence tails and censored suffixes. Two repeated observations per label do not yield a precise population-tail estimate.",
+      "New hosted machines do not support a matched predecessor or physical-owner comparison."
+    ],
+    "facts_followup": "Fresh-candidate-only one-pass actual payload capture after masks/flags may retain the generic facts metadata and full actual physical hash. Retained inheritance/normalization remains generic without separate proof. Isolated component observations suggested6.7–7.7ms Mixed payload work and42 independent factory assertions passed; later267-assertion/full factory build was killed before execution. No new-factory/Godot end-to-end timing, no adoption.",
+    "bulk_followup": "Preserve scalar tuple order, literal epochs, material/thermal/quantity/pressure/Wave initialization, activity/wake state and revisions/collider publication. Fill-all-then-wake differs because scalar wakes observe the current nonempty prefix. Require exact captures/full hashes/continuation/worker parity plus ordinary reactive performance. Exact helper-extraction prototype altered ordinary writer code generation and did not establish broad gains; excluded.",
+    "cache_followup": "Derived O(1) World hash caching needs complete invalidation of the EXISTING canonical physical-state stream and exclusive-owner/barrier reads. Adapter revision alone is insufficient. Cover quantity/ticks/epochs, activity/deadlines, effective configuration, pending events, native occupied mask indices/body IDs, material/state/temperature, pressure/gas/flow/topology, inertial, Wave continuation and ballistic state. Preserve bytes/versions and all separate mechanical/host checks. Native occupancy is hashed, but empty configured mask geometry and nonempty region height are not. A dirty cache must recompute the original hash, not automatically refuse otherwise admissible mutate/undo state. Prove all public/native and worker mutation paths, failure exits, restore/replacement and counter rollover. Avoid per-cell metadata/hot synchronized invalidation. Debug cache-versus-full oracle, full multiworker traces, sanitizers/MSVC and application refusal tests before selection.",
+    "target": "Known narrow capture savings do not close historical~164ms gap. A current owner complete phase campaign is required before estimating a larger construction/ownership/cache programme. Retain both full identity guards,128chunks/4ms terrain pacing, required phases and meaningful input/draw completion."
+  },
+  "physical_owner_acceptance": false,
+  "owner_250ms_target_met": null,
+  "owner_target_statement": "Unproven: no new owner physical observation.",
+  "owner_target_status": "not_observed_on_owner_hardware",
+  "checkpoint_scope": "Second source-matched publication at1d928/6235; later qualification/publication successors must retain their own identities and must not relabel these observations.",
+  "principal_cadence_ranges": {
+    "scope": "Ranges of twelve separately computed per-case statistics per OS/scene/recording; not pooled cadence percentiles. Actual physical gaps unavailable off. Maximum intervals include request/replacement pauses. CPU draw callbacks are not GPU completion/display scanout.",
+    "rows": [
+      {
+        "os": "linux",
+        "scene": "mixed2048",
+        "recording": "on",
+        "per_case_stat_ranges_ms": {
+          "observed_draw_callback_gaps.p50_usec": {
+            "n": 12,
+            "min": 28.964,
+            "max": 69.048
+          },
+          "observed_draw_callback_gaps.p95_usec": {
+            "n": 12,
+            "min": 40.643,
+            "max": 76.083
+          },
+          "observed_draw_callback_gaps.p99_usec": {
+            "n": 12,
+            "min": 51.798,
+            "max": 90.259
+          },
+          "observed_draw_callback_gaps.maximum_usec": {
+            "n": 12,
+            "min": 52.94,
+            "max": 90.259
+          },
+          "physical_gaps.p95_usec": {
+            "n": 12,
+            "min": 36.887,
+            "max": 74.056
+          },
+          "physical_gaps.maximum_usec": {
+            "n": 12,
+            "min": 521.803,
+            "max": 690.158
+          }
+        }
+      },
+      {
+        "os": "linux",
+        "scene": "mixed2048",
+        "recording": "off",
+        "per_case_stat_ranges_ms": {
+          "observed_draw_callback_gaps.p50_usec": {
+            "n": 12,
+            "min": 27.848,
+            "max": 68.293
+          },
+          "observed_draw_callback_gaps.p95_usec": {
+            "n": 12,
+            "min": 40.139,
+            "max": 75.735
+          },
+          "observed_draw_callback_gaps.p99_usec": {
+            "n": 12,
+            "min": 51.287,
+            "max": 85.965
+          },
+          "observed_draw_callback_gaps.maximum_usec": {
+            "n": 12,
+            "min": 54.746,
+            "max": 85.965
+          },
+          "physical_gaps.p95_usec": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "physical_gaps.maximum_usec": {
+            "n": 0,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      {
+        "os": "linux",
+        "scene": "wave512",
+        "recording": "on",
+        "per_case_stat_ranges_ms": {
+          "observed_draw_callback_gaps.p50_usec": {
+            "n": 12,
+            "min": 25.346,
+            "max": 47.526
+          },
+          "observed_draw_callback_gaps.p95_usec": {
+            "n": 12,
+            "min": 28.268,
+            "max": 51.983
+          },
+          "observed_draw_callback_gaps.p99_usec": {
+            "n": 12,
+            "min": 30.533,
+            "max": 57.694
+          },
+          "observed_draw_callback_gaps.maximum_usec": {
+            "n": 12,
+            "min": 35.251,
+            "max": 61.335
+          },
+          "physical_gaps.p95_usec": {
+            "n": 12,
+            "min": 26.203,
+            "max": 48.321
+          },
+          "physical_gaps.maximum_usec": {
+            "n": 12,
+            "min": 194.686,
+            "max": 271.897
+          }
+        }
+      },
+      {
+        "os": "linux",
+        "scene": "wave512",
+        "recording": "off",
+        "per_case_stat_ranges_ms": {
+          "observed_draw_callback_gaps.p50_usec": {
+            "n": 12,
+            "min": 25.666,
+            "max": 52.785
+          },
+          "observed_draw_callback_gaps.p95_usec": {
+            "n": 12,
+            "min": 27.811,
+            "max": 56.239
+          },
+          "observed_draw_callback_gaps.p99_usec": {
+            "n": 12,
+            "min": 31.098,
+            "max": 59.412
+          },
+          "observed_draw_callback_gaps.maximum_usec": {
+            "n": 12,
+            "min": 35.689,
+            "max": 68.145
+          },
+          "physical_gaps.p95_usec": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "physical_gaps.maximum_usec": {
+            "n": 0,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      {
+        "os": "windows",
+        "scene": "mixed2048",
+        "recording": "on",
+        "per_case_stat_ranges_ms": {
+          "observed_draw_callback_gaps.p50_usec": {
+            "n": 12,
+            "min": 81.591,
+            "max": 127.824
+          },
+          "observed_draw_callback_gaps.p95_usec": {
+            "n": 12,
+            "min": 98.198,
+            "max": 270.735
+          },
+          "observed_draw_callback_gaps.p99_usec": {
+            "n": 12,
+            "min": 145.174,
+            "max": 296.703
+          },
+          "observed_draw_callback_gaps.maximum_usec": {
+            "n": 12,
+            "min": 145.174,
+            "max": 296.703
+          },
+          "physical_gaps.p95_usec": {
+            "n": 12,
+            "min": 61.956,
+            "max": 208.542
+          },
+          "physical_gaps.maximum_usec": {
+            "n": 12,
+            "min": 930.494,
+            "max": 1348.536
+          }
+        }
+      },
+      {
+        "os": "windows",
+        "scene": "mixed2048",
+        "recording": "off",
+        "per_case_stat_ranges_ms": {
+          "observed_draw_callback_gaps.p50_usec": {
+            "n": 12,
+            "min": 80.844,
+            "max": 127.875
+          },
+          "observed_draw_callback_gaps.p95_usec": {
+            "n": 12,
+            "min": 106.268,
+            "max": 167.105
+          },
+          "observed_draw_callback_gaps.p99_usec": {
+            "n": 12,
+            "min": 142.645,
+            "max": 283.328
+          },
+          "observed_draw_callback_gaps.maximum_usec": {
+            "n": 12,
+            "min": 142.645,
+            "max": 283.328
+          },
+          "physical_gaps.p95_usec": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "physical_gaps.maximum_usec": {
+            "n": 0,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      {
+        "os": "windows",
+        "scene": "wave512",
+        "recording": "on",
+        "per_case_stat_ranges_ms": {
+          "observed_draw_callback_gaps.p50_usec": {
+            "n": 12,
+            "min": 77.371,
+            "max": 111.334
+          },
+          "observed_draw_callback_gaps.p95_usec": {
+            "n": 12,
+            "min": 81.301,
+            "max": 121.368
+          },
+          "observed_draw_callback_gaps.p99_usec": {
+            "n": 12,
+            "min": 115.111,
+            "max": 283.456
+          },
+          "observed_draw_callback_gaps.maximum_usec": {
+            "n": 12,
+            "min": 115.111,
+            "max": 283.456
+          },
+          "physical_gaps.p95_usec": {
+            "n": 12,
+            "min": 55.898,
+            "max": 84.486
+          },
+          "physical_gaps.maximum_usec": {
+            "n": 12,
+            "min": 340.74,
+            "max": 688.815
+          }
+        }
+      },
+      {
+        "os": "windows",
+        "scene": "wave512",
+        "recording": "off",
+        "per_case_stat_ranges_ms": {
+          "observed_draw_callback_gaps.p50_usec": {
+            "n": 12,
+            "min": 77.53,
+            "max": 108.746
+          },
+          "observed_draw_callback_gaps.p95_usec": {
+            "n": 12,
+            "min": 81.341,
+            "max": 162.782
+          },
+          "observed_draw_callback_gaps.p99_usec": {
+            "n": 12,
+            "min": 117.487,
+            "max": 280.481
+          },
+          "observed_draw_callback_gaps.maximum_usec": {
+            "n": 12,
+            "min": 117.487,
+            "max": 280.481
+          },
+          "physical_gaps.p95_usec": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "physical_gaps.maximum_usec": {
+            "n": 0,
+            "min": null,
+            "max": null
+          }
+        }
+      }
+    ]
+  },
+  "process_resource_ranges": {
+    "units": "MiB=1048576bytes; CPU mean core equivalents=process CPU seconds / sampled wall seconds.",
+    "scope": "Two whole-process observations per stratum including startup/capture; not aligned to case clocks. PeakRSS/working set, sampledRSS, commit, virtual size and Godot static allocation remain distinct. Native live/peak allocation unavailable. No leak/equivalence/recording-overhead inference.",
+    "rows": [
+      {
+        "os": "linux",
+        "scene": "mixed2048",
+        "recording": "on",
+        "process_peak_rss_mib": {
+          "min": 1389.69140625,
+          "max": 1390.26953125
+        },
+        "sampled_rss_max_mib": {
+          "min": 1389.69140625,
+          "max": 1390.26953125
+        },
+        "godot_static_mib": {
+          "min": 152.93985843658447,
+          "max": 153.95917892456055
+        },
+        "process_seconds": {
+          "min": 37.86347491099997,
+          "max": 46.39751524600001
+        },
+        "cpu_core_equivalents": {
+          "min": 2.053571828512863,
+          "max": 2.5395479604316655
+        },
+        "peak_virtual_mib": {
+          "min": 3990.9765625,
+          "max": 4054.8515625
+        }
+      },
+      {
+        "os": "linux",
+        "scene": "mixed2048",
+        "recording": "off",
+        "process_peak_rss_mib": {
+          "min": 1389.7421875,
+          "max": 1389.90234375
+        },
+        "sampled_rss_max_mib": {
+          "min": 1389.7421875,
+          "max": 1389.90234375
+        },
+        "godot_static_mib": {
+          "min": 152.9218864440918,
+          "max": 153.66472339630127
+        },
+        "process_seconds": {
+          "min": 37.865111367,
+          "max": 38.11772803499997
+        },
+        "cpu_core_equivalents": {
+          "min": 2.5066650079746458,
+          "max": 2.541047114888687
+        },
+        "peak_virtual_mib": {
+          "min": 3910.81640625,
+          "max": 3910.95703125
+        }
+      },
+      {
+        "os": "linux",
+        "scene": "wave512",
+        "recording": "on",
+        "process_peak_rss_mib": {
+          "min": 1139.09375,
+          "max": 1141.44921875
+        },
+        "sampled_rss_max_mib": {
+          "min": 1139.09375,
+          "max": 1141.44921875
+        },
+        "godot_static_mib": {
+          "min": 129.3486795425415,
+          "max": 130.05949211120605
+        },
+        "process_seconds": {
+          "min": 34.83588597299996,
+          "max": 34.84870419699999
+        },
+        "cpu_core_equivalents": {
+          "min": 2.51027825427532,
+          "max": 2.511407296035696
+        },
+        "peak_virtual_mib": {
+          "min": 3671.02734375,
+          "max": 3673.03125
+        }
+      },
+      {
+        "os": "linux",
+        "scene": "wave512",
+        "recording": "off",
+        "process_peak_rss_mib": {
+          "min": 1138.83984375,
+          "max": 1138.90625
+        },
+        "sampled_rss_max_mib": {
+          "min": 1138.83984375,
+          "max": 1138.90625
+        },
+        "godot_static_mib": {
+          "min": 129.27701473236084,
+          "max": 129.97883701324463
+        },
+        "process_seconds": {
+          "min": 34.840179431999985,
+          "max": 34.840531328
+        },
+        "cpu_core_equivalents": {
+          "min": 2.4877295130313932,
+          "max": 2.501847197614653
+        },
+        "peak_virtual_mib": {
+          "min": 3590.99609375,
+          "max": 3591.0234375
+        }
+      },
+      {
+        "os": "windows",
+        "scene": "mixed2048",
+        "recording": "on",
+        "process_peak_rss_mib": {
+          "min": 963.19140625,
+          "max": 965.640625
+        },
+        "sampled_rss_max_mib": {
+          "min": 963.09765625,
+          "max": 965.40625
+        },
+        "godot_static_mib": {
+          "min": 156.87968349456787,
+          "max": 159.97827053070068
+        },
+        "process_seconds": {
+          "min": 96.40600000000006,
+          "max": 99.17200000000003
+        },
+        "cpu_core_equivalents": {
+          "min": 1.8125075817310603,
+          "max": 1.82402164191522
+        },
+        "process_peak_commit_mib": {
+          "min": 1006.6328125,
+          "max": 1006.7421875
+        }
+      },
+      {
+        "os": "windows",
+        "scene": "mixed2048",
+        "recording": "off",
+        "process_peak_rss_mib": {
+          "min": 961.4453125,
+          "max": 967.09765625
+        },
+        "sampled_rss_max_mib": {
+          "min": 955.05859375,
+          "max": 960.34375
+        },
+        "godot_static_mib": {
+          "min": 156.69861602783203,
+          "max": 157.76635551452637
+        },
+        "process_seconds": {
+          "min": 96.68799999999999,
+          "max": 97.89099999999996
+        },
+        "cpu_core_equivalents": {
+          "min": 1.8119398207426376,
+          "max": 1.8473481155752853
+        },
+        "process_peak_commit_mib": {
+          "min": 994.94140625,
+          "max": 998.54296875
+        }
+      },
+      {
+        "os": "windows",
+        "scene": "wave512",
+        "recording": "on",
+        "process_peak_rss_mib": {
+          "min": 751.51171875,
+          "max": 757.24609375
+        },
+        "sampled_rss_max_mib": {
+          "min": 747.43359375,
+          "max": 749.23828125
+        },
+        "godot_static_mib": {
+          "min": 133.28809070587158,
+          "max": 135.0209846496582
+        },
+        "process_seconds": {
+          "min": 91.07799999999997,
+          "max": 91.75
+        },
+        "cpu_core_equivalents": {
+          "min": 1.6770567215786438,
+          "max": 1.694672131147541
+        },
+        "process_peak_commit_mib": {
+          "min": 769,
+          "max": 772.984375
+        }
+      },
+      {
+        "os": "windows",
+        "scene": "wave512",
+        "recording": "off",
+        "process_peak_rss_mib": {
+          "min": 760.0546875,
+          "max": 762.3359375
+        },
+        "sampled_rss_max_mib": {
+          "min": 756.15625,
+          "max": 759.7421875
+        },
+        "godot_static_mib": {
+          "min": 133.2586441040039,
+          "max": 135.1547679901123
+        },
+        "process_seconds": {
+          "min": 92.5630000000001,
+          "max": 95.35900000000004
+        },
+        "cpu_core_equivalents": {
+          "min": 1.6882965802258807,
+          "max": 1.6984910127089716
+        },
+        "process_peak_commit_mib": {
+          "min": 777.12890625,
+          "max": 779.86328125
+        }
+      }
+    ]
+  }
+}
