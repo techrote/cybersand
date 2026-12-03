@@ -1,0 +1,248 @@
+name: Workbench session reliability qualification
+
+# Sequential jobs keep this Draft/HOLD mission to one dedicated runner.
+on:
+  push:
+    branches: [maintenance/workbench-session-reliability-001]
+    paths:
+      - '.github/workflows/workbench-session-reliability.yml'
+      - 'godot/scripts/feature_launcher.gd'
+      - 'godot/scripts/feature_navigation.gd'
+      - 'godot/scripts/shared_workbench.gd'
+      - 'godot/scripts/workbench_engine_lab.gd'
+      - 'godot/scripts/workbench_worker_preferences.gd'
+      - 'godot/tests/test_workbench_session_*.gd'
+      - 'godot/tests/test_workbench_navigation_status.gd'
+      - 'godot/tests/test_workbench_engine_lab_session*.gd'
+      - 'tools/ci/*workbench_session*'
+      - 'tools/*workbench_session*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: workbench-sessions-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+
+jobs:
+  linux:
+    name: Linux ordinary sessions with Compatibility rendering
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+      GALLIVM_PERF: nopt
+    steps:
+      - name: Check out exact maintenance source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate apparatus and retrieve unchanged Linux runtimes
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-commit.txt
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m unittest discover -s tools/ci -p 'test*workbench_session*.py'
+          python3 -m unittest discover -s tools/ci -p test_bounded_campaign_process.py
+          git lfs install --local
+          git lfs pull --include='godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so,godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+      - name: Authenticate pinned Godot and prepare display
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          allowance="$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)"
+          timeout "$allowance" curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 --retry-max-time "$allowance" \
+            --output "$RUNNER_TEMP/godot.zip" \
+            'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -tq "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          executable="$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          chmod +x "$executable"
+          test "$("$executable" --version)" = '4.7.stable.official.5b4e0cb0f'
+          echo "GODOT_EXE=$executable" >> "$GITHUB_ENV"
+          sha256sum "$RUNNER_TEMP/godot.zip" "$executable" > evidence/engine.sha256
+          bash tools/ci/prepare_linux_display.sh
+      - name: Execute three fixed complete session matrices
+        run: |
+          set -euo pipefail
+          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' \
+            python3 tools/ci/run_workbench_sessions.py --godot "$GODOT_EXE" \
+              --graphical --repeat 3 --output evidence/linux-sessions
+          python3 tools/ci/verify_workbench_sessions.py evidence/linux-sessions \
+            --source "$GITHUB_SHA" --tree "$(git rev-parse 'HEAD^{tree}')" --platform linux --graphical
+      - name: Preserve every original Linux outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: workbench-sessions-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  windows:
+    name: Windows ordinary sessions and portable evaluator
+    needs: linux
+    if: always()
+    runs-on: windows-2022
+    timeout-minutes: 90
+    outputs:
+      artifact_id: ${{ steps.package-upload.outputs.artifact-id }}
+      archive_sha256: ${{ steps.package-identity.outputs.archive_sha256 }}
+      manifest_sha256: ${{ steps.package-identity.outputs.manifest_sha256 }}
+    steps:
+    - name: Check out the same maintenance source
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Validate apparatus and retrieve unchanged Windows runtimes
+      shell: pwsh
+      run: |
+        New-Item -ItemType Directory -Force evidence | Out-Null
+        git rev-parse HEAD | Set-Content evidence/source-commit.txt
+        python tools/ci/check_ci_provider_policy.py
+        if ($LASTEXITCODE -ne 0) { throw 'CI provider policy failed' }
+        git lfs install --local
+        if ($LASTEXITCODE -ne 0) { throw 'LFS setup failed' }
+        git lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+        if ($LASTEXITCODE -ne 0) { throw 'Retained runtime download failed' }
+        @'
+        import json, pathlib, sys
+        sys.path.insert(0, 'tools/ci')
+        from run_windows_godot_regressions import verify_retained_runtime
+        result = verify_retained_runtime(pathlib.Path.cwd())
+        pathlib.Path('evidence/retained-runtime.json').write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
+        '@ | python -
+        if ($LASTEXITCODE -ne 0) { throw 'Source-matched retained runtime verification failed' }
+
+        python -m unittest discover -s tools/ci -p 'test*workbench_session*.py'
+        if ($LASTEXITCODE -ne 0) { throw 'Session apparatus tests failed' }
+        python -m unittest discover -s tools/ci -p test_bounded_campaign_process.py
+        if ($LASTEXITCODE -ne 0) { throw 'Existing process ownership tests failed' }
+    - name: Authenticate pinned Godot and portable Windows dependencies
+      shell: pwsh
+      run: |
+        $archive = Join-Path $env:RUNNER_TEMP 'godot-windows.zip'
+        curl.exe --fail --location --retry 2 --connect-timeout 20 --max-time 300 --output $archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned Godot download failed' }
+        $env:WBS_GODOT_ARCHIVE = $archive
+        @'
+        import json, os, pathlib, sys
+        sys.path.insert(0, 'tools/ci')
+        from run_windows_godot_regressions import prepare_godot
+        executable, record = prepare_godot(pathlib.Path(os.environ['WBS_GODOT_ARCHIVE']))
+        pathlib.Path('evidence/godot-archive.json').write_text(json.dumps(record, indent=2)+'\n', encoding='utf-8')
+        with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
+            stream.write('GODOT_EXE='+str(executable)+'\nWINDOWS_DEPENDENCIES='+str(executable.parent)+'\n')
+        '@ | python -
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned Godot archive/version verification failed' }
+        $dependencies = Join-Path $env:RUNNER_TEMP 'godot-windows'
+        foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+          curl.exe --fail --location --retry 2 --connect-timeout 20 --max-time 120 --output (Join-Path $dependencies "Godot-$name") "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned Godot notice download failed' }
+        }
+        $runtimeLicense = Join-Path $dependencies 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+        $developerLicense = Join-Path $dependencies 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+        curl.exe --fail --location --retry 2 --connect-timeout 20 --max-time 120 --output $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+        if ($LASTEXITCODE -ne 0) { throw 'Microsoft runtime notice download failed' }
+        curl.exe --fail --location --retry 2 --connect-timeout 20 --max-time 120 --output $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+        if ($LASTEXITCODE -ne 0) { throw 'Microsoft redistribution notice download failed' }
+        $vc = Join-Path $env:RUNNER_TEMP 'session-vc-runtime'
+        & tools/ci/stage_windows_vc_runtime.ps1 -Output $vc -License $runtimeLicense -DeveloperLicense $developerLicense
+        if ($LASTEXITCODE -ne 0) { throw 'Portable VC runtime staging failed' }
+        Copy-Item (Join-Path $vc 'vcruntime140.dll') $dependencies
+        Copy-Item (Join-Path $vc 'vc-runtime-provenance.json') $dependencies
+    - name: Execute three fixed complete Windows session matrices
+      shell: pwsh
+      run: |
+        python tools/ci/run_workbench_sessions.py --godot $env:GODOT_EXE --graphical --repeat 3 --output evidence/windows-sessions
+        if ($LASTEXITCODE -ne 0) { throw 'Windows sessions did not qualify; original outcomes retained' }
+        $tree = git rev-parse 'HEAD^{tree}'
+        if ($LASTEXITCODE -ne 0) { throw 'Source tree identity failed' }
+        python tools/ci/verify_workbench_sessions.py evidence/windows-sessions --source $env:GITHUB_SHA --tree $tree --platform win32 --graphical
+        if ($LASTEXITCODE -ne 0) { throw 'Independent Windows receipt replay failed' }
+    - name: Build source-bound portable Workbench
+      if: needs.linux.result == 'success'
+      shell: pwsh
+      run: |
+        python tools/package_workbench_sessions.py build --dependencies $env:WINDOWS_DEPENDENCIES --qualification evidence/windows-sessions --output build/session-evaluator --archive build/CyberSand-Workbench-Sessions-Windows.zip
+        if ($LASTEXITCODE -ne 0) { throw 'Portable package construction failed' }
+    - name: Bind archive and manifest identities for independent download
+      if: needs.linux.result == 'success'
+      shell: pwsh
+      run: |
+        $archive = (Get-FileHash build/CyberSand-Workbench-Sessions-Windows.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+        $manifest = (Get-FileHash build/session-evaluator/evaluation-manifest.json -Algorithm SHA256).Hash.ToLowerInvariant()
+        "archive_sha256=$archive" | Out-File -Append -FilePath $env:GITHUB_OUTPUT
+        "manifest_sha256=$manifest" | Out-File -Append -FilePath $env:GITHUB_OUTPUT
+      id: package-identity
+    - name: Retain the actual evaluator archive
+      if: needs.linux.result == 'success'
+      id: package-upload
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: workbench-sessions-evaluator-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          build/CyberSand-Workbench-Sessions-Windows.zip
+          build/CyberSand-Workbench-Sessions-Windows.receipt.json
+        if-no-files-found: error
+        retention-days: 30
+    - name: Preserve every original Windows outcome
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: workbench-sessions-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        if-no-files-found: error
+        retention-days: 30
+
+  verify-delivery:
+    name: Downloaded archive and actual shipped Windows launcher
+    needs: windows
+    if: needs.windows.result == 'success' && needs.windows.outputs.artifact_id != ''
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+    - name: Check out verifier from the same source
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Download the exact produced artifact from this attempt
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: ${{ needs.windows.outputs.artifact_id }}
+        path: downloaded
+        merge-multiple: true
+    - name: Authenticate fresh extraction and run the shipped launcher
+      shell: pwsh
+      env:
+        EXPECTED_ARCHIVE_SHA256: ${{ needs.windows.outputs.archive_sha256 }}
+        EXPECTED_MANIFEST_SHA256: ${{ needs.windows.outputs.manifest_sha256 }}
+      run: |
+        New-Item -ItemType Directory -Force evidence | Out-Null
+        $package = Join-Path $env:RUNNER_TEMP 'Workbench session evaluation'
+        $unrelated = Join-Path $env:RUNNER_TEMP 'unrelated working directory'
+        New-Item -ItemType Directory -Force $unrelated | Out-Null
+        python tools/package_workbench_sessions.py extract --archive downloaded/CyberSand-Workbench-Sessions-Windows.zip --sha256 $env:EXPECTED_ARCHIVE_SHA256 --manifest-sha256 $env:EXPECTED_MANIFEST_SHA256 --output $package
+        if ($LASTEXITCODE -ne 0) { throw 'Downloaded archive or pristine extracted inventory differs' }
+        python tools/ci/verify_workbench_session_launcher.py --package $package --output evidence/delivered-launcher --working-directory $unrelated
+        if ($LASTEXITCODE -ne 0) { throw 'Actual shipped launcher did not qualify' }
+        python tools/package_workbench_sessions.py verify $package
+        if ($LASTEXITCODE -ne 0) { throw 'Delivered package inputs changed during execution' }
+    - name: Preserve independent delivery evidence
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: workbench-sessions-delivery-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        if-no-files-found: error
+        retention-days: 30

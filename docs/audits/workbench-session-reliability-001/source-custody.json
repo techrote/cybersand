@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+  "base_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+  "branch": "maintenance/workbench-session-reliability-001",
+  "pr": "https://github.com/techrote/cybersand/pull/879",
+  "scope": "Ordinary Workbench application maintenance; runtime and dependency implementations unchanged.",
+  "publication_method": "Connected GitHub API. Shell git push lacked credentials. Each published tree equals its independently attributed local source tree.",
+  "initial_publication": [
+    {
+      "local": "ffe9bd0b194a7ba71fea9f15c0959da647ef12e7",
+      "remote": "51a5e22a829509c1cd9b1e7a5847f0dee34a8f05",
+      "tree": "f179761e20ec8ef3beb0cf956ceb6bd6cd7859da"
+    },
+    {
+      "local": "c78fb55b5f290ae30265e5fb9d0a463a26c5feb4",
+      "remote": "bb6b1bda58d1eed55f6d93b46b5384b9a614e933",
+      "tree": "4ca27d64d0ee95514e958dc88e0dfa0e8c6c3a0b"
+    },
+    {
+      "local": "0e379c5e4e23ca2d834976593a3cddf3c70fbaac",
+      "remote": "4bf30c4058fdddeda9d7b6c8710dc30c828628ee",
+      "tree": "206f13f925f086e01a70b222a309e596a496a49e"
+    },
+    {
+      "local": "753747330289de9d7c91327757de084bebdc8c8a",
+      "remote": "87841031610fc3cbb1d7d2d9b524528616f5a33b",
+      "tree": "b3a547c0799291da128d9097fdbe28bbb69fede3"
+    },
+    {
+      "local": "d7c01a6dc9a2e8fe66b1da508a26988ee35b8e0b",
+      "remote": "9c42c6e31e5a3aa6aa3d03b6cc5b5234e5f817f4",
+      "tree": "e4e2d0498a108312b2543f2da950244d76438e17"
+    },
+    {
+      "local": "5dd7f45adb7955e03be1b89b0d7ed839d180bb27",
+      "remote": "728ead0665a0cb89726603875ed67f4e1c38f2ef",
+      "tree": "fa45e9234a5143f167c16f4363ac41ead36e1231"
+    }
+  ],
+  "runtime_custody": "Every actual campaign must validate exact engine, native and Rapier binary hashes plus retained native source inputs; see source-specific session receipts.",
+  "physical_owner_acceptance": false
+}
