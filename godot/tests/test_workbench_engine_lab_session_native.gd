@@ -35,6 +35,72 @@ func _workbench_ready() -> bool:
 func _launcher_ready() -> bool:
 	return current_scene != null and current_scene.scene_file_path == "res://feature_launcher.tscn"
 
+func _same_identity(observed: Dictionary, expected: Dictionary) -> bool:
+	if observed.size() != expected.size(): return false
+	for key: String in expected:
+		if int(observed.get(key,-1)) != int(expected[key]): return false
+	return true
+
+func _observe_capture_exit(lab: Window, result: Dictionary) -> void:
+	# Node.tree_exiting follows the script's _exit_tree while the node is still
+	# valid. Copy values here; retain no retired Workbench or Lab in evidence.
+	result.exit_callbacks = int(result.exit_callbacks) + 1
+	result.capturing_after_exit = lab._capturing
+	result.timer_present_after_exit = lab._capture_timer != null
+	result.owner_empty_after_exit = lab._capture_owner.is_empty()
+	result.counters_empty_after_exit = lab._capture_before.is_empty()
+	result.polling_after_exit = lab.is_processing()
+	var parsed: Variant = JSON.parse_string(lab._output.text) if is_instance_valid(lab._output) else null
+	result.report = parsed if parsed is Dictionary else {}
+
+func _observe_successor_after_cancel(host: Control, lab: Window, retired: Dictionary) -> void:
+	check(not lab._capturing and lab._capture_timer == null and lab._capture_owner.is_empty(),
+		"reopened native session starts without the cancelled request or its Timer")
+	if not check(host.shared_workbench.toggle_pause() and not host.paused,
+			"ordinary Play starts the reopened native session independently"):
+		return
+	lab.start_benchmark(false)
+	if not check(lab._capturing,"reopened native session admits its own measurement"):
+		return
+	var request: int = lab._capture_serial
+	var owner: Dictionary = lab._capture_owner.duplicate(true)
+	check(owner == lab._session_identity() and int(owner.host) != int(retired.owner.host),
+		"successor measurement belongs to its new host even with session-local request numbers")
+	# A complete new ten-second interval also passes the retired Timer's old
+	# deadline, without manually firing a callback or changing either Timer.
+	if not check(await _until(func() -> bool: return not lab._capturing),
+			"successor request completes naturally across the retired request's old deadline"):
+		lab.cancel_capture("Reopened session fixture reached its ordinary watchdog.")
+		return
+	var parsed: Variant = JSON.parse_string(lab._output.text)
+	var display: Dictionary = parsed if parsed is Dictionary else {}
+	var path: String = str(display.get("path",""))
+	var report: Dictionary = {}
+	if check(not path.is_empty() and FileAccess.file_exists(path),
+			"successor measurement writes its declared native report"):
+		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if saved is Dictionary: report = saved
+	check(display.get("capture_status","") == "completed" \
+		and int(display.get("capture_request",-1)) == request \
+		and report.get("capture_status","") == "completed" \
+		and int(report.get("capture_request",-1)) == request \
+		and _same_identity(report.get("session_identity",{}),owner),
+		"successor result carries only its admitted request and owner")
+	check(float(report.get("elapsed_seconds",0.0)) >= EngineLab.BENCH_SECONDS-0.25 \
+		and int(report.get("counts",{}).get("native_ticks",0)) > 0,
+		"successor observes its full native interval instead of an obsolete early completion")
+	check(int(retired.timeout_deliveries) == 0 \
+		and Time.get_ticks_usec()-int(retired.started_usec) >= int(EngineLab.BENCH_SECONDS*1000000.0),
+		"cancelled Timer delivers no completion across its original deadline")
+	check(current_scene == host and lab._session_identity() == owner \
+		and Engine.max_fps == 71 and Engine.physics_ticks_per_second == 73,
+		"retired request cannot alter the reopened owner or its inherited clock settings")
+	observations.append({"phase":"successor_after_cancelled_capture", "request":request,
+		"owner":owner, "retired_timeout_deliveries":int(retired.timeout_deliveries),
+		"retired_elapsed_usec":Time.get_ticks_usec()-int(retired.started_usec),
+		"report_path":path, "report_sha256":FileAccess.get_sha256(path) if not path.is_empty() else "",
+		"display":display, "report":report})
+
 func _complete_uninterrupted_benchmark(host: Control, lab: Window) -> void:
 	if not check(host.shared_workbench.toggle_pause() and not host.paused,
 			"ordinary Play resumes the same native session for a complete measurement"):
@@ -152,13 +218,44 @@ func _run() -> void:
 			"ordinary Pause stops the measured activity")
 		await process_frame
 		await process_frame
+		var pause_observation := {"phase":"ordinary_pause_cancel", "capturing":lab._capturing,
+			"status":lab._status.text, "timer_present":lab._capture_timer != null,
+			"result":JSON.parse_string(lab._output.text)}
+		observations.append(pause_observation)
+		print("ENGINE_LAB_SESSION_NATIVE_OBSERVATION ",JSON.stringify(pause_observation))
 		check(not lab._capturing and "cancelled" in lab._status.text.to_lower(),
 			"ordinary pause cancels the measurement without a mixed report")
 		await _complete_uninterrupted_benchmark(host, lab)
+		lab.start_benchmark(false)
+		var retired := {"phase":"active_capture_exit", "request":lab._capture_serial,
+			"owner":lab._capture_owner.duplicate(true), "started_usec":Time.get_ticks_usec(),
+			"timeout_deliveries":0, "exit_callbacks":0}
+		var retired_timer: WeakRef
+		if check(lab._capturing and lab._capture_timer != null,
+				"first native session admits a separate active capture before F2"):
+			retired_timer = weakref(lab._capture_timer)
+			lab._capture_timer.timeout.connect(func() -> void:
+				retired.timeout_deliveries = int(retired.timeout_deliveries) + 1)
+			lab.tree_exiting.connect(_observe_capture_exit.bind(lab,retired),CONNECT_ONE_SHOT)
 		started = Time.get_ticks_usec()
 		root.get_node("FeatureNavigation").return_to_launcher()
 		if check(await _until(_launcher_ready), "ordinary F2 route returns to launcher"):
 			await process_frame
+			var cancelled: Dictionary = retired.get("report",{})
+			check(int(retired.exit_callbacks) == 1 and cancelled.get("capture_status","") == "cancelled" \
+				and cancelled.get("reason","") == "Workbench session closed." \
+				and int(cancelled.get("capture_request",-1)) == int(retired.request) \
+				and _same_identity(cancelled.get("session_identity",{}),retired.owner),
+				"ordinary F2 records cancellation of the exact active native request once")
+			check(not bool(retired.get("capturing_after_exit",true)) \
+				and not bool(retired.get("timer_present_after_exit",true)) \
+				and bool(retired.get("owner_empty_after_exit",false)) \
+				and bool(retired.get("counters_empty_after_exit",false)) \
+				and not bool(retired.get("polling_after_exit",true)),
+				"normal Lab exit releases request state and polling before the launcher resumes")
+			check(retired_timer != null and retired_timer.get_ref() == null,
+				"normal scene retirement destroys the cancelled request Timer")
+			observations.append(retired.duplicate(true))
 			check(Engine.max_fps == 71 and Engine.physics_ticks_per_second == 73,
 				"scene exit restores the observed entry clock settings")
 			if DisplayServer.get_name() != "headless":
@@ -176,6 +273,8 @@ func _run() -> void:
 					"successor session inherits entry settings rather than retired experiments")
 				observations.append({"phase":"second_workbench_ready", "elapsed_usec":Time.get_ticks_usec()-started,
 					"host":next_host.get_instance_id(), "world_generation":int(next_host.latest_snapshot.render_world_generation)})
+				if not retired.owner.is_empty():
+					await _observe_successor_after_cancel(next_host,next_lab,retired)
 				root.get_node("FeatureNavigation").return_to_launcher()
 				check(await _until(_launcher_ready), "second session returns normally")
 	# Restore test-owned globals only after the live application owner is retired.
