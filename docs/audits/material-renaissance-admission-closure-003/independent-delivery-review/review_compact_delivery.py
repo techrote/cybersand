@@ -20,10 +20,32 @@ import zipfile
 from review_downloaded_delivery import load_publication, process_pair, read, require, runtime, sha, unique, unpack, write
 
 
+def consumer_job(spec):
+    """Bind the selected actual terminal job, not just an artifact suffix."""
+    job = spec.get("consumer_job", {})
+    roles = {
+        "Compact evaluator independently relocated Windows execution": "material-closure-003-compact-relocated",
+        "Compact evaluator independently downloaded Windows execution": "material-closure-003-compact-independent",
+    }
+    require(job.get("name") in roles and job.get("run_id") == spec["run_id"] and
+            job.get("run_attempt") == spec["run_attempt"] and job.get("head_sha") == spec["source_commit"] and
+            job.get("status") == "completed" and job.get("conclusion") == "success",
+            "The actual selected compact Windows consumer job did not pass for this source/attempt")
+    steps = [row for row in job.get("steps", []) if row.get("name") ==
+             "Execute actual shipped compact launcher and complete application population"]
+    require(len(steps) == 1 and steps[0].get("status") == "completed" and
+            steps[0].get("conclusion") == "success", "The actual complete compact application step did not pass")
+    expected = roles[job["name"]] + "-{}-{}-{}".format(spec["source_commit"], spec["run_id"], spec["run_attempt"])
+    require(spec["artifacts"]["consumer"]["metadata"].get("name") == expected,
+            "The actual compact consumer artifact belongs to the other route or source/attempt")
+    return job
+
+
 def review(root, spec, output):
     require(not output.exists(), "Choose a fresh independent compact review directory")
     require(spec.get("platform") == "windows" and set(spec.get("artifacts", {})) ==
             {"runtime", "package", "consumer"}, "Windows runtime, actual compact package and consumer are required")
+    job = consumer_job(spec)
     output.mkdir(parents=True)
     report = {"schema": "cybersand.material-closure.independent-compact-byte-review.v1",
               "observed_utc": datetime.now(timezone.utc).isoformat(), "status": "running",
@@ -31,6 +53,7 @@ def review(root, spec, output):
               "reviewer_sha256": sha(Path(__file__)),
               "artifact_reader_sha256": sha(Path(__file__).with_name("review_downloaded_delivery.py")),
               "artifacts": {}, "checks": [], "new_target_execution": False,
+              "original_consumer_job": job,
               "runtime_publication_performed": False, "physical_owner_acceptance": False,
               "disposition": "Draft/HOLD"}
     try:
