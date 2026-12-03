@@ -1,0 +1,117 @@
+name: Mainline convergence exact Windows shard retry
+on:
+  push:
+    branches: [qualification/mainline-convergence-002-shard7-retry]
+    paths: ['.github/mainline-windows-shard7-retry-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mainline-windows-shard7-retry-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+  APPLICATION_SOURCE: 6639cedf0ba6c357d871d0be56aaf5a8982a2f47
+  GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+jobs:
+  exact-shard7:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/mainline-convergence-002-shard7-retry'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Authenticate original immutable producer and failed execution
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/mainline_convergence/retry_windows_shard7.py
+          python tools/ci/check_ci_provider_policy.py
+          python tools/mainline_convergence/retry_windows_shard7.py admit --workflow-sha "$GITHUB_SHA" --output build/retry-custody.json
+      - name: Check out original application source separately
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6639cedf0ba6c357d871d0be56aaf5a8982a2f47
+          path: source
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Download exact original archives by immutable artifact ID
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python tools/mainline_convergence/retry_windows_shard7.py download --workflow-sha "$GITHUB_SHA" --output build/retry-downloads.json
+      - name: Verify exact original plan failure runtime and application inputs
+        run: |
+          set -euo pipefail
+          python tools/mainline_convergence/retry_windows_shard7.py prepare --root source --workflow-sha "$GITHUB_SHA" --output build/retry-plan.json
+          python source/tools/ci/lfs_runtime_artifact.py install --root source \
+            --expected-source "$APPLICATION_SOURCE" --run-id 47027779666 --attempt 1 \
+            --artifact build/original/rapier --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/retry/acquisition/install.json
+          python source/tools/ci/native_candidate_identity.py build/original/native
+          cp build/original/native/cybersand_native.windows.x86_64.dll source/godot/addons/cybersand_native/bin/
+      - name: Retain original shard7 execution harness checks
+        timeout-minutes: 10
+        working-directory: source
+        run: |
+          set -euo pipefail
+          python tools/ci/test_godot_regression_sharding.py
+          python tools/ci/test_windows_godot_regressions.py
+          python tools/ci/test_native_candidate_identity.py
+          python tools/ci/test_lfs_runtime_artifact.py
+          python tools/ci/test_godot_timeout_diagnostics.py
+          python tools/ci/test_godot_process_monitor.py
+          python tools/ci/test_physical_progress_watchdog.py
+          python tools/ci/test_physical_stress.py
+          python tools/ci/test_rapier_candidate_identity.py
+          python tools/ci/test_rapier_pair.py
+          python tools/ci/test_rapier_same_host.py
+      - name: Download unchanged official engine archive
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+      - name: Execute the complete original sixteen-case shard with unchanged limits
+        timeout-minutes: 280
+        run: |
+          set -euo pipefail
+          python source/tools/ci/run_windows_godot_regressions.py \
+            --native-candidate build/original/native --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source-sha "$APPLICATION_SOURCE" --output build/retry --shard-count 34 --shard-index 7
+      - name: Preserve original synchronous-stall watchdog proof
+        timeout-minutes: 5
+        working-directory: source
+        run: |
+          set -euo pipefail
+          python tools/ci/test_physical_internal_watchdog.py --godot "$RUNNER_TEMP/godot-windows/Godot_v4.7-stable_win64_console.exe"
+      - name: Independently bind completed retry to exact original source and case inventory
+        run: |
+          set -euo pipefail
+          python tools/mainline_convergence/retry_windows_shard7.py result --root source --workflow-sha "$GITHUB_SHA" --results build/retry --output build/retry-result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-windows-shard7-retry-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/retry-custody.json
+            build/retry-plan.json
+            build/retry-downloads.json
+            build/retry-result.json
+            build/retry/
+            build/original/failure/
+            build/original/plan/
+          if-no-files-found: error
+          retention-days: 90
