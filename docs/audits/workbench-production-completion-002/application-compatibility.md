@@ -86,3 +86,32 @@ native Undo/Redo and connected three-/five-stage recipes.
 The complete populations run separately on Linux and Windows and again from the
 downloaded Windows installation. Hosted observations do not establish physical
 display scaling, human input feel or artistic preference.
+
+
+## Follow-on source review before the corrective candidate
+
+Accepted main was rechecked as
+`7b991938a2b66e3d82e062873eac654eada02282`
+before Q4 preparation. Session reliability #879 is now frozen at
+`2d12b471d28ef473c22a791f070fa128dd3f0316`.
+Compared with the previously reviewed `abed743f898a41c9c7c912efae9bb38010bf3ffe`,
+its eleven commits change two application files: the shared Instance picker
+restores the admitted selection after refusal, and Engine Lab keeps a bounded
+action result separate from live counters. No Main or worker source changes in
+that interval. Those fixes remain owned by #879; they are not duplicated here.
+
+The present response-retirement repair concerns Main's physical observation
+ownership and the worker's copied retirement receipt. It does not alter
+navigation, Engine Lab timers or saved worker settings. The existing context
+capture feedback correction remains in the Paint owner.
+
+Mainline convergence #878 at
+`0451766d23443672800745337ff701d35cc2e523`
+still has the old response-retirement block clearing prepared identity
+(worker blob `c9e02d6fc612ea94abbdd4653d772351b2b06762`)
+and the native serial-advance check rejecting a repeated observation
+(parser blob `7a26be1a2a47f3880992d0ff86c7e6e82d86f829`).
+Its Main publication function retains the actual physical-owner packer.
+The later narrow port must preserve its newer wait/admission work while keeping
+this repair's owner and lifecycle fences. This source review does not qualify
+either combined programme or authorize runtime publication.
