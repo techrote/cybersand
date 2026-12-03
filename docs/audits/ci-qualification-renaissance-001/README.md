@@ -1,5 +1,11 @@
 # CI-QUALIFICATION-RENAISSANCE-001
 
+## Completed outcome — exact frozen source
+
+The final observed results are in [FINAL-QUALIFICATION-REVIEW.md](FINAL-QUALIFICATION-REVIEW.md), [final-qualification-register.json](final-qualification-register.json), and [FINAL-INTEGRATION-HANDOVER.md](FINAL-INTEGRATION-HANDOVER.md). All six registered ordinary qualification workflows completed successfully at frozen source `ef21476c230d19fe900cec103e13ecbc981e5f1a`, tree `872a12562e6bbe7749a3e180b9ad407815046397`. Component benefits are measured; no whole-workflow speedup is claimed. The cumulative disposition remains Draft/HOLD.
+
+The original pre-execution registration and intermediate observations below retain their historical meaning. Later outcomes and explicitly supplemented diagnostic evidence do not overwrite original failures. Three independently reviewable donor branches are linked in the final handover; their different source identities require applicable fresh qualification before admission.
+
 **Disposition: Draft/HOLD.** This is a CI-only candidate based on accepted main
 `7b991938a2b66e3d82e062873eac654eada02282`. It imports no application feature,
 changes no production runtime pointer and grants no physical owner acceptance.

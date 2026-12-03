@@ -305,5 +305,30 @@
     "pull_request_draft": true,
     "pull_request_merged": false,
     "evidence_branch_non_docs_equal_frozen": true
-  }
+  },
+  "durable_evidence_checkpoints": [
+    {
+      "name": "cybersand-ci-renaissance-original-evidence-checkpoint-001.tar.gz",
+      "bytes": 73329909,
+      "sha256": "90e5a17b88e03047c669c8da8fa4f4e95ecc67fac9400f450fbdb48211f7b92f",
+      "library_file_id": "libfile_dd8a717123088191b37db3df8fd38125"
+    },
+    {
+      "name": "cybersand-ci-renaissance-original-evidence-checkpoint-002.tar.gz",
+      "bytes": 65263402,
+      "sha256": "60723789aac4ed8d49e5bacc9f746f3f6b2d9b5e69744bf1be59d871f1655ba5",
+      "library_file_id": "libfile_03d2556408448191a6f2012e82159701"
+    },
+    {
+      "name": "ci-qualification-renaissance-001-checkpoint-003-late-originals.zip",
+      "bytes": 27626688,
+      "sha256": "29b225e72ebcc9b244b4ec98820129c529a23bd65c1502f6a1467d51e2d29289",
+      "entries": 23,
+      "library_file_id": "libfile_18fa54fdc1d481918f408116f1876424",
+      "version": 0,
+      "scope": "Exact original Windows dependency and final-analysis ZIPs; failed/corrected original readback logs and API snapshots; explicitly separate immutable-source supplement and derived reviews",
+      "original_zip_crc_verified": true,
+      "bundle_crc_verified": true
+    }
+  ]
 }
