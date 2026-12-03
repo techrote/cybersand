@@ -19,6 +19,13 @@ The principal's identical-tree public source is
 the responsibility of the cumulative integration register; these native
 observations do not qualify an arbitrary later source or binary.
 
+The [additional executed observations](additional-observations.md) preserve the
+subsequent complete original largest-world ABBA, the actual hosted AMD ordinary
+retention failure, the historical early-cut causal control, and a rejected
+ordinary dispatch experiment. The selected `5eb` source remains **HOLD for
+corrective engineering** after that registered ordinary-material failure;
+the positive local botanical results do not override it.
+
 The [evidence manifest](evidence/manifest.json) authenticates compact archives
 containing original reports, raw observations, build receipts, complete native
 input hashes, apparatus, and source overrides wherever a development snapshot

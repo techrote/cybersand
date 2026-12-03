@@ -1,0 +1,49 @@
+{
+  "schema": "cybersand.material-renaissance-convergence-002.performance-evidence.v1",
+  "selected_native_source": "5eb18cb3c217a26fe336eb7ccbedc5b1422faa50",
+  "selected_native_inputs_sha256": "56ac634cc0a128fe46f0120df025edd55c8645f0128d34d0c9da9e1b0140b183",
+  "public_identical_tree_source_reported_by_principal": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+  "scope": "Closed source-bound additional observations: selected 5eb original largest ABBA; actual hosted AMD ordinary retention failure; preserved historical early-cut causal control; rejected explicit ordinary-return source and its exact/performance evidence. No new admission or owner acceptance inferred.",
+  "archives": [
+    {
+      "path": "selected-largest-completed.tar.gz",
+      "bytes": 1823,
+      "sha256": "0fa53602cc97055bbce90a598397c4e690df4bdad6c637e18f46c06fc497fcbf",
+      "files": 35,
+      "scope": "Four original full8192x1024/w1 windows,32768ticks,600native-second budget, exact per-tick work and intermediate census; shared local Intel scope.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "selected-amd-retention-failed.tar.gz",
+      "bytes": 1043,
+      "sha256": "60bdc45f5294625a473f8f8fa55a00ecdca0d90ba990f67609f645ee99b1d253",
+      "files": 12,
+      "scope": "Authenticated a569 hosted AMD original ordinary retention campaign:108 fresh processes/24 groups, active_liquids1024/w4 failed95 percent gate at94.7906 percent; raw tails and producer attempt preserved.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "historical-early-cut.tar.gz",
+      "bytes": 1324,
+      "sha256": "069af65d58d6ec4682cf84c61e251fac160c666911d1c601dec6fafacab7eb24",
+      "files": 18,
+      "scope": "Original8192 rested-cut remains failed; historical literal MegafloraII native input/8191-prefix work/census proof, distinct later registered successful cut. No semantic assertion waiver.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "rejected-ordinary-return.tar.gz",
+      "bytes": 44189,
+      "sha256": "64582cd0e2e179a065dfc4fe04a75ab9de6ad1c1e24007aed235e0820343820a",
+      "files": 2603,
+      "scope": "Inactive8fc/cdc early-return prototype; complete source-bound40/60 triple-oracle PASS and exact independent-source manifests, but adverse local ordinary liquidity retention caused rejection.",
+      "requires": "raw-payloads.tar.gz"
+    }
+  ],
+  "prior_evidence_manifest_sha256": "e4a35c1dce19295a6b05f0047847e85f19f2bba663865933fd1a67ffa9132eb6",
+  "payload_archive": {
+    "path": "raw-payloads.tar.gz",
+    "bytes": 8777683,
+    "sha256": "8e60c9331e29a46bd8e6cba2f4ea185590d1558ee9d0d12e34adf0497e975ee1",
+    "unique_files": 488,
+    "uncompressed_file_bytes": 13361045
+  }
+}
