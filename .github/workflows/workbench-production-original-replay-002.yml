@@ -1,0 +1,136 @@
+name: Workbench Q5 original artifact replay
+on:
+  push:
+    branches: [qualification/workbench-production-original-replay-002]
+    paths: [.github/qualification/workbench-production-original-replay-002.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: workbench-original-replay-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  QUALIFIED_SOURCE: d22128df5ee785d6b08e5515467a26228d8b7da1
+jobs:
+  original-artifact-replay:
+    name: Original Windows evidence replay without application execution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      WPC_WORK: ${{ runner.temp }}/wpc002-original-replay
+      WPC_REPORT: ${{ runner.temp }}/wpc002-original-replay-report
+      WPC_PACKAGE: ${{ runner.temp }}/wpc002-original-replay/Fresh evaluator extraction with spaces/CyberSand-Workbench-Production-002-Windows
+    steps:
+      - name: Check out the exact audit dispatcher
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: audit-tools
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            .github
+            tools/wb_production
+      - name: Check out frozen Q5 source and declared runtime inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d22128df5ee785d6b08e5515467a26228d8b7da1
+          path: candidate
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            .github
+            godot
+            native
+            tools
+            third_party/patches
+            docs/operations
+            examples
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate the literal host route and audit-only Python sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          python candidate/tools/ci/check_ci_provider_policy.py --root audit-tools
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          for name in ('replay_q5_original_artifacts.py', 'audit_q5_package_original.py'):
+              path = Path('audit-tools/tools/wb_production') / name
+              ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+              print('AUDIT_PYTHON_PARSED ' + str(path))
+          PY
+      - name: Authenticate original artifact IDs and prepare exact read-only inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python audit-tools/tools/wb_production/replay_q5_original_artifacts.py prepare \
+            --request audit-tools/.github/qualification/workbench-production-original-replay-002.json \
+            --source-checkout candidate --audit-commit "$GITHUB_SHA" \
+            --work-root "$WPC_WORK" --output "$WPC_REPORT"
+      - name: Recheck original package source runtime launcher and static imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          python audit-tools/tools/wb_production/audit_q5_package_original.py \
+            --source-checkout candidate --producer-directory "$WPC_WORK/producer" \
+            --package-root "$WPC_PACKAGE" --source-evidence "$WPC_WORK/source-evidence" \
+            --installed-evidence "$WPC_WORK/installed-evidence" \
+            --output "$WPC_REPORT/package-original-custody.json"
+      - name: Replay unchanged Windows source A B C and additive readers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python audit-tools/tools/wb_production/replay_q5_original_artifacts.py replay \
+            --reader-root candidate --evidence "$WPC_WORK/source-evidence/source" \
+            --package-root "$WPC_PACKAGE" --retirement "$WPC_WORK/source-evidence/response-retirement" \
+            --output "$WPC_REPORT/source-original-replay.json"
+      - name: Replay unchanged installed A B C and additive readers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python audit-tools/tools/wb_production/replay_q5_original_artifacts.py replay \
+            --reader-root "$WPC_PACKAGE" --evidence "$WPC_WORK/installed-evidence/populations" \
+            --package-root "$WPC_PACKAGE" --retirement "$WPC_WORK/installed-evidence/response-retirement" \
+            --installed --output "$WPC_REPORT/installed-original-replay.json"
+      - name: Preserve bounded original-custody details in the hosted log
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$WPC_REPORT" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          root = Path(sys.argv[1])
+          report = json.loads((root / 'package-original-custody.json').read_bytes())
+          heavy = {'inventory', 'committed_source', 'runtime', 'pe_imports', 'visual_c_runtime'}
+          compact = {key: value for key, value in report.items() if key not in heavy}
+          for name in ('inventory', 'committed_source'):
+              compact[name] = {key: value for key, value in report[name].items() if key != 'files'}
+          compact['runtime'] = {key: value for key, value in report['runtime'].items() if key != 'records'}
+          compact['runtime']['records'] = [
+              {key: value for key, value in row.items() if key != 'source_inputs'}
+              for row in report['runtime']['records']]
+          compact['pe_imports'] = report['pe_imports']
+          compact['visual_c_runtime'] = {
+              key: value for key, value in report['visual_c_runtime'].items() if key != 'producer_record'}
+          raw = json.dumps(compact, sort_keys=True)
+          if len(raw) > 65536:
+              raise ValueError('Bounded audit log summary exceeded its registered limit')
+          print('WB_Q5_ORIGINAL_CUSTODY ' + raw)
+          print('WB_Q5_ORIGINAL_ARTIFACTS ' + (root / 'artifact-custody.json').read_text(encoding='utf-8'))
+          PY
+      - name: Retain original replay receipts without duplicating application archives
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: workbench-production-002-original-replay-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wpc002-original-replay-report/
+          if-no-files-found: warn
