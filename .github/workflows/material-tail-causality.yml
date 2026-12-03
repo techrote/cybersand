@@ -1,0 +1,39 @@
+name: MATERIAL-CONVERGENCE-002 auxiliary tail causality
+on:
+  push:
+    branches: [experiments/material-convergence-002-tail-causality]
+    paths:
+      - '.github/workflows/material-tail-causality.yml'
+      - 'tools/material_convergence/tail_causality.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: material-tail-causality-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    name: Collect unchanged ordinary-tail evidence on host ${{ matrix.replica }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Execute original windows with exact source and worker custody
+        run: |
+          python3 tools/material_convergence/tail_causality.py --compiler g++-13 --replica '${{ matrix.replica }}' --output evidence
+      - name: Retain every original observation including adverse results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-convergence-tail-causality-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.replica }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
