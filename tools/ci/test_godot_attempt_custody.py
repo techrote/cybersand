@@ -168,9 +168,13 @@ class ArtifactAttemptTests(unittest.TestCase):
                     self.assertIn("artifact-ids: ", body, label)
                     self.assertIn(" || '0'", body, label)
                     self.assertNotIn("          pattern:", body, label)
-        self.assertEqual(len(downloads), 12)
+        self.assertEqual(len(downloads), 6)
+        self.assertEqual(SOURCE.count("download_godot_custody.py --custody"), 6)
+        for platform in ("linux", "windows"):
+            for group in ("shards", "plan", "runtime"):
+                self.assertIn(f"--custody build/{platform}-custody.json --group {group}", SOURCE)
         self.assertIn("needs.windows-build.outputs.producer_attempt", SOURCE)
-        self.assertEqual(SOURCE.count("--custody build/"), 2)
+        self.assertEqual(SOURCE.count("--custody build/"), 8)
         self.assertEqual(SOURCE.count("godot_attempt_custody.py --platform"), 2)
 
 

@@ -65,6 +65,8 @@ engine.BUILD_EXACT = (set(engine.BUILD_EXACT) - {_old_workflow, _old_request, _o
     "tools/ci/test_mainline_evaluator.py", "tools/package_mainline_convergence.py",
     "tools/ci/mainline_runtime_shards.py", "tools/ci/test_mainline_runtime_shards.py",
     "tools/ci/godot_attempt_custody.py", "tools/ci/performance_history.py",
+    "tools/ci/download_godot_custody.py", "tools/ci/test_download_godot_custody.py",
+    "tools/ci/test_godot_attempt_custody.py",
     "tools/ci/mainline_convergence_request.py",
     "docs/operations/mainline-convergence-owner.md",
     ".github/workflows/mainline-workbench-observation.yml",
