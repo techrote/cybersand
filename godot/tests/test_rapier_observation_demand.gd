@@ -5,6 +5,8 @@ var checks := 0
 var failures: Array[String] = []
 var bodies: Array[RigidBody2D] = []
 var session: RefCounted
+var callback_count := 0
+var callback_frontier: Dictionary = {}
 
 func _initialize() -> void: run.call_deferred()
 
@@ -31,6 +33,77 @@ func matches(actual: PackedFloat64Array, expected: PackedFloat64Array) -> bool:
 	for index: int in range(actual.size()):
 		if absf(actual[index] - expected[index]) > 0.000001: return false
 	return true
+
+func mutate_from_contact(_other: Node) -> void:
+	callback_count += 1
+	callback_frontier = session.observe()
+	# These public server edits occur in the real query-flush callback, after
+	# the compatibility route's active transform batch. The owned publication
+	# must capture the final values, including the separately sleeping member.
+	PhysicsServer2D.body_set_state(bodies[0].get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM,
+		Transform2D(0.25, Vector2(51, 63)))
+	PhysicsServer2D.body_set_state(bodies[1].get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM,
+		Transform2D(0.75, Vector2(321, 123)))
+	PhysicsServer2D.body_set_param(bodies[1].get_rid(), PhysicsServer2D.BODY_PARAM_MASS, 9.0)
+	PhysicsServer2D.body_set_state(bodies[1].get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, true)
+
+func callback_frontier_test() -> void:
+	bodies.clear()
+	var view := SubViewport.new()
+	view.world_2d = World2D.new()
+	root.add_child(view)
+	for index: int in range(2):
+		var body := RigidBody2D.new()
+		body.position = Vector2(20 + index * 100, 20)
+		body.mass = 2
+		body.gravity_scale = 0
+		body.contact_monitor = true
+		body.max_contacts_reported = 4
+		var shape := RectangleShape2D.new()
+		shape.size = Vector2(8, 6)
+		var collider := CollisionShape2D.new()
+		collider.shape = shape
+		body.add_child(collider)
+		view.add_child(body)
+		bodies.append(body)
+	PhysicsServer2D.body_set_state(bodies[1].get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, true)
+	var floor := StaticBody2D.new()
+	floor.position = Vector2(20, 27)
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(40, 8)
+	var collider := CollisionShape2D.new()
+	collider.shape = shape
+	floor.add_child(collider)
+	view.add_child(floor)
+	session = Owned.new()
+	check(session.initialize_owned(view.world_2d.space, bodies,
+		PackedVector2Array([Vector2(8, 6), Vector2(8, 6)]), PackedInt64Array([11, 22])) == OK,
+		"callback fixture admitted")
+	var preceding: Dictionary = session.observe()
+	bodies[0].body_entered.connect(mutate_from_contact)
+	check(session.submit_commands({"generation": session.generation(), "sequence": 1, "target_step": 1,
+		"commands": [{"kind": "velocity", "body_id": 11, "linear": Vector2(0, 12), "angular": 0.0}]}).accepted,
+		"callback motion command admitted")
+	for tick: int in range(12):
+		check(session.advance().accepted, "callback fixture completes exactly one turn")
+		if callback_count > 0:
+			break
+		preceding = session.observe()
+	check(callback_count == 1, "actual query-flush contact callback executed once")
+	check(callback_frontier == preceding, "in-progress callback observes previous completed frontier")
+	var actual := server_values()
+	var published: Dictionary = session.observe()
+	check(matches(published.states, actual), "completed publication matches postflush active and sleeping edits")
+	check(actual[0] == 51 and actual[1] == 63 and actual[10] == 321 and actual[11] == 123,
+		"actual active and sleeping poses changed during callback")
+	check(actual[16] == 9 and actual[19] == 1, "sleeping mass and state remain authoritative")
+	var packed: PackedFloat32Array = session.pack_body_states()
+	check(packed.size() == 22 and packed[1] == 51 and packed[2] == 63
+		and packed[12] == 321 and packed[13] == 123,
+		"next native input receives completed postflush poses")
+	session.shutdown()
+	view.free()
+	bodies.clear()
 
 func run() -> void:
 	var view := SubViewport.new()
@@ -121,6 +194,7 @@ func run() -> void:
 	check(first == saved and session.observe() == retired, "replacement does not rewrite old observations")
 	replacement.shutdown()
 	view.free()
+	callback_frontier_test()
 	print("RAPIER_OBSERVATION_DEMAND ", JSON.stringify({"ok": failures.is_empty(), "checks": checks,
-		"failures": failures, "scope": "completed snapshots, delayed observation, cache mutation, dispatch and generation retirement"}))
+		"failures": failures, "scope": "completed snapshots, delayed observation, active and sleeping query-flush edits, native input, dispatch and generation retirement"}))
 	quit(0 if failures.is_empty() else 1)

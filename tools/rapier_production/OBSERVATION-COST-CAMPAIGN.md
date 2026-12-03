@@ -2,8 +2,14 @@
 
 This additive paired campaign compares two immutable application sources with
 the same verified native, Rapier and Godot bytes. The causal runtime difference
-must be the owned session implementation alone. The historical five-way workload
-and all of its original timing definitions remain unchanged.
+defaults to the owned session implementation alone. The explicit
+`--causal-scope completed-transform-capture` admits exactly the owner and its base
+bridge for removing the duplicate pre-flush transform batch; unrelated script,
+native, backend or project-setting changes still refuse. Independent readback
+requires `--expected-causal-scope completed-transform-capture` and recomputes the
+actual Git path difference. Historical reports without the field retain the
+owner-only contract. The historical five-way workload and all of its original
+timing definitions remain unchanged.
 
 The new probe selects no observer, one observer every 30 steps, or an observer on
 every step. Every actual `observe()` call, including detached result construction,

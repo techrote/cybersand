@@ -10,6 +10,15 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## Rapier production admission — 2026-12-03
+
+RAPIER-PRODUCTION-ADMISSION-004 continues #863 on the existing integration branch.
+The [admission evidence](../audits/rapier-production-admission-004/README.md) binds
+current runtime selection, native-response retirement and actual consumer
+witnesses. Final source/runtime and extracted-package qualification remain
+explicit gates; a matching build is not a qualified application. The full native,
+Workbench, material and vehicle feature stacks remain separate. Keep Draft/HOLD.
+
 ## Rapier production convergence — 2026-12-02
 
 Continue the single [production branch and Draft/HOLD PR #863](rapier-production-convergence.md). Preserve accepted-main maintenance, Godot 4.7 / addon 0.35.2 / Rapier2D 0.35.1, the cooperative BVH correction, Structures default OFF and original failed evidence. Candidate overlays require source/runtime custody; physical Windows acceptance is unavailable to hosted automation.

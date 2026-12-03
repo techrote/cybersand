@@ -5,7 +5,7 @@ document-kind: guide
 canonical-for: [rapier-production-convergence, rapier-production-adoption]
 scope: Draft/HOLD production candidate, source selection, integration boundaries and owner acceptance
 keywords: [Rapier, production, owned session, reconstruction, ObjectShard, Windows]
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-03
 related-documents: [../architecture/rapier-owned-physics-sessions.md, rapier-adversarial-lab.md, ../architecture/rigid-body-and-cellular-coupling.md, ../reference/level-saves-and-replay.md]
 ---
 
@@ -18,6 +18,31 @@ implements RAPIER-PRODUCTION-CONVERGENCE-002 under
 `7b991938a2b66e3d82e062873eac654eada02282` and its maintenance corrections remain
 in ancestry. Physical Windows 11 / Ryzen 5 5600X / TITAN RTX acceptance is pending.
 Hosted passes and individual evaluator observations do not authorize merge or Ready.
+
+## Production admission successor — 3 December 2026
+
+RAPIER-PRODUCTION-ADMISSION-004 continues this same Draft/HOLD branch. The
+[native-response retirement comparison](../audits/rapier-production-admission-004/workbench-compatibility.md)
+ports #883's narrow Main/worker ownership correction into both production and
+compatibility routes. `CyberSimulationWorker._workbench_response_retired_for`
+retains an already prepared native sample; Main's
+`_refresh_retired_workbench_sample` requests one fresh current-RID observation
+through the existing owner after exact receipt checks. No extra mechanical step,
+force replay, save-format change or new native authority is introduced. Original
+and corrected local results are separately retained; final desktop/package
+qualification remains required.
+
+The admission selector now names the original Linux/Windows builds at
+`ec3755372b78ab6929c86492b8e2a9eeeb3cfe52`, from native run
+`46987534869` and backend run `46987534903`. Full original ZIP identity and
+compiled/build-input equality are verified before use. The predecessor selector
+caused the latest application and coupled campaigns to refuse before physical
+execution; those incomplete campaigns are not new mechanical failures. Selection
+does not update the older committed runtime payloads or qualify a successor
+application. The ordinary host observer recognizes this existing native-only
+Rapier publication schema while preserving the full original build ledger and
+the separate source/archive verifier. It makes no mapped-module or executed-script
+identity claim.
 
 ## Production completion successor
 
@@ -34,8 +59,8 @@ completion candidate; predecessor passes alone do not qualify later changes.
 The [machine-readable admission register](../../tools/rapier_production/completion-admission-register.json)
 separates authenticated passes, preserved failures, corrective successors,
 incomplete requirements, unsupported capabilities and physical-owner acceptance.
-The [completion runtime selection](../../tools/rapier_production/COMPLETION-RUNTIME-SELECTION.md)
-records actual backend source `42bcd6e3167a09e59a39877024dac6d6090f72f8`
+The historical [completion runtime selection](../../tools/rapier_production/COMPLETION-RUNTIME-SELECTION.md)
+records predecessor backend source `42bcd6e3167a09e59a39877024dac6d6090f72f8`
 and native source `86499bdab5bb281b8eae8b338675f9d3fcb87b26`; their inputs
 remain independently bound to the application source. Selection does not publish
 new committed runtime bytes. The unchanged strict published-runtime gate must

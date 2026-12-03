@@ -26,6 +26,9 @@ sys.path.insert(0, str(ROOT / 'tools/rapier_synthesis'))
 import qualify
 
 CASES = [
+    ('native-host-evidence', 'test_liquid_host_evidence.gd', None, False),
+    ('consumer-vehicle-wrenches', 'test_rapier_vehicle_command_plan.gd', 'VEHICLE_PHYSICS_SCOUT', False),
+    ('consumer-objectshard-boundary', 'test_rapier_consumer_boundary.gd', 'OBJECTSHARD_RAPIER_SCOUT_PROBE', False),
     ('owned-contract', 'test_rapier_owned_session.gd', 'RAPIER_OWNED_SESSION_TEST', False),
     ('leases', 'test_rapier_production_leases.gd', 'RAPIER_PRODUCTION_LEASE_TEST', False),
     ('compatibility-retirement', 'test_rapier_compatibility_retirement.gd', 'RAPIER_COMPATIBILITY_RETIREMENT', False),
@@ -70,6 +73,8 @@ CASES = [
     ('evaluator', 'test_rapier_synthesis_evaluator.gd', 'RAPIER_SYNTHESIS_EVALUATOR_TEST', False),
     ('workbench-legacy', 'test_rapier_production_workbench.gd', 'RAPIER_PRODUCTION_WORKBENCH_TEST', False),
     ('workbench-owned', 'test_rapier_production_workbench.gd', 'RAPIER_PRODUCTION_WORKBENCH_TEST', True),
+    ('response-retirement-legacy', 'test_workbench_response_retirement.gd', 'WB_RESPONSE_RETIREMENT', False),
+    ('response-retirement-owned', 'test_workbench_response_retirement.gd', 'WB_RESPONSE_RETIREMENT', True),
     ('composition-legacy', 'test_workbench_actor_composition_session.gd', None, False),
     ('composition-owned', 'test_workbench_actor_composition_session.gd', None, True),
     ('fleet-legacy', 'test_workbench_fleet_session.gd', None, False),
@@ -92,7 +97,9 @@ def inventory(root):
 
 def source_custody():
     result = qualify.source_custody(True)
-    scopes = ('tools/rapier_production', 'research/rapier-backend-repair-001', '.github/workflows/rapier-production-backend.yml')
+    scopes = ('tools/rapier_production', 'tools/rapier_production_extracted', 'research/rapier-backend-repair-001',
+              '.github/workflows/rapier-production-backend.yml', '.github/workflows/rapier-production-native.yml',
+              '.github/workflows/rapier-production-application.yml', '.github/workflows/rapier-production-campaigns.yml')
     admission.require(not admission.git(ROOT, 'diff', '--name-only', 'HEAD', '--', *scopes), 'Uncommitted production qualification source')
     for relative in admission.git(ROOT, 'ls-files', '--', *scopes).splitlines():
         result['sha256'][relative] = admission.digest(ROOT / relative)

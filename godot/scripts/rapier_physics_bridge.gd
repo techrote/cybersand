@@ -894,12 +894,21 @@ func step() -> void:
 	# Rapier exposes an active-body batch path, avoiding stale scene-node caches
 	# and preparing the bridge for a larger dynamic-body count.
 	var active_body_rids: Array = ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_get_active_bodies", _space)
+	_last_active_body_count = active_body_rids.size()
+	_refresh_active_transforms(active_body_rids)
+
+	var flush_start_usec: int = Time.get_ticks_usec()
+	ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_flush_queries", _space)
+	_last_flush_time_ms = float(Time.get_ticks_usec() - flush_start_usec) / 1000.0
+	refresh_dynamic_states()
+
+
+func _refresh_active_transforms(active_body_rids: Array) -> void:
 	var active_transforms: Array = ClassDB.class_call_static(
 		EXPECTED_SERVER_CLASS, &"space_get_bodies_transform",
 		_space,
 		active_body_rids
 	)
-	_last_active_body_count = active_body_rids.size()
 	var active_count: int = mini(active_body_rids.size(), active_transforms.size())
 	for active_index: int in range(active_count):
 		var body_rid: RID = active_body_rids[active_index]
@@ -907,11 +916,6 @@ func step() -> void:
 			continue
 		var body_index: int = int(_body_index_by_rid[body_rid])
 		_transforms[body_index] = active_transforms[active_index]
-
-	var flush_start_usec: int = Time.get_ticks_usec()
-	ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_flush_queries", _space)
-	_last_flush_time_ms = float(Time.get_ticks_usec() - flush_start_usec) / 1000.0
-	refresh_dynamic_states()
 
 
 func pack_body_states() -> PackedFloat32Array:

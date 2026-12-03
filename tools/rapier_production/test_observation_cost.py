@@ -1,10 +1,27 @@
 #!/usr/bin/env python3
 """Refuse timing that hides deferred observation work or missing consumers."""
 import unittest
+from unittest import mock
 import run_observation_cost as reader
 
 
 class ObservationCostAdmission(unittest.TestCase):
+    def test_causal_scope_requires_exact_registered_changes(self):
+        owner = reader.original.OWNER
+        bridge = 'godot/scripts/rapier_physics_bridge.gd'
+        for scope, paths in [('owner',[owner]),('completed-transform-capture',[owner,bridge])]:
+            with mock.patch.object(reader.admission,'git',return_value='\n'.join(paths)):
+                self.assertEqual(reader.source_changes(None,'reference','candidate',scope),paths)
+            for changes in ([],paths+['godot/scripts/main.gd'],['native/src/world.cpp']):
+                with mock.patch.object(reader.admission,'git',return_value='\n'.join(changes)):
+                    with self.assertRaisesRegex(ValueError,'registered implementation changes'):
+                        reader.source_changes(None,'reference','candidate',scope)
+        with mock.patch.object(reader.admission,'git',return_value='\n'.join([owner,bridge])):
+            with self.assertRaisesRegex(ValueError,'registered implementation changes'):
+                reader.source_changes(None,'reference','candidate','owner')
+        with self.assertRaisesRegex(ValueError,'Unregistered observation causal scope'):
+            reader.source_changes(None,'reference','candidate','arbitrary')
+
     def specimen(self,interval=1):
         case = {'observe_every':interval,'warmup':60,'steps':3,'bodies':16}
         ticks = [tick+1 for tick in range(63) if interval and tick%interval == 0]

@@ -1,0 +1,57 @@
+{
+  "application_freeze": null,
+  "backend_run": 46987534903,
+  "captured_date": "2026-12-03",
+  "integration_branch": "integration/rapier-production-convergence-002",
+  "native_run": 46987534869,
+  "physical_owner_acceptance": false,
+  "repository": "techrote/cybersand",
+  "run_attempt": 1,
+  "runtime_identity_rule": "Fresh actual application execution may reuse a build only when every original compiled and build-tool input matches; original build source and bytes remain unchanged.",
+  "runtime_publication": null,
+  "schema": "cybersand.rapier-production.admission-source-custody.v1",
+  "selected_build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+  "selection_file": "tools/rapier_production/runtime-selection.json",
+  "sources": {
+    "accepted_main": {
+      "accepted_main_ancestor": true,
+      "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+    },
+    "ci": {
+      "accepted_main_ancestor": true,
+      "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+    },
+    "intake_rapier": {
+      "accepted_main_ancestor": true,
+      "commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709"
+    },
+    "materials": {
+      "accepted_main_ancestor": true,
+      "commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc"
+    },
+    "native_foundation": {
+      "accepted_main_ancestor": true,
+      "commit": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+      "tree": "ef23bb86c929cb7e8dd02ffaf7d4a8dcd45da6fd"
+    },
+    "sessions": {
+      "accepted_main_ancestor": true,
+      "commit": "9ba91b366ec80bad838d6e1ec70ac5ff90db05c1",
+      "tree": "25e35dba7d9323bd1add7e2a10c29a8ebd2f00dd"
+    },
+    "workbench_application": {
+      "accepted_main_ancestor": true,
+      "commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+    },
+    "workbench_evidence": {
+      "accepted_main_ancestor": true,
+      "commit": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "tree": "de6c5f9b68b389ebe9f488ddd98cfec533727d88"
+    }
+  }
+}

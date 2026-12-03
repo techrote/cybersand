@@ -512,6 +512,7 @@ var _workbench_completed_sample: int = -1
 var _workbench_result: Dictionary = {}
 var _workbench_consumed_sample: Dictionary = {}
 var _workbench_display: Dictionary = {}
+var _workbench_retired_response: Dictionary = {}
 var _workbench_refusal: String = ""
 var _workbench_prepared_sample: int = -1
 var _scenario_request_serial: int = 0
@@ -753,6 +754,7 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 		_workbench_result = {}
 		_workbench_consumed_sample = {}
 		_workbench_display = {}
+		_workbench_retired_response = {}
 		_workbench_completed_sample = -1
 		_workbench_refusal = ""
 		_workbench_prepared_sample = -1
@@ -1874,6 +1876,37 @@ func set_workbench_sample(value: Dictionary) -> Dictionary:
 	_mutex.unlock()
 	return result
 
+func workbench_retired_sample_current(receipt: Dictionary) -> bool:
+	# Recheck copied control/mailbox state before Main requests another actual
+	# pose observation. No native World getter, force reuse or new step is involved.
+	_mutex.lock()
+	var snapshot: CyberSimulationSnapshot = _published_physics_snapshot
+	var states: Variant = _workbench_sample.get("states",null)
+	var current: bool = _running and not _paused and not _simulation_failed and not _persistent_lease \
+		and not _reset_requested and not _world_change_inflight and _lab_request.is_empty() \
+		and _prepared_physical_publication.is_empty() and _prepared_physical_frame_hold.is_empty() \
+		and snapshot != null and not snapshot.simulation_failed and not receipt.is_empty() \
+		and snapshot.lab_context.get("workbench_retired_response",{}) == receipt \
+		and receipt.get("world_generation",-1) == snapshot.physics_world_generation \
+		and receipt.get("session",-1) == _workbench_sample.get("session",-2) \
+		and receipt.get("epoch",-1) == _workbench_sample.get("epoch",-2) \
+		and receipt.get("epoch",-1) == _physical_effect_epoch \
+		and states != null and states.size() > 10 and int(states[10]) == receipt.get("sample",-1)
+	_mutex.unlock()
+	return current
+
+
+func _workbench_response_retired_for(sample: Dictionary) -> bool:
+	# Exclusive-owner state: retain that native has already prepared this mask.
+	var states: Variant = sample.get("states",null)
+	return not _workbench_retired_response.is_empty() and states != null and states.size() > 10 \
+		and _workbench_retired_response.get("world_generation",-1) == _world_generation \
+		and _workbench_retired_response.get("session",-1) == sample.get("session",-2) \
+		and _workbench_retired_response.get("epoch",-1) == sample.get("epoch",-2) \
+		and _workbench_retired_response.get("sample",-1) == int(states[10]) \
+		and int(states[10]) == _workbench_prepared_sample
+
+
 func cancel_workbench_emission() -> void:
 	_mutex.lock()
 	_cancel_workbench_emission_locked()
@@ -2736,6 +2769,7 @@ func _persistent_activate_resident(bridge: Variant, request: Dictionary) -> Dict
 	_paint_epoch += 1
 	_invalidate_art_locked("Persistent resident World activated")
 	_workbench_result = {}; _workbench_consumed_sample = {}; _workbench_display = {}
+	_workbench_retired_response = {}
 	_workbench_completed_sample = -1; _workbench_prepared_sample = -1
 	_workbench_refusal = ""; _world_change_inflight = false
 	# The native coupling bundle retains its original actor-free session/epoch.
@@ -3943,7 +3977,8 @@ func _worker_loop() -> void:
 				workbench_serial = int(sample.states[10]) if not sample.states.is_empty() else -1
 				if workbench_serial >= 0 and workbench_serial == _workbench_prepared_sample:
 					local_paused = true
-				if _workbench_refusal.is_empty() and (_workbench_result.is_empty() or not local_paused):
+				if _workbench_refusal.is_empty() and not _workbench_response_retired_for(sample) \
+						and (_workbench_result.is_empty() or not local_paused):
 					var prepare_started_usec: int = Time.get_ticks_usec() if trace_physics else 0
 					var pre_coupling_revision: int = int(_world.revision) if _independent_coupling else -1
 					if not _workbench_sample_inside(sample.states,_workbench_extent):
@@ -3955,6 +3990,7 @@ func _worker_loop() -> void:
 						# native failure (with its error), never as a healthy snapshot.
 						if _world.has_failed(): _simulation_failed = true
 					else:
+						_workbench_retired_response = {}
 						_workbench_prepared_sample = workbench_serial
 						_workbench_consumed_sample = sample
 						if _independent_coupling and not local_paused and not local_pause_request \
@@ -4303,6 +4339,8 @@ func _publish_workbench_physics_snapshot(source: CyberSimulationSnapshot,
 		"workbench_refusal":_workbench_refusal,
 		"workbench_step_serial":_workbench_step_serial,
 	}
+	if not _workbench_retired_response.is_empty():
+		snapshot.lab_context["workbench_retired_response"] = _workbench_retired_response.duplicate()
 	_mutex.lock()
 	snapshot.lab_context["workbench_emitters"] = _workbench_emitter_receipts.duplicate(true)
 	_mutex.unlock()
@@ -4683,13 +4721,21 @@ func _publish_snapshot(
 		var response_usec := _coupling_response_time(snapshot)
 		if _workbench_display.get("coupling_only",false) and response_usec < 0:
 			# A later authoring/status publication may change the World without
-			# changing the offered body sample. Retire its stale force packet and
-			# allow the SAME offered sample to prepare against the new World.
+			# changing the offered body sample. Native has already prepared it;
+			# retire only the stale response and request a fresh Main-owned pose
+			# observation. Repreparing the same serial violates native freshness.
+			_workbench_retired_response = {"status":"fresh_observation_required",
+				"session":int(_workbench_display.session),"epoch":int(_workbench_display.epoch),
+				"world_generation":int(_workbench_display.world_generation),
+				"sample":int(_workbench_display.coupling_body_sample),
+				"prepared_revision":int(_workbench_display.revision),
+				"retired_revision":int(snapshot.simulation_world_revision)}
 			_workbench_result = {}
 			_workbench_display = {}
 			_workbench_completed_sample = -1
-			_workbench_prepared_sample = -1
 			_coupling_rounds_remaining = 0
+		if not _workbench_retired_response.is_empty():
+			snapshot.lab_context["workbench_retired_response"] = _workbench_retired_response.duplicate()
 		snapshot.lab_context["coupling_response_usec"] = response_usec
 		snapshot.lab_context["workbench_gcr"] = _workbench_result
 		snapshot.lab_context["workbench_display"] = _workbench_display

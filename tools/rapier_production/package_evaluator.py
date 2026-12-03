@@ -13,6 +13,7 @@ import zipfile
 import qualify_application as application
 import run_candidate_adversarial as admission
 import native_runtime
+import runtime_publication
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/rapier_synthesis'))
 import package_windows as retained
@@ -27,7 +28,7 @@ def owner_guide(source):
 
 Extract the entire archive into a new folder. Double-click **Open Physics Workshop.cmd**, **Open Ordinary Workbench.cmd** or **Open Collision Bench.cmd**. Use **Open Compatibility Workbench.cmd** to compare the retained compatibility route with the same source, engine and libraries. All entry points verify every delivered file before importing and opening the packaged project. No installed Godot or source checkout is needed. The intended owner machine is Windows 11, Ryzen 5 5600X, TITAN RTX, at 1920×1080. Hosted execution does not establish acceptance on that machine.
 
-Source commit: `{source}`. `physics-package.json` records the exact source tree, engine, selected corrected Rapier backend, native candidate, qualification receipt and file hashes. The package uses Godot 4.7, addon 0.35.2 and Rapier2D 0.35.1. Historical retained-library manifests are labelled reference files; the candidate manifests describe the delivered libraries.
+Source commit: `{source}`. `physics-package.json` records the exact source tree, engine, selected corrected Rapier backend, native candidate, qualification receipt and file hashes. The package uses Godot 4.7, addon 0.35.2 and Rapier2D 0.35.1. A valid existing publication manifest is retained at its ordinary path when it describes the delivered bytes. Older declarations are labelled reference files; the original candidate manifests describe the delivered libraries. No historical declaration is relabelled.
 
 ## Ordinary Workbench
 
@@ -154,10 +155,25 @@ def main():
     for build in [backend,native]:
         target=output/'godot'/build['runtime_path']; target.unlink(); shutil.copy2(build['library'],target)
         admission.require(admission.digest(target)==build['runtime_sha256'], 'Packaged runtime changed')
-    for relative in ['godot/addons/cybersand_native/runtime-provenance.json',
-                     'godot/addons/godot-rapier2d/runtime-provenance.windows.json']:
+    provenance_layout = {}
+    for kind, build, relative in [('native',native,'godot/addons/cybersand_native/runtime-provenance.json'),
+                                 ('backend',backend,'godot/addons/godot-rapier2d/runtime-provenance.windows.json')]:
         historical = output/relative
-        historical.rename(historical.with_name(historical.stem+'.reference.json'))
+        declaration = admission.strict_json(historical)
+        matching = False
+        if declaration.get('sha256') == build['runtime_sha256']:
+            try:
+                runtime_publication.verify_provenance(ROOT,declaration,'windows',kind)
+                matching = True
+            except ValueError:
+                # Identical bytes alone do not repair invalid publication custody.
+                pass
+        if matching:
+            provenance_layout[kind] = {'path':relative,'scope':'existing verified publication for delivered bytes'}
+        else:
+            reference = historical.with_name(historical.stem+'.reference.json')
+            historical.rename(reference)
+            provenance_layout[kind] = {'path':reference.relative_to(output).as_posix(),'scope':'historical reference only'}
     for binary in [console,gui]: shutil.copy2(binary,output/binary.name)
     for name in ['LICENSE.txt','COPYRIGHT.txt']:
         shutil.copy2(a.engine_notices/name,output/('Godot-'+name))
@@ -182,6 +198,7 @@ def main():
         'source_commit':source,'source_tree':admission.git(ROOT,'rev-parse','HEAD^{tree}'),
         'disposition':'Draft/HOLD','owner_physical_acceptance':False,'scene':'res://rapier_synthesis.tscn',
         'engine':engine,'runtime':{'rapier':backend,'native':native},'vc_runtime_sha256':vc,
+        'runtime_provenance_layout':provenance_layout,
         'qualification_sha256':admission.digest(a.qualification),'packaged_smoke':smoke,
         'omitted_regenerated_imports_sha256':omitted,'removed_generated_smoke_products':generated,
         'files_sha256':retained.inventory(output)}

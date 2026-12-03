@@ -44,6 +44,19 @@ reports bounded materialization counters and the last flattening duration withou
 forcing a read. A benchmark of this change must include the observation cost for
 its actual read cadence; moving work outside a timer is not a speed improvement.
 
+The admission successor removes the owned route's redundant active-transform
+batch before query flushing. The base bridge exposes that capture as a protected
+helper; ordinary compatibility still executes it. Owned stepping retains the
+same active-body count, query flush, completed dynamic-state reads, and complete
+authoritative transform capture after the flush. No pre-flush intermediate pose
+becomes a completed observation. The expanded observation-demand fixture checks
+real contact callbacks that move active and sleeping bodies, change sleeping
+mass, read the preceding frontier during the callback, and supply final poses
+to the next native input. The inclusive source comparison admits this exact
+owner-plus-bridge delta only under the explicit `completed-transform-capture`
+scope; the historical owner-only scope and physical thresholds remain unchanged.
+Final-source platform qualification and measured performance are separate gates.
+
 `capture_frontier()` refuses queued commands, active steps, retirement, uninstalled/failed terrain and incomplete publication. With no host record, the result explicitly covers only the physics session. Coupled capture requires an exact host attestation containing integer `generation`, `physics_step`, `native_tick` and boolean `native_pending`, `response_pending`, `material_pending`, `replacing`; mismatched identities or any pending flag refuse. This adapter cannot inspect a native worker through a boolean: the host must derive that attestation from its actual owner boundary. The API does not serialize solver caches or change existing save bytes.
 
 `initialize_compatibility`, `step_compatibility` and `shutdown_compatibility` delegate to the existing bridge without a second physics step. Both admission routes reserve the same exclusive scalar space lease and fresh generation. Owned/compatibility and compatibility/compatibility collisions refuse in either admission order; a refused claimant or repeated retired-owner shutdown cannot remove a successor's lease. A live owned session refuses compatibility stepping/retirement. A cleanup refusal retains the old lease until repeated shutdown closes every retained terrain resource. Plain historical base adapters do not participate in this seam and must not be attached to a leased space. Workbench integration owns the explicit opt-in selection and complete turn admission.

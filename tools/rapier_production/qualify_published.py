@@ -27,12 +27,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--godot', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--graphical', action='store_true', help='Exercise actual committed bytes with the Compatibility renderer')
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     report = {'schema': 'cybersand.rapier-production.published-checkout.v1',
               'ok': False, 'complete': False, 'candidate_overlay': False,
               'scope': 'Actual committed checkout; explicit five-case subset including actual collision scene entry',
+              'graphical_requested': args.graphical,
               'owner_physical_acceptance': False, 'disposition': 'Draft/HOLD',
               'rows': [], 'runtimes': {}}
     deadline = time.monotonic() + 1800
@@ -76,8 +78,10 @@ def main():
         plan = [row for row in application.CASES if row[0] in LABELS]
         admission.require(len(plan) == len(LABELS), 'Published-checkout case registry incomplete')
         report['plan'] = plan
-        base = [str(godot), '--headless', '--audio-driver', 'Dummy', '--path', str(ROOT / 'godot')]
-        imported = execute('import', base + ['--editor', '--quit'])
+        base = [str(godot), '--audio-driver', 'Dummy', '--path', str(ROOT / 'godot')]
+        base += ['--rendering-method', 'gl_compatibility', '--resolution', '1920x1080'] if args.graphical else ['--headless']
+        imported = execute('import', [str(godot), '--headless', '--audio-driver', 'Dummy',
+                                     '--path', str(ROOT / 'godot'), '--editor', '--quit'])
         admission.require(imported['status'] == 'pass', 'Published checkout did not import')
         for label, script, marker, owned in plan:
             command = base + application.application_cases.arguments(script, owned)

@@ -10,6 +10,16 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Rapier production admission — 2026-12-03
+
+**Implemented narrow corrections / final qualification pending:** the existing
+#863 candidate selects authenticated current native/backend archives, recognizes
+its complete-provenance/native-only observation contract, preserves retired
+native-prepared identity and executes the representative consumer interfaces.
+The [production runbook](../operations/rapier-production-convergence.md#production-admission-successor--3-december-2026)
+keeps actual physical failures, incomplete populations, performance targets,
+unsupported consumer operations and physical-owner acceptance separate.
+
 ## Rapier production convergence — 2026-12-02
 
 **Implemented opt-in candidate / Draft/HOLD:** [production adoption](../operations/rapier-production-convergence.md) records selected 0.35.x corrections, Workbench transaction admission, value wrenches, independent resource retirement and bounded semantic reconstruction. Source/platform evidence and unresolved CCD/publication findings remain explicit. Physical Windows acceptance and promotion are pending.

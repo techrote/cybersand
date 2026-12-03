@@ -27,6 +27,19 @@ PROBE = 'tools/rapier_production/observation_cost_probe.gd'
 NAMES = original.NAMES
 MODES = {'none':0,'sampled':30,'every_step':1}
 COLUMNS = ['tick','transaction_us','consumer_us','inclusive_us','requested','invoked']
+CAUSAL_PATHS = {
+    'owner': [original.OWNER],
+    'completed-transform-capture': [original.OWNER, 'godot/scripts/rapier_physics_bridge.gd'],
+}
+
+
+def source_changes(root, reference, candidate, scope):
+    admission.require(scope in CAUSAL_PATHS, 'Unregistered observation causal scope')
+    changed = admission.git(root,'diff','--name-only',reference,candidate,'--',
+        'godot/scripts','godot/project.godot','godot/scenes','godot/native_extension','native').splitlines()
+    admission.require(changed == CAUSAL_PATHS[scope],
+        'Causal comparison requires precisely the registered implementation changes')
+    return changed
 
 
 def inspect_observation_result(result):
@@ -116,6 +129,8 @@ def main():
     parser.add_argument('--backend-source-root',type=Path)
     parser.add_argument('--reference-source',required=True)
     parser.add_argument('--candidate-source',required=True)
+    parser.add_argument('--causal-scope',choices=tuple(CAUSAL_PATHS),default='owner',
+        help='Exact admitted source paths; default retains the historical owner-only comparison')
     parser.add_argument('--rapier-build',type=Path,required=True)
     parser.add_argument('--expected-build-source',required=True)
     parser.add_argument('--native-build',type=Path,required=True)
@@ -136,9 +151,7 @@ def main():
     admission.require(math.isfinite(args.wall_budget) and args.wall_budget > 0,'Finite positive wall budget required')
     for source in (args.reference_source,args.candidate_source):
         admission.require(bool(admission.SHA1.fullmatch(source)),'Exact immutable source commits required')
-    changed = admission.git(root,'diff','--name-only',args.reference_source,args.candidate_source,'--',
-        'godot/scripts','godot/project.godot','godot/scenes','godot/native_extension','native').splitlines()
-    admission.require(changed == [original.OWNER],'Causal comparison requires precisely the owner implementation change')
+    changed = source_changes(root,args.reference_source,args.candidate_source,args.causal_scope)
     matrix.tracked_identity(root)
     backend_root = args.backend_source_root.resolve() if args.backend_source_root else root
     backend = admission.verify_build(backend_root,args.rapier_build,args.expected_build_source,engine)
@@ -154,7 +167,8 @@ def main():
         admission.require(admission.blob(root,source,original.FROZEN) == (ROOT/original.FROZEN).read_bytes(),'Frozen physical oracle changed')
     apparatus = matrix.apparatus_identity(ROOT)
     for relative in (PROBE,'tools/rapier_production/run_owned_comparison.py',original.WRAPPER,
-            Path(__file__).relative_to(ROOT).as_posix(),'tools/rapier_production/inspect_hosted_campaigns.py'):
+            Path(__file__).relative_to(ROOT).as_posix(),'tools/rapier_production/inspect_hosted_campaigns.py',
+            'tools/rapier_production/inspect_observation_cost.py'):
         raw = (ROOT/relative).read_bytes()
         admission.require(raw == admission.blob(ROOT,apparatus['head'],relative),'Uncommitted observation apparatus')
         apparatus['source_sha256'][relative] = admission.sha(raw)
@@ -167,7 +181,8 @@ def main():
     report = {'schema':'cybersand.rapier-production.observation-cost-comparison.v1','complete':False,'ok':False,
         'source':{name:{'head':source,'tree':admission.git(root,'rev-parse',source+'^{tree}')}
             for name,source in zip(NAMES,(args.reference_source,args.candidate_source))},
-        'source_difference':changed,'apparatus':apparatus,'engine_sha256':admission.digest(engine),
+        'source_difference':changed,'causal_scope':args.causal_scope,
+        'apparatus':apparatus,'engine_sha256':admission.digest(engine),
         'backend':{key:value for key,value in backend.items() if key != 'library'},
         'native':{key:value for key,value in native.items() if key != 'library'},
         'profiles':profiles,'repetitions':args.repetitions,'rows':[],'negative_controls':[],'pairs':{},

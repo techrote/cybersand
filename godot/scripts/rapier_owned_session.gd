@@ -451,12 +451,20 @@ func _release_space_lease_if_retired() -> void:
 	_lease_space_id = 0
 
 
+func _refresh_active_transforms(active_body_rids: Array) -> void:
+	# The owned route captures every authoritative transform after query flush
+	# in _publish(). Preparing an active-only transform batch before that flush
+	# would be immediately overwritten. Compatibility keeps its original route.
+	if _compatibility_mode:
+		super._refresh_active_transforms(active_body_rids)
+
+
 func _publish() -> void:
 	# Base initialize()/step() already refreshes every body's dynamic state,
 	# after query flushing on a completed turn. Reuse that exact completed
 	# sample instead of issuing three identical server reads per body again.
 	# Read every transform here: sleeping edits and query-flush callbacks can
-	# change poses after the base adapter's active-body transform batch.
+	# change poses during the base adapter's query-flush callbacks.
 	for slot: int in range(_body_rids.size()):
 		var pose: Transform2D = PhysicsServer2D.body_get_state(_body_rids[slot],PhysicsServer2D.BODY_STATE_TRANSFORM)
 		_transforms[slot] = pose

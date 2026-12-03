@@ -4,6 +4,8 @@ on:
   push:
     branches: [integration/rapier-production-convergence-002]
     paths:
+      # A production runtime selection requires fresh final-source qualification.
+      - 'tools/rapier_production/runtime-selection.json'
       - 'research/rapier-backend-repair-001/**'
       - 'third_party/rapier-bvh-build.lock.json'
       - 'third_party/patches/**'

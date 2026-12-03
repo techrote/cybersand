@@ -30,7 +30,7 @@ def inspect_attempt(directory, row):
     return result
 
 
-def inspect_campaign(root, reference, candidate, apparatus=None):
+def inspect_campaign(root, reference, candidate, apparatus=None, causal_scope='owner'):
     report = admission.strict_json(root / 'summary.json')
     admission.require(report.get('schema') == 'cybersand.rapier-production.observation-cost-comparison.v1'
         and report.get('complete') is True and report.get('ok') is True
@@ -40,7 +40,10 @@ def inspect_campaign(root, reference, candidate, apparatus=None):
         'tree':admission.git(observation.ROOT, 'rev-parse', source+'^{tree}')}
         for name,source in zip(original.NAMES,(reference,candidate))},
         'Observation comparison source identity differs')
-    admission.require(report['source_difference'] == [original.OWNER]
+    admission.require(report.get('causal_scope','owner') == causal_scope,
+        'Observation causal scope differs from the requested comparison')
+    actual_changes = observation.source_changes(observation.ROOT,reference,candidate,causal_scope)
+    admission.require(report['source_difference'] == actual_changes
         and report.get('ordering') == 'interleaved ABBA', 'Observation causal scope or ordering differs')
     if apparatus:
         admission.require(report['apparatus']['head'] == apparatus, 'Observation apparatus source differs')
@@ -114,7 +117,8 @@ def inspect_campaign(root, reference, candidate, apparatus=None):
         'Observation paired claim differs from raw recomputation')
     return {'schema':'cybersand.rapier-production.observation-readback.v1','execution_valid':True,
         'summary_sha256':admission.digest(root/'summary.json'),'source':report['source'],
-        'apparatus':report['apparatus']['head'],'engine_sha256':report['engine_sha256'],
+        'apparatus':report['apparatus']['head'],'causal_scope':causal_scope,
+        'source_difference':actual_changes,'engine_sha256':report['engine_sha256'],
         'processes':len(rows),'measured_ticks':checked_ticks,'controls_detected':len(controls),
         'profiles':len(profiles),'observer_demand_preserves_trajectory':True,
         'physical_exactness_scope':'Original sampled completed states plus final completed state; not every internal step',
@@ -128,10 +132,12 @@ def main():
     parser.add_argument('--expected-reference',required=True)
     parser.add_argument('--expected-candidate',required=True)
     parser.add_argument('--expected-apparatus')
+    parser.add_argument('--expected-causal-scope',choices=tuple(observation.CAUSAL_PATHS),default='owner')
     parser.add_argument('--output',type=Path,required=True)
     args = parser.parse_args()
     admission.require(not args.output.exists(),'Preserve original evidence: readback output must be new')
-    result = inspect_campaign(args.campaign.resolve(),args.expected_reference,args.expected_candidate,args.expected_apparatus)
+    result = inspect_campaign(args.campaign.resolve(),args.expected_reference,args.expected_candidate,
+        args.expected_apparatus,args.expected_causal_scope)
     matrix.write(args.output,result)
     print(json.dumps({key:result[key] for key in ('execution_valid','processes','measured_ticks','controls_detected','profiles')}))
 

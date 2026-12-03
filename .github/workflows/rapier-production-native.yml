@@ -4,6 +4,8 @@ on:
   push:
     branches: [integration/rapier-production-convergence-002]
     paths:
+      # A production runtime selection requires fresh final-source qualification.
+      - 'tools/rapier_production/runtime-selection.json'
       - 'godot/native_extension/**'
       - 'native/**'
       - 'tools/rapier_production/native_runtime.py'
