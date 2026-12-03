@@ -1,0 +1,57 @@
+{
+  "schema": "cybersand.material-convergence.ordinary-baseline-identity-confirmation.v1",
+  "status": "passed",
+  "original_run_id": 47004333542,
+  "original_run_attempt": 1,
+  "original_job_id": 143906277549,
+  "original_artifact": {
+    "id": 15672553848,
+    "bytes": 184311,
+    "sha256": "f5b587879908fd479c8ddd5738770a34a2ff70c008af3ec6b54fb93b24e13105"
+  },
+  "candidate": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "ordinary_control": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "botanical_control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "accepted_source_file": {
+    "path": "accepted-source.txt",
+    "content": "2e8d81dd9510657e537e52a6e9e493e9576bf89c\n",
+    "bytes": 41,
+    "sha256": "8ff3f6e2a62816e99d6e5ea41a127dbb1bfc38cfeefeda9f78246e22caaefb51"
+  },
+  "verification": {
+    "method": "Exact frozen workflow and retained actual job log corroborate the 41 expected ASCII bytes; independent cloud-JavaScript SHA-256 recomputation equals the retained artifact inventory digest.",
+    "raw_file_reopened_after_latest_executor_reset": false,
+    "known_answer_checks": [
+      {
+        "input": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": true
+      },
+      {
+        "input": "abc",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "passed": true
+      }
+    ],
+    "expected_bytes_digest_matched": true,
+    "native_execution_repeated": false
+  },
+  "sources": [
+    {
+      "commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "path": ".github/workflows/megaflora-performance-001.yml",
+      "git_blob": "6eaea2d65f8c1b2b825cf4dcd6902ca866a6233e",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/.github/workflows/megaflora-performance-001.yml"
+    },
+    {
+      "commit": "2fd30aaa4f3b35206a8659479236b9ed7607bf18",
+      "path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-ordinary-job.log",
+      "git_blob": "10c5eba116444e84431c98950495a46e9e253b6d",
+      "url": "https://github.com/techrote/cybersand/blob/2fd30aaa4f3b35206a8659479236b9ed7607bf18/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-ordinary-job.log",
+      "original_command_time_utc": "2026-12-03T00:47:56Z"
+    }
+  ],
+  "scope": "Identity confirmation only. The ordinary campaign AMD median-retention and p99 findings use historical 2e8 control, separately from botanical 867b control and accepted main7b. Original p99 HOLD remains; no new performance or admission claim."
+}
+
