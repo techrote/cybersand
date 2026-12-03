@@ -1,9 +1,9 @@
 {
-  "expected_parent": "b0503c3a861a69be378352a9fa5f1179f3f48f87",
-  "family": "mainline-convergence-002",
-  "intent": "publish-source-matched-runtimes",
-  "request_sequence": 2,
   "schema": "mainline-convergence-runtime-publish-request-v1",
+  "family": "mainline-convergence-002",
+  "variant": "cumulative-native-performance-candidate",
   "scope": "linux-windows-native-wave-worker-lifecycle-admission-fingerprint-continuation",
-  "variant": "cumulative-native-performance-candidate"
+  "intent": "publish-source-matched-runtimes",
+  "expected_parent": "5bc67e88602c6696029d29ef9f2700fdd4cdd6b0",
+  "request_sequence": 3
 }

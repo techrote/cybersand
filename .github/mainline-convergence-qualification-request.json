@@ -1,8 +1,8 @@
 {
-  "expected_parent": "b0503c3a861a69be378352a9fa5f1179f3f48f87",
+  "schema": "mainline-convergence-qualification-request-v1",
   "family": "mainline-convergence-002",
   "intent": "qualify-cumulative-source",
-  "request_sequence": 2,
-  "schema": "mainline-convergence-qualification-request-v1",
-  "scope": "full-native-godot-invariants-differential-msvc-performance"
+  "scope": "full-native-godot-invariants-differential-msvc-performance",
+  "expected_parent": "5bc67e88602c6696029d29ef9f2700fdd4cdd6b0",
+  "request_sequence": 3
 }
