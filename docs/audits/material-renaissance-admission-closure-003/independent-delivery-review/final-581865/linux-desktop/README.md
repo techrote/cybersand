@@ -52,8 +52,11 @@ tissue nevertheless falls from 130,711 cells before damage to 58,706 afterward.
 The [graphical recovery review](graphical-recovery-review.json) retains these
 counts, the exact original recipe identity and receipt hash. Authored reopening
 returns to 62 seed cells with the recorded 13-cell Sand edit and tick zero.
-This actual graphical result does not substitute for native rested-cut
-zero-regrowth evidence or the failed historical 8,192-tick maturity condition.
+This actual graphical result does not substitute for the historically recorded
+native zero-regrowth statement or the failed 8,192-tick maturity condition.
+The [historical attribution review](../../historical-zero-attribution/README.md)
+preserves the original statements and distinguishes their still-unlocated zero
+receipt from an independently rehashed positive predecessor application.
 
 The two selected original frames are convenient visual copies; their hashes
 match the full application inventory. Giant Tree Sanctuary shows developed
