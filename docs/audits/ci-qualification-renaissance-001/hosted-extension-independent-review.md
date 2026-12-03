@@ -66,3 +66,62 @@ The adjacent [machine-readable independent review](hosted-extension-independent-
 retains exact archive, source, receipt, runtime and memory observations. The
 read-only replay script and original payloads are retained outside Git in the
 mission evidence bundle.
+
+## Linux original artifact authentication
+
+The same run's original Linux artifact `15665954256`,
+`native-compile-proof-linux-46994186488-1`, is 9,233,144 bytes. Its provider-bound
+ZIP SHA-256 is `08fd208f37c1f739217673576e0279a600a773d47dcd3335dbb040088c9425ed`.
+Independent replay verifies all 61 extracted members, 39 original process logs,
+382 published native/build input hashes, original receipt/run/attempt identities,
+and raw memory counts, maxima and minima. The frozen registered reducer returns
+`passed`, `complete: true`, with no failures.
+
+All four retained runtimes are 5,633,848 bytes and have identical SHA-256
+`c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d`.
+All original full commands completed naturally with exit zero. The two bounded
+arms retain the complete 16-translation-unit compile inventory plus their link
+commands, original logs and successful descendant retirement.
+
+| Registered Linux arm | Jobs | Original wall seconds | Recorded child CPU seconds |
+|---|---:|---:|---:|
+| A1 | 1 | 87.143363 | 86.672159 |
+| B1 | 2 | 47.343166 | 99.594715 |
+| B2 | 2 | 47.954821 | 101.996052 |
+| A2 | 1 | 87.029862 | 86.949182 |
+
+The serial mean is 87.086612 seconds and parallel mean 47.648994 seconds:
+**45.2855125% extension wall-time reduction**, or **0.6572936 unweighted runner
+minutes per extension build** in this population. The observed child CPU mean
+increases from 86.810671 to 100.795384 seconds, **16.10944% higher**. Child CPU
+accounting includes waited descendants and may include apparatus queries; it is
+not whole-VM CPU billing or an account-specific monetary estimate.
+
+The largest sampled descendant RSS sum rises from 766,873,600 bytes in a serial
+arm to 1,397,280,768 bytes in a parallel arm. The minimum sampled host available
+memory remains 13,968,314,368 bytes. Sampling counts shared pages per process and
+does not establish an unsampled physical-memory peak. The runner exposes four
+logical CPUs; two compilation jobs consume one hosted runner slot.
+
+**Linux build experiment: PERFORMANCE GO — CORRECTNESS AND BENEFIT ESTABLISHED
+within the registered build-only scope.** This is one same-worker ABBA population
+with fresh objects and unchanged pinned source, dependencies and compiler inputs;
+OS caches were not cleared. It excludes common dependency preparation, checkout,
+queueing, artifacts and behavioural execution. No full-workflow saving, Windows
+success, fresh behavioural result or integration/owner admission follows from it.
+The cumulative candidate remains Draft/HOLD pending its required exact-source
+qualification.
+
+## Independently reviewed Windows staging correction
+
+Separate build-lane commit `15648158621e8417cc42e4eec0dfb1b793aab2a9`
+keeps the final DLL basename inside a unique private temporary directory beside
+the destination, then atomically renames the completed file. The original failure
+above remains unchanged. A real-shell driver fixture proves distinct private
+parents, identical final basenames, destinations containing spaces, cleanup, and
+nonzero exit 19 preserving the previous runtime bytes. Independent immutable
+source replay passes all **14 controls** in 3.724 seconds.
+
+The source correction is suitable for a centrally coordinated fresh Windows-only
+experiment. Actual pinned PE equality is still pending that new execution. The
+fixture is not represented as a real LLVM-MinGW build or application test.
