@@ -21,6 +21,16 @@ import qualify_application as application
 import run_core_regression as core
 
 MANIFEST = "tools/rapier_production/workload_matrix.json"
+CONSUMER_REGRESSION = [("consumer-" + stem, "test_" + stem + ".gd", marker, False) for stem, marker in (
+    ("mechanical_member_roster", "MECHANICAL_MEMBER_ROSTER "),
+    ("native_mechanical_interval", "NATIVE_MECHANICAL_INTERVAL "),
+    ("mechanical_interval_lifecycle", "MECHANICAL_INTERVAL_LIFECYCLE "),
+    ("mechanical_vehicle_consumers", "MECHANICAL_VEHICLE_CONSUMERS "),
+    ("mechanical_consumer_binding", "MECHANICAL_CONSUMER_BINDING "),
+    ("mechanical_consumer_specimens", "MECHANICAL_CONSUMER_SPECIMENS "),
+    ("mechanical_finite_actuators", "MECHANICAL_FINITE_ACTUATORS "),
+    ("mechanical_consumer_delivery", "MECHANICAL_CONSUMER_DELIVERY "),
+    ("mechanical_consumer_segments", "MECHANICAL_CONSUMER_SEGMENTS "))]
 
 
 def main():
@@ -82,6 +92,8 @@ def main():
     regression_plan = [row for row in application.CASES if row[0] in core.LABELS] if args.regression else []
     admission.require(not args.regression or {row[0] for row in regression_plan} == core.LABELS,
                       "Original focused correctness registry changed")
+    if args.regression:
+        regression_plan += CONSUMER_REGRESSION
     report = {"schema": "cybersand.mechanical-005.owned-source-workloads.v1", "complete": False, "ok": False,
               "sources": {name: {"head": source, "tree": admission.git(root, "rev-parse", source + "^{tree}")}
                           for name, source in zip(original.NAMES, sources)},
