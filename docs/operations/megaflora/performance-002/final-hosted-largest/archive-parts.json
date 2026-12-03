@@ -1,0 +1,48 @@
+{
+  "artifact_id": 15680532843,
+  "original_bytes": 31880823,
+  "original_file": "original.zip",
+  "original_sha256": "5a614b33a08fafb3d94be750bff7cab9281680c44a241e5d45df588032ba0ee5",
+  "run_attempt": 1,
+  "run_id": 47004333542,
+  "schema": "cybersand.lossless-hosted-artifact-segments.v1",
+  "scope": "Concatenation restores the unchanged original hosted archive. All original incomplete controls and the failed campaign remain preserved.",
+  "segments": [
+    {
+      "bytes": 5242880,
+      "path": "original.zip.part01",
+      "sha256": "21720fffec2ef5efdf5a65b3e9fe30112aafb402eae859055a2585616f3c3901"
+    },
+    {
+      "bytes": 5242880,
+      "path": "original.zip.part02",
+      "sha256": "5e4ee066e52a8e106d2c7c420e2a774523da82b35f1afb01cbab3eb643d71650"
+    },
+    {
+      "bytes": 5242880,
+      "path": "original.zip.part03",
+      "sha256": "1f2e2d260311dc1379d0c9f549caa7fd928f858b8d1f15efb4a49862da5dbc55"
+    },
+    {
+      "bytes": 5242880,
+      "path": "original.zip.part04",
+      "sha256": "6e19744aacd737571306b3518b2ffe9b7a45e57cb621aebad446e3e1c582152b"
+    },
+    {
+      "bytes": 5242880,
+      "path": "original.zip.part05",
+      "sha256": "cff3c67eeb3ea217797b77958563906277d6a4a2431e8d0a736a8be1c9750a07"
+    },
+    {
+      "bytes": 5242880,
+      "path": "original.zip.part06",
+      "sha256": "9714f76e20f8b21a1ffca16f8158441507357d0ed6850ea83101e3e0b38b9d0e"
+    },
+    {
+      "bytes": 423543,
+      "path": "original.zip.part07",
+      "sha256": "bba50dbdb9f8b33d62379c8271b643ff072a3a9d246b9187ad566d5c859c261d"
+    }
+  ],
+  "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+}
