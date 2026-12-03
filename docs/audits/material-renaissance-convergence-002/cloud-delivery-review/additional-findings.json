@@ -172,5 +172,49 @@
       "https://github.com/techrote/cybersand/pull/876"
     ],
     "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "independent-desktop-application-byte-review",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "reason": "Both actual final-source Linux and Windows application producer chains completed; separate hosted observers rehashed all six original build/current/legacy ZIPs and all 1,055 member files, then ran unchanged 6571 validators for 128 native and 2,907 execution inputs, all 23 scenes, 198-slot presentation, mature growth/cut and authored reopening. These receipt replays do not establish the separately required shipped-archive consumer passes.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/actions/runs/47020679718/job/143961383626",
+      "https://github.com/techrote/cybersand/actions/runs/47020984506/job/143962826027",
+      "https://github.com/techrote/cybersand/blob/cef50c89a46390c2d7a484665de2fa7fefe11698/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/desktop-application-closure.md"
+    ]
+  },
+  {
+    "id": "independent-intel-tail-causal-byte-review",
+    "status": "passed",
+    "required_for_hosted_admission": false,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "reason": "All three original causal-observer ZIPs, 1,827 members, 192 native process observations and 24,576 intervals independently replayed against the frozen observer and complete role-specific source/build inputs. Each role's compiled binary SHA matched across all three Intel Xeon 6975P-C producers. This closes raw-byte review of that bounded experiment; it adds no AMD coverage and does not replace the complete registered ordinary-material matrix or erase its AMD p99 HOLD.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/actions/runs/47020520931/job/143960795812",
+      "https://github.com/techrote/cybersand/blob/8202739cd66700c52b056abf72d2d661f82c366c/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/independent-causal-review.json"
+    ]
+  },
+  {
+    "id": "restored-c9-unselected-evidence-custody",
+    "status": "passed",
+    "required_for_hosted_admission": false,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "reason": "The previously pending seven-file rejected c9 experiment checkpoint survived in the workspace and is now published with its exact original tree 0833f5d5a6d23fa989b48be3f37832ef63492fb9 after all 95 raw archive members and every Git blob were rehashed. It remains inactive and does not restore earlier unavailable raw supplements or alter selected 6571.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/commit/ccf94a165dc2d89ced036ebcf60def33f384160d"
+    ]
+  },
+  {
+    "id": "final-largest-amd-candidate-window-completion",
+    "status": "passed",
+    "required_for_hosted_admission": false,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "reason": "All eight registered matched 8192x1024 forest candidate windows on AMD EPYC 7763 completed 32,768 ticks inside the original 600-native-second budget. One-worker repeats took 526.612124130 and 513.757774410 seconds; all candidate windows retained 812,661 botanical cells, state hash 417c0de03731a2d1 and 11,522 resting ticks. All eight original control windows exhausted the unchanged budget, so the mandatory matched comparison remains failed and no complete-window speedup is claimed at any worker count.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277638",
+      "https://github.com/techrote/cybersand/actions/runs/47004333542/artifacts/15680532843"
+    ]
   }
 ]

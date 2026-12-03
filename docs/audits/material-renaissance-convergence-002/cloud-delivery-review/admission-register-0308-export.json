@@ -1,0 +1,27 @@
+{
+  "schema": "cybersand.material-convergence.hosted-register-export.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "original_run_id": 47004333542,
+  "original_run_attempt": 1,
+  "review_source": "0a4340d5514fbe8baf5b3993651eec4420fa3d86",
+  "review_run_id": 47025215017,
+  "review_attempt": 1,
+  "review_job_id": 143976392720,
+  "register": {
+    "file": "admission-register-0308.json",
+    "bytes": 59236,
+    "sha256": "c673fca38af324c137d103e5fcc785029b045c80b33e3d9cdfe51d02c56d8f70"
+  },
+  "artifact": {
+    "id": 15681117127,
+    "bytes": 21981,
+    "sha256": "1d4fa5ba35230debc854393c2338973d70a693cf9fd55621dc9892dc8840758a",
+    "url": "https://github.com/techrote/cybersand/actions/runs/47025215017/artifacts/15681117127"
+  },
+  "frozen_base_gates": 22,
+  "typed_additional_findings": 20,
+  "hosted_execution_gates_passed": false,
+  "physical_owner_acceptance": false,
+  "runtime_publication": false,
+  "scope": "Complete accepted exact-attempt metadata reduction with pinned additional findings. The original snapshots are retained in the artifact. This metadata-only refresh repeats no application or native execution."
+}

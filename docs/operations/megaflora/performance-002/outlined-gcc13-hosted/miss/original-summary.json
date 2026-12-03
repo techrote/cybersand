@@ -1,0 +1,626 @@
+{
+  "all_tick_biological_scheduling_work_equal": true,
+  "alternative_selected": false,
+  "applied_native_budget_seconds": 600,
+  "candidate_source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+  "comparison_reference_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "compiler_version": "13.3.0",
+  "completed_utc": "2026-12-03T03:05:40.427870+00:00",
+  "execution_source": "335d760513a4afa166c7649653bcc4d0fc2b1f57",
+  "execution_tree": "f85928962aeca8b4a6aad29904e8a0ffc5a5191b",
+  "failures": [],
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 4,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+  },
+  "independent_reread_sha256": "647b6b43b0a37e1608e43b3408ed0360a525311f997a4d71b1fe3ca0887a0e53",
+  "native_tick_target": 32768,
+  "observer_inputs_sha256": {
+    ".github/workflows/material-outline-forest.yml": "ced325762fd133634264dda4b5370df7c347704e0e521566a3938ae91970f943",
+    "native/bench/megaflora_scale.cpp": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c",
+    "tools/material_convergence/outline_forest_comparison.py": "094136924992a100f076340b9112b057990a49615ee35fcf9d45df1eca1cd0b3",
+    "tools/material_convergence/tail_causality.py": "17abb13eb06132d3defb8bc8b46e9beb74acf10accbca4bc52d8c15c1f916edf",
+    "tools/megaflora_performance/atlas.py": "6ddb3d9c3672373c53dfd3357a6778c62db16e651349e105162d0e22960dced2",
+    "tools/megaflora_performance/compare.py": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373",
+    "tools/megaflora_performance/delivery_contract.py": "8903358d8e7514c0ed90be4700b3fbf14502d42cea293268bf7e0e50977f0df0",
+    "tools/megaflora_performance/review.py": "fbf2180596ca610ef4b1072422e3d85512e6b408ffaf5e0d47efb9fa6573af6a",
+    "tools/megaflora_performance/timing.py": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566"
+  },
+  "original_status": "passed",
+  "primary_source_changed": false,
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "qualified_comparison": true,
+  "registered_original_campaign_replaced": false,
+  "schema": "cybersand.material-convergence.outline-forest-compiler-comparison.v1",
+  "scope": "One original forest512/w1 ABBA block under GCC13. No primary promotion, AMD inference, ordinary-material admission or physical-owner qualification follows.",
+  "speedups": {
+    "active": {
+      "candidate_max_ms": [
+        7.027305,
+        6.790369
+      ],
+      "candidate_over_control": 1.0259390719182684,
+      "candidate_p95_ms": [
+        4.897694,
+        4.796395
+      ],
+      "candidate_p99_ms": [
+        5.063736,
+        4.950173
+      ],
+      "candidate_ticks_per_second": [
+        324.4836656256152,
+        331.70465917159163
+      ],
+      "comparable": true,
+      "control_max_ms": [
+        7.179419,
+        6.445897
+      ],
+      "control_p95_ms": [
+        4.96449,
+        4.961104
+      ],
+      "control_p99_ms": [
+        5.127535,
+        5.125483
+      ],
+      "control_ticks_per_second": [
+        319.7838649997964,
+        319.8138876915858
+      ]
+    },
+    "all": {
+      "candidate_max_ms": [
+        7.027305,
+        6.790369
+      ],
+      "candidate_over_control": 1.0259352443874512,
+      "candidate_p95_ms": [
+        4.475193,
+        4.383301
+      ],
+      "candidate_p99_ms": [
+        4.935646,
+        4.831871
+      ],
+      "candidate_ticks_per_second": [
+        1180.5813865429477,
+        1206.8458957928565
+      ],
+      "comparable": true,
+      "control_max_ms": [
+        7.179419,
+        6.445897
+      ],
+      "control_p95_ms": [
+        4.54268,
+        4.540597
+      ],
+      "control_p99_ms": [
+        5.004375,
+        5.002682
+      ],
+      "control_ticks_per_second": [
+        1163.4827260316092,
+        1163.5913221567346
+      ]
+    },
+    "rest": {
+      "candidate_max_ms": [
+        0.009328,
+        0.015619
+      ],
+      "candidate_over_control": 1.0006738512510909,
+      "candidate_p95_ms": [
+        0.000171,
+        0.00018
+      ],
+      "candidate_p99_ms": [
+        0.00021,
+        0.000211
+      ],
+      "candidate_ticks_per_second": [
+        5890575.550108067,
+        5761861.486430784
+      ],
+      "comparable": true,
+      "control_max_ms": [
+        0.008406,
+        0.014658
+      ],
+      "control_p95_ms": [
+        0.000171,
+        0.000171
+      ],
+      "control_p99_ms": [
+        0.000201,
+        0.00023
+      ],
+      "control_ticks_per_second": [
+        5833012.795415477,
+        5811577.519371314
+      ]
+    },
+    "rest_epoch_wraps": {
+      "candidate_max_ms": [
+        0.007384,
+        0.007224
+      ],
+      "candidate_over_control": 0.9870894369085026,
+      "candidate_p95_ms": [
+        0.000211,
+        0.000221
+      ],
+      "candidate_p99_ms": [
+        0.007384,
+        0.007224
+      ],
+      "candidate_ticks_per_second": [
+        3616144.334707209,
+        3566908.295938327
+      ],
+      "comparable": true,
+      "control_max_ms": [
+        0.007193,
+        0.007203
+      ],
+      "control_p95_ms": [
+        0.00022,
+        0.00022
+      ],
+      "control_p99_ms": [
+        0.007193,
+        0.007203
+      ],
+      "control_ticks_per_second": [
+        3642202.553458134,
+        3634800.2814038927
+      ]
+    },
+    "rest_nonwrap": {
+      "candidate_max_ms": [
+        0.009328,
+        0.015619
+      ],
+      "candidate_over_control": 1.0007607553404616,
+      "candidate_p95_ms": [
+        0.000171,
+        0.00018
+      ],
+      "candidate_p99_ms": [
+        0.00021,
+        0.00021
+      ],
+      "candidate_ticks_per_second": [
+        5905168.531813441,
+        5775826.203022609
+      ],
+      "comparable": true,
+      "control_max_ms": [
+        0.008406,
+        0.014658
+      ],
+      "control_p95_ms": [
+        0.000171,
+        0.000171
+      ],
+      "control_p99_ms": [
+        0.000191,
+        0.00023
+      ],
+      "control_ticks_per_second": [
+        5846830.81761519,
+        5825284.293315738
+      ]
+    }
+  },
+  "started_utc": "2026-12-03T03:02:51.697809+00:00",
+  "status": "complete-comparison",
+  "variant": "miss",
+  "windows": [
+    {
+      "complete": true,
+      "exit_code": 0,
+      "native": {
+        "active_chunk_capacity": 2048,
+        "active_core_capacity": 8192,
+        "active_native_seconds": 28.15964464,
+        "active_tick_p50_ms": 3.205626,
+        "active_tick_p95_ms": 4.96449,
+        "active_ticks": 9005,
+        "active_ticks_per_second": 319.783865,
+        "active_visited_cells": 226780225,
+        "activity_block_size": 32,
+        "block_sleeps_excluding_setup": null,
+        "block_wakes_excluding_setup": null,
+        "case": "botanical-forest-512x512",
+        "cell_wakeups": null,
+        "completed_ticks": 32768,
+        "completed_window": true,
+        "configured_workers": 1,
+        "content_hash": "611de37796636853",
+        "cut_cells": 0,
+        "disposition": "Draft-HOLD",
+        "dormant_cells": null,
+        "exact_water_conserved": true,
+        "final_active_blocks": 0,
+        "final_aerial_bounds": {
+          "height": 335,
+          "width": 510,
+          "x": 1,
+          "y": 1
+        },
+        "final_bounds": {
+          "height": 430,
+          "width": 510,
+          "x": 1,
+          "y": 1
+        },
+        "final_candidate_frontier_cells": 486,
+        "final_flora": 47847,
+        "final_flora_in_sleeping_blocks_when_all_sleep": 47847,
+        "final_funded_candidate_frontier_cells": 0,
+        "height": 512,
+        "initial_flora": 6,
+        "late_native_seconds": 0.001399402,
+        "late_visited_cells": 0,
+        "late_window_ticks": 8192,
+        "max_active_blocks": 152,
+        "max_active_chunks": 14,
+        "max_tick_visits": 39925,
+        "maximum_chunk_count": 2048,
+        "moved_cells": 4034499,
+        "native_budget_seconds": 600,
+        "native_capture_only": true,
+        "native_seconds": 28.163718521,
+        "nominal_scale_tier": 0,
+        "observed_workers": 1,
+        "owned_storage_estimate_bytes": 90811496,
+        "owner_physical_acceptance": false,
+        "parallel_job_threshold": 8,
+        "physics_diagnostics_enabled": false,
+        "planned_ticks": 32768,
+        "pre_growth_owned_storage_estimate_bytes": 90262504,
+        "process_seconds": 28.336159134,
+        "resident_cell_bytes": 2626560,
+        "rest_native_seconds": 0.004073881,
+        "rest_tick_p50_ms": 0.00017,
+        "rest_tick_p95_ms": 0.000171,
+        "rest_ticks": 23763,
+        "scheduling_core_size": 64,
+        "semantic_ticks_per_second": 1163.48272603,
+        "source_label": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "specimen_empty_rows_above_seed": null,
+        "specimen_ground_y": null,
+        "specimen_seed_inclusive_upward_span": null,
+        "specimen_seed_x": null,
+        "specimen_seed_y": null,
+        "tick_max_ms": 7.179419,
+        "tick_p50_ms": 0.00017,
+        "tick_p95_ms": 4.54268,
+        "visited_cells": 226780225,
+        "width": 512,
+        "zero_visit_ticks": 23763
+      },
+      "observed_workers": {
+        "active_ticks": {
+          "1": 9005
+        },
+        "all_ticks": {
+          "0": 23763,
+          "1": 9005
+        },
+        "scope": "Actual workers participating per tick, retained separately from deterministic job/work counts"
+      },
+      "role": "control",
+      "sequence": 0
+    },
+    {
+      "complete": true,
+      "exit_code": 0,
+      "native": {
+        "active_chunk_capacity": 2048,
+        "active_core_capacity": 8192,
+        "active_native_seconds": 27.751782151,
+        "active_tick_p50_ms": 3.148548,
+        "active_tick_p95_ms": 4.897694,
+        "active_ticks": 9005,
+        "active_ticks_per_second": 324.483665626,
+        "active_visited_cells": 226780225,
+        "activity_block_size": 32,
+        "block_sleeps_excluding_setup": null,
+        "block_wakes_excluding_setup": null,
+        "case": "botanical-forest-512x512",
+        "cell_wakeups": null,
+        "completed_ticks": 32768,
+        "completed_window": true,
+        "configured_workers": 1,
+        "content_hash": "611de37796636853",
+        "cut_cells": 0,
+        "disposition": "Draft-HOLD",
+        "dormant_cells": null,
+        "exact_water_conserved": true,
+        "final_active_blocks": 0,
+        "final_aerial_bounds": {
+          "height": 335,
+          "width": 510,
+          "x": 1,
+          "y": 1
+        },
+        "final_bounds": {
+          "height": 430,
+          "width": 510,
+          "x": 1,
+          "y": 1
+        },
+        "final_candidate_frontier_cells": 486,
+        "final_flora": 47847,
+        "final_flora_in_sleeping_blocks_when_all_sleep": 47847,
+        "final_funded_candidate_frontier_cells": 0,
+        "height": 512,
+        "initial_flora": 6,
+        "late_native_seconds": 0.00137448,
+        "late_visited_cells": 0,
+        "late_window_ticks": 8192,
+        "max_active_blocks": 152,
+        "max_active_chunks": 14,
+        "max_tick_visits": 39925,
+        "maximum_chunk_count": 2048,
+        "moved_cells": 4034499,
+        "native_budget_seconds": 600,
+        "native_capture_only": true,
+        "native_seconds": 27.755816222,
+        "nominal_scale_tier": 0,
+        "observed_workers": 1,
+        "owned_storage_estimate_bytes": 90811496,
+        "owner_physical_acceptance": false,
+        "parallel_job_threshold": 8,
+        "physics_diagnostics_enabled": false,
+        "planned_ticks": 32768,
+        "pre_growth_owned_storage_estimate_bytes": 90262504,
+        "process_seconds": 27.927352864,
+        "resident_cell_bytes": 2626560,
+        "rest_native_seconds": 0.004034071,
+        "rest_tick_p50_ms": 0.00017,
+        "rest_tick_p95_ms": 0.000171,
+        "rest_ticks": 23763,
+        "scheduling_core_size": 64,
+        "semantic_ticks_per_second": 1180.58138654,
+        "source_label": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+        "specimen_empty_rows_above_seed": null,
+        "specimen_ground_y": null,
+        "specimen_seed_inclusive_upward_span": null,
+        "specimen_seed_x": null,
+        "specimen_seed_y": null,
+        "tick_max_ms": 7.027305,
+        "tick_p50_ms": 0.00017,
+        "tick_p95_ms": 4.475193,
+        "visited_cells": 226780225,
+        "width": 512,
+        "zero_visit_ticks": 23763
+      },
+      "observed_workers": {
+        "active_ticks": {
+          "1": 9005
+        },
+        "all_ticks": {
+          "0": 23763,
+          "1": 9005
+        },
+        "scope": "Actual workers participating per tick, retained separately from deterministic job/work counts"
+      },
+      "role": "candidate",
+      "sequence": 1
+    },
+    {
+      "complete": true,
+      "exit_code": 0,
+      "native": {
+        "active_chunk_capacity": 2048,
+        "active_core_capacity": 8192,
+        "active_native_seconds": 27.147643999,
+        "active_tick_p50_ms": 3.077094,
+        "active_tick_p95_ms": 4.796395,
+        "active_ticks": 9005,
+        "active_ticks_per_second": 331.704659172,
+        "active_visited_cells": 226780225,
+        "activity_block_size": 32,
+        "block_sleeps_excluding_setup": null,
+        "block_wakes_excluding_setup": null,
+        "case": "botanical-forest-512x512",
+        "cell_wakeups": null,
+        "completed_ticks": 32768,
+        "completed_window": true,
+        "configured_workers": 1,
+        "content_hash": "611de37796636853",
+        "cut_cells": 0,
+        "disposition": "Draft-HOLD",
+        "dormant_cells": null,
+        "exact_water_conserved": true,
+        "final_active_blocks": 0,
+        "final_aerial_bounds": {
+          "height": 335,
+          "width": 510,
+          "x": 1,
+          "y": 1
+        },
+        "final_bounds": {
+          "height": 430,
+          "width": 510,
+          "x": 1,
+          "y": 1
+        },
+        "final_candidate_frontier_cells": 486,
+        "final_flora": 47847,
+        "final_flora_in_sleeping_blocks_when_all_sleep": 47847,
+        "final_funded_candidate_frontier_cells": 0,
+        "height": 512,
+        "initial_flora": 6,
+        "late_native_seconds": 0.00144022,
+        "late_visited_cells": 0,
+        "late_window_ticks": 8192,
+        "max_active_blocks": 152,
+        "max_active_chunks": 14,
+        "max_tick_visits": 39925,
+        "maximum_chunk_count": 2048,
+        "moved_cells": 4034499,
+        "native_budget_seconds": 600,
+        "native_capture_only": true,
+        "native_seconds": 27.151768187,
+        "nominal_scale_tier": 0,
+        "observed_workers": 1,
+        "owned_storage_estimate_bytes": 90811496,
+        "owner_physical_acceptance": false,
+        "parallel_job_threshold": 8,
+        "physics_diagnostics_enabled": false,
+        "planned_ticks": 32768,
+        "pre_growth_owned_storage_estimate_bytes": 90262504,
+        "process_seconds": 27.322473594,
+        "resident_cell_bytes": 2626560,
+        "rest_native_seconds": 0.004124188,
+        "rest_tick_p50_ms": 0.00017,
+        "rest_tick_p95_ms": 0.00018,
+        "rest_ticks": 23763,
+        "scheduling_core_size": 64,
+        "semantic_ticks_per_second": 1206.84589579,
+        "source_label": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+        "specimen_empty_rows_above_seed": null,
+        "specimen_ground_y": null,
+        "specimen_seed_inclusive_upward_span": null,
+        "specimen_seed_x": null,
+        "specimen_seed_y": null,
+        "tick_max_ms": 6.790369,
+        "tick_p50_ms": 0.000171,
+        "tick_p95_ms": 4.383301,
+        "visited_cells": 226780225,
+        "width": 512,
+        "zero_visit_ticks": 23763
+      },
+      "observed_workers": {
+        "active_ticks": {
+          "1": 9005
+        },
+        "all_ticks": {
+          "0": 23763,
+          "1": 9005
+        },
+        "scope": "Actual workers participating per tick, retained separately from deterministic job/work counts"
+      },
+      "role": "candidate",
+      "sequence": 2
+    },
+    {
+      "complete": true,
+      "exit_code": 0,
+      "native": {
+        "active_chunk_capacity": 2048,
+        "active_core_capacity": 8192,
+        "active_native_seconds": 28.157001139,
+        "active_tick_p50_ms": 3.202049,
+        "active_tick_p95_ms": 4.961104,
+        "active_ticks": 9005,
+        "active_ticks_per_second": 319.813887692,
+        "active_visited_cells": 226780225,
+        "activity_block_size": 32,
+        "block_sleeps_excluding_setup": null,
+        "block_wakes_excluding_setup": null,
+        "case": "botanical-forest-512x512",
+        "cell_wakeups": null,
+        "completed_ticks": 32768,
+        "completed_window": true,
+        "configured_workers": 1,
+        "content_hash": "611de37796636853",
+        "cut_cells": 0,
+        "disposition": "Draft-HOLD",
+        "dormant_cells": null,
+        "exact_water_conserved": true,
+        "final_active_blocks": 0,
+        "final_aerial_bounds": {
+          "height": 335,
+          "width": 510,
+          "x": 1,
+          "y": 1
+        },
+        "final_bounds": {
+          "height": 430,
+          "width": 510,
+          "x": 1,
+          "y": 1
+        },
+        "final_candidate_frontier_cells": 486,
+        "final_flora": 47847,
+        "final_flora_in_sleeping_blocks_when_all_sleep": 47847,
+        "final_funded_candidate_frontier_cells": 0,
+        "height": 512,
+        "initial_flora": 6,
+        "late_native_seconds": 0.001394618,
+        "late_visited_cells": 0,
+        "late_window_ticks": 8192,
+        "max_active_blocks": 152,
+        "max_active_chunks": 14,
+        "max_tick_visits": 39925,
+        "maximum_chunk_count": 2048,
+        "moved_cells": 4034499,
+        "native_budget_seconds": 600,
+        "native_capture_only": true,
+        "native_seconds": 28.161090046,
+        "nominal_scale_tier": 0,
+        "observed_workers": 1,
+        "owned_storage_estimate_bytes": 90811496,
+        "owner_physical_acceptance": false,
+        "parallel_job_threshold": 8,
+        "physics_diagnostics_enabled": false,
+        "planned_ticks": 32768,
+        "pre_growth_owned_storage_estimate_bytes": 90262504,
+        "process_seconds": 28.337888042,
+        "resident_cell_bytes": 2626560,
+        "rest_native_seconds": 0.004088907,
+        "rest_tick_p50_ms": 0.00017,
+        "rest_tick_p95_ms": 0.000171,
+        "rest_ticks": 23763,
+        "scheduling_core_size": 64,
+        "semantic_ticks_per_second": 1163.59132216,
+        "source_label": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "specimen_empty_rows_above_seed": null,
+        "specimen_ground_y": null,
+        "specimen_seed_inclusive_upward_span": null,
+        "specimen_seed_x": null,
+        "specimen_seed_y": null,
+        "tick_max_ms": 6.445897,
+        "tick_p50_ms": 0.00017,
+        "tick_p95_ms": 4.540597,
+        "visited_cells": 226780225,
+        "width": 512,
+        "zero_visit_ticks": 23763
+      },
+      "observed_workers": {
+        "active_ticks": {
+          "1": 9005
+        },
+        "all_ticks": {
+          "0": 23763,
+          "1": 9005
+        },
+        "scope": "Actual workers participating per tick, retained separately from deterministic job/work counts"
+      },
+      "role": "control",
+      "sequence": 3
+    }
+  ],
+  "workflow": {
+    "GITHUB_JOB": "compare",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47024501484",
+    "GITHUB_SHA": "335d760513a4afa166c7649653bcc4d0fc2b1f57",
+    "RUNNER_NAME": "GitHub Actions 1000183152"
+  }
+}

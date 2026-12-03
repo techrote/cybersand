@@ -1,0 +1,346 @@
+{
+  "schema": "cybersand.largest-literal-retained-receipts.v1",
+  "scope": "Source/build/process/census/work receipts; complete snapshot and binary bytes remain in authenticated original hosted role ZIPs.",
+  "files": {
+    "candidate/artifact-manifest.json": {
+      "bytes": 47102,
+      "sha256": "e0f4437edce51c3de70a8f98353a1c082e5dd734b1c0efe11e062fcf7ea9f02f"
+    },
+    "candidate/build-plan.json": {
+      "bytes": 548,
+      "sha256": "dac3db2f88478e6a510ffec6b550c476ba11544d7a0f1775da58ad76c5519d57"
+    },
+    "candidate/build/candidate/build.json": {
+      "bytes": 16825,
+      "sha256": "bd79e1912f3e1329144aef9f5e26cb4a285539c1ff1e7d82e79de09511068ccf"
+    },
+    "candidate/captures/post-window-replay.json": {
+      "bytes": 153,
+      "sha256": "c142a91c6ed4696336b2b67dec663dfdcb85c931a8bb5bd361242b21790de898"
+    },
+    "candidate/captures/seed-recipe.rects": {
+      "bytes": 10915,
+      "sha256": "fe7593d53fb7baf0cdf8812a5fd71419fdf7ee4e72460a3450819c34c026ddf3"
+    },
+    "candidate/captures/summary.json": {
+      "bytes": 603,
+      "sha256": "80fc6b07ed39b60a1fee02c4948269693830e9b6091d05bce50ae7d524c492ab"
+    },
+    "candidate/captures/tick-0.census.json": {
+      "bytes": 2347,
+      "sha256": "8ea312aebc85a8be7409eef762786b9585329e2b2ce65febb2ef2bd125d9ef4c"
+    },
+    "candidate/captures/tick-0.state.json": {
+      "bytes": 279,
+      "sha256": "2158543899f0162888d05818898f33c209c786c22f2e77d6643f1cdfef6eb686"
+    },
+    "candidate/captures/tick-1024.census.json": {
+      "bytes": 2489,
+      "sha256": "c93d27fc4d695d2dcb9896866b83021f913a75b0326e81570427b1227e5f52fa"
+    },
+    "candidate/captures/tick-1024.state.json": {
+      "bytes": 282,
+      "sha256": "b8cdf0f2788603d9207d9cc8d0e453121b74b9862324cba1d5cb90e0bad8ef89"
+    },
+    "candidate/captures/tick-16384.census.json": {
+      "bytes": 2486,
+      "sha256": "16d8f835d130869243baddddfc0199371e64bc2be9ab3bd39d97cecaee06ae7b"
+    },
+    "candidate/captures/tick-16384.state.json": {
+      "bytes": 283,
+      "sha256": "d714ce031da7e6bd68427e80c599a7d35526a46c784393382cd128a30f6ca19e"
+    },
+    "candidate/captures/tick-21246.census.json": {
+      "bytes": 2477,
+      "sha256": "5d0de70391b7b57e26219a90b723172bebd79eb7925ce3c35c80c8ae11cc32a1"
+    },
+    "candidate/captures/tick-21246.state.json": {
+      "bytes": 283,
+      "sha256": "be0ce167231982406dc1dac4aed084acb0fa4a32bf9f8f8191439d3ecaf73e47"
+    },
+    "candidate/captures/tick-21247.census.json": {
+      "bytes": 2475,
+      "sha256": "3e98a522cf00f817388a062b2eee0c57eb3155bf2f3b7c9c88f37a136e97bc67"
+    },
+    "candidate/captures/tick-21247.state.json": {
+      "bytes": 283,
+      "sha256": "ddb5908bf78bd47e011105431eeb176bf531218cca5fd3586547d951622c2d9a"
+    },
+    "candidate/captures/tick-254.census.json": {
+      "bytes": 2479,
+      "sha256": "5ea38a27c5556e129d6da91e109356e20a9478655fb5c3680519b4f3af88dccd"
+    },
+    "candidate/captures/tick-254.state.json": {
+      "bytes": 281,
+      "sha256": "994b0944f06ed30093a69169f76b793cc956cc1aafc003a0e321290ae7d9c458"
+    },
+    "candidate/captures/tick-255.census.json": {
+      "bytes": 2480,
+      "sha256": "3694a20be8d005a18d8c34d8bbee614e7d19d88699047d2570414ef7ad70e270"
+    },
+    "candidate/captures/tick-255.state.json": {
+      "bytes": 281,
+      "sha256": "7ee5fdacfdfe3f8932f9f096bf19bfe83a3d69fb84a0cc4683209885e30aa26b"
+    },
+    "candidate/captures/tick-256.census.json": {
+      "bytes": 2481,
+      "sha256": "ed823f510301e63a8d3ffa48e260423ca12b647be3c9ea45153358a294291d03"
+    },
+    "candidate/captures/tick-256.state.json": {
+      "bytes": 281,
+      "sha256": "f6e70353eff25d61497d4eb6e21520e519f7414c920109c46c2008f01f079f64"
+    },
+    "candidate/captures/tick-257.census.json": {
+      "bytes": 2481,
+      "sha256": "c2e89395f5704921f102e98bd50fce440897709c2188483e72fdf964382ec368"
+    },
+    "candidate/captures/tick-257.state.json": {
+      "bytes": 281,
+      "sha256": "7942b170f6793a899382f641043890c1f82b201bf20656854b3d0d9aebb490fb"
+    },
+    "candidate/captures/tick-32768.census.json": {
+      "bytes": 2475,
+      "sha256": "ede01d1ddd30b5d23fa29fd76aaa62603d5e4678f3b5e68e64517c50ce90fb2f"
+    },
+    "candidate/captures/tick-32768.state.json": {
+      "bytes": 283,
+      "sha256": "c8e10a4ba8d7791a3939166ae585f631e1047b176a3f93707c213d0e48ebff84"
+    },
+    "candidate/captures/tick-4096.census.json": {
+      "bytes": 2491,
+      "sha256": "797c1e711ee277b0dd8edccd3ca6ed8255182b2bdef765456742fad813b1f76a"
+    },
+    "candidate/captures/tick-4096.state.json": {
+      "bytes": 282,
+      "sha256": "cb5585dce61d47d43a8085f015a07b44975498dd5ee2ab9faa80de832292278d"
+    },
+    "candidate/captures/tick-64.census.json": {
+      "bytes": 2467,
+      "sha256": "0de93b8ecad0c19a8ad7ea3689e7bf19dcc33e8bae102ad56f1e7d2df1f4863f"
+    },
+    "candidate/captures/tick-64.state.json": {
+      "bytes": 280,
+      "sha256": "74560b4b1c8071a7970b80534fa750575dbb6f2ad34e27cdd589e28eb5779d6d"
+    },
+    "candidate/captures/tick-8192.census.json": {
+      "bytes": 2487,
+      "sha256": "ead57503cc9d027aab1b1764bc326891f97f4c8ab916399016e576fc321a1be8"
+    },
+    "candidate/captures/tick-8192.state.json": {
+      "bytes": 282,
+      "sha256": "90bd314387197c74fbd8f3f352bd5717c8ef6dd29e85fabc259ec810f28f1348"
+    },
+    "candidate/captures/ticks.csv": {
+      "bytes": 1712145,
+      "sha256": "8d6419e08dd1d1ae7f1d3023d94ae63ea0eb1cd349b44dc734c7d199fdf3975c"
+    },
+    "candidate/execution/process.json": {
+      "bytes": 756,
+      "sha256": "cbe34a6bb1ccd3b3fd161f4be1bb638124152fd583e39928049228cef1637401"
+    },
+    "candidate/execution/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate/execution/stdout.log": {
+      "bytes": 1106,
+      "sha256": "f1b79bea3793607e68fcbe3d46c57674252b6db1653386c9705246cca331c365"
+    },
+    "candidate/fixture-binding.json": {
+      "bytes": 434,
+      "sha256": "16a81d1b1e8e4085d2ca9ede594600459eb6a48bfaa6931b79bd534588613317"
+    },
+    "candidate/role-report.json": {
+      "bytes": 3386,
+      "sha256": "b5022d3fb63a0e75680f95986ce43460fe94534fa1f7776002fc204442c8a991"
+    },
+    "candidate/snapshot-manifest.json": {
+      "bytes": 8203,
+      "sha256": "657a3a634d4ce45871b28eb929ceb355f6e2366767917209edee3a5038c44e58"
+    },
+    "candidate/source-inputs.json": {
+      "bytes": 24071,
+      "sha256": "63b32431c743cc8a9e4df6a0df64e0d864d3cfd6feadb5f7c8f19746142642b3"
+    },
+    "control/artifact-manifest.json": {
+      "bytes": 47080,
+      "sha256": "ccb8420c88623708ffd1a517abff1a7a9c7c8699fb3782ba632abf737b6b2a7d"
+    },
+    "control/build-plan.json": {
+      "bytes": 546,
+      "sha256": "8eb9b2fb852c2a454f1ce87ac70fd7f9c97053f507062b5f11e020b7a3308ceb"
+    },
+    "control/build/control/build.json": {
+      "bytes": 16385,
+      "sha256": "1eaf3e136345baa32b8662fc13c09b26e798eaf9c249268b3bdc442c10f1b44f"
+    },
+    "control/captures/post-window-replay.json": {
+      "bytes": 153,
+      "sha256": "2365635649bd56fb040b62f8ccd320432efd19af078de235003dc67217a52820"
+    },
+    "control/captures/seed-recipe.rects": {
+      "bytes": 10915,
+      "sha256": "fe7593d53fb7baf0cdf8812a5fd71419fdf7ee4e72460a3450819c34c026ddf3"
+    },
+    "control/captures/summary.json": {
+      "bytes": 603,
+      "sha256": "80fc6b07ed39b60a1fee02c4948269693830e9b6091d05bce50ae7d524c492ab"
+    },
+    "control/captures/tick-0.census.json": {
+      "bytes": 2347,
+      "sha256": "f851771807b2b68a889ee337a62f82a22d4909c6ae15cef5a892140990f6fd65"
+    },
+    "control/captures/tick-0.state.json": {
+      "bytes": 279,
+      "sha256": "2158543899f0162888d05818898f33c209c786c22f2e77d6643f1cdfef6eb686"
+    },
+    "control/captures/tick-1024.census.json": {
+      "bytes": 2489,
+      "sha256": "1ac0d75c1405cf0fe38d711ce92463c9cfe4a8f0182ca6738249458dd0607376"
+    },
+    "control/captures/tick-1024.state.json": {
+      "bytes": 282,
+      "sha256": "b8cdf0f2788603d9207d9cc8d0e453121b74b9862324cba1d5cb90e0bad8ef89"
+    },
+    "control/captures/tick-16384.census.json": {
+      "bytes": 2486,
+      "sha256": "cb53047bcd8191270c7fb81ca64e3cb4a40dfa5022e7ef0f4444d80208451b64"
+    },
+    "control/captures/tick-16384.state.json": {
+      "bytes": 283,
+      "sha256": "d714ce031da7e6bd68427e80c599a7d35526a46c784393382cd128a30f6ca19e"
+    },
+    "control/captures/tick-21246.census.json": {
+      "bytes": 2477,
+      "sha256": "58fbe6dc278d138bca9488716be40ff5b4b6362fd630de54d8d0f00afde1765e"
+    },
+    "control/captures/tick-21246.state.json": {
+      "bytes": 283,
+      "sha256": "be0ce167231982406dc1dac4aed084acb0fa4a32bf9f8f8191439d3ecaf73e47"
+    },
+    "control/captures/tick-21247.census.json": {
+      "bytes": 2475,
+      "sha256": "63fe57588de9bd9fa447ee47a5938213fe01a0c7ce08bb6b71529f35251ed4d5"
+    },
+    "control/captures/tick-21247.state.json": {
+      "bytes": 283,
+      "sha256": "ddb5908bf78bd47e011105431eeb176bf531218cca5fd3586547d951622c2d9a"
+    },
+    "control/captures/tick-254.census.json": {
+      "bytes": 2479,
+      "sha256": "615f581ab009ce6a9596462b13531be474844793a024d9f6c6ac2328f85d5262"
+    },
+    "control/captures/tick-254.state.json": {
+      "bytes": 281,
+      "sha256": "994b0944f06ed30093a69169f76b793cc956cc1aafc003a0e321290ae7d9c458"
+    },
+    "control/captures/tick-255.census.json": {
+      "bytes": 2480,
+      "sha256": "ac69722b976d081b546c70e087cd390c7ba99360137398c0c8817612d046786f"
+    },
+    "control/captures/tick-255.state.json": {
+      "bytes": 281,
+      "sha256": "7ee5fdacfdfe3f8932f9f096bf19bfe83a3d69fb84a0cc4683209885e30aa26b"
+    },
+    "control/captures/tick-256.census.json": {
+      "bytes": 2481,
+      "sha256": "ea46f7fedf1d8a47cac358aba3dcc2683636ae1c9c1760d2ff04e012d88ecc44"
+    },
+    "control/captures/tick-256.state.json": {
+      "bytes": 281,
+      "sha256": "f6e70353eff25d61497d4eb6e21520e519f7414c920109c46c2008f01f079f64"
+    },
+    "control/captures/tick-257.census.json": {
+      "bytes": 2481,
+      "sha256": "37ea674154c82f0623239fa4aa613b857102b84520e691c7d58a3babebd1ad9d"
+    },
+    "control/captures/tick-257.state.json": {
+      "bytes": 281,
+      "sha256": "7942b170f6793a899382f641043890c1f82b201bf20656854b3d0d9aebb490fb"
+    },
+    "control/captures/tick-32768.census.json": {
+      "bytes": 2475,
+      "sha256": "728c47bd4b2e8c8d6de740cc66d49d579fb978d8a62245f230a91525ed127a7d"
+    },
+    "control/captures/tick-32768.state.json": {
+      "bytes": 283,
+      "sha256": "c8e10a4ba8d7791a3939166ae585f631e1047b176a3f93707c213d0e48ebff84"
+    },
+    "control/captures/tick-4096.census.json": {
+      "bytes": 2491,
+      "sha256": "d18283f2a1afdcec96abc32f53ece6143ed909435561d124491dff9d3daa996b"
+    },
+    "control/captures/tick-4096.state.json": {
+      "bytes": 282,
+      "sha256": "cb5585dce61d47d43a8085f015a07b44975498dd5ee2ab9faa80de832292278d"
+    },
+    "control/captures/tick-64.census.json": {
+      "bytes": 2467,
+      "sha256": "f50f821e4f7de35fc5e5c0c70b75632b799532cabe4c67ddebaeef036365dc30"
+    },
+    "control/captures/tick-64.state.json": {
+      "bytes": 280,
+      "sha256": "74560b4b1c8071a7970b80534fa750575dbb6f2ad34e27cdd589e28eb5779d6d"
+    },
+    "control/captures/tick-8192.census.json": {
+      "bytes": 2487,
+      "sha256": "f633cffc83cb5dc216bb5c72efcfba2d5754fe5fec339b85d9228fb8f1b7d383"
+    },
+    "control/captures/tick-8192.state.json": {
+      "bytes": 282,
+      "sha256": "90bd314387197c74fbd8f3f352bd5717c8ef6dd29e85fabc259ec810f28f1348"
+    },
+    "control/captures/ticks.csv": {
+      "bytes": 1712145,
+      "sha256": "8d6419e08dd1d1ae7f1d3023d94ae63ea0eb1cd349b44dc734c7d199fdf3975c"
+    },
+    "control/execution/process.json": {
+      "bytes": 750,
+      "sha256": "8d2eb6f8fe27ff558e31b1f63542111055c0e4b15297036a119322965633aad0"
+    },
+    "control/execution/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control/execution/stdout.log": {
+      "bytes": 1106,
+      "sha256": "f1b79bea3793607e68fcbe3d46c57674252b6db1653386c9705246cca331c365"
+    },
+    "control/fixture-binding.json": {
+      "bytes": 434,
+      "sha256": "2d050f9ac92d4ce5c31d1946733a8218f2ff79a0da93237235c8721bbd896f7e"
+    },
+    "control/role-report.json": {
+      "bytes": 3380,
+      "sha256": "51f7001de56da969941581ffd51cdf1d9897f6012136a9f7cc53bdcda517c3eb"
+    },
+    "control/snapshot-manifest.json": {
+      "bytes": 8203,
+      "sha256": "657a3a634d4ce45871b28eb929ceb355f6e2366767917209edee3a5038c44e58"
+    },
+    "control/source-inputs.json": {
+      "bytes": 24071,
+      "sha256": "63b32431c743cc8a9e4df6a0df64e0d864d3cfd6feadb5f7c8f19746142642b3"
+    },
+    "hosted-comparison.json": {
+      "bytes": 80722,
+      "sha256": "ca5e68c4230fef345d9651cf323df494fbab2198277f5c86c93129bbcc07db96"
+    },
+    "review/independent-stream-review.json": {
+      "bytes": 8270,
+      "sha256": "a6f7764089dce0754c4181721e1b95bac915fb4dc953ede981be6a6841845a2e"
+    },
+    "review/independent-stream.log": {
+      "bytes": 3172,
+      "sha256": "6e3d04f9db34ec1e23a6adaf8dc5eea07efcf4be6cc1ee8f9fe49132f3fcbcdd"
+    },
+    "review/provider.json": {
+      "bytes": 7087,
+      "sha256": "1b987a40fb63f00b27a2f56df8c0f35b5de58b374ab8c5ebb11af58e150f687c"
+    },
+    "review/review_archives.py": {
+      "bytes": 6568,
+      "sha256": "2c515943219ae10271d97be3194c61338d6ec99fef5fe644588efe5f5c3aac35"
+    }
+  }
+}

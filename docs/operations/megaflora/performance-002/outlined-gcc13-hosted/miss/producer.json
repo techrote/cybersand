@@ -1,0 +1,27 @@
+{
+  "artifact": {
+    "id": 15680867857,
+    "name": "material-outline-forest-miss-335d760513a4afa166c7649653bcc4d0fc2b1f57-47024501484-1",
+    "size_in_bytes": 5127034,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680867857",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680867857/zip",
+    "expired": false,
+    "created_at": "2026-12-03T03:05:41Z",
+    "expires_at": "2027-03-03T03:02:17Z",
+    "updated_at": "2026-12-03T03:05:41Z",
+    "digest": "sha256:bc5a954a7b73222c9467b8170987d17310c3f8ed0d9f5da937a8c72340d71949",
+    "workflow_run": {
+      "id": 47024501484,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "experiments/material-convergence-002-outline-forest",
+      "head_sha": "335d760513a4afa166c7649653bcc4d0fc2b1f57"
+    }
+  },
+  "run_id": 47024501484,
+  "run_attempt": 1,
+  "source": "335d760513a4afa166c7649653bcc4d0fc2b1f57",
+  "job_id": 143973964748,
+  "archive_sha256": "bc5a954a7b73222c9467b8170987d17310c3f8ed0d9f5da937a8c72340d71949",
+  "scope": "Exact final-source attempt artifact; no native binary executed during intake."
+}

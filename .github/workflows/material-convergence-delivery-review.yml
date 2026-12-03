@@ -39,7 +39,10 @@ jobs:
           assert value['source_commit'] == '6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b'
           assert value['runtime_publication'] is False and value['physical_owner_acceptance'] is False
           assert type(value['applications_enabled']) is bool and type(value['causal_enabled']) is bool
-          assert value['applications_enabled'] or value['causal_enabled']
+          metadata_only = value.get('metadata_only', False)
+          assert type(metadata_only) is bool
+          assert value['applications_enabled'] or value['causal_enabled'] or metadata_only
+          assert not (metadata_only and (value['applications_enabled'] or value['causal_enabled']))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('applications=' + str(value['applications_enabled']).lower() + '\n')
               output.write('causal=' + str(value['causal_enabled']).lower() + '\n')
