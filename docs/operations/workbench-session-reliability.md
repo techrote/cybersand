@@ -72,6 +72,28 @@ complete functional footers and fixed repetitions. Missing or contradictory
 evidence is not a pass. Repeated sessions do not establish an absolute
 reliability rate or physical desktop acceptance.
 
+## Hosted cohort admission
+
+The parent-budget follow-on uses the existing scheduling allowances and canonical
+hosted-job limit. A separate read-only step records the actual current-attempt job
+start and API clock, binds source and runner identity, and retains the original
+API response. The session runner consumes that observation through
+`--parent-budget`; starting the runner later cannot restart the job allowance.
+
+Before identity/import or a fixture, admission requires its complete registered
+watchdog plus applicable readback, cleanup and final evidence reserve. A refusal
+retains earlier outcomes and records every unstarted phase as incomplete. A failed
+clock capture uses a reporting-only path that launches no Godot process. Local
+execution uses the existing local policy envelope.
+
+The canonical hosted limit remains 180 minutes. Individual fixture watchdogs and
+scientific measurement windows are unchanged. This source-scoped follow-on still
+needs its own execution evidence; the earlier 90-minute campaign is not relabelled.
+The independent reader checks campaign completeness but does not yet independently
+authenticate all budget arithmetic. Package and delivery stage budgets remain
+separate. See the [budget proposal](../audits/workbench-session-reliability-001/B-review/parent-budget-proposal.md)
+and [shared execution policy](ci-execution-and-performance.md).
+
 The dated mission evidence and PR own actual Linux, Windows and portable-package
 outcomes. A delivered evaluator must have its actual archive, extracted files
 and shipped launcher independently checked. Windows 11/TITAN RTX appearance

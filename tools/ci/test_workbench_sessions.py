@@ -246,18 +246,22 @@ class ProcessTests(unittest.TestCase):
                "status": "passed", "process": self.process_record()}
         self.assertFalse(sessions.summarize({"planned_processes": 2, "results": [row]})["complete_and_passed"])
 
-    def run_paired_cohort(self, path, repeats, fail_author, import_changes=None):
+    def run_paired_cohort(self, path, repeats, fail_author, import_changes=None, *,
+                          budget=None, on_process=None, case_timeout=30, parent_budget_failed=False):
         manifest = {"scope": "unit", "cases": [{"name": "test_fixture", "marker": "RESULT", "families": ["S06"],
                     "phases": [{"id": "author", "environment": {"PHASE": "author"}},
                                {"id": "reopen", "environment": {"PHASE": "reopen"}}]}]}
         calls = []
         def run(godot, case, directory, role, *, env):
-            calls.append({"role": role, "profile": env["XDG_DATA_HOME"], "phase": env.get("PHASE")})
+            calls.append({"role": role, "profile": env["XDG_DATA_HOME"], "phase": env.get("PHASE"),
+                          "timeout": case.timeout})
             bad = fail_author and env.get("PHASE") == "author"
             record = self.process_record(status="failed" if bad else "passed", returncode=1 if bad else 0)
             if role == "preflight":
                 record.update(import_changes or {})
             (directory / record["log"]).write_text("RESULT 4 checks, 0 failures")
+            if on_process is not None:
+                on_process(role, env.get("PHASE"))
             return record, bad
         inputs = {"godot/tests/test_fixture.gd": "hash"}
         identity = {"source_commit": "source", "source_tree": "tree", "tested_inputs": inputs,
@@ -267,8 +271,11 @@ class ProcessTests(unittest.TestCase):
                     "native": {"path": "native", "sha256": "hash"},
                     "rapier": {"path": "rapier", "sha256": "hash"}}
         args = argparse.Namespace(output=path, godot=Path("godot"), repeat=repeats, graphical=False,
-                                  allow_worktree=False, native_provenance=None)
-        with mock.patch.object(sessions.regressions, "discover_cases", return_value=[sessions.regressions.Case("test_fixture", (), 30, 1)]), \
+                                  allow_worktree=False, native_provenance=None,
+                                  parent_budget_failed=parent_budget_failed)
+        budget = budget or sessions.parent_budget.scheduling.ExecutionBudget(6000)
+        with mock.patch.object(sessions.regressions, "discover_cases", return_value=[sessions.regressions.Case("test_fixture", (), case_timeout, 1)]), \
+                mock.patch.object(sessions.parent_budget, "load_budget", return_value=(budget, {"scope": "synthetic-test"})), \
                 mock.patch.object(sessions, "identify", return_value=identity), \
                 mock.patch.object(sessions.regressions, "run_case", side_effect=run), \
                 mock.patch.object(sessions, "source_inputs", return_value=inputs), \

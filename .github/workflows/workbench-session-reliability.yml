@@ -32,10 +32,31 @@ env:
   GIT_CONFIG_VALUE_0: 'false'
 
 jobs:
+  plan:
+    name: Resolve the canonical hosted parent allowance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      parent_minutes: ${{ steps.parent.outputs.parent_minutes }}
+    steps:
+      - name: Read policy from the exact maintenance source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Plan the unchanged child watchdog envelope
+        id: parent
+        run: |
+          set -euo pipefail
+          parent="$(python3 tools/ci/execution_policy.py minutes hosted_job_minutes)"
+          test "$parent" -ge 1
+          test "$parent" -le 360
+          echo "parent_minutes=$parent" >> "$GITHUB_OUTPUT"
+
   linux:
     name: Linux ordinary sessions with Compatibility rendering
+    needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.parent_minutes) }}
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       LP_NUM_THREADS: '2'
@@ -72,12 +93,30 @@ jobs:
           echo "GODOT_EXE=$executable" >> "$GITHUB_ENV"
           sha256sum "$RUNNER_TEMP/godot.zip" "$executable" > evidence/engine.sha256
           bash tools/ci/prepare_linux_display.sh
-      - name: Execute three fixed complete session matrices
+      - name: Observe the actual remaining Linux parent allowance
+        id: parent_budget
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          python3 tools/ci/workbench_session_budget.py \
+            --parent-minutes '${{ needs.plan.outputs.parent_minutes }}' \
+            --output evidence/session-parent-budget.json
+      - name: Execute three fixed complete session matrices
+        if: success() || steps.parent_budget.outcome == 'failure'
+        env:
+          PARENT_BUDGET_OUTCOME: ${{ steps.parent_budget.outcome }}
+        run: |
+          set -euo pipefail
+          if [ "$PARENT_BUDGET_OUTCOME" != 'success' ]; then
+            python3 tools/ci/run_workbench_sessions.py --godot "$GODOT_EXE" \
+              --graphical --repeat 3 --output evidence/linux-sessions --parent-budget-failed
+            exit 1
+          fi
           xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' \
             python3 tools/ci/run_workbench_sessions.py --godot "$GODOT_EXE" \
-              --graphical --repeat 3 --output evidence/linux-sessions
+              --graphical --repeat 3 --output evidence/linux-sessions \
+              --parent-budget evidence/session-parent-budget.json
           python3 tools/ci/verify_workbench_sessions.py evidence/linux-sessions \
             --source "$GITHUB_SHA" --tree "$(git rev-parse 'HEAD^{tree}')" --platform linux --graphical
       - name: Preserve every original Linux outcome
@@ -91,10 +130,10 @@ jobs:
 
   windows:
     name: Windows ordinary sessions and portable evaluator
-    needs: linux
-    if: always()
+    needs: [plan, linux]
+    if: always() && needs.plan.result == 'success'
     runs-on: windows-2022
-    timeout-minutes: 90
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.parent_minutes) }}
     outputs:
       artifact_id: ${{ steps.package-upload.outputs.artifact-id }}
       archive_sha256: ${{ steps.package-identity.outputs.archive_sha256 }}
@@ -165,10 +204,23 @@ jobs:
         if ($LASTEXITCODE -ne 0) { throw 'Portable VC runtime staging failed' }
         Copy-Item (Join-Path $vc 'vcruntime140.dll') $dependencies
         Copy-Item (Join-Path $vc 'vc-runtime-provenance.json') $dependencies
-    - name: Execute three fixed complete Windows session matrices
+    - name: Observe the actual remaining Windows parent allowance
+      id: parent_budget
       shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
       run: |
-        python tools/ci/run_workbench_sessions.py --godot $env:GODOT_EXE --graphical --repeat 3 --output evidence/windows-sessions
+        python tools/ci/workbench_session_budget.py --parent-minutes '${{ needs.plan.outputs.parent_minutes }}' --output evidence/session-parent-budget.json
+        if ($LASTEXITCODE -ne 0) { throw 'Current-attempt parent allowance could not be established' }
+    - name: Execute three fixed complete Windows session matrices
+      if: success() || steps.parent_budget.outcome == 'failure'
+      shell: pwsh
+      env:
+        PARENT_BUDGET_OUTCOME: ${{ steps.parent_budget.outcome }}
+      run: |
+        $parentStatus = @()
+        if ($env:PARENT_BUDGET_OUTCOME -ne 'success') { $parentStatus = @('--parent-budget-failed') }
+        python tools/ci/run_workbench_sessions.py --godot $env:GODOT_EXE --graphical --repeat 3 --output evidence/windows-sessions --parent-budget evidence/session-parent-budget.json @parentStatus
         if ($LASTEXITCODE -ne 0) { throw 'Windows sessions did not qualify; original outcomes retained' }
         $tree = git rev-parse 'HEAD^{tree}'
         if ($LASTEXITCODE -ne 0) { throw 'Source tree identity failed' }
