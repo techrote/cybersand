@@ -1,0 +1,31 @@
+{
+  "schema": "cybersand.material-convergence.hosted-receipt-export.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "original_run_id": 47004333542,
+  "original_run_attempt": 1,
+  "review_source": "eea6d3a4bca04b4af241d4fcd49aad673172a08d",
+  "review_run_id": 47020984506,
+  "review_attempt": 1,
+  "review_job_id": 143962826027,
+  "platform": "windows",
+  "status": "passed",
+  "complete_receipt": {
+    "file": "independent-windows-review.json",
+    "bytes": 17484,
+    "sha256": "b72433e706507b72b1ab647694e61f8bfd8fdd29e73c0ba9ef2a85f1e3894133"
+  },
+  "retained_original_artifacts_and_review": {
+    "id": 15680235451,
+    "bytes": 62852604,
+    "sha256": "27722c296a7976b51ac4a580c681955e7a19aed84d19bb713ede728152b89e75",
+    "url": "https://github.com/techrote/cybersand/actions/runs/47020984506/artifacts/15680235451"
+  },
+  "metadata_register": {
+    "file": "admission-register-0238.json",
+    "bytes": 52671,
+    "sha256": "e869f6fd30a1a97c2c5c0dd94aab681c243169cd2b32e5ec60634be76a278aa8"
+  },
+  "physical_owner_acceptance": false,
+  "runtime_publication": false,
+  "scope": "Independent original Windows artifact and frozen-validator replay; the immutable archive consumers remain separately required."
+}

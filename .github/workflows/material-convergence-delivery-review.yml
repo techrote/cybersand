@@ -1,0 +1,188 @@
+name: MATERIAL-CONVERGENCE-002 independent retained-receipt review
+on:
+  push:
+    branches: [evidence/material-renaissance-convergence-002]
+    paths: ['.github/material-convergence-delivery-review.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: material-delivery-receipt-review-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  scope:
+    name: Authenticate auxiliary review scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      applications: ${{ steps.scope.outputs.applications }}
+      causal: ${{ steps.scope.outputs.causal }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            docs/audits/material-renaissance-convergence-002/cloud-delivery-review
+      - id: scope
+        name: Require the frozen source and evidence-only intent
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          value = json.loads(Path('.github/material-convergence-delivery-review.json').read_text())
+          assert value['schema'] == 'cybersand.material-convergence.auxiliary-review-request.v1'
+          assert value['source_commit'] == '6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b'
+          assert value['runtime_publication'] is False and value['physical_owner_acceptance'] is False
+          assert type(value['applications_enabled']) is bool and type(value['causal_enabled']) is bool
+          assert value['applications_enabled'] or value['causal_enabled']
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('applications=' + str(value['applications_enabled']).lower() + '\n')
+              output.write('causal=' + str(value['causal_enabled']).lower() + '\n')
+          print(json.dumps(value, sort_keys=True))
+          PY
+  admission:
+    name: Independently reduce frozen final-source admission metadata
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: review-code
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            docs/audits/material-renaissance-convergence-002/cloud-delivery-review
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b
+          path: frozen
+          persist-credentials: false
+          sparse-checkout: |
+            tools/ci
+            tools/material_convergence
+            godot/tests/support
+      - name: Enforce the accepted CI provider policy on the new observer
+        run: python3 frozen/tools/ci/check_ci_provider_policy.py --root review-code
+      - name: Collect the exact producer attempt without suppressing HOLD
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import json, sys
+          folder = Path('review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review').resolve()
+          sys.path.insert(0, str(folder))
+          import review
+          settings = json.loads(Path('review-code/.github/material-convergence-delivery-review.json').read_text())
+          result = review.collect_admission(Path('frozen').resolve(), Path('evidence/admission'),
+              folder / 'additional-findings.json', settings['findings_git_blob'])
+          print('MATERIAL_ADMISSION_METADATA_STATUS ' + json.dumps(result, sort_keys=True))
+          review.emit_file('MATERIAL_ADMISSION_REGISTER_JSON', Path('evidence/admission/admission-register.json'))
+          PY
+      - name: Retain all metadata snapshots and the typed register
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-convergence-002-independent-register-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/admission/
+          if-no-files-found: error
+          retention-days: 90
+  causal:
+    name: Independently replay all original ordinary-tail artifacts
+    needs: scope
+    if: needs.scope.outputs.causal == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: review-code
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            docs/audits/material-renaissance-convergence-002/cloud-delivery-review
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4b442c2cef94cd9b9cfb892ac838e5eaf7965203
+          path: observer
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools
+      - name: Exercise new custody guards and the accepted causal-workflow policy
+        run: |
+          python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_review.py' -v
+          python3 observer/tools/ci/check_ci_provider_policy.py --root observer
+      - name: Authenticate original ZIPs, all native rows and source inputs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/review_causal.py --source-root observer --output evidence/causal
+      - name: Retain the complete original downloads and independent replay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-convergence-002-independent-causal-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/causal/
+            !evidence/causal/expanded-*/**
+          if-no-files-found: error
+          retention-days: 90
+  applications:
+    name: Independently replay complete final application receipts
+    needs: scope
+    if: needs.scope.outputs.applications == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: review-code
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            docs/audits/material-renaissance-convergence-002/cloud-delivery-review
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b
+          path: frozen
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            native
+            godot
+            tools
+            materials
+            examples/worldgen
+            third_party
+      - name: Exercise source, attempt and immutable-download refusal controls
+        run: python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_review.py' -v
+      - name: Rehash original artifacts and replay all frozen application contracts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -B review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/review.py
+          --source-root frozen
+          --registration review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/application-artifacts.json
+          --findings review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/additional-findings.json
+          --output evidence/applications
+      - name: Retain complete independent receipts and authenticated original ZIPs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-convergence-002-independent-applications-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/applications/
+            !evidence/applications/expanded/**
+          if-no-files-found: error
+          retention-days: 90

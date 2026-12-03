@@ -1,0 +1,176 @@
+[
+  {
+    "id": "ordinary-material-tail",
+    "status": "failed",
+    "required_for_hosted_admission": true,
+    "reason": "The original AMD EPYC 7763 campaign passes the 95% median floor (minimum 96.132792568%) but active_liquids 512/four workers has a p99 ratio of 1.1119136211877647, above the unchanged 1.10 review trigger. All three candidate repeat p99 values exceed all three controls. The failing window has no epoch rollover and identical counted work. The tail HOLD remains unresolved.",
+    "evidence": [
+      "docs/operations/material-convergence-002/final-evidence/ordinary-tail-causal-review.json",
+      "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-ordinary-registered-review.json"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "independent-linux-exact-byte-review",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "reason": "The final-source artifact was independently rehashed: 40 source and 60 worker comparisons, 2,700 literal snapshot pairs and 27,400 trace pairs. ASan/UBSan separately passed 16 source and 16 worker comparisons, 864 snapshot pairs and 2,688 trace pairs. Actual worker participation is retained per case.",
+    "evidence": [
+      "docs/audits/material-renaissance-convergence-002/final-linux-exact-review/README.md",
+      "docs/audits/material-renaissance-convergence-002/final-linux-exact-review/manifest.json"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "independent-msvc-native-byte-review",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "reason": "Actual Windows/MSVC 19.44 ran 19 native test executables; two gallery/scale executables were build-only. Quick 16 source and 16 worker comparisons, 864 literal snapshot pairs and 2,688 trace pairs were authenticated. The extension cross-build is not counted as target execution.",
+    "evidence": [
+      "docs/audits/material-renaissance-convergence-002/final-msvc-review/README.md",
+      "docs/audits/material-renaissance-convergence-002/final-msvc-review/manifest.json"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "original-largest-candidate-single-worker",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "reason": "The original 8192x1024 forest candidate completed 32,768 ticks in 357.212206412 native seconds within its unchanged 600-second budget. It reached 812,661 botanical cells, 11,522 rest ticks and state 417c0de03731a2d1. This candidate-only cost completion does not establish a completed matched-control ratio; the containing cost job still failed on two original early-cut assertions.",
+    "evidence": [
+      "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-costs-independent-review.json",
+      "docs/operations/megaflora/performance-002/final-hosted-6571/cost-review.md"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "original-early-cut-rest-precondition",
+    "status": "failed",
+    "required_for_hosted_admission": true,
+    "reason": "Both original one-/four-worker early-cut cases refuse because the fixed tick-8192 cut precedes rest. The same refusal occurs in the historical control. The separate 49,152-tick rested-cut witness does not replace or waive this requirement.",
+    "evidence": [
+      "docs/operations/megaflora/performance-002/final-hosted-6571/cost-review.md",
+      "docs/operations/material-convergence-002/intake/early-rest/README.md"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "amd-mature-rest-coverage",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "reason": "The original 49,152-tick rested-cut workload completed all one-, two-, four- and six-worker ABBA windows on AMD EPYC 7763 with exact native work and state. One-worker active throughput is 3.309870 times control; ordinary non-wrap rest is 4.004624 times and total rest 6.581415 times. This is not physical Ryzen 5600X acceptance.",
+    "evidence": [
+      "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+      "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut/producer.json"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "renewed-monumental-native-preservation",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "reason": "Four original 32,768-tick woody specimens retain 84 literal file pairs and 24 complete censuses. The original 8192x1024 Megatransect retains 21 literal file pairs and seven complete censuses at 16,384 ticks with four actual workers. Counts: Redwood 58,323 and 744-cell height; Oak 18,799; Banyan 36,214; Willow 17,950; Megatransect 354,445. The Megatransect still has 178 active blocks; dormancy is not claimed.",
+    "evidence": [
+      "docs/audits/material-renaissance-convergence-002/woody-renewal/manifest.json",
+      "docs/audits/material-renaissance-convergence-002/megatransect-renewal/manifest.json"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "renewed-native-world-residency",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "reason": "The final-source ABBA renewal completed 112 World lifetimes with identical physical hashes, actual one/four workers and natural exits. Each destruction leaves one process thread and zero malloc mappings. The ordinary native storage estimate falls by 8,384,512 bytes and maximum reservation estimate by 29,343,744 bytes. Process RSS and allocator capacity are separately reported; application/driver leak freedom is not inferred.",
+    "evidence": [
+      "docs/operations/material-convergence-002/final-evidence/residency-renewal/independent-review.json",
+      "docs/operations/material-convergence-002/final-evidence/residency-renewal/report.json"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "source-bound-desktop-runtime-custody",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "reason": "Linux SO and Windows DLL producer artifacts independently bind the final source/tree, 128 native and 2,907 execution inputs, and exact attempt 1. DLL SHA-256: 0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc. SO SHA-256: 2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56. Build custody does not by itself establish complete application qualification.",
+    "evidence": [
+      "docs/audits/material-renaissance-convergence-002/final-delivery-evidence-01"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "final-runtime-lfs-publication",
+    "status": "incomplete",
+    "required_for_hosted_admission": true,
+    "reason": "Strict runtime publication is not eligible while the original-cost and tail requirements, and remaining delivery gates, are unresolved. No final runtime LFS publication or relabelled predecessor binary is claimed.",
+    "evidence": [
+      "tools/material_convergence/publication.py",
+      "https://github.com/techrote/cybersand/actions/runs/47004333542"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "documentation-and-provenance",
+    "status": "failed",
+    "required_for_hosted_admission": true,
+    "reason": "The separate exact-source Documentation and provenance campaign 47004351014, attempt 1, concluded failure. Its specific mechanism is under independent investigation. This finding is not replaced by the successful cumulative native source job.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/actions/runs/47004351014"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "standard-draft-suppressed-pr-gates",
+    "status": "skipped",
+    "required_for_hosted_admission": false,
+    "reason": "Five standard PR campaigns were skipped in Draft state: native C++, GDExtension/Godot, Wave Flow, Megaflora native and Megaflora graphical. They are not counted as passes. The explicitly executed cumulative source campaign supplies separate scoped evidence.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/actions/runs/47004351019",
+      "https://github.com/techrote/cybersand/actions/runs/47004351255",
+      "https://github.com/techrote/cybersand/actions/runs/47004351011",
+      "https://github.com/techrote/cybersand/actions/runs/47004351056",
+      "https://github.com/techrote/cybersand/actions/runs/47004351083"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "pre-reset-unpublished-raw-custody",
+    "status": "invalid",
+    "required_for_hosted_admission": false,
+    "reason": "The first executor reset destroyed several unpublished temporary raw bundles. Surviving numerical checkpoints cannot authenticate their unavailable bytes. Fresh woody, Megatransect, six-level, residency and full hosted exactness witnesses are separate renewals. The second executor unavailability has not established the fate of inaccessible durable workspace files.",
+    "evidence": [
+      "docs/operations/material-convergence-002/final-evidence/executor-reset.json",
+      "docs/operations/material-convergence-002/final-evidence/residency-renewal/report.json"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "exact-live-wave-save-continuation",
+    "status": "unsupported",
+    "required_for_hosted_admission": false,
+    "reason": "Supported persistence reconstructs authored start and recorded edits. Exact live Wave Flow continuation is outside the current supported contract and is not claimed by Save/Reopen qualification.",
+    "evidence": [
+      "docs/operations/material-convergence-002/cross-programme/README.md"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "cumulative-wasm-runtime-execution",
+    "status": "unsupported",
+    "required_for_hosted_admission": false,
+    "reason": "The cumulative native 198-slot implementation has not been qualified as a browser/WASM runtime. The separate Web programme is not imported.",
+    "evidence": [
+      "docs/operations/material-convergence-002/cross-programme/README.md"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  {
+    "id": "physical-owner-windows-acceptance",
+    "status": "incomplete",
+    "required_for_hosted_admission": false,
+    "reason": "No physical Windows 11/Ryzen 5600X/TITAN RTX/1920x1080 owner execution or acceptance is available. Hosted Windows qualification remains separate. Draft/HOLD and explicit owner acceptance are preserved.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/pull/876"
+    ],
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  }
+]
