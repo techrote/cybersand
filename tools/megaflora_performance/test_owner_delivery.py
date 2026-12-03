@@ -100,10 +100,12 @@ class OwnerDelivery(unittest.TestCase):
                 patch.object(delivery.custody, "run_process", side_effect=owned_boundary), \
                 patch.object(delivery.custody, "verify", return_value=identity), \
                 patch.object(delivery.audition, "verified_launcher"), \
+                patch.object(delivery.legacy_app, "verify_execution"), \
                 patch.object(delivery.performance_app, "verify_execution"):
             with self.assertRaisesRegex(ValueError, "changed during extracted execution"):
                 delivery.independent(archive, evidence, digest, identity["source_commit"])
         self.assertEqual(calls[-1], "mature-application.log")
+        self.assertIn("legacy-botanical.log", calls)
         result = json.loads((evidence / "independent-execution.json").read_text())
         self.assertEqual(result["status"], "failed")
         self.assertFalse(result["physical_owner_acceptance"])
