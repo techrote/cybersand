@@ -171,6 +171,16 @@ remain in the source-bound delivery receipt. This result measures one consumer
 boundary on the local shared host; it is not ordinary Workbench legacy throughput,
 native semantic throughput, graphical FPS or owner-machine performance.
 
+The exact-source `f0be6d0bc7` rerun with pinned hosted native
+`0123a1665f2311ce84cb9010aca1dc1c13151aafaab132280c5092bef2131cc0`
+also passes numerical parity, but preserves an adverse four-body timing result:
+atomic/deferred median ratios are 0.696, **1.088**, 0.733 and 0.674 for 1/4/16/64
+bodies. The four-body atomic p50 median is 2,261 µs versus 2,079 µs; the 64-body
+atomic median remains 11,081 µs. Individual timing tails and matching solver
+durations vary substantially; their cause has not been isolated. Both original
+and pinned-run distributions remain in `vehicle-development-003.json`. Selection
+of the simpler synchronous path does not imply a universal measured speedup.
+
 The actual selected-engine suites cover live binding/force coordinates,
 original vessel/aerial output plus actual six-station ray support, and finite
 rotary/tether response. They measure physical velocity/torque response, explicit
