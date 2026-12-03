@@ -1,0 +1,88 @@
+{
+  "artifacts": [
+    {
+      "id": 15698623071,
+      "name": "material-original-amd-screen-5d57b7d0c2265e33ebafdcb51267bd71350fd636-47065295241-1",
+      "size_in_bytes": 904,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698623071",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698623071/zip",
+      "expired": false,
+      "created_at": "2026-12-03T08:18:43Z",
+      "expires_at": "2027-03-03T08:18:09Z",
+      "updated_at": "2026-12-03T08:18:43Z",
+      "digest": "sha256:349942960a870c32af0442e1a6e26d4b5921516eb04311344a00cb4f1c5af08a",
+      "workflow_run": {
+        "id": 47065295241,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "work/material-closure-003-performance",
+        "head_sha": "5d57b7d0c2265e33ebafdcb51267bd71350fd636"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": 144110627422,
+      "name": "original-amd",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47065295241,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Check provider policy and bounded-selection refusals",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Record the actual allocated processor before timing",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Execute the unchanged counterbalance on the first original processor",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Retain every allocation including unsupported hosts and incomplete runs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    }
+  ],
+  "original_archive_sha256": "349942960a870c32af0442e1a6e26d4b5921516eb04311344a00cb4f1c5af08a",
+  "original_archive_bytes": 904,
+  "receipt_sha256": "490b02ccf54514ab44d8a69277a8323d511f5ffc9c44e009c1f54612553fd4ba",
+  "receipt_bytes": 1298,
+  "all_declared_archive_members_verified": true
+}
