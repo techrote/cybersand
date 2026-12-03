@@ -1,0 +1,39 @@
+name: MATERIAL-CONVERGENCE-002 auxiliary outline forest comparison
+on:
+  push:
+    branches: [experiments/material-convergence-002-outline-forest]
+    paths:
+      - '.github/workflows/material-outline-forest.yml'
+      - 'tools/material_convergence/outline_forest_comparison.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: material-outline-forest-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    name: Original forest512 GCC13 selected versus ${{ matrix.variant }} outline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [full, miss]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run original windows and independently reread every retained work row
+        run: |
+          python3 tools/material_convergence/outline_forest_comparison.py --variant '${{ matrix.variant }}' --output evidence/outline-forest
+      - name: Preserve source receipts and all completed, failed or incomplete windows
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-outline-forest-${{ matrix.variant }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/outline-forest/
+          if-no-files-found: error
+          retention-days: 90
