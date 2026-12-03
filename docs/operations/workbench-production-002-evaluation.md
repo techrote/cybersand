@@ -110,6 +110,10 @@ expiry, source drift or conflict retires the remainder and retains acknowledged
 work. Inspect **Readback: verified** and the separate stage receipts. Undo and Redo
 remain individual native history steps.
 
+After a context read finishes, Paint reports the captured cell count. A cancelled
+or invalidated read reports its reason; a new read may immediately show its own
+progress. Context capture alone does not approve construction or send a model request.
+
 The notebook holds at most 24 entries and 2 MiB. Reopen an entry with
 **Reuse with fresh preview**: it must capture the current World, compile and preview
 again without restoring an earlier construction approval or model disclosure.

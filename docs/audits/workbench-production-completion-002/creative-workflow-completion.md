@@ -3,6 +3,38 @@
 Historical engineering evidence for WORKBENCH-PRODUCTION-COMPLETION-002.
 This record grants no merge, runtime publication, model-request or native-construction permission.
 
+## Completed context feedback correction
+
+The authenticated Q2 Linux source gallery at `3f32af2215d275d7f2eaf871eefe35f6f0540d43`
+(artifact `15671797401`) exposed stale Paint and Workbench progress in
+`source/creative-displayed/test_art_workflow_extension/06-art-menu-arcology-verified.png`.
+Art had already verified the native construction and its later protected-passage
+readback, while Paint still displayed `art_context · queued · 0 / 0 cells` and the
+Workbench message still said `Capturing native materials…`.
+
+The capture owner cleared its active operation before returning the copied
+receipt but never replaced those progress messages. `_finish_art_context` now
+reports the actual completed cell count or the unsuccessful receipt's reason
+before invoking the response callback. A callback can therefore queue another
+capture or publish its own next action without a late completion message
+overwriting it. Cancellation and owner invalidation retain their existing
+zero-plane, no-permission and no-write behavior.
+
+The extended original `test_art_collaboration_authority.gd` reproduced five
+feedback failures in 54 checks before the product correction and completed
+naturally with **54 checks, zero failures and zero model requests** after it.
+The original native construction, explicit carving, stale approval refusal,
+protected-region and interleaved manual-edit checks remain. Added checks inspect
+the feedback seen inside the callback, two real chained native reads and the
+existing owner-retirement hook. The hook subcase is not presented as a native
+World replacement. The pinned engine and unchanged native/Rapier runtime inputs
+were reverified after the local execution environment reset.
+
+[The before/after receipt](evidence/context-feedback-regression.json) binds source,
+test and application bytes, natural process exits, original logs and runtime
+identities. This local headless witness does not replace fresh cumulative Linux,
+Windows, displayed or independently extracted package qualification.
+
 ## Original extraction failure
 
 The original [independent #872 extracted job](https://github.com/techrote/cybersand/actions/runs/46972219577/job/143802227141)

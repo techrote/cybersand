@@ -340,6 +340,14 @@ func art_context_cancel(operation_id: int) -> bool:
 
 func _finish_art_context(operation: Dictionary, receipt: Dictionary) -> void:
 	if str(operation.get("kind","")) != "art_context": return
+	# Retire progress before returning ownership. The callback may immediately
+	# queue another capture or choose its own next-action message.
+	var message := str(receipt.get("reason","")).strip_edges()
+	if str(receipt.get("status","")) == "completed":
+		message = "Native context captured · %d cells." % receipt.get("materials",PackedInt32Array()).size()
+	elif message.is_empty():
+		message = "Native context capture did not complete."
+	_say(message)
 	var completion: Callable = operation.get("completion",Callable())
 	if not completion.is_valid(): return
 	var copied := receipt.duplicate(true)

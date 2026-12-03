@@ -9,6 +9,7 @@ var failures: Array = []
 var observations: Array = []
 var capture_result: Dictionary = {}
 var capture_callbacks := 0
+var capture_feedback: Dictionary = {}
 var inject_manual := false
 var manual_admitted := false
 
@@ -35,10 +36,54 @@ func observe(region: Rect2i) -> Dictionary:
 	capture_result = {}
 	var admission: Dictionary = wb.paint_editor.art_context_capture(region,func(receipt: Dictionary) -> void:
 		capture_callbacks += 1
+		capture_feedback = feedback()
 		capture_result = receipt)
 	check(admission.get("ok",false),"native observation admitted through PAINT owner")
 	if admission.get("ok",false): await until(func() -> bool: return not capture_result.is_empty(),"native observation completes")
 	return capture_result
+
+func feedback() -> Dictionary:
+	return {"paint":wb.paint_editor._message,"label":wb.paint_editor._status.text,"workbench":wb.message}
+
+func feedback_matches(value: Dictionary, message: String) -> bool:
+	return value.get("paint","") == message and value.get("label","") == message and value.get("workbench","") == message
+
+func capture_feedback_handoff() -> void:
+	var before := source()
+	var chain := {"receipts":[],"feedback":[],"next":{}}
+	var admitted: Dictionary = wb.paint_editor.art_context_capture(Rect2i(0,0,8,8),func(first: Dictionary) -> void:
+		chain.receipts.append(first)
+		chain.feedback.append(feedback())
+		chain.next = wb.paint_editor.art_context_capture(Rect2i(0,0,4,4),func(second: Dictionary) -> void:
+			chain.receipts.append(second)
+			chain.feedback.append(feedback())))
+	check(admitted.get("ok",false),"context callback handoff starts through the native capture owner")
+	if not admitted.get("ok",false): return
+	if not await until(func() -> bool: return not chain.next.is_empty(),"context callback submits its own successor"): return
+	check(chain.next.get("ok",false),"completed capture releases ownership before its callback queues another read")
+	check(feedback_matches(chain.feedback[0],"Native context captured · 64 cells."),"first context callback sees terminal feedback before choosing its next action")
+	if not chain.next.get("ok",false): return
+	if not wb.paint_editor._operation.is_empty():
+		check(wb.paint_editor._message == "Capturing native materials…","terminal feedback does not overwrite the successor capture message")
+	if not await until(func() -> bool: return chain.receipts.size()==2,"successor native capture completes exactly once"): return
+	check(chain.receipts[0].status == "completed" and chain.receipts[1].status == "completed" and source() == before,
+		"callback handoff preserves two complete read-only native receipts")
+	check(feedback_matches(chain.feedback[1],"Native context captured · 16 cells."),"successor callback receives its own terminal feedback")
+	var retired := {"receipt":{},"feedback":{}}
+	var pending: Dictionary = wb.paint_editor.art_context_capture(Rect2i(0,0,64,64),func(value: Dictionary) -> void:
+		retired.receipt = value
+		retired.feedback = feedback())
+	check(pending.get("ok",false),"owner invalidation feedback fixture queues a real read")
+	if not pending.get("ok",false): return
+	# Exercise the existing owner-retirement hook without claiming a World
+	# replacement. The ordinary replacement workflow is qualified separately.
+	wb.paint_editor.installed()
+	check(retired.receipt.get("status","") == "invalidated" and retired.receipt.get("materials",PackedInt32Array()).is_empty(),
+		"retired context callback receives no reusable native plane")
+	check(feedback_matches(retired.feedback,"World replaced before context capture completed."),"owner invalidation publishes its reason before returning the context callback")
+	await until(func() -> bool: return not wb.paint_editor.busy() and not bool(main.simulation_worker.paint_state().get("busy",true)) \
+		and wb.paint_editor._retired_operation == 0,"retired native capture receipt is consumed")
+	check(source() == before,"feedback and owner retirement introduce no material change")
 
 func source() -> Dictionary:
 	return wb.paint_editor.art_context_state().source
@@ -69,15 +114,21 @@ func run() -> void:
 	var observed: Dictionary = await observe(Rect2i(0,0,64,64))
 	check(observed.get("status","") == "completed" and observed.get("backend","") == "CyberNativeCellWorld","actual native capture identified")
 	check(source() == before and observed.get("materials",PackedInt32Array()).size() == 4096,"read-only observation writes no cells")
+	check(feedback_matches(capture_feedback,"Native context captured · 4096 cells."),"completed native context replaces queued feedback before its response owner runs")
 	var count := capture_callbacks
 	var bad: Dictionary = wb.paint_editor.art_context_capture(Rect2i(0,0,1024,1024),func(_r: Dictionary) -> void: capture_callbacks += 1)
 	check(not bad.get("ok",false) and capture_callbacks == count,"oversized capture refuses without callback or write")
 	var callbacks: Array = []
-	var pending: Dictionary = wb.paint_editor.art_context_capture(Rect2i(0,0,512,512),func(r: Dictionary) -> void: callbacks.append(r))
+	var cancel_feedback: Array = []
+	var pending: Dictionary = wb.paint_editor.art_context_capture(Rect2i(0,0,512,512),func(r: Dictionary) -> void:
+		callbacks.append(r)
+		cancel_feedback.append(feedback()))
 	check(pending.get("ok",false),"cancellable capture admitted")
 	check(wb.paint_editor.art_context_cancel(int(pending.get("operation_id",-1))),"capture cancellation is scoped")
 	await until(func() -> bool: return callbacks.size() == 1,"cancelled capture has one completion owner")
 	check(callbacks[0].status != "completed" and source() == before,"cancelled capture cannot write or publish successful context")
+	check(feedback_matches(cancel_feedback[0],"Context capture cancelled."),"cancelled context replaces queued feedback before its response owner runs")
+	await capture_feedback_handoff()
 	var result: Dictionary = await guarded([{"shape":"rectangle","x0":8,"y0":8,"x1":23,"y1":15,"material":58}],source())
 	check(result.status == "completed" and result.changed == 128,"approved geometry uses real native executor")
 	check(panel.executor.last_receipt.get("backend","") == "CyberNativeCellWorld","stage receipt has actual native backend")
