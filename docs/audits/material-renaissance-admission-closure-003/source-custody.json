@@ -193,10 +193,45 @@
     "execution_inputs": 2926,
     "selected_production_native_unchanged_from_intake": true,
     "unselected_native_experiment": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
-    "auxiliary_native_composition": "b2ef00fe3edc56726d612bb6f924bdc10927ad40",
+    "auxiliary_native_composition": "7c998af0472c33bc70ae8823d8d1a30dfcddcd32",
     "publication_mapping": "freeze/final-source-publication-mapping.json",
     "evidence_only_branch": "evidence/material-renaissance-admission-closure-003",
     "runtime_publication_completed": false,
-    "physical_owner_acceptance": false
+    "physical_owner_acceptance": false,
+    "unselected_native_experiments": [
+      {
+        "native_source": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
+        "scope": "Earlier outline experiment, unselected; exhausted original-processor screen is retained."
+      },
+      {
+        "native_local_source": "eec95775ec44283f4aae5f31cf0c01913cc97fef",
+        "native_hosted_alias": "1a2bf517de9c411041dd1a1348efbb7d038baa33",
+        "evidence_head": "83f1cb50dcae9e4885a733493875860ed5ed824b",
+        "scope": "Transient dispatch-value experiment; exact local/hosted tree, mixed local timing, unselected."
+      }
+    ],
+    "auxiliary_qualification": {
+      "quick_and_focused_source": "b2ef00fe3edc56726d612bb6f924bdc10927ad40",
+      "capacity_correction_local_source": "8bb3277b448bc67047dc078bbb8f4ba8f81c0218",
+      "capacity_correction_hosted_alias": "7c998af0472c33bc70ae8823d8d1a30dfcddcd32",
+      "capacity_assertions": 85,
+      "selected_into_principal": false,
+      "production_inputs_unchanged_by_capacity_correction": true
+    }
+  },
+  "current_review_checkpoint": {
+    "observed_at": "2026-12-03T11:13:11Z",
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "pr_draft": true,
+    "pr_merged": false,
+    "review": "qualification/closure-checkpoint-1113.json",
+    "historical_requirement_count": 45,
+    "mandatory_requirement_count": 37,
+    "canonical_owner_proposal": "science/final-source/owner-adjudication-proposal.json",
+    "evidence_transport_maps": [
+      "qualification/evidence-integration-map-03.json",
+      "qualification/evidence-integration-map-04.json"
+    ],
+    "source_lease_preserved": true
   }
 }

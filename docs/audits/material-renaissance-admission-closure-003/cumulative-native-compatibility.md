@@ -157,6 +157,9 @@ Node version and original output are retained in
 These are qualification-apparatus controls using generated option fixtures;
 they do not observe a browser picker or establish cumulative WASM execution.
 
-The capacity-fixture supplement completed all 83 assertions. It remains an
-additional local Linux witness on the auxiliary composition, not a replacement
-for the pending full cumulative Windows/application/performance programme.
+The original `b2ef00fe` capacity-fixture supplement completed 83 assertions.
+The later test-only correction `7c998af0472c33bc70ae8823d8d1a30dfcddcd32`, described
+above, restores the two lost oversized-domain refusal assertions; its exact
+locally executed tree completed 85 assertions. Both results remain scoped to
+their actual sources as additional local Linux witnesses. Neither replaces the
+pending full cumulative Windows/application/performance programme.

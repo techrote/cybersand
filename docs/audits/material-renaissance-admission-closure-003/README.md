@@ -1,92 +1,92 @@
 # MATERIAL-RENAISSANCE-ADMISSION-CLOSURE-003
 
-Recorded evidence for the owner-authorized 3 December 2026 mission. This audit is
-historical evidence, not a new source of repository instructions.
+**HOLD — CORRECTIVE ENGINEERING REQUIRED.** Principal source is
+`58186571629d0eba0cd9616b14b04b60921c77a5`, tree
+`ded21457c3c6dbdee19a1c0c52032825272bafb5`. Keep
+[PR #876](https://github.com/techrote/cybersand/pull/876) Draft and unmerged.
+The fresh AMD ordinary-material tail remains failed. Scientific acceptance-contract
+changes require explicit owner adjudication. No physical acceptance is claimed.
 
-## Source and scope
+This is recorded evidence for the owner-authorized 3 December 2026 mission,
+not repository instructions. Exactly three specialists worked on native
+performance, botanical science and delivery, with principal integration and review.
 
-Continue Draft [PR #876](https://github.com/techrote/cybersand/pull/876) and
-`integration/material-renaissance-convergence-002`. Intake independently verified
-`6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b`, tree
-`b73f3d399a52b0877a0cd9c9733215dea3058cfc`, with accepted main
-`7b991938a2b66e3d82e062873eac654eada02282` already in its ancestry.
-[source-custody.json](source-custody.json) records exact anchors and environment.
+## Current complete admission checkpoint
 
-Preserve schema 5, 198 slots, 197 valid identities, reserved ID 10, 66 append-only
-additions, 31 species, 23 landscapes, 256 capability/appearance entries, eight-byte
-cells, native World authority, the 8,388,608-cell envelope and 32,768 rectangles.
-No material catalogue expansion or biological-law change is selected.
+At **11:13:11 UTC**, [campaign 47066389080, attempt 1](https://github.com/techrote/cybersand/actions/runs/47066389080)
+has 24 instantiated jobs: 20 successful, two failed and two running. Both full
+Windows archive consumers are running; compact consumers, final controller and
+publisher have not completed. This is an interim snapshot.
 
-Exactly three specialists own native performance, botanical science and delivery.
-The principal owns cumulative integration, source freeze and final admission.
-The separate Rapier mission's checkout is not modified.
+The [45-record checkpoint](qualification/closure-checkpoint-1113.json) retains
+all 37 mandatory and eight optional records: **30 passed, four failed, seven
+incomplete, one invalid, one skipped and two unsupported**. Nine mandatory
+records remain blocked. The [bare 22-gate register](qualification/principal-execution-register-1113.json)
+is independently reproduced from actual exact-attempt API receipts. It is not
+annotated or replaced with a smaller favorable population.
 
-## Original admission population
-
-[historical-admission-register.json](historical-admission-register.json) preserves
-the exact 45-record snapshot from evidence commit
-`cb6359aaee99c458739925828d6a98c021cb5169`, SHA-256
-`17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd`.
-It has 33 passed, six failed, two incomplete, one skipped, one invalid and two
-unsupported records. These remain historical results for the frozen source.
-
-| Mandatory historical identity | Original state | Closure obligation |
+| Original mandatory identity | Original | Current disposition |
 | --- | --- | --- |
-| `botanical-original-costs` | Failed | Retain the original six extents and early-cut refusals |
-| `matched-botanical-forest-8192x1024` | Failed | Preserve official 600-second controls; distinguish supplements |
-| `ordinary-material-tail` | Failed | Investigate AMD p99 1.1119136211877647 against 1.10 |
-| `original-early-cut-rest-precondition` | Failed | Establish the historical contract and evidence for owner adjudication |
-| `final-runtime-lfs-publication` | Incomplete | Publish only after applicable gates and source lease admit it |
-| `documentation-and-provenance` | Failed | Integrate the existing correction and qualify actual successor inputs |
-| `frozen-publication-source-contract` | Failed | Apply reviewed raw/canonical correction and execute complete verification |
+| `botanical-original-costs` | Failed | Failed: only the two original fixed-8,192-cut guards remain adverse. All eighteen extent/family workloads complete within their budgets. |
+| `matched-botanical-forest-8192x1024` | Failed | Failed: all eight candidates and four/six-worker Intel controls complete; one/two-worker controls remain censored. |
+| `ordinary-material-tail` | Failed | Failed: fresh AMD EPYC 7763 p99 ratio 1.11289273209581 exceeds 1.10. |
+| `original-early-cut-rest-precondition` | Failed | Failed: unchanged M2 control and final candidate refuse the original guard. A separately observed successor remains unapproved. |
+| `final-runtime-lfs-publication` | Incomplete | Incomplete: fresh candidates are built and application-tested; inherited branch runtime pointers remain distinct. |
+| `documentation-and-provenance` | Failed | Passed: the recovered correction passes all four original checks at the exact principal source. |
+| `frozen-publication-source-contract` | Failed | Incomplete: correction integrated; complete actual final-archive consumer replay is pending. |
 
-The final review reducer retains every original record beneath its current
-counterpart. No requirement is silently removed, made optional or satisfied by a
-prior-source observation. Physical owner Windows acceptance is separate.
+[The original register](historical-admission-register.json) remains byte-identical
+to cb6359aa, SHA-256
+`17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd`.
+Every current row preserves its complete historical counterpart. The original
+33/6/2/1/1/2 counts and seven blockers are retained.
 
-## Interpretation boundaries
+## Authoritative source and selected changes
 
-Local development uses Intel Xeon Platinum 8573C/GCC 14 on a shared host. Local
-timing does not establish the original AMD EPYC 7763/GCC 13 tail population.
-Affinity, counted work, repetitions and contention accompany each comparison.
+[Source custody](source-custody.json) and [the frozen ledger](freeze/complete-final-source-inputs.json)
+bind 128 native and 2,926 execution inputs. Accepted main
+`7b991938a2b66e3d82e062873eac654eada02282` remains unchanged and ancestral.
+The complete material lineage is preserved. Later evidence lives on the separate
+`evidence/material-renaissance-admission-closure-003` branch; the principal source
+lease stays frozen throughout qualification.
 
-Largest-world functional equivalence is distinct from timed speedup. Common
-completed prefixes, conditional censoring bounds and longer-budget comparisons
-are supplementary. The fixed tick-8,192 cut cannot become a later rested cut.
-The historical contract was achievable under Megaflora I; the expanded Megaflora
-II biology changes when the same recipe reaches rest. Preserve that lineage.
+Adopted changes integrate the reviewed documentation and raw-before-canonical
+archive-source corrections, complete consumer replay, prepublication documentation
+checks, the full historical-register reducer, a separately identified maturity
+observer, and additive compact packaging with two actual Windows consumer jobs.
 
-Raw archive inventory is checked before the existing canonical text policy.
-No archive bytes or binary payloads are normalized. Helper controls, complete
-consumer verification and runtime publication are distinct observations.
+**No experimental native optimization is selected.** Production native code
+remains the selected e8d49d architecture, including demand-allocated certificates,
+packed ownership-safe storage, byte/literal fallbacks, complete invalidation,
+same-job vetoes, temporal hazards and immutable rule-kernel classification.
+Ordinary non-botanical chunks allocate no certificate payload.
 
-## Implementation checkpoint
+Preserved: schema 5; 198 slots; 197 valid IDs; reserved ID 10; 66 append-only
+additions; 31 species; 23 landscapes; 256 capability/appearance entries; eight-byte
+persistent cells; native World authority; 8,388,608-cell envelope; 32,768 rectangle
+bound. No material, species or biological-law expansion is selected.
 
-**Draft/HOLD — corrective engineering and final-source qualification in progress.**
-The reviewed documentation and publication-source corrections are integrated by
-normal merge. The source-bound documentation helper passes on integration
-`063d6b98e7bf852bb4d04ff4314b272a2c47a876`; all 70 material-convergence controls
-pass at that checkpoint. Subsequent source changes need their own qualification.
-An independent local documentation-helper execution also passed directly at
-principal `bc6d54d53ad0aac84703a9832010fd785217addc`. Hosted Documentation/
-provenance run [47061100306](https://github.com/techrote/cybersand/actions/runs/47061100306)
-passed applicable checks on the synthetic PR merge
-`e69df9a373305db83be0e7bc61b736664d798b9e`; its published-runtime provenance
-step was Draft-skipped. Neither observation qualifies stale runtime pointers.
+## Evidence map
 
-The scientific supplement preserves original refusals and separately executes
-the resting-cut observer with independent literal reread. The additive compact
-evaluator derives bytes from the verified full archive and has two fresh Windows
-consumer jobs. The original engineering package, 22 execution gates and scientific
-budgets remain intact; each compact consumer follows its corresponding original
-consumer with a separate job allowance.
+| Review | Findings and precise scope |
+| --- | --- |
+| [Ordinary tail](ordinary-material-tail-investigation.md) and [performance](ordinary-material-performance.json) | Fresh original AMD retention 96.963202103%; affected p99 1.11289273209581. Complete repeat/percentile/work/epoch data and rejected experiments remain available. |
+| [Original costs](botanical-original-costs.md) | All six extents retained; largest fresh AMD candidate completes in 549.076617470 native seconds at one worker. Original cut refusals remain failed. |
+| [Early-cut adjudication](early-cut-scientific-adjudication.md) | M1 passed its original guard; M2 reaches zero-work rest at 8,294. Proposed sustained-rest cut before 8,550 changes the predicate and removes 358 recovery updates. |
+| [Largest comparison](largest-forest-matched-controls.md) | Actual complete four/six-worker Intel controls, censored one/two-worker controls, separate complete functional equality and separately budgeted predecessor timing. |
+| [Late-cut positional science](science/late-cut-functional/README.md) | All four final/control one/four-worker executions agree: 2,005 of 2,670 erased coordinates occupied at 49,152; 72 literal pairs and 196,608 original work rows agree. Local recovery is distinct from full regeneration. Historical zero wording and unresolved original raw attribution remain preserved. |
+| [Exactness](botanical-exactness.md) | Fresh 40 source/60 worker comparisons, 2,700 literal/27,400 trace pairs; actual ASan/UBSan and MSVC populations retained. |
+| [Memory](memory-and-residency.md) | 112 World lifetimes; 7.35–8.33 MB measured RSS reduction in recorded fixtures. Requested bytes, reservations, native live bytes and retained allocator capacity remain separate. |
+| [Documentation](documentation-correction.md) | Exact principal source passes four original checks; no synthetic-merge result transfer. |
+| [Publication contract](publication-source-contract.md) | Raw member identity precedes canonical source normalization; full actual replay remains pending. The unchanged tail guard refuses the real artifact in an explicitly isolated diagnostic, not a hosted publication transaction. |
+| [Runtime publication](runtime-publication.json) | Fresh source-bound candidates remain distinct from inherited b7c79f07 LFS pointers. |
+| [Owner evaluator](owner-evaluator.md) | Exact full and compact archive identities, actual launchers, practical Workbench routes and pending independent consumer states. |
+| [Native compatibility](cumulative-native-compatibility.md) | Separate auxiliary native composition, restored 85-assertion capacity coverage, exactness witnesses and concrete downstream merge seams. |
+| [Integration handover](INTEGRATION-HANDOVER.md) | Source selection, remaining corrective work, owner decisions and cumulative integration requirements. |
 
-The native frame-extraction experiment is separate. Its first hosted 108-process
-counterbalance retained exact state/work on AMD EPYC 9V74, which did not reproduce
-the original EPYC 7763 regression. That result does not close the historical tail.
-No final runtime publication, main merge, Ready promotion or physical owner
-acceptance is claimed here. Final execution evidence is kept separately so the
-running source lease is not moved underneath qualification.
-
-Save Setup/Reopen reconstructs authored starting state and supported recorded
-edits. Exact live mature-World and live Wave continuation remain unsupported.
+The [canonical owner proposal](science/final-source/owner-adjudication-proposal.json)
+requires explicit decisions; neither supplementary science nor application success
+waives the original failed requirements. Save Setup/Reopen reconstructs authored
+starting state and supported recorded edits. Exact live mature-World and live Wave
+continuation, cumulative WASM runtime execution and physical owner acceptance
+remain outside the completed evidence.
