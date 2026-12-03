@@ -443,13 +443,37 @@ void World::prepare_pressure_tick() {
                 for (const auto word : column.dirty) count += static_cast<std::uint64_t>(std::popcount(word));
                 estimated += count * (column.last - column.first) * static_cast<std::uint64_t>(config_.chunk_size);
             }
+            const auto dirty_column_cells = estimated;
             // A changed base column may alter a complete row interpolation.
             // Reserve the full resident row closure before publishing any head.
             if (!cache->dirty_columns.empty() || !cache->dirty_rows.empty())
                 estimated += static_cast<std::uint64_t>(chunks_.size()) *
                     static_cast<std::uint64_t>(config_.chunk_size) * static_cast<std::uint64_t>(config_.chunk_size);
-            if (estimated <= cache->config.head_repair_cell_budget) cache->use_heads = true;
-            else cache->status = PressureOptimizationStatus::ReferenceBudgetFallback;
+            // O1b (execution v5): at or below the dense floor the v4 choice
+            // is unchanged. Above it, a dense repair (dirty columns cover >=
+            // 3/4 of the indexed cells) uses the cheaper reference operator,
+            // except an admitted warm-up after an index rebuild, so a large
+            // settled World warms once and then stays cached.
+            const auto indexed = static_cast<std::uint64_t>(cache->column_order.size()) *
+                static_cast<std::uint64_t>(config_.chunk_size) * static_cast<std::uint64_t>(config_.chunk_size);
+            const bool dense = estimated > kDenseRepairFloorCells && dirty_column_cells * 4U >= indexed * 3U;
+            const bool fresh = cache->fresh_index;
+            cache->fresh_index = false;
+            const bool warmup = fresh && dense && cache->warmup_wait == 0U;
+            if (estimated <= cache->config.head_repair_cell_budget && (!dense || warmup)) {
+                cache->use_heads = true;
+                if (!dense && !fresh) cache->warmup_backoff = 0;
+            } else {
+                cache->status = PressureOptimizationStatus::ReferenceBudgetFallback;
+                if (dense && cache->warmed_last_tick) {
+                    cache->warmup_backoff = std::clamp<std::uint32_t>(cache->warmup_backoff * 2U,
+                        kWarmupBackoffMinimumTicks, kWarmupBackoffMaximumTicks);
+                    cache->warmup_wait = cache->warmup_backoff;
+                } else if (cache->warmup_wait != 0U) {
+                    --cache->warmup_wait;
+                }
+            }
+            cache->warmed_last_tick = warmup && cache->use_heads;
         }
         if (!cache->use_heads) {
             ++state.optimization.reference_fallbacks;

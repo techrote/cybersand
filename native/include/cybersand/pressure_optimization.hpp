@@ -9,7 +9,16 @@ namespace cybersand {
 // break-even model. Fixed weights and windows are bound by execution identity.
 // Execution v4 (#201 P1) adds derived sleeping-segment wake summaries; physical
 // results are unchanged, derived work differs, so the identity changes.
-inline constexpr std::uint64_t kPressureOptimizationExecutionVersion = 4;
+// Execution v5 (PF renaissance O1b): above kDenseRepairFloorCells a sparse
+// repair stays cached and a dense one uses the reference operator; physical
+// results are unchanged, derived work differs.
+inline constexpr std::uint64_t kPressureOptimizationExecutionVersion = 5;
+// Estimates at or below this keep the execution-v4 choice exactly (the former
+// 4 Mi default head_repair_cell_budget). Larger repairs whose dirty columns
+// cover at least 3/4 of the indexed cells are dense: reference is cheaper.
+inline constexpr std::uint64_t kDenseRepairFloorCells = 4U << 20U;
+inline constexpr std::uint32_t kWarmupBackoffMinimumTicks = 8;
+inline constexpr std::uint32_t kWarmupBackoffMaximumTicks = 256;
 inline constexpr std::uint8_t kPressureCertificateWarmupVisits = 1;
 inline constexpr std::uint8_t kPressureCertificateBackoffVisits = 8;
 inline constexpr std::uint8_t kPressureCertificateTrialTicks = 8;
@@ -24,9 +33,10 @@ inline constexpr std::uint64_t kPressureCertificateSavedCallCredit = 8;
 struct PressureOptimizationConfig {
     std::size_t index_chunk_capacity = 4096;
     // PF renaissance O1: 2^28 exceeds twice the cells of any default 4096-chunk
-    // (C128) index, so a complete repair is never rejected for size alone.
-    // The previous 4 Mi default left every World above 2048x1024 cells in
-    // permanent cold reference fallback (index rebuild + full heads each tick).
+    // (C128) index. The previous 4 Mi default left every World above
+    // 2048x1024 cells in permanent cold reference fallback (index rebuild +
+    // full heads each tick, even when settled). Density now selects the
+    // operator above kDenseRepairFloorCells; 0 still forces reference.
     std::uint64_t head_repair_cell_budget = std::uint64_t{1} << 28U;
     std::size_t gas_member_capacity = 1U << 20U;
     std::uint64_t gas_invalidation_pair_budget = 4U << 20U;

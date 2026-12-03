@@ -206,6 +206,7 @@ void World::rebuild_pressure_index() {
     for (std::size_t i = 0; i < cache.columns.size(); ++i) cache.mark(true, i, 0, config_.chunk_size - 1);
     for (std::size_t i = 0; i < cache.rows.size(); ++i) cache.mark(false, i, 0, config_.chunk_size - 1);
     ++pressure_->optimization.index_rebuilds;
+    cache.fresh_index = true;
 }
 
 void World::invalidate_pressure_certificates(ChunkCoord coord, std::int32_t min_x, std::int32_t min_y,
