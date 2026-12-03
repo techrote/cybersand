@@ -251,6 +251,13 @@ speed estimate. [#718](https://github.com/techrote/cybersand/pull/718) remains
 
 ## Rollback and admission
 
+The follow-up [remaining Native reuse audit](remaining-native-reuse.md) expands
+all six existing family graphs: 181 C++ translation units, no remaining identical
+source/flag repeats inside a single family, and twenty-two recipe-compatible
+extra compilations across separate jobs that are not yet authenticated reusable
+artifacts. It also records the Linux proof's measured user/system CPU increase
+and the limits of attributing it from elapsed-only per-TU records.
+
 Admit the optional helper separately from any workflow enabling two-way builds.
 Disable the explicit environment setting to restore the original serial driver
 without touching source or runtime pointers. Reverting this build-only increment
