@@ -1,0 +1,116 @@
+name: Auxiliary original largest forest literal-state qualification
+
+on:
+  push:
+    branches: [experiments/material-convergence-002-largest-literal]
+    paths:
+      - native/bench/material_largest_literal.cpp
+      - tools/material_convergence/largest_literal.py
+      - .github/workflows/material-largest-literal.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: material-largest-literal-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      artifact_id: ${{ steps.payload.outputs.artifact-id }}
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - name: Check out exact observer and audited native history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 0
+      - name: Build frozen control and execute original functional window
+        timeout-minutes: 75
+        run: python3 tools/material_convergence/largest_literal.py --role control --output build/largest-literal-control
+      - name: Retain original source, complete checkpoints and natural process custody
+        id: payload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-largest-literal-control-${{ github.run_id }}-${{ github.run_attempt }}
+          path: source/build/largest-literal-control/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 90
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      artifact_id: ${{ steps.payload.outputs.artifact-id }}
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - name: Check out exact observer and audited native history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 0
+      - name: Build frozen candidate and execute original functional window
+        timeout-minutes: 75
+        run: python3 tools/material_convergence/largest_literal.py --role candidate --output build/largest-literal-candidate
+      - name: Retain original source, complete checkpoints and natural process custody
+        id: payload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-largest-literal-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: source/build/largest-literal-candidate/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 90
+  comparison:
+    needs: [control, candidate]
+    if: ${{ always() && needs.control.outputs.artifact_id != '' && needs.candidate.outputs.artifact_id != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - name: Check out exact comparison observer and source history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 0
+      - name: Download exact control producer artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.control.outputs.artifact_id }}
+          merge-multiple: true
+          path: source/build/largest-input/control
+      - name: Download exact candidate producer artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.candidate.outputs.artifact_id }}
+          merge-multiple: true
+          path: source/build/largest-input/candidate
+      - name: Verify every member and compare complete literal states and work
+        timeout-minutes: 20
+        env:
+          CONTROL_ARTIFACT_ID: ${{ needs.control.outputs.artifact_id }}
+          CANDIDATE_ARTIFACT_ID: ${{ needs.candidate.outputs.artifact_id }}
+        run: python3 tools/material_convergence/largest_literal.py --role compare --inputs build/largest-input --output build/largest-literal-review
+      - name: Retain independent comparison and original failure disposition
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-largest-literal-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: source/build/largest-literal-review/
+          if-no-files-found: error
+          retention-days: 90
