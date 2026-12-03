@@ -1,0 +1,638 @@
+{
+  "schema": "ci-renaissance-independent-final-build-readback-v1",
+  "method": "Independent readback of original-only hosted replay through its complete provider producer log; original timing ZIP SHA/CRC/member custody was enforced by reviewed collector",
+  "replay_source": "90a853e9b4387c4f005709a20b17fe24c643b033",
+  "replay_tool": {
+    "blob": "3703c848f3c9bfc9e6da0e45944c6475270e83e7",
+    "bytes": 21778,
+    "sha256": "72e645381c4b7985b03fe3f64f8536b47dba78f7add0758813635787383e6a77",
+    "exact_reviewed_source": true
+  },
+  "replay_run": 47024063165,
+  "replay_attempt": 1,
+  "replay_producer": 143972554266,
+  "replay_artifact": {
+    "id": 15680651914,
+    "node_id": "MDg6QXJ0aWZhY3QxNTY4MDY1MTkxNA==",
+    "name": "ci-renaissance-final-analysis-47024063165-1",
+    "size_in_bytes": 10005068,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680651914",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680651914/zip",
+    "expired": false,
+    "digest": "sha256:4dcb96ecf291ddeec4c48d20b00d4631576800d33dfe0df416ed35f0ff324edd",
+    "created_at": "2026-12-03T03:01:25Z",
+    "updated_at": "2026-12-03T03:01:25Z",
+    "expires_at": "2027-03-03T02:59:07Z",
+    "workflow_run": {
+      "id": 47024063165,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "qualification/ci-renaissance-final-analysis-001",
+      "head_sha": "90a853e9b4387c4f005709a20b17fe24c643b033"
+    }
+  },
+  "replay_log": {
+    "bytes": 1205410,
+    "sha256": "7b931614d84f04b1a9291554aaa8df0fd6b87ec5d45ebee962e6bd940b7429b2"
+  },
+  "adverse_subcontrols_passed": 30,
+  "original_result": {
+    "fresh_compilation_or_behavioural_execution": false,
+    "platforms": {
+      "linux": {
+        "artifact_id": 15677720063,
+        "capacity": {
+          "host": {
+            "affinity_cpus": 4,
+            "available_memory_bytes": 15657238528,
+            "cgroup": {
+              "complete": true,
+              "cpu_quota_capacity": null,
+              "memory_headroom_bytes": null,
+              "observed_hierarchy_nodes": 3
+            },
+            "github_actions": true,
+            "limitations": [],
+            "logical_cpus": 4,
+            "platform": "linux",
+            "runner_environment": "github-hosted"
+          },
+          "limitation": "Pre-build resource snapshot is not peak-memory or future capacity assurance.",
+          "maximum_admitted_jobs": 4,
+          "qualification": "not-established-by-resource-observation",
+          "reason": "reviewed-four-worker-resource-floor-observed",
+          "schema": "cybersand-native-build-capacity-v1",
+          "selected_scons_jobs": 4,
+          "source": {
+            "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+            "job": "linux-build",
+            "run_attempt": "1",
+            "run_id": "47014910818",
+            "runner_name_sha256": "9b190ec4b36d34facd6f965534f5d344f0b0f6e67cefdef27fc2c338854bbd54",
+            "tracked_delta_sha256": null,
+            "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+          },
+          "target": "linux"
+        },
+        "capacity_sha256": "abb60a5ab2b62b9b31b009e4fe9e4be8ed7709f762bc096b624b2ee20586f963",
+        "phases": {
+          "extension": {
+            "helper": {
+              "archives_sha256_recorded": {
+                "/home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.linux.template_debug.x86_64.a": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666"
+              },
+              "compile_commands": 16,
+              "elapsed_seconds": 52.76027814899999,
+              "jobs": 2,
+              "link_commands": 1,
+              "original_command": [
+                "/usr/bin/g++-13",
+                "-std=c++20",
+                "-O3",
+                "-DNDEBUG",
+                "-fPIC",
+                "-shared",
+                "-pthread",
+                "-fno-math-errno",
+                "-ffile-prefix-map=/home/runner/work/cybersand/cybersand=.",
+                "-ffile-prefix-map=/home/runner/work/_temp/godot-cpp=godot-cpp",
+                "-I/home/runner/work/cybersand/cybersand/native/include",
+                "-I/home/runner/work/_temp/godot-cpp/include",
+                "-I/home/runner/work/_temp/godot-cpp/gen/include",
+                "-I/home/runner/work/_temp/godot-cpp/gdextension",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/cyber_native_cell_world.cpp",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/cyber_world_generator.cpp",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/material_baseline_file.cpp",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/persistent_area_storage.cpp",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/register_types.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/world.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/world_generation.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_fields.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_typed_fields.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_spatial.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_grammar.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_planes.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/render_snapshot.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/settled_world_discovery.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/material_rules.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/scheduler_geometry.cpp",
+                "/home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.linux.template_debug.x86_64.a",
+                "-Wl,--build-id=sha1",
+                "-o",
+                "/home/runner/work/_temp/.libcybersand_native.linux.x86_64.so.partial.9P2a3f"
+              ],
+              "peak_compiler_processes": 2,
+              "runtime_and_archive_binary_readback": "not-in-these-timing-packets",
+              "runtime_sha256_recorded": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+              "source_sha256": {
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/cyber_native_cell_world.cpp": "b1fd6f02787d3293795a681feb0893aadb7935c655fa61ec17a27b58ef47faf9",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/cyber_world_generator.cpp": "7c0570357f3f3a191c131b076ae914980250644ebe8cd017dfed9c57fd2676bd",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/material_baseline_file.cpp": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/persistent_area_storage.cpp": "4418669d1e82b5bb3cd8d0fbe075a5cf474acef3c37253d775976b3e6d2fa5e3",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/register_types.cpp": "95710dfa5e9dafd891dd4bc85b979a5f4062d665fee466bcda8d8fbcd78fc791",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_fields.cpp": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_grammar.cpp": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_planes.cpp": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_typed_fields.cpp": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d",
+                "/home/runner/work/cybersand/cybersand/native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+                "/home/runner/work/cybersand/cybersand/native/src/render_snapshot.cpp": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+                "/home/runner/work/cybersand/cybersand/native/src/scheduler_geometry.cpp": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764",
+                "/home/runner/work/cybersand/cybersand/native/src/settled_world_discovery.cpp": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+                "/home/runner/work/cybersand/cybersand/native/src/world.cpp": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+                "/home/runner/work/cybersand/cybersand/native/src/world_generation.cpp": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+              }
+            },
+            "helper_receipt_sha256": "ddac5e2c4164b500fa7d0f82541fb41a6c4b9e6c181165bcf6095d5a06e9a999",
+            "receipt": {
+              "command": [
+                "tools/build_native_extension.sh"
+              ],
+              "complete": true,
+              "elapsed_seconds": 53.14236693800001,
+              "execution_policy": {
+                "advisories": {
+                  "drift_ratio": 1.2,
+                  "drift_window": 5,
+                  "minimum_baseline_samples": 3,
+                  "prominent_ratio": 2,
+                  "rolling_window": 10,
+                  "warning_ratio": 1.5
+                },
+                "path": "godot/tests/support/ci_execution_policy.json",
+                "policy_id": "github-hosted-complete-execution-v1",
+                "scale": 1,
+                "schema_version": 1,
+                "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "watchdogs": {
+                  "aggregate_headroom_seconds": 600,
+                  "complex_fixture_seconds": 3600,
+                  "dependency_prepare_seconds": 1200,
+                  "diagnostic_capture_seconds": 30,
+                  "godot_import_seconds": 1200,
+                  "godot_job_minutes": 360,
+                  "godot_metadata_seconds": 900,
+                  "godot_setup_seconds": 4200,
+                  "graphical_case_seconds": 1200,
+                  "hosted_job_minutes": 180,
+                  "main_ack_seconds": 600,
+                  "native_case_seconds": 3600,
+                  "native_compile_seconds": 3600,
+                  "native_suite_seconds": 7200,
+                  "operation_seconds": 300,
+                  "ordinary_case_seconds": 1200,
+                  "terminate_grace_seconds": 10
+                }
+              },
+              "label": "extension-linux",
+              "log": "command.log",
+              "log_sha256": "b460631800750e5904f8f67f38c2f4d903556926fa82c0bb611ab1172321e75c",
+              "natural_completion": true,
+              "pid": 8767,
+              "resources": {
+                "available": true,
+                "cpu_seconds": 0,
+                "peak_rss_bytes": null,
+                "scope": "direct_process_only"
+              },
+              "returncode": 0,
+              "schema": "execution-command-v1",
+              "source": {
+                "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+                "job": "linux-build",
+                "run_attempt": "1",
+                "run_id": "47014910818",
+                "runner_name_sha256": "9b190ec4b36d34facd6f965534f5d344f0b0f6e67cefdef27fc2c338854bbd54",
+                "tracked_delta_sha256": null,
+                "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+              },
+              "started_utc": "2026-12-03T01:55:46.767311+00:00",
+              "status": "passed",
+              "timed_out": false,
+              "timeout_seconds": 3600
+            },
+            "receipt_sha256": "705d794ed6b80731d746a1db011a1ec49906ffc2dd41abf2bec5e2a8aa2c8389",
+            "telemetry": {
+              "host": {
+                "architecture": "x86_64",
+                "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+                "hardware_cohort": "github-hosted",
+                "logical_cpu_count": 4,
+                "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+                "platform": "Linux",
+                "runner_class": "github-hosted",
+                "runner_environment": "github-hosted",
+                "runner_image": "ubuntu24",
+                "runner_image_version": "20261122.23.1"
+              },
+              "resource_scope": "Original telemetry scope; never a compiler-tree peak inference",
+              "resources": {
+                "available": true,
+                "cpu_seconds": 0,
+                "peak_rss_bytes": null,
+                "scope": "direct_process_only"
+              },
+              "sha256": "972926241659c8fc13b34459443ac088bd9de2c5683dad4d9e64260a57a37cd7"
+            }
+          },
+          "godot-cpp": {
+            "receipt": {
+              "command": [
+                "tools/build_pinned_godot_cpp.sh",
+                "linux"
+              ],
+              "complete": true,
+              "elapsed_seconds": 257.50959566299997,
+              "execution_policy": {
+                "advisories": {
+                  "drift_ratio": 1.2,
+                  "drift_window": 5,
+                  "minimum_baseline_samples": 3,
+                  "prominent_ratio": 2,
+                  "rolling_window": 10,
+                  "warning_ratio": 1.5
+                },
+                "path": "godot/tests/support/ci_execution_policy.json",
+                "policy_id": "github-hosted-complete-execution-v1",
+                "scale": 1,
+                "schema_version": 1,
+                "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "watchdogs": {
+                  "aggregate_headroom_seconds": 600,
+                  "complex_fixture_seconds": 3600,
+                  "dependency_prepare_seconds": 1200,
+                  "diagnostic_capture_seconds": 30,
+                  "godot_import_seconds": 1200,
+                  "godot_job_minutes": 360,
+                  "godot_metadata_seconds": 900,
+                  "godot_setup_seconds": 4200,
+                  "graphical_case_seconds": 1200,
+                  "hosted_job_minutes": 180,
+                  "main_ack_seconds": 600,
+                  "native_case_seconds": 3600,
+                  "native_compile_seconds": 3600,
+                  "native_suite_seconds": 7200,
+                  "operation_seconds": 300,
+                  "ordinary_case_seconds": 1200,
+                  "terminate_grace_seconds": 10
+                }
+              },
+              "label": "godot-cpp-linux",
+              "log": "command.log",
+              "log_sha256": "f7dfcab6491249151b36a9142ded1844c1ea8b973cb27d972f69f074af6514fe",
+              "natural_completion": true,
+              "pid": 3216,
+              "resources": {
+                "available": true,
+                "cpu_seconds": 0,
+                "peak_rss_bytes": 3768320,
+                "scope": "direct_process_only"
+              },
+              "returncode": 0,
+              "schema": "execution-command-v1",
+              "source": {
+                "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+                "job": "linux-build",
+                "run_attempt": "1",
+                "run_id": "47014910818",
+                "runner_name_sha256": "9b190ec4b36d34facd6f965534f5d344f0b0f6e67cefdef27fc2c338854bbd54",
+                "tracked_delta_sha256": null,
+                "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+              },
+              "started_utc": "2026-12-03T01:51:29.203965+00:00",
+              "status": "passed",
+              "timed_out": false,
+              "timeout_seconds": 3600
+            },
+            "receipt_sha256": "611af148c29a5e3d84c8911904ab269b54d91bb7cf8b266d14b71bca5fdded04",
+            "telemetry": {
+              "host": {
+                "architecture": "x86_64",
+                "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+                "hardware_cohort": "github-hosted",
+                "logical_cpu_count": 4,
+                "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+                "platform": "Linux",
+                "runner_class": "github-hosted",
+                "runner_environment": "github-hosted",
+                "runner_image": "ubuntu24",
+                "runner_image_version": "20261122.23.1"
+              },
+              "resource_scope": "Original telemetry scope; never a compiler-tree peak inference",
+              "resources": {
+                "available": true,
+                "cpu_seconds": 0,
+                "peak_rss_bytes": 3768320,
+                "scope": "direct_process_only"
+              },
+              "sha256": "1ac77a0446266280c3aa5f96239df57e3137e98f5fac195fec72043c0cfd90c2"
+            }
+          }
+        }
+      },
+      "windows": {
+        "artifact_id": 15676745540,
+        "capacity": {
+          "host": {
+            "affinity_cpus": 4,
+            "available_memory_bytes": 15568580608,
+            "cgroup": {
+              "complete": true,
+              "cpu_quota_capacity": null,
+              "memory_headroom_bytes": null,
+              "observed_hierarchy_nodes": 3
+            },
+            "github_actions": true,
+            "limitations": [],
+            "logical_cpus": 4,
+            "platform": "linux",
+            "runner_environment": "github-hosted"
+          },
+          "limitation": "Pre-build resource snapshot is not peak-memory or future capacity assurance.",
+          "maximum_admitted_jobs": 2,
+          "qualification": "not-established-by-resource-observation",
+          "reason": "four-worker-configuration-not-admitted-for-target",
+          "schema": "cybersand-native-build-capacity-v1",
+          "selected_scons_jobs": 2,
+          "source": {
+            "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+            "job": "windows-build",
+            "run_attempt": "1",
+            "run_id": "47014910818",
+            "runner_name_sha256": "3527f819cf699caf61207f9079c2d4768d4b55639e4861d757509663318d1019",
+            "tracked_delta_sha256": null,
+            "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+          },
+          "target": "windows"
+        },
+        "capacity_sha256": "3f7bc62a31032eb4e874493d4c03047edb9b9746887b740c21e594f40733dff7",
+        "phases": {
+          "extension": {
+            "helper": {
+              "archives_sha256_recorded": {
+                "/home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.windows.template_debug.x86_64.a": "b53e4e17434a3b26e5d25f7ab75604ff823c27e3c5e91460d5d7c5a9f79cfeff"
+              },
+              "compile_commands": 16,
+              "elapsed_seconds": 32.40701473299998,
+              "jobs": 2,
+              "link_commands": 1,
+              "original_command": [
+                "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-g++",
+                "-std=c++20",
+                "-O3",
+                "-DNDEBUG",
+                "-DWINDOWS_ENABLED",
+                "-shared",
+                "-pthread",
+                "-Wno-c++11-narrowing",
+                "-ffile-prefix-map=/home/runner/work/cybersand/cybersand=.",
+                "-ffile-prefix-map=/home/runner/work/_temp/godot-cpp=godot-cpp",
+                "-I/home/runner/work/cybersand/cybersand/native/include",
+                "-I/home/runner/work/_temp/godot-cpp/include",
+                "-I/home/runner/work/_temp/godot-cpp/gen/include",
+                "-I/home/runner/work/_temp/godot-cpp/gdextension",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/cyber_native_cell_world.cpp",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/cyber_world_generator.cpp",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/material_baseline_file.cpp",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/persistent_area_storage.cpp",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/register_types.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/world.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/world_generation.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_fields.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_typed_fields.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_spatial.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_grammar.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_planes.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/render_snapshot.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/settled_world_discovery.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/material_rules.cpp",
+                "/home/runner/work/cybersand/cybersand/native/src/scheduler_geometry.cpp",
+                "/home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.windows.template_debug.x86_64.a",
+                "-Wl,--no-undefined",
+                "-static",
+                "-o",
+                "/home/runner/work/_temp/.cybersand_native.windows.x86_64.dll.partial.sDknQU/cybersand_native.windows.x86_64.dll"
+              ],
+              "peak_compiler_processes": 2,
+              "runtime_and_archive_binary_readback": "not-in-these-timing-packets",
+              "runtime_sha256_recorded": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+              "source_sha256": {
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/cyber_native_cell_world.cpp": "b1fd6f02787d3293795a681feb0893aadb7935c655fa61ec17a27b58ef47faf9",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/cyber_world_generator.cpp": "7c0570357f3f3a191c131b076ae914980250644ebe8cd017dfed9c57fd2676bd",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/material_baseline_file.cpp": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/persistent_area_storage.cpp": "4418669d1e82b5bb3cd8d0fbe075a5cf474acef3c37253d775976b3e6d2fa5e3",
+                "/home/runner/work/cybersand/cybersand/godot/native_extension/register_types.cpp": "95710dfa5e9dafd891dd4bc85b979a5f4062d665fee466bcda8d8fbcd78fc791",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_fields.cpp": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_grammar.cpp": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_planes.cpp": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961",
+                "/home/runner/work/cybersand/cybersand/native/src/generation_typed_fields.cpp": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d",
+                "/home/runner/work/cybersand/cybersand/native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+                "/home/runner/work/cybersand/cybersand/native/src/render_snapshot.cpp": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+                "/home/runner/work/cybersand/cybersand/native/src/scheduler_geometry.cpp": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764",
+                "/home/runner/work/cybersand/cybersand/native/src/settled_world_discovery.cpp": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+                "/home/runner/work/cybersand/cybersand/native/src/world.cpp": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+                "/home/runner/work/cybersand/cybersand/native/src/world_generation.cpp": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+              }
+            },
+            "helper_receipt_sha256": "8f0567b6839b9d3c30b08e66b519efca7a3f24090e36fa4640d55e37b4538e3e",
+            "receipt": {
+              "command": [
+                "tools/build_native_extension_windows.sh"
+              ],
+              "complete": true,
+              "elapsed_seconds": 32.637208293000015,
+              "execution_policy": {
+                "advisories": {
+                  "drift_ratio": 1.2,
+                  "drift_window": 5,
+                  "minimum_baseline_samples": 3,
+                  "prominent_ratio": 2,
+                  "rolling_window": 10,
+                  "warning_ratio": 1.5
+                },
+                "path": "godot/tests/support/ci_execution_policy.json",
+                "policy_id": "github-hosted-complete-execution-v1",
+                "scale": 1,
+                "schema_version": 1,
+                "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "watchdogs": {
+                  "aggregate_headroom_seconds": 600,
+                  "complex_fixture_seconds": 3600,
+                  "dependency_prepare_seconds": 1200,
+                  "diagnostic_capture_seconds": 30,
+                  "godot_import_seconds": 1200,
+                  "godot_job_minutes": 360,
+                  "godot_metadata_seconds": 900,
+                  "godot_setup_seconds": 4200,
+                  "graphical_case_seconds": 1200,
+                  "hosted_job_minutes": 180,
+                  "main_ack_seconds": 600,
+                  "native_case_seconds": 3600,
+                  "native_compile_seconds": 3600,
+                  "native_suite_seconds": 7200,
+                  "operation_seconds": 300,
+                  "ordinary_case_seconds": 1200,
+                  "terminate_grace_seconds": 10
+                }
+              },
+              "label": "extension-windows",
+              "log": "command.log",
+              "log_sha256": "fe4fe353b85b4daec8f938b22f714f27f3bbd187371757a4755b072268bc15f7",
+              "natural_completion": true,
+              "pid": 12291,
+              "resources": {
+                "available": true,
+                "cpu_seconds": 0,
+                "peak_rss_bytes": 3780608,
+                "scope": "direct_process_only"
+              },
+              "returncode": 0,
+              "schema": "execution-command-v1",
+              "source": {
+                "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+                "job": "windows-build",
+                "run_attempt": "1",
+                "run_id": "47014910818",
+                "runner_name_sha256": "3527f819cf699caf61207f9079c2d4768d4b55639e4861d757509663318d1019",
+                "tracked_delta_sha256": null,
+                "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+              },
+              "started_utc": "2026-12-03T01:55:10.298411+00:00",
+              "status": "passed",
+              "timed_out": false,
+              "timeout_seconds": 3600
+            },
+            "receipt_sha256": "00961131dbc96694c749f62c404236f6fdc01bc398e8b7b9f0643c9aa0cf12f5",
+            "telemetry": {
+              "host": {
+                "architecture": "x86_64",
+                "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+                "hardware_cohort": "github-hosted",
+                "logical_cpu_count": 4,
+                "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+                "platform": "Linux",
+                "runner_class": "github-hosted",
+                "runner_environment": "github-hosted",
+                "runner_image": "ubuntu24",
+                "runner_image_version": "20261122.23.1"
+              },
+              "resource_scope": "Original telemetry scope; never a compiler-tree peak inference",
+              "resources": {
+                "available": true,
+                "cpu_seconds": 0,
+                "peak_rss_bytes": 3780608,
+                "scope": "direct_process_only"
+              },
+              "sha256": "7ba775ad494a4a66196246fdecf30fee7879a67a9414071d9988c8c08e2e0e26"
+            }
+          },
+          "godot-cpp": {
+            "receipt": {
+              "command": [
+                "tools/build_pinned_godot_cpp.sh",
+                "windows"
+              ],
+              "complete": true,
+              "elapsed_seconds": 229.31244899499998,
+              "execution_policy": {
+                "advisories": {
+                  "drift_ratio": 1.2,
+                  "drift_window": 5,
+                  "minimum_baseline_samples": 3,
+                  "prominent_ratio": 2,
+                  "rolling_window": 10,
+                  "warning_ratio": 1.5
+                },
+                "path": "godot/tests/support/ci_execution_policy.json",
+                "policy_id": "github-hosted-complete-execution-v1",
+                "scale": 1,
+                "schema_version": 1,
+                "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "watchdogs": {
+                  "aggregate_headroom_seconds": 600,
+                  "complex_fixture_seconds": 3600,
+                  "dependency_prepare_seconds": 1200,
+                  "diagnostic_capture_seconds": 30,
+                  "godot_import_seconds": 1200,
+                  "godot_job_minutes": 360,
+                  "godot_metadata_seconds": 900,
+                  "godot_setup_seconds": 4200,
+                  "graphical_case_seconds": 1200,
+                  "hosted_job_minutes": 180,
+                  "main_ack_seconds": 600,
+                  "native_case_seconds": 3600,
+                  "native_compile_seconds": 3600,
+                  "native_suite_seconds": 7200,
+                  "operation_seconds": 300,
+                  "ordinary_case_seconds": 1200,
+                  "terminate_grace_seconds": 10
+                }
+              },
+              "label": "godot-cpp-windows",
+              "log": "command.log",
+              "log_sha256": "65c7011c5b9e59832001960a2b65a3b0e90419d136b5e6584afdb02d1ef8f319",
+              "natural_completion": true,
+              "pid": 2390,
+              "resources": {
+                "available": true,
+                "cpu_seconds": 0,
+                "peak_rss_bytes": 3792896,
+                "scope": "direct_process_only"
+              },
+              "returncode": 0,
+              "schema": "execution-command-v1",
+              "source": {
+                "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+                "job": "windows-build",
+                "run_attempt": "1",
+                "run_id": "47014910818",
+                "runner_name_sha256": "3527f819cf699caf61207f9079c2d4768d4b55639e4861d757509663318d1019",
+                "tracked_delta_sha256": null,
+                "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+              },
+              "started_utc": "2026-12-03T01:51:20.932165+00:00",
+              "status": "passed",
+              "timed_out": false,
+              "timeout_seconds": 3600
+            },
+            "receipt_sha256": "0bdb269d472f27ca27c18e8be9336e6750e8b27402c1456b76def41dca4183be",
+            "telemetry": {
+              "host": {
+                "architecture": "x86_64",
+                "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+                "hardware_cohort": "github-hosted",
+                "logical_cpu_count": 4,
+                "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+                "platform": "Linux",
+                "runner_class": "github-hosted",
+                "runner_environment": "github-hosted",
+                "runner_image": "ubuntu24",
+                "runner_image_version": "20261122.23.1"
+              },
+              "resource_scope": "Original telemetry scope; never a compiler-tree peak inference",
+              "resources": {
+                "available": true,
+                "cpu_seconds": 0,
+                "peak_rss_bytes": 3792896,
+                "scope": "direct_process_only"
+              },
+              "sha256": "bbe883195849a2fd0e24513ae36ef06262d59e2fddd1ed61f5510db6eab7b126"
+            }
+          }
+        }
+      }
+    },
+    "run_attempt": "1",
+    "run_id": "47014910818",
+    "schema": "ci-renaissance-original-build-timing-replay-v1",
+    "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "status": "passed",
+    "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+  },
+  "limitations": [
+    "No fresh compilation or behavioural execution during replay.",
+    "Runtime/archive payload bytes are absent from these timing packets; their recorded hashes are authenticated, but separate runtime payload extraction is not claimed.",
+    "Direct-process resource samples do not establish compiler-tree peak RSS or total child CPU."
+  ]
+}

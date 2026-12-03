@@ -1,0 +1,790 @@
+{
+  "schema": "ci-renaissance-prospective-provider-observations-v1",
+  "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "prospective_run_id": 47014910818,
+  "prospective_attempt": 1,
+  "baseline_run_id": 46772438207,
+  "baseline_attempts": [
+    1,
+    2
+  ],
+  "raw_git_blobs": {
+    "prospective_jobs": "e4a71dbfa2e601adc9218699ac8cdf683dd1049f",
+    "prospective_run": "b8387c9688041c9e8aa9fa59ea33ca734fdb11e8",
+    "prospective_artifacts": "9039c2520f2ddd0743ff43ee496ee403ce8f7d7b",
+    "principal_metrics": "2f90343e707a5374949d00a171ceeb8dd930f0e5"
+  },
+  "comparison": {
+    "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "baseline_original_source": "7b991938a2b66e3d82e062873eac654eada02282",
+    "actual_runner_change_vs_original_seconds": -143,
+    "actual_runner_change_vs_original_percent": -0.8209426488317351,
+    "actual_runner_change_vs_retry_inclusive_seconds": -571,
+    "actual_runner_change_vs_retry_inclusive_percent": -3.1994172690087974,
+    "event_to_last_job_seconds": 1681,
+    "baseline_original_event_to_last_seconds": 1667,
+    "baseline_retry_inclusive_event_to_last_seconds": 2406,
+    "required_result_seconds": 1631,
+    "first_frozen_source_ci_event": "2026-12-03T01:10:17Z",
+    "deliberate_gd_stagger_seconds": 2435,
+    "first_frozen_source_event_to_final_job_seconds": 4116,
+    "causal_speedup_established": false,
+    "production_scheduling_disposition": "PERFORMANCE HOLD",
+    "platform_changes": {
+      "linux": {
+        "span_seconds": -105,
+        "span_percent": -9.528130671506352,
+        "runner_seconds": 4,
+        "maximum_job_seconds": -44
+      },
+      "windows": {
+        "span_seconds": -34,
+        "span_percent": -2.583586626139822,
+        "runner_seconds": -148,
+        "maximum_job_seconds": -194
+      }
+    }
+  },
+  "baseline_original": {
+    "run_id": 46772438207,
+    "attempt": 1,
+    "source": "7b991938a2b66e3d82e062873eac654eada02282",
+    "event": "2026-12-01T23:43:19Z",
+    "provider_conclusion": "failure",
+    "runner_seconds": 17419,
+    "last": "2026-12-02T00:11:06Z",
+    "platforms": {
+      "linux": {
+        "shards": 36,
+        "successes": 36,
+        "failed": [],
+        "build_complete_seconds": 378,
+        "build_seconds": 375,
+        "first": "2026-12-01T23:49:40Z",
+        "last": "2026-12-02T00:08:02Z",
+        "span_seconds": 1102,
+        "runner_seconds": 7314,
+        "event_to_coverage": 1546,
+        "coverage_conclusion": "success",
+        "max_job_seconds": 567,
+        "checkout_seconds": 893,
+        "wrapper_seconds": 5919,
+        "longest": [
+          {
+            "id": 143092448132,
+            "name": "linux regression shard 21",
+            "seconds": 567
+          },
+          {
+            "id": 143092445523,
+            "name": "linux regression shard 2",
+            "seconds": 549
+          },
+          {
+            "id": 143092448087,
+            "name": "linux regression shard 22",
+            "seconds": 306
+          },
+          {
+            "id": 143092445991,
+            "name": "linux regression shard 6",
+            "seconds": 273
+          },
+          {
+            "id": 143092445540,
+            "name": "linux regression shard 12",
+            "seconds": 260
+          }
+        ]
+      },
+      "windows": {
+        "shards": 34,
+        "successes": 33,
+        "failed": [
+          {
+            "id": 143091553216,
+            "name": "windows regression shard 6",
+            "conclusion": "failure"
+          }
+        ],
+        "build_complete_seconds": 275,
+        "build_seconds": 272,
+        "first": "2026-12-01T23:47:57Z",
+        "last": "2026-12-02T00:09:53Z",
+        "span_seconds": 1316,
+        "runner_seconds": 9106,
+        "event_to_coverage": 1617,
+        "coverage_conclusion": "failure",
+        "max_job_seconds": 796,
+        "checkout_seconds": 1119,
+        "wrapper_seconds": 7485,
+        "longest": [
+          {
+            "id": 143091553185,
+            "name": "windows regression shard 3",
+            "seconds": 796
+          },
+          {
+            "id": 143091555930,
+            "name": "windows regression shard 21",
+            "seconds": 753
+          },
+          {
+            "id": 143091555964,
+            "name": "windows regression shard 23",
+            "seconds": 427
+          },
+          {
+            "id": 143091558153,
+            "name": "windows regression shard 30",
+            "seconds": 365
+          },
+          {
+            "id": 143091556418,
+            "name": "windows regression shard 25",
+            "seconds": 319
+          }
+        ]
+      }
+    },
+    "event_to_last": 1667
+  },
+  "prospective": {
+    "run_id": 47014910818,
+    "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "attempt": 1,
+    "event_to_plan_seconds": 72,
+    "platforms": {
+      "linux": {
+        "cases": 565,
+        "shards": 36,
+        "all_success": true,
+        "build_complete_seconds": 356,
+        "build_seconds": 353,
+        "first": "2026-12-03T01:56:51Z",
+        "last": "2026-12-03T02:13:28Z",
+        "span_seconds": 997,
+        "event_to_first": 359,
+        "event_to_last": 1356,
+        "build_to_first": 3,
+        "plan_to_first": 287,
+        "last_to_reducer_start": 2,
+        "reducer_seconds": 40,
+        "last_to_coverage": 42,
+        "event_to_coverage": 1398,
+        "runner_seconds": 7318,
+        "peak": 8,
+        "durations": {
+          "n": 36,
+          "min": 113,
+          "median": 182,
+          "max": 523,
+          "sum": 7318
+        },
+        "created_to_start": {
+          "n": 36,
+          "min": 2,
+          "median": 487,
+          "max": 844,
+          "sum": 15818
+        },
+        "steps": {
+          "Set up job": {
+            "n": 36,
+            "min": 1,
+            "median": 2,
+            "max": 3,
+            "sum": 68
+          },
+          "Check out exact source": {
+            "n": 36,
+            "min": 28,
+            "median": 31,
+            "max": 52,
+            "sum": 1222
+          },
+          "Restore exact Linux runtime": {
+            "n": 36,
+            "min": 1,
+            "median": 2,
+            "max": 4,
+            "sum": 82
+          },
+          "Verify and install runtime artifact": {
+            "n": 36,
+            "min": 0,
+            "median": 1,
+            "max": 1,
+            "sum": 23
+          },
+          "Prepare exact Godot runtime": {
+            "n": 36,
+            "min": 1,
+            "median": 2,
+            "max": 4,
+            "sum": 78
+          },
+          "Install software rendering display": {
+            "n": 36,
+            "min": 0,
+            "median": 0,
+            "max": 1,
+            "sum": 2
+          },
+          "Run isolated regression shard with actual rendered-pixel tests": {
+            "n": 36,
+            "min": 66,
+            "median": 138,
+            "max": 484,
+            "sum": 5683
+          },
+          "Retain shard evidence": {
+            "n": 36,
+            "min": 0,
+            "median": 1.5,
+            "max": 3,
+            "sum": 56
+          },
+          "Post Check out exact source": {
+            "n": 36,
+            "min": 0,
+            "median": 0,
+            "max": 1,
+            "sum": 3
+          },
+          "Complete job": {
+            "n": 36,
+            "min": 0,
+            "median": 0,
+            "max": 1,
+            "sum": 1
+          },
+          "Prove internal watchdog observes a synchronously blocked Linux main thread": {
+            "n": 1,
+            "min": 1,
+            "median": 1,
+            "max": 1,
+            "sum": 1
+          }
+        },
+        "longest": [
+          {
+            "id": 143944518276,
+            "name": "linux regression shard 1",
+            "start": "2026-12-03T01:56:51Z",
+            "end": "2026-12-03T02:05:34Z",
+            "seconds": 523
+          },
+          {
+            "id": 143944518249,
+            "name": "linux regression shard 0",
+            "start": "2026-12-03T01:56:51Z",
+            "end": "2026-12-03T02:02:21Z",
+            "seconds": 330
+          },
+          {
+            "id": 143944518148,
+            "name": "linux regression shard 3",
+            "start": "2026-12-03T01:56:51Z",
+            "end": "2026-12-03T02:02:19Z",
+            "seconds": 328
+          },
+          {
+            "id": 143944518254,
+            "name": "linux regression shard 7",
+            "start": "2026-12-03T01:56:51Z",
+            "end": "2026-12-03T02:01:48Z",
+            "seconds": 297
+          },
+          {
+            "id": 143944518175,
+            "name": "linux regression shard 2",
+            "start": "2026-12-03T01:56:51Z",
+            "end": "2026-12-03T02:01:43Z",
+            "seconds": 292
+          },
+          {
+            "id": 143944518285,
+            "name": "linux regression shard 4",
+            "start": "2026-12-03T01:56:52Z",
+            "end": "2026-12-03T02:01:40Z",
+            "seconds": 288
+          }
+        ]
+      },
+      "windows": {
+        "cases": 533,
+        "shards": 34,
+        "all_success": true,
+        "build_complete_seconds": 298,
+        "build_seconds": 295,
+        "first": "2026-12-03T01:55:53Z",
+        "last": "2026-12-03T02:17:15Z",
+        "span_seconds": 1282,
+        "event_to_first": 301,
+        "event_to_last": 1583,
+        "build_to_first": 3,
+        "plan_to_first": 229,
+        "last_to_reducer_start": 4,
+        "reducer_seconds": 44,
+        "last_to_coverage": 48,
+        "event_to_coverage": 1631,
+        "runner_seconds": 8958,
+        "peak": 8,
+        "durations": {
+          "n": 34,
+          "min": 152,
+          "median": 220.5,
+          "max": 602,
+          "sum": 8958
+        },
+        "created_to_start": {
+          "n": 34,
+          "min": 3,
+          "median": 546.5,
+          "max": 1004,
+          "sum": 17820
+        },
+        "steps": {
+          "Set up job": {
+            "n": 34,
+            "min": 1,
+            "median": 2,
+            "max": 3,
+            "sum": 57
+          },
+          "Check out exact tested source": {
+            "n": 34,
+            "min": 28,
+            "median": 39,
+            "max": 73,
+            "sum": 1418
+          },
+          "Select Python 3.12": {
+            "n": 34,
+            "min": 0,
+            "median": 0,
+            "max": 1,
+            "sum": 7
+          },
+          "Download exact Windows Rapier producer payload": {
+            "n": 34,
+            "min": 1,
+            "median": 2,
+            "max": 2,
+            "sum": 52
+          },
+          "Verify committed Windows Rapier bytes and producer custody": {
+            "n": 34,
+            "min": 1,
+            "median": 2,
+            "max": 12,
+            "sum": 88
+          },
+          "Download same-run source-built Windows candidate": {
+            "n": 34,
+            "min": 0,
+            "median": 1,
+            "max": 2,
+            "sum": 47
+          },
+          "Verify and install candidate without changing retained provenance": {
+            "n": 34,
+            "min": 0,
+            "median": 0,
+            "max": 1,
+            "sum": 8
+          },
+          "Download official Windows Godot archive": {
+            "n": 34,
+            "min": 1,
+            "median": 1,
+            "max": 4,
+            "sum": 43
+          },
+          "Verify retained runtime and execute every applicable Windows case": {
+            "n": 34,
+            "min": 95,
+            "median": 165,
+            "max": 559,
+            "sum": 7005
+          },
+          "Retain actual Windows execution evidence": {
+            "n": 34,
+            "min": 1,
+            "median": 2,
+            "max": 2,
+            "sum": 58
+          },
+          "Post Select Python 3.12": {
+            "n": 34,
+            "min": 0,
+            "median": 0,
+            "max": 1,
+            "sum": 5
+          },
+          "Post Check out exact tested source": {
+            "n": 34,
+            "min": 1,
+            "median": 1,
+            "max": 2,
+            "sum": 40
+          },
+          "Complete job": {
+            "n": 34,
+            "min": 0,
+            "median": 0,
+            "max": 1,
+            "sum": 4
+          },
+          "Validate Windows execution harness": {
+            "n": 1,
+            "min": 31,
+            "median": 31,
+            "max": 31,
+            "sum": 31
+          },
+          "Prove internal watchdog observes a synchronously blocked Windows main thread": {
+            "n": 1,
+            "min": 1,
+            "median": 1,
+            "max": 1,
+            "sum": 1
+          }
+        },
+        "longest": [
+          {
+            "id": 143944089089,
+            "name": "windows regression shard 1",
+            "start": "2026-12-03T01:55:53Z",
+            "end": "2026-12-03T02:05:55Z",
+            "seconds": 602
+          },
+          {
+            "id": 143944089062,
+            "name": "windows regression shard 0",
+            "start": "2026-12-03T01:55:53Z",
+            "end": "2026-12-03T02:04:52Z",
+            "seconds": 539
+          },
+          {
+            "id": 143944089037,
+            "name": "windows regression shard 5",
+            "start": "2026-12-03T01:55:53Z",
+            "end": "2026-12-03T02:04:32Z",
+            "seconds": 519
+          },
+          {
+            "id": 143944089050,
+            "name": "windows regression shard 2",
+            "start": "2026-12-03T01:55:53Z",
+            "end": "2026-12-03T02:02:53Z",
+            "seconds": 420
+          },
+          {
+            "id": 143944089059,
+            "name": "windows regression shard 3",
+            "start": "2026-12-03T01:55:53Z",
+            "end": "2026-12-03T02:02:49Z",
+            "seconds": 416
+          },
+          {
+            "id": 143944089009,
+            "name": "windows regression shard 4",
+            "start": "2026-12-03T01:55:53Z",
+            "end": "2026-12-03T02:01:02Z",
+            "seconds": 309
+          }
+        ]
+      }
+    }
+  },
+  "baseline_retry": {
+    "actual_additional_runner_seconds": 428,
+    "retained_alias_seconds_excluded": 17034,
+    "total_actual_runner_seconds": 17847,
+    "original_failed_job_id": 143091553216,
+    "original_failed_case": "test_liquid_desktop_default_host",
+    "original_failure_retained": true
+  },
+  "limits": [
+    "Both complete original API inventories were independently read; these calculations are JavaScript readback after executor loss, not an asserted execution of Python metric tooling.",
+    "Provider job clocks have one-second precision. Created-to-start combines matrix admission, provider queue and provisioning.",
+    "The separate hosted original-timing replay now authenticates both execution plans and all three timing archives; independent runtime/coverage custody is a distinct gate documented by its owner.",
+    "Different source commits, multiple CI corrections, worker identities and queue conditions preclude causal attribution.",
+    "Baseline original Windows execution and coverage failed. Retry-inclusive differences include failure recovery and are not optimization savings.",
+    "No concurrency cap, case population, watchdog, acceptance threshold or hint was changed after this prospective campaign.",
+    "Timing replay authenticated all original inputs and preserved negative records; phase sums and case loads are descriptive, not independent runner consumption or controlled causal speedups."
+  ],
+  "independent_timing_readback": {
+    "run_id": 47024063165,
+    "run_attempt": 1,
+    "source": "90a853e9b4387c4f005709a20b17fe24c643b033",
+    "tree": "c203229f4905c6d75df5c332048ebec133d6bd8e",
+    "producer_job_id": 143972554266,
+    "provider_conclusion": "success",
+    "event_utc": "2026-12-03T02:59:06Z",
+    "completed_utc": "2026-12-03T03:01:28Z",
+    "executed_runner_seconds": 139,
+    "event_to_last_job_seconds": 142,
+    "peak_jobs": 1,
+    "original_archives": 11,
+    "original_archive_bytes": 3442691,
+    "expanded_original_bytes": 47716649,
+    "collector_controls": 16,
+    "scheduling_control_groups": 10,
+    "build_adverse_subcontrols": 30,
+    "fresh_execution": false,
+    "artifact": {
+      "id": 15680651914,
+      "bytes": 10005068,
+      "sha256": "4dcb96ecf291ddeec4c48d20b00d4631576800d33dfe0df416ed35f0ff324edd",
+      "expires_at": "2027-03-03T02:59:07Z"
+    },
+    "result": {
+      "actual_retry_case_count": 16,
+      "errors": [],
+      "fresh_execution": false,
+      "original_baseline": {
+        "linux": {
+          "all_original_case_seconds": 5495.225,
+          "cases": 565,
+          "failed_or_incomplete_cases": [],
+          "largest_all_original_case_load_seconds": 526.499,
+          "largest_successful_cases": [
+            {
+              "name": "test_workbench_water_composition_native",
+              "seconds": 404.614
+            },
+            {
+              "name": "test_architecture_gameplay",
+              "seconds": 345.842
+            },
+            {
+              "name": "test_persistent_area_advance_recovery",
+              "seconds": 141.433
+            },
+            {
+              "name": "test_wex001_water_body_baseline",
+              "seconds": 117.241
+            },
+            {
+              "name": "test_persistent_area_hot_recovery",
+              "seconds": 103.835
+            },
+            {
+              "name": "test_material_lab_world",
+              "seconds": 83.194
+            },
+            {
+              "name": "test_ambient_living_examples_native",
+              "seconds": 82.358
+            },
+            {
+              "name": "test_material_lab_ui",
+              "seconds": 77.087
+            },
+            {
+              "name": "test_architecture_flagships_native",
+              "seconds": 73.554
+            },
+            {
+              "name": "test_deepworks_render",
+              "seconds": 63.611
+            }
+          ],
+          "successful_case_seconds": 5495.225,
+          "successful_cases": 565
+        },
+        "windows": {
+          "all_original_case_seconds": 6776.05,
+          "cases": 533,
+          "failed_or_incomplete_cases": [
+            "test_liquid_desktop_default_host"
+          ],
+          "largest_all_original_case_load_seconds": 727.006,
+          "largest_successful_cases": [
+            {
+              "name": "test_workbench_water_composition_native",
+              "seconds": 601.478
+            },
+            {
+              "name": "test_architecture_gameplay",
+              "seconds": 375.436
+            },
+            {
+              "name": "test_material_lab_ui",
+              "seconds": 287.316
+            },
+            {
+              "name": "test_persistent_area_advance_recovery",
+              "seconds": 139.701
+            },
+            {
+              "name": "test_material_lab_world",
+              "seconds": 120.662
+            },
+            {
+              "name": "test_wex001_water_body_baseline",
+              "seconds": 116.087
+            },
+            {
+              "name": "test_persistent_area_hot_recovery",
+              "seconds": 110.516
+            },
+            {
+              "name": "test_architecture_flagships_native",
+              "seconds": 99.148
+            },
+            {
+              "name": "test_interaction_policy",
+              "seconds": 95.944
+            },
+            {
+              "name": "test_ambient_living_examples_native",
+              "seconds": 91.692
+            }
+          ],
+          "successful_case_seconds": 6761.872,
+          "successful_cases": 532
+        }
+      },
+      "performance_admission": "PERFORMANCE HOLD",
+      "prospective": {
+        "linux": {
+          "all_original_case_seconds": 5280.934,
+          "cases": 565,
+          "failed_or_incomplete_cases": [],
+          "largest_all_original_case_load_seconds": 478.321,
+          "largest_successful_cases": [
+            {
+              "name": "test_architecture_gameplay",
+              "seconds": 306.309
+            },
+            {
+              "name": "test_workbench_water_composition_native",
+              "seconds": 268.062
+            },
+            {
+              "name": "test_persistent_area_advance_recovery",
+              "seconds": 138.796
+            },
+            {
+              "name": "test_wex001_water_body_baseline",
+              "seconds": 113.966
+            },
+            {
+              "name": "test_material_lab_ui",
+              "seconds": 113.422
+            },
+            {
+              "name": "test_persistent_area_hot_recovery",
+              "seconds": 104.969
+            },
+            {
+              "name": "test_material_lab_world",
+              "seconds": 83.57
+            },
+            {
+              "name": "test_architectural_generator",
+              "seconds": 77.053
+            },
+            {
+              "name": "test_microscenarios",
+              "seconds": 68.806
+            },
+            {
+              "name": "test_ambient_living_examples_native",
+              "seconds": 68.688
+            }
+          ],
+          "successful_case_seconds": 5280.934,
+          "successful_cases": 565
+        },
+        "windows": {
+          "all_original_case_seconds": 6362.208,
+          "cases": 533,
+          "failed_or_incomplete_cases": [],
+          "largest_all_original_case_load_seconds": 544.939,
+          "largest_successful_cases": [
+            {
+              "name": "test_workbench_water_composition_native",
+              "seconds": 445.148
+            },
+            {
+              "name": "test_architecture_gameplay",
+              "seconds": 296.903
+            },
+            {
+              "name": "test_material_lab_ui",
+              "seconds": 229.738
+            },
+            {
+              "name": "test_material_lab_world",
+              "seconds": 163.63
+            },
+            {
+              "name": "test_persistent_area_advance_recovery",
+              "seconds": 142.54
+            },
+            {
+              "name": "test_wex001_water_body_baseline",
+              "seconds": 138.498
+            },
+            {
+              "name": "test_persistent_area_hot_recovery",
+              "seconds": 109.009
+            },
+            {
+              "name": "test_rem003_player_granular",
+              "seconds": 100.736
+            },
+            {
+              "name": "test_interaction_policy",
+              "seconds": 94.431
+            },
+            {
+              "name": "test_architecture_flagships_native",
+              "seconds": 90.315
+            }
+          ],
+          "successful_case_seconds": 6362.208,
+          "successful_cases": 533
+        }
+      },
+      "qualification": "advisory-original-observation-replay",
+      "retained_alias_count": 1098,
+      "schema": "ci-renaissance-original-scheduling-replay-v1",
+      "status": "complete-observation-replay"
+    },
+    "canonical_model": {
+      "status": "modelled-not-qualification",
+      "caps": [
+        [
+          8,
+          8
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          14,
+          18
+        ]
+      ],
+      "assumed_shared_slots": 40,
+      "assumed_reserved_slots": 6,
+      "order": "observed",
+      "report_path": "retained/prospective-schedule-model.json",
+      "detail_readback": "original canonical command succeeded; only status emitted to provider stdout; detailed saved report retained in artifact",
+      "fresh_hosted_caps_experiments": false
+    },
+    "full_report_path": "retained/replay-scheduling.json"
+  }
+}

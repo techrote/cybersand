@@ -1,0 +1,195 @@
+{
+  "schema": "ci-renaissance-hosted-original-replay-independent-v1",
+  "status": "passed",
+  "recovery_run": {
+    "id": 47020871444,
+    "attempt": 1,
+    "source": "c54f401acc4c170d9520b1c03f8ad427893741cd",
+    "tree": "fa010c02f5c66ab946da3096cf466b29e7fd1657",
+    "producer_job_id": 143961938358,
+    "conclusion": "success",
+    "started_at": "2026-12-03T02:35:05Z",
+    "completed_at": "2026-12-03T02:36:24Z"
+  },
+  "frozen_verifier": {
+    "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+  },
+  "source_blobs_independently_matched": {
+    "tools/ci/ci_evidence_replay.py": "119df338ac97bfdff28cfa84d74ef5cad8fb7228",
+    "tools/ci/replay_original_native_art.py": "a9e166b05ea917982d8943b034c9070ff0bf36d8",
+    "tools/ci/test_ci_evidence_replay.py": "d4e8c443c32c37f74751263c4f36c770e62a91f1",
+    ".github/workflows/ci-renaissance-evidence-replay.yml": "dd8b227ff80cdc995bd096f9ce975348bbfd3d07",
+    "docs/audits/ci-qualification-renaissance-001/original-evidence-replay-manifest.json": "a5b39019f57a60bb74839333af6a965c41e2f31f"
+  },
+  "original_producer_log": {
+    "bytes": 1013861,
+    "sha256": "612f1cb2889d898cecda7a64e4d55740f387b0966a3fc975ca0b6d9d58a023bf"
+  },
+  "actual_hosted_controls": {
+    "collector": {
+      "groups": 16,
+      "seconds": 0.015,
+      "status": "passed"
+    },
+    "semantic": {
+      "groups": 5,
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    "pinned_actionlint": "1.7.12",
+    "provider_policy": "passed",
+    "scheduling_policy": "passed"
+  },
+  "original_collection": {
+    "archives": 21,
+    "expanded_bytes": 1041059238,
+    "fresh_behavioural_execution": false,
+    "status": "collected-originals",
+    "registered_zip_bytes": 131093430,
+    "original_run_ids": [
+      47012364228,
+      47009300296,
+      47014652763,
+      47014910818
+    ],
+    "every_registered_original_digest_size_crc_member_hash_and_producer_upload_authenticated": true
+  },
+  "original_semantic_replay": {
+    "collection_only": {
+      "reason": "Its own aa9ef41c exact-source reducer must adjudicate those collected originals separately.",
+      "source_fetch_run": 47014652763
+    },
+    "completed": {
+      "art": {
+        "case_groups": {
+          "linux-displayed": {
+            "case_artifact_hashes": 79,
+            "cases": 9,
+            "summary_sha256": "ff0b5bcfd88a608829081bc2ed6c86021e8e22266dd3b719e1f53c00c1018f90"
+          },
+          "linux-headless": {
+            "case_artifact_hashes": 56,
+            "cases": 9,
+            "summary_sha256": "bf797b7df70dd0d1dff40b32b2baf8e80ed17ba396c3a6148f189faa1820192e"
+          },
+          "windows-displayed": {
+            "case_artifact_hashes": 79,
+            "cases": 9,
+            "summary_sha256": "4b846839f44e38a2dfbfa59323c137832b4f3eb60d59d817ee57952147c109d7"
+          },
+          "windows-headless": {
+            "case_artifact_hashes": 56,
+            "cases": 9,
+            "summary_sha256": "efa6af6ef0c3191bc938efe45edd4b9cb62f025312ab1a38ecd5d7fdeed43eb3"
+          }
+        },
+        "cases": 36,
+        "inner_package_files": 1682,
+        "inner_package_sha256": "76a0badda86ceba1f3c8d26ed4682e7c5e601a178ca1ae351dec49b9cbcdee15",
+        "installed": {
+          "installed_examples": {
+            "actual_installer": true,
+            "package_local_only": true,
+            "setups_sha256": {
+              "art02-industrial_repair": "e7b001a48017a6236339ab65d5da6ca09858a7ed403be6d26492a9477fd8b452",
+              "art02-palette_foundry": "9ad90e6a6e05c98e948ffb0240e63783fad9cda6d6033204ea59c9e0eee7c844",
+              "art02-protected_courtyard": "3eda63a340e01f24f86b914a4540b9ebef968bdb512b47f37ceb388a135232b0",
+              "art02-revised_arcology": "195b76628c2b5154754b23d4c5e04315b8e2cabab778af022ec4e6ef263c6ebd",
+              "art02-scifi_interior": "9dd532b9fe85a3f7848219e42bd6ad56d8c7036deac69eab5bc1fa4278fdd4cc",
+              "art02-staged_megaframe": "7e3348d130e90f152f4627603c6b0aebd64220afa26e92a648d206df356ee92f",
+              "art02-stopped_workshop": "7880a72251edb8a416e1c11a108835956dac29966c71326fc1f7dc013c347ac7",
+              "art02-structural_facade": "66160f531e91c19689addae0d87b125ce00a95e11472bfdee813d1ee3a7ba442",
+              "art02-xeno_vault": "8f2154356bfd33e84bf375e07e29778859e1e94dd211ac41dc11d1e4a570b2db"
+            }
+          },
+          "module_probe_cleanup": {
+            "environment_restored": true,
+            "error": null,
+            "exit_code": -1,
+            "terminated_owned_process": true
+          },
+          "module_probe_note": "The original module inspection intentionally retired its owned process; its cleanup exit is not a natural-success verdict.",
+          "original_execution": {
+            "exit_code": 0,
+            "source_commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+            "timed_out": false,
+            "watchdog_seconds": 240
+          },
+          "original_log_sha256": {
+            "import.log": "7445b6edd819111c5d3e4548d434cd813499cd31de5ac3868d67693b5cfde4ed",
+            "installed-examples.log": "d57322593e76a85cba71dccdc3a93b125fe4d086d2b22a9195c7c2b06a2f7c74",
+            "installed-launcher.log": "d4b0b0a8710850ac2278edb47f88f5531210a1d49871e7449d1465b4438d8f47",
+            "runtime-modules.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "runtime-modules.stdout.log": "5dc0757314b317f15c3b2a7b18534e280b1bd54dc5a6895a069df770fcf47984",
+            "workbench.log": "e79b0392d0ec408e429805e62251e18b68c0c5a4befeb7e38b6b027e5a2d3fb7"
+          },
+          "original_result": {
+            "actual_launcher": true,
+            "automatic_model_requests": false,
+            "display": "Windows",
+            "source_commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+            "status": "passed"
+          }
+        },
+        "limits": [
+          "No application command was rerun.",
+          "Physical owner acceptance is not established.",
+          "This adapter replays collaborative cases and portable installation evidence; it does not independently reclassify every predecessor Art sub-suite."
+        ],
+        "original_attempt": 1,
+        "original_run_id": 47009300296,
+        "qualification_kind": "retained-original-evidence-replay",
+        "scope_sha256": "cf1ea82236338225754cb9af4161557c38061bf40c6f7ff36527dedc71cab522",
+        "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "status": "passed",
+        "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+      },
+      "native": {
+        "command_obligations": 20,
+        "families": 6,
+        "original_aggregate_sha256": "b706bf7021f9b4fde6d261a6d53fff784c18814a9ad34c27bf381296b96e0318",
+        "original_attempt": 1,
+        "original_run_id": 47012364228,
+        "qualification_kind": "retained-original-evidence-replay",
+        "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "status": "passed",
+        "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+      }
+    },
+    "errors": [],
+    "fresh_behavioral_execution": false,
+    "schema": "ci-original-semantic-replay-v1",
+    "status": "passed",
+    "verifier_source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "verifier_tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+  },
+  "recovery_artifact": {
+    "id": 15679531729,
+    "name": "ci-renaissance-original-evidence-replay-47020871444-1",
+    "size_in_bytes": 137223249,
+    "digest": "sha256:1cb567640ffbf0eda36e9338ec51525cae41619ff52d6e0f595c3d9ab546f19c",
+    "created_at": "2026-12-03T02:36:22Z",
+    "expires_at": "2027-03-03T02:35:02Z",
+    "requested_retention_days": 90,
+    "actual_producer_upload_id_digest_size_matches": true
+  },
+  "scope": [
+    "Frozen Native verifier independently re-adjudicated all six original families, original20 command obligations, scientific inventories and original aggregate equivalence.",
+    "Art independently re-adjudicated36 collaborative cases and270 case-artifact hashes, original installed-launcher/module/example evidence and1682 extracted portable-package files.",
+    "The replay used original ef21476 evidence from Native47012364228 and Art47009300296. Apparatus source c54f401a was not relabeled as an application qualification source.",
+    "Source-fetch and the six small GD packets were collected, not semantically adjudicated by this adapter."
+  ],
+  "limitations": [
+    "No application command was rerun; no historical success became fresh execution.",
+    "The Art replay does not independently reclassify every predecessor Art sub-suite; those full original provider gates remain separately recorded.",
+    "Physical owner acceptance is not established.",
+    "The newly uploaded recovery ZIP was authenticated through its original producer/API digest and size. A further local download/CRC of that enclosing recovery ZIP was not possible; its21 inner original archives were actually digest/CRC/member verified by the reviewed hosted collector."
+  ],
+  "disposition": "SAFETY GO — PERFORMANCE BENEFIT INCONCLUSIVE",
+  "references": [
+    "https://github.com/techrote/cybersand/actions/runs/47020871444",
+    "https://github.com/techrote/cybersand/actions/runs/47020871444/job/143961938358",
+    "https://github.com/techrote/cybersand/commit/c54f401acc4c170d9520b1c03f8ad427893741cd"
+  ]
+}

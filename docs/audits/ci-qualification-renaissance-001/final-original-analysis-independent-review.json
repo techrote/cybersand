@@ -1,0 +1,555 @@
+{
+  "schema": "ci-independent-final-original-analysis-readback-v1",
+  "status": "passed",
+  "apparatus": {
+    "run_id": 47024063165,
+    "attempt": 1,
+    "source": "90a853e9b4387c4f005709a20b17fe24c643b033",
+    "tree": "c203229f4905c6d75df5c332048ebec133d6bd8e",
+    "producer_job_id": 143972554266,
+    "producer_started_at": "2026-12-03T02:59:09Z",
+    "producer_completed_at": "2026-12-03T03:01:28Z",
+    "original_unweighted_runner_seconds": 139
+  },
+  "source_review": {
+    "schema": "ci-independent-final-analysis-source-review-v1",
+    "apparatus_source": "90a853e9b4387c4f005709a20b17fe24c643b033",
+    "apparatus_tree": "c203229f4905c6d75df5c332048ebec133d6bd8e",
+    "behavioral_source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "behavioral_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+    "source_fetch_reducer": "aa9ef41c36789be791ac81c47a0d11c667d22af3",
+    "reviewed_reader_blobs": {
+      "tools/ci/replay_ci_scheduling_observations.py": {
+        "expected": "f727a43d5e36f89a991dcaee87c5565bce03e876",
+        "published": "f727a43d5e36f89a991dcaee87c5565bce03e876",
+        "match": true
+      },
+      "tools/ci/replay_original_build_timings.py": {
+        "expected": "3703c848f3c9bfc9e6da0e45944c6475270e83e7",
+        "published": "3703c848f3c9bfc9e6da0e45944c6475270e83e7",
+        "match": true
+      }
+    },
+    "registered_runs": [
+      {
+        "run_id": 47014652763,
+        "attempt": 1,
+        "source": "aa9ef41c36789be791ac81c47a0d11c667d22af3",
+        "conclusion": "success",
+        "artifact_ids": [
+          15676198099,
+          15674834874
+        ]
+      },
+      {
+        "run_id": 47014910818,
+        "attempt": 1,
+        "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "conclusion": "success",
+        "artifact_ids": [
+          15674874113,
+          15678372050,
+          15677172812,
+          15677720063,
+          15676745540,
+          15677653441
+        ]
+      },
+      {
+        "run_id": 46772438207,
+        "attempt": 1,
+        "source": "7b991938a2b66e3d82e062873eac654eada02282",
+        "conclusion": "failure",
+        "artifact_ids": [
+          15552901575,
+          15555257042
+        ]
+      },
+      {
+        "run_id": 46772438207,
+        "attempt": 2,
+        "source": "7b991938a2b66e3d82e062873eac654eada02282",
+        "conclusion": "success",
+        "artifact_ids": [
+          15554933605
+        ]
+      }
+    ],
+    "registered_archives": 11,
+    "registered_zip_bytes": 3442691,
+    "collector_delta": "Only per_page and full-page termination change from 100 to 30; strict total-count/uniqueness/completeness checks retained and changed-total control updated.",
+    "workflow_boundary": [
+      "Fixed one-worker registered branch and source commit; read-only permissions; run-unique no-cancel concurrency.",
+      "Frozen ef verifier separate from apparatus; original aa9 source-fetch reducer separately pinned.",
+      "16 collector groups,10 scheduling groups and30 build adverse subcontrols occur before collection.",
+      "All derived steps require successful collection. set -euo pipefail and no continue-on-error preserve failure status; always upload retains failed/incomplete evidence.",
+      "Original baseline attempt1 remains failure and attempt2 remains success in distinct run/attempt paths.",
+      "No build/test/application command is invoked by the new readers; source-fetch runs the original receipt reducer only.",
+      "Schedule-model output remains advisory with explicit caps and capacity assumptions."
+    ],
+    "status": "source-review-no-blocker",
+    "execution_status": "actual-hosted-controls-and-original-replay-passed"
+  },
+  "original_producer_log": {
+    "bytes": 1205410,
+    "sha256": "7b931614d84f04b1a9291554aaa8df0fd6b87ec5d45ebee962e6bd940b7429b2"
+  },
+  "actual_controls": {
+    "collector_test_groups": 16,
+    "scheduling_test_groups": 10,
+    "build_adverse_subcontrols": 30,
+    "pinned_actionlint_and_provider_scheduling_policies": "passed-before-collection"
+  },
+  "original_collection": {
+    "archives": 11,
+    "expanded_bytes": 47716649,
+    "fresh_behavioural_execution": false,
+    "status": "collected-originals",
+    "registered_compressed_bytes": 3442691
+  },
+  "original_scheduling_result": {
+    "actual_retry_case_count": 16,
+    "errors": [],
+    "fresh_execution": false,
+    "original_baseline": {
+      "linux": {
+        "all_original_case_seconds": 5495.225,
+        "cases": 565,
+        "failed_or_incomplete_cases": [],
+        "largest_all_original_case_load_seconds": 526.499,
+        "largest_successful_cases": [
+          {
+            "name": "test_workbench_water_composition_native",
+            "seconds": 404.614
+          },
+          {
+            "name": "test_architecture_gameplay",
+            "seconds": 345.842
+          },
+          {
+            "name": "test_persistent_area_advance_recovery",
+            "seconds": 141.433
+          },
+          {
+            "name": "test_wex001_water_body_baseline",
+            "seconds": 117.241
+          },
+          {
+            "name": "test_persistent_area_hot_recovery",
+            "seconds": 103.835
+          },
+          {
+            "name": "test_material_lab_world",
+            "seconds": 83.194
+          },
+          {
+            "name": "test_ambient_living_examples_native",
+            "seconds": 82.358
+          },
+          {
+            "name": "test_material_lab_ui",
+            "seconds": 77.087
+          },
+          {
+            "name": "test_architecture_flagships_native",
+            "seconds": 73.554
+          },
+          {
+            "name": "test_deepworks_render",
+            "seconds": 63.611
+          }
+        ],
+        "successful_case_seconds": 5495.225,
+        "successful_cases": 565
+      },
+      "windows": {
+        "all_original_case_seconds": 6776.05,
+        "cases": 533,
+        "failed_or_incomplete_cases": [
+          "test_liquid_desktop_default_host"
+        ],
+        "largest_all_original_case_load_seconds": 727.006,
+        "largest_successful_cases": [
+          {
+            "name": "test_workbench_water_composition_native",
+            "seconds": 601.478
+          },
+          {
+            "name": "test_architecture_gameplay",
+            "seconds": 375.436
+          },
+          {
+            "name": "test_material_lab_ui",
+            "seconds": 287.316
+          },
+          {
+            "name": "test_persistent_area_advance_recovery",
+            "seconds": 139.701
+          },
+          {
+            "name": "test_material_lab_world",
+            "seconds": 120.662
+          },
+          {
+            "name": "test_wex001_water_body_baseline",
+            "seconds": 116.087
+          },
+          {
+            "name": "test_persistent_area_hot_recovery",
+            "seconds": 110.516
+          },
+          {
+            "name": "test_architecture_flagships_native",
+            "seconds": 99.148
+          },
+          {
+            "name": "test_interaction_policy",
+            "seconds": 95.944
+          },
+          {
+            "name": "test_ambient_living_examples_native",
+            "seconds": 91.692
+          }
+        ],
+        "successful_case_seconds": 6761.872,
+        "successful_cases": 532
+      }
+    },
+    "performance_admission": "PERFORMANCE HOLD",
+    "prospective": {
+      "linux": {
+        "all_original_case_seconds": 5280.934,
+        "cases": 565,
+        "failed_or_incomplete_cases": [],
+        "largest_all_original_case_load_seconds": 478.321,
+        "largest_successful_cases": [
+          {
+            "name": "test_architecture_gameplay",
+            "seconds": 306.309
+          },
+          {
+            "name": "test_workbench_water_composition_native",
+            "seconds": 268.062
+          },
+          {
+            "name": "test_persistent_area_advance_recovery",
+            "seconds": 138.796
+          },
+          {
+            "name": "test_wex001_water_body_baseline",
+            "seconds": 113.966
+          },
+          {
+            "name": "test_material_lab_ui",
+            "seconds": 113.422
+          },
+          {
+            "name": "test_persistent_area_hot_recovery",
+            "seconds": 104.969
+          },
+          {
+            "name": "test_material_lab_world",
+            "seconds": 83.57
+          },
+          {
+            "name": "test_architectural_generator",
+            "seconds": 77.053
+          },
+          {
+            "name": "test_microscenarios",
+            "seconds": 68.806
+          },
+          {
+            "name": "test_ambient_living_examples_native",
+            "seconds": 68.688
+          }
+        ],
+        "successful_case_seconds": 5280.934,
+        "successful_cases": 565
+      },
+      "windows": {
+        "all_original_case_seconds": 6362.208,
+        "cases": 533,
+        "failed_or_incomplete_cases": [],
+        "largest_all_original_case_load_seconds": 544.939,
+        "largest_successful_cases": [
+          {
+            "name": "test_workbench_water_composition_native",
+            "seconds": 445.148
+          },
+          {
+            "name": "test_architecture_gameplay",
+            "seconds": 296.903
+          },
+          {
+            "name": "test_material_lab_ui",
+            "seconds": 229.738
+          },
+          {
+            "name": "test_material_lab_world",
+            "seconds": 163.63
+          },
+          {
+            "name": "test_persistent_area_advance_recovery",
+            "seconds": 142.54
+          },
+          {
+            "name": "test_wex001_water_body_baseline",
+            "seconds": 138.498
+          },
+          {
+            "name": "test_persistent_area_hot_recovery",
+            "seconds": 109.009
+          },
+          {
+            "name": "test_rem003_player_granular",
+            "seconds": 100.736
+          },
+          {
+            "name": "test_interaction_policy",
+            "seconds": 94.431
+          },
+          {
+            "name": "test_architecture_flagships_native",
+            "seconds": 90.315
+          }
+        ],
+        "successful_case_seconds": 6362.208,
+        "successful_cases": 533
+      }
+    },
+    "qualification": "advisory-original-observation-replay",
+    "retained_alias_count": 1098,
+    "schema": "ci-renaissance-original-scheduling-replay-v1",
+    "status": "complete-observation-replay"
+  },
+  "original_build_result": {
+    "status": "passed",
+    "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+    "run_id": "47014910818",
+    "run_attempt": "1",
+    "platforms": {
+      "linux": {
+        "artifact_id": 15677720063,
+        "selected_scons_jobs": 4,
+        "capacity_reason": "reviewed-four-worker-resource-floor-observed",
+        "phases": {
+          "extension": {
+            "status": "passed",
+            "natural_completion": true,
+            "elapsed_seconds": 53.14236693800001,
+            "original_receipt_sha256": "705d794ed6b80731d746a1db011a1ec49906ffc2dd41abf2bec5e2a8aa2c8389",
+            "original_log_sha256": "b460631800750e5904f8f67f38c2f4d903556926fa82c0bb611ab1172321e75c",
+            "source": {
+              "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+              "job": "linux-build",
+              "run_attempt": "1",
+              "run_id": "47014910818",
+              "runner_name_sha256": "9b190ec4b36d34facd6f965534f5d344f0b0f6e67cefdef27fc2c338854bbd54",
+              "tracked_delta_sha256": null,
+              "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+            },
+            "host": {
+              "architecture": "x86_64",
+              "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+              "hardware_cohort": "github-hosted",
+              "logical_cpu_count": 4,
+              "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+              "platform": "Linux",
+              "runner_class": "github-hosted",
+              "runner_environment": "github-hosted",
+              "runner_image": "ubuntu24",
+              "runner_image_version": "20261122.23.1"
+            },
+            "resource_scope": "Original telemetry scope; never a compiler-tree peak inference",
+            "helper": {
+              "jobs": 2,
+              "compile_commands": 16,
+              "link_commands": 1,
+              "elapsed_seconds": 52.76027814899999,
+              "source_translation_units": 16,
+              "original_receipt_sha256": "ddac5e2c4164b500fa7d0f82541fb41a6c4b9e6c181165bcf6095d5a06e9a999",
+              "recorded_runtime_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+              "recorded_dependency_archive": {
+                "/home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.linux.template_debug.x86_64.a": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666"
+              },
+              "binary_readback": "not-in-these-timing-packets"
+            }
+          },
+          "godot-cpp": {
+            "status": "passed",
+            "natural_completion": true,
+            "elapsed_seconds": 257.50959566299997,
+            "original_receipt_sha256": "611af148c29a5e3d84c8911904ab269b54d91bb7cf8b266d14b71bca5fdded04",
+            "original_log_sha256": "f7dfcab6491249151b36a9142ded1844c1ea8b973cb27d972f69f074af6514fe",
+            "source": {
+              "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+              "job": "linux-build",
+              "run_attempt": "1",
+              "run_id": "47014910818",
+              "runner_name_sha256": "9b190ec4b36d34facd6f965534f5d344f0b0f6e67cefdef27fc2c338854bbd54",
+              "tracked_delta_sha256": null,
+              "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+            },
+            "host": {
+              "architecture": "x86_64",
+              "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+              "hardware_cohort": "github-hosted",
+              "logical_cpu_count": 4,
+              "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+              "platform": "Linux",
+              "runner_class": "github-hosted",
+              "runner_environment": "github-hosted",
+              "runner_image": "ubuntu24",
+              "runner_image_version": "20261122.23.1"
+            },
+            "resource_scope": "Original telemetry scope; never a compiler-tree peak inference",
+            "helper": null
+          }
+        }
+      },
+      "windows": {
+        "artifact_id": 15676745540,
+        "selected_scons_jobs": 2,
+        "capacity_reason": "four-worker-configuration-not-admitted-for-target",
+        "phases": {
+          "extension": {
+            "status": "passed",
+            "natural_completion": true,
+            "elapsed_seconds": 32.637208293000015,
+            "original_receipt_sha256": "00961131dbc96694c749f62c404236f6fdc01bc398e8b7b9f0643c9aa0cf12f5",
+            "original_log_sha256": "fe4fe353b85b4daec8f938b22f714f27f3bbd187371757a4755b072268bc15f7",
+            "source": {
+              "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+              "job": "windows-build",
+              "run_attempt": "1",
+              "run_id": "47014910818",
+              "runner_name_sha256": "3527f819cf699caf61207f9079c2d4768d4b55639e4861d757509663318d1019",
+              "tracked_delta_sha256": null,
+              "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+            },
+            "host": {
+              "architecture": "x86_64",
+              "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+              "hardware_cohort": "github-hosted",
+              "logical_cpu_count": 4,
+              "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+              "platform": "Linux",
+              "runner_class": "github-hosted",
+              "runner_environment": "github-hosted",
+              "runner_image": "ubuntu24",
+              "runner_image_version": "20261122.23.1"
+            },
+            "resource_scope": "Original telemetry scope; never a compiler-tree peak inference",
+            "helper": {
+              "jobs": 2,
+              "compile_commands": 16,
+              "link_commands": 1,
+              "elapsed_seconds": 32.40701473299998,
+              "source_translation_units": 16,
+              "original_receipt_sha256": "8f0567b6839b9d3c30b08e66b519efca7a3f24090e36fa4640d55e37b4538e3e",
+              "recorded_runtime_sha256": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+              "recorded_dependency_archive": {
+                "/home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.windows.template_debug.x86_64.a": "b53e4e17434a3b26e5d25f7ab75604ff823c27e3c5e91460d5d7c5a9f79cfeff"
+              },
+              "binary_readback": "not-in-these-timing-packets"
+            }
+          },
+          "godot-cpp": {
+            "status": "passed",
+            "natural_completion": true,
+            "elapsed_seconds": 229.31244899499998,
+            "original_receipt_sha256": "0bdb269d472f27ca27c18e8be9336e6750e8b27402c1456b76def41dca4183be",
+            "original_log_sha256": "65c7011c5b9e59832001960a2b65a3b0e90419d136b5e6584afdb02d1ef8f319",
+            "source": {
+              "commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+              "job": "windows-build",
+              "run_attempt": "1",
+              "run_id": "47014910818",
+              "runner_name_sha256": "3527f819cf699caf61207f9079c2d4768d4b55639e4861d757509663318d1019",
+              "tracked_delta_sha256": null,
+              "tree": "872a12562e6bbe7749a3e180b9ad407815046397"
+            },
+            "host": {
+              "architecture": "x86_64",
+              "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+              "hardware_cohort": "github-hosted",
+              "logical_cpu_count": 4,
+              "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+              "platform": "Linux",
+              "runner_class": "github-hosted",
+              "runner_environment": "github-hosted",
+              "runner_image": "ubuntu24",
+              "runner_image_version": "20261122.23.1"
+            },
+            "resource_scope": "Original telemetry scope; never a compiler-tree peak inference",
+            "helper": null
+          }
+        }
+      }
+    }
+  },
+  "original_source_fetch_results": {
+    "linux": {
+      "status": "complete-source-experiment",
+      "medians": {
+        "control": {
+          "admission_seconds": 29.367668874999993,
+          "common_validation_seconds": 26.463190455000017,
+          "validated_total_seconds": 56.082081147999986,
+          "trial_wall_seconds": 56.082081147999986
+        },
+        "fresh": {
+          "admission_seconds": 24.090734792000006,
+          "common_validation_seconds": 2.1784310419999997,
+          "validated_total_seconds": 26.560242717000023,
+          "trial_wall_seconds": 20.173018401000036
+        }
+      },
+      "qualification": "source-acquisition-only-not-behavioral-qualification"
+    },
+    "windows": {
+      "status": "complete-source-experiment",
+      "medians": {
+        "control": {
+          "admission_seconds": 45.031000000000006,
+          "common_validation_seconds": 35.577999999999975,
+          "validated_total_seconds": 80.54699999999997,
+          "trial_wall_seconds": 80.54699999999997
+        },
+        "fresh": {
+          "admission_seconds": 27.54699999999997,
+          "common_validation_seconds": 8.156999999999925,
+          "validated_total_seconds": 35.64100000000002,
+          "trial_wall_seconds": 34.172000000000025
+        }
+      },
+      "qualification": "source-acquisition-only-not-behavioral-qualification"
+    }
+  },
+  "artifact": {
+    "id": 15680651914,
+    "name": "ci-renaissance-final-analysis-47024063165-1",
+    "size_in_bytes": 10005068,
+    "digest": "sha256:4dcb96ecf291ddeec4c48d20b00d4631576800d33dfe0df416ed35f0ff324edd",
+    "created_at": "2026-12-03T03:01:25Z",
+    "expires_at": "2027-03-03T02:59:07Z",
+    "actual_original_upload_binding_verified": true,
+    "requested_retention_days": 90
+  },
+  "limits": [
+    "No fresh behavioral execution or compilation was performed by this readback.",
+    "The original failed baseline and corrective attempt remain distinct; retained aliases do not count as fresh executions.",
+    "Timing/model observations are advisory and do not establish a causal before/after speedup or grant omitted qualification.",
+    "The build timing packets authenticate recorded runtime/archive hashes and original logs, not a new binary-payload reread.",
+    "Both six-trial source-fetch packets were replayed by their exact original aa9 reducer; this grants source-acquisition scope only.",
+    "The enclosing new analysis artifact was authenticated against provider and upload metadata but was not downloaded/CRC-checked again by this reviewer; its eleven original inner archives were actually verified by the hosted collector.",
+    "Original recorded resource scopes are preserved; direct-process telemetry is not converted into a compiler-tree memory peak."
+  ],
+  "references": [
+    "https://github.com/techrote/cybersand/actions/runs/47024063165",
+    "https://github.com/techrote/cybersand/commit/90a853e9b4387c4f005709a20b17fe24c643b033",
+    "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680651914"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "ci-independent-original-coff-plan-readback-v1",
+  "run_id": 47021493360,
+  "attempt": 1,
+  "source": "e5f84f57d1f16cb5879a22179f19432b6226a485",
+  "tree": "01643f450d0ca9ae9aab486f2e13069f89231ccf",
+  "producer_job_id": 143964043465,
+  "status": "passed",
+  "original_control_compiler_commands": 1089,
+  "original_option_compiler_commands": 1089,
+  "added_option": "-mno-incremental-linker-compatible",
+  "all_other_original_command_bytes_equal": true,
+  "archive_commands_per_plan": 2,
+  "all_archive_command_bytes_equal": true,
+  "derived_control_command_rows": {
+    "bytes": 373228,
+    "sha256": "6052f78e6ffb847cd00bacfacd8e05a65b4700206312ad548ce2cb0fb13510cb"
+  },
+  "derived_option_command_rows": {
+    "bytes": 411343,
+    "sha256": "f43c8fa178c067dd490c50acacdc15d9e24aef0416c5242e239287965cbfa8b3"
+  },
+  "original_producer_log": {
+    "bytes": 2087050,
+    "sha256": "072d20ee838de1b3b4017d56eaab47dbc4cfcd2f3845a537e8310aae0ee65712"
+  },
+  "errors": [],
+  "comparison_basis": "Every exact output-object command appears once; remove precisely one registered compiler option before comparing. Independent compiler-action print order is not required equal.",
+  "original_compiler_trace_order_equal": false,
+  "original_compiler_trace_positions_different": 1089,
+  "independent_review_method_correction": "A first positional comparison reported different order; multiset comparison then established all 1089 unique commands equal except the registered option. Both raw traces and their order-sensitive hashes remain retained.",
+  "hosted_control_groups": [
+    {
+      "tests": 11,
+      "seconds": 0.012
+    },
+    {
+      "tests": 16,
+      "seconds": 2.062
+    },
+    {
+      "tests": 17,
+      "seconds": 0.529
+    },
+    {
+      "tests": 20,
+      "seconds": 0.251
+    }
+  ],
+  "full_dependency_compilation": "not-run-in-this-preflight",
+  "published_proof_blobs": {
+    "tools/ci/godot_cpp_coff_experiment.py": "f1589c8d6f776b261a4af3926f9336720b5ceaf6",
+    "tools/ci/godot_cpp_compile_pair.py": "7deef474c8842f399ffb52668c1d1e9c13a3c423",
+    "tools/ci/test_godot_cpp_coff_experiment.py": "9538d666565120cd4033f3744a5b9c6b9e887d30"
+  },
+  "artifact": {
+    "id": 15679143631,
+    "name": "godot-cpp-coff-preflight-47021493360-1",
+    "size_in_bytes": 828374,
+    "digest": "sha256:4a74fa6baec5a7449a1146884fa59025fee4fad58e704151eb22a4c73f4ea800",
+    "created_at": "2026-12-03T02:42:47Z",
+    "expires_at": "2027-03-03T02:39:42Z",
+    "provider_metadata_and_actual_upload_log_match": true
+  },
+  "scope": "Independent provider and original-producer-log readback of the latest 20-control source and graph preflight. No local execution or enclosing archive CRC verification is claimed by this review.",
+  "limits": [
+    "The full four-arm dependency experiment is a distinct run and has not been adjudicated here.",
+    "No production compiler option or Windows job cap is changed by this preflight.",
+    "The earlier original equality-failure evidence and earlier 19-control preflight remain separate.",
+    "Command print-order differences are retained and must not be presented as identical execution scheduling."
+  ],
+  "sources": [
+    "https://github.com/techrote/cybersand/actions/runs/47021493360",
+    "https://github.com/techrote/cybersand/commit/e5f84f57d1f16cb5879a22179f19432b6226a485",
+    "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15679143631"
+  ]
+}

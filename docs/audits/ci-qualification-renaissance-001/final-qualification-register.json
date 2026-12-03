@@ -1,0 +1,242 @@
+{
+  "schema": "ci-renaissance-final-qualification-v1",
+  "disposition": "DRAFT_HOLD",
+  "repository": "techrote/cybersand",
+  "implementation": {
+    "branch": "integration/ci-qualification-renaissance-001",
+    "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+    "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+    "pull_request": 877,
+    "frozen": true
+  },
+  "qualification": [
+    {
+      "name": "documentation",
+      "run_id": 47009385062,
+      "attempt": 1,
+      "conclusion": "success",
+      "original_url": "https://github.com/techrote/cybersand/actions/runs/47009385062",
+      "event_to_final_job_seconds": 689,
+      "unweighted_runner_seconds": 572,
+      "executed_jobs": 1,
+      "api_jobs": 1,
+      "peak": 1,
+      "artifacts": 4
+    },
+    {
+      "name": "native",
+      "run_id": 47012364228,
+      "attempt": 1,
+      "conclusion": "success",
+      "original_url": "https://github.com/techrote/cybersand/actions/runs/47012364228",
+      "event_to_final_job_seconds": 1375,
+      "unweighted_runner_seconds": 4240,
+      "executed_jobs": 8,
+      "api_jobs": 9,
+      "peak": 6,
+      "artifacts": 9
+    },
+    {
+      "name": "gdextension",
+      "run_id": 47014910818,
+      "attempt": 1,
+      "conclusion": "success",
+      "original_url": "https://github.com/techrote/cybersand/actions/runs/47014910818",
+      "event_to_final_job_seconds": 1681,
+      "unweighted_runner_seconds": 17276,
+      "executed_jobs": 77,
+      "api_jobs": 79,
+      "peak": 17,
+      "artifacts": 82
+    },
+    {
+      "name": "palette",
+      "run_id": 47012369896,
+      "attempt": 1,
+      "conclusion": "success",
+      "original_url": "https://github.com/techrote/cybersand/actions/runs/47012369896",
+      "event_to_final_job_seconds": 426,
+      "unweighted_runner_seconds": 1287,
+      "executed_jobs": 8,
+      "api_jobs": 8,
+      "peak": 5,
+      "artifacts": 9
+    },
+    {
+      "name": "art",
+      "run_id": 47009300296,
+      "attempt": 1,
+      "conclusion": "success",
+      "original_url": "https://github.com/techrote/cybersand/actions/runs/47009300296",
+      "event_to_final_job_seconds": 2134,
+      "unweighted_runner_seconds": 2669,
+      "executed_jobs": 4,
+      "api_jobs": 4,
+      "peak": 2,
+      "artifacts": 4
+    },
+    {
+      "name": "synthetic",
+      "run_id": 47009300294,
+      "attempt": 1,
+      "conclusion": "success",
+      "original_url": "https://github.com/techrote/cybersand/actions/runs/47009300294",
+      "event_to_final_job_seconds": 312,
+      "unweighted_runner_seconds": 97,
+      "executed_jobs": 6,
+      "api_jobs": 6,
+      "peak": 2,
+      "artifacts": 6
+    }
+  ],
+  "coverage": {
+    "native_families": 6,
+    "native_outer_command_obligations": 20,
+    "linux_cases": 565,
+    "linux_shards": 36,
+    "windows_cases": 533,
+    "windows_shards": 34,
+    "palette_cohorts": 6,
+    "palette_cases": 19,
+    "palette_gate": "suite-v3",
+    "palette_legacy_v2_diagnostic": "FAILED_RETAINED",
+    "art_replayed_cases": 36,
+    "art_case_artifact_hashes": 270,
+    "art_inner_package_files": 1682,
+    "local_pre_freeze_controls": {
+      "total": 521,
+      "passed": 520,
+      "windows_only_skip": 1
+    }
+  },
+  "source_exceptions": {
+    "synthetic_merge_commit": "3ca6ed716c3ab3c25e6c7e13e0a13c340eddb2a7",
+    "synthetic_tree_identical": true
+  },
+  "capacity": {
+    "linux_cap": 8,
+    "windows_cap": 8,
+    "native_cap": 6,
+    "fail_fast": false,
+    "owner_reported_shared_slots": 40,
+    "account_quota_api_verified": false
+  },
+  "clock": {
+    "first_verified_frozen_source_ci_event": "2026-12-03T01:10:17Z",
+    "gdextension_event": "2026-12-03T01:50:52Z",
+    "last_full_result": "2026-12-03T02:18:53Z",
+    "deliberate_stagger_seconds": 2435,
+    "event_to_last_full_result_seconds": 4116,
+    "commit_timestamp_is_publication_measurement": false
+  },
+  "component_measurements": [
+    {
+      "name": "Linux fresh extension 1 to 2 processes",
+      "control_seconds": 87.0866124885,
+      "candidate_seconds": 47.6489937075,
+      "wall_reduction_percent": 45.2855,
+      "runner_minutes_saved_per_build": 0.65729365,
+      "child_cpu_change_percent": 16.1094,
+      "run_id": 46994186488,
+      "disposition": "PERFORMANCE GO — CORRECTNESS AND BENEFIT ESTABLISHED",
+      "scope": "same-worker fresh build component; complete exact runtime bytes equal"
+    },
+    {
+      "name": "Windows target fresh extension 1 to 2 processes",
+      "control_seconds": 72.8441191825,
+      "candidate_seconds": 43.7237219065,
+      "wall_reduction_percent": 39.9763,
+      "runner_minutes_saved_per_build": 0.48533995,
+      "child_cpu_change_percent": 37.2465,
+      "run_id": 46997812612,
+      "disposition": "PERFORMANCE GO — CORRECTNESS AND BENEFIT ESTABLISHED",
+      "scope": "Ubuntu cross-build component; complete exact DLL bytes equal"
+    },
+    {
+      "name": "Linux resource-admitted godot-cpp 2 to 4 jobs",
+      "control_seconds": 344.5115388,
+      "candidate_seconds": 265.2212839345,
+      "wall_reduction_percent": 23.0153,
+      "runner_minutes_saved_per_build": 1.32150425,
+      "child_cpu_change_percent": 43.8309,
+      "run_id": 47000118979,
+      "disposition": "READY WITH IDENTIFIED OPERATIONAL LIMITATIONS",
+      "scope": "one worker fixed four-arm dependency component; 1089 object/archive payload and 2135 generated input identities equal; resource snapshot cannot guarantee future availability"
+    }
+  ],
+  "whole_workflow_comparison": {
+    "causal_speedup_established": false,
+    "gdextension_baseline_run": 46772438207,
+    "baseline_original_attempt_conclusion": "failure",
+    "baseline_original_attempt_wall_seconds": 1667,
+    "candidate_wall_seconds": 1681,
+    "wall_change_seconds": 14,
+    "baseline_original_runner_seconds": 17419,
+    "baseline_retry_inclusive_runner_seconds": 17847,
+    "candidate_runner_seconds": 17276,
+    "retained_alias_runner_seconds_excluded": 17034,
+    "baseline_fresh_retry_runner_seconds": 428,
+    "core_baseline_runner_minutes": 390.85,
+    "core_candidate_runner_minutes": 368.1333333333333,
+    "core_observed_reduction_percent": 5.81211888618823,
+    "limits": [
+      "Different workers and source commits",
+      "Baseline includes failure and genuine retry work",
+      "No account-wide or billing-currency claim",
+      "Deliberate registration delay is not provider queueing"
+    ]
+  },
+  "donors": [
+    {
+      "branch": "ci-renaissance/donor-artifact-custody",
+      "source": "02eb2ba675544c64f1c65683dadb359349bba4d0"
+    },
+    {
+      "branch": "ci-renaissance/donor-retry-accounting",
+      "source": "4c9eca0e552337f337c3ffd9825dfacf858269ad"
+    },
+    {
+      "branch": "ci-renaissance/donor-bounded-builds",
+      "source": "526baa21f29711c5f479f94aec95badae318d578"
+    }
+  ],
+  "donor_qualification_transfer": false,
+  "original_replays": [
+    {
+      "run_id": 47020871444,
+      "source": "c54f401acc4c170d9520b1c03f8ad427893741cd",
+      "conclusion": "success",
+      "artifacts_verified": 21,
+      "compressed_original_bytes": 131093430,
+      "expanded_original_bytes": 1041059238,
+      "artifact_id": 15679531729,
+      "artifact_digest": "sha256:1cb567640ffbf0eda36e9338ec51525cae41619ff52d6e0f595c3d9ab546f19c",
+      "artifact_bytes": 137223249
+    },
+    {
+      "run_id": 47024063165,
+      "source": "90a853e9b4387c4f005709a20b17fe24c643b033",
+      "conclusion": "success",
+      "artifacts_verified": 11,
+      "compressed_original_bytes": 3442691,
+      "expanded_original_bytes": 47716649,
+      "artifact_id": 15680651914,
+      "artifact_digest": "sha256:4dcb96ecf291ddeec4c48d20b00d4631576800d33dfe0df416ed35f0ff324edd",
+      "artifact_bytes": 10005068
+    }
+  ],
+  "remaining_limits": [
+    "Source-specific donor qualification remains required",
+    "All higher concurrency scenarios are modelled, not new hosted cap observations",
+    "No cross-run compiled cache adopted",
+    "No production RAM-first path adopted",
+    "Physical owner acceptance not run or implied",
+    "Provider branch-protection administration endpoint unavailable; external required-context settings not independently read",
+    "Six large Palette gallery ZIPs and all70 GDExtension shard ZIPs were not re-extracted locally; original independent hosted required reducers completed",
+    "Timing-only packets authenticate recorded runtime hashes, not separate runtime-payload extraction",
+    "Local executor was unavailable approximately01:57–03:19UTC; recovery/reconstruction boundaries remain recorded"
+  ],
+  "automatic_merge": false,
+  "runtime_pointer_publication": false
+}

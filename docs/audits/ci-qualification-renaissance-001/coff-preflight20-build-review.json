@@ -1,0 +1,44 @@
+{
+  "schema": "ci-renaissance-original-producer-command-plan-review-v1",
+  "source": "e5f84f57d1f16cb5879a22179f19432b6226a485",
+  "tree": "01643f450d0ca9ae9aab486f2e13069f89231ccf",
+  "run_id": 47021493360,
+  "run_attempt": 1,
+  "producer_job_id": 143964043465,
+  "artifact_id": 15679143631,
+  "artifact_digest": "sha256:4a74fa6baec5a7449a1146884fa59025fee4fad58e704151eb22a4c73f4ea800",
+  "artifact_size_in_bytes": 828374,
+  "producer_log": {
+    "bytes": 2087050,
+    "sha256": "072d20ee838de1b3b4017d56eaab47dbc4cfcd2f3845a537e8310aae0ee65712"
+  },
+  "controls": [
+    11,
+    16,
+    17,
+    20
+  ],
+  "command_plans": {
+    "control_objects": 1089,
+    "option_objects": 1089,
+    "identical_complete_object_keys": true,
+    "sole_compile_argument_addition": "-mno-incremental-linker-compatible",
+    "identical_ordered_archive_commands": true,
+    "archive_commands": [
+      {
+        "executable": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar",
+        "arguments": 1092
+      },
+      {
+        "executable": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-ranlib",
+        "arguments": 2
+      }
+    ]
+  },
+  "reported_preflight": {
+    "status": "passed",
+    "complete": true,
+    "full_dependency_compilation": "not-run"
+  },
+  "limits": "Independent original provider-log readback including all compiler/archive argv and producer upload/API binding. Original ZIP/receipts not independently extracted during executor outage. No full dependency performance or behavioural qualification."
+}
