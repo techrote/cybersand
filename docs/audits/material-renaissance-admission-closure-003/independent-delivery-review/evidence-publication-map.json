@@ -321,6 +321,42 @@
         "4af9d43f50606c01c8bc87ebfb46b7ade8d99817"
       ],
       "raw_local_commit_base64": "dHJlZSAzZDQwNjQyMDcxM2E2NjRhZDI2MWQ0NjNlOTNhZWQxYjhkYTAwM2VlCnBhcmVudCBlMzhhZTk2ODlkYjkzMmMyYjEyZDEwZDQzNTBhMWQwMjcwZjFmZGQzCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NDgwNiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTQ4MDYgKzAwMDAKClJldGFpbiBjb21wbGV0ZSBmaW5hbCBXaW5kb3dzIGRlc2t0b3AgWklQcyBhbmQgaW5kZXBlbmRlbnRseSBjbG9zZSBib3RoIHBsYXRmb3JtIGJ5dGUgcmV2aWV3cwo="
+    },
+    {
+      "local": "f1a61f04777b02e0ec7a0f6d49000813819f4ef7",
+      "hosted": "ba4045063059f8313a71d0f91ba806bdcccb0688",
+      "tree": "9136ea508d326c97b68b4057a34beba4c76530cb",
+      "local_parents": [
+        "f7bef648f543acf68532193b65d4dd97a3282d3b"
+      ],
+      "hosted_parents": [
+        "f1ea54814b7917f3d85d55e1d7d85e51e1dc8a7d"
+      ],
+      "raw_local_commit_base64": "dHJlZSA5MTM2ZWE1MDhkMzI2Yzk3YjY4YjQwNTdhMzRiZWJhNGM3NjUzMGNiCnBhcmVudCBmN2JlZjY0OGY1NDNhY2Y2ODUzMjE5M2I2NWQ0ZGQ5N2EzMjgyZDNiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NTAxNyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTUwMTcgKzAwMDAKCkJpbmQgY29tcGxldGUgZmluYWwgZGVza3RvcCBldmlkZW5jZSBhbmQgcHVibGljYXRpb24gc2NvcGUgdG8gZXhhY3QgaG9zdGVkIHRyZWVzCg=="
+    },
+    {
+      "local": "2e8803ca34fedbf71a1958b6940732aed9b32161",
+      "hosted": "a4d3a67aae1bd949004e82750c878ad79937f35c",
+      "tree": "9a9c27537e9e352ef0e7b05299a8ac405a86b420",
+      "local_parents": [
+        "f1a61f04777b02e0ec7a0f6d49000813819f4ef7"
+      ],
+      "hosted_parents": [
+        "ba4045063059f8313a71d0f91ba806bdcccb0688"
+      ],
+      "raw_local_commit_base64": "dHJlZSA5YTljMjc1MzdlOWUzNTJlZjBlN2IwNTI5OWE4YWM0MDVhODZiNDIwCnBhcmVudCBmMWE2MWYwNDc3N2IwMmUwZWM3YTBmNmQ0OTAwMDgxMzgxOWY0ZWY3CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NTI1MiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTUyNTIgKzAwMDAKCkluZGVwZW5kZW50bHkgdmVyaWZ5IGFuZCBwcmVzZXJ2ZSBhY3R1YWwgY29tcGFjdCBwcm9kdWNlciBhcmNoaXZlIGFuZCBwcmFjdGljYWwgc2l6ZSByZWR1Y3Rpb24K"
+    },
+    {
+      "local": "94fafd9a3d8e0ec1f5b79fa78cb9241b684c7939",
+      "hosted": "a1d8e1944036174c285d93b0f5bb184f49720bdf",
+      "tree": "b6bb82c5497e1b61a84136c3e4f442e84fa9e428",
+      "local_parents": [
+        "2e8803ca34fedbf71a1958b6940732aed9b32161"
+      ],
+      "hosted_parents": [
+        "a4d3a67aae1bd949004e82750c878ad79937f35c"
+      ],
+      "raw_local_commit_base64": "dHJlZSBiNmJiODJjNTQ5N2UxYjYxYTg0MTM2YzNlNGY0NDJlODRmYTllNDI4CnBhcmVudCAyZTg4MDNjYTM0ZmVkYmY3MWExOTU4YjY5NDA3MzJhZWQ5YjMyMTYxCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NTQ3OCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTU0NzggKzAwMDAKCkNsYXJpZnkgcGVuZGluZyBlbmdpbmVlcmluZyBmYWxsYmFjayBhbmQgcmV0YWluIGluZGVwZW5kZW50IGNvbXBhY3Qgc2NvcGUgcmV2aWV3Cg=="
     }
   ],
   "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the fourteen preceding evidence commits, including earlier mapping checkpoints; its own later commit is intentionally outside its self-referential scope."
