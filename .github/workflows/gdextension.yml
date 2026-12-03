@@ -233,11 +233,17 @@ jobs:
           git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
 
+      - name: Select bounded Linux dependency compilation from actual capacity
+        id: build_capacity
+        run: |
+          python3 tools/ci/native_build_capacity.py --target linux --maximum 4 \
+            --expected-source "$GITHUB_SHA" --output build/build-timing/capacity-linux.json
+
       - name: Build Linux godot-cpp and CyberSand extension
         env:
           GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
           SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
-          SCONS_JOBS: "2"
+          SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
           # Same-worker ABBA proof preserves full runtime bytes and build inputs.
           CYBERSAND_NATIVE_BUILD_JOBS: "2"
           CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-linux/compilation
@@ -372,11 +378,17 @@ jobs:
             ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
           fi
 
+      - name: Record bounded Windows dependency compilation capacity
+        id: build_capacity
+        run: |
+          python3 tools/ci/native_build_capacity.py --target windows --maximum 2 \
+            --expected-source "$GITHUB_SHA" --output build/build-timing/capacity-windows.json
+
       - name: Build Windows godot-cpp and CyberSand extension
         env:
           GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
           SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
-          SCONS_JOBS: "2"
+          SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
           # Bounded extension compilation only; matrix and SCons caps are separate.
           CYBERSAND_NATIVE_BUILD_JOBS: "2"
           CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-windows/compilation
