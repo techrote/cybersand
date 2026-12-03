@@ -1,0 +1,98 @@
+{
+  "cybersand_native.windows.x86_64.dll": {
+    "bytes": 7030272,
+    "sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40"
+  },
+  "material-audition-candidate.json": {
+    "bytes": 368950,
+    "sha256": "6c9db494da3a324e1d529754f2cc8a3092d0b975804984954d61b5461f9f6b72"
+  },
+  "native/material_renaissance002_artistic_tests.build.log": {
+    "bytes": 532,
+    "sha256": "3a1c2ade42f7c1f10c6d3a5320e3babb979a303c28a8794df404ebacb1e124ee"
+  },
+  "native/material_renaissance002_artistic_tests.build.receipt.json": {
+    "bytes": 1070,
+    "sha256": "d13dfee3b88b257d3b01881f5935943ec90d84b7b4ef224213a1860267a37b87"
+  },
+  "native/material_renaissance002_artistic_tests.exe": {
+    "bytes": 2659840,
+    "sha256": "e69828c8b813bfc98ddb498b4cb11aaaa38007f8532a3cc484d7b092a808aaf6"
+  },
+  "native/material_renaissance002_living_tests.build.log": {
+    "bytes": 532,
+    "sha256": "3a1c2ade42f7c1f10c6d3a5320e3babb979a303c28a8794df404ebacb1e124ee"
+  },
+  "native/material_renaissance002_living_tests.build.receipt.json": {
+    "bytes": 1065,
+    "sha256": "892327f3ee877e461edbf0fd1f38f64c30c16df0b245aaa123beb64dfda1fb93"
+  },
+  "native/material_renaissance002_living_tests.exe": {
+    "bytes": 2666496,
+    "sha256": "3cf458ec48663f83c34a6d74501cfd7b33aeea9450b5b7215cfa835c771915a1"
+  },
+  "native/native-build.json": {
+    "bytes": 25339,
+    "sha256": "9c47b5b35b86abf486b70ab7cd94757100230e4d56d9254773dcd517eb48a454"
+  },
+  "native/test_material_renaissance_exotic.build.log": {
+    "bytes": 532,
+    "sha256": "3a1c2ade42f7c1f10c6d3a5320e3babb979a303c28a8794df404ebacb1e124ee"
+  },
+  "native/test_material_renaissance_exotic.build.receipt.json": {
+    "bytes": 1058,
+    "sha256": "6056acffe4feb53bf403f64443e00e9546ba9c1f54c2acee894871601ecdbafe"
+  },
+  "native/test_material_renaissance_exotic.exe": {
+    "bytes": 2615296,
+    "sha256": "9e3e4afa4b5cd2c5c13315043bc1ef4e3a261c3563d542ea60aadbc490f8e33c"
+  },
+  "native/test_material_renaissance_living.build.log": {
+    "bytes": 532,
+    "sha256": "3a1c2ade42f7c1f10c6d3a5320e3babb979a303c28a8794df404ebacb1e124ee"
+  },
+  "native/test_material_renaissance_living.build.receipt.json": {
+    "bytes": 1058,
+    "sha256": "116b85d5bef2fc957a5d6785bb3ed7e1df91a1e9245a92f5a59384d2dd189467"
+  },
+  "native/test_material_renaissance_living.exe": {
+    "bytes": 2657280,
+    "sha256": "159c8be9256df7644eeda81b3372a324c4245fe558409c7f02d98be307a604d2"
+  },
+  "native/test_material_renaissance_persistence.build.log": {
+    "bytes": 532,
+    "sha256": "3a1c2ade42f7c1f10c6d3a5320e3babb979a303c28a8794df404ebacb1e124ee"
+  },
+  "native/test_material_renaissance_persistence.build.receipt.json": {
+    "bytes": 1068,
+    "sha256": "68a62aac58b4f2f945d2a58afbb76ba8a18546f7e38705cf57963f6df1035957"
+  },
+  "native/test_material_renaissance_persistence.exe": {
+    "bytes": 2570240,
+    "sha256": "44f3e35a76698f2c818c1a3e751afdb147f9340f9609d12e2c595cf517cb5273"
+  },
+  "native/test_material_renaissance_quality.build.log": {
+    "bytes": 664,
+    "sha256": "806d8bbd93074e923dcb19ca5f1d74978283dbcf13cdf91800383d0e6c2e97fb"
+  },
+  "native/test_material_renaissance_quality.build.receipt.json": {
+    "bytes": 988,
+    "sha256": "b48fb1d9bab2bc32593f8eb7be2c0af85e9783f4bf36b7a2c8737b7c2094e289"
+  },
+  "native/test_material_renaissance_quality.exe": {
+    "bytes": 2554368,
+    "sha256": "6d8abe9178320e70868af0668844bbd2920582fd953a857df345e9bf913cb06e"
+  },
+  "test_material_audition.build.json": {
+    "bytes": 13543,
+    "sha256": "a8295ef7536c351b1a121ba0ef2152f7a59a4e8accbb73ce47677aba69e8f781"
+  },
+  "test_material_audition.exe": {
+    "bytes": 12323840,
+    "sha256": "eebada47006c1809069cbbf6f7cc5ca85fa3285aab26ab8e906c878b32d4b705"
+  },
+  "toolchain.txt": {
+    "bytes": 569,
+    "sha256": "3f2ab9b7375ec73cf71f9156331267d2eab0295296706c4c1e1bb7f1dc2356cd"
+  }
+}
