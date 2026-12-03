@@ -12,6 +12,7 @@ this directory is evidence on a separate branch.
 | Original early-cut precondition and separate maturity witness | Principal run [47066389080](https://github.com/techrote/cybersand/actions/runs/47066389080), artifact [15700394171](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15700394171) | Four original refusals preserved; eight complete supplementary observers; 112 literal pairs and complete semantic work equality. Original requirement remains failed. |
 | Renewed native World residency | Observer run [47068777381](https://github.com/techrote/cybersand/actions/runs/47068777381), artifact [15701101501](https://github.com/techrote/cybersand/actions/runs/47068777381/artifacts/15701101501) | All 112 World lifetimes, eight natural process completions, actual one/four workers and complete physical-hash agreement passed. |
 | Renewed monumental native preservation | Observer run [47068777381](https://github.com/techrote/cybersand/actions/runs/47068777381), artifact [15700529049](https://github.com/techrote/cybersand/actions/runs/47068777381/artifacts/15700529049) | Four complete woody specimens and full Megatransect passed: 84+21 exact image/tuple/CYPS pairs, 24+7 non-timing census pairs, ten natural native completions. |
+| Largest forest literal state and supported Restore | Observer run [47068777381](https://github.com/techrote/cybersand/actions/runs/47068777381), artifact [15704111536](https://github.com/techrote/cybersand/actions/runs/47068777381/artifacts/15704111536) | Both sources complete 32,768 ticks, 13 dense checkpoints/26 exact tuple/CYPS pairs, all semantic work rows and supported Restore with 64 continuation ticks. The separate 3,600-second wall bound is functional qualification. |
 
 The maturity ZIP is 30,118,482 bytes with SHA-256
 `393da3e4251ee66fea3d5f087dbbc8554e143a1c158ff1ec8eac86ff54565519`.
@@ -41,6 +42,78 @@ The original 16,384-tick, four-worker Megatransect retains 354,445 botanical cel
 19,702,320 Water quantity, 1,885,688 biological credit and final content hash
 `5a7d77aa9e708132`. It still has 178 active blocks. This is a complete long-window
 functional preservation result, not a mature-dormancy or timing-admission claim.
+
+## Complete largest-world functional renewal
+
+The final candidate and unchanged botanical control
+`867b31fcb3bee9a7b092e74641e30053fe1bb27a` both completed the original
+8,192 × 1,024 World and all 32,768 semantic ticks on an AMD EPYC 9V74 with
+GCC 13.3.0. The independent reader verified all 557 raw archive members,
+both freshly built native executables and their complete 98/95-input source
+inventories. It then decompressed each dense pair in bounded streams: all
+1,312,594,694 logical bytes per side match across the 26 required pairs.
+The 13 complete state observations, all biological censuses and all 32,768
+semantic work rows match. Both sources also establish the supported initial
+Restore and 64 subsequent physical-hash continuation ticks.
+
+The unchanged observer records 21,246 active ticks followed by 11,522 resting
+ticks. Both finish with 812,661 botanical cells, 4,555,558,449 total visited
+cells and 78,863,415 material moves. The process wall observations are
+1,538.731929 seconds for control and 549.297049 for candidate, within their
+original distinct 3,600-second functional watchdog. Native tick timing is
+deliberately absent. Those wall observations include functional instrumentation
+and do not establish a timed speedup or pass the original 600-native-second gate.
+
+The actual 43,576,549-byte hosted ZIP has SHA-256
+`3dfefc193b5fed7308c4fcb4d851d90045b871cc8ae4c1e9a6223e1f91e688ed`.
+Its unchanged bytes are retained in five lossless XZ parts, total 19,357,264
+bytes; concatenation, decompression and complete original-byte equality were
+verified. No dense snapshot was extracted to disk. The independent reader,
+complete member identities and all scientific reductions are retained beside
+the archive parts.
+
+## Separately registered complete long-budget comparison
+
+The local one-worker experiment now has a complete control/candidate/candidate/
+control population. It uses the explicit supplementary 3,600-native-second
+budget and 4,200-second process watchdog, while preserving the original authored
+recipe, 32,768 ticks, native timer and biological implementation. Its executed
+candidate is frozen `6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b`; independent
+verification establishes that all its native inputs equal final `5818657`.
+The local run remains attributed to `6571`, without relabelling it as a new
+final-source execution. The control is unchanged `867b31f`.
+
+| Sequence | Source | Native seconds | Semantic ticks/s | p95 tick | p99 tick | Worst tick |
+|---|---|---:|---:|---:|---:|---:|
+| 0 | Control | 1,637.675978622 | 20.008842 | 162.178387 ms | 211.772508 ms | 415.795881 ms |
+| 1 | Candidate | 421.157484137 | 77.804625 | 46.012135 ms | 66.156138 ms | 159.891298 ms |
+| 2 | Candidate | 419.644656256 | 78.085112 | 45.636631 ms | 60.454320 ms | 260.575468 ms |
+| 3 | Control | 1,535.137842507 | 21.345314 | 150.824051 ms | 179.117477 ms | 410.167887 ms |
+
+The median semantic throughput ratios are **3.769632× during active growth**,
+**2.384136× during non-wrap rest**, and **3.769627× over the complete window**.
+The rest window has 11,477 non-wrap ticks and 45 epoch-wrap ticks; the latter
+remain a distinct recorded population. Every run has identical semantic work,
+census, resource totals, authored geometry and final content hash
+`417c0de03731a2d1`. All four native processes returned naturally. Exact summation
+of the integer nanosecond ledger independently reproduces every reported phase;
+only the original writer's documented twelve-significant-digit rounding is
+allowed when checking its printed long total.
+
+These measurements use shared Intel Xeon Platinum 8573C hardware and GCC 14.2,
+with each native process pinned to CPU 1. The controller records the load before
+and after every run. Frequency and shared-host contention were not controlled;
+the two control durations differ by about 6.7%. This is supplementary complete
+comparative evidence, without an AMD, clean-host or original-budget claim.
+The controls required more than 600 native seconds. The original matched
+requirement and its historical censored outcomes remain unchanged and require
+explicit owner adjudication before any contractual substitute is accepted.
+
+All 261 raw retry members, including actual executables, compiler objects,
+sources, original logs and complete tick ledgers, are retained in a verified
+2,617,824-byte lossless archive. The earlier storage-exhaustion attempt remains
+separately retained and excluded from this comparison. Its incomplete raw
+ledger cannot establish a complete native duration.
 
 ## Early-cut interpretation
 

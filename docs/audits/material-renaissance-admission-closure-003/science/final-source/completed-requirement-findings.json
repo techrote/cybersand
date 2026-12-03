@@ -28,5 +28,25 @@
     "required_for_hosted_admission": true,
     "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
     "status": "passed"
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/largest-15704111536-independent-review.json"
+    ],
+    "id": "largest-forest-literal-state-and-supported-restore",
+    "reason": "Actual final source and unchanged botanical control complete all32768 ticks, thirteen dense checkpoints/twenty-six literal pairs, complete work/census equality and supported Restore plus64 continuation ticks. Distinct original3600-wall functional bound preserved; no original600-native timed qualification claimed.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/costs-15702412719-independent-review.json"
+    ],
+    "id": "botanical-original-costs",
+    "reason": "Fresh AMD EPYC7763 final-source campaign completes all18 six-extent cases, all40 completed original reductions and all47 process logs authenticate. Largest candidate meets600-native bound at1/2/4 workers. Only original8192-cut maturity refusals at1/4 workers remain; owner adjudication required, not silent substitution.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "failed"
   }
 ]
