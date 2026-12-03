@@ -1,0 +1,139 @@
+name: Mainline complete host-evidence corrective shards
+on:
+  push:
+    branches: [qualification/mainline-convergence-002-evidence-001]
+    paths: ['.github/mainline-host-corrective-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mainline-host-corrective-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  TEST_SOURCE: ca88fd10af322a8e5ea2b65d8a059841c8025c63
+jobs:
+  linux:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/mainline-convergence-002-evidence-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ca88fd10af322a8e5ea2b65d8a059841c8025c63
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate complete original Linux case plan and two-file correction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/mainline_convergence/qualify_host_evidence_correction.py
+          python3 tools/ci/check_ci_provider_policy.py
+          mkdir -p build
+          gh api repos/techrote/cybersand/actions/artifacts/15671920120/zip > build/original-plan.zip
+          python3 tools/mainline_convergence/qualify_host_evidence_correction.py prepare --root source --platform linux --workflow-sha "$GITHUB_SHA" --plan build/original-plan.zip --output build/corrective-plan.json
+      - name: Materialize and verify exact published Linux native and Rapier bytes
+        run: |
+          set -euo pipefail
+          python3 source/tools/ci/materialize_lfs.py --root source --expected-source "$TEST_SOURCE" --output build/lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          python3 tools/mainline_convergence/qualify_host_evidence_correction.py runtime --root source --platform linux --workflow-sha "$GITHUB_SHA" --output build/runtime-custody.json
+      - name: Check Linux runtime floor
+        working-directory: source
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" tools/check_linux_runtime_floor.sh
+      - name: Prepare unchanged official engine
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT_BIN="$(find "$RUNNER_TEMP/godot" -maxdepth 1 -type f -name 'Godot*' -print -quit)"
+          test -n "$GODOT_BIN"
+          chmod +x "$GODOT_BIN"
+          test "$("$GODOT_BIN" --version)" = "4.7.stable.official.5b4e0cb0f"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+      - name: Install original software display
+        run: bash source/tools/ci/prepare_linux_display.sh
+      - name: Execute all sixteen original Linux shard6 cases
+        timeout-minutes: 280
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+          GALLIVM_PERF: nopt
+          CYBERSAND_PRESENTATION_EVIDENCE: ${{ github.workspace }}/build/results/presentation
+        run: |
+          set -euo pipefail
+          timeout 16800 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" python3 source/tools/ci/run_godot_regressions.py --godot "$GODOT_BIN" --output build/results --shard-count 36 --shard-index 6 --keep-going
+      - name: Require complete exact corrected Linux result
+        run: python3 tools/mainline_convergence/qualify_host_evidence_correction.py result --root source --platform linux --workflow-sha "$GITHUB_SHA" --plan build/corrective-plan.json --results build/results --output build/corrective-result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-host-corrective-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/
+          if-no-files-found: error
+          retention-days: 90
+  windows:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/mainline-convergence-002-evidence-001'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    env:
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ca88fd10af322a8e5ea2b65d8a059841c8025c63
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate complete original Windows case plan and two-file correction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/mainline_convergence/qualify_host_evidence_correction.py
+          python tools/ci/check_ci_provider_policy.py
+          mkdir -p build
+          gh api repos/techrote/cybersand/actions/artifacts/15671920120/zip > build/original-plan.zip
+          python tools/mainline_convergence/qualify_host_evidence_correction.py prepare --root source --platform windows --workflow-sha "$GITHUB_SHA" --plan build/original-plan.zip --output build/corrective-plan.json
+      - name: Materialize and verify exact published Windows native and Rapier bytes
+        run: |
+          set -euo pipefail
+          python source/tools/ci/materialize_lfs.py --root source --expected-source "$TEST_SOURCE" --output build/lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+          python tools/mainline_convergence/qualify_host_evidence_correction.py runtime --root source --platform windows --workflow-sha "$GITHUB_SHA" --output build/runtime-custody.json
+      - name: Download unchanged official Windows engine
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Execute all sixteen original Windows shard16 cases
+        timeout-minutes: 280
+        run: |
+          set -euo pipefail
+          python source/tools/ci/run_windows_godot_regressions.py --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$TEST_SOURCE" --output build/results --shard-count 34 --shard-index 16
+      - name: Require complete exact corrected Windows result
+        run: python tools/mainline_convergence/qualify_host_evidence_correction.py result --root source --platform windows --workflow-sha "$GITHUB_SHA" --plan build/corrective-plan.json --results build/results --output build/corrective-result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-host-corrective-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/
+          if-no-files-found: error
+          retention-days: 90
