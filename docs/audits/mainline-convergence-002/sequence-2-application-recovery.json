@@ -1,0 +1,262 @@
+{
+  "schema": "mainline-sequence-2-application-closure-v1",
+  "readback_archive": {
+    "id": 15682921288,
+    "bytes": 3995938,
+    "sha256": "67ac204f938fc5361ac9849c673e1610390c115740a20f3519736cab4a1e6b34"
+  },
+  "actual_results": {
+    "PERMANENT_DIRECT_DOWNLOADER_COMPLETE": {
+      "status": "passed",
+      "helper_source": "25b57710bac52adbfc0511acb2b274b0b9279f07",
+      "helper_sha256": "2e49319106fb2660781e32aa773a2977955095a1e6fa8d41dc5babd561abf04c",
+      "original_run": 47020087562,
+      "original_source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "explicit_original_arguments": true,
+      "environment_identity_overridden": false,
+      "scope": "Exact proposed permanent downloader executed against original plan/runtime IDs beyond the first artifact page. Duplicate transfers of the same two authenticated archives; no new application execution.",
+      "receipts": [
+        {
+          "schema": "godot-direct-artifact-download-v1",
+          "run_id": "47020087562",
+          "source_sha": "1d92833f4429a88b2e798f54a9c3758193657da2",
+          "consumer_attempt": "1",
+          "group": "plan",
+          "artifacts": [
+            {
+              "artifact_id": 15677854217,
+              "name": "godot-execution-plan-47020087562-1",
+              "sha256": "9bb65f201b362820ebdce6f202b1b4bf6086b6b5b00dd75a2342efc8a307091e",
+              "bytes": 19958,
+              "files": 1
+            }
+          ]
+        },
+        {
+          "schema": "godot-direct-artifact-download-v1",
+          "run_id": "47020087562",
+          "source_sha": "1d92833f4429a88b2e798f54a9c3758193657da2",
+          "consumer_attempt": "1",
+          "group": "runtime",
+          "artifacts": [
+            {
+              "artifact_id": 15678946628,
+              "name": "linux-runtime-47020087562-1",
+              "sha256": "6cff704ce934d1a22f3f8ae9bb00674c518e153a32ee310346b63fee5721350e",
+              "bytes": 22431705,
+              "files": 5
+            }
+          ]
+        }
+      ],
+      "extracted_files": {
+        "plan/execution-plan.json": {
+          "bytes": 375315,
+          "sha256": "b3f324243c7f5573cabfb5a713d42d698cb54db7d1d39ae1b8bdb92c8a208629"
+        },
+        "runtime/libcybersand_native.linux.x86_64.so": {
+          "bytes": 5703728,
+          "sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f"
+        },
+        "runtime/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+          "bytes": 117275416,
+          "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        },
+        "runtime/runtime.sha256": {
+          "bytes": 218,
+          "sha256": "d428563e7b5e7fa94aabf477268ba0b0abdc9f8cbb876d0df3335a97b1a9ecf2"
+        },
+        "runtime/source-sha.txt": {
+          "bytes": 41,
+          "sha256": "8ef65f324d55d18dca1f2d6b40c97c1ef430223bef6eb946747aa7b773b1061f"
+        },
+        "runtime/toolchain.txt": {
+          "bytes": 203,
+          "sha256": "a857b6a8e0a6385e1aeb82531e445eb6f50868c5538d831302ef1d6a4c2b713d"
+        }
+      }
+    },
+    "CANONICAL_LINUX_RECOVERY_COMPLETE": {
+      "status": "passed",
+      "original_run_relabelled": false,
+      "original_failed_aggregate_job": 143976425425,
+      "original_source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "original_tree": "cf017b21a080a15f952a5a74b86c3749fe89d8ee",
+      "original_run": 47020087562,
+      "original_attempt": 1,
+      "canonical_verifier_command": [
+        "/usr/bin/python3",
+        "tools/ci/verify_linux_godot_shards.py",
+        "--root",
+        "build/linux-coverage-input",
+        "--runtime",
+        "build/linux-runtime",
+        "--source-sha",
+        "1d92833f4429a88b2e798f54a9c3758193657da2",
+        "--run-id",
+        "47020087562",
+        "--attempt",
+        "1",
+        "--custody",
+        "build/linux-custody.json",
+        "--execution-plan",
+        "build/coverage-plan/execution-plan.json",
+        "--shard-count",
+        "36",
+        "--godot-version",
+        "4.7.stable.official.5b4e0cb0f",
+        "--output",
+        "build/linux-coverage.json"
+      ],
+      "canonical_verifier_sha256": "7d009a70308f22e9223ce7683a7b0b869b0eb91e22c17259fd5e585b5f67a5d3",
+      "canonical_custody_sha256": "60283125e4a7517a395867fa8ff850cf61e5a2f255fc4c26b7fcf87de22e50fc",
+      "coverage_sha256": "1316240a58430ffa5b4fcf37eaee2c85a123603e9c45bad2421aad04b28a8db5",
+      "case_count": 569,
+      "shard_count": 36,
+      "art_graphical_job": 143963293092,
+      "scope": "Original exact source, complete original shards, plan, runtime and Art gate; unchanged canonical verifier; auxiliary read-only recovery after original acquisition failure."
+    },
+    "FINAL_APPLICATION_INVENTORY_COMPLETE": {
+      "schema": "mainline-final-application-inventory-readback-v1",
+      "status": "passed",
+      "inspector_source": "baa7c9cdb5f149a9ef2093847e465a9faf2034ef",
+      "inspector_run": "47027784804",
+      "inspector_attempt": "1",
+      "original_run": 47020087562,
+      "original_run_relabelled": false,
+      "archives_verified": 72,
+      "application_archives_verified": 71,
+      "supplemental_runtime_archives_verified": 1,
+      "original_shards": 70,
+      "original_success_shards": 70,
+      "original_failed_shards": 0,
+      "selected_shards": 70,
+      "platform_cases": {
+        "linux": 569,
+        "windows": 537
+      },
+      "selected_executions": 1106,
+      "selected_source_scopes": {
+        "complete_exact_source_platform_inventory": 1106
+      },
+      "physical_owner_acceptance": false,
+      "single_source_campaign_claim": true,
+      "canonical_linux_recovery": {
+        "status": "passed",
+        "original_run_relabelled": false,
+        "original_failed_aggregate_job": 143976425425,
+        "original_source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+        "original_tree": "cf017b21a080a15f952a5a74b86c3749fe89d8ee",
+        "original_run": 47020087562,
+        "original_attempt": 1,
+        "canonical_verifier_command": [
+          "/usr/bin/python3",
+          "tools/ci/verify_linux_godot_shards.py",
+          "--root",
+          "build/linux-coverage-input",
+          "--runtime",
+          "build/linux-runtime",
+          "--source-sha",
+          "1d92833f4429a88b2e798f54a9c3758193657da2",
+          "--run-id",
+          "47020087562",
+          "--attempt",
+          "1",
+          "--custody",
+          "build/linux-custody.json",
+          "--execution-plan",
+          "build/coverage-plan/execution-plan.json",
+          "--shard-count",
+          "36",
+          "--godot-version",
+          "4.7.stable.official.5b4e0cb0f",
+          "--output",
+          "build/linux-coverage.json"
+        ],
+        "canonical_verifier_sha256": "7d009a70308f22e9223ce7683a7b0b869b0eb91e22c17259fd5e585b5f67a5d3",
+        "canonical_custody_sha256": "60283125e4a7517a395867fa8ff850cf61e5a2f255fc4c26b7fcf87de22e50fc",
+        "coverage_sha256": "1316240a58430ffa5b4fcf37eaee2c85a123603e9c45bad2421aad04b28a8db5",
+        "case_count": 569,
+        "shard_count": 36,
+        "art_graphical_job": 143963293092,
+        "scope": "Original exact source, complete original shards, plan, runtime and Art gate; unchanged canonical verifier; auxiliary read-only recovery after original acquisition failure."
+      },
+      "permanent_direct_downloader": {
+        "status": "passed",
+        "helper_source": "25b57710bac52adbfc0511acb2b274b0b9279f07",
+        "helper_sha256": "2e49319106fb2660781e32aa773a2977955095a1e6fa8d41dc5babd561abf04c",
+        "original_run": 47020087562,
+        "original_source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+        "explicit_original_arguments": true,
+        "environment_identity_overridden": false,
+        "scope": "Exact proposed permanent downloader executed against original plan/runtime IDs beyond the first artifact page. Duplicate transfers of the same two authenticated archives; no new application execution.",
+        "receipts": [
+          {
+            "schema": "godot-direct-artifact-download-v1",
+            "run_id": "47020087562",
+            "source_sha": "1d92833f4429a88b2e798f54a9c3758193657da2",
+            "consumer_attempt": "1",
+            "group": "plan",
+            "artifacts": [
+              {
+                "artifact_id": 15677854217,
+                "name": "godot-execution-plan-47020087562-1",
+                "sha256": "9bb65f201b362820ebdce6f202b1b4bf6086b6b5b00dd75a2342efc8a307091e",
+                "bytes": 19958,
+                "files": 1
+              }
+            ]
+          },
+          {
+            "schema": "godot-direct-artifact-download-v1",
+            "run_id": "47020087562",
+            "source_sha": "1d92833f4429a88b2e798f54a9c3758193657da2",
+            "consumer_attempt": "1",
+            "group": "runtime",
+            "artifacts": [
+              {
+                "artifact_id": 15678946628,
+                "name": "linux-runtime-47020087562-1",
+                "sha256": "6cff704ce934d1a22f3f8ae9bb00674c518e153a32ee310346b63fee5721350e",
+                "bytes": 22431705,
+                "files": 5
+              }
+            ]
+          }
+        ],
+        "extracted_files": {
+          "plan/execution-plan.json": {
+            "bytes": 375315,
+            "sha256": "b3f324243c7f5573cabfb5a713d42d698cb54db7d1d39ae1b8bdb92c8a208629"
+          },
+          "runtime/libcybersand_native.linux.x86_64.so": {
+            "bytes": 5703728,
+            "sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f"
+          },
+          "runtime/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+            "bytes": 117275416,
+            "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+          },
+          "runtime/runtime.sha256": {
+            "bytes": 218,
+            "sha256": "d428563e7b5e7fa94aabf477268ba0b0abdc9f8cbb876d0df3335a97b1a9ecf2"
+          },
+          "runtime/source-sha.txt": {
+            "bytes": 41,
+            "sha256": "8ef65f324d55d18dca1f2d6b40c97c1ef430223bef6eb946747aa7b773b1061f"
+          },
+          "runtime/toolchain.txt": {
+            "bytes": 203,
+            "sha256": "a857b6a8e0a6385e1aeb82531e445eb6f50868c5538d831302ef1d6a4c2b713d"
+          }
+        }
+      },
+      "scope": "Complete final application source inventory; actual per-platform full-suite binary identities remain distinct from published Windows metadata bytes."
+    }
+  },
+  "permanent_downloader_body_equality": {
+    "old": "25b57710bac52adbfc0511acb2b274b0b9279f07",
+    "new": "5bc67e88602c6696029d29ef9f2700fdd4cdd6b0",
+    "equal": true
+  }
+}
