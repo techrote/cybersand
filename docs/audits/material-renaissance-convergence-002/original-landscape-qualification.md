@@ -63,3 +63,24 @@ Synthetic refusal tests establish validator behaviour only. Actual Linux,
 Windows, package and independently extracted executions remain separate
 source-bound requirements. Until their complete natural exits and receipts are
 available, their status is incomplete. No physical owner acceptance is implied.
+
+## Preserve qualification while removing serial waiting
+
+The Linux runtime now has one build producer. Both application suites download
+that exact source/run/producer-attempt candidate and verify its actual binary;
+neither suite substitutes a separately compiled runtime. Windows likewise shares
+its existing candidate between the two scene suites.
+
+Windows package assembly seals one complete Draft archive after the source and
+application gates. Its identity explicitly says that relocated and independent
+execution are pending. Both consumer jobs download the same immutable artifact
+ID and compare the inner archive against the producing job's SHA-256, source,
+size and manifest. Each runs on a separate Windows host. The relocated consumer
+passes the sealed hash through the retained validation stack; the stack consumes
+that archive and does not make another ZIP. Both consumers rehash the complete
+original payload after execution.
+
+The original material, Renaissance, botanical and native comparison checks are
+retained. Parallel execution changes scheduling of independent CI jobs, not their
+fixtures, native work or application watchdogs. Both complete consumer outcomes
+and both original-landscape platform outcomes remain mandatory for publication.

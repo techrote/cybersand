@@ -350,16 +350,26 @@ def verify_extracted_execution(evidence: Path, candidate: dict, archive: Path,
     return report
 
 
-def smoke(package: Path, evidence: Path, archive: Path, *, additional_frames: tuple[str, ...] = ()) -> dict:
+def smoke(package: Path, evidence: Path, archive: Path, *, additional_frames: tuple[str, ...] = (),
+          sealed_archive_sha256: str | None = None) -> dict:
     package,evidence,archive = package.resolve(),evidence.resolve(),archive.resolve()
     identity = verify(package, additional_frames=additional_frames)
     qualification.require(os.name == "nt", "Extracted evaluator execution requires Windows")
     qualification.require(not evidence.exists(), "Choose a new immutable package evidence directory")
-    qualification.require(not archive.exists() and not archive.is_relative_to(package) and archive.suffix == ".zip",
-                          "Choose a new delivered ZIP outside the source package")
-    archive.parent.mkdir(parents=True,exist_ok=True)
-    produced = Path(shutil.make_archive(str(archive.with_suffix("")),"zip",package))
-    qualification.require(produced == archive,"Delivered ZIP path mismatch")
+    qualification.require(not archive.is_relative_to(package) and archive.suffix == ".zip",
+                          "Delivered ZIP must remain outside the source package")
+    if sealed_archive_sha256 is None:
+        qualification.require(not archive.exists(), "Choose a new delivered ZIP outside the source package")
+        archive.parent.mkdir(parents=True,exist_ok=True)
+        produced = Path(shutil.make_archive(str(archive.with_suffix("")),"zip",package))
+        qualification.require(produced == archive,"Delivered ZIP path mismatch")
+    else:
+        qualification.require(archive.is_file() and not archive.is_symlink() and
+                              qualification.sha(archive) == sealed_archive_sha256,
+                              "Sealed delivered ZIP differs from the producer identity")
+        with zipfile.ZipFile(archive) as zipped:
+            qualification.require(zipped.read(MANIFEST) == (package / MANIFEST).read_bytes(),
+                                  "Sealed ZIP manifest differs from its pristine extraction")
     archive_identity = {"file":archive.name,"sha256":qualification.sha(archive),"bytes":archive.stat().st_size}
     with tempfile.TemporaryDirectory(prefix="CyberSand Material Audition Relocated ") as temporary:
         copied = Path(temporary) / "writable evaluation"
@@ -397,6 +407,8 @@ def smoke(package: Path, evidence: Path, archive: Path, *, additional_frames: tu
         result["shipped_launcher"] = {"nonce":nonce,"process":process}
         verified_launcher(evidence,identity,result["shipped_launcher"])
     verify(package, additional_frames=additional_frames)
+    qualification.require(qualification.sha(archive) == archive_identity["sha256"],
+                          "Delivered ZIP changed during relocated execution")
     result["package_manifest_sha256"] = qualification.sha(package / MANIFEST)
     result["relocated_with_bundled_tools"] = True
     result["relocated_zip_executed"] = True

@@ -2,7 +2,7 @@
 
 The original 38803161 campaign failed before compilation/application startup
 because long paths were not enabled until after checkout. These checks inspect
-the actual four Windows checkout environments and ask Git to interpret them;
+the actual six Windows checkout environments and ask Git to interpret them;
 they do not claim target-OS execution or replace that separate hosted gate.
 """
 from pathlib import Path
@@ -15,7 +15,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/megaflora-performance-001.yml"
-JOBS = ("windows-app", "windows", "windows-native", "independent-windows")
+JOBS = ("windows-app", "windows-legacy-app", "windows-package", "windows", "windows-native", "independent-windows")
 
 
 def checkout_environment(text, job):

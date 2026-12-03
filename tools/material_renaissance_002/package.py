@@ -244,13 +244,14 @@ def verify_extracted(package: Path, evidence: Path, archive: Path) -> dict:
     return report
 
 
-def smoke(package: Path, evidence: Path, archive: Path) -> dict:
+def smoke(package: Path, evidence: Path, archive: Path, *, sealed_archive_sha256: str | None = None) -> dict:
     package, evidence, archive = package.resolve(), evidence.resolve(), archive.resolve()
     custody.require(os.name == "nt", "Extracted qualification requires actual Windows")
     identity = verify(package)
     custody.require(not evidence.exists(), "Choose new immutable package evidence")
     evidence.mkdir(parents=True)
-    base.smoke(package, evidence / "audition", archive, additional_frames=AUDITION_SCENES)
+    base.smoke(package, evidence / "audition", archive, additional_frames=AUDITION_SCENES,
+               sealed_archive_sha256=sealed_archive_sha256)
     with tempfile.TemporaryDirectory(prefix="CyberSand Renaissance Relocated ") as temporary:
         copied = Path(temporary) / "writable evaluation"
         copied.mkdir()
@@ -277,6 +278,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("command", choices=("build", "verify", "smoke"))
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--sealed-archive-sha256")
     for name in ("candidate", "evidence", "archive", "engine", "engine-notices", "vc-runtime", "performance-status", "performance-evidence"):
         p.add_argument("--" + name, type=Path)
     p.add_argument("--python-root", type=Path, default=Path(sys.base_prefix))
@@ -289,7 +291,7 @@ def main() -> int:
         build(a)
     elif a.command == "smoke":
         custody.require(a.evidence and a.archive, "Smoke requires evidence and delivered archive")
-        smoke(a.output, a.evidence, a.archive)
+        smoke(a.output, a.evidence, a.archive, sealed_archive_sha256=a.sealed_archive_sha256)
     else:
         verify(a.output)
     print(json.dumps({"status": "passed", "command": a.command}))

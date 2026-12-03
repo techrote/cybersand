@@ -77,6 +77,60 @@ class OwnerDelivery(unittest.TestCase):
             with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
                 delivery.verify_archive_payload(archive, digest, source, expected_manifest)
 
+    def test_seal_produces_one_pending_draft_archive_and_refuses_replacement(self):
+        archive, _, _ = self.archive_fixture()
+        with zipfile.ZipFile(archive) as zipped:
+            zipped.extractall(self.package)
+        identity = json.loads((self.package / delivery.MANIFEST).read_text())
+        sealed = self.root / "sealed delivery.zip"
+        with patch.object(delivery, "verify", return_value=identity):
+            self.assertEqual(delivery.seal(self.package, sealed), identity)
+            with self.assertRaisesRegex(ValueError, "new sealed ZIP"):
+                delivery.seal(self.package, sealed)
+        receipt = json.loads(sealed.with_suffix(".identity.json").read_text())
+        self.assertEqual(receipt["archive_sha256"], delivery.custody.sha(sealed))
+        self.assertEqual(receipt["execution_status"], "RELOCATED_AND_INDEPENDENT_EXECUTION_PENDING")
+        self.assertFalse(receipt["runtime_publication_eligible"])
+        self.assertFalse(receipt["physical_owner_acceptance"])
+
+    def test_relocated_consumer_uses_exact_original_archive_without_repacking(self):
+        archive, digest, manifest = self.archive_fixture()
+        identity = dict(source_commit="a" * 40)
+        evidence = self.root / "relocated evidence"
+        def inherited(arguments):
+            self.assertEqual(arguments[-2:], ["--sealed-archive-sha256", digest])
+            self.assertEqual(arguments[arguments.index("--archive") + 1], archive)
+            self.assertIn(" ", str(arguments[arguments.index("--output") + 1]))
+            evidence.mkdir()
+            delivery.custody.write(evidence / "package-execution.json", {
+                "status": "passed", "source_commit": identity["source_commit"],
+                "archive_sha256": digest, "package_manifest_sha256": manifest})
+        with patch.object(delivery, "os", SimpleNamespace(name="nt")), \
+                patch.object(delivery, "verify", return_value=identity), \
+                patch.object(delivery, "predecessor", side_effect=inherited), \
+                patch.object(delivery.shutil, "make_archive", side_effect=AssertionError("Must not repack")):
+            result = delivery.relocated(archive, evidence, digest, identity["source_commit"])
+        self.assertEqual(delivery.custody.sha(archive), digest)
+        self.assertTrue(result["sealed_archive_consumed"])
+        self.assertTrue(result["archive_revalidation"]["all_original_members_rehashed"])
+
+    def test_relocated_consumer_refuses_post_execution_archive_changes(self):
+        archive, digest, manifest = self.archive_fixture()
+        identity = dict(source_commit="a" * 40)
+        evidence = self.root / "relocated evidence"
+        def inherited(arguments):
+            evidence.mkdir()
+            delivery.custody.write(evidence / "package-execution.json", {
+                "status": "passed", "source_commit": identity["source_commit"],
+                "archive_sha256": digest, "package_manifest_sha256": manifest})
+            with archive.open("ab") as stream:
+                stream.write(b"post-execution alteration")
+        with patch.object(delivery, "os", SimpleNamespace(name="nt")), \
+                patch.object(delivery, "verify", return_value=identity), \
+                patch.object(delivery, "predecessor", side_effect=inherited):
+            with self.assertRaisesRegex(ValueError, "changed during extracted execution"):
+                delivery.relocated(archive, evidence, digest, identity["source_commit"])
+
     def test_post_execution_archive_corruption_prevents_independent_pass(self):
         archive, digest, _ = self.archive_fixture({"Godot_v4.7-stable_win64_console.exe": b"inert engine"})
         identity = dict(source_commit="a" * 40, native_sha256="b" * 64)
