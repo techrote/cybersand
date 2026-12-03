@@ -108,6 +108,7 @@ CASES = [
     ('terrain', 'test_hard_surface_incremental_packet.gd', None, True),
     ('material-delivery-owned', 'test_workbench_material_delivery_timing.gd', None, True),
     ('publication-owned', 'test_workbench_physics_publication.gd', None, True),
+    ('mechanical-material-view-isolation', 'test_mechanical_material_view_isolation.gd', 'MECHANICAL_MATERIAL_VIEW_ISOLATION', False),
 ]
 
 

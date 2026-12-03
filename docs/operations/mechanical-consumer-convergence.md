@@ -229,6 +229,18 @@ cells passed. This neither measures graphical FPS nor predicts the owner's
 machine, and it prevents the generic-body matrix from being presented as a
 demonstration of interactive destructible-aircraft performance.
 
+The selected [narrow allocation correction](../audits/mechanical-consumer-convergence-005/vehicle-glider-allocation-001.md)
+retains the fresh native frame privately and gives the force planner a detached
+shard-only view. Every native, live-property and command-frontier check remains.
+The interleaved baseline/candidate/candidate/baseline experiment preserves all
+600-turn physical traces exactly; mean median and aggregate-call ratios are
+0.906 and 0.910. The p99 ratio is adverse at 1.113, and the earlier adverse pair
+is also retained. The unchanged 40,420-check material-flight suite passes locally.
+A separate eleven-check mutation-isolation driver is appended to the cumulative
+registry, preserving all original 81 rows and requiring 82 cases in the successor
+and its independent extraction. This is a bounded allocation improvement, not
+interactive parity or a relaxed native observation boundary.
+
 ## Owner experience
 
 The Physics Workshop links to Vehicle mechanics and Destructible matter plus
