@@ -1,0 +1,10 @@
+{
+  "schema": "workbench-production-002-netgraph-windows-recovery-v1",
+  "run_epoch": 1,
+  "modes": ["micro", "laboratory"],
+  "source_baseline": "8f44c4fda235bdf9b845cc4792b37e524d078694",
+  "disposition": "Draft/HOLD",
+  "scope": "original-windows-micro-and-laboratory-populations",
+  "native_changes": false,
+  "physical_owner_acceptance": false
+}
