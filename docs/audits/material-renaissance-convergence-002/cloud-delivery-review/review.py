@@ -175,6 +175,7 @@ def private_module(name, path):
 
 
 def collect_admission(root, output, findings_path, expected_findings_blob):
+    findings_path = findings_path.resolve(strict=True)
     observed_blob = subprocess.check_output(["git", "hash-object", "--no-filters", str(findings_path)], cwd=root, text=True).strip()
     require(observed_blob == expected_findings_blob, "Pinned additional findings changed")
     expected_findings_sha = sha(findings_path)

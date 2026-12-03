@@ -67,6 +67,7 @@ jobs:
           sparse-checkout: |
             tools/ci
             tools/material_convergence
+            godot/tests/support
       - name: Enforce the accepted CI provider policy on the new observer
         run: python3 frozen/tools/ci/check_ci_provider_policy.py --root review-code
       - name: Collect the exact producer attempt without suppressing HOLD
