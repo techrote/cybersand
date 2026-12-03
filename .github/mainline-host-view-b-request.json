@@ -1,0 +1,27 @@
+{
+  "schema": "mainline-host-manifest-view-comparison-v1",
+  "expected_parent": "b8af6fe8d6bcd3b9e01eb2cc2f6c6d50a80c03cf",
+  "probe_source": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe",
+  "application_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "publication": "a21e66ddc63c26546677da8a2476bd41674adccd",
+  "samples": 3,
+  "phases": [
+    "fresh_native_path_file",
+    "extension_config_and_hash",
+    "manifest_read_parse_and_hash",
+    "actual_resource_script_observations",
+    "historical_native_only_script_scope",
+    "actual_full_collect",
+    "actual_record_snapshot_copy",
+    "canonical_json_and_utf8",
+    "canonical_record_sha256",
+    "recursive_freeze"
+  ],
+  "process_order": [
+    "full",
+    "native_only",
+    "native_only",
+    "full"
+  ],
+  "scope": "Same-host ABBA actual-collector comparison; same a21 native bytes; full custody preserved; no gameplay performance acceptance."
+}
