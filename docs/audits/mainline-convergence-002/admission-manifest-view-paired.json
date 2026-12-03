@@ -1,0 +1,1673 @@
+{
+  "schema": "mainline-admission-manifest-view-paired-review-v1",
+  "run": 47019672711,
+  "attempt": 1,
+  "request": "732ce352c8404ffc4f0e157c38ebecac5e2bdc9d",
+  "driver": "b8af6fe8d6bcd3b9e01eb2cc2f6c6d50a80c03cf",
+  "execution_source": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe",
+  "native_application_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "publication": "a21e66ddc63c26546677da8a2476bd41674adccd",
+  "helper_source": "ab2bb3bf17e242324f39126064f2c6922fec98fc",
+  "jobs": {
+    "linux": 143957918717,
+    "windows": 143957918270
+  },
+  "results": {
+    "linux": {
+      "application_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+      "attempt": "1",
+      "checks": 100,
+      "completed": true,
+      "execution_source": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe",
+      "native_receipt_canonical_sha256": "4622a5782b0ba345ab587098ee93087f0ad7466c0eb746232059243a33c1d7b5",
+      "native_sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f",
+      "native_view_sha256": "7f0eb8500d97c9715ea73431e7a6fa866c0af5f605c1864daa9f248612f5af7d",
+      "original_full_manifest_sha256": "ed53cbb7894b9643d3648751321f2c3317d34baffc94f658295ad849a9154178",
+      "original_manifest_restored": true,
+      "phase_median_usec": {
+        "full": {
+          "actual_full_collect": 159612.5,
+          "actual_record_snapshot_copy": 1100.5,
+          "actual_resource_script_observations": 142057,
+          "canonical_json_and_utf8": 5346,
+          "canonical_record_sha256": 1627,
+          "extension_config_and_hash": 87.5,
+          "fresh_native_path_file": 4421.5,
+          "historical_native_only_script_scope": 531.5,
+          "manifest_read_parse_and_hash": 2977.5,
+          "recursive_freeze": 1494.5
+        },
+        "native_only": {
+          "actual_full_collect": 10923,
+          "actual_record_snapshot_copy": 74,
+          "actual_resource_script_observations": 1005,
+          "canonical_json_and_utf8": 312,
+          "canonical_record_sha256": 100.5,
+          "extension_config_and_hash": 74.5,
+          "fresh_native_path_file": 4127.5,
+          "historical_native_only_script_scope": 388,
+          "manifest_read_parse_and_hash": 3998,
+          "recursive_freeze": 126.5
+        }
+      },
+      "physical_owner_acceptance": false,
+      "physical_state_hash": "1d98b500e5ca39b6",
+      "platform": "linux",
+      "processes": 4,
+      "publication": "a21e66ddc63c26546677da8a2476bd41674adccd",
+      "report_sha256": "37170aa321ad3591c350d8bce4381ff5394caccab88527a3fbad35eeaa5a176a",
+      "run": "47019672711",
+      "schema": "mainline-paired-host-manifest-view-v1",
+      "scope": "Four fresh headless collector-component processes in ABBA order; not complete Workbench admission",
+      "workflow_source": "732ce352c8404ffc4f0e157c38ebecac5e2bdc9d"
+    },
+    "windows": {
+      "application_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+      "attempt": "1",
+      "checks": 100,
+      "completed": true,
+      "execution_source": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe",
+      "native_receipt_canonical_sha256": "4622a5782b0ba345ab587098ee93087f0ad7466c0eb746232059243a33c1d7b5",
+      "native_sha256": "9a7601ce1ef38c0a1236fada9bf3c5cd92b52778abf24c4af0e6b568b172e2cf",
+      "native_view_sha256": "e8cf3b0daacf3bec59e26fa87f50c1bf4d314045dd5eb60492dc9a21e7788a65",
+      "original_full_manifest_sha256": "d3ae9e5e8d58c40833b305be7475469d5cd4b64be8bdbb4d86b5d791d004d137",
+      "original_manifest_restored": true,
+      "phase_median_usec": {
+        "full": {
+          "actual_full_collect": 363623,
+          "actual_record_snapshot_copy": 1831,
+          "actual_resource_script_observations": 336827.5,
+          "canonical_json_and_utf8": 7310.5,
+          "canonical_record_sha256": 2352.5,
+          "extension_config_and_hash": 397.5,
+          "fresh_native_path_file": 8945,
+          "historical_native_only_script_scope": 801.5,
+          "manifest_read_parse_and_hash": 5556,
+          "recursive_freeze": 2794.5
+        },
+        "native_only": {
+          "actual_full_collect": 21685.5,
+          "actual_record_snapshot_copy": 148,
+          "actual_resource_script_observations": 1822,
+          "canonical_json_and_utf8": 452,
+          "canonical_record_sha256": 131,
+          "extension_config_and_hash": 366,
+          "fresh_native_path_file": 8886.5,
+          "historical_native_only_script_scope": 707,
+          "manifest_read_parse_and_hash": 7566.5,
+          "recursive_freeze": 253
+        }
+      },
+      "physical_owner_acceptance": false,
+      "physical_state_hash": "1d98b500e5ca39b6",
+      "platform": "windows",
+      "processes": 4,
+      "publication": "a21e66ddc63c26546677da8a2476bd41674adccd",
+      "report_sha256": "e54325d684e85b42bf5d80cfc6cdd03ba0461be7b9b428ee16cdc6710617fb62",
+      "run": "47019672711",
+      "schema": "mainline-paired-host-manifest-view-v1",
+      "scope": "Four fresh headless collector-component processes in ABBA order; not complete Workbench admission",
+      "workflow_source": "732ce352c8404ffc4f0e157c38ebecac5e2bdc9d"
+    }
+  },
+  "raw_probe_reports": {
+    "linux": [
+      {
+        "canonical_record_bytes": 397206,
+        "canonical_record_sha256": "a913b64120ee3b0767cea4b3c9046c483ae1ada803eeea205b14c1d31c810c9e",
+        "checks": 25,
+        "completed": true,
+        "failures": 0,
+        "godot": "4.7-stable (official)",
+        "historical_native_only_fixture_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "manifest": {
+          "declared_script_count": 1102,
+          "observed_script_count": 1024,
+          "path": "res://addons/cybersand_native/runtime-provenance.linux.json",
+          "script_status": "capacity_refused",
+          "sha256": "ed53cbb7894b9643d3648751321f2c3317d34baffc94f658295ad849a9154178",
+          "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+          "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f"
+        },
+        "native_receipt_canonical_sha256": "4622a5782b0ba345ab587098ee93087f0ad7466c0eb746232059243a33c1d7b5",
+        "phases": [
+          {
+            "duration_usec": 4281,
+            "phase": "fresh_native_path_file",
+            "sample": 0
+          },
+          {
+            "duration_usec": 75,
+            "phase": "extension_config_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 3098,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 141355,
+            "phase": "actual_resource_script_observations",
+            "sample": 0
+          },
+          {
+            "duration_usec": 405,
+            "phase": "historical_native_only_script_scope",
+            "sample": 0
+          },
+          {
+            "duration_usec": 159460,
+            "phase": "actual_full_collect",
+            "sample": 0
+          },
+          {
+            "duration_usec": 930,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 0
+          },
+          {
+            "duration_usec": 4919,
+            "phase": "canonical_json_and_utf8",
+            "sample": 0
+          },
+          {
+            "duration_usec": 1649,
+            "phase": "canonical_record_sha256",
+            "sample": 0
+          },
+          {
+            "duration_usec": 1262,
+            "phase": "recursive_freeze",
+            "sample": 0
+          },
+          {
+            "duration_usec": 4696,
+            "phase": "fresh_native_path_file",
+            "sample": 1
+          },
+          {
+            "duration_usec": 86,
+            "phase": "extension_config_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 3031,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 142048,
+            "phase": "actual_resource_script_observations",
+            "sample": 1
+          },
+          {
+            "duration_usec": 518,
+            "phase": "historical_native_only_script_scope",
+            "sample": 1
+          },
+          {
+            "duration_usec": 159810,
+            "phase": "actual_full_collect",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1061,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 1
+          },
+          {
+            "duration_usec": 5309,
+            "phase": "canonical_json_and_utf8",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1639,
+            "phase": "canonical_record_sha256",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1488,
+            "phase": "recursive_freeze",
+            "sample": 1
+          },
+          {
+            "duration_usec": 4271,
+            "phase": "fresh_native_path_file",
+            "sample": 2
+          },
+          {
+            "duration_usec": 105,
+            "phase": "extension_config_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 2944,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 141669,
+            "phase": "actual_resource_script_observations",
+            "sample": 2
+          },
+          {
+            "duration_usec": 608,
+            "phase": "historical_native_only_script_scope",
+            "sample": 2
+          },
+          {
+            "duration_usec": 158027,
+            "phase": "actual_full_collect",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1140,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 2
+          },
+          {
+            "duration_usec": 5383,
+            "phase": "canonical_json_and_utf8",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1666,
+            "phase": "canonical_record_sha256",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1576,
+            "phase": "recursive_freeze",
+            "sample": 2
+          }
+        ],
+        "physical_state_hash": "1d98b500e5ca39b6",
+        "platform": "Linux",
+        "probe_sha256": "a22279442aa3e6139b63b39a66aaeee2c0c4a20b1ffd6033770323e7a03410ce",
+        "production_collector_sha256": "1e8474ac829328dba992896fbde80be35c359e6f80cdf30fb3fb790e0a0d47f6",
+        "runtime_file": {
+          "api_reported_library_path": "/home/runner/work/cybersand/cybersand/source/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "current_file_sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f",
+          "current_file_size": 5703728,
+          "detail": "API-reported library path and current file hash; mapped-module and source/publication binding require separate evidence",
+          "mapped_module_binding": "unverified",
+          "observation_source": "godot_library_path_current_file_v1",
+          "schema_version": 1,
+          "status": "path_file_observed"
+        },
+        "schema": "mainline-host-observation-phases/v1",
+        "scope": "actual collector components with the installed owner's normalized pure claims; not complete Workbench admission",
+        "script_input_bound": 1024,
+        "source_revision": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe"
+      },
+      {
+        "canonical_record_bytes": 25368,
+        "canonical_record_sha256": "51b82ed16d07a5e66073540b412ad4d490ebb6d9431dacb3c5db6c37147624e3",
+        "checks": 25,
+        "completed": true,
+        "failures": 0,
+        "godot": "4.7-stable (official)",
+        "historical_native_only_fixture_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "manifest": {
+          "declared_script_count": 0,
+          "observed_script_count": 0,
+          "path": "res://addons/cybersand_native/runtime-provenance.linux.json",
+          "script_status": "not_declared_native_only",
+          "sha256": "7f0eb8500d97c9715ea73431e7a6fa866c0af5f605c1864daa9f248612f5af7d",
+          "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+          "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f"
+        },
+        "native_receipt_canonical_sha256": "4622a5782b0ba345ab587098ee93087f0ad7466c0eb746232059243a33c1d7b5",
+        "phases": [
+          {
+            "duration_usec": 4196,
+            "phase": "fresh_native_path_file",
+            "sample": 0
+          },
+          {
+            "duration_usec": 91,
+            "phase": "extension_config_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 4018,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 998,
+            "phase": "actual_resource_script_observations",
+            "sample": 0
+          },
+          {
+            "duration_usec": 386,
+            "phase": "historical_native_only_script_scope",
+            "sample": 0
+          },
+          {
+            "duration_usec": 10936,
+            "phase": "actual_full_collect",
+            "sample": 0
+          },
+          {
+            "duration_usec": 75,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 0
+          },
+          {
+            "duration_usec": 288,
+            "phase": "canonical_json_and_utf8",
+            "sample": 0
+          },
+          {
+            "duration_usec": 100,
+            "phase": "canonical_record_sha256",
+            "sample": 0
+          },
+          {
+            "duration_usec": 120,
+            "phase": "recursive_freeze",
+            "sample": 0
+          },
+          {
+            "duration_usec": 4059,
+            "phase": "fresh_native_path_file",
+            "sample": 1
+          },
+          {
+            "duration_usec": 68,
+            "phase": "extension_config_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 3951,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1012,
+            "phase": "actual_resource_script_observations",
+            "sample": 1
+          },
+          {
+            "duration_usec": 376,
+            "phase": "historical_native_only_script_scope",
+            "sample": 1
+          },
+          {
+            "duration_usec": 10910,
+            "phase": "actual_full_collect",
+            "sample": 1
+          },
+          {
+            "duration_usec": 69,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 1
+          },
+          {
+            "duration_usec": 312,
+            "phase": "canonical_json_and_utf8",
+            "sample": 1
+          },
+          {
+            "duration_usec": 103,
+            "phase": "canonical_record_sha256",
+            "sample": 1
+          },
+          {
+            "duration_usec": 127,
+            "phase": "recursive_freeze",
+            "sample": 1
+          },
+          {
+            "duration_usec": 3993,
+            "phase": "fresh_native_path_file",
+            "sample": 2
+          },
+          {
+            "duration_usec": 70,
+            "phase": "extension_config_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 4115,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 995,
+            "phase": "actual_resource_script_observations",
+            "sample": 2
+          },
+          {
+            "duration_usec": 388,
+            "phase": "historical_native_only_script_scope",
+            "sample": 2
+          },
+          {
+            "duration_usec": 10704,
+            "phase": "actual_full_collect",
+            "sample": 2
+          },
+          {
+            "duration_usec": 74,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 2
+          },
+          {
+            "duration_usec": 309,
+            "phase": "canonical_json_and_utf8",
+            "sample": 2
+          },
+          {
+            "duration_usec": 99,
+            "phase": "canonical_record_sha256",
+            "sample": 2
+          },
+          {
+            "duration_usec": 126,
+            "phase": "recursive_freeze",
+            "sample": 2
+          }
+        ],
+        "physical_state_hash": "1d98b500e5ca39b6",
+        "platform": "Linux",
+        "probe_sha256": "a22279442aa3e6139b63b39a66aaeee2c0c4a20b1ffd6033770323e7a03410ce",
+        "production_collector_sha256": "1e8474ac829328dba992896fbde80be35c359e6f80cdf30fb3fb790e0a0d47f6",
+        "runtime_file": {
+          "api_reported_library_path": "/home/runner/work/cybersand/cybersand/source/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "current_file_sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f",
+          "current_file_size": 5703728,
+          "detail": "API-reported library path and current file hash; mapped-module and source/publication binding require separate evidence",
+          "mapped_module_binding": "unverified",
+          "observation_source": "godot_library_path_current_file_v1",
+          "schema_version": 1,
+          "status": "path_file_observed"
+        },
+        "schema": "mainline-host-observation-phases/v1",
+        "scope": "actual collector components with the installed owner's normalized pure claims; not complete Workbench admission",
+        "script_input_bound": 1024,
+        "source_revision": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe"
+      },
+      {
+        "canonical_record_bytes": 25368,
+        "canonical_record_sha256": "51b82ed16d07a5e66073540b412ad4d490ebb6d9431dacb3c5db6c37147624e3",
+        "checks": 25,
+        "completed": true,
+        "failures": 0,
+        "godot": "4.7-stable (official)",
+        "historical_native_only_fixture_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "manifest": {
+          "declared_script_count": 0,
+          "observed_script_count": 0,
+          "path": "res://addons/cybersand_native/runtime-provenance.linux.json",
+          "script_status": "not_declared_native_only",
+          "sha256": "7f0eb8500d97c9715ea73431e7a6fa866c0af5f605c1864daa9f248612f5af7d",
+          "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+          "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f"
+        },
+        "native_receipt_canonical_sha256": "4622a5782b0ba345ab587098ee93087f0ad7466c0eb746232059243a33c1d7b5",
+        "phases": [
+          {
+            "duration_usec": 4361,
+            "phase": "fresh_native_path_file",
+            "sample": 0
+          },
+          {
+            "duration_usec": 79,
+            "phase": "extension_config_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 4030,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 986,
+            "phase": "actual_resource_script_observations",
+            "sample": 0
+          },
+          {
+            "duration_usec": 396,
+            "phase": "historical_native_only_script_scope",
+            "sample": 0
+          },
+          {
+            "duration_usec": 11397,
+            "phase": "actual_full_collect",
+            "sample": 0
+          },
+          {
+            "duration_usec": 74,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 0
+          },
+          {
+            "duration_usec": 312,
+            "phase": "canonical_json_and_utf8",
+            "sample": 0
+          },
+          {
+            "duration_usec": 99,
+            "phase": "canonical_record_sha256",
+            "sample": 0
+          },
+          {
+            "duration_usec": 120,
+            "phase": "recursive_freeze",
+            "sample": 0
+          },
+          {
+            "duration_usec": 4268,
+            "phase": "fresh_native_path_file",
+            "sample": 1
+          },
+          {
+            "duration_usec": 66,
+            "phase": "extension_config_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 3978,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1044,
+            "phase": "actual_resource_script_observations",
+            "sample": 1
+          },
+          {
+            "duration_usec": 388,
+            "phase": "historical_native_only_script_scope",
+            "sample": 1
+          },
+          {
+            "duration_usec": 11174,
+            "phase": "actual_full_collect",
+            "sample": 1
+          },
+          {
+            "duration_usec": 69,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 1
+          },
+          {
+            "duration_usec": 317,
+            "phase": "canonical_json_and_utf8",
+            "sample": 1
+          },
+          {
+            "duration_usec": 101,
+            "phase": "canonical_record_sha256",
+            "sample": 1
+          },
+          {
+            "duration_usec": 129,
+            "phase": "recursive_freeze",
+            "sample": 1
+          },
+          {
+            "duration_usec": 4058,
+            "phase": "fresh_native_path_file",
+            "sample": 2
+          },
+          {
+            "duration_usec": 81,
+            "phase": "extension_config_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 3914,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1037,
+            "phase": "actual_resource_script_observations",
+            "sample": 2
+          },
+          {
+            "duration_usec": 406,
+            "phase": "historical_native_only_script_scope",
+            "sample": 2
+          },
+          {
+            "duration_usec": 10886,
+            "phase": "actual_full_collect",
+            "sample": 2
+          },
+          {
+            "duration_usec": 76,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 2
+          },
+          {
+            "duration_usec": 321,
+            "phase": "canonical_json_and_utf8",
+            "sample": 2
+          },
+          {
+            "duration_usec": 105,
+            "phase": "canonical_record_sha256",
+            "sample": 2
+          },
+          {
+            "duration_usec": 131,
+            "phase": "recursive_freeze",
+            "sample": 2
+          }
+        ],
+        "physical_state_hash": "1d98b500e5ca39b6",
+        "platform": "Linux",
+        "probe_sha256": "a22279442aa3e6139b63b39a66aaeee2c0c4a20b1ffd6033770323e7a03410ce",
+        "production_collector_sha256": "1e8474ac829328dba992896fbde80be35c359e6f80cdf30fb3fb790e0a0d47f6",
+        "runtime_file": {
+          "api_reported_library_path": "/home/runner/work/cybersand/cybersand/source/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "current_file_sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f",
+          "current_file_size": 5703728,
+          "detail": "API-reported library path and current file hash; mapped-module and source/publication binding require separate evidence",
+          "mapped_module_binding": "unverified",
+          "observation_source": "godot_library_path_current_file_v1",
+          "schema_version": 1,
+          "status": "path_file_observed"
+        },
+        "schema": "mainline-host-observation-phases/v1",
+        "scope": "actual collector components with the installed owner's normalized pure claims; not complete Workbench admission",
+        "script_input_bound": 1024,
+        "source_revision": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe"
+      },
+      {
+        "canonical_record_bytes": 397206,
+        "canonical_record_sha256": "a913b64120ee3b0767cea4b3c9046c483ae1ada803eeea205b14c1d31c810c9e",
+        "checks": 25,
+        "completed": true,
+        "failures": 0,
+        "godot": "4.7-stable (official)",
+        "historical_native_only_fixture_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "manifest": {
+          "declared_script_count": 1102,
+          "observed_script_count": 1024,
+          "path": "res://addons/cybersand_native/runtime-provenance.linux.json",
+          "script_status": "capacity_refused",
+          "sha256": "ed53cbb7894b9643d3648751321f2c3317d34baffc94f658295ad849a9154178",
+          "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+          "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f"
+        },
+        "native_receipt_canonical_sha256": "4622a5782b0ba345ab587098ee93087f0ad7466c0eb746232059243a33c1d7b5",
+        "phases": [
+          {
+            "duration_usec": 4436,
+            "phase": "fresh_native_path_file",
+            "sample": 0
+          },
+          {
+            "duration_usec": 89,
+            "phase": "extension_config_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 2903,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 142066,
+            "phase": "actual_resource_script_observations",
+            "sample": 0
+          },
+          {
+            "duration_usec": 406,
+            "phase": "historical_native_only_script_scope",
+            "sample": 0
+          },
+          {
+            "duration_usec": 159118,
+            "phase": "actual_full_collect",
+            "sample": 0
+          },
+          {
+            "duration_usec": 915,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 0
+          },
+          {
+            "duration_usec": 4735,
+            "phase": "canonical_json_and_utf8",
+            "sample": 0
+          },
+          {
+            "duration_usec": 1566,
+            "phase": "canonical_record_sha256",
+            "sample": 0
+          },
+          {
+            "duration_usec": 1282,
+            "phase": "recursive_freeze",
+            "sample": 0
+          },
+          {
+            "duration_usec": 4627,
+            "phase": "fresh_native_path_file",
+            "sample": 1
+          },
+          {
+            "duration_usec": 85,
+            "phase": "extension_config_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 2937,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 142252,
+            "phase": "actual_resource_script_observations",
+            "sample": 1
+          },
+          {
+            "duration_usec": 545,
+            "phase": "historical_native_only_script_scope",
+            "sample": 1
+          },
+          {
+            "duration_usec": 160271,
+            "phase": "actual_full_collect",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1151,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 1
+          },
+          {
+            "duration_usec": 5462,
+            "phase": "canonical_json_and_utf8",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1615,
+            "phase": "canonical_record_sha256",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1521,
+            "phase": "recursive_freeze",
+            "sample": 1
+          },
+          {
+            "duration_usec": 4407,
+            "phase": "fresh_native_path_file",
+            "sample": 2
+          },
+          {
+            "duration_usec": 90,
+            "phase": "extension_config_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 3011,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 142583,
+            "phase": "actual_resource_script_observations",
+            "sample": 2
+          },
+          {
+            "duration_usec": 575,
+            "phase": "historical_native_only_script_scope",
+            "sample": 2
+          },
+          {
+            "duration_usec": 159765,
+            "phase": "actual_full_collect",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1212,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 2
+          },
+          {
+            "duration_usec": 5723,
+            "phase": "canonical_json_and_utf8",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1549,
+            "phase": "canonical_record_sha256",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1501,
+            "phase": "recursive_freeze",
+            "sample": 2
+          }
+        ],
+        "physical_state_hash": "1d98b500e5ca39b6",
+        "platform": "Linux",
+        "probe_sha256": "a22279442aa3e6139b63b39a66aaeee2c0c4a20b1ffd6033770323e7a03410ce",
+        "production_collector_sha256": "1e8474ac829328dba992896fbde80be35c359e6f80cdf30fb3fb790e0a0d47f6",
+        "runtime_file": {
+          "api_reported_library_path": "/home/runner/work/cybersand/cybersand/source/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "current_file_sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f",
+          "current_file_size": 5703728,
+          "detail": "API-reported library path and current file hash; mapped-module and source/publication binding require separate evidence",
+          "mapped_module_binding": "unverified",
+          "observation_source": "godot_library_path_current_file_v1",
+          "schema_version": 1,
+          "status": "path_file_observed"
+        },
+        "schema": "mainline-host-observation-phases/v1",
+        "scope": "actual collector components with the installed owner's normalized pure claims; not complete Workbench admission",
+        "script_input_bound": 1024,
+        "source_revision": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe"
+      }
+    ],
+    "windows": [
+      {
+        "canonical_record_bytes": 397189,
+        "canonical_record_sha256": "e4d13b67f0a6a098a1e29bb6b8539c5306d6b7a94fcb427c3741c3c9652a050c",
+        "checks": 25,
+        "completed": true,
+        "failures": 0,
+        "godot": "4.7-stable (official)",
+        "historical_native_only_fixture_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "manifest": {
+          "declared_script_count": 1102,
+          "observed_script_count": 1024,
+          "path": "res://addons/cybersand_native/runtime-provenance.json",
+          "script_status": "capacity_refused",
+          "sha256": "d3ae9e5e8d58c40833b305be7475469d5cd4b64be8bdbb4d86b5d791d004d137",
+          "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+          "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f"
+        },
+        "native_receipt_canonical_sha256": "4622a5782b0ba345ab587098ee93087f0ad7466c0eb746232059243a33c1d7b5",
+        "phases": [
+          {
+            "duration_usec": 8910,
+            "phase": "fresh_native_path_file",
+            "sample": 0
+          },
+          {
+            "duration_usec": 375,
+            "phase": "extension_config_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 5584,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 341062,
+            "phase": "actual_resource_script_observations",
+            "sample": 0
+          },
+          {
+            "duration_usec": 803,
+            "phase": "historical_native_only_script_scope",
+            "sample": 0
+          },
+          {
+            "duration_usec": 358656,
+            "phase": "actual_full_collect",
+            "sample": 0
+          },
+          {
+            "duration_usec": 1770,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 0
+          },
+          {
+            "duration_usec": 7729,
+            "phase": "canonical_json_and_utf8",
+            "sample": 0
+          },
+          {
+            "duration_usec": 2380,
+            "phase": "canonical_record_sha256",
+            "sample": 0
+          },
+          {
+            "duration_usec": 2748,
+            "phase": "recursive_freeze",
+            "sample": 0
+          },
+          {
+            "duration_usec": 8903,
+            "phase": "fresh_native_path_file",
+            "sample": 1
+          },
+          {
+            "duration_usec": 401,
+            "phase": "extension_config_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 5528,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 325943,
+            "phase": "actual_resource_script_observations",
+            "sample": 1
+          },
+          {
+            "duration_usec": 924,
+            "phase": "historical_native_only_script_scope",
+            "sample": 1
+          },
+          {
+            "duration_usec": 380597,
+            "phase": "actual_full_collect",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1850,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 1
+          },
+          {
+            "duration_usec": 7305,
+            "phase": "canonical_json_and_utf8",
+            "sample": 1
+          },
+          {
+            "duration_usec": 2307,
+            "phase": "canonical_record_sha256",
+            "sample": 1
+          },
+          {
+            "duration_usec": 2797,
+            "phase": "recursive_freeze",
+            "sample": 1
+          },
+          {
+            "duration_usec": 9088,
+            "phase": "fresh_native_path_file",
+            "sample": 2
+          },
+          {
+            "duration_usec": 428,
+            "phase": "extension_config_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 5331,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 334390,
+            "phase": "actual_resource_script_observations",
+            "sample": 2
+          },
+          {
+            "duration_usec": 798,
+            "phase": "historical_native_only_script_scope",
+            "sample": 2
+          },
+          {
+            "duration_usec": 353931,
+            "phase": "actual_full_collect",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1753,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 2
+          },
+          {
+            "duration_usec": 7316,
+            "phase": "canonical_json_and_utf8",
+            "sample": 2
+          },
+          {
+            "duration_usec": 2351,
+            "phase": "canonical_record_sha256",
+            "sample": 2
+          },
+          {
+            "duration_usec": 2792,
+            "phase": "recursive_freeze",
+            "sample": 2
+          }
+        ],
+        "physical_state_hash": "1d98b500e5ca39b6",
+        "platform": "Windows",
+        "probe_sha256": "a22279442aa3e6139b63b39a66aaeee2c0c4a20b1ffd6033770323e7a03410ce",
+        "production_collector_sha256": "1e8474ac829328dba992896fbde80be35c359e6f80cdf30fb3fb790e0a0d47f6",
+        "runtime_file": {
+          "api_reported_library_path": "D:/a/cybersand/cybersand/source/godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "current_file_sha256": "9a7601ce1ef38c0a1236fada9bf3c5cd92b52778abf24c4af0e6b568b172e2cf",
+          "current_file_size": 6995968,
+          "detail": "API-reported library path and current file hash; mapped-module and source/publication binding require separate evidence",
+          "mapped_module_binding": "unverified",
+          "observation_source": "godot_library_path_current_file_v1",
+          "schema_version": 1,
+          "status": "path_file_observed"
+        },
+        "schema": "mainline-host-observation-phases/v1",
+        "scope": "actual collector components with the installed owner's normalized pure claims; not complete Workbench admission",
+        "script_input_bound": 1024,
+        "source_revision": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe"
+      },
+      {
+        "canonical_record_bytes": 25351,
+        "canonical_record_sha256": "80ae3d4f8b675a947599660db34f44ebd1a1d5910f1d5600d046481e11d38bdf",
+        "checks": 25,
+        "completed": true,
+        "failures": 0,
+        "godot": "4.7-stable (official)",
+        "historical_native_only_fixture_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "manifest": {
+          "declared_script_count": 0,
+          "observed_script_count": 0,
+          "path": "res://addons/cybersand_native/runtime-provenance.json",
+          "script_status": "not_declared_native_only",
+          "sha256": "e8cf3b0daacf3bec59e26fa87f50c1bf4d314045dd5eb60492dc9a21e7788a65",
+          "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+          "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f"
+        },
+        "native_receipt_canonical_sha256": "4622a5782b0ba345ab587098ee93087f0ad7466c0eb746232059243a33c1d7b5",
+        "phases": [
+          {
+            "duration_usec": 8996,
+            "phase": "fresh_native_path_file",
+            "sample": 0
+          },
+          {
+            "duration_usec": 394,
+            "phase": "extension_config_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 7585,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 1755,
+            "phase": "actual_resource_script_observations",
+            "sample": 0
+          },
+          {
+            "duration_usec": 722,
+            "phase": "historical_native_only_script_scope",
+            "sample": 0
+          },
+          {
+            "duration_usec": 21671,
+            "phase": "actual_full_collect",
+            "sample": 0
+          },
+          {
+            "duration_usec": 149,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 0
+          },
+          {
+            "duration_usec": 437,
+            "phase": "canonical_json_and_utf8",
+            "sample": 0
+          },
+          {
+            "duration_usec": 127,
+            "phase": "canonical_record_sha256",
+            "sample": 0
+          },
+          {
+            "duration_usec": 251,
+            "phase": "recursive_freeze",
+            "sample": 0
+          },
+          {
+            "duration_usec": 8851,
+            "phase": "fresh_native_path_file",
+            "sample": 1
+          },
+          {
+            "duration_usec": 360,
+            "phase": "extension_config_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 7548,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1820,
+            "phase": "actual_resource_script_observations",
+            "sample": 1
+          },
+          {
+            "duration_usec": 707,
+            "phase": "historical_native_only_script_scope",
+            "sample": 1
+          },
+          {
+            "duration_usec": 21700,
+            "phase": "actual_full_collect",
+            "sample": 1
+          },
+          {
+            "duration_usec": 149,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 1
+          },
+          {
+            "duration_usec": 450,
+            "phase": "canonical_json_and_utf8",
+            "sample": 1
+          },
+          {
+            "duration_usec": 135,
+            "phase": "canonical_record_sha256",
+            "sample": 1
+          },
+          {
+            "duration_usec": 240,
+            "phase": "recursive_freeze",
+            "sample": 1
+          },
+          {
+            "duration_usec": 8922,
+            "phase": "fresh_native_path_file",
+            "sample": 2
+          },
+          {
+            "duration_usec": 381,
+            "phase": "extension_config_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 7501,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1824,
+            "phase": "actual_resource_script_observations",
+            "sample": 2
+          },
+          {
+            "duration_usec": 702,
+            "phase": "historical_native_only_script_scope",
+            "sample": 2
+          },
+          {
+            "duration_usec": 21504,
+            "phase": "actual_full_collect",
+            "sample": 2
+          },
+          {
+            "duration_usec": 139,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 2
+          },
+          {
+            "duration_usec": 459,
+            "phase": "canonical_json_and_utf8",
+            "sample": 2
+          },
+          {
+            "duration_usec": 124,
+            "phase": "canonical_record_sha256",
+            "sample": 2
+          },
+          {
+            "duration_usec": 258,
+            "phase": "recursive_freeze",
+            "sample": 2
+          }
+        ],
+        "physical_state_hash": "1d98b500e5ca39b6",
+        "platform": "Windows",
+        "probe_sha256": "a22279442aa3e6139b63b39a66aaeee2c0c4a20b1ffd6033770323e7a03410ce",
+        "production_collector_sha256": "1e8474ac829328dba992896fbde80be35c359e6f80cdf30fb3fb790e0a0d47f6",
+        "runtime_file": {
+          "api_reported_library_path": "D:/a/cybersand/cybersand/source/godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "current_file_sha256": "9a7601ce1ef38c0a1236fada9bf3c5cd92b52778abf24c4af0e6b568b172e2cf",
+          "current_file_size": 6995968,
+          "detail": "API-reported library path and current file hash; mapped-module and source/publication binding require separate evidence",
+          "mapped_module_binding": "unverified",
+          "observation_source": "godot_library_path_current_file_v1",
+          "schema_version": 1,
+          "status": "path_file_observed"
+        },
+        "schema": "mainline-host-observation-phases/v1",
+        "scope": "actual collector components with the installed owner's normalized pure claims; not complete Workbench admission",
+        "script_input_bound": 1024,
+        "source_revision": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe"
+      },
+      {
+        "canonical_record_bytes": 25351,
+        "canonical_record_sha256": "80ae3d4f8b675a947599660db34f44ebd1a1d5910f1d5600d046481e11d38bdf",
+        "checks": 25,
+        "completed": true,
+        "failures": 0,
+        "godot": "4.7-stable (official)",
+        "historical_native_only_fixture_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "manifest": {
+          "declared_script_count": 0,
+          "observed_script_count": 0,
+          "path": "res://addons/cybersand_native/runtime-provenance.json",
+          "script_status": "not_declared_native_only",
+          "sha256": "e8cf3b0daacf3bec59e26fa87f50c1bf4d314045dd5eb60492dc9a21e7788a65",
+          "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+          "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f"
+        },
+        "native_receipt_canonical_sha256": "4622a5782b0ba345ab587098ee93087f0ad7466c0eb746232059243a33c1d7b5",
+        "phases": [
+          {
+            "duration_usec": 9036,
+            "phase": "fresh_native_path_file",
+            "sample": 0
+          },
+          {
+            "duration_usec": 367,
+            "phase": "extension_config_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 7866,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 1805,
+            "phase": "actual_resource_script_observations",
+            "sample": 0
+          },
+          {
+            "duration_usec": 706,
+            "phase": "historical_native_only_script_scope",
+            "sample": 0
+          },
+          {
+            "duration_usec": 22133,
+            "phase": "actual_full_collect",
+            "sample": 0
+          },
+          {
+            "duration_usec": 149,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 0
+          },
+          {
+            "duration_usec": 433,
+            "phase": "canonical_json_and_utf8",
+            "sample": 0
+          },
+          {
+            "duration_usec": 146,
+            "phase": "canonical_record_sha256",
+            "sample": 0
+          },
+          {
+            "duration_usec": 255,
+            "phase": "recursive_freeze",
+            "sample": 0
+          },
+          {
+            "duration_usec": 8818,
+            "phase": "fresh_native_path_file",
+            "sample": 1
+          },
+          {
+            "duration_usec": 349,
+            "phase": "extension_config_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 7508,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1847,
+            "phase": "actual_resource_script_observations",
+            "sample": 1
+          },
+          {
+            "duration_usec": 736,
+            "phase": "historical_native_only_script_scope",
+            "sample": 1
+          },
+          {
+            "duration_usec": 21532,
+            "phase": "actual_full_collect",
+            "sample": 1
+          },
+          {
+            "duration_usec": 147,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 1
+          },
+          {
+            "duration_usec": 454,
+            "phase": "canonical_json_and_utf8",
+            "sample": 1
+          },
+          {
+            "duration_usec": 126,
+            "phase": "canonical_record_sha256",
+            "sample": 1
+          },
+          {
+            "duration_usec": 238,
+            "phase": "recursive_freeze",
+            "sample": 1
+          },
+          {
+            "duration_usec": 8737,
+            "phase": "fresh_native_path_file",
+            "sample": 2
+          },
+          {
+            "duration_usec": 365,
+            "phase": "extension_config_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 7614,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1834,
+            "phase": "actual_resource_script_observations",
+            "sample": 2
+          },
+          {
+            "duration_usec": 707,
+            "phase": "historical_native_only_script_scope",
+            "sample": 2
+          },
+          {
+            "duration_usec": 26538,
+            "phase": "actual_full_collect",
+            "sample": 2
+          },
+          {
+            "duration_usec": 144,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 2
+          },
+          {
+            "duration_usec": 463,
+            "phase": "canonical_json_and_utf8",
+            "sample": 2
+          },
+          {
+            "duration_usec": 136,
+            "phase": "canonical_record_sha256",
+            "sample": 2
+          },
+          {
+            "duration_usec": 260,
+            "phase": "recursive_freeze",
+            "sample": 2
+          }
+        ],
+        "physical_state_hash": "1d98b500e5ca39b6",
+        "platform": "Windows",
+        "probe_sha256": "a22279442aa3e6139b63b39a66aaeee2c0c4a20b1ffd6033770323e7a03410ce",
+        "production_collector_sha256": "1e8474ac829328dba992896fbde80be35c359e6f80cdf30fb3fb790e0a0d47f6",
+        "runtime_file": {
+          "api_reported_library_path": "D:/a/cybersand/cybersand/source/godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "current_file_sha256": "9a7601ce1ef38c0a1236fada9bf3c5cd92b52778abf24c4af0e6b568b172e2cf",
+          "current_file_size": 6995968,
+          "detail": "API-reported library path and current file hash; mapped-module and source/publication binding require separate evidence",
+          "mapped_module_binding": "unverified",
+          "observation_source": "godot_library_path_current_file_v1",
+          "schema_version": 1,
+          "status": "path_file_observed"
+        },
+        "schema": "mainline-host-observation-phases/v1",
+        "scope": "actual collector components with the installed owner's normalized pure claims; not complete Workbench admission",
+        "script_input_bound": 1024,
+        "source_revision": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe"
+      },
+      {
+        "canonical_record_bytes": 397189,
+        "canonical_record_sha256": "e4d13b67f0a6a098a1e29bb6b8539c5306d6b7a94fcb427c3741c3c9652a050c",
+        "checks": 25,
+        "completed": true,
+        "failures": 0,
+        "godot": "4.7-stable (official)",
+        "historical_native_only_fixture_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "manifest": {
+          "declared_script_count": 1102,
+          "observed_script_count": 1024,
+          "path": "res://addons/cybersand_native/runtime-provenance.json",
+          "script_status": "capacity_refused",
+          "sha256": "d3ae9e5e8d58c40833b305be7475469d5cd4b64be8bdbb4d86b5d791d004d137",
+          "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+          "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f"
+        },
+        "native_receipt_canonical_sha256": "4622a5782b0ba345ab587098ee93087f0ad7466c0eb746232059243a33c1d7b5",
+        "phases": [
+          {
+            "duration_usec": 8859,
+            "phase": "fresh_native_path_file",
+            "sample": 0
+          },
+          {
+            "duration_usec": 408,
+            "phase": "extension_config_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 5640,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 0
+          },
+          {
+            "duration_usec": 335774,
+            "phase": "actual_resource_script_observations",
+            "sample": 0
+          },
+          {
+            "duration_usec": 838,
+            "phase": "historical_native_only_script_scope",
+            "sample": 0
+          },
+          {
+            "duration_usec": 368366,
+            "phase": "actual_full_collect",
+            "sample": 0
+          },
+          {
+            "duration_usec": 1868,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 0
+          },
+          {
+            "duration_usec": 7852,
+            "phase": "canonical_json_and_utf8",
+            "sample": 0
+          },
+          {
+            "duration_usec": 2354,
+            "phase": "canonical_record_sha256",
+            "sample": 0
+          },
+          {
+            "duration_usec": 2781,
+            "phase": "recursive_freeze",
+            "sample": 0
+          },
+          {
+            "duration_usec": 9040,
+            "phase": "fresh_native_path_file",
+            "sample": 1
+          },
+          {
+            "duration_usec": 391,
+            "phase": "extension_config_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 5621,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 1
+          },
+          {
+            "duration_usec": 337881,
+            "phase": "actual_resource_script_observations",
+            "sample": 1
+          },
+          {
+            "duration_usec": 774,
+            "phase": "historical_native_only_script_scope",
+            "sample": 1
+          },
+          {
+            "duration_usec": 368594,
+            "phase": "actual_full_collect",
+            "sample": 1
+          },
+          {
+            "duration_usec": 1841,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 1
+          },
+          {
+            "duration_usec": 7291,
+            "phase": "canonical_json_and_utf8",
+            "sample": 1
+          },
+          {
+            "duration_usec": 2337,
+            "phase": "canonical_record_sha256",
+            "sample": 1
+          },
+          {
+            "duration_usec": 2821,
+            "phase": "recursive_freeze",
+            "sample": 1
+          },
+          {
+            "duration_usec": 8980,
+            "phase": "fresh_native_path_file",
+            "sample": 2
+          },
+          {
+            "duration_usec": 394,
+            "phase": "extension_config_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 5260,
+            "phase": "manifest_read_parse_and_hash",
+            "sample": 2
+          },
+          {
+            "duration_usec": 339338,
+            "phase": "actual_resource_script_observations",
+            "sample": 2
+          },
+          {
+            "duration_usec": 800,
+            "phase": "historical_native_only_script_scope",
+            "sample": 2
+          },
+          {
+            "duration_usec": 358880,
+            "phase": "actual_full_collect",
+            "sample": 2
+          },
+          {
+            "duration_usec": 1821,
+            "phase": "actual_record_snapshot_copy",
+            "sample": 2
+          },
+          {
+            "duration_usec": 7256,
+            "phase": "canonical_json_and_utf8",
+            "sample": 2
+          },
+          {
+            "duration_usec": 2380,
+            "phase": "canonical_record_sha256",
+            "sample": 2
+          },
+          {
+            "duration_usec": 2945,
+            "phase": "recursive_freeze",
+            "sample": 2
+          }
+        ],
+        "physical_state_hash": "1d98b500e5ca39b6",
+        "platform": "Windows",
+        "probe_sha256": "a22279442aa3e6139b63b39a66aaeee2c0c4a20b1ffd6033770323e7a03410ce",
+        "production_collector_sha256": "1e8474ac829328dba992896fbde80be35c359e6f80cdf30fb3fb790e0a0d47f6",
+        "runtime_file": {
+          "api_reported_library_path": "D:/a/cybersand/cybersand/source/godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "current_file_sha256": "9a7601ce1ef38c0a1236fada9bf3c5cd92b52778abf24c4af0e6b568b172e2cf",
+          "current_file_size": 6995968,
+          "detail": "API-reported library path and current file hash; mapped-module and source/publication binding require separate evidence",
+          "mapped_module_binding": "unverified",
+          "observation_source": "godot_library_path_current_file_v1",
+          "schema_version": 1,
+          "status": "path_file_observed"
+        },
+        "schema": "mainline-host-observation-phases/v1",
+        "scope": "actual collector components with the installed owner's normalized pure claims; not complete Workbench admission",
+        "script_input_bound": 1024,
+        "source_revision": "2d5dc13c718af2070e71b2d0f45b6048cc5414fe"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 15677574683,
+      "name": "mainline-host-manifest-view-linux-732ce352c8404ffc4f0e157c38ebecac5e2bdc9d-47019672711-1",
+      "size_in_bytes": 34439,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15677574683",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15677574683/zip",
+      "expired": false,
+      "created_at": "2026-12-03T02:27:35Z",
+      "expires_at": "2027-03-03T02:26:14Z",
+      "updated_at": "2026-12-03T02:27:35Z",
+      "digest": "sha256:17677efc194589883b7e22b8dc48b2d275cc34d1526056e315f317398511e162",
+      "workflow_run": {
+        "id": 47019672711,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "qualification/mainline-convergence-002-host-view-b",
+        "head_sha": "732ce352c8404ffc4f0e157c38ebecac5e2bdc9d"
+      }
+    },
+    {
+      "id": 15676459796,
+      "name": "mainline-host-manifest-view-windows-732ce352c8404ffc4f0e157c38ebecac5e2bdc9d-47019672711-1",
+      "size_in_bytes": 34399,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676459796",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676459796/zip",
+      "expired": false,
+      "created_at": "2026-12-03T02:28:10Z",
+      "expires_at": "2027-03-03T02:26:14Z",
+      "updated_at": "2026-12-03T02:28:10Z",
+      "digest": "sha256:5ada78581a197f3c5d90ee18a4be6b4342fe7e61ae37a648186c531a3b5879ed",
+      "workflow_run": {
+        "id": 47019672711,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "qualification/mainline-convergence-002-host-view-b",
+        "head_sha": "732ce352c8404ffc4f0e157c38ebecac5e2bdc9d"
+      }
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "scope": "Exact same-host metadata/collector comparison on a21 native bytes. Fresh final-source runtimes, full Workbench admission and owner acceptance remain separately required."
+}
