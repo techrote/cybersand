@@ -58,17 +58,23 @@ or substitute another AMD model while calling it EPYC 7763 evidence.
 
 The private transient dispatch-value experiment is on
 `experiment/material-closure-003-dispatch-value`, evidence head
-`83f1cb50dcae9e4885a733493875860ed5ed824b`; native tested tree alias
+`83f1cb50dcae9e4885a733493875860ed5ed824b`; published commit alias of the locally executed native source
 `1a2bf517de9c411041dd1a1348efbb7d038baa33`. Its 108 local comparisons preserve
 exact state/work, and its 32-process quick witness passes. Mixed tails and
 one-worker throughput loss prevent selection. Earlier full and miss-only
 outline trials retain their botanical tradeoffs and actual host limitations.
 No tested candidate currently closes the original AMD tail requirement.
 
+The earlier outline native source is
+`c6ec40d9608d5dcac75b21d959b0288a495e746f`, with separate evidence head
+`fb54321e89745a6aa2a3eb01d483068be264759b`. Its exact-source and host-screen
+records remain unselected and are not executions of the dispatch-value source.
+
 A correction must preserve demand allocation, zero ordinary certificate payload,
 packed ownership and byte/literal fallback, complete invalidation and native
 material authority. It must retain the substantial active-growth and mature-rest
-ratios in the seven original families. Run corresponding literal/worker/sanitizer
+ratios in completed matched groups; incomplete original groups retain their
+separate scientific requirements. Run corresponding literal/worker/sanitizer
 oracles and memory checks when a changed mechanism creates a concrete risk.
 
 ## Concrete owner scientific decisions
@@ -83,7 +89,7 @@ is inferred from this engineering mission.
 8,294, with no optimization-induced delay demonstrated. All eighteen six-extent
 workloads meet their original budgets; only the two original early-cut candidate
 guards fail. The proposed successor requires 256 consecutive zero-work/zero-active
-updates before the unchanged cut. It cuts before 8,550 and retains 16,384 total
+updates before applying the unchanged cutting operation and geometry. It cuts before 8,550 and retains 16,384 total
 ticks, reducing actual post-mutation updates from 8,193 to 7,835. The owner must
 review both the changed precondition and 358-update shorter recovery horizon.
 A separately approved successor needs explicit registration and applicable timing;

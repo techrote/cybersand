@@ -51,7 +51,7 @@ The complete material lineage is preserved. Later evidence lives on the separate
 lease stays frozen throughout qualification.
 
 Adopted changes integrate the reviewed documentation and raw-before-canonical
-archive-source corrections, complete consumer replay, prepublication documentation
+archive-source corrections, the complete consumer-replay verifier, prepublication documentation
 checks, the full historical-register reducer, a separately identified maturity
 observer, and additive compact packaging with two actual Windows consumer jobs.
 

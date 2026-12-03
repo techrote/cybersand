@@ -1,0 +1,50 @@
+{
+  "schema": "cybersand.material-closure.evidence-transport.v1",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "evidence_branch": "evidence/material-renaissance-admission-closure-003",
+  "hosted_head": "6604ec6646b670d6929ab5d68946bd0e3a51c7eb",
+  "source_tree_unchanged": true,
+  "mappings": [
+    {
+      "local": "a729e0673b53efef43d094f9870d9a718544a344",
+      "hosted": "cf383d1d7ed5794dfd6a6714a4bcfbb8a445ddbb",
+      "tree": "6fd8c179df0e0864a9079ab3f7c841411cf21488",
+      "local_parents": [
+        "55e59e757b973d7684cdae057632cc14b7668f61",
+        "32670a677da28fa47c885f996e73e7925303cfc2"
+      ],
+      "hosted_parents": [
+        "becfa696ff715ab5cac79d7657b3a20f20a38e0e",
+        "32670a677da28fa47c885f996e73e7925303cfc2"
+      ],
+      "local_raw_commit": "tree 6fd8c179df0e0864a9079ab3f7c841411cf21488\nparent 55e59e757b973d7684cdae057632cc14b7668f61\nparent 32670a677da28fa47c885f996e73e7925303cfc2\nauthor Codex <codex@openai.com> 1796296512 +0000\ncommitter Codex <codex@openai.com> 1796296512 +0000\n\nmerge: retain exact final-source late-cut positional recovery and historical attribution limits\n"
+    },
+    {
+      "local": "711f6791310e0ad0de08279857868d8fe7875682",
+      "hosted": "79cdca7d948904ab2190bb6a47b4f851198fc2cc",
+      "tree": "8394d99855a0ba944a38334091c15c5f9c84f15a",
+      "local_parents": [
+        "a729e0673b53efef43d094f9870d9a718544a344",
+        "21d0ebedce408db936416093575f8bb3cb969fba"
+      ],
+      "hosted_parents": [
+        "cf383d1d7ed5794dfd6a6714a4bcfbb8a445ddbb",
+        "21d0ebedce408db936416093575f8bb3cb969fba"
+      ],
+      "local_raw_commit": "tree 8394d99855a0ba944a38334091c15c5f9c84f15a\nparent a729e0673b53efef43d094f9870d9a718544a344\nparent 21d0ebedce408db936416093575f8bb3cb969fba\nauthor Codex <codex@openai.com> 1796297162 +0000\ncommitter Codex <codex@openai.com> 1796297162 +0000\n\nmerge: preserve independent full-register and historical receipt rereads\n"
+    },
+    {
+      "local": "a6679b10c03a4d7e3865a2c1d7fbf6dd05dd874e",
+      "hosted": "6604ec6646b670d6929ab5d68946bd0e3a51c7eb",
+      "tree": "30abbeed50a12f79f5c669d09d3962b8f18b3d60",
+      "local_parents": [
+        "711f6791310e0ad0de08279857868d8fe7875682"
+      ],
+      "hosted_parents": [
+        "79cdca7d948904ab2190bb6a47b4f851198fc2cc"
+      ],
+      "local_raw_commit": "tree 30abbeed50a12f79f5c669d09d3962b8f18b3d60\nparent 711f6791310e0ad0de08279857868d8fe7875682\nauthor Codex <codex@openai.com> 1796297256 +0000\ncommitter Codex <codex@openai.com> 1796297256 +0000\n\ndocs(materials): consolidate exact-source admission findings and integration decisions\n"
+    }
+  ],
+  "tree_identity_scope": "Each public evidence commit has the complete tree of its mapped local commit. The evidence branch tree differs from the frozen principal tree; the principal source itself remains unchanged."
+}
