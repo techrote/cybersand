@@ -1,0 +1,13 @@
+{
+  "archive": "evidence.tar.gz",
+  "archive_bytes": 1823940,
+  "archive_sha256": "3abf20393062ff6d9a88f6e56ab068a196d74a9dd7d5f2d245f2baf35bf6959c",
+  "every_reconstructed_file_compared_literally_to_original": true,
+  "manifest_sha256": "5d7ef2b2686b8b51898f49f3c74591a9d76e7f78ded3ac14d8ed84a4baf58e6d",
+  "reconstructed_bytes": 4921634,
+  "reconstructed_files": 209,
+  "scope": "Lossless exact evidence custody; no additional native execution or performance claim",
+  "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "passed",
+  "unique_payloads": 108
+}
