@@ -13,7 +13,10 @@ acceptance. The selected Godot/addon/core versions and runtime libraries remain
 unchanged.
 
 The [machine-readable summary](../../../tools/rapier_mechanical_consumers/evidence/selected-baseline-linux-20261203.json)
-binds the [original evidence capsule](../../../tools/rapier_mechanical_consumers/evidence/selected-baseline-linux-20261203.zip).
+binds the retained original evidence capsule, `selected-baseline-linux-20261203.zip`.
+Original logs and archives are retained as campaign outputs outside the source
+tree; the cumulative hosted campaign supplies the independently downloadable
+successor receipts. This local capsule is not a hosted qualification result.
 The capsule contains 553 original files, including every process receipt,
 stdout/stderr log, physical result and timing sample; its member inventory records
 each original byte size and SHA-256. Archive size is 1,361,867 bytes and SHA-256 is

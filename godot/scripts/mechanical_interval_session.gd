@@ -227,6 +227,10 @@ func advance_segment() -> Dictionary:
 	_publication["native_tick_completed"] = false
 	var observation: Dictionary = super.observe()
 	var payload: Dictionary = _native_segment_payload(observation)
+	# Consumer translation is an extension boundary. A host may retire or
+	# replace its World there; consumed time survives but its lease does not.
+	if not _initialized or not _native_is_current():
+		return _interval_quarantine("native_binding_changed_after_consumption")
 	if (not _exact_keys(payload, ["poses", "workbench_sample"])
 			or typeof(payload.poses) != TYPE_ARRAY or typeof(payload.workbench_sample) != TYPE_DICTIONARY):
 		return _interval_quarantine("native_payload_after_consumption")
