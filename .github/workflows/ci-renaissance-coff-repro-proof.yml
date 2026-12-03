@@ -1,0 +1,57 @@
+name: CI Renaissance pinned COFF reproducibility option probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qualification/ci-renaissance-coff-repro-proof-001]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-renaissance-coff-repro-proof-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  CYBERSAND_CI_WATCHDOG_SCALE: "1"
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+
+jobs:
+  tiny-probe:
+    name: Pinned Windows object and linked-fixture option probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact probe source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Prove original-byte and negative-result sensitivity
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 tools/ci/test_coff_reproducibility_probe.py
+
+      - name: Acquire exact routine LLVM-MinGW archive
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)" curl --fail --location --retry 3 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          test -x "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++"
+
+      - name: Execute fixed tiny control and reproducible fixture population
+        env:
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+        run: |
+          python3 tools/ci/coff_reproducibility_probe.py --expected-source "$GITHUB_SHA" --toolchain-archive "$RUNNER_TEMP/llvm-mingw.tar.xz" --output-dir build/coff-repro-proof
+
+      - name: Retain all original objects, archives, DLLs, commands and outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: coff-repro-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/coff-repro-proof/
+          if-no-files-found: warn
+          retention-days: 90

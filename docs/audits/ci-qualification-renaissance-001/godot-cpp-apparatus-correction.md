@@ -1,6 +1,6 @@
 # Pinned godot-cpp archive apparatus correction
 
-Disposition: **SAFETY GO for the experiment apparatus, subject to independent source review; Windows dependency performance remains NOT RUN on corrected source until the separately registered proof completes.** Routine SCons remains at two jobs. This correction is experiment-only.
+Disposition: **SAFETY GO for the independently reviewed experiment apparatus; Windows dependency performance remains PERFORMANCE HOLD.** The subsequent corrected-source execution passed the actual archive-format control and retained all four libraries, but their full-byte equality gate failed. See the [original-byte diagnosis and retained failed result](windows-dependency-reproducibility.md). Routine Windows SCons remains at two jobs. This correction is experiment-only; the registration and pre-execution validation below retain their original scope.
 
 ## Original refusal retained
 

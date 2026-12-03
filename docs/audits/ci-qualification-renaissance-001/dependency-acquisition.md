@@ -85,3 +85,59 @@ No shared import artifact, partial source staging or additional acquisition cach
 is introduced here. The fresh godot-cpp two/four-job experiment instead targets
 the substantially larger compilation stage with original source, archive contents
 and all qualification obligations preserved.
+
+
+## Actual Linux dependency parallelism result
+
+The Linux worker of [run 47000118979](https://github.com/techrote/cybersand/actions/runs/47000118979)
+completed the registered fresh-source `2, 4, 4, 2` population on one four-CPU
+AMD EPYC 9V74 Ubuntu 24.04 worker. Exact execution source is
+`ac41be10a748c51001e69922f3ef9ceeadef7990`, tree
+`b3afbbf864c9db21db1265e1068310405809ed07`. The godot-cpp source pin, GCC 13.3,
+binutils identities, SCons 4.10.1, build mode and flags remained identical.
+
+| Observation | Two jobs | Four jobs |
+|---|---:|---:|
+| Original build observations | 341.1953 s; 347.8277 s | 265.0164 s; 265.4261 s |
+| Mean dependency build wall time | 344.5115 s | 265.2213 s |
+| Mean waited-child CPU | 678.0813 s | 975.2905 s |
+| Maximum sampled descendant RSS sum | 483,168,256 bytes | 739,332,096 bytes |
+| Minimum sampled host memory available | 15,031,640,064 bytes | 14,915,772,416 bytes |
+| Maximum sampled `cc1plus` count | 2 | 4 |
+
+The observed dependency stage is **23.0153% shorter**, saving 79.2903 seconds or
+**1.32150 unweighted runner-minutes per build**. Waited-child CPU increases
+**43.8309%**. The four-job setting therefore reduces occupied VM time while
+performing more measured child CPU work on this host. Per-translation-unit CPU
+was not recorded; no unsupported attribution to frequency, contention or helper
+overhead is made. This is one worker with two observations per setting, with fresh
+build roots and unchanged OS cache state, not a multi-host statistical estimate.
+
+All four original inventories are equal: 1,089 object paths, 1,089 archive members
+and 2,135 generated-input hashes. The retained 84,962,728-byte archive has SHA-256
+`bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666`.
+Every retained member's bytes and duplicate-name multiplicity were independently
+verified against the original object hashes. The complete original ZIP contains
+27 members, SHA-256
+`09b3de2cb2569ac4b6ee298ad5901b17a4395f1c088edfca80744ef070141994`.
+Readback also authenticates eight raw logs, 267 registered source-file hashes,
+source/run/attempt envelopes, original process outcomes and all memory samples.
+Full values and limitations are in
+[linux-hosted-godot-cpp-comparison.json](linux-hosted-godot-cpp-comparison.json).
+Generated source bytes were not separately retained, so their independent
+comparison is between the four original path/hash inventories.
+
+This is a demonstrated **PERFORMANCE GO within the observed Linux dependency
+build experiment**. Production admission remains **HOLD** pending operating-policy
+review and cumulative exact-source qualification. Routine SCons remains at two
+jobs; no owner-wide runner or billing claim is made. Four compiler processes
+inside one VM do not consume four hosted job slots. The sampled RSS sum is not a
+physical-memory peak and should not be used as one.
+
+The overall original workflow remains failed because its Windows archive
+apparatus refused the first completed build. That is preserved as
+[an independent invalid-apparatus result](godot-cpp-apparatus-correction.md).
+The corrected Windows-only experiment retains the same four-arm population and
+adds actual pinned-archiver admission before expensive compilation. Successful
+Linux work is not repeated. Neither result qualifies application behaviour or
+establishes a full GDExtension/Native required-result turnaround improvement.
