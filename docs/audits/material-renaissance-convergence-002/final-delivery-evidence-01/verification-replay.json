@@ -1,0 +1,37 @@
+{
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "run_id": 47004333542,
+  "run_attempt": 1,
+  "archives": [
+    {
+      "artifact_id": 15671616836,
+      "name": "windows-build",
+      "bytes": 11430645,
+      "sha256": "d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5"
+    },
+    {
+      "artifact_id": 15671474633,
+      "name": "linux-build",
+      "bytes": 2328295,
+      "sha256": "95e15ea91ccb843a5d3a30a6b4dd45925ad74e5039728d3b6e8e2f5e3d4b4595"
+    },
+    {
+      "artifact_id": 15673601289,
+      "name": "linux-legacy",
+      "bytes": 6386337,
+      "sha256": "b9ae5fe35ad90e62fb00f8751aeca8aacf658a91c4c9e91c0a7c59bf383621d0"
+    }
+  ],
+  "native_sha256": {
+    "windows": "0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc",
+    "linux": "2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56"
+  },
+  "legacy_status": "passed",
+  "legacy_scenes": 10,
+  "legacy_captures": 20,
+  "legacy_checks": 1084,
+  "target_execution_repeated": false,
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD"
+}

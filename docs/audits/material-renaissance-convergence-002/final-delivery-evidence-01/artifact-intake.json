@@ -1,0 +1,37 @@
+{
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "run_id": 47004333542,
+  "run_attempt": 1,
+  "artifacts": [
+    {
+      "id": 15671616836,
+      "name": "windows-build",
+      "size": 11430645,
+      "sha": "d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5",
+      "members": 24,
+      "expanded_bytes": 35493333,
+      "archive": "/workspace/scratch/03c50fbb00ef/material-delivery-002/6571/windows-build.zip",
+      "directory": "/tmp/cybersand-mrc002/delivery-validation/final-6571-windows-build"
+    },
+    {
+      "id": 15671474633,
+      "name": "linux-build",
+      "size": 2328295,
+      "sha": "95e15ea91ccb843a5d3a30a6b4dd45925ad74e5039728d3b6e8e2f5e3d4b4595",
+      "members": 7,
+      "expanded_bytes": 6220593,
+      "archive": "/workspace/scratch/03c50fbb00ef/material-delivery-002/6571/linux-build.zip",
+      "directory": "/tmp/cybersand-mrc002/delivery-validation/final-6571-linux-build"
+    },
+    {
+      "id": 15673601289,
+      "name": "linux-legacy",
+      "size": 6386337,
+      "sha": "b9ae5fe35ad90e62fb00f8751aeca8aacf658a91c4c9e91c0a7c59bf383621d0",
+      "members": 44,
+      "expanded_bytes": 8854624,
+      "archive": "/workspace/scratch/03c50fbb00ef/material-delivery-002/6571/linux-legacy.zip",
+      "directory": "/tmp/cybersand-mrc002/delivery-validation/final-6571-linux-legacy"
+    }
+  ]
+}
