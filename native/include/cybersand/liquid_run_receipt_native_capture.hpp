@@ -38,6 +38,40 @@ inline Digest capture_native_payload(const World& world, const SetupDescriptor& 
     return out.finish();
 }
 
+// The fresh builder already owns the immutable canonical tuple count. Use it
+// only for the byte-stream header: every actual stored domain cell is still
+// inspected, and the independently observed count must agree. The builder
+// additionally compares this actual digest with the immutable payload digest.
+// No caller-supplied count or sparse expected-coordinate readback is admitted.
+inline Digest capture_prepared_native_payload(const World& world,
+                                              const normalization::PreparedSetup& prepared) {
+    const auto& setup = prepared.setup_descriptor();
+    validate_setup_descriptor(setup);
+    if (world.has_failed() || world.tick_index() != world.completed_tick_index())
+        throw std::invalid_argument("native receipt capture requires a healthy completed boundary");
+    const auto& config = world.config();
+    const auto& d = setup.domain;
+    std::vector<World::StoredCellValue> row(d.width);
+    const auto expected_count = static_cast<std::uint64_t>(prepared.final_cells().size());
+    normalization::detail::PayloadHashWriter out(config.water_experiment_policy.mass_bits(),
+        config.ambient_temperature, d, expected_count);
+    std::uint64_t actual_count = 0;
+    for (std::uint32_t dy = 0; dy < d.height; ++dy) {
+        const auto y = d.y + dy;
+        world.copy_stored_cells({d.x, y, static_cast<std::int64_t>(d.width), 1}, row);
+        for (std::uint32_t dx = 0; dx < d.width; ++dx) {
+            const auto& value = row[dx];
+            if (value.material != Material::Empty || value.temperature != config.ambient_temperature) {
+                ++actual_count;
+                out.cell(d.x + dx, y, value.material, value.state_a, value.state_b, value.temperature);
+            }
+        }
+    }
+    if (actual_count != expected_count)
+        throw std::logic_error("prepared World canonical cell count differs from immutable setup");
+    return out.finish();
+}
+
 inline NativeFacts capture_native_facts(const World& world, const SetupDescriptor& setup) {
     NativeFactValues value;
     value.prepared_native_payload = capture_native_payload(world, setup);

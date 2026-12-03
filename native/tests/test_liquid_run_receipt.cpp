@@ -114,6 +114,73 @@ void prepared_world_transactions() {
     }
     expect(live->physical_state_hash()==retained_hash,"prepared candidate work changed retained live World");
 }
+void prepared_payload_full_scan_guards() {
+    normalization::FinalSetupInput input;
+    input.setup = descriptor();
+    input.cells = {{1,1,Material::Water,255,0,200}, {2,1,Material::Sand,17,23,444},
+                   {7,7,Material::Empty,0,0,-99}, {0,0,Material::Empty,0,0,200}};
+    auto normalized = boxed(normalization::PreparedSetup::prepare(input,
+        normalization::WaterQuantityRegime::Fractional, normalization::NormalizationOptIn::None));
+    expect(std::holds_alternative<normalization::PreparedSetup>(*normalized), "capture guard setup refused");
+    const auto& prepared = std::get<normalization::PreparedSetup>(*normalized);
+    expect(prepared.final_cells().size() == 3, "capture guard canonical count fixture is wrong");
+    auto config = std::make_unique<WorldConfig>();
+    const auto fresh = [&] {
+        auto result = boxed(PreparedWorldBuilder::prepare(*config, input,
+            normalization::NormalizationOptIn::None));
+        expect(std::holds_alternative<PreparedWorld>(*result), "capture guard World construction refused");
+        return std::get<PreparedWorld>(*result).take_world();
+    };
+    auto reference = fresh();
+    expect(capture_prepared_native_payload(*reference, prepared) == prepared.native_payload_hash() &&
+           capture_prepared_native_payload(*reference, prepared) == capture_native_payload(*reference, input.setup),
+           "single-pass payload differs from immutable bytes or independent two-pass capture");
+    const auto count_refuses = [&](auto mutate) {
+        auto world = fresh(); mutate(*world);
+        bool rejected = false;
+        try { (void)capture_prepared_native_payload(*world, prepared); }
+        catch (const std::logic_error& error) {
+            rejected = std::string_view(error.what()) ==
+                "prepared World canonical cell count differs from immutable setup";
+        }
+        expect(rejected, "single-pass payload accepted a missing or extra canonical cell");
+    };
+    count_refuses([](World& world) { world.set(6,6,Material::Wall); });
+    count_refuses([](World& world) { world.set(1,1,Material::Empty); });
+    count_refuses([](World& world) { world.set_temperature(0,0,201); });
+    count_refuses([](World& world) { world.set_temperature(7,7,200); });
+    const auto digest_rejects = [&](auto mutate) {
+        auto world = fresh(); mutate(*world);
+        const auto actual = capture_prepared_native_payload(*world, prepared);
+        expect(actual == capture_native_payload(*world, input.setup),
+               "single-pass changed payload differs from independent two-pass capture");
+        expect(actual != prepared.native_payload_hash(),
+               "prepared digest guard accepted changed actual cells with equal canonical count");
+    };
+    digest_rejects([](World& world) { (void)world.set_cell_state(2,1,Material::Sand,18,23); });
+    digest_rejects([](World& world) { world.set_temperature(2,1,445); });
+    digest_rejects([](World& world) { world.set(2,1,Material::Stone); });
+    digest_rejects([](World& world) {
+        world.set(1,1,Material::Empty); world.set(6,6,Material::Water);
+    });
+    reference->configure_transient_obstacles({0,0,8,8});
+    (void)reference->set_transient_obstacle(2,1,1);
+    expect(capture_prepared_native_payload(*reference, prepared) == prepared.native_payload_hash(),
+           "single-pass capture inspected visible mask state instead of stored authority");
+    input.cells.clear();
+    auto empty_setup = boxed(normalization::PreparedSetup::prepare(input,
+        normalization::WaterQuantityRegime::Fractional, normalization::NormalizationOptIn::None));
+    expect(std::holds_alternative<normalization::PreparedSetup>(*empty_setup), "empty capture setup refused");
+    const auto& empty = std::get<normalization::PreparedSetup>(*empty_setup);
+    auto empty_result = boxed(PreparedWorldBuilder::prepare(*config, input,
+        normalization::NormalizationOptIn::None));
+    expect(std::holds_alternative<PreparedWorld>(*empty_result), "empty capture World construction refused");
+    auto empty_world = std::get<PreparedWorld>(*empty_result).take_world();
+    expect(capture_prepared_native_payload(*empty_world, empty) == empty.native_payload_hash() &&
+           capture_prepared_native_payload(*empty_world, empty) == capture_native_payload(*empty_world, input.setup),
+           "single-pass empty payload differs");
+}
+
 }
 void test_liquid_run_receipt_native_identity() {
     assertions = 0;
@@ -248,5 +315,6 @@ void test_liquid_run_receipt_native_identity() {
                       again.canonical_bytes().begin(),again.canonical_bytes().end()),
            "failed attempts changed the applied receipt");
     prepared_world_transactions();
+    prepared_payload_full_scan_guards();
     std::cout << assertions << " receipt assertions passed; host fields remain explicitly qualified\n";
 }
