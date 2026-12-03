@@ -1,6 +1,27 @@
 extends SceneTree
 ## Actual Control behavior and bounded projections, without provider or World.
 const Workspace = preload("res://scripts/art_collaboration_workspace.gd")
+const Session = preload("res://scripts/art_collaboration_session.gd")
+
+class TerminalProvider extends RefCounted:
+	var active := false
+	var events: Array = []
+	func log_event(kind: String, value: Variant) -> void: events.append({"kind":kind,"value":value})
+
+class TerminalExecutor extends RefCounted:
+	var active := false
+	var result: Dictionary = {}
+
+class TerminalOwner extends Window:
+	var provider := TerminalProvider.new()
+	var executor := TerminalExecutor.new()
+	var wb: Control
+	var remaining_turns := 0
+	var waiting_until_ms := 0
+	var capturing := false
+	var log_draw := false
+	func conversation_apply_pending() -> bool: return false
+	func remember_turn(_role: String, _text: String) -> void: pass
 var view
 var window: Window
 var checks := 0
@@ -53,6 +74,8 @@ func run() -> void:
 	window.popup_centered()
 	for i: int in 3: await process_frame
 	check(requests.is_empty() and approvals == 0, "opening collaboration is inert")
+	check(view._workflow_mode == "guided" and view.mode.selected == 1, "Guided opens with construction intent and separate approvals")
+	view.set_workflow_mode("structured")
 	check(view.mode.item_count == 4, "four conversational intents share one prompt")
 	check(view.tabs.get_tab_count() == 4, "one workspace has conversation, brief, proposal and context")
 	check(view.stop_button.disabled, "idle Stop is disabled")
@@ -85,7 +108,7 @@ func run() -> void:
 	check(view.prompt.intercept_paste.call("x".repeat(5000),0,false,false),
 		"large prompt paste is refused before widget shaping")
 	check(view.prompt.text == "Suggest a repair.", "refused paste keeps complete earlier prompt")
-	view.set_context_inspection({"digest":"fixture-context-a","inspector":{"included":["native 128x128"],
+	view.set_context_inspection({"digest":"fixture-context-a","review_requested":true,"inspector":{"included":["native 128x128"],
 		"omitted":["image"],"provenance":"actual native material capture","bytes":1234}})
 	view.authorize.button_pressed = true
 	view.send_button.pressed.emit()
@@ -93,6 +116,7 @@ func run() -> void:
 	check(requests[0].context.external_authorized, "request captures explicit disclosure authorization")
 	check(requests[0].context.inspected_digest == "fixture-context-a", "authorization binds inspected digest")
 	check(not view.authorize.button_pressed, "authorization is consumed after Send")
+	check(view.send_button.text == "Review context", "consumed disclosure returns to an explicit review action")
 	check(approvals == 0, "discussion does not request native approval")
 	check(accepted == briefs[0], "rendering and sending do not mutate accepted brief")
 
@@ -126,7 +150,7 @@ func run() -> void:
 	check(copied_cells == [17.0,31.0,58.0], "complete context copy retains exact native cell coordinates and material values")
 	check(view._context_full_text.contains("Copy context") and not view._context_full_text.contains("complete-admitted-context"), "bounded readable summary accurately discloses omitted nested detail")
 	var full_context := "native-context ".repeat(1000)
-	view.set_context_inspection({"digest":"fixture-context-b","inspector":{"detail":full_context}})
+	view.set_context_inspection({"digest":"fixture-context-b","review_requested":true,"inspector":{"detail":full_context}})
 	check(view.context_text.text.length() <= 4096, "context view shapes at most 4096 characters")
 	var first_context: String = view.context_text.text
 	view.context_next.pressed.emit()
@@ -153,15 +177,21 @@ func run() -> void:
 	check(JSON.parse_string(view._proposal_json) == earlier.proposal, "Copy follows the displayed historical revision")
 	view.set_request_state({"message":"Idle","busy":false})
 	check(view.approve_button.disabled, "historical revision remains unapprovable after status refresh")
+	view.set_proposal(proposal,[{"label":"Revision 1","snapshot":earlier}])
+	check(view.revision_history.selected == 1 and view.proposal_title.text == "Earlier room proposal", "proposal publication preserves the inspected historical revision")
 	view.approve_button.pressed.emit()
 	check(approvals == 0, "historical approval handler is fenced")
 	view.revision_history.select(0)
 	view.revision_history.item_selected.emit(0)
 	check(JSON.parse_string(view._proposal_json) == proposal.proposal, "returning to current revision restores its typed Copy payload")
+	view.stages.select(1)
+	view.stages.item_selected.emit(1)
+	view.set_proposal(proposal,[{"label":"Revision 1","snapshot":earlier}])
+	check(view.stages.get_selected_items() == PackedInt32Array([1]) and view._selected_stage_id == "detail", "status publication preserves selected stage and its detail")
 	view.approve_button.pressed.emit()
 	check(approvals == 1, "current stage approval is explicit")
 	view.revise_button.pressed.emit()
-	check(view.mode.selected == 2 and view.send_button.text == "Develop proposal", "Revise uses same conversational prompt")
+	check(view.mode.selected == 2 and view.send_button.text == "Approve and send", "Revise uses same prompt and explicit reviewed send action")
 	check(requests.size() == 1, "Revise never automatically dispatches")
 	view.set_receipt({"status":"partial","changed":4096,"reason":"Human Stop"})
 	check(view.notice.text.contains("partial") and view.notice.text.contains("4096"), "partial receipt reports observed prefix")
@@ -221,8 +251,57 @@ func run() -> void:
 		await RenderingServer.frame_post_draw
 		check(root.get_texture().get_image().save_png(evidence.path_join("art-collaborative-ui.png")) == OK,
 			"displayed workspace framebuffer retained")
+	_terminal_phase_contracts()
 	window.queue_free()
 	await process_frame
 	print("ART_COLLABORATION_UI_RESULT ",JSON.stringify({"checks":checks,"failures":failures,
 		"display":DisplayServer.get_name(),"requests":requests.size(),"approvals":approvals}))
 	quit(0 if failures.is_empty() else 1)
+
+func _terminal_phase_contracts() -> void:
+	# Synthetic reported receipts exercise presentation only. Actual cancelled
+	# native-prefix custody is separately asserted in the retained native suite.
+	var owner := TerminalOwner.new()
+	root.add_child(owner)
+	var session := Session.new()
+	session.panel = owner
+	session.view = view
+	session.generation = 11
+	session.compiled = {"ok":true,"proposal_digest":"terminal-fixture","requires_resolution":false,
+		"proposal":{"title":"Synthetic terminal-state receipt"},"stages":[{"id":"stage","title":"Fixture stage"}]}
+	for item: Array in [["failure","failed"],["cancelled","cancelled"]]:
+		session._provider_id = 7
+		session.workflow_state = "awaiting_response"
+		session._response(7,"",{"state":item[0]},"Fixture transport outcome",11)
+		check(session.workflow_state==item[1] and not session.busy(),"provider "+item[0]+" leaves an explicit terminal phase")
+		check(view.workflow_label.text.begins_with("Failed" if item[1]=="failed" else "Cancelled"),"provider terminal heading is visible")
+	for item: Array in [["partial",3,"execution","failed"],["partial",3,"cancelled","cancelled"],["refused",0,"execution","refused"]]:
+		session.receipts.clear()
+		session.workflow_state = item[2]
+		session.running_batch = 1
+		session.stale = false
+		owner.executor.result = {"status":item[0],"checked":4,"changed":item[1],"excluded":0,"refused":0,"reason":"Synthetic terminal receipt"}
+		session._stage_finished()
+		check(session.workflow_state==item[3],"native reported "+item[0]+" from "+item[2]+" is classified "+item[3])
+		check(session.receipts.size()==1 and session.receipts[0].changed==item[1] and not session.receipts[0].verified,"terminal phase preserves exact acknowledged prefix without verification")
+	var policy := {"extent":Vector2i(8,8),"region":Rect2i(0,0,8,8),"allowed":[58]}
+	for item: Array in [["refused","refused"],["cancelled","cancelled"],["completed","failed"]]:
+		session.workflow_state = "preparing_context"
+		session.capture_id = 9
+		session._capture_finished({"status":item[0]},11,"inspection",policy)
+		check(session.workflow_state==item[1] and session.capture_id<0,"capture "+item[0]+" cannot leave Preparing context heading")
+	session.receipts.clear()
+	session.workflow_state = "verification"
+	session.pending_stage_receipt = {"stage":"stage","status":"completed","changed":25}
+	session._capture_finished({"status":"refused"},11,"verify",policy)
+	check(session.workflow_state=="failed" and session.receipts[0].changed==25 and not session.receipts[0].verified,"failed readback retains completed native receipt and explicit Failed phase")
+	session.receipts.clear()
+	session.workflow_state = "verification"
+	session.pending_stage_receipt = {"stage":"stage","status":"completed","changed":25}
+	session.preview_result = {"stages":[{"after_materials_sha256":"expected","predicted_changed":25}]}
+	session.context = {"source":{"generation":1},"inspector":{"materials_sha256":"different"}}
+	session._finish_stage_verification()
+	check(session.workflow_state=="failed" and session.stage_index==0 and session.stale,"readback mismatch is Failed and cannot advance its stage")
+	check(session.receipts.size()==1 and session.receipts[0].changed==25 and not session.receipts[0].verified,"readback mismatch preserves actual acknowledged result")
+	check(view.workflow_label.text.begins_with("Failed") and view.approve_button.disabled,"failed native verification displays its terminal heading and disabled approval")
+	owner.queue_free()

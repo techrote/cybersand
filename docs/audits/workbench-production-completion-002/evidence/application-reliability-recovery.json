@@ -1,0 +1,157 @@
+{
+  "schema": "workbench-production-002-specialist-a-recovery-ledger-v1",
+  "scope": "Previously executed Specialist A replays and local witness observations recovered after executor unavailability; no re-execution is claimed.",
+  "previous_local_evidence_commit": "0cb3f7fbd",
+  "previous_local_patch": "/workspace/scratch/7e85c0ebf12a/evidence-a/recovered-q2-b-qualification.patch",
+  "executor_available": false,
+  "q2": {
+    "run_id": 47002546392,
+    "attempt": 1,
+    "source": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+    "tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def",
+    "linux": {
+      "artifact": 15671797401,
+      "bytes": 28396105,
+      "sha256": "097b2f7a21a03962d32e77f834ac22a3d57208be5752b81b66b4a231fad4abe6",
+      "a": {
+        "authored": 13,
+        "helper": 162,
+        "profiles": 16,
+        "regressions": 9,
+        "receipt_sha256": "ac54a3c622fa943bc708c791412c20be8227bb4fed48da6b58cab0a3c2df3d4d"
+      },
+      "b": {
+        "displayed_cases": 21,
+        "payloads": 80,
+        "commands": 141,
+        "receipt_sha256": "daf6f1f5a6bbd417d24c3c56af566c36cb67056662e0feae253daf0f08d9c4be"
+      },
+      "original_replay": "passed before executor outage"
+    },
+    "windows": {
+      "artifact": 15674061507,
+      "bytes": 35868164,
+      "sha256": "0e9e6f54b8e6cceae04895176e1b5181781055e08ffa3e5c4c6c05fda9d2de84",
+      "a": {
+        "authored": 10,
+        "helper": 153,
+        "profiles": 12,
+        "regressions": 9,
+        "receipt_sha256": "cc34988a919fb13a3b8bfc2cf88157cfd8d911e96f0b8f5264a239b1c6e5a909"
+      },
+      "b": {
+        "displayed_cases": 21,
+        "payloads": 80,
+        "commands": 141,
+        "receipt_sha256": "f5a91a9f23f35f05cbb45ce304c05b030cddbc6ca04dad057e0ccb0b17b9ed99"
+      },
+      "original_replay": "passed before executor outage",
+      "whole_job": "Source passed; later package refused raw materialized-LFS representation"
+    }
+  },
+  "independent_b": {
+    "source": "da13045e3519c9178bd121c00a998f33a5c6c89b",
+    "tree": "ff251bc8579b6c26b9234ac80b2f6651b05ff301",
+    "run_id": 47002691704,
+    "attempt": 1,
+    "linux": {
+      "job": 143899694212,
+      "artifact": 15670968605,
+      "bytes": 5964594,
+      "sha256": "e0a51d8298dc0fafab7e0f29df2188b65b534301d93166d25d670f682e2f5a97",
+      "passed_cases": 20,
+      "registered_cases": 21,
+      "whole_original_reader": "correctly refuses",
+      "actor": {
+        "natural_exit": 1,
+        "timed_out": false,
+        "process_seconds": 320.720808806,
+        "checks": 92,
+        "failures": 2,
+        "failed_phase": "accepted live paint and independent NPC progression",
+        "phase_elapsed_usec": 300029242,
+        "required_rapier_ticks": 12,
+        "actual_native_ticks": 0,
+        "actual_rapier_ticks": 0,
+        "message": "The workbench body sample was refused. Rebuild or reset the selected setup.",
+        "final_native_tick": 92,
+        "final_rapier_tick": 102,
+        "worker_failed": false,
+        "log_sha256": "8c7b60a889a0cc06add4ef67fed9f2f68ed61bb3b0483e9e8504749f3d2c8979",
+        "original_fixture_sha256": "afc4e6200e95667a996900e878e1622a2ef10784a2d395775058284f121f6bcc",
+        "exact_refused_packet_available": false
+      }
+    },
+    "windows": {
+      "job": 143899694280,
+      "artifact": 15673735815,
+      "bytes": 6044956,
+      "sha256": "0d5beebb0d283f171e56be7348c47fd2eddb8ad37e677f92be3d4ce69a5b500d",
+      "passed_cases": 21,
+      "registered_cases": 21,
+      "independent_original_reader": "passed before executor outage"
+    }
+  },
+  "focused_actor": {
+    "source": "3268316c8e4b971b65d6526596b5a47d53647481",
+    "tree": "f7b4c4934155b24003d18dd02fc16d9dd7d8e849",
+    "dispatcher": "a2869e9a34f6ca48b7c366bf4f9c1ae5768fa6e4",
+    "run_id": 47011445999,
+    "job": 143930056037,
+    "artifact": 15674166863,
+    "bytes": 57931,
+    "sha256": "bd86be608de620b9aba41749848bf42a81facfa78f3b3ffb94fc9b9baab7acd8",
+    "natural_exit": 0,
+    "timed_out": false,
+    "process_seconds": 31.339523332,
+    "checks": 92,
+    "failures": 0,
+    "phases": 6,
+    "final_phase": {
+      "native_ticks": 11,
+      "rapier_ticks": 18,
+      "required_rapier_ticks": 12,
+      "required_native_ticks": 11
+    },
+    "trace": {
+      "events": 1207,
+      "dropped": 0,
+      "capacity": 16384,
+      "preparations": 38,
+      "repeated_preparation_identity": false,
+      "refusal_publications": 0
+    },
+    "whole_b_admission": false,
+    "causal_correction_demonstrated": false
+  },
+  "local_constructed_witness": {
+    "source": "f0f553eb1e3081036d11eedcaa571301b8ce08fa",
+    "tree": "698da26eee7db377b8b8bc7a0fe17ee4d1acc1a3",
+    "audit_commit": "1c1c1e1a6e1849fb1cb4537f2e9ce5ad30cfa689",
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "checks": 16,
+    "failures": 0,
+    "natural_exit": 0,
+    "seconds": 2.569819323998672,
+    "log": {
+      "bytes": 6875,
+      "sha256": "7dcbbef3e71413352128fc5d18e99f00af7652543412f9d76d1026ed65f14ad1"
+    },
+    "receipt": {
+      "bytes": 14593,
+      "sha256": "a1510ed88e0a98aea21b728ae0762bdd6761e0f109f17538994c40afbfec50a3"
+    },
+    "observation": "Actual native sample 2 prepared after native tick 1. Unchanged publication retained response. Ordinary emission changed revision 2 to 3 without tick/sample change. Original publisher retired response and cleared prepared/completed identity; repeated preparation of the unchanged offered sample 2 was refused with a healthy World.",
+    "scope": "Constructed reachable ordering with exclusive unstarted ScriptWorker, not reproduction of hosted scheduling.",
+    "remote_checkpoint_available": false,
+    "durable_patch": "/workspace/scratch/7e85c0ebf12a/evidence-a/coupling-retirement-witness.patch"
+  },
+  "repair_current": {
+    "source": "498cd14a103380f2c7b312a5456ad2258e835aa7",
+    "tree": "99dbeaf17f882574545ed364321ed8d49e527f27",
+    "production_checkpoint": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+    "qualification": "pending paired hosted campaign",
+    "runtime_inputs_changed": false
+  }
+}
