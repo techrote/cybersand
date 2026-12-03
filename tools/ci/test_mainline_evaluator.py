@@ -95,6 +95,11 @@ class IndependentExecutionProtocol(unittest.TestCase):
         self.assertFalse(predecessor.QUALIFY_GRAPHICAL)
         self.assertTrue(package.QUALIFY_GRAPHICAL)
         self.assertTrue(package.REQUIRE_SPACE_PATH)
+        self.assertFalse(predecessor.COMPLETE_COMPLEX_PROCESS_BUDGET)
+        self.assertTrue(package.COMPLETE_COMPLEX_PROCESS_BUDGET)
+        policy = engine.runner.execution_policy
+        self.assertEqual(predecessor.complex_case_seconds(policy), policy.watchdog_seconds("complex_fixture_seconds"))
+        self.assertEqual(package.complex_case_seconds(policy), policy.complex_process_seconds())
         self.assertIsNot(package, predecessor)
 
     def test_complete_protocol_uses_shipped_launchers_from_unrelated_cwd(self):
@@ -106,6 +111,9 @@ class IndependentExecutionProtocol(unittest.TestCase):
         self.assertTrue(report["payload_unchanged"])
         self.assertIn("drawn_frame_sha256", report)
         self.assertEqual(len(self.observed), 7)
+        for row in self.observed:
+            if row["case"].name in {"test_wave_flow", "test_workbench_canvas", "test_workbench_wave", "test_workbench_canvas_graphical"}:
+                self.assertEqual(row["case"].timeout, engine.runner.execution_policy.complex_process_seconds())
         graphical = next(row for row in self.observed if row["case"].name == "test_workbench_canvas_graphical")
         self.assertTrue(graphical["case"].requires_display)
         self.assertIn("--rendering-method", graphical["command"])

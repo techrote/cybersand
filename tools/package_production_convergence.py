@@ -28,6 +28,12 @@ PURPOSE = "Production performance candidate; Draft/HOLD pending explicit owner p
 EXECUTION_SCHEMA = "production-convergence-windows-package-execution-v1"
 QUALIFY_GRAPHICAL = False
 REQUIRE_SPACE_PATH = False
+COMPLETE_COMPLEX_PROCESS_BUDGET = False
+
+
+def complex_case_seconds(policy):
+    return (policy.complex_process_seconds() if COMPLETE_COMPLEX_PROCESS_BUDGET
+            else policy.watchdog_seconds("complex_fixture_seconds"))
 
 
 def sha(path: Path) -> str:
@@ -214,11 +220,11 @@ def qualify(args) -> None:
     cases = [
         runner.Case("import", ("--editor", "--quit"), policy.watchdog_seconds("godot_import_seconds"), 3),
         runner.Case("test_wave_flow", ("--script", "res://tests/test_wave_flow.gd"),
-                    policy.complex_process_seconds(), 60),
+                    complex_case_seconds(policy), 60),
         runner.Case("test_workbench_canvas", ("--script", "res://tests/test_workbench_canvas.gd"),
-                    policy.complex_process_seconds(), 60),
+                    complex_case_seconds(policy), 60),
         runner.Case("test_workbench_wave", ("--script", "res://tests/test_workbench_wave.gd"),
-                    policy.complex_process_seconds(), 60),
+                    complex_case_seconds(policy), 60),
         runner.Case("launcher", (),
                     policy.watchdog_seconds("ordinary_case_seconds"), 10),
     ]
@@ -226,7 +232,7 @@ def qualify(args) -> None:
         graphical = [
             runner.Case("test_workbench_canvas_graphical", ("--rendering-driver", "opengl3_angle",
                         "--script", "res://tests/test_workbench_canvas.gd"),
-                        policy.complex_process_seconds(), 60, requires_display=True),
+                        complex_case_seconds(policy), 60, requires_display=True),
             runner.Case("launcher_graphical", (),
                         policy.watchdog_seconds("ordinary_case_seconds"), 10, requires_display=True),
         ]

@@ -18,6 +18,7 @@ package.PURPOSE = "Cumulative native performance foundation; Draft/HOLD pending 
 package.EXECUTION_SCHEMA = "mainline-convergence-windows-package-execution-v1"
 package.QUALIFY_GRAPHICAL = True
 package.REQUIRE_SPACE_PATH = True
+package.COMPLETE_COMPLEX_PROCESS_BUDGET = True
 
 
 if __name__ == "__main__":
