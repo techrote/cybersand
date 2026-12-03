@@ -236,6 +236,8 @@ jobs:
           call build_windows_msvc.bat > build\mainline-msvc\qualification.log 2>&1
           set "CYBERSAND_MSVC_STATUS=%errorlevel%"
           type build\mainline-msvc\qualification.log
+          if exist build\msvc-native-tests.log copy /y build\msvc-native-tests.log build\mainline-msvc\native-tests.log
+          if exist build\msvc-native-tests.exit-code.txt copy /y build\msvc-native-tests.exit-code.txt build\mainline-msvc\native-tests.exit-code.txt
           if not "%CYBERSAND_MSVC_STATUS%"=="0" exit /b 1
           copy /y build\msvc-native-tests.log build\mainline-msvc\native-tests.log
           if not "%errorlevel%"=="0" exit /b 1
