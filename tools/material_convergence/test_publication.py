@@ -83,7 +83,8 @@ class PublicationGuards(unittest.TestCase):
         self.assertEqual(len(pub.captures.AUDITION_SCENES), 33)
         self.assertEqual(len([name for name in pub.captures.AUDITION_SCENES if name.startswith("megaflora")]), 23)
         self.assertEqual(pub.renaissance.legacy.PRESENTATION_SIZE, (576, 408))
-        self.assertEqual(pub.engine.BRANCH, "integration/material-renaissance-convergence-002")
+        self.assertEqual(pub.engine.BRANCH, pub.BRANCH)
+        self.assertIn(pub.BRANCH, (pub.LEGACY_BRANCH, pub.CLOSURE_BRANCH))
         self.assertIn('BRANCH = "integration/material-renaissance-001"',
                       (pub.ROOT / "tools/material_renaissance/publication.py").read_text())
 

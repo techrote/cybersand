@@ -14,6 +14,15 @@ import re
 BASE_SOURCE = "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
 MISSION = "MEGAFLORA-PERFORMANCE-001"
 CONVERGENCE_MISSION = "MATERIAL-RENAISSANCE-CONVERGENCE-002"
+PERFORMANCE_CLOSURE_MISSION = "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004"
+# Literal rule fragments introduced by the 004 computational boundary. Their
+# admission remains exclusive to that mission; historical scopes stay frozen.
+ORDINARY_DISPATCH_PATHS = frozenset((
+    "native/src/world_pair_reaction.inc",
+    "native/src/world_water_rule.inc",
+    "native/src/world_rule_prelude.inc",
+    "native/src/world_base_kernels.inc",
+))
 ALLOWED_PATHS = frozenset((
     "native/src/world.cpp",
     "native/src/world_megaflora.inc",
@@ -26,19 +35,26 @@ ALLOWED_PATHS = frozenset((
     "native/include/cybersand/megaflora_work_census.hpp",
     "native/include/cybersand/native_work_profile.hpp",
     "native/include/cybersand/botanical_noop_cache.hpp",
-))
+)) | ORDINARY_DISPATCH_PATHS
 ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
                          "native/include/cybersand/native_work_profile.hpp",
-                         "native/include/cybersand/botanical_noop_cache.hpp"))
+                         "native/include/cybersand/botanical_noop_cache.hpp")) | ORDINARY_DISPATCH_PATHS
 # The cumulative programme continues the reviewed chain; it does not reopen
 # the old descriptor, species, Wave, or carrier contracts. New computation
 # paths still require a deliberate, separately reviewed scope change here.
 MISSION_PATHS = {
-    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"},
+    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"} - ORDINARY_DISPATCH_PATHS,
     CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
                                   "native/src/world_megaflora.inc",
                                   "native/include/cybersand/botanical_noop_cache.hpp")),
+    # This mission may refine the World execution boundary and its optional
+    # observer counters. Species/planner, carrier, Wave and cache-representation
+    # inputs remain outside this new scope. Exact committed transitions and
+    # independent final-source execution are still mandatory for every byte.
+    PERFORMANCE_CLOSURE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
+                                         "native/include/cybersand/megaflora_work_census.hpp")) | ORDINARY_DISPATCH_PATHS,
 }
+MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -135,8 +151,8 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
         mission = entry["mission"]
         require(isinstance(mission, str) and mission in MISSION_PATHS, where + "wrong mission")
         require(name in MISSION_PATHS[mission], where + "path is outside this mission's reviewed scope")
-        require(latest_mission != CONVERGENCE_MISSION or mission == CONVERGENCE_MISSION,
-                where + "legacy mission cannot resume after cumulative convergence")
+        require(MISSION_ORDER[mission] >= MISSION_ORDER[latest_mission],
+                where + "earlier mission cannot resume after a later cumulative programme")
         require(isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit),
                 where + "full source commit required")
         require(isinstance(record, str) and re.fullmatch(r"docs/audits/[A-Za-z0-9._/-]+\.md", record)

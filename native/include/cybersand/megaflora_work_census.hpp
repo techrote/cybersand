@@ -27,13 +27,17 @@ enum class WorkEvent : std::uint8_t {
     UnsupportedRetirements,
     PlannedNoOpCalls,
     TerminalNoPlan,
+    CertificateBoxOverlaps,
+    CertificateEpochScans,
+    CertificateEpochReleases,
     Count,
 };
 inline constexpr std::array<std::string_view,static_cast<unsigned>(WorkEvent::Count)>
     kWorkEventNames{"visits","zero_credit_no_donor","planner_calls","proposed_buds",
     "growth_attempts","growth_writes","blocked_growth","nutrient_uptakes",
     "uptake_credits","relay_writes","relay_credits","dependency_checks",
-    "unsupported_retirements","planned_no_op_calls","terminal_no_plan"};
+    "unsupported_retirements","planned_no_op_calls","terminal_no_plan",
+    "certificate_box_overlaps","certificate_epoch_scans","certificate_epoch_releases"};
 struct WorkCensusSnapshot {
     std::array<std::uint64_t,static_cast<unsigned>(WorkEvent::Count)> values{};
     bool overflow=false;

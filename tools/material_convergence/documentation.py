@@ -2,16 +2,18 @@
 """Run existing documentation checks before a material runtime can be pushed.
 
 Companion inputs are the immutable files used by documentation.yml. Existing
-different files are refused. Runtime validation checks the actual four-path
-local commit before remote push, since check_repository binds HEAD pointers.
+different files are refused. Runtime validation checks the actual explicitly
+scoped local commit before remote push, since check_repository binds HEAD pointers.
 """
 from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+from publication_scope import NATIVE_PATHS, paths as publication_paths
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPANION_SOURCE = "6a58311982941b75f46e22109a0829e5acb83c7e"
@@ -19,12 +21,7 @@ COMPANION_PATHS = (
     "SOURCE-PROVENANCE.json", "docs/WEB_THREADING.md", "docs/LOCAL_DEVELOPMENT.md",
     "tools/dev.py", "validation/browser-results.json",
 )
-RUNTIME_PATHS = frozenset((
-    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
-    "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
-    "godot/addons/cybersand_native/runtime-provenance.linux.json",
-    "godot/addons/cybersand_native/runtime-provenance.json",
-))
+RUNTIME_PATHS = NATIVE_PATHS  # Retained original contract and test interface.
 
 
 def git(root: Path, *arguments: str) -> bytes:
@@ -69,8 +66,8 @@ def source_scope(root: Path, qualified_source: str, runtime_commit: bool) -> dic
     if runtime_commit:
         parents = git(root, "show", "-s", "--format=%P", "HEAD").decode().split()
         changed = set(git(root, "diff", "--name-only", "--no-renames", source, head).decode().splitlines())
-        if parents != [source] or changed != RUNTIME_PATHS:
-            raise ValueError("Prepublication verification requires the sole-parent, four-path runtime commit")
+        if parents != [source] or changed != publication_paths(os.environ.get("GITHUB_REF")):
+            raise ValueError("Prepublication verification requires the sole-parent, exact scoped runtime commit")
     elif head != source:
         raise ValueError("Documentation must execute at the exact qualified source")
     return {"qualified_source": source, "checked_commit": head,

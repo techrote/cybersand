@@ -9,13 +9,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 REQUEST = ".github/megaflora-performance-001-run.json"
-WORKFLOW = ".github/workflows/megaflora-performance-001.yml"
+WORKFLOW = (".github/workflows/material-performance-closure-004.yml"
+            if os.environ.get("GITHUB_REF") == "refs/heads/integration/material-renaissance-performance-closure-004"
+            else ".github/workflows/megaflora-performance-001.yml")
 INPUTS = (
     "native", "materials/catalogue",
     "tools/megaflora002/build.py", "tools/megaflora002/performance.py",

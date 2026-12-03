@@ -1,0 +1,20 @@
+{
+  "schema": "cybersand.material-closure-004.raw-development-custody.v1",
+  "scope": "Standalone raw development evidence; final hosted source qualification remains separate. Owner-accessible archives preserve actual outputs and source/build receipts.",
+  "archives": [
+    {
+      "name": "material-closure-004-b-evidence.tar.gz",
+      "bytes": 40368299,
+      "sha256": "7df94a0bed7c2e170477a60efb37b0ed80181f2d44bfecbe74c3b50d1aca83dc",
+      "url": "https://chatgpt.com/library?file_id=libfile_2177b77cc80c8191821a8100cc866c97&account_id=personal",
+      "contents": "Botanical refinement complete local campaign, original and adverse follow-up timing, literal controls, actual source snapshots, binaries and logs."
+    },
+    {
+      "name": "science-recovery-004-first.zip",
+      "bytes": 24527388,
+      "sha256": "ca1d1025736320f1cc9692ce169b3f764010ca5aef380857dcb2d30870235d08",
+      "url": "https://chatgpt.com/library?file_id=libfile_0fe181cc0be4819182ff9c298a774fa3&account_id=personal",
+      "contents": "Complete first one-worker original A/maturity B/matched-duration C observation, unchanged M2 and5818 candidates; 42 literal state pairs and independent recovery ledgers."
+    }
+  ]
+}

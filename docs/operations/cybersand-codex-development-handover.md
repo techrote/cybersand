@@ -10,6 +10,10 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## Material Renaissance performance closure — 2026-12-03
+
+Use [performance closure 004](material-performance-closure-004/README.md) for the independent cumulative material admission lane. It preserves #876 and its final evidence, investigates the actual ordinary-material tail, and separately registers maturity and extended-control observations. Keep original failures and current-source qualification distinct. The candidate remains Draft/HOLD, with guarded development runtime publication only if applicable gates pass; no mainline merge or physical Windows acceptance is authorized by hosted evidence.
+
 ## MEGAFLORA-001 — 2026-12-01
 
 The [cellular landscape mission](megaflora/mission.md) is Draft/HOLD on [PR #827](https://github.com/techrote/cybersand/pull/827), stacked on pinned #823. The owner positively evaluated #813 and requested larger, more varied foliage. Preserve that successful predecessor and its separately failed automated sparse-rest gate. Nineteen appended candidate species use existing two-byte living state, local parent links, finite nutrient packets, existing Water transport and activity wakeups. No plant entities or vehicle/Rapier programme implementation is introduced.
