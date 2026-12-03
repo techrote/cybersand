@@ -793,6 +793,68 @@
       "attempt": 1,
       "attempt_start_to_final_job_seconds": 1400.0,
       "attempt_start_to_required_job_seconds": 1400.0,
+      "co_triggered_workflows_metadata": {
+        "head_run_inventory_sha256": "beac60ffc02e3ebbaeb876497ba9c80162bce4353d5cd41dc29fde7ea3bc13b4",
+        "scope": "Original metadata on one API PR head; does not independently authenticate the tested merge source or behavioral evidence of the other workflows. Native completed later than GDExtension, so the asymmetric fanout does not demonstrate earlier completion of all co-triggered ordinary workflows.",
+        "workflows": [
+          {
+            "api_head_sha": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+            "conclusion": "success",
+            "event": "pull_request",
+            "executed_job_count": 54,
+            "job_count": 56,
+            "job_inventory_sha256": "2c5f59d332c65c6622f6b129a2a594b5251f9e46226e20c82e06e4cceda480eb",
+            "name": "GDExtension build and current Godot regression",
+            "run_id": 44989006830,
+            "runner_execution_seconds": 10684.0,
+            "workflow_created_to_updated_seconds": 1400.0
+          },
+          {
+            "api_head_sha": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+            "conclusion": "success",
+            "event": "pull_request",
+            "executed_job_count": 8,
+            "job_count": 9,
+            "job_inventory_sha256": "8e23ce2060bdbc7d85bb4ee0a3acea237591dd29710ef52da18e4435992f2b1b",
+            "name": "Native C++ validation",
+            "run_id": 44989006707,
+            "runner_execution_seconds": 5432.0,
+            "workflow_created_to_updated_seconds": 2008.0
+          },
+          {
+            "api_head_sha": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+            "conclusion": "success",
+            "event": "pull_request",
+            "name": "Native source-scope advisory (report only)",
+            "run_id": 44989006756,
+            "workflow_created_to_updated_seconds": 28.0
+          },
+          {
+            "api_head_sha": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+            "conclusion": "success",
+            "event": "pull_request",
+            "executed_job_count": 1,
+            "job_count": 1,
+            "job_inventory_sha256": "c3d325ec372a2267e6cb701b06740d93822d1837427c179ba9e8859a028fca84",
+            "name": "Documentation and provenance",
+            "run_id": 44989006734,
+            "runner_execution_seconds": 527.0,
+            "workflow_created_to_updated_seconds": 531.0
+          },
+          {
+            "api_head_sha": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+            "conclusion": "success",
+            "event": "pull_request",
+            "executed_job_count": 8,
+            "job_count": 8,
+            "job_inventory_sha256": "1081a296fba5d1bfc91f0d974f1c3196f655c99a02e2be220166eeeb348e8e0a",
+            "name": "Palette shader actual backend qualification",
+            "run_id": 44989006738,
+            "runner_execution_seconds": 994.0,
+            "workflow_created_to_updated_seconds": 450.0
+          }
+        ]
+      },
       "conclusion": "success",
       "coverage": {
         "linux": {
@@ -819,6 +881,13 @@
       "created_to_final_job_seconds": 1400.0,
       "created_to_workflow_update_seconds": 1400.0,
       "disposition": "PERFORMANCE HOLD",
+      "documentation_policy_gate": {
+        "api_sha256": "c3d325ec372a2267e6cb701b06740d93822d1837427c179ba9e8859a028fca84",
+        "conclusion": "success",
+        "failed_steps": [],
+        "job_id": 137105743233,
+        "run_id": 44989006734
+      },
       "downloaded_artifacts": [
         {
           "digest": "sha256:727894efe67cfe8e3e24e361bb4dd3a71b866ae59b8f003c09c1fb7c2372c81d",
