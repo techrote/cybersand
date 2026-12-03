@@ -69,6 +69,7 @@ public:
         std::int64_t state_a, std::int64_t state_b, std::int64_t temperature);
     [[nodiscard]] Dictionary object_shard_inspect_cell(Vector2i cell) const;
     [[nodiscard]] Dictionary object_shard_prepare_next();
+    [[nodiscard]] Dictionary object_shard_cancel_precommit(const Dictionary& request);
     [[nodiscard]] Dictionary object_shard_acknowledge(const Dictionary& receipt);
     [[nodiscard]] Dictionary object_shard_accept_motion(const Array& poses);
     [[nodiscard]] Dictionary object_shard_constrain_motion(const Array& poses, const String& policy,

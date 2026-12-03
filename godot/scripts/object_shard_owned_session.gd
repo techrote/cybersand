@@ -19,10 +19,15 @@ var _material_events: Array[Dictionary] = []
 var _geometry_usec: int = 0
 var _terrain_usec: int = 0
 var _material_gravity: float = MATERIAL_GRAVITY
+var _material_lifetime_started: bool = false
+var _material_retirement_pending: bool = false
+var _material_world_custody: World2D
 
 
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 		gravity: float = MATERIAL_GRAVITY) -> Dictionary:
+	if _material_lifetime_started or not _material_fault.is_empty():
+		return {"accepted":false,"reason":"material_owner_single_lifetime"}
 	if not _on_owner_thread() or not is_instance_valid(host) or not host.is_inside_tree():
 		return {"accepted":false,"reason":"material_host"}
 	if not host.global_transform.is_equal_approx(Transform2D.IDENTITY):
@@ -43,13 +48,15 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 	var error: Error = initialize_cohort(host.get_world_2d().space,no_bodies,PackedVector2Array(),PackedInt64Array())
 	if error != OK:
 		return {"accepted":false,"reason":"mechanical_owner","error":error}
+	_material_lifetime_started = true
 	_material_host = host
+	_material_world_custody = host.get_world_2d()
 	_material_gravity = gravity
 	_material_session = int(status.session)
 	_material_incarnation = int(status.world_incarnation)
 	var bound: Dictionary = bind_native_world(world)
 	if not bound.get("accepted",false):
-		super.shutdown()
+		shutdown()
 		return bound
 	return synchronize_population(false)
 
@@ -76,6 +83,7 @@ func _read_material_frame() -> bool:
 func synchronize_population(discover: bool = true, maximum_operations: int = 256) -> Dictionary:
 	if not _material_boundary() or maximum_operations < 1 or maximum_operations > 512:
 		return {"accepted":false,"reason":"material_boundary","fault":_material_fault}
+	var deferred: Dictionary = {}
 	for operation: int in range(maximum_operations):
 		if not _read_material_frame():
 			return _material_hold("native_material_readback")
@@ -107,6 +115,10 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 				"Prepared":
 					var reserved: Dictionary = _reserve_material_body(shard)
 					if not reserved.get("accepted",false):
+						if reserved.get("deferred",false):
+							deferred = reserved
+							discover = false
+							continue
 						return reserved
 					if not _ack_material(shard,"PhysicsReserved"):
 						return _material_hold("native_reservation_acknowledgement")
@@ -151,7 +163,8 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 				continue
 		return {"accepted":true,"reason":"material_population_current","operations":operation + 1,
 			"body_count":_material_bodies.size(),"roster":roster_status(),
-			"native_tick":int(_material_frame.tick),"admission":_material_frame.admission.duplicate(true)}
+			"native_tick":int(_material_frame.tick),"admission":_material_frame.admission.duplicate(true),
+			"deferred_admission":deferred}
 	# A finite discovery budget defers admission without consuming native or
 	# mechanical time. A staged material transaction remains paused for retry.
 	return {"accepted":false,"reason":"material_synchronization_deferred","deferred":true,
@@ -301,9 +314,12 @@ func _install_material_mass(node: RigidBody2D, shard: Dictionary) -> bool:
 func _reserve_material_body(shard: Dictionary) -> Dictionary:
 	var id: int = int(shard.id)
 	var rectangles: PackedInt32Array = shard.rectangles
-	if (_material_bodies.has(id) or _material_bodies.size() >= MAX_MATERIAL_BODIES
-		or rectangles.is_empty() or not _valid_material_rectangles(rectangles,MAX_MATERIAL_SHAPES)):
-		return _material_hold("material_reservation_capacity")
+	if _material_bodies.has(id) or rectangles.is_empty():
+		return _material_hold("material_reservation_identity")
+	if (_material_bodies.size() >= MAX_MATERIAL_BODIES
+		or not _valid_material_rectangles(rectangles,MAX_MATERIAL_SHAPES)
+		or _material_shape_count() + rectangles.size() / 4 > MemberRoster.MAX_SHAPES):
+		return _cancel_material_precommit(shard,"material_reservation_capacity")
 	var node := RigidBody2D.new()
 	node.name = "CoherentMaterial_%d" % id
 	node.freeze = true
@@ -328,6 +344,27 @@ func _reserve_material_body(shard: Dictionary) -> Dictionary:
 		"rotation":float(shard.rotation),"wrapped_rotation":node.transform.get_rotation()}
 	_material_pose_serial = maxi(_material_pose_serial,int(shard.pose_serial))
 	return {"accepted":true,"reason":"material_reserved"}
+
+
+func _material_shape_count(excluding: int = -1) -> int:
+	var count: int = 0
+	for id: Variant in _material_bodies:
+		if int(id) != excluding:
+			count += (_material_bodies[id].rectangles as PackedInt32Array).size() / 4
+	return count
+
+
+func _cancel_material_precommit(shard: Dictionary, reason: String) -> Dictionary:
+	var receipt: Dictionary = _native_world.object_shard_cancel_precommit({
+		"native_instance_id":_native_instance,"shard_session":_material_session,
+		"world_incarnation":_material_incarnation,"generation":_generation,
+		"transaction":int(shard.transaction)})
+	if (not receipt.get("accepted",false) or not _read_material_frame()
+		or _material_frame.promotion.get("present",false)):
+		return _material_hold("material_precommit_cancellation",receipt)
+	return {"accepted":false,"deferred":true,"reason":reason,"native_receipt":receipt,
+		"material_effects_committed":false,"shape_count":_material_shape_count(),
+		"shape_capacity":MemberRoster.MAX_SHAPES}
 
 
 func _activate_material_body(shard: Dictionary) -> Dictionary:
@@ -392,8 +429,9 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	if int(shard.geometry_revision) <= int(record.revision):
 		return _material_hold("material_stale_geometry")
 	var rectangles: PackedInt32Array = shard.rectangles
-	if not _valid_material_rectangles(rectangles,MAX_MATERIAL_SHAPES):
-		return _material_hold("material_geometry_capacity")
+	if (not _valid_material_rectangles(rectangles,MAX_MATERIAL_SHAPES)
+		or _material_shape_count(id) + rectangles.size() / 4 > MemberRoster.MAX_SHAPES):
+		return _material_hold("material_geometry_capacity_after_native_mutation")
 	if rectangles.is_empty():
 		return _retire_material_body(id)
 	var node: RigidBody2D = record.node
@@ -432,8 +470,12 @@ func _install_material_terrain() -> Dictionary:
 	if chunks.size() > MAX_TERRAIN_CHUNKS:
 		return _material_hold("material_terrain_capacity")
 	var receipts: Array = []
+	var present: Dictionary = {}
 	for chunk: Dictionary in chunks:
 		var id: int = int(chunk.id)
+		if present.has(id):
+			return _material_hold("material_terrain_duplicate")
+		present[id] = true
 		var rectangles: PackedInt32Array = chunk.rectangles
 		if not _valid_material_rectangles(rectangles,4096):
 			return _material_hold("material_terrain_shapes")
@@ -464,6 +506,13 @@ func _install_material_terrain() -> Dictionary:
 		if not _material_shapes_match(installed.node.get_rid(),rectangles):
 			return _material_hold("material_terrain_current_readback")
 		receipts.append({"id":id,"revision":installed.revision,"digest":installed.digest})
+	# Native snapshot() is the complete fixed grid, including empty chunks.
+	# Empty rows replace the old shape set above; absent IDs retire their node.
+	for old_id: Variant in _material_terrain.keys():
+		if not present.has(old_id):
+			var retired: Dictionary = _material_terrain[old_id]
+			retired.node.free()
+			_material_terrain.erase(old_id)
 	_terrain_usec = Time.get_ticks_usec() - started
 	return {"accepted":true,"chunks":receipts}
 
@@ -555,7 +604,23 @@ func material_diagnostics() -> Dictionary:
 func shutdown() -> void:
 	if not _on_owner_thread():
 		return
+	_material_retirement_pending = true
 	super.shutdown()
+	_finish_material_retirement()
+
+
+func _retire_native_owner() -> void:
+	super._retire_native_owner()
+	_finish_material_retirement()
+
+
+func _finish_material_retirement() -> void:
+	# A callback may request retirement during query flushing. Scene bodies,
+	# shapes and World2D must survive until consumed time and native retirement
+	# have actually completed in the sole mechanical owner.
+	if (not _material_retirement_pending or _initialized or _stepping or _interval_dispatch
+		or _native_retirement_pending or _native_world != null):
+		return
 	for record: Dictionary in _material_bodies.values():
 		if is_instance_valid(record.node):
 			record.node.free()
@@ -566,3 +631,5 @@ func shutdown() -> void:
 	_material_terrain.clear()
 	_material_frame.clear()
 	_material_host = null
+	_material_world_custody = null
+	_material_retirement_pending = false

@@ -181,6 +181,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_edit_cell", "cell", "material", "state_a", "state_b", "temperature"), &CyberNativeCellWorld::object_shard_edit_cell);
     ClassDB::bind_method(D_METHOD("object_shard_inspect_cell", "cell"), &CyberNativeCellWorld::object_shard_inspect_cell);
     ClassDB::bind_method(D_METHOD("object_shard_prepare_next"), &CyberNativeCellWorld::object_shard_prepare_next);
+    ClassDB::bind_method(D_METHOD("object_shard_cancel_precommit", "request"), &CyberNativeCellWorld::object_shard_cancel_precommit);
     ClassDB::bind_method(D_METHOD("object_shard_acknowledge", "receipt"), &CyberNativeCellWorld::object_shard_acknowledge);
     ClassDB::bind_method(D_METHOD("object_shard_accept_motion", "poses"), &CyberNativeCellWorld::object_shard_accept_motion);
     ClassDB::bind_method(D_METHOD("object_shard_constrain_motion", "poses", "policy", "owner_ids"),
@@ -699,6 +700,37 @@ Dictionary CyberNativeCellWorld::object_shard_inspect_cell(Vector2i cell) const 
 Dictionary CyberNativeCellWorld::object_shard_prepare_next() {
     if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
     return shard_owner() ? shard_lab_->prepare_next() : Dictionary{};
+}
+Dictionary CyberNativeCellWorld::object_shard_cancel_precommit(const Dictionary& request) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    Dictionary refused; refused["ok"]=false; refused["accepted"]=false; refused["reason"]="precommit_identity";
+    if (!shard_owner() || !mechanical_.bound || !world_ || world_->has_failed()) return refused;
+    const auto& current=shard_lab_->coordinator_->snapshot(false);
+    for (const char* key : {"native_instance_id", "shard_session", "world_incarnation", "generation", "transaction"})
+        if (request.get(key,Variant()).get_type()!=Variant::INT) return refused;
+    if (static_cast<std::int64_t>(request["native_instance_id"])!=static_cast<std::int64_t>(get_instance_id()) ||
+        static_cast<std::int64_t>(request["shard_session"])!=static_cast<std::int64_t>(current.session) ||
+        static_cast<std::int64_t>(request["world_incarnation"])!=static_cast<std::int64_t>(current.world_incarnation) ||
+        static_cast<std::int64_t>(request["generation"])!=static_cast<std::int64_t>(mechanical_.generation)) return refused;
+    const auto transaction=static_cast<std::int64_t>(request["transaction"]);
+    // Never call the research cancel path after a World debit: its recovery
+    // disposition is quarantine, not rollback. This production operation is
+    // restricted to an actual, still-reversible preparation in this World.
+    if (transaction<=0 || !current.promotion.present || current.reabsorption.present ||
+        static_cast<std::uint64_t>(transaction)!=current.promotion.transaction ||
+        current.promotion.phase!=cybersand::object_shard::Phase::Prepared) {
+        refused["reason"]="precommit_only"; return refused;
+    }
+    auto result=shard_lab_->cancel(transaction);
+    const bool cancelled=static_cast<String>(result.get("outcome",String()))=="Cancelled";
+    result["ok"]=cancelled; result["accepted"]=cancelled;
+    result["reason"]=cancelled ? "precommit_cancelled" : "precommit_cancel_refused";
+    result["native_instance_id"]=static_cast<std::int64_t>(get_instance_id());
+    result["shard_session"]=static_cast<std::int64_t>(current.session);
+    result["world_incarnation"]=static_cast<std::int64_t>(current.world_incarnation);
+    result["generation"]=static_cast<std::int64_t>(mechanical_.generation);
+    result["material_effects_committed"]=false;
+    return result;
 }
 Dictionary CyberNativeCellWorld::object_shard_acknowledge(const Dictionary& receipt) {
     if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");

@@ -125,3 +125,55 @@ after native motion rejection, complete fluid reaction accounting, source-
 matched hosted Windows delivery, and physical owner acceptance. Existing M4
 recovery and native material laws remain in their authenticated donor; their
 presence is not a claim that every scene-backed adapter route is admitted.
+
+
+## Scene-backed material consumer and review closure
+
+`object_shard_owned_session.gd` is an opt-in consumer of the production interval
+owner. It installs actual scene-backed bodies, compound rectangle geometry and
+same-World terrain, then acknowledges native transactions only after reading
+back the installed physics state. Dynamic admission, repeated geometry changes,
+separation and reabsorption reuse the existing native material ledger.
+
+The population/contact campaign passed 1,099 checks with the hosted, source-
+matched GCC 13.3 native library from run 47198030560 (SHA-256
+`0123a1665f2311ce84cb9010aca1dc1c13151aafaab132280c5092bef2131cc0`). It covers
+0/1/2/4/6/8/12 bodies, native workers 1 and 4, actual gravity/contact, parent
+geometry replacement, child admission and continued fragments. The additional
+chemistry campaign passed 837 checks on that same runtime: five real Acid
+reactions with continuing fragments, supported external Lava ignition, actual
+contact followed by sleep, an owner-delivered waking impulse, refusal of moving
+reabsorption, and exact settled native reabsorption. The chemistry chamber uses
+zero gravity to isolate reagent contact; the contact/return sequence uses
+ordinary gravity. These scopes are separate.
+
+Review found and corrected a deferred-lifetime defect: material body nodes and
+their World2D now remain in custody during a real query callback and are released
+only after the authoritative owner returns from the solver, accounts consumed
+time and retires the native binding. Used or faulted adapters have a single
+lifetime and refuse reuse before binding another World. Native terrain snapshots
+are full fixed grids, including empty chunks; empty chunks replace their old
+colliders and any absent IDs retire their old nodes.
+
+The new lifecycle campaign passed 4,580 checks with the selected engine/backend
+and a local source-matched diagnostic GCC 14 native build (SHA-256
+`6a4807cadad8561c89fc41763e128dbbd4922bb5e423bb2d2f7a8b819b363185`). It executes
+actual contact-callback retirement, the single-lifetime refusal, native terrain
+removal after physical separation, fresh empty-terrain ray queries, and a 1,080-
+shape native population against the owner's 1,024-shape aggregate limit. Two
+360-shape bodies are admitted; the third retains all 1,260 Wood cells in the
+World and the active cohort continues. Guarded native precommit cancellation
+rejects foreign generations and any request after material commitment. A fresh
+pinned hosted build is required for this additive native wrapper; the local
+compiler-drift run is diagnostic evidence, not runtime publication approval.
+
+Preserved adverse controls include an attempted terrain edit through a sleeping
+body's projected contact footprint (`DestinationUnavailable` under the existing
+native ownership contract), and a partial floor-removal fixture whose three
+remaining free Wall cells correctly became a new coherent body. The qualified
+obstruction sequence retains the first refusal, lifts the body with an ordinary
+owner command while keeping the floor intact, then removes the exposed floor
+through actual native operations and verifies falling motion through the old
+support plane. No material ownership protection or original numerical threshold
+was relaxed. Typed-array errors in intermediate harness revisions were corrected
+before the passing run.
