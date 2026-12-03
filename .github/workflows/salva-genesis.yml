@@ -93,7 +93,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Download uploaded Windows candidate
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdfc67
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: salva-windows-candidate-${{ github.run_id }}
           path: build/salva-downloaded
