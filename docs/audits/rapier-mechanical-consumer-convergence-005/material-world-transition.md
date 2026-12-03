@@ -122,12 +122,45 @@ the catalogue and `materials/catalogue/compatibility-lock.json`. Their exact
 hashes are retained in `identity-parity.json`. The catalogue compiler, generated
 capability route and existing guard admission logic are not changed here.
 
+## Companion read-only census transition
+
+After the World transition was admitted, the unchanged guard exposed the second
+protected M4 addition, `native/src/world_quantity.inc`. A complete protected-path
+inventory found no other unexplained drift. This companion transition uses the
+same public source `b13c59f570351268f42ed8d13c952d6d4fc101f4`, moving from
+`4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489` to
+`2fdc75a0e4d03c5c2d0212a8c241cf6dca59ebc4b18f0900110a3b67ae3da6b5`.
+The last reviewed quantity endpoint is
+`baa5699083f5f668f9c03309aceaccd0f1fb80d9`, and the complete production baseline
+contains those same protected bytes.
+
+The entire delta is one added `const World::material_census` function. Removing
+exactly that added function from the candidate recovers the full original file
+byte for byte. It counts stored material across resident chunks, distinguishing
+cells outside the requested region; it does not read a transient Wall mask as a
+material identity. It refuses incomplete capacity and invalid-region reads before
+claiming completeness. The existing quantity codecs, ledger mutation operations,
+Water endpoints and specialized ordinal mappings are untouched.
+
+The unchanged `test_object_shard_material_census.cpp` was compiled against the
+same authenticated candidate objects and passed all **22 checks** with natural
+exit zero. Those checks include empty material, exact and insufficient budgets,
+negative/signed-coordinate regions, extreme endpoints, cells outside the viewport,
+and material hidden by a transient mask. Physical hash, complete quantity ledger
+and completed tick are explicitly equal before and after the census calls. The
+same 22 checks also appear in both original hosted normal and sanitizer suites
+at candidate 001; each complete suite passed 154,737 checks. The local source proof,
+exact function-only diff, unchanged fixture and original process records are
+retained in the separate census capsule below. This additive read API does not
+modify the frozen quantity schema or material catalogue.
+
 ## Retained evidence and replay
 
 | Capsule | Bytes | SHA-256 |
 |---|---:|---|
 | `evidence/material-world-transition-20261203.zip` | 344,661 | `8a242e235bd26241878d495e0b8200b1aa83b2daa00f15b0d8b88aeb6833bf93` |
 | `evidence/material-formula-equivalence-linux-20261203.zip` | 205,848 | `43da08fc7c8277498f29c51459f19230af73afeb99bf66b61978057a755b6917` |
+| `evidence/material-census-transition-20261203.zip` | 28,236 | `8ad996cd24f939308a2dccbf157ee5fdba63e83d067c89d70a047e98f17e8e6b` |
 
 The World capsule contains 46 members: original logs and process receipts,
 per-tick Acid controls, chemistry records, input inventories, both protected World
@@ -140,6 +173,8 @@ Reproduce from a checkout retaining the authenticated history:
 
 ```sh
 python3 tools/material_catalogue/check_mechanical_world_transition.py --output /tmp/cybersand-world-transition-replay
+make build/test_object_shard_material_census
+./build/test_object_shard_material_census
 python3 tools/material_catalogue/compatibility.py --check
 python3 -m unittest discover -s tools/material_catalogue -p test_compatibility.py
 ```
