@@ -86,15 +86,16 @@ def verify_exact_report(path, source, repository=ROOT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("build", "verify", "smoke", "independent"))
+    parser.add_argument("command", choices=("build", "verify", "smoke", "seal", "relocated", "independent"))
     for name in ("output", "candidate", "archive", "evidence", "native-bundle", "exact-evidence", "application-evidence", "legacy-evidence", "engine"):
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--archive-sha256")
     parser.add_argument("--source")
     args, _ = parser.parse_known_args()
-    if args.command == "independent":
+    if args.command in ("independent", "relocated"):
         custody.require(all((args.archive, args.evidence, args.archive_sha256, args.source)), "Exact archive/source identities required")
-        result = independent(args.archive, args.evidence, args.archive_sha256, args.source)
+        action = independent if args.command == "independent" else relocated
+        result = action(args.archive, args.evidence, args.archive_sha256, args.source)
     else:
         custody.require(args.output, "Package output is required")
         if args.command == "build":
@@ -104,6 +105,9 @@ def main():
                     at = inherited.index(key)
                     inherited = inherited[:at] + inherited[at + 2:]
             result = build(args, inherited)
+        elif args.command == "seal":
+            custody.require(args.archive, "Seal requires a new immutable archive path")
+            result = seal(args.output, args.archive)
         elif args.command == "smoke":
             custody.require(args.archive and args.evidence, "Smoke requires immutable archive and evidence paths")
             verify(args.output)
@@ -236,6 +240,61 @@ def verify_archive_payload(archive, expected_sha, source, manifest_sha):
             "source_commit": source, "archive_sha256": expected_sha,
             "package_manifest_sha256": manifest_sha, "payload_files": len(inventory),
             "payload_bytes": payload_bytes, "all_original_members_rehashed": True}
+
+
+def seal(package, archive):
+    """Produce one immutable Draft ZIP before either target-OS consumer runs."""
+    package, archive = package.resolve(), archive.resolve()
+    identity = verify(package)
+    sidecar = archive.with_suffix(".identity.json")
+    custody.require(not archive.exists() and not sidecar.exists() and not archive.is_relative_to(package) and
+                    archive.suffix == ".zip", "Choose new sealed ZIP and identity paths outside the package")
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    produced = Path(shutil.make_archive(str(archive.with_suffix("")), "zip", package))
+    custody.require(produced == archive, "Sealed ZIP path mismatch")
+    digest, manifest = custody.sha(archive), custody.sha(package / MANIFEST)
+    verified = verify_archive_payload(archive, digest, identity["source_commit"], manifest)
+    custody.require(verify(package) == identity, "Pristine evaluator changed while sealing")
+    custody.write(sidecar, {"source_commit": identity["source_commit"], "archive_sha256": digest,
+        "archive_bytes": archive.stat().st_size, "package_manifest_sha256": manifest,
+        "disposition": "Draft/HOLD", "physical_owner_acceptance": False,
+        "execution_status": "RELOCATED_AND_INDEPENDENT_EXECUTION_PENDING",
+        "runtime_publication_eligible": False, "archive_revalidation": verified})
+    return identity
+
+
+def relocated(archive, evidence, expected_sha, source):
+    """Execute the complete inherited relocated suites from the sealed ZIP.
+
+    The original archive is never recreated. This consumer and independent()
+    can run on distinct Windows hosts without sharing mutable extracted state.
+    """
+    custody.require(os.name == "nt", "Relocated extracted delivery requires actual Windows")
+    archive, evidence = archive.resolve(), evidence.resolve()
+    custody.require(custody.sha(archive) == expected_sha, "Downloaded archive differs from producer identity")
+    custody.require(not evidence.exists(), "Choose a new immutable relocated evidence directory")
+    with zipfile.ZipFile(archive) as zipped:
+        safe_members(zipped)
+        manifest_sha = hashlib.sha256(zipped.read(MANIFEST)).hexdigest()
+    verify_archive_payload(archive, expected_sha, source, manifest_sha)
+    with tempfile.TemporaryDirectory(prefix="CyberSand Sealed Relocated ") as temporary:
+        pristine = Path(temporary) / "Pristine extraction with spaces"
+        pristine.mkdir()
+        with zipfile.ZipFile(archive) as zipped:
+            zipped.extractall(pristine)
+        identity = verify(pristine)
+        custody.require(identity["source_commit"] == source, "Sealed archive belongs to another source")
+        predecessor(["smoke", "--output", pristine, "--archive", archive, "--evidence", evidence,
+                     "--sealed-archive-sha256", expected_sha])
+        verify(pristine)
+    report = json.loads((evidence / "package-execution.json").read_text(encoding="utf-8"))
+    custody.require(report.get("status") == "passed" and report.get("source_commit") == source and
+                    report.get("archive_sha256") == expected_sha and report.get("package_manifest_sha256") == manifest_sha,
+                    "Relocated consumer did not execute this exact sealed archive")
+    report["archive_revalidation"] = verify_archive_payload(archive, expected_sha, source, manifest_sha)
+    report["sealed_archive_consumed"] = True
+    custody.write(evidence / "package-execution.json", report)
+    return report
 
 
 def independent(archive, evidence, expected_sha, source):

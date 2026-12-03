@@ -135,6 +135,26 @@ class LegacySceneGuards(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "actual process"):
             legacy.verify_execution(self.directory, self.candidate, "e" * 64)
 
+    def test_runner_preserves_original_uncapped_playback_and_process_bound(self):
+        calls = []
+        def boundary(command, log, environment, timeout, *args):
+            calls.append(command)
+            if "--script" in command:
+                self.assertEqual(timeout, 1800)
+                self.assertNotIn("--max-fps", command)
+                self.assertNotIn("MEGAFLORA_APP_SCENES", environment)
+                self.assertEqual(environment["MEGAFLORA_EXPECTED_NATIVE_SHA256"], self.candidate["native_sha256"])
+                raise RuntimeError("Synthetic stop before actual graphical execution")
+            return {"status": "passed", "exit_code": 0}
+        with patch.object(legacy.custody, "verify", return_value=self.candidate), \
+                patch.object(legacy.custody, "sha", return_value=self.candidate["native_sha256"]), \
+                patch.object(legacy.subprocess, "check_output", return_value=legacy.custody.VERSION), \
+                patch.object(legacy.custody, "run_process", side_effect=boundary), \
+                patch.dict(legacy.os.environ, {"MEGAFLORA_APP_SCENES": "authoring-only"}):
+            with self.assertRaisesRegex(RuntimeError, "Synthetic stop"):
+                legacy.execute(self.directory, self.directory, self.directory / "godot", self.directory / "attempt")
+        self.assertEqual(len(calls), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

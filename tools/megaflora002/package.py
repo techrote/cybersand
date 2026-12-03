@@ -124,13 +124,16 @@ def build(args, inherited_arguments):
     return verify(package)
 
 
-def smoke(package, evidence, archive):
+def smoke(package, evidence, archive, *, sealed_archive_sha256=None):
     package, evidence, archive = (p.resolve() for p in (package, evidence, archive))
     custody.require(os.name == "nt", "Fresh-extraction execution requires actual Windows")
     identity = verify(package)
     custody.require(not evidence.exists(), "Choose a new immutable extraction evidence directory")
     evidence.mkdir(parents=True)
-    predecessor(["smoke", "--output", package, "--evidence", evidence / "inherited", "--archive", archive])
+    inherited = ["smoke", "--output", package, "--evidence", evidence / "inherited", "--archive", archive]
+    if sealed_archive_sha256 is not None:
+        inherited += ["--sealed-archive-sha256", sealed_archive_sha256]
+    predecessor(inherited)
     with tempfile.TemporaryDirectory(prefix="CyberSand Botanical Relocated ") as temporary:
         copied = Path(temporary) / "writable evaluation"
         copied.mkdir()
@@ -165,6 +168,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("build", "verify", "smoke"))
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--sealed-archive-sha256")
     for name in ("candidate", "evidence", "archive", "engine", "botanical-evidence"):
         parser.add_argument("--" + name, type=Path)
     args, _ = parser.parse_known_args()
@@ -175,7 +179,7 @@ def main():
     if args.command == "build": result = build(args, inherited)
     elif args.command == "smoke":
         custody.require(args.evidence and args.archive, "Smoke requires evidence and archive")
-        result = smoke(args.output, args.evidence, args.archive)
+        result = smoke(args.output, args.evidence, args.archive, sealed_archive_sha256=args.sealed_archive_sha256)
     else: result = verify(args.output)
     print(json.dumps({"status": "passed", "source_commit": result["source_commit"], "command": args.command}))
 

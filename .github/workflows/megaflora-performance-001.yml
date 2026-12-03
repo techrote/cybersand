@@ -15,8 +15,9 @@ concurrency:
   cancel-in-progress: false
 
 # Draft/HOLD evaluator only. Source gates and target builds may run concurrently.
-# Owner artifacts still require successful source gates, actual target-OS and
-# delivered-ZIP graphical execution; a failed gate cannot be bypassed by a build.
+# The sealed Draft archive requires source and target-OS application gates.
+# It remains unqualified until both immutable ZIP consumers pass; a build never
+# substitutes for relocated, independent or physical owner execution.
 # Historical research/scouting lanes remain evaluator-only. The cumulative
 # integration publisher requires all gates, explicit request and source lease.
 # No Ready promotion or main merge is performed.
@@ -187,12 +188,12 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-  linux:
-    name: Native parity, sanitizers and Linux current-scene audition
+  linux-build:
+    name: Pinned Linux native build
     needs: registration
     if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 110
     outputs:
       artifact_attempt: ${{ steps.identity.outputs.attempt }}
     env:
@@ -205,17 +206,9 @@ jobs:
           persist-credentials: false
       - name: Record source artifact attempt
         id: identity
-        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
-      - name: Validate evidence guards and native profiles
-        shell: bash
         run: |
-          set -euo pipefail
           mkdir -p evidence
-          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
-          python3 tools/ci/test_material_audition_evidence.py > evidence/evidence-guards.log 2>&1
-          python3 tools/ci/test_material_audition_publication.py > evidence/publication-guards.log 2>&1
-          make -j2 CXX=g++-13 material-audition-test > evidence/native-profile.log 2>&1
-          make -j2 CXX=g++-13 material-audition-sanitize > evidence/native-profile-sanitized.log 2>&1
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - name: Prepare pinned Linux inputs
         shell: bash
         run: |
@@ -254,6 +247,66 @@ jobs:
           python3 tools/material_renaissance_002/qualification.py record --platform linux --runtime "$CYBERSAND_NATIVE_OUTPUT" --candidate build/renaissance-linux --toolchain evidence/linux-toolchain.txt
           cp "$CYBERSAND_NATIVE_OUTPUT" godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
           tools/check_linux_runtime_floor.sh > evidence/linux-runtime-floor.log 2>&1
+      - name: Retain the single Linux candidate and original build evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-performance-001-linux-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            build/renaissance-linux/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux:
+    name: Native parity, sanitizers and Linux current-scene audition
+    needs: [registration, linux-build]
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    env:
+      CYBERSAND_LAB_CXX: /usr/bin/g++-13
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record source artifact attempt
+        id: identity
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Download the exact shared Linux candidate producer attempt
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: megaflora-performance-001-linux-build-${{ github.sha }}-${{ github.run_id }}-${{ needs.linux-build.outputs.artifact_attempt }}
+          path: .
+      - name: Authenticate shared Linux runtime and pinned display inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libegl1 libvulkan1
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          python3 tools/material_renaissance_002/qualification.py verify --candidate build/renaissance-linux --platform linux
+          cp build/renaissance-linux/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          curl -fL --retry 3 --max-time 600 -o "$RUNNER_TEMP/godot-linux.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot-linux.zip" | sha256sum -c --strict
+          mkdir "$RUNNER_TEMP/godot47"
+          unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/godot47"
+          chmod +x "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64"
+      - name: Validate evidence guards and native profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 tools/ci/test_material_audition_evidence.py > evidence/evidence-guards.log 2>&1
+          python3 tools/ci/test_material_audition_publication.py > evidence/publication-guards.log 2>&1
+          make -j2 CXX=g++-13 material-audition-test > evidence/native-profile.log 2>&1
+          make -j2 CXX=g++-13 material-audition-sanitize > evidence/native-profile-sanitized.log 2>&1
       - name: Execute Linux native and graphical current-scene evidence
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
@@ -294,6 +347,60 @@ jobs:
           path: |
             evidence/
             build/renaissance-linux/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux-legacy-app:
+    name: Linux original botanical landscape qualification
+    needs: [registration, linux-build]
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    env:
+      CYBERSAND_LAB_CXX: /usr/bin/g++-13
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record source artifact attempt
+        id: identity
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Download the exact shared Linux candidate producer attempt
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: megaflora-performance-001-linux-build-${{ github.sha }}-${{ github.run_id }}-${{ needs.linux-build.outputs.artifact_attempt }}
+          path: .
+      - name: Authenticate shared Linux runtime and pinned display inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libegl1 libvulkan1
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          python3 tools/material_renaissance_002/qualification.py verify --candidate build/renaissance-linux --platform linux
+          cp build/renaissance-linux/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          curl -fL --retry 3 --max-time 600 -o "$RUNNER_TEMP/godot-linux.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot-linux.zip" | sha256sum -c --strict
+          mkdir "$RUNNER_TEMP/godot47"
+          unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/godot47"
+          chmod +x "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64"
+      - name: Exercise all ten original botanical landscapes on Linux
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+        shell: bash
+        run: xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/material_convergence/legacy_app.py run --candidate build/renaissance-linux --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/legacy-botanical
+      - name: Retain original ten-scene Linux execution and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-performance-001-linux-legacy-botanical-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
           if-no-files-found: error
           retention-days: 90
 
@@ -469,9 +576,82 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-  windows:
-    name: Qualified Windows assembly and relocated offline evaluator
-    needs: [registration, source, exact-optimizations, windows-native, windows-build, linux, performance, windows-app]
+  windows-legacy-app:
+    name: Windows original botanical landscape qualification
+    needs: [registration, windows-build]
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
+    runs-on: windows-2022
+    timeout-minutes: 60
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    env:
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        # Keep automatic text checkout byte-identical to the Linux build.
+        # Explicit .bat/.ps1 eol=crlf attributes still take precedence. The
+        # source verifier remains strict, including other text fixture types.
+        env:
+          GIT_CONFIG_COUNT: '3'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_CONFIG_KEY_1: core.eol
+          GIT_CONFIG_VALUE_1: lf
+          GIT_CONFIG_KEY_2: core.longpaths
+          GIT_CONFIG_VALUE_2: 'true'
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retain scoped long-path checkout support
+        shell: pwsh
+        run: |
+          git config --local core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw 'Git long-path configuration failed' }
+      - name: Record target-OS artifact attempt
+        id: identity
+        shell: pwsh
+        run: '"attempt=$env:GITHUB_RUN_ATTEMPT" | Out-File -Append $env:GITHUB_OUTPUT'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: megaflora-performance-001-windows-build-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows-build.outputs.artifact_attempt }}
+          path: build/renaissance-windows
+      - name: Authenticate Windows engine and install the source candidate
+        shell: pwsh
+        run: |
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Rapier materialization failed' }
+          python tools/material_renaissance_002/qualification.py verify --candidate build/renaissance-windows --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Source candidate identity failed' }
+          Copy-Item build/renaissance-windows/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll
+          $archive = Join-Path $env:RUNNER_TEMP 'godot47.zip'
+          curl.exe -fL --retry 3 -o $archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          if ((Get-FileHash $archive -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw 'Godot archive identity failed' }
+          Expand-Archive $archive (Join-Path $env:RUNNER_TEMP 'godot47')
+          'GODOT=' + (Join-Path $env:RUNNER_TEMP 'godot47/Godot_v4.7-stable_win64_console.exe') | Out-File -Append $env:GITHUB_ENV
+      - name: Exercise all ten original botanical landscapes on Windows
+        shell: pwsh
+        run: |
+          python tools/material_convergence/legacy_app.py run --candidate build/renaissance-windows --godot $env:GODOT --evidence evidence/legacy-botanical
+          if ($LASTEXITCODE -ne 0) { throw 'Original botanical Windows graphical qualification failed' }
+      - name: Retain original ten-scene Windows execution and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-performance-001-windows-legacy-botanical-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-package:
+    name: Assemble immutable cumulative Windows evaluator
+    needs: [registration, source, exact-optimizations, windows-native, windows-build, linux, performance, windows-app, linux-legacy-app, windows-legacy-app]
     # Preserve real graphical/ZIP evidence during a separate performance HOLD.
     # The failed gate travels in the evaluator and still blocks publication.
     if: >-
@@ -479,11 +659,14 @@ jobs:
           && needs.source.result == 'success' && needs.exact-optimizations.result == 'success'
           && needs.windows-native.result == 'success'
           && needs.windows-build.result == 'success' && needs.linux.result == 'success'
-          && needs.windows-app.result == 'success' }}
+          && needs.windows-app.result == 'success'
+          && needs.linux-legacy-app.result == 'success' && needs.windows-legacy-app.result == 'success' }}
     runs-on: windows-2022
     timeout-minutes: 150
     outputs:
       artifact_attempt: ${{ steps.identity.outputs.attempt }}
+      archive_artifact_id: ${{ steps.owner_archive.outputs.artifact-id }}
+      archive_sha256: ${{ steps.seal.outputs.archive_sha256 }}
     env:
       CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
     steps:
@@ -570,18 +753,26 @@ jobs:
           curl.exe -fL --retry 3 -o $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
           if ($LASTEXITCODE -ne 0) { throw 'Microsoft redistribution licence download failed' }
           ./tools/ci/stage_windows_vc_runtime.ps1 -Output (Join-Path $env:RUNNER_TEMP 'vc-runtime') -License $runtimeLicense -DeveloperLicense $developerLicense
-      - name: Build and execute the delivered offline evaluator
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: megaflora-performance-001-windows-legacy-botanical-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows-legacy-app.outputs.artifact_attempt }}
+          path: evidence/legacy-source
+      - name: Seal source-bound cumulative Windows evaluator
+        id: seal
         shell: pwsh
         run: |
           $package = Join-Path $env:RUNNER_TEMP 'megaflora-performance-001-evaluator'
           $engine = Join-Path $env:RUNNER_TEMP 'godot47/Godot_v4.7-stable_win64.exe'
-          python tools/megaflora_performance/package.py build --candidate build/renaissance-windows --evidence evidence/application/windows --botanical-evidence evidence/application/windows-botanical --application-evidence evidence/application/windows-performance-app --native-bundle evidence/msvc-comparison/portable-native --exact-evidence evidence/msvc-comparison/exact/report.json --engine $engine --engine-notices (Join-Path $env:RUNNER_TEMP 'notices') --vc-runtime (Join-Path $env:RUNNER_TEMP 'vc-runtime') --performance-status evidence/material-performance-status.json --performance-evidence evidence/performance --output $package
+          python tools/megaflora_performance/package.py build --candidate build/renaissance-windows --evidence evidence/application/windows --botanical-evidence evidence/application/windows-botanical --application-evidence evidence/application/windows-performance-app --legacy-evidence evidence/legacy-source/legacy-botanical --native-bundle evidence/msvc-comparison/portable-native --exact-evidence evidence/msvc-comparison/exact/report.json --engine $engine --engine-notices (Join-Path $env:RUNNER_TEMP 'notices') --vc-runtime (Join-Path $env:RUNNER_TEMP 'vc-runtime') --performance-status evidence/material-performance-status.json --performance-evidence evidence/performance --output $package
           if ($LASTEXITCODE -ne 0) { throw 'Evaluator assembly failed' }
-          python tools/megaflora_performance/package.py smoke --output $package --evidence evidence/relocated-package --archive delivery/CyberSand-Megaflora-Performance-001-Windows.zip
-          if ($LASTEXITCODE -ne 0) { throw 'Relocated evaluator execution failed' }
+          python tools/megaflora_performance/package.py seal --output $package --archive delivery/CyberSand-Megaflora-Performance-001-Windows.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Evaluator sealing failed' }
           python tools/megaflora_performance/package.py verify --output $package
           if ($LASTEXITCODE -ne 0) { throw 'Pristine evaluator verification failed' }
-      - name: Retain owner-ready interactive evaluator
+          $identity = Get-Content delivery/CyberSand-Megaflora-Performance-001-Windows.identity.json -Raw | ConvertFrom-Json
+          "archive_sha256=$($identity.archive_sha256)" | Out-File -Append $env:GITHUB_OUTPUT
+      - name: Retain sealed Draft evaluator for independent consumers
+        id: owner_archive
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: megaflora-performance-001-owner-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -590,15 +781,81 @@ jobs:
             delivery/CyberSand-Megaflora-Performance-001-Windows.identity.json
           if-no-files-found: error
           retention-days: 90
-      - name: Retain original target-OS and extracted-package evidence
+      - name: Retain immutable package assembly evidence and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-performance-001-windows-package-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows:
+    name: Qualified Windows assembly and relocated offline evaluator
+    needs: [windows-package]
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
+    runs-on: windows-2022
+    timeout-minutes: 150
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    env:
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        # Keep automatic text checkout byte-identical to the Linux build.
+        # Explicit .bat/.ps1 eol=crlf attributes still take precedence. The
+        # source verifier remains strict, including other text fixture types.
+        env:
+          GIT_CONFIG_COUNT: '3'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_CONFIG_KEY_1: core.eol
+          GIT_CONFIG_VALUE_1: lf
+          GIT_CONFIG_KEY_2: core.longpaths
+          GIT_CONFIG_VALUE_2: 'true'
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retain scoped long-path checkout support
+        shell: pwsh
+        run: |
+          git config --local core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw 'Git long-path configuration failed' }
+      - name: Record target-OS artifact attempt
+        id: identity
+        shell: pwsh
+        run: '"attempt=$env:GITHUB_RUN_ATTEMPT" | Out-File -Append $env:GITHUB_OUTPUT'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download the exact sealed owner artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-package.outputs.archive_artifact_id }}
+          merge-multiple: true
+          path: downloaded
+      - name: Verify the immutable archive in a relocated directory
+        env:
+          EXPECTED_ARCHIVE_SHA256: ${{ needs.windows-package.outputs.archive_sha256 }}
+        shell: pwsh
+        run: |
+          $archive = Resolve-Path downloaded/CyberSand-Megaflora-Performance-001-Windows.zip
+          $identity = Get-Content downloaded/CyberSand-Megaflora-Performance-001-Windows.identity.json -Raw | ConvertFrom-Json
+          if ($identity.source_commit -ne $env:GITHUB_SHA) { throw 'Downloaded archive has another source' }
+          if ($identity.archive_sha256 -ne $env:EXPECTED_ARCHIVE_SHA256) { throw 'Downloaded identity differs from producer output' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:EXPECTED_ARCHIVE_SHA256) { throw 'Downloaded archive digest differs' }
+          if ((Get-Item $archive).Length -ne $identity.archive_bytes) { throw 'Downloaded archive size differs' }
+          python -B tools/megaflora_performance/package.py relocated --archive $archive --archive-sha256 $env:EXPECTED_ARCHIVE_SHA256 --source $env:GITHUB_SHA --evidence evidence/relocated-package
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable archive relocated execution failed' }
+      - name: Retain original relocated execution and failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: megaflora-performance-001-windows-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 90
-
 
   windows-native:
     name: MSVC native botanical and material regressions
@@ -777,7 +1034,7 @@ jobs:
 
   independent-windows:
     name: Independently downloaded Windows archive and shipped commands
-    needs: [windows]
+    needs: [windows-package]
     if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: windows-2022
     timeout-minutes: 150
@@ -803,19 +1060,25 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - name: Download the exact sealed owner artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: megaflora-performance-001-owner-windows-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows.outputs.artifact_attempt }}
+          artifact-ids: ${{ needs.windows-package.outputs.archive_artifact_id }}
+          merge-multiple: true
           path: downloaded
       - name: Verify and execute the exact published archive from a new machine
+        env:
+          EXPECTED_ARCHIVE_SHA256: ${{ needs.windows-package.outputs.archive_sha256 }}
         shell: pwsh
         run: |
           $archive = Resolve-Path downloaded/CyberSand-Megaflora-Performance-001-Windows.zip
           $identity = Get-Content downloaded/CyberSand-Megaflora-Performance-001-Windows.identity.json -Raw | ConvertFrom-Json
           if ($identity.source_commit -ne $env:GITHUB_SHA) { throw 'Downloaded archive has another source' }
-          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $identity.archive_sha256) { throw 'Downloaded archive digest differs' }
-          python -B tools/megaflora_performance/package.py independent --archive $archive --archive-sha256 $identity.archive_sha256 --source $env:GITHUB_SHA --evidence evidence/independent-windows
-          if ($LASTEXITCODE -ne 0) { throw 'Independent extracted delivery failed' }
+          if ($identity.archive_sha256 -ne $env:EXPECTED_ARCHIVE_SHA256) { throw 'Downloaded identity differs from producer output' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:EXPECTED_ARCHIVE_SHA256) { throw 'Downloaded archive digest differs' }
+          if ((Get-Item $archive).Length -ne $identity.archive_bytes) { throw 'Downloaded archive size differs' }
+          python -B tools/megaflora_performance/package.py independent --archive $archive --archive-sha256 $env:EXPECTED_ARCHIVE_SHA256 --source $env:GITHUB_SHA --evidence evidence/independent-windows
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable archive independent execution failed' }
       - name: Retain independent execution and original archive identity
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -829,7 +1092,7 @@ jobs:
 
   material-admission-register:
     name: Cumulative source-bound material admission register
-    needs: [registration, source, performance, linux, windows-build, windows-app, windows, windows-native, botanical-costs, exact-optimizations, matched-timing, independent-windows]
+    needs: [registration, source, performance, linux-build, linux, linux-legacy-app, windows-build, windows-app, windows-legacy-app, windows-package, windows, windows-native, botanical-costs, exact-optimizations, matched-timing, independent-windows]
     if: ${{ always() && github.ref == 'refs/heads/integration/material-renaissance-convergence-002' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -902,7 +1165,9 @@ jobs:
               'linux': ('linux-application', 'linux'),
               'windows_build': ('windows-build', 'windows-build'),
               'windows_application': ('windows-application', 'windows-application'),
-              'owner_windows': ('windows-assembly', 'owner-windows'),
+              'owner_windows': ('windows-package', 'owner-windows'),
+              'linux_legacy': ('linux-legacy-application', 'linux-legacy-botanical'),
+              'windows_legacy': ('windows-legacy-application', 'windows-legacy-botanical'),
               'windows_evidence': ('windows-assembly', 'windows-evidence'),
               'independent_windows': ('windows-independent-extraction', 'independent-windows'),
           }
@@ -930,40 +1195,58 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.artifacts.outputs.source_id }}
+          merge-multiple: true
           path: build/publication/source
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.artifacts.outputs.performance_id }}
+          merge-multiple: true
           path: build/publication/performance
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.artifacts.outputs.linux_id }}
+          merge-multiple: true
           path: build/publication/linux
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.artifacts.outputs.windows_build_id }}
+          merge-multiple: true
           path: build/publication/windows-build
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.artifacts.outputs.windows_application_id }}
+          merge-multiple: true
           path: build/publication/windows-application
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.artifacts.outputs.owner_windows_id }}
+          merge-multiple: true
           path: build/publication/owner-windows
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.artifacts.outputs.windows_evidence_id }}
+          merge-multiple: true
           path: build/publication/windows-evidence
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.artifacts.outputs.independent_windows_id }}
+          merge-multiple: true
           path: build/publication/independent-windows
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.artifacts.outputs.matched_ids }}
           path: build/publication/matched
           merge-multiple: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.linux_legacy_id }}
+          merge-multiple: true
+          path: build/publication/linux-legacy-botanical
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.windows_legacy_id }}
+          merge-multiple: true
+          path: build/publication/windows-legacy-botanical
       - name: Revalidate complete downloaded evidence and stage only four qualified runtime paths
         run: |
           set -euo pipefail
@@ -977,6 +1260,8 @@ jobs:
               '--source-bundle', str(base / 'source'), '--performance', str(base / 'performance'),
               '--linux-bundle', str(base / 'linux'), '--windows-candidate', str(base / 'windows-build'),
               '--windows-evidence', str(base / 'windows-application'),
+              '--linux-legacy-evidence', str(base / 'linux-legacy-botanical/legacy-botanical'),
+              '--windows-legacy-evidence', str(base / 'windows-legacy-botanical/legacy-botanical'),
               '--windows-archive', str(base / 'owner-windows/CyberSand-Megaflora-Performance-001-Windows.zip'),
               '--relocated-evidence', str(base / 'windows-evidence/relocated-package'),
               '--independent-evidence', str(base / 'independent-windows/evidence/independent-windows'),
