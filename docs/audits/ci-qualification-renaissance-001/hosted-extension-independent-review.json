@@ -1,0 +1,214 @@
+{
+  "artifacts": [
+    {
+      "admission": "PERFORMANCE HOLD",
+      "arms": [
+        {
+          "elapsed_seconds": 55.48585925499992,
+          "index": 1,
+          "jobs": 1,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 15105748992,
+            "peak_sampled_tree_rss_bytes": 506589184,
+            "raw_samples_sha256": "e31ad822cce545ac89be2a8d552e3dfa6906c962fdfb991082c67c01aba14e64",
+            "sample_interval_seconds": 0.25,
+            "samples": 211,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 211,
+          "natural_success": true,
+          "receipt_sha256": "f7888c7f19cf932dfbbcf0926382bbdead8e5c198c7236cac81929e1ba563f0e",
+          "runtime_sha256": "cc341e1a048dfeafbbc074005913fe81c20cad45709a6d6f958f968db09dbe9c",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true
+        },
+        {
+          "elapsed_seconds": 30.16976359199998,
+          "index": 2,
+          "jobs": 2,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 14713978880,
+            "peak_sampled_tree_rss_bytes": 911028224,
+            "raw_samples_sha256": "cee39124bb3cf4a5aa5b5c259198176646c8e0219d80e64c92103a6d850c12a6",
+            "sample_interval_seconds": 0.25,
+            "samples": 113,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 113,
+          "natural_success": true,
+          "receipt_sha256": "ff65da2f766daf5bb6b4be26ea1ba2a0d42721b91ad2db5f7d20b9ef570cc51f",
+          "runtime_sha256": "ab69a9fbbdbc527fc5c5dc240dbb04123db620e70a8d3b8f4efb53c562053b68",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true
+        },
+        {
+          "elapsed_seconds": 30.27242714299996,
+          "index": 3,
+          "jobs": 2,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 14735466496,
+            "peak_sampled_tree_rss_bytes": 911097856,
+            "raw_samples_sha256": "a0ab928838bbfb14d56c89d7fb24fd2328d7512c94d86a6987d9767e5c788a9f",
+            "sample_interval_seconds": 0.25,
+            "samples": 114,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 114,
+          "natural_success": true,
+          "receipt_sha256": "730f19e2e1265dfdea63dadced890fca57ec76cf242d8c843e681eb500449558",
+          "runtime_sha256": "0d41e5a1793989576502742ced41d29cccc3662ec4cf20da810f4e9a27f0df32",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true
+        },
+        {
+          "elapsed_seconds": 55.61270797999987,
+          "index": 4,
+          "jobs": 1,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 15081345024,
+            "peak_sampled_tree_rss_bytes": 506544128,
+            "raw_samples_sha256": "ebf44b6db5fdba9b47b32e7c993dd15a68d97b6d9be25f1403496667030962da",
+            "sample_interval_seconds": 0.25,
+            "samples": 212,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 212,
+          "natural_success": true,
+          "receipt_sha256": "36c8cdf771c837addd4455e85b4d2202ed6b3fb98c15380245cd0013c1db9f8f",
+          "runtime_sha256": "aa49963432574b26b89eb444d47233fadb199de7c9f1def0114f3d2cd4d1e9f8",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true
+        }
+      ],
+      "artifact_id": 15666258475,
+      "artifact_metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15666258475/zip",
+        "created_at": "2026-12-02T23:30:22Z",
+        "digest": "sha256:bc29ea85cd91545092cad97519af481695c24b46129b677411b9d419fdd8b869",
+        "expired": false,
+        "expires_at": "2027-03-02T23:23:35Z",
+        "id": 15666258475,
+        "name": "native-compile-proof-windows-46994186488-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNTY2NjI1ODQ3NQ==",
+        "size_in_bytes": 10677900,
+        "updated_at": "2026-12-02T23:30:22Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15666258475",
+        "workflow_run": {
+          "head_branch": "qualification/ci-renaissance-build-proof-001",
+          "head_repository_id": 1350077435,
+          "head_sha": "598fee78337703965a68debdb2335954e8cabbc3",
+          "id": 46994186488,
+          "repository_id": 1350077435
+        }
+      },
+      "binary_difference_observations": [
+        {
+          "against_arm": 1,
+          "arm": 2,
+          "changed_sections": [
+            ".rdata",
+            ".buildid"
+          ],
+          "different_byte_count": 14,
+          "embedded_output_name": ".runtime.dll.partial.mEOWfJ",
+          "offsets": [
+            4575141,
+            4575142,
+            4575143,
+            4575144,
+            4575145,
+            4575146,
+            5035040,
+            5035041,
+            5035042,
+            5035043,
+            5035044,
+            5035045,
+            5035046,
+            5035047
+          ]
+        },
+        {
+          "against_arm": 1,
+          "arm": 3,
+          "changed_sections": [
+            ".rdata",
+            ".buildid"
+          ],
+          "different_byte_count": 14,
+          "embedded_output_name": ".runtime.dll.partial.9x1pmk",
+          "offsets": [
+            4575141,
+            4575142,
+            4575143,
+            4575144,
+            4575145,
+            4575146,
+            5035040,
+            5035041,
+            5035042,
+            5035043,
+            5035044,
+            5035045,
+            5035046,
+            5035047
+          ]
+        },
+        {
+          "against_arm": 1,
+          "arm": 4,
+          "changed_sections": [
+            ".rdata",
+            ".buildid"
+          ],
+          "different_byte_count": 14,
+          "embedded_output_name": ".runtime.dll.partial.gZI9DW",
+          "offsets": [
+            4575141,
+            4575142,
+            4575143,
+            4575144,
+            4575145,
+            4575146,
+            5035040,
+            5035041,
+            5035042,
+            5035043,
+            5035044,
+            5035045,
+            5035046,
+            5035047
+          ]
+        }
+      ],
+      "committed_build_and_native_input_hashes_verified": 382,
+      "comparison_sha256": "70eaf9797c56fb15ca4013f5da11e265edcb5042844f1277801f9e5989a6a8f1",
+      "original_archive_verified": true,
+      "original_process_logs_verified": 39,
+      "original_zip_members_verified": 61,
+      "registered_reduction": {
+        "complete": false,
+        "failures": [
+          "Paired runtime bytes differ"
+        ],
+        "status": "failed"
+      },
+      "target": "windows"
+    }
+  ],
+  "attempt": "1",
+  "limitations": [
+    "Original registered equality gates remain authoritative; no normalized binary comparison can replace them.",
+    "No fresh behavioural, cumulative integration, shipped-command or physical owner execution occurred in this review.",
+    "Timing observations from a failed experiment do not establish a performance admission."
+  ],
+  "reviewed_utc": "2026-12-02T23:37:42.886148+00:00",
+  "run_id": "46994186488",
+  "schema": "ci-renaissance-hosted-extension-independent-review-v1",
+  "source": "598fee78337703965a68debdb2335954e8cabbc3",
+  "tree": "ee5cb22862270e6610eaa5adadcac8a47cf5cd80"
+}
