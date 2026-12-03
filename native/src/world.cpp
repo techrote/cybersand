@@ -677,6 +677,8 @@ World::World(WorldConfig config)
     if (config_.pressure_gas_compartment_capacity != PressureFlowParameters::kCompartmentCapacity &&
         (!pressure_requested || !pressure_parameters_from(config_.liquid_solver_policy).gas_enabled))
         throw std::invalid_argument("C2048 requires an applied gas-enabled PressureFlow Water policy");
+    if (config_.pressure_gas_cadence < 1 || config_.pressure_gas_cadence > 16)
+        throw std::invalid_argument("pressure gas cadence outside 1..16");
     for (const auto& item : config_.liquid_solver_policy.assignments()) {
         if (item.family != LiquidSolverFamily::InertialCellularV1) continue;
         inertial_materials_[item.material] = true;

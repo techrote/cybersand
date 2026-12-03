@@ -74,6 +74,14 @@ struct WorldConfig {
     // Explicit native C2048 opt-in; 1024 is the unchanged ordinary default.
     // There is no implicit growth or live resize.
     std::uint16_t pressure_gas_compartment_capacity = PressureFlowParameters::kCompartmentCapacity;
+    // PF renaissance (experimental, opt-in, NOT exact): run the complete gas
+    // topology pass only on ticks where tick_index % cadence == 0 (1..16).
+    // Between passes labels and compartment gauges persist; kernel-vacated
+    // cells stay vacuum (gauge 0) until the next pass. Sealed-pocket pressure
+    // therefore lags by at most cadence-1 ticks. 1 is the unchanged default.
+    // A cadence other than 1 enters the physical hash domain; it is an
+    // execution choice and is not serialized (restore with the same value).
+    std::uint8_t pressure_gas_cadence = 1;
     // Execution-only, opt-in for the finite desktop workbench. Each job owns
     // complete x-columns of the reference head field before row interpolation.
     bool workbench_parallel_pressure_heads = false;

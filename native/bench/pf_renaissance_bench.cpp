@@ -164,6 +164,7 @@ WorldConfig make_config(const Args& a, int w, int h) {
         cfg.ballistic_water.capacity = 8192;
         cfg.ballistic_water.face_release = true;
     }
+    cfg.pressure_gas_cadence = static_cast<std::uint8_t>(a.num("gascad", 1));
     if (a.kv.count("budget")) cfg.pressure_optimization.head_repair_cell_budget = static_cast<std::uint64_t>(std::stoull(a.get("budget", "0")));
     cfg.pressure_gas_compartment_capacity = static_cast<std::uint16_t>(a.num("c2048", 0) != 0 ? 2048 : 1024);
     const auto variant = a.get("variant", "2");
@@ -299,7 +300,11 @@ int main(int argc, char** argv) {
             if ((verify > 0 && t % verify == 0) || t == total) {
                 const auto h = world.physical_state_hash();
                 stream.add(h);
-                if (world.pressure_flow_enabled()) stream.add(gas_digest(world));
+                if (world.pressure_flow_enabled()) {
+                    stream.add(gas_digest(world));
+                    const auto g = world.gas_ledger();
+                    require(g.amount_live + g.vented + g.collapsed == g.created + g.absorbed, "gas ledger did not close");
+                }
                 if (verify > 0) std::cerr << "CHECK tick=" << t << " hash=" << hex(h) << '\n';
             }
         }
@@ -311,7 +316,7 @@ int main(int argc, char** argv) {
         std::cout << std::fixed << std::setprecision(3)
                   << "RESULT scene=" << name << " w=" << scene.width << " h=" << scene.height
                   << " workers=" << cfg.worker_threads << " variant=" << a.get("variant", "2") << " gas=" << a.num("gas", 0)
-                  << " bodies=" << bodies << " edits=" << edits << " camera=" << camera << " fine=" << a.num("fine", 0)
+                  << " bodies=" << bodies << " edits=" << edits << " camera=" << camera << " fine=" << a.num("fine", 0) << " gascad=" << a.num("gascad", 1)
                   << " ticks=" << ticks
                   << " mean_ms=" << ms(mean / n) << " p50_ms=" << ms(pct(samples, 0.5)) << " p95_ms=" << ms(pct(samples, 0.95))
                   << " p99_ms=" << ms(pct(samples, 0.99)) << " max_ms=" << ms(pct(samples, 1.0))
@@ -331,6 +336,14 @@ int main(int argc, char** argv) {
                       << " wake_resets=" << snap.wake_resets << " index_rebuilds=" << c.index_rebuilds
                       << " gas_ref=" << c.gas_reference_passes << " gas_reuse=" << c.gas_reuses
                       << " water_calls=" << c.water_material_calls << " cert_saved=" << c.certificate_saved_calls << '\n';
+            const auto ledger = world.gas_ledger();
+            const auto comps = world.gas_compartments();
+            std::uint64_t pocket_volume = 0;
+            for (const auto& comp : comps) pocket_volume += comp.volume;
+            std::cout << "GASSTATE compartments=" << comps.size() << " pocket_volume=" << pocket_volume
+                      << " live=" << ledger.amount_live << " created=" << ledger.created << " vented=" << ledger.vented
+                      << " collapsed=" << ledger.collapsed << " absorbed=" << ledger.absorbed
+                      << " water=" << world.water_quantity(RectI64{0, 0, scene.width, scene.height}) << '\n';
             std::cout << "GAS seed_cells=" << c.gas_seed_cells << " seed_probes=" << c.gas_seed_probes
                       << " bfs_cells=" << c.gas_bfs_cells << " bfs_probes=" << c.gas_bfs_probes << " bfs_nodes=" << c.gas_bfs_nodes
                       << " member_validations=" << c.gas_member_validations << " member_stamps=" << c.gas_member_stamps

@@ -400,8 +400,15 @@ void World::prepare_pressure_tick() {
     auto* cache = state.cache.get();
     const auto gas_start = Clock::now();
     bool gas_ran = false;
+    // Experimental cadence (WorldConfig::pressure_gas_cadence): off-cadence
+    // ticks never run the topology pass and keep any pending gas dirt. The
+    // decision depends only on the tick index, never on derived cache state,
+    // so restore and continuous execution take identical decisions.
+    const bool gas_cadence_tick = config_.pressure_gas_cadence <= 1U ||
+        tick_index_ % config_.pressure_gas_cadence == 0U;
+    const bool gas_deferred_dirty = !gas_cadence_tick && cache != nullptr && cache->gas_dirty;
     if (state.parameters.gas_enabled) {
-        if (cache == nullptr || !cache->complete || cache->gas_dirty) {
+        if (gas_cadence_tick && (cache == nullptr || !cache->complete || cache->gas_dirty)) {
             resolve_gas_topology();
             ++state.optimization.gas_reference_passes;
             gas_ran = true;
@@ -410,7 +417,7 @@ void World::prepare_pressure_tick() {
     const auto head_start = Clock::now();
     if (cache != nullptr) {
         if (cache->membership_dirty) rebuild_pressure_index();
-        cache->gas_dirty = state.parameters.gas_enabled && !state.gas_fixed_point;
+        cache->gas_dirty = state.parameters.gas_enabled && (gas_deferred_dirty || !state.gas_fixed_point);
         cache->use_heads = false;
         if (cache->complete) {
             // PF renaissance P2a: a fixed-point gas pass changed no compartment
@@ -2262,6 +2269,9 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
         // physical hash stream remains byte-for-byte unchanged for C1024.
         if (config_.pressure_gas_compartment_capacity != PressureFlowParameters::kCompartmentCapacity)
             hash_integer(hash, config_.pressure_gas_compartment_capacity);
+        // Approximate gas cadence is a different physical trajectory domain.
+        if (config_.pressure_gas_cadence != 1U && pressure_->parameters.gas_enabled)
+            hash_integer(hash, std::uint64_t{0x6761732d63616465ULL} ^ config_.pressure_gas_cadence);
     }
     hash_integer(hash, static_cast<std::uint64_t>(pending_explosions_.size()));
     for (const auto& event : pending_explosions_) {
