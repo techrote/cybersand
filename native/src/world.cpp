@@ -4579,8 +4579,9 @@ bool World::botanical_cacheable(const KernelReadCursor& cursor, Material materia
 
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
 // An optional derived-cache path must not reserve its temporary evaluation
-// state or instruction body in the ordinary-material dispatcher. Keep this
-// boundary explicit for both desktop compilers and Clang/WASM experiments.
+// state or evaluation body in the ordinary-material dispatcher. Proven cache
+// hits stay at the caller to avoid a helper call for a certified no-op. Keep
+// this boundary explicit for both desktop compilers and Clang/WASM experiments.
 #if defined(_MSC_VER)
 __declspec(noinline)
 #elif defined(__GNUC__) || defined(__clang__)
@@ -4592,19 +4593,6 @@ bool World::update_botanical_cell(Chunk& source_chunk, Material material,
     const auto x = cursor.source_x;
     const auto y = cursor.source_y;
     const bool cache_resident = !source_chunk.botanical_noop.empty();
-    if (cache_resident && source_chunk.botanical_noop.contains(source_address.index) &&
-        botanical_cache_clean(source_address, effects)) {
-#if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
-        BotanicalEvaluation observed;
-        if (update_rule_kernel(RuleKernel::Megaflora, material, x, y, effects, cursor, &observed) ||
-            observed.write_attempted || !botanical_cacheable(cursor, material)) std::terminate();
-#endif
-#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
-        if (effects != nullptr) ++effects->botanical_cache_hits;
-        else ++botanical_serial_cache_hits_;
-#endif
-        return false;
-    }
     if (cache_resident) source_chunk.botanical_noop.reset(source_address.index);
     BotanicalEvaluation observed;
     const bool changed = update_rule_kernel(RuleKernel::Megaflora, material, x, y, effects, cursor, &observed);
@@ -4666,6 +4654,20 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     if (kernel == RuleKernel::Megaflora) {
+        const bool cache_resident = !source_chunk->botanical_noop.empty();
+        if (cache_resident && source_chunk->botanical_noop.contains(source_address.index) &&
+            botanical_cache_clean(source_address, effects)) {
+    #if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
+            BotanicalEvaluation observed;
+            if (update_rule_kernel(RuleKernel::Megaflora, material, x, y, effects, cursor, &observed) ||
+                observed.write_attempted || !botanical_cacheable(cursor, material)) std::terminate();
+    #endif
+    #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+            if (effects != nullptr) ++effects->botanical_cache_hits;
+            else ++botanical_serial_cache_hits_;
+    #endif
+            return false;
+        }
         return update_botanical_cell(*source_chunk, material, effects, cursor);
     }
 #endif
