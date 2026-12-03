@@ -1,0 +1,163 @@
+diff --git a/native/include/cybersand/world.hpp b/native/include/cybersand/world.hpp
+index 01289b47..cba19479 100644
+--- a/native/include/cybersand/world.hpp
++++ b/native/include/cybersand/world.hpp
+@@ -835,6 +835,10 @@ private:
+     void merge_pressure_effects(const JobEffects& effects) noexcept;
+     [[nodiscard]] bool rule_is_active(Material material, std::uint16_t state_a_value,
+                                       std::uint8_t state_b_value) const noexcept;
++#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
++    [[nodiscard]] bool update_botanical_cell(Chunk& source_chunk, Material material,
++                                             JobEffects* effects, const KernelReadCursor& cursor);
++#endif
+     [[nodiscard]] bool update_rule_kernel(RuleKernel kernel, Material source_material,
+                                           std::int64_t x, std::int64_t y,
+                                           JobEffects* effects, const KernelReadCursor& cursor
+diff --git a/native/src/world.cpp b/native/src/world.cpp
+index 355af0c6..dadfd006 100644
+--- a/native/src/world.cpp
++++ b/native/src/world.cpp
+@@ -4577,58 +4577,37 @@ bool World::botanical_cacheable(const KernelReadCursor& cursor, Material materia
+ }
+ #endif
+ 
+-bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
+-    const auto source_address = address(x, y);
+-    auto* source_chunk = find_chunk(source_address.chunk);
+-    if (source_chunk == nullptr ||
+-        source_chunk->cells[source_address.index].epoch_value() == update_epoch_) {
+-        return false;
+-    }
+-
+-    const auto material = source_chunk->cells[source_address.index].material_value();
+-    // A retained authoritative cell under a transient body mask is reconciled by
+-    // the bounded body/cell overlap path. It must not execute a cellular kernel
+-    // using the body occupancy proxy as source or contact authority.
+-    if (transient_obstacle_at(x, y) != 0U) return false;
+-    const auto kernel = kMaterialKernels[static_cast<std::uint8_t>(material)];
+-    const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
+ #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+-    const bool botanical = kernel == RuleKernel::Megaflora;
+-    const bool cache_resident = botanical && !source_chunk->botanical_noop.empty();
+-    if (cache_resident && source_chunk->botanical_noop.contains(source_address.index) &&
+-        botanical_cache_clean(source_address, effects)) {
+-#if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
+-        BotanicalEvaluation observed;
+-        if (update_rule_kernel(kernel, material, x, y, effects, cursor, &observed) ||
+-            observed.write_attempted || !botanical_cacheable(cursor, material)) std::terminate();
+-#endif
+-#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+-        if (effects != nullptr) ++effects->botanical_cache_hits;
+-        else ++botanical_serial_cache_hits_;
++// An optional derived-cache path must not reserve its temporary evaluation
++// state or evaluation body in the ordinary-material dispatcher. Proven cache
++// hits stay at the caller to avoid a helper call for a certified no-op. Keep
++// this boundary explicit for both desktop compilers and Clang/WASM experiments.
++#if defined(_MSC_VER)
++__declspec(noinline)
++#elif defined(__GNUC__) || defined(__clang__)
++__attribute__((noinline))
+ #endif
+-        return false;
+-    }
+-    if (cache_resident) source_chunk->botanical_noop.reset(source_address.index);
++bool World::update_botanical_cell(Chunk& source_chunk, Material material,
++                                 JobEffects* effects, const KernelReadCursor& cursor) {
++    const auto& source_address = cursor.source;
++    const auto x = cursor.source_x;
++    const auto y = cursor.source_y;
++    const bool cache_resident = !source_chunk.botanical_noop.empty();
++    if (cache_resident) source_chunk.botanical_noop.reset(source_address.index);
+     BotanicalEvaluation observed;
+-#endif
+-    const bool changed = update_rule_kernel(kernel, material, x, y, effects, cursor
+-#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+-        , botanical ? &observed : nullptr
+-#endif
+-        );
+-#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
++    const bool changed = update_rule_kernel(RuleKernel::Megaflora, material, x, y, effects, cursor, &observed);
+     // The kernel has already classified every radius-one contact. Its result
+     // remains fresh only when no botanical write was even attempted. Temporal
+     // and aquatic exclusions retain the original literal eligibility rule.
+-    const bool cacheable = botanical && !changed && !observed.write_attempted &&
++    const bool cacheable = !changed && !observed.write_attempted &&
+         observed.temporal_safe && !megaflora::is_aquatic(material) &&
+         material != Material::MarshReed && !MaterialRules::has_pair_reactions(material);
+ #if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
+-    if (botanical && !changed && !observed.write_attempted &&
++    if (!changed && !observed.write_attempted &&
+         cacheable != botanical_cacheable(cursor, material)) std::terminate();
+ #endif
+-    if (cacheable && !source_chunk->botanical_noop.allocation_refused()) {
+-        if (cache_resident) source_chunk->botanical_noop.set(source_address.index);
++    if (cacheable && !source_chunk.botanical_noop.allocation_refused()) {
++        if (cache_resident) source_chunk.botanical_noop.set(source_address.index);
+         if (effects != nullptr) {
+             effects->botanical_cache_created = true;
+ #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+@@ -4637,9 +4616,9 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
+         } else {
+             if (cache_resident) {
+                 botanical_cache_ever_populated_ = true;
+-                source_chunk->botanical_cache_populated = true;
++                source_chunk.botanical_cache_populated = true;
+             } else {
+-                source_chunk->botanical_cache_requested = true;
++                source_chunk.botanical_cache_requested = true;
+                 botanical_serial_cache_requested_ = true;
+             }
+ #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+@@ -4647,7 +4626,52 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
+ #endif
+         }
+     }
++    // Source writes/motion already keep their block active. A neighbour-only
++    // success can leave this source unchanged, so the kernel result alone is
++    // insufficient to decide whether its next opportunity survives sleep.
++    if (source_chunk.cells[source_address.index].epoch_value() != update_epoch_) {
++        schedule_pending_reaction_wake(material, x, y, effects, cursor);
++    }
++    return changed;
++}
++
++#endif
++
++bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
++    const auto source_address = address(x, y);
++    auto* source_chunk = find_chunk(source_address.chunk);
++    if (source_chunk == nullptr ||
++        source_chunk->cells[source_address.index].epoch_value() == update_epoch_) {
++        return false;
++    }
++
++    const auto material = source_chunk->cells[source_address.index].material_value();
++    // A retained authoritative cell under a transient body mask is reconciled by
++    // the bounded body/cell overlap path. It must not execute a cellular kernel
++    // using the body occupancy proxy as source or contact authority.
++    if (transient_obstacle_at(x, y) != 0U) return false;
++    const auto kernel = kMaterialKernels[static_cast<std::uint8_t>(material)];
++    const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
++#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
++    if (kernel == RuleKernel::Megaflora) {
++        const bool cache_resident = !source_chunk->botanical_noop.empty();
++        if (cache_resident && source_chunk->botanical_noop.contains(source_address.index) &&
++            botanical_cache_clean(source_address, effects)) {
++    #if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
++            BotanicalEvaluation observed;
++            if (update_rule_kernel(RuleKernel::Megaflora, material, x, y, effects, cursor, &observed) ||
++                observed.write_attempted || !botanical_cacheable(cursor, material)) std::terminate();
++    #endif
++    #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
++            if (effects != nullptr) ++effects->botanical_cache_hits;
++            else ++botanical_serial_cache_hits_;
++    #endif
++            return false;
++        }
++        return update_botanical_cell(*source_chunk, material, effects, cursor);
++    }
+ #endif
++    const bool changed = update_rule_kernel(kernel, material, x, y, effects, cursor);
+     // Source writes/motion already keep their block active. A neighbour-only
+     // success can leave this source unchanged, so the kernel result alone is
+     // insufficient to decide whether its next opportunity survives sleep.
