@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Cumulative material integration, exact computational successors and source-bound admission
 canonical-for: [material-renaissance-convergence-002]
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-03
 related-documents: [../../reference/status-and-roadmap.md, ../megaflora/performance-001/integration-handover.md]
 ---
 
@@ -84,6 +84,43 @@ Ryzen 5 5600X, TITAN RTX, 1920×1080, Godot Compatibility renderer. Actual hoste
 Windows execution, independently downloaded extraction and final runtime identity
 must precede a physical owner evaluation recommendation. Earlier runtime artifacts
 retain their own source identities.
+
+## Selected source for the next complete hosted campaign
+
+The selected native implementation is
+`e8d49d56440cbfc90f92df480559a403ac2ebcfd`, tree
+`67134f8e1539df3c9cb709b2a62a062738252f25`, with native-input digest
+`4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c`.
+It retains lazy packed certificates, the safe byte fallback, conservative sleeping
+metadata and fresh no-write contact reuse. A shared 256-byte immutable kernel
+projection removes an out-of-line descriptor lookup while preserving the original
+dispatch, fresh epoch read and pending-reaction wake order. Exhaustive checks
+match all 256 compiled descriptor entries, including all invalid fallbacks.
+
+This is selection for **fresh hosted qualification**, not production acceptance.
+The [complete selection record](../megaflora/performance-002/dispatch-selection.json)
+binds both complete forest ABBA blocks and every ordinary diagnostic observation.
+Across all eight original forest windows, active throughput was 1.00936 times and
+ordinary-rest throughput 1.03640 times the preceding selected source. The first
+block's adverse 0.948589 active ratio remains present. The original 1024/four-worker
+liquid diagnostic improved 4.314 percent versus that predecessor. Across both
+512/one-worker diagnostic blocks, p99 latency remained 1.107257 times the original
+material baseline and requires review. These local GCC14 observations establish
+neither a hosted GCC13 result nor an AMD or physical-owner guarantee.
+
+The new source passed the full 40-source/60-worker literal-oracle matrix and the
+independent mutation, prepared-state, pressure/Wave, temporal-wake and real
+allocation-refusal witnesses. The explicit-return and inline-descriptor
+alternatives remain unselected, with their exactness and adverse timings retained.
+All source-bound hosted gates and final application/package execution must run
+again; no predecessor runtime or delivery receipt is relabelled.
+
+The prior selected source's [actual AMD largest completion](intake/a569-amd-cost/README.md)
+and the [original early-cut refusal](intake/early-rest/README.md) remain separate
+results. The 95-percent ordinary-material floor, original native budgets and
+all 23 graphical scene identities and windows are unchanged. Final runtime
+publication still requires the complete source-bound admission register and both
+independent immutable-archive consumers.
 
 ## First computational successor
 

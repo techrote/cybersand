@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: MATERIAL-RENAISSANCE-CONVERGENCE-002 cumulative Windows evaluator and predecessor performance controls
 canonical-for: [megaflora-performance001-owner]
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-03
 related-documents: [README.md, registration.json, ../botanical-renaissance-owner.md]
 ---
 
@@ -30,10 +30,12 @@ comparison control; the archive filename retains its established packaging
 contract.
 
 The selected computational implementation is
-`d504f3811456e3748bf76a4e4f85edca7b32de17`: inherited kernel improvements and
+`e8d49d56440cbfc90f92df480559a403ac2ebcfd`: inherited kernel improvements and
 event-invalidated no-op certificates, lazy packed certificate storage with a
 safe byte fallback for unsupported parallel geometry, conservative sleeping
-metadata reuse, and fresh no-write contact classification reuse. Persistent
+metadata reuse, fresh no-write contact classification reuse, and a shared
+256-byte immutable kernel lookup. The lookup has exact descriptor correspondence
+for every material byte; it adds no per-World or persistent cell state. Persistent
 native cells remain eight bytes. Caches are derived, omitted from saved native
 state, and rebuilt after supported restoration. Missing optional cache memory
 falls back to literal evaluation.
