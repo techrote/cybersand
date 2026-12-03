@@ -1,8 +1,10 @@
 {
   "version": 1,
-  "reviewed": "2026-12-02",
+  "reviewed": "2026-12-03",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/material-convergence-002/README.md",
+    "operations/megaflora/performance-002/README.md",
     "operations/megaflora/performance-001/README.md",
     "operations/megaflora/performance-001/performance-atlas.md",
     "operations/megaflora/performance-001/botanical-activity-contract.md",
@@ -255,6 +257,26 @@
     "../.github/pull_request_template.md"
   ],
   "excluded": [
+    {
+      "path": "operations/megaflora/performance-002/additional-observations.md",
+      "reason": "Source-bound d504/a569 computational observations, original failures and rejected alternatives. Retrieve explicitly through the performance-002 guide; these records do not qualify the later selected source."
+    },
+    {
+      "path": "operations/material-convergence-002/process-residency/README.md",
+      "reason": "Frozen a569 versus ccfc Linux process-residency experiment and observer custody. Retrieve explicitly through the cumulative material convergence guide; this is not current-source throughput, Windows or physical-owner qualification."
+    },
+    {
+      "path": "operations/material-convergence-002/cross-programme/README.md",
+      "reason": "Source-bound read-only interface review of independently frozen material, native, physics, vehicle, Web and lifecycle programmes. Retrieve explicitly through the convergence guide; no combined implementation or runtime qualification is implied."
+    },
+    {
+      "path": "operations/material-convergence-002/intake/a569-amd-cost/README.md",
+      "reason": "Original a569 hosted AMD largest-forest completion and retained failed early-rest comparisons. Retrieve explicitly through the cumulative guide with source, run, attempt and artifact custody; this does not qualify a successor."
+    },
+    {
+      "path": "operations/material-convergence-002/intake/early-rest/README.md",
+      "reason": "Retained original early rested-cut refusal, exact ancestral control and separately registered later-maturity fixture. Retrieve explicitly through the convergence guide; no assertion or original failed requirement is waived."
+    },
     {
       "path": "operations/material-renaissance/performance-results.md",
       "reason": "Source-bound local Material Renaissance performance attempt, including unchanged-threshold failures and tail flags. Read explicitly through the documentation route; the registered gate and integrated material contract remain current authority, and hosted results require separate receipts."
