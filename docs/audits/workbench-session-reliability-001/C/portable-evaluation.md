@@ -74,6 +74,15 @@ Timeouts, unsuccessful process exits, application errors, missing readiness or
 changed packaged bytes fail verification. Original logs and process results
 remain available for both attempts.
 
+The external launcher uses the existing `bounded_campaign_process` owner with
+scoped environment/output streams. A root CMD exit cannot qualify if the owner
+observes retained active descendants or fails its cleanup gate. The complete
+owner record is retained. Its existing Windows historical exact-handle proof may
+remain unproven for children that already finished before final observation;
+that limitation is reported verbatim and is never changed into a positive proof.
+The narrow optional stream/environment parameters preserve existing callers and
+the same process-group/Job ownership boundaries.
+
 ## Owner behaviour
 
 Ordinary double-click launch performs no repeated test campaign. The package

@@ -69,9 +69,10 @@ unmaterialized LFS pointers, preserved original evidence and unchanged timeout
 floors. These are ordinary synthetic records; no unsafe application state is
 constructed by the reporting controls.
 
-The integrated apparatus now has 58 passing Python controls: 29 runner controls,
-17 independent reducer controls, six package controls and six shipped-launcher
-controls. The reducer re-reads original logs, checks the complete ordered matrix,
+The integrated apparatus now has 61 passing Python controls: 29 runner controls,
+17 independent reducer controls, six package controls and nine shipped-launcher
+controls. Sixty use synthetic records and one executes a benign child to verify
+scoped environment and output handling. The reducer re-reads original logs, checks the complete ordered matrix,
 replays each phase's registered environment/profile/source/attempt context,
 checks the exact import and fixture project commands, and rejects a changed
 watchdog, skipped execution or contradictory graphical claim. Source identity
@@ -93,6 +94,29 @@ this process result was not established. The original receipt is retained at
 `/dev/shm/workbench-session-c-integrated-first` and its reduction is in
 `incomplete-integration-attempt.json`. This attempt is separate from the six
 successful original baseline processes and from later qualified source versions.
+
+## Qualified local integration
+
+The frozen application/tool checkpoint `fb25592ff4237ca90d84f9caeb7050fb5bbe77b4`
+completed all 14 registered Linux fixture processes with 674 successful original
+assertions/checks and natural zero exits. The ordinary import also exited
+naturally with zero status. The independent reducer replay passed against the
+original logs and phase contexts before subsequent apparatus edits.
+`integrated-linux-qualification.json` retains the exact source, engine, libraries,
+process outcomes, original log hashes, functional receipts and observation scope.
+
+The real native Engine Lab fixture requested a ten-second uninterrupted capture
+and reported 9.981054 seconds of measured elapsed time, 591 native ticks and zero
+Rapier steps in its blank Workbench. Its two session transitions and restored
+clock settings passed. Authored and generated projects reopened in new processes;
+worker preferences passed the original unit, same-process next-worker and fresh
+process readback phases.
+
+These are focused functional results on shared Linux, with one sample per phase
+at this checkpoint. They do not establish Windows/default-driver delivery or a
+user-visible performance improvement. The separate original `-9` import attempt
+remains incomplete. Whole fixture times and available direct-process peak RSS
+remain observations; absent resource readings remain null.
 
 ## Accepted-main baseline
 

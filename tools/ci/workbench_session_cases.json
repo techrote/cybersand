@@ -85,7 +85,7 @@
       "families": ["S01", "S05", "S07", "S09", "S10"],
       "marker": "ENGINE_LAB_SESSION_NATIVE_RESULT",
       "phases": [{"id": "exercise", "environment": {}}],
-      "scope": "Two ordinary actual native Workbench sessions, F2/launcher, restored clocks and Pause cancellation."
+      "scope": "Two actual native Workbench sessions, uninterrupted ten-second capture, F2/launcher, restored clocks and Pause cancellation (27 headless checks; graphical VSync checks remain additional)."
     },
     {
       "name": "test_workbench_engine_lab_sessions",

@@ -19,7 +19,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import package_workbench_sessions as package
 import run_workbench_sessions as sessions
-from godot_timeout_diagnostics import stop_process_tree
+from bounded_campaign_process import run_campaign
 from verify_workbench_sessions import require
 
 
@@ -38,30 +38,37 @@ def execute(command: str, cwd: Path, environment: dict, directory: Path, timeout
     record = {"command": command, "cwd": str(cwd), "timeout_seconds": timeout,
               "status": "running", "natural_completion": False, "returncode": None}
     started = time.perf_counter()
-    process = None
     try:
         with log.open("w", encoding="utf-8") as stream:
-            process = subprocess.Popen(command, cwd=cwd, env=environment, stdout=stream, stderr=subprocess.STDOUT)
-            record["pid"] = process.pid
             try:
-                record["returncode"] = process.wait(timeout=timeout)
+                outcome = run_campaign(command, cwd=cwd, timeout=timeout, record_path=directory / "process-owner.json",
+                                       env=environment, stdout=stream, stderr=subprocess.STDOUT)
+                record["returncode"] = outcome.returncode
                 record["natural_completion"] = True
             except subprocess.TimeoutExpired:
                 record["status"] = "timeout"
-                stop_process_tree(process)
-                record["returncode"] = process.poll()
+        owner = json.loads((directory / "process-owner.json").read_text(encoding="utf-8"))
+        record["process_owner"] = owner
+        record["pid"] = owner["pid"]
+        record["returncode"] = owner["returncode"]
+        require(owner.get("process_created") is True and owner.get("parent_left_descendants") is False
+                and owner.get("retirement_error") == "", "Owned descendants or cleanup failed the existing process contract")
         text = log.read_text(encoding="utf-8", errors="replace")
         record["diagnostic_error"] = sessions.regressions.case_diagnostic_error("portable_session_launcher", text, record["returncode"])
         record["skipped"] = bool(re.search(r"\bskipped\b|^\s*SKIP\b", text, re.I | re.M))
         if record["status"] == "running":
             record["status"] = "passed" if (record["natural_completion"] and record["returncode"] == 0
                                                    and not record["diagnostic_error"] and not record["skipped"]) else "failed"
-    except (OSError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         record.update(status="failed", error=str(error))
     finally:
-        if process is not None and process.poll() is None:
-            stop_process_tree(process)
-            record["cleanup_required"] = True
+        owner_file = directory / "process-owner.json"
+        if owner_file.is_file():
+            record["process_owner"] = json.loads(owner_file.read_text(encoding="utf-8"))
+            record["process_owner_sha256"] = sessions.digest(owner_file)
+            record["returncode"] = record["process_owner"].get("returncode")
+        record["ownership_scope"] = ("The existing process owner refuses retained active descendants or failed cleanup. "
+                                     "Its historical exact-handle proof is retained verbatim and may remain unproven.")
         record["seconds"] = round(time.perf_counter() - started, 6)
         record["log_sha256"] = sessions.digest(log) if log.exists() else None
         sessions.write_json(directory / "process.json", record)
