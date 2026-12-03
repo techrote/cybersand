@@ -47,3 +47,41 @@ republishing. Godot-cpp remains the largest measured build component. Changing
 its two-job bound, sharing its compiled products or overlapping its compilation
 with the extension would require separate same-host CPU/memory and correctness
 evidence under the owner's shared-capacity constraints.
+
+## Contemporary acquisition and distribution costs
+
+The complete 79-job inventory for accepted-main
+[run 46772438207](https://github.com/techrote/cybersand/actions/runs/46772438207),
+attempt 1, provides these original step intervals. Full rows and source-page
+hashes are in [dependency-distribution-observations.json](dependency-distribution-observations.json).
+Timestamps have one-second resolution; zero does not mean no work, and combined
+steps do not isolate network, hashing and extraction.
+
+| Original step | Observations | Median | Sum |
+|---|---:|---:|---:|
+| Pinned SCons installation | 2 | 3.5 s | 7 s |
+| Exact godot-cpp checkout | 2 | 1.5 s | 3 s |
+| Exact LLVM-MinGW preparation | 1 | 5 s | 5 s |
+| Official Windows Godot download | 34 | 1 s | 32 s |
+| Linux Godot download/hash/extraction/version check | 36 | 2 s | 77 s |
+| Existing Windows Rapier artifact download | 34 | 1 s | 47 s |
+| Existing Windows extension artifact download | 34 | 1 s | 47 s |
+
+The graphical job adds one separate two-second Godot preparation. Platform runtime
+sharing is already accepted; these are not new mission savings. Independent
+extraction, archive hashing and actual engine-version checks would remain required
+under shared-Godot distribution. Adding a preparer/upload/consumer dependency has
+no established net benefit at these costs: **PERFORMANCE HOLD**.
+
+Linux uploads the same `build/linux-runtime` directory under shard-runtime and
+owner-review candidate namespaces. Each original API ZIP is 22,397,961 bytes;
+upload steps take two and three seconds. Extracted contents were not independently
+compared in this review. Removing the candidate namespace or replacing it with an
+indirect reference would change a review contract for a small time opportunity;
+neither change is selected. Retention and exact artifact-ID custody remain intact.
+
+Checkout and project-import costs belong to the scheduling lane's assessment.
+No shared import artifact, partial source staging or additional acquisition cache
+is introduced here. The fresh godot-cpp two/four-job experiment instead targets
+the substantially larger compilation stage with original source, archive contents
+and all qualification obligations preserved.
