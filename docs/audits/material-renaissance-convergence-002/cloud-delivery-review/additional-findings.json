@@ -112,9 +112,10 @@
     "id": "documentation-and-provenance",
     "status": "failed",
     "required_for_hosted_admission": true,
-    "reason": "The separate exact-source Documentation and provenance campaign 47004351014, attempt 1, concluded failure. Its specific mechanism is under independent investigation. This finding is not replaced by the successful cumulative native source job.",
+    "reason": "The exact-source Documentation/provenance campaign 47004351014, attempt 1, failed because seven new documentation files were unregistered. The separate documentation-only correction ba8df97 qualified in auxiliary run 47018272646 (242 documents, 403 claims and 5,244 links), with unchanged rank outputs. Primary 6571 remains failed: the established exact-head custody contract does not transfer final application/package qualification to that documentation-only successor.",
     "evidence": [
-      "https://github.com/techrote/cybersand/actions/runs/47004351014"
+      "https://github.com/techrote/cybersand/actions/runs/47004351014",
+      "https://github.com/techrote/cybersand/actions/runs/47018272646"
     ],
     "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
   },
@@ -226,6 +227,17 @@
     "evidence": [
       "https://github.com/techrote/cybersand/actions/runs/47020868305/job/143976378601",
       "https://github.com/techrote/cybersand/blob/fe658aa63d79d7bd4ace18c02e088bafc3c91ffd/docs/audits/material-renaissance-convergence-002/largest-literal/independent-stream-review.json"
+    ]
+  },
+  {
+    "id": "independent-sealed-owner-archive-byte-review",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "reason": "A separate hosted observer downloaded and rehashed the actual published 2,187,244,905-byte owner artifact 15680430930, its exact two-member outer inventory, the complete 2,196,277,725-byte inner ZIP and all 31,363 payload files (3,260,552,848 bytes) through unchanged 6571 validators. The source/tree, final Windows runtime, all five shipped launchers and package manifest match. This authenticates delivered bytes; actual relocated and independent Windows execution remain separate mandatory gates.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/actions/runs/47027802282/job/143985076642",
+      "https://github.com/techrote/cybersand/blob/c84934ce37b34e88bf4aaa24d128cf552c4b9bec/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/sealed-owner-archive/owner-archive-independent-review.json"
     ]
   }
 ]
