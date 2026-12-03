@@ -1,5 +1,81 @@
 {
   "current_disposition": "HOLD_CORRECTIVE_ENGINEERING_REQUIRED",
+  "engineering_handover": {
+    "earlier_host_allocation_protocols_reopened": false,
+    "measured_and_unresolved": {
+      "amd_cache_allocation_or_worker_scheduling_cause_isolated": false,
+      "both_original_campaigns_have_nine_of_nine_candidate_p50_above_control_pairs": true,
+      "compiler_frame_or_symbol_reduction_alone_is_not_a_demonstrated_correction": true,
+      "fresh_p99_populations_overlap": true,
+      "historical_and_fresh_median_p50_increases_approximate_percent": [
+        2.74,
+        2.77
+      ],
+      "intel_phase_samples_are_not_amd_phase_attribution": true,
+      "no_measured_epoch_rollover_in_adverse_window": true
+    },
+    "new_experiment_launched_by_this_handover": false,
+    "next_registration": {
+      "candidate_identity": "Exact immutable commit/tree, complete native/apparatus inputs and actual binary hashes, registered before measurement",
+      "compiler_recipe": "g++-13 -std=c++20 -O2 -pthread; identical remaining build inputs/flags and actual full compiler version retained",
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "exact_setup_and_final_tuple_identity_required": true,
+      "frozen_reference": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "logical_cpus": 4,
+      "measured_epoch_wrap_ticks": [],
+      "measured_ticks": 128,
+      "ordinary_control": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "participating_workers": 4,
+      "per_repeat_work": {
+        "moved_cells": 4404848,
+        "scheduled_cores": 8192,
+        "visited_cells": 7571256,
+        "water_quantity": 7050240
+      },
+      "platform_family": "Linux",
+      "repetition_policy": "Bounded complete repeats and counterbalanced order fixed before execution; every process, interval, outlier and supported/unsupported host outcome retained",
+      "requested_workers": 4,
+      "scene": "active_liquids",
+      "seed": 807,
+      "selected_reference": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "separate_sensitivity_conditions": [
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 1
+        },
+        {
+          "scene": "active_liquids",
+          "side": 1024,
+          "workers": 4
+        }
+      ],
+      "side": 512,
+      "targeted_subset_replaces_complete_original_matrix": false,
+      "warmup_ticks": 32
+    },
+    "reference": "ordinary-material-tail-investigation.md#engineering-handover",
+    "selected_demand_allocated_architecture_unchanged": true,
+    "selected_native_correction_adopted": false,
+    "selection_criteria": {
+      "allocation_refusal_cache_disabled_and_invalidation_qualification_required": true,
+      "applicable_native_three_oracle_worker_sanitizer_and_windows_qualification_required": true,
+      "botanical_comparison_also_requires_unchanged_selected_reference": true,
+      "botanical_control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "complete_original_final_source_matrix_and_admission_required_before_publication": true,
+      "different_cpu_or_instrumented_comparison_is_supplementary_only": true,
+      "exact_state_and_counted_work_required": true,
+      "new_numeric_botanical_tolerance_invented": false,
+      "nonreproducing_reference_condition_is_supplementary_only": true,
+      "ordinary_nonbotanical_certificate_payload_bytes": 0,
+      "original_botanical_extents_windows_and_budgets_preserved": true,
+      "ratio_definition": "Original ratio of medians of per-repeat p99 observations, without pooling conditions",
+      "substantial_botanical_or_memory_regression_refuses_automatic_adoption": true,
+      "unchanged_original_median_retention_minimum": 0.95,
+      "unchanged_original_p99_review_ratio_maximum": 1.1,
+      "unresolved_original_tail_retains_hold": true
+    }
+  },
   "fresh_original": {
     "affected_condition": {
       "baseline": {
