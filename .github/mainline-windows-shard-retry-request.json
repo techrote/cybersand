@@ -1,0 +1,16 @@
+{
+  "schema": "mainline-exact-windows-shard-retry-v1",
+  "expected_parent": "f14b2ad52193bb170d8c6a219372fcf4b11636ef",
+  "application_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "original_run": 47003623589,
+  "failed_job": 143909394616,
+  "shard_index": 0,
+  "shard_count": 34,
+  "artifact_ids": {
+    "native": 15670684557,
+    "rapier": 15670519804,
+    "plan": 15671920120,
+    "failure": 15672666313
+  },
+  "reason": "Preserve the first-draw mount deadline failure and retry the complete unchanged shard once."
+}

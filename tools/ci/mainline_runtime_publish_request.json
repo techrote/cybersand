@@ -1,0 +1,9 @@
+{
+  "schema": "mainline-convergence-runtime-publish-request-v1",
+  "family": "mainline-convergence-002",
+  "variant": "cumulative-native-performance-candidate",
+  "scope": "linux-windows-native-wave-worker-lifecycle-admission-fingerprint-continuation",
+  "intent": "publish-source-matched-runtimes",
+  "expected_parent": "5bc67e88602c6696029d29ef9f2700fdd4cdd6b0",
+  "request_sequence": 3
+}

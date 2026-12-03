@@ -1,0 +1,7 @@
+{
+  "schema": "mainline-native-harness-contracts-v1",
+  "sequence": 3,
+  "expected_parent": "4e1f9d282f313d10985b47614a99760533750e01",
+  "production_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "purpose": "verify-exact-child-status-files-and-complete-Windows-batch-protocol"
+}

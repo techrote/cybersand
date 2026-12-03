@@ -1,0 +1,198 @@
+{
+ "arms": {
+  "B1": {
+   "driver": {
+    "files_sha256": {
+     "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+     "tools/pubpres_mainline/run_spawn.py": "0e8200c692f0de823a7bbc5eaba9540a5ef8079624416d68b145f65bcd0176fe",
+     "tools/pubpres_mainline/spawn_latency.gd": "47c394da234182d8625635d890f2849059b4a38e855dbca0f1eb8ae896137e4c",
+     "tools/pubpres_recovery_windows/owner_start.gd": "891f13096f272f05033ded8cb0a35f57d43eed9a2b582ab646714eaa9955f59f"
+    },
+    "source_commit": "87fe0b7aa5d79bf5ed9c74c05d07816faf578bf1",
+    "source_tree": "ccc9e4e6508948ca52d28d409bf61fd58b17a127"
+   },
+   "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+   "main_gd_sha256": "2df44f7fbf3226d16d40b4636b145288c6a127fd84438865a028e65a7a52b16a",
+   "native_sha256": "36253ed7be0a4a92cf2392f8a733b2eb2c90aaa8e8a00a53a8e6567895d305e9",
+   "pass": true,
+   "processes": [
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "on",
+     "scene": "mixed2048"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "off",
+     "scene": "mixed2048"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "on",
+     "scene": "wave512"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "off",
+     "scene": "wave512"
+    }
+   ],
+   "source_commit": "68f08f8081c5d8ee31e494211605ad880e089813",
+   "source_tree": "d03fb1e76bffd5957913b3251082b0a6a909ae34"
+  },
+  "B2": {
+   "driver": {
+    "files_sha256": {
+     "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+     "tools/pubpres_mainline/run_spawn.py": "0e8200c692f0de823a7bbc5eaba9540a5ef8079624416d68b145f65bcd0176fe",
+     "tools/pubpres_mainline/spawn_latency.gd": "47c394da234182d8625635d890f2849059b4a38e855dbca0f1eb8ae896137e4c",
+     "tools/pubpres_recovery_windows/owner_start.gd": "891f13096f272f05033ded8cb0a35f57d43eed9a2b582ab646714eaa9955f59f"
+    },
+    "source_commit": "87fe0b7aa5d79bf5ed9c74c05d07816faf578bf1",
+    "source_tree": "ccc9e4e6508948ca52d28d409bf61fd58b17a127"
+   },
+   "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+   "main_gd_sha256": "2df44f7fbf3226d16d40b4636b145288c6a127fd84438865a028e65a7a52b16a",
+   "native_sha256": "36253ed7be0a4a92cf2392f8a733b2eb2c90aaa8e8a00a53a8e6567895d305e9",
+   "pass": true,
+   "processes": [
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "on",
+     "scene": "mixed2048"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "off",
+     "scene": "mixed2048"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "on",
+     "scene": "wave512"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "off",
+     "scene": "wave512"
+    }
+   ],
+   "source_commit": "68f08f8081c5d8ee31e494211605ad880e089813",
+   "source_tree": "d03fb1e76bffd5957913b3251082b0a6a909ae34"
+  },
+  "C1": {
+   "driver": {
+    "files_sha256": {
+     "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+     "tools/pubpres_mainline/run_spawn.py": "0e8200c692f0de823a7bbc5eaba9540a5ef8079624416d68b145f65bcd0176fe",
+     "tools/pubpres_mainline/spawn_latency.gd": "47c394da234182d8625635d890f2849059b4a38e855dbca0f1eb8ae896137e4c",
+     "tools/pubpres_recovery_windows/owner_start.gd": "891f13096f272f05033ded8cb0a35f57d43eed9a2b582ab646714eaa9955f59f"
+    },
+    "source_commit": "87fe0b7aa5d79bf5ed9c74c05d07816faf578bf1",
+    "source_tree": "ccc9e4e6508948ca52d28d409bf61fd58b17a127"
+   },
+   "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+   "main_gd_sha256": "2df44f7fbf3226d16d40b4636b145288c6a127fd84438865a028e65a7a52b16a",
+   "native_sha256": "54d7a9e152ac962cd8a42bf619bfb82e13b7839666907953743e15b754037f0d",
+   "pass": true,
+   "processes": [
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "on",
+     "scene": "mixed2048"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "off",
+     "scene": "mixed2048"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "on",
+     "scene": "wave512"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "off",
+     "scene": "wave512"
+    }
+   ],
+   "source_commit": "87fe0b7aa5d79bf5ed9c74c05d07816faf578bf1",
+   "source_tree": "ccc9e4e6508948ca52d28d409bf61fd58b17a127"
+  },
+  "C2": {
+   "driver": {
+    "files_sha256": {
+     "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+     "tools/pubpres_mainline/run_spawn.py": "0e8200c692f0de823a7bbc5eaba9540a5ef8079624416d68b145f65bcd0176fe",
+     "tools/pubpres_mainline/spawn_latency.gd": "47c394da234182d8625635d890f2849059b4a38e855dbca0f1eb8ae896137e4c",
+     "tools/pubpres_recovery_windows/owner_start.gd": "891f13096f272f05033ded8cb0a35f57d43eed9a2b582ab646714eaa9955f59f"
+    },
+    "source_commit": "87fe0b7aa5d79bf5ed9c74c05d07816faf578bf1",
+    "source_tree": "ccc9e4e6508948ca52d28d409bf61fd58b17a127"
+   },
+   "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+   "main_gd_sha256": "2df44f7fbf3226d16d40b4636b145288c6a127fd84438865a028e65a7a52b16a",
+   "native_sha256": "54d7a9e152ac962cd8a42bf619bfb82e13b7839666907953743e15b754037f0d",
+   "pass": true,
+   "processes": [
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "on",
+     "scene": "mixed2048"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "off",
+     "scene": "mixed2048"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "on",
+     "scene": "wave512"
+    },
+    {
+     "failures": [],
+     "pass": true,
+     "recording": "off",
+     "scene": "wave512"
+    }
+   ],
+   "source_commit": "87fe0b7aa5d79bf5ed9c74c05d07816faf578bf1",
+   "source_tree": "ccc9e4e6508948ca52d28d409bf61fd58b17a127"
+  }
+ },
+ "campaign": "WB800-06C",
+ "date": "2026-11-30",
+ "local_runtime_build": {
+  "compiler": "llvm-mingw clang 23.1.0 (WSL Ubuntu 24.04)",
+  "custody": "LOCAL diagnostic build; not CI custody",
+  "flags": "-std=c++20 -O3 -DNDEBUG -DWINDOWS_ENABLED (CI compile line); no CYBERSAND_PHYSICAL_HASH_ORACLE",
+  "godot_cpp": "local 04864a7d..., not CI 5310c2ed...",
+  "tool": "tools/wb800_admission/build_local_runtime.sh"
+ },
+ "machine": "Windows 11, Ryzen 5 5600X, TITAN RTX (owner machine), graphical",
+ "order": [
+  "B1",
+  "C1",
+  "C2",
+  "B2"
+ ],
+ "schema": "wb800-bccb-identities-v1",
+ "witness": "committed tools/pubpres_mainline/run_spawn.py of 87fe0b7aa via tools/wb800_admission/run_spawn_local.py"
+}

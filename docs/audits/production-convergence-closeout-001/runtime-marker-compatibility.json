@@ -1,0 +1,378 @@
+{
+  "schema": "production-runtime-marker-compatibility-review-v1",
+  "source_commit": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+  "workflow_run": 46521557117,
+  "workflow_attempt": 1,
+  "reviewed_profile_blob": "3defbb2e1874b9caaa9e1be902b87e8870da45c4",
+  "reviewed_test_blob": "0ba1a744f7bdf13e295f2ca5155b3d33ed68b436",
+  "status": "all-26-platform-case-log-shapes-compatible",
+  "method": "Read actual completed GitHub job logs, isolate each registered case output, and compare completed markers, JSON counts/sections, error/skip absence and desktop parent/child shape. Readback used the remote JavaScript session; it is not represented as executing the Python production validator against a new runtime bundle.",
+  "findings": [
+    "All thirteen registered cases on each platform expose the required successful completed marker. JSON receipts have positive required counts, no failures, and exact all-true Wave helper sections.",
+    "Linux desktop captures a successful 9-assertion real CLI child before its 64-assertion complete parent. Windows captures only the 64-assertion parent; the test itself checks the child receipt file and exit code.",
+    "The corrected desktop policy requires the final parent marker, the three unique ordered parent phase witnesses, at least 64 parent assertions, and any captured child to complete exactly its nine checks without failure.",
+    "This format review does not replace later actual target-OS publisher execution, per-case user-data retirement proof, the full bundle verifier or source/runtime publication custody."
+  ],
+  "cases": [
+    {
+      "platform": "linux",
+      "case": "test_workbench_physics_publication",
+      "job": 142217485847,
+      "marker_count": 1,
+      "positive_count": 64,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15427709825,
+      "artifact_sha256": "ca3097c85ef8df4825e44157acb9fc53e48f01549c69093b45c417fe4b9b9beb",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217485847"
+    },
+    {
+      "platform": "linux",
+      "case": "test_persistent_area_native_bridge",
+      "job": 142217485847,
+      "marker_count": 1,
+      "positive_count": 136,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15427709825,
+      "artifact_sha256": "ca3097c85ef8df4825e44157acb9fc53e48f01549c69093b45c417fe4b9b9beb",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217485847"
+    },
+    {
+      "platform": "linux",
+      "case": "test_workbench_wave",
+      "job": 142217485732,
+      "marker_count": 1,
+      "positive_count": 1272,
+      "complete_sections": 12,
+      "issues": [],
+      "artifact_id": 15428802051,
+      "artifact_sha256": "f85e092f68881c70527a0bf5a7e8b496a69dbd316399d360acfafe7df2f126c7",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217485732"
+    },
+    {
+      "platform": "linux",
+      "case": "test_workbench_native_rendezvous_integration",
+      "job": 142217485807,
+      "marker_count": 1,
+      "positive_count": 121,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15426654353,
+      "artifact_sha256": "a12c09376ecc76e59db33bb2f21fc474bbfb620238988beda540ad60a49b0493",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217485807"
+    },
+    {
+      "platform": "linux",
+      "case": "test_workbench_owner_deadline",
+      "job": 142217485839,
+      "marker_count": 1,
+      "positive_count": 60,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15428781247,
+      "artifact_sha256": "883ad36951c43752a6683f36b5f6b666a9aa3d2e2da494fdb8f481857b8479a4",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217485839"
+    },
+    {
+      "platform": "linux",
+      "case": "test_coupling_lockstep_semantics",
+      "job": 142217485895,
+      "marker_count": 1,
+      "positive_count": null,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15427479742,
+      "artifact_sha256": "a864dffd5a1ca17f282f13e6741cb61ec76e0b26b4a3be7ec5b7fd957ef3a646",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217485895"
+    },
+    {
+      "platform": "linux",
+      "case": "test_workbench_wave_spill",
+      "job": 142217485831,
+      "marker_count": 1,
+      "positive_count": 809,
+      "complete_sections": 7,
+      "issues": [],
+      "artifact_id": 15427639807,
+      "artifact_sha256": "635e6dfdda13d54af2646551c6fff6606a69bc31e1d8b3d60075ba1d49a31be5",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217485831"
+    },
+    {
+      "platform": "linux",
+      "case": "test_workbench_physics_pacing",
+      "job": 142217485890,
+      "marker_count": 1,
+      "positive_count": 1368,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15429092008,
+      "artifact_sha256": "c56bd113c6a95d760f2a869c09300db281def43a07dd4e2c3a3ab275e791f233",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217485890"
+    },
+    {
+      "platform": "linux",
+      "case": "test_workbench_failure_recovery",
+      "job": 142217485890,
+      "marker_count": 1,
+      "positive_count": null,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15429092008,
+      "artifact_sha256": "c56bd113c6a95d760f2a869c09300db281def43a07dd4e2c3a3ab275e791f233",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217485890"
+    },
+    {
+      "platform": "linux",
+      "case": "test_persistent_area_residency_native",
+      "job": 142217485835,
+      "marker_count": 1,
+      "positive_count": 1584,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15428761907,
+      "artifact_sha256": "956663991e094105df2dd90e1ed01cc9d0be732865b7579e177f13d2ecb1ca5e",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217485835"
+    },
+    {
+      "platform": "linux",
+      "case": "test_simulation_worker_interest_ownership",
+      "job": 142217488984,
+      "marker_count": 1,
+      "positive_count": 57,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15430255108,
+      "artifact_sha256": "cc865cf9cd62535058db1f94603e3e11f52c2d662b400e2fe62ee9dbd7f4ae36",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217488984"
+    },
+    {
+      "platform": "linux",
+      "case": "test_wave_flow",
+      "job": 142217488984,
+      "marker_count": 1,
+      "positive_count": 4986,
+      "complete_sections": 9,
+      "issues": [],
+      "artifact_id": 15430255108,
+      "artifact_sha256": "cc865cf9cd62535058db1f94603e3e11f52c2d662b400e2fe62ee9dbd7f4ae36",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217488984"
+    },
+    {
+      "platform": "linux",
+      "case": "test_coupling_lockstep_desktop",
+      "job": 142217492087,
+      "marker_count": 1,
+      "positive_count": 64,
+      "complete_sections": null,
+      "issues": [],
+      "desktop": {
+        "summaries": [
+          {
+            "assertions": 9,
+            "failures": 0
+          },
+          {
+            "assertions": 64,
+            "failures": 0
+          }
+        ],
+        "phases": [
+          {
+            "name": "sandbox+actor",
+            "count": 1
+          },
+          {
+            "name": "lab",
+            "count": 1
+          },
+          {
+            "name": "slow",
+            "count": 1
+          }
+        ]
+      },
+      "artifact_id": 15430326027,
+      "artifact_sha256": "9fcacb8e1cff1ff38a6b3452a61bd54ba9e48966298d96dac7628607075603e2",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142217492087"
+    },
+    {
+      "platform": "windows",
+      "case": "test_workbench_physics_publication",
+      "job": 142214131921,
+      "marker_count": 1,
+      "positive_count": 64,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15427834843,
+      "artifact_sha256": "7c334f48ab9e88378c100a3e74dd6d5359268ba4ff984eaa3b2b56f2ee8ef10a",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214131921"
+    },
+    {
+      "platform": "windows",
+      "case": "test_workbench_native_rendezvous_integration",
+      "job": 142214131980,
+      "marker_count": 1,
+      "positive_count": 121,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15426853441,
+      "artifact_sha256": "16a9b088d9ea14005116da487d9c6dc2e6eacb5987eac73bdcb8b9041e78ca4d",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214131980"
+    },
+    {
+      "platform": "windows",
+      "case": "test_workbench_wave",
+      "job": 142214131994,
+      "marker_count": 1,
+      "positive_count": 1272,
+      "complete_sections": 12,
+      "issues": [],
+      "artifact_id": 15429110406,
+      "artifact_sha256": "64d91001eed4513f9bee21e0864072c4671b29139d22970cc94a6f8f28b40077",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214131994"
+    },
+    {
+      "platform": "windows",
+      "case": "test_persistent_area_native_bridge",
+      "job": 142214131994,
+      "marker_count": 1,
+      "positive_count": 136,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15429110406,
+      "artifact_sha256": "64d91001eed4513f9bee21e0864072c4671b29139d22970cc94a6f8f28b40077",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214131994"
+    },
+    {
+      "platform": "windows",
+      "case": "test_workbench_owner_deadline",
+      "job": 142214132031,
+      "marker_count": 1,
+      "positive_count": 60,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15427648740,
+      "artifact_sha256": "887921e14efa73669c791bc1d85693b844f79965188b9cd365bd6e46998a7676",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214132031"
+    },
+    {
+      "platform": "windows",
+      "case": "test_persistent_area_residency_native",
+      "job": 142214132062,
+      "marker_count": 1,
+      "positive_count": 1584,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15428741545,
+      "artifact_sha256": "1a0233afabc9b2e5630c078c04efac11984f837acf09811820a592b43988c61e",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214132062"
+    },
+    {
+      "platform": "windows",
+      "case": "test_workbench_physics_pacing",
+      "job": 142214132110,
+      "marker_count": 1,
+      "positive_count": 1365,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15428882275,
+      "artifact_sha256": "55302f8c0dcda101602092af5e67a82505c144153fc7ae9709ad477efa0f94d0",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214132110"
+    },
+    {
+      "platform": "windows",
+      "case": "test_workbench_failure_recovery",
+      "job": 142214132177,
+      "marker_count": 1,
+      "positive_count": null,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15427838968,
+      "artifact_sha256": "f032825a083e3590e882e13b5ce12d79630ac18655183b5e54e161706eb9a538",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214132177"
+    },
+    {
+      "platform": "windows",
+      "case": "test_workbench_wave_spill",
+      "job": 142214132181,
+      "marker_count": 1,
+      "positive_count": 809,
+      "complete_sections": 7,
+      "issues": [],
+      "artifact_id": 15429125798,
+      "artifact_sha256": "dd830d197c4f544aae0296a1716841fa4bbb2a4a8d7c4d1ca0c68e6ed802706a",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214132181"
+    },
+    {
+      "platform": "windows",
+      "case": "test_simulation_worker_interest_ownership",
+      "job": 142214135344,
+      "marker_count": 1,
+      "positive_count": 57,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15429360400,
+      "artifact_sha256": "e1d27ade24c03932972c9accc28ac1d328f88eb7dd1fd9f4cc1a1c9f2cf90456",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214135344"
+    },
+    {
+      "platform": "windows",
+      "case": "test_wave_flow",
+      "job": 142214135344,
+      "marker_count": 1,
+      "positive_count": 4986,
+      "complete_sections": 9,
+      "issues": [],
+      "artifact_id": 15429360400,
+      "artifact_sha256": "e1d27ade24c03932972c9accc28ac1d328f88eb7dd1fd9f4cc1a1c9f2cf90456",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214135344"
+    },
+    {
+      "platform": "windows",
+      "case": "test_coupling_lockstep_semantics",
+      "job": 142214135408,
+      "marker_count": 1,
+      "positive_count": null,
+      "complete_sections": null,
+      "issues": [],
+      "artifact_id": 15428297337,
+      "artifact_sha256": "6f4c26e237d28f37ad52b57fcb3108ec22e7b496d930e4d17bc488de39f5c080",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214135408"
+    },
+    {
+      "platform": "windows",
+      "case": "test_coupling_lockstep_desktop",
+      "job": 142214135514,
+      "marker_count": 1,
+      "positive_count": 64,
+      "complete_sections": null,
+      "issues": [],
+      "desktop": {
+        "summaries": [
+          {
+            "assertions": 64,
+            "failures": 0
+          }
+        ],
+        "phases": [
+          {
+            "name": "sandbox+actor",
+            "count": 1
+          },
+          {
+            "name": "lab",
+            "count": 1
+          },
+          {
+            "name": "slow",
+            "count": 1
+          }
+        ]
+      },
+      "artifact_id": 15429260329,
+      "artifact_sha256": "ba36eae11a42ea8a7ab6f97726f560a4157a03b2b3c672bca1ba337c606e8c4e",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46521557117/job/142214135514"
+    }
+  ]
+}

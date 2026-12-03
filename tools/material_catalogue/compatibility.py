@@ -617,6 +617,44 @@ REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "issue": 717, "pr": 767},)
 
 
+# Reviewed production performance union: derived Wave certificates, exact epoch
+# clearing, conservative wake summaries, resident iteration and synchronous teardown.
+REVIEWED_TRANSITIONS += (
+    {'path': 'native/src/world.cpp', 'from_lf_sha256': '9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10', 'to_lf_sha256': '4f4cd03f8720d31b6c1dd7f989632664df7acb5e3c61acfebb87becc5441df97', 'source_commit': '06807a3a484738f612015458c3f61bd2a154814a', 'record': 'docs/audits/2026-11-30-production-convergence/protected-source.md', 'issue': 804, 'pr': 815},
+    {'path': 'native/src/world_pressure.inc', 'from_lf_sha256': '70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817', 'to_lf_sha256': '1cb8628740938f4785cfbf41b184463dfab9c4cdba1a35a632664bdb0ea6d485', 'source_commit': '06807a3a484738f612015458c3f61bd2a154814a', 'record': 'docs/audits/2026-11-30-production-convergence/protected-source.md', 'issue': 804, 'pr': 815},
+)
+
+
+# Retain WB800's independent quantity-hash transition. Its divergent World and
+# pressure histories remain in the donor ancestry; the cumulative successor
+# reviews their join from the active #815 chain rather than concatenating forks.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world_quantity.inc",
+    "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+    "to_lf_sha256": "7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97",
+    "source_commit": "6fedc4f448fa4bd11c0ff5a3ba445af3d133c2ab",
+    "record": "docs/audits/2026-11-30-world-physical-hash-zero-run-transition.md",
+    "issue": 717, "pr": 800},)
+
+
+# MAINLINE-CONVERGENCE-002 joins the complete reviewed #815 and #800 histories.
+# The existing linear checker follows #815 and independently reviews the exact
+# cumulative World/pressure bytes; #800's quantity transition remains above.
+REVIEWED_TRANSITIONS += (
+    {"path": "native/src/world.cpp",
+     "from_lf_sha256": "4f4cd03f8720d31b6c1dd7f989632664df7acb5e3c61acfebb87becc5441df97",
+     "to_lf_sha256": "c64f2cd9c5925d65ce38b0dad94abab55477743dc6975b3a1d05c690a9e3af3b",
+     "source_commit": "40df42bf1159aad9da480195b61028597c60f153",
+     "record": "docs/audits/mainline-convergence-002/protected-source-union.md",
+     "issue": 838, "pr": 878},
+    {"path": "native/src/world_pressure.inc",
+     "from_lf_sha256": "1cb8628740938f4785cfbf41b184463dfab9c4cdba1a35a632664bdb0ea6d485",
+     "to_lf_sha256": "d1c7985bc310c2303afb5965939b209c91e3303524a957123d2bced9025f5c95",
+     "source_commit": "40df42bf1159aad9da480195b61028597c60f153",
+     "record": "docs/audits/mainline-convergence-002/protected-source-union.md",
+     "issue": 838, "pr": 878},
+)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 

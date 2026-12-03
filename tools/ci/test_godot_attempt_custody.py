@@ -122,6 +122,36 @@ class ArtifactAttemptTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "job matrix"):
             self.select(attempt=1)
 
+    def test_reusable_workflow_preserves_original_attempt_custody(self):
+        self.retained()
+        self.add("linux regression shard 1", "linux-godot-shard-1", 2, 50)
+        for job in self.jobs:
+            job["name"] = "full-godot / " + job["name"]
+        result = custody.select_coverage(self.jobs, self.artifacts, platform="linux",
+            run_id=RUN_ID, attempt=2, source=self.source, shard_count=self.count,
+            job_prefix="full-godot / ")
+        self.assertEqual(result["job_prefix"], "full-godot / ")
+        self.assertEqual([result["shards"][str(i)]["producer_attempt"] for i in range(3)], ["1", "2", "1"])
+        self.assertTrue(all(row["job_name"].startswith("full-godot / ")
+                            for row in result["shards"].values()))
+        # Explicit prefix never falls back to unprefixed or missing jobs.
+        self.jobs.pop()
+        with self.assertRaisesRegex(ValueError, "not successful"):
+            custody.select_coverage(self.jobs, self.artifacts, platform="linux",
+                run_id=RUN_ID, attempt=2, source=self.source, shard_count=self.count,
+                job_prefix="full-godot / ")
+
+    def test_reusable_prefix_cannot_select_standalone_or_partial_matrix(self):
+        self.add("linux regression shard 1", "linux-godot-shard-1", 2, 50)
+        with self.assertRaisesRegex(ValueError, "job matrix"):
+            custody.select_coverage(self.jobs, self.artifacts, platform="linux",
+                run_id=RUN_ID, attempt=2, source=self.source, shard_count=self.count,
+                job_prefix="full-godot / ")
+        with self.assertRaisesRegex(ValueError, "Unregistered"):
+            custody.select_coverage(self.jobs, self.artifacts, platform="linux",
+                run_id=RUN_ID, attempt=2, source=self.source, shard_count=self.count,
+                job_prefix="foreign / ")
+
     def test_workflow_keeps_immutable_uploads_and_uses_explicit_custody(self):
         downloads = []
         for job, label, body in workflow_steps():
@@ -138,9 +168,17 @@ class ArtifactAttemptTests(unittest.TestCase):
                     self.assertIn("artifact-ids: ", body, label)
                     self.assertIn(" || '0'", body, label)
                     self.assertNotIn("          pattern:", body, label)
-        self.assertEqual(len(downloads), 12)
+        direct = [(label, body) for _, label, body in workflow_steps() if "download_godot_custody.py --custody" in body]
+        self.assertEqual(len(direct), 6)
+        for label, body in direct:
+            self.assertIn("timeout-minutes: 20" if "--group shards " in body else "timeout-minutes: 5", body, label)
+        self.assertEqual(len(downloads), 6)
+        self.assertEqual(SOURCE.count("download_godot_custody.py --custody"), 6)
+        for platform in ("linux", "windows"):
+            for group in ("shards", "plan", "runtime"):
+                self.assertIn(f"--custody build/{platform}-custody.json --group {group}", SOURCE)
         self.assertIn("needs.windows-build.outputs.producer_attempt", SOURCE)
-        self.assertEqual(SOURCE.count("--custody build/"), 2)
+        self.assertEqual(SOURCE.count("--custody build/"), 8)
         self.assertEqual(SOURCE.count("godot_attempt_custody.py --platform"), 2)
 
 

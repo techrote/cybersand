@@ -1,0 +1,111 @@
+name: Mainline published Workbench admission and resources
+
+on:
+  workflow_call:
+    inputs:
+      publication_sha:
+        type: string
+        required: true
+      implementation_sha:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: mainline-published-workbench-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  linux:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/mainline-convergence-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ inputs.publication_sha }}', fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Materialize published runtimes and prepare the pinned engine
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include='godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so,godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' --exclude=''
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/mainline-observation-engine.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          python3 tools/mainline_convergence/prepare_observation_engine.py --platform linux --archive "$RUNNER_TEMP/mainline-observation-engine.zip"
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libxkbcommon0
+      - name: Observe complete published graphical Workbench windows
+        env:
+          PUBLICATION: ${{ inputs.publication_sha }}
+          IMPLEMENTATION: ${{ inputs.implementation_sha }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tools/mainline_convergence -p 'test_*.py'
+          xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/mainline_convergence/run_workbench_admission.py --publication-sha "$PUBLICATION" --implementation-sha "$IMPLEMENTATION" --engine "$GODOT_OBSERVATION_ENGINE" --output "$RUNNER_TEMP/mainline-published-observation" > "$RUNNER_TEMP/mainline-observation-launch.log" 2>&1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-published-workbench-linux-${{ inputs.publication_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mainline-observation-launch.log
+            ${{ runner.temp }}/mainline-published-observation/*.json
+            ${{ runner.temp }}/mainline-published-observation/repeat-*/*.json
+            ${{ runner.temp }}/mainline-published-observation/repeat-*/*.log
+            ${{ runner.temp }}/mainline-published-observation/repeat-*/*/*.json
+            ${{ runner.temp }}/mainline-published-observation/repeat-*/*/*.log
+            ${{ runner.temp }}/mainline-published-observation/repeat-*/*/segment-*.jsonl
+          if-no-files-found: error
+          retention-days: 90
+
+  windows:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/mainline-convergence-002'
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ inputs.publication_sha }}', fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Materialize published runtimes and prepare the pinned engine
+        shell: pwsh
+        run: |
+          git lfs install --local
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git lfs pull --include='godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so,godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' --exclude=''
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          curl.exe --fail --location --retry 3 --max-time 600 --output "$env:RUNNER_TEMP/mainline-observation-engine.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/mainline_convergence/prepare_observation_engine.py --platform windows --archive "$env:RUNNER_TEMP/mainline-observation-engine.zip"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Observe complete published graphical Workbench windows
+        shell: pwsh
+        env:
+          PUBLICATION: ${{ inputs.publication_sha }}
+          IMPLEMENTATION: ${{ inputs.implementation_sha }}
+        run: |
+          python -m unittest discover -s tools/mainline_convergence -p 'test_*.py'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/mainline_convergence/run_workbench_admission.py --publication-sha "$env:PUBLICATION" --implementation-sha "$env:IMPLEMENTATION" --engine "$env:GODOT_OBSERVATION_ENGINE" --output "$env:RUNNER_TEMP/mainline-published-observation" > "$env:RUNNER_TEMP/mainline-observation-launch.log" 2>&1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-published-workbench-windows-${{ inputs.publication_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mainline-observation-launch.log
+            ${{ runner.temp }}/mainline-published-observation/*.json
+            ${{ runner.temp }}/mainline-published-observation/repeat-*/*.json
+            ${{ runner.temp }}/mainline-published-observation/repeat-*/*.log
+            ${{ runner.temp }}/mainline-published-observation/repeat-*/*/*.json
+            ${{ runner.temp }}/mainline-published-observation/repeat-*/*/*.log
+            ${{ runner.temp }}/mainline-published-observation/repeat-*/*/segment-*.jsonl
+          if-no-files-found: error
+          retention-days: 90

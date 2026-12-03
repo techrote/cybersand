@@ -3,6 +3,8 @@
   "reviewed": "2026-11-28",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/mainline-convergence-owner.md",
+    "operations/production-convergence-closeout.md",
     "operations/ramcache-strata-integration.md",
     "architecture/experimental-workbench-authoring-patch.md",
     "operations/swarm004-workbench-playtest.md",

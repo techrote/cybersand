@@ -744,6 +744,17 @@ normalization receipt digest. An alternative before mass such as 128 versus
 129 cannot borrow the same after-255 World to assert a different installed
 normalization history.
 
+**MAINLINE-CONVERGENCE-002 capture candidate:** the fresh builder uses its
+immutable canonical tuple count only for the existing payload hash header. It
+scans every actual stored domain cell once, independently verifies the actual
+canonical count, and retains the full actual digest comparison. Generic live
+capture keeps its independent two-pass count/stream path. The scalar prepared
+installation and native World writer remain the existing implementation. No
+receipt, persistence schema, retained fingerprint or final admission guard is
+removed. The [admission audit](../audits/mainline-convergence-002/admission.md)
+separates selected capture work from the isolated bulk experiments and records
+actual qualification and measurement scope.
+
 Water `cellular_yield_v1/reference` is admitted in this native branch, with its
 own optional Water material block v2 (`viscosity_index` 0–255, default 0).
 Its ingress requires `maximum()` per Water cell. A fractional public bool

@@ -1,0 +1,17 @@
+{
+  "schema": "production-convergence-delivered-owner-archive-verification-v1",
+  "artifact_id": 15435569286,
+  "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46539268463/artifacts/15435569286",
+  "artifact_sha256": "6613b3216d71cb24444a9a7da6d65801671a5e9488f89720cd602f97b74c1c95",
+  "archive_name": "CyberSand-Production-Convergence-Windows-fdd5b1dfade9.zip",
+  "archive_bytes": 99310199,
+  "archive_sha256": "6dd741226c98572bfeb13003a7049b43393f78dbdabc3b03f0965e49a2e138f6",
+  "manifest_sha256": "9c134eb0f9667e48f0fdbf245e7baae2fc1ca75bbb42de7136b14bfdf46201cf",
+  "source_commit": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+  "runtime_publication_commit": "566953f0f8d1e800a6a431d2b9e0e9cb409d2203",
+  "native_sha256": "eaa4dc41930575e75a2609f7adf75caab6c23abb98ad2d38ef5d337e2ed1b77b",
+  "verified_payload_files": 1701,
+  "verified_payload_bytes": 222095532,
+  "result": "passed",
+  "scope": "Independent in-memory download, outer and inner digests, exact file set and every payload digest. Actual Windows execution is recorded separately."
+}

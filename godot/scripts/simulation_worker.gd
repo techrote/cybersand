@@ -472,6 +472,21 @@ var _prepared_physical_publication: Dictionary = {}
 var _prepared_physical_ready: Dictionary = {}
 var _prepared_physical_frame_hold: Dictionary = {}
 var _prepared_liquid_owner_error: String = ""
+# Diagnostic-only observations of one prepared physical admission. Keys carry
+# their kind: *_at_usec absolute Time.get_ticks_usec(), *_duration_usec elapsed,
+# *_count counts, *_flag 0/1 and *_id identifiers. They ride the Main-bound
+# publication beside (never inside) its identity, readiness, receipt and hash
+# inputs, and no admission, ownership or readiness decision reads them.
+var _lab_request_usec: int = 0
+var _admission_marks: Dictionary = {}
+# The host of the current install only; cleared at every latch so a different
+# host's earlier marks can never be merged into this transaction.
+var _admission_host: CyberMicroScenarioHost
+# Commit-turn observations, bound to the preparation token they describe.
+var _prepared_ready_usec: int = 0
+var _commit_marks: Dictionary = {}
+var _commit_publication_pending: bool = false
+var _commit_marks_published: Dictionary = {}
 var _default_liquid_identity: Dictionary = {}
 var _default_liquid_published_record: Dictionary = {} # Mutex-owned immutable slot.
 # Private dependency seams exercise declared precommit actor/equipment failures.
@@ -554,6 +569,7 @@ func queue_lab(command: Dictionary) -> void:
 	_invalidate_art_locked("Canvas command changed")
 	_lab_request = command.duplicate(true)
 	_lab_request["_owner_request_revision"] = _lab_request_revision
+	_lab_request_usec = Time.get_ticks_usec()
 	_pending_physical_effects.clear()
 	_cancel_physical_usables_locked()
 	if command.has("step") or command.has("reset") or command.has("water_reset") or command.has("scenario_reset") or command.has("default_liquid_reset") or command.has("floor"): _paused = true
@@ -604,6 +620,12 @@ func acknowledge_prepared_liquid_configuration(serial: int) -> void:
 		_prepared_physical_frame_hold = {}
 	_mutex.unlock()
 
+func prepared_physical_commit_marks() -> Dictionary:
+	_mutex.lock()
+	var copied: Dictionary = _commit_marks_published.duplicate()
+	_mutex.unlock()
+	return copied
+
 func prepared_physical_liquid_values() -> Dictionary:
 	_mutex.lock()
 	var copied: Dictionary = _prepared_physical_publication.duplicate(true)
@@ -615,7 +637,9 @@ func complete_prepared_physical_liquid(identity: Dictionary, ready: bool, reason
 	var current: bool = not _prepared_physical_publication.is_empty() and _prepared_physical_ready.is_empty()
 	for key: String in ["token","serial","epoch","instance_id","initial_body_state_sha256"]:
 		current = current and identity.get(key) == _prepared_physical_publication.get(key)
-	if current: _prepared_physical_ready = {"ready":ready,"reason":reason}
+	if current:
+		_prepared_physical_ready = {"ready":ready,"reason":reason}
+		_prepared_ready_usec = Time.get_ticks_usec()
 	_mutex.unlock()
 	return current
 
@@ -635,6 +659,7 @@ func _advance_prepared_physical_liquid() -> Dictionary:
 		and int(_pending_physical_liquid.request_revision) == _lab_request_revision \
 		and int(_pending_physical_liquid.settings_revision) == _construction_settings_revision
 	var readiness: Dictionary = _prepared_physical_ready.duplicate(true)
+	var ready_at_usec: int = _prepared_ready_usec
 	_mutex.unlock()
 	if not current:
 		_retire_prepared_physical_liquid("request, settings or owner lifetime changed")
@@ -645,6 +670,9 @@ func _advance_prepared_physical_liquid() -> Dictionary:
 		return {}
 	var command: Dictionary = _pending_physical_liquid.command.duplicate(true)
 	command["_prepared_physical_commit"] = true
+	_commit_marks = {"preparation_token_id":int(_pending_physical_liquid.token),
+		"main_ready_at_usec":ready_at_usec,"worker_ready_seen_at_usec":Time.get_ticks_usec()}
+	_commit_publication_pending = false
 	return command
 
 func _prepared_liquid_continuation_token(command: Dictionary) -> int:
@@ -667,6 +695,7 @@ func _prepared_liquid_continuation_token(command: Dictionary) -> int:
 func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_revision: int,
 		settings_revision: int, command: Dictionary, definition: Dictionary, profile: Dictionary,
 		owner_execution: Dictionary) -> Variant:
+	var guard_started_usec: int = Time.get_ticks_usec()
 	var physical: Dictionary = command.get("controlled_liquid_setup",{}).get("physical_owner",{})
 	var completing: bool = bool(command.get("_prepared_physical_commit",false))
 	var persistent_completing: bool = bool(command.get("_prepared_persistent_commit",false))
@@ -695,10 +724,18 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 		_mutex.unlock()
 		return {"deferred":true} if persistent_current else false
 	if not physical.is_empty() and not completing:
+		var sampled_usec: int = Time.get_ticks_usec()
 		var values: Dictionary = bridge.prepared_liquid_world_values(_world,token)
 		if values.is_empty():
 			_prepared_liquid_owner_error = bridge.get_last_error()
 			return false
+		var marks: Dictionary = _admission_marks.duplicate()
+		if _admission_host != null: marks.merge(_admission_host.admission_marks)
+		marks["preparation_token_id"] = token
+		marks["worker_guard_started_at_usec"] = guard_started_usec
+		marks["worker_sampled_at_usec"] = sampled_usec
+		marks["worker_values_at_usec"] = Time.get_ticks_usec()
+		values.worker_admission_diagnostics = marks
 		values.serial = int(command.get("scenario_request_serial",0))
 		values.epoch = int(physical.epoch)
 		values.instance_id = int(physical.instance_id)
@@ -729,7 +766,18 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 		current = current and _persistent_lease and not _persistent_candidate.is_empty() \
 			and token == int(_persistent_candidate.get("token",0)) \
 			and _persistent_operation_id == str(persistent_setup.get("persistent_operation_id",""))
+	if completing: _commit_marks["worker_commit_started_at_usec"] = Time.get_ticks_usec()
 	var committed: bool = bridge.commit_liquid_world(_world, token) if current else false
+	if completing:
+		_commit_marks["worker_commit_ended_at_usec"] = Time.get_ticks_usec()
+		_commit_marks["committed_flag"] = 1 if committed else 0
+		if bridge.has_method(&"get_last_liquid_commit_timing"):
+			var native_commit: Dictionary = bridge.get_last_liquid_commit_timing()
+			for key: Variant in native_commit:
+				var name := str(key)
+				if key is String and native_commit[key] is int and _commit_marks.size() < 40 and \
+						(name.ends_with("_duration_usec") or name.ends_with("_duration_nsec")):
+					_commit_marks["native_commit_" + name] = native_commit[key]
 	if committed:
 		_persistent_mode = not str(persistent_setup.get("persistent_operation_id","")).is_empty()
 		_scheduler_thread_capacity_hint = int(_world.get_worker_threads())
@@ -1037,6 +1085,7 @@ func _apply_lab(command: Dictionary) -> bool:
 			if not prepared.ok: return false
 			tower_definition = prepared.definition;tower_setup = prepared.setup;tower_guard = prepared.guard
 			resolved = prepared.transport
+		_admission_host = _scenario_host
 		if not _scenario_host.install(
 			_world,
 			tower_definition,
@@ -1114,6 +1163,7 @@ func _apply_lab(command: Dictionary) -> bool:
 			water_definition = prepared.definition;water_setup = prepared.setup;water_guard = prepared.guard
 		var retained_host_error: String = _scenario_host.last_error
 		var retained_host_refusal: Dictionary = _scenario_host.last_liquid_policy_refusal
+		_admission_host = _scenario_host
 		if not _scenario_host.install(_world,water_definition,str(command.get("scenario_mode","Inspect")),true,
 			command.get("liquid_policy",null),water_setup,water_guard,continuation_token):
 			if not _pending_physical_liquid.is_empty() and not command.get("_prepared_physical_commit",false):
@@ -1212,6 +1262,8 @@ func _apply_lab(command: Dictionary) -> bool:
 		# commit use a different host, assigned only after native success.
 		var install_host: CyberMicroScenarioHost = MicroHost.new() if not _persistent_resident_hosts.is_empty() \
 			and not str(controlled_setup.get("persistent_operation_id","")).is_empty() else _scenario_host
+		_admission_marks["worker_install_options_at_usec"] = Time.get_ticks_usec()
+		_admission_host = install_host
 		if not install_host.install(_world, command.scenario_reset, str(command.get("scenario_mode", "Inspect")),
 			command.scenario_reset.get("id", "") != CyberMicroScenarioContract.WORKBENCH_ID,
 			command.get("liquid_policy", null), controlled_setup, guard, continuation_token):
@@ -1800,7 +1852,7 @@ func _wait_for_completed_workbench_sample(pause_request: bool, settings_revision
 			wake_reason = "identity_view_or_trace"
 			break
 		waited = true
-		OS.delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
+		CyberNativeCellWorld.precise_delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
 	var completed_usec: int = Time.get_ticks_usec()
 	_mutex.lock()
 	_workbench_sample_idle_active = false
@@ -3600,7 +3652,7 @@ func _worker_loop() -> void:
 				_mutex.lock()
 				_lockstep_timeouts += 1
 				_mutex.unlock()
-			OS.delay_usec(LOCKSTEP_POLL_USEC)
+			CyberNativeCellWorld.precise_delay_usec(LOCKSTEP_POLL_USEC)
 			continue
 		if lockstep_hold_start_usec >= 0:
 			var held_usec: int = Time.get_ticks_usec() - lockstep_hold_start_usec
@@ -3720,6 +3772,9 @@ func _worker_loop() -> void:
 			local_player_environment_profile = _pending_player_environment_profile
 			_pending_player_environment_profile = {}
 		local_lab = _lab_request
+		if not _lab_request.is_empty():
+			_admission_marks = {"worker_requested_at_usec":_lab_request_usec,"worker_latched_at_usec":Time.get_ticks_usec()}
+			_admission_host = null
 		_lab_request = {}
 		if not persistent_command.is_empty(): local_lab = persistent_command
 		_legacy_edit_inflight = not local_emissions.is_empty() or not local_cell_emissions.is_empty()
@@ -3771,7 +3826,16 @@ func _worker_loop() -> void:
 			OS.delay_usec(1000)
 			next_tick_usec = Time.get_ticks_usec()
 			continue
+		if not local_lab.is_empty(): _admission_marks["worker_apply_started_at_usec"] = Time.get_ticks_usec()
 		var lab_applied := _apply_lab(local_lab)
+		if local_lab.get("_prepared_physical_commit",false) and _commit_marks.has("worker_ready_seen_at_usec") \
+				and not _commit_marks.has("worker_apply_finished_at_usec"):
+			_commit_marks["worker_apply_finished_at_usec"] = Time.get_ticks_usec()
+			if _admission_host != null:
+				for key: String in _admission_host.admission_marks:
+					if str(key).ends_with("_at_usec"): _commit_marks["commit_" + key] = _admission_host.admission_marks[key]
+			# Only a committed transaction publishes; a refused commit's marks retire.
+			_commit_publication_pending = lab_applied
 		if not persistent_command.is_empty():
 			var commit_token := _persistent_commit_token
 			_persistent_commit_token = 0
@@ -4158,7 +4222,7 @@ func _worker_loop() -> void:
 					local_pause_request, local_settings_revision, local_paint_epoch,
 					local_art_epoch, local_pixel_interval_usec, local_render_snapshot_interval_usec,
 					rebased_wait):
-				OS.delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
+				CyberNativeCellWorld.precise_delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
 				now_usec = Time.get_ticks_usec()
 			next_tick_usec = mini(next_tick_usec, now_usec)
 		var wait_usec: int = next_tick_usec - now_usec
@@ -4369,6 +4433,9 @@ func _publish_snapshot(
 	if _simulation_failed:
 		_publish_failure_snapshot()
 		return
+	# One boolean per publication: no diagnostic dictionary work on ordinary ticks.
+	var commit_publication: bool = _commit_publication_pending
+	if commit_publication: _commit_marks["worker_snapshot_started_at_usec"] = Time.get_ticks_usec()
 	# Reserve exactly one identity for both publications from this owner turn.
 	# The physical bridge's duplicate fence must never see competing sequences.
 	_snapshot_serial += 1
@@ -4785,6 +4852,10 @@ func _publish_snapshot(
 			snapshot.physics_handoff_usec = snapshot.worker_handoff_usec
 			_trace_workbench_handoff_locked(snapshot,trace_generation,"combined")
 	_published_snapshot = snapshot
+	if commit_publication:
+		_commit_marks["worker_snapshot_published_at_usec"] = Time.get_ticks_usec()
+		_commit_marks_published = _commit_marks.duplicate()
+		_commit_publication_pending = false
 	_mutex.unlock()
 
 	if workbench_physics: _notify_workbench_completion(rigid_body_epoch)
