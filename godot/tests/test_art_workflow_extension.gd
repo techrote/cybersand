@@ -464,7 +464,11 @@ func run() -> void:
 			drift_armed.queued = main.simulation_worker.queue_emit_disc(420,100,0,58)
 	panel.provider.traffic_changed.connect(real_drift)
 	check(session.approve_reviewed_plan(review.fingerprint).ok,"source-drift control explicitly approves the reviewed sequence")
-	await until(settled,"real source change retires the finite remainder")
+	# Native paint completion and the Art session's next poll are separate frame
+	# consumers. A process_frame waiter can observe the completed edit before
+	# Art has retired its old source. Wait for both original requirements; the
+	# bounded wait still fails if the session never observes the source change.
+	await until(func() -> bool: return settled() and session.stale,"real source change retires the finite remainder")
 	panel.provider.traffic_changed.disconnect(real_drift)
 	var drift_retired: bool = not drift_armed.value and drift_armed.queued and session.stale and not session.plan_sequence.snapshot().active
 	if not drift_retired:
