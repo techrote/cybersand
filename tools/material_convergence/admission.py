@@ -63,7 +63,8 @@ GATES = (
     Gate("windows-assembly", "Qualified Windows assembly and relocated offline evaluator",
          ("Verify the immutable archive in a relocated directory",), ("windows-evidence",)),
     Gate("windows-independent-extraction", "Independently downloaded Windows archive and shipped commands",
-         ("Verify and execute the exact published archive from a new machine",), ("independent-windows",)),
+         ("Verify and execute the exact published archive from a new machine",
+          "Replay complete publication consumer contract against the actual archive"), ("independent-windows",)),
 ) + tuple(
     Gate("matched-" + case, "Matched ABBA " + case,
          ("Compare complete unchanged workloads on the same host",), ("matched-" + case,))

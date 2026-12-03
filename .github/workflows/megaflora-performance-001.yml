@@ -1080,6 +1080,13 @@ jobs:
           if ((Get-Item $archive).Length -ne $identity.archive_bytes) { throw 'Downloaded archive size differs' }
           python -B tools/megaflora_performance/package.py independent --archive $archive --archive-sha256 $env:EXPECTED_ARCHIVE_SHA256 --source $env:GITHUB_SHA --evidence evidence/independent-windows
           if ($LASTEXITCODE -ne 0) { throw 'Immutable archive independent execution failed' }
+      - name: Replay complete publication consumer contract against the actual archive
+        env:
+          EXPECTED_ARCHIVE_SHA256: ${{ needs.windows-package.outputs.archive_sha256 }}
+        shell: pwsh
+        run: |
+          python -B tools/material_convergence/delivery_review.py --source-sha $env:GITHUB_SHA --archive downloaded/CyberSand-Megaflora-Performance-001-Windows.zip --archive-sha256 $env:EXPECTED_ARCHIVE_SHA256 --evidence evidence/independent-windows --output evidence/publication-consumer-review.json
+          if ($LASTEXITCODE -ne 0) { throw 'Complete publication consumer verification failed' }
       - name: Retain independent execution and original archive identity
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
