@@ -109,7 +109,65 @@ within exactly half that printed quantum; it retains the original bytes and
 uses raw nanosecond sums for metrics. It leaves the original 600-second reader
 and its acceptance tolerance unchanged.
 
-Actual complete-window receipts and results are added only after execution.
+The separately registered ABBA now completed naturally. Its executed candidate
+remains `6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b`; the original computational
+control remains `867b31fcb3bee9a7b092e74641e30053fe1bb27a`. The supplementary
+apparatus is `935850ef18ad2220a23abb7fd7dad9bea5faa0f1`.
+
+| Sequence | Role | Complete ticks | Native seconds from integer ledger |
+|---:|---|---:|---:|
+| 0 | Control | 32,768 | 1,637.675978622 |
+| 1 | Candidate | 32,768 | 421.157484137 |
+| 2 | Candidate | 32,768 | 419.644656256 |
+| 3 | Control | 32,768 | 1,535.137842507 |
+
+All work rows, authored recipes, biological censuses and final content hashes
+agree. All four processes return zero. Median semantic throughput ratios are
+3.769626800× for the complete window, 3.769631547× for active growth and
+2.384135859× for non-wrap rest. There are 21,246 active ticks, 11,477 non-wrap
+rest ticks and 45 epoch-wrap rest ticks. The wrap-rest ratio, 316.774941071×,
+remains a separate interval; combining it with non-wrap rest gives 3.808243763×.
+
+Independent review checks all archived native inputs, binary identities, compiler arguments,
+process receipts, integer duration sums and complete per-tick ledgers. The
+candidate's complete native input inventory is identical to final principal
+`58186571629d0eba0cd9616b14b04b60921c77a5`; this does not relabel the old-source
+execution as a new final-source run. Both controls exceed 600 native seconds.
+The shared Intel/GCC 14 environment and one-worker scope therefore remain
+material limitations of this supplementary complete comparison.
+
+The complete review is
+[`science/final-source/extended-comparison-independent-review.json`](science/final-source/extended-comparison-independent-review.json).
+All 261 raw files, including native binaries, source snapshots, build objects,
+controller, logs and ledgers, are retained in a verified, lossless archive under
+the same directory. The earlier attempt interrupted by filesystem exhaustion
+is independently retained and excluded from the completed ABBA results.
+
+## Fresh final-source full functional renewal
+
+The separate mandatory functional population has also been executed afresh:
+[run 47068777381](https://github.com/techrote/cybersand/actions/runs/47068777381),
+artifact `15704111536`, 43,576,549 bytes, SHA-256
+`3dfefc193b5fed7308c4fcb4d851d90045b871cc8ae4c1e9a6223e1f91e688ed`.
+It binds candidate `58186571629d0eba0cd9616b14b04b60921c77a5`, control
+`867b31fcb3bee9a7b092e74641e30053fe1bb27a` and independently reviewed observer
+`8db3506bf5664fe7c1dae20c7f0edd73734cb42e` on AMD EPYC 9V74/GCC 13.3.
+
+Both one-worker sources complete all 32,768 ticks within the original separate
+3,600-second functional wall watchdog. All thirteen original checkpoints yield
+26 equal dense cell/CYPS pairs, representing 1,312,594,694 logical bytes on each
+side. All 32,768 semantic work rows and thirteen biological censuses agree.
+Supported Restore and its following 64 physical-hash observations also match.
+The observed process wall times are 1,538.731928529 seconds for control and
+549.297048765 for candidate. Native timing is deliberately disabled, so these
+wall times establish neither the original 600-native-second result nor a
+qualified native speedup.
+
+The actual ZIP and every declared member were independently hashed; compressed
+dense members were compared in bounded streams without discarding raw bytes.
+The original ZIP is retained byte-for-byte in verified lossless parts.
+[`science/final-source/largest-15704111536-independent-review.json`](science/final-source/largest-15704111536-independent-review.json)
+contains the complete review, and its executable reader is retained beside it.
 
 ## Owner adjudication recommendation
 

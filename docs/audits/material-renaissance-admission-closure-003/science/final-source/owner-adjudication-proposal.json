@@ -1,0 +1,229 @@
+{
+  "schema": "cybersand.material-closure-003.owner-adjudication-proposal.v1",
+  "status": "proposal-awaiting-owner-decision-and-final-timed-largest-review",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "scope": "Three scientific acceptance-contract findings; this is not a replacement for the complete 45-requirement register",
+  "historical_register": "../../historical-admission-register.json",
+  "historical_requirements_removed": [],
+  "owner_decision": null,
+  "acceptance_contract_changed": false,
+  "publication_authorized": false,
+  "physical_owner_acceptance": false,
+  "source_roles": {
+    "original_m1_cost_predecessor": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+    "original_m2_computational_control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+    "frozen_selected_implementation": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "final_candidate": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "mandatory_functional_observer": "8db3506bf5664fe7c1dae20c7f0edd73734cb42e",
+    "local_extended_observer": "935850ef18ad2220a23abb7fd7dad9bea5faa0f1"
+  },
+  "requirements": [
+    {
+      "identity": "botanical-original-costs",
+      "historical_disposition": "failed",
+      "final_executed_disposition": "failed",
+      "run_id": 47066389080,
+      "run_attempt": 1,
+      "job_id": 144114772506,
+      "artifact_id": 15702412719,
+      "artifact_bytes": 14638771,
+      "artifact_sha256": "9f7f93e340fe694dfa7752dfbe2506d3b0826feca3d319c53a0eca16abff3965",
+      "independent_review": "costs-15702412719-independent-review.json",
+      "facts": {
+        "processor": "AMD EPYC 7763",
+        "compiler": "GCC 13.3.0",
+        "all_raw_members_verified": 431,
+        "process_logs_verified": 47,
+        "complete_original_result_reductions": 40,
+        "original_extent_family_results_completed_within_native_budget": 18,
+        "native_budget_seconds": 600,
+        "candidate_largest_forest_native_seconds_by_requested_workers": {
+          "1": 549.07661747,
+          "2": 290.629187023,
+          "4": 249.411052086
+        },
+        "failed_processes": [
+          {"case": "rested-cut-recovery-2048x1024", "workers": 1, "cause": "original rest precondition refused before tick 8192"},
+          {"case": "rested-cut-recovery-2048x1024", "workers": 4, "cause": "original rest precondition refused before tick 8192"}
+        ],
+        "failed_processes_are_performance_timeouts": false
+      },
+      "owner_decision_requested": "Adjudicate the expanded M2 biology against the legacy M1-valid cut premise, preserving the failed original record and every completed cost component",
+      "proposed_successor_constraints": [
+        "Retain all eighteen original extent/family workloads, authored recipes and tick horizons",
+        "Retain the original 600-native-second performance bounds",
+        "Change only an explicitly approved, separately registered rest-and-cut component",
+        "Execute the approved successor against its exact selected source before asserting a pass"
+      ],
+      "automatic_pass": false,
+      "owner_decision": null
+    },
+    {
+      "identity": "original-early-cut-rest-precondition",
+      "historical_disposition": "failed",
+      "final_executed_disposition": "failed",
+      "run_id": 47066389080,
+      "run_attempt": 1,
+      "artifact_id": 15700394171,
+      "artifact_bytes": 30118482,
+      "artifact_sha256": "393da3e4251ee66fea3d5f087dbbc8554e143a1c158ff1ec8eac86ff54565519",
+      "independent_review": "maturity-15700394171-independent-review.json",
+      "original_contract": {
+        "case": "rested-cut-recovery-2048x1024",
+        "width": 2048,
+        "height": 1024,
+        "total_ticks": 16384,
+        "cut_before_tick": 8192,
+        "rest_predicate": "latest.active_blocks_after == 0",
+        "workers": [1, 4],
+        "cut_rectangle": [256, 789, 1536, 3],
+        "recipe_sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+      },
+      "lineage_finding": {
+        "m1_premise_valid_at_inception": true,
+        "m1_first_inactive_tick": 2773,
+        "m1_first_zero_work_tick": 2774,
+        "m1_original_cut_passed_workers": [1, 4],
+        "m2_control_and_candidate_first_inactive_tick": 8293,
+        "m2_control_and_candidate_first_zero_work_tick": 8294,
+        "active_blocks_after_tick_8191": 16,
+        "moved_cells_at_tick_8191": 61,
+        "optimisation_induced_maturity_delay_demonstrated": false
+      },
+      "fresh_observer_population": {
+        "unchanged_original_refusals": 4,
+        "complete_supplementary_observer_processes": 8,
+        "literal_source_and_worker_pairs": 112,
+        "complete_work_rows_per_observer": 16384,
+        "complete_work_equal": true
+      },
+      "proposed_separately_registered_successor": {
+        "status": "unapproved proposal supported by a supplementary scientific witness",
+        "retain": ["geometry", "material identities", "finite resources", "native cut operation", "workers 1 and 4", "16384 total ticks"],
+        "rest_predicate": "256 consecutive completed ticks with visited_cells == 0 and active_blocks_after == 0",
+        "observed_qualifying_ticks": [8294, 8549],
+        "observed_cut_before_tick": 8550,
+        "original_post_cut_tick_count": 8193,
+        "proposed_post_cut_tick_count": 7835,
+        "biological_laws_changed": false,
+        "scheduler_rest_claim_only": true,
+        "physiological_maturity_established": false,
+        "canonical_successor_registration_executed": false,
+        "approved_successor_performance_gate_executed": false
+      },
+      "bounded_damage_findings": {
+        "removed_botanical_cells": 2670,
+        "active_response_ticks": 692,
+        "first_resumed_zero_work_tick": 9242,
+        "erased_sites_occupied_by_flora_after_first_post_cut_tick": 471,
+        "erased_sites_occupied_by_flora_at_endpoint": 2010,
+        "final_cut_flora": 58255,
+        "final_uncut_flora": 130711,
+        "local_paid_placement_supported_by_unchanged_native_rules": true,
+        "reconciled_birth_event_ledger_available": false,
+        "original_organism_lineage_established": false,
+        "whole_forest_regeneration_established": false,
+        "later_rested_cut_zero_regrowth_superseded": false,
+        "independent_dense_interpretation": "erased-site-interpretation-6571.json",
+        "interpretation_source_scope": "Dense interpretation executed on retained 6571 witness; final 581865 witness independently matches its native source and scientific outcomes"
+      },
+      "owner_decision_requested": "Approve or decline the explicit sustained-rest successor premise; preserve the original failed identity and attach the decision rather than retroactively changing its cut tick",
+      "automatic_pass": false,
+      "owner_decision": null
+    },
+    {
+      "identity": "matched-botanical-forest-8192x1024",
+      "historical_disposition": "failed",
+      "final_executed_disposition": null,
+      "final_review_status": "awaiting original timed job completion and raw independent review",
+      "run_id": 47066389080,
+      "run_attempt": 1,
+      "job_id": 144114772613,
+      "original_contract": {
+        "width": 8192,
+        "height": 1024,
+        "ticks": 32768,
+        "workers": [1, 2, 4, 6],
+        "order_per_worker": ["control", "candidate", "candidate", "control"],
+        "native_budget_seconds": 600,
+        "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
+      },
+      "historical_original_timed_evidence": {
+        "candidate_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "run_id": 47004333542,
+        "job_id": 143906277638,
+        "artifact_id": 15680532843,
+        "artifact_sha256": "5a614b33a08fafb3d94be750bff7cab9281680c44a241e5d45df588032ba0ee5",
+        "processor": "AMD EPYC 7763",
+        "complete_candidates": 8,
+        "native_budget_censored_controls": 8,
+        "completed_controls": 0,
+        "exact_common_prefix_pairs": 16,
+        "independent_supplement": "../historical-largest-censored-supplement.json",
+        "qualified_full_window_speedup": null
+      },
+      "separate_final_source_functional_evidence": {
+        "run_id": 47068777381,
+        "run_attempt": 1,
+        "artifact_id": 15704111536,
+        "artifact_bytes": 43576549,
+        "artifact_sha256": "3dfefc193b5fed7308c4fcb4d851d90045b871cc8ae4c1e9a6223e1f91e688ed",
+        "independent_review": "largest-15704111536-independent-review.json",
+        "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+        "processor": "AMD EPYC 9V74",
+        "workers": 1,
+        "wall_watchdog_seconds": 3600,
+        "native_timing_measured": false,
+        "both_sources_completed_ticks": 32768,
+        "dense_checkpoint_count": 13,
+        "literal_cells_and_cyps_pairs": 26,
+        "complete_work_rows_equal": 32768,
+        "supported_restore_and_64_following_ticks_physical_hashes_equal": true,
+        "original_timed_requirement_satisfied_by_this_evidence": false
+      },
+      "separate_complete_long_budget_timing": {
+        "independent_review": "extended-comparison-independent-review.json",
+        "executed_candidate_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+        "final_native_inputs_identical": true,
+        "execution_relabelled_as_final_source": false,
+        "processor": "Intel Xeon Platinum 8573C",
+        "compiler": "GCC 14.2.0",
+        "shared_host": true,
+        "workers": 1,
+        "native_budget_seconds": 3600,
+        "wall_watchdog_seconds": 4200,
+        "ticks_per_complete_run": 32768,
+        "complete_abba_native_seconds": [1637.675978622, 421.157484137, 419.644656256, 1535.137842507],
+        "all_work_and_censuses_equal": true,
+        "median_semantic_throughput_ratios": {
+          "all": 3.7696268004795956,
+          "active": 3.7696315465233874,
+          "rest": 3.808243762711893,
+          "rest_nonwrap": 2.384135858737532,
+          "rest_epoch_wraps": 316.7749410713589
+        },
+        "qualifies_original_amd_or_complete_worker_population": false,
+        "original_native_budget_changed": false
+      },
+      "conditional_owner_decision_requested": "After the final original timed population is independently reviewed, retain any original failure and consider a separately registered contract preserving candidate 600-second feasibility and complete functional equality while using an explicit longer control budget for claimed full-window speedups",
+      "proposed_successor_constraints": [
+        "Do not edit the historical control algorithm or original timed observations",
+        "Retain original candidate absolute 600-native-second feasibility and registered worker population",
+        "Require independently executed exact full-window functional equality",
+        "Register longer-budget control comparisons separately with exact source, host, compiler, workers and budget",
+        "Do not present exact-prefix ratios or conditional censored bounds as complete control speedups",
+        "Do not generalize the completed one-worker shared-Intel supplement to unexecuted processors or worker settings"
+      ],
+      "automatic_pass": false,
+      "owner_decision": null
+    }
+  ],
+  "independent_remaining_constraints": [
+    "The reproduced AMD ordinary-liquid p99 requirement remains a separate HOLD",
+    "No scientific owner decision changes exact material or native source authority",
+    "Guarded runtime publication and actual package execution retain their own admission requirements",
+    "Physical owner Windows acceptance remains unperformed"
+  ]
+}
