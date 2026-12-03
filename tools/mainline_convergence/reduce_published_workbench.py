@@ -290,6 +290,16 @@ def main():
             print("PUBLISHED_WORKBENCH_GROUP "+json.dumps({"platform":platform,**group},sort_keys=True,allow_nan=False),flush=True)
         for process in view["process_resources"]:
             print("PUBLISHED_WORKBENCH_RESOURCES "+json.dumps({"platform":platform,**process},sort_keys=True,allow_nan=False),flush=True)
+        for case in value["cases"]:
+            if case["recording"] != "on": continue
+            print("PUBLISHED_WORKBENCH_PHASES "+json.dumps({"platform":platform,
+              "scene":case["scene"],"recording":case["recording"],"repeat":case["repeat"],
+              "label":case["label"],"kind":case["kind"],
+              "owner_admission_observed_usec":case["observation"]["owner_admission_observed_usec"],
+              "phase_scope":"Original recorder phase events for this request; spans may overlap and must not be summed.",
+              "events":[{"phase":event["phase"],"completed_offset_usec":event["completed_usec"]-case["request_usec"],
+                "duration_usec":event["duration_usec"],"details":event["details"]}
+                for event in case["observation"]["phases"]]},sort_keys=True,allow_nan=False),flush=True)
     result["status"]="passed"
     write(args.output/"combined.json",result)
     print("PUBLISHED_WORKBENCH_READBACK_PASSED "+json.dumps({"source":APPLICATION,"publication":PUBLICATION,
