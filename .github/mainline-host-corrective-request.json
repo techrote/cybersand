@@ -1,0 +1,15 @@
+{
+  "schema": "mainline-host-evidence-corrective-shards-v1",
+  "expected_parent": "c2ac534d1fa8da09fcfcbcae413db08f07849b47",
+  "application_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "publication": "a21e66ddc63c26546677da8a2476bd41674adccd",
+  "test_correction": "28ae53dc73950dd9559ac2ce6cf394ae13ad8d85",
+  "test_source": "ca88fd10af322a8e5ea2b65d8a059841c8025c63",
+  "original_run": 47003623589,
+  "plan_artifact": 15671920120,
+  "shards": {
+    "linux": 6,
+    "windows": 16
+  },
+  "scope": "Complete affected inventories; unchanged published native and application implementation; test-only correction."
+}
