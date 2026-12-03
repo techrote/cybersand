@@ -15,6 +15,7 @@ import stat
 import tempfile
 import zipfile
 
+import execution_policy
 from godot_attempt_custody import require
 from performance_history import GitHub, strict_json
 
@@ -107,7 +108,11 @@ def main():
     parser.add_argument("--group", choices=("runtime", "plan", "shards"), required=True)
     parser.add_argument("--destination", type=Path, required=True)
     args = parser.parse_args()
-    receipt = download(GitHub(os.environ["GITHUB_TOKEN"]), os.environ["GITHUB_REPOSITORY"],
+    # A complete 34/36-shard cohort shares the established dependency allowance.
+    # Singletons keep the ordinary operation allowance; no gameplay gate changes.
+    budget = "dependency_prepare_seconds" if args.group == "shards" else "operation_seconds"
+    client = GitHub(os.environ["GITHUB_TOKEN"], timeout=execution_policy.watchdog_seconds(budget))
+    receipt = download(client, os.environ["GITHUB_REPOSITORY"],
                        strict_json(args.custody.read_bytes()), args.group, args.destination,
                        run_id=os.environ["GITHUB_RUN_ID"], source=os.environ["GITHUB_SHA"],
                        attempt=os.environ["GITHUB_RUN_ATTEMPT"])

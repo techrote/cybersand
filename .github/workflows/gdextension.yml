@@ -591,7 +591,7 @@ jobs:
           SHARD_COUNT: ${{ needs.execution-plan.outputs.windows_shard_count }}
         run: python3 tools/ci/godot_attempt_custody.py --platform windows --shard-count "$SHARD_COUNT" --job-prefix "${{ inputs.custody_job_prefix }}" --output build/windows-custody.json
       - name: Download every original Windows shard artifact
-        timeout-minutes: 5
+        timeout-minutes: 20
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/ci/download_godot_custody.py --custody build/windows-custody.json --group shards --destination build/windows-coverage-input
@@ -831,7 +831,7 @@ jobs:
           SHARD_COUNT: ${{ needs.execution-plan.outputs.linux_shard_count }}
         run: python3 tools/ci/godot_attempt_custody.py --platform linux --shard-count "$SHARD_COUNT" --job-prefix "${{ inputs.custody_job_prefix }}" --output build/linux-custody.json
       - name: Download every original Linux shard artifact
-        timeout-minutes: 5
+        timeout-minutes: 20
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group shards --destination build/linux-coverage-input

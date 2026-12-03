@@ -168,6 +168,10 @@ class ArtifactAttemptTests(unittest.TestCase):
                     self.assertIn("artifact-ids: ", body, label)
                     self.assertIn(" || '0'", body, label)
                     self.assertNotIn("          pattern:", body, label)
+        direct = [(label, body) for _, label, body in workflow_steps() if "download_godot_custody.py --custody" in body]
+        self.assertEqual(len(direct), 6)
+        for label, body in direct:
+            self.assertIn("timeout-minutes: 20" if "--group shards " in body else "timeout-minutes: 5", body, label)
         self.assertEqual(len(downloads), 6)
         self.assertEqual(SOURCE.count("download_godot_custody.py --custody"), 6)
         for platform in ("linux", "windows"):
