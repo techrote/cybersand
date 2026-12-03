@@ -1,0 +1,26 @@
+{
+  "schema": "cybersand.material-convergence.consumer-review-request.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "run_id": 47004333542,
+  "run_attempt": 1,
+  "runtime_publication": false,
+  "physical_owner_acceptance": false,
+  "artifacts": {
+    "windows-build": {
+      "id": 15671616836,
+      "bytes": 11430645,
+      "sha256": "d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5"
+    },
+    "relocated": {
+      "id": 15683704197,
+      "bytes": 37673834,
+      "sha256": "f2d1649ffffc8d916dad52dd8962f06c2ba8f1e34e316ac140c9fe415a2fe346"
+    },
+    "independent": {
+      "id": 15687761134,
+      "bytes": 33029320,
+      "sha256": "73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991"
+    }
+  }
+}

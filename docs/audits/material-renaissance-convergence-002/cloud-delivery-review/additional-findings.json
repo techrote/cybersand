@@ -101,7 +101,7 @@
     "id": "final-runtime-lfs-publication",
     "status": "incomplete",
     "required_for_hosted_admission": true,
-    "reason": "Strict runtime publication is not eligible while the original-cost and tail requirements, and remaining delivery gates, are unresolved. No final runtime LFS publication or relabelled predecessor binary is claimed.",
+    "reason": "Strict final-source runtime LFS publication remains incomplete and ineligible because the original-cost, matched largest-control, ordinary-material tail and documentation/provenance requirements remain failed. No final runtime LFS publication or relabelled predecessor binary is claimed.",
     "evidence": [
       "tools/material_convergence/publication.py",
       "https://github.com/techrote/cybersand/actions/runs/47004333542"
@@ -137,7 +137,7 @@
     "id": "pre-reset-unpublished-raw-custody",
     "status": "invalid",
     "required_for_hosted_admission": false,
-    "reason": "The first executor reset destroyed several unpublished temporary raw bundles. Surviving numerical checkpoints cannot authenticate their unavailable bytes. Fresh woody, Megatransect, six-level, residency and full hosted exactness witnesses are separate renewals. The second executor unavailability has not established the fate of inaccessible durable workspace files.",
+    "reason": "The initial reset's unpublished supplemental and temporary raw bundle gap remains INVALID: surviving numerical checkpoints cannot authenticate those unavailable bytes. Durable workspace has since been restored, including the exact original compact-owner receipt. Specific recovered c9 evidence and freshly reauthenticated portable build receipts are recorded separately. Fresh woody, Megatransect, six-level, residency and full hosted exactness witnesses are separate renewals and do not recreate the initially lost raw observations.",
     "evidence": [
       "docs/operations/material-convergence-002/final-evidence/executor-reset.json",
       "docs/operations/material-convergence-002/final-evidence/residency-renewal/report.json"
