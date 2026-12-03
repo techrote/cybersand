@@ -96,7 +96,7 @@ jobs:
       - name: Prepare ordinary documentation companions for candidate execution
         run: python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
       - name: Verify process memory sampling and handle lifetime on this host
-        run: python -m unittest discover -s tools/rapier_mechanical_consumers -p test_process_memory.py
+        run: python -m unittest discover -s tools/rapier_mechanical_consumers -p 'test_process_memory*.py'
       - name: Fetch exact original backend and native archives
         id: candidates
         # Candidate execution precedes publication. The original production
@@ -268,7 +268,7 @@ jobs:
       - name: Prepare ordinary documentation companions for candidate execution
         run: python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
       - name: Verify process memory sampling and handle lifetime on this host
-        run: python -m unittest discover -s tools/rapier_mechanical_consumers -p test_process_memory.py
+        run: python -m unittest discover -s tools/rapier_mechanical_consumers -p 'test_process_memory*.py'
       - name: Fetch exact original backend and native archives
         id: candidates
         # This workflow qualifies candidates; committed publication remains a separate strict gate.

@@ -174,6 +174,32 @@ not a regenerated frozen lock or a claim that every legacy trace is unchanged.
 The [candidate correction record](../audits/rapier-mechanical-consumer-convergence-005/candidate-001-corrections.json)
 preserves these two distinct failures and the original artifact identities.
 
+The [reviewed native transition](../audits/rapier-mechanical-consumer-convergence-005/material-world-transition.md)
+now covers both the World change and the additive, read-only stored-material
+census. It preserves the frozen lock, authenticates all 27 protected sources,
+and retains 71,068,889 formula comparisons, six poison controls, 16 unchanged
+complete chemistry traces, 36 unchanged negative World controls and the nine
+reproduced trapped-Acid stalls corrected by the selected implementation.
+
+Independent first-candidate timing readback retains median owned/compatibility
+throughput ratios of 0.943932 on hosted Linux and 0.922679 on hosted Windows;
+20/38 and 26/38 profiles respectively remain below 0.95. The common synchronous
+consumer adapter improves its separate matched command-delivery boundary, but
+that does not establish end-to-end legacy parity. The
+[Windows process attribution correction](../audits/rapier-mechanical-consumer-convergence-005/windows-memory-attribution.md)
+also records why the first interval campaign's console-wrapper counters cannot
+be reported as engine memory. The successor requires a live authenticated GUI
+child and retains unavailable samples explicitly.
+
+The destructible glider's matched native-worker runs repeat within each platform,
+and the original Windows trace repeats exactly after independent extraction.
+Cross-platform trajectories are numerically sensitive: the retained late
+four-segment checkpoints differ by up to 8.82 cells horizontally and 4.86
+vertically, with different final fragment orientations. Material totals and
+authored mass/COM/inertia remain exact, and both platforms meet the existing
+landing/contact predicates. This does not establish platform-independent flight
+trajectories; the original differences remain qualification evidence.
+
 ## Owner experience
 
 The Physics Workshop links to Vehicle mechanics and Destructible matter plus
