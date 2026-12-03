@@ -1,0 +1,52 @@
+name: Independent complete native seam artifact review
+
+on:
+  push:
+    branches: [experiments/material-convergence-002-native-seam-review]
+    paths:
+      - tools/material_convergence/native_seam_review.py
+      - .github/workflows/material-native-seam-review.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: native-seam-independent-review-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  independent-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out the exact read-only observer
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/material_convergence
+      - name: Check accepted CI provider policy and observer syntax
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m py_compile tools/material_convergence/native_seam_review.py
+      - name: Authenticate complete original bytes and independently replay traces
+        timeout-minutes: 9
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/material_convergence/native_seam_review.py
+      - name: Preserve the original ZIP, raw trace proof and review failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: independent-native-seam-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/material-native-seam-review/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
