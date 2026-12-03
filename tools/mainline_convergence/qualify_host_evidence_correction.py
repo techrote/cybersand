@@ -80,7 +80,7 @@ def source(args):
     require(set(git(root,"diff","--name-only",APPLICATION,PUBLICATION).splitlines())==allowed,"Publication changes application source")
     sys.path.insert(0,str(root/"tools/ci"))
     profile=importlib.import_module("mainline_runtime_publication")
-    native=profile.input_ledgers(APPLICATION)["source_inputs"]
+    native=profile.input_ledgers(TEST_SOURCE)["source_inputs"]
     for path,sha256 in native.items():
         require(hashlib.sha256((root/path).read_bytes().replace(b"\r\n",b"\n")).hexdigest()==sha256,"Native source differs")
     return root,native
