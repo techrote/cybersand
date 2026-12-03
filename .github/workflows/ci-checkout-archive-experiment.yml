@@ -1,0 +1,1424 @@
+name: CI Renaissance bounded archive checkout experiment
+
+# Research-only input preparation. Ordinary GDExtension qualification is unchanged.
+on:
+  push:
+    branches: [ci/qualification-checkout-experiment-001]
+    paths:
+      - '.github/workflows/ci-checkout-archive-experiment.yml'
+      - 'tools/ci/regression_checkout_experiment.py'
+      - 'tools/ci/regression_checkout_policy.json'
+      - 'tools/ci/test_regression_checkout_experiment.py'
+      - 'docs/audits/ci-qualification-renaissance-001/checkout-experiment-registration.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-renaissance-checkout-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  linux-checkout:
+    name: archive checkout / ${{ matrix.runner }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arm1: full
+            arm2: sparse
+            arm3: sparse
+            arm4: full
+            arm5: full
+            arm6: sparse
+    defaults:
+      run:
+        shell: bash
+    env:
+      CHECKOUT_EVIDENCE: ${{ github.workspace }}/ci-renaissance-checkout-evidence
+      PYTHONUTF8: '1'
+    steps:
+      - name: Select the same Python 3.12 for every arm
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Register fresh arm 01 and require bounded free storage
+        id: start_01
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm1 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-01"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 1, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-01.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 01
+        id: full_01
+        if: always() && steps.start_01.outcome == 'success' && matrix.arm1 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-01
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 01
+        id: sparse_01
+        if: always() && steps.start_01.outcome == 'success' && matrix.arm1 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-01
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 01
+        id: inspect_01
+        if: always() && (steps.full_01.outcome == 'success' || steps.sparse_01.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm1 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-01/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-01" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 1 --started "$CHECKOUT_EVIDENCE/started-01.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-01.json"
+
+      - name: Remove only experiment checkout 01 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-01"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+      - name: Register fresh arm 02 and require bounded free storage
+        id: start_02
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm2 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-02"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 2, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-02.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 02
+        id: full_02
+        if: always() && steps.start_02.outcome == 'success' && matrix.arm2 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-02
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 02
+        id: sparse_02
+        if: always() && steps.start_02.outcome == 'success' && matrix.arm2 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-02
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 02
+        id: inspect_02
+        if: always() && (steps.full_02.outcome == 'success' || steps.sparse_02.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm2 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-02/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-02" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 2 --started "$CHECKOUT_EVIDENCE/started-02.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-02.json"
+
+      - name: Remove only experiment checkout 02 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-02"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+      - name: Register fresh arm 03 and require bounded free storage
+        id: start_03
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm3 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-03"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 3, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-03.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 03
+        id: full_03
+        if: always() && steps.start_03.outcome == 'success' && matrix.arm3 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-03
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 03
+        id: sparse_03
+        if: always() && steps.start_03.outcome == 'success' && matrix.arm3 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-03
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 03
+        id: inspect_03
+        if: always() && (steps.full_03.outcome == 'success' || steps.sparse_03.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm3 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-03/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-03" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 3 --started "$CHECKOUT_EVIDENCE/started-03.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-03.json"
+
+      - name: Remove only experiment checkout 03 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-03"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+      - name: Register fresh arm 04 and require bounded free storage
+        id: start_04
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm4 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-04"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 4, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-04.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 04
+        id: full_04
+        if: always() && steps.start_04.outcome == 'success' && matrix.arm4 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-04
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 04
+        id: sparse_04
+        if: always() && steps.start_04.outcome == 'success' && matrix.arm4 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-04
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 04
+        id: inspect_04
+        if: always() && (steps.full_04.outcome == 'success' || steps.sparse_04.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm4 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-04/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-04" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 4 --started "$CHECKOUT_EVIDENCE/started-04.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-04.json"
+
+      - name: Remove only experiment checkout 04 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-04"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+      - name: Register fresh arm 05 and require bounded free storage
+        id: start_05
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm5 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-05"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 5, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-05.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 05
+        id: full_05
+        if: always() && steps.start_05.outcome == 'success' && matrix.arm5 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-05
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 05
+        id: sparse_05
+        if: always() && steps.start_05.outcome == 'success' && matrix.arm5 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-05
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 05
+        id: inspect_05
+        if: always() && (steps.full_05.outcome == 'success' || steps.sparse_05.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm5 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-05/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-05" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 5 --started "$CHECKOUT_EVIDENCE/started-05.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-05.json"
+
+      - name: Remove only experiment checkout 05 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-05"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+      - name: Register fresh arm 06 and require bounded free storage
+        id: start_06
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm6 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-06"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 6, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-06.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 06
+        id: full_06
+        if: always() && steps.start_06.outcome == 'success' && matrix.arm6 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-06
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 06
+        id: sparse_06
+        if: always() && steps.start_06.outcome == 'success' && matrix.arm6 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-06
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 06
+        id: inspect_06
+        if: always() && (steps.full_06.outcome == 'success' || steps.sparse_06.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm6 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-06/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-06" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 6 --started "$CHECKOUT_EVIDENCE/started-06.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-06.json"
+
+      - name: Independently reject missing failed mixed-source or reordered trials
+        if: always() && (steps.full_06.outcome == 'success' || steps.sparse_06.outcome == 'success')
+        timeout-minutes: 3
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-06/tools/ci/regression_checkout_experiment.py" reduce \
+            --receipts "$CHECKOUT_EVIDENCE"/trial-??.json --expect-source "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --output "$CHECKOUT_EVIDENCE/comparison.json"
+
+      - name: Retain all original controls plans and individual trial observations
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checkout-archive-experiment-${{ matrix.runner }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CHECKOUT_EVIDENCE }}/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Remove only experiment checkout 06 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-06"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+  windows-checkout:
+    name: archive checkout / ${{ matrix.runner }}
+    needs: [linux-checkout]
+    if: always() && !cancelled()
+    runs-on: windows-2022
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - runner: windows-2022
+            arm1: sparse
+            arm2: full
+            arm3: full
+            arm4: sparse
+            arm5: sparse
+            arm6: full
+    defaults:
+      run:
+        shell: bash
+    env:
+      CHECKOUT_EVIDENCE: ${{ github.workspace }}/ci-renaissance-checkout-evidence
+      PYTHONUTF8: '1'
+    steps:
+      - name: Select the same Python 3.12 for every arm
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Register fresh arm 01 and require bounded free storage
+        id: start_01
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm1 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-01"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 1, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-01.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 01
+        id: full_01
+        if: always() && steps.start_01.outcome == 'success' && matrix.arm1 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-01
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 01
+        id: sparse_01
+        if: always() && steps.start_01.outcome == 'success' && matrix.arm1 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-01
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 01
+        id: inspect_01
+        if: always() && (steps.full_01.outcome == 'success' || steps.sparse_01.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm1 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-01/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-01" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 1 --started "$CHECKOUT_EVIDENCE/started-01.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-01.json"
+
+      - name: Remove only experiment checkout 01 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-01"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+      - name: Register fresh arm 02 and require bounded free storage
+        id: start_02
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm2 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-02"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 2, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-02.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 02
+        id: full_02
+        if: always() && steps.start_02.outcome == 'success' && matrix.arm2 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-02
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 02
+        id: sparse_02
+        if: always() && steps.start_02.outcome == 'success' && matrix.arm2 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-02
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 02
+        id: inspect_02
+        if: always() && (steps.full_02.outcome == 'success' || steps.sparse_02.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm2 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-02/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-02" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 2 --started "$CHECKOUT_EVIDENCE/started-02.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-02.json"
+
+      - name: Remove only experiment checkout 02 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-02"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+      - name: Register fresh arm 03 and require bounded free storage
+        id: start_03
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm3 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-03"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 3, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-03.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 03
+        id: full_03
+        if: always() && steps.start_03.outcome == 'success' && matrix.arm3 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-03
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 03
+        id: sparse_03
+        if: always() && steps.start_03.outcome == 'success' && matrix.arm3 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-03
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 03
+        id: inspect_03
+        if: always() && (steps.full_03.outcome == 'success' || steps.sparse_03.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm3 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-03/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-03" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 3 --started "$CHECKOUT_EVIDENCE/started-03.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-03.json"
+
+      - name: Remove only experiment checkout 03 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-03"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+      - name: Register fresh arm 04 and require bounded free storage
+        id: start_04
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm4 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-04"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 4, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-04.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 04
+        id: full_04
+        if: always() && steps.start_04.outcome == 'success' && matrix.arm4 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-04
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 04
+        id: sparse_04
+        if: always() && steps.start_04.outcome == 'success' && matrix.arm4 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-04
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 04
+        id: inspect_04
+        if: always() && (steps.full_04.outcome == 'success' || steps.sparse_04.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm4 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-04/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-04" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 4 --started "$CHECKOUT_EVIDENCE/started-04.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-04.json"
+
+      - name: Remove only experiment checkout 04 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-04"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+      - name: Register fresh arm 05 and require bounded free storage
+        id: start_05
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm5 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-05"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 5, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-05.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 05
+        id: full_05
+        if: always() && steps.start_05.outcome == 'success' && matrix.arm5 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-05
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 05
+        id: sparse_05
+        if: always() && steps.start_05.outcome == 'success' && matrix.arm5 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-05
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 05
+        id: inspect_05
+        if: always() && (steps.full_05.outcome == 'success' || steps.sparse_05.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm5 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-05/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-05" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 5 --started "$CHECKOUT_EVIDENCE/started-05.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-05.json"
+
+      - name: Remove only experiment checkout 05 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-05"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY
+
+      - name: Register fresh arm 06 and require bounded free storage
+        id: start_06
+        if: always()
+        timeout-minutes: 2
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm6 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, time
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          target = work / "checkout-trial-06"
+          evidence = pathlib.Path(os.environ["CHECKOUT_EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          record = {"mode": os.environ["CHECKOUT_ARM"], "sequence": 6, "monotonic_seconds": time.monotonic(), "disk_free_bytes": shutil.disk_usage(work).free}
+          (evidence / "started-06.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          occupied = [p.name for p in work.glob("checkout-trial-??") if p.exists() or p.is_symlink()]
+          if occupied:
+              raise SystemExit("Prior experiment checkout remains; refuse additional storage: " + repr(occupied))
+          if record["disk_free_bytes"] < 4 * 1024 ** 3:
+              raise SystemExit("Less than 4 GiB free before the next bounded fresh checkout")
+          PY
+
+      - name: Full-history full working tree 06
+        id: full_06
+        if: always() && steps.start_06.outcome == 'success' && matrix.arm6 == 'full'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-06
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Full-history exact archive-only sparse working tree 06
+        id: sparse_06
+        if: always() && steps.start_06.outcome == 'success' && matrix.arm6 == 'sparse'
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-trial-06
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          # Override this pinned action's implicit blob:none sparse fetch.
+          # The next step refuses any omitted reachable historical Git object.
+          filter: blob:limit=1073741824
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04
+            !/docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01
+            !/docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005
+            !/docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001
+            !/docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002
+
+      - name: Verify complete retained history and actual source inputs 06
+        id: inspect_06
+        if: always() && (steps.full_06.outcome == 'success' || steps.sparse_06.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          CHECKOUT_ARM: ${{ matrix.arm6 }}
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-06/tools/ci/regression_checkout_experiment.py" inspect \
+            --root "$GITHUB_WORKSPACE/checkout-trial-06" --expect-source "$GITHUB_SHA" \
+            --mode "$CHECKOUT_ARM" --sequence 6 --started "$CHECKOUT_EVIDENCE/started-06.json" \
+            --output "$CHECKOUT_EVIDENCE/trial-06.json"
+
+      - name: Independently reject missing failed mixed-source or reordered trials
+        if: always() && (steps.full_06.outcome == 'success' || steps.sparse_06.outcome == 'success')
+        timeout-minutes: 3
+        run: |
+          python "$GITHUB_WORKSPACE/checkout-trial-06/tools/ci/regression_checkout_experiment.py" reduce \
+            --receipts "$CHECKOUT_EVIDENCE"/trial-??.json --expect-source "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --output "$CHECKOUT_EVIDENCE/comparison.json"
+
+      - name: Retain all original controls plans and individual trial observations
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checkout-archive-experiment-${{ matrix.runner }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CHECKOUT_EVIDENCE }}/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Remove only experiment checkout 06 after retaining original observations
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil, stat
+          work = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          target = work / "checkout-trial-06"
+          if target.is_symlink() or target.resolve().parent != work:
+              raise SystemExit("Refuse cleanup outside the registered experiment child")
+          def readonly_retry(function, name, error):
+              if not pathlib.Path(name).resolve().is_relative_to(target):
+                  raise error[1]
+              os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+              function(name)
+          if target.exists():
+              shutil.rmtree(target, onerror=readonly_retry)
+          print("Registered experiment checkout removed; evidence remains outside it")
+          PY

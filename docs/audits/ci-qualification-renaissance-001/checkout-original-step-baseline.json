@@ -1,0 +1,70 @@
+{
+  "observations": [
+    {
+      "groups": {
+        "counts": {
+          "object_retrieval": 1,
+          "sparse_configuration": 0,
+          "working_tree_checkout": 1
+        },
+        "groups": [
+          {
+            "completed_at": "2026-12-01T23:50:03.6699001Z",
+            "phase": "object_retrieval",
+            "seconds": 17.163,
+            "started_at": "2026-12-01T23:49:46.5070818Z"
+          },
+          {
+            "completed_at": "2026-12-01T23:50:06.2148576Z",
+            "phase": "working_tree_checkout",
+            "seconds": 2.545,
+            "started_at": "2026-12-01T23:50:03.6701408Z"
+          }
+        ],
+        "log_sha256": "32bb548fe1a9843089de3bfa65325fcf82f76a83fca8898528bb13c1b37ff598",
+        "qualification": "not-established-by-log-timing",
+        "schema": "ci-checkout-original-group-timings-v1",
+        "scope": "original provider-rendered Actions group timestamps"
+      },
+      "job_id": 143092445369,
+      "job_log_url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143092445369/logs",
+      "platform": "linux"
+    },
+    {
+      "groups": {
+        "counts": {
+          "object_retrieval": 1,
+          "sparse_configuration": 0,
+          "working_tree_checkout": 1
+        },
+        "groups": [
+          {
+            "completed_at": "2026-12-01T23:48:20.9509856Z",
+            "phase": "object_retrieval",
+            "seconds": 19.17,
+            "started_at": "2026-12-01T23:48:01.7813726Z"
+          },
+          {
+            "completed_at": "2026-12-01T23:48:26.2233284Z",
+            "phase": "working_tree_checkout",
+            "seconds": 5.243,
+            "started_at": "2026-12-01T23:48:20.9805416Z"
+          }
+        ],
+        "log_sha256": "db09b57b5ab4b23141a7d45af0287f225892babac99bee58e32576c25b9d11d8",
+        "qualification": "not-established-by-log-timing",
+        "schema": "ci-checkout-original-group-timings-v1",
+        "scope": "original provider-rendered Actions group timestamps"
+      },
+      "job_id": 143091553183,
+      "job_log_url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143091553183/logs",
+      "platform": "windows"
+    }
+  ],
+  "run_attempt": 1,
+  "run_id": 46772438207,
+  "schema": "ci-renaissance-checkout-original-baseline-v1",
+  "scope": "Two actual successful shard checkout steps; original other-shard failure retained in parent baseline.",
+  "source": "7b991938a2b66e3d82e062873eac654eada02282",
+  "whole_workflow_conclusion": "failure"
+}

@@ -1,0 +1,1044 @@
+{
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "fanout_campaigns": [
+    {
+      "actual_peak_regression_jobs": 16,
+      "actual_platforms": {
+        "linux": {
+          "build_complete_to_coverage_seconds": 652.0,
+          "build_complete_to_first_shard_seconds": 3.0,
+          "build_job_seconds": 590.0,
+          "cases": 338,
+          "coverage_complete_seconds": 1247.0,
+          "first_shard_seconds": 598.0,
+          "job_created_to_started_seconds": {
+            "count": 24,
+            "max": 431.0,
+            "median": 191.5,
+            "p95": 410.0,
+            "total": 4606.0
+          },
+          "last_shard_seconds": 1215.0,
+          "peak_active_jobs": 8,
+          "plan_complete_to_first_shard_seconds": 534.0,
+          "post_shard_coverage_tail_seconds": 32.0,
+          "ready_seconds": 595.0,
+          "runner_seconds": 4349.0,
+          "shard_span_seconds": 617.0,
+          "shards": 24
+        },
+        "windows": {
+          "build_complete_to_coverage_seconds": 836.0,
+          "build_complete_to_first_shard_seconds": 3.0,
+          "build_job_seconds": 310.0,
+          "cases": 315,
+          "coverage_complete_seconds": 1151.0,
+          "first_shard_seconds": 318.0,
+          "job_created_to_started_seconds": {
+            "count": 23,
+            "max": 470.0,
+            "median": 181.0,
+            "p95": 465.0,
+            "total": 4280.0
+          },
+          "last_shard_seconds": 1121.0,
+          "peak_active_jobs": 8,
+          "plan_complete_to_first_shard_seconds": 254.0,
+          "post_shard_coverage_tail_seconds": 30.0,
+          "ready_seconds": 315.0,
+          "runner_seconds": 5018.0,
+          "shard_span_seconds": 803.0,
+          "shards": 23
+        }
+      },
+      "all_artifact_bytes": 166114059,
+      "all_attempt_job_records": 67,
+      "all_attempt_runner_seconds": 11734.0,
+      "api_head_sha": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "api_inputs": [
+        {
+          "name": "artifacts-44967549040-1.json",
+          "sha256": "76143c44339f13a9f026f9ea9615c439d311ba3b2518f997b7347e5afa357bde"
+        },
+        {
+          "name": "jobs-44967549040-1.json",
+          "sha256": "c989b5c93829d43988c208e2facdb2e0a71c600ae743b6c06b8be30c9d34b2d1"
+        },
+        {
+          "name": "jobs-44967549040-attempt-1.json",
+          "sha256": "916e2b9dd7f502042bdbb8cdc3123678fef8227927412bcbfd058ed5c0a9f3a7"
+        },
+        {
+          "name": "jobs-44967549040-attempt-2.json",
+          "sha256": "dec639cfb7e7720feaf5207349b7af42f6bd64a5219b76cb4c6f1492131636c5"
+        },
+        {
+          "name": "run-44967549040-attempt-1.json",
+          "sha256": "64f5ee8d27e8ac81d564b504222ac9f7716f2ca73320a93a9a47c413319108f9"
+        },
+        {
+          "name": "run-44967549040-attempt-2.json",
+          "sha256": "234ecf1a5c338d366e7e9272a38eea3b9c571c646a1f4c9805d51938022c06f2"
+        },
+        {
+          "name": "run-44967549040.json",
+          "sha256": "05955a9cb7e3cff68cec04e467363abe29b73545e54df90c171b3a518edb988d"
+        }
+      ],
+      "attempt": 2,
+      "attempt_start_to_final_job_seconds": 1273.0,
+      "attempt_start_to_required_job_seconds": 1247.0,
+      "conclusion": "success",
+      "coverage": {
+        "linux": {
+          "case_count": 338,
+          "case_rows": 338,
+          "run_id": "44967549040",
+          "schema": "linux-godot-coverage-v1",
+          "shard_count": 24,
+          "source_sha": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+          "source_tree": "39b658c5de9c5e541312b5190bd5d8ba797c6bed",
+          "status": "passed"
+        },
+        "windows": {
+          "case_count": 315,
+          "case_rows": 315,
+          "run_id": "44967549040",
+          "schema": "windows-godot-sharded-coverage-v2",
+          "shard_count": 23,
+          "source_sha": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+          "source_tree": "39b658c5de9c5e541312b5190bd5d8ba797c6bed",
+          "status": "passed"
+        }
+      },
+      "created_to_final_job_seconds": 2222.0,
+      "created_to_workflow_update_seconds": 2223.0,
+      "disposition": "historical-control",
+      "downloaded_artifacts": [
+        {
+          "digest": "sha256:3c42b5054a0099d7530c96d6f5e7f3a6f1c7b2edfa33b48ac634a3c86b84b239",
+          "id": 14732324027,
+          "name": "godot-execution-plan-44967549040-2",
+          "size_in_bytes": 12778
+        },
+        {
+          "digest": "sha256:ae00a0bdd1f340be0986d91f9061c5c71370da2d600ede30e68d3385328cea6f",
+          "id": 14733641130,
+          "name": "execution-performance-godot-44967549040-2",
+          "size_in_bytes": 742202
+        },
+        {
+          "digest": "sha256:8362b7053f1b37a20a926fc7a8cc82ba328c70c17624567cae5638f50382c3dd",
+          "id": 14733112711,
+          "name": "linux-coverage-44967549040-2",
+          "size_in_bytes": 82950
+        },
+        {
+          "digest": "sha256:849c9ff66891fd70786795bc4c3fc2d9137c4cd530adf30ab28e02b3bb2b1758",
+          "id": 14733406653,
+          "name": "windows-coverage-44967549040-2",
+          "size_in_bytes": 84407
+        }
+      ],
+      "executed_jobs": 54,
+      "experiment_pr": null,
+      "failed_original_jobs": [
+        {
+          "attempt": 1,
+          "conclusion": "failure",
+          "id": 137039883118,
+          "name": "complete execution budgets"
+        },
+        {
+          "attempt": 1,
+          "conclusion": "failure",
+          "id": 137041235398,
+          "name": "windows sharded execution coverage"
+        },
+        {
+          "attempt": 1,
+          "conclusion": "failure",
+          "id": 137042046512,
+          "name": "linux x86_64"
+        }
+      ],
+      "latest_attempt_job_records": 56,
+      "latest_attempt_peak_all_jobs": 17,
+      "latest_attempt_runner_seconds": 10551.0,
+      "literal_caps": {
+        "linux": 8,
+        "windows": 8
+      },
+      "model_status": "advisory-only-not-qualification",
+      "observed_case_cpu_models": {
+        "linux": {
+          "AMD EPYC 7763 64-Core Processor": 79,
+          "AMD EPYC 9V45 96-Core Processor": 16,
+          "AMD EPYC 9V74 80-Core Processor": 40,
+          "INTEL(R) XEON(R) PLATINUM 8573C": 11,
+          "Intel(R) Xeon(R) 6975P-C": 179,
+          "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz": 13
+        },
+        "windows": {
+          "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD": 147,
+          "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD": 74,
+          "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD": 24,
+          "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel": 16,
+          "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel": 54
+        }
+      },
+      "platform_shard_peak": {
+        "linux": 8,
+        "windows": 8
+      },
+      "run_id": 44967549040,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/44967549040",
+      "source_bound_cases_verified": true,
+      "tested_source": {
+        "commit": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+        "run_attempt": 2,
+        "run_id": 44967549040,
+        "tree": "39b658c5de9c5e541312b5190bd5d8ba797c6bed"
+      }
+    },
+    {
+      "actual_peak_regression_jobs": 24,
+      "actual_platforms": {
+        "linux": {
+          "build_complete_to_coverage_seconds": 489.0,
+          "build_complete_to_first_shard_seconds": 3.0,
+          "build_job_seconds": 424.0,
+          "cases": 338,
+          "coverage_complete_seconds": 917.0,
+          "first_shard_seconds": 431.0,
+          "job_created_to_started_seconds": {
+            "count": 24,
+            "max": 264.0,
+            "median": 66.5,
+            "p95": 248.0,
+            "total": 2271.0
+          },
+          "last_shard_seconds": 882.0,
+          "peak_active_jobs": 12,
+          "plan_complete_to_first_shard_seconds": 368.0,
+          "post_shard_coverage_tail_seconds": 35.0,
+          "ready_seconds": 428.0,
+          "runner_seconds": 4290.0,
+          "shard_span_seconds": 451.0,
+          "shards": 24
+        },
+        "windows": {
+          "build_complete_to_coverage_seconds": 790.0,
+          "build_complete_to_first_shard_seconds": 2.0,
+          "build_job_seconds": 217.0,
+          "cases": 315,
+          "coverage_complete_seconds": 1010.0,
+          "first_shard_seconds": 222.0,
+          "job_created_to_started_seconds": {
+            "count": 23,
+            "max": 221.0,
+            "median": 3.0,
+            "p95": 221.0,
+            "total": 2065.0
+          },
+          "last_shard_seconds": 827.0,
+          "peak_active_jobs": 12,
+          "plan_complete_to_first_shard_seconds": 159.0,
+          "post_shard_coverage_tail_seconds": 183.0,
+          "ready_seconds": 220.0,
+          "runner_seconds": 4830.0,
+          "shard_span_seconds": 605.0,
+          "shards": 23
+        }
+      },
+      "all_artifact_bytes": 138427926,
+      "all_attempt_job_records": 56,
+      "all_attempt_runner_seconds": 10172.0,
+      "api_head_sha": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+      "api_inputs": [
+        {
+          "name": "artifacts-44974802645-1.json",
+          "sha256": "689f90d4395adb0f6c6f8aeb8bd0c7ab0b0ccad350d3e3d68051ad539ea101dc"
+        },
+        {
+          "name": "jobs-44974802645-1.json",
+          "sha256": "95311e1745a590a22c9d81b9e0d1ef0549c5b3df20df1f0b9f9e8c8fc294e388"
+        },
+        {
+          "name": "run-44974802645.json",
+          "sha256": "39cefcef58bba23c07ee93bcf9ed8ba81a56770416a08ac6118c18f8cf38d13c"
+        }
+      ],
+      "attempt": 1,
+      "attempt_start_to_final_job_seconds": 1010.0,
+      "attempt_start_to_required_job_seconds": 1010.0,
+      "conclusion": "success",
+      "coverage": {
+        "linux": {
+          "case_count": 338,
+          "case_rows": 338,
+          "run_id": "44974802645",
+          "schema": "linux-godot-coverage-v1",
+          "shard_count": 24,
+          "source_sha": "bfe9d03e6d7b216725919b106fb44ded9e7d29f0",
+          "source_tree": "8711f522c6e5ee9b91ae16381eeb21daa1e10ac6",
+          "status": "passed"
+        },
+        "windows": {
+          "case_count": 315,
+          "case_rows": 315,
+          "run_id": "44974802645",
+          "schema": "windows-godot-sharded-coverage-v2",
+          "shard_count": 23,
+          "source_sha": "bfe9d03e6d7b216725919b106fb44ded9e7d29f0",
+          "source_tree": "8711f522c6e5ee9b91ae16381eeb21daa1e10ac6",
+          "status": "passed"
+        }
+      },
+      "created_to_final_job_seconds": 1010.0,
+      "created_to_workflow_update_seconds": 1010.0,
+      "disposition": "PERFORMANCE HOLD",
+      "documentation_policy_gate": {
+        "api_sha256": "900cd97f2cf5efa26f280de6c10fa631909b41a9714c82ff579e4702942810d0",
+        "conclusion": "failure",
+        "failed_steps": [
+          "Audit workflow inventory and scheduling policies",
+          "Retain machine-readable workflow inventory"
+        ],
+        "job_id": 137062184664,
+        "run_id": 44974802604
+      },
+      "downloaded_artifacts": [
+        {
+          "digest": "sha256:86753c3d633820f1f5fa568be8d07709cb1dca211e85166022d04a2fb85ad313",
+          "id": 14735275859,
+          "name": "godot-execution-plan-44974802645-1",
+          "size_in_bytes": 12773
+        },
+        {
+          "digest": "sha256:300a1330ed457959c396475c1b15d44bace2e2a137c9b2b30b3c1ef3dbecc1f9",
+          "id": 14735792131,
+          "name": "execution-performance-godot-44974802645-1",
+          "size_in_bytes": 813848
+        },
+        {
+          "digest": "sha256:ee286a80334eb0c8a804c207fc6d16260c2b1f7dbb83441bcd567e69d4932e38",
+          "id": 14735960896,
+          "name": "linux-coverage-44974802645-1",
+          "size_in_bytes": 83018
+        },
+        {
+          "digest": "sha256:9d3c38dc6fc1ca73560eb2923080b4959388fcdf482629cf85b29fb08f1bd6f0",
+          "id": 14735438419,
+          "name": "windows-coverage-44974802645-1",
+          "size_in_bytes": 84499
+        }
+      ],
+      "executed_jobs": 54,
+      "experiment_pr": 731,
+      "failed_original_jobs": [],
+      "latest_attempt_job_records": 56,
+      "latest_attempt_peak_all_jobs": 25,
+      "latest_attempt_runner_seconds": 10172.0,
+      "literal_caps": {
+        "linux": 12,
+        "windows": 12
+      },
+      "model_status": "advisory-only-not-qualification",
+      "observed_case_cpu_models": {
+        "linux": {
+          "AMD EPYC 7763 64-Core Processor": 64,
+          "AMD EPYC 9V45 96-Core Processor": 16,
+          "AMD EPYC 9V74 80-Core Processor": 61,
+          "INTEL(R) XEON(R) PLATINUM 8573C": 27,
+          "Intel(R) Xeon(R) 6975P-C": 170
+        },
+        "windows": {
+          "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD": 110,
+          "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD": 71,
+          "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD": 71,
+          "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel": 15,
+          "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel": 16,
+          "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel": 32
+        }
+      },
+      "platform_shard_peak": {
+        "linux": 12,
+        "windows": 12
+      },
+      "run_id": 44974802645,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/44974802645",
+      "source_bound_cases_verified": true,
+      "tested_source": {
+        "commit": "bfe9d03e6d7b216725919b106fb44ded9e7d29f0",
+        "run_attempt": 1,
+        "run_id": 44974802645,
+        "tree": "8711f522c6e5ee9b91ae16381eeb21daa1e10ac6"
+      }
+    },
+    {
+      "actual_peak_regression_jobs": 25,
+      "actual_platforms": {
+        "linux": {
+          "build_complete_to_coverage_seconds": 464.0,
+          "build_complete_to_first_shard_seconds": 3.0,
+          "build_job_seconds": 407.0,
+          "cases": 338,
+          "coverage_complete_seconds": 874.0,
+          "first_shard_seconds": 413.0,
+          "job_created_to_started_seconds": {
+            "count": 24,
+            "max": 207.0,
+            "median": 45.0,
+            "p95": 202.0,
+            "total": 1929.0
+          },
+          "last_shard_seconds": 809.0,
+          "peak_active_jobs": 16,
+          "plan_complete_to_first_shard_seconds": 349.0,
+          "post_shard_coverage_tail_seconds": 65.0,
+          "ready_seconds": 410.0,
+          "runner_seconds": 4190.0,
+          "shard_span_seconds": 396.0,
+          "shards": 24
+        },
+        "windows": {
+          "build_complete_to_coverage_seconds": 639.0,
+          "build_complete_to_first_shard_seconds": 3.0,
+          "build_job_seconds": 252.0,
+          "cases": 315,
+          "coverage_complete_seconds": 894.0,
+          "first_shard_seconds": 258.0,
+          "job_created_to_started_seconds": {
+            "count": 23,
+            "max": 223.0,
+            "median": 3.0,
+            "p95": 219.0,
+            "total": 1458.0
+          },
+          "last_shard_seconds": 826.0,
+          "peak_active_jobs": 16,
+          "plan_complete_to_first_shard_seconds": 194.0,
+          "post_shard_coverage_tail_seconds": 68.0,
+          "ready_seconds": 255.0,
+          "runner_seconds": 5070.0,
+          "shard_span_seconds": 568.0,
+          "shards": 23
+        }
+      },
+      "all_artifact_bytes": 138420632,
+      "all_attempt_job_records": 56,
+      "all_attempt_runner_seconds": 10173.0,
+      "api_head_sha": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+      "api_inputs": [
+        {
+          "name": "artifacts-44977849960-1.json",
+          "sha256": "bc8494775ef8b5b509685e0fb1e4674d25f1c0c8a3e203092b7c70cb690f7fb3"
+        },
+        {
+          "name": "jobs-44977849960-1.json",
+          "sha256": "a7047b77d032641f3ec000f517cc8327f130351967d55993594f4769f4b1ce3b"
+        },
+        {
+          "name": "run-44977849960.json",
+          "sha256": "e5657a45ec2bfa1d1a4cd926ea1126695caf65450348e4230943ee96d4a15d73"
+        }
+      ],
+      "attempt": 1,
+      "attempt_start_to_final_job_seconds": 903.0,
+      "attempt_start_to_required_job_seconds": 894.0,
+      "conclusion": "success",
+      "coverage": {
+        "linux": {
+          "case_count": 338,
+          "case_rows": 338,
+          "run_id": "44977849960",
+          "schema": "linux-godot-coverage-v1",
+          "shard_count": 24,
+          "source_sha": "4cd6382ed6acca9f4d6df4b3439611910b71230b",
+          "source_tree": "01b92a45462eb65492ff244e09e46dfe6851b775",
+          "status": "passed"
+        },
+        "windows": {
+          "case_count": 315,
+          "case_rows": 315,
+          "run_id": "44977849960",
+          "schema": "windows-godot-sharded-coverage-v2",
+          "shard_count": 23,
+          "source_sha": "4cd6382ed6acca9f4d6df4b3439611910b71230b",
+          "source_tree": "01b92a45462eb65492ff244e09e46dfe6851b775",
+          "status": "passed"
+        }
+      },
+      "created_to_final_job_seconds": 903.0,
+      "created_to_workflow_update_seconds": 904.0,
+      "disposition": "PERFORMANCE HOLD",
+      "documentation_policy_gate": {
+        "api_sha256": "9bb396dd6975afcc519b72de4512a49060bb1ee1f9e198b3c0db34327c7914d6",
+        "conclusion": "failure",
+        "failed_steps": [
+          "Audit workflow inventory and scheduling policies",
+          "Retain machine-readable workflow inventory"
+        ],
+        "job_id": 137071626745,
+        "run_id": 44977850017
+      },
+      "downloaded_artifacts": [
+        {
+          "digest": "sha256:1cc0948662e6993b154c1718428e1828f3daa462ebe609bfdef58521dcc10eed",
+          "id": 14736730849,
+          "name": "godot-execution-plan-44977849960-1",
+          "size_in_bytes": 12779
+        },
+        {
+          "digest": "sha256:80a13735332490ba9e815451876c6373b1a236119c02c6217b628f3cc3f76deb",
+          "id": 14737211430,
+          "name": "execution-performance-godot-44977849960-1",
+          "size_in_bytes": 815691
+        },
+        {
+          "digest": "sha256:fa6c448f75489724190b548553181bf88444f0cfe1c3826b17f99d9ed3ea37de",
+          "id": 14736538287,
+          "name": "linux-coverage-44977849960-1",
+          "size_in_bytes": 83018
+        },
+        {
+          "digest": "sha256:63d33293cb711e1b9656a3c18d2edd86ca57cd13b282c1ce68905133b5c16456",
+          "id": 14737380715,
+          "name": "windows-coverage-44977849960-1",
+          "size_in_bytes": 84493
+        }
+      ],
+      "executed_jobs": 54,
+      "experiment_pr": 735,
+      "failed_original_jobs": [],
+      "latest_attempt_job_records": 56,
+      "latest_attempt_peak_all_jobs": 26,
+      "latest_attempt_runner_seconds": 10173.0,
+      "literal_caps": {
+        "linux": 16,
+        "windows": 16
+      },
+      "model_status": "advisory-only-not-qualification",
+      "observed_case_cpu_models": {
+        "linux": {
+          "AMD EPYC 7763 64-Core Processor": 48,
+          "AMD EPYC 9V45 96-Core Processor": 21,
+          "AMD EPYC 9V74 80-Core Processor": 20,
+          "INTEL(R) XEON(R) PLATINUM 8573C": 32,
+          "Intel(R) Xeon(R) 6975P-C": 201,
+          "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz": 16
+        },
+        "windows": {
+          "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD": 148,
+          "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD": 41,
+          "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD": 55,
+          "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel": 11,
+          "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel": 60
+        }
+      },
+      "platform_shard_peak": {
+        "linux": 16,
+        "windows": 16
+      },
+      "run_id": 44977849960,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/44977849960",
+      "source_bound_cases_verified": true,
+      "tested_source": {
+        "commit": "4cd6382ed6acca9f4d6df4b3439611910b71230b",
+        "run_attempt": 1,
+        "run_id": 44977849960,
+        "tree": "01b92a45462eb65492ff244e09e46dfe6851b775"
+      }
+    },
+    {
+      "actual_peak_regression_jobs": 17,
+      "actual_platforms": {
+        "linux": {
+          "build_complete_to_coverage_seconds": 751.0,
+          "build_complete_to_first_shard_seconds": 34.0,
+          "build_job_seconds": 400.0,
+          "cases": 338,
+          "coverage_complete_seconds": 1154.0,
+          "first_shard_seconds": 437.0,
+          "job_created_to_started_seconds": {
+            "count": 24,
+            "max": 578.0,
+            "median": 245.0,
+            "p95": 541.0,
+            "total": 6615.0
+          },
+          "last_shard_seconds": 1112.0,
+          "peak_active_jobs": 9,
+          "plan_complete_to_first_shard_seconds": 375.0,
+          "post_shard_coverage_tail_seconds": 42.0,
+          "ready_seconds": 403.0,
+          "runner_seconds": 4031.0,
+          "shard_span_seconds": 675.0,
+          "shards": 24
+        },
+        "windows": {
+          "build_complete_to_coverage_seconds": 956.0,
+          "build_complete_to_first_shard_seconds": 3.0,
+          "build_job_seconds": 254.0,
+          "cases": 315,
+          "coverage_complete_seconds": 1213.0,
+          "first_shard_seconds": 260.0,
+          "job_created_to_started_seconds": {
+            "count": 23,
+            "max": 637.0,
+            "median": 85.0,
+            "p95": 582.0,
+            "total": 3630.0
+          },
+          "last_shard_seconds": 1176.0,
+          "peak_active_jobs": 16,
+          "plan_complete_to_first_shard_seconds": 198.0,
+          "post_shard_coverage_tail_seconds": 37.0,
+          "ready_seconds": 257.0,
+          "runner_seconds": 5033.0,
+          "shard_span_seconds": 916.0,
+          "shards": 23
+        }
+      },
+      "all_artifact_bytes": 138349223,
+      "all_attempt_job_records": 56,
+      "all_attempt_runner_seconds": 10005.0,
+      "api_head_sha": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+      "api_inputs": [
+        {
+          "name": "artifacts-44984940287-1.json",
+          "sha256": "0c13e049be19529cfdce8518c27760587017851b034e273d2b6b2443befd87c0"
+        },
+        {
+          "name": "jobs-44984940287-1.json",
+          "sha256": "6b9164a8bfe5625ddafc5c15bc26f23faaaf3ddceb9664d308197c7093a7d50c"
+        },
+        {
+          "name": "run-44984940287.json",
+          "sha256": "df41b5d574d1a40dd85deb4f89b1ed569b5616372bb5c41559770f22cce1b977"
+        }
+      ],
+      "attempt": 1,
+      "attempt_start_to_final_job_seconds": 1221.0,
+      "attempt_start_to_required_job_seconds": 1213.0,
+      "conclusion": "success",
+      "coverage": {
+        "linux": {
+          "case_count": 338,
+          "case_rows": 338,
+          "run_id": "44984940287",
+          "schema": "linux-godot-coverage-v1",
+          "shard_count": 24,
+          "source_sha": "8c606a1e440367f2e60fabfe48f137b2831c4c00",
+          "source_tree": "8f5171f04f013a3621cf6068e679428b22732339",
+          "status": "passed"
+        },
+        "windows": {
+          "case_count": 315,
+          "case_rows": 315,
+          "run_id": "44984940287",
+          "schema": "windows-godot-sharded-coverage-v2",
+          "shard_count": 23,
+          "source_sha": "8c606a1e440367f2e60fabfe48f137b2831c4c00",
+          "source_tree": "8f5171f04f013a3621cf6068e679428b22732339",
+          "status": "passed"
+        }
+      },
+      "created_to_final_job_seconds": 1221.0,
+      "created_to_workflow_update_seconds": 1222.0,
+      "disposition": "PERFORMANCE HOLD",
+      "documentation_policy_gate": {
+        "api_sha256": "37efba1f737babcc34f5ad16ca83a88c4fa9ee8de40348cd11f28bed869f45f0",
+        "conclusion": "success",
+        "failed_steps": [],
+        "job_id": 137093346785,
+        "run_id": 44984940236
+      },
+      "downloaded_artifacts": [
+        {
+          "digest": "sha256:5c68d65c9dfd8a8fc43b0e52f7f949e7deac249b85effc103edad34aea04b26a",
+          "id": 14739233603,
+          "name": "godot-execution-plan-44984940287-1",
+          "size_in_bytes": 12779
+        },
+        {
+          "digest": "sha256:98bc9a000aba1ea2fbc5e49a28446483bc391dbc7144e9747fffacfef5fe2abe",
+          "id": 14740151713,
+          "name": "execution-performance-godot-44984940287-1",
+          "size_in_bytes": 733869
+        },
+        {
+          "digest": "sha256:35f8f35773763b948b5f7de56a71e0ef32054d9a0dab2c96af3c23e765408509",
+          "id": 14739617002,
+          "name": "linux-coverage-44984940287-1",
+          "size_in_bytes": 83012
+        },
+        {
+          "digest": "sha256:a3894937e8a7fd358b3aee1fefac764878b941338247971517c8712b9d3d569f",
+          "id": 14740430915,
+          "name": "windows-coverage-44984940287-1",
+          "size_in_bytes": 84495
+        }
+      ],
+      "executed_jobs": 54,
+      "experiment_pr": 735,
+      "failed_original_jobs": [],
+      "latest_attempt_job_records": 56,
+      "latest_attempt_peak_all_jobs": 18,
+      "latest_attempt_runner_seconds": 10005.0,
+      "literal_caps": {
+        "linux": 16,
+        "windows": 16
+      },
+      "model_status": "advisory-only-not-qualification",
+      "observed_case_cpu_models": {
+        "linux": {
+          "AMD EPYC 7763 64-Core Processor": 5,
+          "AMD EPYC 9V45 96-Core Processor": 40,
+          "AMD EPYC 9V74 80-Core Processor": 31,
+          "INTEL(R) XEON(R) PLATINUM 8573C": 11,
+          "Intel(R) Xeon(R) 6975P-C": 251
+        },
+        "windows": {
+          "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD": 157,
+          "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD": 86,
+          "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD": 42,
+          "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel": 10,
+          "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel": 20
+        }
+      },
+      "platform_shard_peak": {
+        "linux": 9,
+        "windows": 16
+      },
+      "run_id": 44984940287,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/44984940287",
+      "source_bound_cases_verified": true,
+      "tested_source": {
+        "commit": "8c606a1e440367f2e60fabfe48f137b2831c4c00",
+        "run_attempt": 1,
+        "run_id": 44984940287,
+        "tree": "8f5171f04f013a3621cf6068e679428b22732339"
+      }
+    },
+    {
+      "actual_peak_regression_jobs": 18,
+      "actual_platforms": {
+        "linux": {
+          "build_complete_to_coverage_seconds": 758.0,
+          "build_complete_to_first_shard_seconds": 3.0,
+          "build_job_seconds": 639.0,
+          "cases": 338,
+          "coverage_complete_seconds": 1400.0,
+          "first_shard_seconds": 645.0,
+          "job_created_to_started_seconds": {
+            "count": 24,
+            "max": 245.0,
+            "median": 3.0,
+            "p95": 201.0,
+            "total": 1771.0
+          },
+          "last_shard_seconds": 1043.0,
+          "peak_active_jobs": 14,
+          "plan_complete_to_first_shard_seconds": 581.0,
+          "post_shard_coverage_tail_seconds": 357.0,
+          "ready_seconds": 642.0,
+          "runner_seconds": 4419.0,
+          "shard_span_seconds": 398.0,
+          "shards": 24
+        },
+        "windows": {
+          "build_complete_to_coverage_seconds": 529.0,
+          "build_complete_to_first_shard_seconds": 2.0,
+          "build_job_seconds": 263.0,
+          "cases": 315,
+          "coverage_complete_seconds": 795.0,
+          "first_shard_seconds": 268.0,
+          "job_created_to_started_seconds": {
+            "count": 23,
+            "max": 168.0,
+            "median": 3.0,
+            "p95": 166.0,
+            "total": 816.0
+          },
+          "last_shard_seconds": 758.0,
+          "peak_active_jobs": 18,
+          "plan_complete_to_first_shard_seconds": 204.0,
+          "post_shard_coverage_tail_seconds": 37.0,
+          "ready_seconds": 266.0,
+          "runner_seconds": 4789.0,
+          "shard_span_seconds": 490.0,
+          "shards": 23
+        }
+      },
+      "all_artifact_bytes": 138338000,
+      "all_attempt_job_records": 56,
+      "all_attempt_runner_seconds": 10684.0,
+      "api_head_sha": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+      "api_inputs": [
+        {
+          "name": "artifacts-44989006830-1.json",
+          "sha256": "c23f00763ecb3700b4e622263c3979778cffea58a0151512d72d638fde286b46"
+        },
+        {
+          "name": "jobs-44989006830-1.json",
+          "sha256": "2c5f59d332c65c6622f6b129a2a594b5251f9e46226e20c82e06e4cceda480eb"
+        },
+        {
+          "name": "run-44989006830.json",
+          "sha256": "3493f241922ef21698792c44b482031f8e3498dc311e695e473a4c60c3c769a6"
+        }
+      ],
+      "attempt": 1,
+      "attempt_start_to_final_job_seconds": 1400.0,
+      "attempt_start_to_required_job_seconds": 1400.0,
+      "conclusion": "success",
+      "coverage": {
+        "linux": {
+          "case_count": 338,
+          "case_rows": 338,
+          "run_id": "44989006830",
+          "schema": "linux-godot-coverage-v1",
+          "shard_count": 24,
+          "source_sha": "b1179c12b5cef3a55495b22713738eaad4e2b414",
+          "source_tree": "75dac7110e09e44c2d34b458f56564e0c914ec9b",
+          "status": "passed"
+        },
+        "windows": {
+          "case_count": 315,
+          "case_rows": 315,
+          "run_id": "44989006830",
+          "schema": "windows-godot-sharded-coverage-v2",
+          "shard_count": 23,
+          "source_sha": "b1179c12b5cef3a55495b22713738eaad4e2b414",
+          "source_tree": "75dac7110e09e44c2d34b458f56564e0c914ec9b",
+          "status": "passed"
+        }
+      },
+      "created_to_final_job_seconds": 1400.0,
+      "created_to_workflow_update_seconds": 1400.0,
+      "disposition": "PERFORMANCE HOLD",
+      "downloaded_artifacts": [
+        {
+          "digest": "sha256:727894efe67cfe8e3e24e361bb4dd3a71b866ae59b8f003c09c1fb7c2372c81d",
+          "id": 14740613487,
+          "name": "godot-execution-plan-44989006830-1",
+          "size_in_bytes": 12781
+        },
+        {
+          "digest": "sha256:947a895bcd3aae2a2f7e649cc7b3cdee01481791d3224e6037c50a9672428b21",
+          "id": 14741587503,
+          "name": "execution-performance-godot-44989006830-1",
+          "size_in_bytes": 729865
+        },
+        {
+          "digest": "sha256:bb57f1b019d3ce632f61c7f965482a526acaba19c9022b10c2498670c0578657",
+          "id": 14741726474,
+          "name": "linux-coverage-44989006830-1",
+          "size_in_bytes": 82992
+        },
+        {
+          "digest": "sha256:2e392dab4e88cd27456fe222070f149d3b9324dc3b43ae56e56ababa8d9e25a5",
+          "id": 14741555967,
+          "name": "windows-coverage-44989006830-1",
+          "size_in_bytes": 84491
+        }
+      ],
+      "executed_jobs": 54,
+      "experiment_pr": 739,
+      "failed_original_jobs": [],
+      "latest_attempt_job_records": 56,
+      "latest_attempt_peak_all_jobs": 19,
+      "latest_attempt_runner_seconds": 10684.0,
+      "literal_caps": {
+        "linux": 14,
+        "windows": 18
+      },
+      "model_status": "advisory-only-not-qualification",
+      "observed_case_cpu_models": {
+        "linux": {
+          "AMD EPYC 7763 64-Core Processor": 127,
+          "AMD EPYC 9V45 96-Core Processor": 48,
+          "AMD EPYC 9V74 80-Core Processor": 16,
+          "INTEL(R) XEON(R) PLATINUM 8573C": 16,
+          "Intel(R) Xeon(R) 6975P-C": 115,
+          "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz": 16
+        },
+        "windows": {
+          "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD": 57,
+          "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD": 117,
+          "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD": 38,
+          "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel": 16,
+          "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel": 10,
+          "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel": 77
+        }
+      },
+      "platform_shard_peak": {
+        "linux": 14,
+        "windows": 18
+      },
+      "run_id": 44989006830,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/44989006830",
+      "source_bound_cases_verified": true,
+      "tested_source": {
+        "commit": "b1179c12b5cef3a55495b22713738eaad4e2b414",
+        "run_attempt": 1,
+        "run_id": 44989006830,
+        "tree": "75dac7110e09e44c2d34b458f56564e0c914ec9b"
+      }
+    }
+  ],
+  "filesystem_campaigns": [
+    {
+      "case_executions": 336,
+      "complete_job_records": 6,
+      "disposition": "PERFORMANCE HOLD",
+      "original_artifacts": [
+        {
+          "digest": "sha256:58c69fd61a9457fc8da6a2f2a2215e94f7040c1e04797c32246e5af2f9a6bed0",
+          "download_verified": true,
+          "id": 14735778474,
+          "name": "ramdisk-four-shard-2-44976089046-1",
+          "size_in_bytes": 613200
+        },
+        {
+          "digest": "sha256:c7554e932d24606ba5fa2e48c99a7f5df39a61841f7a042f24d13952e29bc14e",
+          "download_verified": true,
+          "id": 14735449503,
+          "name": "ramdisk-four-shard-6-44976089046-1",
+          "size_in_bytes": 1134045
+        },
+        {
+          "digest": "sha256:3d1c53329275a802e401957111950d75ffbd3401787c93f22844526be13bc45b",
+          "download_verified": true,
+          "id": 14737061119,
+          "name": "ramdisk-four-shard-12-44976089046-1",
+          "size_in_bytes": 1489618
+        },
+        {
+          "digest": "sha256:ad72ab595d9d329ee4ef02a24e320b9119d9fe9f2cc5a1bcefc884073303ced6",
+          "download_verified": true,
+          "id": 14736254917,
+          "name": "ramdisk-four-shard-19-44976089046-1",
+          "size_in_bytes": 2055642
+        },
+        {
+          "digest": "sha256:89470d421f61cb6e43df04b22c3c049a6cc08b5c65dc301b3b502b1a775c60d5",
+          "download_verified": true,
+          "id": 14736721982,
+          "name": "ramdisk-four-final-44976089046-1",
+          "size_in_bytes": 4969
+        }
+      ],
+      "pr": 732,
+      "run_id": 44976089046,
+      "runner_seconds": 4518.0,
+      "source_commit": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+      "trials": 24,
+      "unique_cases": 56,
+      "workflow_seconds": 1945.0
+    },
+    {
+      "case_executions": 336,
+      "complete_job_records": 5,
+      "disposition": "PERFORMANCE HOLD",
+      "original_artifacts": [
+        {
+          "digest": "sha256:8cb035094bfa3ff1ab9c86e19de3877e47fcff73c7cf47b87a8b3bb05d11c8ed",
+          "download_verified": true,
+          "id": 14737320711,
+          "name": "ramfirst-shard-2-44976706404-1",
+          "size_in_bytes": 635692
+        },
+        {
+          "digest": "sha256:084f764e571bf0e50a53f6792baeabe5b021f5c41a0526c3485a39de68299057",
+          "download_verified": true,
+          "id": 14736299708,
+          "name": "ramfirst-shard-6-44976706404-1",
+          "size_in_bytes": 1159716
+        },
+        {
+          "digest": "sha256:9ed2bd13dc2ab2d266962b2040dea333734cce2483641da3386dfd94e414dd81",
+          "download_verified": true,
+          "id": 14737077528,
+          "name": "ramfirst-shard-12-44976706404-1",
+          "size_in_bytes": 1516540
+        },
+        {
+          "digest": "sha256:f7a0a9c6886b6b04ecfa57cbf70bc5c6c2090df9f0c7018ce02b27ecbade69aa",
+          "download_verified": true,
+          "id": 14736681530,
+          "name": "ramfirst-shard-19-44976706404-1",
+          "size_in_bytes": 2087738
+        },
+        {
+          "digest": "sha256:ac81c8174e3e6cb7eac8d85e60f9747434b5ed47ccf70ce2c6b03a3e0504cf63",
+          "download_verified": true,
+          "id": 14736828523,
+          "name": "ramfirst-four-final-44976706404-1",
+          "size_in_bytes": 3443
+        }
+      ],
+      "pr": 733,
+      "run_id": 44976706404,
+      "runner_seconds": 6911.0,
+      "source_commit": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+      "trials": 24,
+      "unique_cases": 56,
+      "workflow_seconds": 2217.0
+    }
+  ],
+  "limits": [
+    "Historical PR heads differ from actual tested merge sources; both identities retained.",
+    "All original selected ZIPs checked against API SHA256 digests; no remote runtime package was re-downloaded solely to time it.",
+    "Host CPUs, queue population, source/workflow changes and original failed baseline prevent causal cap speedup claims.",
+    "Original raw logs remain in 90-day hosted artifacts; selected originals were also downloaded before analysis.",
+    "Model output is never a coverage or qualification receipt."
+  ],
+  "pull_requests": [
+    {
+      "api_sha256": "55712c3ce22ed698a8052c8205ad53611e5c8685f8330f4600b0f1a24ee4b1a3",
+      "base_sha": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "head_sha": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+      "merged": false,
+      "number": 731,
+      "state": "open"
+    },
+    {
+      "api_sha256": "22e1ec7e256b49453a491f51f95ff4a9b1ba113da44815033d9ed8417e6f452d",
+      "base_sha": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "head_sha": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+      "merged": false,
+      "number": 735,
+      "state": "open"
+    },
+    {
+      "api_sha256": "9e97a6c8859dac3b93878b1e14e43a19f8754f81e0b7d24cd883fe8957930723",
+      "base_sha": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "head_sha": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+      "merged": false,
+      "number": 739,
+      "state": "open"
+    },
+    {
+      "api_sha256": "41993d3c781f0a7b4bdb7c95dd17df38a0b0ce104557a79b71da4e4404ea258a",
+      "base_sha": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "head_sha": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+      "merged": false,
+      "number": 732,
+      "state": "open"
+    },
+    {
+      "api_sha256": "eecb5260c86a6ba12f41042e47b52b1bcacf658737d6f449c509d418077de76f",
+      "base_sha": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "head_sha": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+      "merged": false,
+      "number": 733,
+      "state": "open"
+    }
+  ],
+  "recovered_at_utc_date": "2026-12-02",
+  "schema": "ci-renaissance-historical-scheduling-register-v1",
+  "scope": "Scheduling and filesystem lane; compilation/worldgen recovery is independently registered by the build lane."
+}

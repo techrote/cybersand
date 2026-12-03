@@ -1,0 +1,30 @@
+{
+  "excluded_archives": [
+    "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000",
+    "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001",
+    "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002",
+    "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01",
+    "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02",
+    "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03",
+    "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04",
+    "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05",
+    "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01",
+    "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02",
+    "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03",
+    "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04",
+    "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05",
+    "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01",
+    "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02",
+    "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000",
+    "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001",
+    "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002",
+    "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003",
+    "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004",
+    "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005",
+    "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006",
+    "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000",
+    "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001",
+    "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002"
+  ],
+  "schema": "ci-regression-archive-exclusions-v1"
+}
