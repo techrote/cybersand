@@ -9,7 +9,7 @@ ordinary Workbench Structures remains disabled by default.
 | Control | Behaviour |
 | --- | --- |
 | Falling timber | Native Wood bodies fall onto native terrain and contact each other. |
-| Population | Select 0, 1, 2, 4, 6, 8 or 12 bodies, then choose **New world**. |
+| Spawn population | Select 0, 1, 2, 4, 6, 8 or 12 initial bodies, then choose **New world**. Later fragments change the live count. Chemistry presets have fixed specimens. |
 | Native workers | Select 1, 2, 4 or 6 native workers, then choose **New world**. This does not change the mechanical worker pool. |
 | Segments | Select 1, 2, 4, 8 or 16 solver segments per native interval. A complete interval remains 1/60 second. |
 | Pause / Space | Pause or resume completed native intervals. |
@@ -57,3 +57,22 @@ nonstructural location. The corrected UI requires an actual native `has_body`
 record and a structural cell before placing a reagent, and follows the
 continuing fragment when the selected body retires. The complete five-reaction
 smoke preserves this regression; no reaction threshold was relaxed.
+
+The separate `test_object_shard_owned_chemistry.gd` also retains its three original
+controls and adds one continuous gravity-and-chemistry sequence in the same native
+World and mechanical generation. Five Wood cells fall onto native terrain and
+sleep. Actual Acid severs the middle cell into two continuing two-cell fragments;
+the temporary reagent-holder Walls are removed while the original floor remains.
+Both fragments settle, wake under finite owner-delivered impulses, move, refuse
+moving reabsorption, and settle again. Another actual Acid dose uses the fresh
+fragment pose, updates geometry and mass properties, and leaves one-cell and
+two-cell bodies. Both settle and return all three surviving cells to native
+terrain. Exact accounting retains two chemically destroyed Wood cells and zero
+author-erased Wood cells. Native ticks and the four solver segments per interval
+are checked separately at every checkpoint, alongside cell-derived COM/inertia.
+
+The development replay with the final pinned native library passed all four
+cases and 2,072 checks, ending naturally with no engine errors. Its full sequence
+consumed 731 native intervals and 2,924 solver segments after the initial native
+terrain tick, finishing at native tick 732. These local results require the cumulative Windows replay; the
+interactive chemistry chambers remain clearly labelled zero-gravity specimens.

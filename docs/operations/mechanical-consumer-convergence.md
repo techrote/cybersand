@@ -149,6 +149,31 @@ corpus. Both documents are now indexed, along with this runbook. The original
 documentation validator and its 33 frozen retrieval questions are unchanged;
 this correction does not reclassify the failure as a physics result.
 
+The first complete cumulative candidate, `5ae644a939`, passed all 81 application
+cases and ten graphical cases on both platforms in
+[run 47216745428](https://github.com/techrote/cybersand/actions/runs/47216745428).
+The original process receipts and logs were independently reconciled; its fresh
+Windows extraction also passed the complete 81-case registry. Its separate
+graphical archive review failed, however: after deliberately cleaning generated
+products, the new consumer check invoked a script without the cold project import
+already performed by every shipped launcher. ANGLE rendering initialized, but
+Godot's global script classes were unavailable. The corrected reviewer performs
+that same extracted-engine import before each cleaned consumer case, requires
+natural successful completion, and retains all graphical and payload-integrity
+checks. A local paired control preserves the direct-script failure and successful
+import followed by both ordinary consumer scenes. The failed archive review is
+not an evaluator delivery pass. The successor source must run the complete gate.
+
+The same candidate's
+[documentation gate](https://github.com/techrote/cybersand/actions/runs/47216753166)
+correctly refused an unrecorded protected `native/src/world.cpp` transition.
+The cumulative native adoption includes shared lifecycle helpers, optional
+material ownership hooks and an ordinary trapped-Acid wake-scheduling correction.
+It therefore requires a reviewed compatibility transition and behavior evidence,
+not a regenerated frozen lock or a claim that every legacy trace is unchanged.
+The [candidate correction record](../audits/rapier-mechanical-consumer-convergence-005/candidate-001-corrections.json)
+preserves these two distinct failures and the original artifact identities.
+
 ## Owner experience
 
 The Physics Workshop links to Vehicle mechanics and Destructible matter plus
