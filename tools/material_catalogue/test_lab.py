@@ -691,10 +691,41 @@ runpy.run_path({str(script)!r},run_name='__main__')
 
         destination = self.directory / "must-not-publish-drift"
         with mock.patch.object(lab, "ROOT", copied_root), \
-             mock.patch.object(lab, "_toolchain", side_effect=change_after_validation), \
+             mock.patch.object(lab, "_toolchain", side_effect=change_after_validation) as toolchain, \
              mock.patch.object(compatibility, "check", side_effect=lambda: original_check(root=copied_root, baseline_repository=original_root)):
             with self.assertRaises((lab.LabError, compatibility.CompatibilityError)) as error:
                 lab.compile_test(lab.create_candidate(3), output_dir=destination)
+        toolchain.assert_called_once()
+        self.assertTrue("source inputs changed" in str(error.exception) or "source-byte drift" in str(error.exception))
+        self.assertFalse(destination.exists())
+
+    def test_botanical_cache_change_after_validation_before_toolchain_cannot_be_qualified(self):
+        # This independently admitted native computation input must participate
+        # in the same before/after custody as the historical descriptor inputs.
+        # An early missing-file refusal is not evidence of the intended race.
+        original_root = lab.ROOT
+        copied_root = self.directory / "copied-botanical-source"
+        cache = "native/include/cybersand/botanical_noop_cache.hpp"
+        self.assertIn(cache, lab.SOURCE_FILES)
+        for name in set(lab.SOURCE_FILES) | set(compatibility.SOURCE_ROLES):
+            target = copied_root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(original_root / name, target)
+        original_toolchain, original_check = lab._toolchain, compatibility.check
+
+        def change_after_validation(cxx=None):
+            selected = original_toolchain(cxx)
+            header = copied_root / cache
+            header.write_bytes(header.read_bytes() + b"\n// injected post-validation source drift\n")
+            return selected
+
+        destination = self.directory / "must-not-publish-botanical-drift"
+        with mock.patch.object(lab, "ROOT", copied_root), \
+             mock.patch.object(lab, "_toolchain", side_effect=change_after_validation) as toolchain, \
+             mock.patch.object(compatibility, "check", side_effect=lambda: original_check(root=copied_root, baseline_repository=original_root)):
+            with self.assertRaises((lab.LabError, compatibility.CompatibilityError)) as error:
+                lab.compile_test(lab.create_candidate(3), output_dir=destination)
+        toolchain.assert_called_once()
         self.assertTrue("source inputs changed" in str(error.exception) or "source-byte drift" in str(error.exception))
         self.assertFalse(destination.exists())
 
