@@ -39,8 +39,9 @@ def check_transition(publication, implementation, parents, changed):
     require(all(re.fullmatch(r"[0-9a-f]{40}", value) for value in (publication, implementation)),
             "Full implementation and publication identities are required")
     require(parents == [publication, implementation], "Publication must be the implementation's direct single-parent successor")
-    require(set(changed) == set(NATIVE.values()) | set(MANIFESTS.values()),
-            "Publication changed paths outside the four native runtime/provenance files")
+    allowed = set(NATIVE.values()) | set(MANIFESTS.values())
+    require(set(MANIFESTS.values()).issubset(changed) and set(changed).issubset(allowed),
+            "Publication must update both provenance records and only the four registered runtime paths")
 
 
 def check_manifest(manifest, platform, implementation, source_tree, inputs, runtime, workflow_run):
@@ -71,7 +72,8 @@ def verify_publication(root, publication, implementation, workflow_run):
     source_tree = git(root, "rev-parse", implementation + "^{tree}").decode().strip()
     result = {"implementation_sha": implementation, "publication_sha": publication,
               "publication_tree": git(root, "rev-parse", publication + "^{tree}").decode().strip(),
-              "source_tree": source_tree, "workflow_run": workflow_run, "runtimes": {}, "rapier": {}}
+              "source_tree": source_tree, "workflow_run": workflow_run,
+              "publication_changed_paths": changed, "runtimes": {}, "rapier": {}}
     for platform in NATIVE:
         path = root / MANIFESTS[platform]
         require(path.read_bytes().replace(b"\r\n", b"\n") == git(root, "show", publication + ":" + MANIFESTS[platform]),

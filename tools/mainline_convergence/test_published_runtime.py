@@ -23,6 +23,9 @@ class PublicationCustodyTests(unittest.TestCase):
     def test_exact_publication_transition(self):
         files = list(custody.NATIVE.values()) + list(custody.MANIFESTS.values())
         custody.check_transition(self.publication, self.source, [self.publication, self.source], files)
+        # A fresh deterministic rebuild can reproduce a pointer's exact bytes;
+        # both new source-bound provenance records remain mandatory.
+        custody.check_transition(self.publication, self.source, [self.publication, self.source], list(custody.MANIFESTS.values()))
         for parents, changed in (([self.publication, "d"*40], files),
                 ([self.publication, self.source, "d"*40], files),
                 ([self.publication, self.source], files+["native/src/world.cpp"]),
