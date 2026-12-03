@@ -15,7 +15,9 @@ set CORE_SOURCES=%SIMULATION_SOURCES% %BRIDGE_SOURCES%
 
 echo Building and running tests...
 rem The test binary compares every production physical hash with the per-byte oracle.
-cl %COMMON% /Od /Zi /DCYBERSAND_PHYSICAL_HASH_ORACLE %CORE_SOURCES% native\tests\test_world.cpp native\tests\test_liquid_solver_policy.cpp native\tests\test_lcb_inertial.cpp native\tests\test_water_inertial.cpp native\tests\test_lcb_pressure.cpp native\tests\test_pressure_moving_mask.cpp native\tests\test_pressure_setup_capacity.cpp native\tests\test_water_cellular_yield.cpp native\tests\test_water_normalization.cpp native\tests\test_liquid_run_receipt.cpp native\tests\test_liquid_construction_refusal.cpp native\tests\test_quantity_ledger.cpp native\tests\test_physical_hash_oracle.cpp native\tests\test_ballistic_water.cpp native\tests\test_workbench_pressure_heads.cpp /Fe:rem Preserve signed Windows exception status before TYPE replaces it.
+cl %COMMON% /Od /Zi /DCYBERSAND_PHYSICAL_HASH_ORACLE %CORE_SOURCES% native\tests\test_world.cpp native\tests\test_liquid_solver_policy.cpp native\tests\test_lcb_inertial.cpp native\tests\test_water_inertial.cpp native\tests\test_lcb_pressure.cpp native\tests\test_pressure_moving_mask.cpp native\tests\test_pressure_setup_capacity.cpp native\tests\test_water_cellular_yield.cpp native\tests\test_water_normalization.cpp native\tests\test_liquid_run_receipt.cpp native\tests\test_liquid_construction_refusal.cpp native\tests\test_quantity_ledger.cpp native\tests\test_physical_hash_oracle.cpp native\tests\test_ballistic_water.cpp native\tests\test_workbench_pressure_heads.cpp /Fe:build\tests.exe
+if not "%errorlevel%"=="0" exit /b 1
+rem Preserve signed Windows exception status before TYPE replaces it.
 build\tests.exe > build\msvc-native-tests.log 2>&1
 set "CYBERSAND_NATIVE_TEST_STATUS=%errorlevel%"
 echo %CYBERSAND_NATIVE_TEST_STATUS%> build\msvc-native-tests.exit-code.txt
@@ -30,13 +32,11 @@ if not "%errorlevel%"=="0" (
     echo Native test completion trailer is missing.
     exit /b 1
 )
-findstr /R /X /C:"physical hash oracle: [1-9][0-9]* direct World comparisons, [1-9][0-9]* oracle-checked production hashes so far" build\msvc-native-tests.log >nul
+findstr /R /X /C:"physical hash oracle: [1-9][0-9]* production hashes compared with the per-byte oracle in this run, 0 differences" build\msvc-native-tests.log >nul
 if not "%errorlevel%"=="0" (
-    echo Native production fingerprint oracle trailer is missing.
+    echo Final native production fingerprint oracle trailer is missing.
     exit /b 1
 )
-build\tests.exe
-if not "%errorlevel%"=="0" exit /b 1
 
 echo Building benchmark...
 cl %COMMON% /O2 /GL /DNDEBUG %SIMULATION_SOURCES% native\bench\benchmark.cpp /Fe:build\benchmark.exe /link /LTCG

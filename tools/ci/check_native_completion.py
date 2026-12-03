@@ -35,18 +35,22 @@ def validate_output(source, output, exit_code):
     require(not any(line.startswith("[fail]") for line in lines), "Native failure marker is present")
     require(observed == expected, "Native passed cases differ from the complete registered order")
     trailers = [line for line in lines if re.fullmatch(r"\d+ tests passed", line)]
-    require(trailers == [str(len(expected)) + " tests passed"] and lines[-1] == trailers[0],
-            "Missing, duplicate or incomplete final native completion")
-    oracles = [re.fullmatch(
-        r"physical hash oracle: (\d+) direct World comparisons, (\d+) oracle-checked production hashes so far",
-        line) for line in lines if line.startswith("physical hash oracle:")]
-    require(len(oracles) == 1 and oracles[0] is not None, "Missing or malformed production oracle witness")
-    direct, production = map(int, oracles[0].groups())
-    require(direct > 0 and production >= MINIMUM_PRODUCTION_HASHES, "Production fingerprint oracle population regressed")
+    require(trailers == [str(len(expected)) + " tests passed"], "Missing, duplicate or incomplete native completion")
+    oracle_lines = [line for line in lines if line.startswith("physical hash oracle:")]
+    require(len(oracle_lines) == 2, "Expected the direct witness and final production oracle trailer")
+    interim = re.fullmatch(r"physical hash oracle: (\d+) direct World comparisons, (\d+) oracle-checked production hashes so far", oracle_lines[0])
+    final = re.fullmatch(r"physical hash oracle: (\d+) production hashes compared with the per-byte oracle in this run, (\d+) differences", oracle_lines[1])
+    require(interim is not None and final is not None, "Malformed or reordered oracle witnesses")
+    direct, partial = map(int, interim.groups())
+    production, differences = map(int, final.groups())
+    require(direct > 0 and partial > 0 and production >= max(partial, MINIMUM_PRODUCTION_HASHES) and differences == 0,
+            "Production fingerprint oracle population or equality failed")
+    require(lines[-2:] == [trailers[0], oracle_lines[1]], "Native process did not finish with both completion trailers")
     return {"status": "passed", "cases": len(expected), "case_names": expected,
-        "direct_world_comparisons": direct, "oracle_checked_production_hashes_so_far": production,
+        "direct_world_comparisons": direct, "interim_production_hashes": partial,
+        "production_hashes_compared": production, "differences": differences,
         "minimum_production_hashes": MINIMUM_PRODUCTION_HASHES, "exit_code": exit_code,
-        "scope": "Full registered native case completion and oracle witness; no graphical or performance claim"}
+        "scope": "Full registered native case completion and final oracle witness; no graphical or performance claim"}
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()

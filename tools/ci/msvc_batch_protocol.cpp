@@ -28,7 +28,9 @@ int main(int argc, char** argv) {
     std::puts("[pass] synthetic protocol fixture");
     if (mode == "partial") return 0;
     if (mode != "no-oracle")
-        std::puts("physical hash oracle: 3 direct World comparisons, 43592 oracle-checked production hashes so far");
+        std::puts("physical hash oracle: 3 direct World comparisons, 40663 oracle-checked production hashes so far");
     std::puts("1 tests passed");
+    if (mode != "no-oracle")
+        std::puts("physical hash oracle: 43592 production hashes compared with the per-byte oracle in this run, 0 differences");
     return 0;
 }
