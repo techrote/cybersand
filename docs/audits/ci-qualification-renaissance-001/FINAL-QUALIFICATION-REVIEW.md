@@ -91,6 +91,11 @@ The first verified frozen-source CI event was 01:10:17 UTC on 3 December 2026; G
 
 Both platforms started their first shard three seconds after their runtime build finished. Job-created-to-start combines bounded matrix admission, provider queueing and provisioning; those causes cannot be separately measured from these timestamps. Forty hosted slots is owner-reported shared capacity, not an authenticated account quota. The final GDExtension peak was seventeen; both platform shard peaks were eight. Other repositories' demand remains unobserved.
 
+
+### Resource observations from controlled builds
+
+Original peak sampled descendant RSS sums were 1,397,280,768 bytes for the Linux extension pair, 910,241,792 for the Windows-target extension pair, and 739,332,096 for the Linux dependency pair. Minimum observed host MemAvailable was respectively 13,968,314,368, 15,030,546,432 and 14,915,772,416 bytes. These are sampled process-tree sums (shared pages may be counted per process), not guaranteed physical peak memory. Final capacity admission is a pre-build snapshot, not a reservation or future-memory guarantee. Direct wrapper telemetry is not substituted for compiler-tree CPU or memory.
+
 ## Historical recovery and mechanisms held
 
 The [historical register](historical-experiment-register.json), [RAM-first review](ramfirst-review.md), [compilation review](compilation-and-reuse.md) and [source-fetch dossier](source-fetch-observations.md) preserve source and evidence boundaries.

@@ -1,0 +1,157 @@
+{
+  "schema": "ci-renaissance-independent-core-accounting-review-v1",
+  "reviewer_lane": "scheduling-performance",
+  "reviewed_sources": {
+    "baseline": "7b991938a2b66e3d82e062873eac654eada02282",
+    "candidate": "ef21476c230d19fe900cec103e13ecbc981e5f1a"
+  },
+  "status": "arithmetic-and-retry-alias-accounting-confirmed",
+  "scope": "Selected full Documentation, Native and GDExtension workflows; baseline includes its actual GDExtension retry.",
+  "rows": [
+    {
+      "workflow": "Documentation and provenance",
+      "baseline_run": 46772438073,
+      "baseline_attempts": [
+        1
+      ],
+      "baseline_runner_seconds": 533,
+      "candidate_run": 47009385062,
+      "candidate_attempts": [
+        1
+      ],
+      "candidate_runner_seconds": 572
+    },
+    {
+      "workflow": "Native C++ validation",
+      "baseline_run": 46772438057,
+      "baseline_attempts": [
+        1
+      ],
+      "baseline_runner_seconds": 5071,
+      "candidate_run": 47012364228,
+      "candidate_attempts": [
+        1
+      ],
+      "candidate_runner_seconds": 4240
+    },
+    {
+      "workflow": "GDExtension build and current Godot regression",
+      "baseline_run": 46772438207,
+      "baseline_attempts": [
+        1,
+        2
+      ],
+      "baseline_runner_seconds": 17847,
+      "candidate_run": 47014910818,
+      "candidate_attempts": [
+        1
+      ],
+      "candidate_runner_seconds": 17276
+    }
+  ],
+  "aggregate": {
+    "baseline_seconds": 23451,
+    "candidate_seconds": 22088,
+    "baseline_runner_minutes": 390.85,
+    "candidate_runner_minutes": 368.1333333333333,
+    "observed_difference_seconds": -1363,
+    "observed_difference_minutes": -22.716666666666665,
+    "observed_difference_percent": -5.812118886188222,
+    "baseline_original_attempt_only_seconds": 23023,
+    "original_attempt_only_difference_percent": -4.061156235069278,
+    "causal_savings_established": false
+  },
+  "baseline_gd_retry": {
+    "original_attempt_runner_seconds": 17419,
+    "original_executed_jobs": 77,
+    "actual_retry_runner_seconds": 428,
+    "actual_retry_jobs": [
+      {
+        "id": 143105321654,
+        "name": "windows regression shard 6",
+        "seconds": 298,
+        "started_at": "2026-12-02T00:14:20Z",
+        "completed_at": "2026-12-02T00:19:18Z"
+      },
+      {
+        "id": 143107921499,
+        "name": "retained execution and physical timing history",
+        "seconds": 71,
+        "started_at": "2026-12-02T00:22:14Z",
+        "completed_at": "2026-12-02T00:23:25Z"
+      },
+      {
+        "id": 143107921510,
+        "name": "windows sharded execution coverage",
+        "seconds": 59,
+        "started_at": "2026-12-02T00:21:39Z",
+        "completed_at": "2026-12-02T00:22:38Z"
+      }
+    ],
+    "retained_alias_count": 74,
+    "retained_alias_runner_seconds_excluded": 17034,
+    "actual_two_attempt_runner_seconds": 17847,
+    "original_failure_and_failed_reducer_retained": true
+  },
+  "gd_original_attempt_observations": {
+    "baseline_event_to_last_job_seconds": 1667,
+    "candidate_event_to_last_job_seconds": 1681,
+    "difference_seconds": 14,
+    "baseline_runner_seconds": 17419,
+    "candidate_runner_seconds": 17276,
+    "difference_runner_seconds": -143,
+    "baseline_original_conclusion": "failure",
+    "candidate_original_conclusion": "success"
+  },
+  "clock_boundaries": {
+    "first_frozen_source_ci_event": "2026-12-03T01:10:17Z",
+    "gd_event": "2026-12-03T01:50:52Z",
+    "gd_last_job": "2026-12-03T02:18:53Z",
+    "deliberate_stagger_seconds": 2435,
+    "first_frozen_event_to_last_gd_job_seconds": 4116,
+    "first_event_basis": "Earliest provider CI event in the complete eleven-run API inventory at the frozen candidate head; not a measured commit publication instant.",
+    "candidate_gd_event_to_last_job_seconds": 1681
+  },
+  "method": [
+    "Independently read complete Native and Documentation original-attempt job inventories from the provider; validated exact source/run/attempt, terminal state, total_count and unique IDs.",
+    "Compared all 79 jobs of the baseline second attempt with the complete 79-record original attempt; recognized 74 same-execution aliases by exact source/run/name/start/end/conclusion and identical runner labels.",
+    "Only three actual retry intervals are added. Skipped metadata is excluded before interval arithmetic, including the baseline Native skip with contradictory provider timestamps.",
+    "Candidate GDExtension total independently recomputed from the complete 79-record original inventory:77 executed jobs,2 skips.",
+    "Independent JavaScript arithmetic over original provider observations; no claim that this review reran Python metrics commands or behavioural tests."
+  ],
+  "exclusions": [
+    "Palette: baseline source differs",
+    "Art/cross-programme qualification",
+    "Additional PR-triggered source advisories or Documentation",
+    "Experiments, failed apparatus, diagnostic probes and evidence readback",
+    "Other repositories"
+  ],
+  "limitations": [
+    "This is selected three-workflow unweighted occupied-runner time, not total mission or all-campaign consumption, CPU time or billed minutes.",
+    "The baseline includes 428 seconds of actual retry work. Original-attempt-only selected core cost is 23023 seconds, giving an uncontrolled 4.061156235069278 percent decrease instead of 5.812118886188222 percent. That original-only baseline did not complete successful Windows qualification and excludes its later recovery.",
+    "Source commits, worker hardware/images, shared demand and cumulative CI mechanisms differ. No causal optimization saving or repeatable per-qualification benefit is established.",
+    "Palette is excluded from both selected core sums because its recorded baseline uses a different source. Art, additional PR-triggered Documentation/advisories, experiments, probes and evidence replays are outside both selected sums.",
+    "Do not interpret GD deliberate dispatch staggering as provider queue time or call first-CI-event elapsed time measured publication-to-result.",
+    "All job clocks have one-second resolution. No mandatory cases, acceptance gates or negative observations are removed by this accounting."
+  ],
+  "original_provider_sources": [
+    {
+      "workflow": "Documentation and provenance",
+      "baseline": "https://github.com/techrote/cybersand/actions/runs/46772438073",
+      "candidate": "https://github.com/techrote/cybersand/actions/runs/47009385062"
+    },
+    {
+      "workflow": "Native C++ validation",
+      "baseline": "https://github.com/techrote/cybersand/actions/runs/46772438057",
+      "candidate": "https://github.com/techrote/cybersand/actions/runs/47012364228"
+    },
+    {
+      "workflow": "GDExtension build and current Godot regression",
+      "baseline": "https://github.com/techrote/cybersand/actions/runs/46772438207",
+      "candidate": "https://github.com/techrote/cybersand/actions/runs/47014910818"
+    }
+  ],
+  "correction_required": false,
+  "recommendation": "Retain 390.85 → 368.1333 unweighted runner-minutes and −5.81% only with the selected-scope, uncontrolled-comparison and baseline-retry qualifications.",
+  "reviewed_at_utc": "2026-12-03 03:22:26 UTC"
+}

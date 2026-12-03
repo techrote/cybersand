@@ -185,7 +185,17 @@
       "Baseline includes failure and genuine retry work",
       "No account-wide or billing-currency claim",
       "Deliberate registration delay is not provider queueing"
-    ]
+    ],
+    "core_workflows": [
+      "documentation",
+      "native",
+      "gdextension"
+    ],
+    "core_scope": "Selected Documentation + Native + GDExtension only; excludes Art, Palette, duplicate PR Documentation/advisories, experiments and readbacks",
+    "core_baseline_runner_seconds": 23451,
+    "core_candidate_runner_seconds": 22088,
+    "core_runner_seconds_change": -1363,
+    "original_attempt_only_core_reduction_percent": 4.061156235069278
   },
   "donors": [
     {
@@ -238,5 +248,24 @@
     "Local executor was unavailable approximately01:57–03:19UTC; recovery/reconstruction boundaries remain recorded"
   ],
   "automatic_merge": false,
-  "runtime_pointer_publication": false
+  "runtime_pointer_publication": false,
+  "windows_dependency_separate_experiment": {
+    "source": "e5f84f57d1f16cb5879a22179f19432b6226a485",
+    "tree": "01643f450d0ca9ae9aab486f2e13069f89231ccf",
+    "run_id": 47022481910,
+    "provider_conclusion": "success",
+    "original_full_proof_artifact_id": 15679109769,
+    "original_packet_independent_replay": {
+      "run_id": 47026521138,
+      "source": "9fad760c8cc30cc7f939edb389b6e8258c1a4570",
+      "conclusion": "failure",
+      "failure_code": "original_reduction_changed",
+      "cause": "Original artifact upload omitted four hidden command-plan wrapper copies; original archive itself passes size, SHA-256 and CRC checks",
+      "original_artifact_modified": false
+    },
+    "disposition": "PERFORMANCE HOLD",
+    "original_packet_complete": false,
+    "ordinary_windows_option_changed": false,
+    "ordinary_windows_dependency_cap": 2
+  }
 }
