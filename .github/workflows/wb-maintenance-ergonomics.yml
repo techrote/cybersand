@@ -1,8 +1,8 @@
-name: Workbench maintenance ergonomics independent graphical qualification
+name: Workbench production ergonomics exact-source graphical qualification
 
 on:
   push:
-    branches: [integration/workbench-maintenance-ergonomics-001]
+    branches: [qualification/workbench-ergonomics-production-002]
 
 permissions:
   contents: read
@@ -14,6 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  WB_SOURCE_COMMIT: 'da13045e3519c9178bd121c00a998f33a5c6c89b'
   GIT_LFS_SKIP_SMUDGE: '1'
   GIT_CONFIG_COUNT: '2'
   GIT_CONFIG_KEY_0: core.autocrlf
@@ -30,7 +31,26 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false, ref: 'da13045e3519c9178bd121c00a998f33a5c6c89b'}
+      - name: Record exact source and dispatcher custody
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          expected = os.environ["WB_SOURCE_COMMIT"]
+          if source != expected:
+              raise SystemExit("Checked-out source differs from the declared independent B source")
+          record = {"schema": "workbench-production-002-independent-ergonomics-dispatch-v1",
+                    "source": {"commit": source, "tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()},
+                    "dispatcher": {"commit": os.environ["GITHUB_SHA"], "workflow_commit": os.environ.get("GITHUB_WORKFLOW_SHA"),
+                                   "workflow_ref": os.environ.get("GITHUB_WORKFLOW_REF")},
+                    "producer": {"repository": os.environ["GITHUB_REPOSITORY"], "run_id": os.environ["GITHUB_RUN_ID"],
+                                 "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "job": os.environ["GITHUB_JOB"]}}
+          serialized = json.dumps(record, indent=2) + "\n"
+          (Path(os.environ["RUNNER_TEMP"]) / "wb-b-source-custody.json").write_text(serialized, encoding="utf-8")
+          print(serialized, end="")
+          PY
       - name: Check provider policy and isolated evidence verification
         env: {GITHUB_TOKEN: '${{ github.token }}'}
         run: |
@@ -47,13 +67,32 @@ jobs:
       LP_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false, ref: 'da13045e3519c9178bd121c00a998f33a5c6c89b'}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with: {python-version: '3.12'}
+      - name: Record exact source and dispatcher custody
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          expected = os.environ["WB_SOURCE_COMMIT"]
+          if source != expected:
+              raise SystemExit("Checked-out source differs from the declared independent B source")
+          record = {"schema": "workbench-production-002-independent-ergonomics-dispatch-v1",
+                    "source": {"commit": source, "tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()},
+                    "dispatcher": {"commit": os.environ["GITHUB_SHA"], "workflow_commit": os.environ.get("GITHUB_WORKFLOW_SHA"),
+                                   "workflow_ref": os.environ.get("GITHUB_WORKFLOW_REF")},
+                    "producer": {"repository": os.environ["GITHUB_REPOSITORY"], "run_id": os.environ["GITHUB_RUN_ID"],
+                                 "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "job": os.environ["GITHUB_JOB"]}}
+          serialized = json.dumps(record, indent=2) + "\n"
+          (Path(os.environ["RUNNER_TEMP"]) / "wb-b-source-custody.json").write_text(serialized, encoding="utf-8")
+          print(serialized, end="")
+          PY
       - name: Materialize retained Linux runtime and pinned official engine
         id: prepare
         run: |
-          python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/wb-linux-acquisition.json" --allowance-seconds 600
+          python3 tools/ci/materialize_lfs.py --expected-source "$WB_SOURCE_COMMIT" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/wb-linux-acquisition.json" --allowance-seconds 600
           chmod +x godot/tools/gentek_reciprocal
           python3 tools/wb_ergonomics/setup_engine.py --output "$RUNNER_TEMP/wb-linux-engine"
           sudo apt-get update -qq
@@ -67,6 +106,7 @@ jobs:
         with:
           name: wb-maintenance-ergonomics-linux-graphical-${{ steps.qualification.outcome }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            ${{ runner.temp }}/wb-b-source-custody.json
             ${{ runner.temp }}/wb-linux-acquisition.json
             ${{ runner.temp }}/wb-linux-engine/ENGINE.json
             ${{ runner.temp }}/wb-linux-qualification/
@@ -84,13 +124,33 @@ jobs:
       run: {shell: pwsh}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false, ref: 'da13045e3519c9178bd121c00a998f33a5c6c89b'}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with: {python-version: '3.12'}
+      - name: Record exact source and dispatcher custody
+        run: |
+          @'
+          import json, os, subprocess
+          from pathlib import Path
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          expected = os.environ["WB_SOURCE_COMMIT"]
+          if source != expected:
+              raise SystemExit("Checked-out source differs from the declared independent B source")
+          record = {"schema": "workbench-production-002-independent-ergonomics-dispatch-v1",
+                    "source": {"commit": source, "tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()},
+                    "dispatcher": {"commit": os.environ["GITHUB_SHA"], "workflow_commit": os.environ.get("GITHUB_WORKFLOW_SHA"),
+                                   "workflow_ref": os.environ.get("GITHUB_WORKFLOW_REF")},
+                    "producer": {"repository": os.environ["GITHUB_REPOSITORY"], "run_id": os.environ["GITHUB_RUN_ID"],
+                                 "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "job": os.environ["GITHUB_JOB"]}}
+          serialized = json.dumps(record, indent=2) + "\n"
+          (Path(os.environ["RUNNER_TEMP"]) / "wb-b-source-custody.json").write_text(serialized, encoding="utf-8")
+          print(serialized, end="")
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { throw 'Independent B source custody failed' }
       - name: Materialize retained Windows runtime and pinned official engine
         id: prepare
         run: |
-          python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/wb-windows-acquisition.json" --allowance-seconds 600
+          python tools/ci/materialize_lfs.py --expected-source $env:WB_SOURCE_COMMIT --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/wb-windows-acquisition.json" --allowance-seconds 600
           if ($LASTEXITCODE -ne 0) { throw 'Retained Windows runtime acquisition failed' }
           python tools/wb_ergonomics/setup_engine.py --output "$env:RUNNER_TEMP/wb-windows-engine"
           if ($LASTEXITCODE -ne 0) { throw 'Official pinned engine admission failed' }
@@ -105,6 +165,7 @@ jobs:
         with:
           name: wb-maintenance-ergonomics-windows-graphical-${{ steps.qualification.outcome }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            ${{ runner.temp }}/wb-b-source-custody.json
             ${{ runner.temp }}/wb-windows-acquisition.json
             ${{ runner.temp }}/wb-windows-engine/ENGINE.json
             ${{ runner.temp }}/wb-windows-qualification/
