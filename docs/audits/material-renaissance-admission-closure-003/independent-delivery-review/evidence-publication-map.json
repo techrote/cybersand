@@ -457,6 +457,45 @@
       ],
       "local_commit_object_base64": "dHJlZSA3MDNmYzYxOTU0MmM3YTQxMTZiNzZkNzA4OGI4ZTZmMTExZTEyOTAzCnBhcmVudCA2YjkxMGIzMzVmNjYwYzZlOTQ0YWQ3M2RlMjNlMmVkOGNjZDI3YzYyCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5ODM4MyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTgzODMgKzAwMDAKCkNsYXJpZnkgb3duZXIgcGFja2FnZSBkaWFnbm9zdGljIGxpbWl0cyBhbmQgTTEgdmVyc3VzIE0yIGN1dCBzY29wZQo=",
       "message": "Clarify owner package diagnostic limits and M1 versus M2 cut scope\n"
+    },
+    {
+      "local_commit": "b2c9a688c9b09484bc58707076afec461b03dc24",
+      "hosted_commit": "0d5b960894dbf86c61747e832acb9e9934874dbf",
+      "identical_tree": "013d514611be8d475c5ef110f62704d38bd1e7a4",
+      "local_parents": [
+        "130f7c8fd56005a310bcca89453e80188946c8e4"
+      ],
+      "hosted_parents": [
+        "4f4fd6655130454e52af4d785fff9a0f92dcae22"
+      ],
+      "local_commit_object_base64": "dHJlZSAwMTNkNTE0NjExYmU4ZDQ3NWM1ZWYxMTBmNjI3MDRkMzhiZDFlN2E0CnBhcmVudCAxMzBmN2M4ZmQ1NjAwNWEzMTBiY2NhODk0NTNlODAxODg5NDZjOGU0CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5ODQ3MSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTg0NzEgKzAwMDAKCkJpbmQgb3duZXIgZ3VpZGFuY2UgYW5kIGludGVyaW0gZGVsaXZlcnkgcmV2aWV3IHRvIGlkZW50aWNhbCBob3N0ZWQgdHJlZXMK",
+      "message": "Bind owner guidance and interim delivery review to identical hosted trees\n"
+    },
+    {
+      "local_commit": "dcb0eb17f60a4a6dbb9c21f4b37bbf0cfa09a551",
+      "hosted_commit": "c5d7bf6ac0c488d1b2f37f6a11de67d883ce58e7",
+      "identical_tree": "53f356a163b43f50e30f57a6efa3bac85cfdf20c",
+      "local_parents": [
+        "b2c9a688c9b09484bc58707076afec461b03dc24"
+      ],
+      "hosted_parents": [
+        "0d5b960894dbf86c61747e832acb9e9934874dbf"
+      ],
+      "local_commit_object_base64": "dHJlZSA1M2YzNTZhMTYzYjQzZjUwZTMwZjU3YTZlZmEzYmFjODVjZmRmMjBjCnBhcmVudCBiMmM5YTY4OGM5YjA5NDg0YmM1ODcwNzA3NmFmZWM0NjFiMDNkYzI0CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjMwMDEwMCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYzMDAxMDAgKzAwMDAKClJldGFpbiBhY3R1YWwgcmVsb2NhdGVkIFdpbmRvd3MgY29uc3VtZXIgYW5kIHNlcGFyYXRlIGNvbXBhY3QgZGVsaXZlcnkgcmVnaXN0ZXIK",
+      "message": "Retain actual relocated Windows consumer and separate compact delivery register\n"
+    },
+    {
+      "local_commit": "0bc97613d8ffff35cb4df6e0b12218eaf35269f6",
+      "hosted_commit": "3dd7f7ca9d666a835e11df59bda847e8a220908f",
+      "identical_tree": "b997dec7c6feb3d164e11cbbb00b66f59f8a0dc9",
+      "local_parents": [
+        "dcb0eb17f60a4a6dbb9c21f4b37bbf0cfa09a551"
+      ],
+      "hosted_parents": [
+        "c5d7bf6ac0c488d1b2f37f6a11de67d883ce58e7"
+      ],
+      "local_commit_object_base64": "dHJlZSBiOTk3ZGVjN2M2ZmViM2QxNjRlMTFjYmJiMDBiNjZmNTlmOGEwZGM5CnBhcmVudCBkY2IwZWIxN2Y2MGE0YTZkYmI5YzIxZjRiMzdiYmYwY2ZhMDlhNTUxCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjMwMDE3NiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYzMDAxNzYgKzAwMDAKCkxpbmsgaW5kZXBlbmRlbnQgc2NpZW50aWZpYyByZXJlYWQgb2YgYWN0dWFsIHJlbG9jYXRlZCBjb25zdW1lcgo=",
+      "message": "Link independent scientific reread of actual relocated consumer\n"
     }
   ],
   "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the fourteen preceding evidence commits, including earlier mapping checkpoints; its own later commit is intentionally outside its self-referential scope."

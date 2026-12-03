@@ -1,0 +1,16 @@
+{
+  "schema": "material-closure-003-relocated-launcher-visual-review/v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "run_id": 47066389080,
+  "run_attempt": 1,
+  "artifact_id": 15715182027,
+  "original_member": "relocated-package/inherited/audition/shipped-launcher-native.png",
+  "retained_file": "actual-shipped-launcher.png",
+  "bytes": 34575,
+  "sha256": "5ab6e80eeedebc46b3b723bdb78d202ed05fc32492351ba69f2a00623eeeef31",
+  "width": 1028,
+  "height": 578,
+  "visual_observation": "Actual ordinary Workbench toolbar, material/paint controls, Materials Lab and Engine Lab entry points, and a blank paused authored canvas are visible. This is the shipped-launcher readiness frame, not a living-landscape or mature-rest observation.",
+  "new_application_execution": false,
+  "physical_owner_acceptance": false
+}
