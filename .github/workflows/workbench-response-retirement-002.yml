@@ -60,7 +60,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           path: packaging-tests
-          ref: 'd2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5'
+          ref: 'd22128df5ee785d6b08e5515467a26228d8b7da1'
           persist-credentials: false
           fetch-depth: 0
           lfs: false
@@ -173,7 +173,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           path: packaging-tests
-          ref: 'd2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5'
+          ref: 'd22128df5ee785d6b08e5515467a26228d8b7da1'
           persist-credentials: false
           fetch-depth: 0
           lfs: false
