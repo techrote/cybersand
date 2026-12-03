@@ -1,6 +1,6 @@
 {
   "schema": "workbench-production-documentation-request-v1",
   "application_source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
-  "audit_source": "9aebaa3f51319d729e067b81ac3365d134b8ec96",
-  "scope": "Audit-only documentation/custody preflight; actual application execution remains separately bound."
+  "audit_source": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+  "scope": "Final delivered audit commit: verify complete documentation and exact unchanged Q5 application/input trees; original application execution and actual archives retain their separate identities."
 }
