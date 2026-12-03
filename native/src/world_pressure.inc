@@ -478,7 +478,7 @@ void World::resolve_gas_topology(bool allow_cache) {
     auto& state = *pressure_;
     state.gas_fixed_point = false;
     constexpr auto kNone = State::kNone;
-    const auto limit = static_cast<std::uint64_t>(PressureFlowParameters::kCompartmentVolumeLimit);
+    const auto limit = static_cast<std::uint64_t>(config_.pressure_gas_atmosphere_cells);
     const auto size = config_.chunk_size;
     const auto area = static_cast<std::uint64_t>(size) * static_cast<std::uint64_t>(size);
 
@@ -581,6 +581,11 @@ void World::resolve_gas_topology(bool allow_cache) {
     // body_ids are cleared together with that set. No geometry can change in
     // the phased gas discovery and parallel read-only seed prepass.
     const bool has_masks = !masks.occupied_indices.empty();
+    // G4 shortcut: off by default and on every full recheck pass. Passes run
+    // only on cadence ticks, so recheck counts passes in units of the cadence.
+    const auto recheck = static_cast<std::uint64_t>(config_.pressure_gas_atmosphere_recheck);
+    const auto cadence = static_cast<std::uint64_t>(std::max<std::uint8_t>(1U, config_.pressure_gas_cadence));
+    const bool atmosphere_shortcut = recheck >= 2U && (tick_index_ / cadence) % recheck != 0U;
     std::size_t head = 0;
     bool stop = false;
     bool retry_requested = false;
@@ -667,6 +672,12 @@ void World::resolve_gas_topology(bool allow_cache) {
         const auto label = chunk->pressure->cells[target.index].gas;
         if (label == kAtmosphereLabel) {
             ++region.atmosphere_cells;
+            if (atmosphere_shortcut) {
+                // Known open air: this region is atmosphere; stop flooding.
+                region.atmosphere = true;
+                stop = true;
+                return;
+            }
         } else if (label == 0U) {
             ++region.fresh_cells;
         } else if (label != kVacuumLabel) {
@@ -2272,6 +2283,11 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
         // Approximate gas cadence is a different physical trajectory domain.
         if (config_.pressure_gas_cadence != 1U && pressure_->parameters.gas_enabled)
             hash_integer(hash, std::uint64_t{0x6761732d63616465ULL} ^ config_.pressure_gas_cadence);
+        if (config_.pressure_gas_atmosphere_cells != PressureFlowParameters::kCompartmentVolumeLimit &&
+            pressure_->parameters.gas_enabled)
+            hash_integer(hash, std::uint64_t{0x6761732d61746d6fULL} ^ config_.pressure_gas_atmosphere_cells);
+        if (config_.pressure_gas_atmosphere_recheck >= 2U && pressure_->parameters.gas_enabled)
+            hash_integer(hash, std::uint64_t{0x6761732d72636b00ULL} ^ config_.pressure_gas_atmosphere_recheck);
     }
     hash_integer(hash, static_cast<std::uint64_t>(pending_explosions_.size()));
     for (const auto& event : pending_explosions_) {

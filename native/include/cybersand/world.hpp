@@ -82,6 +82,22 @@ struct WorldConfig {
     // A cadence other than 1 enters the physical hash domain; it is an
     // execution choice and is not serialized (restore with the same value).
     std::uint8_t pressure_gas_cadence = 1;
+    // PF renaissance G3 (experimental, opt-in, NOT exact; owner idea
+    // 2026-12-03): an Empty region larger than this many cells is open
+    // atmosphere (gauge 0, ~STP) rather than a trapped pocket. Discovery stops
+    // exploring a region once it exceeds the limit, so a smaller limit bounds
+    // the per-pass open-air flood. 256..16384; 16384 is the unchanged default.
+    // Non-default values enter the physical hash domain; not serialized.
+    std::uint32_t pressure_gas_atmosphere_cells = PressureFlowParameters::kCompartmentVolumeLimit;
+    // PF renaissance G4 (experimental, opt-in, NOT exact; owner idea
+    // 2026-12-03): open air keeps its atmosphere label between passes, and a
+    // huge open area does not suddenly become a pocket. With a value N >= 2,
+    // discovery treats a region that reaches a cell still labelled atmosphere
+    // as atmosphere at once, instead of re-flooding up to the volume limit.
+    // Every N-th gas pass (by tick index) floods completely, so a region that
+    // sealed while labelled atmosphere becomes a pocket within N passes.
+    // 0 or 1 = complete flood on every pass (unchanged default). 0..64.
+    std::uint8_t pressure_gas_atmosphere_recheck = 0;
     // Execution-only, opt-in for the finite desktop workbench. Each job owns
     // complete x-columns of the reference head field before row interpolation.
     bool workbench_parallel_pressure_heads = false;

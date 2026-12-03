@@ -102,7 +102,7 @@ void World::rebuild_pressure_gas_cache(std::uint32_t stamp) {
         const auto& region = pressure_->regions[r];
         if (region.atmosphere || region.first_node != PressureState::kNone || region.fresh_cells != 0U ||
             region.atmosphere_cells != 0U || region.label == 0U || region.label >= kVacuumLabel ||
-            region.volume == 0U || region.volume > PressureFlowParameters::kCompartmentVolumeLimit ||
+            region.volume == 0U || region.volume > config_.pressure_gas_atmosphere_cells ||
             region.first_overlap == PressureState::kNone) continue;
         const auto& overlap = pressure_->overlaps[region.first_overlap];
         if (overlap.next != PressureState::kNone || overlap.count != region.volume ||

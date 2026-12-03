@@ -165,6 +165,8 @@ WorldConfig make_config(const Args& a, int w, int h) {
         cfg.ballistic_water.face_release = true;
     }
     cfg.pressure_gas_cadence = static_cast<std::uint8_t>(a.num("gascad", 1));
+    cfg.pressure_gas_atmosphere_cells = static_cast<std::uint32_t>(a.num("atm", 16384));
+    cfg.pressure_gas_atmosphere_recheck = static_cast<std::uint8_t>(a.num("recheck", 0));
     if (a.kv.count("budget")) cfg.pressure_optimization.head_repair_cell_budget = static_cast<std::uint64_t>(std::stoull(a.get("budget", "0")));
     cfg.pressure_gas_compartment_capacity = static_cast<std::uint16_t>(a.num("c2048", 0) != 0 ? 2048 : 1024);
     const auto variant = a.get("variant", "2");
@@ -316,7 +318,7 @@ int main(int argc, char** argv) {
         std::cout << std::fixed << std::setprecision(3)
                   << "RESULT scene=" << name << " w=" << scene.width << " h=" << scene.height
                   << " workers=" << cfg.worker_threads << " variant=" << a.get("variant", "2") << " gas=" << a.num("gas", 0)
-                  << " bodies=" << bodies << " edits=" << edits << " camera=" << camera << " fine=" << a.num("fine", 0) << " gascad=" << a.num("gascad", 1)
+                  << " bodies=" << bodies << " edits=" << edits << " camera=" << camera << " fine=" << a.num("fine", 0) << " gascad=" << a.num("gascad", 1) << " atm=" << a.num("atm", 16384) << " recheck=" << a.num("recheck", 0)
                   << " ticks=" << ticks
                   << " mean_ms=" << ms(mean / n) << " p50_ms=" << ms(pct(samples, 0.5)) << " p95_ms=" << ms(pct(samples, 0.95))
                   << " p99_ms=" << ms(pct(samples, 0.99)) << " max_ms=" << ms(pct(samples, 1.0))
