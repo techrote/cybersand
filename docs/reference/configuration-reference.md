@@ -595,7 +595,7 @@ add no material/family parameter schema, default geometry or Cell ABI change.
 **Current in `codex/lcb002-pressure-variants`; final acceptance pending.**
 `WorldConfig::pressure_optimization` controls construction-only derived work,
 not pressure calibration: `index_chunk_capacity` 4096 chunks,
-`head_repair_cell_budget` 4,194,304 cells, `gas_member_capacity` 1,048,576
+`head_repair_cell_budget` 268,435,456 cells (2^28; 4,194,304 before the 2026-12-03 PF renaissance O1 candidate), `gas_member_capacity` 1,048,576
 members and `gas_invalidation_pair_budget` 4,194,304 classification pairs.
 Incomplete head/index or gas discovery selects the complete admitted reference
 operator, with explicit status and charged fallback work.

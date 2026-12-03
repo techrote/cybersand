@@ -137,7 +137,7 @@ slower outcomes stay visible.
 | `WorldConfig::pressure_optimization` field | Default | Outcome when incomplete |
 |---|---:|---|
 | `index_chunk_capacity` | 4096 | Complete reference preparation |
-| `head_repair_cell_budget` | 4,194,304 | Complete reference preparation |
+| `head_repair_cell_budget` | 268,435,456 (2^28; 4,194,304 before PF renaissance O1) | Complete reference preparation |
 | `gas_member_capacity` | 1,048,576 | Complete gas discovery |
 | `gas_invalidation_pair_budget` | 4,194,304 | Complete gas discovery |
 

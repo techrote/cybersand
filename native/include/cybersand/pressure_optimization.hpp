@@ -23,7 +23,11 @@ inline constexpr std::uint64_t kPressureCertificateSavedCallCredit = 8;
 // selects the complete admitted reference operator, charged in the counters.
 struct PressureOptimizationConfig {
     std::size_t index_chunk_capacity = 4096;
-    std::uint64_t head_repair_cell_budget = 4U << 20U;
+    // PF renaissance O1: 2^28 exceeds twice the cells of any default 4096-chunk
+    // (C128) index, so a complete repair is never rejected for size alone.
+    // The previous 4 Mi default left every World above 2048x1024 cells in
+    // permanent cold reference fallback (index rebuild + full heads each tick).
+    std::uint64_t head_repair_cell_budget = std::uint64_t{1} << 28U;
     std::size_t gas_member_capacity = 1U << 20U;
     std::uint64_t gas_invalidation_pair_budget = 4U << 20U;
 };

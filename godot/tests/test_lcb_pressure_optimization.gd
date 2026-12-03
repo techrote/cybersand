@@ -154,7 +154,7 @@ func _inspection(world: Variant, variant: int) -> Dictionary:
 	if variant != 2:
 		expect(not admission.enabled and facts.observed.certificate_buffer_capacity_bytes == "0"
 			and facts.counters.certificate_invalidation_cells == "0", "non-dormant arms must not maintain unused certificates")
-	expect(facts.requested_config == {"index_chunk_capacity":"4096", "head_repair_cell_budget":"4194304",
+	expect(facts.requested_config == {"index_chunk_capacity":"4096", "head_repair_cell_budget":"268435456",
 		"gas_member_capacity":"1048576", "gas_invalidation_pair_budget":"4194304"}, "requested native budget values differ")
 	var identity: String = str(facts.get("extension_identity_sha256", ""))
 	expect(int(facts.get("extension_identity_version", -1)) == (1 if variant > 0 else 0)
