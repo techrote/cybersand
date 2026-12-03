@@ -181,5 +181,22 @@
   },
   "runtime_status": "Inherited tracked runtime pointers are not final-source runtime publication. No source attribution is transferred.",
   "disposition": "Draft/HOLD",
-  "physical_owner_acceptance": "incomplete"
+  "physical_owner_acceptance": "incomplete",
+  "final_freeze": {
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+    "principal_run_id": 47066389080,
+    "principal_run_attempt": 1,
+    "complete_source_inputs": "freeze/complete-final-source-inputs.json",
+    "complete_source_inputs_sha256": "4cb44e6db43d96c4a95bd84c9ff26c37462e4c7275641b4b1bbf36a4a61d99aa",
+    "native_inputs": 128,
+    "execution_inputs": 2926,
+    "selected_production_native_unchanged_from_intake": true,
+    "unselected_native_experiment": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
+    "auxiliary_native_composition": "b2ef00fe3edc56726d612bb6f924bdc10927ad40",
+    "publication_mapping": "freeze/final-source-publication-mapping.json",
+    "evidence_only_branch": "evidence/material-renaissance-admission-closure-003",
+    "runtime_publication_completed": false,
+    "physical_owner_acceptance": false
+  }
 }
