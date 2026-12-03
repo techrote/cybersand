@@ -1,0 +1,1075 @@
+# Research only; ordinary checkout, runtime production and required gates are unchanged.
+name: CI Renaissance exact-source acquisition experiment
+'on':
+  push:
+    branches:
+    - ci/qualification-source-fetch-experiment-001
+    paths:
+    - .github/workflows/ci-source-fetch-experiment.yml
+    - tools/ci/source_fetch_bootstrap.py
+    - tools/ci/source_fetch_experiment.py
+    - tools/ci/exact_source_ancestry.py
+    - tools/ci/test_source_fetch_experiment.py
+    - docs/audits/ci-qualification-renaissance-001/source-fetch-experiment-registration.json
+permissions:
+  contents: read
+concurrency:
+  group: ci-renaissance-source-fetch-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  linux-source:
+    name: source acquisition / ${{ matrix.runner }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+        - runner: ubuntu-24.04
+          arm1: control
+          arm2: fresh
+          arm3: fresh
+          arm4: control
+          arm5: control
+          arm6: fresh
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_FETCH_EVIDENCE: ${{ github.workspace }}/source-fetch-evidence
+      PYTHONUTF8: '1'
+    steps:
+    - name: Register the complete preparation clock before Python provisioning
+      id: preparation_clock
+      timeout-minutes: 2
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, sys, time
+        path=pathlib.Path(os.environ['RUNNER_TEMP'])/('source-fetch-clock-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'.json')
+        info=time.get_clock_info('monotonic')
+        with path.open('x',encoding='utf-8') as stream:
+            json.dump({'monotonic_seconds':time.monotonic(),'python':sys.version,'clock':{'implementation':info.implementation,'resolution':info.resolution,'monotonic':info.monotonic,'adjustable':info.adjustable}},stream)
+        PY
+    - name: Select the same Python 3.12 for every arm
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Stage exact trusted bootstrap before any checkout
+      id: trusted
+      timeout-minutes: 2
+      run: |
+        python - <<'PY'
+        import base64, gzip, hashlib, json, os, pathlib
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        if evidence.parent != work or evidence.exists():
+            raise SystemExit('Fresh registered evidence directory required')
+        evidence.mkdir()
+        trusted=pathlib.Path(os.environ['RUNNER_TEMP'])/('source-fetch-trusted-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+        trusted.mkdir(exist_ok=False)
+        payloads={'exact_source_ancestry.py': {'sha256': 'ceb3de6b7b845c37bc95b73d3f3ddf5ff47305c359e07af2ff0ec7437fec1e42', 'gzip_base64': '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'}, 'source_fetch_bootstrap.py': {'sha256': '1cbeb7901395f7f678e70080f555ecd6f0fd7df3d470f410b9e5625f24647c58', 'gzip_base64': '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'}}
+        for name,payload in payloads.items():
+            raw=gzip.decompress(base64.b64decode(payload['gzip_base64'],validate=True))
+            if hashlib.sha256(raw).hexdigest()!=payload['sha256']:
+                raise SystemExit('Trusted helper byte identity differs')
+            (trusted/name).write_bytes(raw)
+        with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as stream:
+            stream.write('SOURCE_FETCH_TRUSTED='+str(trusted)+'\n')
+        (evidence/'trusted-bootstrap.json').write_text(json.dumps({name:entry['sha256'] for name,entry in payloads.items()},sort_keys=True)+'\n',encoding='utf-8')
+        PY
+    - name: Capture validated settings and retain all trusted-preparation cost
+      id: settings
+      timeout-minutes: 2
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" settings --output "$SOURCE_FETCH_EVIDENCE/runner-settings.json"
+        python - <<'PY'
+        import json, os, pathlib, sys, time
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE'])
+        clock=pathlib.Path(os.environ['RUNNER_TEMP'])/('source-fetch-clock-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'.json')
+        started=json.loads(clock.read_bytes())
+        info=time.get_clock_info('monotonic')
+        finished={'monotonic_seconds':time.monotonic(),'python':sys.version,'clock':{'implementation':info.implementation,'resolution':info.resolution,'monotonic':info.monotonic,'adjustable':info.adjustable}}
+        if started['clock']['implementation']!=finished['clock']['implementation'] or any(not row['clock']['monotonic'] or row['clock']['adjustable'] for row in (started,finished)):
+            raise SystemExit('Incompatible original clocks before and after Python provisioning')
+        report={'schema':'ci-source-fetch-preparation-v1','source':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'seconds':finished['monotonic_seconds']-started['monotonic_seconds'],'clock_start':started,'clock_end':finished,'trusted_tool_sha256':json.loads((evidence/'trusted-bootstrap.json').read_bytes())}
+        with (evidence/'bootstrap-preparation.json').open('x',encoding='utf-8',newline='\n') as stream:
+            json.dump(report,stream,indent=2,sort_keys=True,allow_nan=False)
+            stream.write('\n')
+        PY
+    - name: Register fresh arm 01 with bounded storage
+      id: start_01
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm1 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':1,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-01.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 01
+      id: control_01
+      if: always() && steps.start_01.outcome == 'success' && matrix.arm1 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-01
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 01
+      id: fresh_01
+      if: always() && steps.start_01.outcome == 'success' && matrix.arm1 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-01" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-01.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-01.log"
+    - name: Observe conservative admission then common source controls 01
+      id: inspect_01
+      if: always() && (steps.control_01.outcome == 'success' || steps.fresh_01.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm1 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-01/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-01" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 1 --started "$SOURCE_FETCH_EVIDENCE/started-01.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-01.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-01.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-01.json"
+    - name: Remove only registered child 01 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-01'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+    - name: Register fresh arm 02 with bounded storage
+      id: start_02
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm2 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':2,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-02.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 02
+      id: control_02
+      if: always() && steps.start_02.outcome == 'success' && matrix.arm2 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-02
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 02
+      id: fresh_02
+      if: always() && steps.start_02.outcome == 'success' && matrix.arm2 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-02" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-02.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-02.log"
+    - name: Observe conservative admission then common source controls 02
+      id: inspect_02
+      if: always() && (steps.control_02.outcome == 'success' || steps.fresh_02.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm2 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-02/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-02" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 2 --started "$SOURCE_FETCH_EVIDENCE/started-02.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-02.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-02.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-02.json"
+    - name: Remove only registered child 02 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-02'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+    - name: Register fresh arm 03 with bounded storage
+      id: start_03
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm3 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':3,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-03.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 03
+      id: control_03
+      if: always() && steps.start_03.outcome == 'success' && matrix.arm3 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-03
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 03
+      id: fresh_03
+      if: always() && steps.start_03.outcome == 'success' && matrix.arm3 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-03" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-03.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-03.log"
+    - name: Observe conservative admission then common source controls 03
+      id: inspect_03
+      if: always() && (steps.control_03.outcome == 'success' || steps.fresh_03.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm3 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-03/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-03" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 3 --started "$SOURCE_FETCH_EVIDENCE/started-03.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-03.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-03.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-03.json"
+    - name: Remove only registered child 03 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-03'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+    - name: Register fresh arm 04 with bounded storage
+      id: start_04
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm4 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':4,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-04.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 04
+      id: control_04
+      if: always() && steps.start_04.outcome == 'success' && matrix.arm4 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-04
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 04
+      id: fresh_04
+      if: always() && steps.start_04.outcome == 'success' && matrix.arm4 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-04" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-04.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-04.log"
+    - name: Observe conservative admission then common source controls 04
+      id: inspect_04
+      if: always() && (steps.control_04.outcome == 'success' || steps.fresh_04.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm4 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-04/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-04" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 4 --started "$SOURCE_FETCH_EVIDENCE/started-04.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-04.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-04.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-04.json"
+    - name: Remove only registered child 04 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-04'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+    - name: Register fresh arm 05 with bounded storage
+      id: start_05
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm5 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':5,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-05.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 05
+      id: control_05
+      if: always() && steps.start_05.outcome == 'success' && matrix.arm5 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-05
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 05
+      id: fresh_05
+      if: always() && steps.start_05.outcome == 'success' && matrix.arm5 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-05" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-05.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-05.log"
+    - name: Observe conservative admission then common source controls 05
+      id: inspect_05
+      if: always() && (steps.control_05.outcome == 'success' || steps.fresh_05.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm5 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-05/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-05" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 5 --started "$SOURCE_FETCH_EVIDENCE/started-05.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-05.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-05.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-05.json"
+    - name: Remove only registered child 05 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-05'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+    - name: Register fresh arm 06 with bounded storage
+      id: start_06
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm6 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':6,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-06.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 06
+      id: control_06
+      if: always() && steps.start_06.outcome == 'success' && matrix.arm6 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-06
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 06
+      id: fresh_06
+      if: always() && steps.start_06.outcome == 'success' && matrix.arm6 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-06" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-06.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-06.log"
+    - name: Observe conservative admission then common source controls 06
+      id: inspect_06
+      if: always() && (steps.control_06.outcome == 'success' || steps.fresh_06.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm6 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-06/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-06" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 6 --started "$SOURCE_FETCH_EVIDENCE/started-06.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-06.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-06.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-06.json"
+    - name: Independently reduce all six original trial receipts
+      if: always() && steps.inspect_06.outcome == 'success'
+      timeout-minutes: 5
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-06/tools/ci/source_fetch_experiment.py" reduce \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-06" --expect-source "$GITHUB_SHA" \
+          --receipts "$SOURCE_FETCH_EVIDENCE" --output "$SOURCE_FETCH_EVIDENCE/comparison.json"
+    - name: Retain all original source acquisition evidence
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: source-fetch-experiment-${{ matrix.runner }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ env.SOURCE_FETCH_EVIDENCE }}
+        if-no-files-found: error
+        retention-days: 90
+    - name: Remove only registered child 06 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-06'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+  windows-source:
+    name: source acquisition / ${{ matrix.runner }}
+    runs-on: windows-2022
+    timeout-minutes: 90
+    needs: linux-source
+    if: always() && !cancelled()
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+        - runner: windows-2022
+          arm1: fresh
+          arm2: control
+          arm3: control
+          arm4: fresh
+          arm5: fresh
+          arm6: control
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_FETCH_EVIDENCE: ${{ github.workspace }}/source-fetch-evidence
+      PYTHONUTF8: '1'
+    steps:
+    - name: Register the complete preparation clock before Python provisioning
+      id: preparation_clock
+      timeout-minutes: 2
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, sys, time
+        path=pathlib.Path(os.environ['RUNNER_TEMP'])/('source-fetch-clock-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'.json')
+        info=time.get_clock_info('monotonic')
+        with path.open('x',encoding='utf-8') as stream:
+            json.dump({'monotonic_seconds':time.monotonic(),'python':sys.version,'clock':{'implementation':info.implementation,'resolution':info.resolution,'monotonic':info.monotonic,'adjustable':info.adjustable}},stream)
+        PY
+    - name: Select the same Python 3.12 for every arm
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Stage exact trusted bootstrap before any checkout
+      id: trusted
+      timeout-minutes: 2
+      run: |
+        python - <<'PY'
+        import base64, gzip, hashlib, json, os, pathlib
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        if evidence.parent != work or evidence.exists():
+            raise SystemExit('Fresh registered evidence directory required')
+        evidence.mkdir()
+        trusted=pathlib.Path(os.environ['RUNNER_TEMP'])/('source-fetch-trusted-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+        trusted.mkdir(exist_ok=False)
+        payloads={'exact_source_ancestry.py': {'sha256': 'ceb3de6b7b845c37bc95b73d3f3ddf5ff47305c359e07af2ff0ec7437fec1e42', 'gzip_base64': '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'}, 'source_fetch_bootstrap.py': {'sha256': '1cbeb7901395f7f678e70080f555ecd6f0fd7df3d470f410b9e5625f24647c58', 'gzip_base64': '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'}}
+        for name,payload in payloads.items():
+            raw=gzip.decompress(base64.b64decode(payload['gzip_base64'],validate=True))
+            if hashlib.sha256(raw).hexdigest()!=payload['sha256']:
+                raise SystemExit('Trusted helper byte identity differs')
+            (trusted/name).write_bytes(raw)
+        with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as stream:
+            stream.write('SOURCE_FETCH_TRUSTED='+str(trusted)+'\n')
+        (evidence/'trusted-bootstrap.json').write_text(json.dumps({name:entry['sha256'] for name,entry in payloads.items()},sort_keys=True)+'\n',encoding='utf-8')
+        PY
+    - name: Capture validated settings and retain all trusted-preparation cost
+      id: settings
+      timeout-minutes: 2
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" settings --output "$SOURCE_FETCH_EVIDENCE/runner-settings.json"
+        python - <<'PY'
+        import json, os, pathlib, sys, time
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE'])
+        clock=pathlib.Path(os.environ['RUNNER_TEMP'])/('source-fetch-clock-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'.json')
+        started=json.loads(clock.read_bytes())
+        info=time.get_clock_info('monotonic')
+        finished={'monotonic_seconds':time.monotonic(),'python':sys.version,'clock':{'implementation':info.implementation,'resolution':info.resolution,'monotonic':info.monotonic,'adjustable':info.adjustable}}
+        if started['clock']['implementation']!=finished['clock']['implementation'] or any(not row['clock']['monotonic'] or row['clock']['adjustable'] for row in (started,finished)):
+            raise SystemExit('Incompatible original clocks before and after Python provisioning')
+        report={'schema':'ci-source-fetch-preparation-v1','source':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'seconds':finished['monotonic_seconds']-started['monotonic_seconds'],'clock_start':started,'clock_end':finished,'trusted_tool_sha256':json.loads((evidence/'trusted-bootstrap.json').read_bytes())}
+        with (evidence/'bootstrap-preparation.json').open('x',encoding='utf-8',newline='\n') as stream:
+            json.dump(report,stream,indent=2,sort_keys=True,allow_nan=False)
+            stream.write('\n')
+        PY
+    - name: Register fresh arm 01 with bounded storage
+      id: start_01
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm1 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':1,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-01.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 01
+      id: control_01
+      if: always() && steps.start_01.outcome == 'success' && matrix.arm1 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-01
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 01
+      id: fresh_01
+      if: always() && steps.start_01.outcome == 'success' && matrix.arm1 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-01" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-01.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-01.log"
+    - name: Observe conservative admission then common source controls 01
+      id: inspect_01
+      if: always() && (steps.control_01.outcome == 'success' || steps.fresh_01.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm1 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-01/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-01" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 1 --started "$SOURCE_FETCH_EVIDENCE/started-01.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-01.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-01.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-01.json"
+    - name: Remove only registered child 01 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-01'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+    - name: Register fresh arm 02 with bounded storage
+      id: start_02
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm2 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':2,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-02.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 02
+      id: control_02
+      if: always() && steps.start_02.outcome == 'success' && matrix.arm2 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-02
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 02
+      id: fresh_02
+      if: always() && steps.start_02.outcome == 'success' && matrix.arm2 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-02" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-02.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-02.log"
+    - name: Observe conservative admission then common source controls 02
+      id: inspect_02
+      if: always() && (steps.control_02.outcome == 'success' || steps.fresh_02.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm2 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-02/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-02" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 2 --started "$SOURCE_FETCH_EVIDENCE/started-02.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-02.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-02.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-02.json"
+    - name: Remove only registered child 02 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-02'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+    - name: Register fresh arm 03 with bounded storage
+      id: start_03
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm3 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':3,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-03.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 03
+      id: control_03
+      if: always() && steps.start_03.outcome == 'success' && matrix.arm3 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-03
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 03
+      id: fresh_03
+      if: always() && steps.start_03.outcome == 'success' && matrix.arm3 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-03" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-03.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-03.log"
+    - name: Observe conservative admission then common source controls 03
+      id: inspect_03
+      if: always() && (steps.control_03.outcome == 'success' || steps.fresh_03.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm3 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-03/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-03" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 3 --started "$SOURCE_FETCH_EVIDENCE/started-03.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-03.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-03.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-03.json"
+    - name: Remove only registered child 03 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-03'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+    - name: Register fresh arm 04 with bounded storage
+      id: start_04
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm4 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':4,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-04.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 04
+      id: control_04
+      if: always() && steps.start_04.outcome == 'success' && matrix.arm4 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-04
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 04
+      id: fresh_04
+      if: always() && steps.start_04.outcome == 'success' && matrix.arm4 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-04" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-04.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-04.log"
+    - name: Observe conservative admission then common source controls 04
+      id: inspect_04
+      if: always() && (steps.control_04.outcome == 'success' || steps.fresh_04.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm4 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-04/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-04" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 4 --started "$SOURCE_FETCH_EVIDENCE/started-04.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-04.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-04.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-04.json"
+    - name: Remove only registered child 04 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-04'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+    - name: Register fresh arm 05 with bounded storage
+      id: start_05
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm5 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':5,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-05.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 05
+      id: control_05
+      if: always() && steps.start_05.outcome == 'success' && matrix.arm5 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-05
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 05
+      id: fresh_05
+      if: always() && steps.start_05.outcome == 'success' && matrix.arm5 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-05" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-05.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-05.log"
+    - name: Observe conservative admission then common source controls 05
+      id: inspect_05
+      if: always() && (steps.control_05.outcome == 'success' || steps.fresh_05.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm5 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-05/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-05" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 5 --started "$SOURCE_FETCH_EVIDENCE/started-05.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-05.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-05.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-05.json"
+    - name: Remove only registered child 05 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-05'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY
+    - name: Register fresh arm 06 with bounded storage
+      id: start_06
+      if: always() && steps.settings.outcome == 'success'
+      timeout-minutes: 2
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm6 }}
+      run: |
+        python - <<'PY'
+        import json, os, pathlib, shutil, time
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        evidence=pathlib.Path(os.environ['SOURCE_FETCH_EVIDENCE']).resolve()
+        occupied=[p.name for p in work.glob('source-fetch-trial-??') if p.exists() or p.is_symlink()]
+        if occupied:
+            raise SystemExit('Prior checkout remains; refuse more storage: '+repr(occupied))
+        free=shutil.disk_usage(work).free
+        if free<4*1024**3:
+            raise SystemExit('Less than 4 GiB free before the next bounded checkout')
+        record={'mode':os.environ['SOURCE_FETCH_ARM'],'sequence':6,'monotonic_seconds':time.monotonic(),'disk_free_bytes':free}
+        with (evidence/'started-06.json').open('x',encoding='utf-8') as stream:
+            json.dump(record,stream,sort_keys=True)
+            stream.write('\n')
+        PY
+    - name: Current pinned all-ref full-history checkout 06
+      id: control_06
+      if: always() && steps.start_06.outcome == 'success' && matrix.arm6 == 'control'
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: source-fetch-trial-06
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Single exact-source fetch plus every new mandatory guard 06
+      id: fresh_06
+      if: always() && steps.start_06.outcome == 'success' && matrix.arm6 == 'fresh'
+      timeout-minutes: 10
+      run: |
+        python "$SOURCE_FETCH_TRUSTED/source_fetch_bootstrap.py" acquire \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-06" --settings "$SOURCE_FETCH_EVIDENCE/runner-settings.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/bootstrap-06.json" --log "$SOURCE_FETCH_EVIDENCE/bootstrap-06.log"
+    - name: Observe conservative admission then common source controls 06
+      id: inspect_06
+      if: always() && (steps.control_06.outcome == 'success' || steps.fresh_06.outcome == 'success')
+      timeout-minutes: 10
+      env:
+        SOURCE_FETCH_ARM: ${{ matrix.arm6 }}
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-06/tools/ci/source_fetch_experiment.py" collect \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-06" --expect-source "$GITHUB_SHA" \
+          --mode "$SOURCE_FETCH_ARM" --sequence 6 --started "$SOURCE_FETCH_EVIDENCE/started-06.json" \
+          --bootstrap "$SOURCE_FETCH_EVIDENCE/bootstrap-06.json" --bootstrap-log "$SOURCE_FETCH_EVIDENCE/bootstrap-06.log" \
+          --preparation "$SOURCE_FETCH_EVIDENCE/bootstrap-preparation.json" \
+          --output "$SOURCE_FETCH_EVIDENCE/trial-06.json"
+    - name: Independently reduce all six original trial receipts
+      if: always() && steps.inspect_06.outcome == 'success'
+      timeout-minutes: 5
+      run: |
+        python "$GITHUB_WORKSPACE/source-fetch-trial-06/tools/ci/source_fetch_experiment.py" reduce \
+          --root "$GITHUB_WORKSPACE/source-fetch-trial-06" --expect-source "$GITHUB_SHA" \
+          --receipts "$SOURCE_FETCH_EVIDENCE" --output "$SOURCE_FETCH_EVIDENCE/comparison.json"
+    - name: Retain all original source acquisition evidence
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: source-fetch-experiment-${{ matrix.runner }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ env.SOURCE_FETCH_EVIDENCE }}
+        if-no-files-found: error
+        retention-days: 90
+    - name: Remove only registered child 06 after retaining original evidence
+      if: always()
+      timeout-minutes: 5
+      run: |
+        python - <<'PY'
+        import os, pathlib, shutil, stat
+        work=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+        target=work/'source-fetch-trial-06'
+        if target.is_symlink() or target.resolve().parent != work:
+            raise SystemExit('Refuse cleanup outside the registered child')
+        def readonly_retry(function, name, error):
+            if not pathlib.Path(name).resolve().is_relative_to(target):
+                raise error[1]
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+            function(name)
+        if target.exists():
+            shutil.rmtree(target,onerror=readonly_retry)
+        PY

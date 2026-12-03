@@ -53,6 +53,16 @@ The asymmetric experiment shortened the shard spans, but its Linux build took
 whole workflow consequently took longer. In the 12/12 run the Windows coverage
 tail was 183 seconds. More matrix admission cannot remove those dependencies.
 
+The asymmetric head's Documentation/provenance job also passed. Its
+[co-triggered Native workflow](https://github.com/techrote/cybersand/actions/runs/44989006707)
+completed in 2,008 seconds (33m28s), later than GDExtension's 1,400 seconds, and
+used 5,432 runner-seconds across eight executed jobs. The co-triggered Palette
+and Documentation workflows completed in 450 and 531 seconds. These are
+original metadata observations on the same API PR head; they do not independently
+authenticate those other workflows' tested merge sources or behavioural
+artifacts. The higher GDExtension fanout therefore does not demonstrate earlier
+completion of all ordinary results for that historical head.
+
 PRs #731, #735 and #739 remain open and unmerged in recovered metadata; the
 accepted current workflow retains 8/8. CPU models, dispatch, source/workflow
 changes, experimental gate failures and the retry baseline differ. The table

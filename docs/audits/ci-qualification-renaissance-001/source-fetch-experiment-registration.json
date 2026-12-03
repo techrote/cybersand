@@ -1,0 +1,145 @@
+{
+  "admission": "PERFORMANCE HOLD. No production default changes. Source review and principal runner budget approval precede this isolated campaign; complete ordinary source/runtime/behavioral qualification precedes any future named-job proposal.",
+  "bounds": {
+    "artifact_retention_days": 90,
+    "cleanup": "only the exact registered direct child; refuse symlinks/escapes; originals retained as siblings; at most one child repository retained per worker",
+    "common_validation_step_minutes": 10,
+    "current_checkout_step_minutes": 5,
+    "fresh_provider_step_minutes": 10,
+    "full_object_fsck_seconds": 180,
+    "job_minutes": 90,
+    "minimum_free_bytes_before_each_arm": 4294967296
+  },
+  "branch": "ci/qualification-source-fetch-experiment-001",
+  "control": {
+    "action": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+    "fetch_depth": 0,
+    "lfs": false,
+    "materialization": "entire tracked working tree",
+    "persist_credentials": false,
+    "required_guard_cost_for_admission": "existing checkout only; extra research fsck/input controls excluded",
+    "source": "exact GITHUB_SHA"
+  },
+  "files_sha256": {
+    ".github/workflows/ci-source-fetch-experiment.yml": "638d2be6e89f8b20f17109c2ca9252c4a7e77e1dccb3819b97d5df378ec35d54",
+    "tools/ci/exact_source_ancestry.py": "ceb3de6b7b845c37bc95b73d3f3ddf5ff47305c359e07af2ff0ec7437fec1e42",
+    "tools/ci/source_fetch_bootstrap.py": "1cbeb7901395f7f678e70080f555ecd6f0fd7df3d470f410b9e5625f24647c58",
+    "tools/ci/source_fetch_experiment.py": "e093249b60e186ead744e0812605c258e71ca25bc0dad998873f689ecd9cc6d1",
+    "tools/ci/test_source_fetch_experiment.py": "5da606c42a8aad7bf208911de953c0adb3cf1ce3bab9ef96d739d1c0dc697f15"
+  },
+  "fresh": {
+    "bootstrap": "fresh empty bounded child, no inherited Git config/template/alternate store/credential helper, exactly one full exact-SHA fetch, no tag fetch, no filter, no shallow stage, no fallback source",
+    "origin": "https://github.com/techrote/cybersand",
+    "required_guards": [
+      "source/root/origin/ref/tree/worktree/index identity",
+      "complete current source object graph, no stored unrelated objects",
+      "all existing literal compatibility ancestor pins retained",
+      "full Git object fsck with original exit/diagnostics/hash",
+      "exact committed unmaterialized LFS pointer bytes",
+      "no local authentication/credential/origin-redirection config",
+      "staged verifier/bootstrap bytes equal authenticated source"
+    ],
+    "settings": "only six validated core checkout enums; record/equate effective settings and physical protected inputs",
+    "source_ref": "record and retain original frozen push ref locally",
+    "trusted_tools": "two verbatim hash-checked helpers staged outside child by frozen workflow, bytes compared with authenticated committed blobs before executing child tools"
+  },
+  "limitations": [
+    "one worker/platform, three repeated arms each; page/OS/network caches shared",
+    "all-ref control may change outside frozen source while other programmes publish",
+    "one-source input study cannot establish a whole-workflow or runner-minute benefit",
+    "full source fsck and trusted bootstrap overhead may erase any transfer reduction",
+    "shallow-then-unshallow predecessor stays unwired and is not an additional arm"
+  ],
+  "metrics": {
+    "admission_seconds": "control acquisition envelope only; fresh acquisition envelope including all guards PLUS the entire measured Python provisioning, trusted staging and settings preparation interval assigned to each fresh trial, without amortization",
+    "clock": "Preinstalled runner Python records a monotonic start before setup-python; selected Python records the end after trusted staging/settings. Require identical monotonic implementation, retain both Python versions and clock resolutions, refuse incompatible or contradictory clocks.",
+    "common_validation_seconds": "post-admission materialization/input checks, research-only control fsck/LFS/history checks, actual material compatibility, complete two-platform plan and both protected-input inventories",
+    "provider_steps": "Retain raw provider job logs and inventory; separately reconstruct current action fetch/materialization groups and original candidate command timings. No inferred network bytes.",
+    "resources": "actual Git/source byte inventories, fetched refs, point memory only, disk preflight, actual completed worker duration and simultaneous worker peak",
+    "trial_wall_seconds": "actual arm start through all common controls; excludes earlier once-per-worker bootstrap preparation",
+    "validated_total_seconds": "trial_wall_seconds plus full bootstrap preparation for each fresh arm only"
+  },
+  "population": {
+    "job_order": [
+      "Linux",
+      "Windows"
+    ],
+    "maximum_active_workers": 1,
+    "platforms": {
+      "Linux": {
+        "order": [
+          "control",
+          "fresh",
+          "fresh",
+          "control",
+          "control",
+          "fresh"
+        ],
+        "runner": "ubuntu-24.04"
+      },
+      "Windows": {
+        "order": [
+          "fresh",
+          "control",
+          "control",
+          "fresh",
+          "fresh",
+          "control"
+        ],
+        "runner": "windows-2022"
+      }
+    },
+    "stop_or_retry": "No implicit retry, fallback arm, failed-trial replacement or population expansion; principal reviews original failure before any new source/campaign.",
+    "total_trials": 12,
+    "trials_per_arm_platform": 3,
+    "windows_after_linux_failure": true
+  },
+  "prelaunch_controls": {
+    "actionlint": "1.7.12; binary SHA256 c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4",
+    "ancestry_transport_tests": 13,
+    "fresh_bootstrap_reduction_and_workflow_tests": 22,
+    "provider_policy": "passed",
+    "scheduling_policy": "passed"
+  },
+  "prelaunch_review_corrections": [
+    {
+      "correction": "move first clock before Python provisioning; charge complete interval per fresh trial; retain before/after clock identities",
+      "finding": "setup-python originally preceded the trusted-preparation clock",
+      "source": "e4372bbf109f2283c7d400b9c203d781e02257a7"
+    },
+    {
+      "correction": "reconstruct exact ref digest, bind both receipt inventories to count1/digest, and bind root child to row sequence",
+      "finding": "independent synthetic receipts could contradict source-ref digest/count and reuse another trial child",
+      "source": "e4372bbf109f2283c7d400b9c203d781e02257a7"
+    },
+    {
+      "correction": "bootstrap writes canonical UTF-8 bytes directly; preparation writer explicitly selects LF; raw-byte checks retain exact serialization",
+      "finding": "canonical original JSON reconstruction requires portable LF bytes on Windows",
+      "source": "e4372bbf109f2283c7d400b9c203d781e02257a7"
+    }
+  ],
+  "programme": "CI-QUALIFICATION-RENAISSANCE-001",
+  "schema": "ci-source-fetch-experiment-registration-v1",
+  "source_admission": "Published immutable GITHUB_SHA/GITHUB_REF, exact tree, original run/attempt; record actual published source before launch.",
+  "source_base": "619f3fd4082257b600370d42da3faf972ee42cd6",
+  "source_contracts": {
+    "all_cases_required": true,
+    "current_case_counts": {
+      "linux": 565,
+      "windows": 533
+    },
+    "current_shard_counts": {
+      "linux": 36,
+      "windows": 34
+    },
+    "historical_compatibility_pins_at_intake": 23,
+    "lfs_pointer_paths_at_intake": 20,
+    "mandatory_original_runtime_execution": "not performed by this source-only study; unchanged full behavioral workflows remain required",
+    "physical_protected_scopes": [
+      "Linux supplemental inputs",
+      "Windows full regression input scopes"
+    ]
+  },
+  "status": "corrected before launch; original review findings retained in source history",
+  "workflow": ".github/workflows/ci-source-fetch-experiment.yml"
+}

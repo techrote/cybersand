@@ -3,7 +3,7 @@ title: CI Renaissance bounded archive checkout experiment
 status: Historical evidence
 document-kind: audit
 scope: Registered input-preparation comparison, retained Git history and narrow archive materialization
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-03
 ---
 
 # Bounded archive checkout experiment
@@ -16,6 +16,46 @@ worker. The experiment excludes exactly 25 historical ZIP-chunk files totaling
 Every other tracked path remains materialized, including all source, runtime
 assets, fixtures, compatibility records, JSON and compressed JSON. This is
 input preparation research, not fresh behavioural qualification.
+
+## Completed contemporary observation
+
+The frozen twelve-trial [run 47001251488](https://github.com/techrote/cybersand/actions/runs/47001251488)
+completed successfully on source `20be9f151771daa149d08299ac9c51aecfcc54c5`,
+tree `2f2e53be3814030dff57970a9d2f50b77e9ef3ec`. Both original platform archives
+were SHA-256 verified against API metadata and their IDs were authenticated
+against the actual producer job logs. Independent reduction used the exact
+tested collector and policy bytes, all twelve original trial receipts, and
+matched the original reducer identities, receipt hashes, observations and
+medians. The [complete compact observations](checkout-observations.json) retain
+every trial, original metadata/log digests, artifact IDs and provider group
+timings.
+
+| Three trials per arm per platform | Full median | Sparse median | Observed difference |
+|---|---:|---:|---:|
+| Linux total validated preparation | 27.902223 s | 27.434616 s | −0.467607 s (−1.68%) |
+| Windows total validated preparation | 39.078 s | 37.641 s | −1.437 s (−3.68%) |
+| Linux provider working-tree checkout | 1.709 s | 1.433 s | −0.276 s |
+| Windows provider working-tree checkout | 4.354 s | 3.409 s | −0.945 s |
+| Linux provider object retrieval | 22.218 s | 22.869 s | +0.651 s |
+| Windows provider object retrieval | 23.740 s | 23.450 s | −0.290 s |
+
+All arms retained the same 39,947 complete HEAD-reachable Git objects, the
+565 Linux/533 Windows source-derived case inventory, 36/34 shards and 45
+supplemental protected input hashes. Exact source-tree and materialization
+checks cover the other retained tracked inputs. Materialized bytes fell from
+631,453,198 to 404,731,088 on Linux, exactly the registered 226,722,110-byte
+exclusion. The actual experiment consumed 434 unweighted runner-seconds
+(7.233 minutes), finished its last job 440 seconds after the event, and had
+observed peak concurrency one. Ordinary workflow runner-minute changes were
+not measured; its checkout configuration has not changed.
+
+**Keep production sparse checkout on PERFORMANCE HOLD.** The input-preparation
+controls passed, but the modest observed medians do not establish a worthwhile
+ordinary-workflow improvement. Fetched-ref hashes changed on both workers;
+Linux gained one unrelated fetched ref after its first arm. Shared host caches,
+counterbalanced order and different sparse/full fetch filters remain
+confounders. The dominant acquisition time remains. No game runtime or
+behavioural coverage qualification was replaced by this source-only experiment.
 
 ## Measured reason and limits
 
