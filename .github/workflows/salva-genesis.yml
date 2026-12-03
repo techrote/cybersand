@@ -1,0 +1,68 @@
+name: Salva Genesis exact-runtime experimental probes
+on:
+  push:
+    branches: [research/salva-hybrid-hydromechanics-genesis-001]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: salva-genesis-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  probes:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Materialize pinned Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/salva-genesis/lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y xvfb xauth libgl1-mesa-dri libglx-mesa0
+      - name: Materialize pinned Windows libraries
+        if: runner.os == 'Windows'
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/salva-genesis/lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Execute registered headless particle and wheel profiles
+        id: headless
+        run: python tools/salva_genesis/run_probes.py --engine-archive "$RUNNER_TEMP/godot.zip" --output build/salva-genesis/headless
+      - name: Execute graphical compatibility probe on Linux
+        if: always() && steps.headless.outcome == 'success' && runner.os == 'Linux'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: xvfb-run -a -s '-screen 0 1920x1080x24' python tools/salva_genesis/run_probes.py --engine-archive "$RUNNER_TEMP/godot.zip" --output build/salva-genesis/graphical --graphical
+      - name: Execute graphical compatibility probe on Windows
+        if: always() && steps.headless.outcome == 'success' && runner.os == 'Windows'
+        run: python tools/salva_genesis/run_probes.py --engine-archive "$RUNNER_TEMP/godot.zip" --output build/salva-genesis/graphical --graphical
+      - name: Preserve all receipts and failed logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: salva-genesis-${{ runner.os }}-${{ github.run_id }}
+          path: build/salva-genesis/
+          retention-days: 90
+          if-no-files-found: error
