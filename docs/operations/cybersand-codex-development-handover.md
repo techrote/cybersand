@@ -10,6 +10,20 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## WORKBENCH-PRODUCTION-COMPLETION-002 — 2026-12-02
+
+Continue the #874 cumulative source on `integration/workbench-production-completion-002`.
+Read the [integration handover](../audits/workbench-production-completion-002/INTEGRATION-HANDOVER.md),
+[source and runtime custody](../audits/workbench-production-completion-002/README.md)
+and [owner routes](workbench-production-002-evaluation.md). The original seven
+writers, 21 ergonomics cases and complete creative populations remain mandatory;
+the independent Windows job executes those populations from the downloaded
+portable archive. Native inputs and runtime pointers are unchanged. Coordinate
+session-exit work with WORKBENCH-SESSION-RELIABILITY-001; do not replace #873's
+exit-confirmation/deferred-host interfaces wholesale. Optional NetGraph model
+corrections have a separate candidate and do not qualify application performance.
+Keep Draft/HOLD pending explicit owner approval and physical Windows acceptance.
+
 ## ART-WORKBENCH-WORKFLOW-003 — extended 2026-12-01
 
 The owner explicitly activated #789 after #780 integration and #784 verification.

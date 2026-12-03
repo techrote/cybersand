@@ -1,0 +1,50 @@
+{
+  "schema": "workbench-production-002-cumulative-qualification-ledger-v1",
+  "disposition": "HOLD — FUNCTIONAL QUALIFICATION",
+  "successor_source": null,
+  "linux_source": {
+    "status": "pending"
+  },
+  "windows_source": {
+    "status": "pending"
+  },
+  "independent_windows": {
+    "status": "pending"
+  },
+  "physical_owner_acceptance": {
+    "status": "pending",
+    "target": "Windows 11; Ryzen 5 5600X; TITAN RTX; 1920x1080; Compatibility"
+  },
+  "netgraph": {
+    "included": false,
+    "disposition": "HOLD — PERFORMANCE QUALIFICATION",
+    "evidence": "netgraph-measurements.json"
+  },
+  "historical_results": {
+    "persistence_871": {
+      "run": 46977152361,
+      "status": "passed Linux and Windows"
+    },
+    "ergonomics_873": {
+      "run": 46973997921,
+      "status": "all three jobs passed"
+    },
+    "creative_872": {
+      "run": 46972219577,
+      "status": "source platforms passed; extracted displayed drift witness failed"
+    },
+    "persistence_874": {
+      "run": 46975307055,
+      "status": "Linux passed; Windows concurrent replacement failed"
+    },
+    "ergonomics_874": {
+      "run": 46975307060,
+      "status": "passed"
+    },
+    "creative_874": {
+      "run": 46975307140,
+      "status": "all three jobs passed"
+    }
+  },
+  "note": "Pending fields are deliberate until exact successor source, original readers and actual archive execution are authenticated."
+}

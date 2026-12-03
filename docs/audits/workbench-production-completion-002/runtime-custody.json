@@ -1,0 +1,76 @@
+{
+  "schema": "workbench-production-002-runtime-custody-v1",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "scope": "Exact normalized source inputs and committed pointers; local payload execution is Linux only until hosted qualification.",
+  "native_source_changed": false,
+  "shared_runtime_published": false,
+  "runtimes": [
+    {
+      "manifest": "godot/addons/cybersand_native/runtime-provenance.json",
+      "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+      "manifest_unchanged_from_main": true,
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "bytes": 6901760,
+      "source_input_count": 115,
+      "input_errors": [],
+      "pointer_unchanged_from_main": true,
+      "pointer_utf8": "version https://git-lfs.github.com/spec/v1\noid sha256:0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8\nsize 6901760\n",
+      "local_payload_materialized": false,
+      "local_payload_matches": null
+    },
+    {
+      "manifest": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+      "manifest_unchanged_from_main": true,
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "bytes": 5633848,
+      "source_input_count": 115,
+      "input_errors": [],
+      "pointer_unchanged_from_main": true,
+      "pointer_utf8": "version https://git-lfs.github.com/spec/v1\noid sha256:c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d\nsize 5633848\n",
+      "local_payload_materialized": true,
+      "local_payload_matches": true
+    },
+    {
+      "manifest": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "manifest_unchanged_from_main": true,
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "bytes": 117275416,
+      "source_input_count": 4,
+      "input_errors": [],
+      "pointer_unchanged_from_main": true,
+      "pointer_utf8": "version https://git-lfs.github.com/spec/v1\noid sha256:566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a\nsize 117275416\n",
+      "local_payload_materialized": true,
+      "local_payload_matches": true
+    },
+    {
+      "manifest": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+      "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+      "manifest_unchanged_from_main": true,
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "bytes": 9987072,
+      "source_input_count": 4,
+      "input_errors": [],
+      "pointer_unchanged_from_main": true,
+      "pointer_utf8": "version https://git-lfs.github.com/spec/v1\noid sha256:b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7\nsize 9987072\n",
+      "local_payload_materialized": false,
+      "local_payload_matches": null
+    }
+  ],
+  "engine": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "linux_archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+    "linux_executable_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "windows_gui_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "windows_console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+  }
+}

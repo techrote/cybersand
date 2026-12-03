@@ -10,6 +10,17 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Ordinary Workbench production 002
+
+Use the [portable Workbench owner routes](../operations/workbench-production-002-evaluation.md)
+for camera and command discovery, six workspace presets, independent text scaling,
+Save/Reopen, preference recovery, offline Art and multipart Architecture. The
+[admission register](../audits/workbench-production-completion-002/admission-register.md)
+owns qualification dispositions and the independent component sequence. New
+[focused questions](retrieval-questions-workbench-production-002.json) supplement
+the original creative and general question populations. NetGraph is absent from
+this ordinary candidate; its separate measurements do not qualify enabled modes.
+
 ## Creative Art and Architecture workflow 003
 
 Use the [first-use and recovery route](../operations/art-architecture-workflow-003-evaluation.md)

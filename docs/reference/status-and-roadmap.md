@@ -10,6 +10,20 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Ordinary Workbench production completion 002 — 2026-12-02
+
+The cumulative Draft/HOLD successor builds directly on #874 and preserves #871,
+#873 and #872 as independent admission candidates. It adopts the already-qualified
+#871 Windows replacement retry correction missing from the original cumulative
+source, refreshes the Workspace menu from shared command state, and synchronizes
+the creative drift witness with ordinary session retirement. The
+[owner guide](../operations/workbench-production-002-evaluation.md) and
+[admission register](../audits/workbench-production-completion-002/admission-register.md)
+separate these changes, complete original qualification populations and physical
+owner evaluation. The dedicated portable Windows workflow must execute its actual
+archive from a fresh path. NetGraph remains separate under performance HOLD; no
+production runtime pointer, native material law or physics backend is changed.
+
 ## Art and Architecture workflow 003 — extended 2026-12-01
 
 **Current implementation candidate / Draft/HOLD:** owner-activated #789 and its

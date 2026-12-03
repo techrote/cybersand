@@ -1,6 +1,12 @@
 
 # CyberSand
 
+The **Draft/HOLD ordinary Workbench production candidate** combines the independently
+reviewable persistence, ergonomics and recoverable creative components. Start with
+the [portable owner routes](docs/operations/workbench-production-002-evaluation.md)
+and [source-specific evidence](docs/audits/workbench-production-completion-002/README.md).
+Optional NetGraph corrections remain a separate performance candidate.
+
 The **Draft/HOLD creative workflow evaluator** adds reusable Art proposals, bounded
 remaining-plan approval, and connected Architecture assembly recipes. The
 [first-use guide](docs/operations/art-architecture-workflow-003-evaluation.md)
