@@ -14,21 +14,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Authenticate and export selected original Linux evidence
+      - name: Authenticate and export selected original Windows evidence
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
           import base64, hashlib, io, json, os, urllib.error, urllib.parse, urllib.request, zipfile
           
-          REPO, RUN, ATTEMPT, ARTIFACT = "techrote/cybersand", 47025000305, 1, 15681498934
+          REPO, RUN, ATTEMPT, ARTIFACT = "techrote/cybersand", 47025000305, 1, 15683238279
           SOURCE = "cc27cc9926cf9129b7dca7b4d1038da07cc77be1"
           TREE = "fdafc563b3c87eedf4478e7860a852d9b4ca4395"
-          EXPECTED_SIZE = 15341252
-          EXPECTED_SHA = "6b1bb08d9e8e4b6f588b29e079e300edc9655ada7ba47b99deaddad0eeb8118e"
-          PLATFORM = "linux"
-          JOB = 143975615124
-          EXPECTED_JOB_NAME = "Linux ordinary sessions with Compatibility rendering"
+          EXPECTED_SIZE = 20661886
+          EXPECTED_SHA = "d9fc36316f18c64714f386f3596b5ef61563fff3141a613b808180826482bb34"
+          PLATFORM = "windows"
+          JOB = 143981361835
+          EXPECTED_JOB_NAME = "Windows ordinary sessions and portable evaluator"
           EXPECTED_JOB_CONCLUSION = "success"
           EXPECTED_RESULTS_STATUS = "passed"
           API = "https://api.github.com/repos/" + REPO
