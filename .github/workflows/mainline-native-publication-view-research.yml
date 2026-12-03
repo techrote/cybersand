@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
           lfs: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
       - name: Adversarial pure construction and verification
@@ -30,7 +30,7 @@ jobs:
           from mainline_native_publication_view import make_native_publication_view, verify_native_publication_view, canonical_bytes
           rows = []
           for platform in ('linux', 'windows'):
-              path = pathlib.Path('godot/addons/cybersand_native/runtime-provenance.' + platform + '.json')
+              path = pathlib.Path('godot/addons/cybersand_native/runtime-provenance' + ('.linux' if platform == 'linux' else '') + '.json')
               raw = path.read_bytes()
               view = make_native_publication_view(raw)
               full = verify_native_publication_view(view, raw)
