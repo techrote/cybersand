@@ -1,0 +1,21 @@
+{
+  "schema": "mainline-host-observation-probe-v1",
+  "expected_parent": "f2cd8bd90c6c850a7b0e7dfc2274c24153034a7b",
+  "probe_source": "801d84528a5ceebe5b03b32d87ccc618feec6034",
+  "application_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "publication": "a21e66ddc63c26546677da8a2476bd41674adccd",
+  "samples": 3,
+  "phases": [
+    "fresh_native_path_file",
+    "extension_config_and_hash",
+    "manifest_read_parse_and_hash",
+    "actual_resource_script_observations",
+    "historical_native_only_script_scope",
+    "actual_full_collect",
+    "actual_record_snapshot_copy",
+    "canonical_json_and_utf8",
+    "canonical_record_sha256",
+    "recursive_freeze"
+  ],
+  "scope": "Headless installed-owner component attribution; no gameplay performance acceptance."
+}
