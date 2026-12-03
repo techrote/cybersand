@@ -602,10 +602,12 @@ private:
     template <class Sink>
     [[nodiscard]] std::uint64_t physical_state_hash_impl(
         Sink hash, std::optional<LiquidStateProjection> projection) const;
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
     // Regression oracle only: the same stream evaluated by the original serial
     // per-byte FNV-1a. Never a production decision input.
     [[nodiscard]] std::uint64_t physical_state_hash_oracle(
         std::optional<LiquidStateProjection> projection) const;
+#endif
     friend class PhysicalStateHashOracle;
     friend class PreparedWorldBuilder;
     friend class RenderSnapshotExchange;

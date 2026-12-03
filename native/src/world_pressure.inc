@@ -2155,9 +2155,11 @@ std::uint64_t physical_state_hash_oracle_checks() noexcept {
 }
 #endif
 
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
 std::uint64_t World::physical_state_hash_oracle(std::optional<LiquidStateProjection> projection) const {
     return physical_state_hash_impl(kPhysicalStateHashInitial, projection);
 }
+#endif
 
 std::uint64_t World::physical_state_hash() const {
     const auto hash = physical_state_hash_impl(ZeroRunFnv1a{kPhysicalStateHashInitial}, std::nullopt);
