@@ -1,0 +1,149 @@
+{
+  "schema": "ci-original-evidence-replay-v1",
+  "repository": "techrote/cybersand",
+  "verifier_source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "verifier_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "scope": "Read-only replay of exact original scheduling and source-acquisition observations; no new benchmark or behavioural execution.",
+  "runs": [
+    {
+      "run_id": 47014652763,
+      "attempt": 1,
+      "api_head": "aa9ef41c36789be791ac81c47a0d11c667d22af3",
+      "tree": "1b54505271948da972fbef9c59a0a11e36e47909",
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15676198099,
+          "name": "source-fetch-experiment-ubuntu-24.04-47014652763-1",
+          "size_in_bytes": 221860,
+          "digest": "sha256:31100bea3e7393167018cd4d4c9be16e3b5a87ca863094dca7a2a418d48b8042",
+          "producer_job_id": 143940980938,
+          "producer_job_name": "source acquisition / ubuntu-24.04",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15674834874,
+          "name": "source-fetch-experiment-windows-2022-47014652763-1",
+          "size_in_bytes": 225339,
+          "digest": "sha256:16af7a0a0b2dee9a22571808e988b78f45f91dfeb0bcc4deb58692d5439400a4",
+          "producer_job_id": 143942895579,
+          "producer_job_name": "source acquisition / windows-2022",
+          "producer_conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47014910818,
+      "attempt": 1,
+      "api_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15674874113,
+          "name": "godot-execution-plan-47014910818-1",
+          "size_in_bytes": 19959,
+          "digest": "sha256:ffd9f6aca4d14093dba32369c6b68e755e505ac3ac74eaad802fc35d85cee033",
+          "producer_job_id": 143941844467,
+          "producer_job_name": "complete execution budgets",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15678372050,
+          "name": "linux-coverage-47014910818-1",
+          "size_in_bytes": 91291,
+          "digest": "sha256:f96239769bf5116a3d5314fd9e11ceb35f6a34dcb4b8d1c15a726fd560aa765a",
+          "producer_job_id": 143952174480,
+          "producer_job_name": "linux x86_64",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15677172812,
+          "name": "windows-coverage-47014910818-1",
+          "size_in_bytes": 92614,
+          "digest": "sha256:7847c3a28ba53a4f488eb462a5b188f52cba160d006d8a82a7867f7242867163",
+          "producer_job_id": 143953876667,
+          "producer_job_name": "windows sharded execution coverage",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15677720063,
+          "name": "godot-build-timing-linux-47014910818-1",
+          "size_in_bytes": 25965,
+          "digest": "sha256:ecbb480ce5d7340a604f1b95074338b6e46e54c74274c676651b81a9bbcba8f0",
+          "producer_job_id": 143941844497,
+          "producer_job_name": "linux build x86_64",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15676745540,
+          "name": "godot-build-timing-windows-47014910818-1",
+          "size_in_bytes": 21586,
+          "digest": "sha256:15520f55916a8a11d4cf2bc4b8a7a99749a9ec2beb814219732489a814e1d2b6",
+          "producer_job_id": 143941844480,
+          "producer_job_name": "windows x86_64",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15677653441,
+          "name": "execution-performance-godot-47014910818-1",
+          "size_in_bytes": 746093,
+          "digest": "sha256:f347bf6f834fa6f200ea91c914556a522f09568ea4ca4194ca139aa7dd77bb6c",
+          "producer_job_id": 143953876581,
+          "producer_job_name": "retained execution and physical timing history",
+          "producer_conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46772438207,
+      "attempt": 1,
+      "api_head": "7b991938a2b66e3d82e062873eac654eada02282",
+      "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "conclusion": "failure",
+      "artifacts": [
+        {
+          "id": 15552901575,
+          "name": "godot-execution-plan-46772438207-1",
+          "size_in_bytes": 19796,
+          "digest": "sha256:64b4b43d7de5e09497d6d776557061fa9d9dea65439dd348af194f7c352f8534",
+          "producer_job_id": 143089163949,
+          "producer_job_name": "complete execution budgets",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15555257042,
+          "name": "execution-performance-godot-46772438207-1",
+          "size_in_bytes": 986533,
+          "digest": "sha256:123a02a3d894b10d422c3adff3af4d780ec80b5dfb454ff418f635122f2d8280",
+          "producer_job_id": 143103054543,
+          "producer_job_name": "retained execution and physical timing history",
+          "producer_conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46772438207,
+      "attempt": 2,
+      "api_head": "7b991938a2b66e3d82e062873eac654eada02282",
+      "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15554933605,
+          "name": "execution-performance-godot-46772438207-2",
+          "size_in_bytes": 991655,
+          "digest": "sha256:f09997ae9111a6e72f4f5b740003c4e2e7a720fceb7be4d49eb05509aedba0f8",
+          "producer_job_id": 143107921499,
+          "producer_job_name": "retained execution and physical timing history",
+          "producer_conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Original baseline attempt1 failed and attempt2 is retained separately; neither is relabelled.",
+    "Current and baseline observations ran on different hosted workers and do not establish a causal speedup.",
+    "Only registered small packets are collected; complete original coverage remains in its source-bound reducers."
+  ]
+}

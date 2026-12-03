@@ -196,7 +196,7 @@ def write_receipt(path, value):
 def collect_inventory(client, prefix, kind, output, strict_json):
     rows, total = [], None
     for page in range(1, 31):
-        body = client.request(f"{prefix}?per_page=100&page={page}", limit=16 * 1024 * 1024)
+        body = client.request(f"{prefix}?per_page=30&page={page}", limit=16 * 1024 * 1024)
         save_bytes(output / f"{kind}-page-{page}.json", body)
         value = strict_json(body)
         require(isinstance(value, dict) and type(value.get("total_count")) is int and
@@ -204,7 +204,7 @@ def collect_inventory(client, prefix, kind, output, strict_json):
         require(total is None or total == value["total_count"], "changing_inventory")
         total = value["total_count"]
         rows.extend(value[kind])
-        if len(value[kind]) < 100:
+        if len(value[kind]) < 30:
             require(len(rows) == total and len({x.get("id") for x in rows}) == len(rows), "incomplete_inventory")
             save_json(output / f"{kind}.json", {"total_count": total, kind: rows})
             return rows

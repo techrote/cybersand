@@ -193,8 +193,8 @@ class ReplayControls(unittest.TestCase):
         cases = [
             [{"total_count": 1, "jobs": []}],
             [{"total_count": 2, "jobs": [{"id": 1}, {"id": 1}]}],
-            [{"total_count": 101, "jobs": [{"id": n} for n in range(100)]},
-             {"total_count": 102, "jobs": [{"id": 101}]}],
+            [{"total_count": 31, "jobs": [{"id": n} for n in range(30)]},
+             {"total_count": 32, "jobs": [{"id": 31}]}],
         ]
         for index, pages in enumerate(cases):
             with self.subTest(index=index), self.assertRaises(ValueError):
