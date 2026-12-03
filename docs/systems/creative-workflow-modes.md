@@ -238,7 +238,12 @@ mutation while the public IDs and old projection remain unchanged, then exercise
 recovery through the actual compiler and a fresh zero-write projection. Narrowed scopes and native-expanded polylines are positive
 controls. These pure receipt inputs are not evidence of native execution.
 The Art session's separate native sequence/notebook regression supplies actual
-World execution, frame-driven cancellation, readback and history evidence.
+World execution, frame-driven cancellation, readback and history evidence. Its
+source-drift fixture waits for both native edit completion and the subsequent Art
+poll to retire the former source. Native settlement alone does not establish that
+the presentation owner has processed that completion. The same bounded wait,
+stale-source assertions, retained-prefix checks and independent native readbacks
+still apply; a timeout remains a failed functional requirement.
 
 `test_art_workflow_mode_comparison.gd` starts each mode from byte-identical native
 materials and the same admitted three-stage Relay Nine proposal. Its measured
