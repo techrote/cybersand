@@ -1,0 +1,49 @@
+name: Auxiliary material documentation corpus review
+
+on:
+  push:
+    branches:
+      - fix/material-convergence-002-docs-corpus
+    paths:
+      - docs/reference/retrieval-corpus.json
+      - tools/material_convergence/docs_corpus_review.py
+      - .github/workflows/material-docs-corpus-review.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: material-docs-corpus-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: workspace/source
+    steps:
+      - name: Check out pinned companion workspace documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          path: workspace
+      - name: Check out exact auxiliary source and audited history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: workspace/source
+          fetch-depth: 0
+      - name: Validate unchanged documentation and retrieval with refusal controls
+        timeout-minutes: 15
+        run: python3 tools/material_convergence/docs_corpus_review.py
+      - name: Retain exact source, complete reports and process custody
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-docs-corpus-${{ github.run_id }}-${{ github.run_attempt }}
+          path: workspace/source/build/material-docs-corpus-review/
+          if-no-files-found: error
+          retention-days: 90
