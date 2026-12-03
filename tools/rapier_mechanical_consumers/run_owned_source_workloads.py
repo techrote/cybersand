@@ -16,6 +16,9 @@ import native_runtime
 import run_candidate_adversarial as admission
 import run_coupled_matrix as matrix
 import run_owned_comparison as original
+import application_cases
+import qualify_application as application
+import run_core_regression as core
 
 MANIFEST = "tools/rapier_production/workload_matrix.json"
 
@@ -34,6 +37,7 @@ def main():
     parser.add_argument("--cases", nargs="+")
     parser.add_argument("--repetitions", type=int, choices=range(2, 9), default=4)
     parser.add_argument("--wall-budget", type=float, default=2400)
+    parser.add_argument("--regression", action="store_true", help="Replay unchanged focused production fixtures on both sources before timing")
     args = parser.parse_args()
     root, output, engine = args.target_root.resolve(), args.output.resolve(), args.godot.resolve()
     admission.require(not output.exists(), "Choose a fresh output; retain adverse evidence")
@@ -57,7 +61,10 @@ def main():
                       "Reference native build tooling differs")
     apparatus = matrix.apparatus_identity(ROOT)
     for relative in (Path(__file__).relative_to(ROOT).as_posix(), "tools/rapier_production/run_owned_comparison.py",
-                     "tools/rapier_production/inspect_hosted_campaigns.py"):
+                     "tools/rapier_production/inspect_hosted_campaigns.py",
+                     "tools/rapier_mechanical_consumers/run_core_regression.py",
+                     "tools/rapier_production/application_cases.py", "tools/rapier_production/qualify_application.py",
+                     "tools/rapier_synthesis/qualify.py"):
         raw = (ROOT / relative).read_bytes()
         admission.require(raw == admission.blob(ROOT, apparatus["head"], relative), "Uncommitted comparison apparatus")
         apparatus["source_sha256"][relative] = admission.sha(raw)
@@ -72,6 +79,9 @@ def main():
     profiles = [dict(dict(manifest["defaults"], **case), workers=workers)
                 for workers in args.workers for case in manifest["cases"] if args.cases is None or case["id"] in args.cases]
     output.mkdir(parents=True)
+    regression_plan = [row for row in application.CASES if row[0] in core.LABELS] if args.regression else []
+    admission.require(not args.regression or {row[0] for row in regression_plan} == core.LABELS,
+                      "Original focused correctness registry changed")
     report = {"schema": "cybersand.mechanical-005.owned-source-workloads.v1", "complete": False, "ok": False,
               "sources": {name: {"head": source, "tree": admission.git(root, "rev-parse", source + "^{tree}")}
                           for name, source in zip(original.NAMES, sources)},
@@ -79,6 +89,7 @@ def main():
               "engine_sha256": admission.digest(engine), "backend": {key: value for key, value in backend.items() if key != "library"},
               "native": {key: value for key, value in native.items() if key != "library"},
               "profiles": profiles, "repetitions": args.repetitions, "rows": [], "pairs": {},
+              "regression_plan": regression_plan, "regression_rows": [],
               "original_complete_population": args.cases is None, "expected_processes": len(profiles) * 2 * args.repetitions,
               "ordering": "interleaved ABBA", "host_before": matrix.host_context(), "host_contention_controlled": False,
               "physical_owner_acceptance": False, "performance_equivalence_claim": False, "disposition": "Draft/HOLD",
@@ -101,6 +112,25 @@ def main():
                 admission.require(process.returncode == 0 and "ERROR:" not in (output / (name + "-import.log")).read_text(errors="replace"),
                                   "Comparison application import failed")
             report["staging"] = inventories
+            unrelated = output / "unrelated-working-directory"
+            unrelated.mkdir()
+            for name in original.NAMES:
+                directory = output / ("regression-" + name)
+                directory.mkdir()
+                base = [str(engine), "--headless", "--audio-driver", "Dummy", "--path", str(stages[name] / "godot")]
+                for label, entry, marker, owned in regression_plan:
+                    row = application.qualify.execute(label, base + application_cases.arguments(entry, owned),
+                                                      directory, 240, marker, cwd=unrelated)
+                    if marker and row["status"] == "pass":
+                        terminal = application.qualify.terminal_report((directory / (label + ".log")).read_text(errors="replace"), marker)
+                        admission.require(terminal.get("failures", []) == [], "Original correctness predicate failed")
+                        row["terminal_report"] = terminal
+                    row.update(configuration=name, fixture_sha256=admission.digest(stages[name] / application_cases.source_path(entry)))
+                    report["regression_rows"].append(row)
+                    matrix.write(summary, report)
+                    print("regression", name, label, row["status"], flush=True)
+            admission.require(all(row["status"] == "pass" for row in report["regression_rows"]),
+                              "Original correctness regression failed before timing")
             for block, name, profile, repeat in matrix.schedule(profiles, original.NAMES, args.repetitions, "interleaved"):
                 remaining = deadline - time.monotonic()
                 admission.require(remaining > 1, "Owner source comparison exhausted wall budget")
@@ -114,7 +144,8 @@ def main():
                 print(name, row["profile_key"], repeat, row["status"], flush=True)
             report["source_drift"] = {name: matrix.project_inventory(stages[name]) != inventories[name] for name in original.NAMES}
             report["pairs"] = original.compare(report["rows"], profiles, args.repetitions)
-            report["complete"] = len(report["rows"]) == report["expected_processes"] and not any(report["source_drift"].values())
+            report["complete"] = (len(report["rows"]) == report["expected_processes"]
+                and len(report["regression_rows"]) == 2 * len(regression_plan) and not any(report["source_drift"].values()))
             report["ok"] = report["complete"] and all(pair["timing_comparable"] for pair in report["pairs"].values())
             comparable = {key: pair["semantic_throughput_ratio"] for key, pair in report["pairs"].items() if pair["timing_comparable"]}
             if comparable:
