@@ -2140,19 +2140,59 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
 
 // ---------------------------------------------------------------- hashing
 
+namespace {
+// The code's own initial value (not the textbook FNV-1a offset basis).
+constexpr std::uint64_t kPhysicalStateHashInitial = 1469598103934665603ULL;
+
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
+std::atomic<std::uint64_t> g_physical_state_hash_oracle_checks{0};
+#endif
+} // namespace
+
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
+std::uint64_t physical_state_hash_oracle_checks() noexcept {
+    return g_physical_state_hash_oracle_checks.load(std::memory_order_relaxed);
+}
+#endif
+
+std::uint64_t World::physical_state_hash_oracle(std::optional<LiquidStateProjection> projection) const {
+    return physical_state_hash_impl(kPhysicalStateHashInitial, projection);
+}
+
 std::uint64_t World::physical_state_hash() const {
-    return physical_state_hash_impl(std::nullopt);
+    const auto hash = physical_state_hash_impl(ZeroRunFnv1a{kPhysicalStateHashInitial}, std::nullopt);
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
+    // Test builds: every production evaluation is compared with the oracle.
+    if (hash != physical_state_hash_oracle(std::nullopt)) {
+        std::fprintf(stderr, "physical_state_hash differs from the per-byte oracle\n");
+        std::abort();
+    }
+    g_physical_state_hash_oracle_checks.fetch_add(1U, std::memory_order_relaxed);
+#endif
+    return hash;
 }
 
 std::uint64_t World::liquid_comparison_hash(LiquidStateProjection projection) const {
     if (liquid_state_projection_domain(projection).empty())
         throw std::invalid_argument("unknown liquid state projection");
-    return physical_state_hash_impl(projection);
+    const auto hash = physical_state_hash_impl(ZeroRunFnv1a{kPhysicalStateHashInitial}, projection);
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
+    if (hash != physical_state_hash_oracle(projection)) {
+        std::fprintf(stderr, "liquid_comparison_hash differs from the per-byte oracle\n");
+        std::abort();
+    }
+    g_physical_state_hash_oracle_checks.fetch_add(1U, std::memory_order_relaxed);
+#endif
+    return hash;
 }
 
-std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjection> projection) const {
+// One canonical stream, two exact evaluations: Sink is std::uint64_t (serial
+// per-byte FNV-1a, the oracle) or ZeroRunFnv1a (zero bytes batched). The bytes,
+// their order and every conditional contribution are identical for both.
+template <class Sink>
+std::uint64_t World::physical_state_hash_impl(Sink hash, std::optional<LiquidStateProjection> projection) const {
+    constexpr bool kZeroRuns = std::is_same_v<Sink, ZeroRunFnv1a>;
     const bool quiescent = projection == LiquidStateProjection::QuiescentPhysicalContentV1;
-    std::uint64_t hash = 1469598103934665603ULL;
     if (projection) {
         for (const char c : liquid_state_projection_domain(*projection))
             hash_byte(hash, static_cast<std::uint8_t>(c));
@@ -2167,7 +2207,7 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
         for (const auto value : material_audition_->viscosity) hash_integer(hash, value);
         for (const auto value : material_audition_->probability_threshold) hash_integer(hash, value);
     }
-    QuantityHashWriter quantity_hash{hash};
+    QuantityHashWriter<Sink> quantity_hash{hash};
     if (quiescent) {
         // Keep the original construction binding, baseline and exact present
         // populations/quantity. Exclude only cumulative source/sink counters.
@@ -2303,6 +2343,13 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
             for (const auto value : wave.dry_reset) hash_integer(hash, static_cast<std::uint8_t>(value));
             for (const auto value : wave.dry) hash_integer(hash, value);
             for (std::size_t i = 0; i < wave.flux.size(); ++i) {
+                if constexpr (kZeroRuns) {
+                    // Exact: an all-zero Wave cell writes 4 + 4 + 1 zero bytes.
+                    if (wave.flux[i] == 0 && wave.weight[i] == 0 && wave.meta[i] == 0U) {
+                        hash.zeros(sizeof(wave.flux[i]) + sizeof(wave.weight[i]) + sizeof(wave.meta[i]));
+                        continue;
+                    }
+                }
                 hash_integer(hash, wave.flux[i]);
                 hash_integer(hash, wave.weight[i]);
                 hash_integer(hash, wave.meta[i]);
@@ -2430,7 +2477,7 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
         }
         hash_integer(hash, wave_->round);
     }
-    return hash;
+    return hash_value(hash);
 }
 
 // ---------------------------------------------------------------- persistence
@@ -2863,6 +2910,9 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             any_active = any_active || block.active;
         }
         chunk.active = any_active;
+        // The wake summary is derived, never serialized. Force the first
+        // post-restore metadata pass to rebuild it from authoritative deadlines.
+        chunk.earliest_interaction_tick = 1;
         chunk.quiet_ticks = any_active ? 0U : w.config_.sleep_after_quiet_ticks;
         std::size_t non_empty = 0;
         for (auto& cell : chunk.cells) {

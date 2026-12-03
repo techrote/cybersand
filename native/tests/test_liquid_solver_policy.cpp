@@ -8,6 +8,7 @@
 #include <array>
 #include <algorithm>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <fstream>
 #include <iterator>
@@ -242,6 +243,58 @@ void test_liquid_policy_sha256_known_answers() {
     require(Sha256::hex(incremental.finish()) ==
                 "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",
             "SHA-256 one million a");
+    // Every length across block boundaries, split at every chunking, must match
+    // the portable compression whether or not x86 SHA extensions are used.
+    std::vector<std::uint8_t> bytes(1100U);
+    std::uint32_t seed = 0x9e3779b9U;
+    for (auto& byte : bytes) { seed = seed * 1664525U + 1013904223U; byte = static_cast<std::uint8_t>(seed >> 24U); }
+    for (std::size_t length = 0; length <= bytes.size(); ++length) {
+        const std::span<const std::uint8_t> view{bytes.data(), length};
+        const auto portable = Sha256::portable_of(view);
+        require(Sha256::of(view) == portable, "SHA-256 accelerated whole-message digest matches portable");
+        for (const std::size_t step : {1U, 3U, 7U, 63U, 64U, 65U, 129U}) {
+            Sha256 split;
+            for (std::size_t at = 0; at < length; at += step)
+                split.update(view.subspan(at, std::min(step, length - at)));
+            require(split.finish() == portable, "SHA-256 split update digest matches portable");
+        }
+    }
+    // Empty spans, including null-backed ones, are no-ops in every buffer state.
+    for (const std::size_t prefix : {0U, 1U, 37U, 63U, 64U, 65U}) {
+        const std::span<const std::uint8_t> view{bytes.data(), prefix + 100U};
+        Sha256 hash;
+        hash.update(std::span<const std::uint8_t>{});
+        hash.update(view.first(prefix));
+        hash.update(std::span<const std::uint8_t>{static_cast<const std::uint8_t*>(nullptr), 0U});
+        hash.update(view.subspan(prefix, 0U));
+        hash.update(view.subspan(prefix));
+        hash.update(std::span<const std::uint8_t>{});
+        require(hash.finish() == Sha256::portable_of(view), "SHA-256 empty or null span changed the digest");
+    }
+    require(Sha256::of(std::span<const std::uint8_t>{static_cast<const std::uint8_t*>(nullptr), 0U}) == Sha256::of({}),
+            "SHA-256 null empty message differs from the empty digest");
+    // Qualification record: which compression Sha256::of actually executes in
+    // this process. portable_of always runs the portable compression, so on a
+    // SHA-extension CPU the comparisons below are accelerated-vs-portable; on
+    // other CPUs they qualify only the portable fallback.
+    std::printf("[info] SHA-256 compression: %s\n",
+                Sha256::hardware_accelerated() ? "x86_sha_extensions (dual-path parity)" : "portable (fallback only)");
+    std::vector<std::uint8_t> large(9U * 1024U * 1024U + 37U);
+    for (auto& byte : large) { seed = seed * 1664525U + 1013904223U; byte = static_cast<std::uint8_t>(seed >> 24U); }
+    require(Sha256::of(large) == Sha256::portable_of(large), "SHA-256 9 MiB accelerated digest matches portable");
+    for (int trial = 0; trial < 64; ++trial) {
+        seed = seed * 1664525U + 1013904223U;
+        const auto length = static_cast<std::size_t>(seed % 200000U);
+        const std::span<const std::uint8_t> view{large.data() + trial * 97, length};
+        Sha256 split;
+        for (std::size_t at = 0; at < length;) {
+            seed = seed * 1664525U + 1013904223U;
+            const auto step = std::min<std::size_t>(length - at, 1U + (seed >> 8U) % 4096U);
+            split.update(view.subspan(at, step));
+            at += step;
+        }
+        require(split.finish() == Sha256::portable_of(view), "SHA-256 random split accelerated digest matches portable");
+    }
 }
 
 void test_liquid_policy_identity_matches_source() {

@@ -130,8 +130,9 @@ template<class Reader> QuantityLedgerSnapshot quantity_read(Reader& in) {
     return value;
 }
 
+template <class Sink>
 struct QuantityHashWriter {
-    std::uint64_t& hash;
+    Sink& hash;
     template<class Integer> void put(Integer value) { hash_integer(hash, value); }
 };
 
