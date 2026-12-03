@@ -1,0 +1,69 @@
+{
+  "scope": "Independent local Python/source review; actual PowerShell extraction/launch remains hosted",
+  "requested_source": "0f6e8f10",
+  "corrected_worktree_head": "4e45089ee0882cea2610129d66fbb893ff4d8b3e",
+  "corrected_files_sha256": {
+    "tools/mainline_convergence/verify_windows_results.py": "17c0af3f1194e6211df8b07a6f8a6d4d0d7c2e1ed99935ad4b0efac2bc6266b4",
+    "tools/mainline_convergence/test_windows_benchmark.py": "fbd6bf4a449f1cd02a79d5d3f5de751c1550cc2ce41f438887e73cf91691b475"
+  },
+  "unit_tests_passed": 8,
+  "independent_negative_controls": [
+    {
+      "case": "missing process_cpu_seconds",
+      "rejected": true,
+      "reason": "Missing or invalid observed metric: process_cpu_seconds"
+    },
+    {
+      "case": "missing rss_mb",
+      "rejected": true,
+      "reason": "Missing or invalid observed metric: rss_mb"
+    },
+    {
+      "case": "missing ticks_per_s",
+      "rejected": true,
+      "reason": "Missing or invalid observed metric: ticks_per_s"
+    },
+    {
+      "case": "incorrect lifecycle side",
+      "rejected": true,
+      "reason": "Observed lifecycle scope or memory availability differs"
+    },
+    {
+      "case": "incorrect lifecycle workers",
+      "rejected": true,
+      "reason": "Observed lifecycle scope or memory availability differs"
+    },
+    {
+      "case": "incorrect lifecycle temperature",
+      "rejected": true,
+      "reason": "Observed lifecycle scope or memory availability differs"
+    },
+    {
+      "case": "incorrect lifecycle active_island",
+      "rejected": true,
+      "reason": "Observed lifecycle scope or memory availability differs"
+    },
+    {
+      "case": "incorrect lifecycle rss_available",
+      "rejected": true,
+      "reason": "Observed lifecycle scope or memory availability differs"
+    },
+    {
+      "case": "incorrect lifecycle rss_live_bytes",
+      "rejected": true,
+      "reason": "Missing or invalid observed metric: rss_live_bytes"
+    },
+    {
+      "case": "completion without smoke measurements",
+      "rejected": true,
+      "reason": "Incomplete or reordered extracted-launcher measurements"
+    }
+  ],
+  "all_rejected": true,
+  "corrected_files_were_uncommitted_at_review": true,
+  "original_counterexamples": {
+    "wrong_lifecycle_scope_accepted": 72,
+    "timing_missing_cpu_memory_throughput_accepted": 138,
+    "smoke_measurements_not_inspected": true
+  }
+}
