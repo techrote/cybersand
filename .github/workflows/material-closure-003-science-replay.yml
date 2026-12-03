@@ -1,0 +1,99 @@
+name: Material closure 003 frozen-source mandatory native supplements
+on:
+  push:
+    branches: [work/material-closure-003-scientific-replay]
+    paths:
+      - 'tools/material_convergence/scientific_replay_request.json'
+permissions:
+  contents: read
+concurrency:
+  group: material-closure-003-native-supplements-${{ github.sha }}
+  cancel-in-progress: false
+
+# An auxiliary observer branch builds the explicit frozen principal source.
+# No production source, original gate, budget, admission record or runtime ref
+# is changed. The largest literal job is functional evidence, never timing.
+jobs:
+  monumental:
+    name: Original four woody specimens and complete Megatransect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check policy and frozen observer controls
+        run: |
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 -m unittest discover -s tools/material_convergence -p test_scientific_replay.py -v > evidence/observer-controls.log 2>&1
+      - name: Execute original long-horizon monumental populations
+        run: |
+          python3 tools/material_convergence/scientific_replay.py --phase monumental --candidate-ref 58186571629d0eba0cd9616b14b04b60921c77a5 --request tools/material_convergence/scientific_replay_request.json --output evidence/monumental
+      - name: Retain complete source build execution and literal evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-closure-003-monumental-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  residency:
+    name: Original 112 repeated World lifetimes and process residency
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check policy and frozen observer controls
+        run: |
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 -m unittest discover -s tools/material_convergence -p test_scientific_replay.py -v > evidence/observer-controls.log 2>&1
+      - name: Execute both original residency cohorts in ABBA order
+        run: |
+          python3 tools/material_convergence/scientific_replay.py --phase residency --candidate-ref 58186571629d0eba0cd9616b14b04b60921c77a5 --request tools/material_convergence/scientific_replay_request.json --output evidence/residency
+      - name: Retain complete process memory source build and execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-closure-003-residency-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  largest:
+    name: Original 32768-tick largest literal state and supported Restore
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check policy and frozen observer controls
+        run: |
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 -m unittest discover -s tools/material_convergence -p test_scientific_replay.py -v > evidence/observer-controls.log 2>&1
+      - name: Execute both original full-window functional controls
+        run: |
+          python3 tools/material_convergence/scientific_replay.py --phase largest --candidate-ref 58186571629d0eba0cd9616b14b04b60921c77a5 --request tools/material_convergence/scientific_replay_request.json --output evidence/largest
+      - name: Retain complete raw literal source build and process evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-closure-003-largest-functional-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
