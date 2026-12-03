@@ -203,8 +203,31 @@ jobs:
         working-directory: packaging-source
         run: |
           git lfs install --local
-          git lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
-          if ($LASTEXITCODE -ne 0) { throw 'Packaging runtime acquisition failed' }
+          @'
+          import hashlib, os, re, shutil, subprocess
+          from pathlib import Path
+          source = Path(os.environ['GITHUB_WORKSPACE']) / 'candidate'
+          expected = os.environ['GITHUB_SHA']
+          for root in (Path.cwd(), source):
+              if subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip() != expected:
+                  raise SystemExit('Packaging/source checkout identity differs')
+          for path in ('godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll',
+                       'godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll',
+                       'godot/tools/gentek_reciprocal.exe'):
+              pointer = subprocess.check_output(['git', 'show', 'HEAD:' + path])
+              previous = subprocess.check_output(['git', '-C', str(source), 'show', 'HEAD:' + path])
+              match = re.fullmatch(rb'version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n', pointer)
+              payload = source / path
+              if pointer != previous or not match or payload.stat().st_size != int(match[2]):
+                  raise SystemExit('Previously qualified packaging input differs: ' + path)
+              with payload.open('rb') as stream:
+                  digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+              if digest != match[1].decode():
+                  raise SystemExit('Previously qualified packaging bytes differ: ' + path)
+              shutil.copyfile(payload, Path(path))
+              print('PACKAGING_SAME_BYTES', path, digest, payload.stat().st_size)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { throw 'Verified packaging input reuse failed' }
           $notices = Join-Path $env:RUNNER_TEMP 'workflow-notices'
           New-Item -ItemType Directory -Force $notices | Out-Null
           foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
@@ -251,7 +274,7 @@ jobs:
 
   extracted-windows:
     name: Independent extracted Windows execution
-    needs: [linux-source, windows-source]
+    needs: [windows-source]
     if: ${{ always() && needs.windows-source.result == 'success' }}
     runs-on: windows-2022
     timeout-minutes: 360
