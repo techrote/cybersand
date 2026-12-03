@@ -42,22 +42,29 @@ directories, negative sparse outliers, paused owner edits, excluded-region
 deadlines, Wave writes and multiple wraps. A predecessor pass cannot qualify the
 new join.
 
-## Bulk installation and botanical invalidation
+## Deferred bulk installation and botanical invalidation
 
-The reviewed foundation bulk candidate proposal preserves each canonical tuple's
-material write, dirty/activity publication and immediate neighborhood wake, then
-performs its temperature mutation and wake in the original order. In #876,
-`wake_cell_neighborhood` already invalidates certificates within the botanical
-read radius. Its worker-effect merge invalidates the complete published mutation
-bounds at the owner barrier. Preserving those shared hooks allows the new private
-candidate installer to participate without a separate botanical writer.
+The mission evaluated a private bulk candidate installer, then excluded it from
+the selected foundation because extracting the shared writer changed live writer
+code generation and the reactive measurements did not establish performance
+parity. The selected capture-only source retains the union's scalar installation,
+`World` layout and native mutation implementation byte for byte. The bulk
+prototype's exactness evidence remains research evidence, not a production
+adoption claim.
 
-Future general-purpose bulk writers must publish every actual mutation bound,
-including thermal-only Empty cells, and retain the barrier before certificates
-can be reused. Grouping all material writes before wake publication would need a
-new proof; this mission's candidate deliberately keeps per-tuple publication.
-The candidate-only optimization is not authorization to bypass live-world
-material validation, retained fingerprints, receipt checks or final commit guards.
+In #876, `wake_cell_neighborhood` already invalidates certificates within the
+botanical read radius. Its worker-effect merge invalidates the complete published
+mutation bounds at the owner barrier. A later bulk writer must preserve both
+hooks, every canonical tuple's immediate material/thermal publication order, and
+the barrier before certificates can be reused. Thermal-only Empty cells count as
+mutations. Grouping all material writes before wake publication needs a new proof.
+
+If a later integration extracts a shared mutation core, place any new mutation
+watch or certificate hook inside that common core. A hook added only to the
+scalar wrapper would be bypassed by a private bulk entry. The same rule applies
+to the ObjectShard ownership watches identified by the principal's independent
+interface review. Such an optimization cannot bypass live material validation,
+retained fingerprints, receipt checks or final commit guards.
 
 #876's packed certificate storage is derived and demand allocated, with a byte
 fallback for geometries lacking exclusive packed-byte ownership. Allocation
