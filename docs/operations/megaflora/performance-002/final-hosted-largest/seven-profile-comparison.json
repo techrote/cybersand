@@ -23,6 +23,14 @@
         "rest_nonwrap": 7.5547880879773945
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-forest2048-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
+      },
       "workers": 1
     },
     {
@@ -43,6 +51,14 @@
         "rest_nonwrap": 7.946454279246844
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-forest2048-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
+      },
       "workers": 2
     },
     {
@@ -63,6 +79,14 @@
         "rest_nonwrap": 6.222935456093607
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-forest2048-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
+      },
       "workers": 4
     },
     {
@@ -83,6 +107,14 @@
         "rest_nonwrap": 7.728299776466433
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-forest2048-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
+      },
       "workers": 6
     },
     {
@@ -103,6 +135,14 @@
         "rest_nonwrap": 5.119311114755791
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-first-matched-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
       "workers": 1
     },
     {
@@ -123,6 +163,14 @@
         "rest_nonwrap": 5.172837800296314
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-first-matched-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
       "workers": 2
     },
     {
@@ -143,6 +191,14 @@
         "rest_nonwrap": 5.0923686424248995
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-first-matched-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
       "workers": 4
     },
     {
@@ -163,6 +219,14 @@
         "rest_nonwrap": 5.458435817865909
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-first-matched-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
       "workers": 6
     },
     {
@@ -183,6 +247,14 @@
         "rest_nonwrap": null
       },
       "source_review": "/tmp/cybersand-mrc002/final-largest-review/independent-review.json",
+      "source_review_public": {
+        "decoded_sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "ace58421f6f68e32224edc2332d6d8ed3392c24669d1f0ff24fbfb7ec5e82ec1"
+      },
       "workers": 1
     },
     {
@@ -203,6 +275,14 @@
         "rest_nonwrap": null
       },
       "source_review": "/tmp/cybersand-mrc002/final-largest-review/independent-review.json",
+      "source_review_public": {
+        "decoded_sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "ace58421f6f68e32224edc2332d6d8ed3392c24669d1f0ff24fbfb7ec5e82ec1"
+      },
       "workers": 2
     },
     {
@@ -223,6 +303,14 @@
         "rest_nonwrap": null
       },
       "source_review": "/tmp/cybersand-mrc002/final-largest-review/independent-review.json",
+      "source_review_public": {
+        "decoded_sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "ace58421f6f68e32224edc2332d6d8ed3392c24669d1f0ff24fbfb7ec5e82ec1"
+      },
       "workers": 4
     },
     {
@@ -243,6 +331,14 @@
         "rest_nonwrap": null
       },
       "source_review": "/tmp/cybersand-mrc002/final-largest-review/independent-review.json",
+      "source_review_public": {
+        "decoded_sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "ace58421f6f68e32224edc2332d6d8ed3392c24669d1f0ff24fbfb7ec5e82ec1"
+      },
       "workers": 6
     },
     {
@@ -263,6 +359,14 @@
         "rest_nonwrap": 4.772079572590466
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-first-matched-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
       "workers": 1
     },
     {
@@ -283,6 +387,14 @@
         "rest_nonwrap": 4.75556093440468
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-first-matched-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
       "workers": 2
     },
     {
@@ -303,6 +415,14 @@
         "rest_nonwrap": 4.617399880899885
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-first-matched-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
       "workers": 4
     },
     {
@@ -323,6 +443,14 @@
         "rest_nonwrap": 4.509307614466174
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-first-matched-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
       "workers": 6
     },
     {
@@ -343,6 +471,14 @@
         "rest_nonwrap": 3.2671144984391995
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-cut-fungi8192-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
       "workers": 1
     },
     {
@@ -363,6 +499,14 @@
         "rest_nonwrap": 3.2872440732933628
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-cut-fungi8192-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
       "workers": 2
     },
     {
@@ -383,6 +527,14 @@
         "rest_nonwrap": 2.622890277935881
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-cut-fungi8192-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
       "workers": 4
     },
     {
@@ -403,6 +555,14 @@
         "rest_nonwrap": 3.1366230261996293
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-cut-fungi8192-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
       "workers": 6
     },
     {
@@ -423,6 +583,14 @@
         "rest_nonwrap": 3.5822415759186157
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-monument-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "3ccf6b77d04b2a29f42ec4bb40b17bd8f56e52951e51ac3b11620ee3b6cd4bcd",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
+      },
       "workers": 1
     },
     {
@@ -443,6 +611,14 @@
         "rest_nonwrap": 3.6731279040111997
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-monument-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "3ccf6b77d04b2a29f42ec4bb40b17bd8f56e52951e51ac3b11620ee3b6cd4bcd",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
+      },
       "workers": 2
     },
     {
@@ -463,6 +639,14 @@
         "rest_nonwrap": 3.595399049734219
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-monument-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "3ccf6b77d04b2a29f42ec4bb40b17bd8f56e52951e51ac3b11620ee3b6cd4bcd",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
+      },
       "workers": 4
     },
     {
@@ -483,6 +667,14 @@
         "rest_nonwrap": 3.6216385240124787
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-monument-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "3ccf6b77d04b2a29f42ec4bb40b17bd8f56e52951e51ac3b11620ee3b6cd4bcd",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
+      },
       "workers": 6
     },
     {
@@ -503,6 +695,14 @@
         "rest_nonwrap": 4.004623861263487
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-cut-fungi8192-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
       "workers": 1
     },
     {
@@ -523,6 +723,14 @@
         "rest_nonwrap": 4.017762615941468
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-cut-fungi8192-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
       "workers": 2
     },
     {
@@ -543,6 +751,14 @@
         "rest_nonwrap": 4.639847543609578
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-cut-fungi8192-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
       "workers": 4
     },
     {
@@ -563,6 +779,14 @@
         "rest_nonwrap": 3.0760734341874763
       },
       "source_review": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-cut-fungi8192-review.json.gz",
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_encoding": "gzip",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
       "workers": 6
     }
   ],
@@ -570,24 +794,54 @@
   "scope": "Each ratio is from its complete original same-host ABBA window. Incomplete largest controls produce no ratio. This is native semantic timing, not graphical FPS or physical owner acceptance.",
   "source_reviews": [
     {
+      "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
       "path": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-first-matched-review.json.gz",
-      "sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+      "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+      "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+      "sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27",
+      "stored_encoding": "gzip",
+      "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
     },
     {
+      "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
       "path": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-cut-fungi8192-review.json.gz",
-      "sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+      "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+      "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+      "sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53",
+      "stored_encoding": "gzip",
+      "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
     },
     {
+      "decoded_sha256": "3ccf6b77d04b2a29f42ec4bb40b17bd8f56e52951e51ac3b11620ee3b6cd4bcd",
       "path": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-monument-review.json.gz",
-      "sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
+      "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+      "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+      "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+      "sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250",
+      "stored_encoding": "gzip",
+      "stored_sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
     },
     {
+      "decoded_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
       "path": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-forest2048-review.json.gz",
-      "sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
+      "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+      "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+      "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+      "sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5",
+      "stored_encoding": "gzip",
+      "stored_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
     },
     {
+      "decoded_sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6",
       "path": "/tmp/cybersand-mrc002/final-largest-review/independent-review.json",
-      "sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6"
+      "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+      "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+      "repository_path": "docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+      "sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6",
+      "stored_encoding": "gzip",
+      "stored_sha256": "ace58421f6f68e32224edc2332d6d8ed3392c24669d1f0ff24fbfb7ec5e82ec1"
     }
   ]
 }
