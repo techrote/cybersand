@@ -8,6 +8,7 @@
 // headless Godot 4.7 exporter documented in the PF renaissance audit. Body
 // masks are a scripted native-input approximation of barrels, not Rapier.
 //
+// Build the pre-renaissance baseline with -DPF_RENAISSANCE_BASELINE.
 // usage: pf_renaissance_bench SCENE [key=value ...]
 //   SCENE: my-canvas | bench-canvas | stress-canvas | reservoir-lab (data files)
 //          reservoir | dambreak | vessels | deep | rain | rooms (synthetic)
@@ -164,9 +165,14 @@ WorldConfig make_config(const Args& a, int w, int h) {
         cfg.ballistic_water.capacity = 8192;
         cfg.ballistic_water.face_release = true;
     }
+#ifndef PF_RENAISSANCE_BASELINE  // main before the renaissance has no gas-mode fields
     cfg.pressure_gas_cadence = static_cast<std::uint8_t>(a.num("gascad", 1));
     cfg.pressure_gas_atmosphere_cells = static_cast<std::uint32_t>(a.num("atm", 16384));
     cfg.pressure_gas_atmosphere_recheck = static_cast<std::uint8_t>(a.num("recheck", 0));
+#else
+    require(a.num("gascad", 1) == 1 && a.num("atm", 16384) == 16384 && a.num("recheck", 0) == 0,
+            "baseline build has no approximate gas modes");
+#endif
     if (a.kv.count("budget")) cfg.pressure_optimization.head_repair_cell_budget = static_cast<std::uint64_t>(std::stoull(a.get("budget", "0")));
     cfg.pressure_gas_compartment_capacity = static_cast<std::uint16_t>(a.num("c2048", 0) != 0 ? 2048 : 1024);
     const auto variant = a.get("variant", "2");

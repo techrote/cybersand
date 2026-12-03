@@ -335,6 +335,24 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             !pressure_owner_changes)
             throw std::invalid_argument("Retained gas capacity change requires a fresh World");
         config->pressure_gas_compartment_capacity = static_cast<std::uint16_t>(gas_capacity);
+        // PF renaissance G2: experimental approximate gas cadence (1 = exact).
+        if (options.has("pressure_gas_cadence") && options["pressure_gas_cadence"].get_type() != Variant::INT)
+            throw std::invalid_argument("Pressure gas cadence must be a signed integer");
+        const auto gas_cadence = static_cast<std::int64_t>(options.get("pressure_gas_cadence", std::int64_t{1}));
+        if (gas_cadence < 1 || gas_cadence > 16)
+            throw std::invalid_argument("Pressure gas cadence outside 1..16");
+        config->pressure_gas_cadence = static_cast<std::uint8_t>(gas_cadence);
+        for (const char* key : {"pressure_gas_atmosphere_recheck", "pressure_gas_atmosphere_cells"})
+            if (options.has(key) && options[key].get_type() != Variant::INT)
+                throw std::invalid_argument(std::string(key) + " must be a signed integer");
+        const auto recheck = static_cast<std::int64_t>(options.get("pressure_gas_atmosphere_recheck", std::int64_t{0}));
+        if (recheck < 0 || recheck > 64) throw std::invalid_argument("Pressure gas atmosphere recheck outside 0..64");
+        config->pressure_gas_atmosphere_recheck = static_cast<std::uint8_t>(recheck);
+        const auto atmosphere = static_cast<std::int64_t>(options.get("pressure_gas_atmosphere_cells",
+            static_cast<std::int64_t>(cybersand::PressureFlowParameters::kCompartmentVolumeLimit)));
+        if (atmosphere < 256 || atmosphere > cybersand::PressureFlowParameters::kCompartmentVolumeLimit)
+            throw std::invalid_argument("Pressure gas atmosphere threshold outside 256..16384");
+        config->pressure_gas_atmosphere_cells = static_cast<std::uint32_t>(atmosphere);
         config->workbench_parallel_pressure_heads = workbench;
         // Bound the finite reservation, halo, eligible chunks and active task list.
         // Ordinary controlled/demo replacements keep their established limits.
