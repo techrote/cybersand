@@ -6,7 +6,7 @@
   "branch": "maintenance/workbench-session-reliability-001",
   "pr": "https://github.com/techrote/cybersand/pull/879",
   "scope": "Ordinary Workbench application maintenance; runtime and dependency implementations unchanged.",
-  "publication_method": "Connected GitHub API. Shell git push lacked credentials. Each published tree equals its independently attributed local source tree.",
+  "publication_method": "Implementation increments were published through the connected GitHub API after each published tree was checked against its attributed local tree. The final evidence-only handover is newly assembled from retained observations during executor unavailability; it is not a reconstruction of the inaccessible local documentation checkpoint.",
   "initial_publication": [
     {
       "local": "ffe9bd0b194a7ba71fea9f15c0959da647ef12e7",
@@ -106,7 +106,86 @@
       "local": "ac75ffa769767f27ad4f49383a5b4de557edba93",
       "remote": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
       "tree": "cc52bbe0d0ebbc628494ebeef68a20dbbdd5c402"
+    },
+    {
+      "local": "7bb72893dc343d46683bbd8f1bab4e1be40026ef",
+      "remote": "e810b20d31463fd5ddccbd028ce58f961e3d022b",
+      "tree": "c57377b173e2c38b89518752bf3d8b32ab19120a"
+    },
+    {
+      "local": "0539ee185876565d5ef3476c9ad86d720499887a",
+      "remote": "411d5462e65ad395f443a46f2caf1f957a280f61",
+      "tree": "22c8c07f1bf5fc3101ddc3eff67b48b2882dc69d"
+    },
+    {
+      "local": "b97138d5a292e1f44529b1dc0ce080c2d2493d27",
+      "remote": "a462011466bd805dbb202ad2e5855faf535b4ddb",
+      "tree": "a6f72c2ce6d35ff2630179ff6a794617edcc3a39"
+    },
+    {
+      "local": "2390adde99e6d514f3fb189cb522d65b22f0ab25",
+      "remote": "ee3cccc164ea1797b09280102881e0946f214c8f",
+      "tree": "8ad6b65fd7cba1f1db71acb68fa16929abdc34de"
+    },
+    {
+      "local": "ce91cca1febd4f559cdfa271bf857e4f52b178ff",
+      "remote": "1f4ba961d532d859116c69fa98742c4dff53b3df",
+      "tree": "b1216e501bdaf41c862eb6193a5cc68ad19a8a55"
+    },
+    {
+      "local": "67166dbe46ca4f24106f5e107112d42615015296",
+      "remote": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+      "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c"
     }
   ],
-  "execution_identity_rule": "Local runs retain their actual local commit/tree and measured input hashes. Equal published trees are verified publication mappings, not replacement execution identities. Hosted runs use their actual public head."
+  "execution_identity_rule": "Local runs retain their actual local commit/tree and measured input hashes. Equal published trees are verified publication mappings, not replacement execution identities. Hosted runs use their actual public head.",
+  "frozen_application_source": {
+    "commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+    "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+    "run_id": 47009608375,
+    "run_attempt": 1,
+    "scope": "Later documentation commits do not replace this actual hosted execution identity."
+  },
+  "local_documentation_checkpoint": {
+    "commit": "a058f6971f37c8e5a3ccdeb23b3e96afc5a4ed95",
+    "tree": "451b29c5814cef6e3cd032a7926ef31d9eec6ea3",
+    "published": false,
+    "application_and_tool_inputs_equal_frozen_candidate": true,
+    "scope": "18 evidence/documentation files committed locally before executor unavailability; a later newly assembled handover is not this tree."
+  },
+  "executor_unavailability": {
+    "observed_utc": "2026-12-03T01:56:00Z",
+    "timestamp_precision": "approximate first observation",
+    "status": "Executor unavailable; command transport could not resume.",
+    "local_files": "Currently inaccessible; no assumption of deletion.",
+    "published_source_affected": false,
+    "hosted_workflow_affected": false
+  },
+  "latest_original_campaign": {
+    "run": 47009608375,
+    "attempt": 1,
+    "source": {
+      "commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+      "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+      "pull_request": 879
+    },
+    "linux": "45/45 natural zero; 2262 checks/0 failures",
+    "windows": "44/45 natural zero; 2231 checks/1 failure",
+    "delivery": "Skipped; no session evaluator"
+  },
+  "selected_windows_evidence_recovery": {
+    "export_run": 47021335601,
+    "source_commit": "5a9a32f2c874e2c9753c52a705a0c86377d26a59",
+    "application_executions": 0,
+    "archive_sha256": "464cf5cd3dbc49841d30aca68a02135691ac6c501ab019c49ccffda7b4d46216",
+    "members": 21,
+    "bytes": 1336684,
+    "readers": [
+      "Principal",
+      "Specialist A",
+      "Specialist B",
+      "Specialist C"
+    ],
+    "full_local_archive_download_during_outage": false
+  }
 }

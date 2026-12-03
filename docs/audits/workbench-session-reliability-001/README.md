@@ -10,53 +10,96 @@ related-documents: [../../operations/workbench-session-reliability.md]
 
 # WORKBENCH-SESSION-RELIABILITY-001
 
-**Draft/HOLD; implementation and qualification in progress.** This independent
-maintenance candidate begins at accepted main
-`7b991938a2b66e3d82e062873eac654eada02282`. It follows the final, ordinary-session
-mandate: application controls, supported lifecycle callbacks, pending user
-operations, settings, functional regression and portable evaluation. It does
-not investigate or claim correction of historical runtime faults.
+**Draft/HOLD.** This maintenance candidate starts at accepted main
+`7b991938a2b66e3d82e062873eac654eada02282`. Its frozen application source is
+`2d12b471d28ef473c22a791f070fa128dd3f0316`.
+It improves ordinary Workbench controls, pending user operations and session
+settings. It does not investigate historical runtime faults.
 
-## Reviewable corrections
+## Implemented corrections
 
-| Increment | Demonstrated deficiency and intended behaviour | Evidence |
-|---|---|---|
-| Launcher and return | Menu left stale feature selection while F2 cleared it; both now delegate to the existing navigation authority. Refused and duplicate transitions remain coherent. | [A implementation and results](session-navigation.md), [machine-readable results](session-navigation-results.json) |
-| Installed-scene status | Water completion guidance was overwritten by generic flyer guidance; retain it after normal panel refresh. | Same A comparison, original fixture retained |
-| Worker preference | Saved requests 17–32 were displayed as 16 and invalid JSON values were inconsistently coerced. One strict bounded reader and the existing file transaction preserve the current worker and saved data. | [Principal local results](preferences-local.json) |
-| Advanced controls | Existing FPS, physics, material publication and Pixel pacing values above 240 were clipped in the UI. Choose control ranges before assignment and restore the range with an advanced entry baseline. | Focused preference regression; cumulative final-source run pending |
-| Engine Lab request ownership | A stopped trace's old timeout could finish a newer trace early. One scene-owned Timer and request identity now bound completion to the current session; Cancel, Pause and replacement have explicit outcomes. | [B review](specialist-b-review.md), [B original comparisons](specialist-b-results.json) |
-| Session settings | Temporary FPS, physics and VSync overrides survived return to the launcher. Restore the observed entry settings on session exit; Hide retains the active session. | Same B fixtures, including an actual native Workbench return and reopening |
-| Refused instance choice | A busy Reset/Restore refused selection but left OptionButton displaying the unadmitted choice. Restore the visible admitted choice and permit retry after acknowledgement. | [A unchanged two-arm regression](instance-selection-follow-on.md), [C cumulative execution](C/instance-selection-linux-qualification.json) |
-| Action feedback | Periodic counters erased Save/refusal/restoration outcomes. Keep one latest action result beside live counters. | [Principal original comparison](feedback-local.json); same117 assertions, four original failures and zero corrected failures |
+| Area | Resulting application behavior |
+| --- | --- |
+| Navigation | Menu and F2 share the existing return authority; refused or duplicate transitions preserve a coherent current selection. |
+| Installed environment status | Water completion guidance survives the ordinary panel refresh. |
+| Worker preferences | One bounded strict reader accepts whole requests 0–32; the existing verified file transaction preserves prior saved data on refusal. Saving does not resize the active worker. |
+| Advanced controls | Saved worker values 17–32 and existing advanced rate values display accurately, including Restore baseline. |
+| Pending Engine Lab requests | A child Timer and request identity bind completion to one capture. Stop, Cancel, Pause and session changes retire obsolete requests. |
+| Session experiments | Exit restores the observed entry frame-rate cap, physics rate and VSync. Hide retains the active session. |
+| Instance selection | Refused selection during pending Reset/Restore restores the visible admitted value; retry remains available after acknowledgement. |
+| Action feedback | One latest result remains visible beside live counters; a successful texture retry replaces an obsolete refusal. |
 
-The [application session assessment](application-session-review.md) maps these
-changes to the existing application owners and records the retained replacement,
-Save/Reopen, preview and cancellation contracts.
+The [application assessment](application-session-review.md) and
+[canonical guide](../../operations/workbench-session-reliability.md) describe
+ownership and retained behavior. Native simulation laws, material identities,
+eight-byte storage, persistence formats, renderer defaults and selected
+mechanical architecture are unchanged.
 
-## Qualification custody
+## Actual evidence
 
-The [C runner record](C/README.md) describes the bounded S01–S10 supplement to
-the existing complete regression suite. Fixed repetitions use isolated profiles;
-Save/Reopen uses separate processes. Source/runtime hashes, unchanged inputs,
-complete functional footers, original logs and natural process outcomes remain
-required. A successful assertion footer alone is insufficient.
+The [qualification register](qualification-register.json) records actual
+cohorts, source/runtime identities, failures, omissions and package status.
+Its completed Linux graphical matrix has 45 natural zero exits and 2,262 checks,
+with three required Engine Lab images. The Windows matrix executed 45 phases:
+44 natural zero exits and one natural exit 1, with 2,231 observed checks and one
+failure. Native-session repeat 2 failed initial Workbench readiness after three
+checks; later capture checks were not reached. Its individual readiness operands
+were absent. The 90-second internal wait and 1,200-second outer watchdog are
+distinct; the outer watchdog was not reached.
 
-Initial specialist results qualify their recorded application source only.
-The principal cumulative implementation, hosted Windows, graphical execution and
-actual portable archive still require their own retained receipts. All attempts,
-including an independent cumulative import that exited `-9` before any fixture,
-remain visible. Host resource pressure is a hypothesis for that incomplete
-attempt, not an established cause or an application pass.
+The separate recovered ce91 local matrix
+has 15 natural zero exits and 733 checks. They retain their distinct identities.
 
-No native or dependency source has changed. Retained binaries must match their
-declared source-input hashes before use. A passing scoped session matrix does
-not replace the repository's mandatory complete admission suites.
+The earlier a148 hosted attempt remains a failed Linux campaign: 43/45 natural
+zero exits with two compound Pause-assertion failures. Its Windows arm completed
+45/45. Missing old operand observations prevent retrospective assignment of
+those failures to a specific condition.
 
-## Delivery status
+The [principal handover](principal-handover.json) preserves the fresh unchanged-probe
+Stop/restart comparison and its independent original-archive replay: the old
+script ended the successor after 6.985943 seconds; the corrected script retained
+it at its own 8.000427-second observation. This is one process per script arm in
+a common current project, not a complete accepted-main campaign or a reliability
+rate estimate. The separate real pose-trace fixture completed 24 checks with
+natural exit 0.
 
-The [canonical session guide](../../operations/workbench-session-reliability.md)
-owns current settings and transition semantics. Cross-programme adoption notes,
-the final qualification register and any authenticated evaluator will be added
-to this directory after the corresponding work completes. No evaluator or
-physical Windows 11/NVIDIA acceptance is claimed at this checkpoint.
+The [Specialist A handover](specialist-a-handover.json) covers actual Linux
+visual/native review and the incomplete deferred-paint supplement. That local
+process ended with signal 9 before any footer. Its cause is unestablished;
+the unexecuted paint author/reopen phases are not counted as passes.
+
+## Scope and custody
+
+The S01–S10 runner supplements the complete regression corpus. It retains
+original assertions, fixed repetitions, isolated profiles, separate-process
+Save/Reopen, original watchdogs and natural process outcomes. Its 64 apparatus
+tests exercise ordinary receipt consistency and reporting failures.
+
+The [source register](source-custody.json) distinguishes published implementation
+trees, local execution identities and documentation-only handovers. An earlier
+temporary-filesystem reset and a later executor outage have separate records.
+Files verified before the later outage are currently inaccessible; they are
+not assumed deleted. Newly assembled API-published reports are not presented
+as byte-identical reconstructions of inaccessible local files.
+
+Whole-fixture times and direct-process peak RSS are observations, not proven
+UI speedups or live-object leak measurements. The principal resource reduction
+preserves ten missing Linux RSS samples as unmeasured.
+
+## Delivery and admission
+
+**No portable evaluator was produced.** The Windows producer failure skipped
+package construction and independent shipped-launcher execution. A successful
+read-only evidence export ran no application and does not change that result.
+
+
+Use the [owner evaluation guide](owner-evaluation.md) for actual evaluator
+availability, archive identity, launcher instructions and remaining owner checks.
+The [integration handover](INTEGRATION-HANDOVER.md) identifies independent
+increments and their adoption dependencies. The [compatibility notes](cross-programme-source-overlap.md)
+retain programme-specific interfaces without importing their feature branches.
+
+Full Paint/Reopen, deferred painting, generator cancellation, flattening and
+other applicable admission suites remain separate requirements. No mainline
+merge, Ready promotion, shared runtime publication or physical owner acceptance
+is claimed.

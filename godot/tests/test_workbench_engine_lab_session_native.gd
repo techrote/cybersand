@@ -5,9 +5,11 @@ extends SceneTree
 const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
 const EngineLab = preload("res://scripts/workbench_engine_lab.gd")
 const TIMEOUT_MS: int = 90000
+const READINESS_OBSERVATION_LIMIT: int = 4
 var checks: int = 0
 var failures: Array[String] = []
 var observations: Array[Dictionary] = []
+var _readiness_observation_count: int = 0
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -19,12 +21,94 @@ func check(condition: bool, label: String) -> bool:
 		push_error("ENGINE_LAB_SESSION_NATIVE: " + label)
 	return condition
 
-func _until(predicate: Callable) -> bool:
+func _until(predicate: Callable, readiness_phase: String = "") -> bool:
 	var deadline: int = Time.get_ticks_msec() + TIMEOUT_MS
+	var probe: Dictionary = {}
+	if not readiness_phase.is_empty():
+		probe = {"phase":readiness_phase, "started_usec":Time.get_ticks_usec(),
+			"deadline_msec":deadline, "predicate_calls":0,
+			"last_predicate_usec":-1, "last_predicate_result":null}
+		_observe_readiness(probe,"begin")
 	while Time.get_ticks_msec() < deadline:
-		if predicate.call(): return true
+		var accepted: bool = predicate.call()
+		if not probe.is_empty():
+			probe.predicate_calls = int(probe.predicate_calls) + 1
+			probe.last_predicate_usec = Time.get_ticks_usec()
+			probe.last_predicate_result = accepted
+		if accepted:
+			if not probe.is_empty(): _observe_readiness(probe,"accepted")
+			return true
 		await process_frame
+	if not probe.is_empty(): _observe_readiness(probe,"deadline")
 	return false
+
+
+func _readiness_operands() -> Dictionary:
+	# Only copied values from Main's already-consumed application state. No
+	# worker query, render readback, snapshot copy or retained Object reference.
+	var state: Dictionary = {"scene_present":current_scene != null, "main_scene":false,
+		"workbench_present":false, "applied_nonempty":false, "pending_apply_empty":false,
+		"snapshot_present":false, "predicate_value":false}
+	if current_scene == null: return state
+	state.scene_path = str(current_scene.scene_file_path).substr(0,160)
+	state.main_scene = current_scene.scene_file_path == "res://main.tscn"
+	if not state.main_scene: return state
+	var host: Control = current_scene
+	state.host = host.get_instance_id()
+	state.workbench_present = host.shared_workbench != null
+	state.applied_nonempty = host.shared_workbench != null and not host.shared_workbench.applied.is_empty()
+	state.pending_apply_empty = host.pending_microscenario_apply.is_empty()
+	state.snapshot_present = host.latest_snapshot != null
+	state.predicate_value = state.workbench_present and state.applied_nonempty \
+		and state.pending_apply_empty and state.snapshot_present
+	state.worker_start_error = int(host.worker_start_error)
+	state.rapier_start_error = int(host.rapier_start_error)
+	state.pending_serial = int(host.pending_microscenario_apply.get("serial",0))
+	state.pending_route = str(host.pending_microscenario_apply.get("route","")).substr(0,64)
+	state.pending_hash = str(host.pending_microscenario_apply.get("hash","")).substr(0,128)
+	state.prepared_owner_present = host._pending_physical_candidate != null
+	state.prepared_ready_sent = bool(host._prepared_physical_ready_sent)
+	state.microscenario_error = str(host.microscenario_error).substr(0,512)
+	state.consumed_snapshot_serial = int(host.consumed_snapshot_serial)
+	state.uploaded_serial = int(host.last_uploaded_render_snapshot_serial)
+	state.uploaded_generation = int(host.last_uploaded_world_generation)
+	state.uploaded_revision = int(host.last_uploaded_revision)
+	if host.shared_workbench != null:
+		state.panel_pending_serial = int(host.shared_workbench._pending_request_serial)
+		state.panel_message = str(host.shared_workbench.message).substr(0,512)
+	if host.latest_snapshot != null:
+		state.snapshot_serial = int(host.latest_snapshot.serial)
+		state.snapshot_generation = int(host.latest_snapshot.render_world_generation)
+		state.snapshot_tick = int(host.latest_snapshot.tick_index)
+		state.snapshot_failed = bool(host.latest_snapshot.simulation_failed)
+		state.snapshot_error = str(host.latest_snapshot.last_tick_error).substr(0,512)
+		state.snapshot_request_serial = int(host.latest_snapshot.lab_context.get("scenario_request_serial",0))
+		state.snapshot_request_applied_present = host.latest_snapshot.lab_context.has("scenario_request_applied")
+		state.snapshot_request_applied = bool(host.latest_snapshot.lab_context.get("scenario_request_applied",false))
+		state.snapshot_micro_active = bool(host.latest_snapshot.lab_context.get("micro_active",false))
+		state.snapshot_definition_hash = str(host.latest_snapshot.lab_context.get("microscenario",{}).get("definition_hash","")).substr(0,128)
+	return state
+
+
+func _observe_readiness(probe: Dictionary, outcome: String) -> void:
+	if _readiness_observation_count >= READINESS_OBSERVATION_LIMIT: return
+	_readiness_observation_count += 1
+	var observed_usec: int = Time.get_ticks_usec()
+	var observed_msec: int = Time.get_ticks_msec()
+	var last_predicate_usec: int = int(probe.last_predicate_usec)
+	# The return-time operand sample is diagnostic only. A late true value
+	# never changes the deadline-first wait decision or admits another retry.
+	var row: Dictionary = {"phase":str(probe.phase)+"_readiness_"+outcome,
+		"wait_outcome":outcome, "wait_started_usec":int(probe.started_usec),
+		"deadline_msec":int(probe.deadline_msec), "observed_usec":observed_usec,
+		"observed_msec":observed_msec, "elapsed_usec":observed_usec-int(probe.started_usec),
+		"deadline_reached_at_observation":observed_msec >= int(probe.deadline_msec),
+		"predicate_calls":int(probe.predicate_calls), "last_predicate_usec":last_predicate_usec,
+		"last_predicate_result":probe.last_predicate_result,
+		"since_last_predicate_usec":observed_usec-last_predicate_usec if last_predicate_usec >= 0 else -1,
+		"operands":_readiness_operands()}
+	observations.append(row)
+	print("ENGINE_LAB_SESSION_NATIVE_READINESS ",JSON.stringify(row))
 
 func _workbench_ready() -> bool:
 	if current_scene == null or current_scene.scene_file_path != "res://main.tscn": return false
@@ -180,7 +264,7 @@ func _run() -> void:
 	set_meta("cybersand_feature","shared_workbench")
 	var started: int = Time.get_ticks_usec()
 	check(change_scene_to_file("res://main.tscn") == OK, "ordinary Workbench scene request accepted")
-	if check(await _until(_workbench_ready), "actual native Workbench session is ready"):
+	if check(await _until(_workbench_ready,"first_workbench"), "actual native Workbench session is ready"):
 		var host: Control = current_scene
 		var first_instance: int = host.get_instance_id()
 		var lab: Window = host.shared_workbench.engine_lab
@@ -265,7 +349,7 @@ func _run() -> void:
 				"fps":Engine.max_fps, "physics_hz":Engine.physics_ticks_per_second})
 			started = Time.get_ticks_usec()
 			current_scene.launch("shared_workbench")
-			if check(await _until(_workbench_ready), "launcher opens a second actual native Workbench"):
+			if check(await _until(_workbench_ready,"second_workbench"), "launcher opens a second actual native Workbench"):
 				var next_host: Control = current_scene
 				var next_lab: Window = next_host.shared_workbench.engine_lab
 				check(next_host.get_instance_id() != first_instance and next_lab._default_fps == 71 \

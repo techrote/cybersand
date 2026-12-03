@@ -1,0 +1,12 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+ERROR: ENGINE_LAB_SESSION_NATIVE: actual native Workbench session is ready
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/test_workbench_engine_lab_session_native.gd:19)
+       [1] _run (res://tests/test_workbench_engine_lab_session_native.gd:183)
+       [2] _until (res://tests/test_workbench_engine_lab_session_native.gd:27)
+ENGINE_LAB_SESSION_NATIVE_RESULT {"checks":3,"display":"Windows","failures":["actual native Workbench session is ready"],"observations":[],"scope":"Actual native Workbench, ordinary control callbacks, pause and launcher/reopen; no physical-display acceptance.","source":"2d12b471d28ef473c22a791f070fa128dd3f0316"}

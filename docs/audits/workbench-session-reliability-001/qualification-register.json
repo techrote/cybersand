@@ -1,0 +1,349 @@
+{
+  "schema": "workbench-session-qualification-handover-v2",
+  "generated_utc": "2026-12-03T02:49:54Z",
+  "basis": "New compact handover from completed independent local reductions, original GitHub API evidence, and byte-verified selected original Windows artifact members recovered by a read-only hosted export during executor unavailability.",
+  "disposition": "Draft/HOLD; no merge, Ready promotion, shared runtime publication or physical owner acceptance.",
+  "frozen_application": {
+    "commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+    "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+    "pull_request": 879
+  },
+  "prior_campaigns": [
+    {
+      "source": {
+        "commit": "abed743f898a41c9c7c912efae9bb38010bf3ffe",
+        "tree": "71684fa0a3513201604c2e358ae5b3798cdf1450",
+        "branch": "maintenance/workbench-session-reliability-001"
+      },
+      "run_id": 46999911850,
+      "run_attempt": 1,
+      "godot_imports": 0,
+      "fixture_processes": 0,
+      "causes": [
+        "Linux process-owner suite was invoked without its required CLI output initialization.",
+        "Windows synthetic expectation used an unresolved short temporary path; actual identity correctly resolved it."
+      ],
+      "delivery": "skipped",
+      "register": "docs/audits/workbench-session-reliability-001/C/hosted-attempt-001.json"
+    },
+    {
+      "source": {
+        "commit": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+        "tree": "cc52bbe0d0ebbc628494ebeef68a20dbbdd5c402"
+      },
+      "run_id": 47001643868,
+      "run_attempt": 1,
+      "linux": {
+        "executed": 45,
+        "natural_zero": 43,
+        "functional_checks": 2172,
+        "functional_failures": 2,
+        "failed_case": "test_workbench_engine_lab_session_native",
+        "failed_repeats": [
+          1,
+          2
+        ],
+        "limitation": "Original compound Pause assertion omitted its two operand values."
+      },
+      "windows": {
+        "executed": 45,
+        "natural_zero": 45,
+        "functional_checks": 2181,
+        "functional_failures": 0
+      },
+      "delivery": "Skipped because Linux failed; no session evaluator archive or shipped-launcher execution.",
+      "register": "docs/audits/workbench-session-reliability-001/C/hosted-attempt-002.json"
+    }
+  ],
+  "recovered_local": {
+    "commit": "ce91cca1febd4f559cdfa271bf857e4f52b178ff",
+    "tree": "b1216e501bdaf41c862eb6193a5cc68ad19a8a55",
+    "scope": "One complete fresh headless Linux matrix; independent original log/context/input/report replay completed before executor outage.",
+    "executed": 15,
+    "natural_zero": 15,
+    "functional_checks": 733,
+    "functional_failures": 0,
+    "scoped_source_inputs": 2849,
+    "native_session_checks": 41,
+    "complete_archive": {
+      "name": "workbench-recovered-linux-ce91cca-complete-evidence.tar.gz",
+      "bytes": 329273,
+      "sha256": "ba78041048126bb3eba7de9b7bbb4fb7b472673592dd85340f7b3164928ed4d8"
+    },
+    "persistence": "Original archive preserved under workspace before outage; local source checkpoint and archive, not a claimed public GitHub file."
+  },
+  "current_campaign": {
+    "run_id": 47009608375,
+    "run_attempt": 1,
+    "conclusion": "failure",
+    "finished_utc": "2026-12-03T02:20:40Z",
+    "linux": {
+      "job_id": 143923732159,
+      "complete_processes": 45,
+      "natural_zero": 45,
+      "checks": 2262,
+      "failures": 0,
+      "native_checks": [
+        42,
+        42,
+        42
+      ],
+      "import_seconds": 10.479,
+      "apparatus": {
+        "session_tests": 64,
+        "passed": 64,
+        "owner_tests_executed": 8,
+        "passed_owner_tests": 8,
+        "windows_skips": 3
+      },
+      "independent_replay": "Before outage: complete 591-member archive/CRC/bytes, 45 raw logs/contexts, 2,849 actual source inputs, 6 saved native reports and 3 screenshots; all matched.",
+      "artifact": {
+        "id": 15675196143,
+        "bytes": 15332006,
+        "sha256": "a2cecc3700c9af47afa349113f734f37d86d5e2b80d71da26205dad279d9369c",
+        "members": 591
+      },
+      "graphics": "OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)",
+      "images": "A individually viewed all three 760x650 images; visible labels and controls readable."
+    },
+    "windows": {
+      "job_id": 143930533788,
+      "complete_processes": 45,
+      "natural_zero": 44,
+      "natural_nonzero": 1,
+      "checks": 2231,
+      "failures": 1,
+      "per_repeat": [
+        {
+          "repeat": 1,
+          "checks": 757,
+          "failures": 0
+        },
+        {
+          "repeat": 2,
+          "checks": 717,
+          "failures": 1
+        },
+        {
+          "repeat": 3,
+          "checks": 757,
+          "failures": 0
+        }
+      ],
+      "apparatus": {
+        "session_declared": 64,
+        "session_passed": 64,
+        "process_owner_declared": 11,
+        "process_owner_passed": 11
+      },
+      "failed_case": {
+        "repeat": 2,
+        "case": "test_workbench_engine_lab_session_native",
+        "phase": "exercise",
+        "checks": 3,
+        "failures": [
+          "actual native Workbench session is ready"
+        ],
+        "observations": [],
+        "natural_completion": true,
+        "exit": 1,
+        "process_seconds": 100.529,
+        "internal_readiness_bound_ms": 90000,
+        "external_watchdog_seconds": 1200,
+        "timeout_kind": null,
+        "log_sha256": "bbe43ebb6c20a25e6e27b356d297220472fc12babe0c9a98de6c00498c3c2469",
+        "context_sha256": "2c3e19b740bcc7ac7463253b165e044d27cf4677fb298c5ef3545d55ad245d7e",
+        "later_native_assertions_not_reached": 40,
+        "cause": "Individual readiness predicate values were not retained; slow admission versus another inconsistent state is unestablished."
+      },
+      "native_controls": [
+        {
+          "repeat": 1,
+          "checks": 43,
+          "failures": 0,
+          "natural_exit": 0,
+          "seconds": 89.413
+        },
+        {
+          "repeat": 3,
+          "checks": 43,
+          "failures": 0,
+          "natural_exit": 0,
+          "seconds": 101.372
+        }
+      ],
+      "saved_native_reports": [
+        {
+          "repeat": 1,
+          "phase": "uninterrupted_native_benchmark",
+          "sha256": "9078d62405eb4cda734d3230558a96ab220c26931baf191240ad4351db484d09",
+          "elapsed_seconds": 10.102865,
+          "native_ticks": 425,
+          "rapier_steps": 0
+        },
+        {
+          "repeat": 1,
+          "phase": "successor_after_cancelled_capture",
+          "sha256": "d051314fa393582c5a13689a33b8b7027fe5b0f22019821e249122e14de3e2fe",
+          "elapsed_seconds": 9.885093,
+          "native_ticks": 369,
+          "rapier_steps": 0
+        },
+        {
+          "repeat": 3,
+          "phase": "uninterrupted_native_benchmark",
+          "sha256": "bdddc4f5c4710ffa03934e16cca644b28dea646c4bf309c3549923dc2da50f95",
+          "elapsed_seconds": 10.093404,
+          "native_ticks": 384,
+          "rapier_steps": 0
+        },
+        {
+          "repeat": 3,
+          "phase": "successor_after_cancelled_capture",
+          "sha256": "0da6df6881c9e61ac95239d5a110a82554c0291d736d0f9f61047b1ebca0f385",
+          "elapsed_seconds": 9.947401,
+          "native_ticks": 367,
+          "rapier_steps": 0
+        }
+      ],
+      "artifact": {
+        "id": 15676448868,
+        "name": "workbench-sessions-windows-2d12b471d28ef473c22a791f070fa128dd3f0316-47009608375-1",
+        "bytes": 20633833,
+        "api_declared_sha256": "464cf5cd3dbc49841d30aca68a02135691ac6c501ab019c49ccffda7b4d46216",
+        "created_at": "2026-12-03T02:20:36Z",
+        "expires_at": "2027-01-02T02:20:33Z",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47009608375/artifacts/15676448868",
+        "downloaded_by_C": false,
+        "archive_member_count": 1426,
+        "hosted_archive_sha256_verified": true,
+        "local_zip_download_crc_replay": false,
+        "selected_original_members_independently_byte_verified": 21
+      },
+      "decoded_job_log": {
+        "utf8_sha256": "5c612cb615ca48324514c6a3afa69abca914c8392625ef1a1cf58e14277e32ce",
+        "utf8_bytes": 50509,
+        "scope": "UTF8 bytes of connector-decoded original job log, not the binary GitHub log archive."
+      },
+      "assertion_basis": "Original hash-bound session-results completion receipts for 44 successful phases plus directly replayed original failed native footer; native controls also directly replayed.",
+      "graphical_observations": "The three directly replayed native original headers report Compatibility/ANGLE using Microsoft Basic Render Driver. A independently displayed all three hash-bound 760x650 Engine Lab PNGs: visible labels, controls and separate action/live-counter text are readable; lower scrolled-out controls were not visually inspected. No physical-owner claim.",
+      "source_replay_boundary": "Current original identity retains 2,849 inputs. C rechecked 4 and B independently rechecked 10 critical frozen Git files during the outage; the full 2,849 input map was not independently re-reduced for this Windows artifact during the outage."
+    },
+    "delivery": {
+      "job_id": 143955416209,
+      "status": "skipped",
+      "package_build": "skipped",
+      "package_upload": "skipped",
+      "session_evaluator_archive_created": false,
+      "shipped_launcher_invocations": 0,
+      "reason": "Current Windows matrix failed.",
+      "physical_owner_acceptance": false
+    }
+  },
+  "original_evidence_export": {
+    "run_id": 47021335601,
+    "run_attempt": 1,
+    "job_id": 143963505437,
+    "commit": "5a9a32f2c874e2c9753c52a705a0c86377d26a59",
+    "conclusion": "success",
+    "application_executions": 0,
+    "workflow_sha256": "99ce04c8eef8f80606c739bd8f961442aa13931867e6ad8b60221159fa338dd8",
+    "decoded_job_log": {
+      "bytes": 1853509,
+      "sha256": "f268b8ba0b52463d93f1dde24217e1b203f6d85e1ddb6a30bb5ab106d2152bb7"
+    },
+    "member_count": 21,
+    "member_bytes": 1336684,
+    "base64_chunks": 162,
+    "validation_errors": [],
+    "identity_sha256": "a2b9a7a631e9418b88fab39ee391b3718c5ce32e5f4194f7de39d5371ff927f7",
+    "session_results_sha256": "9af80ee2fc3566513b57a32630554ec511f1ee30349026968ece879bd15dd543",
+    "custody": "Hosted job authenticated original archive size/SHA/source/run/attempt and 45 original log/context hashes. C, A and B independently reconstructed all 21 selected members. C checked ordered 45 phases, three native contexts/footers, four native saved-report hashes and complete JSON, plus three screenshot hashes. No application rerun; failed source cohort preserved.",
+    "full_archive_replayed_locally": false
+  },
+  "runtime": {
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "linux_verified_at_current_campaign": {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+    },
+    "retained_builds": {
+      "native": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "rapier": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb"
+    },
+    "boundary": "No dependency or native binary was changed or newly rebuilt by this maintenance implementation. Current Windows original runtime receipts have been recovered and match the retained selection; local rehashing of the Windows binaries was not repeated during the executor outage.",
+    "windows_current_original_receipt_identities": {
+      "engine_exe_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "console_wrapper_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+    }
+  },
+  "standard_checks": [
+    {
+      "id": 47009614244,
+      "name": "Documentation and provenance",
+      "conclusion": "success"
+    },
+    {
+      "id": 47009614226,
+      "name": "Native C++ validation",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47009614355,
+      "name": "GEN-006 RAM cache qualification and runtime publication",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47009614372,
+      "name": "GDExtension build and current Godot regression",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47009614216,
+      "name": "Palette shader actual backend qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47009614322,
+      "name": "Native source-scope advisory (report only)",
+      "conclusion": "success",
+      "scope": "Report-only source advisory, not native execution."
+    },
+    {
+      "id": 47009614398,
+      "name": "Architectural Generator A+B source qualification",
+      "conclusion": "success",
+      "scope": "Publisher/source guards passed; full native/graphical/package jobs skipped."
+    },
+    {
+      "id": 47009614246,
+      "name": "Art Workbench collaborative qualification",
+      "conclusion": "success",
+      "scope": "Both exact 2d12 Linux and Windows Art jobs passed, including the separate installed evaluator in the Windows job. This does not qualify the skipped session evaluator."
+    }
+  ],
+  "standard_scope_notes": [
+    "Art Workbench collaborative Linux and Windows jobs passed on explicitly checked-out 2d12; its evaluator is a separate package.",
+    "Architectural Generator A+B succeeded through publisher/source guards; native builds, graphical execution and packaging were skipped.",
+    "Documentation consistency passed, but its dependency-pin/published-runtime-provenance step was skipped.",
+    "Native C++ 7149, GDExtension 7180, palette and GEN006 runs were skipped for this Draft. Skips are not execution or qualification."
+  ],
+  "limits": [
+    "Executor remained unavailable. A read-only hosted export authenticated the current Windows archive and recovered 21 selected original members for independent byte replay; full 1,426-member local replay and additional application execution were not performed.",
+    "The separate deferred-paint process at docs-only a058, with application inputs equal to 2d12, exited -9 after 19.597 seconds without a terminal footer; cause unestablished. Paint author/reopen were not executed.",
+    "Additional application paint workflow deferred for shared runner demand. Only one separately identified short read-only evidence-export job was added, with zero application executions.",
+    "Three repetitions per registered phase are functional qualification, not an estimated crash cure or a proof of zero failure probability.",
+    "Whole fixture timings and available direct-process CPU/RSS are observations, not isolated transition-speed or live-object leak measurements.",
+    "No session evaluator/default-driver shipped-launcher execution occurred in this campaign. Physical Windows 11/NVIDIA owner acceptance remains pending."
+  ],
+  "overall_classification": "HOLD — CURRENT WINDOWS MATRIX FAILED AT INITIAL NATIVE WORKBENCH READINESS",
+  "next_gate": {
+    "first": "Investigate the exact first-readiness failure using supported value observations and the established application/test contracts. The original 3-check failure and its complete process outcome remain retained.",
+    "failed_phase": "repeat-002/test_workbench_engine_lab_session_native/exercise: natural exit 1, 3 checks / 1 failure after 100.529 seconds; no capture or later native session assertions ran.",
+    "subsequent": "Implement a justified correction or a clearly evidenced fixture-contract correction if warranted, then obtain fresh exact-source complete qualification. Archive creation and fresh downloaded shipped-launcher execution must pass before a session evaluator is offered as qualified.",
+    "additional": "Existing paint001 author/reopen and deferred-paint cancellation qualification remains outstanding; preserve the incomplete local exit -9 execution and do not replace it with an unrelated Art result."
+  }
+}
