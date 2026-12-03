@@ -1,0 +1,357 @@
+{
+  "schema": "cybersand.material-convergence.final-consumer-provider.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "run_id": 47004333542,
+  "run_attempt": 1,
+  "run_conclusion": "failure",
+  "jobs": [
+    {
+      "id": 143965664130,
+      "run_id": 47004333542,
+      "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47004333542",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAhhQWzgg",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143965664130",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143965664130",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:43:20Z",
+      "started_at": "2026-12-03T02:46:29Z",
+      "completed_at": "2026-12-03T04:57:41Z",
+      "name": "Independently downloaded Windows archive and shipped commands",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T02:46:30Z",
+          "completed_at": "2026-12-03T02:46:31Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T02:46:31Z",
+          "completed_at": "2026-12-03T02:47:10Z"
+        },
+        {
+          "name": "Retain scoped long-path checkout support",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T02:47:10Z",
+          "completed_at": "2026-12-03T02:47:11Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T02:47:11Z",
+          "completed_at": "2026-12-03T02:47:11Z"
+        },
+        {
+          "name": "Download the exact sealed owner artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T02:47:11Z",
+          "completed_at": "2026-12-03T02:47:46Z"
+        },
+        {
+          "name": "Verify and execute the exact published archive from a new machine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T02:47:46Z",
+          "completed_at": "2026-12-03T04:57:36Z"
+        },
+        {
+          "name": "Retain independent execution and original archive identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T04:57:36Z",
+          "completed_at": "2026-12-03T04:57:39Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-03T04:57:39Z",
+          "completed_at": "2026-12-03T04:57:39Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-03T04:57:39Z",
+          "completed_at": "2026-12-03T04:57:40Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-03T04:57:40Z",
+          "completed_at": "2026-12-03T04:57:40Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/143965664130",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000183033,
+      "runner_name": "GitHub Actions 1000183033",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143965664230,
+      "run_id": 47004333542,
+      "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47004333542",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAhhQWz5g",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143965664230",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143965664230",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:43:20Z",
+      "started_at": "2026-12-03T02:43:39Z",
+      "completed_at": "2026-12-03T04:08:56Z",
+      "name": "Qualified Windows assembly and relocated offline evaluator",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T02:43:40Z",
+          "completed_at": "2026-12-03T02:43:41Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T02:43:41Z",
+          "completed_at": "2026-12-03T02:44:17Z"
+        },
+        {
+          "name": "Retain scoped long-path checkout support",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T02:44:17Z",
+          "completed_at": "2026-12-03T02:44:18Z"
+        },
+        {
+          "name": "Record target-OS artifact attempt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T02:44:18Z",
+          "completed_at": "2026-12-03T02:44:18Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T02:44:18Z",
+          "completed_at": "2026-12-03T02:44:18Z"
+        },
+        {
+          "name": "Download the exact sealed owner artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T02:44:18Z",
+          "completed_at": "2026-12-03T02:45:56Z"
+        },
+        {
+          "name": "Verify the immutable archive in a relocated directory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T02:45:56Z",
+          "completed_at": "2026-12-03T04:08:49Z"
+        },
+        {
+          "name": "Retain original relocated execution and failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T04:08:49Z",
+          "completed_at": "2026-12-03T04:08:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-03T04:08:53Z",
+          "completed_at": "2026-12-03T04:08:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-03T04:08:53Z",
+          "completed_at": "2026-12-03T04:08:54Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-03T04:08:54Z",
+          "completed_at": "2026-12-03T04:08:54Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/143965664230",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000183017,
+      "runner_name": "GitHub Actions 1000183017",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144022507328,
+      "run_id": 47004333542,
+      "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47004333542",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAhiGkPQA",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/144022507328",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/144022507328",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T04:57:42Z",
+      "started_at": "2026-12-03T04:57:44Z",
+      "completed_at": "2026-12-03T04:58:24Z",
+      "name": "Cumulative source-bound material admission register",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T04:57:45Z",
+          "completed_at": "2026-12-03T04:57:46Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T04:57:46Z",
+          "completed_at": "2026-12-03T04:58:20Z"
+        },
+        {
+          "name": "Collect every original execution and enforce current-source gates",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 3,
+          "started_at": "2026-12-03T04:58:20Z",
+          "completed_at": "2026-12-03T04:58:22Z"
+        },
+        {
+          "name": "Retain the admission register including failures and skipped requirements",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T04:58:22Z",
+          "completed_at": "2026-12-03T04:58:23Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T04:58:23Z",
+          "completed_at": "2026-12-03T04:58:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T04:58:23Z",
+          "completed_at": "2026-12-03T04:58:23Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/144022507328",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000183575,
+      "runner_name": "GitHub Actions 1000183575",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144022793311,
+      "run_id": 47004333542,
+      "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47004333542",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAhiG1sXw",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/144022793311",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/144022793311",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-03T04:58:25Z",
+      "started_at": "2026-12-03T04:58:25Z",
+      "completed_at": "2026-12-03T04:58:24Z",
+      "name": "Publish qualified cumulative development runtimes under source lease",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/144022793311",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ],
+  "original_job_log_characters": 173644,
+  "independent_cli_events": [
+    {
+      "timestamp": "2026-12-03T02:49:22.5016542Z",
+      "status": "passed",
+      "command": "verify"
+    },
+    {
+      "timestamp": "2026-12-03T02:49:35.6983494Z",
+      "status": "passed",
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "command": "verify"
+    },
+    {
+      "timestamp": "2026-12-03T04:57:36.3697123Z",
+      "status": "passed",
+      "command": "independent",
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+    }
+  ],
+  "scope": "Original provider job metadata and decoded job-log events. Native execution and full owner archive download were performed by the authenticated Windows jobs, not repeated by this principal review."
+}

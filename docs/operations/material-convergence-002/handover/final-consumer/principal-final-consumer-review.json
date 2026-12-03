@@ -1,0 +1,116 @@
+{
+  "archive_revalidation": {
+    "all_original_members_rehashed": true,
+    "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+    "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+    "payload_bytes": 3260552848,
+    "payload_files": 31363,
+    "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "status": "passed"
+  },
+  "disposition": "Draft/HOLD",
+  "full_owner_archive_downloaded_by_this_review": false,
+  "job_id": 143965664130,
+  "native_or_graphical_execution_repeated": false,
+  "observed_at_utc": "2026-12-03T05:01:42.200850+00:00",
+  "observer_sha256": "d97bcc9e5d4f7e586a4650e69473d28c9413e4600a9defe9990f22e3edabf66a",
+  "original_artifact": {
+    "bytes": 33029320,
+    "id": 15687761134,
+    "sha256": "73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991"
+  },
+  "original_execution_receipt_sha256": "1b5efc723fc2512b97b8ebc6a6f2b35d183e886d81fa0e5befeb386beeddd7a0",
+  "payload_bytes": 48427811,
+  "payload_files": 343,
+  "physical_owner_acceptance": false,
+  "processes": [
+    {
+      "elapsed_seconds": 3707.9219999999996,
+      "exit_code": 0,
+      "log_sha256": "074737c72c9ec045bd18c0af8dfd046dc7c8002a7385a9d1e1b2871827546854",
+      "role": "botanical",
+      "timeout_seconds": 7800
+    },
+    {
+      "elapsed_seconds": 6.6099999999999,
+      "exit_code": 0,
+      "log_sha256": "6e2496f6aba2ddf66064d8f9238d647aa5e9afba1e935674d3dd95b16b47f6dc",
+      "role": "diagnostics",
+      "timeout_seconds": 1200
+    },
+    {
+      "elapsed_seconds": 672.796,
+      "exit_code": 0,
+      "log_sha256": "970d3b18bcea8a93d1e8a1426722366e3ee89e2e8c9db72ba1aee812f9a6cfb4",
+      "role": "legacy_botanical",
+      "timeout_seconds": 3000
+    },
+    {
+      "elapsed_seconds": 2650.219000000001,
+      "exit_code": 0,
+      "log_sha256": "8ab30a392cc930b78d2fc5cea0c6f37347dba94735710b6bc8cb99ae91fe0bee",
+      "role": "mature_application",
+      "timeout_seconds": 4500
+    },
+    {
+      "elapsed_seconds": 468.95300000000043,
+      "exit_code": 0,
+      "log_sha256": "a38185e4c0e28282bb7e2c17dfee03983e3d56be92fee9c99a39c9d7b05d6106",
+      "role": "native_comparison",
+      "timeout_seconds": 7800
+    },
+    {
+      "elapsed_seconds": 45.375,
+      "exit_code": 0,
+      "log_sha256": "87dbe101a022081afcb6d1abed429768bfbb2662d9e49f32c1dc4ef6da79614b",
+      "role": "verify",
+      "timeout_seconds": 1200
+    }
+  ],
+  "receipt_links": [
+    {
+      "bytes": 270198,
+      "path": "botanical/execution.json",
+      "sha256": "55264d4bfe34012ad25aa28702326137054c8fb50683ac6eee39d87452d6876c"
+    },
+    {
+      "bytes": 210967,
+      "path": "legacy-botanical/execution.json",
+      "sha256": "ced0c8cae78a6c7b629d3a14cf8eaf9a147911f20883db0b337b3d40cbb5d8a4"
+    },
+    {
+      "bytes": 2677481,
+      "path": "mature-application/execution.json",
+      "sha256": "213991fee40b27a85429347271798527cf45f719f222c3dacbaccae7fa4d0d74"
+    },
+    {
+      "bytes": 656542,
+      "path": "native-comparison/report.json",
+      "sha256": "4d9a6d4749b99af667a0f7f6b2af11868eaf6f6129d01f5bc3337f670fae8a3a"
+    }
+  ],
+  "run_attempt": 1,
+  "run_id": 47004333542,
+  "schema": "cybersand.material-convergence.principal-final-consumer-review.v1",
+  "scope": "Original consumer ZIP bytes, all retained members, process/log and four execution-receipt links. The separate frozen two-consumer validator and standalone native raw reduction remain distinct reviews.",
+  "shipped_launcher": {
+    "command": [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\Open Workbench.cmd",
+      "--quit-after",
+      "1800",
+      "--max-fps",
+      "30",
+      "--log-file",
+      "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\shipped-launcher-engine.log"
+    ],
+    "elapsed_seconds": 86.59400000000005,
+    "exit_code": 0,
+    "log_sha256": "8b6e6e395d5fbfbef0bcfec208eb103f2cb0671efbb21390a97cd1db027643ee",
+    "process_id": 4020,
+    "status": "passed",
+    "timeout_seconds": 300
+  },
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "passed"
+}
