@@ -249,3 +249,11 @@ checks) and Windows (50 + 466 checks), plus 52 Python tests on each. The
 records the exact published source/tree, original artifact identities and all
 model-only paired timings. This follow-up preserves every original adverse
 result above and does not change the production performance HOLD.
+
+## Contemporary original Windows Micro and Laboratory recovery
+
+The frozen optional source `2ea6f12fd5fd6b80a9a3a36192e53ddaedcc09c7` completed both original Windows populations in [run 47004034640](https://github.com/techrote/cybersand/actions/runs/47004034640): 17 Micro and 17 Laboratory arms. Original-reader replay authenticates both complete summaries without rewriting them. All eight primary enabled Micro means meet 0.10 ms and all eight Laboratory means meet 0.75 ms. The two separate cadence controls retain their original scope and denominator.
+
+**The optional candidate remains HOLD — PERFORMANCE QUALIFICATION.** Laboratory actor p50 overhead is +2.728% median with a descriptive interval [−0.452%, +7.324%], crossing the 5% target. Ordinary Laboratory p95 overhead is +43.650% median with all four pairs adverse; ordinary Micro p95 median is +29.615%. The corresponding p99 and all adverse actor pairs remain in the full report. Required owner histories are full, while actor callback rings are not saturated. Historical Compact/Expanded failures, broader interaction populations and physical owner acceptance remain separate unresolved gates. No causal predecessor speedup is inferred.
+
+See [complete source-bound Windows successor report](netgraph-windows-successor-qualification.md) and [original measurements, custody and all per-arm metrics](netgraph-windows-successor-qualification.json). This distinct 34-arm population is never pooled into the original #849 154-arm recovery or the historical #796 population. The ordinary Workbench adopts this audit only, with diagnostic application code excluded.
