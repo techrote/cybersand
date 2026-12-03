@@ -57,6 +57,15 @@ def exact_pair(left, right):
 
 def run_original(bundle, output, candidate, workers):
     binaries, manifest = timing.load_bundle(bundle)
+    shutil.copyfile(bundle / "manifest.json", output / "original-bundle-manifest.json")
+    for role in ("control", "candidate"):
+        for process in manifest["builds"][role]["processes"]:
+            original_log = Path(process["log"])
+            require(original_log.is_file() and compare.digest(original_log) == process["log_sha256"],
+                    "original compiler log unavailable; build the original pair locally first")
+            destination = output / "original-build-logs" / role / original_log.name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(original_log, destination)
     sources = manifest["source_inputs"]
     require(sources["control"]["commit"] == CONTROL and sources["candidate"]["commit"] == candidate,
             "original bundle source differs")
@@ -100,6 +109,19 @@ def main():
     require(len(args.workers) == len(set(args.workers)), "worker population repeated")
     output.mkdir(parents=True)
     candidate = compare.git("rev-parse", args.candidate_ref + "^{commit}")
+    controller_inputs = []
+    for name in (APPARATUS, ORIGINAL, Path("tools/megaflora_performance/maturity_witness.py"),
+                 Path("tools/megaflora_performance/compare.py"), Path("tools/megaflora_performance/timing.py")):
+        payload = (compare.ROOT / name).read_bytes()
+        retained = output / "execution-inputs" / name
+        retained.parent.mkdir(parents=True, exist_ok=True)
+        retained.write_bytes(payload)
+        controller_inputs.append({"path": name.as_posix(), "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()})
+    controller = {"schema": "cybersand.material-closure-003.science-controller-custody.v1",
+                  "selected_native_source": candidate, "control_native_source": CONTROL,
+                  "execution_inputs": controller_inputs,
+                  "scope": "Source-bound supplementary observer; original admission unchanged"}
+    compare.write(output / "execution-inputs.json", controller)
     report = {"schema": "cybersand.material-closure-003.maturity-comparison.v1", "status": "running",
               "hardware": timing.cpu(), "candidate": candidate, "control": CONTROL,
               "workers": args.workers, "original_requirement_disposition": "failed",
@@ -176,6 +198,8 @@ def main():
         raise
     finally:
         compare.write(output / "report.json", report)
+        controller["report_sha256"] = compare.digest(output / "report.json")
+        compare.write(output / "execution-inputs.json", controller)
 
 
 if __name__ == "__main__":

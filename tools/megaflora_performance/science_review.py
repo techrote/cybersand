@@ -186,6 +186,25 @@ def inspect(path, repository, apparatus_ref):
     require(compare.digest(manifest_path) == report["original_bundle_manifest_sha256"], "original bundle identity differs")
     manifest = json.loads(manifest_path.read_text())
     review.native_custody(manifest, repository, report["candidate"])
+    for role in ("control", "candidate"):
+        for builds, directory in ((report["builds"], base / "build" / role),
+                                  (manifest["builds"], base / "original-build-logs" / role)):
+            for process in builds[role]["processes"]:
+                require(compare.digest(directory / Path(process["log"]).name) == process["log_sha256"],
+                        "actual original or observer build log differs")
+    controller = json.loads((base / "execution-inputs.json").read_text())
+    require(controller["report_sha256"] == compare.digest(path), "controller report identity differs")
+    expected_inputs = {witness.APPARATUS.as_posix(), witness.ORIGINAL.as_posix(),
+                       "tools/megaflora_performance/maturity_witness.py", "tools/megaflora_performance/compare.py",
+                       "tools/megaflora_performance/timing.py"}
+    require(len(controller["execution_inputs"]) == len(expected_inputs) and
+            {entry["path"] for entry in controller["execution_inputs"]} == expected_inputs,
+            "controller input population differs")
+    for entry in controller["execution_inputs"]:
+        raw = (base / "execution-inputs" / entry["path"]).read_bytes()
+        require(len(raw) == entry["bytes"] and hashlib.sha256(raw).hexdigest() == entry["sha256"] and
+                raw == custody.git(repository, "show", apparatus_ref + ":" + entry["path"]),
+                "controller or observer input differs from committed source")
     originals = {}
     expected_originals = [("control", 1), ("candidate", 1), ("candidate", 4), ("control", 4)]
     require([(r["role"], r["workers"]) for r in report["original_observations"]] == expected_originals,

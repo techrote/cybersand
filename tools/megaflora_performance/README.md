@@ -229,8 +229,10 @@ python3 tools/megaflora_performance/maturity_witness.py \
   --output build/maturity-supplement --compiler g++
 ```
 
-For independent rereading, retain the original bundle manifest unchanged as
-`original-bundle-manifest.json` beside the maturity report. `science_review.py`
+The producer retains the original bundle manifest, original compiler logs and
+the actual five controller/observer input files beside its report. This route
+requires a locally built original pair so the compiler logs can be authenticated.
+`science_review.py`
 requires a committed observer source through `--apparatus-ref`, rechecks native
 Git inputs and original build custody, authenticates all compressed/original
 bytes, recomputes the rest and cut boundaries, checks the erased-site endpoint
