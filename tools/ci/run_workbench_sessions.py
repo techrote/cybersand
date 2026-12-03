@@ -22,6 +22,7 @@ import re
 import statistics
 import subprocess
 import sys
+import uuid
 
 import native_candidate_identity
 import run_godot_regressions as regressions
@@ -99,7 +100,8 @@ def select_cases(manifest: dict, names: list[str] | None, families: list[str] | 
     return selected
 
 
-def completion(text: str, marker: str, *, expected_phase: str | None = None) -> dict:
+def completion(text: str, marker: str, *, expected_phase: str | None = None,
+               expected_source: str | None = None) -> dict:
     records = [line[len(marker):].strip() for line in text.splitlines() if line.startswith(marker + " ")]
     if len(records) != 1:
         raise ValueError(f"Expected exactly one {marker} completion, observed {len(records)}")
@@ -113,6 +115,8 @@ def completion(text: str, marker: str, *, expected_phase: str | None = None) -> 
             raise ValueError("Fixture reported incomplete execution")
         if expected_phase is not None and receipt.get("phase") != expected_phase:
             raise ValueError("Completion phase differs from requested phase")
+        if expected_source is not None and "source" in receipt and receipt["source"] != expected_source:
+            raise ValueError("Completion source differs from the executed source")
     else:
         matches = [pattern.fullmatch(tail) for pattern in FOOTER_COUNTS]
         match = next((match for match in matches if match), None)
@@ -137,6 +141,35 @@ def phase_environment(profile: Path, phase: dict, manifest: dict, source: str) -
     environment.update(phase["environment"])
     environment["CYBERSAND_SOURCE_REVISION"] = source
     return environment
+
+
+def phase_context(identity: dict, spec: dict, phase: dict, repeat: int,
+                  profile: Path, output: Path, environment: dict) -> dict:
+    """Record only registered execution inputs, never the caller's full environment.
+
+    The context is prepared from the exact environment handed to run_case. Its
+    completed copy binds that original process receipt and output hash to the
+    authored/reopen phase, isolated profile and campaign attempt. It supplements
+    unchanged fixture assertions; it does not invent an application observation.
+    """
+    if environment.get("CYBERSAND_SOURCE_REVISION") != identity["source_commit"]:
+        raise ValueError("Phase source environment differs from the campaign")
+    if any(environment.get(name) != str(profile.resolve()) for name in PROFILE_VARIABLES):
+        raise ValueError("Phase does not use its registered isolated profile")
+    if any(environment.get(name) != value for name, value in phase["environment"].items()):
+        raise ValueError("Phase environment differs from its registered inputs")
+    fixture = "godot/tests/" + spec["name"] + ".gd"
+    return {
+        "schema_version": 1, "campaign_id": identity["campaign_id"],
+        "repeat": repeat, "case": spec["name"], "phase": phase["id"],
+        "profile_directory": profile.resolve().relative_to(output.resolve()).as_posix(),
+        "phase_environment": {name: environment[name] for name in sorted(phase["environment"])},
+        "source_commit": identity["source_commit"], "source_tree": identity["source_tree"],
+        "fixture": {"path": fixture, "sha256": identity["tested_inputs"][fixture]},
+        "engine_sha256": identity["engine"]["sha256"],
+        "manifest_sha256": identity["manifest_sha256"],
+        "run_id": identity["run_id"], "run_attempt": identity["run_attempt"],
+    }
 
 
 def git_names(root: Path, *arguments: str) -> list[str]:
@@ -182,6 +215,23 @@ def verify_runtime(root: Path, binary: Path, provenance_path: Path, *, native: b
             "build_commit": provenance.get("build_commit"), "source_inputs_verified": len(inputs)}
 
 
+def engine_files(godot: Path, platform: str = sys.platform) -> dict[str, str]:
+    files = [godot]
+    # The official Windows console entry point launches its sibling engine.
+    # Hash both actual inputs rather than identifying only the small wrapper.
+    if platform == "win32" and godot.name.lower().endswith("_console.exe"):
+        files.append(godot.with_name(godot.name[:-len("_console.exe")] + ".exe"))
+    return {str(path.resolve()): digest(path) for path in files}
+
+
+def inputs_unchanged(identity: dict) -> bool:
+    return (source_inputs() == identity["tested_inputs"]
+            and all(digest(ROOT / identity[name]["path"]) == identity[name]["sha256"]
+                    for name in ("native", "rapier"))
+            and engine_files(Path(identity["engine"]["path"]), identity["platform"])
+            == identity["engine"]["files"])
+
+
 def identify(godot: Path, *, allow_worktree: bool, native_provenance: Path | None = None) -> dict:
     def git(*arguments: str) -> str:
         return subprocess.check_output(["git", *arguments], cwd=ROOT, text=True, timeout=60).strip()
@@ -198,7 +248,8 @@ def identify(godot: Path, *, allow_worktree: bool, native_provenance: Path | Non
         "source_commit": git("rev-parse", "HEAD"), "source_tree": git("rev-parse", "HEAD^{tree}"),
         "source_status": state, "allow_worktree": allow_worktree,
         "tested_inputs": source_inputs(), "platform": sys.platform,
-        "engine": {"path": str(godot), "sha256": digest(godot), "version": version},
+        "engine": {"path": str(godot), "sha256": digest(godot), "version": version,
+                   "files": engine_files(godot)},
         "native": verify_runtime(ROOT, native, native_provenance or ROOT /
                                  ("godot/addons/cybersand_native/runtime-provenance.json" if platform == "windows"
                                   else "godot/addons/cybersand_native/runtime-provenance.linux.json"), native=True),
@@ -242,22 +293,33 @@ def selected_execution_case(case: regressions.Case, graphical: bool) -> regressi
                    timeout=max(case.timeout, regressions.execution_policy.case_seconds(case.name, True)))
 
 
+def process_passed(record: dict, failed: bool) -> bool:
+    return (not failed and record.get("status") == "passed"
+            and record.get("natural_completion") is True
+            and type(record.get("returncode")) is int and record["returncode"] == 0
+            and record.get("diagnostic_error") is False
+            and record.get("timeout_kind") is None and record.get("launch_error") is None
+            and not record.get("skip_messages", []))
+
+
 def execute_phase(godot: Path, spec: dict, phase: dict, case: regressions.Case,
-                  directory: Path, environment: dict) -> dict:
+                  directory: Path, environment: dict, *, context: dict) -> dict:
     directory.mkdir()
+    context_path = directory / "phase-context.json"
+    write_json(context_path, context)
     with (directory / "runner.txt").open("w", encoding="utf-8") as log, contextlib.redirect_stdout(log):
         record, failed = regressions.run_case(str(godot), case, directory, "case", env=environment)
-    row = {"executed": True, "process": record, "status": record["status"]}
-    if (failed or record.get("status") != "passed" or record.get("natural_completion") is not True
-            or type(record.get("returncode")) is not int or record["returncode"] != 0
-            or record.get("diagnostic_error") is not False):
+    write_json(context_path, {**context, "process": record})
+    row = {"executed": True, "process": record, "status": record["status"],
+           "phase_context": {"file": context_path.name, "sha256": digest(context_path)}}
+    if not process_passed(record, failed):
         if row["status"] == "passed":
             row.update(status="failed", reason="Process receipt does not establish complete successful natural execution.")
         return row
     try:
         row["completion"] = completion((directory / record["log"]).read_text(
             encoding="utf-8", errors="replace"), spec["marker"],
-            expected_phase=phase.get("receipt_phase"))
+            expected_phase=phase.get("receipt_phase"), expected_source=context["source_commit"])
     except (ValueError, TypeError) as error:
         row.update(status="failed", reason=str(error))
     return row
@@ -269,6 +331,7 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
         raise ValueError("Output directory is not empty; retain the previous attempt and choose a new path")
     output.mkdir(parents=True, exist_ok=True)
     report = {"schema_version": 1, "scope": manifest["scope"], "status": "running",
+              "campaign_id": uuid.uuid4().hex,
               "started_utc": datetime.now(timezone.utc).isoformat(),
               "repeats": args.repeat, "graphical": args.graphical, "selected_cases": selected,
               "planned_processes": args.repeat * sum(len(case["phases"]) for case in selected),
@@ -282,6 +345,7 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
                 raise ValueError("Session manifest references missing registered fixture: " + spec["name"])
         identity = identify(args.godot.resolve(), allow_worktree=args.allow_worktree,
                             native_provenance=args.native_provenance)
+        identity["campaign_id"] = report["campaign_id"]
         report["identity"] = identity
         write_json(output / "identity.json", identity)
         preflight = output / "preflight"
@@ -295,7 +359,7 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
             record, failed = regressions.run_case(str(args.godot.resolve()), case, preflight, "preflight", env=env)
         report["preflight"] = record
         write_json(destination, report)
-        if failed:
+        if not process_passed(record, failed):
             raise ValueError("Ordinary Godot import preflight failed; original output retained")
         print(f"PASS import: {record['seconds']:.3f}s", flush=True)
         for repeat in range(1, args.repeat + 1):
@@ -314,15 +378,16 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
                         continue
                     phase_directory = directory / phase["id"]
                     env = phase_environment(profile, phase, manifest, identity["source_commit"])
-                    row.update(execute_phase(args.godot.resolve(), spec, phase, cases[spec["name"]], phase_directory, env))
+                    context = phase_context(identity, spec, phase, repeat, profile, output, env)
+                    row.update(execute_phase(args.godot.resolve(), spec, phase, cases[spec["name"]],
+                                             phase_directory, env, context=context))
                     row["evidence_directory"] = phase_directory.relative_to(output).as_posix()
                     prior_phase_passed = row["status"] == "passed"
                     write_json(destination, report)
                     record = row["process"]
                     print(f"{row['status'].upper()} {repeat}/{args.repeat} {spec['name']}/{phase['id']}: "
                           f"exit={record['returncode']}, {record['seconds']:.3f}s", flush=True)
-        report["inputs_unchanged"] = source_inputs() == identity["tested_inputs"] and all(
-            digest(ROOT / identity[name]["path"]) == identity[name]["sha256"] for name in ("native", "rapier"))
+        report["inputs_unchanged"] = inputs_unchanged(identity)
         if not report["inputs_unchanged"]:
             raise ValueError("Source/runtime inputs changed during the session cohort")
         report["completed"] = True

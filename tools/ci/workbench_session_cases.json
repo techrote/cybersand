@@ -67,10 +67,11 @@
       "families": ["S08", "S09", "S10"],
       "marker": "WORKBENCH_SESSION_PREFERENCES_RESULT",
       "phases": [
+        {"id": "unit", "environment": {"WB_SESSION_PREFERENCES_PHASE": ""}, "receipt_phase": "unit"},
         {"id": "write", "environment": {"WB_SESSION_PREFERENCES_PHASE": "write"}, "receipt_phase": "write"},
         {"id": "read", "environment": {"WB_SESSION_PREFERENCES_PHASE": "read"}, "receipt_phase": "read"}
       ],
-      "scope": "Active worker remains unchanged; the next new worker and a fresh process consume the saved request."
+      "scope": "Full invalid-profile and advanced-control checks, unchanged active worker, and the next new worker plus fresh process consuming the saved request."
     },
     {
       "name": "test_workbench_engine_lab",
