@@ -1,0 +1,76 @@
+{
+  "schema": "cybersand.material-closure.dispatch-value-registration.v1",
+  "registered_utc": "2026-12-03 09:43:59 UTC",
+  "disposition": "unselected development experiment",
+  "native_candidate": "eec95775ec44283f4aae5f31cf0c01913cc97fef",
+  "frozen_control": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "ordinary_control": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "apparatus_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "apparatus_path": "native/bench/material_renaissance.cpp",
+  "native_change": "Pass existing immutable RuleKernel and Material byte enums together in one private transient RuleDispatch value. Preserve all rule bodies, classification values, explicit Combustible redispatch, cache/literal paths and mutation authority.",
+  "build_flags": [
+    "-std=c++20",
+    "-O2",
+    "-pthread"
+  ],
+  "compilation_affinity": [
+    3
+  ],
+  "timing_affinity": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "cases": [
+    {
+      "scene": "active_liquids",
+      "side": 512,
+      "workers": 4
+    },
+    {
+      "scene": "active_liquids",
+      "side": 1024,
+      "workers": 4
+    },
+    {
+      "scene": "active_liquids",
+      "side": 512,
+      "workers": 1
+    }
+  ],
+  "seed": 807,
+  "warmup_ticks": 32,
+  "measured_ticks": 128,
+  "repeats_per_role_per_case": 12,
+  "source_orders": "Rotate baseline/frozen/candidate through all positions, reverse alternate three-repeat blocks; twelve repeats, each role appears four times in each position.",
+  "expected_processes": 108,
+  "expected_measured_intervals": 13824,
+  "process_watchdog_seconds": 300,
+  "build_watchdog_seconds": 600,
+  "stop_rule": "Build failure, a nonzero native process or failed evidence integrity stops this development experiment and retains the original failure. No timing outcome changes source order, repeats, windows or included samples.",
+  "correctness": [
+    "exact setup/final physical tuple digests",
+    "identical visited/moved cells, scheduled cores and Water quantity",
+    "requested equals actual observed workers",
+    "same full128 native tick intervals and percentile reducer",
+    "no epoch wrap; original semantic ticks32 to160",
+    "zero living or Nano cells"
+  ],
+  "metrics": [
+    "median per-repeat semantic throughput",
+    "median per-repeat p50,p95,p99",
+    "each repeat and worst observed tick",
+    "same-host ratios against both controls",
+    "GCC generated symbol sizes and prologue stack reservations"
+  ],
+  "limits": [
+    "shared Intel Xeon8573C/GCC14 host is not an original AMD7763 substitute",
+    "no source promotion or publication",
+    "no botanical-performance claim from ordinary timings",
+    "no reuse of predecessor execution as final-source execution",
+    "all samples and adverse observations retained"
+  ],
+  "physical_owner_acceptance": false
+}
+
