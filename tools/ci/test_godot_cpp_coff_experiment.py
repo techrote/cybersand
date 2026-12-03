@@ -156,6 +156,15 @@ class OriginalDependencyEvidenceTests(unittest.TestCase):
         self.record["archive_format_preflight"] = record
         (directory / "preflight.json").write_text(json.dumps(record))
 
+    def test_bit_identical_archiver_alias_keeps_original_resolved_identity(self):
+        record = self.record["archive_format_preflight"]
+        record["archiver"]["resolved"] = record["archiver"]["path"]
+        (self.root / "archive-format-preflight/preflight.json").write_text(json.dumps(record))
+        self.assertTrue(proof.adjudicate(self.record, self.root)["complete"])
+        record["archiver"]["sha256"] = "f" * 64
+        (self.root / "archive-format-preflight/preflight.json").write_text(json.dumps(record))
+        self.reject()
+
     def test_missing_failed_or_contradictory_archive_preflight_refuses(self):
         original = deepcopy(self.record)
         for mutate in (lambda row: row.pop("archive_format_preflight"),
@@ -168,12 +177,15 @@ class OriginalDependencyEvidenceTests(unittest.TestCase):
 
     def test_original_archive_preflight_negative_payload_must_remain_sensitive(self):
         directory = self.root / "archive-format-preflight"
-        data = (directory / "actual-compiler-archive.a").read_bytes()
-        (directory / "duplicate-first-object.a").write_bytes(data)
-        record = self.record["archive_format_preflight"]
-        record.update(negative_archive_sha256=proof.probe.sha(data), negative_archive_bytes=len(data))
-        (directory / "preflight.json").write_text(json.dumps(record))
-        self.reject()
+        positive = (directory / "actual-compiler-archive.a").read_bytes()
+        objects = [(directory / f"{index}" / name).read_bytes() for index, name in enumerate(proof.probe.OBJECT_NAMES)]
+        wrong_substitution = archive_bytes([objects[1], objects[1], objects[2]])
+        for data in (positive, wrong_substitution):
+            (directory / "duplicate-first-object.a").write_bytes(data)
+            record = self.record["archive_format_preflight"]
+            record.update(negative_archive_sha256=proof.probe.sha(data), negative_archive_bytes=len(data))
+            (directory / "preflight.json").write_text(json.dumps(record))
+            self.reject()
 
     def test_original_archive_preflight_duplicate_outcome_and_changed_source_refuse(self):
         path = self.root / "archive-format-preflight/compile-0/receipt.json"

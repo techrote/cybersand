@@ -370,6 +370,9 @@ def main() -> int:
         record.update(configuration=baseline, seed_source=seed_source)
         pair.write(output / "registration.json", record)
         record["archive_format_preflight"] = archive_format_preflight(args.target, output, baseline)
+        if args.coff_reproducible:
+            import godot_cpp_coff_experiment as coff
+            coff.verify_archive_preflight(record, output, baseline)
         args.workspace_root.mkdir(parents=True, exist_ok=False)
         (output / "archives").mkdir()
         for index, jobs in enumerate(ORDER, 1):

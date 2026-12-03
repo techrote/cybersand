@@ -199,8 +199,10 @@ def verify_archive_preflight(record: dict, output: Path, baseline: dict) -> None
     components = baseline["compiler"]["components"]
     compiler = components["driver"]["path"]
     archiver = str(Path(baseline["environment"]["LLVM_MINGW_ROOT"]) / "bin/x86_64-w64-mingw32-gcc-ar")
-    expected_ar = {**components["llvm-ar"], "path": archiver}
-    if original.get("compiler") != components["driver"] or original.get("archiver") != expected_ar:
+    actual_ar = original.get("archiver", {})
+    if (original.get("compiler") != components["driver"] or not probe.valid_tool_identity(actual_ar)
+            or actual_ar.get("path") != archiver
+            or any(actual_ar.get(key) != components["llvm-ar"].get(key) for key in ("sha256", "size"))):
         raise ValueError("Original archive-format tools contradict the pinned configuration")
     sources, objects, paths, planned = {}, {}, [], []
     for index in range(3):
@@ -223,13 +225,17 @@ def verify_archive_preflight(record: dict, output: Path, baseline: dict) -> None
     positive = probe.original_bytes(directory, "actual-compiler-archive.a")
     negative = probe.original_bytes(directory, "duplicate-first-object.a")
     members = dependency.archive_member_contents(probe.ArchiveBuffer(positive))
+    negative_members = dependency.archive_member_contents(probe.ArchiveBuffer(negative))
+    intended_negative = [(probe.OBJECT_NAMES[index], objects[f"{index}/" + probe.OBJECT_NAMES[index]])
+                         for index in (0, 0, 2)]
     if (original.get("archive_sha256") != probe.sha(positive) or original.get("archive_bytes") != len(positive)
             or original.get("negative_archive_sha256") != probe.sha(negative)
             or original.get("negative_archive_bytes") != len(negative)
             or original.get("archive_member_contents") != members
             or [row["name"] for row in members] != list(probe.OBJECT_NAMES)
             or not dependency.member_content_matches(objects, members)
-            or dependency.member_content_matches(objects, dependency.archive_member_contents(probe.ArchiveBuffer(negative)))):
+            or [(row["name"], row["sha256"]) for row in negative_members] != intended_negative
+            or dependency.member_content_matches(objects, negative_members)):
         raise ValueError("Original archive-format payload or substitution sensitivity is invalid")
 
 
@@ -353,6 +359,7 @@ def preflight_main(argv: list[str] | None = None) -> int:
         record["seed_source"] = seed
         pair.write(output / "registration.json", record)
         record["archive_format_preflight"] = dependency.archive_format_preflight("windows", output, baseline)
+        verify_archive_preflight(record, output, baseline)
         workspace.mkdir(parents=True, exist_ok=False)
         source = expected_source(1, 2, baseline)
         arm = output / "1-jobs2"
