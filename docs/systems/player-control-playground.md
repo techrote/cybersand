@@ -835,6 +835,15 @@ that scene's label and interaction instructions in the common status display.
 The paint-editor refresh and generic actor-placement hint no longer overwrite
 the completed selection's guidance. Existing inventory reporting is retained.
 
+The **Instance** selector displays the admitted selection while Reset, Restore
+or another owner transaction is pending. `SharedWorkbench.select_instance`
+retains its ordinary refusal and retry message; the mounted selector restores
+its displayed choice when that request is refused. Selecting another actor or
+Observer remains available once acknowledgement completes. The focused
+`test_workbench_instance_selection.gd` exercises both actual replacement paths
+and successful selection retries. This follow-on currently has local Linux
+headless qualification; it is separate from the frozen hosted session candidate.
+
 The [focused maintenance evidence](../audits/workbench-session-reliability-001/session-navigation.md)
 separates an identical-fixture accepted-main comparison, supported error-return
 controls and actual native Workbench sessions. These checks do not establish

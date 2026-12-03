@@ -36,6 +36,13 @@
       "scope": "Baseline-comparable navigation button and successful-installation status checks."
     },
     {
+      "name": "test_workbench_instance_selection",
+      "families": ["S04", "S07"],
+      "marker": "WORKBENCH_INSTANCE_SELECTION_RESULT",
+      "phases": [{"id": "exercise", "environment": {}}],
+      "scope": "Real pending Reset/Restore preserves the visible admitted Instance on selection refusal, then admits the same choice after acknowledgement."
+    },
+    {
       "name": "test_workbench_canvas",
       "families": ["S02", "S03", "S04", "S06"],
       "marker": "WORKBENCH_CANVAS",

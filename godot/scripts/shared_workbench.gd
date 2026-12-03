@@ -309,7 +309,11 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_model.tooltip_text = "Model for Place at X/Y, cursor placement, and Replace selected. Use Pilot to switch immediately."
 	_button(row,"Place at X/Y",func() -> void: place(model_choice(),entered_position()))
 	_label(row,"Instance")
-	_picker(row,_instances,[],func(i: int) -> void: select_instance(_instances.get_item_id(i)))
+	_picker(row,_instances,[],func(i: int) -> void:
+		# OptionButton changes before this callback. A refused request must
+		# continue to display the instance owned by the admitted setup.
+		if not select_instance(_instances.get_item_id(i)):
+			_instances.select(_instances.get_item_index(selected_id())))
 	_button(row,"Focus",focus_selected)
 	_button(row,"Replace with model",replace_selected)
 	_button(row,"Remove",remove_selected)
