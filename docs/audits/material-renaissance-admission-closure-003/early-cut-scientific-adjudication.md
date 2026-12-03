@@ -102,9 +102,15 @@ biomass. Source laws still govern paid local growth and structural retirement.
 The independently verified endpoint is distinguished from the observer's
 per-tick peak, for which no separate occupancy ledger was emitted.
 
-The full source-bound report and sealed raw receipts are retained in the
-`science/` evidence directory. Independent rereading is required before the
-supplement is used in an owner adjudication decision.
+The [full source-bound report](science/maturity-report.json) and
+[independent review](science/maturity-independent-review.json) retain the actual
+observations. The independent reader authenticated native Git inputs, the exact
+committed observer/controller inputs, twenty actual compiler logs, all twelve
+native process logs, sealed raw work/census/event streams and complete snapshots.
+It recomputed the scientific boundaries and all 112 literal pairs. A second
+complete review after fresh archive extraction produced an identical reduction;
+see [the archive consumer receipt](science/maturity-archive-consumer.json).
+Original admission is still unchanged.
 
 ## Recovery interpretation and earlier evidence
 

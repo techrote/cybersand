@@ -1,0 +1,22 @@
+{
+  "admission_changed": false,
+  "archive_bytes": 4379488,
+  "archive_sha256": "fa5aef2cbac6dd36a368c9eaab7ff5bddcdfc8d690a87156796c3c664e864fb3",
+  "candidate_native_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "control_native_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "downloaded_hosted_package": false,
+  "independent_review_sha256": "6d8ae15c0b0762920c68d89ee0229dd6635161e025876943c4b1ed41bae9c908",
+  "literal_pairs_recompared": 112,
+  "members_verified_and_freshly_extracted": 433,
+  "observer_process_receipts_verified": 8,
+  "original_executed_apparatus_source": "179bfeb8958bc257d151f72f0c99b2a5c7bea9bf",
+  "original_member_bytes": 34450293,
+  "original_refusal_process_receipts_verified": 4,
+  "original_requirement_disposition": "failed",
+  "reviewer_sha256": "7c386a7c510f6fd00f2825b7f89ca73c08522778c7a2124e067a434de1a3d098",
+  "reviewer_source": "935850ef18ad2220a23abb7fd7dad9bea5faa0f1",
+  "runtime_execution_repeated": false,
+  "same_reduction_as_before_archiving": true,
+  "schema": "cybersand.material-closure-003.scientific-archive-consumer.v1",
+  "scope": "Fresh local extraction and full independent raw/source/build/scientific reread of the actual lossless archive; not Windows application execution"
+}

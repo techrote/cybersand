@@ -40,6 +40,53 @@ observer process. These are newly executed focused results on the shared Intel
 development host. They do not extend the predecessor's full matrix to an
 unexecuted successor runtime.
 
+## Retained raw evidence and independent archive reread
+
+The exact executed observer/controller inputs are committed at
+`179bfeb8958bc257d151f72f0c99b2a5c7bea9bf`; native sources remain the separate
+frozen `867b31fc` control and `6571e79c` candidate. The source-matched independent
+reviewer at `935850ef18ad2220a23abb7fd7dad9bea5faa0f1` authenticates both input
+sets. Neither apparatus commit is a claim that native product source changed.
+
+[`science/maturity-raw.inventory.json`](science/maturity-raw.inventory.json)
+records 433 retained members and 34,450,293 member bytes. These include lossless
+compressed checkpoints, all work/census/event streams, original refusal logs,
+actual compiler logs, source inputs and both original reports. The uncompressed
+checkpoint payload is 1,422,320,256 bytes across eight observer processes.
+Compiled executables and reproducible object files are excluded from this raw
+research archive; executable hashes, compiler commands and exact inputs remain.
+
+The 4,379,488-byte original `maturity-raw.tar.xz` has SHA-256
+`fa5aef2cbac6dd36a368c9eaab7ff5bddcdfc8d690a87156796c3c664e864fb3`.
+The existing bounded multipart helper preserves its exact bytes in two parts.
+All members were rehashed, freshly extracted and checked again. Running the full
+scientific reviewer on that extraction reproduced the original independent
+reduction byte-for-byte, including all 112 literal pairs. The
+[archive consumer receipt](science/maturity-archive-consumer.json) explicitly
+states that this is local archive consumption, not a new native execution or
+downloaded Windows application test.
+
+To materialize the archive from the repository root, choose a new destination:
+
+```python
+from pathlib import Path
+import tarfile
+from tools.megaflora_performance.evidence_archive import open_archive
+
+base = Path("docs/audits/material-renaissance-admission-closure-003/science")
+destination = Path("build/recovered-maturity-evidence")
+destination.mkdir(parents=True, exist_ok=False)
+with open_archive(base / "maturity-raw.tar.xz",
+                  "fa5aef2cbac6dd36a368c9eaab7ff5bddcdfc8d690a87156796c3c664e864fb3",
+                  4379488) as stream:
+    with tarfile.open(fileobj=stream, mode="r:xz") as archive:
+        archive.extractall(destination, filter="data")
+```
+
+Then run `science_review.py` with that directory's `report.json`, apparatus ref
+`179bfeb8958bc257d151f72f0c99b2a5c7bea9bf`, and a new output path. It reads the
+actual decompressed evidence and requires the complete population.
+
 ## Independent review of the proposed ordinary dispatch extraction
 
 The performance specialist's proposed correction moves the existing

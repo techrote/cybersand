@@ -111,6 +111,21 @@ and its acceptance tolerance unchanged.
 
 Actual complete-window receipts and results are added only after execution.
 
+The first local extended attempt was interrupted after the shared filesystem
+became full. Its CSV stopped changing at 675 complete flushed rows while the
+native process continued. Persistent stream failure is a plausible cause; no
+syscall trace was captured. Its incomplete ledger cannot establish the actual
+control completion count or full native duration. The terminal session was
+interrupted with exit 130 and a new complete ABBA attempt was started in a new
+output directory after storage recovery. The original partial files, source
+builds and reports are losslessly retained in the 418,672-byte
+`extended-interrupted-raw.tar.xz` multipart archive (SHA-256
+`e2cc6b3798404741fd4202bd4a2da1ff0630c3aa663d0f47994e28c555be0419`).
+All 223 members were rehashed and freshly extracted. See the
+[interruption receipt](science/extended-attempt-interruption.json) and
+[complete raw inventory](science/extended-interrupted-raw.inventory.json).
+This operational failure is separate from the original AMD native-budget stops.
+
 ## Owner adjudication recommendation
 
 The original requirement combines a feasible candidate budget with a control

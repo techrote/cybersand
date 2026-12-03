@@ -1,0 +1,20 @@
+{
+  "original_bytes": 4379488,
+  "original_name": "maturity-raw.tar.xz",
+  "original_sha256": "fa5aef2cbac6dd36a368c9eaab7ff5bddcdfc8d690a87156796c3c664e864fb3",
+  "part_bytes": 4194304,
+  "parts": [
+    {
+      "bytes": 4194304,
+      "file": "maturity-raw.tar.xz.part-0001",
+      "sha256": "bf6eb13b50ae412c3db9034d9976287daa4b15a7b9ea7a0e16c09f275ab23daa"
+    },
+    {
+      "bytes": 185184,
+      "file": "maturity-raw.tar.xz.part-0002",
+      "sha256": "435cdb8d16378214093546bdf11a530fd816618f5536ac307f53950b9906a0a5"
+    }
+  ],
+  "schema": "cybersand.megaflora-performance.multipart-archive.v1",
+  "scope": "Transport representation only; concatenated original archive bytes are unchanged."
+}
