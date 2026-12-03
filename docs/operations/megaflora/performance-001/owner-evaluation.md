@@ -1,21 +1,56 @@
 ---
-title: Botanical performance owner evaluation
+title: Material ecosystem and botanical performance owner evaluation
 status: Current
 document-kind: guide
-scope: MEGAFLORA-PERFORMANCE-001 portable Windows evaluator and physical acceptance
+scope: MATERIAL-RENAISSANCE-CONVERGENCE-002 cumulative Windows evaluator and predecessor performance controls
 canonical-for: [megaflora-performance001-owner]
 last-reviewed: 2026-12-02
 related-documents: [README.md, registration.json, ../botanical-renaissance-owner.md]
 ---
 
-# Botanical performance owner evaluation
+# Material ecosystem and botanical performance owner evaluation
 
 **Draft/HOLD.** This evaluator needs physical acceptance on Windows 11,
 Ryzen 5 5600X, TITAN RTX and a 1920×1080 display. Automated native comparisons,
 hosted graphical execution, performance gates and physical acceptance are
 separate outcomes. Consult the source-specific evidence in
-[#864](https://github.com/techrote/cybersand/pull/864); a successful launch alone
+[#876](https://github.com/techrote/cybersand/pull/876), with historical evidence
+retained under [#864](https://github.com/techrote/cybersand/pull/864) and
+[#868](https://github.com/techrote/cybersand/pull/868); a successful launch alone
 does not establish that large-world timing gates passed.
+
+## Cumulative candidate and limits
+
+The ordinary Workbench contains the schema-5 catalogue: 198 slots, 197 valid
+identities, the unchanged invalid slot 10, all 66 appended identities, all 31
+botanical species and all 23 established botanical demonstration landscapes.
+No additional identity range is introduced by this convergence. Use the
+package manifest for the exact application source, compiled native hash and
+comparison control; the archive filename retains its established packaging
+contract.
+
+The selected computational implementation is
+`d504f3811456e3748bf76a4e4f85edca7b32de17`: inherited kernel improvements and
+event-invalidated no-op certificates, lazy packed certificate storage with a
+safe byte fallback for unsupported parallel geometry, conservative sleeping
+metadata reuse, and fresh no-write contact classification reuse. Persistent
+native cells remain eight bytes. Caches are derived, omitted from saved native
+state, and rebuilt after supported restoration. Missing optional cache memory
+falls back to literal evaluation.
+
+The original completed AMD largest-forest campaign retained one-worker budget
+failures and incomplete control windows; multi-worker completion did not close
+that one-worker requirement. The new source must establish its own result.
+Read the final source-specific admission register linked from #876 for actual
+Linux, Windows, AMD, largest-world and extraction conclusions. The bundled
+ordinary-material performance status is one gate, not a complete admission
+decision. A successful graphical run does not erase a failed native window.
+
+Physical Windows 11 / Ryzen 5600X / TITAN RTX acceptance is pending. General
+rigid-body tree felling, crushing, uprooting and a new thermodynamic architecture
+are outside this candidate. Save Setup retains authored starts; it does not
+promise exact Wave Flow live-state continuation. Refused stale authored liquid
+policies must not be silently reinterpreted under the newer catalogue.
 
 ## Open and verify
 

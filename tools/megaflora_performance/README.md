@@ -167,3 +167,22 @@ python3 tools/megaflora_performance/atlas.py \
 
 Matplotlib and Pillow are required only to render research figures. Neither is
 needed to launch the owner application or execute its bundled native comparison.
+
+## Windows checkout and final archive integrity
+
+The original scout run `46967222608` at `38803161` failed Windows checkout on
+sixteen retained long-path receipts before MSVC or the application ran. Scout
+successor `ccfc0dac` enables `core.longpaths` in each of the four checkout-step
+environments and retains it in the local repository. The configuration guard
+in `test_windows_checkout.py` asks Git to interpret those actual environments;
+it also rejects a too-short config count or configuration applied only after
+checkout. Target-platform execution remains a separate qualification result.
+
+The independent downloaded-package runner rehashes the original hosted ZIP
+after every shipped command and application exercise. It then streams every
+declared member, checks the exact member inventory and original manifest hash,
+and records the complete revalidation in `independent-execution.json`. Missing,
+extra, duplicated, modified or source-mismatched payloads refuse admission.
+The disposable executed copy may acquire Godot import caches; this creates no
+exception to the sealed archive inventory and never rewrites that archive.
+The existing strict pristine-package verifier and frame registry are unchanged.

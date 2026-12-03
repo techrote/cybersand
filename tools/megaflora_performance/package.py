@@ -6,6 +6,8 @@ archive itself, without making a replacement, and leaves owner acceptance HOLD.
 """
 from __future__ import annotations
 import argparse
+import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -23,6 +25,11 @@ import delivery_contract
 import app as performance_app
 
 ROOT = Path(__file__).resolve().parents[2]
+_legacy_spec = importlib.util.spec_from_file_location("megaflora_performance_legacy_app",
+    ROOT / "tools/material_convergence/legacy_app.py")
+assert _legacy_spec is not None and _legacy_spec.loader is not None
+legacy_app = importlib.util.module_from_spec(_legacy_spec)
+_legacy_spec.loader.exec_module(legacy_app)
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools/ci"))
 import package_materials_lab_candidate as lab
@@ -79,24 +86,28 @@ def verify_exact_report(path, source, repository=ROOT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("build", "verify", "smoke", "independent"))
-    for name in ("output", "candidate", "archive", "evidence", "native-bundle", "exact-evidence", "application-evidence", "engine"):
+    parser.add_argument("command", choices=("build", "verify", "smoke", "seal", "relocated", "independent"))
+    for name in ("output", "candidate", "archive", "evidence", "native-bundle", "exact-evidence", "application-evidence", "legacy-evidence", "engine"):
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--archive-sha256")
     parser.add_argument("--source")
     args, _ = parser.parse_known_args()
-    if args.command == "independent":
+    if args.command in ("independent", "relocated"):
         custody.require(all((args.archive, args.evidence, args.archive_sha256, args.source)), "Exact archive/source identities required")
-        result = independent(args.archive, args.evidence, args.archive_sha256, args.source)
+        action = independent if args.command == "independent" else relocated
+        result = action(args.archive, args.evidence, args.archive_sha256, args.source)
     else:
         custody.require(args.output, "Package output is required")
         if args.command == "build":
             inherited = sys.argv[1:]
-            for key in ("--native-bundle", "--exact-evidence", "--application-evidence"):
+            for key in ("--native-bundle", "--exact-evidence", "--application-evidence", "--legacy-evidence"):
                 if key in inherited:
                     at = inherited.index(key)
                     inherited = inherited[:at] + inherited[at + 2:]
             result = build(args, inherited)
+        elif args.command == "seal":
+            custody.require(args.archive, "Seal requires a new immutable archive path")
+            result = seal(args.output, args.archive)
         elif args.command == "smoke":
             custody.require(args.archive and args.evidence, "Smoke requires immutable archive and evidence paths")
             verify(args.output)
@@ -124,6 +135,12 @@ def verify(package):
     application = package / "qualification/performance-application"
     performance_app.verify_execution(package / "source", application, candidate,
                                      custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+    legacy = package / "qualification/legacy-botanical"
+    legacy_app.verify_execution(legacy, candidate, custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+    custody.require(mission.get("legacy_execution_sha256") == custody.sha(legacy / "execution.json") and
+                    mission.get("legacy_scene_ids") == list(legacy_app.SCENES) and
+                    mission.get("legacy_required_frames") == list(legacy_app.FRAMES),
+                    "Original ten-scene execution or twenty-frame capture contract changed")
     custody.require(mission.get("native_comparison_manifest_sha256") == custody.sha(package / "native-comparison/manifest.json") and
                     mission.get("exact_msvc_report_sha256") == custody.sha(package / "qualification/performance-exact-msvc.json"),
                     "Native comparison or original exact report changed")
@@ -141,10 +158,12 @@ def verify(package):
 def build(args, inherited):
     candidate = custody.verify(ROOT, args.candidate, "windows")
     custody.require(args.native_bundle and args.exact_evidence, "Build requires exact evidence and native bundle")
-    custody.require(args.application_evidence and args.engine,
-                    "Build requires the complete additional ordinary application exercise")
+    custody.require(args.application_evidence and args.legacy_evidence and args.engine,
+                    "Build requires complete mature and original ten-scene application execution")
     performance_app.verify_execution(ROOT, args.application_evidence, candidate,
                                      custody.sha(args.engine.with_name(args.engine.stem + "_console.exe")))
+    legacy_app.verify_execution(args.legacy_evidence, candidate,
+                               custody.sha(args.engine.with_name(args.engine.stem + "_console.exe")))
     verify_bundle(args.native_bundle, candidate["source_commit"])
     verify_exact_report(args.exact_evidence, candidate["source_commit"])
     predecessor(inherited)
@@ -152,6 +171,8 @@ def build(args, inherited):
     shutil.copytree(args.native_bundle, package / "native-comparison")
     shutil.copyfile(args.exact_evidence, package / "qualification/performance-exact-msvc.json")
     shutil.copytree(args.application_evidence, package / "qualification/performance-application",
+                    ignore=shutil.ignore_patterns("userdata"))
+    shutil.copytree(args.legacy_evidence, package / "qualification/legacy-botanical",
                     ignore=shutil.ignore_patterns("userdata"))
     (package / "Performance-evaluation.md").write_text(WRAPPER, encoding="utf-8", newline="\n")
     for name, action in COMMANDS.items():
@@ -169,6 +190,8 @@ def build(args, inherited):
         "native_comparison_manifest_sha256": custody.sha(package / "native-comparison/manifest.json"),
         "exact_msvc_report_sha256": custody.sha(package / "qualification/performance-exact-msvc.json"),
         "application_execution_sha256": custody.sha(package / "qualification/performance-application/execution.json"),
+        "legacy_execution_sha256": custody.sha(package / "qualification/legacy-botanical/execution.json"),
+        "legacy_scene_ids": list(legacy_app.SCENES), "legacy_required_frames": list(legacy_app.FRAMES),
         "authored_start_persistence": True, "wave_flow_exact_live_continuation_qualified": False,
         "comparison_scope": "Matched native workloads; graphical application uses the candidate runtime"}
     identity["files_sha256"] = files(package)
@@ -183,6 +206,96 @@ def safe_members(archive):
                         ":" not in entry.filename and entry.filename not in names and not stat.S_ISLNK(entry.external_attr >> 16),
                         "Unsafe or duplicate ZIP member: " + entry.filename)
         names.add(entry.filename)
+
+
+def verify_archive_payload(archive, expected_sha, source, manifest_sha):
+    """Recheck the sealed delivery after its disposable extraction has run.
+
+    Godot may create import caches in the executed copy. Those do not become
+    exceptions to the sealed inventory: this checks the original archive and
+    every original member again, without rewriting it or its manifest.
+    """
+    custody.require(archive.is_file() and not archive.is_symlink(), "Downloaded archive is not a regular file")
+    custody.require(custody.sha(archive) == expected_sha, "Downloaded archive changed during extracted execution")
+    with zipfile.ZipFile(archive) as zipped:
+        safe_members(zipped)
+        manifest_bytes = zipped.read(MANIFEST)
+        custody.require(hashlib.sha256(manifest_bytes).hexdigest() == manifest_sha,
+                        "Downloaded package manifest differs from the executed extraction")
+        identity = json.loads(manifest_bytes)
+        custody.require(identity.get("source_commit") == source, "Downloaded archive has another source")
+        inventory = identity.get("files_sha256")
+        custody.require(isinstance(inventory, dict) and inventory and MANIFEST not in inventory,
+                        "Downloaded archive lacks a complete payload inventory")
+        actual = {entry.filename for entry in zipped.infolist() if not entry.is_dir()}
+        custody.require(actual == set(inventory) | {MANIFEST},
+                        "Downloaded archive member inventory differs from its manifest")
+        payload_bytes = 0
+        for name, expected in inventory.items():
+            with zipped.open(name) as member:
+                observed = hashlib.file_digest(member, "sha256").hexdigest()
+            custody.require(observed == expected, "Downloaded archive payload changed: " + name)
+            payload_bytes += zipped.getinfo(name).file_size
+    return {"schema": "cybersand.megaflora-performance.archive-revalidation.v1", "status": "passed",
+            "source_commit": source, "archive_sha256": expected_sha,
+            "package_manifest_sha256": manifest_sha, "payload_files": len(inventory),
+            "payload_bytes": payload_bytes, "all_original_members_rehashed": True}
+
+
+def seal(package, archive):
+    """Produce one immutable Draft ZIP before either target-OS consumer runs."""
+    package, archive = package.resolve(), archive.resolve()
+    identity = verify(package)
+    sidecar = archive.with_suffix(".identity.json")
+    custody.require(not archive.exists() and not sidecar.exists() and not archive.is_relative_to(package) and
+                    archive.suffix == ".zip", "Choose new sealed ZIP and identity paths outside the package")
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    produced = Path(shutil.make_archive(str(archive.with_suffix("")), "zip", package))
+    custody.require(produced == archive, "Sealed ZIP path mismatch")
+    digest, manifest = custody.sha(archive), custody.sha(package / MANIFEST)
+    verified = verify_archive_payload(archive, digest, identity["source_commit"], manifest)
+    custody.require(verify(package) == identity, "Pristine evaluator changed while sealing")
+    custody.write(sidecar, {"source_commit": identity["source_commit"], "archive_sha256": digest,
+        "archive_bytes": archive.stat().st_size, "package_manifest_sha256": manifest,
+        "disposition": "Draft/HOLD", "physical_owner_acceptance": False,
+        "execution_status": "RELOCATED_AND_INDEPENDENT_EXECUTION_PENDING",
+        "runtime_publication_eligible": False, "archive_revalidation": verified})
+    return identity
+
+
+def relocated(archive, evidence, expected_sha, source):
+    """Execute the complete inherited relocated suites from the sealed ZIP.
+
+    The original archive is never recreated. This consumer and independent()
+    can run on distinct Windows hosts without sharing mutable extracted state.
+    """
+    custody.require(os.name == "nt", "Relocated extracted delivery requires actual Windows")
+    archive, evidence = archive.resolve(), evidence.resolve()
+    custody.require(custody.sha(archive) == expected_sha, "Downloaded archive differs from producer identity")
+    custody.require(not evidence.exists(), "Choose a new immutable relocated evidence directory")
+    with zipfile.ZipFile(archive) as zipped:
+        safe_members(zipped)
+        manifest_sha = hashlib.sha256(zipped.read(MANIFEST)).hexdigest()
+    verify_archive_payload(archive, expected_sha, source, manifest_sha)
+    with tempfile.TemporaryDirectory(prefix="CyberSand Sealed Relocated ") as temporary:
+        pristine = Path(temporary) / "Pristine extraction with spaces"
+        pristine.mkdir()
+        with zipfile.ZipFile(archive) as zipped:
+            zipped.extractall(pristine)
+        identity = verify(pristine)
+        custody.require(identity["source_commit"] == source, "Sealed archive belongs to another source")
+        predecessor(["smoke", "--output", pristine, "--archive", archive, "--evidence", evidence,
+                     "--sealed-archive-sha256", expected_sha])
+        verify(pristine)
+    report = json.loads((evidence / "package-execution.json").read_text(encoding="utf-8"))
+    custody.require(report.get("status") == "passed" and report.get("source_commit") == source and
+                    report.get("archive_sha256") == expected_sha and report.get("package_manifest_sha256") == manifest_sha,
+                    "Relocated consumer did not execute this exact sealed archive")
+    report["archive_revalidation"] = verify_archive_payload(archive, expected_sha, source, manifest_sha)
+    report["sealed_archive_consumed"] = True
+    custody.write(evidence / "package-execution.json", report)
+    return report
+
 
 def independent(archive, evidence, expected_sha, source):
     custody.require(os.name == "nt", "Independent extracted delivery requires actual Windows")
@@ -230,6 +343,10 @@ def independent(archive, evidence, expected_sha, source):
             audition.verified_launcher(evidence, identity, report["shipped_launcher"])
             for name in ("MAT_AUDITION_LAUNCHER_RECEIPT", "MAT_AUDITION_LAUNCHER_NONCE"):
                 environment.pop(name, None)
+            report["processes"]["legacy_botanical"] = custody.run_process([str(python), "-B",
+                str(package / "source/tools/material_convergence/legacy_app.py"), "run", "--root", str(package / "source"),
+                "--candidate", str(package / "qualification/candidate"), "--godot", str(package / "Godot_v4.7-stable_win64_console.exe"),
+                "--evidence", str(evidence / "legacy-botanical")], evidence / "legacy-botanical.log", environment, 3000)
             report["processes"]["botanical"] = custody.run_process([str(python), "-B",
                 str(package / "source/tools/megaflora002/qualification.py"), "run", "--root", str(package / "source"),
                 "--candidate", str(package / "qualification/candidate"), "--godot", str(package / "Godot_v4.7-stable_win64_console.exe"),
@@ -244,10 +361,15 @@ def independent(archive, evidence, expected_sha, source):
                 str(package / "Exercise mature forest.cmd"), "--noninteractive", "--output",
                 str(evidence / "mature-application")], evidence / "mature-application.log", command_environment, 4500)
             candidate = custody.verify(package / "source", package / "qualification/candidate", "windows")
+            legacy_app.verify_execution(evidence / "legacy-botanical", candidate,
+                                        custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
             performance_app.verify_execution(package / "source", evidence / "mature-application", candidate,
                                              custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+            report["archive_revalidation"] = verify_archive_payload(
+                archive, expected_sha, source, report["package_manifest_sha256"])
             report.update(status="passed", fresh_extraction_path_contains_spaces=True, unrelated_working_directory=True,
                 shipped_launcher_natural_shutdown=True, botanical_execution_sha256=custody.sha(evidence / "botanical/execution.json"),
+                legacy_execution_sha256=custody.sha(evidence / "legacy-botanical/execution.json"),
                 native_comparison_sha256=custody.sha(evidence / "native-comparison/report.json"),
                 mature_application_sha256=custody.sha(evidence / "mature-application/execution.json"))
     except BaseException as error:

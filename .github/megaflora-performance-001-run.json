@@ -1,15 +1,12 @@
 {
   "mission": "MEGAFLORA-PERFORMANCE-001",
-  "attempt": "scout-002-windows-long-path-qualification-repair",
+  "attempt": "convergence-002-compact-rest-contact-full-02",
   "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
-  "native_implementation_source": "6e4b6d7560f1cb7c8ed12b6de5558b8530e08cab",
+  "native_implementation_source": "d504f3811456e3748bf76a4e4f85edca7b32de17",
   "disposition": "Draft/HOLD",
   "owner_physical_acceptance": "PENDING",
-  "purpose": "Fresh source-bound functional, native/MSVC, graphical and evaluator qualification after Windows checkout failed on retained long historical evidence paths; preserve the full 38803161 timing run and all original results separately. Native/cost apparatus unchanged. No result transferred.",
+  "purpose": "Fresh complete native, exact, material-retention, botanical cost/matched and actual Linux/Windows/evaluator qualification of the selected cumulative compact frontier, conservative resting metadata and fresh contact-reuse candidate. Preserve all original workloads, thresholds, failures and execution identities; no result transfer.",
   "registered_thresholds_changed": false,
-  "mode": "qualification-repair",
-  "native_timing_campaign": {
-    "source_commit": "38803161df9737f52dbc1219b091d3258a597731",
-    "run_id": 46967222608
-  }
+  "mode": "full",
+  "cumulative_mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002"
 }
