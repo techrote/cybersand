@@ -35,6 +35,12 @@ laboratory evidence. All thirteen extended botanical landscapes and their twenty
 frames passed. The botanical application ran for 2,256.218 seconds under its
 unchanged 7,200-second watchdog and exited naturally.
 
+The independently retained [scientific peer review](https://github.com/techrote/cybersand/blob/52fff802515c6532521c4ca3fd2ebf8e6642f0ad/docs/audits/material-renaissance-admission-closure-003/science/actual-windows-packages/relocated-peer-review.json)
+separately rehashes all 664 members and reruns the unchanged botanical validator.
+It confirms growth of all 31 direct adapter species at 96 ticks, equal Water
+accounting, the complete scene/frame populations and authored reopening at tick
+zero. This peer review launches no new native or application process.
+
 | Extended landscape | Observed semantic ticks | Observed seconds | Original watchdog |
 |---|---:|---:|---:|
 | Tropical megaforest | 4,099 | 215.510866 | 600 seconds |
