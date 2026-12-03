@@ -216,6 +216,47 @@ class CompileTests(unittest.TestCase):
                 process.kill()
                 process.communicate()
 
+    def test_windows_builder_stable_basename_and_atomic_output_control(self):
+        # The real shell builder uses a deterministic driver fixture here.
+        # Actual PE equality still requires the fresh pinned hosted proof.
+        dependency = self.root / "windows-dependency"
+        (dependency / "bin").mkdir(parents=True)
+        shutil.copy2(self.archive, dependency / "bin/libgodot-cpp.windows.template_debug.x86_64.a")
+        (dependency / ".cybersand-source-revision").write_text("101ae38034304346a46ea9ea84ae156d3e860496\n")
+        (dependency / ".cybersand-source-archive-sha256").write_text("0" * 64 + "\n")
+        subprocess.run([sys.executable, str(ROOT / "tools/verify_pinned_source_tree.py"), "create", str(dependency)],
+                       check=True, capture_output=True)
+        driver = self.root / "windows-driver-control"
+        driver.write_text('#!/usr/bin/env python3\nimport json,os,pathlib,sys\n'
+                          'if "--version" in sys.argv:\n print("clang version 23.1.0");sys.exit(0)\n'
+                          'output=pathlib.Path(sys.argv[sys.argv.index("-o")+1])\n'
+                          'with open(os.environ["CONTROL_DESTINATIONS"],"a") as stream:\n'
+                          ' stream.write(json.dumps(str(output))+"\\n")\n'
+                          'output.write_bytes(("export-name="+output.name).encode())\n'
+                          'sys.exit(19 if os.environ.get("CONTROL_FAIL")=="1" else 0)\n')
+        driver.chmod(0o755)
+        output = self.root / "delivery with spaces/retained runtime.dll"
+        destinations = self.root / "destinations.jsonl"
+        environment = dict(self.environment, GODOT_CPP_ROOT=str(dependency), WINDOWS_CXX=str(driver),
+                           CYBERSAND_ALLOW_TOOLCHAIN_DRIFT="1", CYBERSAND_NATIVE_BUILD_JOBS="1",
+                           CYBERSAND_NATIVE_OUTPUT=str(output), CONTROL_DESTINATIONS=str(destinations))
+        for _ in range(2):
+            result = subprocess.run(["bash", str(ROOT / "tools/build_native_extension_windows.sh")],
+                                    env=environment, text=True, capture_output=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(output.read_bytes(), b"export-name=retained runtime.dll")
+            self.assertFalse(list(output.parent.glob(".retained runtime.dll.partial.*")))
+        previous = output.read_bytes()
+        result = subprocess.run(["bash", str(ROOT / "tools/build_native_extension_windows.sh")],
+                                env=dict(environment, CONTROL_FAIL="1"), text=True, capture_output=True, timeout=15)
+        self.assertEqual(result.returncode, 19, result.stdout + result.stderr)
+        self.assertEqual(output.read_bytes(), previous)
+        self.assertFalse(list(output.parent.glob(".retained runtime.dll.partial.*")))
+        paths = [Path(json.loads(line)) for line in destinations.read_text().splitlines()]
+        self.assertEqual(len({path.parent for path in paths}), 3)
+        self.assertEqual({path.name for path in paths}, {output.name})
+        self.assertTrue(all(path.parent.parent == output.parent for path in paths))
+
     def assert_process_identity_retired(self, identity):
         row = compiler.command_owner.process_table().get(identity["pid"])
         self.assertTrue(row is None or row["start"] != identity["start"] or row["state"] == "Z",

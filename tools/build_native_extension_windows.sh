@@ -89,8 +89,12 @@ fi
 mkdir -p "$(dirname "$output")"
 build_output="$output"
 if [[ "${CYBERSAND_DRY_RUN:-0}" != "1" ]]; then
-    build_output="$(mktemp "$(dirname "$output")/.$(basename "$output").partial.XXXXXX")"
-    trap 'rm -f -- "$build_output"' EXIT
+    # PE export metadata embeds the linker's output basename. Preserve the final
+    # basename inside a unique private directory beside the destination; final
+    # publication remains an atomic rename on the same filesystem.
+    build_directory="$(mktemp -d "$(dirname "$output")/.$(basename "$output").partial.XXXXXX")"
+    build_output="$build_directory/$(basename "$output")"
+    trap 'rm -rf -- "$build_directory"' EXIT
 fi
 command=(
     "$mingw_cxx" -std=c++20 -O3 -DNDEBUG -DWINDOWS_ENABLED
@@ -147,6 +151,7 @@ if [[ "$actual_output_sha" != "$expected_output_sha" && "${CYBERSAND_VERIFY_M11_
     exit 3
 fi
 mv -f -- "$build_output" "$output"
+rmdir -- "$build_directory"
 trap - EXIT
 
 echo "$output"
