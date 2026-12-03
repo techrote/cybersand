@@ -25,6 +25,7 @@ import run_candidate_adversarial as admission
 import run_coupled_matrix as matrix
 import run_owned_comparison as original
 import runtime_identity
+import process_memory_probe
 
 PROBE = "tools/rapier_mechanical_consumers/interval_cost_probe.gd"
 MARKER = "MECHANICAL_INTERVAL_COST "
@@ -34,20 +35,6 @@ SEGMENT_COLUMNS = ["interval", "segment", "prepare_us", "advance_us", "solver_us
 DIAGNOSTICS = re.compile(r"^\s*(SCRIPT ERROR:|ERROR:|FATAL:|WARNING:)", re.M)
 
 
-def process_memory(pid):
-    """Linux kernel per-process RSS high-water and virtual memory, when exposed."""
-    try:
-        text = Path("/proc/%d/status" % pid).read_text()
-    except OSError:
-        return {}
-    values = {}
-    for key, name in (("VmHWM", "resident_peak_bytes"), ("VmRSS", "resident_sample_bytes"), ("VmSize", "virtual_bytes")):
-        match = re.search(r"^" + key + r":\s+(\d+)\s+kB$", text, re.M)
-        if match:
-            values[name] = int(match[1]) * 1024
-    return values
-
-
 def execute(engine, destination, directory, case, repeat):
     directory.mkdir(parents=True)
     config = dict(case, output=str(directory / "result.json"))
@@ -55,13 +42,13 @@ def execute(engine, destination, directory, case, repeat):
     command = [str(engine), "--headless", "--audio-driver", "Dummy", "--path", str(destination / "godot"),
                "--script", "res://qualification/mechanical_interval_cost.gd", "--", "--config=" + str(directory / "config.json")]
     row = {"config": config, "attempt": repeat, "command": command, "status": "running", "memory": {},
-           "memory_scope": "Kernel process RSS high-water and virtual-memory samples when /proc is available; otherwise unavailable"}
+           "memory_scope": process_memory_probe.scope()}
     matrix.write(directory / "attempt.json", row)
     started = time.monotonic()
     with (directory / "stdout.txt").open("wb") as out, (directory / "stderr.txt").open("wb") as err:
         process = subprocess.Popen(command, cwd=directory, stdout=out, stderr=err)
         while process.poll() is None:
-            for key, value in process_memory(process.pid).items():
+            for key, value in process_memory_probe.sample(process.pid).items():
                 row["memory"][key] = max(value, row["memory"].get(key, 0))
             if time.monotonic() - started > 180:
                 row["timed_out"] = True
@@ -70,6 +57,9 @@ def execute(engine, destination, directory, case, repeat):
             time.sleep(0.02)
         row["returncode"] = process.wait(timeout=20)
     row["elapsed_seconds"] = time.monotonic() - started
+    row["memory_available"] = bool(row["memory"])
+    if not row["memory_available"]:
+        row["memory_unavailable_reason"] = "No successful process-memory sample; platform/API/access unavailable or process already exited"
     row["natural_completion"] = row["returncode"] in (0, 1) and not row.get("timed_out", False)
     stdout = (directory / "stdout.txt").read_text(errors="replace")
     stderr = (directory / "stderr.txt").read_text(errors="replace")
@@ -171,7 +161,8 @@ def main():
     native = runtime_identity.verify(ROOT, args.native_build, args.native_reconnaissance, backend["platform"])
     apparatus = matrix.apparatus_identity(ROOT)
     for relative in (PROBE, Path(__file__).relative_to(ROOT).as_posix(), "tools/rapier_production/run_owned_comparison.py",
-                     "tools/rapier_mechanical_consumers/runtime_identity.py"):
+                     "tools/rapier_mechanical_consumers/runtime_identity.py",
+                     "tools/rapier_mechanical_consumers/process_memory_probe.py"):
         raw = (ROOT / relative).read_bytes()
         admission.require(raw == admission.blob(ROOT, args.source, relative), "Uncommitted interval apparatus")
         apparatus["source_sha256"][relative] = admission.sha(raw)
