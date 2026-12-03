@@ -40,6 +40,16 @@
       "retained_view_sha256": "61485b58f5aaae877425811418e285807409fee4b0b2a956ada4068dbb9673d5",
       "transformation": "CRLF-to-LF readable JSON view; original archive and raw member are unchanged"
     },
+    "matched-forest-8192/original-report.json": {
+      "archive": "matched-forest-8192",
+      "archive_member": "report.json",
+      "json_values_equal": true,
+      "raw_member_bytes": 919166,
+      "raw_member_sha256": "e40ddd82b4017fa38f0c4b749cefe5ef5b1fc9892649dab3a55504590692e895",
+      "retained_view_bytes": 919166,
+      "retained_view_sha256": "e40ddd82b4017fa38f0c4b749cefe5ef5b1fc9892649dab3a55504590692e895",
+      "transformation": "CRLF-to-LF readable JSON view; original archive and raw member are unchanged"
+    },
     "matched-fungal-512/original-report.json": {
       "archive": "matched-fungal-512",
       "archive_member": "report.json",
