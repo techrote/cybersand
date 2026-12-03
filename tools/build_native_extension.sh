@@ -13,6 +13,11 @@ expected_cxx_fragment="13.3.0"
 expected_ld_fragment="2.42"
 expected_library_sha="b99b8868348f0018b9cdbbb186c10dabad13610e537945290e91b69040c7e5e0"
 expected_output_sha="bf58b2bf4e6ffb639ce847e6f2eb920f89c69f98fe212eed27ba2aede2ddf677"
+compile_jobs="${CYBERSAND_NATIVE_BUILD_JOBS:-1}"
+if [[ "$compile_jobs" != "1" && "$compile_jobs" != "2" ]]; then
+    echo "CYBERSAND_NATIVE_BUILD_JOBS must be 1 or 2" >&2
+    exit 2
+fi
 
 if [[ -z "$godot_cpp_root" ]]; then
     echo "GODOT_CPP_ROOT must point to a built godot-cpp checkout" >&2
@@ -125,7 +130,16 @@ printf '\n'
 if [[ "${CYBERSAND_DRY_RUN:-0}" == "1" ]]; then
     exit 0
 fi
-env LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=0 "${command[@]}"
+if [[ "$compile_jobs" == "1" ]]; then
+    env LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=0 "${command[@]}"
+else
+    parallel_args=(--jobs "$compile_jobs")
+    if [[ -n "${CYBERSAND_NATIVE_BUILD_EVIDENCE:-}" ]]; then
+        parallel_args+=(--evidence-dir "$CYBERSAND_NATIVE_BUILD_EVIDENCE")
+    fi
+    env LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=0 python3 "$project_root/tools/ci/parallel_native_compile.py" \
+        "${parallel_args[@]}" -- "${command[@]}"
+fi
 
 actual_output_sha="$(sha256sum "$build_output" | awk '{print $1}')"
 if [[ "$actual_output_sha" != "$expected_output_sha" && "${CYBERSAND_VERIFY_M11_OUTPUT:-0}" == "1" ]]; then
