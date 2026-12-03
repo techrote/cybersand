@@ -83,6 +83,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
+          python3 tools/material_convergence/documentation.py --source-sha "$GITHUB_SHA" --output evidence/documentation/preflight.json
           python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
           python3 tools/material_catalogue/compatibility.py --check > evidence/compatibility.json
           python3 -m unittest discover -s tools/material_catalogue -p 'test_compatibility.py' -q > evidence/legacy-guard-tests.log 2>&1
@@ -1294,6 +1295,10 @@ jobs:
           git commit -m 'build(materials): publish qualified cumulative development runtimes'
           publication_commit=$(git rev-parse HEAD)
           test "$(git rev-list --parents -n 1 HEAD)" = "$publication_commit $GITHUB_SHA"
+          # Check the actual committed pointers before the first remote write.
+          # A local commit alone is not runtime publication.
+          python3 tools/material_convergence/documentation.py --source-sha "$GITHUB_SHA" \
+            --validate-committed-runtime --output evidence/runtime-publication/prepush/documentation.json
           git push --force-with-lease="refs/heads/integration/material-renaissance-convergence-002:$GITHUB_SHA" \
             origin HEAD:refs/heads/integration/material-renaissance-convergence-002
           echo "published_commit=$publication_commit" >> "$GITHUB_OUTPUT"
