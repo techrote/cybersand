@@ -1,0 +1,14 @@
+{
+  "schema": "cybersand.material-convergence.receipt-recovery.v1",
+  "observed_at": "2026-12-03 04:47:48 UTC",
+  "original_reviewed_at": "2026-12-03T03:45:59.147814+00:00",
+  "bytes": 3576,
+  "sha256": "4d167443f385bbe9d860a77967b66723ad346141723c976c70634d2abe2a5bfc",
+  "git_blob_sha1": "5d99f618ea8560ba08e8b9c21d96ebb1b045e36d",
+  "root_value": "C:\\CS Eval",
+  "root_characters": 10,
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "original_receipt_preserved_separately": true,
+  "previous_reconstructed_summary_preserved": true,
+  "other_lost_temporary_bundles_restored": false
+}

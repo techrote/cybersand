@@ -1,0 +1,314 @@
+{
+  "actual_worker_participation_measured": false,
+  "all_process_logs_and_binary_command_bindings_verified": true,
+  "binaries": {
+    "composition/test_epoch_wrap": {
+      "bytes": 1030216,
+      "path": "binaries/composition/test_epoch_wrap",
+      "sha256": "8605a38add48346ae0582e0d8ba645612328bc013d318693df37ab2cea98d0ee"
+    },
+    "composition/test_wave_mask_extremes": {
+      "bytes": 1030304,
+      "path": "binaries/composition/test_wave_mask_extremes",
+      "sha256": "8df266b7d2d61d69cd54521a1292dda0e38750bd6fb77bc522907e73dd315272"
+    },
+    "material/test_epoch_wrap": {
+      "bytes": 987976,
+      "path": "binaries/material/test_epoch_wrap",
+      "sha256": "f04dd23d5f4477dda41904601f85d170489b13ecefb44cb5bb599b0ba4dfa03b"
+    },
+    "material/test_wave_mask_extremes": {
+      "bytes": 988072,
+      "path": "binaries/material/test_wave_mask_extremes",
+      "sha256": "bf6318e8eb7ff025b5b63c026993022f04b9fb1e867c241e8b570f62b6a7d56d"
+    }
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "complete_reconstructed_evidence": {
+    "archive": "separately-reconstructed-evidence/reconstructed.zip",
+    "bytes": 9939662,
+    "declared_members": 757,
+    "every_reconstructed_member_rehashed": true,
+    "logical_payload_bytes": 37069142,
+    "members": 758,
+    "sha256": "f2e2b965369c46658fe9ff91be9b40ba477b6764b6cb4b9a1af7d0ad606d5760"
+  },
+  "configured_worker_pairs": 10,
+  "cross_source_pairs": 10,
+  "exact_wave_live_state_continuation_claim": false,
+  "fixtures": {
+    "native/tests/test_epoch_wrap.cpp": {
+      "bytes": 2891,
+      "git_blob": "efea6193e640ec13f85432a25fc9afac77386bda",
+      "sha256": "1020f1c7b7c764428d32e0f4313de860e25bcc2c3ccc0c34f83c05b4d71fd8eb",
+      "source": "0900f6088d95d213681f99d895604fb66e18e87b"
+    },
+    "native/tests/test_wave_mask_extremes.cpp": {
+      "bytes": 4100,
+      "git_blob": "ac5657c0af53445c322e93850663a8670d864583",
+      "sha256": "6bb30099f5fbef0fde324412b469575d87d27b9a35e487e1543c9e562ec45813",
+      "source": "0900f6088d95d213681f99d895604fb66e18e87b"
+    }
+  },
+  "future_upload_correction": {
+    "commit": "d43d23257342ff3f7892448b62b74b11671fffff",
+    "executed": false,
+    "git_blob": "a65b55ed42d9c8014486b1e58f6a44ac54751cc5",
+    "original_producer_retroactively_passed": false,
+    "scope": "One-line include-hidden-files setting for the isolated inventoried output",
+    "sha256": "95b2952b3872827c32a9409bb06b3817e95b354f1e9beabb3dbb253fb9c2be9b"
+  },
+  "native_execution_repeated": false,
+  "native_processes": 20,
+  "negative_controls": [
+    {
+      "name": "missing trace row",
+      "refusal": "Trace row count differs",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate trace row",
+      "refusal": "Trace sequence differs",
+      "status": "passed"
+    },
+    {
+      "name": "malformed hash",
+      "refusal": "Trace hash syntax differs",
+      "status": "passed"
+    },
+    {
+      "name": "changed executed binary",
+      "refusal": "Process command differs",
+      "status": "passed"
+    },
+    {
+      "name": "signal presented as natural exit",
+      "refusal": "Process was not a natural successful exit",
+      "status": "passed"
+    }
+  ],
+  "observed_at_utc": "2026-12-03T04:32:51.530073+00:00",
+  "original_archive_complete": false,
+  "original_artifact": {
+    "bytes": 9971663,
+    "id": 15683693800,
+    "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+  },
+  "original_artifact_inventory_status": "failed",
+  "original_inventory_difference": {
+    "missing": [
+      "observer/.github/workflows/material-native-seam-trace.yml"
+    ],
+    "unlisted": []
+  },
+  "original_job_id": 143999617835,
+  "original_observer": "d77682ff7637257ec698882c88e736927c86a1bf",
+  "original_run_attempt": 1,
+  "original_run_id": 47032230410,
+  "performance_qualification": false,
+  "physical_hash_trace_rows_per_role": 6640,
+  "physical_owner_acceptance": false,
+  "prior_refusal_evidence": {
+    "commit": "9bee0d2d85d24f49fdf1097faefb59048f3445ef",
+    "disposition": "Original strict refusals remain failed",
+    "runs": [
+      47034629529,
+      47034891547
+    ]
+  },
+  "raw_trace_rows": 13280,
+  "raw_traces": {
+    "composition/epoch-dense-w1": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "composition/epoch-dense-w4": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "composition/epoch-none-w1": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "composition/epoch-none-w4": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "composition/epoch-small-w1": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "composition/epoch-small-w4": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "composition/epoch-sparse-w1": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "composition/epoch-sparse-w4": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "composition/wave-w1": {
+      "first": "1 86400d0aae6a8322 845a1b6ee555cd46",
+      "last": "120 69dbe9efd860b4d7 55be0c417974389d",
+      "rows": 120,
+      "sha256": "6ba3c5397202ec47e6c793e56fe4ebab52657cf975b82af9c8f445751e90a5fa"
+    },
+    "composition/wave-w4": {
+      "first": "1 86400d0aae6a8322 845a1b6ee555cd46",
+      "last": "120 69dbe9efd860b4d7 55be0c417974389d",
+      "rows": 120,
+      "sha256": "6ba3c5397202ec47e6c793e56fe4ebab52657cf975b82af9c8f445751e90a5fa"
+    },
+    "material/epoch-dense-w1": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "material/epoch-dense-w4": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "material/epoch-none-w1": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "material/epoch-none-w4": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "material/epoch-small-w1": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "material/epoch-small-w4": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "material/epoch-sparse-w1": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "material/epoch-sparse-w4": {
+      "first": "1 4435351ada1e1c9c",
+      "last": "800 35ad5daebc8b347e",
+      "rows": 800,
+      "sha256": "7f3fc271bc0856a8373199be897fc48a1c30197c5600138fff1b29a8f48f96d6"
+    },
+    "material/wave-w1": {
+      "first": "1 86400d0aae6a8322 845a1b6ee555cd46",
+      "last": "120 69dbe9efd860b4d7 55be0c417974389d",
+      "rows": 120,
+      "sha256": "6ba3c5397202ec47e6c793e56fe4ebab52657cf975b82af9c8f445751e90a5fa"
+    },
+    "material/wave-w4": {
+      "first": "1 86400d0aae6a8322 845a1b6ee555cd46",
+      "last": "120 69dbe9efd860b4d7 55be0c417974389d",
+      "rows": 120,
+      "sha256": "6ba3c5397202ec47e6c793e56fe4ebab52657cf975b82af9c8f445751e90a5fa"
+    }
+  },
+  "reconstructed_inventory_difference": {
+    "missing": [],
+    "unlisted": []
+  },
+  "reconstruction": {
+    "native_execution_repeated": false,
+    "original_artifact": {
+      "bytes": 9971663,
+      "id": 15683693800,
+      "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+    },
+    "original_inventory_difference": {
+      "missing": [
+        "observer/.github/workflows/material-native-seam-trace.yml"
+      ],
+      "unlisted": []
+    },
+    "original_inventory_status": "failed",
+    "original_zip_unchanged": true,
+    "reconstructed_archive": "separately-reconstructed-evidence/reconstructed.zip",
+    "reconstructed_bytes": 9939662,
+    "reconstructed_sha256": "f2e2b965369c46658fe9ff91be9b40ba477b6764b6cb4b9a1af7d0ad606d5760",
+    "restored_files": [
+      {
+        "bytes": 1560,
+        "git_blob": "8e2470e473934abffa8d7c89b053cfdf6d1cceba",
+        "matches_original_inventory": true,
+        "path": "observer/.github/workflows/material-native-seam-trace.yml",
+        "sha256": "54a38be5ededd7ca7621aade7bb4bebf3a1c068371d1d63a2968b3914eb8b541",
+        "source_commit": "d77682ff7637257ec698882c88e736927c86a1bf"
+      }
+    ],
+    "schema": "cybersand.material-native-seam.exact-source-reconstruction.v1"
+  },
+  "reconstruction_refusal_controls": [
+    {
+      "name": "another missing native source",
+      "refusal": "Reconstruction is limited to the one authenticated hidden workflow",
+      "status": "passed"
+    },
+    {
+      "name": "unlisted original payload",
+      "refusal": "Reconstruction is limited to the one authenticated hidden workflow",
+      "status": "passed"
+    }
+  ],
+  "review_run_attempt": "1",
+  "review_run_id": "47036032864",
+  "review_source": "e49ce51c4b9d9832c38f85677f91e5d8461f7bd6",
+  "schema": "cybersand.material-native-seam.reconstructed-review.v1",
+  "scope": "Independent strict replay of separately reconstructed original native evidence, with exactly one omitted observer workflow restored from its immutable original Git object and inventoried SHA. Original ZIP completeness remains failed. Original Wave extreme-coordinate and epoch physical-hash traces, configured workers 1/4; no new native execution, literal CYPS equivalence, timing admission, actual worker participation or exact Wave live-state continuation claim.",
+  "source_checks": {
+    "composition": {
+      "all_git_blobs_and_sha256_verified": true,
+      "commit": "0900f6088d95d213681f99d895604fb66e18e87b",
+      "native_files": 336,
+      "native_tree": "5f6cdbf9cf1f152f7a2850778bb89f03f8e98a29",
+      "tree": "cc3107fbf8dbe668488c02958bd1d20825059719"
+    },
+    "material": {
+      "all_git_blobs_and_sha256_verified": true,
+      "commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "native_files": 324,
+      "native_tree": "a63efeaf2f09bc32eda74e3d8b11f2705fbead74",
+      "tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc"
+    }
+  },
+  "sources": {
+    "composition": "0900f6088d95d213681f99d895604fb66e18e87b",
+    "material": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  "status": "passed"
+}

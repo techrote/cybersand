@@ -1,0 +1,197 @@
+{
+  "schema": "cybersand.material-native-seam.public-retrieval.v1",
+  "status": "passed",
+  "public_commit": "8366fb970ab6b10e62c043b9d554c03dcc46c287",
+  "public_tree": "0016ff87b8c3f7edfeda737599bf3e8b280617de",
+  "method": "Fresh immutable GitHub file retrieval; independently decode every base64 byte, compare with exact exported bytes, rehash each part and complete concatenated original ZIP.",
+  "files": [
+    {
+      "path": "original.zip.part01",
+      "bytes": 5000000,
+      "sha256": "d1ebacf4a96c46f8b7f7ed7725c3691553d9d1ab94acf25a89bcd245c65e398c",
+      "git_blob_sha1": "6444c12297de7e70483b0bf68bb3d2e9a1b99334",
+      "exact_exported_base64_equal": true
+    },
+    {
+      "path": "original.zip.part02",
+      "bytes": 4971663,
+      "sha256": "be63f56c62012232025bbdc9c3eda495539525181fce294f038028ee6f87b5b3",
+      "git_blob_sha1": "04bcb691e6073297fd4137626ab4132a66fa0497",
+      "exact_exported_base64_equal": true
+    },
+    {
+      "path": "evidence.tar.gz",
+      "bytes": 139762,
+      "sha256": "bf58e3ffce51beb19276c6522489844a7806c038cf8d9e2c44177fa0ccd62b41",
+      "git_blob_sha1": "90bb500471bda2f9a146dab8a73b65b4db5e6518",
+      "exact_exported_base64_equal": true
+    }
+  ],
+  "original_zip": {
+    "bytes": 9971663,
+    "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+  },
+  "original_inventory_status": "failed",
+  "reconstructed_replay_status": "passed",
+  "native_execution_repeated": false,
+  "text_files": [
+    {
+      "path": "README.md",
+      "git_blob_sha1": "b44b61ec552d9e8329115068cf3d80e11e475cf3",
+      "exact_text_equal": true
+    },
+    {
+      "path": "archive-parts.json",
+      "git_blob_sha1": "16fe3e85e17e5ca1166d4108e490a9377b7344df",
+      "exact_text_equal": true
+    },
+    {
+      "path": "inventory.json",
+      "git_blob_sha1": "3cd8869d908064233b1b1716984887a446ea3de6",
+      "exact_text_equal": true
+    },
+    {
+      "path": "independent-review.json",
+      "git_blob_sha1": "de75739478960f70adee5cefbf8692fe565ec449",
+      "exact_text_equal": true
+    },
+    {
+      "path": "publication-input-verification.json",
+      "git_blob_sha1": "2d892c2552c25bd1dd880455d69bc3c4c6a735f5",
+      "exact_text_equal": true
+    },
+    {
+      "path": "reconstruction.json",
+      "git_blob_sha1": "48530d5d429f63dd58861c0b6d7dd01d57955915",
+      "exact_text_equal": true
+    },
+    {
+      "path": "provider-receipts.json",
+      "git_blob_sha1": "d26a42f162a93acec0ba3b88bc321c7b33f6de64",
+      "exact_text_equal": true
+    },
+    {
+      "path": "transport-receipts.json",
+      "git_blob_sha1": "af58e339262b8014ccd13aab526fa8ee90b247f7",
+      "exact_text_equal": true
+    },
+    {
+      "path": "reconstruct.py",
+      "git_blob_sha1": "a182240904f22048135454b5e2315d943fe1b8fd",
+      "exact_text_equal": true
+    }
+  ],
+  "primary_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "unchanged_non_docs_root_entries": [
+    {
+      "path": ".codex",
+      "sha": "7d0944300f10ff13a280b1e7e638e2c5af390452",
+      "type": "tree"
+    },
+    {
+      "path": ".gitattributes",
+      "sha": "7499a07a31f4f5fffe5e400fd3bdb86cf5c49c7d",
+      "type": "blob"
+    },
+    {
+      "path": ".github",
+      "sha": "30fa3f180656e3f8fe9b5df00709c6c5849edf05",
+      "type": "tree"
+    },
+    {
+      "path": ".gitignore",
+      "sha": "552232f6ab578614f3f93bf9be10602fbbdf17fd",
+      "type": "blob"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha": "5325fb6750575409d17476380ee66b3e429c5c0e",
+      "type": "blob"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha": "3ef2434b9ea6f30dcdde61f42e8d68354931e2d8",
+      "type": "blob"
+    },
+    {
+      "path": "LICENSE_STATUS.md",
+      "sha": "02990b16026b63b91a0c498afc5c57c1010d5a2e",
+      "type": "blob"
+    },
+    {
+      "path": "Makefile",
+      "sha": "5d383e8b5379f933aaad639d73e56dd05c6c207f",
+      "type": "blob"
+    },
+    {
+      "path": "README.md",
+      "sha": "e6260e0a2c5e4fa5f8616386fa366941d2c1a224",
+      "type": "blob"
+    },
+    {
+      "path": "SCHEDUSWARM.md",
+      "sha": "6443accf5b84f96e2d0ea52fe89d9649dc4e5bba",
+      "type": "blob"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha": "46cf8e2e1a8249b623bd13e2d28d96a7ef52f30a",
+      "type": "blob"
+    },
+    {
+      "path": "build_windows_msvc.bat",
+      "sha": "c9f521f001296ccd780ec9ac27db57e88c58959a",
+      "type": "blob"
+    },
+    {
+      "path": "examples",
+      "sha": "a1a1118e18ebfa579143c4d259a75604e08d6cbc",
+      "type": "tree"
+    },
+    {
+      "path": "fixtures",
+      "sha": "0d092551e93f91a6292722ca52d0d909d9dd2e81",
+      "type": "tree"
+    },
+    {
+      "path": "godot",
+      "sha": "9a470f9b50150b0899388279c7b7c7a9dba39e37",
+      "type": "tree"
+    },
+    {
+      "path": "launch-desktop.cmd",
+      "sha": "19545a297312ddd0541ca69a6368273ef1f67fdb",
+      "type": "blob"
+    },
+    {
+      "path": "materials",
+      "sha": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "type": "tree"
+    },
+    {
+      "path": "native",
+      "sha": "a63efeaf2f09bc32eda74e3d8b11f2705fbead74",
+      "type": "tree"
+    },
+    {
+      "path": "third_party",
+      "sha": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "type": "tree"
+    },
+    {
+      "path": "tools",
+      "sha": "d88299be33a517952344e65ee245fd57a8e8675d",
+      "type": "tree"
+    }
+  ],
+  "final_source_state": {
+    "observed_at": "2026-12-03 04:40:22 UTC",
+    "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+    "pr": 876,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "base": "7b991938a2b66e3d82e062873eac654eada02282"
+  }
+}

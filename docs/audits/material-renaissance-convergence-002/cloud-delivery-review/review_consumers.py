@@ -151,6 +151,7 @@ def main():
         reduced_native = publication.review.review(native_path, root, review.SOURCE)
         native_review_path = output / 'native-comparison-independent-review.json'
         review.write(native_review_path, reduced_native)
+        review.emit_file('MATERIAL_NATIVE_COMPARISON_REVIEW_JSON', native_review_path)
         diagnostics_path = independent_directory / 'owner-diagnostics/diagnostics.json'
         diagnostics = review.read_json(diagnostics_path)
         result['shipped_native_performance'] = {

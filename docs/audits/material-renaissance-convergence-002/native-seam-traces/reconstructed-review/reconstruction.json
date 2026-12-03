@@ -1,0 +1,30 @@
+{
+  "native_execution_repeated": false,
+  "original_artifact": {
+    "bytes": 9971663,
+    "id": 15683693800,
+    "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+  },
+  "original_inventory_difference": {
+    "missing": [
+      "observer/.github/workflows/material-native-seam-trace.yml"
+    ],
+    "unlisted": []
+  },
+  "original_inventory_status": "failed",
+  "original_zip_unchanged": true,
+  "reconstructed_archive": "separately-reconstructed-evidence/reconstructed.zip",
+  "reconstructed_bytes": 9939662,
+  "reconstructed_sha256": "f2e2b965369c46658fe9ff91be9b40ba477b6764b6cb4b9a1af7d0ad606d5760",
+  "restored_files": [
+    {
+      "bytes": 1560,
+      "git_blob": "8e2470e473934abffa8d7c89b053cfdf6d1cceba",
+      "matches_original_inventory": true,
+      "path": "observer/.github/workflows/material-native-seam-trace.yml",
+      "sha256": "54a38be5ededd7ca7621aade7bb4bebf3a1c068371d1d63a2968b3914eb8b541",
+      "source_commit": "d77682ff7637257ec698882c88e736927c86a1bf"
+    }
+  ],
+  "schema": "cybersand.material-native-seam.exact-source-reconstruction.v1"
+}

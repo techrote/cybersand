@@ -1,0 +1,29 @@
+{
+  "original_artifact": {
+    "bytes": 9971663,
+    "id": 15683693800,
+    "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+  },
+  "original_bytes_recompressed": false,
+  "original_observer": "d77682ff7637257ec698882c88e736927c86a1bf",
+  "parts": [
+    {
+      "bytes": 5000000,
+      "chunks": 204,
+      "git_blob_sha1": "6444c12297de7e70483b0bf68bb3d2e9a1b99334",
+      "offset": 0,
+      "path": "original.zip.part01",
+      "sha256": "d1ebacf4a96c46f8b7f7ed7725c3691553d9d1ab94acf25a89bcd245c65e398c"
+    },
+    {
+      "bytes": 4971663,
+      "chunks": 203,
+      "git_blob_sha1": "04bcb691e6073297fd4137626ab4132a66fa0497",
+      "offset": 5000000,
+      "path": "original.zip.part02",
+      "sha256": "be63f56c62012232025bbdc9c3eda495539525181fce294f038028ee6f87b5b3"
+    }
+  ],
+  "run_attempt": 1,
+  "run_id": 47032230410
+}

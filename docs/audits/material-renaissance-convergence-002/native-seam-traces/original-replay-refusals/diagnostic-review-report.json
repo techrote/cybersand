@@ -1,0 +1,34 @@
+{
+  "schema": "cybersand.material-native-seam.independent-review.v1",
+  "status": "failed",
+  "original_observer": "d77682ff7637257ec698882c88e736927c86a1bf",
+  "original_run_id": 47032230410,
+  "original_run_attempt": 1,
+  "original_job_id": 143999617835,
+  "original_artifact": {
+    "id": 15683693800,
+    "bytes": 9971663,
+    "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+  },
+  "sources": {
+    "material": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "composition": "0900f6088d95d213681f99d895604fb66e18e87b"
+  },
+  "native_execution_repeated": false,
+  "performance_qualification": false,
+  "actual_worker_participation_measured": false,
+  "exact_wave_live_state_continuation_claim": false,
+  "physical_owner_acceptance": false,
+  "review_source": "8a8dd88cd73e77fdeec95405ed91abf24ec61618",
+  "review_run_id": "47034891547",
+  "review_run_attempt": "1",
+  "original_inventory_difference": {
+    "missing": [
+      "observer/.github/workflows/material-native-seam-trace.yml"
+    ],
+    "unlisted": []
+  },
+  "error_type": "RuntimeError",
+  "error": "Complete original inventory differs: {\"missing\": [\"observer/.github/workflows/material-native-seam-trace.yml\"], \"unlisted\": []}",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/cybersand/cybersand/tools/material_convergence/native_seam_review.py\", line 291, in <module>\n    try: main()\n         ^^^^^^\n  File \"/home/runner/work/cybersand/cybersand/tools/material_convergence/native_seam_review.py\", line 138, in main\n    require(not difference[\"missing\"] and not difference[\"unlisted\"],\n  File \"/home/runner/work/cybersand/cybersand/tools/material_convergence/native_seam_review.py\", line 29, in require\n    if not ok: raise RuntimeError(message)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Complete original inventory differs: {\"missing\": [\"observer/.github/workflows/material-native-seam-trace.yml\"], \"unlisted\": []}\n"
+}

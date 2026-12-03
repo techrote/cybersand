@@ -1,0 +1,58 @@
+{
+  "schema": "cybersand.material-convergence.principal-owner-receipt-review.v1",
+  "reviewed_utc": "2026-12-03T03:45:59.147814+00:00",
+  "status": "passed",
+  "scope": "Independent authentication and cross-check of compact hosted owner review, complete manifest and seal identity. Principal did not download the2.187GB owner archive through the512MiB-limited connector; full archive replay is separately authenticated at47027802282. Windows executions remain separate.",
+  "compact_artifact": {
+    "id": 15681019462,
+    "bytes": 1264127,
+    "sha256": "905dbf356b07d7a1ec6f6a677913aedf0a31eb38e42cb5cf1aeea9d40cec9701"
+  },
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+  "manifest_file_hash_entries": 31363,
+  "reported_payload_files": 31363,
+  "native_payload_paths": [
+    "qualification/candidate/cybersand_native.windows.x86_64.dll",
+    "source/godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+  ],
+  "verified_shipped_launchers": {
+    "Collect performance diagnostics.cmd": "9971ec83bbea4aebdbcf5c984248fe3256b38449d8cb18ebdd3c342ca678b036",
+    "Compare native performance.cmd": "84e63d241218c507df4e4b5319af52a3d0841b3c630502e92c27e4dcfc903290",
+    "Exercise mature forest.cmd": "94367025c8201c3c9bf9ce127c1a87c62ee86e773beb436f08ba283f8997fc90",
+    "Open Workbench.cmd": "28a13cec32f4b76b24984ef3507471ef7d806c43990a721d8b072ca4c944f395",
+    "Verify performance package.cmd": "27346fa045a134eb79782af6ff8822c4b3a51f1678450dc144e745cdeb0b7370"
+  },
+  "longest_relative_member": "source/docs/operations/megaflora/performance-001/evidence/independent-first/matched/botanical-rested-cut-recovery-2048x1024/runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/raw-inventory.json",
+  "longest_relative_length": 242,
+  "short_owner_destination": "C:\\CS Eval",
+  "longest_resulting_path_characters": 253,
+  "outer_artifact_expires_at": "2027-03-03T00:34:06Z",
+  "archive_identity": {
+    "archive_bytes": 2196277725,
+    "archive_revalidation": {
+      "all_original_members_rehashed": true,
+      "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+      "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+      "payload_bytes": 3260552848,
+      "payload_files": 31363,
+      "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+    "disposition": "Draft/HOLD",
+    "execution_status": "RELOCATED_AND_INDEPENDENT_EXECUTION_PENDING",
+    "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+    "physical_owner_acceptance": false,
+    "runtime_publication_eligible": false,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  "receipt_payload_sha256": {
+    "CyberSand-Megaflora-Performance-001-Windows.identity.json": "43cadba7f3188436aad69098bb968995fc3c069e2469548fe0afc5c5154fc05b",
+    "review.json": "50067c6654f06fd58003798853836f40cc688cb4b876307a3f019826a6523482",
+    "producer-metadata.json": "25aa515ad67a6d9b384a4c296f88a714c09d40488ac423662df616257525cea1",
+    "material-audition-evaluator.json": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "cybersand.material-native-seam.publication-input-verification.v1",
+  "status": "passed",
+  "transport_source": "e771ca31946fbf76fceb02a90843223f9fa75c78",
+  "transport_run": 47036439523,
+  "groups": 5,
+  "raw_chunks": 407,
+  "parts": [
+    {
+      "path": "original.zip.part01",
+      "bytes": 5000000,
+      "sha256": "d1ebacf4a96c46f8b7f7ed7725c3691553d9d1ab94acf25a89bcd245c65e398c",
+      "git_blob_sha1": "6444c12297de7e70483b0bf68bb3d2e9a1b99334",
+      "chunks": 204
+    },
+    {
+      "path": "original.zip.part02",
+      "bytes": 4971663,
+      "sha256": "be63f56c62012232025bbdc9c3eda495539525181fce294f038028ee6f87b5b3",
+      "git_blob_sha1": "04bcb691e6073297fd4137626ab4132a66fa0497",
+      "chunks": 203
+    }
+  ],
+  "original_zip": {
+    "bytes": 9971663,
+    "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+  },
+  "proof": {
+    "bytes": 139762,
+    "sha256": "bf58e3ffce51beb19276c6522489844a7806c038cf8d9e2c44177fa0ccd62b41",
+    "git_blob_sha1": "90bb500471bda2f9a146dab8a73b65b4db5e6518"
+  },
+  "sha256_controls": {
+    "empty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "million_a": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",
+    "passed": true
+  },
+  "original_inventory_status": "failed",
+  "reconstructed_replay_status": "passed",
+  "native_execution_repeated": false
+}
