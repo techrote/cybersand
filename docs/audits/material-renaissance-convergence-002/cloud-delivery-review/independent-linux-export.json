@@ -1,0 +1,34 @@
+{
+  "schema": "cybersand.material-convergence.hosted-receipt-export.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "original_run_id": 47004333542,
+  "original_run_attempt": 1,
+  "review_source": "92f0c9a071af5123606b982915d895fab8493692",
+  "review_run_id": 47020679718,
+  "review_attempt": 1,
+  "review_job_id": 143961383626,
+  "platform": "linux",
+  "status": "passed",
+  "complete_receipt": {
+    "file": "independent-linux-review.json",
+    "bytes": 16943,
+    "sha256": "6ef33b310f2dc16b2178d6200589cd4214947cf6afff06100ee7af68fcc8fec4"
+  },
+  "retained_original_artifacts_and_review": {
+    "id": 15678623553,
+    "bytes": 59610865,
+    "sha256": "2b76400edcbd9662b97170a4c94b415d420bc5da384f663b40312d23a3dce6ee",
+    "url": "https://github.com/techrote/cybersand/actions/runs/47020679718/artifacts/15678623553"
+  },
+  "metadata_register": {
+    "file": "admission-register-0234.json",
+    "bytes": 50870,
+    "sha256": "0c80dec1c2b9671306f047c962dce4eced6214f9b9d3ddbb1ddbba33b65187da",
+    "artifact_id": 15678905978,
+    "artifact_bytes": 18398,
+    "artifact_sha256": "d6b93967efe699229ce8c0b882fcc0f7e7c06f6533df0c8169e3245cbd6af041"
+  },
+  "physical_owner_acceptance": false,
+  "runtime_publication": false,
+  "scope": "Independent original Linux artifact/receipt replay. Windows is separately registered after its original producer completes. Source-specific native and documentation HOLD findings remain unchanged."
+}

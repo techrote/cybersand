@@ -300,6 +300,9 @@ def summarize_platform(publication, root, expanded, platform, output):
                              for row in mature_report["cases"]],
         "receipt_sha256": {key: value for key, value in manifest.items() if key.endswith("validation_sha256")},
         "full_frozen_application_validator_passed": True,
+        "save_reopen_scope": "Authored-start reconstruction, including the retained local Sand edit; exact grown live-state and exact Wave Flow live continuation are not qualified.",
+        "source_declared_owner_launchers": ["Open Workbench.cmd", "Verify performance package.cmd", "Compare native performance.cmd", "Collect performance diagnostics.cmd", "Exercise mature forest.cmd"],
+        "shipped_archive_execution_status": "separate mandatory consumers; not established by application receipt replay",
         "actual_target_execution_repeated": False, "runtime_publication_performed": False,
         "global_admission_checked": False, "physical_owner_acceptance": False, "disposition": "Draft/HOLD",
     }

@@ -5,26 +5,26 @@
   "run_id": 47004333542,
   "run_attempt": 1,
   "platforms": [
-    "linux"
+    "windows"
   ],
   "findings_git_blob": "e484fae1aec3a8710de450da5a2a23ff6088f401",
   "runtime_publication": false,
   "physical_owner_acceptance": false,
   "artifacts": {
-    "linux-build": {
-      "id": 15671474633,
-      "bytes": 2328295,
-      "sha256": "95e15ea91ccb843a5d3a30a6b4dd45925ad74e5039728d3b6e8e2f5e3d4b4595"
+    "windows-build": {
+      "id": 15671616836,
+      "bytes": 11430645,
+      "sha256": "d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5"
     },
-    "linux-legacy": {
-      "id": 15673601289,
-      "bytes": 6386337,
-      "sha256": "b9ae5fe35ad90e62fb00f8751aeca8aacf658a91c4c9e91c0a7c59bf383621d0"
+    "windows-legacy": {
+      "id": 15672348330,
+      "bytes": 9632088,
+      "sha256": "e79a022968994d3085deb4f2f9ae280cd20dda451af1aace8975a810853bb173"
     },
-    "linux-app": {
-      "id": 15677891606,
-      "bytes": 51022435,
-      "sha256": "af115aa6f8725d6deba4464f56d5201927680601e2e07672a135ea0756f2fde7"
+    "windows-app": {
+      "id": 15679485723,
+      "bytes": 41800191,
+      "sha256": "549472b2c2b45e916e7b5a525c9f4ae9c8afaba1b404161b60706034d98fb2b7"
     }
   }
 }
