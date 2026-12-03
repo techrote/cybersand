@@ -229,7 +229,9 @@ class LauncherHarnessTests(unittest.TestCase):
                 self.assertTrue(caller.is_dir())
                 self.assertFalse(caller.is_relative_to(root.resolve()))
                 self.assertIn(" ", str(caller))
-                self.assertEqual(argv, ["cmd.exe", "/d", "/c", str(root / "Open Workbench.cmd")])
+                # Windows TEMP can use an 8.3 alias (RUNNER~1); the launcher
+                # deliberately passes the canonical absolute package path.
+                self.assertEqual(argv, ["cmd.exe", "/d", "/c", str(root.resolve() / "Open Workbench.cmd")])
                 observed["cwd"] = str(caller)
                 (root / "diagnostics/art-responsiveness.json").write_text(json.dumps({
                     "source_commit": SOURCE, "display": "Windows", "teardown_completed": True,
@@ -242,6 +244,7 @@ class LauncherHarnessTests(unittest.TestCase):
                 package.retained.smoke(args)
             result = package.read_json(evidence / "installed-execution.json")
             self.assertEqual(result["exit_code"], 0)
+            self.assertEqual(result["package_directory"], str(root.resolve()))
             self.assertTrue(result["launcher_working_directory_outside_package"])
             self.assertEqual(result["launcher_working_directory"], observed["cwd"])
             self.assertFalse(Path(observed["cwd"]).exists())
