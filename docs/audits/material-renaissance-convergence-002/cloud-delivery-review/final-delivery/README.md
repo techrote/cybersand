@@ -32,11 +32,11 @@ Both jobs passed naturally with unchanged workloads and watchdogs. The independe
 
 The native quick comparison contains 294,912 tick rows. [Specialist B's native-only review](https://github.com/techrote/cybersand/tree/52ca475bba718c22fe1eb5014fccb2a845de0b8e/docs/operations/megaflora/performance-002/shipped-native-assurance/actual-consumer) retains complete frozen reduction, executable/output bindings and actual one-worker participation. This is separate from the failed whole-publication validator.
 
-The fresh independent application recorded 2,010 erased coordinates recolonised after its own cut. That is a bounded application witness, separate from the original fixed native cutting fixture and its narrower regrowth observations.
+The fresh independent application recorded 2,010 erased coordinates recolonised after its own cut. That is a bounded application witness, separate from the original fixed native cutting fixture and its zero-regrowth result.
 
 ## Owner route and supported persistence
 
-Extract the outer artifact, then extract the complete inner ZIP directly to a short writable path such as `C:\\CS Eval`. The longest original member occupies 253 characters including that example root. No separate compiler, Python, Godot or earlier evaluator is required.
+Extract the outer artifact, then extract the complete inner ZIP directly to a short writable path such as `C:\CS Eval`. The longest original member occupies 253 characters including that example root. No separate compiler, Python, Godot or earlier evaluator is required.
 
 The exact shipped launchers are:
 
