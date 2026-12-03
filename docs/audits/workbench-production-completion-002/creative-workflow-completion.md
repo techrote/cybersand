@@ -51,7 +51,12 @@ The cumulative [Q3 Linux campaign](https://github.com/techrote/cybersand/actions
 passed source `5bff73ff22318170ed078b6e71b5e9affa8cbd96`, tree
 `6770e483bc8b65ff565d7bf6ebbcc07c30fafed6`. Independent original-reader replay passed
 32 headless cases / 4,505 checks and 11 displayed cases / 1,834 checks, including
-the completed context-feedback correction. Final cumulative Windows, archive
+the completed context-feedback correction. Q3 Windows subsequently completed the
+full original A+B+C source step successfully, then failed at the same three-path
+LFS source-clean packaging gate; no archive was produced and extraction was
+skipped. The [fresh remote Windows job observation](evidence/q3-windows-source-packaging-observation.json)
+binds its original job log and artifact metadata. Independent ZIP replay of that
+new Windows artifact was unavailable after executor loss. Final successor archive
 delivery and extracted execution remain separate gates.
 
 [Recovered executed receipts and their provenance](creative-delivery-recovery.md)

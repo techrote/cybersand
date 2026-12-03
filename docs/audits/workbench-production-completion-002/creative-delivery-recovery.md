@@ -52,4 +52,12 @@ The actual arcology frame now shows `Native context captured · 1449 cells.` on 
 
 Nine authenticated application frames were assembled into a self-contained gallery covering Classic, Creative and Architecture workspaces, palette, restored text scale, staged preview, verified arcology, multipart architecture and notebook. No image was generated or relabelled. A final successor needs its own gallery and Windows/extracted qualification.
 
+Q3 Windows subsequently passed its original full A+B+C source step, then its
+packaging step encountered the same three dirty LFS rows. No archive was produced;
+independent extraction was skipped. [The fresh remote job-log observation](evidence/q3-windows-source-packaging-observation.json)
+records source artifact 15677322188, 35,939,866 bytes, SHA-256
+`709b4c60cfa4bd78e4740c4a5a4da9fa6a55b4ef0b3ced04520f7e8f4c89e94d`.
+This post-outage observation checks original job output and Actions metadata; it
+does not claim a new local download or independent ZIP replay.
+
 PRs remain Draft pending owner approval. Physical display/input acceptance, genuine-model quality and aesthetic preference remain outstanding. Authorized deterministic local mock responses were used; no paid inference or live external model request was initiated. Native construction does not establish structural strength or actor traversability.
