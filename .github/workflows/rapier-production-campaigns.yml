@@ -5,6 +5,14 @@ on:
     branches: [integration/rapier-production-convergence-002]
     paths:
       - 'tools/rapier_production/runtime-selection.json'
+      - 'tools/rapier_production/run_coupled_matrix.py'
+      - 'tools/rapier_production/inspect_hosted_campaigns.py'
+      - 'godot/scripts/main.gd'
+      - 'godot/scripts/simulation_worker.gd'
+      - 'godot/scripts/prepared_*_session.gd'
+      - 'godot/scripts/rapier_*.gd'
+      - 'godot/scripts/workbench_physics_bridge.gd'
+      - 'godot/scripts/rigid_body_coupling.gd'
       - '.github/workflows/rapier-production-campaigns.yml'
   workflow_dispatch:
 

@@ -176,7 +176,9 @@ func adopt() -> void:
 	_diagnostic("physical_adopted",_diagnostic_started_usec,{"frozen_physics_frames":_verified_physics_frames})
 
 func close() -> void:
-	if session != null:
+	# Reference and trial owners implement this hook without an articulated
+	# session. Their bridge must retire before the private viewport is freed.
+	if session != null or _retirement == null:
 		_close_prepared_owner()
 	elif _retirement != null:
 		_retirement.retry()

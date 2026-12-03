@@ -527,11 +527,11 @@ func _apply_prepared_liquid_default(policy: PackedInt32Array, normalize_water: b
 			positions.append(test_rigid_body_spawn(index,false));rotations.append(test_rigid_body_rotation(index))
 		var templates: Array[RigidBody2D] = [test_rigid_body_1,test_rigid_body_2,test_rigid_body_3]
 		if not staged.prepare_reference(self,templates,TEST_RIGID_BODY_SIZE,positions,rotations):
-			microscenario_error = staged.last_error;staged.close();return false
+			microscenario_error = staged.last_error;_retire_prepared_candidate(staged);return false
 	if staged == null:
 		return false
 	if not staged.pose_unchanged():
-		microscenario_error = staged.last_error;staged.close()
+		microscenario_error = staged.last_error;_retire_prepared_candidate(staged)
 		return false
 	var origin: Vector2 = clamped_camera_origin(CHARACTER_SPAWN+CyberSampledCharacter.BODY_SIZE*0.5-Vector2(current_view_size)*0.5)
 	var owner: Dictionary = {"view_origin":Vector2i(origin.floor()),"view_size":current_view_size,
@@ -597,7 +597,7 @@ func _prepare_trial_candidate(arm: String, spawn: Vector2, retain_motion: bool) 
 			PhysicalTrial.body_size(arm),Vector2.ZERO,0,template.mass,0)
 	var staged: RefCounted = _prepared_trial_factory.call() if _prepared_trial_factory.is_valid() else PreparedTrialBody.new()
 	if not staged.prepare_trial(self,template,arm,_physical_epoch+1,states):
-		microscenario_error=staged.last_error;staged.close();return null
+		microscenario_error=staged.last_error;_retire_prepared_candidate(staged);return null
 	return staged
 
 func _trial_source_binding() -> Dictionary:
@@ -678,7 +678,7 @@ func _apply_prepared_liquid_water(policy: PackedInt32Array, normalize_water: boo
 		var templates: Array[RigidBody2D] = [test_rigid_body_1,test_rigid_body_2,test_rigid_body_3]
 		if not staged.prepare_reference(self,templates,TEST_RIGID_BODY_SIZE):
 			microscenario_error = staged.last_error
-			staged.close()
+			_retire_prepared_candidate(staged)
 			return false
 		_pending_physical_candidate = staged
 		_prepared_physical_identity = {};_prepared_physical_ready_sent = false
@@ -6367,9 +6367,17 @@ func _close_pending_physical_candidate() -> void:
 	if _pending_physical_candidate != null:
 		if _pending_physical_candidate.owner_kind() == "articulated":
 			_retain_physics_retirement(_pending_physical_candidate.session)
-		_pending_physical_candidate.close()
+		_retire_prepared_candidate(_pending_physical_candidate)
 	_pending_physical_candidate = null
 	_prepared_physical_identity = {};_prepared_physical_ready_sent = false
+
+
+func _retire_prepared_candidate(candidate: RefCounted) -> void:
+	# A refusal can occur before a candidate reaches the pending/adopted fields.
+	# Preserve the same resource/World custody for that local owner as well.
+	if candidate == null: return
+	candidate.close()
+	_retain_physics_custody(candidate.retirement_custody())
 
 
 func _retain_physics_retirement(session: CyberPhysicalActorSession) -> void:
@@ -6485,7 +6493,11 @@ func _adopt_prepared_physical_candidate() -> void:
 func _close_prepared_reference_bodies() -> void:
 	if _accepted_reference_candidate == null: return
 	if _accepted_reference_candidate.owner_kind()=="trial_body": simulation_worker.set_physical_actor_epoch(0)
-	_accepted_reference_candidate.close()
+	_retire_prepared_candidate(_accepted_reference_candidate)
+	if rapier_bridge == _accepted_reference_candidate.physics_bridge():
+		# A later application cannot reacquire a bridge whose old World still
+		# belongs to an explicitly retained raw-resource retirement.
+		rapier_bridge = CyberRapierPhysicsBridge.new()
 	_accepted_reference_candidate = null
 	rigid_bodies.clear()
 	last_hard_surface_revision = -1

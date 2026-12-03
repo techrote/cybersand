@@ -73,7 +73,9 @@ func _start_initial_attempt() -> void:
 	# Semantic staging adds its separate World to the SceneTree root, so wait
 	# for that parent to finish admitting this scene before staging any owner.
 	if not is_inside_tree() or is_queued_for_deletion(): return
-	select_mode(0)
+	# An explicit request can already have admitted and advanced an attempt
+	# before this deferred callback. Readiness must preserve that generation.
+	if _candidate == null: select_mode(0)
 	print("RAPIER_COLLISION_BENCH_READY ",JSON.stringify({"ok":_candidate!=null and not _failed,
 		"scene_path":scene_file_path,"project_path":ProjectSettings.globalize_path("res://"),
 		"executable_path":OS.get_executable_path(),"engine":Engine.get_version_info().string,

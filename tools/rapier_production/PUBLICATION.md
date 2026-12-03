@@ -40,6 +40,15 @@ compiled source set, build tooling, compiler/dependency identity, executable
 format, architecture, size and hash. Every prepared runtime is bound to the
 actual application's admitted runtime bytes and original build manifest.
 
+An original backend archive can also retain separately labelled research copies
+of the same manifest. Current selections pin `manifest_member` before
+qualification. That exact member must match the actual qualified library's
+acquisition path and the admitted raw manifest SHA-256. Duplicate archive entries
+are refused. A historical selection without a member pin still requires exactly
+one digest match; missing and ambiguous matches are refused. Archive ordering and
+unselected research variants confer no publication authority. All nested archive,
+record and library checks still apply.
+
 The preparation transaction allows changes after application qualification only
 to the four desktop libraries and their four provenance JSON files, enumerated
 in `PUBLICATION_FILES`. Other tracked or untracked application/qualification

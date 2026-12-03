@@ -1,10 +1,34 @@
 {
-  "application_freeze": null,
+  "application_freeze": {
+    "checkpoint": "S1",
+    "source": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed",
+    "status": "Superseded by reviewed S2 corrections; successful headless execution does not erase graphical failure.",
+    "tree": "79b7bf195a20e660794a5db62521f64c4b5d4811"
+  },
   "backend_run": 46987534903,
   "captured_date": "2026-12-03",
   "integration_branch": "integration/rapier-production-convergence-002",
   "native_run": 46987534869,
   "physical_owner_acceptance": false,
+  "qualification_checkpoints": [
+    {
+      "application_run": 47060411431,
+      "attempt": 1,
+      "backend_run": 47060411425,
+      "checkpoint": "S1",
+      "coupled_run": 47060411399,
+      "graphical_failed_rows_per_platform": 1,
+      "graphical_failure": "Deferred startup replaced an explicitly selected collision-bench attempt at first-frame yield.",
+      "graphical_rows_per_platform": 8,
+      "headless_processes_per_platform": 58,
+      "independent_installed_affirmative_terminal_receipts": 48,
+      "independent_installed_engine_diagnostics": 0,
+      "independent_installed_processes": 58,
+      "native_run": 47060411475,
+      "sealed_payload_files": 2444,
+      "source": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed"
+    }
+  ],
   "repository": "techrote/cybersand",
   "run_attempt": 1,
   "runtime_identity_rule": "Fresh actual application execution may reuse a build only when every original compiled and build-tool input matches; original build source and bytes remain unchanged.",

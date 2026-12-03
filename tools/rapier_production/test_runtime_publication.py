@@ -242,6 +242,53 @@ class PublicationControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate original archive'):
             publication.OriginalArchive(io.BytesIO(stream.getvalue()))
 
+    def test_original_manifest_uses_actual_admitted_digest_and_refuses_duplicate_matches(self):
+        selected, control = b'{"scope":"qualified production"}', b'{"scope":"unselected research"}'
+        digest = publication.admission.sha(selected)
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, 'w') as archive:
+            archive.writestr('backend/rapier-build.json', selected)
+            archive.writestr('contact-space-isolation/rapier-build.json', control)
+        original = publication.OriginalArchive(io.BytesIO(stream.getvalue()))
+        with self.assertRaisesRegex(ValueError, 'ambiguous'):
+            original.unique('rapier-build.json')
+        self.assertEqual(original.unique('rapier-build.json', digest), 'backend/rapier-build.json')
+        with self.assertRaisesRegex(ValueError, 'missing or ambiguous'):
+            original.unique('rapier-build.json', '0' * 64)
+        with self.assertRaisesRegex(ValueError, 'qualified original manifest'):
+            original.unique('rapier-build.json', 'not-a-digest')
+        original.zip.close()
+        with zipfile.ZipFile(stream, 'a') as archive:
+            archive.writestr('duplicate/rapier-build.json', selected)
+        duplicate = publication.OriginalArchive(io.BytesIO(stream.getvalue()))
+        with self.assertRaisesRegex(ValueError, 'ambiguous'):
+            duplicate.unique('rapier-build.json', digest)
+        duplicate.zip.close()
+
+    def test_source_pinned_manifest_requires_the_qualified_acquisition_path(self):
+        raw = b'{"scope":"identical retained production reference"}'
+        digest = publication.admission.sha(raw)
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, 'w') as bundle:
+            bundle.writestr('backend/rapier-build.json', raw)
+            bundle.writestr('contact-space-isolation/rapier-build.json', raw)
+        archive = publication.OriginalArchive(io.BytesIO(stream.getvalue()))
+        library = Path(publication.RUNTIMES['backend']['windows']).name
+        admitted = {'manifest_sha256':digest,
+                    'library':'D:\\checkout\\build\\rapier-production-app\\candidates\\backend\\backend\\'+library}
+        pin = {'manifest_member':'backend/rapier-build.json'}
+        self.assertEqual(publication.qualified_manifest_member(archive,pin,admitted,'backend','windows'),
+                         'backend/rapier-build.json')
+        for wrong_pin, wrong_admitted in (
+            ({},admitted),
+            ({'manifest_member':'contact-space-isolation/rapier-build.json'},admitted),
+            ({'manifest_member':'../backend/rapier-build.json'},admitted),
+            (pin,{**admitted,'manifest_sha256':'0'*64}),
+            (pin,{**admitted,'library':'D:\\elsewhere\\'+library})):
+            with self.subTest(pin=wrong_pin,admitted=wrong_admitted), self.assertRaises(ValueError):
+                publication.qualified_manifest_member(archive,wrong_pin,wrong_admitted,'backend','windows')
+        archive.zip.close()
+
 
 class BackendPublicationControls(unittest.TestCase):
     def setUp(self):

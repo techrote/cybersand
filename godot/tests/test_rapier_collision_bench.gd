@@ -38,6 +38,15 @@ func run() -> void:
 			for value: float in values: check(is_finite(value),"completed value is finite")
 			check(initial==original,"earlier detached owner report remains immutable")
 			if tick==0:
+				if mode==0:
+					# The deferred default startup must not replace an explicitly
+					# admitted, already stepped assembly on the first frame yield.
+					# Exercise this boundary even without graphical captures.
+					await process_frame
+					var after_startup: Dictionary = scene.status()
+					check(after_startup.generation==current.generation and after_startup.step==current.step
+						and after_startup.completed_trace==current.completed_trace,
+						"deferred startup preserves explicit generation and completed progression")
 				var crossing: Dictionary = scene.collision_observation()
 				check(crossing.executed,"completed collision has explicit observed outcome")
 				if mode==3: check(crossing.predicate_met,"true near miss does not manufacture a response")

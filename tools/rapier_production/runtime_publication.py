@@ -396,8 +396,11 @@ class OriginalArchive:
     def json(self, member):
         return payload(self.read(member))
 
-    def unique(self, basename):
+    def unique(self, basename, expected_sha256=None):
         selected = [name for name in self.names if PurePosixPath(name).name == basename]
+        if expected_sha256 is not None:
+            sha_value(expected_sha256, 'qualified original manifest')
+            selected = [name for name in selected if admission.sha(self.read(name)) == expected_sha256]
         require(len(selected) == 1, 'Original archive has missing or ambiguous ' + basename)
         return selected[0]
 
@@ -409,6 +412,25 @@ def archive_metadata_bytes(raw, metadata, source):
     original_archive(metadata, source)
     require(len(raw) == metadata['size_in_bytes'] and admission.sha(raw) == metadata['digest'][7:],
             'Original archive bytes differ from API metadata')
+
+
+def qualified_manifest_member(archive, row, admitted, kind, platform):
+    basename = 'rapier-build.json' if kind == 'backend' else 'native-candidate.json'
+    sha_value(admitted.get('manifest_sha256'), 'actually qualified build manifest')
+    if 'manifest_member' not in row:
+        # Preserve historical strict uniqueness where no member was selected
+        # by the frozen application source before qualification.
+        return archive.unique(basename, admitted['manifest_sha256'])
+    member = admission.safe_relative(row['manifest_member'])
+    require(PurePosixPath(member).name == basename, 'Selected original manifest basename differs')
+    library = Path(RUNTIMES[kind][platform]).name
+    expected_suffix = '/' + str(PurePosixPath('candidates') / kind / PurePosixPath(member).parent / library)
+    actual_library = admitted.get('library')
+    require(isinstance(actual_library, str) and ('/' + actual_library.replace('\\', '/').lstrip('/')).endswith(expected_suffix),
+            'Qualified library location differs from the source-selected original manifest')
+    require(admission.sha(archive.read(member)) == admitted['manifest_sha256'],
+            'Source-selected original manifest differs from actually qualified bytes')
+    return member
 
 
 def verify_project(root, qualified, platform):
@@ -495,10 +517,13 @@ def build_from_archive(outer, acquisition, kind, qualified):
     archive = OriginalArchive(io.BytesIO(raw))
     inventory = archive.inventory()
     require(inventory == row.get('files_sha256'), 'Original runtime archive inventory differs')
-    member = archive.unique('rapier-build.json' if kind == 'backend' else 'native-candidate.json')
+    admitted = qualified['runtime_admission' if kind == 'backend' else 'native_source']
+    # One original archive may contain separately labelled research variants.
+    # Select the exact bytes admitted by the actual application, never whichever
+    # manifest happens to appear first or shares the production basename.
+    member = qualified_manifest_member(archive, row, admitted, kind, acquisition['platform'])
     manifest_raw = archive.read(member)
     record = payload(manifest_raw)
-    admitted = qualified['runtime_admission' if kind == 'backend' else 'native_source']
     require(record == admitted.get('manifest') and admission.sha(manifest_raw) == admitted.get('manifest_sha256'),
             'Actually qualified build manifest differs from original archive')
     require(record.get('source_sha' if kind == 'backend' else 'source_commit') == source,
