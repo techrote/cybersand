@@ -1,0 +1,30 @@
+{
+  "files": {
+    "candidate-megaflora-scale.exe": {
+      "bytes": 1062400,
+      "sha256": "7d9a8e7e82053f9eed6e9623d433ec5b4d41d3738aa2b74b1887f4e3bbd5f11a"
+    },
+    "control-megaflora-scale.exe": {
+      "bytes": 1056768,
+      "sha256": "2923433db9a953186efdf7ca8f85bee3ebd80a08618c89931002198553faf86d"
+    },
+    "manifest.json": {
+      "bytes": 60796,
+      "sha256": "f63643f8f241dd6d06a3e2967d499e69d3286b2632f37d251827a32e42a4b655"
+    }
+  },
+  "matches_preconsumer_owner_byte_audit_commit": "52bf715398140efdaea64f489963b3eb48239ab9",
+  "native_execution_repeated": false,
+  "original_producer_artifact": {
+    "bytes": 1070956,
+    "id": 15672536440,
+    "run_attempt": 1,
+    "run_id": 47004333542,
+    "sha256": "d42b39cfbc5fa53ca7ff2468b3abc60e79e7ba72e72a64118c8637cdacefe41e"
+  },
+  "owner_zip_reopened_during_restoration": false,
+  "schema": "cybersand.material-convergence.portable-comparison-restoration.v1",
+  "scope": "Restore the three exact source-bound comparison files from the retained producer ZIP after executor reset. Their hashes equal the already independently authenticated sealed-owner members; no target execution claim.",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "passed"
+}

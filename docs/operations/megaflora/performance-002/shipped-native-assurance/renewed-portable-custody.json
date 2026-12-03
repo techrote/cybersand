@@ -1,0 +1,280 @@
+{
+  "all_ten_original_logs_rehashed": true,
+  "build_logs": [
+    {
+      "build_receipt_sha256": "36b49cdd3f18c5d6962f0fbb63b00d93581e2add1870073e65b5562886a24412",
+      "bytes": 1174,
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include",
+        "/c",
+        "native/src/world.cpp",
+        "/FoD:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\control\\world.obj"
+      ],
+      "path": "build/native-comparison/build/control/world.log",
+      "returncode": 0,
+      "role": "control",
+      "sha256": "6174b083ba45b43301444284b27cabbaf98141d6891a4ae8c57d8e17bb2f5e95"
+    },
+    {
+      "build_receipt_sha256": "36b49cdd3f18c5d6962f0fbb63b00d93581e2add1870073e65b5562886a24412",
+      "bytes": 20,
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include",
+        "/c",
+        "native/src/material_rules.cpp",
+        "/FoD:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\control\\material_rules.obj"
+      ],
+      "path": "build/native-comparison/build/control/material_rules.log",
+      "returncode": 0,
+      "role": "control",
+      "sha256": "6a76e72516243c53b45eab71507fcbbad46ca22ed1a9dee32c234441b172b0f2"
+    },
+    {
+      "build_receipt_sha256": "36b49cdd3f18c5d6962f0fbb63b00d93581e2add1870073e65b5562886a24412",
+      "bytes": 24,
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include",
+        "/c",
+        "native/src/scheduler_geometry.cpp",
+        "/FoD:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\control\\scheduler_geometry.obj"
+      ],
+      "path": "build/native-comparison/build/control/scheduler_geometry.log",
+      "returncode": 0,
+      "role": "control",
+      "sha256": "3b296d6662b53793d86adee23a9a0f46fa85163f5c72d775caa990aadf8a16ff"
+    },
+    {
+      "build_receipt_sha256": "36b49cdd3f18c5d6962f0fbb63b00d93581e2add1870073e65b5562886a24412",
+      "bytes": 29,
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include",
+        "/c",
+        "native/src/settled_world_discovery.cpp",
+        "/FoD:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\control\\settled_world_discovery.obj"
+      ],
+      "path": "build/native-comparison/build/control/settled_world_discovery.log",
+      "returncode": 0,
+      "role": "control",
+      "sha256": "386796ef47218cdc0fae52c710684dc7fc9eb318bcc8eb6872b75325124109cc"
+    },
+    {
+      "build_receipt_sha256": "36b49cdd3f18c5d6962f0fbb63b00d93581e2add1870073e65b5562886a24412",
+      "bytes": 21,
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include",
+        "native\\bench\\megaflora_scale.cpp",
+        "D:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\control\\world.obj",
+        "D:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\control\\material_rules.obj",
+        "D:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\control\\scheduler_geometry.obj",
+        "D:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\control\\settled_world_discovery.obj",
+        "/FeD:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\control\\megaflora-scale.exe"
+      ],
+      "path": "build/native-comparison/build/control/link.log",
+      "returncode": 0,
+      "role": "control",
+      "sha256": "80323423d754480d80b6ecbb64b5fd082955258b30542f01f35d2c6f33c29635"
+    },
+    {
+      "build_receipt_sha256": "923824f35fda646abbdf9944560b257a7e50d708a773535f494b53a92a057e3f",
+      "bytes": 1182,
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include",
+        "/c",
+        "native/src/world.cpp",
+        "/FoD:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\candidate\\world.obj"
+      ],
+      "path": "build/native-comparison/build/candidate/world.log",
+      "returncode": 0,
+      "role": "candidate",
+      "sha256": "8df12b727f163a45a6575af7d5a31cf5298794374d13ea0943c45e675791ce16"
+    },
+    {
+      "build_receipt_sha256": "923824f35fda646abbdf9944560b257a7e50d708a773535f494b53a92a057e3f",
+      "bytes": 20,
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include",
+        "/c",
+        "native/src/material_rules.cpp",
+        "/FoD:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\candidate\\material_rules.obj"
+      ],
+      "path": "build/native-comparison/build/candidate/material_rules.log",
+      "returncode": 0,
+      "role": "candidate",
+      "sha256": "6a76e72516243c53b45eab71507fcbbad46ca22ed1a9dee32c234441b172b0f2"
+    },
+    {
+      "build_receipt_sha256": "923824f35fda646abbdf9944560b257a7e50d708a773535f494b53a92a057e3f",
+      "bytes": 24,
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include",
+        "/c",
+        "native/src/scheduler_geometry.cpp",
+        "/FoD:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\candidate\\scheduler_geometry.obj"
+      ],
+      "path": "build/native-comparison/build/candidate/scheduler_geometry.log",
+      "returncode": 0,
+      "role": "candidate",
+      "sha256": "3b296d6662b53793d86adee23a9a0f46fa85163f5c72d775caa990aadf8a16ff"
+    },
+    {
+      "build_receipt_sha256": "923824f35fda646abbdf9944560b257a7e50d708a773535f494b53a92a057e3f",
+      "bytes": 29,
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include",
+        "/c",
+        "native/src/settled_world_discovery.cpp",
+        "/FoD:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\candidate\\settled_world_discovery.obj"
+      ],
+      "path": "build/native-comparison/build/candidate/settled_world_discovery.log",
+      "returncode": 0,
+      "role": "candidate",
+      "sha256": "386796ef47218cdc0fae52c710684dc7fc9eb318bcc8eb6872b75325124109cc"
+    },
+    {
+      "build_receipt_sha256": "923824f35fda646abbdf9944560b257a7e50d708a773535f494b53a92a057e3f",
+      "bytes": 21,
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include",
+        "native\\bench\\megaflora_scale.cpp",
+        "D:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\candidate\\world.obj",
+        "D:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\candidate\\material_rules.obj",
+        "D:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\candidate\\scheduler_geometry.obj",
+        "D:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\candidate\\settled_world_discovery.obj",
+        "/FeD:\\a\\cybersand\\cybersand\\build\\native-comparison\\build\\candidate\\megaflora-scale.exe"
+      ],
+      "path": "build/native-comparison/build/candidate/link.log",
+      "returncode": 0,
+      "role": "candidate",
+      "sha256": "80323423d754480d80b6ecbb64b5fd082955258b30542f01f35d2c6f33c29635"
+    }
+  ],
+  "candidate": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "frozen_bundle_and_native_source_validators_passed": true,
+  "frozen_validators": {
+    "tools/megaflora_performance/compare.py": {
+      "git_blob": "d48fd4c2b97173dbd64b13a0531125a7b4bec569",
+      "sha256": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373"
+    },
+    "tools/megaflora_performance/delivery_contract.py": {
+      "git_blob": "a2f6133cfbff2bc7a2e75c6f15809fa03856274e",
+      "sha256": "8903358d8e7514c0ed90be4700b3fbf14502d42cea293268bf7e0e50977f0df0"
+    },
+    "tools/megaflora_performance/timing.py": {
+      "git_blob": "4386354909bbb4a403b9b65f6d15efb164577e37",
+      "sha256": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566"
+    }
+  },
+  "manifest_sha256": "f63643f8f241dd6d06a3e2967d499e69d3286b2632f37d251827a32e42a4b655",
+  "native_execution_repeated": false,
+  "observed_at_utc": "2026-12-03T04:48:57.778970+00:00",
+  "observer_sha256": "71a3e9a8cb9b5213876faa2a46cbcbbb1fa1d48702c1a5d64a3f595bb7c90ba3",
+  "original_build_receipts_equal_manifest": true,
+  "original_msvc_artifact": {
+    "bytes": 27322067,
+    "id": 15671333088,
+    "sha256": "580704d13ea1932b84862d50556f3c43bfcb4dc74bc9228e630a97508181acdd"
+  },
+  "owner_archive_reopened": false,
+  "schema": "cybersand.material-convergence.renewed-portable-custody.v1",
+  "scope": "Fresh read-only replay of frozen source/binary validators and original build logs after reset. The prior missing temporary receipts are not relabelled as retained; target execution remains separate.",
+  "source_and_binary_roles": {
+    "candidate": {
+      "binary_bytes": 1062400,
+      "binary_sha256": "7d9a8e7e82053f9eed6e9623d433ec5b4d41d3738aa2b74b1887f4e3bbd5f11a",
+      "compiler": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\nusage: cl [ option... ] filename... [ /link linkoption... ]\n",
+      "flags": [
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include"
+      ],
+      "native_files": 98,
+      "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+      "static_msvc_runtime": true
+    },
+    "control": {
+      "binary_bytes": 1056768,
+      "binary_sha256": "2923433db9a953186efdf7ca8f85bee3ebd80a08618c89931002198553faf86d",
+      "compiler": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\nusage: cl [ option... ] filename... [ /link linkoption... ]\n",
+      "flags": [
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MT",
+        "/Inative/include"
+      ],
+      "native_files": 95,
+      "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "source_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "source_tree": "c20528bd4118028ee78e3400db7cd049287cbb52",
+      "static_msvc_runtime": true
+    }
+  },
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "status": "passed"
+}
