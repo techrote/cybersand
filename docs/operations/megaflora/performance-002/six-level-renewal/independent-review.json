@@ -1,0 +1,117 @@
+{
+  "full_original_tick_rows": 393216,
+  "original_processes": [
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 76.856206715,
+      "raw_payloads_verified": true,
+      "role": "control",
+      "sequence": 0
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 42.404429332,
+      "raw_payloads_verified": true,
+      "role": "a5",
+      "sequence": 1
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 41.214459954,
+      "raw_payloads_verified": true,
+      "role": "a5_b1",
+      "sequence": 2
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 27.478650869,
+      "raw_payloads_verified": true,
+      "role": "v3",
+      "sequence": 3
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 22.367884938,
+      "raw_payloads_verified": true,
+      "role": "compact",
+      "sequence": 4
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 22.488764599,
+      "raw_payloads_verified": true,
+      "role": "selected",
+      "sequence": 5
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 23.517136127,
+      "raw_payloads_verified": true,
+      "role": "selected",
+      "sequence": 6
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 22.84679975,
+      "raw_payloads_verified": true,
+      "role": "compact",
+      "sequence": 7
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 26.806347142,
+      "raw_payloads_verified": true,
+      "role": "v3",
+      "sequence": 8
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 40.719991935,
+      "raw_payloads_verified": true,
+      "role": "a5_b1",
+      "sequence": 9
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 40.312603762,
+      "raw_payloads_verified": true,
+      "role": "a5",
+      "sequence": 10
+    },
+    {
+      "all_tick_work_equal": true,
+      "complete": true,
+      "intermediate_census_equal": true,
+      "native_seconds": 73.015289969,
+      "raw_payloads_verified": true,
+      "role": "control",
+      "sequence": 11
+    }
+  ],
+  "report_sha256": "2b2b30db3c86c12a6f62194d0dbeda202198de2ceffcac65e500334c3402d662",
+  "schema": "cybersand.material-convergence.six-level-independent-review.v1",
+  "scope": "Re-read of the new retained executions, not restoration of the unavailable first campaign. All exact work and intermediate native content observations agree; local shared-host timings remain diagnostic.",
+  "status": "passed"
+}
