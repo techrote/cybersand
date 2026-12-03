@@ -79,9 +79,13 @@ platforms. Its pose checks compared changing publication serials; its controlled
 worker skipped ordinary cancellation; detached controls leaked. Original failures
 remain. The corrected identical fixture gives the registered 23/two-failure
 predecessor control and 117/0 repaired local result without leaks. The strict
-cumulative runner independently passed 117/0. This constructs a reachable defect;
-the precise earlier hosted actor schedule is not claimed to be reproduced.
-Original actor populations and full independent B qualification remain separate.
+cumulative runner independently passed 117/0. The subsequent identical hosted
+pair in 47024528355 passed on Linux and Windows: predecessor 23 checks with
+exactly two registered failures, repair 117/0, clean natural completion, and
+original threaded actor 92/0 before and after on both platforms. Original
+artifacts and unchanged result readers were independently replayed. This
+constructs a reachable defect; the precise earlier hosted actor schedule is not
+claimed to be reproduced. Full independent B qualification remains separate.
 
 The [qualification ledger](cumulative-qualification.json),
 [retirement audit](response-retirement-qualification.md) and
@@ -151,7 +155,9 @@ is +2.728% with an interval extending to +7.324%, crossing the unchanged 5% targ
 No new Compact/Expanded matched successor campaign is claimed.
 
 The full contemporary continuous run completed 1,200.195157 seconds, 521 checks,
-123 records, full enabled histories and zero scheduled Off work. Its single
+123 records, full enabled endpoint histories and zero scheduled Off work.
+Laboratory began with full histories; Compact rebuilt them after the Off phase.
+Its single
 pre-copy memory reading passed the unchanged 2 GiB gate. The original fourteen
 files were independently replayed unchanged. This serial run is not a matched
 overhead comparison. #882 remains **HOLD — PERFORMANCE QUALIFICATION**, excluded
@@ -160,9 +166,11 @@ from the ordinary evaluator.
 ## Incremental admission sequence
 
 The [admission register](admission-register.md) is the disposition ledger. The
-recommended sequence preserves separate review of #871 persistence, #873
-ergonomics with its narrow menu correction, and #872 creative with its corrected
-fixture and fresh extracted evidence. The cumulative ordinary application then
+recommended sequence preserves separate review of #871 persistence, corrected
+#883 ergonomics with its menu and retirement repairs, and corrected #881 creative
+with its unchanged-assertion fixture and fresh extracted evidence. Original #873
+and #872 projections and their actual result history remain unchanged. The
+cumulative ordinary application then
 establishes their compatibility and supplies the exact owner evaluator.
 
 NetGraph stays on its separate performance hold until its original requirements

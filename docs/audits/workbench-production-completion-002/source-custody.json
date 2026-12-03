@@ -1,6 +1,6 @@
 {
   "schema": "workbench-production-002-source-custody-v1",
-  "recorded_at": "2026-12-03T03:03:07.729530+00:00",
+  "recorded_at": "2026-12-03T03:28:25.506442+00:00",
   "disposition": "Draft/HOLD",
   "repository": "https://github.com/techrote/cybersand",
   "working_branch": "integration/workbench-production-completion-002",
@@ -18,7 +18,7 @@
   "principal_and_independent_sources": [
     {
       "number": 871,
-      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 A — verified save integrity",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 A \u2014 verified save integrity",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -29,7 +29,7 @@
     },
     {
       "number": 873,
-      "title": "WORKBENCH-MAINTENANCE-CONVERGENCE-001 B — independent ergonomics, no NetGraph dependency",
+      "title": "WORKBENCH-MAINTENANCE-CONVERGENCE-001 B \u2014 independent ergonomics, no NetGraph dependency",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -40,7 +40,7 @@
     },
     {
       "number": 872,
-      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 C — recoverable creative authoring",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 C \u2014 recoverable creative authoring",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -51,7 +51,7 @@
     },
     {
       "number": 874,
-      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 — cumulative A+B+C qualification",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 \u2014 cumulative A+B+C qualification",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -62,7 +62,7 @@
     },
     {
       "number": 848,
-      "title": "SAVE-INTEGRITY-CLOSURE-001 — verified authored JSON and profile replacement",
+      "title": "SAVE-INTEGRITY-CLOSURE-001 \u2014 verified authored JSON and profile replacement",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -73,7 +73,7 @@
     },
     {
       "number": 796,
-      "title": "[Draft/HOLD] WB-ERGONOMICS-NETGRAPH-002 — Professional Workbench, bounded diagnostics and interaction",
+      "title": "[Draft/HOLD] WB-ERGONOMICS-NETGRAPH-002 \u2014 Professional Workbench, bounded diagnostics and interaction",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -108,7 +108,7 @@
   "accepted_maintenance": [
     {
       "number": 821,
-      "title": "[Draft] GARDENING-001 — incremental repository repairs",
+      "title": "[Draft] GARDENING-001 \u2014 incremental repository repairs",
       "state": "closed",
       "draft": false,
       "merged_at": "2026-12-01T22:09:26Z",
@@ -121,7 +121,7 @@
     },
     {
       "number": 822,
-      "title": "[Draft] DEVCRUFT-CLOSURE-001 — runtime and qualification truth repairs",
+      "title": "[Draft] DEVCRUFT-CLOSURE-001 \u2014 runtime and qualification truth repairs",
       "state": "closed",
       "draft": false,
       "merged_at": "2026-12-01T22:08:57Z",
@@ -134,7 +134,7 @@
     },
     {
       "number": 845,
-      "title": "CI-RERUN-ARTIFACT-CUSTODY-001 — reconstruct exact artifacts through failed-job retries",
+      "title": "CI-RERUN-ARTIFACT-CUSTODY-001 \u2014 reconstruct exact artifacts through failed-job retries",
       "state": "closed",
       "draft": false,
       "merged_at": "2026-12-01T23:43:15Z",
@@ -175,7 +175,7 @@
     },
     {
       "number": 863,
-      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 — selected backend and production-owned mechanics",
+      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 \u2014 selected backend and production-owned mechanics",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -188,7 +188,7 @@
     },
     {
       "number": 851,
-      "title": "CYBERSAND — OBJECTSHARD-M4-ADMISSION-CLOSURE-001: cumulative destructible matter candidate [Draft/HOLD]",
+      "title": "CYBERSAND \u2014 OBJECTSHARD-M4-ADMISSION-CLOSURE-001: cumulative destructible matter candidate [Draft/HOLD]",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -201,7 +201,7 @@
     },
     {
       "number": 876,
-      "title": "[Draft/HOLD] MATERIAL-RENAISSANCE-CONVERGENCE-002 — cumulative ecosystem and production qualification",
+      "title": "[Draft/HOLD] MATERIAL-RENAISSANCE-CONVERGENCE-002 \u2014 cumulative ecosystem and production qualification",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -214,7 +214,7 @@
     },
     {
       "number": 816,
-      "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 — large worlds, hydromechanics and Physics Lab",
+      "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 \u2014 large worlds, hydromechanics and Physics Lab",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -227,7 +227,7 @@
     },
     {
       "number": 860,
-      "title": "PIXELTANKS-MECHANOGENESIS-001 — playable environmental machinery [Draft/HOLD]",
+      "title": "PIXELTANKS-MECHANOGENESIS-001 \u2014 playable environmental machinery [Draft/HOLD]",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -240,7 +240,7 @@
     },
     {
       "number": 861,
-      "title": "PIXELFLYERS-AEROGENESIS-002 — shared atmosphere, cellular flight and progressive destruction [DRAFT/HOLD]",
+      "title": "PIXELFLYERS-AEROGENESIS-002 \u2014 shared atmosphere, cellular flight and progressive destruction [DRAFT/HOLD]",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -253,7 +253,7 @@
     },
     {
       "number": 875,
-      "title": "[Draft/HOLD] WEB-DESKTOP-COMPATIBILITY-SCOUT-001 — source-bound compatibility seams",
+      "title": "[Draft/HOLD] WEB-DESKTOP-COMPATIBILITY-SCOUT-001 \u2014 source-bound compatibility seams",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -285,7 +285,8 @@
     "additive_retirement_qualification": "d2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5",
     "cumulative_retirement_repair": "f893fb90afc4235eb9f62a8b8b9d51eac8e62075",
     "actual_source_and_installed_gallery": "5b8ae2846d19ee6c3776ce9bbcae15d215679821",
-    "retirement_fixture_and_strict_reader_correction": "d22128df5ee785d6b08e5515467a26228d8b7da1"
+    "retirement_fixture_and_strict_reader_correction": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "ordinary_optional_engineering_status": "e6906ce032bd6811b49027d7cfa0c9e167c260fd"
   },
   "exact_qualified_successor": null,
   "restrictions": {
@@ -315,7 +316,7 @@
     "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
     "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
     "qualification_run": 47023753750,
-    "linux": "in_progress",
+    "linux": "passed; original A/B/C reports and logs,117-check retirement and actual ten-frame gallery independently replayed",
     "windows": "in_progress",
     "independent_package": "pending",
     "qualification_attempt": 1,
@@ -324,17 +325,29 @@
   "independent_successors": [
     {
       "pull_request": 883,
-      "source_commit": "da13045e3519c9178bd121c00a998f33a5c6c89b",
-      "source_tree": "ff251bc8579b6c26b9234ac80b2f6651b05ff301",
-      "run": 47002691704,
-      "disposition": "HOLD — FUNCTIONAL QUALIFICATION",
-      "reason": "First Windows passed; Linux20/21 with actor progression failure. Diagnostic rerun did not reproduce it. Corrected candidate4239 still requires full independent qualification.",
+      "source_commit": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+      "source_tree": "2bee3484bb8f1f71e76b031c2dc45cfadc865657",
+      "run": 47025680632,
+      "disposition": "HOLD \u2014 FUNCTIONAL QUALIFICATION",
+      "reason": "Corrected focused Linux/Windows before-after pair47024528355 passed. Original full independent three-job campaign running; its separate gate is not replaced by focused success.",
       "base_pr": 873,
-      "corrected_candidate": {
-        "commit": "4239af72e7cbd491e587bed1e407ac63727e4e91",
-        "tree": "2bee3484bb8f1f71e76b031c2dc45cfadc865657",
-        "status": "pending"
-      }
+      "historical_attempts": [
+        {
+          "source": "da13045e3519c9178bd121c00a998f33a5c6c89b",
+          "tree": "ff251bc8579b6c26b9234ac80b2f6651b05ff301",
+          "run": 47002691704,
+          "linux": "20/21 passed; actor progression failed",
+          "windows": "21/21 passed"
+        },
+        {
+          "source": "3268316c8e4b971b65d6526596b5a47d53647481",
+          "run": 47011445999,
+          "scope": "diagnostic follow-up",
+          "result": "92 checks passed; original hosted schedule not reproduced"
+        }
+      ],
+      "linux": "passed; all21 graphical cases independently replayed",
+      "windows": "in_progress"
     },
     {
       "pull_request": 881,
@@ -350,13 +363,17 @@
       "pull_request": 882,
       "source_commit": "8855a059a47f44a8f74b2721f06e65240b4dd6fa",
       "source_tree": "6c8f1ae7e1bd099cdc55bc5d3f65cd31663dcbca",
-      "run": 47004034640,
-      "disposition": "HOLD — PERFORMANCE QUALIFICATION",
+      "disposition": "HOLD \u2014 PERFORMANCE QUALIFICATION",
       "reason": "34 Windows Micro/Laboratory arms completed; all16 primary enabled means within budgets, adverse tails and Laboratory uncertainty remain. Full contemporary1200-second continuous execution independently replayed. No ordinary adoption.",
       "base_pr": 849,
       "matched_run": 47004034640,
       "continuous_run": 47015075067,
-      "continuous_audit_commit": "0aab48bf397bf8abd37350abe85dd16c711a76ef"
+      "continuous_audit_commit": "0aab48bf397bf8abd37350abe85dd16c711a76ef",
+      "matched_source_commit": "2ea6f12fd5fd6b80a9a3a36192e53ddaedcc09c7",
+      "matched_source_tree": "58440adbcb5d52c6c2b6c471b1c88d2d0ac48726",
+      "continuous_source_commit": "8855a059a47f44a8f74b2721f06e65240b4dd6fa",
+      "continuous_source_tree": "6c8f1ae7e1bd099cdc55bc5d3f65cd31663dcbca",
+      "source_scope": "Current optional head is the continuous source; matched Windows campaign has its separately declared source and tree."
     }
   ],
   "execution_environment_recovery": {
@@ -377,5 +394,6 @@
     ],
     "all_recorded_heads_unchanged": true,
     "all_open_draft_unmerged": true
-  }
+  },
+  "adjacent_final_recheck": "evidence/adjacent-final-pr-recheck.json"
 }

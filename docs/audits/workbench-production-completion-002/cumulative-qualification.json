@@ -1,9 +1,24 @@
 {
   "schema": "workbench-production-002-cumulative-qualification-ledger-v1",
-  "disposition": "HOLD — FUNCTIONAL QUALIFICATION",
+  "disposition": "HOLD \u2014 FUNCTIONAL QUALIFICATION",
   "successor_source": null,
   "linux_source": {
-    "status": "in_progress"
+    "status": "passed",
+    "run": 47023753750,
+    "attempt": 1,
+    "job": 143971535996,
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "original_populations": "passed; original A, B and C reports/logs independently replayed",
+    "additive_retirement_checks": 117,
+    "additive_retirement_failures": 0,
+    "natural_completion": true,
+    "artifact": {
+      "id": 15681498307,
+      "bytes": 29504962,
+      "sha256": "1d03414fa44f676417abab27604e347db3a30e549856a143e2fb1f9bb96d917c"
+    },
+    "creative_gallery_receipt": "evidence/q5-linux-creative-gallery-replay.json"
   },
   "windows_source": {
     "status": "in_progress"
@@ -17,14 +32,15 @@
   },
   "netgraph": {
     "included": false,
-    "disposition": "HOLD — PERFORMANCE QUALIFICATION",
+    "disposition": "HOLD \u2014 PERFORMANCE QUALIFICATION",
     "evidence": "netgraph-measurements.json",
     "matched_successor": "netgraph-windows-successor-qualification.json",
     "continuous": "netgraph-continuous-qualification.json",
     "continuous_run": 47015075067,
     "continuous_seconds": 1200.195157,
     "continuous_status": "completed and unchanged original reader independently replayed",
-    "matched_admission": "HOLD — PERFORMANCE QUALIFICATION"
+    "matched_admission": "HOLD \u2014 PERFORMANCE QUALIFICATION",
+    "final_numerical_table": "netgraph-windows-results-table.json"
   },
   "historical_results": {
     "persistence_871": {
@@ -53,7 +69,7 @@
     }
   },
   "note": "Actual source identities, original failed attempts and original readers remain separate. Final successor fields stay pending until its own complete source and installed results are authenticated.",
-  "recorded_at": "2026-12-03T03:03:21.295968+00:00",
+  "recorded_at": "2026-12-03T03:26:25.098889+00:00",
   "selected_source": {
     "commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
     "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
@@ -119,7 +135,13 @@
       "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
       "run": 47023753750,
       "attempt": 1,
-      "status": "in_progress"
+      "status": "in_progress",
+      "linux_original_populations": "passed",
+      "linux_additive": "117 checks, zero failures; natural completion, strict engine-log cleanup passed",
+      "linux_gallery": "ten actual frames exported and independently replayed",
+      "artifacts": [
+        15681498307
+      ]
     }
   ],
   "registered_population": {
@@ -170,7 +192,12 @@
     "local_cumulative_strict_receipt": "evidence/q5-local-cumulative-retirement.json",
     "followup_dispatcher": "c0d2d1cfeb3929d8e9244e466e0a1f8dae901bbc",
     "followup_run": 47024528355,
-    "followup_status": "running"
+    "followup_status": "passed Linux and Windows; original controls and artifacts independently replayed",
+    "followup_artifacts": [
+      15680873099,
+      15680893420
+    ],
+    "audit": "response-retirement-paired-qualification.json"
   },
   "independent_creative": {
     "pr": 881,
@@ -180,5 +207,30 @@
     "all_three_jobs": "passed",
     "receipt": "evidence/independent-creative-admission-recovered.json",
     "physical_acceptance": false
+  },
+  "independent_ergonomics": {
+    "pr": 883,
+    "selected_source": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "selected_tree": "2bee3484bb8f1f71e76b031c2dc45cfadc865657",
+    "dispatcher": "771c2a3508ea887a4f90959accd2c60fb268a442",
+    "run": 47025680632,
+    "status": "in_progress",
+    "original_three_job_population": "unchanged",
+    "admission": "passed",
+    "linux": "passed; unchanged original reader independently replayed",
+    "windows": "in_progress"
+  },
+  "gallery": {
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "run": 47023753750,
+    "platform": "Linux hosted software rendering",
+    "actual_png_frames": 10,
+    "png_bytes": 1108502,
+    "html_sha256": "2c7ded63bbd3b9244e89364e55df55db37f0f8a2f90e5d16799740d93c52d985",
+    "json_sha256": "8e66d85e9707addc67b0bde5fb8ccc3e357e509323544b156d5de9bdfffa7605",
+    "exporter_rerun_byte_identical": true,
+    "specialist_directly_inspected_frames": 10,
+    "principal_directly_inspected_frames": 6,
+    "physical_owner_acceptance": false
   }
 }

@@ -17,8 +17,11 @@ Q2 and Q3 completed every original Linux and Windows application population,
 but their package steps correctly refused dirty LFS paths. Q4 added the actual
 retirement repair; its initial additive fixture failed and remains preserved.
 The corrected fixture now retains all 115 intended assertions plus two explicit
-cancellation checks. Local before/after execution and the strict source runner
-passed their registered outcomes; fresh hosted and installed gates remain required.
+cancellation checks. The identical hosted before/after pair passed on both
+platforms and its original artifacts were independently replayed. Final Q5 Linux
+also passed every original population, the strict 117-check witness and the
+ten-frame actual application gallery. Windows source and installed gates remain
+in progress; focused or predecessor passes do not replace them.
 
 The independent creative successor #881 completed both source platforms and
 actual extracted Windows execution. Original #871 persistence and #873 ergonomics
@@ -37,7 +40,7 @@ maintenance and unadopted adjacent programme heads are authenticated in
 
 | Area | Implemented or recovered result | Evidence and remaining boundary |
 | --- | --- | --- |
-| Persistence | Adopted the exact later #871 Windows replacement correction omitted from #874; retained all seven production writers | [Persistence qualification](persistence-qualification.md); fresh cumulative execution remains required |
+| Persistence | Adopted the exact later #871 Windows replacement correction omitted from #874; retained all seven production writers | [Persistence qualification](persistence-qualification.md); final-source Linux passed, Windows and installed gates remain separate |
 | Ergonomics | Preserved diagnostic-free #873 and corrected stale Workspace navigation checkmarks after Commands changes | [Ergonomics review](ergonomics-review.md); native failing-before/passing-after witness is distinct from final displayed qualification |
 | Creative authoring | Preserved #874 Art/Architecture, corrected drift-fixture synchronization and completed native context feedback before callbacks | [Creative completion](creative-workflow-completion.md); original assertions and native readbacks remain intact |
 | Delivery | Implemented compact cumulative packaging, exact Windows source proofs, Git-free installed qualification and unrelated-directory launcher execution | [Owner evaluator](owner-evaluator.md); no actual successor archive is claimed yet |
@@ -58,6 +61,8 @@ maintenance and unadopted adjacent programme heads are authenticated in
 | [application-compatibility.md](application-compatibility.md) | Ordinary application integration and adjacent programme boundaries |
 | [web-compatibility-review.md](web-compatibility-review.md) | Concrete browser/desktop camera, input, persistence and creative seams |
 | [response-retirement-qualification.md](response-retirement-qualification.md) | Real native prepared-sample retirement, explicit current-RID recovery, controlled witness and original actor limitation |
+| [response-retirement-paired-qualification.md](response-retirement-paired-qualification.md) | Identical corrected before/after fixture and original actor populations on both platforms, with first failures preserved |
+| [netgraph-windows-results-table.md](netgraph-windows-results-table.md) | Matched observer means, frame interval tails, throughput and actual worst callback ranges |
 | [netgraph-continuous-qualification.md](netgraph-continuous-qualification.md) | Full contemporary 1,200-second execution, actual preconditions and independent unchanged-reader replay |
 | [cumulative-qualification.json](cumulative-qualification.json) | Actual successor source/Linux/Windows/extraction outcomes, including failures |
 | [runtime-custody.json](runtime-custody.json) | Retained runtime payloads and exact input comparison |

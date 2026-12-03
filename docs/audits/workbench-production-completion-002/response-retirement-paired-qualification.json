@@ -1,0 +1,4047 @@
+{
+  "schema": "workbench-production-002-response-retirement-paired-audit-v1",
+  "application_sources": {
+    "predecessor": "3268316c8e4b971b65d6526596b5a47d53647481",
+    "repair": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c"
+  },
+  "retained_failed_epoch1": {
+    "schema": "workbench-response-retirement-paired-original-evidence-v1",
+    "scope": "original failed epoch1 with separately passed host tests and graphical actor controls",
+    "run_id": 47021666592,
+    "dispatcher_source": "ce1b4b9e70bf6706ff0b0119c0379fb4e25d7f5a",
+    "dispatcher_tree": "7bff4dd8dc141a95ed05bf492d7f9a70632215c1",
+    "epoch": 1,
+    "platforms": [
+      {
+        "platform": "linux",
+        "artifact": {
+          "id": 15680431768,
+          "bytes": 148187,
+          "sha256": "623f3eacce6e1b5aab10f428b5087f428341f147336922f132a1839d5596eb82",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47021666592/artifacts/15680431768"
+        },
+        "original_files": {
+          "response-retirement-engine/ENGINE.json": {
+            "bytes": 1571,
+            "sha256": "2cc8e0acb0ba5ceb479cdf89954920ba54e69a1ae3f6a9895a9c19443af93d22"
+          },
+          "response-retirement-pair/git-lfs.log": {
+            "bytes": 101,
+            "sha256": "b376ce0254b28b56b90332b4644565ba051db7a6f897a739f227d2d391a71c80"
+          },
+          "response-retirement-pair/paired-reader.log": {
+            "bytes": 103,
+            "sha256": "0f7e4b97443e54aca647179972594d13bb587afcbf151fab8228148587ea844a"
+          },
+          "response-retirement-pair/predecessor/import.log": {
+            "bytes": 71579,
+            "sha256": "a3f738dd3116896ba9f92e9456f499465cf9e125f3848098f41608a6cb487c87"
+          },
+          "response-retirement-pair/predecessor/original-actor/process.log": {
+            "bytes": 549137,
+            "sha256": "c407650d8f6b291e7527c0773d0ed638dcfec46f0847dcd627890f2acfd5f924"
+          },
+          "response-retirement-pair/predecessor/witness/process.log": {
+            "bytes": 2514,
+            "sha256": "ef5fbc0e05eed368746145a85a9f1b2416b37bab85c45a3a6706946f6c3d5831"
+          },
+          "response-retirement-pair/preflight.json": {
+            "bytes": 7369,
+            "sha256": "0937ca9329354e4bf699490ecf31c56a0f4a57c2af31189a43e80a52c67af316"
+          },
+          "response-retirement-pair/provider-policy.log": {
+            "bytes": 280,
+            "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+          },
+          "response-retirement-pair/qualification.json": {
+            "bytes": 2359068,
+            "sha256": "2b279e39bda407bb9715109d258d1ea389dfa938f9d9f5059dc357e69054bd31"
+          },
+          "response-retirement-pair/repair/import.log": {
+            "bytes": 71579,
+            "sha256": "a3f738dd3116896ba9f92e9456f499465cf9e125f3848098f41608a6cb487c87"
+          },
+          "response-retirement-pair/repair/original-actor/process.log": {
+            "bytes": 494966,
+            "sha256": "3baeca0370be9dd46b2c31613e82c7ed5e97b5755bc6d71045adab11157aa78b"
+          },
+          "response-retirement-pair/repair/witness/process.log": {
+            "bytes": 13452,
+            "sha256": "9b71c35fa7acbc3ee32a719c5eb4729d6af60cd846ca39fc49bb11e1a1331e49"
+          },
+          "response-retirement-pair/retirement-reader.log": {
+            "bytes": 101,
+            "sha256": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0"
+          },
+          "retirement-after-acquisition.json/lfs-pull-1.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "retirement-after-acquisition.json/lfs-setup.log": {
+            "bytes": 40,
+            "sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875"
+          },
+          "retirement-after-acquisition.json/receipt.json": {
+            "bytes": 2477,
+            "sha256": "13201ec541a5b2085b3593b54f04afa45c8e4f9d23e3c122c477849daff6be3e"
+          },
+          "retirement-before-acquisition.json/lfs-pull-1.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "retirement-before-acquisition.json/lfs-setup.log": {
+            "bytes": 40,
+            "sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875"
+          },
+          "retirement-before-acquisition.json/receipt.json": {
+            "bytes": 2477,
+            "sha256": "d7dff9aa600bff6b1551595e5915158ae9bbfdea096148ac203382ebf7070256"
+          }
+        },
+        "preflight": {
+          "dispatcher": {
+            "source_commit": "ce1b4b9e70bf6706ff0b0119c0379fb4e25d7f5a",
+            "source_tree": "7bff4dd8dc141a95ed05bf492d7f9a70632215c1"
+          },
+          "fixture_overlay": {
+            "git_blob": "96b612a4bbe473ab7a4339d65b856343509d7f8b",
+            "path": "godot/tests/test_workbench_response_retirement.gd",
+            "sha256": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+            "source_commit": "498cd14a103380f2c7b312a5456ad2258e835aa7"
+          },
+          "packaging_tools": {
+            "source_commit": "d2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5",
+            "source_tree": "0bcfdf393bab57a7fa94f01adc1e6efb36985fd3"
+          },
+          "passed": true,
+          "physical_owner_acceptance": false,
+          "producer": {
+            "GITHUB_JOB": "linux",
+            "GITHUB_RUN_ATTEMPT": "1",
+            "GITHUB_RUN_ID": "47021666592",
+            "GITHUB_SHA": "ce1b4b9e70bf6706ff0b0119c0379fb4e25d7f5a"
+          },
+          "provider_policy": {
+            "checker_sha256": "7b5ff825db5945b257cb57e4ebfebc8a46b94b7033f44df2dde6a5e5336092a6",
+            "process": {
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "/home/runner/work/cybersand/cybersand/dispatcher/tools/ci/check_ci_provider_policy.py"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f",
+              "pid": 3197,
+              "seconds": 0.214,
+              "timed_out": false
+            }
+          },
+          "schema": "workbench-response-retirement-paired-v1",
+          "scope": "paired-source-diagnostic-only",
+          "sources": {
+            "predecessor": {
+              "input_sha256": {
+                "godot/scripts/main.gd": "4c0a8ba7f3e435554f329d33637f79202f8ac613cb9cd4274e38b7b281ccf8b3",
+                "godot/scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+                "godot/scripts/shared_workbench.gd": "d65a72523f101427584ee4778ef8bc48e9ac1e84cc2cc56fe2ccc5485f0f6807",
+                "godot/scripts/simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+                "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "godot/tests/test_workbench_actor_composition.gd": "bbe5a19a9f39f5debf249f48c54ea7171dd3a4b4baf69c92159dfb13a2704023",
+                "godot/tests/test_workbench_actor_interaction.gd": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "godot/tests/test_workbench_response_retirement.gd": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+                "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+                "tools/wb_ergonomics/common.py": "351e6d946cf4c51b2f9d9894fa11ab4ebb3ef51a7c2e739182d780f9cefb6193",
+                "tools/wb_ergonomics/qualification_maintenance.py": "a72df75b3f0e2193974bf7d9829248fb608aad80be57e8dcd629ac443dce9ce6",
+                "tools/wb_ergonomics/setup_engine.py": "05f951bc86a24de415e285cfdb7af21f61bc2eae31fe43cb22aae7f09c8b3eeb"
+              },
+              "source_commit": "3268316c8e4b971b65d6526596b5a47d53647481",
+              "source_tree": "f7b4c4934155b24003d18dd02fc16d9dd7d8e849"
+            },
+            "repair": {
+              "input_sha256": {
+                "godot/scripts/main.gd": "5991e0cc58160d05502d23c307e4cbd1d5ba222d1799b2893bc3fd44febc47cf",
+                "godot/scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+                "godot/scripts/shared_workbench.gd": "d65a72523f101427584ee4778ef8bc48e9ac1e84cc2cc56fe2ccc5485f0f6807",
+                "godot/scripts/simulation_worker.gd": "70784976aeba43208d94d4fe6bc2b94c3d755802128cddc61294970ccccb87fd",
+                "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "godot/tests/test_workbench_actor_composition.gd": "bbe5a19a9f39f5debf249f48c54ea7171dd3a4b4baf69c92159dfb13a2704023",
+                "godot/tests/test_workbench_actor_interaction.gd": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "godot/tests/test_workbench_response_retirement.gd": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+                "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+                "tools/wb_ergonomics/common.py": "351e6d946cf4c51b2f9d9894fa11ab4ebb3ef51a7c2e739182d780f9cefb6193",
+                "tools/wb_ergonomics/qualification_maintenance.py": "a72df75b3f0e2193974bf7d9829248fb608aad80be57e8dcd629ac443dce9ce6",
+                "tools/wb_ergonomics/setup_engine.py": "05f951bc86a24de415e285cfdb7af21f61bc2eae31fe43cb22aae7f09c8b3eeb"
+              },
+              "source_commit": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+              "source_tree": "c2376b2d43b4797994caecb882b221860afcbe81"
+            }
+          },
+          "tests": [
+            {
+              "expected_tests": 3,
+              "log_sha256": "b376ce0254b28b56b90332b4644565ba051db7a6f897a739f227d2d391a71c80",
+              "name": "git-lfs",
+              "process": {
+                "argv": [
+                  "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                  "/home/runner/work/cybersand/cybersand/packaging-tests/tools/ci/test_reuse_verified_lfs.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "b376ce0254b28b56b90332b4644565ba051db7a6f897a739f227d2d391a71c80",
+                "pid": 3198,
+                "seconds": 1.617,
+                "timed_out": false
+              }
+            },
+            {
+              "expected_tests": 3,
+              "log_sha256": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0",
+              "name": "retirement-reader",
+              "process": {
+                "argv": [
+                  "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                  "-m",
+                  "unittest",
+                  "discover",
+                  "-s",
+                  "/home/runner/work/cybersand/cybersand/packaging-tests/tools/wb_production",
+                  "-p",
+                  "test_retirement.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0",
+                "pid": 4023,
+                "seconds": 0.114,
+                "timed_out": false
+              }
+            },
+            {
+              "expected_tests": 5,
+              "log_sha256": "0f7e4b97443e54aca647179972594d13bb587afcbf151fab8228148587ea844a",
+              "name": "paired-reader",
+              "process": {
+                "argv": [
+                  "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                  "-m",
+                  "unittest",
+                  "discover",
+                  "-s",
+                  "/home/runner/work/cybersand/cybersand/dispatcher/tools/wb_ergonomics",
+                  "-p",
+                  "test_response_retirement_pair.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "0f7e4b97443e54aca647179972594d13bb587afcbf151fab8228148587ea844a",
+                "pid": 4024,
+                "seconds": 0.114,
+                "timed_out": false
+              }
+            }
+          ],
+          "tools_input_sha256": {
+            "tools/ci/reuse_verified_lfs.py": "974a42f76f79346aeea4e96329b2bca440a313da0371342b4a2e11e06318c64f",
+            "tools/ci/test_reuse_verified_lfs.py": "66ff2fd08a056c066ef0f6833d7cc6d3ffc2cfe01de1426890cbf4e3b793b987",
+            "tools/wb_production/qualification.py": "11a4fa6732886e6b0443d9242ac67d046cd9ea9d23728d23faff7024459937c8",
+            "tools/wb_production/retirement.py": "ce5067f52cc9dd5f6bb11190b5c56cdf728963d02dad8ac9f81d845196bddcde",
+            "tools/wb_production/test_retirement.py": "9823d33fbadb4e24ffeb0af570efa5803071b3699bb0499c49b584cc6d3fb328"
+          },
+          "whole_b_admission": false
+        },
+        "original_qualification_sha256": "2b279e39bda407bb9715109d258d1ea389dfa938f9d9f5059dc357e69054bd31",
+        "original_qualification_passed": false,
+        "declared_file_hashes_replayed": true,
+        "engine": {
+          "archive": "/home/runner/work/_temp/response-retirement-engine/Godot_v4.7-stable_linux.x86_64.zip",
+          "archive_algorithm": "sha256",
+          "archive_digest": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+          "engine": "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+          "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+          "platform": "linux",
+          "retained_runtime": {
+            "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+              "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+              "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+              "bytes": 5633848,
+              "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+              "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+              "unchanged_source_inputs": 115
+            },
+            "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+              "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+              "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+              "bytes": 117275416,
+              "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+              "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+              "unchanged_source_inputs": 4
+            }
+          },
+          "version": "4.7.stable.official.5b4e0cb0f",
+          "wrapper": "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64"
+        },
+        "engine_console_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "arms": [
+          {
+            "arm": "predecessor",
+            "source": {
+              "source_commit": "3268316c8e4b971b65d6526596b5a47d53647481",
+              "source_tree": "f7b4c4934155b24003d18dd02fc16d9dd7d8e849"
+            },
+            "passed": false,
+            "error": "One required case was not adjudicated",
+            "runtime": {
+              "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+                "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+                "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+                "bytes": 5633848,
+                "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+                "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+                "unchanged_source_inputs": 115
+              },
+              "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+                "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+                "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+                "bytes": 117275416,
+                "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+                "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+                "unchanged_source_inputs": 4
+              }
+            },
+            "import_process": {
+              "argv": [
+                "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                "--path",
+                "/home/runner/work/cybersand/cybersand/candidate-before/godot",
+                "--render-thread",
+                "safe",
+                "--audio-driver",
+                "Dummy",
+                "--headless",
+                "--editor",
+                "--quit"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "a3f738dd3116896ba9f92e9456f499465cf9e125f3848098f41608a6cb487c87",
+              "pid": 4794,
+              "seconds": 10.136,
+              "timed_out": false
+            },
+            "cases": [
+              {
+                "name": "witness",
+                "validated": false,
+                "error": "Preparation/runtime/leak failure is not the predecessor counterexample",
+                "process": {
+                  "argv": [
+                    "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                    "--path",
+                    "/home/runner/work/cybersand/cybersand/candidate-before/godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--headless",
+                    "--script",
+                    "res://tests/test_workbench_response_retirement.gd"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 1,
+                  "log_sha256": "ef5fbc0e05eed368746145a85a9f1b2416b37bab85c45a3a6706946f6c3d5831",
+                  "pid": 4847,
+                  "seconds": 4.222,
+                  "timed_out": false
+                },
+                "script_sha256": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+                "original_footer": {
+                  "checks": 23,
+                  "failures": [
+                    "retirement_preserves_native_prepared_identity",
+                    "retirement_publishes_explicit_fresh_observation_receipt"
+                  ],
+                  "headless": true,
+                  "normal_cleanup": true,
+                  "observations": {
+                    "constructed_ordering": true,
+                    "retired": {
+                      "bridge_sample": 2,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "retired",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 2,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": -1,
+                      "previous_revision": 2,
+                      "response_usec": 4041740,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 2,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "same_native_sample_refused": true,
+                    "threaded_reproduction": false
+                  },
+                  "schema": "workbench-response-retirement-v1"
+                },
+                "original_case_passed": null,
+                "engine_leak_diagnostics": [
+                  "WARNING: 31 RIDs of type \"Canvas\" were leaked.",
+                  "WARNING: 449 RIDs of type \"CanvasItem\" were leaked.",
+                  "WARNING: 1319 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+                  "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+                  "ERROR: 31 RID allocations of type 'N16RendererViewport8ViewportE' were leaked at exit.",
+                  "ERROR: 34 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.",
+                  "ERROR: 254 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+                  "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit."
+                ],
+                "trace_summary": []
+              },
+              {
+                "name": "original-actor",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                    "--path",
+                    "/home/runner/work/cybersand/cybersand/candidate-before/godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3",
+                    "--max-fps",
+                    "60",
+                    "--script",
+                    "res://tests/test_workbench_actor_interaction.gd",
+                    "--",
+                    "--wb-evidence=/home/runner/work/_temp/response-retirement-pair/predecessor/original-actor"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 0,
+                  "log_sha256": "c407650d8f6b291e7527c0773d0ed638dcfec46f0847dcd627890f2acfd5f924",
+                  "pid": 4870,
+                  "seconds": 46.611,
+                  "timed_out": false
+                },
+                "script_sha256": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "original_footer": {
+                  "case": "WB-ACTOR-COMPOSE-002R actual viewport/native/Rapier",
+                  "checks": 92,
+                  "elapsed_msec": 35090,
+                  "failures": [],
+                  "grabs": [
+                    {
+                      "after": [
+                        281.568237304688,
+                        172.646636962891
+                      ],
+                      "before": [
+                        346.0,
+                        241.294067382812
+                      ],
+                      "force": [
+                        88.7543716430664,
+                        4.29457664489746
+                      ],
+                      "native_tick": 38,
+                      "rapier_tick": 44
+                    },
+                    {
+                      "instance_id": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "picked_part": 5
+                    }
+                  ],
+                  "headless": false,
+                  "injected_preparation_refusals": [
+                    {
+                      "instance_id": -9223371660860577672,
+                      "serial": 4
+                    }
+                  ],
+                  "phases": [
+                    {
+                      "elapsed_usec": 656677,
+                      "frame_ms": 89.9636666666667,
+                      "label": "native masks and Rapier progress after rotation",
+                      "memory_static_bytes": 229367385,
+                      "native_ticks": 7,
+                      "passed": true,
+                      "rapier_ticks": 10,
+                      "requested_rapier_ticks": 8,
+                      "upload_ms": 0.93
+                    },
+                    {
+                      "elapsed_usec": 2470697,
+                      "frame_ms": 83.3333333333333,
+                      "label": "barrel mouse force and NPC coexist with native materials",
+                      "memory_static_bytes": 229471681,
+                      "native_ticks": 29,
+                      "passed": true,
+                      "rapier_ticks": 32,
+                      "requested_rapier_ticks": 30,
+                      "upload_ms": 0.704
+                    },
+                    {
+                      "elapsed_usec": 340251,
+                      "frame_ms": 83.9422222222222,
+                      "label": "released body continues ordinary simulation",
+                      "memory_static_bytes": 229553621,
+                      "native_ticks": 5,
+                      "passed": true,
+                      "rapier_ticks": 6,
+                      "requested_rapier_ticks": 6,
+                      "upload_ms": 0.704
+                    },
+                    {
+                      "elapsed_usec": 1340172,
+                      "frame_ms": 83.3333333333333,
+                      "label": "limb force propagates through retained Rapier joints",
+                      "memory_static_bytes": 229723953,
+                      "native_ticks": 17,
+                      "passed": true,
+                      "rapier_ticks": 20,
+                      "requested_rapier_ticks": 18,
+                      "upload_ms": 0.704
+                    },
+                    {
+                      "elapsed_usec": 986667,
+                      "frame_ms": 84.391,
+                      "label": "released runner resumes its original controller",
+                      "memory_static_bytes": 229986152,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 27,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 0.704
+                    },
+                    {
+                      "elapsed_usec": 885845,
+                      "frame_ms": 127.116333333333,
+                      "label": "accepted live paint and independent NPC progression",
+                      "memory_static_bytes": 238737661,
+                      "native_ticks": 13,
+                      "passed": true,
+                      "rapier_ticks": 14,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 0.333
+                    }
+                  ],
+                  "placements": [
+                    {
+                      "elapsed_usec": 428735,
+                      "epoch": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "position": [
+                        228.25,
+                        302.5
+                      ],
+                      "rotation": 0.261799424886703
+                    }
+                  ],
+                  "screenshots": []
+                },
+                "original_case_passed": true,
+                "engine_leak_diagnostics": [],
+                "trace_summary": [
+                  {
+                    "capacity": 16384,
+                    "dropped": 0,
+                    "events": 1717
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "arm": "repair",
+            "source": {
+              "source_commit": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+              "source_tree": "c2376b2d43b4797994caecb882b221860afcbe81"
+            },
+            "passed": false,
+            "error": "One required case was not adjudicated",
+            "runtime": {
+              "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+                "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+                "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+                "bytes": 5633848,
+                "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+                "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+                "unchanged_source_inputs": 115
+              },
+              "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+                "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+                "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+                "bytes": 117275416,
+                "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+                "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+                "unchanged_source_inputs": 4
+              }
+            },
+            "import_process": {
+              "argv": [
+                "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                "--path",
+                "/home/runner/work/cybersand/cybersand/candidate-after/godot",
+                "--render-thread",
+                "safe",
+                "--audio-driver",
+                "Dummy",
+                "--headless",
+                "--editor",
+                "--quit"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "a3f738dd3116896ba9f92e9456f499465cf9e125f3848098f41608a6cb487c87",
+              "pid": 5003,
+              "seconds": 6.078,
+              "timed_out": false
+            },
+            "cases": [
+              {
+                "name": "witness",
+                "validated": false,
+                "error": "Witness did not complete naturally with confirmed process ownership",
+                "process": {
+                  "argv": [
+                    "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                    "--path",
+                    "/home/runner/work/cybersand/cybersand/candidate-after/godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--headless",
+                    "--script",
+                    "res://tests/test_workbench_response_retirement.gd"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 1,
+                  "log_sha256": "9b71c35fa7acbc3ee32a719c5eb4729d6af60cd846ca39fc49bb11e1a1331e49",
+                  "pid": 5028,
+                  "seconds": 4.223,
+                  "timed_out": false
+                },
+                "script_sha256": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+                "original_footer": {
+                  "checks": 102,
+                  "failures": [
+                    "paused_host_preserves_pose_and_queued_work",
+                    "suspended_session_preserves_pose_and_queued_work",
+                    "no_outstanding_wait_preserves_pose_and_queued_work",
+                    "pending_actor_reset_preserves_pose_and_queued_work",
+                    "pending_world_replacement_preserves_pose_and_queued_work",
+                    "frame_refusal_preserves_pose_and_queued_work",
+                    "worker_paused_preserves_pose_and_queued_work",
+                    "worker_persistent_lease_preserves_pose_and_queued_work",
+                    "worker_reset_requested_preserves_pose_and_queued_work",
+                    "worker_world_change_inflight_preserves_pose_and_queued_work",
+                    "worker_simulation_failed_preserves_pose_and_queued_work",
+                    "stopped_worker_preserves_pose_and_queued_work",
+                    "prepared_owner_hold_preserves_pose_and_queued_work",
+                    "pending_lab_operation_preserves_pose_and_queued_work",
+                    "wrong_current_world_preserves_pose_and_queued_work",
+                    "refresh_adds_no_step_pose_change_or_force_application",
+                    "resume_observation_has_no_hidden_mechanical_step",
+                    "step_retirement_real_interstitial_response_is_eligible"
+                  ],
+                  "headless": true,
+                  "normal_cleanup": true,
+                  "observations": {
+                    "actions": {
+                      "duplicate_revision": 33,
+                      "effects": [
+                        {
+                          "actor_slot": 0,
+                          "attempted_writes": 5,
+                          "changed_cells": 5,
+                          "consumed": true,
+                          "epoch": 23,
+                          "reads": 102,
+                          "reason": "",
+                          "sequence": 1,
+                          "status": "applied"
+                        }
+                      ],
+                      "equipment": [
+                        {
+                          "accepted": true,
+                          "actor_id": 0,
+                          "body_id": 6,
+                          "changed_cells": 25,
+                          "charge": 99.2,
+                          "consumed": true,
+                          "cooldown": 0.08,
+                          "epoch": 23,
+                          "equipment_epoch": 1,
+                          "generation": 0,
+                          "instance_id": "90885f091bdafb6a5a6a293cb444516d:23:0:equipment",
+                          "operation": "use",
+                          "power": 1.0,
+                          "reason": "applied",
+                          "request_id": "90885f091bdafb6a5a6a293cb444516d:23:0:equipment:1:1",
+                          "run_id": "90885f091bdafb6a5a6a293cb444516d",
+                          "sequence": 1,
+                          "tick": 1,
+                          "usable_index": 0,
+                          "version": 1
+                        }
+                      ],
+                      "original_revision": 33,
+                      "sample_after": 4,
+                      "sample_before": 3
+                    },
+                    "constructed_ordering": true,
+                    "fresh_observation": {
+                      "bridge_sample": 3,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "fresh_observation",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 3,
+                      "pending_effects": 1,
+                      "pending_equipment": 1,
+                      "physical_tick": 0,
+                      "prepared_sample": 2,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 3,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "pause_retirement": {
+                      "bridge_sample": 5,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "pause_retirement",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 5,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 5,
+                      "previous_revision": 33,
+                      "response_usec": 4049521,
+                      "result_valid": false,
+                      "revision": 34,
+                      "session": 1,
+                      "waiting_sample": 5,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "receipt": {
+                      "epoch": 23,
+                      "prepared_revision": 2,
+                      "retired_revision": 3,
+                      "sample": 2,
+                      "session": 1,
+                      "status": "fresh_observation_required",
+                      "world_generation": 1
+                    },
+                    "resumed": {
+                      "bridge_sample": 6,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "resumed",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 6,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 5,
+                      "result_valid": false,
+                      "revision": 34,
+                      "session": 1,
+                      "waiting_sample": 6,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "retired": {
+                      "bridge_sample": 2,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "retired",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 2,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 2,
+                      "previous_revision": 2,
+                      "response_usec": 4043513,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 2,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "same_native_sample_refused": true,
+                    "threaded_reproduction": false
+                  },
+                  "schema": "workbench-response-retirement-v1"
+                },
+                "original_case_passed": null,
+                "engine_leak_diagnostics": [
+                  "WARNING: 31 RIDs of type \"Canvas\" were leaked.",
+                  "WARNING: 449 RIDs of type \"CanvasItem\" were leaked.",
+                  "WARNING: 1319 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+                  "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+                  "ERROR: 31 RID allocations of type 'N16RendererViewport8ViewportE' were leaked at exit.",
+                  "ERROR: 34 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.",
+                  "ERROR: 254 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+                  "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit."
+                ],
+                "trace_summary": []
+              },
+              {
+                "name": "original-actor",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                    "--path",
+                    "/home/runner/work/cybersand/cybersand/candidate-after/godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3",
+                    "--max-fps",
+                    "60",
+                    "--script",
+                    "res://tests/test_workbench_actor_interaction.gd",
+                    "--",
+                    "--wb-evidence=/home/runner/work/_temp/response-retirement-pair/repair/original-actor"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 0,
+                  "log_sha256": "3baeca0370be9dd46b2c31613e82c7ed5e97b5755bc6d71045adab11157aa78b",
+                  "pid": 5051,
+                  "seconds": 35.192,
+                  "timed_out": false
+                },
+                "script_sha256": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "original_footer": {
+                  "case": "WB-ACTOR-COMPOSE-002R actual viewport/native/Rapier",
+                  "checks": 92,
+                  "elapsed_msec": 32460,
+                  "failures": [],
+                  "grabs": [
+                    {
+                      "after": [
+                        281.46435546875,
+                        172.291442871094
+                      ],
+                      "before": [
+                        346.0,
+                        241.052505493164
+                      ],
+                      "force": [
+                        74.6265029907227,
+                        -11.1117095947266
+                      ],
+                      "native_tick": 38,
+                      "rapier_tick": 44
+                    },
+                    {
+                      "instance_id": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "picked_part": 5
+                    }
+                  ],
+                  "headless": false,
+                  "injected_preparation_refusals": [
+                    {
+                      "instance_id": -9223371664820003983,
+                      "serial": 4
+                    }
+                  ],
+                  "phases": [
+                    {
+                      "elapsed_usec": 629400,
+                      "frame_ms": 83.228,
+                      "label": "native masks and Rapier progress after rotation",
+                      "memory_static_bytes": 229494601,
+                      "native_ticks": 7,
+                      "passed": true,
+                      "rapier_ticks": 9,
+                      "requested_rapier_ticks": 8,
+                      "upload_ms": 0.369
+                    },
+                    {
+                      "elapsed_usec": 2484224,
+                      "frame_ms": 102.255333333333,
+                      "label": "barrel mouse force and NPC coexist with native materials",
+                      "memory_static_bytes": 229762765,
+                      "native_ticks": 29,
+                      "passed": true,
+                      "rapier_ticks": 33,
+                      "requested_rapier_ticks": 30,
+                      "upload_ms": 1.509
+                    },
+                    {
+                      "elapsed_usec": 370195,
+                      "frame_ms": 91.6666666666667,
+                      "label": "released body continues ordinary simulation",
+                      "memory_static_bytes": 229852757,
+                      "native_ticks": 5,
+                      "passed": true,
+                      "rapier_ticks": 7,
+                      "requested_rapier_ticks": 6,
+                      "upload_ms": 1.509
+                    },
+                    {
+                      "elapsed_usec": 1409778,
+                      "frame_ms": 89.7033333333333,
+                      "label": "limb force propagates through retained Rapier joints",
+                      "memory_static_bytes": 230045645,
+                      "native_ticks": 17,
+                      "passed": true,
+                      "rapier_ticks": 23,
+                      "requested_rapier_ticks": 18,
+                      "upload_ms": 1.509
+                    },
+                    {
+                      "elapsed_usec": 862209,
+                      "frame_ms": 87.5,
+                      "label": "released runner resumes its original controller",
+                      "memory_static_bytes": 230234597,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 19,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 1.509
+                    },
+                    {
+                      "elapsed_usec": 879389,
+                      "frame_ms": 89.9966666666667,
+                      "label": "accepted live paint and independent NPC progression",
+                      "memory_static_bytes": 238961053,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 20,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 0.339
+                    }
+                  ],
+                  "placements": [
+                    {
+                      "elapsed_usec": 465274,
+                      "epoch": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "position": [
+                        228.25,
+                        302.5
+                      ],
+                      "rotation": 0.261799424886703
+                    }
+                  ],
+                  "screenshots": []
+                },
+                "original_case_passed": true,
+                "engine_leak_diagnostics": [],
+                "trace_summary": [
+                  {
+                    "capacity": 16384,
+                    "dropped": 0,
+                    "events": 1563
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "platform": "windows",
+        "artifact": {
+          "id": 15679358143,
+          "bytes": 115536,
+          "sha256": "f2682bcf67ee2d53065bdbba9203392400df25f18e0bda7135043320a4399a54",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47021666592/artifacts/15679358143"
+        },
+        "original_files": {
+          "response-retirement-engine/ENGINE.json": {
+            "bytes": 1634,
+            "sha256": "3c197f7df88832adcf102a24d02ad97718ce1fe982a815b24ccd0ab095cd3dd9"
+          },
+          "response-retirement-pair/git-lfs.log": {
+            "bytes": 106,
+            "sha256": "0bddc4aef6770e06eafcd14269cf4ae91346deb51a5aca067ba06371af5f2d48"
+          },
+          "response-retirement-pair/paired-reader.log": {
+            "bytes": 108,
+            "sha256": "fd066b6efa8a759f5d4e421c8aa2bdd6a70a3decac360d1e440912e7a9cb51cb"
+          },
+          "response-retirement-pair/predecessor/import.log": {
+            "bytes": 72754,
+            "sha256": "cd8ce9ac9c4bba98e185633d2976029bcb04e356ac993af36ade59397703b407"
+          },
+          "response-retirement-pair/predecessor/original-actor/process.log": {
+            "bytes": 331461,
+            "sha256": "e14b0100eda9adaa8d508a11afd544e35846a1578480c675921d0cc7a1389c65"
+          },
+          "response-retirement-pair/predecessor/witness/process.log": {
+            "bytes": 2540,
+            "sha256": "ea2496b9f76f9681867b26b9b31945a2488b7f2451f78108ebd3704b21c4e95c"
+          },
+          "response-retirement-pair/preflight.json": {
+            "bytes": 7545,
+            "sha256": "46d5a126a7295a36fae4c51093f6628f827d1fd10ab8d0536c857a0b1af0eb6f"
+          },
+          "response-retirement-pair/provider-policy.log": {
+            "bytes": 290,
+            "sha256": "7d42fa2d0cae64ad3a3b8060fd58f61181609e38202d905c19abcb72f9b0f2e6"
+          },
+          "response-retirement-pair/qualification.json": {
+            "bytes": 1588820,
+            "sha256": "b6ffd6ede35c365aefe717a189c0d6796acb6a7624255815145ada2fa13c81f2"
+          },
+          "response-retirement-pair/repair/import.log": {
+            "bytes": 72754,
+            "sha256": "cd8ce9ac9c4bba98e185633d2976029bcb04e356ac993af36ade59397703b407"
+          },
+          "response-retirement-pair/repair/original-actor/process.log": {
+            "bytes": 341783,
+            "sha256": "13fb8eae9e8a5e4a6e06e6003f9100df81acb01f92f6be510676f677c5ead609"
+          },
+          "response-retirement-pair/repair/witness/process.log": {
+            "bytes": 13592,
+            "sha256": "90b3f1e93c0d91542256a2895841974c75bce0f1a8d9447e55127be35ca29923"
+          },
+          "response-retirement-pair/retirement-reader.log": {
+            "bytes": 106,
+            "sha256": "383a12fba9b5b327054a24ce7e5739569c4f0b6621facd981f2d6a4271063b3c"
+          },
+          "retirement-after-acquisition.json/lfs-pull-1.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "retirement-after-acquisition.json/lfs-setup.log": {
+            "bytes": 40,
+            "sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875"
+          },
+          "retirement-after-acquisition.json/receipt.json": {
+            "bytes": 2552,
+            "sha256": "e6c0276356549ed85a4b6750e8285b60b88c95c12b33cd46e4c336b58190dcec"
+          },
+          "retirement-before-acquisition.json/lfs-pull-1.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "retirement-before-acquisition.json/lfs-setup.log": {
+            "bytes": 40,
+            "sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875"
+          },
+          "retirement-before-acquisition.json/receipt.json": {
+            "bytes": 2556,
+            "sha256": "6fc6ba4b877323285d2ce63891082fe20e058a8d1130380e31cfd2553895e753"
+          }
+        },
+        "preflight": {
+          "dispatcher": {
+            "source_commit": "ce1b4b9e70bf6706ff0b0119c0379fb4e25d7f5a",
+            "source_tree": "7bff4dd8dc141a95ed05bf492d7f9a70632215c1"
+          },
+          "fixture_overlay": {
+            "git_blob": "96b612a4bbe473ab7a4339d65b856343509d7f8b",
+            "path": "godot/tests/test_workbench_response_retirement.gd",
+            "sha256": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+            "source_commit": "498cd14a103380f2c7b312a5456ad2258e835aa7"
+          },
+          "packaging_tools": {
+            "source_commit": "d2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5",
+            "source_tree": "0bcfdf393bab57a7fa94f01adc1e6efb36985fd3"
+          },
+          "passed": true,
+          "physical_owner_acceptance": false,
+          "producer": {
+            "GITHUB_JOB": "windows",
+            "GITHUB_RUN_ATTEMPT": "1",
+            "GITHUB_RUN_ID": "47021666592",
+            "GITHUB_SHA": "ce1b4b9e70bf6706ff0b0119c0379fb4e25d7f5a"
+          },
+          "provider_policy": {
+            "checker_sha256": "7b5ff825db5945b257cb57e4ebfebc8a46b94b7033f44df2dde6a5e5336092a6",
+            "process": {
+              "argv": [
+                "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+                "D:\\a\\cybersand\\cybersand\\dispatcher\\tools\\ci\\check_ci_provider_policy.py"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "7d42fa2d0cae64ad3a3b8060fd58f61181609e38202d905c19abcb72f9b0f2e6",
+              "pid": 7916,
+              "seconds": 0.25,
+              "timed_out": false
+            }
+          },
+          "schema": "workbench-response-retirement-paired-v1",
+          "scope": "paired-source-diagnostic-only",
+          "sources": {
+            "predecessor": {
+              "input_sha256": {
+                "godot/scripts/main.gd": "4c0a8ba7f3e435554f329d33637f79202f8ac613cb9cd4274e38b7b281ccf8b3",
+                "godot/scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+                "godot/scripts/shared_workbench.gd": "d65a72523f101427584ee4778ef8bc48e9ac1e84cc2cc56fe2ccc5485f0f6807",
+                "godot/scripts/simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+                "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "godot/tests/test_workbench_actor_composition.gd": "bbe5a19a9f39f5debf249f48c54ea7171dd3a4b4baf69c92159dfb13a2704023",
+                "godot/tests/test_workbench_actor_interaction.gd": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "godot/tests/test_workbench_response_retirement.gd": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+                "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+                "tools/wb_ergonomics/common.py": "351e6d946cf4c51b2f9d9894fa11ab4ebb3ef51a7c2e739182d780f9cefb6193",
+                "tools/wb_ergonomics/qualification_maintenance.py": "a72df75b3f0e2193974bf7d9829248fb608aad80be57e8dcd629ac443dce9ce6",
+                "tools/wb_ergonomics/setup_engine.py": "05f951bc86a24de415e285cfdb7af21f61bc2eae31fe43cb22aae7f09c8b3eeb"
+              },
+              "source_commit": "3268316c8e4b971b65d6526596b5a47d53647481",
+              "source_tree": "f7b4c4934155b24003d18dd02fc16d9dd7d8e849"
+            },
+            "repair": {
+              "input_sha256": {
+                "godot/scripts/main.gd": "5991e0cc58160d05502d23c307e4cbd1d5ba222d1799b2893bc3fd44febc47cf",
+                "godot/scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+                "godot/scripts/shared_workbench.gd": "d65a72523f101427584ee4778ef8bc48e9ac1e84cc2cc56fe2ccc5485f0f6807",
+                "godot/scripts/simulation_worker.gd": "70784976aeba43208d94d4fe6bc2b94c3d755802128cddc61294970ccccb87fd",
+                "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "godot/tests/test_workbench_actor_composition.gd": "bbe5a19a9f39f5debf249f48c54ea7171dd3a4b4baf69c92159dfb13a2704023",
+                "godot/tests/test_workbench_actor_interaction.gd": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "godot/tests/test_workbench_response_retirement.gd": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+                "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+                "tools/wb_ergonomics/common.py": "351e6d946cf4c51b2f9d9894fa11ab4ebb3ef51a7c2e739182d780f9cefb6193",
+                "tools/wb_ergonomics/qualification_maintenance.py": "a72df75b3f0e2193974bf7d9829248fb608aad80be57e8dcd629ac443dce9ce6",
+                "tools/wb_ergonomics/setup_engine.py": "05f951bc86a24de415e285cfdb7af21f61bc2eae31fe43cb22aae7f09c8b3eeb"
+              },
+              "source_commit": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+              "source_tree": "c2376b2d43b4797994caecb882b221860afcbe81"
+            }
+          },
+          "tests": [
+            {
+              "expected_tests": 3,
+              "log_sha256": "0bddc4aef6770e06eafcd14269cf4ae91346deb51a5aca067ba06371af5f2d48",
+              "name": "git-lfs",
+              "process": {
+                "argv": [
+                  "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+                  "D:\\a\\cybersand\\cybersand\\packaging-tests\\tools\\ci\\test_reuse_verified_lfs.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "0bddc4aef6770e06eafcd14269cf4ae91346deb51a5aca067ba06371af5f2d48",
+                "pid": 5656,
+                "seconds": 10.141,
+                "timed_out": false
+              }
+            },
+            {
+              "expected_tests": 3,
+              "log_sha256": "383a12fba9b5b327054a24ce7e5739569c4f0b6621facd981f2d6a4271063b3c",
+              "name": "retirement-reader",
+              "process": {
+                "argv": [
+                  "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+                  "-m",
+                  "unittest",
+                  "discover",
+                  "-s",
+                  "D:\\a\\cybersand\\cybersand\\packaging-tests\\tools\\wb_production",
+                  "-p",
+                  "test_retirement.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "383a12fba9b5b327054a24ce7e5739569c4f0b6621facd981f2d6a4271063b3c",
+                "pid": 6040,
+                "seconds": 0.141,
+                "timed_out": false
+              }
+            },
+            {
+              "expected_tests": 5,
+              "log_sha256": "fd066b6efa8a759f5d4e421c8aa2bdd6a70a3decac360d1e440912e7a9cb51cb",
+              "name": "paired-reader",
+              "process": {
+                "argv": [
+                  "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+                  "-m",
+                  "unittest",
+                  "discover",
+                  "-s",
+                  "D:\\a\\cybersand\\cybersand\\dispatcher\\tools\\wb_ergonomics",
+                  "-p",
+                  "test_response_retirement_pair.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "fd066b6efa8a759f5d4e421c8aa2bdd6a70a3decac360d1e440912e7a9cb51cb",
+                "pid": 2036,
+                "seconds": 0.125,
+                "timed_out": false
+              }
+            }
+          ],
+          "tools_input_sha256": {
+            "tools/ci/reuse_verified_lfs.py": "974a42f76f79346aeea4e96329b2bca440a313da0371342b4a2e11e06318c64f",
+            "tools/ci/test_reuse_verified_lfs.py": "66ff2fd08a056c066ef0f6833d7cc6d3ffc2cfe01de1426890cbf4e3b793b987",
+            "tools/wb_production/qualification.py": "11a4fa6732886e6b0443d9242ac67d046cd9ea9d23728d23faff7024459937c8",
+            "tools/wb_production/retirement.py": "ce5067f52cc9dd5f6bb11190b5c56cdf728963d02dad8ac9f81d845196bddcde",
+            "tools/wb_production/test_retirement.py": "9823d33fbadb4e24ffeb0af570efa5803071b3699bb0499c49b584cc6d3fb328"
+          },
+          "whole_b_admission": false
+        },
+        "original_qualification_sha256": "b6ffd6ede35c365aefe717a189c0d6796acb6a7624255815145ada2fa13c81f2",
+        "original_qualification_passed": false,
+        "declared_file_hashes_replayed": true,
+        "engine": {
+          "archive": "D:\\a\\_temp\\response-retirement-engine\\Godot_v4.7-stable_win64.exe.zip",
+          "archive_algorithm": "sha512",
+          "archive_digest": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+          "engine": "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64.exe",
+          "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+          "platform": "windows",
+          "retained_runtime": {
+            "godot/addons/cybersand_native/runtime-provenance.json": {
+              "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+              "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+              "bytes": 6901760,
+              "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+              "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+              "unchanged_source_inputs": 115
+            },
+            "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+              "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+              "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+              "bytes": 9987072,
+              "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+              "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+              "unchanged_source_inputs": 4
+            }
+          },
+          "version": "4.7.stable.official.5b4e0cb0f",
+          "wrapper": "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64_console.exe"
+        },
+        "engine_console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "arms": [
+          {
+            "arm": "predecessor",
+            "source": {
+              "source_commit": "3268316c8e4b971b65d6526596b5a47d53647481",
+              "source_tree": "f7b4c4934155b24003d18dd02fc16d9dd7d8e849"
+            },
+            "passed": false,
+            "error": "One required case was not adjudicated",
+            "runtime": {
+              "godot/addons/cybersand_native/runtime-provenance.json": {
+                "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+                "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+                "bytes": 6901760,
+                "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+                "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+                "unchanged_source_inputs": 115
+              },
+              "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+                "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+                "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+                "bytes": 9987072,
+                "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+                "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+                "unchanged_source_inputs": 4
+              }
+            },
+            "import_process": {
+              "argv": [
+                "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64_console.exe",
+                "--path",
+                "D:\\a\\cybersand\\cybersand\\candidate-before\\godot",
+                "--render-thread",
+                "safe",
+                "--audio-driver",
+                "Dummy",
+                "--headless",
+                "--editor",
+                "--quit"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "cd8ce9ac9c4bba98e185633d2976029bcb04e356ac993af36ade59397703b407",
+              "pid": 7580,
+              "seconds": 14.578,
+              "timed_out": false
+            },
+            "cases": [
+              {
+                "name": "witness",
+                "validated": false,
+                "error": "Preparation/runtime/leak failure is not the predecessor counterexample",
+                "process": {
+                  "argv": [
+                    "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64_console.exe",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\candidate-before\\godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--headless",
+                    "--script",
+                    "res://tests/test_workbench_response_retirement.gd"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 1,
+                  "log_sha256": "ea2496b9f76f9681867b26b9b31945a2488b7f2451f78108ebd3704b21c4e95c",
+                  "pid": 2588,
+                  "seconds": 6.046,
+                  "timed_out": false
+                },
+                "script_sha256": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+                "original_footer": {
+                  "checks": 23,
+                  "failures": [
+                    "retirement_preserves_native_prepared_identity",
+                    "retirement_publishes_explicit_fresh_observation_receipt"
+                  ],
+                  "headless": true,
+                  "normal_cleanup": true,
+                  "observations": {
+                    "constructed_ordering": true,
+                    "retired": {
+                      "bridge_sample": 2,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "retired",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 2,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": -1,
+                      "previous_revision": 2,
+                      "response_usec": 5916658,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 2,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "same_native_sample_refused": true,
+                    "threaded_reproduction": false
+                  },
+                  "schema": "workbench-response-retirement-v1"
+                },
+                "original_case_passed": null,
+                "engine_leak_diagnostics": [
+                  "ERROR: 31 RID allocations of type 'N16RendererViewport8ViewportE' were leaked at exit.",
+                  "ERROR: 34 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.",
+                  "ERROR: 254 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+                  "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.",
+                  "WARNING: 31 RIDs of type \"Canvas\" were leaked.",
+                  "WARNING: 449 RIDs of type \"CanvasItem\" were leaked.",
+                  "WARNING: 1319 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+                  "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+                ],
+                "trace_summary": []
+              },
+              {
+                "name": "original-actor",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64.exe",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\candidate-before\\godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3_angle",
+                    "--max-fps",
+                    "60",
+                    "--script",
+                    "res://tests/test_workbench_actor_interaction.gd",
+                    "--",
+                    "--wb-evidence=D:\\a\\_temp\\response-retirement-pair\\predecessor\\original-actor"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 0,
+                  "log_sha256": "e14b0100eda9adaa8d508a11afd544e35846a1578480c675921d0cc7a1389c65",
+                  "pid": 7624,
+                  "seconds": 97.938,
+                  "timed_out": false
+                },
+                "script_sha256": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "original_footer": {
+                  "case": "WB-ACTOR-COMPOSE-002R actual viewport/native/Rapier",
+                  "checks": 92,
+                  "elapsed_msec": 89692,
+                  "failures": [],
+                  "grabs": [
+                    {
+                      "after": [
+                        281.052368164063,
+                        172.642105102539
+                      ],
+                      "before": [
+                        346.0,
+                        241.850738525391
+                      ],
+                      "force": [
+                        11.5818166732788,
+                        -79.4475631713867
+                      ],
+                      "native_tick": 42,
+                      "rapier_tick": 59
+                    },
+                    {
+                      "instance_id": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "picked_part": 5
+                    }
+                  ],
+                  "headless": false,
+                  "injected_preparation_refusals": [
+                    {
+                      "instance_id": -9223371563401730138,
+                      "serial": 4
+                    }
+                  ],
+                  "phases": [
+                    {
+                      "elapsed_usec": 1438341,
+                      "frame_ms": 133.333333333333,
+                      "label": "native masks and Rapier progress after rotation",
+                      "memory_static_bytes": 233288725,
+                      "native_ticks": 8,
+                      "passed": true,
+                      "rapier_ticks": 12,
+                      "requested_rapier_ticks": 8,
+                      "upload_ms": 17.296
+                    },
+                    {
+                      "elapsed_usec": 2746405,
+                      "frame_ms": 123.519333333333,
+                      "label": "barrel mouse force and NPC coexist with native materials",
+                      "memory_static_bytes": 233651295,
+                      "native_ticks": 29,
+                      "passed": true,
+                      "rapier_ticks": 40,
+                      "requested_rapier_ticks": 30,
+                      "upload_ms": 11.69
+                    },
+                    {
+                      "elapsed_usec": 733923,
+                      "frame_ms": 120.213444444447,
+                      "label": "released body continues ordinary simulation",
+                      "memory_static_bytes": 233793835,
+                      "native_ticks": 6,
+                      "passed": true,
+                      "rapier_ticks": 7,
+                      "requested_rapier_ticks": 6,
+                      "upload_ms": 11.69
+                    },
+                    {
+                      "elapsed_usec": 2672741,
+                      "frame_ms": 122.291333333333,
+                      "label": "limb force propagates through retained Rapier joints",
+                      "memory_static_bytes": 233935306,
+                      "native_ticks": 19,
+                      "passed": true,
+                      "rapier_ticks": 22,
+                      "requested_rapier_ticks": 18,
+                      "upload_ms": 11.69
+                    },
+                    {
+                      "elapsed_usec": 1228343,
+                      "frame_ms": 127.777777777778,
+                      "label": "released runner resumes its original controller",
+                      "memory_static_bytes": 234103887,
+                      "native_ticks": 14,
+                      "passed": true,
+                      "rapier_ticks": 17,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 11.69
+                    },
+                    {
+                      "elapsed_usec": 976323,
+                      "frame_ms": 135.775,
+                      "label": "accepted live paint and independent NPC progression",
+                      "memory_static_bytes": 243147734,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 20,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 52.915
+                    }
+                  ],
+                  "placements": [
+                    {
+                      "elapsed_usec": 1430009,
+                      "epoch": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "position": [
+                        228.25,
+                        302.5
+                      ],
+                      "rotation": 0.261799395084381
+                    }
+                  ],
+                  "screenshots": []
+                },
+                "original_case_passed": true,
+                "engine_leak_diagnostics": [],
+                "trace_summary": [
+                  {
+                    "capacity": 16384,
+                    "dropped": 0,
+                    "events": 968
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "arm": "repair",
+            "source": {
+              "source_commit": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+              "source_tree": "c2376b2d43b4797994caecb882b221860afcbe81"
+            },
+            "passed": false,
+            "error": "One required case was not adjudicated",
+            "runtime": {
+              "godot/addons/cybersand_native/runtime-provenance.json": {
+                "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+                "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+                "bytes": 6901760,
+                "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+                "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+                "unchanged_source_inputs": 115
+              },
+              "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+                "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+                "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+                "bytes": 9987072,
+                "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+                "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+                "unchanged_source_inputs": 4
+              }
+            },
+            "import_process": {
+              "argv": [
+                "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64_console.exe",
+                "--path",
+                "D:\\a\\cybersand\\cybersand\\candidate-after\\godot",
+                "--render-thread",
+                "safe",
+                "--audio-driver",
+                "Dummy",
+                "--headless",
+                "--editor",
+                "--quit"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "cd8ce9ac9c4bba98e185633d2976029bcb04e356ac993af36ade59397703b407",
+              "pid": 6248,
+              "seconds": 11.422,
+              "timed_out": false
+            },
+            "cases": [
+              {
+                "name": "witness",
+                "validated": false,
+                "error": "Witness did not complete naturally with confirmed process ownership",
+                "process": {
+                  "argv": [
+                    "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64_console.exe",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\candidate-after\\godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--headless",
+                    "--script",
+                    "res://tests/test_workbench_response_retirement.gd"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 1,
+                  "log_sha256": "90b3f1e93c0d91542256a2895841974c75bce0f1a8d9447e55127be35ca29923",
+                  "pid": 4360,
+                  "seconds": 6.14,
+                  "timed_out": false
+                },
+                "script_sha256": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+                "original_footer": {
+                  "checks": 102,
+                  "failures": [
+                    "paused_host_preserves_pose_and_queued_work",
+                    "suspended_session_preserves_pose_and_queued_work",
+                    "no_outstanding_wait_preserves_pose_and_queued_work",
+                    "pending_actor_reset_preserves_pose_and_queued_work",
+                    "pending_world_replacement_preserves_pose_and_queued_work",
+                    "frame_refusal_preserves_pose_and_queued_work",
+                    "worker_paused_preserves_pose_and_queued_work",
+                    "worker_persistent_lease_preserves_pose_and_queued_work",
+                    "worker_reset_requested_preserves_pose_and_queued_work",
+                    "worker_world_change_inflight_preserves_pose_and_queued_work",
+                    "worker_simulation_failed_preserves_pose_and_queued_work",
+                    "stopped_worker_preserves_pose_and_queued_work",
+                    "prepared_owner_hold_preserves_pose_and_queued_work",
+                    "pending_lab_operation_preserves_pose_and_queued_work",
+                    "wrong_current_world_preserves_pose_and_queued_work",
+                    "refresh_adds_no_step_pose_change_or_force_application",
+                    "resume_observation_has_no_hidden_mechanical_step",
+                    "step_retirement_real_interstitial_response_is_eligible"
+                  ],
+                  "headless": true,
+                  "normal_cleanup": true,
+                  "observations": {
+                    "actions": {
+                      "duplicate_revision": 33,
+                      "effects": [
+                        {
+                          "actor_slot": 0,
+                          "attempted_writes": 5,
+                          "changed_cells": 5,
+                          "consumed": true,
+                          "epoch": 23,
+                          "reads": 102,
+                          "reason": "",
+                          "sequence": 1,
+                          "status": "applied"
+                        }
+                      ],
+                      "equipment": [
+                        {
+                          "accepted": true,
+                          "actor_id": 0,
+                          "body_id": 6,
+                          "changed_cells": 25,
+                          "charge": 99.2,
+                          "consumed": true,
+                          "cooldown": 0.08,
+                          "epoch": 23,
+                          "equipment_epoch": 1,
+                          "generation": 0,
+                          "instance_id": "ecb88fba960072822bcafb72df4ab4f2:23:0:equipment",
+                          "operation": "use",
+                          "power": 1.0,
+                          "reason": "applied",
+                          "request_id": "ecb88fba960072822bcafb72df4ab4f2:23:0:equipment:1:1",
+                          "run_id": "ecb88fba960072822bcafb72df4ab4f2",
+                          "sequence": 1,
+                          "tick": 1,
+                          "usable_index": 0,
+                          "version": 1
+                        }
+                      ],
+                      "original_revision": 33,
+                      "sample_after": 4,
+                      "sample_before": 3
+                    },
+                    "constructed_ordering": true,
+                    "fresh_observation": {
+                      "bridge_sample": 3,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "fresh_observation",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 3,
+                      "pending_effects": 1,
+                      "pending_equipment": 1,
+                      "physical_tick": 0,
+                      "prepared_sample": 2,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 3,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "pause_retirement": {
+                      "bridge_sample": 5,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "pause_retirement",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 5,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 5,
+                      "previous_revision": 33,
+                      "response_usec": 5975195,
+                      "result_valid": false,
+                      "revision": 34,
+                      "session": 1,
+                      "waiting_sample": 5,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "receipt": {
+                      "epoch": 23,
+                      "prepared_revision": 2,
+                      "retired_revision": 3,
+                      "sample": 2,
+                      "session": 1,
+                      "status": "fresh_observation_required",
+                      "world_generation": 1
+                    },
+                    "resumed": {
+                      "bridge_sample": 6,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "resumed",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 6,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 5,
+                      "result_valid": false,
+                      "revision": 34,
+                      "session": 1,
+                      "waiting_sample": 6,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "retired": {
+                      "bridge_sample": 2,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "retired",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 2,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 2,
+                      "previous_revision": 2,
+                      "response_usec": 5946490,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 2,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "same_native_sample_refused": true,
+                    "threaded_reproduction": false
+                  },
+                  "schema": "workbench-response-retirement-v1"
+                },
+                "original_case_passed": null,
+                "engine_leak_diagnostics": [
+                  "ERROR: 31 RID allocations of type 'N16RendererViewport8ViewportE' were leaked at exit.",
+                  "ERROR: 34 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.",
+                  "ERROR: 254 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+                  "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.",
+                  "WARNING: 31 RIDs of type \"Canvas\" were leaked.",
+                  "WARNING: 449 RIDs of type \"CanvasItem\" were leaked.",
+                  "WARNING: 1319 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+                  "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+                ],
+                "trace_summary": []
+              },
+              {
+                "name": "original-actor",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64.exe",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\candidate-after\\godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3_angle",
+                    "--max-fps",
+                    "60",
+                    "--script",
+                    "res://tests/test_workbench_actor_interaction.gd",
+                    "--",
+                    "--wb-evidence=D:\\a\\_temp\\response-retirement-pair\\repair\\original-actor"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 0,
+                  "log_sha256": "13fb8eae9e8a5e4a6e06e6003f9100df81acb01f92f6be510676f677c5ead609",
+                  "pid": 4348,
+                  "seconds": 94.922,
+                  "timed_out": false
+                },
+                "script_sha256": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "original_footer": {
+                  "case": "WB-ACTOR-COMPOSE-002R actual viewport/native/Rapier",
+                  "checks": 92,
+                  "elapsed_msec": 86951,
+                  "failures": [],
+                  "grabs": [
+                    {
+                      "after": [
+                        281.201904296875,
+                        172.804641723633
+                      ],
+                      "before": [
+                        346.0,
+                        241.850738525391
+                      ],
+                      "force": [
+                        36.472110748291,
+                        -52.4436950683594
+                      ],
+                      "native_tick": 41,
+                      "rapier_tick": 52
+                    },
+                    {
+                      "instance_id": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "picked_part": 5
+                    }
+                  ],
+                  "headless": false,
+                  "injected_preparation_refusals": [
+                    {
+                      "instance_id": -9223371569122764370,
+                      "serial": 4
+                    }
+                  ],
+                  "phases": [
+                    {
+                      "elapsed_usec": 1427075,
+                      "frame_ms": 125.325666666667,
+                      "label": "native masks and Rapier progress after rotation",
+                      "memory_static_bytes": 233621297,
+                      "native_ticks": 7,
+                      "passed": true,
+                      "rapier_ticks": 12,
+                      "requested_rapier_ticks": 8,
+                      "upload_ms": 15.729
+                    },
+                    {
+                      "elapsed_usec": 3433073,
+                      "frame_ms": 144.444444444444,
+                      "label": "barrel mouse force and NPC coexist with native materials",
+                      "memory_static_bytes": 233946918,
+                      "native_ticks": 30,
+                      "passed": true,
+                      "rapier_ticks": 36,
+                      "requested_rapier_ticks": 30,
+                      "upload_ms": 274.275
+                    },
+                    {
+                      "elapsed_usec": 966419,
+                      "frame_ms": 45.6669999999943,
+                      "label": "released body continues ordinary simulation",
+                      "memory_static_bytes": 234114739,
+                      "native_ticks": 6,
+                      "passed": true,
+                      "rapier_ticks": 10,
+                      "requested_rapier_ticks": 6,
+                      "upload_ms": 274.275
+                    },
+                    {
+                      "elapsed_usec": 2133755,
+                      "frame_ms": 141.666666666667,
+                      "label": "limb force propagates through retained Rapier joints",
+                      "memory_static_bytes": 234180750,
+                      "native_ticks": 18,
+                      "passed": true,
+                      "rapier_ticks": 18,
+                      "requested_rapier_ticks": 18,
+                      "upload_ms": 274.275
+                    },
+                    {
+                      "elapsed_usec": 983270,
+                      "frame_ms": 132.810333333333,
+                      "label": "released runner resumes its original controller",
+                      "memory_static_bytes": 234353823,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 15,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 274.275
+                    },
+                    {
+                      "elapsed_usec": 1237374,
+                      "frame_ms": 130.519333333333,
+                      "label": "accepted live paint and independent NPC progression",
+                      "memory_static_bytes": 243446291,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 19,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 11.826
+                    }
+                  ],
+                  "placements": [
+                    {
+                      "elapsed_usec": 1426473,
+                      "epoch": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "position": [
+                        228.25,
+                        302.5
+                      ],
+                      "rotation": 0.261799395084381
+                    }
+                  ],
+                  "screenshots": []
+                },
+                "original_case_passed": true,
+                "engine_leak_diagnostics": [],
+                "trace_summary": [
+                  {
+                    "capacity": 16384,
+                    "dropped": 0,
+                    "events": 1000
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "disposition": "HOLD \u2014 FUNCTIONAL QUALIFICATION",
+    "failure_reclassified_as_pass": false,
+    "new_engine_execution_during_review": false
+  },
+  "corrected_epoch2": {
+    "run_id": 47024528355,
+    "dispatcher_source": "c0d2d1cfeb3929d8e9244e466e0a1f8dae901bbc",
+    "dispatcher_tree": "df0fa9de34c030d200d841640661ed957f9c9b0c",
+    "epoch": 2,
+    "platforms": [
+      {
+        "platform": "linux",
+        "artifact": {
+          "id": 15680873099,
+          "bytes": 151781,
+          "sha256": "a03e69817e192cddcb11fff530caf789f6c114649367e6cbcf84997ee4a9008a",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47024528355/artifacts/15680873099"
+        },
+        "original_files": {
+          "response-retirement-engine/ENGINE.json": {
+            "bytes": 1571,
+            "sha256": "2cc8e0acb0ba5ceb479cdf89954920ba54e69a1ae3f6a9895a9c19443af93d22"
+          },
+          "response-retirement-pair/git-lfs.log": {
+            "bytes": 101,
+            "sha256": "b6ca69e7c50ac05209cb90a373f7dbfa8f5de9ed9715d22247d941c66839b6af"
+          },
+          "response-retirement-pair/paired-reader.log": {
+            "bytes": 103,
+            "sha256": "0f7e4b97443e54aca647179972594d13bb587afcbf151fab8228148587ea844a"
+          },
+          "response-retirement-pair/predecessor/import.log": {
+            "bytes": 71579,
+            "sha256": "a3f738dd3116896ba9f92e9456f499465cf9e125f3848098f41608a6cb487c87"
+          },
+          "response-retirement-pair/predecessor/original-actor/process.log": {
+            "bytes": 539645,
+            "sha256": "1cb620ddce2c36612ca87c0d957edeb93ff84fd5526d2eea9290aa1cc34416f8"
+          },
+          "response-retirement-pair/predecessor/witness/process.log": {
+            "bytes": 1638,
+            "sha256": "d4bd9942d4479fabe528020dee7f86d230fab6f7bfd020d22690ee693b24f329"
+          },
+          "response-retirement-pair/preflight.json": {
+            "bytes": 7369,
+            "sha256": "c484dd935f5feb41124b9b272dc334c67effeba83b7c30908132babc5788c0c8"
+          },
+          "response-retirement-pair/provider-policy.log": {
+            "bytes": 280,
+            "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+          },
+          "response-retirement-pair/qualification.json": {
+            "bytes": 2443296,
+            "sha256": "3a1a2faa5faa62dc5d6423854a37837b252ea3939fc8a2f5f28f5580c001e566"
+          },
+          "response-retirement-pair/repair/import.log": {
+            "bytes": 71579,
+            "sha256": "a3f738dd3116896ba9f92e9456f499465cf9e125f3848098f41608a6cb487c87"
+          },
+          "response-retirement-pair/repair/original-actor/process.log": {
+            "bytes": 540405,
+            "sha256": "f3ad620afa7c206128b24684ffb8e2bad80fb151f88a1889a3ce248b8ed197b7"
+          },
+          "response-retirement-pair/repair/witness/process.log": {
+            "bytes": 3775,
+            "sha256": "71737660dbef336b58a1b45bf3791b44763148be49c4598e4a810e85615ea10e"
+          },
+          "response-retirement-pair/replay.json": {
+            "bytes": 254,
+            "sha256": "e9e1886ec7fc76ab86fa5eb3c8aa0589d3a3a9de32768e393e9de589dcf716ec"
+          },
+          "response-retirement-pair/retirement-reader.log": {
+            "bytes": 101,
+            "sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033"
+          },
+          "retirement-after-acquisition.json/lfs-pull-1.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "retirement-after-acquisition.json/lfs-setup.log": {
+            "bytes": 40,
+            "sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875"
+          },
+          "retirement-after-acquisition.json/receipt.json": {
+            "bytes": 2483,
+            "sha256": "31e781c62da70a82456b7891da610be981cc708036d8d254020da51a61b9a397"
+          },
+          "retirement-before-acquisition.json/lfs-pull-1.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "retirement-before-acquisition.json/lfs-setup.log": {
+            "bytes": 40,
+            "sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875"
+          },
+          "retirement-before-acquisition.json/receipt.json": {
+            "bytes": 2473,
+            "sha256": "3ed75482a14bcd74918685574373a1c9756cd4eeff6ca0c764734136307e1cc9"
+          }
+        },
+        "preflight": {
+          "dispatcher": {
+            "source_commit": "c0d2d1cfeb3929d8e9244e466e0a1f8dae901bbc",
+            "source_tree": "df0fa9de34c030d200d841640661ed957f9c9b0c"
+          },
+          "fixture_overlay": {
+            "git_blob": "80df5792fc82457ed9156bbbe3d1440015f15fbe",
+            "path": "godot/tests/test_workbench_response_retirement.gd",
+            "sha256": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+            "source_commit": "4239af72e7cbd491e587bed1e407ac63727e4e91"
+          },
+          "packaging_tools": {
+            "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+            "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+          },
+          "passed": true,
+          "physical_owner_acceptance": false,
+          "producer": {
+            "GITHUB_JOB": "linux",
+            "GITHUB_RUN_ATTEMPT": "1",
+            "GITHUB_RUN_ID": "47024528355",
+            "GITHUB_SHA": "c0d2d1cfeb3929d8e9244e466e0a1f8dae901bbc"
+          },
+          "provider_policy": {
+            "checker_sha256": "7b5ff825db5945b257cb57e4ebfebc8a46b94b7033f44df2dde6a5e5336092a6",
+            "process": {
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "/home/runner/work/cybersand/cybersand/dispatcher/tools/ci/check_ci_provider_policy.py"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f",
+              "pid": 3654,
+              "seconds": 0.215,
+              "timed_out": false
+            }
+          },
+          "schema": "workbench-response-retirement-paired-v1",
+          "scope": "paired-source-diagnostic-only",
+          "sources": {
+            "predecessor": {
+              "input_sha256": {
+                "godot/scripts/main.gd": "4c0a8ba7f3e435554f329d33637f79202f8ac613cb9cd4274e38b7b281ccf8b3",
+                "godot/scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+                "godot/scripts/shared_workbench.gd": "d65a72523f101427584ee4778ef8bc48e9ac1e84cc2cc56fe2ccc5485f0f6807",
+                "godot/scripts/simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+                "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "godot/tests/test_workbench_actor_composition.gd": "bbe5a19a9f39f5debf249f48c54ea7171dd3a4b4baf69c92159dfb13a2704023",
+                "godot/tests/test_workbench_actor_interaction.gd": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "godot/tests/test_workbench_response_retirement.gd": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+                "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+                "tools/wb_ergonomics/common.py": "351e6d946cf4c51b2f9d9894fa11ab4ebb3ef51a7c2e739182d780f9cefb6193",
+                "tools/wb_ergonomics/qualification_maintenance.py": "a72df75b3f0e2193974bf7d9829248fb608aad80be57e8dcd629ac443dce9ce6",
+                "tools/wb_ergonomics/setup_engine.py": "05f951bc86a24de415e285cfdb7af21f61bc2eae31fe43cb22aae7f09c8b3eeb"
+              },
+              "source_commit": "3268316c8e4b971b65d6526596b5a47d53647481",
+              "source_tree": "f7b4c4934155b24003d18dd02fc16d9dd7d8e849"
+            },
+            "repair": {
+              "input_sha256": {
+                "godot/scripts/main.gd": "5991e0cc58160d05502d23c307e4cbd1d5ba222d1799b2893bc3fd44febc47cf",
+                "godot/scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+                "godot/scripts/shared_workbench.gd": "d65a72523f101427584ee4778ef8bc48e9ac1e84cc2cc56fe2ccc5485f0f6807",
+                "godot/scripts/simulation_worker.gd": "70784976aeba43208d94d4fe6bc2b94c3d755802128cddc61294970ccccb87fd",
+                "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "godot/tests/test_workbench_actor_composition.gd": "bbe5a19a9f39f5debf249f48c54ea7171dd3a4b4baf69c92159dfb13a2704023",
+                "godot/tests/test_workbench_actor_interaction.gd": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "godot/tests/test_workbench_response_retirement.gd": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+                "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+                "tools/wb_ergonomics/common.py": "351e6d946cf4c51b2f9d9894fa11ab4ebb3ef51a7c2e739182d780f9cefb6193",
+                "tools/wb_ergonomics/qualification_maintenance.py": "a72df75b3f0e2193974bf7d9829248fb608aad80be57e8dcd629ac443dce9ce6",
+                "tools/wb_ergonomics/setup_engine.py": "05f951bc86a24de415e285cfdb7af21f61bc2eae31fe43cb22aae7f09c8b3eeb"
+              },
+              "source_commit": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+              "source_tree": "c2376b2d43b4797994caecb882b221860afcbe81"
+            }
+          },
+          "tests": [
+            {
+              "expected_tests": 3,
+              "log_sha256": "b6ca69e7c50ac05209cb90a373f7dbfa8f5de9ed9715d22247d941c66839b6af",
+              "name": "git-lfs",
+              "process": {
+                "argv": [
+                  "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                  "/home/runner/work/cybersand/cybersand/packaging-tests/tools/ci/test_reuse_verified_lfs.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "b6ca69e7c50ac05209cb90a373f7dbfa8f5de9ed9715d22247d941c66839b6af",
+                "pid": 3655,
+                "seconds": 1.969,
+                "timed_out": false
+              }
+            },
+            {
+              "expected_tests": 3,
+              "log_sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033",
+              "name": "retirement-reader",
+              "process": {
+                "argv": [
+                  "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                  "-m",
+                  "unittest",
+                  "discover",
+                  "-s",
+                  "/home/runner/work/cybersand/cybersand/packaging-tests/tools/wb_production",
+                  "-p",
+                  "test_retirement.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033",
+                "pid": 4470,
+                "seconds": 0.164,
+                "timed_out": false
+              }
+            },
+            {
+              "expected_tests": 5,
+              "log_sha256": "0f7e4b97443e54aca647179972594d13bb587afcbf151fab8228148587ea844a",
+              "name": "paired-reader",
+              "process": {
+                "argv": [
+                  "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                  "-m",
+                  "unittest",
+                  "discover",
+                  "-s",
+                  "/home/runner/work/cybersand/cybersand/dispatcher/tools/wb_ergonomics",
+                  "-p",
+                  "test_response_retirement_pair.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "0f7e4b97443e54aca647179972594d13bb587afcbf151fab8228148587ea844a",
+                "pid": 4471,
+                "seconds": 0.114,
+                "timed_out": false
+              }
+            }
+          ],
+          "tools_input_sha256": {
+            "tools/ci/reuse_verified_lfs.py": "974a42f76f79346aeea4e96329b2bca440a313da0371342b4a2e11e06318c64f",
+            "tools/ci/test_reuse_verified_lfs.py": "66ff2fd08a056c066ef0f6833d7cc6d3ffc2cfe01de1426890cbf4e3b793b987",
+            "tools/wb_production/qualification.py": "11a4fa6732886e6b0443d9242ac67d046cd9ea9d23728d23faff7024459937c8",
+            "tools/wb_production/retirement.py": "c20523d63ebfd7d455852cf0594814e2919c698ec3b330df6da035be90202c1e",
+            "tools/wb_production/test_retirement.py": "8337734b2b804f2e0f1eca8af63e37772da6a00049f0ce80a199589e04eb2345"
+          },
+          "whole_b_admission": false
+        },
+        "original_qualification_sha256": "3a1a2faa5faa62dc5d6423854a37837b252ea3939fc8a2f5f28f5580c001e566",
+        "original_qualification_passed": true,
+        "declared_file_hashes_replayed": true,
+        "engine": {
+          "archive": "/home/runner/work/_temp/response-retirement-engine/Godot_v4.7-stable_linux.x86_64.zip",
+          "archive_algorithm": "sha256",
+          "archive_digest": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+          "engine": "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+          "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+          "platform": "linux",
+          "retained_runtime": {
+            "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+              "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+              "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+              "bytes": 5633848,
+              "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+              "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+              "unchanged_source_inputs": 115
+            },
+            "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+              "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+              "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+              "bytes": 117275416,
+              "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+              "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+              "unchanged_source_inputs": 4
+            }
+          },
+          "version": "4.7.stable.official.5b4e0cb0f",
+          "wrapper": "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64"
+        },
+        "engine_console_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "arms": [
+          {
+            "arm": "predecessor",
+            "source": {
+              "source_commit": "3268316c8e4b971b65d6526596b5a47d53647481",
+              "source_tree": "f7b4c4934155b24003d18dd02fc16d9dd7d8e849"
+            },
+            "passed": true,
+            "error": null,
+            "runtime": {
+              "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+                "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+                "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+                "bytes": 5633848,
+                "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+                "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+                "unchanged_source_inputs": 115
+              },
+              "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+                "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+                "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+                "bytes": 117275416,
+                "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+                "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+                "unchanged_source_inputs": 4
+              }
+            },
+            "import_process": {
+              "argv": [
+                "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                "--path",
+                "/home/runner/work/cybersand/cybersand/candidate-before/godot",
+                "--render-thread",
+                "safe",
+                "--audio-driver",
+                "Dummy",
+                "--headless",
+                "--editor",
+                "--quit"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "a3f738dd3116896ba9f92e9456f499465cf9e125f3848098f41608a6cb487c87",
+              "pid": 5255,
+              "seconds": 9.743,
+              "timed_out": false
+            },
+            "cases": [
+              {
+                "name": "witness",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                    "--path",
+                    "/home/runner/work/cybersand/cybersand/candidate-before/godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--headless",
+                    "--script",
+                    "res://tests/test_workbench_response_retirement.gd"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 1,
+                  "log_sha256": "d4bd9942d4479fabe528020dee7f86d230fab6f7bfd020d22690ee693b24f329",
+                  "pid": 5304,
+                  "seconds": 4.576,
+                  "timed_out": false
+                },
+                "script_sha256": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+                "original_footer": {
+                  "checks": 23,
+                  "failures": [
+                    "retirement_preserves_native_prepared_identity",
+                    "retirement_publishes_explicit_fresh_observation_receipt"
+                  ],
+                  "headless": true,
+                  "normal_cleanup": true,
+                  "observations": {
+                    "constructed_ordering": true,
+                    "retired": {
+                      "bridge_sample": 2,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "retired",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 2,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": -1,
+                      "previous_revision": 2,
+                      "response_usec": 4369055,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 2,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "same_native_sample_refused": true,
+                    "threaded_reproduction": false
+                  },
+                  "schema": "workbench-response-retirement-v1"
+                },
+                "original_case_passed": null,
+                "fixture_passed": false,
+                "expected_counterexample": true,
+                "engine_leak_diagnostics": [],
+                "trace_summary": []
+              },
+              {
+                "name": "original-actor",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                    "--path",
+                    "/home/runner/work/cybersand/cybersand/candidate-before/godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3",
+                    "--max-fps",
+                    "60",
+                    "--script",
+                    "res://tests/test_workbench_actor_interaction.gd",
+                    "--",
+                    "--wb-evidence=/home/runner/work/_temp/response-retirement-pair/predecessor/original-actor"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 0,
+                  "log_sha256": "1cb620ddce2c36612ca87c0d957edeb93ff84fd5526d2eea9290aa1cc34416f8",
+                  "pid": 5327,
+                  "seconds": 41.849,
+                  "timed_out": false
+                },
+                "script_sha256": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "original_footer": {
+                  "case": "WB-ACTOR-COMPOSE-002R actual viewport/native/Rapier",
+                  "checks": 92,
+                  "elapsed_msec": 38255,
+                  "failures": [],
+                  "grabs": [
+                    {
+                      "after": [
+                        281.843872070312,
+                        173.504867553711
+                      ],
+                      "before": [
+                        346.0,
+                        241.850738525391
+                      ],
+                      "force": [
+                        124.45662689209,
+                        43.2346687316895
+                      ],
+                      "native_tick": 40,
+                      "rapier_tick": 44
+                    },
+                    {
+                      "instance_id": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "picked_part": 5
+                    }
+                  ],
+                  "headless": false,
+                  "injected_preparation_refusals": [
+                    {
+                      "instance_id": -9223371655978407912,
+                      "serial": 4
+                    }
+                  ],
+                  "phases": [
+                    {
+                      "elapsed_usec": 692790,
+                      "frame_ms": 117.305666666669,
+                      "label": "native masks and Rapier progress after rotation",
+                      "memory_static_bytes": 229402509,
+                      "native_ticks": 8,
+                      "passed": true,
+                      "rapier_ticks": 12,
+                      "requested_rapier_ticks": 8,
+                      "upload_ms": 0.388
+                    },
+                    {
+                      "elapsed_usec": 2513576,
+                      "frame_ms": 83.3333333333333,
+                      "label": "barrel mouse force and NPC coexist with native materials",
+                      "memory_static_bytes": 229472329,
+                      "native_ticks": 29,
+                      "passed": true,
+                      "rapier_ticks": 30,
+                      "requested_rapier_ticks": 30,
+                      "upload_ms": 0.383
+                    },
+                    {
+                      "elapsed_usec": 465085,
+                      "frame_ms": 91.917,
+                      "label": "released body continues ordinary simulation",
+                      "memory_static_bytes": 229646489,
+                      "native_ticks": 5,
+                      "passed": true,
+                      "rapier_ticks": 9,
+                      "requested_rapier_ticks": 6,
+                      "upload_ms": 0.383
+                    },
+                    {
+                      "elapsed_usec": 1429164,
+                      "frame_ms": 85.1851851851852,
+                      "label": "limb force propagates through retained Rapier joints",
+                      "memory_static_bytes": 229747477,
+                      "native_ticks": 17,
+                      "passed": true,
+                      "rapier_ticks": 20,
+                      "requested_rapier_ticks": 18,
+                      "upload_ms": 0.383
+                    },
+                    {
+                      "elapsed_usec": 984480,
+                      "frame_ms": 91.378,
+                      "label": "released runner resumes its original controller",
+                      "memory_static_bytes": 230119865,
+                      "native_ticks": 12,
+                      "passed": true,
+                      "rapier_ticks": 22,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 0.383
+                    },
+                    {
+                      "elapsed_usec": 787237,
+                      "frame_ms": 86.6666666666667,
+                      "label": "accepted live paint and independent NPC progression",
+                      "memory_static_bytes": 238643477,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 13,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 0.332
+                    }
+                  ],
+                  "placements": [
+                    {
+                      "elapsed_usec": 444601,
+                      "epoch": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "position": [
+                        228.25,
+                        302.5
+                      ],
+                      "rotation": 0.261799424886703
+                    }
+                  ],
+                  "screenshots": []
+                },
+                "original_case_passed": true,
+                "fixture_passed": null,
+                "expected_counterexample": null,
+                "engine_leak_diagnostics": [],
+                "trace_summary": [
+                  {
+                    "capacity": 16384,
+                    "dropped": 0,
+                    "events": 1669
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "arm": "repair",
+            "source": {
+              "source_commit": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+              "source_tree": "c2376b2d43b4797994caecb882b221860afcbe81"
+            },
+            "passed": true,
+            "error": null,
+            "runtime": {
+              "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+                "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+                "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+                "bytes": 5633848,
+                "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+                "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+                "unchanged_source_inputs": 115
+              },
+              "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+                "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+                "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+                "bytes": 117275416,
+                "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+                "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+                "unchanged_source_inputs": 4
+              }
+            },
+            "import_process": {
+              "argv": [
+                "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                "--path",
+                "/home/runner/work/cybersand/cybersand/candidate-after/godot",
+                "--render-thread",
+                "safe",
+                "--audio-driver",
+                "Dummy",
+                "--headless",
+                "--editor",
+                "--quit"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "a3f738dd3116896ba9f92e9456f499465cf9e125f3848098f41608a6cb487c87",
+              "pid": 5457,
+              "seconds": 7.032,
+              "timed_out": false
+            },
+            "cases": [
+              {
+                "name": "witness",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                    "--path",
+                    "/home/runner/work/cybersand/cybersand/candidate-after/godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--headless",
+                    "--script",
+                    "res://tests/test_workbench_response_retirement.gd"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 0,
+                  "log_sha256": "71737660dbef336b58a1b45bf3791b44763148be49c4598e4a810e85615ea10e",
+                  "pid": 5479,
+                  "seconds": 4.526,
+                  "timed_out": false
+                },
+                "script_sha256": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+                "original_footer": {
+                  "checks": 117,
+                  "failures": [],
+                  "headless": true,
+                  "normal_cleanup": true,
+                  "observations": {
+                    "actions": {
+                      "duplicate_revision": 33,
+                      "effects": [
+                        {
+                          "actor_slot": 0,
+                          "attempted_writes": 5,
+                          "changed_cells": 5,
+                          "consumed": true,
+                          "epoch": 23,
+                          "reads": 102,
+                          "reason": "",
+                          "sequence": 1,
+                          "status": "applied"
+                        }
+                      ],
+                      "equipment": [
+                        {
+                          "accepted": true,
+                          "actor_id": 0,
+                          "body_id": 6,
+                          "changed_cells": 25,
+                          "charge": 99.2,
+                          "consumed": true,
+                          "cooldown": 0.08,
+                          "epoch": 23,
+                          "equipment_epoch": 1,
+                          "generation": 0,
+                          "instance_id": "22312077050575344bd65db9c3fa6964:23:0:equipment",
+                          "operation": "use",
+                          "power": 1.0,
+                          "reason": "applied",
+                          "request_id": "22312077050575344bd65db9c3fa6964:23:0:equipment:1:1",
+                          "run_id": "22312077050575344bd65db9c3fa6964",
+                          "sequence": 1,
+                          "tick": 1,
+                          "usable_index": 0,
+                          "version": 1
+                        }
+                      ],
+                      "original_revision": 33,
+                      "sample_after": 4,
+                      "sample_before": 3
+                    },
+                    "cancellation_consumption": {
+                      "commands": [
+                        {
+                          "command": "stop",
+                          "material": 0,
+                          "origin": [
+                            0,
+                            0
+                          ]
+                        }
+                      ],
+                      "native_tick": 1,
+                      "physical_tick": 0,
+                      "remaining": [],
+                      "revision": 34,
+                      "sample": 6
+                    },
+                    "constructed_ordering": true,
+                    "fresh_observation": {
+                      "bridge_sample": 3,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "fresh_observation",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 3,
+                      "pending_effects": 1,
+                      "pending_equipment": 1,
+                      "physical_tick": 0,
+                      "prepared_sample": 2,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 3,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "pause_retirement": {
+                      "bridge_sample": 5,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "pause_retirement",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 5,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 5,
+                      "previous_revision": 33,
+                      "response_usec": 4332032,
+                      "result_valid": false,
+                      "revision": 34,
+                      "session": 1,
+                      "waiting_sample": 5,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "receipt": {
+                      "epoch": 23,
+                      "prepared_revision": 2,
+                      "retired_revision": 3,
+                      "sample": 2,
+                      "session": 1,
+                      "status": "fresh_observation_required",
+                      "world_generation": 1
+                    },
+                    "resumed": {
+                      "bridge_sample": 6,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "resumed",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 6,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 5,
+                      "result_valid": false,
+                      "revision": 34,
+                      "session": 1,
+                      "waiting_sample": 6,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "retired": {
+                      "bridge_sample": 2,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "retired",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 2,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 2,
+                      "previous_revision": 2,
+                      "response_usec": 4326512,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 2,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "same_native_sample_refused": true,
+                    "single_step": {
+                      "bridge_sample": 8,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "single_step",
+                      "manual_steps": 1,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 8,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 1,
+                      "prepared_sample": 7,
+                      "result_valid": false,
+                      "revision": 35,
+                      "session": 1,
+                      "waiting_sample": 8,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "step_retirement": {
+                      "bridge_sample": 7,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "step_retirement",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 7,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 7,
+                      "previous_revision": 34,
+                      "response_usec": 4334941,
+                      "result_valid": false,
+                      "revision": 35,
+                      "session": 1,
+                      "waiting_sample": 7,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "threaded_reproduction": false
+                  },
+                  "schema": "workbench-response-retirement-v1"
+                },
+                "original_case_passed": null,
+                "fixture_passed": true,
+                "expected_counterexample": false,
+                "engine_leak_diagnostics": [],
+                "trace_summary": []
+              },
+              {
+                "name": "original-actor",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "/home/runner/work/_temp/response-retirement-engine/engine/Godot_v4.7-stable_linux.x86_64",
+                    "--path",
+                    "/home/runner/work/cybersand/cybersand/candidate-after/godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3",
+                    "--max-fps",
+                    "60",
+                    "--script",
+                    "res://tests/test_workbench_actor_interaction.gd",
+                    "--",
+                    "--wb-evidence=/home/runner/work/_temp/response-retirement-pair/repair/original-actor"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 0,
+                  "log_sha256": "f3ad620afa7c206128b24684ffb8e2bad80fb151f88a1889a3ce248b8ed197b7",
+                  "pid": 5502,
+                  "seconds": 37.776,
+                  "timed_out": false
+                },
+                "script_sha256": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "original_footer": {
+                  "case": "WB-ACTOR-COMPOSE-002R actual viewport/native/Rapier",
+                  "checks": 92,
+                  "elapsed_msec": 34811,
+                  "failures": [],
+                  "grabs": [
+                    {
+                      "after": [
+                        281.843017578125,
+                        172.945053100586
+                      ],
+                      "before": [
+                        346.0,
+                        241.294067382812
+                      ],
+                      "force": [
+                        124.332008361816,
+                        42.8283195495605
+                      ],
+                      "native_tick": 39,
+                      "rapier_tick": 42
+                    },
+                    {
+                      "instance_id": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "picked_part": 5
+                    }
+                  ],
+                  "headless": false,
+                  "injected_preparation_refusals": [
+                    {
+                      "instance_id": -9223371663679149958,
+                      "serial": 4
+                    }
+                  ],
+                  "phases": [
+                    {
+                      "elapsed_usec": 620531,
+                      "frame_ms": 87.5,
+                      "label": "native masks and Rapier progress after rotation",
+                      "memory_static_bytes": 229511213,
+                      "native_ticks": 7,
+                      "passed": true,
+                      "rapier_ticks": 10,
+                      "requested_rapier_ticks": 8,
+                      "upload_ms": 0.457
+                    },
+                    {
+                      "elapsed_usec": 2663713,
+                      "frame_ms": 91.6666666666667,
+                      "label": "barrel mouse force and NPC coexist with native materials",
+                      "memory_static_bytes": 229747341,
+                      "native_ticks": 30,
+                      "passed": true,
+                      "rapier_ticks": 30,
+                      "requested_rapier_ticks": 30,
+                      "upload_ms": 1.252
+                    },
+                    {
+                      "elapsed_usec": 520552,
+                      "frame_ms": 87.037037037037,
+                      "label": "released body continues ordinary simulation",
+                      "memory_static_bytes": 229829245,
+                      "native_ticks": 6,
+                      "passed": true,
+                      "rapier_ticks": 7,
+                      "requested_rapier_ticks": 6,
+                      "upload_ms": 1.252
+                    },
+                    {
+                      "elapsed_usec": 1463012,
+                      "frame_ms": 99.3713333333334,
+                      "label": "limb force propagates through retained Rapier joints",
+                      "memory_static_bytes": 229990345,
+                      "native_ticks": 17,
+                      "passed": true,
+                      "rapier_ticks": 18,
+                      "requested_rapier_ticks": 18,
+                      "upload_ms": 1.252
+                    },
+                    {
+                      "elapsed_usec": 1052369,
+                      "frame_ms": 94.4444444444444,
+                      "label": "released runner resumes its original controller",
+                      "memory_static_bytes": 230263044,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 28,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 1.252
+                    },
+                    {
+                      "elapsed_usec": 988590,
+                      "frame_ms": 91.6666666666667,
+                      "label": "accepted live paint and independent NPC progression",
+                      "memory_static_bytes": 239008145,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 23,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 0.48
+                    }
+                  ],
+                  "placements": [
+                    {
+                      "elapsed_usec": 458791,
+                      "epoch": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "position": [
+                        228.25,
+                        302.5
+                      ],
+                      "rotation": 0.261799424886703
+                    }
+                  ],
+                  "screenshots": []
+                },
+                "original_case_passed": true,
+                "fixture_passed": null,
+                "expected_counterexample": null,
+                "engine_leak_diagnostics": [],
+                "trace_summary": [
+                  {
+                    "capacity": 16384,
+                    "dropped": 0,
+                    "events": 1729
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "before_after_runtime_equal": true,
+        "hosted_original_cli_replay": {
+          "passed": true,
+          "qualification_sha256": "3a1a2faa5faa62dc5d6423854a37837b252ea3939fc8a2f5f28f5580c001e566",
+          "schema": "workbench-response-retirement-paired-v1",
+          "scope": "strict-replay-of-paired-source-controls",
+          "whole_b_admission": false
+        },
+        "independent_original_receipt_review": {
+          "schema": "workbench-response-retirement-independent-receipt-review-v1",
+          "run_id": 47024528355,
+          "platform": "linux",
+          "committed_input_comparisons": 24,
+          "exact_pair_reader_blob": "ee99bd2f87fb340adcd60d36acf62f2778ed463c",
+          "root_reader_blob": "8272f98e3cb888c8bac49cab7df1deee081c0454",
+          "original_actor_reader_blob": "a0bb39b8cf0bdc11d662734ebfcbf488edf96a25",
+          "all_four_original_receipts_replayed": true,
+          "original_source_inputs_match": true,
+          "new_engine_execution": false,
+          "scope": "unchanged pure result decoders and committed source-input replay; full producer CLI path checks separately passed in hosted replay",
+          "passed": true,
+          "review_script_sha256": "36467f5c189fc913e06e9f42002d3a3b30672080867a200078f2d83fdbad3ee6"
+        }
+      },
+      {
+        "platform": "windows",
+        "artifact": {
+          "id": 15680893420,
+          "bytes": 124980,
+          "sha256": "b47579d4bef12c3d0dfbfb5034d2409d3e5c0746d444dd72991b09ff4378bd01",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47024528355/artifacts/15680893420"
+        },
+        "original_files": {
+          "response-retirement-engine/ENGINE.json": {
+            "bytes": 1634,
+            "sha256": "3c197f7df88832adcf102a24d02ad97718ce1fe982a815b24ccd0ab095cd3dd9"
+          },
+          "response-retirement-pair/git-lfs.log": {
+            "bytes": 106,
+            "sha256": "ef1e14fb37e43178e98ba0e2082e0a2c0af1e2c53e3edc7b44a2f5aa937cf945"
+          },
+          "response-retirement-pair/paired-reader.log": {
+            "bytes": 108,
+            "sha256": "f62883825dfb6df192727b911cb533fd8624a948817bbceaeee0c2b400829418"
+          },
+          "response-retirement-pair/predecessor/import.log": {
+            "bytes": 72754,
+            "sha256": "cd8ce9ac9c4bba98e185633d2976029bcb04e356ac993af36ade59397703b407"
+          },
+          "response-retirement-pair/predecessor/original-actor/process.log": {
+            "bytes": 325483,
+            "sha256": "8dc74802061c9931870fd3e43259bdccfe99adb99690316ff85b93e6356366d4"
+          },
+          "response-retirement-pair/predecessor/witness/process.log": {
+            "bytes": 1652,
+            "sha256": "cf2346a7c3449ae5aeb186c16219a34070d52190c493814f78d2d18e85785d4e"
+          },
+          "response-retirement-pair/preflight.json": {
+            "bytes": 7545,
+            "sha256": "1dd27efae2572418e9c6a179175e6f20d4e94a0be72718bf3e9131992c1cda20"
+          },
+          "response-retirement-pair/provider-policy.log": {
+            "bytes": 290,
+            "sha256": "7d42fa2d0cae64ad3a3b8060fd58f61181609e38202d905c19abcb72f9b0f2e6"
+          },
+          "response-retirement-pair/qualification.json": {
+            "bytes": 1778432,
+            "sha256": "35f13d38e58e3e16b47e9c0dd26b8505f2a3163dcc8399ca117c0ae67b4f19f0"
+          },
+          "response-retirement-pair/repair/import.log": {
+            "bytes": 72754,
+            "sha256": "cd8ce9ac9c4bba98e185633d2976029bcb04e356ac993af36ade59397703b407"
+          },
+          "response-retirement-pair/repair/original-actor/process.log": {
+            "bytes": 432465,
+            "sha256": "9268991bf8ba53e0492949c1dc983f021db3385dbe65c57f1300092817a570a3"
+          },
+          "response-retirement-pair/repair/witness/process.log": {
+            "bytes": 3779,
+            "sha256": "0e9196ceed3bf37c011198dd2bb63abc01516a6f572952e8e747e0b356941329"
+          },
+          "response-retirement-pair/replay.json": {
+            "bytes": 261,
+            "sha256": "fda316fb0171e61e59f18931d21cd057a7354d6177463e8f9bb8e23563ba3cfb"
+          },
+          "response-retirement-pair/retirement-reader.log": {
+            "bytes": 106,
+            "sha256": "383a12fba9b5b327054a24ce7e5739569c4f0b6621facd981f2d6a4271063b3c"
+          },
+          "retirement-after-acquisition.json/lfs-pull-1.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "retirement-after-acquisition.json/lfs-setup.log": {
+            "bytes": 40,
+            "sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875"
+          },
+          "retirement-after-acquisition.json/receipt.json": {
+            "bytes": 2554,
+            "sha256": "d81d26b206b89cd9a8ea5146772fecc3f705d6b95d6e72d1a1f13095903113ad"
+          },
+          "retirement-before-acquisition.json/lfs-pull-1.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "retirement-before-acquisition.json/lfs-setup.log": {
+            "bytes": 40,
+            "sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875"
+          },
+          "retirement-before-acquisition.json/receipt.json": {
+            "bytes": 2529,
+            "sha256": "0e34666445eee13f14bf46f8724fb28d578caad111b633c8f0a89278bf7dbaae"
+          }
+        },
+        "preflight": {
+          "dispatcher": {
+            "source_commit": "c0d2d1cfeb3929d8e9244e466e0a1f8dae901bbc",
+            "source_tree": "df0fa9de34c030d200d841640661ed957f9c9b0c"
+          },
+          "fixture_overlay": {
+            "git_blob": "80df5792fc82457ed9156bbbe3d1440015f15fbe",
+            "path": "godot/tests/test_workbench_response_retirement.gd",
+            "sha256": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+            "source_commit": "4239af72e7cbd491e587bed1e407ac63727e4e91"
+          },
+          "packaging_tools": {
+            "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+            "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+          },
+          "passed": true,
+          "physical_owner_acceptance": false,
+          "producer": {
+            "GITHUB_JOB": "windows",
+            "GITHUB_RUN_ATTEMPT": "1",
+            "GITHUB_RUN_ID": "47024528355",
+            "GITHUB_SHA": "c0d2d1cfeb3929d8e9244e466e0a1f8dae901bbc"
+          },
+          "provider_policy": {
+            "checker_sha256": "7b5ff825db5945b257cb57e4ebfebc8a46b94b7033f44df2dde6a5e5336092a6",
+            "process": {
+              "argv": [
+                "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+                "D:\\a\\cybersand\\cybersand\\dispatcher\\tools\\ci\\check_ci_provider_policy.py"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "7d42fa2d0cae64ad3a3b8060fd58f61181609e38202d905c19abcb72f9b0f2e6",
+              "pid": 4480,
+              "seconds": 0.234,
+              "timed_out": false
+            }
+          },
+          "schema": "workbench-response-retirement-paired-v1",
+          "scope": "paired-source-diagnostic-only",
+          "sources": {
+            "predecessor": {
+              "input_sha256": {
+                "godot/scripts/main.gd": "4c0a8ba7f3e435554f329d33637f79202f8ac613cb9cd4274e38b7b281ccf8b3",
+                "godot/scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+                "godot/scripts/shared_workbench.gd": "d65a72523f101427584ee4778ef8bc48e9ac1e84cc2cc56fe2ccc5485f0f6807",
+                "godot/scripts/simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+                "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "godot/tests/test_workbench_actor_composition.gd": "bbe5a19a9f39f5debf249f48c54ea7171dd3a4b4baf69c92159dfb13a2704023",
+                "godot/tests/test_workbench_actor_interaction.gd": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "godot/tests/test_workbench_response_retirement.gd": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+                "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+                "tools/wb_ergonomics/common.py": "351e6d946cf4c51b2f9d9894fa11ab4ebb3ef51a7c2e739182d780f9cefb6193",
+                "tools/wb_ergonomics/qualification_maintenance.py": "a72df75b3f0e2193974bf7d9829248fb608aad80be57e8dcd629ac443dce9ce6",
+                "tools/wb_ergonomics/setup_engine.py": "05f951bc86a24de415e285cfdb7af21f61bc2eae31fe43cb22aae7f09c8b3eeb"
+              },
+              "source_commit": "3268316c8e4b971b65d6526596b5a47d53647481",
+              "source_tree": "f7b4c4934155b24003d18dd02fc16d9dd7d8e849"
+            },
+            "repair": {
+              "input_sha256": {
+                "godot/scripts/main.gd": "5991e0cc58160d05502d23c307e4cbd1d5ba222d1799b2893bc3fd44febc47cf",
+                "godot/scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+                "godot/scripts/shared_workbench.gd": "d65a72523f101427584ee4778ef8bc48e9ac1e84cc2cc56fe2ccc5485f0f6807",
+                "godot/scripts/simulation_worker.gd": "70784976aeba43208d94d4fe6bc2b94c3d755802128cddc61294970ccccb87fd",
+                "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "godot/tests/test_workbench_actor_composition.gd": "bbe5a19a9f39f5debf249f48c54ea7171dd3a4b4baf69c92159dfb13a2704023",
+                "godot/tests/test_workbench_actor_interaction.gd": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "godot/tests/test_workbench_response_retirement.gd": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+                "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+                "tools/wb_ergonomics/common.py": "351e6d946cf4c51b2f9d9894fa11ab4ebb3ef51a7c2e739182d780f9cefb6193",
+                "tools/wb_ergonomics/qualification_maintenance.py": "a72df75b3f0e2193974bf7d9829248fb608aad80be57e8dcd629ac443dce9ce6",
+                "tools/wb_ergonomics/setup_engine.py": "05f951bc86a24de415e285cfdb7af21f61bc2eae31fe43cb22aae7f09c8b3eeb"
+              },
+              "source_commit": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+              "source_tree": "c2376b2d43b4797994caecb882b221860afcbe81"
+            }
+          },
+          "tests": [
+            {
+              "expected_tests": 3,
+              "log_sha256": "ef1e14fb37e43178e98ba0e2082e0a2c0af1e2c53e3edc7b44a2f5aa937cf945",
+              "name": "git-lfs",
+              "process": {
+                "argv": [
+                  "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+                  "D:\\a\\cybersand\\cybersand\\packaging-tests\\tools\\ci\\test_reuse_verified_lfs.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "ef1e14fb37e43178e98ba0e2082e0a2c0af1e2c53e3edc7b44a2f5aa937cf945",
+                "pid": 4960,
+                "seconds": 10.344,
+                "timed_out": false
+              }
+            },
+            {
+              "expected_tests": 3,
+              "log_sha256": "383a12fba9b5b327054a24ce7e5739569c4f0b6621facd981f2d6a4271063b3c",
+              "name": "retirement-reader",
+              "process": {
+                "argv": [
+                  "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+                  "-m",
+                  "unittest",
+                  "discover",
+                  "-s",
+                  "D:\\a\\cybersand\\cybersand\\packaging-tests\\tools\\wb_production",
+                  "-p",
+                  "test_retirement.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "383a12fba9b5b327054a24ce7e5739569c4f0b6621facd981f2d6a4271063b3c",
+                "pid": 6672,
+                "seconds": 0.14,
+                "timed_out": false
+              }
+            },
+            {
+              "expected_tests": 5,
+              "log_sha256": "f62883825dfb6df192727b911cb533fd8624a948817bbceaeee0c2b400829418",
+              "name": "paired-reader",
+              "process": {
+                "argv": [
+                  "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+                  "-m",
+                  "unittest",
+                  "discover",
+                  "-s",
+                  "D:\\a\\cybersand\\cybersand\\dispatcher\\tools\\wb_ergonomics",
+                  "-p",
+                  "test_response_retirement_pair.py"
+                ],
+                "cleanup_confirmed": true,
+                "exit_code": 0,
+                "log_sha256": "f62883825dfb6df192727b911cb533fd8624a948817bbceaeee0c2b400829418",
+                "pid": 5724,
+                "seconds": 0.125,
+                "timed_out": false
+              }
+            }
+          ],
+          "tools_input_sha256": {
+            "tools/ci/reuse_verified_lfs.py": "974a42f76f79346aeea4e96329b2bca440a313da0371342b4a2e11e06318c64f",
+            "tools/ci/test_reuse_verified_lfs.py": "66ff2fd08a056c066ef0f6833d7cc6d3ffc2cfe01de1426890cbf4e3b793b987",
+            "tools/wb_production/qualification.py": "11a4fa6732886e6b0443d9242ac67d046cd9ea9d23728d23faff7024459937c8",
+            "tools/wb_production/retirement.py": "c20523d63ebfd7d455852cf0594814e2919c698ec3b330df6da035be90202c1e",
+            "tools/wb_production/test_retirement.py": "8337734b2b804f2e0f1eca8af63e37772da6a00049f0ce80a199589e04eb2345"
+          },
+          "whole_b_admission": false
+        },
+        "original_qualification_sha256": "35f13d38e58e3e16b47e9c0dd26b8505f2a3163dcc8399ca117c0ae67b4f19f0",
+        "original_qualification_passed": true,
+        "declared_file_hashes_replayed": true,
+        "engine": {
+          "archive": "D:\\a\\_temp\\response-retirement-engine\\Godot_v4.7-stable_win64.exe.zip",
+          "archive_algorithm": "sha512",
+          "archive_digest": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+          "engine": "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64.exe",
+          "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+          "platform": "windows",
+          "retained_runtime": {
+            "godot/addons/cybersand_native/runtime-provenance.json": {
+              "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+              "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+              "bytes": 6901760,
+              "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+              "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+              "unchanged_source_inputs": 115
+            },
+            "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+              "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+              "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+              "bytes": 9987072,
+              "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+              "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+              "unchanged_source_inputs": 4
+            }
+          },
+          "version": "4.7.stable.official.5b4e0cb0f",
+          "wrapper": "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64_console.exe"
+        },
+        "engine_console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "arms": [
+          {
+            "arm": "predecessor",
+            "source": {
+              "source_commit": "3268316c8e4b971b65d6526596b5a47d53647481",
+              "source_tree": "f7b4c4934155b24003d18dd02fc16d9dd7d8e849"
+            },
+            "passed": true,
+            "error": null,
+            "runtime": {
+              "godot/addons/cybersand_native/runtime-provenance.json": {
+                "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+                "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+                "bytes": 6901760,
+                "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+                "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+                "unchanged_source_inputs": 115
+              },
+              "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+                "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+                "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+                "bytes": 9987072,
+                "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+                "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+                "unchanged_source_inputs": 4
+              }
+            },
+            "import_process": {
+              "argv": [
+                "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64_console.exe",
+                "--path",
+                "D:\\a\\cybersand\\cybersand\\candidate-before\\godot",
+                "--render-thread",
+                "safe",
+                "--audio-driver",
+                "Dummy",
+                "--headless",
+                "--editor",
+                "--quit"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "cd8ce9ac9c4bba98e185633d2976029bcb04e356ac993af36ade59397703b407",
+              "pid": 7232,
+              "seconds": 13.812,
+              "timed_out": false
+            },
+            "cases": [
+              {
+                "name": "witness",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64_console.exe",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\candidate-before\\godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--headless",
+                    "--script",
+                    "res://tests/test_workbench_response_retirement.gd"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 1,
+                  "log_sha256": "cf2346a7c3449ae5aeb186c16219a34070d52190c493814f78d2d18e85785d4e",
+                  "pid": 7948,
+                  "seconds": 6.468,
+                  "timed_out": false
+                },
+                "script_sha256": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+                "original_footer": {
+                  "checks": 23,
+                  "failures": [
+                    "retirement_preserves_native_prepared_identity",
+                    "retirement_publishes_explicit_fresh_observation_receipt"
+                  ],
+                  "headless": true,
+                  "normal_cleanup": true,
+                  "observations": {
+                    "constructed_ordering": true,
+                    "retired": {
+                      "bridge_sample": 2,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "retired",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 2,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": -1,
+                      "previous_revision": 2,
+                      "response_usec": 6247019,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 2,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "same_native_sample_refused": true,
+                    "threaded_reproduction": false
+                  },
+                  "schema": "workbench-response-retirement-v1"
+                },
+                "original_case_passed": null,
+                "fixture_passed": false,
+                "expected_counterexample": true,
+                "engine_leak_diagnostics": [],
+                "trace_summary": []
+              },
+              {
+                "name": "original-actor",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64.exe",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\candidate-before\\godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3_angle",
+                    "--max-fps",
+                    "60",
+                    "--script",
+                    "res://tests/test_workbench_actor_interaction.gd",
+                    "--",
+                    "--wb-evidence=D:\\a\\_temp\\response-retirement-pair\\predecessor\\original-actor"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 0,
+                  "log_sha256": "8dc74802061c9931870fd3e43259bdccfe99adb99690316ff85b93e6356366d4",
+                  "pid": 3320,
+                  "seconds": 101.406,
+                  "timed_out": false
+                },
+                "script_sha256": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "original_footer": {
+                  "case": "WB-ACTOR-COMPOSE-002R actual viewport/native/Rapier",
+                  "checks": 92,
+                  "elapsed_msec": 92871,
+                  "failures": [],
+                  "grabs": [
+                    {
+                      "after": [
+                        281.202514648438,
+                        173.460739135742
+                      ],
+                      "before": [
+                        346.0,
+                        242.504791259766
+                      ],
+                      "force": [
+                        36.5957565307617,
+                        -52.1332588195801
+                      ],
+                      "native_tick": 43,
+                      "rapier_tick": 53
+                    },
+                    {
+                      "instance_id": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "picked_part": 5
+                    }
+                  ],
+                  "headless": false,
+                  "injected_preparation_refusals": [
+                    {
+                      "instance_id": -9223371563066189023,
+                      "serial": 4
+                    }
+                  ],
+                  "phases": [
+                    {
+                      "elapsed_usec": 1531015,
+                      "frame_ms": 133.333333333333,
+                      "label": "native masks and Rapier progress after rotation",
+                      "memory_static_bytes": 233313499,
+                      "native_ticks": 9,
+                      "passed": true,
+                      "rapier_ticks": 14,
+                      "requested_rapier_ticks": 8,
+                      "upload_ms": 0.462
+                    },
+                    {
+                      "elapsed_usec": 4148515,
+                      "frame_ms": 125.0,
+                      "label": "barrel mouse force and NPC coexist with native materials",
+                      "memory_static_bytes": 233596599,
+                      "native_ticks": 29,
+                      "passed": true,
+                      "rapier_ticks": 36,
+                      "requested_rapier_ticks": 30,
+                      "upload_ms": 24.775
+                    },
+                    {
+                      "elapsed_usec": 517301,
+                      "frame_ms": 136.759,
+                      "label": "released body continues ordinary simulation",
+                      "memory_static_bytes": 233734526,
+                      "native_ticks": 7,
+                      "passed": true,
+                      "rapier_ticks": 12,
+                      "requested_rapier_ticks": 6,
+                      "upload_ms": 24.775
+                    },
+                    {
+                      "elapsed_usec": 3305851,
+                      "frame_ms": 133.333333333333,
+                      "label": "limb force propagates through retained Rapier joints",
+                      "memory_static_bytes": 233888758,
+                      "native_ticks": 20,
+                      "passed": true,
+                      "rapier_ticks": 23,
+                      "requested_rapier_ticks": 18,
+                      "upload_ms": 24.775
+                    },
+                    {
+                      "elapsed_usec": 1283840,
+                      "frame_ms": 123.219666666667,
+                      "label": "released runner resumes its original controller",
+                      "memory_static_bytes": 234088142,
+                      "native_ticks": 13,
+                      "passed": true,
+                      "rapier_ticks": 14,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 24.775
+                    },
+                    {
+                      "elapsed_usec": 1044038,
+                      "frame_ms": 149.134666666669,
+                      "label": "accepted live paint and independent NPC progression",
+                      "memory_static_bytes": 243083427,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 16,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 234.314
+                    }
+                  ],
+                  "placements": [
+                    {
+                      "elapsed_usec": 1276042,
+                      "epoch": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "position": [
+                        228.25,
+                        302.5
+                      ],
+                      "rotation": 0.261799395084381
+                    }
+                  ],
+                  "screenshots": []
+                },
+                "original_case_passed": true,
+                "fixture_passed": null,
+                "expected_counterexample": null,
+                "engine_leak_diagnostics": [],
+                "trace_summary": [
+                  {
+                    "capacity": 16384,
+                    "dropped": 0,
+                    "events": 941
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "arm": "repair",
+            "source": {
+              "source_commit": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+              "source_tree": "c2376b2d43b4797994caecb882b221860afcbe81"
+            },
+            "passed": true,
+            "error": null,
+            "runtime": {
+              "godot/addons/cybersand_native/runtime-provenance.json": {
+                "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+                "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+                "bytes": 6901760,
+                "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+                "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+                "unchanged_source_inputs": 115
+              },
+              "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+                "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+                "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+                "bytes": 9987072,
+                "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+                "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+                "unchanged_source_inputs": 4
+              }
+            },
+            "import_process": {
+              "argv": [
+                "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64_console.exe",
+                "--path",
+                "D:\\a\\cybersand\\cybersand\\candidate-after\\godot",
+                "--render-thread",
+                "safe",
+                "--audio-driver",
+                "Dummy",
+                "--headless",
+                "--editor",
+                "--quit"
+              ],
+              "cleanup_confirmed": true,
+              "exit_code": 0,
+              "log_sha256": "cd8ce9ac9c4bba98e185633d2976029bcb04e356ac993af36ade59397703b407",
+              "pid": 6020,
+              "seconds": 10.485,
+              "timed_out": false
+            },
+            "cases": [
+              {
+                "name": "witness",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64_console.exe",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\candidate-after\\godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--headless",
+                    "--script",
+                    "res://tests/test_workbench_response_retirement.gd"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 0,
+                  "log_sha256": "0e9196ceed3bf37c011198dd2bb63abc01516a6f572952e8e747e0b356941329",
+                  "pid": 1348,
+                  "seconds": 6.454,
+                  "timed_out": false
+                },
+                "script_sha256": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+                "original_footer": {
+                  "checks": 117,
+                  "failures": [],
+                  "headless": true,
+                  "normal_cleanup": true,
+                  "observations": {
+                    "actions": {
+                      "duplicate_revision": 33,
+                      "effects": [
+                        {
+                          "actor_slot": 0,
+                          "attempted_writes": 5,
+                          "changed_cells": 5,
+                          "consumed": true,
+                          "epoch": 23,
+                          "reads": 102,
+                          "reason": "",
+                          "sequence": 1,
+                          "status": "applied"
+                        }
+                      ],
+                      "equipment": [
+                        {
+                          "accepted": true,
+                          "actor_id": 0,
+                          "body_id": 6,
+                          "changed_cells": 25,
+                          "charge": 99.2,
+                          "consumed": true,
+                          "cooldown": 0.08,
+                          "epoch": 23,
+                          "equipment_epoch": 1,
+                          "generation": 0,
+                          "instance_id": "389de76ba307f9509d521e9cdb4fe0c2:23:0:equipment",
+                          "operation": "use",
+                          "power": 1.0,
+                          "reason": "applied",
+                          "request_id": "389de76ba307f9509d521e9cdb4fe0c2:23:0:equipment:1:1",
+                          "run_id": "389de76ba307f9509d521e9cdb4fe0c2",
+                          "sequence": 1,
+                          "tick": 1,
+                          "usable_index": 0,
+                          "version": 1
+                        }
+                      ],
+                      "original_revision": 33,
+                      "sample_after": 4,
+                      "sample_before": 3
+                    },
+                    "cancellation_consumption": {
+                      "commands": [
+                        {
+                          "command": "stop",
+                          "material": 0,
+                          "origin": [
+                            0,
+                            0
+                          ]
+                        }
+                      ],
+                      "native_tick": 1,
+                      "physical_tick": 0,
+                      "remaining": [],
+                      "revision": 34,
+                      "sample": 6
+                    },
+                    "constructed_ordering": true,
+                    "fresh_observation": {
+                      "bridge_sample": 3,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "fresh_observation",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 3,
+                      "pending_effects": 1,
+                      "pending_equipment": 1,
+                      "physical_tick": 0,
+                      "prepared_sample": 2,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 3,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "pause_retirement": {
+                      "bridge_sample": 5,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "pause_retirement",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 5,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 5,
+                      "previous_revision": 33,
+                      "response_usec": 6203332,
+                      "result_valid": false,
+                      "revision": 34,
+                      "session": 1,
+                      "waiting_sample": 5,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "receipt": {
+                      "epoch": 23,
+                      "prepared_revision": 2,
+                      "retired_revision": 3,
+                      "sample": 2,
+                      "session": 1,
+                      "status": "fresh_observation_required",
+                      "world_generation": 1
+                    },
+                    "resumed": {
+                      "bridge_sample": 6,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "resumed",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 6,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 5,
+                      "result_valid": false,
+                      "revision": 34,
+                      "session": 1,
+                      "waiting_sample": 6,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "retired": {
+                      "bridge_sample": 2,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "retired",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 2,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 2,
+                      "previous_revision": 2,
+                      "response_usec": 6195988,
+                      "result_valid": false,
+                      "revision": 3,
+                      "session": 1,
+                      "waiting_sample": 2,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "same_native_sample_refused": true,
+                    "single_step": {
+                      "bridge_sample": 8,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "single_step",
+                      "manual_steps": 1,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 8,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 1,
+                      "prepared_sample": 7,
+                      "result_valid": false,
+                      "revision": 35,
+                      "session": 1,
+                      "waiting_sample": 8,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "step_retirement": {
+                      "bridge_sample": 7,
+                      "completed_sample": -1,
+                      "epoch": 23,
+                      "label": "step_retirement",
+                      "manual_steps": 0,
+                      "native_failed": false,
+                      "native_tick": 1,
+                      "offered_sample": 7,
+                      "pending_effects": 0,
+                      "pending_equipment": 0,
+                      "physical_tick": 0,
+                      "prepared_sample": 7,
+                      "previous_revision": 34,
+                      "response_usec": 6207353,
+                      "result_valid": false,
+                      "revision": 35,
+                      "session": 1,
+                      "waiting_sample": 7,
+                      "worker_thread_started": false,
+                      "world_generation": 1
+                    },
+                    "threaded_reproduction": false
+                  },
+                  "schema": "workbench-response-retirement-v1"
+                },
+                "original_case_passed": null,
+                "fixture_passed": true,
+                "expected_counterexample": false,
+                "engine_leak_diagnostics": [],
+                "trace_summary": []
+              },
+              {
+                "name": "original-actor",
+                "validated": true,
+                "error": null,
+                "process": {
+                  "argv": [
+                    "D:\\a\\_temp\\response-retirement-engine\\engine\\Godot_v4.7-stable_win64.exe",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\candidate-after\\godot",
+                    "--render-thread",
+                    "safe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3_angle",
+                    "--max-fps",
+                    "60",
+                    "--script",
+                    "res://tests/test_workbench_actor_interaction.gd",
+                    "--",
+                    "--wb-evidence=D:\\a\\_temp\\response-retirement-pair\\repair\\original-actor"
+                  ],
+                  "cleanup_confirmed": true,
+                  "exit_code": 0,
+                  "log_sha256": "9268991bf8ba53e0492949c1dc983f021db3385dbe65c57f1300092817a570a3",
+                  "pid": 5416,
+                  "seconds": 101.578,
+                  "timed_out": false
+                },
+                "script_sha256": "da1d874752280e9400551f7817ee9913662d02ad3a5af78a092b5606697bbc62",
+                "original_footer": {
+                  "case": "WB-ACTOR-COMPOSE-002R actual viewport/native/Rapier",
+                  "checks": 92,
+                  "elapsed_msec": 93038,
+                  "failures": [],
+                  "grabs": [
+                    {
+                      "after": [
+                        281.163330078125,
+                        173.418151855469
+                      ],
+                      "before": [
+                        346.0,
+                        242.504791259766
+                      ],
+                      "force": [
+                        30.4340591430664,
+                        -58.8112182617188
+                      ],
+                      "native_tick": 40,
+                      "rapier_tick": 54
+                    },
+                    {
+                      "instance_id": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "picked_part": 5
+                    }
+                  ],
+                  "headless": false,
+                  "injected_preparation_refusals": [
+                    {
+                      "instance_id": -9223371564056045130,
+                      "serial": 4
+                    }
+                  ],
+                  "phases": [
+                    {
+                      "elapsed_usec": 1518188,
+                      "frame_ms": 136.920666666667,
+                      "label": "native masks and Rapier progress after rotation",
+                      "memory_static_bytes": 233602061,
+                      "native_ticks": 9,
+                      "passed": true,
+                      "rapier_ticks": 14,
+                      "requested_rapier_ticks": 8,
+                      "upload_ms": 0.464
+                    },
+                    {
+                      "elapsed_usec": 4314174,
+                      "frame_ms": 132.281000000001,
+                      "label": "barrel mouse force and NPC coexist with native materials",
+                      "memory_static_bytes": 233907734,
+                      "native_ticks": 29,
+                      "passed": true,
+                      "rapier_ticks": 38,
+                      "requested_rapier_ticks": 30,
+                      "upload_ms": 27.112
+                    },
+                    {
+                      "elapsed_usec": 265229,
+                      "frame_ms": 120.561666666667,
+                      "label": "released body continues ordinary simulation",
+                      "memory_static_bytes": 234008578,
+                      "native_ticks": 5,
+                      "passed": true,
+                      "rapier_ticks": 6,
+                      "requested_rapier_ticks": 6,
+                      "upload_ms": 27.112
+                    },
+                    {
+                      "elapsed_usec": 2240428,
+                      "frame_ms": 134.776333333333,
+                      "label": "limb force propagates through retained Rapier joints",
+                      "memory_static_bytes": 234176367,
+                      "native_ticks": 18,
+                      "passed": true,
+                      "rapier_ticks": 20,
+                      "requested_rapier_ticks": 18,
+                      "upload_ms": 27.112
+                    },
+                    {
+                      "elapsed_usec": 1474380,
+                      "frame_ms": 122.222222222222,
+                      "label": "released runner resumes its original controller",
+                      "memory_static_bytes": 234356154,
+                      "native_ticks": 12,
+                      "passed": true,
+                      "rapier_ticks": 17,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 27.112
+                    },
+                    {
+                      "elapsed_usec": 1622216,
+                      "frame_ms": 52.03,
+                      "label": "accepted live paint and independent NPC progression",
+                      "memory_static_bytes": 243739510,
+                      "native_ticks": 11,
+                      "passed": true,
+                      "rapier_ticks": 22,
+                      "requested_rapier_ticks": 12,
+                      "upload_ms": 322.663
+                    }
+                  ],
+                  "placements": [
+                    {
+                      "elapsed_usec": 1273873,
+                      "epoch": 2,
+                      "joints": 5,
+                      "parts": 6,
+                      "position": [
+                        228.25,
+                        302.5
+                      ],
+                      "rotation": 0.261799395084381
+                    }
+                  ],
+                  "screenshots": []
+                },
+                "original_case_passed": true,
+                "fixture_passed": null,
+                "expected_counterexample": null,
+                "engine_leak_diagnostics": [],
+                "trace_summary": [
+                  {
+                    "capacity": 16384,
+                    "dropped": 0,
+                    "events": 1305
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "before_after_runtime_equal": true,
+        "hosted_original_cli_replay": {
+          "passed": true,
+          "qualification_sha256": "35f13d38e58e3e16b47e9c0dd26b8505f2a3163dcc8399ca117c0ae67b4f19f0",
+          "schema": "workbench-response-retirement-paired-v1",
+          "scope": "strict-replay-of-paired-source-controls",
+          "whole_b_admission": false
+        },
+        "independent_original_receipt_review": {
+          "schema": "workbench-response-retirement-independent-receipt-review-v1",
+          "run_id": 47024528355,
+          "platform": "windows",
+          "committed_input_comparisons": 24,
+          "exact_pair_reader_blob": "ee99bd2f87fb340adcd60d36acf62f2778ed463c",
+          "root_reader_blob": "8272f98e3cb888c8bac49cab7df1deee081c0454",
+          "original_actor_reader_blob": "a0bb39b8cf0bdc11d662734ebfcbf488edf96a25",
+          "all_four_original_receipts_replayed": true,
+          "original_source_inputs_match": true,
+          "new_engine_execution": false,
+          "scope": "unchanged pure result decoders and committed source-input replay; full producer CLI path checks separately passed in hosted replay",
+          "passed": true,
+          "review_script_sha256": "36467f5c189fc913e06e9f42002d3a3b30672080867a200078f2d83fdbad3ee6"
+        }
+      }
+    ],
+    "disposition": "ACCEPTABLE WITH EXPLICIT LIMITATIONS \u2014 focused paired source controls",
+    "whole_b_admission": false,
+    "whole_workbench_admission": false,
+    "physical_owner_acceptance": false
+  },
+  "qualification_boundaries": [
+    "Baseline negative control remains a naturally failed application fixture with exactly two registered failures; successful paired adjudication does not relabel it as an application pass",
+    "Original graphical actor92/six-phase population and300-second phase/900-second process bounds are unchanged",
+    "All original115 repaired witness assertions are preserved and two actual cancellation-consumption checks were added",
+    "Failed epoch1 remains failed on both operating systems; all four original archives retain exact bytes",
+    "Local independent review executes only unchanged receipt decoders and committed input comparisons, not a new engine process",
+    "Full independent B and cumulative source/extracted owner delivery retain separate mandatory source-bound qualification"
+  ],
+  "independent_replay_source_note": "An initial local review refused the current installed-capable actor helper because its full blob differed from the selected predecessor. Exact original helper/common bytes were then materialized from the committed predecessor before both successful pure-decoder reviews. No application or original evidence was changed."
+}

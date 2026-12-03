@@ -115,3 +115,46 @@ Its Main publication function retains the actual physical-owner packer.
 The later narrow port must preserve its newer wait/admission work while keeping
 this repair's owner and lifecycle fences. This source review does not qualify
 either combined programme or authorize runtime publication.
+
+## Final moved-head interface review
+
+The [final PR observation](evidence/adjacent-final-pr-recheck.json) and
+[bounded native-interface receipt](evidence/adjacent-head-review-b.json) record the
+latest inspected heads separately from the historical intake. Accepted main and
+the ordinary Q5 application remain unchanged. No adjacent source or runtime was
+imported during this review.
+
+Session Reliability #879 advanced from `2d12b471d28ef473c22a791f070fa128dd3f0316`
+to `acf5cbfff1e1acf8712e54631f0ed1465c053e70`. Its production scripts are unchanged.
+The only changed Godot file adds at most four copied-scalar readiness observations
+to the existing native-session fixture. It preserves the 90-second private wait,
+original predicate and assertions; a late true return-time observation cannot
+retroactively pass the wait. Its earlier Windows readiness failure and mismatch
+with the broader cold-start allowance remain that programme's explicit unresolved
+qualification questions. This Workbench does not duplicate or silently change
+that fixture or its timing contract.
+
+Mainline Convergence #878 advanced from
+`0451766d23443672800745337ff701d35cc2e523` to
+`6235af5ef3ee9b15ceb16a2135870b34fd193ff8`. All production GDScript and native
+implementation/binding inputs are unchanged across this interval. Its worker
+still clears the prepared identity on response retirement; the later integration
+must preserve this Workbench's narrow owner-matched receipt and fresh physical
+observation repair together with #878's newer owner/wait paths. Its new runtime
+publication view separates native input binding from embedded complete build
+custody. Those manifests and payloads belong to a different build family and
+must not be substituted into Q5's retained runtime reader or evaluator.
+
+Material Renaissance #876 advanced from
+`a569b1b7fc236b488ac89170da91ad2958268b1f` to
+`6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b`. Its sole new production native change
+precomputes the 256 material rule-kernel entries through the existing constexpr
+material definition and changes the kernel lookup in `update_cell`. The physical
+occupancy refusal still precedes that lookup. This delta changes no prepared,
+capture or Restore API, GDScript, cell layout, persistence format or observation
+owner. Its new prepared/persistence and legacy-material fixtures are separate
+programme evidence. No application port is needed for the frozen Q5 scope.
+
+Production Rapier, ObjectShard, PixelBoats, PixelTanks, PixelFlyers and Web scout
+retain the previously inspected heads in this final observation. These are
+bounded source reviews; they do not qualify a combined future application.

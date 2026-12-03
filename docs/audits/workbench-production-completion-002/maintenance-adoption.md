@@ -18,6 +18,7 @@ records the actual remote observations.
 | C: drift synchronization | Published `07afeb62` waits for native settlement and the ordinary Art retirement poll before original assertions | #881 at `7e958141` passed both source platforms and independently extracted Windows execution |
 | C: completed context feedback | `f85bca9d` replaces stale queued text with completed cell count or truthful refusal before returning the callback | Cumulative correction with a 54-check native witness; frozen #881 retains the explicitly documented presentation limitation |
 | Cumulative delivery | Explicit installed-package identity, complete A+B+C orchestration and compact ordinary launcher/package | Not required for independent component adoption |
+| Ordinary engineering-status boundary | `e6906ce0` identifies Test It as a separate engineering component when it is absent from this ordinary evaluator | No optional process is launched and no diagnostic observer is added |
 | Optional diagnostics | #849 numerical evidence and a separate frame-statistics successor | No diagnostic application code is imported |
 
 The [publication map](git-publication-map.json) preserves earlier local commit

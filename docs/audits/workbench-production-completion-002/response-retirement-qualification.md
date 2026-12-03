@@ -100,3 +100,12 @@ refusal. A later integration must port the narrow correction while preserving
 that programme's newer worker wait and admission changes. No #878 runtime or
 feature branch is imported here. Browser behavior, physical Windows input and
 display acceptance remain separate observations.
+
+## Completed paired platform evidence
+
+The corrected focused campaign [47024528355](https://github.com/techrote/cybersand/actions/runs/47024528355)
+passed both platforms with the exact registered negative control and repaired
+117-check result. The [paired qualification](response-retirement-paired-qualification.md)
+retains both failed first-attempt archives, both successful successor archives,
+original graphical actor outcomes and independent original-reader replay.
+Full independent B and cumulative installed qualification remain separate.
