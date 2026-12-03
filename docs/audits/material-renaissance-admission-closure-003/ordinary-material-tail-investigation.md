@@ -98,6 +98,94 @@ The modest four-worker 512 median improvement accompanies a worse tail, and the 
 
 The lead result is the fresh final-source **1.11289273209581 p99 ratio on AMD EPYC 7763**, preserving the historical failure and passing median floor. Periodic clearing cannot explain the affected no-wrap interval. The examined dispatch and phase evidence has not demonstrated a sufficient narrow correction on the originally adverse host. The tested helper extraction and packed dispatch value remain separate because neither establishes that resolution.
 
-Further selection needs a new explicit experiment registration, original adverse-host identity, the unchanged ordinary semantic windows and thresholds, complete counterbalanced observations, and corresponding exactness and botanical-preservation qualification. Unrelated favorable workloads, a new CPU model, instrumented timing, diagnostic throughput or a fresh source label do not substitute for those results. Any acceptance-contract change requires owner adjudication; this record makes no such change.
+### What the evidence establishes
+
+Both original 7763 campaigns show strict separation of all three per-repeat p50
+values: every candidate p50 exceeds every control p50. The historical and fresh
+median p50 increases are approximately 2.74% and 2.77%. The p99 populations differ
+more: historical separation is complete, while the fresh observations overlap.
+This supports investigating a small steady execution cost alongside variable
+tails. It does not identify cache misses, worker completion skew, synchronization
+or host contention as the cause.
+
+The instrumented Intel phase sample establishes zero botanical visits and zero
+epoch-clear cells in that sample, with approximately 96% of elapsed time in
+execution. It does not establish the corresponding AMD phase breakdown. The
+compiler observations establish code size, prologue reservations and argument
+placement. The adverse uninstrumented outcomes show that reducing one of those
+quantities is insufficient evidence of a tail correction. No accepted result
+isolates an AMD instruction-cache, allocation or worker-scheduling mechanism.
+
+### Next comparison prerequisites
+
+A successor should begin with a narrow attribution experiment on the original
+adverse condition. Separate any development-only dispatch/kernel or worker-finish
+observations from uninstrumented production timing; retain the instrumented
+source and observer identities. If hardware counters or detailed scheduling
+observations are unavailable, record that limit. Use the observed cost to justify
+the correction while preserving the single authoritative native kernel. The
+complete-path and miss-only botanical outlines already have recorded adverse
+preservation outcomes; repeating them without a new demonstrated mechanism adds
+no closure evidence.
+
+Register the following before observing a new candidate's timing:
+
+| Comparison input | Required identity or condition |
+| --- | --- |
+| Historical ordinary control | `2e8d81dd9510657e537e52a6e9e493e9576bf89c` |
+| Frozen #876 reference | `6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b` |
+| Current selected reference | `58186571629d0eba0cd9616b14b04b60921c77a5`; native implementation remains unchanged |
+| Corrective candidate | Exact immutable commit, tree, complete native/apparatus inputs and actual binary hashes |
+| Primary adverse platform | Actual AMD EPYC 7763, Linux, four logical processors; record observed host image, affinity and contention |
+| Production build | Original GCC 13 recipe: `g++-13 -std=c++20 -O2 -pthread`; identical remaining build inputs/flags for all roles, with the actual compiler version recorded |
+| Scientific interval | Original `active_liquids`, 512×512, seed 807, 32 warm-up ticks and 128 measured ticks |
+| Worker population | Four requested and four participating workers; retain all worker observations |
+| Work/state checks | Original setup/final tuples; 7,571,256 visited cells, 4,404,848 moved cells, 8,192 scheduled cores and water quantity 7,050,240 per repeat; no measured epoch rollover |
+| Observation policy | A bounded repeat count and counterbalanced source order fixed before execution, retaining every supported and unsupported host receipt, process, interval and adverse sample |
+
+Keep 512/one-worker and 1024/four-worker observations separately identifiable:
+the dispatch-value experiment demonstrates that those sensitivities can move in
+opposite directions. The original complete matrix remains the admission
+population. A targeted subset cannot replace it. Both exhausted/completed host
+allocation protocols remain closed; this handover does not launch or reopen one.
+
+### Selection and refusal criteria
+
+- A complete original adverse-host comparison must satisfy the unchanged
+  **candidate/control p99 ratio ≤1.10**, calculated as the original ratio of
+  medians of per-repeat p99 values. The applicable original median-throughput
+  retention floor remains **≥0.95**. Keep p50, p95, p99, worst ticks, per-repeat
+  throughput, work, worker counts, epoch observations and memory visible; do not
+  pool unrelated groups or discard outliers.
+- Any tuple/work difference, changed semantic interval, incomplete required
+  window or mismatched source/build identity invalidates that comparison. A
+  different CPU model, instrumented timing, or a run where the unchanged reference
+  does not reproduce the adverse condition is supplementary evidence; it cannot
+  establish the correction by itself. A better median with a worse p99 does not
+  satisfy the tail requirement.
+- Targeted timing can nominate a candidate only. Principal selection requires
+  the corresponding three-oracle exactness and worker population, applicable
+  cache-disabled/allocation-refusal/invalidation tests, sanitizer and Windows
+  MSVC execution, and retained catalogue/persistence contracts. Preserve zero
+  botanical certificate payload in ordinary non-botanical chunks, demand
+  allocation, literal fallback, temporal hazards and same-job mutation vetoes.
+- Compare active growth, non-wrap mature rest and damage response against the
+  unchanged selected source and the registered botanical control
+  `867b31fcb3bee9a7b092e74641e30053fe1bb27a`, retaining the original extents,
+  semantic windows and budgets. A substantial botanical or memory regression
+  refuses automatic adoption even if the ordinary tail improves. Do not invent
+  a new botanical tolerance after seeing results; document any proposed tradeoff
+  for explicit review. The incomplete largest one/two-worker control windows and
+  original early-cut failure retain their separate dispositions.
+- After a correction is selected, freeze its final cumulative source and rerun
+  the complete original ordinary matrix and applicable final-source gates.
+  Source-bound runtime publication still requires all applicable admission
+  requirements; neither this engineering plan nor a favorable subset authorizes
+  it. Keep a candidate separate if the original tail cannot be confidently
+  resolved.
+
+**No tested corrective native candidate is adopted.** The selected demand-allocated
+architecture remains unchanged. Any acceptance-contract change requires owner
+adjudication; this record makes no such change.
 
 Maintain the principal Draft/HOLD disposition, preserve all historical and fresh records, and do not publish through an altered admission gate. Physical owner acceptance remains separate and incomplete.
