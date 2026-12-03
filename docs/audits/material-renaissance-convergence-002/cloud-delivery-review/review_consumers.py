@@ -144,8 +144,30 @@ def main():
             review.sha(candidate_directory/publication.custody.MANIFEST))
         with zipfile.ZipFile(archive) as zipped:
             bundle = json.loads(zipped.read('native-comparison/manifest.json'))
-        native = review.read_json(independent_directory / 'native-comparison/report.json')
+        native_path = independent_directory / 'native-comparison/report.json'
+        native = review.read_json(native_path)
         result['shipped_native_process_bindings'] = verify_shipped_native_bindings(independent, native, bundle)
+        # Preserve the independently recomputed measurements, not producer ratios.
+        reduced_native = publication.review.review(native_path, root, review.SOURCE)
+        native_review_path = output / 'native-comparison-independent-review.json'
+        review.write(native_review_path, reduced_native)
+        diagnostics_path = independent_directory / 'owner-diagnostics/diagnostics.json'
+        diagnostics = review.read_json(diagnostics_path)
+        result['shipped_native_performance'] = {
+            'independent_review_sha256': review.sha(native_review_path),
+            'hardware': reduced_native['hardware'],
+            'owner_diagnostics_sha256': review.sha(diagnostics_path),
+            'owner_hardware': diagnostics.get('hardware'),
+            'owner_hardware_query_error': diagnostics.get('hardware_query_error'),
+            'groups': [{**{key: group.get(key) for key in ('case', 'workers', 'qualified_comparison',
+                'equal_visited_work', 'all_tick_biological_scheduling_work_equal', 'speedups', 'damage_speedups')},
+                'runs': [{'role': run['role'], 'sequence': run['sequence'],
+                    'native_summary': run['result']['summary'],
+                    'observed_worker_distribution': run['observed_worker_distribution'],
+                    'phases': {phase: run['result'][phase] for phase in
+                        ('all', 'active', 'rest', 'rest_nonwrap', 'rest_epoch_wraps')}}
+                    for run in group['runs']]} for group in reduced_native['groups']],
+            'scope': 'Recomputed complete shipped one-worker quick ABBA on this hosted Windows machine only; not physical owner or complete registered performance admission.'}
         for report in (independent,relocated):
             review.require(report['archive_sha256']==sealed['archive_sha256'] and
                 report['package_manifest_sha256']==sealed['package_manifest_sha256'],
