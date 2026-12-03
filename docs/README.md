@@ -10,6 +10,12 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+## Cumulative native performance foundation
+
+[MAINLINE-CONVERGENCE-002 owner evaluation](operations/mainline-convergence-owner.md)
+documents Draft #878, the #815/#800 union, source-matched runtime and evaluator
+gates, and physical Workbench comparison routes. Owner acceptance remains pending.
+
 ## Production performance convergence — 2026-11-30
 
 [Draft PR #815](operations/production-convergence-closeout.md) implements the accepted Wave, polling, epoch and resident-World portfolio on accepted main. Exact-source qualification, source-matched runtimes and owner physical acceptance remain separate gates; no merge is authorized.

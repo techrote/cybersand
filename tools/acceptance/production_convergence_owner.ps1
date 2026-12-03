@@ -3,7 +3,10 @@
 param(
  [Parameter(Mandatory=$true)][string]$PackageRoot,
  [Parameter(Mandatory=$true)][string]$ExpectedSource,
- [switch]$HeadlessSmoke
+ [ValidateSet('PRODUCTION-CONVERGENCE-CLOSEOUT-001','MAINLINE-CONVERGENCE-002')]
+ [string]$ExpectedMission = 'PRODUCTION-CONVERGENCE-CLOSEOUT-001',
+ [switch]$HeadlessSmoke,
+ [switch]$GraphicalSmoke
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -12,7 +15,7 @@ $verifier = Join-Path $package 'tools/acceptance/gentek80_owner.ps1'
 & $verifier -Action VerifyPayload -PackagePath $package -ExpectedSource $ExpectedSource
 if (-not $?) { throw 'Sealed evaluator verification failed' }
 $manifest = Get-Content -LiteralPath (Join-Path $package 'candidate-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($manifest.mission -cne 'PRODUCTION-CONVERGENCE-CLOSEOUT-001' -or $manifest.owner_acceptance -cne 'HOLD') {
+if ($manifest.mission -cne $ExpectedMission -or $manifest.owner_acceptance -cne 'HOLD') {
  throw 'Unexpected evaluator mission or acceptance state'
 }
 $tag = $ExpectedSource.Substring(0,12) + '-' + $manifest.native_sha256.Substring(0,12)
@@ -55,6 +58,8 @@ $importResult = Invoke-Godot @('--headless','--audio-driver','Dummy','--path',$p
 if ($importResult -ne 0) { throw 'Private project import failed' }
 if ($HeadlessSmoke) {
  $result = Invoke-Godot @('--headless','--audio-driver','Dummy','--path',$project,'--quit-after','120','--','--workbench') (Join-Path $run 'application.log')
+} elseif ($GraphicalSmoke) {
+ $result = Invoke-Godot @('--rendering-method','gl_compatibility','--rendering-driver','opengl3_angle','--audio-driver','Dummy','--path',$project,'--quit-after','120','--','--workbench') (Join-Path $run 'application.log')
 } else {
  $result = Invoke-Godot @('--path',$project,'--','--workbench') (Join-Path $run 'application.log')
 }
