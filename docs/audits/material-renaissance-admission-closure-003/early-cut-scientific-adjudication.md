@@ -135,13 +135,21 @@ and bounded interpretation of erased-site occupancy are recorded in
 The existing `botanical-rested-cut-recovery-2048x1024` is a separate 49,152-tick
 workload, cutting before tick 32,768 after 24,474 consecutive resting ticks.
 It removed 2,670 living cells, showed a 691-tick active response, then returned
-to rest with zero erased-site regrowth. That result demonstrates damage response
-and subsequent rest; it does not demonstrate successful regeneration.
+to rest. Historical handover prose attributes zero regrowth to it, but its
+original timed apparatus emits no erased-site counter. That statement and its
+unresolved original raw attribution are preserved separately from direct
+measurements.
 
 Finite resource remains subject to locality, support, eligibility and paid
 repair laws. A nonzero global resource total does not prove that a particular
-erased site can be repaired. The predecessor's positive graphical recolonisation
-was fixture-specific and cannot supersede zero native regrowth here.
+erased site can be repaired. Graphical recolonisation remains fixture-specific.
+The separately preregistered [late-cut native observation](science/late-cut-functional/README.md)
+now measures the exact original 32,768-to-49,152 case at final `581865` and
+control `867b31f`, one/four workers: all four populations have 2,005 occupied
+erased sites at the endpoint, 2,064 observed arrivals and 59 subsequent tissue
+retirements. All original work/censuses and 72 literal pairs agree. This is
+local positional recovery, not restored forest biomass or a reconciled internal
+birth ledger. It does not satisfy the original early-cut maturity requirement.
 
 ## Proposed owner decision
 

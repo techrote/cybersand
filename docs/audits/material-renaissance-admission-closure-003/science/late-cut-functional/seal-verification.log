@@ -1,0 +1,15 @@
+{
+  "schema": "cybersand.material-closure-003.lossless-late-cut-raw-custody.v1",
+  "archive_bytes": 3730196,
+  "archive_sha256": "6996f25801d21a433b1c85a59f6aa9805ece7c8a49100171a14da095ca1b7ba9",
+  "archive_format": "POSIX tar in XZ, reassemble parts in listed order",
+  "raw_member_count": 363,
+  "raw_member_bytes": 25386025,
+  "every_archived_member_reread_and_byte_verified": true,
+  "original_report_sha256": "d561f767a416ca7ceee916b9f022d083946450a5266e6a5a44fb790d0af6661a",
+  "native_output_was_not_rewritten": true,
+  "native_processes": 4,
+  "principal_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "observer_source": "38289a6dd5bddd971526e8b1118c642f97b0b4ee",
+  "physical_owner_acceptance": false
+}

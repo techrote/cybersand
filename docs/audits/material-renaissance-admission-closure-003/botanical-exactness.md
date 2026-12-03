@@ -61,8 +61,13 @@ owns final integration and selection.
 ## Unsupported conclusions
 
 Zero frontier, inactive blocks, remaining global energy and wake events do not
-prove regrowth or recolonisation. The native rested-cut specimen's zero regrowth
-remains meaningful. Ordinary authored Save Setup/Reopen reconstructs the starting
+prove regrowth or recolonisation. The historical zero-regrowth statements remain
+preserved, with their original zero raw receipt still unattributed. The separate
+[final-source late-cut observer](science/late-cut-functional/README.md) directly
+measures 2,005 occupied erased coordinates in every source/worker population,
+72 literal pairs and 196,608 matching original work rows. It supports local
+positional recovery, not whole-forest regeneration or a complete birth ledger.
+Ordinary authored Save Setup/Reopen reconstructs the starting
 state and supported recorded edits; it does not establish exact live mature-World
 or Wave continuation. New native compilation and literal equality do not qualify
 WASM application execution, Godot graphical behavior, Windows runtime publication
