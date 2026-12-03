@@ -1,0 +1,14 @@
+{
+  "canonical_crlf_to_lf_equal": true,
+  "git_bytes": 9552,
+  "git_raw_sha256": "1195f51010a12ef91177b2f1c4de01e96265084a0c0ad1771db9520b9ae9d8ef",
+  "message": "Frozen dependency source changed: tools/ci/stage_windows_vc_runtime.ps1",
+  "path": "tools/ci/stage_windows_vc_runtime.ps1",
+  "reader_sha256": "72c2ba90b66bde19a7942299053966dc4a3d17d94eaf36d762c7bcd44fff9035",
+  "schema": "cybersand.material-closure.static-pe-reader-source-refusal.v1",
+  "scope": "Initial reader stopped before archive interpretation because it required raw working-tree equality for a supporting PowerShell policy. The retained source normalization contract already permits CRLF-to-LF for PowerShell text. No runtime execution or artifact pass resulted.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "reader-development-refusal",
+  "working_bytes": 9749,
+  "working_raw_sha256": "8b953e58bdd909a47c0f5ce9966c5843bfc0af2dc7b90436676d51c7062910d7"
+}
