@@ -333,9 +333,26 @@ def main() -> int:
     parser.add_argument("--seed-source", type=Path, required=True)
     parser.add_argument("--workspace-root", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--coff-reproducible", action="store_true",
+                        help="Separate Windows-only experiment; add the registered object reproducibility option")
+    parser.add_argument("--coff-toolchain-archive", type=Path)
     args = parser.parse_args()
+    if args.coff_reproducible and (args.target != "windows" or args.coff_toolchain_archive is None):
+        parser.error("The COFF experiment requires target windows and its original pinned toolchain archive")
+    if args.coff_toolchain_archive is not None and not args.coff_reproducible:
+        parser.error("A COFF toolchain archive is applicable only to the separate COFF experiment")
+    args.workspace_root = args.workspace_root.resolve()
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=False)
+
+    def current_configuration():
+        result = configuration(args.target, args.expected_source)
+        if args.coff_reproducible:
+            import godot_cpp_coff_experiment as coff
+            result["coff_reproducible"] = coff.registration(
+                args.expected_source, output, args.workspace_root, args.coff_toolchain_archive)
+        return result
+
     record = {"schema": "ci-renaissance-godot-cpp-abba-v1", "status": "incomplete", "complete": False,
               "target": args.target, "started_utc": datetime.now(timezone.utc).isoformat(), "order": list(ORDER),
               "source": args.expected_source, "run_id": os.environ.get("GITHUB_RUN_ID"),
@@ -346,7 +363,7 @@ def main() -> int:
     pair.write(output / "comparison.json", record)
     try:
         record["preflight"] = preflight()
-        baseline = configuration(args.target, args.expected_source)
+        baseline = current_configuration()
         seed_source = pair.tracked_source(args.seed_source)
         if seed_source != {"commit": pair.PIN, "tree": PIN_TREE, "tracked_status": ""}:
             raise ValueError("Seed source must be the exact clean pinned godot-cpp source")
@@ -360,15 +377,23 @@ def main() -> int:
             arm.mkdir()
             source_root = args.workspace_root / f"{index}-jobs{jobs}"
             preparation = prepare_source(args.seed_source, source_root, arm / "source-preparation.log")
-            before = configuration(args.target, args.expected_source)
+            before = current_configuration()
             if before != baseline:
                 raise ValueError("Configuration changed before a registered arm")
+            command = ["bash", str(ROOT / "tools/build_pinned_godot_cpp.sh"), args.target]
+            coff_plan = None
+            if args.coff_reproducible:
+                import godot_cpp_coff_experiment as coff
+                command, coff_plan = coff.prepare(source_root, arm, index, jobs, baseline)
             sampler = pair.MemorySamples(arm / "memory-samples.jsonl")
             usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
             sampler.thread.start()
             try:
-                with pair.environment({"GODOT_CPP_ROOT": str(source_root), "SCONS_JOBS": str(jobs)}):
-                    receipt = run_timed_command.run(["bash", str(ROOT / "tools/build_pinned_godot_cpp.sh"), args.target],
+                environment = {"GODOT_CPP_ROOT": str(source_root), "SCONS_JOBS": str(jobs)}
+                if args.coff_reproducible:
+                    environment.update(LC_ALL="C", TZ="UTC", SOURCE_DATE_EPOCH="0")
+                with pair.environment(environment):
+                    receipt = run_timed_command.run(command,
                         timeout_seconds=execution_policy.watchdog_seconds("native_compile_seconds"),
                         label=f"godot-cpp-{args.target}-{index}-jobs{jobs}", output_dir=arm / "execution", root=ROOT)
             finally:
@@ -376,12 +401,14 @@ def main() -> int:
                 sampler.thread.join(timeout=10)
             usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
             row = {"index": index, "jobs": jobs, "preparation": preparation, "before": before,
-                   "after": configuration(args.target, args.expected_source), "receipt": receipt,
+                   "after": current_configuration(), "receipt": receipt,
                    "source_after": pair.tracked_source(source_root), "memory": sampler.summary(),
                    "execution_log_verified": receipt.get("log_sha256") == pair.digest(arm / "execution/command.log"),
                    "user_cpu_seconds": usage_after.ru_utime - usage_before.ru_utime,
                    "system_cpu_seconds": usage_after.ru_stime - usage_before.ru_stime,
                    "cpu_scope": "waited child processes including descendants; apparatus queries may contribute"}
+            if args.coff_reproducible:
+                row["coff_plan"] = coff_plan
             record["arms"].append(row)
             pair.write(output / "comparison.json", record)
             if receipt["status"] == "passed":
@@ -390,6 +417,8 @@ def main() -> int:
             if receipt["status"] != "passed":
                 break
         record.update(adjudicate(record["arms"], baseline))
+        if args.coff_reproducible:
+            record.update(coff.adjudicate(record, output))
         if record["complete"]:
             two = sum(arm["receipt"]["elapsed_seconds"] for arm in record["arms"] if arm["jobs"] == 2)
             four = sum(arm["receipt"]["elapsed_seconds"] for arm in record["arms"] if arm["jobs"] == 4)
