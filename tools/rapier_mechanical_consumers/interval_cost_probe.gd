@@ -234,6 +234,14 @@ func run() -> void:
 		push_error("interval probe requires explicit JSON configuration and output")
 		quit(2)
 		return
+	# The Windows console executable is a launcher. Publish the actual engine
+	# identity before setup/timing; the external sampler verifies its parent,
+	# executable and lifetime before observing process memory.
+	if OS.get_name() == "Windows":
+		var target_file := FileAccess.open(str(config.output) + ".process-target.json", FileAccess.WRITE)
+		if target_file != null:
+			target_file.store_string(JSON.stringify({"pid":OS.get_process_id(), "executable":OS.get_executable_path()}))
+			target_file.close()
 	check(int(config.bodies) in [0, 1, 4, 16, 32, 64, 128, 256], "registered population")
 	check(int(config.segments) in [1, 2, 4, 8, 16] and int(config.workers) in [1, 2, 4, 6], "registered segment and native worker count")
 	check(config.phase in ["active", "sleeping"] and config.native_load in ["empty", "water"]

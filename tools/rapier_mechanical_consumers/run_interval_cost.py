@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import re
 import statistics
@@ -26,6 +27,7 @@ import run_coupled_matrix as matrix
 import run_owned_comparison as original
 import runtime_identity
 import process_memory_probe
+import windows_engine_memory
 
 PROBE = "tools/rapier_mechanical_consumers/interval_cost_probe.gd"
 MARKER = "MECHANICAL_INTERVAL_COST "
@@ -35,7 +37,7 @@ SEGMENT_COLUMNS = ["interval", "segment", "prepare_us", "advance_us", "solver_us
 DIAGNOSTICS = re.compile(r"^\s*(SCRIPT ERROR:|ERROR:|FATAL:|WARNING:)", re.M)
 
 
-def execute(engine, destination, directory, case, repeat):
+def execute(engine, destination, directory, case, repeat, memory_target=None):
     directory.mkdir(parents=True)
     config = dict(case, output=str(directory / "result.json"))
     matrix.write(directory / "config.json", config)
@@ -47,19 +49,27 @@ def execute(engine, destination, directory, case, repeat):
     started = time.monotonic()
     with (directory / "stdout.txt").open("wb") as out, (directory / "stderr.txt").open("wb") as err:
         process = subprocess.Popen(command, cwd=directory, stdout=out, stderr=err)
-        while process.poll() is None:
-            for key, value in process_memory_probe.sample(process.pid).items():
-                row["memory"][key] = max(value, row["memory"].get(key, 0))
-            if time.monotonic() - started > 180:
-                row["timed_out"] = True
-                process.kill()
-                break
-            time.sleep(0.02)
-        row["returncode"] = process.wait(timeout=20)
+        sampler = windows_engine_memory.EngineSampler(process.pid, memory_target,
+            directory / "result.json.process-target.json") if os.name == "nt" else None
+        try:
+            while process.poll() is None:
+                sample = sampler.sample() if sampler is not None else process_memory_probe.sample(process.pid)
+                for key, value in sample.items():
+                    row["memory"][key] = max(value, row["memory"].get(key, 0))
+                if time.monotonic() - started > 180:
+                    row["timed_out"] = True
+                    process.kill()
+                    break
+                time.sleep(0.02)
+            row["returncode"] = process.wait(timeout=20)
+        finally:
+            if sampler is not None:
+                row["memory_subject"] = dict(sampler.proof)
+                sampler.close()
     row["elapsed_seconds"] = time.monotonic() - started
     row["memory_available"] = bool(row["memory"])
     if not row["memory_available"]:
-        row["memory_unavailable_reason"] = "No successful process-memory sample; platform/API/access unavailable or process already exited"
+        row["memory_unavailable_reason"] = row.get("memory_subject", {}).get("unavailable_reason", "No successful process-memory sample; platform/API/access unavailable or process already exited")
     row["natural_completion"] = row["returncode"] in (0, 1) and not row.get("timed_out", False)
     stdout = (directory / "stdout.txt").read_text(errors="replace")
     stderr = (directory / "stderr.txt").read_text(errors="replace")
@@ -162,10 +172,13 @@ def main():
     apparatus = matrix.apparatus_identity(ROOT)
     for relative in (PROBE, Path(__file__).relative_to(ROOT).as_posix(), "tools/rapier_production/run_owned_comparison.py",
                      "tools/rapier_mechanical_consumers/runtime_identity.py",
-                     "tools/rapier_mechanical_consumers/process_memory_probe.py"):
+                     "tools/rapier_mechanical_consumers/process_memory_probe.py",
+                     "tools/rapier_mechanical_consumers/windows_engine_memory.py",
+                     "third_party/workbench-godot.lock.json"):
         raw = (ROOT / relative).read_bytes()
         admission.require(raw == admission.blob(ROOT, args.source, relative), "Uncommitted interval apparatus")
         apparatus["source_sha256"][relative] = admission.sha(raw)
+    memory_target = windows_engine_memory.official_target(engine, ROOT / "third_party/workbench-godot.lock.json") if os.name == "nt" else None
     profiles = [{"id": "%s_%d_segments_%d_workers_%d" % (phase, count, segments, workers), "bodies": count,
                  "segments": segments, "workers": workers, "phase": phase, "drive": "velocity", "native_load": args.native_load,
                  "warmup": args.warmup, "steps": args.steps}
@@ -198,7 +211,7 @@ def main():
             for control in ("drop_velocity", "skip_final_segment", "exclude_complete_cost", "timed_native_delay"):
                 case = dict(profiles[0], id="control_" + control, bodies=1, segments=4, workers=1,
                             phase="active", warmup=0, steps=12, control=control)
-                row, result = execute(engine, destination, output / case["id"], case, 0)
+                row, result = execute(engine, destination, output / case["id"], case, 0, memory_target)
                 refusal, costs = "", None
                 try:
                     costs = inspect_result(result)
@@ -223,7 +236,7 @@ def main():
                 for segments in (1, 2, 4, 8, 16):
                     case = dict(profiles[0], id="numerical_%s_%d" % (drive, segments), bodies=1, workers=1,
                                 segments=segments, drive=drive, phase="active", warmup=0, steps=12)
-                    row, result = execute(engine, destination, output / case["id"], case, 0)
+                    row, result = execute(engine, destination, output / case["id"], case, 0, memory_target)
                     row["measurements"] = inspect_result(result)
                     report["numerical_rows"].append(row)
                     matrix.write(summary, report)
@@ -232,7 +245,7 @@ def main():
                 for profile in profiles if repeat % 2 == 0 else reversed(profiles):
                     admission.require(time.monotonic() < deadline, "Interval population campaign exhausted its wall budget")
                     directory = output / ("attempt-%02d" % repeat) / profile["id"]
-                    row, result = execute(engine, destination, directory, profile, repeat)
+                    row, result = execute(engine, destination, directory, profile, repeat, memory_target)
                     row["measurements"] = inspect_result(result)
                     report["rows"].append(row)
                     matrix.write(summary, report)
