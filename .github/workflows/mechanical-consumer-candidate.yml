@@ -96,6 +96,7 @@ jobs:
       - name: Prepare ordinary documentation companions for candidate execution
         run: python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
       - name: Verify process memory sampling and handle lifetime on this host
+        id: process_memory
         run: python -m unittest discover -s tools/rapier_mechanical_consumers -p 'test_process_memory*.py'
       - name: Fetch exact original backend and native archives
         id: candidates
@@ -268,6 +269,7 @@ jobs:
       - name: Prepare ordinary documentation companions for candidate execution
         run: python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
       - name: Verify process memory sampling and handle lifetime on this host
+        id: process_memory
         run: python -m unittest discover -s tools/rapier_mechanical_consumers -p 'test_process_memory*.py'
       - name: Fetch exact original backend and native archives
         id: candidates
@@ -371,7 +373,7 @@ jobs:
         run: ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output build/rapier-production-app/dependencies
       - name: Assemble and execute the exact-source portable Windows evaluator
         id: package
-        if: always() && steps.application.outcome == 'success' && steps.cold_direct.outcome == 'success' && steps.cold_owned.outcome == 'success' && steps.dependencies.outcome == 'success' && steps.donor_replay.outcome == 'success' && steps.intervals.outcome == 'success' && steps.ordinary_comparison.outcome == 'success' && steps.ordinary_readback.outcome == 'success' && steps.graphical.outcome == 'success'
+        if: always() && steps.process_memory.outcome == 'success' && steps.application.outcome == 'success' && steps.cold_direct.outcome == 'success' && steps.cold_owned.outcome == 'success' && steps.dependencies.outcome == 'success' && steps.donor_replay.outcome == 'success' && steps.intervals.outcome == 'success' && steps.ordinary_comparison.outcome == 'success' && steps.ordinary_readback.outcome == 'success' && steps.graphical.outcome == 'success'
         run: |
           set -euo pipefail
           python tools/rapier_production/package_evaluator.py --godot-archive "$RUNNER_TEMP/godot.zip" \
