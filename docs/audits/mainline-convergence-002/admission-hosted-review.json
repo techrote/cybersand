@@ -1,0 +1,369 @@
+{
+  "schema": "mainline-admission-hosted-review/v1",
+  "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f",
+  "reviewed_utc": "2026-12-03T01:36:33Z",
+  "publisher_run": 47003623266,
+  "full_godot_run": 47003623589,
+  "physical_owner_acceptance": false,
+  "scope": "independent selected actual case receipts; not aggregate qualification",
+  "cases": [
+    {
+      "name": "prepared_admission_diagnostics",
+      "publisher": {
+        "linux": {
+          "job": 143908974638,
+          "checks": 189,
+          "failures": 0,
+          "status": "passed"
+        },
+        "windows": {
+          "job": 143910596050,
+          "checks": 194,
+          "failures": 0,
+          "status": "passed"
+        }
+      },
+      "full": {
+        "linux": {
+          "shard": 34,
+          "job": 143910269389,
+          "checks": 190,
+          "status": "passed"
+        },
+        "windows": {
+          "shard": 3,
+          "job": 143909394679,
+          "checks": 193,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "name": "native_runtime_file_observation",
+      "publisher": {
+        "linux": {
+          "job": 143908974656,
+          "checks": 215,
+          "failures": 0,
+          "status": "passed"
+        },
+        "windows": {
+          "job": 143910595875,
+          "checks": 215,
+          "failures": 0,
+          "status": "passed"
+        }
+      },
+      "full": {
+        "linux": {
+          "shard": 6,
+          "job": 143910265306,
+          "checks": null,
+          "status": "still_running_no_completion_claim"
+        },
+        "windows": {
+          "shard": 9,
+          "job": 143909394651,
+          "checks": 215,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "name": "native_sha256_paths",
+      "publisher": {
+        "linux": {
+          "job": 143908974590,
+          "checks": 75,
+          "failures": 0,
+          "status": "passed"
+        },
+        "windows": {
+          "job": 143910595909,
+          "checks": 75,
+          "failures": 0,
+          "status": "passed"
+        }
+      },
+      "full": {
+        "linux": {
+          "shard": 9,
+          "job": 143910265202,
+          "checks": 75,
+          "status": "passed"
+        },
+        "windows": {
+          "shard": 16,
+          "job": 143909394600,
+          "checks": null,
+          "status": "still_running_no_completion_claim"
+        }
+      }
+    },
+    {
+      "name": "workbench_rectangles_memo",
+      "publisher": {
+        "linux": {
+          "job": 143908974593,
+          "checks": 22,
+          "failures": 0,
+          "status": "passed"
+        },
+        "windows": {
+          "job": 143910595946,
+          "checks": 22,
+          "failures": 0,
+          "status": "passed"
+        }
+      },
+      "full": {
+        "linux": {
+          "shard": 5,
+          "job": 143910265195,
+          "checks": 22,
+          "status": "passed"
+        },
+        "windows": {
+          "shard": 6,
+          "job": 143909394658,
+          "checks": 22,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "name": "liquid_physical_transaction",
+      "publisher": {
+        "linux": {
+          "job": 143908974656,
+          "checks": 119,
+          "failures": 0,
+          "status": "passed"
+        },
+        "windows": {
+          "job": 143910595875,
+          "checks": 119,
+          "failures": 0,
+          "status": "passed"
+        }
+      },
+      "full": {
+        "linux": {
+          "shard": 27,
+          "job": 143910268268,
+          "checks": 119,
+          "status": "passed"
+        },
+        "windows": {
+          "shard": 21,
+          "job": 143909396865,
+          "checks": 119,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "name": "hard_surface_incremental_packet",
+      "publisher": {
+        "linux": {
+          "job": 143908974638,
+          "checks": 477,
+          "failures": 0,
+          "status": "passed"
+        },
+        "windows": {
+          "job": 143910596050,
+          "checks": 477,
+          "failures": 0,
+          "status": "passed"
+        }
+      },
+      "full": {
+        "linux": {
+          "shard": 10,
+          "job": 143910265527,
+          "checks": 477,
+          "status": "passed"
+        },
+        "windows": {
+          "shard": 12,
+          "job": 143909394641,
+          "checks": 477,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "name": "lcb_inertial_adapter",
+      "publisher": {
+        "linux": {
+          "job": 143908974590,
+          "checks": 10192,
+          "failures": 0,
+          "status": "passed"
+        },
+        "windows": {
+          "job": 143910595909,
+          "checks": 10192,
+          "failures": 0,
+          "status": "passed"
+        }
+      },
+      "full": {
+        "linux": {
+          "shard": 12,
+          "job": 143910265223,
+          "checks": 10192,
+          "status": "passed"
+        },
+        "windows": {
+          "shard": 14,
+          "job": 143909394667,
+          "checks": 10192,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "name": "lcb_pressure_reference",
+      "publisher": {
+        "linux": {
+          "job": 143908974593,
+          "checks": 1934,
+          "failures": 0,
+          "status": "passed"
+        },
+        "windows": {
+          "job": 143910595946,
+          "checks": 1934,
+          "failures": 0,
+          "status": "passed"
+        }
+      },
+      "full": {
+        "linux": {
+          "shard": 18,
+          "job": 143910266840,
+          "checks": 1934,
+          "status": "passed"
+        },
+        "windows": {
+          "shard": 18,
+          "job": 143909396706,
+          "checks": 1934,
+          "status": "passed"
+        }
+      }
+    }
+  ],
+  "actual_native_guard_cases": [
+    {
+      "name": "liquid_level_preparation",
+      "linux": {
+        "job": 143910267331,
+        "checks": 493,
+        "failures": 0
+      },
+      "windows": {
+        "job": 143909397298,
+        "checks": 493,
+        "failures": 0
+      },
+      "sections": [
+        "legacy_preservation",
+        "mixed_workers",
+        "normalization",
+        "refusals_atomicity",
+        "thermal_payload",
+        "token_fences"
+      ]
+    },
+    {
+      "name": "liquid_prepared_host",
+      "linux": {
+        "job": 143910269214,
+        "checks": 72,
+        "failures": 0
+      },
+      "windows": {
+        "job": 143909398706,
+        "checks": 72,
+        "failures": 0
+      }
+    }
+  ],
+  "required_sections": {
+    "lcb_inertial_adapter": [
+      "cyps_continuation",
+      "default_preservation",
+      "instance_readback",
+      "mixed_workers",
+      "oracle_parameters",
+      "radius_transaction"
+    ],
+    "lcb_pressure_reference": [
+      "default_goldens",
+      "empty_only_gas",
+      "gas_identity",
+      "gas_merge_split",
+      "native_dispatch",
+      "no_fallback",
+      "physical_state_hash",
+      "quantity_ledger",
+      "refusal_isolation",
+      "save_roundtrip",
+      "vent_reseal",
+      "worker_parity"
+    ]
+  },
+  "sha256": {
+    "publisher_linux_and_windows": "x86_sha_extensions accelerated_and_portable",
+    "lengths": 37,
+    "wasm_execution_claimed": false
+  },
+  "pending_full_shard_inventories": {
+    "windows16": [
+      "test_liquid_synchronous_water_reference_body",
+      "test_architectural_generator",
+      "test_art_collaboration_authority",
+      "test_art_response_preparation",
+      "test_deepworks_reactions",
+      "test_liquid_host_evidence",
+      "test_material_lab_readability",
+      "test_native_sha256_paths",
+      "test_persistent_area_writeback",
+      "test_play_comp001_existing_host_spike",
+      "test_play_life005_failure_recovery",
+      "test_play_wait001_acrobat",
+      "test_script_hotpath_native_fill",
+      "test_usables",
+      "test_workbench_engine_lab",
+      "test_workbench_native_rendezvous_integration"
+    ],
+    "linux6": [
+      "test_material_appearance_lut",
+      "test_explore001_dialog_native_render",
+      "test_liquid_host_evidence",
+      "test_material_lab_ui",
+      "test_native_runtime_file_observation",
+      "test_persistent_area_writeback",
+      "test_play_comp002_five_rig_course",
+      "test_play_life009_acrobat",
+      "test_play_ui007_trialsbike_render",
+      "test_script_hotpath_native_fill",
+      "test_usable_session",
+      "test_workbench_desktop_interest",
+      "test_workbench_native_rendezvous",
+      "test_workbench_reservoir_lab",
+      "test_workbench_strata_layers",
+      "test_world_design_pack_adapter"
+    ]
+  },
+  "limitations": [
+    "prepared_admission_diagnostics injected commit refusal stops before native guard",
+    "rectangle memo witness is authored-start memoization, not complete live Restore",
+    "runtime file observation retains mapped_module_binding=unverified",
+    "complete full application qualification and physical owner acceptance remain separate"
+  ]
+}
