@@ -1,0 +1,339 @@
+{
+  "files": [
+    {
+      "bytes": 6073,
+      "path": "execute_megatransect.py",
+      "payload": "payloads/835d8e2ac02397cbe4164a1c8edae316ddb0653922be677b6af496df153f5b1f",
+      "sha256": "835d8e2ac02397cbe4164a1c8edae316ddb0653922be677b6af496df153f5b1f"
+    },
+    {
+      "bytes": 9684,
+      "path": "megatransect-renewal/apparatus.cpp",
+      "payload": "payloads/f7a909050ffd6ffa196b1eff475cd8093b4d5a80a9816eccab419813e59ec38e",
+      "sha256": "f7a909050ffd6ffa196b1eff475cd8093b4d5a80a9816eccab419813e59ec38e"
+    },
+    {
+      "bytes": 2123,
+      "path": "megatransect-renewal/authored.rects",
+      "payload": "payloads/e963036df2f5445f87f2ede6534aaf84223465d2bab06dc9dabb394d257af5f9",
+      "sha256": "e963036df2f5445f87f2ede6534aaf84223465d2bab06dc9dabb394d257af5f9"
+    },
+    {
+      "bytes": 0,
+      "path": "megatransect-renewal/candidate-link.log",
+      "payload": "payloads/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 22123,
+      "path": "megatransect-renewal/candidate.log",
+      "payload": "payloads/bb9d00279a561efd2eeeac498f924b3e1311c07c4f8d482e698b3f2c8d22df48",
+      "sha256": "bb9d00279a561efd2eeeac498f924b3e1311c07c4f8d482e698b3f2c8d22df48"
+    },
+    {
+      "bytes": 5505,
+      "path": "megatransect-renewal/candidate/snapshot-inventory.json",
+      "payload": "payloads/fb5a00d495ec0a08af23678a366f5610e681ffda20b468cfc8d56ca36e1f6b4d",
+      "sha256": "fb5a00d495ec0a08af23678a366f5610e681ffda20b468cfc8d56ca36e1f6b4d"
+    },
+    {
+      "bytes": 87180,
+      "path": "megatransect-renewal/candidate/tick-000000.cells.gz",
+      "payload": "payloads/de8a589e950928bbdea5022a7c58b92ee8c48ef722db3631707ed4be9dddf889",
+      "sha256": "de8a589e950928bbdea5022a7c58b92ee8c48ef722db3631707ed4be9dddf889"
+    },
+    {
+      "bytes": 75624,
+      "path": "megatransect-renewal/candidate/tick-000000.cyps.gz",
+      "payload": "payloads/572d87249f2cb67d9124213b4a71a77106fcf4c8962714eeb8815dea1c4d8cc9",
+      "sha256": "572d87249f2cb67d9124213b4a71a77106fcf4c8962714eeb8815dea1c4d8cc9"
+    },
+    {
+      "bytes": 34972,
+      "path": "megatransect-renewal/candidate/tick-000000.ppm.gz",
+      "payload": "payloads/309864721597bb965293c8d028605363a0926224f64e1c5d88394a655e743dbd",
+      "sha256": "309864721597bb965293c8d028605363a0926224f64e1c5d88394a655e743dbd"
+    },
+    {
+      "bytes": 496724,
+      "path": "megatransect-renewal/candidate/tick-1024.cells.gz",
+      "payload": "payloads/33fc5436c1a618ac162544de3e5237d47a571eea6f95b07910c6f330869a1a7c",
+      "sha256": "33fc5436c1a618ac162544de3e5237d47a571eea6f95b07910c6f330869a1a7c"
+    },
+    {
+      "bytes": 405411,
+      "path": "megatransect-renewal/candidate/tick-1024.cyps.gz",
+      "payload": "payloads/6ce322a8dc74b8ec70e6391b218180061fe56a160ee3f14919b25391ab4173e8",
+      "sha256": "6ce322a8dc74b8ec70e6391b218180061fe56a160ee3f14919b25391ab4173e8"
+    },
+    {
+      "bytes": 450609,
+      "path": "megatransect-renewal/candidate/tick-1024.ppm.gz",
+      "payload": "payloads/a365a7406ada3dd99a78b155e0dabebd39f9e6f722dad1a9ca25b72ce7cbce93",
+      "sha256": "a365a7406ada3dd99a78b155e0dabebd39f9e6f722dad1a9ca25b72ce7cbce93"
+    },
+    {
+      "bytes": 885006,
+      "path": "megatransect-renewal/candidate/tick-16384.cells.gz",
+      "payload": "payloads/ff3b0a0d2c5e6c012f5bf9d860bf3e9940e68b9ae841ee7480bbee28fe08483c",
+      "sha256": "ff3b0a0d2c5e6c012f5bf9d860bf3e9940e68b9ae841ee7480bbee28fe08483c"
+    },
+    {
+      "bytes": 641680,
+      "path": "megatransect-renewal/candidate/tick-16384.cyps.gz",
+      "payload": "payloads/d14631e3cbcfc3ab89d380777a4e58af78f1d2e21aca8f9a500ac43a045811c4",
+      "sha256": "d14631e3cbcfc3ab89d380777a4e58af78f1d2e21aca8f9a500ac43a045811c4"
+    },
+    {
+      "bytes": 826467,
+      "path": "megatransect-renewal/candidate/tick-16384.ppm.gz",
+      "payload": "payloads/56a20667b330cbc9271fbee1923670cb8b60f5153fada526163daffcf43c26c9",
+      "sha256": "56a20667b330cbc9271fbee1923670cb8b60f5153fada526163daffcf43c26c9"
+    },
+    {
+      "bytes": 333253,
+      "path": "megatransect-renewal/candidate/tick-256.cells.gz",
+      "payload": "payloads/9b3477859a11579f29e6a98016cc3cadba6851b954eaf6c2fb6901e06882064a",
+      "sha256": "9b3477859a11579f29e6a98016cc3cadba6851b954eaf6c2fb6901e06882064a"
+    },
+    {
+      "bytes": 289970,
+      "path": "megatransect-renewal/candidate/tick-256.cyps.gz",
+      "payload": "payloads/1df9b8e6a0b20b00f0428ad6043711b658124fcc975fb3074c3feabdbe6e3b18",
+      "sha256": "1df9b8e6a0b20b00f0428ad6043711b658124fcc975fb3074c3feabdbe6e3b18"
+    },
+    {
+      "bytes": 281889,
+      "path": "megatransect-renewal/candidate/tick-256.ppm.gz",
+      "payload": "payloads/d8771b717e687bed689fb199ec33b251762b9745f1859035bcd3662bd2920272",
+      "sha256": "d8771b717e687bed689fb199ec33b251762b9745f1859035bcd3662bd2920272"
+    },
+    {
+      "bytes": 694732,
+      "path": "megatransect-renewal/candidate/tick-4096.cells.gz",
+      "payload": "payloads/b867bd16e66078fde3a2cec5fe142a3ced7c59a37c40407acbd4baec372e89f7",
+      "sha256": "b867bd16e66078fde3a2cec5fe142a3ced7c59a37c40407acbd4baec372e89f7"
+    },
+    {
+      "bytes": 524649,
+      "path": "megatransect-renewal/candidate/tick-4096.cyps.gz",
+      "payload": "payloads/98707a13ea6c977fb42cd97c73c4f83c7e85c83e065bf7824581f9c490996e79",
+      "sha256": "98707a13ea6c977fb42cd97c73c4f83c7e85c83e065bf7824581f9c490996e79"
+    },
+    {
+      "bytes": 646270,
+      "path": "megatransect-renewal/candidate/tick-4096.ppm.gz",
+      "payload": "payloads/873968029eb77436618654a29f211547d413fc14ee25f9dd2ca44a7ee57633f8",
+      "sha256": "873968029eb77436618654a29f211547d413fc14ee25f9dd2ca44a7ee57633f8"
+    },
+    {
+      "bytes": 209793,
+      "path": "megatransect-renewal/candidate/tick-64.cells.gz",
+      "payload": "payloads/fcd5edf529187ab5b53be6694267412ac465deff8daf3c7f341112a6c178b466",
+      "sha256": "fcd5edf529187ab5b53be6694267412ac465deff8daf3c7f341112a6c178b466"
+    },
+    {
+      "bytes": 256412,
+      "path": "megatransect-renewal/candidate/tick-64.cyps.gz",
+      "payload": "payloads/18cb66631646cf81bf491ce12102e107728064de6cb30c5f33346a17d7e6b877",
+      "sha256": "18cb66631646cf81bf491ce12102e107728064de6cb30c5f33346a17d7e6b877"
+    },
+    {
+      "bytes": 153602,
+      "path": "megatransect-renewal/candidate/tick-64.ppm.gz",
+      "payload": "payloads/6de54bc69c1b3a071a598f03eab3e78a76e13aaa45eb47e56438e6b2cc0161ed",
+      "sha256": "6de54bc69c1b3a071a598f03eab3e78a76e13aaa45eb47e56438e6b2cc0161ed"
+    },
+    {
+      "bytes": 793354,
+      "path": "megatransect-renewal/candidate/tick-8192.cells.gz",
+      "payload": "payloads/2875a260be63216a37035a97978927f0c6d40439b9f4eb01e2478c69f6a8d9c7",
+      "sha256": "2875a260be63216a37035a97978927f0c6d40439b9f4eb01e2478c69f6a8d9c7"
+    },
+    {
+      "bytes": 583399,
+      "path": "megatransect-renewal/candidate/tick-8192.cyps.gz",
+      "payload": "payloads/0486988290deb429585b870b92f5359a80be0ad685498d9ac14640acaf7d9d3c",
+      "sha256": "0486988290deb429585b870b92f5359a80be0ad685498d9ac14640acaf7d9d3c"
+    },
+    {
+      "bytes": 740256,
+      "path": "megatransect-renewal/candidate/tick-8192.ppm.gz",
+      "payload": "payloads/dd6bd8990be7fe38847c613edc443f935b79fbac2471920db847748b09a31cdb",
+      "sha256": "dd6bd8990be7fe38847c613edc443f935b79fbac2471920db847748b09a31cdb"
+    },
+    {
+      "bytes": 0,
+      "path": "megatransect-renewal/control-link.log",
+      "payload": "payloads/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 22122,
+      "path": "megatransect-renewal/control.log",
+      "payload": "payloads/f3305118b0abd45b9a30cb4694eae3f936886c94d6c47d80d307984f734efe73",
+      "sha256": "f3305118b0abd45b9a30cb4694eae3f936886c94d6c47d80d307984f734efe73"
+    },
+    {
+      "bytes": 5505,
+      "path": "megatransect-renewal/control/snapshot-inventory.json",
+      "payload": "payloads/fb5a00d495ec0a08af23678a366f5610e681ffda20b468cfc8d56ca36e1f6b4d",
+      "sha256": "fb5a00d495ec0a08af23678a366f5610e681ffda20b468cfc8d56ca36e1f6b4d"
+    },
+    {
+      "bytes": 87180,
+      "path": "megatransect-renewal/control/tick-000000.cells.gz",
+      "payload": "payloads/de8a589e950928bbdea5022a7c58b92ee8c48ef722db3631707ed4be9dddf889",
+      "sha256": "de8a589e950928bbdea5022a7c58b92ee8c48ef722db3631707ed4be9dddf889"
+    },
+    {
+      "bytes": 75624,
+      "path": "megatransect-renewal/control/tick-000000.cyps.gz",
+      "payload": "payloads/572d87249f2cb67d9124213b4a71a77106fcf4c8962714eeb8815dea1c4d8cc9",
+      "sha256": "572d87249f2cb67d9124213b4a71a77106fcf4c8962714eeb8815dea1c4d8cc9"
+    },
+    {
+      "bytes": 34972,
+      "path": "megatransect-renewal/control/tick-000000.ppm.gz",
+      "payload": "payloads/309864721597bb965293c8d028605363a0926224f64e1c5d88394a655e743dbd",
+      "sha256": "309864721597bb965293c8d028605363a0926224f64e1c5d88394a655e743dbd"
+    },
+    {
+      "bytes": 496724,
+      "path": "megatransect-renewal/control/tick-1024.cells.gz",
+      "payload": "payloads/33fc5436c1a618ac162544de3e5237d47a571eea6f95b07910c6f330869a1a7c",
+      "sha256": "33fc5436c1a618ac162544de3e5237d47a571eea6f95b07910c6f330869a1a7c"
+    },
+    {
+      "bytes": 405411,
+      "path": "megatransect-renewal/control/tick-1024.cyps.gz",
+      "payload": "payloads/6ce322a8dc74b8ec70e6391b218180061fe56a160ee3f14919b25391ab4173e8",
+      "sha256": "6ce322a8dc74b8ec70e6391b218180061fe56a160ee3f14919b25391ab4173e8"
+    },
+    {
+      "bytes": 450609,
+      "path": "megatransect-renewal/control/tick-1024.ppm.gz",
+      "payload": "payloads/a365a7406ada3dd99a78b155e0dabebd39f9e6f722dad1a9ca25b72ce7cbce93",
+      "sha256": "a365a7406ada3dd99a78b155e0dabebd39f9e6f722dad1a9ca25b72ce7cbce93"
+    },
+    {
+      "bytes": 885006,
+      "path": "megatransect-renewal/control/tick-16384.cells.gz",
+      "payload": "payloads/ff3b0a0d2c5e6c012f5bf9d860bf3e9940e68b9ae841ee7480bbee28fe08483c",
+      "sha256": "ff3b0a0d2c5e6c012f5bf9d860bf3e9940e68b9ae841ee7480bbee28fe08483c"
+    },
+    {
+      "bytes": 641680,
+      "path": "megatransect-renewal/control/tick-16384.cyps.gz",
+      "payload": "payloads/d14631e3cbcfc3ab89d380777a4e58af78f1d2e21aca8f9a500ac43a045811c4",
+      "sha256": "d14631e3cbcfc3ab89d380777a4e58af78f1d2e21aca8f9a500ac43a045811c4"
+    },
+    {
+      "bytes": 826467,
+      "path": "megatransect-renewal/control/tick-16384.ppm.gz",
+      "payload": "payloads/56a20667b330cbc9271fbee1923670cb8b60f5153fada526163daffcf43c26c9",
+      "sha256": "56a20667b330cbc9271fbee1923670cb8b60f5153fada526163daffcf43c26c9"
+    },
+    {
+      "bytes": 333253,
+      "path": "megatransect-renewal/control/tick-256.cells.gz",
+      "payload": "payloads/9b3477859a11579f29e6a98016cc3cadba6851b954eaf6c2fb6901e06882064a",
+      "sha256": "9b3477859a11579f29e6a98016cc3cadba6851b954eaf6c2fb6901e06882064a"
+    },
+    {
+      "bytes": 289970,
+      "path": "megatransect-renewal/control/tick-256.cyps.gz",
+      "payload": "payloads/1df9b8e6a0b20b00f0428ad6043711b658124fcc975fb3074c3feabdbe6e3b18",
+      "sha256": "1df9b8e6a0b20b00f0428ad6043711b658124fcc975fb3074c3feabdbe6e3b18"
+    },
+    {
+      "bytes": 281889,
+      "path": "megatransect-renewal/control/tick-256.ppm.gz",
+      "payload": "payloads/d8771b717e687bed689fb199ec33b251762b9745f1859035bcd3662bd2920272",
+      "sha256": "d8771b717e687bed689fb199ec33b251762b9745f1859035bcd3662bd2920272"
+    },
+    {
+      "bytes": 694732,
+      "path": "megatransect-renewal/control/tick-4096.cells.gz",
+      "payload": "payloads/b867bd16e66078fde3a2cec5fe142a3ced7c59a37c40407acbd4baec372e89f7",
+      "sha256": "b867bd16e66078fde3a2cec5fe142a3ced7c59a37c40407acbd4baec372e89f7"
+    },
+    {
+      "bytes": 524649,
+      "path": "megatransect-renewal/control/tick-4096.cyps.gz",
+      "payload": "payloads/98707a13ea6c977fb42cd97c73c4f83c7e85c83e065bf7824581f9c490996e79",
+      "sha256": "98707a13ea6c977fb42cd97c73c4f83c7e85c83e065bf7824581f9c490996e79"
+    },
+    {
+      "bytes": 646270,
+      "path": "megatransect-renewal/control/tick-4096.ppm.gz",
+      "payload": "payloads/873968029eb77436618654a29f211547d413fc14ee25f9dd2ca44a7ee57633f8",
+      "sha256": "873968029eb77436618654a29f211547d413fc14ee25f9dd2ca44a7ee57633f8"
+    },
+    {
+      "bytes": 209793,
+      "path": "megatransect-renewal/control/tick-64.cells.gz",
+      "payload": "payloads/fcd5edf529187ab5b53be6694267412ac465deff8daf3c7f341112a6c178b466",
+      "sha256": "fcd5edf529187ab5b53be6694267412ac465deff8daf3c7f341112a6c178b466"
+    },
+    {
+      "bytes": 256412,
+      "path": "megatransect-renewal/control/tick-64.cyps.gz",
+      "payload": "payloads/18cb66631646cf81bf491ce12102e107728064de6cb30c5f33346a17d7e6b877",
+      "sha256": "18cb66631646cf81bf491ce12102e107728064de6cb30c5f33346a17d7e6b877"
+    },
+    {
+      "bytes": 153602,
+      "path": "megatransect-renewal/control/tick-64.ppm.gz",
+      "payload": "payloads/6de54bc69c1b3a071a598f03eab3e78a76e13aaa45eb47e56438e6b2cc0161ed",
+      "sha256": "6de54bc69c1b3a071a598f03eab3e78a76e13aaa45eb47e56438e6b2cc0161ed"
+    },
+    {
+      "bytes": 793354,
+      "path": "megatransect-renewal/control/tick-8192.cells.gz",
+      "payload": "payloads/2875a260be63216a37035a97978927f0c6d40439b9f4eb01e2478c69f6a8d9c7",
+      "sha256": "2875a260be63216a37035a97978927f0c6d40439b9f4eb01e2478c69f6a8d9c7"
+    },
+    {
+      "bytes": 583399,
+      "path": "megatransect-renewal/control/tick-8192.cyps.gz",
+      "payload": "payloads/0486988290deb429585b870b92f5359a80be0ad685498d9ac14640acaf7d9d3c",
+      "sha256": "0486988290deb429585b870b92f5359a80be0ad685498d9ac14640acaf7d9d3c"
+    },
+    {
+      "bytes": 740256,
+      "path": "megatransect-renewal/control/tick-8192.ppm.gz",
+      "payload": "payloads/dd6bd8990be7fe38847c613edc443f935b79fbac2471920db847748b09a31cdb",
+      "sha256": "dd6bd8990be7fe38847c613edc443f935b79fbac2471920db847748b09a31cdb"
+    },
+    {
+      "bytes": 7444,
+      "path": "megatransect-renewal/original-gallery.cpp",
+      "payload": "payloads/aeae2135d8fd6846d7675c7b3733032e001ef6bfdcee695342b801f4dd1dda1f",
+      "sha256": "aeae2135d8fd6846d7675c7b3733032e001ef6bfdcee695342b801f4dd1dda1f"
+    },
+    {
+      "bytes": 30946,
+      "path": "megatransect-renewal/preparation.json",
+      "payload": "payloads/d2b92db68a888b4ccc223765943b66428d612c29fb369f5f28a9b3d868eb6a68",
+      "sha256": "d2b92db68a888b4ccc223765943b66428d612c29fb369f5f28a9b3d868eb6a68"
+    },
+    {
+      "bytes": 176272,
+      "path": "megatransect-renewal/report.json",
+      "payload": "payloads/62fca7953c9cba8c6e8451d14f03945508a075a125ad769eb69134fd15fee741",
+      "sha256": "62fca7953c9cba8c6e8451d14f03945508a075a125ad769eb69134fd15fee741"
+    },
+    {
+      "bytes": 4017,
+      "path": "prepare_megatransect.py",
+      "payload": "payloads/1c92ce074d591e2ffb2cd8e3df8b1820a681ac130936856d7a41e5969d10fa90",
+      "sha256": "1c92ce074d591e2ffb2cd8e3df8b1820a681ac130936856d7a41e5969d10fa90"
+    }
+  ],
+  "payloads": 32,
+  "reconstructed_bytes": 19114318,
+  "schema": "cybersand.exact-content-evidence.v1",
+  "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "unique_payload_bytes": 9697561
+}
