@@ -86,4 +86,72 @@ class NativeShippedBindingTests(unittest.TestCase):
                 consumer.verify_shipped_native_bindings(independent,native,bundle)
 
 
+class RecordedCanonicalPathTests(unittest.TestCase):
+    def fixture(self):
+        independent, native, bundle = NativeShippedBindingTests().fixture()
+        wrapper = PureWindowsPath(r'C:\Users\RUNNER~1\AppData\Local\Temp\CyberSand Independent Download nx8wdpuq\Fresh extraction with spaces')
+        canonical = PureWindowsPath(r'C:\Users\runneradmin\AppData\Local\Temp\CyberSand Independent Download nx8wdpuq\Fresh extraction with spaces')
+        engine = 'Godot_v4.7-stable_win64_console.exe'
+        independent['shipped_launcher']['process']['command'][0] = str(wrapper/'Open Workbench.cmd')
+        independent['processes']['native_comparison']['command'][0] = str(wrapper/'Compare native performance.cmd')
+        applications = {}
+        fields = {'legacy_botanical': 'legacy_execution_sha256', 'botanical': 'botanical_execution_sha256',
+            'mature_application': 'mature_application_sha256'}
+        for index, (kind, field) in enumerate(fields.items()):
+            digest = str(index+3)*64
+            independent[field] = digest
+            independent['processes'][kind] = {'command': ['wrapped-command', '--root', str(wrapper/'source'),
+                '--godot', str(wrapper/engine)]}
+            cases = [{'status': 'passed', 'exit_code': 0,
+                'command': [str(canonical/engine), '--path', str(canonical/'source'/'godot')]} for unused in range(2)]
+            applications[kind] = {'sha256': digest, 'receipt': {'status': 'passed',
+                'source_commit': review.SOURCE, 'native_sha256': review.RUNTIMES['windows'],
+                'godot_sha256': review.ENGINES['windows'], 'cases': cases}}
+        for group in native['groups']:
+            for run in group['runs']:
+                run['process']['command'][0] = str(canonical/'native-comparison'/bundle['binaries'][run['role']]['file'])
+        return independent, native, bundle, applications
+
+    def test_exact_recorded_alias_with_six_witnesses(self):
+        result = consumer.verify_shipped_native_bindings(*self.fixture())
+        self.assertEqual(len(result['process_bindings']), 12)
+        self.assertEqual(sum(row['natural_processes'] for row in
+            result['recorded_path_normalization']['application_witnesses']), 6)
+
+    def test_missing_changed_or_conflicting_application_refused(self):
+        for mode in ('missing', 'hash', 'source', 'engine', 'project', 'omitted_case'):
+            independent, native, bundle, applications = self.fixture()
+            item = applications['botanical']
+            if mode == 'missing': del applications['legacy_botanical']
+            elif mode == 'hash': item['sha256'] = 'f'*64
+            elif mode == 'source': item['receipt']['source_commit'] = 'f'*40
+            elif mode == 'engine': item['receipt']['cases'][0]['command'][0] = r'C:\Other\Godot_v4.7-stable_win64_console.exe'
+            elif mode == 'project': item['receipt']['cases'][0]['command'][2] = r'C:\Other\source\godot'
+            else: item['receipt']['cases'].pop()
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                consumer.verify_shipped_native_bindings(independent, native, bundle, applications)
+
+    def test_other_profile_or_extraction_substitution_refused(self):
+        for replacement in ('otheruser', 'RUNNER~2', 'another extraction'):
+            independent, native, bundle, applications = self.fixture()
+            for item in applications.values():
+                for case in item['receipt']['cases']:
+                    command = case['command']
+                    for index in (0, 2):
+                        if replacement == 'another extraction':
+                            command[index] = command[index].replace('nx8wdpuq', 'different')
+                        else:
+                            command[index] = command[index].replace('runneradmin', replacement)
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                consumer.verify_shipped_native_bindings(independent, native, bundle, applications)
+
+    def test_native_binary_and_outer_root_substitutions_still_refused(self):
+        for mode in ('binary', 'outer_root'):
+            independent, native, bundle, applications = self.fixture()
+            if mode == 'binary': native['groups'][0]['runs'][0]['process']['command'][0] = r'C:\Other\control-megaflora-scale.exe'
+            else: independent['processes']['botanical']['command'][2] = r'C:\Other\source'
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                consumer.verify_shipped_native_bindings(independent, native, bundle, applications)
+
+
 if __name__=='__main__':unittest.main()

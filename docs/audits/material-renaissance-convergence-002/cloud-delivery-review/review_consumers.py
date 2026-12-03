@@ -52,9 +52,65 @@ def validate_producer(key, expected, artifact, job):
         "Consumer/build artifact differs from the registered original bytes: " + key)
 
 
-def verify_shipped_native_bindings(independent, native, bundle):
+def recorded_canonical_package(independent, applications):
+    """Bind this original Windows short/long path pair to six actual Godot commands."""
+    package = PureWindowsPath(independent['shipped_launcher']['process']['command'][0]).parent
+    required = {'legacy_botanical': 'legacy_execution_sha256',
+        'botanical': 'botanical_execution_sha256', 'mature_application': 'mature_application_sha256'}
+    review.require(set(applications) == set(required), 'All three authenticated application witnesses are required')
+    roots, witnesses = set(), []
+    engine_name = 'Godot_v4.7-stable_win64_console.exe'
+    for kind, digest_field in required.items():
+        item = applications[kind]
+        receipt = item['receipt']
+        review.require(item['sha256'] == independent[digest_field] and
+            receipt['status'] == 'passed' and receipt['source_commit'] == review.SOURCE and
+            receipt['native_sha256'] == review.RUNTIMES['windows'] and
+            receipt['godot_sha256'] == review.ENGINES['windows'],
+            'Canonical path witness differs from its authenticated application receipt')
+        if kind != 'mature_application':
+            outer = independent['processes'][kind]['command']
+            review.require(outer.count('--root') == 1 and outer.count('--godot') == 1 and
+                PureWindowsPath(outer[outer.index('--root') + 1]) == package / 'source' and
+                PureWindowsPath(outer[outer.index('--godot') + 1]) == package / engine_name,
+                'Original application wrapper does not name the same extracted package')
+        cases = receipt['cases']
+        review.require(len(cases) == 2, 'Both original import and graphical process witnesses are required')
+        for case in cases:
+            command = case['command']
+            root = PureWindowsPath(command[0]).parent
+            review.require(case['status'] == 'passed' and case['exit_code'] == 0 and
+                PureWindowsPath(command[0]).name == engine_name and command.count('--path') == 1 and
+                PureWindowsPath(command[command.index('--path') + 1]) == root / 'source' / 'godot',
+                'Recorded canonical engine/project roots disagree')
+            roots.add(root)
+        witnesses.append({'application': kind, 'execution_sha256': item['sha256'],
+            'natural_processes': len(cases)})
+    review.require(len(roots) == 1, 'Original application processes disagree on the canonical package root')
+    canonical = next(iter(roots))
+    relation = 'identical recorded paths'
+    if canonical != package:
+        review.require(package.parts[:3] == ('C:\\', 'Users', 'RUNNER~1') and
+            canonical.parts[:3] == ('C:\\', 'Users', 'runneradmin') and
+            package.parts[3:] == canonical.parts[3:] and '..' not in package.parts and
+            package.parts[-1] == 'Fresh extraction with spaces' and
+            package.parts[-2].startswith('CyberSand Independent Download '),
+            'Only the exact observed profile alias with every extraction component unchanged is supported')
+        relation = 'original RUNNER~1 wrapper path and runneradmin canonical path corroborated by all six recorded application commands'
+    return canonical, {'wrapper_package': str(package), 'canonical_package': str(canonical),
+        'relation': relation, 'application_witnesses': witnesses,
+        'source_mechanism': 'Frozen owner_tools.py resolves --package strictly; timing.py strictly resolves that package bundle and authenticates both regular binaries before executing them.',
+        'scope': 'Receipt-bound normalization of this registered execution only; no generic prefix substitution or new filesystem identity claim.'}
+
+
+def verify_shipped_native_bindings(independent, native, bundle, applications=None):
     """Supplement frozen raw-row review with both executable and output paths."""
     package = PureWindowsPath(independent['shipped_launcher']['process']['command'][0]).parent
+    review.require(PureWindowsPath(independent['processes']['native_comparison']['command'][0]) ==
+        package / 'Compare native performance.cmd', 'Native wrapper differs from the original extracted package')
+    canonicalization = None
+    if applications is not None:
+        package, canonicalization = recorded_canonical_package(independent, applications)
     native_out = PureWindowsPath(independent['processes']['native_comparison']['command'][3])
     review.require(native['source_inputs'] == bundle['source_inputs'] and native['builds'] == bundle['builds'],
         "Shipped native comparison changed the exact bundle source/build receipts")
@@ -77,7 +133,7 @@ def verify_shipped_native_bindings(independent, native, bundle):
                 'native_inputs_sha256': bundle['source_inputs'][role]['native_inputs_sha256'],
                 'build_receipt_canonical_json_sha256': hashlib.sha256(build_raw).hexdigest()})
     review.require(len(bindings) == 12, "The original complete quick one-worker ABBA needs twelve native processes")
-    return {'status': 'passed', 'process_bindings': bindings,
+    return {'status': 'passed', 'process_bindings': bindings, 'recorded_path_normalization': canonicalization,
         'scope': 'Additional exact shipped executable/output paths and identical bundle source/build objects; frozen native raw-row validation also remains mandatory.'}
 
 
@@ -146,7 +202,12 @@ def main():
             bundle = json.loads(zipped.read('native-comparison/manifest.json'))
         native_path = independent_directory / 'native-comparison/report.json'
         native = review.read_json(native_path)
-        result['shipped_native_process_bindings'] = verify_shipped_native_bindings(independent, native, bundle)
+        applications = {}
+        for kind, relative in {'legacy_botanical': 'legacy-botanical/execution.json',
+                'botanical': 'botanical/execution.json', 'mature_application': 'mature-application/execution.json'}.items():
+            path = independent_directory / relative
+            applications[kind] = {'receipt': review.read_json(path), 'sha256': review.sha(path)}
+        result['shipped_native_process_bindings'] = verify_shipped_native_bindings(independent, native, bundle, applications)
         # Preserve the independently recomputed measurements, not producer ratios.
         reduced_native = publication.review.review(native_path, root, review.SOURCE)
         native_review_path = output / 'native-comparison-independent-review.json'

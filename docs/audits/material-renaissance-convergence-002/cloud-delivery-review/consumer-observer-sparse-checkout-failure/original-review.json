@@ -1,0 +1,43 @@
+{
+  "actual_target_execution_repeated": false,
+  "archive_bytes": 2196277725,
+  "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+  "artifacts": {
+    "independent": {
+      "bytes": 33029320,
+      "full_original_zip_rehashed": true,
+      "id": 15687761134,
+      "payload_files": 343,
+      "sha256": "73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991"
+    },
+    "relocated": {
+      "bytes": 37673834,
+      "full_original_zip_rehashed": true,
+      "id": 15683704197,
+      "payload_files": 664,
+      "sha256": "f2d1649ffffc8d916dad52dd8962f06c2ba8f1e34e316ac140c9fe415a2fe346"
+    },
+    "windows-build": {
+      "bytes": 11430645,
+      "full_original_zip_rehashed": true,
+      "id": 15671616836,
+      "payload_files": 24,
+      "sha256": "d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5"
+    }
+  },
+  "disposition": "Draft/HOLD",
+  "error": "[Errno 2] No such file or directory: '/home/runner/work/cybersand/cybersand/frozen/examples/worldgen/architectural-three-style.json'",
+  "error_type": "FileNotFoundError",
+  "original_run_attempt": 1,
+  "original_run_id": 47004333542,
+  "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+  "physical_owner_acceptance": false,
+  "review_attempt": "1",
+  "review_run_id": "47039439886",
+  "review_source": "291ecf9783ef6f4eab89a396eb3096d3109b03ae",
+  "runtime_publication_performed": false,
+  "schema": "cybersand.material-convergence.complete-consumer-byte-review.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "status": "failed"
+}

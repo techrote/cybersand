@@ -1,0 +1,12 @@
+[
+  {
+    "bytes": 45558,
+    "path": "admission-register.json",
+    "sha256": "0e792d707806c5eff53150cb57c0df2443c6248d8401fede17c9716a5e031125"
+  },
+  {
+    "bytes": 128901,
+    "path": "attempt-1.json",
+    "sha256": "98abe6dfdc88aa93cbcc1b53ccc56f87881a53cb3d4dfed71c723ba9046210a5"
+  }
+]

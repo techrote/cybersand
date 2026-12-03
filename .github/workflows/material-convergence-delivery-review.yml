@@ -22,6 +22,7 @@ jobs:
       causal: ${{ steps.scope.outputs.causal }}
       owner_archive: ${{ steps.scope.outputs.owner_archive }}
       consumers: ${{ steps.scope.outputs.consumers }}
+      source_contract: ${{ steps.scope.outputs.source_contract }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -45,7 +46,9 @@ jobs:
           assert type(metadata_only) is bool
           owner_archive = value.get('owner_archive_enabled', False)
           consumers = value.get('consumers_enabled', False)
-          assert type(owner_archive) is bool and type(consumers) is bool
+          source_contract = value.get('source_contract_enabled', False)
+          assert type(owner_archive) is bool and type(consumers) is bool and type(source_contract) is bool
+          assert not source_contract or (owner_archive and not consumers)
           assert value['applications_enabled'] or value['causal_enabled'] or owner_archive or consumers or metadata_only
           assert not (metadata_only and (value['applications_enabled'] or value['causal_enabled'] or owner_archive or consumers))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
@@ -53,6 +56,7 @@ jobs:
               output.write('causal=' + str(value['causal_enabled']).lower() + '\n')
               output.write('owner_archive=' + str(owner_archive).lower() + '\n')
               output.write('consumers=' + str(consumers).lower() + '\n')
+              output.write('source_contract=' + str(source_contract).lower() + '\n')
           print(json.dumps(value, sort_keys=True))
           PY
   admission:
@@ -126,17 +130,40 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           sparse-checkout: |
-            tools
+            .github
             native
+            godot
+            tools
             materials
-            godot/scripts
-            godot/tests/support
+            examples/worldgen
             third_party
       - name: Exercise strict immutable owner-archive controls
         run: |
           python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_review_owner_archive.py' -v
           python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_review_consumers.py' -v
+          python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_source_identity_successor.py' -v
           python3 frozen/tools/ci/check_ci_provider_policy.py --root review-code
+      - name: Authenticate the complete frozen execution-input inventory
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import json, sys
+          folder = Path('review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review').resolve()
+          sys.path.insert(0, str(folder))
+          import review
+          root = Path('frozen').resolve()
+          custody = review.private_module('frozen_consumer_source_inventory', root / 'tools/ci/run_material_audition_qualification.py')
+          identity = custody.source_identity(root)
+          review.require(identity['source_commit'] == review.SOURCE and identity['source_tree'] == review.TREE,
+              'Frozen complete source inventory has another source')
+          review.require(len(identity['execution_inputs']) == 2907 and len(identity['native_inputs']) == 128,
+              'The complete registered final-source execution/native inventory is required')
+          path = Path('evidence/frozen-source-inputs.json')
+          review.write(path, identity)
+          print('MATERIAL_COMPLETE_FROZEN_SOURCE ' + json.dumps({'source_commit': review.SOURCE,
+              'source_tree': review.TREE, 'execution_inputs': len(identity['execution_inputs']),
+              'native_inputs': len(identity['native_inputs']), 'receipt_sha256': review.sha(path)}, sort_keys=True))
+          PY
       - name: Download and rehash the complete original outer and inner archives
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -150,6 +177,23 @@ jobs:
           name: material-convergence-002-independent-owner-identity-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             evidence/owner-archive/*.json
+            evidence/frozen-source-inputs.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Separately diagnose raw and canonical source identities without changing frozen publication
+        if: needs.scope.outputs.source_contract == 'true'
+        run: >-
+          python3 -B review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/review_source_contract.py
+          --source-root frozen --owner-evidence evidence/owner-archive
+          --output evidence/source-contract
+      - name: Retain the separate canonical-source diagnostic and original raw members
+        if: always() && needs.scope.outputs.source_contract == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-convergence-002-source-contract-diagnostic-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/source-contract/*.json
+            evidence/source-contract/original-crlf-members.tar.gz
           if-no-files-found: error
           retention-days: 90
       - name: Replay both successful original Windows consumers with frozen validators

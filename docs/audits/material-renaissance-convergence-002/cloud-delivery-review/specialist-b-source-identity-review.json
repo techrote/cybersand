@@ -1,0 +1,39 @@
+{
+  "schema": "cybersand.material-convergence.source-ledger-successor-independent-review.v1",
+  "status": "passed",
+  "reviewer": "Specialist B",
+  "frozen_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "frozen_publication_sha256": "b2ce5b1e62845fff15970dd90dc786696b9d62dfc7c6e7b4ffd5239c40d51149",
+  "isolated_successor_publication_sha256": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
+  "standalone_helper_sha256": "b88f3e925b1e357a8f44a9d36ce5d216b743fdda3756a96ce192847e2ca0f607",
+  "patch_sha256": "6b9a2c469eb19e736e0c74264f2d9e5c23ae30cc4786030e84cf2c5a6304bf5d",
+  "executed_unit_tests": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_source_identity_successor"
+    ],
+    "working_directory": "/tmp/material-consumer-observer-90ea",
+    "exit_code": 0,
+    "reported_tests": 6,
+    "reported_seconds": 0.017,
+    "status": "passed"
+  },
+  "isolated_AST_review": {
+    "standalone_and_inlined_helper_equal": true,
+    "all_other_frozen_statements_unchanged": true,
+    "source_checkout_modified": false
+  },
+  "checked_invariants": [
+    "Read every actual required ZIP member exactly once by authenticated candidate key",
+    "Reject missing, duplicate and directory members",
+    "Check raw member bytes against exact owner manifest before any canonical conversion",
+    "Use the existing frozen custody.TEXT_SUFFIXES and custody.TEXT_FILENAMES allowlists",
+    "Only CRLF-to-LF text conversion; no BOM, whitespace or bare-CR conversion",
+    "Binary bytes remain raw and exact",
+    "Remainder of complete frozen verifier stays mandatory"
+  ],
+  "qualification_scope": "Read-only helper tests and isolated structural review only. Original frozen6571 whole-package publication refusal remains failed. No original native/application process repeated; no physical owner acceptance or production admission."
+}

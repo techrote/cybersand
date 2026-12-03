@@ -1,0 +1,174 @@
+{
+  "process_bindings": [
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\control-megaflora-scale.exe",
+      "binary_sha256": "2923433db9a953186efdf7ca8f85bee3ebd80a08618c89931002198553faf86d",
+      "build_receipt_canonical_json_sha256": "650efdab7518dc85fc7336b91d19b7cb051a0aca9544d6f2d60bd3276b6557d4",
+      "case": "botanical-monument-512x512",
+      "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-monument-512x512-w1\\0-control",
+      "role": "control",
+      "sequence": 0,
+      "source_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\candidate-megaflora-scale.exe",
+      "binary_sha256": "7d9a8e7e82053f9eed6e9623d433ec5b4d41d3738aa2b74b1887f4e3bbd5f11a",
+      "build_receipt_canonical_json_sha256": "795fc72fedeff0b1228f0407d9a4edc98b4be6938c243e75a7134c52d843dbca",
+      "case": "botanical-monument-512x512",
+      "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-monument-512x512-w1\\1-candidate",
+      "role": "candidate",
+      "sequence": 1,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\candidate-megaflora-scale.exe",
+      "binary_sha256": "7d9a8e7e82053f9eed6e9623d433ec5b4d41d3738aa2b74b1887f4e3bbd5f11a",
+      "build_receipt_canonical_json_sha256": "795fc72fedeff0b1228f0407d9a4edc98b4be6938c243e75a7134c52d843dbca",
+      "case": "botanical-monument-512x512",
+      "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-monument-512x512-w1\\2-candidate",
+      "role": "candidate",
+      "sequence": 2,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\control-megaflora-scale.exe",
+      "binary_sha256": "2923433db9a953186efdf7ca8f85bee3ebd80a08618c89931002198553faf86d",
+      "build_receipt_canonical_json_sha256": "650efdab7518dc85fc7336b91d19b7cb051a0aca9544d6f2d60bd3276b6557d4",
+      "case": "botanical-monument-512x512",
+      "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-monument-512x512-w1\\3-control",
+      "role": "control",
+      "sequence": 3,
+      "source_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\control-megaflora-scale.exe",
+      "binary_sha256": "2923433db9a953186efdf7ca8f85bee3ebd80a08618c89931002198553faf86d",
+      "build_receipt_canonical_json_sha256": "650efdab7518dc85fc7336b91d19b7cb051a0aca9544d6f2d60bd3276b6557d4",
+      "case": "botanical-forest-512x512",
+      "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-forest-512x512-w1\\0-control",
+      "role": "control",
+      "sequence": 0,
+      "source_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\candidate-megaflora-scale.exe",
+      "binary_sha256": "7d9a8e7e82053f9eed6e9623d433ec5b4d41d3738aa2b74b1887f4e3bbd5f11a",
+      "build_receipt_canonical_json_sha256": "795fc72fedeff0b1228f0407d9a4edc98b4be6938c243e75a7134c52d843dbca",
+      "case": "botanical-forest-512x512",
+      "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-forest-512x512-w1\\1-candidate",
+      "role": "candidate",
+      "sequence": 1,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\candidate-megaflora-scale.exe",
+      "binary_sha256": "7d9a8e7e82053f9eed6e9623d433ec5b4d41d3738aa2b74b1887f4e3bbd5f11a",
+      "build_receipt_canonical_json_sha256": "795fc72fedeff0b1228f0407d9a4edc98b4be6938c243e75a7134c52d843dbca",
+      "case": "botanical-forest-512x512",
+      "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-forest-512x512-w1\\2-candidate",
+      "role": "candidate",
+      "sequence": 2,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\control-megaflora-scale.exe",
+      "binary_sha256": "2923433db9a953186efdf7ca8f85bee3ebd80a08618c89931002198553faf86d",
+      "build_receipt_canonical_json_sha256": "650efdab7518dc85fc7336b91d19b7cb051a0aca9544d6f2d60bd3276b6557d4",
+      "case": "botanical-forest-512x512",
+      "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-forest-512x512-w1\\3-control",
+      "role": "control",
+      "sequence": 3,
+      "source_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\control-megaflora-scale.exe",
+      "binary_sha256": "2923433db9a953186efdf7ca8f85bee3ebd80a08618c89931002198553faf86d",
+      "build_receipt_canonical_json_sha256": "650efdab7518dc85fc7336b91d19b7cb051a0aca9544d6f2d60bd3276b6557d4",
+      "case": "botanical-fungal-512x512",
+      "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-fungal-512x512-w1\\0-control",
+      "role": "control",
+      "sequence": 0,
+      "source_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\candidate-megaflora-scale.exe",
+      "binary_sha256": "7d9a8e7e82053f9eed6e9623d433ec5b4d41d3738aa2b74b1887f4e3bbd5f11a",
+      "build_receipt_canonical_json_sha256": "795fc72fedeff0b1228f0407d9a4edc98b4be6938c243e75a7134c52d843dbca",
+      "case": "botanical-fungal-512x512",
+      "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-fungal-512x512-w1\\1-candidate",
+      "role": "candidate",
+      "sequence": 1,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\candidate-megaflora-scale.exe",
+      "binary_sha256": "7d9a8e7e82053f9eed6e9623d433ec5b4d41d3738aa2b74b1887f4e3bbd5f11a",
+      "build_receipt_canonical_json_sha256": "795fc72fedeff0b1228f0407d9a4edc98b4be6938c243e75a7134c52d843dbca",
+      "case": "botanical-fungal-512x512",
+      "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-fungal-512x512-w1\\2-candidate",
+      "role": "candidate",
+      "sequence": 2,
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "workers": 1
+    },
+    {
+      "binary_path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\native-comparison\\control-megaflora-scale.exe",
+      "binary_sha256": "2923433db9a953186efdf7ca8f85bee3ebd80a08618c89931002198553faf86d",
+      "build_receipt_canonical_json_sha256": "650efdab7518dc85fc7336b91d19b7cb051a0aca9544d6f2d60bd3276b6557d4",
+      "case": "botanical-fungal-512x512",
+      "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "output_path": "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison\\runs\\botanical-fungal-512x512-w1\\3-control",
+      "role": "control",
+      "sequence": 3,
+      "source_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "workers": 1
+    }
+  ],
+  "recorded_path_normalization": {
+    "application_witnesses": [
+      {
+        "application": "legacy_botanical",
+        "execution_sha256": "ced0c8cae78a6c7b629d3a14cf8eaf9a147911f20883db0b337b3d40cbb5d8a4",
+        "natural_processes": 2
+      },
+      {
+        "application": "botanical",
+        "execution_sha256": "55264d4bfe34012ad25aa28702326137054c8fb50683ac6eee39d87452d6876c",
+        "natural_processes": 2
+      },
+      {
+        "application": "mature_application",
+        "execution_sha256": "213991fee40b27a85429347271798527cf45f719f222c3dacbaccae7fa4d0d74",
+        "natural_processes": 2
+      }
+    ],
+    "canonical_package": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces",
+    "relation": "original RUNNER~1 wrapper path and runneradmin canonical path corroborated by all six recorded application commands",
+    "scope": "Receipt-bound normalization of this registered execution only; no generic prefix substitution or new filesystem identity claim.",
+    "source_mechanism": "Frozen owner_tools.py resolves --package strictly; timing.py strictly resolves that package bundle and authenticates both regular binaries before executing them.",
+    "wrapper_package": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces"
+  },
+  "scope": "Additional exact shipped executable/output paths and identical bundle source/build objects; frozen native raw-row validation also remains mandatory.",
+  "status": "passed"
+}

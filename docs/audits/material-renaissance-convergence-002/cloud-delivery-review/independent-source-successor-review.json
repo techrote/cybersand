@@ -1,0 +1,20 @@
+{
+  "actual_archive_successor_execution": "not yet observed",
+  "exact_helper_ast_parity": true,
+  "frozen_full_replay_status": "failed",
+  "frozen_publication_git_blob": "df52bea185dc1b3cc480c1a3b4d215224b88dc2a",
+  "frozen_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "helper_sha256": "b88f3e925b1e357a8f44a9d36ce5d216b743fdda3756a96ce192847e2ca0f607",
+  "native_or_target_execution": false,
+  "only_added_function": "verify_archive_source_inputs",
+  "only_existing_function_changed": "verify_independent",
+  "patch_applied_only_to_temporary_copy": true,
+  "patch_sha256": "6b9a2c469eb19e736e0c74264f2d9e5c23ae30cc4786030e84cf2c5a6304bf5d",
+  "primary_modified": false,
+  "reverse_exact_reconstruction_of_original_bytes": true,
+  "schema": "cybersand.material-convergence.source-successor-independent-review.v1",
+  "six_controls_natural_exit": 0,
+  "status": "passed_local_static_scope_and_negative_controls",
+  "test_output": "test_binary_crlf_is_not_normalized (test_source_identity_successor.SourceIdentitySuccessorTests.test_binary_crlf_is_not_normalized) ... ok\ntest_missing_duplicate_and_directory_inputs_are_refused (test_source_identity_successor.SourceIdentitySuccessorTests.test_missing_duplicate_and_directory_inputs_are_refused) ... ok\ntest_non_newline_text_changes_are_refused (test_source_identity_successor.SourceIdentitySuccessorTests.test_non_newline_text_changes_are_refused) ... ok\ntest_raw_manifest_mismatch_is_refused (test_source_identity_successor.SourceIdentitySuccessorTests.test_raw_manifest_mismatch_is_refused) ... ok\ntest_registered_filename_without_suffix_passes (test_source_identity_successor.SourceIdentitySuccessorTests.test_registered_filename_without_suffix_passes) ... ok\ntest_registered_text_and_exact_raw_manifest_both_pass (test_source_identity_successor.SourceIdentitySuccessorTests.test_registered_text_and_exact_raw_manifest_both_pass) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nOK\n",
+  "tests_sha256": "c8de9405ba524754a7bd61decb3997ce5b5b7d448c3fb0891a5ed6334a0c96c6"
+}
