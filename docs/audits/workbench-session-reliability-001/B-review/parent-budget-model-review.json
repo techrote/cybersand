@@ -1,0 +1,148 @@
+{
+  "scope": "Pure JavaScript arithmetic model and static source comparison. These are not Python tests or application executions.",
+  "source_base": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+  "arithmetic_controls": [
+    {
+      "name": "long-boundary-admits",
+      "remaining": 5380,
+      "timeout": 3940,
+      "readback": true,
+      "expect": true,
+      "required": 5380,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "name": "long-below-boundary-refuses",
+      "remaining": 5379.999,
+      "timeout": 3940,
+      "readback": true,
+      "expect": false,
+      "required": 5380,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "name": "ordinary-boundary-admits",
+      "remaining": 2640,
+      "timeout": 1200,
+      "readback": true,
+      "expect": true,
+      "required": 2640,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary-below-boundary-refuses",
+      "remaining": 2639.999,
+      "timeout": 1200,
+      "readback": true,
+      "expect": false,
+      "required": 2640,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "name": "import-boundary-admits",
+      "remaining": 2340,
+      "timeout": 1200,
+      "readback": false,
+      "expect": true,
+      "required": 2340,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "name": "import-below-boundary-refuses",
+      "remaining": 2339.999,
+      "timeout": 1200,
+      "readback": false,
+      "expect": false,
+      "required": 2340,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "name": "private90-minus100s-refuses-long",
+      "remaining": 5300,
+      "timeout": 3940,
+      "readback": true,
+      "expect": false,
+      "required": 5380,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "name": "canonical180-minus100s-admits-long",
+      "remaining": 10700,
+      "timeout": 3940,
+      "readback": true,
+      "expect": true,
+      "required": 5380,
+      "observed": true,
+      "passed": true
+    }
+  ],
+  "clock_controls": [
+    {
+      "name": "job-age-counted",
+      "observed": 9499,
+      "expected": 9499,
+      "passed": true
+    },
+    {
+      "name": "receipt-reload-does-not-reset",
+      "observed": 9399,
+      "expected": 9399,
+      "passed": true
+    }
+  ],
+  "all_model_controls_passed": true,
+  "python_tests_prepared": 15,
+  "python_tests_executed": 0,
+  "godot_executions": 0,
+  "source_hashes": {
+    "helper": {
+      "bytes": 12281,
+      "sha256": "8877e48a634fe3b48754f6420f5c6e88ec6838f3676078824aa50ae232e18f6c"
+    },
+    "runner": {
+      "bytes": 30633,
+      "sha256": "08b0707b6523ba45c2c310f34b10431443915eb3c6da7c0cb4f03bc5cd34307e"
+    },
+    "tests": {
+      "bytes": 25979,
+      "sha256": "d3f3d5ebb7cb751c77b481330ae937282db7a2903eb6ecac65f8b0d65cfefcbd"
+    },
+    "focused": {
+      "bytes": 14919,
+      "sha256": "bdfab81037f97105055ed2e4ed6e03040cd1e47b819b3e1a4ad461903ca15bcc"
+    },
+    "workflow": {
+      "bytes": 16716,
+      "sha256": "57fdd40f7d68e691c72c1c71b4ad26d6f025f05eaffc98e4b23ae6a59123751c"
+    }
+  },
+  "disposition": "HOLD - Python execution, workflow lint and live hosted collector qualification pending",
+  "original_workflow_parent_minutes": 90,
+  "proposed_workflow_parent_minutes": {
+    "source": "godot/tests/support/ci_execution_policy.json:hosted_job_minutes",
+    "effective_scale_1": 180
+  },
+  "scope_preservation": {
+    "production_files_changed": 0,
+    "fixture_files_changed": 0,
+    "execution_policy_changed": false,
+    "registered_case_timeout_changed": false,
+    "original_case_inventory_and_phase_order_changed": false,
+    "running_cc27_campaign_changed": false
+  },
+  "proposal_revision": 2,
+  "predecessor_unreferenced_tree": "9e216f78a67bd0fde6d540ef86d24bc7f9da0e84",
+  "peer_review_followup": {
+    "reviewer": "Specialist A",
+    "original_gap": "Collector failure skipped explicit planned-phase receipts while still failing the job.",
+    "change": "Reporting-only runner refusal executes after failed collection and cannot admit an engine process; original bounded API response is retained and replayed before admission.",
+    "executed_python_controls": 0
+  }
+}
