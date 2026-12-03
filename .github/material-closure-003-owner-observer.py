@@ -29,9 +29,12 @@ import zipfile
 REPOSITORY = "techrote/cybersand"
 BRANCH = "integration/material-renaissance-convergence-002"
 WORKFLOW = ".github/workflows/megaflora-performance-001.yml"
-PREFIXES = {"owner": "megaflora-performance-001-owner-windows", "consumer": "megaflora-performance-001-independent-windows"}
+PREFIXES = {"owner": "megaflora-performance-001-owner-windows",
+            "consumer": "megaflora-performance-001-independent-windows",
+            "relocated": "megaflora-performance-001-windows-evidence"}
 PRODUCERS = {"owner": "Assemble immutable cumulative Windows evaluator",
-             "consumer": "Independently downloaded Windows archive and shipped commands"}
+             "consumer": "Independently downloaded Windows archive and shipped commands",
+             "relocated": "Qualified Windows assembly and relocated offline evaluator"}
 FULL_REPLAY_STEP = "Replay complete publication consumer contract against the actual archive"
 
 
@@ -160,8 +163,8 @@ def one(directory, basename):
 def observe(args):
     root, evidence = args.root.resolve(), args.output.resolve()
     require(re.fullmatch(r"[0-9a-f]{40}", args.source_sha) and args.run_id > 0 and args.attempt > 0 and
-            args.owner_artifact_id > 0 and args.consumer_artifact_id > 0,
-            "Explicit frozen source/run/attempt and both actual artifact IDs are required")
+            args.owner_artifact_id > 0 and args.consumer_artifact_id > 0 and args.relocated_artifact_id > 0,
+            "Explicit frozen source/run/attempt and all three actual artifact IDs are required")
     require(not evidence.exists(), "Observer evidence must be a fresh directory")
     require(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY, "Unexpected observer repository")
     evidence.mkdir(parents=True)
@@ -209,7 +212,8 @@ def observe(args):
         require(len({job.get("id") for job in jobs}) == len(jobs), "Duplicate original job inventory IDs")
         report["original_producers"] = producer_jobs(jobs, args.source_sha, args.run_id, args.attempt)
         metadata = {}
-        for role, artifact_id in (("owner", args.owner_artifact_id), ("consumer", args.consumer_artifact_id)):
+        for role, artifact_id in (("owner", args.owner_artifact_id), ("consumer", args.consumer_artifact_id),
+                                  ("relocated", args.relocated_artifact_id)):
             value = api.json("/repos/" + REPOSITORY + "/actions/artifacts/" + str(artifact_id))
             metadata[role] = artifact_identity(value, role, args.source_sha, args.run_id, args.attempt, artifact_id)
             write(evidence / (role + "-artifact.json"), value)
@@ -218,7 +222,7 @@ def observe(args):
             require(shutil.disk_usage(temporary).free > 2 * metadata["owner"]["size_in_bytes"] + 512 * 1024 * 1024,
                     "Insufficient hosted disk for the complete actual owner archive")
             report["artifacts"] = {}
-            for role in ("owner", "consumer"):
+            for role in ("owner", "consumer", "relocated"):
                 outer = temporary / (role + "-artifact.zip")
                 archive_identity = api.download(metadata[role], outer)
                 members = unpack(outer, temporary / role, pub, evidence / (role + "-artifact-members.json"))
@@ -253,8 +257,22 @@ def observe(args):
             with zipfile.ZipFile(archive) as zipped:
                 manifest_raw = zipped.read(pub.evaluator.MANIFEST)
                 manifest = json.loads(manifest_raw)
-                candidate = json.loads(zipped.read("qualification/candidate/" + pub.custody.MANIFEST))
+                candidate_raw = zipped.read("qualification/candidate/" + pub.custody.MANIFEST)
+                candidate = json.loads(candidate_raw)
                 canonical = pub.verify_archive_source_inputs(zipped, manifest, candidate, pub.custody)
+            relocated_path = one(temporary / "relocated", "relocated-package/package-execution.json")
+            relocated = pub.verify_relocated(relocated_path.parent, archive, candidate,
+                                              hashlib.sha256(candidate_raw).hexdigest())
+            shutil.copyfile(relocated_path, evidence / "original-relocated-execution.json")
+            write(evidence / "complete-relocated-review.json", {
+                "status": "passed", "source_commit": args.source_sha,
+                "native_sha256": candidate["native_sha256"],
+                "archive_sha256": sidecar["archive_sha256"],
+                "original_relocated_receipt_sha256": sha(relocated_path),
+                "original_relocated_status": relocated["status"],
+                "complete_verify_relocated_executed": True,
+                "frozen_publication_validator_sha256": sha(path),
+                "new_target_execution": False, "runtime_publication_performed": False})
             write(evidence / "raw-and-canonical-source-review.json", canonical)
             (evidence / "original-owner-manifest.json.gz").write_bytes(gzip.compress(manifest_raw, compresslevel=9, mtime=0))
             require(sha(archive) == sidecar["archive_sha256"] and pub.custody.source_identity(root) == original_source,
@@ -264,8 +282,9 @@ def observe(args):
                 original_owner_manifest_sha256=hashlib.sha256(manifest_raw).hexdigest(),
                 payload_files=len(manifest["files_sha256"]), longest_relative_path=max(map(len, manifest["files_sha256"])),
                 execution_inputs=canonical["checked_inputs"], normalization_count=len(canonical["normalizations"]),
-                complete_frozen_consumer_replay_executed=True, complete_actual_archive_reread=True,
-                scope="Distinct hosted read-only observer: actual original archive, raw members, canonical source inputs, runtime, native control bundle and all original independent Windows execution receipts revalidated by unchanged frozen-source tooling. No new Windows execution, publication, gate waiver or physical acceptance.")
+                complete_frozen_consumer_replay_executed=True,
+                complete_frozen_relocated_replay_executed=True, complete_actual_archive_reread=True,
+                scope="Distinct hosted read-only observer: actual original archive, raw members, canonical source inputs, runtime, native control bundle and both original Windows consumers' execution receipts revalidated by unchanged frozen-source tooling. No new Windows execution, publication, gate waiver or physical acceptance.")
     except BaseException as error:
         report.update(status="failed", error=str(error))
         raise
@@ -282,6 +301,7 @@ def main():
     parser.add_argument("--attempt", type=int, required=True)
     parser.add_argument("--owner-artifact-id", type=int, required=True)
     parser.add_argument("--consumer-artifact-id", type=int, required=True)
+    parser.add_argument("--relocated-artifact-id", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     result = observe(args)

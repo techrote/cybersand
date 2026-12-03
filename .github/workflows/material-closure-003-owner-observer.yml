@@ -27,6 +27,7 @@ jobs:
       # independent Windows execution and complete consumer replay succeeded.
       OWNER_ARCHIVE_ARTIFACT_ID: '0'
       INDEPENDENT_CONSUMER_ARTIFACT_ID: '0'
+      RELOCATED_CONSUMER_ARTIFACT_ID: '0'
     steps:
       - name: Check out the unchanged frozen candidate verifier and complete history
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -46,12 +47,14 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SOURCE"
           test "$OWNER_ARCHIVE_ARTIFACT_ID" -gt 0
           test "$INDEPENDENT_CONSUMER_ARTIFACT_ID" -gt 0
+          test "$RELOCATED_CONSUMER_ARTIFACT_ID" -gt 0
           git show "$GITHUB_SHA:.github/material-closure-003-owner-observer.py" > "$RUNNER_TEMP/material-owner-observer.py"
           python -B "$RUNNER_TEMP/material-owner-observer.py" \
             --root "$GITHUB_WORKSPACE" --source-sha "$CANDIDATE_SOURCE" \
             --run-id "$PRIMARY_RUN" --attempt "$PRIMARY_ATTEMPT" \
             --owner-artifact-id "$OWNER_ARCHIVE_ARTIFACT_ID" \
             --consumer-artifact-id "$INDEPENDENT_CONSUMER_ARTIFACT_ID" \
+            --relocated-artifact-id "$RELOCATED_CONSUMER_ARTIFACT_ID" \
             --output evidence/sealed-owner-observer
       - name: Retain original byte identities, complete manifest and all refusal evidence
         if: always()

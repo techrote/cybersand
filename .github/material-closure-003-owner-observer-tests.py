@@ -49,7 +49,7 @@ class Controls(unittest.TestCase):
                 observer.artifact_identity(value, role, source, run, attempt, 123)
 
     def test_requires_completed_original_consumer_and_full_replay(self):
-        self.assertEqual(set(observer.producer_jobs(jobs(), SOURCE, RUN, ATTEMPT)), {"owner", "consumer"})
+        self.assertEqual(set(observer.producer_jobs(jobs(), SOURCE, RUN, ATTEMPT)), {"owner", "consumer", "relocated"})
         for field, replacement in (("status", "in_progress"), ("conclusion", "failure"), ("run_attempt", 2),
                                    ("head_sha", "1" * 40)):
             rows = jobs()
@@ -60,6 +60,27 @@ class Controls(unittest.TestCase):
         rows[1]["steps"][0]["conclusion"] = "skipped"
         with self.assertRaises(ValueError):
             observer.producer_jobs(rows, SOURCE, RUN, ATTEMPT)
+
+    def test_relocated_consumer_must_independently_complete(self):
+        rows = jobs()
+        relocated = next(row for row in rows if row["name"] == observer.PRODUCERS["relocated"])
+        for field, replacement in (("status", "in_progress"), ("conclusion", "failure"), ("run_attempt", 2)):
+            changed = copy.deepcopy(rows)
+            next(row for row in changed if row["id"] == relocated["id"])[field] = replacement
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                observer.producer_jobs(changed, SOURCE, RUN, ATTEMPT)
+        with self.assertRaises(ValueError):
+            observer.producer_jobs([row for row in rows if row != relocated], SOURCE, RUN, ATTEMPT)
+
+    def test_relocated_receipt_path_is_not_inherited_receipt(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            parent = root / "evidence" / "relocated-package"
+            (parent / "inherited").mkdir(parents=True)
+            (parent / "package-execution.json").write_text("{}")
+            (parent / "inherited" / "package-execution.json").write_text("{}")
+            self.assertEqual(observer.one(root, "relocated-package/package-execution.json"),
+                             parent / "package-execution.json")
 
     def test_rejects_missing_and_duplicate_producers(self):
         rows = jobs()
