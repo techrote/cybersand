@@ -52,8 +52,9 @@ from 130,711 cells before damage to 58,657 afterward. The
 [graphical recovery review](graphical-recovery-review.json) retains the complete
 recipe identity and receipt hash. Authored reopening returns to 62 seed cells,
 the recorded 13-cell Sand edit and tick zero. This result does not replace the
-native rested-cut zero-regrowth observation or the historical failed 8,192-tick
-maturity condition. Linux and Windows cut ticks differ and do not constitute a
+historically recorded native zero-regrowth statement or the failed 8,192-tick
+maturity condition. Its [raw attribution remains separately
+investigated](../../historical-zero-attribution/README.md). Linux and Windows cut ticks differ and do not constitute a
 same-tick cross-platform parity test.
 
 Two actual original frames were independently inspected. Giant Tree Sanctuary
