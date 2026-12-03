@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import shutil
+import tempfile
 
 SOURCE = "e5f84f57d1f16cb5879a22179f19432b6226a485"
 TREE = "01643f450d0ca9ae9aab486f2e13069f89231ccf"
@@ -121,6 +123,40 @@ def metrics(arms):
             "cpu_scope": arms[0]["cpu_scope"],
             "measurement_scope": "Recomputed from original recorded durations/child-CPU deltas; no fresh execution"}
 
+WRAPPER_SOURCE = "tools/ci/godot_cpp_coff_sconstruct.py"
+WRAPPER_NAME = ".ci-renaissance-coff-SConstruct.py"
+
+def supplement(source, packet, overlay, record, strict_json):
+    """Keep missing originals explicit; recover only one immutable source input."""
+    data = original(source, WRAPPER_SOURCE, 1024 * 1024)
+    digest = sha(data)
+    config = record["configuration"]
+    require(config["build_inputs"].get(WRAPPER_SOURCE) == digest
+            and config["coff_reproducible"]["build_inputs"].get(WRAPPER_SOURCE) == digest,
+            "supplement_source_hash")
+    require([(arm.get("index"), arm.get("jobs")) for arm in record["arms"]] == ORDER,
+            "supplement_population")
+    names = []
+    for arm in record["arms"]:
+        relative = f"{arm['index']}-jobs{arm['jobs']}/command-plans"
+        plans = strict_json(original(packet, relative + "/plans.json"))
+        name = relative + "/" + WRAPPER_NAME
+        require(plans == arm.get("coff_plan") and plans.get("wrapper_sha256") == digest
+                and not (packet / name).exists() and not (packet / name).is_symlink(),
+                "supplement_original_hash_or_presence")
+        names.append(name)
+    require(not overlay.exists(), "supplement_overlay_must_be_new")
+    shutil.copytree(packet, overlay)
+    for name in names:
+        with (overlay / name).open("xb") as output:
+            output.write(data)
+    return {"schema": "ci-renaissance-immutable-source-supplement-v1",
+            "kind": "Retrieved immutable source bytes; not recovered original uploaded files",
+            "source": SOURCE, "tree": TREE, "source_path": WRAPPER_SOURCE,
+            "source_blob": hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest(),
+            "sha256": digest, "bytes": len(data), "missing_original_paths": names,
+            "replay_overlay": str(overlay), "original_packet_modified": False}
+
 def replay(source, packet, strict_json, coff):
     data = original(packet, "comparison.json")
     record = strict_json(data)
@@ -132,7 +168,18 @@ def replay(source, packet, strict_json, coff):
     hashes = {str(path.relative_to(source)): sha(original(source, str(path.relative_to(source)), 8 * 1024 * 1024))
               for path in paths}
     require(baseline.get("build_inputs") == hashes, "original_complete_build_inputs")
-    adjudication = coff.adjudicate(record, packet)
+    original_adjudication = coff.adjudicate(record, packet)
+    recovery = None
+    adjudication = original_adjudication
+    if not original_adjudication["complete"]:
+        failures = original_adjudication.get("failures", [])
+        require(record.get("complete") is True and record.get("status") == "passed"
+                and len(failures) == 1 and WRAPPER_NAME in failures[0]
+                and ("FileNotFoundError" in failures[0] or "Missing" in failures[0]),
+                "unregistered_original_failure")
+        overlay = packet.parent / (packet.name + "-immutable-source-supplement")
+        recovery = supplement(source, packet, overlay, record, strict_json)
+        adjudication = coff.adjudicate(record, overlay)
     require(all(record.get(key) == value for key, value in adjudication.items()), "original_reduction_changed")
     require(len(record.get("arms", [])) == 4, "original_full_population_required")
     observations = []
@@ -166,7 +213,12 @@ def replay(source, packet, strict_json, coff):
     return {"schema": "ci-renaissance-original-coff-dependency-replay-v1", "status": "originals-replayed",
             "source": SOURCE, "tree": TREE, "run_id": RUN, "run_attempt": "1",
             "comparison_sha256": sha(data), "build_inputs_verified": len(hashes),
-            "original_qualification": adjudication, "host": record["host"],
+            "original_producer_qualification": {"status": record["status"], "complete": record["complete"], "failures": record.get("failures")},
+            "original_qualification": original_adjudication,
+            "supplemented_adjudication": adjudication if recovery else None,
+            "immutable_source_supplement": recovery,
+            "admission_limit": "Original upload remains incomplete; supplemented dependency readback only",
+            "host": record["host"],
             "original_host_preflight": record["preflight"], "arms": observations, "observations": calculated,
             "scope": "Original fresh dependency builds only; no extension or Windows behavioural admission",
             "fresh_compilation_or_behavioural_execution": False,
@@ -229,6 +281,35 @@ def self_test(strict_json):
         refuses(lambda key=key, value=value: envelope({**record, key: value}))
     missing = deepcopy(record); del missing["configuration"]["execution_source"]["tracked_delta_sha256"]
     refuses(lambda: envelope(missing))
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary); source = root / "source"; packet = root / "packet"
+        (source / "tools/ci").mkdir(parents=True); packet.mkdir()
+        payload = b"immutable synthetic input\n"; (source / WRAPPER_SOURCE).write_bytes(payload)
+        digest = sha(payload)
+        arms = []
+        for index, jobs in ORDER:
+            plans = {"wrapper_sha256": digest}
+            child = packet / f"{index}-jobs{jobs}/command-plans"; child.mkdir(parents=True)
+            (child / "plans.json").write_text(json.dumps(plans))
+            arms.append({"index": index, "jobs": jobs, "coff_plan": plans})
+        evidence = {"configuration": {"build_inputs": {WRAPPER_SOURCE: digest},
+                    "coff_reproducible": {"build_inputs": {WRAPPER_SOURCE: digest}}}, "arms": arms}
+        recovered = supplement(source, packet, root / "overlay", evidence, strict_json)
+        require(len(recovered["missing_original_paths"]) == 4
+                and not any((packet / name).exists() for name in recovered["missing_original_paths"])
+                and all((root / "overlay" / name).read_bytes() == payload for name in recovered["missing_original_paths"]),
+                "immutable_supplement_positive")
+        bad = deepcopy(evidence); bad["configuration"]["build_inputs"][WRAPPER_SOURCE] = "0" * 64
+        refuses(lambda: supplement(source, packet, root / "bad-source", bad, strict_json))
+        (source / WRAPPER_SOURCE).write_bytes(payload + b"changed")
+        refuses(lambda: supplement(source, packet, root / "changed-source", evidence, strict_json))
+        (source / WRAPPER_SOURCE).write_bytes(payload)
+        path = packet / "1-jobs2/command-plans/plans.json"
+        path.write_text(json.dumps({"wrapper_sha256": "0" * 64}))
+        refuses(lambda: supplement(source, packet, root / "changed-plan", evidence, strict_json))
+        path.write_text(json.dumps(evidence["arms"][0]["coff_plan"]))
+        (packet / recovered["missing_original_paths"][0]).write_bytes(payload)
+        refuses(lambda: supplement(source, packet, root / "unexpected-original", evidence, strict_json))
     print(json.dumps({"status": "passed", "adverse_subcontrols": passed, "fresh_builds": 0}, sort_keys=True))
 
 def main():
