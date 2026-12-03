@@ -1,0 +1,11 @@
+{
+  "schema": "mainline-final-application-inventory-request-v1",
+  "sequence": 1,
+  "inspector_source": "6f0c38f5b09a34f22e4a7706da6067659119d9c1",
+  "index_sha256": "70896272e67a37c87582c7be48acf043c49994043e17be2ea7047a904969a452",
+  "original_run": 47020087562,
+  "archives": 71,
+  "supplemental_runtime_archives": 1,
+  "selected_shards": 70,
+  "platform_cases": 1106
+}
