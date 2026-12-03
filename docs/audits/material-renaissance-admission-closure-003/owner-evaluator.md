@@ -109,8 +109,8 @@ material, thirteen-landscape, ten-landscape, mature/cut/reopen and full-catalogu
 presentation validators against private copies of the compact project's actual
 bytes. Scene/frame populations and existing watchdogs remain unchanged.
 
-The full qualified engineering delivery remains the reliable fallback until
-those conditions are demonstrated. The compact package deliberately leaves
+Once separately qualified, the full engineering delivery remains the fallback
+until those compact conditions are demonstrated. The compact package deliberately leaves
 source authoring, compile/test and native comparative tools in the full package;
 the ordinary catalogue and current-scene editing routes remain in the compact
 application. File-count reduction alone proves neither runtime completeness nor
