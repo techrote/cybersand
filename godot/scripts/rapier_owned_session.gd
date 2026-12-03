@@ -44,6 +44,7 @@ var _geometry_revisions: Dictionary = {}
 var _member_configurations: Dictionary = {}
 var _cohort_fault: String = ""
 var _cohort_sampling: bool = false
+var _completed_pose_sample_ready: bool = false
 
 
 # Existing Workbench consumers can retain the accepted bridge route while one
@@ -562,22 +563,46 @@ func _release_space_lease_if_retired() -> void:
 
 
 func _refresh_active_transforms(active_body_rids: Array) -> void:
-	# The owned route captures every authoritative transform after query flush
-	# in _publish(). Preparing an active-only transform batch before that flush
+	# The owned route captures every authoritative transform after query flush.
+	# Preparing an active-only transform batch before that flush
 	# would be immediately overwritten. Compatibility keeps its original route.
 	if _compatibility_mode:
 		super._refresh_active_transforms(active_body_rids)
+
+
+func refresh_dynamic_states() -> void:
+	if not _initialized:
+		return
+	if not _stepping or _compatibility_mode:
+		_completed_pose_sample_ready = false
+		super.refresh_dynamic_states()
+		return
+	# Capture the completed transform in the same post-flush population walk
+	# as mass, velocity and sleeping state. The scalar server reads retain the
+	# original authority and do not repeat the rejected batch-transform path.
+	for slot: int in range(_body_rids.size()):
+		var rid: RID = _body_rids[slot]
+		_body_masses[slot] = float(PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_MASS))
+		_linear_velocities[slot] = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		_angular_velocities[slot] = float(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
+		_sleeping[slot] = bool(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING))
+		_transforms[slot] = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+	# Ordinary refreshes and initialization do not grant a later publication
+	# a fresh-pose promise. This flag is consumed in this synchronous turn.
+	_completed_pose_sample_ready = true
 
 
 func _publish() -> void:
 	# Base initialize()/step() already refreshes every body's dynamic state,
 	# after query flushing on a completed turn. Reuse that exact completed
 	# sample instead of issuing three identical server reads per body again.
-	# Read every transform here: sleeping edits and query-flush callbacks can
-	# change poses during the base adapter's query-flush callbacks.
-	for slot: int in range(_body_rids.size()):
-		var pose: Transform2D = PhysicsServer2D.body_get_state(_body_rids[slot],PhysicsServer2D.BODY_STATE_TRANSFORM)
-		_transforms[slot] = pose
+	# Completed turns already captured every transform after query flushing.
+	# Initialization and out-of-turn publication still read every pose here.
+	if not _completed_pose_sample_ready:
+		for slot: int in range(_body_rids.size()):
+			var pose: Transform2D = PhysicsServer2D.body_get_state(_body_rids[slot],PhysicsServer2D.BODY_STATE_TRANSFORM)
+			_transforms[slot] = pose
+	_completed_pose_sample_ready = false
 	_completed_transforms = _transforms.duplicate()
 	_completed_linear = _linear_velocities.duplicate()
 	_completed_angular = _angular_velocities.duplicate()
@@ -619,6 +644,7 @@ func _materialize_publication() -> void:
 
 
 func _clear_completed_values() -> void:
+	_completed_pose_sample_ready = false
 	_completed_transforms = []
 	_completed_linear = PackedVector2Array()
 	_completed_angular = PackedFloat32Array()
