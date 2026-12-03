@@ -67,10 +67,12 @@ jobs:
           try {
             & (Join-Path $payload 'Compare Native.cmd') -Smoke
             if ($LASTEXITCODE -ne 0) { throw 'Corrected shipped launcher failed' }
-          } finally { Pop-Location }
+          } finally {
+            Pop-Location
+            Get-ChildItem $extracted -Directory -Filter 'CyberSand-native-results-*' | Copy-Item -Destination build/mainline-windows-performance -Recurse
+          }
           python tools/mainline_convergence/windows_native_benchmark.py verify $payload --source-sha "$env:NATIVE_SOURCE"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-ChildItem $extracted -Directory -Filter 'CyberSand-native-results-*' | Copy-Item -Destination build/mainline-windows-performance -Recurse
       - name: Execute complete matched cold and warm populations
         run: |
           foreach ($control in 'accepted_main','native_donor','admission_donor') {

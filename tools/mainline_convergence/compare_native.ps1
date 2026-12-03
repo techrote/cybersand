@@ -101,14 +101,47 @@ foreach ($case in $cases) {
                     if ($case.Masks -gt 0) { $arguments += @('--bodies', [string]$case.Masks) }
                     $prefix = Join-Path $resultRoot ('{0:D4}-{1}' -f $index, $role)
                     Write-Host ($role + ': ' + $case.Name + ', workers ' + $worker + ', warmup ' + $warmup)
-                    $process = Start-Process -FilePath $binary -ArgumentList $arguments -PassThru -NoNewWindow `
-                        -RedirectStandardOutput ($prefix + '.stdout') -RedirectStandardError ($prefix + '.stderr')
-                    if (-not $process.WaitForExit(600000)) {
-                        $process.Kill(); $process.WaitForExit()
-                        throw ('Benchmark exceeded its ten-minute process limit; evidence retained at ' + $prefix)
+                    # Own the native process and its exit handle directly.
+                    $start = New-Object System.Diagnostics.ProcessStartInfo
+                    $start.FileName = $binary
+                    $start.Arguments = [string]::Join(' ', [string[]]$arguments)
+                    $start.UseShellExecute = $false
+                    $start.CreateNoWindow = $true
+                    $start.RedirectStandardOutput = $true
+                    $start.RedirectStandardError = $true
+                    $process = New-Object System.Diagnostics.Process
+                    $process.StartInfo = $start
+                    $timedOut = $false
+                    $started = $false
+                    try {
+                        if (-not $process.Start()) { throw 'Native benchmark process did not start' }
+                        $started = $true
+                        $childPid = $process.Id
+                        $stdoutTask = $process.StandardOutput.ReadToEndAsync()
+                        $stderrTask = $process.StandardError.ReadToEndAsync()
+                        if (-not $process.WaitForExit(600000)) {
+                            $timedOut = $true
+                            $process.Kill()
+                        }
+                        $process.WaitForExit()
+                        $exitCode = $process.ExitCode
+                        [IO.File]::WriteAllText(($prefix + '.stdout'), $stdoutTask.GetAwaiter().GetResult(), $utf8)
+                        [IO.File]::WriteAllText(($prefix + '.stderr'), $stderrTask.GetAwaiter().GetResult(), $utf8)
+                        [ordered]@{process_id=$childPid; exit_code=$exitCode; timed_out=$timedOut;
+                            source_sha=$sources[$role]; command_arguments=$arguments} |
+                            ConvertTo-Json | Set-Content -LiteralPath ($prefix + '.process.json') -Encoding UTF8
+                    } finally {
+                        if ($started -and -not $process.HasExited) {
+                            $process.Kill()
+                            $process.WaitForExit()
+                        }
+                        $process.Dispose()
                     }
-                    $process.WaitForExit()
-                    if ($process.ExitCode -ne 0) { throw ('Benchmark failed; evidence retained at ' + $prefix) }
+                    if ($timedOut) { throw ('Benchmark exceeded its ten-minute process limit; evidence retained at ' + $prefix) }
+                    if ($exitCode -ne 0) {
+                        Get-Content -LiteralPath ($prefix + '.stderr') | Write-Host
+                        throw ('Benchmark exited ' + $exitCode + '; evidence retained at ' + $prefix)
+                    }
                     $lines = @(Get-Content -LiteralPath ($prefix + '.stdout') | Where-Object { $_.Trim().Length -gt 0 })
                     if ($lines.Count -ne 1) { throw 'Expected exactly one native measurement' }
                     $row = $lines[0] | ConvertFrom-Json
@@ -118,7 +151,7 @@ foreach ($case in $cases) {
                     $control = $manifest.controls.PSObject.Properties[$role].Value
                     $record = [ordered]@{role=$role; source_sha=$control.source_commit; harness_sha=$ExpectedSource;
                         executable_sha256=$control.executables.engine_bench; repeat=$repeat; fixture=$case.Name;
-                        native_transient_masks=$case.Masks; smoke_only=[bool]$Smoke; measurement=$row}
+                        native_transient_masks=$case.Masks; smoke_only=[bool]$Smoke; exit_code=$exitCode; measurement=$row}
                     [IO.File]::AppendAllText($resultFile, (($record | ConvertTo-Json -Depth 10 -Compress) + "`n"), $utf8)
                     $summary.Add([pscustomobject]@{source=$role; fixture=$case.Name; workers=$worker; warmup=$warmup;
                         repeat=$repeat; p50_ms=$row.tick_p50_ms; p95_ms=$row.tick_p95_ms; p99_ms=$row.tick_p99_ms;

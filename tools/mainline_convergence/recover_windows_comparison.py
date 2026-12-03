@@ -141,7 +141,7 @@ def repackage(archive: Path, output: Path, correction: str, custody: dict) -> di
         "original_manifest_sha256": package.sha(original / "native-benchmark-manifest.json"),
         "changed_payload_paths": ["compare_native.ps1"], "native_binaries_changed": False,
         "corrected_launcher_sha256": package.sha(payload / "compare_native.ps1"),
-        "reason": "Windows PowerShell module autoload did not expose Get-FileHash; identical SHA-256 stream hashing uses .NET."}
+        "reason": "Module-independent .NET SHA-256 and explicitly owned bounded native process/exit handles; original controls and semantic windows unchanged."}
     (payload / "launcher-correction.json").write_text(json.dumps(correction_record, indent=2) + "\n")
     before["files_sha256"] = package.inventory(payload)
     (payload / "native-benchmark-manifest.json").write_text(json.dumps(before, indent=2, sort_keys=True) + "\n")
