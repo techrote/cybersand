@@ -219,15 +219,22 @@ private:
     enum class MechanicalPhase : std::uint8_t {
         Idle, Ready, Prepared, AwaitingNativeTick, Complete, Cancelled, Partial, Held, Retired
     };
+    struct MechanicalMaterialOwner {
+        std::uint64_t session{}, id{}, generation{}, material_revision{}, geometry_revision{};
+    };
     struct MechanicalInterval {
         MechanicalPhase phase{MechanicalPhase::Idle};
         std::thread::id owner{};
         std::uint64_t lease_sequence{}, native_lease{}, interval_id{}, generation{};
         std::uint64_t native_generation{}, shard_session{}, world_incarnation{}, native_tick{};
         std::uint64_t initial_physics_step{}, physics_step{}, prepared_revision{}, prepared_material_revision{};
+        std::uint64_t initial_revision{}, initial_material_revision{};
+        std::array<MechanicalMaterialOwner, cybersand::object_shard::kMaximumShards> initial_material_owners{};
+        std::size_t initial_material_owner_count{};
         std::uint32_t segment_count{}, completed_segments{}, committed_native_operations{};
         double interval_delta{}, consumed_delta{}, prepared_delta{};
         bool bound{}, material_effects_committed{}, occupancy_committed{}, internal_operation{}, committing_tick{};
+        bool material_frontier_recorded{};
         Array prepared_cohort;
         String fault;
     };
@@ -235,6 +242,8 @@ private:
     [[nodiscard]] bool mechanical_mutation_fenced() const noexcept;
     [[nodiscard]] bool mechanical_owner() const noexcept;
     [[nodiscard]] bool mechanical_world_matches() const;
+    [[nodiscard]] bool mechanical_capture_material_frontier();
+    [[nodiscard]] bool mechanical_material_changed() const;
     [[nodiscard]] bool mechanical_base_matches(const Dictionary& request) const;
     [[nodiscard]] Dictionary mechanical_identity(bool prepared) const;
     [[nodiscard]] Dictionary mechanical_readback() const;

@@ -177,3 +177,37 @@ through actual native operations and verifies falling motion through the old
 support plane. No material ownership protection or original numerical threshold
 was relaxed. Typed-array errors in intermediate harness revisions were corrected
 before the passing run.
+
+
+## Native commitment before the first mechanical segment
+
+A later adversarial review found that an interval could begin with no bodies,
+then receive actual native edits and body admission at its Ready boundary, and
+still be classified as wholly unconsumed when cancelled before its first solver
+segment. The original consumed-time guard did not observe those intervening
+native commitments. The principal retained the old-native failing generic edit
+fixture separately; the failure was not reclassified as supported rollback.
+
+The native interval now captures an exact, bounded material frontier at begin:
+the normal World revision, the attached World material revision, and each
+authoritative material domain's session, logical identity, generation, material
+revision and geometry revision. Non-authoritative Prepared domains are excluded;
+preparation and precommit cancellation do not manufacture irreversible effects.
+Native status, preparation, cancellation and retirement observe the actual
+native frontier, independent of elapsed mechanical time. Committed material at
+zero mechanical time produces an explicit partial HOLD with no rollback claim.
+The root interval owner independently honors that disposition.
+
+`test_object_shard_native_cancellation.gd` passed 75 checks on the corrected
+source: unchanged cancellation, a real reversible material preparation and its
+precommit cancellation, begin-empty then author/admit/cancel, owned Wood ignition
+with unchanged World-cell revision, and owned fragment creation with unchanged
+World-cell revision. The latter two controls prove that tracking the outer World
+revision alone is insufficient. Exact material counts remain available in every
+partial state and neither native nor mechanical time is invented. The unchanged
+native-half interval suite still passed all 761 checks. The root's complete
+121-check lifecycle fixture passed with its full source joined for the run.
+These local runs used selected Godot/Rapier and diagnostic native SHA-256
+`f48d6f1df8506e94fca979cc0ec3c513859b023f5b7d880f01e6df1933c7ab06`; fresh pinned
+native publication and independent Windows replay are required for this final
+native correction.

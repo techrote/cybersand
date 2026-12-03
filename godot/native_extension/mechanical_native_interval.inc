@@ -50,6 +50,43 @@ bool CyberNativeCellWorld::mechanical_world_matches() const {
         proof.session == mechanical_.shard_session && proof.world_incarnation == mechanical_.world_incarnation;
 }
 
+bool CyberNativeCellWorld::mechanical_capture_material_frontier() {
+    mechanical_.initial_revision = revision_;
+    mechanical_.initial_material_revision = shard_owner()
+        ? shard_lab_->coordinator_->world_material_revision() : 0;
+    mechanical_.initial_material_owner_count = 0;
+    if (shard_owner()) for (const auto& shard : shard_lab_->coordinator_->registry().shards()) {
+        // A captured Prepared candidate does not yet own any material. Its
+        // reversible reservation and cancellation must not manufacture effects.
+        if (!shard.owns_inventory()) continue;
+        if (mechanical_.initial_material_owner_count == mechanical_.initial_material_owners.size()) return false;
+        const auto handle = shard.handle();
+        mechanical_.initial_material_owners[mechanical_.initial_material_owner_count++] = {
+            handle.session, handle.id, handle.generation, shard.material_revision(), shard.geometry().revision};
+    }
+    mechanical_.material_frontier_recorded = true;
+    return true;
+}
+
+bool CyberNativeCellWorld::mechanical_material_changed() const {
+    if (!mechanical_.material_frontier_recorded ||
+        liquid_policy_session_generation_ != mechanical_.native_generation) return false;
+    if (revision_ != mechanical_.initial_revision) return true;
+    if (!shard_owner()) return mechanical_.initial_material_owner_count != 0;
+    if (shard_lab_->coordinator_->world_material_revision() != mechanical_.initial_material_revision) return true;
+    std::size_t index = 0;
+    for (const auto& shard : shard_lab_->coordinator_->registry().shards()) {
+        if (!shard.owns_inventory()) continue;
+        if (index == mechanical_.initial_material_owner_count) return true;
+        const auto& original = mechanical_.initial_material_owners[index++];
+        const auto handle = shard.handle();
+        if (handle.session != original.session || handle.id != original.id || handle.generation != original.generation ||
+            shard.material_revision() != original.material_revision || shard.geometry().revision != original.geometry_revision)
+            return true;
+    }
+    return index != mechanical_.initial_material_owner_count;
+}
+
 bool CyberNativeCellWorld::mechanical_base_matches(const Dictionary& request) const {
     using namespace mechanical_interval_detail;
     std::uint64_t lease{}, interval{}, generation{};
@@ -153,7 +190,11 @@ Dictionary CyberNativeCellWorld::mechanical_interval_status() const {
     out["interval_delta"] = mechanical_.interval_delta;
     out["segment_delta"] = mechanical_.prepared_delta;
     out["consumed_delta"] = mechanical_.consumed_delta;
-    out["material_effects_committed"] = mechanical_.material_effects_committed;
+    out["material_effects_committed"] = mechanical_.material_effects_committed || mechanical_material_changed();
+    out["material_frontier_recorded"] = mechanical_.material_frontier_recorded;
+    out["native_revision_before"] = static_cast<std::int64_t>(mechanical_.initial_revision);
+    out["native_material_revision_before"] = static_cast<std::int64_t>(mechanical_.initial_material_revision);
+    out["owned_material_domains_before"] = static_cast<std::int64_t>(mechanical_.initial_material_owner_count);
     out["occupancy_committed"] = mechanical_.occupancy_committed;
     out["prepared_native_operations"] = 0; // Preparation only acquires an owner-local boundary.
     out["committed_native_operations"] = static_cast<std::int64_t>(mechanical_.committed_native_operations);
@@ -206,6 +247,7 @@ Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& reque
         return mechanical_result(false, "native_owner_identity");
     // The material/consumed-time ledger survives mechanical resource retirement.
     // Reconstructing another solver from these values is not solver rollback.
+    mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
     mechanical_.phase = MechanicalPhase::Held;
     mechanical_.fault = "native_owner_retired_requires_world_replacement";
     return mechanical_result(true, "native_owner_retired");
@@ -257,6 +299,7 @@ Dictionary CyberNativeCellWorld::mechanical_interval_begin(const Dictionary& req
     mechanical_.initial_physics_step = mechanical_.physics_step = step;
     mechanical_.segment_count = static_cast<std::uint32_t>(count);
     mechanical_.interval_delta = delta;
+    if (!mechanical_capture_material_frontier()) return mechanical_hold("native_material_frontier_capacity");
     return mechanical_result(true, "native_interval_admitted");
 }
 
@@ -273,6 +316,7 @@ Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& re
     const auto proof = mechanical_readback();
     if (!proof.get("world_healthy", false) || proof.get("geometry_pending", false) || proof.get("promotion_pending", false))
         return mechanical_result(false, "native_roster_pending");
+    mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
     mechanical_.prepared_revision = revision_;
     mechanical_.prepared_material_revision = static_cast<std::int64_t>(proof["material_revision"]);
     mechanical_.prepared_cohort = Array(proof["cohort"]).duplicate(true);
@@ -400,6 +444,7 @@ Dictionary CyberNativeCellWorld::mechanical_interval_cancel(const Dictionary& re
     if (mechanical_.phase != MechanicalPhase::Ready && mechanical_.phase != MechanicalPhase::Prepared)
         return mechanical_result(false, "native_cancellation_not_due");
     if (!mechanical_world_matches()) return mechanical_hold("native_world_changed_before_cancellation");
+    mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
     if (mechanical_.consumed_delta > 0.0 || mechanical_.material_effects_committed || mechanical_.occupancy_committed) {
         mechanical_.phase = MechanicalPhase::Partial;
         mechanical_.fault = "partial_interval_requires_world_replacement";
