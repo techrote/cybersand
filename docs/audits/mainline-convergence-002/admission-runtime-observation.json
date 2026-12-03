@@ -2116,7 +2116,85 @@
           "processes_per_arm": 6
         }
       ]
-    }
+    },
+    "artifacts": [
+      {
+        "id": 15678300812,
+        "name": "oracle-codegen-windows-results-0976e19cb2148daeb046b4fa3f982f21b4126f8b-47012863786-1",
+        "size_in_bytes": 610003,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15678300812",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15678300812/zip",
+        "expired": false,
+        "created_at": "2026-12-03T02:07:08Z",
+        "expires_at": "2027-03-03T01:35:47Z",
+        "updated_at": "2026-12-03T02:07:08Z",
+        "digest": "sha256:923b40977952bed775d71a67a23dc0c417c20ce6b677db1d64d7d6bb4385cb18",
+        "workflow_run": {
+          "id": 47012863786,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "research/mainline-convergence-002-oracle-codegen-b",
+          "head_sha": "0976e19cb2148daeb046b4fa3f982f21b4126f8b"
+        }
+      },
+      {
+        "id": 15676193145,
+        "name": "oracle-codegen-linux-results-0976e19cb2148daeb046b4fa3f982f21b4126f8b-47012863786-1",
+        "size_in_bytes": 612052,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676193145",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676193145/zip",
+        "expired": false,
+        "created_at": "2026-12-03T01:53:26Z",
+        "expires_at": "2027-03-03T01:35:47Z",
+        "updated_at": "2026-12-03T01:53:26Z",
+        "digest": "sha256:2602c273ac9f0ba37e87525b610031960751a7d3e24fade3974fcff30fd593b4",
+        "workflow_run": {
+          "id": 47012863786,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "research/mainline-convergence-002-oracle-codegen-b",
+          "head_sha": "0976e19cb2148daeb046b4fa3f982f21b4126f8b"
+        }
+      },
+      {
+        "id": 15676168552,
+        "name": "oracle-codegen-linux-build-0976e19cb2148daeb046b4fa3f982f21b4126f8b-47012863786-1",
+        "size_in_bytes": 14292826,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676168552",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676168552/zip",
+        "expired": false,
+        "created_at": "2026-12-03T01:53:24Z",
+        "expires_at": "2027-03-03T01:35:47Z",
+        "updated_at": "2026-12-03T01:53:24Z",
+        "digest": "sha256:b17ce6e5a338e90971d76882928b5830e6c01fbcac591d78d8658a54bbdf417b",
+        "workflow_run": {
+          "id": 47012863786,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "research/mainline-convergence-002-oracle-codegen-b",
+          "head_sha": "0976e19cb2148daeb046b4fa3f982f21b4126f8b"
+        }
+      },
+      {
+        "id": 15675327738,
+        "name": "oracle-codegen-windows-build-0976e19cb2148daeb046b4fa3f982f21b4126f8b-47012863786-1",
+        "size_in_bytes": 16854270,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15675327738",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15675327738/zip",
+        "expired": false,
+        "created_at": "2026-12-03T01:38:00Z",
+        "expires_at": "2027-03-03T01:35:47Z",
+        "updated_at": "2026-12-03T01:38:00Z",
+        "digest": "sha256:6a9cc2f9b950c23de3e0fa49bff6cb2b6dbb63e3a755c870835b29c0b3cf0f36",
+        "workflow_run": {
+          "id": 47012863786,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "research/mainline-convergence-002-oracle-codegen-b",
+          "head_sha": "0976e19cb2148daeb046b4fa3f982f21b4126f8b"
+        }
+      }
+    ]
   },
   "physical_owner_acceptance": false,
   "scope": "Executed component and isolated research results only; final native-view publication and complete owner admission qualification are separate"
