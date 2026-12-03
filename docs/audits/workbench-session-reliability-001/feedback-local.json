@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "issue": "Periodic Engine Lab counters replaced ordinary action outcomes and recovery guidance.",
+  "correction": "Keep one current action Label and a separate live-counter Label; no timer/cadence change or status history.",
+  "comparable_scope": "One unit fixture process per arm; identical117-assertion fixture. Baseline dependent write/read phases are blocked, not executions. Candidate additionally qualifies unchanged30-check write and7-check read phases.",
+  "runtime": {
+    "engine": {
+      "files": {
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+      },
+      "path": "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "native": {
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "provenance": "/tmp/cybersand-wbs-001-root/godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "provenance_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+      "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "size": 5633848,
+      "source_inputs_verified": 115
+    },
+    "rapier": {
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "provenance": "/tmp/cybersand-wbs-001-root/godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "provenance_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "size": 117275416,
+      "source_inputs_verified": 4
+    }
+  },
+  "tested_input_count": 2849,
+  "matched_tested_inputs": 2848,
+  "changed_tested_inputs": {
+    "godot/scripts/workbench_engine_lab.gd": {
+      "baseline": "2ffb3fa2127bdd47feb92576d75c0b2ec413bb4d109c0cdef23665575b4ee918",
+      "candidate": "de47cbe73c2d177e27e39a324c6d3021b31ed725975886a601cb431a08afb1d1"
+    }
+  },
+  "arms": {
+    "baseline": {
+      "actual_source": {
+        "source_commit": "a1769e27c94e5f3ca3bc4055b8534d9bcdb8cc96",
+        "source_tree": "1ac6b249806a30adc5033e48d6dc16b034c57aaf",
+        "source_status": []
+      },
+      "campaign_id": "c59b9742124d4232bb1abfc4c442213f",
+      "started_utc": "2026-12-03T00:19:54.506382+00:00",
+      "finished_utc": "2026-12-03T00:20:07.090455+00:00",
+      "scope": "Focused ordinary Workbench sessions; supplementary to the complete Godot regression corpus.",
+      "inputs_unchanged": true,
+      "import": {
+        "capture_error": null,
+        "command": [
+          "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/tmp/cybersand-wbs-001-root/godot",
+          "--editor",
+          "--quit"
+        ],
+        "diagnostic_error": false,
+        "diagnostic_seconds": 0.0,
+        "diagnostics": null,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "last_heartbeat": null,
+        "last_progress": null,
+        "launch_error": null,
+        "log": "import.log",
+        "log_sha256": "e54ab7f71649dad2f065fd797b0909f819b94f1c1fb2b46ce9f5aba55cb72f82",
+        "name": "import",
+        "natural_completion": true,
+        "pid": 138,
+        "requires_display": false,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 6.05,
+          "peak_rss_bytes": null,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "role": "preflight",
+        "seconds": 6.478,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_diagnostic_error": null,
+        "timeout_diagnostics": null,
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0
+      },
+      "summary": {
+        "complete_and_passed": false,
+        "duration_seconds": {},
+        "executed_processes": 1,
+        "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+        "natural_zero_exits": 0,
+        "phase_statuses": {
+          "blocked": 2,
+          "failed": 1
+        },
+        "planned_processes": 3,
+        "recorded_phases": 3,
+        "unsuccessful_exits": 1
+      },
+      "phases": [
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "unit",
+          "executed": true,
+          "status": "failed",
+          "completion": {
+            "assertions": 117,
+            "failures": [
+              "initial action feedback survives initial counter refresh",
+              "periodic live counters preserve the last Save outcome",
+              "periodic counter refresh preserves the refused action and recovery guidance",
+              "periodic counter refresh preserves the baseline-restoration outcome"
+            ],
+            "phase": "unit",
+            "saved_native_threads": 4,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "a1769e27c94e5f3ca3bc4055b8534d9bcdb8cc96"
+          },
+          "process": {
+            "returncode": 1,
+            "natural_completion": true,
+            "seconds": 3.941,
+            "timeout_seconds": 1200.0,
+            "log_sha256": "6667b7d7985e3a36dbee9cf3a5846fd0a695eb2695dc7bc32433157d1eea393e",
+            "resources": {
+              "available": true,
+              "cpu_seconds": 2.53,
+              "peak_rss_bytes": null,
+              "scope": "direct_process_only"
+            }
+          },
+          "phase_context": {
+            "file": "phase-context.json",
+            "sha256": "5f00a291b672fbbfda4b30b0480b668e36af7f1b203207dd404cf99948114597"
+          }
+        },
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "write",
+          "executed": false,
+          "status": "blocked",
+          "reason": "An earlier phase did not qualify the shared saved state."
+        },
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "read",
+          "executed": false,
+          "status": "blocked",
+          "reason": "An earlier phase did not qualify the shared saved state."
+        }
+      ],
+      "original_evidence": [
+        {
+          "path": "feedback-baseline/identity.json",
+          "bytes": 345213,
+          "sha256": "5a00803fb8c90f7bb80721a68b37435c66ec44c55ccf91fc7f97c4e7c6bff4c0"
+        },
+        {
+          "path": "feedback-baseline/preflight/import.log",
+          "bytes": 1965,
+          "sha256": "e54ab7f71649dad2f065fd797b0909f819b94f1c1fb2b46ce9f5aba55cb72f82"
+        },
+        {
+          "path": "feedback-baseline/preflight/performance.jsonl",
+          "bytes": 2649,
+          "sha256": "5f313e2cbfd8dcd502d4959f17efe9a5154b7ffcf1933373f81e9165a8dc6de1"
+        },
+        {
+          "path": "feedback-baseline/preflight/runner.txt",
+          "bytes": 2172,
+          "sha256": "5d6298f07cd668487f391077e81622ae4ccce0956cd60b67f9bc5595bcd7885f"
+        },
+        {
+          "path": "feedback-baseline/repeat-001/test_workbench_session_preferences/unit/performance.jsonl",
+          "bytes": 2762,
+          "sha256": "707b9e29221dfc34b561bfa6de61bdda8c007e6906e78445ee3c51cde55c8f45"
+        },
+        {
+          "path": "feedback-baseline/repeat-001/test_workbench_session_preferences/unit/phase-context.json",
+          "bytes": 3179,
+          "sha256": "5f00a291b672fbbfda4b30b0480b668e36af7f1b203207dd404cf99948114597"
+        },
+        {
+          "path": "feedback-baseline/repeat-001/test_workbench_session_preferences/unit/runner.txt",
+          "bytes": 2871,
+          "sha256": "655557201d5cbcae6aa7d67bdfc59714a67cc51531d6a10e75e1b7006da6d911"
+        },
+        {
+          "path": "feedback-baseline/repeat-001/test_workbench_session_preferences/unit/test_workbench_session_preferences.log",
+          "bytes": 2367,
+          "sha256": "6667b7d7985e3a36dbee9cf3a5846fd0a695eb2695dc7bc32433157d1eea393e"
+        },
+        {
+          "path": "feedback-baseline/session-results.json",
+          "bytes": 358847,
+          "sha256": "a32761472eee2b1962c0dfef8cc4ca84e0715de2f25cc86ed75f1ef16bb5debe"
+        }
+      ]
+    },
+    "candidate": {
+      "actual_source": {
+        "source_commit": "593183ebd7cb85dc0e32ecb661465b43872b2295",
+        "source_tree": "ffb189825993c95ff2aef40755171cdd0db077f1",
+        "source_status": []
+      },
+      "campaign_id": "021779fa9aae432f92055dcee116e6b4",
+      "started_utc": "2026-12-03T00:20:42.258059+00:00",
+      "finished_utc": "2026-12-03T00:20:57.640001+00:00",
+      "scope": "Focused ordinary Workbench sessions; supplementary to the complete Godot regression corpus.",
+      "inputs_unchanged": true,
+      "import": {
+        "capture_error": null,
+        "command": [
+          "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/tmp/cybersand-wbs-001-root/godot",
+          "--editor",
+          "--quit"
+        ],
+        "diagnostic_error": false,
+        "diagnostic_seconds": 0.0,
+        "diagnostics": null,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "last_heartbeat": null,
+        "last_progress": null,
+        "launch_error": null,
+        "log": "import.log",
+        "log_sha256": "d64b8bd889158289d89c05759cea5df8218e69d87797ed7cb0883be2fe4a3b51",
+        "name": "import",
+        "natural_completion": true,
+        "pid": 139,
+        "requires_display": false,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 5.58,
+          "peak_rss_bytes": 760098816,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "role": "preflight",
+        "seconds": 5.79,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_diagnostic_error": null,
+        "timeout_diagnostics": null,
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0
+      },
+      "summary": {
+        "complete_and_passed": true,
+        "duration_seconds": {
+          "test_workbench_session_preferences/read": {
+            "maximum": 2.148,
+            "median": 2.148,
+            "minimum": 2.148,
+            "samples": 1
+          },
+          "test_workbench_session_preferences/unit": {
+            "maximum": 3.916,
+            "median": 3.916,
+            "minimum": 3.916,
+            "samples": 1
+          },
+          "test_workbench_session_preferences/write": {
+            "maximum": 2.077,
+            "median": 2.077,
+            "minimum": 2.077,
+            "samples": 1
+          }
+        },
+        "executed_processes": 3,
+        "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+        "natural_zero_exits": 3,
+        "phase_statuses": {
+          "passed": 3
+        },
+        "planned_processes": 3,
+        "recorded_phases": 3,
+        "unsuccessful_exits": 0
+      },
+      "phases": [
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "unit",
+          "executed": true,
+          "status": "passed",
+          "completion": {
+            "assertions": 117,
+            "failures": [],
+            "phase": "unit",
+            "saved_native_threads": 4,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "593183ebd7cb85dc0e32ecb661465b43872b2295"
+          },
+          "process": {
+            "returncode": 0,
+            "natural_completion": true,
+            "seconds": 3.916,
+            "timeout_seconds": 1200.0,
+            "log_sha256": "dd50ed8da31eea3920e65b5d02dd0d499a2701263077705d35a1e13d39c0b1b0",
+            "resources": {
+              "available": true,
+              "cpu_seconds": 2.37,
+              "peak_rss_bytes": 318148608,
+              "scope": "direct_process_only"
+            }
+          },
+          "phase_context": {
+            "file": "phase-context.json",
+            "sha256": "0e8bf4d34d0462df3efe4b3c5d4e95900e80bfb71bd9cd9c1f4547e0c2db6018"
+          }
+        },
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "write",
+          "executed": true,
+          "status": "passed",
+          "completion": {
+            "assertions": 30,
+            "failures": [],
+            "phase": "write",
+            "saved_native_threads": 32,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "593183ebd7cb85dc0e32ecb661465b43872b2295"
+          },
+          "process": {
+            "returncode": 0,
+            "natural_completion": true,
+            "seconds": 2.077,
+            "timeout_seconds": 1200.0,
+            "log_sha256": "7cdeca853a20b260686d2f4aab7919f81dbed5312184bb6b1f51bf2a6ce29c31",
+            "resources": {
+              "available": true,
+              "cpu_seconds": 2.0,
+              "peak_rss_bytes": 316903424,
+              "scope": "direct_process_only"
+            }
+          },
+          "phase_context": {
+            "file": "phase-context.json",
+            "sha256": "283f3cb7d200dcd557508ff00f5e2287948c353c8b9bb558da7fcc3bcf87b6e9"
+          }
+        },
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "read",
+          "executed": true,
+          "status": "passed",
+          "completion": {
+            "assertions": 7,
+            "failures": [],
+            "phase": "read",
+            "saved_native_threads": 32,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "593183ebd7cb85dc0e32ecb661465b43872b2295"
+          },
+          "process": {
+            "returncode": 0,
+            "natural_completion": true,
+            "seconds": 2.148,
+            "timeout_seconds": 1200.0,
+            "log_sha256": "80bf05f0de5b044d38259042e51290bc3a872c8a89b7bfa38d479761a5a300dd",
+            "resources": {
+              "available": true,
+              "cpu_seconds": 2.02,
+              "peak_rss_bytes": 288407552,
+              "scope": "direct_process_only"
+            }
+          },
+          "phase_context": {
+            "file": "phase-context.json",
+            "sha256": "f2155519be02ec7f65536b35e443f80134cd135e7b2c9288dd976bcf760801f0"
+          }
+        }
+      ],
+      "original_evidence": [
+        {
+          "path": "feedback-candidate/identity.json",
+          "bytes": 345213,
+          "sha256": "eda820ed0278ae6cc20e38d438e489f4bce2050bbc3e045d7e8defa164a8ca4c"
+        },
+        {
+          "path": "feedback-candidate/preflight/import.log",
+          "bytes": 1165,
+          "sha256": "d64b8bd889158289d89c05759cea5df8218e69d87797ed7cb0883be2fe4a3b51"
+        },
+        {
+          "path": "feedback-candidate/preflight/performance.jsonl",
+          "bytes": 2653,
+          "sha256": "4cb08ab4c35d625b760803e7d6501eb26df8047d69c8e5751f05d47a059f8283"
+        },
+        {
+          "path": "feedback-candidate/preflight/runner.txt",
+          "bytes": 1372,
+          "sha256": "325c9b9a8b3b9ca9f852e8fa2bae945f9b6f197b6783372d8553cff4d01fd5e9"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/read/performance.jsonl",
+          "bytes": 2767,
+          "sha256": "d594a3aeb3eca7c01d8c0d3466f80e3df29d691a9f2aa4236fb268fcf1816836"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/read/phase-context.json",
+          "bytes": 3190,
+          "sha256": "f2155519be02ec7f65536b35e443f80134cd135e7b2c9288dd976bcf760801f0"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/read/runner.txt",
+          "bytes": 764,
+          "sha256": "292efbb3f541007ce9ceb4e1c1d1f7cd16aa6618a0ed5de67fd409089e45b991"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/read/test_workbench_session_preferences.log",
+          "bytes": 486,
+          "sha256": "80bf05f0de5b044d38259042e51290bc3a872c8a89b7bfa38d479761a5a300dd"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/unit/performance.jsonl",
+          "bytes": 2767,
+          "sha256": "66b1462b9f024131f8431541884edd0e92b61e28165fad4dfac403b39a7d9f39"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/unit/phase-context.json",
+          "bytes": 3185,
+          "sha256": "0e8bf4d34d0462df3efe4b3c5d4e95900e80bfb71bd9cd9c1f4547e0c2db6018"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/unit/runner.txt",
+          "bytes": 765,
+          "sha256": "f569d805eb1df2c692bdf9e38ca96e830037916748451cda5dd1cd733855d901"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/unit/test_workbench_session_preferences.log",
+          "bytes": 487,
+          "sha256": "dd50ed8da31eea3920e65b5d02dd0d499a2701263077705d35a1e13d39c0b1b0"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/write/performance.jsonl",
+          "bytes": 2766,
+          "sha256": "645509ee666fc495dc328bb3862d33d966d04b6545b2911515cb9e054150260d"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/write/phase-context.json",
+          "bytes": 3191,
+          "sha256": "283f3cb7d200dcd557508ff00f5e2287948c353c8b9bb558da7fcc3bcf87b6e9"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/write/runner.txt",
+          "bytes": 766,
+          "sha256": "6a9c52be610da5e38e648eee116177fbd641fc2add00d2a787e7489b53eeb1f6"
+        },
+        {
+          "path": "feedback-candidate/repeat-001/test_workbench_session_preferences/write/test_workbench_session_preferences.log",
+          "bytes": 488,
+          "sha256": "7cdeca853a20b260686d2f4aab7919f81dbed5312184bb6b1f51bf2a6ce29c31"
+        },
+        {
+          "path": "feedback-candidate/session-results.json",
+          "bytes": 365890,
+          "sha256": "0b9044f1c699043f15cda9d7ed4172c7ccccc8afbbfd74b283b3e61d9432a14a"
+        }
+      ]
+    }
+  },
+  "raw_archive": {
+    "path": "/workspace/scratch/5cadb9262b0e/artifacts/workbench-feedback-comparison-evidence.tar.gz",
+    "bytes": 572791,
+    "sha256": "3e209d7e0becbba0307a98d656d25cc8a68b767262ecb21bd4e8400dd740dd14",
+    "contents": "Original campaign receipts, identities, contexts and process logs; no binaries or user profiles."
+  },
+  "limits": [
+    "Linux headless controls and actual periodic Timer; no native World stepping in this fixture.",
+    "One comparable unit process per arm; no process reliability-rate or speedup inference.",
+    "Hosted graphical and Windows qualification for this correction pending.",
+    "Physical owner acceptance not claimed."
+  ]
+}

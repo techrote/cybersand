@@ -18,6 +18,7 @@ class LabHost extends Control:
 	var render_snapshot_hz := 60
 	var engine_lab_ack_delay_frames := 0
 	var engine_lab_wait_native_sample := true
+	var publication_admitted := true
 	func material_publication_status() -> Dictionary:
 		return {"requested_mode":"auto", "backend":"full", "submitted_bytes":0, "fallback_reason":""}
 	func engine_lab_set_render_hz(value: int) -> void:
@@ -27,7 +28,10 @@ class LabHost extends Control:
 	func engine_lab_set_ack_delay(value: int) -> void:
 		engine_lab_ack_delay_frames = value
 	func set_material_publication_mode(_mode: String) -> bool:
-		return true
+		return publication_admitted
+
+class EmptyWorkbench extends Control:
+	var applied: Dictionary = {}
 
 var assertions := 0
 var failures: Array[String] = []
@@ -152,6 +156,70 @@ func _advanced_rate_controls() -> void:
 	Engine.max_fps = fps_before
 	Engine.physics_ticks_per_second = physics_before
 
+func _action_feedback() -> void:
+	var controller := LabHost.new()
+	var bench := EmptyWorkbench.new()
+	root.add_child(controller)
+	controller.add_child(bench)
+	var lab := EngineLab.new()
+	controller.add_child(lab)
+	lab.mount(controller, bench)
+	var refresh_timer: Timer
+	for child: Node in lab.get_children():
+		if child is Timer and is_equal_approx(child.wait_time, 0.5):
+			refresh_timer = child
+	check(refresh_timer != null, "mounted Engine Lab owns its existing periodic display Timer")
+	if refresh_timer == null:
+		controller.queue_free()
+		return
+	check(lab._status.text == "Ready.", "initial action feedback survives initial counter refresh")
+	lab._widgets["workers"].value = 4
+	lab._save_workers()
+	var saved: String = lab._status.text
+	check(saved.begins_with("Native workers saved."), "explicit Save reports its committed worker preference")
+	controller.latest_snapshot = {"tick_index":123}
+	await refresh_timer.timeout
+	check(lab._status.text == saved, "periodic live counters preserve the last Save outcome")
+	var live_counter_visible := false
+	for label: Node in lab.find_children("*", "Label", true, false):
+		if label.text.begins_with("FPS ") and "native tick 123" in label.text:
+			live_counter_visible = true
+	check(live_counter_visible, "live native counters still update while the Save result is retained")
+	lab.start_benchmark(false)
+	var refused: String = lab._status.text
+	check(not lab._capturing and refused == "Start Play before capturing an active session.",
+		"ordinary capture refusal explains the recovery action")
+	await refresh_timer.timeout
+	check(lab._status.text == refused, "periodic counter refresh preserves the refused action and recovery guidance")
+	lab.reset_baseline()
+	var restored: String = lab._status.text
+	check(restored.begins_with("Baseline rates, coupling and ACK restored."),
+		"the next explicit action replaces the previous refusal")
+	await refresh_timer.timeout
+	check(lab._status.text == restored, "periodic counter refresh preserves the baseline-restoration outcome")
+	var publication: OptionButton = lab._widgets["publication"]
+	controller.publication_admitted = false
+	publication.select(2)
+	publication.item_selected.emit(2)
+	var refused_mode: String = lab._status.text
+	check(refused_mode.begins_with("Texture mode could not be changed;"),
+		"refused texture request reports retention of the current material history")
+	await refresh_timer.timeout
+	check(lab._status.text == refused_mode, "live counters preserve a refused texture request")
+	controller.publication_admitted = true
+	publication.select(1)
+	publication.item_selected.emit(1)
+	var accepted_mode: String = lab._status.text
+	check(accepted_mode == "Texture mode request accepted. Requested and Active modes are shown above.",
+		"successful ordinary texture retry replaces its obsolete refusal")
+	await refresh_timer.timeout
+	check(lab._status.text == accepted_mode, "live counters preserve the accepted texture request outcome")
+	check(Preferences.read_saved(-1) == 4 and controller.simulation_worker._native_worker_request == 2,
+		"feedback and counter refresh retain the saved request and active worker")
+	controller.queue_free()
+	await process_frame
+	await process_frame
+
 func _run() -> void:
 	var phase := OS.get_environment("WB_SESSION_PREFERENCES_PHASE")
 	var previous: Variant = ProjectSettings.get_setting(Preferences.SETTING, null)
@@ -169,6 +237,7 @@ func _run() -> void:
 		if phase.is_empty():
 			await _invalid_profiles()
 			await _advanced_rate_controls()
+			await _action_feedback()
 	else:
 		check(false, "unknown fixture phase")
 	var saved_at_end := Preferences.read_saved(-1)

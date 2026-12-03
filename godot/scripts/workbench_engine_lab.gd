@@ -12,6 +12,7 @@ var workbench: Control
 var _widgets: Dictionary = {}
 var _syncing: bool = false
 var _status: Label
+var _live_status: Label
 var _output: TextEdit
 var _capturing: bool = false
 var _trace_running: bool = false
@@ -203,6 +204,8 @@ func mount(controller: Control,wb: Control) -> void:
 		var mode: String = ["auto","full","blit"][index]
 		if not host.set_material_publication_mode(mode):
 			_status.text = "Texture mode could not be changed; the current material history is retained."
+		else:
+			_status.text = "Texture mode request accepted. Requested and Active modes are shown above."
 		_refresh_publication())
 	publication_row.add_child(publication)
 	WindowPolicy.configure_popup_font(publication.get_popup())
@@ -275,7 +278,11 @@ func mount(controller: Control,wb: Control) -> void:
 	_output.custom_minimum_size.y = 105
 	_output.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	controls.add_child(_output)
+	# Periodic counters must not erase the result or recovery guidance from
+	# the latest explicit action. Keep one bounded result beside live data.
+	_live_status = _note(full,"")
 	_status = _note(full,"Ready.")
+	_status.tooltip_text = "Latest action result. Live counters update above."
 	var timer := Timer.new()
 	timer.wait_time = 0.5
 	timer.autostart = true
@@ -575,11 +582,11 @@ func _refresh_publication() -> void:
 		(" | "+explanation) if not explanation.is_empty() else ""]
 
 func _refresh() -> void:
-	if host == null or _status == null or _capturing: return
+	if host == null or _live_status == null or _capturing: return
 	_refresh_publication()
 	var state: Dictionary = _sample()
 	var pace: Dictionary = host.simulation_worker.engine_lab_pixel_pacing()
-	_status.text = "FPS %.0f  |  native tick %d  |  Rapier step %d  |  render serial %d  |  Pixel target %dHz  |  guard vetoes %d" % [
+	_live_status.text = "FPS %.0f  |  native tick %d  |  Rapier step %d  |  render serial %d  |  Pixel target %dHz  |  guard vetoes %d" % [
 		float(state.fps_now),int(state.native_ticks),int(state.rapier_steps),
 		int(state.render_uploaded_serial),int(pace.target_hz),
 		int(state.guard.get("budget_vetoes",0))]
@@ -587,7 +594,7 @@ func _refresh() -> void:
 	if not timing.is_empty():
 		var material_age: int = int(timing.get("material_age_usec",-1))
 		var upload_interval: int = int(timing.get("upload_interval_usec",-1))
-		_status.text += "\nMaterial age %s  |  blend %.1f ms  |  measured upload interval %s" % [
+		_live_status.text += "\nMaterial age %s  |  blend %.1f ms  |  measured upload interval %s" % [
 			"%.1f ms" % (float(material_age)/1000.0) if material_age>=0 else "unknown",
 			float(timing.get("blend_duration_usec",0))/1000.0,
 			"%.1f ms" % (float(upload_interval)/1000.0) if upload_interval>0 else "unknown"]

@@ -57,6 +57,12 @@ A previous trace's timer cannot finish a newer trace, and measurements cannot
 combine different Worlds or controlled actors. Hide keeps the Workbench session
 and its live settings active.
 
+The latest Engine Lab action result stays visible beside the live counters.
+Saving, refusal and baseline-restoration messages are not erased by the periodic
+counter refresh. The next operation reporting an outcome replaces that single result; there is
+no accumulated status history. A pending measurement still owns its recording
+status until completion or cancellation.
+
 ## Qualification and admission
 
 Focused tests augment existing launcher, Engine Lab, worker-preference,
