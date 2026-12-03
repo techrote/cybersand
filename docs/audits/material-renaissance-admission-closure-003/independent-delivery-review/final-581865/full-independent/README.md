@@ -51,6 +51,25 @@ gzip form and inside the original ZIP. Independent specialist reviews preserve
 their actual tick, work, positional and hardware scope; an observed wake is not
 silently counted as regrowth, and a graphical cut is not a native same-tick oracle.
 
+The [independent botanical peer review](https://github.com/techrote/cybersand/blob/81eeeb74dfddb37d38a2573b374f756e83652fb1/docs/audits/material-renaissance-admission-closure-003/science/actual-windows-packages/independent-peer-review.json)
+separately reread all 344 original members and the unchanged scientific validators.
+It records a cut at tick 33,037, 2,670 removed botanical sites and 2,005 living
+cut-site coordinates at the observed endpoint after 723 response steps and
+257 final quiet steps. Total botanical cells decreased from 130,711 to 58,232.
+Authored reopening reconstructed 62 seeds and 13 Sand cells at tick zero.
+This is fixture-specific local reoccupation with substantial total tissue loss;
+it does not establish whole-forest regeneration or waive the original tick-8,192
+maturity requirement. Its receipt SHA-256 is
+`af58dbf8bfd3b9ae842c8c23bf3db0b474fcc8d59862678c4332f4d863b0af02`.
+
+Two exact original 1600×900 frames are available for practical inspection:
+[mature settled state](actual-mature-settled.png) and
+[post-damage endpoint](actual-mature-recovered.png). Their original member names
+and byte identities are in `actual-frame-copies.json`. They were copied without
+image transformation and visually inspected alongside the numerical result
+above. They are hosted Windows application evidence, not physical TITAN RTX
+acceptance or a visual proof of full biological recovery.
+
 ## Complete source-contract replay
 
 The actual `publication-consumer-review.json` SHA-256 is

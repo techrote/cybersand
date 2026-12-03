@@ -499,6 +499,19 @@
         "0bc97613d8ffff35cb4df6e0b12218eaf35269f6"
       ],
       "message": "Bind complete relocated consumer evidence to identical hosted trees\n"
+    },
+    {
+      "hosted_commit": "5b4d4997eb1ef899d47a1a25686726341e0aa052",
+      "hosted_parents": [
+        "b2be947350f1c3d98fd6c4157c104a252b5c90cb"
+      ],
+      "identical_tree": "0babe0b61c1eea1fb7f4377dd98d33c2347ddd00",
+      "local_commit": "755745159bac9301b25fe79f8d0a33f49c7cd0d8",
+      "local_commit_object_base64": "dHJlZSAwYmFiZTBiNjFjMWVlYTFmYjdmNDM3N2RkOThkMzNjMjM0N2RkZDAwCnBhcmVudCAyNGJmYjc0NGU3ZTcxYTU4MDMzNTRhYmMzZjdlYTExMjJlZGI3YzM4CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjMwMTU1OSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYzMDE1NTkgKzAwMDAKClJldGFpbiBjb21wbGV0ZSBmaW5hbCBXaW5kb3dzIGNvbnN1bWVyIGFuZCBzZWFsZWQtb3duZXIgYXJjaGl2ZSBxdWFsaWZpY2F0aW9uCg==",
+      "local_parents": [
+        "24bfb744e7e71a5803354abc3f7ea1122edb7c38"
+      ],
+      "message": "Retain complete final Windows consumer and sealed-owner archive qualification\n"
     }
   ],
   "principal_source": {
