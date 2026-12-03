@@ -712,9 +712,15 @@ private:
     // when storage geometry cannot be represented by aligned 64x64 tile bits.
     bool hard_surface_full_refresh_required_ = true;
 
+    // Hot cell-lookup path (PF renaissance O2): defined inline in world.cpp,
+    // the only translation unit that uses them. The directory miss path and
+    // the public stored_material/transient_obstacle_at stay out of line.
     [[nodiscard]] Address address(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Chunk* find_chunk(ChunkCoord coord) noexcept;
     [[nodiscard]] const Chunk* find_chunk(ChunkCoord coord) const noexcept;
+    [[nodiscard]] const Chunk* find_chunk_outside_directory(ChunkCoord coord) const noexcept;
+    [[nodiscard]] Material material_at(std::int64_t x, std::int64_t y) const noexcept;
+    [[nodiscard]] std::uint16_t obstacle_at(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Chunk& ensure_chunk(ChunkCoord coord);
     void ensure_temperature_field(Chunk& chunk);
     void apply_pending_explosions(TickStats& stats);

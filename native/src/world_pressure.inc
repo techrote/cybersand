@@ -599,7 +599,7 @@ void World::resolve_gas_topology(bool allow_cache) {
         if (stop) return;
         if (state.queue.size() == state.queue.capacity())
             throw std::logic_error("pressure gas queue exceeded its reserved bound");
-        if (has_masks && transient_obstacle_at(x, y) != 0U) return;
+        if (has_masks && obstacle_at(x, y) != 0U) return;
         auto& region = state.regions[current];
         // A BFS dequeue already knows its own chunk address. Reuse direct
         // in-chunk neighbour offsets without recalculating floor division,
@@ -681,7 +681,7 @@ void World::resolve_gas_topology(bool allow_cache) {
 
     const auto seed_needed = [&](std::int64_t x, std::int64_t y) {
         ++state.optimization.gas_seed_probes;
-        if (has_masks && transient_obstacle_at(x, y) != 0U) return false;
+        if (has_masks && obstacle_at(x, y) != 0U) return false;
         const auto target = address(x, y);
         const auto* chunk = chunk_at(target.chunk);
         if (chunk == nullptr) {
@@ -751,7 +751,7 @@ void World::resolve_gas_topology(bool allow_cache) {
     const auto seed_cell = [&](const Chunk& chunk, std::size_t index, std::int64_t x, std::int64_t y) {
         const auto material = chunk.cells[index].material_value();
         if (material == Material::Water) {
-            if (has_masks && transient_obstacle_at(x, y) != 0U) return;
+            if (has_masks && obstacle_at(x, y) != 0U) return;
             const std::array<std::pair<std::int64_t, std::int64_t>, 4> around{{
                 {x, y - 1}, {x - 1, y}, {x + 1, y}, {x, y + 1}}};
             for (const auto& [nx, ny] : around) {
@@ -791,7 +791,7 @@ void World::resolve_gas_topology(bool allow_cache) {
             // occupied_indices is the authoritative sparse set maintained by
             // set/clear_transient_obstacle; no mask probe is needed when empty.
             const auto open = [&](std::int64_t nx, std::int64_t ny) {
-                if (has_masks && transient_obstacle_at(nx, ny) != 0U) return false;
+                if (has_masks && obstacle_at(nx, ny) != 0U) return false;
                 const auto at = address(nx, ny);
                 const auto* other = at.chunk == coord ? &chunk : find_chunk(at.chunk);
                 return other == nullptr || other->cells[at.index].material_value() == Material::Empty;
@@ -800,7 +800,7 @@ void World::resolve_gas_topology(bool allow_cache) {
                 // Unlike the cross-chunk fallback, no address or directory
                 // lookup is needed for a neighbour inside this resident chunk.
                 return chunk.cells[index].material_value() == Material::Empty &&
-                       (!has_masks || transient_obstacle_at(nx, ny) == 0U);
+                       (!has_masks || obstacle_at(nx, ny) == 0U);
             };
             for (std::int32_t local_y = 0; local_y < size; ++local_y) {
                 for (std::int32_t local_x = 0; local_x < size; ++local_x) {
@@ -811,7 +811,7 @@ void World::resolve_gas_topology(bool allow_cache) {
                     if (material == Material::Water) {
                         const auto x = origin_x + local_x;
                         const auto y = origin_y + local_y;
-                        if (has_masks && transient_obstacle_at(x, y) != 0U) continue;
+                        if (has_masks && obstacle_at(x, y) != 0U) continue;
                         if (local_x > 0 && local_x + 1 < size &&
                             local_y > 0 && local_y + 1 < size) {
                             candidate = open_local(index - stride, x, y - 1) ||
@@ -1233,7 +1233,7 @@ void World::compute_pressure_heads() {
     const auto top_pressure = [&](std::int64_t x, std::int64_t y) -> std::optional<std::int64_t> {
         std::int64_t weight = 0;
         for (std::int64_t cy = y - 1;; --cy) {
-            if (transient_obstacle_at(x, cy) != 0U) return std::nullopt;
+            if (obstacle_at(x, cy) != 0U) return std::nullopt;
             const auto target = address(x, cy);
             const auto* chunk = find_chunk(target.chunk);
             if (chunk == nullptr) return weight;
@@ -1310,7 +1310,7 @@ void World::compute_pressure_heads() {
                     const auto index = static_cast<std::size_t>(local_y) * static_cast<std::size_t>(size) +
                                        static_cast<std::size_t>(local_x);
                     const auto material = chunk.cells[index].material_value();
-                    const bool water = material == Material::Water && transient_obstacle_at(x, y) == 0U;
+                    const bool water = material == Material::Water && obstacle_at(x, y) == 0U;
                     if (water) {
                         if (!open) {
                             open = true;
@@ -1325,7 +1325,7 @@ void World::compute_pressure_heads() {
                     }
                     put_base(chunk, position, index, kNoHead);
                     if (open) {
-                        const bool supported = !(material == Material::Empty && transient_obstacle_at(x, y) == 0U);
+                        const bool supported = !(material == Material::Empty && obstacle_at(x, y) == 0U);
                         close_run(position, local_y, y - 1, supported);
                     }
                 }
@@ -1548,7 +1548,7 @@ void World::compute_pressure_heads() {
                         bool actionable = sidecar.flow != 0 || sidecar.overfill != 0;
                         if (!actionable) {
                             const auto sample = [&](std::int64_t nx) -> std::optional<std::int64_t> {
-                                if (transient_obstacle_at(nx, y) != 0U) return std::nullopt;
+                                if (obstacle_at(nx, y) != 0U) return std::nullopt;
                                 // #201 P1b: same-chunk samples skip the chunk map
                                 // lookup; the cell and its value are identical.
                                 const Chunk* other = nullptr;
@@ -1868,8 +1868,8 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
     // Stage 3a: gravity. Falling into Water fills visible capacity only; a whole
     // tuple move or density swap carries the sidecar through move_cell.
     const auto fall = [&](std::int64_t tx, std::int64_t ty) {
-        if (stored_material(x, y) != Material::Water) return false;
-        if (transient_obstacle_at(tx, ty) == 0U && stored_material(tx, ty) == Material::Water) {
+        if (material_at(x, y) != Material::Water) return false;
+        if (obstacle_at(tx, ty) == 0U && material_at(tx, ty) == Material::Water) {
             const auto source = ref(x, y);
             const auto destination = ref(tx, ty);
             if (source.chunk == nullptr || destination.chunk == nullptr) return false;
@@ -1891,11 +1891,11 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
         return moved;
     };
     (void)fall(x, y + 1);
-    if (stored_material(x, y) != Material::Water) return changed;
+    if (material_at(x, y) != Material::Water) return changed;
     (void)fall(x + direction, y + 1);
-    if (stored_material(x, y) != Material::Water) return changed;
+    if (material_at(x, y) != Material::Water) return changed;
     (void)fall(x - direction, y + 1);
-    if (stored_material(x, y) != Material::Water) return changed;
+    if (material_at(x, y) != Material::Water) return changed;
 
     auto self = ref(x, y);
     if (self.chunk == nullptr) return changed;
@@ -1905,8 +1905,8 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
     // unsaturated Water or Empty above, relays up a saturated column toward less
     // overfill, and spreads sideways only under a lid.
     if (self_side->overfill != 0U) {
-        const auto above_masked = transient_obstacle_at(x, y - 1) != 0U;
-        const auto above = above_masked ? Material::Wall : stored_material(x, y - 1);
+        const auto above_masked = obstacle_at(x, y - 1) != 0U;
+        const auto above = above_masked ? Material::Wall : material_at(x, y - 1);
         std::int64_t o = self_side->overfill;
         if (above == Material::Empty) {
             const auto target = ref(x, y - 1);
@@ -1950,7 +1950,7 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
             std::int64_t best_score = 0;
             for (const auto side : {direction, -direction}) {
                 const auto nx = x + side;
-                if (transient_obstacle_at(nx, y) != 0U || stored_material(nx, y) != Material::Water) continue;
+                if (obstacle_at(nx, y) != 0U || material_at(nx, y) != Material::Water) continue;
                 const auto target = ref(nx, y);
                 if (target.chunk == nullptr) continue;
                 const auto visible = target.chunk->cells[target.at.index].state_a_value();
@@ -2034,12 +2034,12 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
         // Surface skin: a resting top-of-run cell relaxes sub-row steps with the
         // FreeMass 3/4 rule and tolerance, so bulk static friction never leaves
         // terraced resting surfaces. Saturated cells and overfill never move here.
-        const auto above = transient_obstacle_at(x, y - 1) != 0U ? Material::Wall : stored_material(x, y - 1);
+        const auto above = obstacle_at(x, y - 1) != 0U ? Material::Wall : material_at(x, y - 1);
         if (above != Material::Water) {
             const auto level_with = [&](std::int64_t nx) {
-                if (stored_material(x, y) != Material::Water) return;
-                if (transient_obstacle_at(nx, y) != 0U) return;
-                const auto neighbour = stored_material(nx, y);
+                if (material_at(x, y) != Material::Water) return;
+                if (obstacle_at(nx, y) != 0U) return;
+                const auto neighbour = material_at(nx, y);
                 if (neighbour != Material::Empty && neighbour != Material::Water) return;
                 const auto source = ref(x, y);
                 const auto target = ref(nx, y);
@@ -2064,7 +2064,7 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
             level_with(x + direction);
             if (!config_.transport_policy.configured || config_.transport_policy.horizontal[3] == 2)
                 level_with(x - direction);
-            if (stored_material(x, y) != Material::Water) return changed;
+            if (material_at(x, y) != Material::Water) return changed;
         }
         return store(false);
     }
@@ -2073,7 +2073,7 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
     // this tick's velocity (never the stale stored value).
     const auto step = flow > 0 ? 1 : -1;
     const auto tx = x + step;
-    if (const auto body = transient_obstacle_at(tx, y); body != 0U) {
+    if (const auto body = obstacle_at(tx, y); body != 0U) {
         record_physics(PhysicsEvent::BodyContact, Material::Water, Material::Empty, step, 0, effects);
         record_transient_contact(body, Material::Water, step, 0, x, y);
         if (effects != nullptr) effects->pf_contact_loss += static_cast<std::uint64_t>(flow < 0 ? -flow : flow);
@@ -2081,7 +2081,7 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
         flow = 0;
         return store(true);
     }
-    const auto target_material = stored_material(tx, y);
+    const auto target_material = material_at(tx, y);
     if (target_material != Material::Empty && target_material != Material::Water) {
         if (effects != nullptr) effects->pf_contact_loss += static_cast<std::uint64_t>(flow < 0 ? -flow : flow);
         else pressure_->flow.contact_loss += static_cast<std::uint64_t>(flow < 0 ? -flow : flow);
@@ -2091,8 +2091,8 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
     const auto target = ref(tx, y);
     if (target.chunk == nullptr) return store(true);
     const auto available = quantity(self);
-    const bool retain_source = stored_material(x, y - 1) == Material::Water &&
-                               transient_obstacle_at(x, y - 1) == 0U;
+    const bool retain_source = material_at(x, y - 1) == Material::Water &&
+                               obstacle_at(x, y - 1) == 0U;
     const auto magnitude = flow < 0 ? -flow : flow;
     const auto want_numerator = magnitude * available;
     auto want = want_numerator / PressureFlowParameters::kFlowScale;

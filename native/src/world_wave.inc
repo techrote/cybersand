@@ -617,7 +617,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         }
         if (masked_column && lx >= occupied_first_x && lx < occupied_last_x) {
             for (auto r = occupied_first; r < occupied_last; ++r) {
-                const auto body = transient_obstacle_at(origin_x + lx, origin_y + r);
+                const auto body = obstacle_at(origin_x + lx, origin_y + r);
                 if (body == 0U) continue;
                 // Water resting on a body presses it down (the existing contract).
                 if (r > 0 && mass[r - 1] > 0)
@@ -1008,7 +1008,7 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                     // Water leaning on a body pushes it sideways (the existing contract).
                     if (state.mask_present && ((meta_a | meta_b) & WaveChunk::kWet) != 0U) {
                         const bool wet_left = (meta_a & WaveChunk::kWet) != 0U;
-                        const auto body = transient_obstacle_at(origin_x + lx + (wet_left ? 1 : 0), origin_y + ly);
+                        const auto body = obstacle_at(origin_x + lx + (wet_left ? 1 : 0), origin_y + ly);
                         if (body != 0U)
                             wave_press_body(body, wet_left ? 1 : -1, 0, origin_x + lx + (wet_left ? 0 : 1), origin_y + ly,
                                 wet_left ? static_cast<std::int32_t>(chunk.cells[i].state_a_value())
@@ -1759,7 +1759,7 @@ void World::advance_floating_oil() {
         const auto a = address(x, y);
         const auto* chunk = find_chunk(a.chunk);
         if (!chunk || !chunk->wave->solve || !chunk->wave->included(a.local_x, a.local_y) ||
-            (state.mask_present && transient_obstacle_at(x, y) != 0)) return Material::Wall;
+            (state.mask_present && obstacle_at(x, y) != 0)) return Material::Wall;
         return chunk->cells[a.index].material_value();
     };
     // Retiring an endpoint clears both incident horizontal faces. Hold an
