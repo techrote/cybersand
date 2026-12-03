@@ -19,7 +19,7 @@ var _busy: bool = false
 var _retired: bool = true
 var _counts: Dictionary = {"samples": 0, "prepared": 0, "queued": 0,
 	"empty": 0, "cancelled": 0, "refused": 0,
-	"sample_usec": 0, "prepare_usec": 0, "submit_usec": 0}
+	"sample_usec": 0, "prepare_usec": 0, "submit_usec": 0, "deliver_usec": 0}
 
 
 func _refuse(reason: String) -> Dictionary:
@@ -35,10 +35,37 @@ func _available() -> bool:
 		and _capture.is_valid() and _identity.is_valid()
 
 
+func _status() -> Dictionary:
+	var result: Dictionary = _authority.command_status().duplicate(true)
+	var interval: Dictionary = {}
+	if _authority.has_method("consumer_command_boundary"):
+		interval = _authority.consumer_command_boundary()
+	elif _authority.has_method("interval_status"):
+		interval = _authority.interval_status().duplicate(true)
+		var delta: float = _authority.fixed_delta()
+		if interval.get("phase") == "prepared":
+			var count: int = int(interval.get("segment_count", 0))
+			var completed: int = int(interval.get("completed_segments", -1))
+			if count > 0 and completed >= 0 and completed < count:
+				delta = float(interval.interval_delta) - float(interval.consumed_delta) if completed + 1 == count \
+					else float(interval.interval_delta) / count
+			else:
+				delta = 0.0
+		interval["command_delta"] = delta
+	if not interval.is_empty():
+		var boundary: Dictionary = {}
+		for key: String in ["generation", "roster_revision", "interval_id", "phase", "interval_delta",
+			"segment_count", "completed_segments", "native_completed_segments", "consumed_delta",
+			"native_consumed_delta", "native_lease", "native_instance_id", "native_generation", "command_delta"]:
+			boundary[key] = interval.get(key)
+		result["command_boundary"] = boundary
+	return result
+
+
 func _read() -> Dictionary:
 	if not _available():
 		return Commands.fail("binding")
-	var before: Dictionary = _authority.command_status()
+	var before: Dictionary = _status()
 	var identity: Variant = _identity.call()
 	if not identity is Dictionary or not Commands.keys(identity, ["world_generation", "roster_revision"]):
 		return Commands.fail("host_identity_schema")
@@ -54,7 +81,7 @@ func _read() -> Dictionary:
 	if not _available():
 		return Commands.fail("binding_changed")
 	var snapshot: Dictionary = _authority.observe()
-	var after: Dictionary = _authority.command_status()
+	var after: Dictionary = _status()
 	var current_identity: Variant = _identity.call()
 	if before != after or current_identity != identity:
 		return Commands.fail("changed_during_capture")
@@ -67,7 +94,7 @@ func _read() -> Dictionary:
 	return {"ok": true, "reason": "", "snapshot": snapshot.duplicate(true),
 		"status": after.duplicate(true), "configuration": captured.state.duplicate(true),
 		"identity": identity.duplicate(true), "bodies": checked.bodies,
-		"segment_delta": checked.segment_delta}
+		"segment_delta": checked.segment_delta, "observation_delta": checked.observation_delta}
 
 
 func bind(authority: RefCounted, capture_provider: Callable,
@@ -108,12 +135,13 @@ func sample() -> Dictionary:
 	if not current.ok:
 		return _refuse(current.reason)
 	_ticket += 1
-	_sampled = current.duplicate(true)
+	_sampled = current
 	_planned.clear()
 	_counts.samples += 1
-	current.ticket = _ticket
 	# Deep detachment also covers packed arrays, not only ordinary Arrays.
-	return current.duplicate(true)
+	var detached: Dictionary = current.duplicate(true)
+	detached.ticket = _ticket
+	return detached
 
 
 func _same_frontier(current: Dictionary) -> bool:
@@ -157,6 +185,38 @@ func submit(ticket: int) -> Dictionary:
 	if not current.ok or not _same_frontier(current):
 		_busy = false
 		return _refuse(current.get("reason", "") if not current.ok else "stale_sample")
+	var result: Dictionary = _queue_planned(ticket)
+	_busy = false
+	_counts.submit_usec = Time.get_ticks_usec() - started
+	return result
+
+
+func deliver(ticket: int, intents: Array) -> Dictionary:
+	# Synchronous prepare-and-submit keeps one live validation boundary. There is
+	# no externally observable plan gap, provider call or await between building
+	# the private envelope and its owner queue. Deferred plans keep prepare/submit.
+	if not _available() or _busy or _sampled.is_empty() or ticket != _ticket:
+		return _refuse("sample_ticket")
+	var started: int = Time.get_ticks_usec()
+	_busy = true
+	var current: Dictionary = _read()
+	if not current.ok or not _same_frontier(current):
+		_busy = false
+		return _refuse(current.get("reason", "") if not current.ok else "stale_sample")
+	var prepared: Dictionary = Commands.build(_sampled.snapshot, _sampled.status,
+		_sampled.configuration, intents)
+	if not prepared.ok:
+		_busy = false
+		return _refuse(prepared.reason)
+	_planned = prepared
+	_counts.prepared += 1
+	var result: Dictionary = _queue_planned(ticket)
+	_busy = false
+	_counts.deliver_usec = Time.get_ticks_usec() - started
+	return result
+
+
+func _queue_planned(ticket: int) -> Dictionary:
 	var result: Dictionary
 	if _planned.dispatch_required:
 		result = _authority.submit_commands(_planned.envelope.duplicate(true))
@@ -167,13 +227,11 @@ func submit(ticket: int) -> Dictionary:
 	else:
 		result = {"ok": true, "accepted": true, "queued": false, "reason": "empty_effect"}
 		_counts.empty += 1
-	_busy = false
 	result["advanced"] = false
 	result["ticket"] = ticket
 	result["identity"] = _bound_identity.duplicate(true)
 	_sampled.clear()
 	_planned.clear()
-	_counts.submit_usec = Time.get_ticks_usec() - started
 	return result
 
 

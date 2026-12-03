@@ -19,6 +19,9 @@ static func _frame(sample: Dictionary, request: Dictionary, segment_delta: float
 	var checked: Dictionary = Commands.frame(sample.snapshot, sample.status, sample.configuration)
 	if not checked.ok:
 		return checked
+	var boundary: Dictionary = sample.status.get("command_boundary", {})
+	if int(boundary.get("native_instance_id", 0)) != 0 and boundary.get("phase") != "prepared":
+		return Commands.fail("prepared_segment_required_for_finite_actuation")
 	if segment_delta < 0.0:
 		segment_delta = checked.segment_delta
 	if not Commands.number(segment_delta, 0.000001, 1.0 / 30.0 + 0.00000001) or segment_delta != checked.segment_delta:

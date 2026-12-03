@@ -338,10 +338,7 @@ func turn(controls: Dictionary = {}) -> Dictionary:
 		"rotary": plan = _rotary_plan(sample, controls)
 	if not plan.get("ok", false):
 		return _fault("consumer_plan", plan)
-	var prepared: Dictionary = adapter.prepare(sample.ticket, plan.intents)
-	if not prepared.ok:
-		return _fault("command_prepare", prepared)
-	var submitted: Dictionary = adapter.submit(sample.ticket)
+	var submitted: Dictionary = adapter.deliver(sample.ticket, plan.intents)
 	if not submitted.ok:
 		return _fault("command_submit", submitted)
 	var native_before: int = -1

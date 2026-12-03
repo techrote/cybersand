@@ -15,6 +15,7 @@ class ExitWitness extends Node:
 			return
 		var tree: SceneTree = get_tree()
 		var failures: Array = report.failures
+		report["checks"] = int(report.get("checks", 0)) + 3
 		if previous.get_ref() != null:
 			failures.append("old consumer scene released")
 		if tree.current_scene == null or tree.current_scene.scene_file_path != "res://feature_launcher.tscn":
@@ -61,6 +62,7 @@ var _steps: int = 0
 var _replacements: int = 0
 var _status_clock: float = 0.0
 var _diagnostics: bool = false
+var _smoke_running: bool = false
 var _picker: OptionButton
 var _pause_button: Button
 var _drive: HSlider
@@ -92,7 +94,8 @@ func _ready() -> void:
 func _start() -> void:
 	# The semantic host creates its private SubViewport under SceneTree.root.
 	# Scene _ready runs while that parent is still admitting the scene itself.
-	select_specimen(0)
+	if _specimen == null:
+		select_specimen(0)
 	print("MECHANICAL_CONSUMER_WORKSHOP_READY ", JSON.stringify({"ok": not _faulted,
 		"scene": scene_file_path, "engine": Engine.get_version_info().string,
 		"platform": OS.get_name(), "display": DisplayServer.get_name(),
@@ -403,9 +406,9 @@ func _refresh_status() -> void:
 		_status.text += "   Propulsor %s" % ("wet" if last.get("plan", {}).get("wetness", 0.0) > 0.0 else "dry")
 	if _diagnostics:
 		var cost: Dictionary = last.get("consumer_cost", {})
-		_status.text += "\nLast turn %d µs · native %d µs · mechanics %d µs · sample/prepare/submit %d/%d/%d µs" % [
+		_status.text += "\nLast turn %d µs · native %d µs · mechanics %d µs · consumer sample/queue %d/%d µs" % [
 			last.get("turn_usec", 0), last.get("native_usec", 0), last.get("mechanical_usec", 0),
-			cost.get("sample_usec", 0), cost.get("prepare_usec", 0), cost.get("submit_usec", 0)]
+			cost.get("sample_usec", 0), cost.get("deliver_usec", 0)]
 
 func _fail(receipt: Dictionary) -> void:
 	_faulted = true
@@ -436,30 +439,67 @@ func _exit_tree() -> void:
 		_retirements.clear()
 
 func _run_smoke() -> void:
+	if _smoke_running:
+		return
+	_smoke_running = true
+	get_tree().root.size = Vector2i(1920, 1080)
 	set_paused(true)
 	var failures: Array[String] = []
+	var checks: int = 1
 	if _faulted or _specimen == null:
 		failures.append("ordinary initial scene admission")
 	var rows: Array[Dictionary] = []
+	var bounds: Array[Dictionary] = []
+	var captures: Array[Dictionary] = []
 	for mode: int in range(Specimen.FAMILIES.size()):
+		checks += 1
 		if not select_specimen(mode):
 			failures.append("select " + Specimen.FAMILIES[mode])
 			continue
 		_drive.value = 0.35
 		for step: int in range(30):
+			checks += 1
 			if not step_once().get("ok", false):
 				failures.append("step " + Specimen.FAMILIES[mode])
 				break
 		if mode > 0:
+			checks += 2
 			if not capture_state().get("ok", false) or not reconstruct().get("ok", false):
 				failures.append("capture/reconstruct " + Specimen.FAMILIES[mode])
 			if not step_once().get("ok", false):
 				failures.append("continue " + Specimen.FAMILIES[mode])
+		_refresh_status()
+		_refresh_view()
+		await get_tree().process_frame
+		for node: Node in find_children("*", "Control", true, false):
+			if (not node is BaseButton and not node is Range) or not node.is_visible_in_tree():
+				continue
+			var rect: Rect2 = node.get_global_rect()
+			checks += 1
+			var fits: bool = rect.position.x >= 0.0 and rect.position.y >= 0.0 \
+				and rect.end.x <= 1920.0 and rect.end.y <= 1080.0
+			if not fits:
+				failures.append("owner viewport control " + str(node.name))
+			bounds.append({"family": Specimen.FAMILIES[mode], "control": str(node.name),
+				"rectangle": [rect.position.x, rect.position.y, rect.size.x, rect.size.y], "fits": fits})
+		var capture: String = OS.get_environment("CYBERSAND_PRODUCTION_CAPTURE")
+		if not capture.is_empty() and DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			DirAccess.make_dir_recursive_absolute(capture)
+			var path: String = capture.path_join("mechanical-consumer-%s.png" % Specimen.FAMILIES[mode])
+			var image: Image = get_tree().root.get_texture().get_image()
+			checks += 1
+			var captured: bool = image != null and image.save_png(path) == OK
+			if not captured:
+				failures.append("actual rendered consumer capture " + Specimen.FAMILIES[mode])
+			captures.append({"family": Specimen.FAMILIES[mode], "path": path, "saved": captured,
+				"width": image.get_width() if image != null else 0, "height": image.get_height() if image != null else 0})
 		rows.append({"family": Specimen.FAMILIES[mode], "generation": _observation.generation,
 			"mechanical_steps": _observation.step, "native_tick": _specimen.last.get("native_tick", -1),
 			"state": Array(_observation.states)})
 		await get_tree().process_frame
 	for workers: int in WORKERS:
+		checks += 1
 		_workers = workers
 		if not select_specimen(0) or not step_once().get("ok", false):
 			failures.append("native worker replacement %d" % workers)
@@ -467,11 +507,11 @@ func _run_smoke() -> void:
 	neutral_controls()
 	var witness := ExitWitness.new()
 	witness.previous = weakref(self)
-	witness.report = {"failures": failures, "measurements": rows,
+	witness.report = {"checks": checks, "failures": failures, "measurements": rows, "control_bounds": bounds, "captures": captures,
 		"world_replacements": _replacements, "native_worker_choices": WORKERS,
 		"engine": Engine.get_version_info(), "physics_server": PhysicsServer2D.get_class(),
 		"scene": scene_file_path, "executable_path": OS.get_executable_path(),
-		"project_path": ProjectSettings.globalize_path("res://"), "platform": OS.get_name(),
+		"project_path": ProjectSettings.globalize_path("res://"), "platform": OS.get_name(), "display": DisplayServer.get_name(),
 		"scope": "actual consumer scene controls, reconstruction, worker replacement and ordinary launcher return"}
 	get_tree().root.add_child(witness)
 	get_tree().change_scene_to_file("res://feature_launcher.tscn")

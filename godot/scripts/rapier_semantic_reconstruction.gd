@@ -377,6 +377,61 @@ func observe() -> Dictionary:
 func command_status() -> Dictionary:
 	return _owner.command_status() if _main_thread() and _owner != null and not _retired else {}
 
+func consumer_command_boundary() -> Dictionary:
+	if not _main_thread() or _owner == null or _retired or not _owner.has_method("interval_status"):
+		return {}
+	var boundary: Dictionary = _owner.interval_status().duplicate(true)
+	var delta: float = _owner.fixed_delta()
+	if boundary.get("phase") == "prepared":
+		var count: int = int(boundary.get("segment_count", 0))
+		var completed: int = int(boundary.get("completed_segments", -1))
+		if count > 0 and completed >= 0 and completed < count:
+			delta = float(boundary.interval_delta) - float(boundary.consumed_delta) if completed + 1 == count \
+				else float(boundary.interval_delta) / count
+		else:
+			delta = 0.0
+	boundary["command_delta"] = delta
+	return boundary
+
+func capture_for_commands() -> Dictionary:
+	# A bounded planning read, not semantic reconstruction. In a prepared native
+	# segment the World has outstanding work, while the mechanical observation
+	# still describes the previous completed segment. Keep both times distinct.
+	if not _main_thread() or not _active or _retired or _advancing:
+		return {"ok": false, "reason": "inactive_or_reentrant"}
+	if not _owner.has_method("interval_status"):
+		return capture()
+	var boundary: Dictionary = consumer_command_boundary()
+	if boundary.get("phase", "") not in ["idle", "prepared"]:
+		return {"ok": false, "reason": "consumer_interval_boundary"}
+	var status: Dictionary = _owner.command_status()
+	var observation: Dictionary = _owner.observe()
+	if status.get("retained_count", -1) != 0 \
+		or status.get("accepted_sequence", -1) != status.get("settled_sequence", status.get("dispatched_sequence", -2)) \
+		or status.get("completed_step", -1) != observation.get("step", -2) \
+		or status.get("published_step", -1) != observation.get("step", -2) \
+		or status.get("published_sequence", -1) != status.get("dispatched_sequence", -2) \
+		or status.get("published_sequence", -1) != observation.get("applied_sequence", -2):
+		return {"ok": false, "reason": "consumer_pending_frontier"}
+	var reason: String = _verify_configuration()
+	if not reason.is_empty():
+		return {"ok": false, "reason": reason}
+	var state: Dictionary = _spec.duplicate(true)
+	state.source_generation = observation.generation
+	state.source_step = observation.step
+	state.fixed_delta = observation.fixed_delta
+	for body: Dictionary in state.bodies:
+		var rid: RID = _bodies[body.id].get_rid()
+		body.pose = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+		body.velocity = Vector2.ZERO if body.static else PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		body.omega = 0.0 if body.static else PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+		body.sleeping = false if body.static else PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING)
+	reason = validate(state)
+	if status != _owner.command_status() or boundary != consumer_command_boundary():
+		reason = "consumer_frontier_changed"
+	return {"ok": reason.is_empty(), "reason": reason, "state": state if reason.is_empty() else {},
+		"command_boundary": boundary, "scope": "completed public mechanics for command planning only; not native ownership capture or reconstruction"}
+
 func submit_commands(envelope: Dictionary) -> Dictionary:
 	if not _main_thread() or not _active or _retired:
 		return {"accepted": false, "reason": "inactive"}

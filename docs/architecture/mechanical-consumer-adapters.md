@@ -33,11 +33,46 @@ World/roster identity, property drift, pending owner command or retired binding
 refuses the old plan. Dynamic owners additionally require the actual
 `roster_revision` in their envelope. Static owners keep their existing schema.
 
+The selected synchronous specimen route uses `deliver(ticket, intents)` when
+planning and queueing share one main-thread call. It repeats the complete live
+frontier/property read, builds the private value envelope and queues it without
+an intervening callback or yield. That removes one redundant capture compared
+with a separately deferred `prepare`/`submit` pair. Both interfaces retain whole
+batch validation, zero-effect suppression, exactly-once tickets and the sole
+owner's advancement authority.
+
 An owner may cancel accepted, unconsumed work without dispatching it. The adapter
 requires `accepted_sequence == settled_sequence`, where settled is the maximum
 of dispatched and cancelled sequences. The completed observation must still
 agree with the real dispatched and published sequences. Cancellation is never
 reported as a physical dispatch.
+
+## Prepared native segment command reads
+
+`rapier_semantic_reconstruction.capture_for_commands()` adds a narrowly scoped
+planning read for native interval owners. Ordinary `capture()` and reconstruction
+remain unchanged. The planning read verifies actual public properties and returns
+the previous completed mechanical publication's duration; the adapter separately
+uses the next prepared segment duration from the live interval status. It never
+turns an in-progress native interval into a serializable native ownership state.
+
+The binding checks interval identity, phase, completed segment index, native
+identity/generation/lease and roster before and after every provider call and
+before queue delivery. `idle` admits interval-wide per-time loads. `prepared`
+admits that segment's commands. `ready`, dispatch, completion-pending and fault
+phases refuse command planning. Finite actuators on a bound native owner require
+`prepared`, because their effort/work budget needs the actual next segment
+duration. Wrong whole-tick budgets are refused for subsegments. Native instance
+IDs are opaque signed 64-bit Godot values, not positive generation counters.
+
+The actual selected-engine segment campaign uses 1/2/4/16 segments with a real
+native World, live mechanical bodies and native-issued interval receipts. It
+qualifies accepted cancellation followed by a fresh command batch, unchanged
+unconsumed motion, sustained load time accounting, prepared finite actuation,
+cancellation/reprepare refusal of old plans, stale properties, dispatch callback
+refusals and actual native World generation replacement. Its native material
+roster is empty; it does not relabel the Water workshop's existing one-segment
+bridge as a completed migrated multi-segment vessel application.
 
 The adapter never calls a solver or native World operation. Its successful
 submission is queue acceptance; physical effect is established separately by the
@@ -116,6 +151,25 @@ instantaneous work bound includes translational and rotational effective mass.
 No solver-cache serialization or native excavation-energy claim follows.
 
 ## Qualification and remaining application work
+
+The synchronous command-boundary campaign retains three alternating-order
+repetitions per population, each with 20 warmup turns and 120 measured turns.
+Both pipelines complete identical actual mechanical states. The local selected
+Linux runtime measured these medians of repeated p50 costs:
+
+| Bodies | Sample + prepare + submit | Sample + deliver | Cost ratio |
+|---:|---:|---:|---:|
+| 1 | 590 µs | 429 µs | 0.727 |
+| 4 | 2,041 µs | 1,494 µs | 0.732 |
+| 16 | 6,138 µs | 4,313 µs | 0.703 |
+| 64 | 15,204 µs | 10,840 µs | 0.713 |
+
+This supports selecting the atomic path for the synchronous workshop hosts.
+Full live geometry/property verification remains expensive: the 64-body p50 is
+still about 10.8 ms before the solver or native turn. All repeat distributions,+cold costs, p95/p99/worst latency and separately measured mechanical advancement
+remain in the source-bound delivery receipt. This result measures one consumer
+boundary on the local shared host; it is not ordinary Workbench legacy throughput,
+native semantic throughput, graphical FPS or owner-machine performance.
 
 The actual selected-engine suites cover live binding/force coordinates,
 original vessel/aerial output plus actual six-station ray support, and finite

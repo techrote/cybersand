@@ -73,6 +73,37 @@ static func frame(snapshot: Dictionary, status: Dictionary,
 		or configuration.source_step != snapshot.step \
 		or configuration.fixed_delta != snapshot.get("fixed_delta"):
 		return fail("configuration_frontier")
+	var command_delta: float = float(configuration.fixed_delta)
+	if status.has("command_boundary"):
+		if not status.command_boundary is Dictionary:
+			return fail("command_boundary_schema")
+		var boundary: Dictionary = status.command_boundary
+		for key: String in ["generation", "roster_revision", "interval_id", "segment_count", "completed_segments",
+			"native_completed_segments", "native_lease", "native_generation"]:
+			if not _counter(boundary.get(key)):
+				return fail("command_boundary_identity")
+		# RefCounted ObjectIDs are opaque signed 64-bit values in GDScript; the
+		# high-bit instance flag must not be treated as a bounded owner counter.
+		if typeof(boundary.get("native_instance_id")) != TYPE_INT:
+			return fail("command_boundary_instance")
+		if boundary.generation != snapshot.generation or boundary.roster_revision != status.get("roster_revision") \
+			or boundary.get("phase") not in ["idle", "prepared"]:
+			return fail("command_boundary_phase")
+		if not number(boundary.get("command_delta"), 0.000001, 1.0):
+			return fail("command_duration")
+		command_delta = float(boundary.command_delta)
+		if boundary.phase == "prepared":
+			if boundary.segment_count < 1 or boundary.segment_count > 16 \
+				or boundary.completed_segments >= boundary.segment_count \
+				or boundary.native_completed_segments != boundary.completed_segments \
+				or not number(boundary.get("interval_delta"), 0.000001, 1.0) \
+				or not number(boundary.get("consumed_delta"), 0.0, 1.0) \
+				or boundary.get("native_consumed_delta") != boundary.consumed_delta:
+				return fail("command_segment_frontier")
+			var expected_delta: float = float(boundary.interval_delta) - float(boundary.consumed_delta) \
+				if boundary.completed_segments + 1 == boundary.segment_count else float(boundary.interval_delta) / int(boundary.segment_count)
+			if command_delta != expected_delta:
+				return fail("command_duration")
 	if snapshot.get("stride") != Owner.OBSERVATION_STRIDE \
 		or not snapshot.get("body_ids") is PackedInt64Array \
 		or not snapshot.get("states") is PackedFloat64Array:
@@ -114,7 +145,7 @@ static func frame(snapshot: Dictionary, status: Dictionary,
 	return {"ok": true, "reason": "", "bodies": completed,
 		"generation": snapshot.generation, "step": snapshot.step,
 		"sequence": status.accepted_sequence + 1,
-		"segment_delta": float(configuration.fixed_delta)}
+		"segment_delta": command_delta, "observation_delta": float(configuration.fixed_delta)}
 
 
 static func build(snapshot: Dictionary, status: Dictionary,
