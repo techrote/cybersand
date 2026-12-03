@@ -54,8 +54,15 @@ static func frame(snapshot: Dictionary, status: Dictionary,
 		if not _counter(status.get("roster_revision")) or status.roster_revision <= 0 \
 			or status.roster_revision != snapshot.get("roster_revision"):
 			return fail("roster_frontier")
-	if status.retained_count != 0 or status.accepted_sequence != status.dispatched_sequence \
-		or status.accepted_sequence != status.published_sequence \
+	var settled: Variant = status.get("settled_sequence", status.dispatched_sequence)
+	var cancelled: Variant = status.get("cancelled_sequence", 0)
+	if not _counter(settled) or not _counter(cancelled) \
+		or settled != maxi(int(status.dispatched_sequence), int(cancelled)):
+		return fail("settled_sequence")
+	# Cancellation settles accepted work without pretending it was dispatched.
+	# The completed physical publication still names the last real dispatch.
+	if status.retained_count != 0 or status.accepted_sequence != settled \
+		or status.dispatched_sequence != status.published_sequence \
 		or status.published_sequence != snapshot.applied_sequence \
 		or status.accepted_sequence == Owner.MAX_ID or snapshot.step == Owner.MAX_ID:
 		return fail("pending_or_exhausted")

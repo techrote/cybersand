@@ -33,6 +33,12 @@ World/roster identity, property drift, pending owner command or retired binding
 refuses the old plan. Dynamic owners additionally require the actual
 `roster_revision` in their envelope. Static owners keep their existing schema.
 
+An owner may cancel accepted, unconsumed work without dispatching it. The adapter
+requires `accepted_sequence == settled_sequence`, where settled is the maximum
+of dispatched and cancelled sequences. The completed observation must still
+agree with the real dispatched and published sequences. Cancellation is never
+reported as a physical dispatch.
+
 The adapter never calls a solver or native World operation. Its successful
 submission is queue acceptance; physical effect is established separately by the
 completed owner observation. `cancel()` cancels only unsubmitted adapter values.
@@ -111,15 +117,57 @@ No solver-cache serialization or native excavation-energy claim follows.
 
 ## Qualification and remaining application work
 
-Three actual selected-engine suites cover live binding/force coordinates,
+The actual selected-engine suites cover live binding/force coordinates,
 original vessel/aerial output plus actual six-station ray support, and finite
 rotary/tether response. They measure physical velocity/torque response, explicit
 refusals, no replay, unchanged zero-effect sleep, passive pin limits and natural
 resource completion. The development evidence register retains original failed
 attempts and runtime/source-file identities separately from later passes.
 
+`mechanical_consumer_specimen.gd` is a reusable executable host for four opt-in
+workshop specimens. Its Water case uses the existing Workbench bridge as the
+semantic assembly's one owner. It samples one actual native propulsor cell,
+queues original-controller commands, performs real native coupling preparation
+and packet application, advances that owner once, then completes one native
+semantic tick. Those two clocks are recorded separately. A failed native tick
+after consumed mechanics faults the host; no rollback is claimed. The original
+six-rectangle hull uses a zero-gravity pressure/propulsor specimen so the existing
+bounded native pressure law is not mislabeled as the complete donor's distributed
+hydrodynamics, flooding or equilibrium flotation model.
+
+The live Water campaign measures 120 turns on each of 1/2/4/6 native workers,
+an actual dry control, exact retained Water quantity and the combined native
+impulse plus original-controller force/torque response. Native mechanical workers
+remain configured independently. Traction, flight and rotary hosts exercise
+capture, fresh-generation reconstruction and subsequent actual evolution. The
+flight host retains the original finite actuator continuation; the native Water
+host refuses mechanical-only capture. Ordinary application smoke selects the
+four visible specimens, replaces worker populations, returns to the launcher
+and verifies that the retired scene and mechanical leases are released.
+
+Run the opt-in scene at `res://mechanical_consumer_workshop.tscn`. W/S drive,
+A/D steer, Shift brakes/braces, P pauses, N steps and R creates a fresh World.
+Sliders support deliberate low-rate inputs. The scene also provides native worker
+selection, capture/reconstruction for the three supported mechanical specimens,
+optional bounded timing, a Physics Workshop return button and the existing F2
+launcher route. Native pixels and detached completed mechanical observations
+drive the display. It does not alter ordinary Workbench defaults or save formats.
+
+The source-bound smoke invocation is:
+
+```sh
+Godot --headless --path godot res://mechanical_consumer_workshop.tscn -- --mechanical-consumer-smoke
+```
+
+Its terminal record must be accompanied by a successful initial READY record,
+a clean engine log and natural exit zero. A successful terminal marker alone
+does not qualify startup: the first local development attempt exposed a root
+`add_child` during scene `_ready`; admission now defers until the scene is ready,
+and the adverse attempt is retained in the evidence register.
+
 Complete donor application migration still requires actual native material
-ordering, flooding/cargo custody, airframe topology and fragment admission,
-finite track/controller state, supported reconstruction, Workbench integration,
+ordering beyond the existing single-segment bridge, flooding/cargo custody,
+airframe topology and fragment admission, finite track/controller state,
+broader supported reconstruction, complete Workbench consumer integration,
 long-world/performance qualification and Windows owner evaluation. A passed
 mechanical specimen does not satisfy those separate consumer admission gates.
