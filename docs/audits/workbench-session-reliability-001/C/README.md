@@ -61,13 +61,38 @@ transition latency or owner-machine responsiveness.
 
 ## Apparatus controls
 
-Nineteen Python unit tests cover the original footer forms, missing/duplicate or
+The initial nineteen runner controls covered the original footer forms, missing/duplicate or
 contradictory receipts, malformed assertions, wrong phase, zero-exit incomplete
 processes, unsuccessful exit despite a successful footer, isolated profiles,
 blocked dependent reads, incomplete denominators, wrong-source libraries,
 unmaterialized LFS pointers, preserved original evidence and unchanged timeout
 floors. These are ordinary synthetic records; no unsafe application state is
 constructed by the reporting controls.
+
+The integrated apparatus now has 58 passing Python controls: 29 runner controls,
+17 independent reducer controls, six package controls and six shipped-launcher
+controls. The reducer re-reads original logs, checks the complete ordered matrix,
+replays each phase's registered environment/profile/source/attempt context,
+checks the exact import and fixture project commands, and rejects a changed
+watchdog, skipped execution or contradictory graphical claim. Source identity
+covers the complete `tools` helper closure used to stage the evaluator.
+
+`tools/ci/verify_workbench_sessions.py` independently reduces a complete campaign;
+smaller selected diagnostic scopes retain their own runner receipts but cannot
+qualify the full owner evaluator. Package and downloaded-launch commands are
+described in [the portable evaluation contract](portable-evaluation.md).
+
+## Incomplete first integration attempt
+
+The first 13-phase cumulative attempt at source `815b88b6e` stopped during ordinary
+import after 12.682 seconds with process status `-9`. No application fixture was
+executed and no assertions were counted. The original log contains the normal
+engine/extension banners without an application error diagnostic. The execution
+environment had limited available memory at observation time; the reason for
+this process result was not established. The original receipt is retained at
+`/dev/shm/workbench-session-c-integrated-first` and its reduction is in
+`incomplete-integration-attempt.json`. This attempt is separate from the six
+successful original baseline processes and from later qualified source versions.
 
 ## Accepted-main baseline
 

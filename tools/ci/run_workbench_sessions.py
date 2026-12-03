@@ -33,8 +33,7 @@ PROFILE_VARIABLES = ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOM
 SOURCE_SCOPES = (
     "godot", ":(exclude)godot/addons/cybersand_native/bin",
     ":(exclude)godot/addons/godot-rapier2d/bin", "examples/worldgen",
-    "native/include", "native/src", "tools/ci", "tools/package_explore001_candidate.py",
-    "tools/package_workbench_sessions.py", "materials/catalogue", "third_party",
+    "native/include", "native/src", "tools", "materials/catalogue", "third_party",
 )
 FOOTER_COUNTS = (
     re.compile(r"checks=(\d+)\s+failures=(\d+)"),
@@ -247,7 +246,7 @@ def identify(godot: Path, *, allow_worktree: bool, native_provenance: Path | Non
     return {
         "source_commit": git("rev-parse", "HEAD"), "source_tree": git("rev-parse", "HEAD^{tree}"),
         "source_status": state, "allow_worktree": allow_worktree,
-        "tested_inputs": source_inputs(), "platform": sys.platform,
+        "tested_inputs": source_inputs(), "platform": sys.platform, "project_path": str(ROOT / "godot"),
         "engine": {"path": str(godot), "sha256": digest(godot), "version": version,
                    "files": engine_files(godot)},
         "native": verify_runtime(ROOT, native, native_provenance or ROOT /

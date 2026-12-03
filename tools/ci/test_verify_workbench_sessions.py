@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Synthetic receipt controls; no deliberately invalid application state."""
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+import verify_workbench_sessions as subject
+
+SOURCE, TREE = "a" * 40, "b" * 40
+
+
+class CampaignTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.folder = Path(self.temporary.name)
+        self.spec = {"name": "test_session", "marker": "SESSION_RESULT", "families": ["S06"],
+                     "phases": [{"id": phase, "environment": {"SESSION_PHASE": phase}, "receipt_phase": phase}
+                                for phase in ("write", "read")]}
+        self.manifest = {"cases": [self.spec]}
+        self.identity = {"source_commit": SOURCE, "source_tree": TREE, "source_status": [], "allow_worktree": False,
+                         "manifest_sha256": subject.sessions.digest(subject.sessions.MANIFEST), "platform": "win32",
+                         "tested_inputs": {"godot/tests/test_session.gd": "c" * 64}, "campaign_id": "d" * 32,
+                         "engine": {"path": "godot", "sha256": "e" * 64}, "run_id": "123", "run_attempt": "1",
+                         "project_path": "/qualified/project/godot",
+                         "execution_policy": subject.sessions.regressions.execution_policy.identity()}
+        self.document = {"schema_version": 1, "status": "passed", "completed": True, "inputs_unchanged": True,
+                         "identity": self.identity, "campaign_id": "d" * 32, "repeats": 1, "graphical": True, "selected_cases": [self.spec],
+                         "planned_processes": 2, "results": [], "preflight": self.process("preflight", "import", "Godot\n", False)}
+        for phase in self.spec["phases"]:
+            completion = {"checks": 3, "failures": [], "phase": phase["id"]}
+            directory = "repeat-001/test_session/" + phase["id"]
+            process = self.process(directory, "test_session", "SESSION_RESULT " + json.dumps(completion) + "\n", True)
+            self.document["results"].append({"case": "test_session", "phase": phase["id"], "repeat": 1,
+                                             "families": ["S06"], "executed": True, "status": "passed", "process": process,
+                                             "completion": completion, "evidence_directory": directory})
+        self.document["summary"] = subject.sessions.summarize(self.document)
+
+    def process(self, directory, name, text, graphical):
+        folder = self.folder / directory
+        folder.mkdir(parents=True)
+        path = folder / (name + ".log")
+        path.write_text(text)
+        command = (["godot", "--rendering-method", "gl_compatibility", "--path", self.identity["project_path"],
+                    "--script", "res://tests/" + name + ".gd"] if name != "import" else
+                   ["godot", "--headless", "--path", self.identity["project_path"], "--editor", "--quit"])
+        return {"name": name, "status": "passed", "natural_completion": True, "returncode": 0,
+                "diagnostic_error": False, "requires_display": graphical, "seconds": 1.0,
+                "execution_policy": self.identity["execution_policy"], "timeout_seconds": 1200.0, "skip_messages": [],
+                "command": command,
+                "log": path.name, "log_sha256": subject.sessions.digest(path)}
+
+    def contexts(self):
+        for row, phase in zip(self.document["results"], self.spec["phases"]):
+            profile = self.folder / "repeat-001/test_session/profile"
+            env = subject.sessions.phase_environment(profile, phase, {"cases": [self.spec]}, SOURCE)
+            context = subject.sessions.phase_context(self.identity, self.spec, phase, 1, profile, self.folder, env)
+            context["process"] = row["process"]
+            path = self.folder / row["evidence_directory"] / "phase-context.json"
+            path.write_text(json.dumps(context))
+            row["phase_context"] = {"file": path.name, "sha256": subject.sessions.digest(path)}
+
+    def verify(self, sync_contexts=True, **options):
+        if sync_contexts:
+            self.contexts()
+        (self.folder / "session-results.json").write_text(json.dumps(self.document))
+        (self.folder / "identity.json").write_text(json.dumps(self.identity))
+        registered = [subject.sessions.regressions.Case("test_session", (), 1200.0, 1)]
+        with mock.patch.object(subject.sessions, "load_manifest", return_value=self.manifest), \
+                mock.patch.object(subject.sessions.regressions, "discover_cases", return_value=registered):
+            return subject.verify_campaign(self.folder, source_commit=SOURCE, source_tree=TREE, platform="win32", **options)
+
+    def test_complete_original_logs_and_phase_pair_pass(self):
+        self.assertEqual(self.verify(graphical=True)["summary"]["natural_zero_exits"], 2)
+
+    def test_missing_or_reordered_phases_fail(self):
+        original = copy.deepcopy(self.document)
+        for rows in (original["results"][:1], list(reversed(original["results"]))):
+            self.document["results"] = rows
+            with self.assertRaises(ValueError):
+                self.verify()
+
+    def test_successful_footer_never_overrides_unsuccessful_exit(self):
+        self.document["results"][1]["process"]["returncode"] = 7
+        with self.assertRaisesRegex(ValueError, "naturally"):
+            self.verify()
+
+    def test_changed_log_refused(self):
+        (self.folder / "repeat-001/test_session/read/test_session.log").write_text("changed\n")
+        with self.assertRaisesRegex(ValueError, "output changed"):
+            self.verify()
+
+    def test_application_error_refused_even_with_updated_log_hash(self):
+        row = self.document["results"][1]
+        path = self.folder / row["evidence_directory"] / row["process"]["log"]
+        path.write_text(path.read_text() + "ERROR: incomplete request\n")
+        row["process"]["log_sha256"] = subject.sessions.digest(path)
+        with self.assertRaisesRegex(ValueError, "application error"):
+            self.verify()
+
+    def test_contradictory_summary_refused(self):
+        self.document["summary"]["natural_zero_exits"] = 1
+        with self.assertRaisesRegex(ValueError, "reduction"):
+            self.verify()
+
+    def test_mixed_source_and_modified_source_refused(self):
+        for value in ("d" * 40, None):
+            self.identity["source_commit"] = value
+            with self.assertRaisesRegex(ValueError, "source"):
+                self.verify()
+        self.identity["source_commit"] = SOURCE
+        self.identity["source_status"] = ["godot/scripts/shared_workbench.gd"]
+        with self.assertRaisesRegex(ValueError, "source"):
+            self.verify()
+
+    def test_partial_matrix_refused(self):
+        self.document["selected_cases"] = []
+        with self.assertRaisesRegex(ValueError, "complete registered matrix"):
+            self.verify()
+
+    def test_graphical_claim_requires_actual_display_process(self):
+        self.document["results"][0]["process"]["requires_display"] = False
+        with self.assertRaisesRegex(ValueError, "Graphical execution"):
+            self.verify(graphical=True)
+
+    def test_another_fixture_cannot_supply_the_completion(self):
+        self.document["results"][1]["process"]["command"][-1] = "res://tests/test_other.gd"
+        with self.assertRaisesRegex(ValueError, "registered fixture"):
+            self.verify()
+
+    def test_stored_completion_must_match_original_output(self):
+        self.document["results"][1]["completion"]["checks"] = 99
+        with self.assertRaisesRegex(ValueError, "completion differs"):
+            self.verify()
+
+    def test_graphical_metadata_cannot_override_headless_command(self):
+        self.document["results"][0]["process"]["command"].append("--headless")
+        with self.assertRaisesRegex(ValueError, "Graphical command"):
+            self.verify(graphical=True)
+
+    def test_skip_output_is_not_qualified(self):
+        row = self.document["results"][0]
+        path = self.folder / row["evidence_directory"] / row["process"]["log"]
+        path.write_text(path.read_text() + "SKIP unavailable operation\n")
+        row["process"]["log_sha256"] = subject.sessions.digest(path)
+        with self.assertRaisesRegex(ValueError, "skipped"):
+            self.verify()
+
+    def test_shortened_watchdog_is_not_admitted(self):
+        self.document["results"][0]["process"]["timeout_seconds"] = 1
+        with self.assertRaisesRegex(ValueError, "watchdog"):
+            self.verify()
+
+    def test_another_attempt_or_profile_context_is_refused(self):
+        for field, value in (("campaign_id", "f" * 32), ("profile_directory", "another/profile"),
+                             ("phase_environment", {"SESSION_PHASE": "different"})):
+            self.contexts()
+            row = self.document["results"][0]
+            path = self.folder / row["evidence_directory"] / "phase-context.json"
+            context = json.loads(path.read_text())
+            context[field] = value
+            path.write_text(json.dumps(context))
+            row["phase_context"]["sha256"] = subject.sessions.digest(path)
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Phase context"):
+                self.verify(sync_contexts=False)
+
+    def test_version_command_cannot_replace_import(self):
+        self.document["preflight"]["command"] = ["godot", "--version"]
+        with self.assertRaisesRegex(ValueError, "Import command"):
+            self.verify()
+
+    def test_unbound_or_different_project_cannot_supply_fixture(self):
+        command = self.document["results"][0]["process"]["command"]
+        command[command.index("--path") + 1] = "/different/project/godot"
+        with self.assertRaisesRegex(ValueError, "registered fixture"):
+            self.verify()
+        del command[command.index("--path"):command.index("--path") + 2]
+        with self.assertRaisesRegex(ValueError, "registered fixture"):
+            self.verify()
+
+
+if __name__ == "__main__":
+    unittest.main()
