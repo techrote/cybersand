@@ -240,6 +240,32 @@ def verify(root: Path, candidate: Path, target: str | None = None) -> dict:
     return manifest
 
 
+def verify_project_inputs(project: Path, candidate: dict, *, after_import: bool = False) -> None:
+    """Bind an extracted project to the existing complete source-input ledger.
+
+    Check the three portable editor bootstrap files before import; their later
+    generated cache state belongs to the disposable copy. Every other project
+    input retains the established canonical policy. Sealed archive integrity
+    remains a separate, complete raw-member check.
+    """
+    require(project.name == "godot" and project.is_dir(), "Expected the complete extracted Godot project")
+    bootstrap = {"godot/.godot/.gdignore", "godot/.godot/extension_list.cfg",
+                 "godot/.godot/global_script_class_cache.cfg"}
+    inputs = {name: value for name, value in candidate["execution_inputs"].items() if name.startswith("godot/")}
+    require(bool(inputs), "Missing registered project input population")
+    for name, expected in inputs.items():
+        if after_import and name in bootstrap:
+            continue
+        path = project / name.removeprefix("godot/")
+        require(path.is_file() and not path.is_symlink() and
+                not any(parent.is_symlink() for parent in path.parents if parent != project and parent.is_relative_to(project)),
+                "Missing or aliased extracted project input: " + name)
+        content = path.read_bytes()
+        if path.suffix in TEXT_SUFFIXES or path.name in TEXT_FILENAMES:
+            content = content.replace(b"\r\n", b"\n")
+        require(hashlib.sha256(content).hexdigest() == expected, "Extracted project source changed: " + name)
+
+
 def completion(output: str, marker: str) -> dict:
     lines = [line[len(marker):].strip() for line in output.splitlines() if line.startswith(marker + " ")]
     require(len(lines) == 1, "Expected one complete result marker: " + marker)

@@ -218,19 +218,23 @@ def verify_presentation(evidence: Path, candidate: dict, godot_digest: str | Non
     return report
 
 
-def execute_presentation(root: Path, candidate_directory: Path, godot: Path, evidence: Path) -> dict:
+def execute_presentation(root: Path, candidate_directory: Path, godot: Path, evidence: Path, *,
+                         project: Path | None = None) -> dict:
     root, candidate_directory, godot, evidence = (p.resolve() for p in (root, candidate_directory, godot, evidence))
     target = "windows" if os.name == "nt" else "linux"
     candidate = custody.verify(root, candidate_directory, target)
+    selected_project = project.resolve() if project is not None else root / "godot"
+    if project is not None:
+        custody.verify_project_inputs(selected_project, candidate, after_import=True)
     custody.require(not evidence.exists(), "Choose new immutable graphical presentation evidence")
     custody.require(subprocess.check_output([str(godot), "--version"], text=True, timeout=30).strip() == custody.VERSION,
                     "Presentation requires the pinned Godot engine")
-    runtime = root / custody.RUNTIMES[target]
+    runtime = selected_project / custody.RUNTIMES[target].removeprefix("godot/")
     custody.require(custody.sha(runtime) == candidate["native_sha256"], "Presentation runtime differs from candidate")
     evidence.mkdir(parents=True)
     environment = dict(os.environ, APPDATA=str(evidence / "userdata"), XDG_DATA_HOME=str(evidence / "userdata"),
                        CYBERSAND_SOURCE_REVISION=candidate["source_commit"], CYBERSAND_PRESENTATION_EVIDENCE=str(evidence / "frames"))
-    command = [str(godot), "--audio-driver", "Dummy", "--path", str(root / "godot"),
+    command = [str(godot), "--audio-driver", "Dummy", "--path", str(selected_project),
                "--rendering-method", "gl_compatibility", "--max-fps", "30"]
     if target == "windows": command += ["--rendering-driver", "opengl3_angle"]
     command += ["--script", "res://tests/test_material_presentation_render.gd"]
@@ -244,6 +248,8 @@ def execute_presentation(root: Path, candidate_directory: Path, godot: Path, evi
         report["atlas"] = {"file": "frames/" + PRESENTATION_ATLAS, "sha256": custody.sha(atlas),
                            "width": PRESENTATION_SIZE[0], "height": PRESENTATION_SIZE[1]}
         custody.verify(root, candidate_directory, target)
+        if project is not None:
+            custody.verify_project_inputs(selected_project, candidate, after_import=True)
         custody.require(custody.sha(runtime) == candidate["native_sha256"], "Presentation runtime changed during execution")
         report["status"] = "passed"
         report["files_sha256"] = inventory(evidence, ("presentation.json",))
