@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/53dd52080383/material-b/tools/megaflora_performance/censored_review.py", line 160, in <module>
+    main()
+  File "/workspace/scratch/53dd52080383/material-b/tools/megaflora_performance/censored_review.py", line 152, in main
+    result = supplement(args.timing.resolve(strict=True), args.repository.resolve(strict=True), args.candidate)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/53dd52080383/material-b/tools/megaflora_performance/censored_review.py", line 110, in supplement
+    require(group["qualified_comparison"] is False and group["speedups"] == {}, "original refusal was changed")
+  File "/workspace/scratch/53dd52080383/material-b/tools/megaflora_performance/censored_review.py", line 29, in require
+    raise ValueError("censored comparison: " + message)
+ValueError: censored comparison: original refusal was changed

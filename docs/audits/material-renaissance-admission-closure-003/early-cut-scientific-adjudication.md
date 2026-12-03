@@ -106,18 +106,50 @@ The full source-bound report and sealed raw receipts are retained in the
 `science/` evidence directory. Independent rereading is required before the
 supplement is used in an owner adjudication decision.
 
+## Fresh final-source renewal and independent rereading
+
+The final principal `58186571629d0eba0cd9616b14b04b60921c77a5` has now executed
+the same separately identified scientific population against unchanged M2
+control `867b31fcb3bee9a7b092e74641e30053fe1bb27a` in
+[run 47066389080](https://github.com/techrote/cybersand/actions/runs/47066389080),
+artifact `15700394171`. The original ZIP contains 30,118,482 bytes and has
+SHA-256 `393da3e4251ee66fea3d5f087dbbc8554e143a1c158ff1ec8eac86ff54565519`.
+All original ZIP members are retained byte-for-byte in verified lossless parts.
+
+The unchanged frozen independent scientific reader authenticated all four
+original refusals and eight complete observers. It compared all 112 literal
+source/worker pairs and the complete 16,384-row work ledgers. All scientific
+boundaries and endpoint observations reported above recur on the exact final
+principal. The final original cost job independently retains the two candidate
+guard refusals. Neither the successful supplementary reader nor its fresh source
+identity changes either original failed requirement.
+
+The independently reexecuted receipt is
+[`science/final-source/maturity-15700394171-independent-review.json`](science/final-source/maturity-15700394171-independent-review.json).
+The concrete proposed owner decision, its changed cut and post-cut interval,
+and bounded interpretation of erased-site occupancy are recorded in
+[`science/final-source/owner-adjudication-proposal.json`](science/final-source/owner-adjudication-proposal.json).
+
 ## Recovery interpretation and earlier evidence
 
 The existing `botanical-rested-cut-recovery-2048x1024` is a separate 49,152-tick
 workload, cutting before tick 32,768 after 24,474 consecutive resting ticks.
 It removed 2,670 living cells, showed a 691-tick active response, then returned
-to rest with zero erased-site regrowth. That result demonstrates damage response
-and subsequent rest; it does not demonstrate successful regeneration.
+to rest. Historical handover prose attributes zero regrowth to it, but its
+original timed apparatus emits no erased-site counter. That statement and its
+unresolved original raw attribution are preserved separately from direct
+measurements.
 
 Finite resource remains subject to locality, support, eligibility and paid
 repair laws. A nonzero global resource total does not prove that a particular
-erased site can be repaired. The predecessor's positive graphical recolonisation
-was fixture-specific and cannot supersede zero native regrowth here.
+erased site can be repaired. Graphical recolonisation remains fixture-specific.
+The separately preregistered [late-cut native observation](science/late-cut-functional/README.md)
+now measures the exact original 32,768-to-49,152 case at final `581865` and
+control `867b31f`, one/four workers: all four populations have 2,005 occupied
+erased sites at the endpoint, 2,064 observed arrivals and 59 subsequent tissue
+retirements. All original work/censuses and 72 literal pairs agree. This is
+local positional recovery, not restored forest biomass or a reconciled internal
+birth ledger. It does not satisfy the original early-cut maturity requirement.
 
 ## Proposed owner decision
 
@@ -126,7 +158,12 @@ processes. Review a separately registered M2 successor using observed sustained
 rest, the same authored geometry, the same finite resources and the same damage
 operation. Require explicit source/worker exactness and actual post-cut outcomes.
 The proposed 256-tick quiet interval and later cut are disclosed differences,
-not retroactive interpretations of the original 8,192-tick condition.
+not retroactive interpretations of the original 8,192-tick condition. Retaining
+the 16,384 endpoint shortens the cut-label-to-end span from 8,192 to 7,834
+ticks, or 358 fewer. Under the actual inclusive native loop and the original
+reducer's `tick >= cut_tick` convention, these correspond to 8,193 and 7,835
+post-mutation update rows. Owner review must explicitly cover this shortened
+recovery horizon as well as the changed maturity premise.
 
 No owner adjudication has occurred in this document. The mandatory historical
 record, overall publication gate and physical-owner acceptance remain unchanged.

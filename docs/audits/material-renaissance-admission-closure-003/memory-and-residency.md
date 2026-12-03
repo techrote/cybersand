@@ -22,12 +22,51 @@ saved. Ordinary non-botanical chunks retain no certificate payload; allocation
 refusal uses literal evaluation. Packed storage requires established worker
 ownership, with byte fallback and complete invalidation preserved.
 
-## Fresh qualification scope
+## Executed final-source renewal
+
+The independently reviewed renewal executed principal native source
+`58186571629d0eba0cd9616b14b04b60921c77a5` through separately registered
+observer `8db3506bf5664fe7c1dae20c7f0edd73734cb42e`. Its unchanged eager control
+is `ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c`. The actual host was Intel Xeon
+6975P-C on Linux with GCC 13.3.0. All eight processes exited naturally under the
+original 600-second process watchdog and completed 112 World lifetimes with
+matching physical state. There were 48 sparse lifetimes using 16 botanical
+chunks and one worker, and 64 full lifetimes using 512 botanical chunks and
+four workers. Both cohorts retained 512 resident chunks and the original
+control/candidate/candidate/control order.
+
+| Resident phase | Control median process RSS | Candidate median process RSS | Difference |
+| --- | ---: | ---: | ---: |
+| Sparse ordinary | 168,783,872 B | 160,460,800 B | 8,323,072 B |
+| Sparse botanical | 168,792,064 B | 160,460,800 B | 8,331,264 B |
+| Full ordinary | 169,132,032 B | 160,837,632 B | 8,294,400 B |
+| Full botanical | 169,136,128 B | 161,781,760 B | 7,354,368 B |
+
+The separately recorded native estimates retain the 8,384,512-byte ordinary
+allocation reduction and 29,343,744-byte maximum reservation reduction. Botanical
+activation adds 32,768 estimated bytes in the sparse candidate and 1,048,576 in
+the full candidate. These are separate from the measured process RSS above.
+
+After World destruction, native chunk/live/reservation estimate fields are zero
+by construction because the observer no longer owns a World pointer. Independent
+process observations show one remaining thread, zero malloc-mapped bytes and
+86,976–97,168 bytes of malloc heap in use. RSS remains above startup because the
+allocator retains free arenas. This bounded population does not establish general
+application leak freedom.
+
+The [complete independent review](science/final-source/residency-15701101501-independent-review.json)
+binds all 249 raw members of artifact `15701101501`, original ZIP SHA-256
+`2e9a24d00e4119a10bb86663074335214009fe6d4aeec3042e5a63cf48af2430`,
+run `47068777381`, attempt 1. The [scientific report](science/final-source/README.md#actual-native-process-residency)
+retains the full phase interpretation and reproduction custody.
+
+## Separate auxiliary qualification
 
 Auxiliary composition `b2ef00fe3edc56726d612bb6f924bdc10927ad40` executed the
 residency and mutation tests successfully with the retained verification macros on
 Linux/GCC 14. That is auxiliary correctness evidence, not principal-source RSS.
-The full principal campaign retains existing native residency, mutation, repeated
-lifetime and sanitizer populations; their actual receipts own final-source claims.
+The principal campaign's native mutation and sanitizer populations retain their
+own exact-source receipts; the repeated-lifetime observations above are their
+separately registered final-source renewal.
 The native frame-extraction experiment remains separately identified and unselected
 unless explicitly integrated and requalified.

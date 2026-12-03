@@ -26,6 +26,8 @@ Start with the [Botanical Renaissance visual gallery](operations/megaflora/botan
 
 ## Cumulative Material Renaissance
 
+[Performance closure 004](operations/material-performance-closure-004/README.md) is the independent Draft/HOLD admission successor to #876. It preserves the original failure accounting, scientific adjudication boundary and full material catalogue. The [compact evaluator guide](operations/material-performance-closure-004/owner-evaluation.md) covers ordinary owner use.
+
 [Material Convergence 002](operations/material-convergence-002/README.md) owns the cumulative 198-slot integration, source-bound admission register and final delivery decision under #839. Native state, original workloads and predecessor failures remain protected.
 
 ## Material Renaissance 002 — experimental successor

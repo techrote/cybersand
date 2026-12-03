@@ -18,9 +18,9 @@ import publication as pub
 
 ROOT = pub.ROOT
 MANIFEST = "candidate-manifest.json"
-MISSION = "MATERIAL-RENAISSANCE-ADMISSION-CLOSURE-003"
+MISSION = "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004"
 OWNER = "tools/material_convergence/compact_owner.ps1"
-GUIDE = "docs/audits/material-renaissance-admission-closure-003/compact-owner-evaluator.md"
+GUIDE = "docs/operations/material-performance-closure-004/owner-evaluation.md"
 PARENT = "qualification/engineering-package-manifest.json"
 CANDIDATE = "qualification/candidate/" + pub.custody.MANIFEST
 NATIVE = pub.custody.RUNTIMES["windows"]

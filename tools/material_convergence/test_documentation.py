@@ -1,5 +1,6 @@
 """Exact companion and source prerequisites, including failed validation."""
 from pathlib import Path
+import os
 import subprocess
 import tempfile
 import unittest
@@ -47,7 +48,8 @@ class Documentation(unittest.TestCase):
             git('init', '-q')
             git('config', 'user.name', 'Local test')
             git('config', 'user.email', 'test@example.invalid')
-            for name in subject.RUNTIME_PATHS | {'source.cpp'}:
+            paths = subject.publication_paths(os.environ.get('GITHUB_REF'))
+            for name in paths | {'source.cpp'}:
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text('old\n')
@@ -56,7 +58,7 @@ class Documentation(unittest.TestCase):
             self.assertEqual(source, subject.source_scope(root, source, False)['checked_commit'])
             with self.assertRaises(ValueError):
                 subject.source_scope(root, source[:8], False)
-            for name in subject.RUNTIME_PATHS:
+            for name in paths:
                 (root / name).write_text('new runtime\n')
             with self.assertRaises(ValueError):
                 subject.source_scope(root, source, True)

@@ -58,13 +58,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--enforce', action='store_true')
+    parser.add_argument('--extended-forest', type=Path)
     args = parser.parse_args()
     if os.environ['GITHUB_REPOSITORY'] != 'techrote/cybersand':
         raise ValueError('This collector is scoped to the material integration repository')
     source = os.environ['GITHUB_SHA']
     snapshots = collect(GitHub(os.environ['GITHUB_TOKEN']), int(os.environ['GITHUB_RUN_ID']),
                         int(os.environ['GITHUB_RUN_ATTEMPT']), source, args.output)
-    register = admission.build_register(source, snapshots)
+    forest = None
+    if args.extended_forest is not None:
+        try:
+            import extended_admission
+            import publication
+            forest = extended_admission.replay(args.extended_forest, source, publication)
+        except Exception as error:
+            forest = {'source_commit': source, 'status': 'invalid',
+                      'reason': 'Extended forest archive replay refused: ' + str(error)}
+        (args.output / 'forest-composite.json').write_text(json.dumps(forest, indent=2) + '\n', encoding='utf-8')
+    register = admission.build_register(source, snapshots, extended_forest=forest)
     (args.output / 'admission-register.json').write_text(json.dumps(register, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({'source': source, 'blocking_requirements': register['blocking_requirements']}))
     if args.enforce and not register['hosted_execution_gates_passed']:

@@ -13,7 +13,7 @@ $verifier = Join-Path $package 'tools/acceptance/gentek80_owner.ps1'
 & $verifier -Action VerifyPayload -PackagePath $package -ExpectedSource $ExpectedSource
 if (-not $?) { throw 'Sealed material evaluator verification failed' }
 $manifest = Get-Content -LiteralPath (Join-Path $package 'candidate-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($manifest.mission -cne 'MATERIAL-RENAISSANCE-ADMISSION-CLOSURE-003' -or $manifest.owner_acceptance -cne 'HOLD') {
+if ($manifest.mission -cne 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004' -or $manifest.owner_acceptance -cne 'HOLD') {
  throw 'Unexpected evaluator mission or acceptance state'
 }
 $tag = $ExpectedSource.Substring(0,12) + '-' + $manifest.native_sha256.Substring(0,12)

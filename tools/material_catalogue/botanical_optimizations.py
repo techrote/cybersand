@@ -14,6 +14,15 @@ import re
 BASE_SOURCE = "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
 MISSION = "MEGAFLORA-PERFORMANCE-001"
 CONVERGENCE_MISSION = "MATERIAL-RENAISSANCE-CONVERGENCE-002"
+PERFORMANCE_CLOSURE_MISSION = "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004"
+# Literal rule fragments introduced by the 004 computational boundary. Their
+# admission remains exclusive to that mission; historical scopes stay frozen.
+ORDINARY_DISPATCH_PATHS = frozenset((
+    "native/src/world_pair_reaction.inc",
+    "native/src/world_water_rule.inc",
+    "native/src/world_rule_prelude.inc",
+    "native/src/world_base_kernels.inc",
+))
 ALLOWED_PATHS = frozenset((
     "native/src/world.cpp",
     "native/src/world_megaflora.inc",
@@ -26,19 +35,26 @@ ALLOWED_PATHS = frozenset((
     "native/include/cybersand/megaflora_work_census.hpp",
     "native/include/cybersand/native_work_profile.hpp",
     "native/include/cybersand/botanical_noop_cache.hpp",
-))
+)) | ORDINARY_DISPATCH_PATHS
 ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
                          "native/include/cybersand/native_work_profile.hpp",
-                         "native/include/cybersand/botanical_noop_cache.hpp"))
+                         "native/include/cybersand/botanical_noop_cache.hpp")) | ORDINARY_DISPATCH_PATHS
 # The cumulative programme continues the reviewed chain; it does not reopen
 # the old descriptor, species, Wave, or carrier contracts. New computation
 # paths still require a deliberate, separately reviewed scope change here.
 MISSION_PATHS = {
-    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"},
+    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"} - ORDINARY_DISPATCH_PATHS,
     CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
                                   "native/src/world_megaflora.inc",
                                   "native/include/cybersand/botanical_noop_cache.hpp")),
+    # This mission may refine the World execution boundary and its optional
+    # observer counters. Species/planner, carrier, Wave and cache-representation
+    # inputs remain outside this new scope. Exact committed transitions and
+    # independent final-source execution are still mandatory for every byte.
+    PERFORMANCE_CLOSURE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
+                                         "native/include/cybersand/megaflora_work_census.hpp")) | ORDINARY_DISPATCH_PATHS,
 }
+MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -94,6 +110,13 @@ TRANSITIONS: tuple[dict, ...] = (
     {'path': 'native/src/world.cpp', 'source_commit': 'd504f3811456e3748bf76a4e4f85edca7b32de17', 'from_lf_sha256': 'd617add8f3912352b3cd7d0a16b7d22b0f9105347d558630cf9b87142091572c', 'to_lf_sha256': '23923b61749a263be5d3b55be7e5528299e8a80d901a3afa624138ecf7ba3bdd', 'record': 'docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
     {'path': 'native/src/world_megaflora.inc', 'source_commit': 'd504f3811456e3748bf76a4e4f85edca7b32de17', 'from_lf_sha256': '5aaf395caaf9e5c1b68074bec93f132a0b603116ff10d24d0eb921e43cb98f82', 'to_lf_sha256': 'e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12', 'record': 'docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
     {'path': 'native/src/world.cpp', 'source_commit': 'e8d49d56440cbfc90f92df480559a403ac2ebcfd', 'from_lf_sha256': '23923b61749a263be5d3b55be7e5528299e8a80d901a3afa624138ecf7ba3bdd', 'to_lf_sha256': 'b2a0912d335acc717e1c17e016b6871e1b90257733850ffccd5927f9dd63d477', 'record': 'docs/audits/material-renaissance-convergence-002/kernel-projection-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
+    {'path': 'native/include/cybersand/megaflora_work_census.hpp', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': '560a2f7d7b1bb8df7a65d59baa8d935a6b621c87ea711b949124a0381ddb3843', 'to_lf_sha256': '0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
+    {'path': 'native/include/cybersand/world.hpp', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': '6665dce0f5fbf6f5e5ab592cce6f47857ff37b5706446a7a3116c66a599b80be', 'to_lf_sha256': '9944741399fab74528e3165bfff6672ad26226b3e75d1d6e1fccd7ca2e3e2af3', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
+    {'path': 'native/src/world.cpp', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': 'b2a0912d335acc717e1c17e016b6871e1b90257733850ffccd5927f9dd63d477', 'to_lf_sha256': '360505adfb17e2c665076008872df7770befae647fddf9c382ae070206a3cb8a', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
+    {'path': 'native/src/world_base_kernels.inc', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': '27791b071532d55026a5ba647238e8b1e103ecacf215a0b3d90983abeedaf8d0', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
+    {'path': 'native/src/world_pair_reaction.inc', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': '0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
+    {'path': 'native/src/world_rule_prelude.inc', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': 'd3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
+    {'path': 'native/src/world_water_rule.inc', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': 'e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
 )
 
 
@@ -135,8 +158,8 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
         mission = entry["mission"]
         require(isinstance(mission, str) and mission in MISSION_PATHS, where + "wrong mission")
         require(name in MISSION_PATHS[mission], where + "path is outside this mission's reviewed scope")
-        require(latest_mission != CONVERGENCE_MISSION or mission == CONVERGENCE_MISSION,
-                where + "legacy mission cannot resume after cumulative convergence")
+        require(MISSION_ORDER[mission] >= MISSION_ORDER[latest_mission],
+                where + "earlier mission cannot resume after a later cumulative programme")
         require(isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit),
                 where + "full source commit required")
         require(isinstance(record, str) and re.fullmatch(r"docs/audits/[A-Za-z0-9._/-]+\.md", record)

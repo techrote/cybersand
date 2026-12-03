@@ -1,5 +1,9 @@
 # Botanical performance qualification apparatus
 
+The separately registered [closure-004 recovery protocols and extended controls](recovery-protocols.md)
+retain the original fixed-time failures while distinguishing sustained maturity,
+equal post-damage observation and complete longer-budget predecessor timing.
+
 `compare.py` compiles the same `native/bench/megaflora_performance_compare.cpp`
 against a frozen Git control and a copied, content-addressed candidate. It keeps
 compiler commands, source inputs, binary hashes, partial failures, complete

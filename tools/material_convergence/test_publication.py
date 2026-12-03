@@ -9,7 +9,7 @@ from pathlib import Path, PureWindowsPath
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import zipfile
 
 import publication as pub
@@ -83,7 +83,8 @@ class PublicationGuards(unittest.TestCase):
         self.assertEqual(len(pub.captures.AUDITION_SCENES), 33)
         self.assertEqual(len([name for name in pub.captures.AUDITION_SCENES if name.startswith("megaflora")]), 23)
         self.assertEqual(pub.renaissance.legacy.PRESENTATION_SIZE, (576, 408))
-        self.assertEqual(pub.engine.BRANCH, "integration/material-renaissance-convergence-002")
+        self.assertEqual(pub.engine.BRANCH, pub.BRANCH)
+        self.assertIn(pub.BRANCH, (pub.LEGACY_BRANCH, pub.CLOSURE_BRANCH))
         self.assertIn('BRANCH = "integration/material-renaissance-001"',
                       (pub.ROOT / "tools/material_renaissance/publication.py").read_text())
 
@@ -264,12 +265,40 @@ class PublicationGuards(unittest.TestCase):
             pub.mature_rest_screen([changed], SOURCE)
 
     def test_failed_admission_stops_before_runtime_staging(self):
+        # Supply each route's prerequisites so this checks the admission gate.
+        # Missing closure forest evidence belongs to a different earlier guard.
+        args = SimpleNamespace(source_sha=SOURCE, admission=Path("admission"), snapshot=[Path("snapshot")],
+                               findings=None, extended_forest=Path("forest-evidence"))
+        for branch in (pub.LEGACY_BRANCH, pub.CLOSURE_BRANCH):
+            with self.subTest(branch=branch):
+                forest = {"status": "passed"}
+                replay = Mock(return_value=forest)
+                with patch.object(pub, "BRANCH", branch), \
+                     patch.object(pub, "check_source"), patch.object(pub.custody, "git", return_value=b""), \
+                     patch.object(pub, "private_module", return_value=SimpleNamespace(replay=replay)) as reader, \
+                     patch.object(pub, "read", return_value={}), \
+                     patch.object(pub, "verify_admission", side_effect=ValueError("HOLD")) as admit, \
+                     patch.object(pub.shutil, "copyfile") as copied, patch.object(pub.custody, "write") as written, \
+                     self.assertRaisesRegex(ValueError, "HOLD"):
+                    pub.stage(args)
+                admit.assert_called_once_with({}, SOURCE, [{}], [],
+                    extended_forest=forest if branch == pub.CLOSURE_BRANCH else None)
+                if branch == pub.CLOSURE_BRANCH:
+                    reader.assert_called_once_with('extended_admission', 'tools/material_convergence/extended_admission.py')
+                    replay.assert_called_once_with(args.extended_forest, SOURCE, pub)
+                else:
+                    reader.assert_not_called(); replay.assert_not_called()
+                copied.assert_not_called(); written.assert_not_called()
+
+    def test_missing_closure_forest_stops_before_admission_and_runtime_staging(self):
         args = SimpleNamespace(source_sha=SOURCE, admission=Path("admission"), snapshot=[Path("snapshot")], findings=None)
-        with patch.object(pub, "check_source"), patch.object(pub.custody, "git", return_value=b""), \
-             patch.object(pub, "read", return_value={}), patch.object(pub, "verify_admission", side_effect=ValueError("HOLD")), \
+        with patch.object(pub, "BRANCH", pub.CLOSURE_BRANCH), \
+             patch.object(pub, "verify_admission") as admit, patch.object(pub, "private_module") as reader, \
              patch.object(pub.shutil, "copyfile") as copied, patch.object(pub.custody, "write") as written, \
-             self.assertRaisesRegex(ValueError, "HOLD"):
+             patch.object(pub, "check_source"), patch.object(pub.custody, "git", return_value=b""), \
+             self.assertRaisesRegex(ValueError, "complete original and extended forest evidence"):
             pub.stage(args)
+        admit.assert_not_called(); reader.assert_not_called()
         copied.assert_not_called(); written.assert_not_called()
 
     def test_shipped_routes_refuse_zero_exit_substitutes_and_foreign_outputs(self):

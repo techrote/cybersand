@@ -10,6 +10,10 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Material Renaissance performance closure — 2026-12-03
+
+[Performance closure 004](../operations/material-performance-closure-004/README.md) works on its own cumulative successor branch. The authenticated #876 campaign ended with 24 successful jobs, three failures and a skipped publisher; both compact Windows consumers subsequently passed for that original source. Five original mandatory admission blockers remain the engineering obligations. New experiments and scientific supplements require final-source qualification; no original contract, latency threshold or physical owner acceptance is silently changed.
+
 ## Material Renaissance cumulative convergence — 2026-12-02
 
 [Material Convergence 002](../operations/material-convergence-002/README.md) preserves the complete #864/#868 ancestry and accepted main while investigating exact botanical acceleration, derived storage and largest-world admission. The latest scout has corrected Windows checkout and passed actual MSVC; the earlier largest one-worker forest budget failure and AMD ordinary-rest observations remain open. Final source qualification and physical owner acceptance are separate gates.

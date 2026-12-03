@@ -125,6 +125,36 @@ class OptimizationCustody(unittest.TestCase):
         mislabelled = self.successor_entry(mission=optimization.MISSION)
         self.refuse([self.entry, successor, mislabelled])
 
+    def test_performance_closure_admits_exact_existing_census_header_transition(self):
+        original_census = self.added_header()
+        convergence = self.successor_entry()
+        updated_census = self.successor_entry(original_census["path"],
+                                              mission=optimization.PERFORMANCE_CLOSURE_MISSION)
+        entries = [self.entry, original_census, convergence, updated_census]
+        result = self.check(entries)
+        self.assertEqual(result["mission"], optimization.PERFORMANCE_CLOSURE_MISSION)
+        self.assertFalse(result["runtime_execution"])
+        self.refuse([*entries[:-1], {**updated_census, "from_lf_sha256": "0" * 64}])
+        self.write(original_census["path"], b"unregistered replacement observer\n")
+        self.refuse(entries)
+
+    def test_performance_closure_does_not_reopen_wave_or_cache_representation(self):
+        cache = self.added_header("native/include/cybersand/botanical_noop_cache.hpp",
+                                  optimization.CONVERGENCE_MISSION)
+        updated_cache = self.successor_entry(cache["path"],
+                                            mission=optimization.PERFORMANCE_CLOSURE_MISSION)
+        self.refuse([self.entry, cache, updated_cache])
+        for name in (self.wave, self.storage, self.catalogue,
+                     "native/include/cybersand/megaflora.hpp",
+                     "native/src/world_megaflora.inc"):
+            self.assertNotIn(name, optimization.MISSION_PATHS[optimization.PERFORMANCE_CLOSURE_MISSION])
+
+    def test_old_missions_cannot_resume_after_performance_closure(self):
+        closure = self.successor_entry(mission=optimization.PERFORMANCE_CLOSURE_MISSION)
+        previous = self.successor_entry(self.header, mission=optimization.CONVERGENCE_MISSION)
+        self.refuse([self.entry, closure, previous])
+        self.refuse([self.entry, closure, {**previous, "mission": optimization.MISSION}])
+
     def test_no_transition_cannot_accept_changed_source(self):
         self.refuse([])
 

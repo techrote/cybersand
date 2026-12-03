@@ -1,0 +1,49 @@
+{
+  "actual_lfs_objects_materialized": false,
+  "clean_before_and_after": true,
+  "final_source_runtime_publication_established": false,
+  "four_committed_paths": [
+    {
+      "bytes": 44618,
+      "git_blob": "d826897c9067d8ae5e38477af73715b2e06cab56",
+      "kind": "provenance",
+      "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "platform": "linux",
+      "sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e"
+    },
+    {
+      "bytes": 132,
+      "git_blob": "b0de366051c7b8f9cc1f4ed440b0deab1af21dae",
+      "kind": "runtime_pointer",
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "platform": "linux",
+      "sha256": "28bf0db68a0bbb89d394525604dff05abfdaa5dec2cc328d25afabad12084fdd"
+    },
+    {
+      "bytes": 44716,
+      "git_blob": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb",
+      "kind": "provenance",
+      "path": "godot/addons/cybersand_native/runtime-provenance.json",
+      "platform": "windows",
+      "sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575"
+    },
+    {
+      "bytes": 132,
+      "git_blob": "e376af0d92d0b726d349b94775c0dcc9f7d2f153",
+      "kind": "runtime_pointer",
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "platform": "windows",
+      "sha256": "7a43dc316fa9606d10baf3b8878b08666823a9fba2adf06b41e4145fe0eff43f"
+    }
+  ],
+  "lease_after": "58186571629d0eba0cd9616b14b04b60921c77a5\trefs/heads/integration/material-renaissance-convergence-002\n",
+  "lease_before": "58186571629d0eba0cd9616b14b04b60921c77a5\trefs/heads/integration/material-renaissance-convergence-002\n",
+  "new_native_or_application_execution": false,
+  "observed_utc": "2026-12-03T12:31:17.152417+00:00",
+  "remote_ref": "refs/heads/integration/material-renaissance-convergence-002",
+  "schema": "material-closure-003-post-publisher-pointer-review/v1",
+  "scope": "Read-only revalidation after the actual guarded publisher was skipped. All four existing committed pointer/provenance bytes remain identical to the clean selected checkout and the earlier independent pointer review; no final-source runtime transaction occurred.",
+  "selected_implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "selected_implementation_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed-pointer-custody-only"
+}

@@ -228,10 +228,19 @@ class WorldCandidateAdmissionTests(unittest.TestCase):
             reference = world._stage(root / "reference", sources, lab.baseline(), candidate=False)
             authored = world._stage(root / "candidate", sources, catalogue, candidate=True, definition=normalized)
             source = "native/src/world.cpp"
-            self.assertEqual((root / "reference" / source).read_bytes(), sources[source])
+            pair = "native/src/world_pair_reaction.inc"
+            prelude = "native/src/world_rule_prelude.inc"
+            for name in (source, pair, prelude):
+                self.assertEqual((root / "reference" / name).read_bytes(), sources[name])
             self.assertEqual(reference["transformations"], [])
-            self.assertNotEqual((root / "candidate" / source).read_bytes(), sources[source])
-            self.assertEqual(authored["transformations"][-1]["kind"], "external-endpoint-effects-v2")
+            effects = [row for row in authored["transformations"] if row["kind"] == "external-endpoint-effects-v2"]
+            self.assertEqual({row["path"] for row in effects}, {source, pair})
+            for row in effects:
+                after = (root / "candidate" / row["path"]).read_bytes()
+                self.assertNotEqual(after, sources[row["path"]])
+                self.assertEqual(row["before_sha256"], hashlib.sha256(sources[row["path"]]).hexdigest())
+                self.assertEqual(row["after_sha256"], hashlib.sha256(after).hexdigest())
+            self.assertEqual((root / "candidate" / prelude).read_bytes(), sources[prelude])
             self.assertIn("generated/lab-reaction-effects.hpp", authored["files_sha256"])
             self.assertNotIn("generated/lab-reaction-effects.hpp", reference["files_sha256"])
             world._verify_stage(root / "candidate", authored)

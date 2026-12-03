@@ -22,6 +22,8 @@ New sandbox and Shared Workbench sessions start with Wave Flow, waterfall spill 
 
 ## Cumulative Material Renaissance — Draft/HOLD
 
+The [performance closure 004 successor](docs/operations/material-performance-closure-004/README.md) owns the independent Draft/HOLD admission work over #876: ordinary-material latency, complete large-forest controls, scientific maturity/recovery protocols and guarded runtime delivery. Its [compact owner route](docs/operations/material-performance-closure-004/owner-evaluation.md) is the preferred ordinary application download once independently qualified.
+
 The [convergence candidate](docs/operations/material-convergence-002/README.md) preserves the complete 198-slot catalogue, 31 botanical species and 23 botanical landscapes. It qualifies botanical computation, mature-world costs, memory and ordinary Workbench delivery against the original gates. Earlier programme sections below retain their historical scope.
 
 ## Material Renaissance 002 — experimental successor

@@ -1,0 +1,10 @@
+{
+  "compact-candidate-manifest.json": {
+    "bytes": 385470,
+    "sha256": "07af46e3bc305d1ea5ecac0a0dd64d3f28071e279578f9a353b878594697c17b"
+  },
+  "engineering-producer.identity.json": {
+    "bytes": 948,
+    "sha256": "164a36a8fe60583475f83f1ff480ed52fe0771a52a6255e8fff9362e27196882"
+  }
+}

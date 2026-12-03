@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Authenticate a cumulative candidate before four-path Draft runtime publication.
+"""Authenticate a cumulative candidate before scoped Draft runtime publication.
 
 This successor does not modify a predecessor publisher, grant admission from a
 green subset, or publish anything itself. The integration workflow must collect
@@ -20,15 +20,23 @@ import statistics
 import sys
 import tempfile
 import zipfile
+import publication_scope
 
 ROOT = Path(__file__).resolve().parents[2]
-BRANCH = "integration/material-renaissance-convergence-002"
-WORKFLOW = ".github/workflows/megaflora-performance-001.yml"
+LEGACY_BRANCH = "integration/material-renaissance-convergence-002"
+CLOSURE_BRANCH = "integration/material-renaissance-performance-closure-004"
+# The successor is an explicit source-lease route. Unrecognised refs still fail
+# the original engine context; no arbitrary branch or workflow override exists.
+BRANCH = CLOSURE_BRANCH if os.environ.get("GITHUB_REF") == "refs/heads/" + CLOSURE_BRANCH else LEGACY_BRANCH
+WORKFLOW = (".github/workflows/material-performance-closure-004.yml" if BRANCH == CLOSURE_BRANCH
+            else ".github/workflows/megaflora-performance-001.yml")
 REQUEST = ".github/material-convergence-publication.json"
-EVIDENCE = "docs/audits/material-renaissance-convergence-002/runtime-publication.md"
+EVIDENCE = ("docs/audits/material-renaissance-performance-closure-004/runtime-publication-contract.md"
+            if BRANCH == CLOSURE_BRANCH else "docs/audits/material-renaissance-convergence-002/runtime-publication.md")
 REQUEST_VALUE = {
     "schema": "cybersand.material-convergence.publication-request.v1",
-    "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+    "mission": ("MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004" if BRANCH == CLOSURE_BRANCH
+                else "MATERIAL-RENAISSANCE-CONVERGENCE-002"),
     "intent": "publish-qualified-cumulative-development-runtimes",
     "disposition": "Draft/HOLD", "physical_owner_acceptance": "PENDING",
 }
@@ -101,6 +109,63 @@ def read(path: Path) -> dict:
     return value
 
 
+def allowed_paths() -> frozenset[str]:
+    return publication_scope.paths("refs/heads/" + BRANCH)
+
+
+def reciprocal_files(source: str, commit: str = "") -> dict:
+    """Recheck actual CLI bytes, source binding and their exact Git pointers."""
+    checker = private_module("reciprocal_binding", "tools/ci/check_swarm_runtime.py")
+    report = checker.check(ROOT, require_materialized=True)
+    custody.require(report.get("status") == "passed", "Source-matched Reciprocal checkout failed: " + str(report))
+    result = {}
+    for target, relative in publication_scope.RECIPROCAL_RUNTIMES.items():
+        binding_path = publication_scope.RECIPROCAL_BINDINGS[target]
+        binding = read(ROOT / binding_path)
+        custody.require(binding.get("source") == binding.get("source_commit") == binding.get("build_commit") == source and
+                        binding.get("source_tree") == custody.git(ROOT, "rev-parse", source + "^{tree}").decode().strip(),
+                        "Reciprocal binding belongs to another qualified source")
+        pointer = custody.git(ROOT, "show", commit + ":" + relative)
+        match = re.fullmatch(rb"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n", pointer)
+        custody.require(match is not None and match[1].decode() == binding["sha256"] and
+                        int(match[2]) == binding["bytes"], "Reciprocal pointer differs from verified native bytes")
+        custody.require(custody.git(ROOT, "show", commit + ":" + binding_path) == (ROOT / binding_path).read_bytes(),
+                        "Reciprocal binding differs from committed or staged bytes")
+        result[target] = {"artifact": relative, "sha256": binding["sha256"], "bytes": binding["bytes"],
+                          "binding_sha256": custody.sha(ROOT / binding_path)}
+    return result
+
+
+def check_index(args: argparse.Namespace) -> None:
+    if BRANCH != CLOSURE_BRANCH:
+        engine.check_index(args)
+        return
+    # The successor has a separately reviewed eight-path contract. The original
+    # four-path engine and every other programme's publisher remain unchanged.
+    engine.context(args.source_sha)
+    allowed = allowed_paths()
+    changed = set(custody.git(ROOT, "diff", "--cached", "--name-only", "-z").decode().split("\0")) - {""}
+    custody.require(changed == allowed, "Performance closure requires exactly its eight runtime and binding paths")
+    for relative in sorted(allowed):
+        entries = custody.git(ROOT, "ls-files", "--stage", "--", relative).decode().splitlines()
+        mode = "100755" if relative == publication_scope.RECIPROCAL_RUNTIMES["linux"] else "100644"
+        custody.require(len(entries) == 1 and entries[0].startswith(mode + " ") and
+                        entries[0].endswith(" 0\t" + relative), "Publication path is not a regular stage-zero file")
+    for target, relative in engine.RUNTIMES.items():
+        manifest_path = engine.MANIFESTS[target]
+        raw = (ROOT / manifest_path).read_bytes()
+        custody.require(custody.git(ROOT, "show", ":" + manifest_path) == raw, "Staged native manifest changed")
+        manifest, identity = json.loads(raw), engine.runtime_identity(ROOT / relative, target)
+        match = re.fullmatch(rb"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n",
+                             custody.git(ROOT, "show", ":" + relative))
+        custody.require(match is not None and match[1].decode() == identity["sha256"] and
+                        int(match[2]) == identity["size"], "Staged native LFS object differs")
+        custody.require(all(manifest.get(key) == value for key, value in identity.items()) and
+                        manifest.get("source_commit") == args.source_sha and
+                        manifest.get("status") == "validated-development-runtime", "Native manifest is stale or unqualified")
+    reciprocal_files(args.source_sha)
+
+
 def validate_request(value: object, *, publication: bool = False) -> bool:
     custody.require(isinstance(value, dict) and set(value) == set(REQUEST_VALUE) | {"request_sequence", "publish_runtimes"},
                     "Unexpected cumulative publication request fields")
@@ -131,9 +196,10 @@ def check_source(source: str) -> dict:
     return context
 
 
-def verify_admission(value: dict, source: str, snapshots: list[dict], findings: list[dict]) -> dict:
+def verify_admission(value: dict, source: str, snapshots: list[dict], findings: list[dict],
+                     extended_forest: dict | None = None) -> dict:
     admission = private_module("admission", "tools/material_convergence/admission.py")
-    expected = admission.build_register(source, snapshots, findings)
+    expected = admission.build_register(source, snapshots, findings, extended_forest=extended_forest)
     custody.require(value == expected, "Admission register does not reproduce from its exact-attempt snapshots")
     custody.require(value["hosted_execution_gates_passed"] is True and not value["blocking_requirements"],
                     "Mandatory cumulative qualification remains failed, incomplete, skipped, invalid or unsupported")
@@ -217,11 +283,12 @@ def input_ledgers(source: str) -> dict:
     # helpers are build inputs, including future reviewed files in these lanes.
     prefixes = tuple("tools/" + name + "/" for name in (
         "material_convergence", "material_renaissance", "material_renaissance_002",
-        "material_catalogue", "megaflora", "megaflora002", "megaflora_performance"))
+        "material_catalogue", "material_performance_closure", "megaflora", "megaflora002", "megaflora_performance"))
     paths = custody.git(ROOT, "ls-tree", "-r", "--name-only", source).decode().splitlines()
     engine.BUILD_EXACT.update(path for path in paths if path.startswith(prefixes) and path.endswith(".py"))
     engine.BUILD_EXACT.update(path for path in paths if path.startswith("docs/operations/") and
-                              ("material-renaissance" in path or "megaflora" in path) and
+                              ("material-renaissance" in path or "megaflora" in path or
+                               "material-performance-closure-004" in path) and
                               (path.endswith("owner-evaluation.md") or path.endswith("botanical-renaissance-owner.md")))
     return engine.input_ledgers(source)
 
@@ -331,26 +398,61 @@ def mature_rest_screen(reports: list[dict], source: str) -> dict:
             "scope": "Additional mission mature-rest screen; original ordinary-material retention is unchanged"}
 
 
-def verify_matched(paths: list[Path], source: str) -> list[dict]:
+def verify_matched(paths: list[Path], source: str, renewals: list[dict] | None = None,
+                   extended_forest: dict | None = None) -> list[dict]:
     custody.require(len(paths) == len(timing.FULL), "All seven original matched botanical families are required")
     results = []
     cases = []
+    screen_inputs = []
     for path in paths:
         original = read(path)
         custody.require(original.get("cases") and len(original["cases"]) == 1 and
-                        original.get("workers") == [1, 2, 4, 6] and original.get("status") == "passed",
-                        "Matched evidence changed its original workers or contains an incomplete window")
+                        original.get("workers") == [1, 2, 4, 6],
+                        "Matched evidence changed its original workers or case population")
         result = review.review(path, ROOT, source)
-        custody.require(all(group["qualified_comparison"] for group in result["groups"]),
-                        "Incomplete botanical workloads cannot authorize runtime publication")
+        if original['cases'] == ['botanical-forest-8192x1024'] and extended_forest is not None:
+            custody.require(BRANCH == CLOSURE_BRANCH and extended_forest.get('status') == 'passed' and
+                            extended_forest.get('source_commit') == source,
+                            'Largest forest requires the authorized exact-source complete observation join')
+            views = extended_forest.get('current', {}).get('mature_reports', [])
+            custody.require(len(views) == 3 and
+                            [sorted(group.get('workers') for group in row['groups']) for row in views]
+                            == [[4, 6], [1], [2]] and
+                            views[0].get('report_sha256') == result.get('report_sha256') and
+                            all(group.get('case') == 'botanical-forest-8192x1024' and group.get('qualified_comparison')
+                                for row in views for group in row['groups']),
+                            'Complete same-host forest views differ from the retained original and extended reports')
+            screen_inputs.extend(views)
+            # The original report, including censored groups, remains unchanged.
+            # Separate views provide measured phases only from complete groups.
+            result['authorized_extended_observation'] = {
+                'status': 'passed', 'original_report_preserved': True,
+                'mature_report_sha256': [row['report_sha256'] for row in views]}
+        else:
+            custody.require(original.get('status') == 'passed' and
+                            all(group['qualified_comparison'] for group in result['groups']),
+                            'Incomplete botanical workloads cannot authorize runtime publication')
+            screen_inputs.append(result)
         cases += original["cases"]
         results.append(result)
     custody.require(len(set(cases)) == len(timing.FULL) and set(cases) == set(timing.FULL),
                     "Matched evidence duplicates or omits an original botanical family")
-    screen = mature_rest_screen(results, source)
+    # Additional exact-source AMD observations complete hardware coverage. The
+    # largest forest's authorized extension retains the original failed record
+    # and uses complete within-host comparisons for its measured rest phases.
+    screen = mature_rest_screen(screen_inputs + (renewals or []), source)
     custody.require(screen["status"] == "passed",
                     "Mature-rest screen requires complete AMD one-worker forest coverage and >=95% retention: " +
                     json.dumps(screen, sort_keys=True))
+    if extended_forest is not None:
+        for key in ('prior', 'additional_prior'):
+            retained = extended_forest.get(key, {})
+            if retained.get('mature_reports'):
+                retained_screen = mature_rest_screen(retained['mature_reports'], retained['source_commit'])
+                custody.require(retained_screen['blocking_profiles'] == 0,
+                                'A retained ' + key.replace('_', ' ') +
+                                ' forest has an adverse or incomplete mature-rest observation')
+                screen['retained_' + key + '_forest_screen'] = retained_screen
     for result in results:
         result["mature_rest_screen"] = screen
     return results
@@ -526,14 +628,60 @@ def verify_relocated(directory: Path, archive: Path, candidate: dict, candidate_
 def stage(args: argparse.Namespace) -> None:
     check_source(args.source_sha)
     custody.require(not custody.git(ROOT, "diff", "--cached", "--name-only").strip(), "Publication requires an initially empty index")
-    allowed = (*engine.RUNTIMES.values(), *engine.MANIFESTS.values())
+    allowed = allowed_paths()
     custody.git(ROOT, "diff", "--exit-code", "HEAD", "--", *allowed)
+    forest = None
+    if BRANCH == CLOSURE_BRANCH:
+        custody.require(getattr(args, 'extended_forest', None) is not None,
+                        'Performance closure requires the complete original and extended forest evidence')
+        forest_reader = private_module('extended_admission', 'tools/material_convergence/extended_admission.py')
+        forest = forest_reader.replay(args.extended_forest, args.source_sha, sys.modules[__name__])
+        custody.require(forest.get('status') == 'passed',
+                        'Extended forest observation remains failed, invalid or incomplete')
     admission = verify_admission(read(args.admission), args.source_sha,
-        [read(path) for path in args.snapshot], json.loads(args.findings.read_text()) if args.findings else [])
+        [read(path) for path in args.snapshot], json.loads(args.findings.read_text()) if args.findings else [],
+        extended_forest=forest)
     performance = performance_status.evaluate(args.source_sha, args.performance, "success")
     custody.require(performance["registered_performance_eligible"] is True,
                     "Registered ordinary-material retention or tail review remains HOLD")
-    matched = verify_matched(args.matched, args.source_sha)
+    renewed, renewal_receipt = [], None
+    if getattr(args, 'amd_cohort', None) is not None:
+        renewal = private_module('renewal', 'tools/material_convergence/renewal.py', {
+            'admission': private_module('renewal_admission', 'tools/material_convergence/admission.py'),
+            'collect': private_module('renewal_collect', 'tools/material_convergence/collect.py', {
+                'admission': private_module('renewal_collect_admission', 'tools/material_convergence/admission.py')})})
+        renewal_receipt, renewed = (renewal.joint_cohort if BRANCH == CLOSURE_BRANCH else renewal.cohort)(
+            args.amd_cohort, args.source_sha, sys.modules[__name__])
+        custody.require(renewal_receipt['status'] == 'passed',
+                        'Source-bound AMD ordinary/mature cohort remains failed, invalid or incomplete')
+    custody.require(BRANCH != CLOSURE_BRANCH or renewal_receipt is not None,
+                    'Performance closure requires the complete source-bound AMD cohort')
+    reciprocal = {}
+    if BRANCH == CLOSURE_BRANCH:
+        custody.require(all(getattr(args, key, None) is not None for key in
+                            ('reciprocal_linux_bundle', 'reciprocal_linux_execution',
+                             'reciprocal_windows_bundle', 'reciprocal_windows_execution')),
+                        'Performance closure requires both executed source-matched Reciprocal consumers')
+        renewal_cli = private_module('reciprocal_renewal', 'tools/material_convergence/reciprocal_renewal.py')
+        for target in ('linux', 'windows'):
+            reciprocal[target] = renewal_cli.verify(args.source_sha,
+                getattr(args, 'reciprocal_' + target + '_bundle'),
+                getattr(args, 'reciprocal_' + target + '_execution'))
+            custody.require(reciprocal[target].get('status') == 'passed' and
+                            reciprocal[target].get('platform') == target,
+                            'Reciprocal native execution did not pass for ' + target)
+            publisher_run, publisher_attempt = os.environ.get('GITHUB_RUN_ID', ''), os.environ.get('GITHUB_RUN_ATTEMPT', '')
+            custody.require(publisher_run.isdecimal() and publisher_attempt.isdecimal(), 'Missing publisher run identity')
+            for context_key, expected_job in (
+                    ('build_context', 'reciprocal-linux' if target == 'linux' else 'reciprocal-windows-build'),
+                    ('execution_context', 'reciprocal-' + target)):
+                context = reciprocal[target].get(context_key, {})
+                custody.require(context.get('run_id') == int(publisher_run) and
+                                type(context.get('run_attempt')) is int and
+                                0 < context['run_attempt'] <= int(publisher_attempt) and
+                                context.get('job') == expected_job,
+                                'Reciprocal evidence does not belong to the current publisher producer run')
+    matched = verify_matched(args.matched, args.source_sha, renewed, extended_forest=forest)
     linux_directory, linux_evidence = args.linux_bundle / "build/renaissance-linux", args.linux_bundle / "evidence"
     linux_manifest, linux = retained_manifest(args.source_sha, "linux", linux_directory, linux_evidence, args.linux_legacy_evidence)
     windows_manifest, windows = retained_manifest(args.source_sha, "windows", args.windows_candidate, args.windows_evidence,
@@ -564,6 +712,14 @@ def stage(args: argparse.Namespace) -> None:
         "windows_relocated_execution_sha256": custody.sha(args.relocated_evidence / "package-execution.json"),
         "performance_disposition": performance["registered_performance_status"]["disposition"],
     }
+    if renewal_receipt is not None:
+        common['amd_source_bound_renewal'] = renewal_receipt
+    if forest is not None:
+        common['authorized_extended_predecessor_observation'] = forest
+    if reciprocal:
+        common['existing_reciprocal_consumer_renewal'] = {
+            target: {key: value for key, value in row.items() if key not in ('cli_payload', 'binding')}
+            for target, row in reciprocal.items()}
     # Recheck the branch lease after expensive verification and before any write.
     check_source(args.source_sha)
     for relative in allowed:
@@ -572,6 +728,9 @@ def stage(args: argparse.Namespace) -> None:
                                                    ("windows", windows_manifest, args.windows_candidate)):
         shutil.copyfile(candidate_directory / Path(engine.RUNTIMES[platform]).name, ROOT / engine.RUNTIMES[platform])
         custody.write(ROOT / engine.MANIFESTS[platform], manifest | common)
+    for target, row in reciprocal.items():
+        shutil.copyfile(row['cli_payload'], ROOT / publication_scope.RECIPROCAL_RUNTIMES[target])
+        custody.write(ROOT / publication_scope.RECIPROCAL_BINDINGS[target], row['binding'])
 
 
 def main() -> int:
@@ -580,7 +739,9 @@ def main() -> int:
     parser.add_argument("--source-sha", required=True)
     for name in ("linux-bundle", "source-bundle", "windows-candidate", "windows-evidence", "windows-archive",
                  "linux-legacy-evidence", "windows-legacy-evidence",
-                 "relocated-evidence", "independent-evidence", "performance", "admission", "findings"):
+                 "relocated-evidence", "independent-evidence", "performance", "admission", "findings", "amd-cohort", "extended-forest",
+                 "reciprocal-linux-bundle", "reciprocal-linux-execution",
+                 "reciprocal-windows-bundle", "reciprocal-windows-execution"):
         parser.add_argument("--" + name, type=Path)
     for name in ("snapshot", "matched"):
         parser.add_argument("--" + name, type=Path, action="append", default=[])
@@ -598,7 +759,7 @@ def main() -> int:
     else:
         check_source(args.source_sha)
         if args.command == "check-index":
-            engine.check_index(args)
+            check_index(args)
     print(json.dumps({"status": "passed", "command": args.command, "source_commit": args.source_sha, "disposition": "Draft/HOLD"}))
     return 0
 

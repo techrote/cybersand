@@ -1,0 +1,106 @@
+{
+  "archives": {
+    "consumer": {
+      "archive_bytes": 37655020,
+      "archive_sha256": "9e108f33b039d7bbae1de170ca7647c6eba317e7f4d196b9054a3493789969d0",
+      "artifact_id": 15715182027,
+      "artifact_name": "megaflora-performance-001-windows-evidence-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "parts": [
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part001",
+          "sha256": "24162ede4e891550bb52690870c95c5949f94ff74c4791b32e6da554b05c3b54"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part002",
+          "sha256": "43215ab9521068ccd647456f1bd4174e308151c54e0f130fc71818a212c13176"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part003",
+          "sha256": "c0d36ccdb3ee6a4ce58d77f450e2a2d7a58383e36ecf4a5cef850cf6e81378c0"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part004",
+          "sha256": "855d9fc41a522a4fc2e6e9f2df213b8fcc177c1f998d75cab88299efcd95a275"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part005",
+          "sha256": "a38837d37735fced9996b98051615203ed6b350feb47bd66ea8256df3fc0d7e1"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part006",
+          "sha256": "9c047a28bb852ca08b24ddcda3f36609111c61e0389c32a6f7db4a1ea4da0944"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part007",
+          "sha256": "d9db36b80c28e7f0a381c33c8ea1539a8d04c01426ff42890b2508539abc8196"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part008",
+          "sha256": "12b288ec4f02133614876095de4bbab0af3ae991cff7ce2c1f14068b612f6e87"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part009",
+          "sha256": "a106c80219f7961458f2e57f9469892feb6c2276278985bb37a4b08ab9e66cb7"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part010",
+          "sha256": "7f72a9619fffe1a6261d41aa14aa901c33667528f7d057bc32f15484d8f62712"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part011",
+          "sha256": "cb76d8cb4dc8917c2452274df65dc67c171be9c8cf0612735ccb3ab9af4f2849"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part012",
+          "sha256": "741bc4f08346a01e42b88a414bc55612b05f32fa43611a3694033d5700023582"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part013",
+          "sha256": "9f9b2ee1448a45e97e6480933deacf8a4ff1ba034fea37191ef899f67ad7612a"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part014",
+          "sha256": "bf1b1bca5b45434b282cf89f43b67c5dd86cb8d2a52716cb5f6e302fec6e6e85"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part015",
+          "sha256": "f252cb158eaf711454b3c6aac7a64f8f3b83d7ada7d39b4cadbcfd407d714e77"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part016",
+          "sha256": "adbf7e2c89a4089c0ca0951eb6268ce5b5f20143ed9d80124cf688bf3ad02f6e"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part017",
+          "sha256": "3d08c3641a2fb5826050595462cb36aebee4a820bfc1a6b9f3dc05a79facb384"
+        },
+        {
+          "bytes": 2003436,
+          "path": "original-consumer-artifact.zip.part018",
+          "sha256": "7143e9cc17460b9610347f9c211cab6ec00140ff35a8d11bec77d7f62bc8f61b"
+        }
+      ]
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "material-closure-003-original-consumer-zip-parts/v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}

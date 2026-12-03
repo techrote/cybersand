@@ -70,6 +70,13 @@ SOURCE_FILES = tuple(dict.fromkeys((
     "native/include/cybersand/native_work_profile.hpp",
     "native/include/cybersand/botanical_noop_cache.hpp",
     "native/src/world_wave.inc",
+    # The ordinary-family dispatch shares these literal rule fragments with
+    # the complete kernel. They remain admitted native computation inputs and
+    # must participate in copied validation and before/after authoring custody.
+    "native/src/world_base_kernels.inc",
+    "native/src/world_pair_reaction.inc",
+    "native/src/world_rule_prelude.inc",
+    "native/src/world_water_rule.inc",
     "native/src/material_rules.cpp",
     "tools/material_catalogue/compiler.py",
     "tools/material_catalogue/native_capabilities.py",

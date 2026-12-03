@@ -1,0 +1,31 @@
+{
+  "schema": "material-closure-003-handover-independent-delivery-review/v1",
+  "observed_utc": "2026-12-03T11:26:31.776831+00:00",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "reviewed_files_sha256": {
+    "README.md": "25eec865007fde8110cd62dbf74df7b96e0d874b9df27222cb999d8e741a518c",
+    "INTEGRATION-HANDOVER.md": "ab79b97ceff36b6293371fe6f6745d954e14bd90ab83b23382781a2ce19f3745"
+  },
+  "status": "passed",
+  "reviewer": "Specialist C — Production Provenance and Windows Delivery",
+  "scope": [
+    "Exact principal source and complete native/execution input scope.",
+    "Actual final-source DLL/SO bytes and inherited b7c79f07 runtime pointers remain distinct.",
+    "All-23 desktop producer byte reviews, frame contracts and actual Windows watchdog observations match original receipts.",
+    "Actual full and compact archive sizes, hashes and pending original consumer statuses match authenticated metadata.",
+    "Isolated unchanged-tail-guard diagnostic is explicitly separate from hosted publication execution.",
+    "No compact producer success, historical Windows result or future package consumer is transferred to final qualified delivery.",
+    "Historical zero-regrowth statements and unresolved original raw attribution are preserved."
+  ],
+  "wording_recommendation": {
+    "file": "INTEGRATION-HANDOVER.md",
+    "recommended_phrase": "Once both original consumer routes and the distinct byte review pass, the full engineering package is an allowed fallback",
+    "reason": "Avoid implying the currently pending final package has already completed independent qualification; the adjacent status table correctly retains pending consumers.",
+    "disposition": "Applied by principal before these reviewed file hashes were recorded; the final checked sentence is conditional on both original consumer routes and the distinct byte review passing.",
+    "historical_phrase": "The original full qualified package is an allowed fallback"
+  },
+  "new_target_execution": false,
+  "runtime_publication_performed": false,
+  "physical_owner_acceptance": false
+}

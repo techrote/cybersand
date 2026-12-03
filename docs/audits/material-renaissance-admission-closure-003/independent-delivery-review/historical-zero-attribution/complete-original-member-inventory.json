@@ -1,0 +1,1686 @@
+{
+  "portable-clone-guards.log": {
+    "bytes": 204,
+    "sha256": "8bb45ba35b27ba7802d482cae478b2b0ddac2e0d427dbdc296d787c524cf331a"
+  },
+  "evidence-guards.log": {
+    "bytes": 153,
+    "sha256": "59947d87295b64a54e7526ee5a7971521258191c6068520a37a72cfb05d52d92"
+  },
+  "windows/audition/authored-scenes/authored-scene-readback.json": {
+    "bytes": 30127,
+    "sha256": "9507675fea82351abf5e8c05e092839ab38cb1849c0b23cfff2c663e243f44dc"
+  },
+  "windows/audition/execution.json": {
+    "bytes": 38290,
+    "sha256": "1367d6d4a1d7a4ee28baf6d80a87fa4b8e6e3e709b21dceac80bb9d33dbd115a"
+  },
+  "windows/audition/frames/current-scene-1000x650.png": {
+    "bytes": 168640,
+    "sha256": "50676e005af84d4a35c54202eeb7e444cd62816560a4bb755365ad578023cf9d"
+  },
+  "windows/audition/frames/current-scene-1280x720.png": {
+    "bytes": 200658,
+    "sha256": "47828af3bb4759e2c50708ba40ae7eb594d621c4fbb9ac4538d1e1b44c2c21ec"
+  },
+  "windows/audition/frames/density-sorter.png": {
+    "bytes": 348141,
+    "sha256": "c0b4e96d407d9d004349689031d66712b3a6334bac83ceecf86862f8655a34f9"
+  },
+  "windows/audition/frames/current-scene-density.png": {
+    "bytes": 173804,
+    "sha256": "081b19fd89ff430e5a6356efc19e60f3fd03f9e342b97fb848eea7856051a9c6"
+  },
+  "windows/audition/frames/industrial-loop.png": {
+    "bytes": 604437,
+    "sha256": "4a94b941dde00bc841e2c58c0afbd43083aaa4cc7035d9bae9d67a1930147f33"
+  },
+  "windows/audition/frames/material-industrial-bench.png": {
+    "bytes": 397366,
+    "sha256": "ddbaab572575f1c370abd6749fe207a88d0325745f941e0cf7b3ec71a05c3162"
+  },
+  "windows/audition/frames/material-mixed-playground.png": {
+    "bytes": 379363,
+    "sha256": "47883906eb0fb6c1b4d3705f2e6cb3c5ec869ebb422a09182956434085abbf0b"
+  },
+  "windows/audition/frames/material-living-terrarium.png": {
+    "bytes": 291608,
+    "sha256": "f1d83d7896eddb70cf552900137874ade67a8d23f824d46fcd4337189405cf62"
+  },
+  "windows/audition/frames/material-programmable-garden.png": {
+    "bytes": 255628,
+    "sha256": "09a9d14b6b192f489c2aa0852cea06918c0e61d9da91c0d982ad41571dfe89ac"
+  },
+  "windows/audition/frames/megaflora-alien-garden.png": {
+    "bytes": 170140,
+    "sha256": "e546eb5f6a920d99c38f5248a4dd84dd41f9def5dc99c8ba07b4d5c8dfb901fb"
+  },
+  "windows/audition/frames/megaflora-forest-succession.png": {
+    "bytes": 490360,
+    "sha256": "69b27d68ebf71eb63a778d1c416a48c6dfb33fa1271d544b9f9555b7edf17bf7"
+  },
+  "windows/audition/frames/megaflora-fungal-cavern.png": {
+    "bytes": 256001,
+    "sha256": "50653f7b2294175408a270b2ef29d580e1bbc87a81e93850febd08944103c256"
+  },
+  "windows/audition/frames/megaflora-burned-landscape.png": {
+    "bytes": 200446,
+    "sha256": "6def9a96a2fbba4a6d065f8d525b8f6b3a65e4553f21d9272cbe88cacef6ecf2"
+  },
+  "windows/audition/frames/megaflora-kelp-forest.png": {
+    "bytes": 409519,
+    "sha256": "c05f98be887e59866511ce9523ceeb4ecdf53f95b64df8a4790d90afb9579e0a"
+  },
+  "windows/audition/frames/megaflora-mangrove-bank.png": {
+    "bytes": 301220,
+    "sha256": "75e9985bc51cd289c12ca15683824af70ba89aca90a153e849817bef7da8f86d"
+  },
+  "windows/audition/frames/megaflora-recovering-landscape.png": {
+    "bytes": 198313,
+    "sha256": "711b7e6a40d5143667cc61ed6629e8b64091f6716fdf3c45c8f955446bb0a9f2"
+  },
+  "windows/audition/frames/megaflora-reed-marsh.png": {
+    "bytes": 328583,
+    "sha256": "1e32d520c8a5169612a2c1658d4d339a94045ceb783cbdf9a888fe408df3a978"
+  },
+  "windows/audition/frames/megaflora-scrubland.png": {
+    "bytes": 179789,
+    "sha256": "11db3064948c0eab9d8fc500e3fdf95e04ac5e35229c7c00737c142f4942c6a6"
+  },
+  "windows/audition/frames/megaflora-young-woodland.png": {
+    "bytes": 283784,
+    "sha256": "df02277fca72722f9d4e62aa2628c7e7417238ff9589accd6f0a4cf99fcd1399"
+  },
+  "windows/audition/frames/megaflora002-fungal-undercity.png": {
+    "bytes": 638869,
+    "sha256": "1c677871453a74a11cd977ed50cc72ff95d3d8fb38590f05b7cf44e42aec2920"
+  },
+  "windows/audition/frames/megaflora002-alien-biosphere.png": {
+    "bytes": 513532,
+    "sha256": "b37d07eb37c870b7034151e0f565b1c6eeca107070ea1d9021fd46cc37b14e3d"
+  },
+  "windows/audition/frames/megaflora002-lantern-grotto.png": {
+    "bytes": 337112,
+    "sha256": "90a1f6abef0eebd0ffcfc33ba836906967f7bfcee43e668e27006c1a0148a9af"
+  },
+  "windows/audition/frames/megaflora002-megatransect.png": {
+    "bytes": 201625,
+    "sha256": "e40c0284a54803a0daea61bd7238ecf4cfc15f598f05e7313b6c446dc3db8c8c"
+  },
+  "windows/audition/frames/megaflora002-prehistoric-understory.png": {
+    "bytes": 450961,
+    "sha256": "8180bc24cd5fa20756c85b4539bc56cdf9adf2f9821daf37f14e775e0369be10"
+  },
+  "windows/audition/frames/megaflora002-overgrown-cloister.png": {
+    "bytes": 438900,
+    "sha256": "7e80c8d54b007d9bee81e33737428310ac708df9bc6c45ef9af6d79fa7e9236f"
+  },
+  "windows/audition/frames/megaflora002-recovery-nursery.png": {
+    "bytes": 451586,
+    "sha256": "562d5ef2263a99bc71a2c57aa7f0f00e56cb11164b65028e98e1dee079aa51a9"
+  },
+  "windows/audition/frames/megaflora002-redwood-forest.png": {
+    "bytes": 355468,
+    "sha256": "c6eab84f21372dcec99bcf4a3ae7f11f115901ebafcf5a19a90507aa632dfda0"
+  },
+  "windows/audition/frames/megaflora002-temperate-woodland.png": {
+    "bytes": 323384,
+    "sha256": "dbca2f42068fd0e5f5832e58b6ddfe9b226950b6f11e1b85313df349545d4961"
+  },
+  "windows/audition/frames/megaflora002-shoreline-kelp.png": {
+    "bytes": 457880,
+    "sha256": "bccceb8b058d0ec341174689c436329dd48ddd8abbd7f93935ec55eaaac588bf"
+  },
+  "windows/audition/frames/megaflora002-tree-sanctuary.png": {
+    "bytes": 239853,
+    "sha256": "aba70970e91bc31b1c7c6113695b25df8afaad855066becfb69e57518001dd72"
+  },
+  "windows/audition/frames/megaflora002-tropical-megaforest.png": {
+    "bytes": 545092,
+    "sha256": "645db936c5744a2eb9d5bd0e2b3ee564b4422ff0714ba2be20390a63c316bc4b"
+  },
+  "windows/audition/frames/mr002-boundary-atelier.png": {
+    "bytes": 102189,
+    "sha256": "d103e6fd89b7fea1edeac37f9bf713312b7b0580e172019725a87082a0af64dc"
+  },
+  "windows/audition/frames/megaflora002-wetland-mosaic.png": {
+    "bytes": 599802,
+    "sha256": "087e639ee63ab5cdcded290b9fa7b6e91827ed7d8327ec02517019d879f860ad"
+  },
+  "windows/audition/frames/mr002-capillary-orchard.png": {
+    "bytes": 188088,
+    "sha256": "ec5b706c2863d2a71f1ef80530fedfcb80c2dc9a5d98fc99ba76a158554f6290"
+  },
+  "windows/audition/frames/mr002-crystal-garden.png": {
+    "bytes": 333775,
+    "sha256": "90e46844c13ab4ff3e8caf9fbf9cf8fd5c3e529a2b40ff23ab77b424fd3174d2"
+  },
+  "windows/audition/frames/mr002-nutrient-conservatory.png": {
+    "bytes": 83877,
+    "sha256": "61399e9c5c64c8d01511afc7e3dfb721505a06bc2b9913ea2a1713955204835a"
+  },
+  "windows/audition/frames/mr002-foam-foundry.png": {
+    "bytes": 213195,
+    "sha256": "bfaa9d0db7aba45d2f82163bac8b6f565a667da1df957be007583f0ec824ad0f"
+  },
+  "windows/audition/frames/mr002-remembering-arbor.png": {
+    "bytes": 83525,
+    "sha256": "ae7ff41c2065483d558a93d63f338f4cdd4e92b8f278f06002d84733b64eb8e2"
+  },
+  "windows/audition/frames/native-readback.json": {
+    "bytes": 17087,
+    "sha256": "2c362aa074d1f420442438d18b8b56fd6303812fb6c6aefe0ed18eac0e9da0c9"
+  },
+  "windows/audition/frames/reaction-contact.png": {
+    "bytes": 324307,
+    "sha256": "97bf549f6ea332f0b95f9d35f2756aa7adfa6abd47e8fa115ed48463a92b53ee"
+  },
+  "windows/audition/import.log": {
+    "bytes": 73167,
+    "sha256": "83952da01fc2e0216eba14f4c41640757059d62e89d1d2cbe52dfaeec16c2711"
+  },
+  "windows/audition/frames/viscosity-channel.png": {
+    "bytes": 226310,
+    "sha256": "dd1ec245952cba80a32d3d8ef8262fdfc6993695ccb1c72df2d6c28304122e41"
+  },
+  "windows/audition/import.receipt.json": {
+    "bytes": 440,
+    "sha256": "29da2b5fb3ae396f36fec454e718ba5981ff53cfc751ea99392685abe8da4542"
+  },
+  "windows/audition/test_material_audition.log": {
+    "bytes": 14245,
+    "sha256": "746dcaa5c3604e8f3afead241102240e4685521b34e4b9fb2d9f37cfd13184e3"
+  },
+  "windows/audition/test_material_audition.receipt.json": {
+    "bytes": 21419,
+    "sha256": "7ad22bb224f61f6a625359a9b73799ce050273431f5c18f7647a5f72479db9dc"
+  },
+  "windows/audition/test_material_audition_authored_scenes.log": {
+    "bytes": 18495,
+    "sha256": "639849f23c133b6d4c4172c74b424f698bd5f706e062eb383289651e2cbf0590"
+  },
+  "windows/audition/test_material_audition_authored_scenes.receipt.json": {
+    "bytes": 646,
+    "sha256": "8becd01f0cd8928f91a1025c23dd7be14ff968ab75b5973937673109f412edff"
+  },
+  "windows/audition/test_material_audition_layout.log": {
+    "bytes": 316,
+    "sha256": "5648d78f4d9e2f784826c77c7de76927cd933a5934e3bf05920600e7e016163f"
+  },
+  "windows/audition/test_material_audition_layout.receipt.json": {
+    "bytes": 538,
+    "sha256": "ce68ca1f2b4638c76a9090e675767a709222c184566f79d82a9fc2b813e5a311"
+  },
+  "windows/audition/test_material_audition_profile.log": {
+    "bytes": 308,
+    "sha256": "4d418285c90b3b0eec041e93d37a244612a2cde211ad085d22acdb87a361f1f7"
+  },
+  "windows/audition/test_material_audition_profile.receipt.json": {
+    "bytes": 539,
+    "sha256": "9c19399d0d23e1dc4a8c7d6015805aa8cf5262eb036074927996191d371e7aad"
+  },
+  "windows/audition/test_material_audition_ui_contract.log": {
+    "bytes": 305,
+    "sha256": "bad71e9ac538b43e62967c90e48288cebfda2bb72126c18fac3a2151ecf7b4e0"
+  },
+  "windows/audition/test_material_audition_ui_contract.receipt.json": {
+    "bytes": 544,
+    "sha256": "d576b19be027270db89c0a23e2b2f811cd46de34fcc340c4e38cf7b9f11abcba"
+  },
+  "windows/audition/test_material_lab_catalogue.log": {
+    "bytes": 334,
+    "sha256": "b88ea4525ff492c3936bc4a8b396cf16a340095025404f87527d4a3e40ef3df9"
+  },
+  "windows/audition/test_material_lab_catalogue.receipt.json": {
+    "bytes": 538,
+    "sha256": "7039a2d80717e9eee20bc9734f2d80c32950bc96bcb667137de68c7ebea4c068"
+  },
+  "windows/audition/test_material_lab_diagnostics.log": {
+    "bytes": 278,
+    "sha256": "1fe74736cba3226a0e4a2e2e5f54a82850937dddc33cb28f152f2005324e2bd2"
+  },
+  "windows/audition/test_material_lab_diagnostics.receipt.json": {
+    "bytes": 538,
+    "sha256": "c8282fc8aaf48a092a26e4782fd50a87fbc8142c20f9875bcaf39fbe045328e5"
+  },
+  "windows/audition/test_material_lab_experiment.log": {
+    "bytes": 277,
+    "sha256": "858d143fa6b5e8a6680921d19532064da94d8d8924c8d52c5258f8735e5581e6"
+  },
+  "windows/audition/test_material_lab_experiment.receipt.json": {
+    "bytes": 537,
+    "sha256": "36cd91ffa43b9a44a09f071fa154ccbfdcc166ac9371d49292f657e778adbeab"
+  },
+  "windows/audition/test_material_lab_ui.log": {
+    "bytes": 6922,
+    "sha256": "ac6d698d119c73e0f43e0dbf59b7d6493c430d1d2a6a7650ecea915a2989e1e6"
+  },
+  "windows/audition/test_material_lab_ui.receipt.json": {
+    "bytes": 569,
+    "sha256": "27357b504b489ad826165ac0da77f1ef24342fb19e774767023396d944d57316"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T09.39.45.log": {
+    "bytes": 198,
+    "sha256": "7011f4d52483f3683da2bce6a416572d10f2b77a3f4b7e124887dbc9e0c31c40"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+    "bytes": 160,
+    "sha256": "c73557f3c5d2f6e543f4def85d1abfaceb2c2575956e4b3bb7d5d4a262d2e2d4"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T09.39.52.log": {
+    "bytes": 6797,
+    "sha256": "ee25dbc46fee6451da47794866ef7ba9d3a31651b6797642e5e1f2413c9b7326"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T09.39.53.log": {
+    "bytes": 216,
+    "sha256": "783c3068bf37f898125025f3f9deab23c9deb1dc6b41e8056393463eb223b27e"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T09.40.01.log": {
+    "bytes": 159,
+    "sha256": "08d7164fc211a6f567a860d61c1883ec48b945a5b126c24b1bf3975c6ea0e4e6"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/070b2bf785790c3ddba9765457a7e3855a598810.cache": {
+    "bytes": 799166,
+    "sha256": "9a16689264cd40e9254dd182551b4c6f26a6351953441e677d544cd2c77ceab5"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/104b6b2525291e2d53908134c06b63b1ff731d31.cache": {
+    "bytes": 32527,
+    "sha256": "6a7ceee8740c1b778ac67cea010ad2389f003fbb2c0070f5389c402f82b25ff8"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/7556f3a3446b2f78948ebe71e1a8526cfc0bd11a.cache": {
+    "bytes": 104315,
+    "sha256": "12e9375857e7108c5b01984a2d965bfae03f1db530ee59d673510d1d19cf1115"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 76182,
+    "sha256": "d3e03c5e0479a6fd827570ef09aa29337d41293d12501a57df28a44d1ffd5d39"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/d13977548adc82a58d5850b79b0378e04ca97285.cache": {
+    "bytes": 33233,
+    "sha256": "5ee80e8e426e636428ceb8280e8e356fec44d48b3952ab38dd9aff73f0014279"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/4fc88d68897a50a9605acc30479eff94f46250a44a55c8cc0df5a9854fcf0455/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 118729,
+    "sha256": "2cd514a26d494c7c4be19b030729e622737444656aacb5aabc99874ae6890d6d"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1R0mNmMTpC_pHlumlFaApF+5mr8=.cache": {
+    "bytes": 43655,
+    "sha256": "86f4f670d7be0a908b4bde90426181c22cff7dc499e35cb9fc6f299ed296cdd7"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1z6eBJGw1w0koU1AhU41AhX3d3U=.cache": {
+    "bytes": 2462,
+    "sha256": "31ea48b2d9ca7c2da94ba1f349a4cda6a5a661adc250e18a5c23ec3a219c49d5"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/8POlCCNihhOG0pwjpMCYhTjFGRw=.cache": {
+    "bytes": 43243,
+    "sha256": "fc1bf88a79dc2789dada8808bb69678284d20e46b2f1a6bade28cce78eeff5ef"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/9c5LmMURzNsNhL0E4mbg6MQcbJM=.cache": {
+    "bytes": 6455,
+    "sha256": "32a8f42ab5c9bc5de8843a315b906602fb7391bdb3585b3087f40b872fc1acd5"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/aNmrpbTuPF3F5qSapOpPbFti_k0=.cache": {
+    "bytes": 2855,
+    "sha256": "5e6c814b296b3728dea8ef0ed307d6e20d5de91d85f1a2bf6461f3c4a1afbd93"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/AV42Cz3Jv8pmrGkLKHBTEzq1oIE=.cache": {
+    "bytes": 1535,
+    "sha256": "09a132a4ec21ab1dd24975536e34d397a97908c317a4d3b702d0f3f1e106dcf7"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/buqQ5O7H9iOawbE5dH8c+klXvkU=.cache": {
+    "bytes": 2237,
+    "sha256": "5e44fbe93e99a1361309effc17c7ec456998e3f32a7bf5eb66f4439568df89e7"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Db7uIBwGDTjnswkle7esOpDKlTw=.cache": {
+    "bytes": 7720,
+    "sha256": "88051f24e5afbd76cdc7a063a60f1edf595520aa1bba1ca859694a237f495132"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/dX5lUByOncqUIyjrY048S92H_MI=.cache": {
+    "bytes": 7566,
+    "sha256": "91e02643ee24e44a860e86b680041601eeb76c9cf3a5601028f613c5973fdd75"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/DjN+1Ql6of6eqrdfKFv1eq5laFE=.cache": {
+    "bytes": 4273,
+    "sha256": "76df2b307e1da3dc6877fe51e188b753a9db2f44ed9749d834956a6a891a1cde"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/E0KSKi78b5Lq4jTAM30tyC3v9nE=.cache": {
+    "bytes": 2184,
+    "sha256": "4b8a08761e6fc802801960d4ab11602671184d6bb537f9250fa748bdc04aa50a"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/FIjN_V8jvYzipsNuan74x+vfrDc=.cache": {
+    "bytes": 2966,
+    "sha256": "38d6fd85759509e9679aedc40268946b104875c90d33985e23297e5cabac2d43"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/h6Zqt4IXEjzJ0H5ioVqfdQrnJUc=.cache": {
+    "bytes": 125521,
+    "sha256": "75fea948fa64f236d346109f73e0be9df3ab3cb5bc0a61157917fe3e074abaf2"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/hba7AO6A6C4hIjgru88INIHWSss=.cache": {
+    "bytes": 2032,
+    "sha256": "ac79720c160126bac23a6c0391bb46c593af53af4fe4cd4f8dcd832b1f77f20b"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/lFlBkVf_QpyRTxNLno_WJhB9Z+Q=.cache": {
+    "bytes": 2147,
+    "sha256": "6ced6159728b8a509f727a0fb5ebdbaecf3b1930a72b68a2175d3a72b86f187d"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MH3eSdY26FHj3u4LU2OJnIhT7Lc=.cache": {
+    "bytes": 2478,
+    "sha256": "c654a75de5130124e5db013a620cd5513c912f0ffb62b2c3acfe6bffcefee32d"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MoAiqGJIb4D1lUIVFO5DlcuG1ic=.cache": {
+    "bytes": 6024,
+    "sha256": "f2d761122e34fc6ea6c29db8ddb30e8444cdf7a1f2e1651fc1b05b38a142ce91"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t0iKWOQgph3JfhQz8hT7GDBcVzE=.cache": {
+    "bytes": 5266,
+    "sha256": "93682b50e8cbb1fe494b1e6be454fc08b6237d6f0167706919c561ce2c50b84e"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t5YLeacnlqeywXGhIha7eOT9+3s=.cache": {
+    "bytes": 2381,
+    "sha256": "a8e13531e86e923b7b8959eaf6beb5cb806178ad807283f29ea6fe99dc9f5134"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U0tW8ZPkTGFauMNexgIPR70NUhY=.cache": {
+    "bytes": 2512,
+    "sha256": "0bed27f04678803eed24af4c7e916470847e310043f41d50c0e48bdc727d943f"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U3KEKDjjvjt6ETOKMx6qhlgJbQ4=.cache": {
+    "bytes": 5974,
+    "sha256": "0a970bbfe20eaa5bf51a4c2d59218143bfd1066d26c6065be1e3449c7408fc5e"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/uDZjmHY6+fJux3gv94RLMj1ysus=.cache": {
+    "bytes": 5450,
+    "sha256": "0a74b3cd86310a3068939e996cfecf7812f6d840ba4719e08de702bebcfac6f6"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/vSwwrZdiEYS3M0lb4kgqgSDtwB4=.cache": {
+    "bytes": 1865,
+    "sha256": "29db1da32bfdb787cfd1195379e86f1d9d6140cbc01f1e14f435b74ccef08eac"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/wsX23YDyFlOpklddx_SOA_IqK3U=.cache": {
+    "bytes": 14803,
+    "sha256": "f08897fd64926b58bfc821098d10e3e39a14a18424c94677d4e98a2c532aa360"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/XMtc58mFGPwjBYjTZQacr3jUKF0=.cache": {
+    "bytes": 2385,
+    "sha256": "b55c050b2125912e0376438de48d4cadfdd31d151e055a0733470731d58f14d7"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Yy1sTWPHZbzU6bvFLvbYgdwghgw=.cache": {
+    "bytes": 2024,
+    "sha256": "947101bc3ba96531a2fc4a9280207a0802cc5d2232eb847b0b52a107bfa2ee94"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/f321a92fe6ec82f8f68d477f1368525d75c46087ded233638400be69485ad209/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 7872,
+    "sha256": "fd63caff637cb139af623dcfb31d4b0dbdb632c4bca18aa1daeb4406a0051d5d"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/4d94a75ab9f2c65a94e886b37bb4d80083b6e77174747cbec9e675287a8d138d/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 15572,
+    "sha256": "77331d215e201ccc865cd79c171224f5ba0391b6ef1191da7f1b3114d6fc72e2"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/5bdf157992731b4951a3584a99bba7eefedd313e8cebca30d4214abea4d961ae/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 729768,
+    "sha256": "2df79cd270b77cb60a322b2c5b7f795d651ba3014265563e6b2d25186188862f"
+  },
+  "windows/audition/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-audition-qualification-start.json": {
+    "bytes": 593,
+    "sha256": "c140956759882468dc0cdd2a35abe5f0874fb604bfe0db35373d20491882859d"
+  },
+  "windows/audition/userdata/Godot/editor_settings-4.7.tres": {
+    "bytes": 17787,
+    "sha256": "4e66930519dfb3adfbe1e78c25037e84c69a2abfe70d1f35f726b6b94c8727e5"
+  },
+  "windows/audition/userdata/Godot/keystores/debug.keystore": {
+    "bytes": 2194,
+    "sha256": "f68984b710ca4b9cf0b6086a38709f4636d5e9c720fce91b113c68a3dcb3e22d"
+  },
+  "windows/presentation/frames/material-id-slots-000-197.png": {
+    "bytes": 463660,
+    "sha256": "62f6841c2c361e329f7ded55790f40aa2a592ccd4fa7e0bc104ea764ee9d5ca1"
+  },
+  "windows/presentation/material-presentation.log": {
+    "bytes": 2531,
+    "sha256": "990a478a784b67f3dfd92ea1f091af4a130693b54249533a73c60d02e3236b2d"
+  },
+  "windows/presentation/material-presentation.receipt.json": {
+    "bytes": 587,
+    "sha256": "971f768ef8eb5127ecc81d449176ef2f5fa7a250df25e826b46336c1796ad0d2"
+  },
+  "windows/presentation/presentation.json": {
+    "bytes": 1749,
+    "sha256": "ef307b5a0773ac5cc0bf52ffb8106e98a37ea678fe4daf5003d7d3fa686bec26"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+    "bytes": 2411,
+    "sha256": "e0c4286ff5211ec090020dc4abfbee78b0bb7fc559bdc141913d3256be882587"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/070b2bf785790c3ddba9765457a7e3855a598810.cache": {
+    "bytes": 799166,
+    "sha256": "9a16689264cd40e9254dd182551b4c6f26a6351953441e677d544cd2c77ceab5"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/104b6b2525291e2d53908134c06b63b1ff731d31.cache": {
+    "bytes": 32527,
+    "sha256": "6a7ceee8740c1b778ac67cea010ad2389f003fbb2c0070f5389c402f82b25ff8"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/7556f3a3446b2f78948ebe71e1a8526cfc0bd11a.cache": {
+    "bytes": 104315,
+    "sha256": "12e9375857e7108c5b01984a2d965bfae03f1db530ee59d673510d1d19cf1115"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/4fc88d68897a50a9605acc30479eff94f46250a44a55c8cc0df5a9854fcf0455/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 118729,
+    "sha256": "2cd514a26d494c7c4be19b030729e622737444656aacb5aabc99874ae6890d6d"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1R0mNmMTpC_pHlumlFaApF+5mr8=.cache": {
+    "bytes": 43655,
+    "sha256": "86f4f670d7be0a908b4bde90426181c22cff7dc499e35cb9fc6f299ed296cdd7"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1z6eBJGw1w0koU1AhU41AhX3d3U=.cache": {
+    "bytes": 2462,
+    "sha256": "31ea48b2d9ca7c2da94ba1f349a4cda6a5a661adc250e18a5c23ec3a219c49d5"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/8POlCCNihhOG0pwjpMCYhTjFGRw=.cache": {
+    "bytes": 43243,
+    "sha256": "fc1bf88a79dc2789dada8808bb69678284d20e46b2f1a6bade28cce78eeff5ef"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/aNmrpbTuPF3F5qSapOpPbFti_k0=.cache": {
+    "bytes": 2855,
+    "sha256": "5e6c814b296b3728dea8ef0ed307d6e20d5de91d85f1a2bf6461f3c4a1afbd93"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/AV42Cz3Jv8pmrGkLKHBTEzq1oIE=.cache": {
+    "bytes": 1535,
+    "sha256": "09a132a4ec21ab1dd24975536e34d397a97908c317a4d3b702d0f3f1e106dcf7"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/buqQ5O7H9iOawbE5dH8c+klXvkU=.cache": {
+    "bytes": 2237,
+    "sha256": "5e44fbe93e99a1361309effc17c7ec456998e3f32a7bf5eb66f4439568df89e7"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Db7uIBwGDTjnswkle7esOpDKlTw=.cache": {
+    "bytes": 7720,
+    "sha256": "88051f24e5afbd76cdc7a063a60f1edf595520aa1bba1ca859694a237f495132"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/DjN+1Ql6of6eqrdfKFv1eq5laFE=.cache": {
+    "bytes": 4273,
+    "sha256": "76df2b307e1da3dc6877fe51e188b753a9db2f44ed9749d834956a6a891a1cde"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/E0KSKi78b5Lq4jTAM30tyC3v9nE=.cache": {
+    "bytes": 2184,
+    "sha256": "4b8a08761e6fc802801960d4ab11602671184d6bb537f9250fa748bdc04aa50a"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/FIjN_V8jvYzipsNuan74x+vfrDc=.cache": {
+    "bytes": 2966,
+    "sha256": "38d6fd85759509e9679aedc40268946b104875c90d33985e23297e5cabac2d43"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/h6Zqt4IXEjzJ0H5ioVqfdQrnJUc=.cache": {
+    "bytes": 125521,
+    "sha256": "75fea948fa64f236d346109f73e0be9df3ab3cb5bc0a61157917fe3e074abaf2"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/hba7AO6A6C4hIjgru88INIHWSss=.cache": {
+    "bytes": 2032,
+    "sha256": "ac79720c160126bac23a6c0391bb46c593af53af4fe4cd4f8dcd832b1f77f20b"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/lFlBkVf_QpyRTxNLno_WJhB9Z+Q=.cache": {
+    "bytes": 2147,
+    "sha256": "6ced6159728b8a509f727a0fb5ebdbaecf3b1930a72b68a2175d3a72b86f187d"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MH3eSdY26FHj3u4LU2OJnIhT7Lc=.cache": {
+    "bytes": 2478,
+    "sha256": "c654a75de5130124e5db013a620cd5513c912f0ffb62b2c3acfe6bffcefee32d"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t5YLeacnlqeywXGhIha7eOT9+3s=.cache": {
+    "bytes": 2381,
+    "sha256": "a8e13531e86e923b7b8959eaf6beb5cb806178ad807283f29ea6fe99dc9f5134"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U0tW8ZPkTGFauMNexgIPR70NUhY=.cache": {
+    "bytes": 2512,
+    "sha256": "0bed27f04678803eed24af4c7e916470847e310043f41d50c0e48bdc727d943f"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U3KEKDjjvjt6ETOKMx6qhlgJbQ4=.cache": {
+    "bytes": 5974,
+    "sha256": "0a970bbfe20eaa5bf51a4c2d59218143bfd1066d26c6065be1e3449c7408fc5e"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/uDZjmHY6+fJux3gv94RLMj1ysus=.cache": {
+    "bytes": 5450,
+    "sha256": "0a74b3cd86310a3068939e996cfecf7812f6d840ba4719e08de702bebcfac6f6"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/vSwwrZdiEYS3M0lb4kgqgSDtwB4=.cache": {
+    "bytes": 1865,
+    "sha256": "29db1da32bfdb787cfd1195379e86f1d9d6140cbc01f1e14f435b74ccef08eac"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/wsX23YDyFlOpklddx_SOA_IqK3U=.cache": {
+    "bytes": 14803,
+    "sha256": "f08897fd64926b58bfc821098d10e3e39a14a18424c94677d4e98a2c532aa360"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/XMtc58mFGPwjBYjTZQacr3jUKF0=.cache": {
+    "bytes": 2385,
+    "sha256": "b55c050b2125912e0376438de48d4cadfdd31d151e055a0733470731d58f14d7"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Yy1sTWPHZbzU6bvFLvbYgdwghgw=.cache": {
+    "bytes": 2024,
+    "sha256": "947101bc3ba96531a2fc4a9280207a0802cc5d2232eb847b0b52a107bfa2ee94"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/f321a92fe6ec82f8f68d477f1368525d75c46087ded233638400be69485ad209/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 7872,
+    "sha256": "fd63caff637cb139af623dcfb31d4b0dbdb632c4bca18aa1daeb4406a0051d5d"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/4d94a75ab9f2c65a94e886b37bb4d80083b6e77174747cbec9e675287a8d138d/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 15572,
+    "sha256": "77331d215e201ccc865cd79c171224f5ba0391b6ef1191da7f1b3114d6fc72e2"
+  },
+  "windows/presentation/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/5bdf157992731b4951a3584a99bba7eefedd313e8cebca30d4214abea4d961ae/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 729768,
+    "sha256": "2df79cd270b77cb60a322b2c5b7f795d651ba3014265563e6b2d25186188862f"
+  },
+  "windows/qualification.json": {
+    "bytes": 354,
+    "sha256": "d5fdd2acc967450539cf0fc9bd15d83a0d17c71d01e03780b75c5a92bcfd575b"
+  },
+  "windows/renaissance/execution.json": {
+    "bytes": 86421,
+    "sha256": "87474d5b9b0e7eb951cbbea31514298c92ca3d2672c72b61faef26f8e5521920"
+  },
+  "windows/renaissance/frames/material-industrial-bench-before.png": {
+    "bytes": 385511,
+    "sha256": "a5d763834a697568080ac829fb66f295c8e4f83653568b5b54d4b0ac23214d49"
+  },
+  "windows/renaissance/frames/material-industrial-bench.png": {
+    "bytes": 382039,
+    "sha256": "dd4cf07419732dab30a422acf5716ad95c2814b9f179ea9d9348c69afbf6e62e"
+  },
+  "windows/renaissance/frames/material-living-terrarium-before.png": {
+    "bytes": 289030,
+    "sha256": "808b9d8c98f314c558dcbce090e21bac0311f21c239d9bb843b3bcbf64d3e235"
+  },
+  "windows/renaissance/frames/material-living-terrarium-bloom-detail.png": {
+    "bytes": 88210,
+    "sha256": "549bd000c8f497501239bd8d3bcb738dda7ec4c795abcbf2820559b2a3fd9911"
+  },
+  "windows/renaissance/frames/material-living-terrarium-fungal-detail.png": {
+    "bytes": 116235,
+    "sha256": "63a1eacdbdc1dc05830385b2ed91f1f5248f5f59cfdf1e989f87a8f328d42218"
+  },
+  "windows/renaissance/frames/material-living-terrarium.png": {
+    "bytes": 316020,
+    "sha256": "4e941870c67e38404d8540527c4ee147366eb751a6e8139b16020be3b6d22c4f"
+  },
+  "windows/renaissance/frames/material-mixed-playground-before.png": {
+    "bytes": 369362,
+    "sha256": "191812c2639c97a2a869f36a5b4a8d94d982f16fe1bb18e8238ce34216bfd3a3"
+  },
+  "windows/renaissance/frames/material-mixed-playground.png": {
+    "bytes": 398396,
+    "sha256": "3cdafaea6c41903808ed6e51513f9c278138b83cd9ec0536f0bd0a7c83a758ac"
+  },
+  "windows/renaissance/frames/material-programmable-garden-before.png": {
+    "bytes": 252875,
+    "sha256": "b18a194008fcaaaea045e1210d33b9fd5ab7259c0ed133eeb4730e8a04381a8e"
+  },
+  "windows/renaissance/frames/material-programmable-garden-circuit-detail.png": {
+    "bytes": 84085,
+    "sha256": "480c163380a913dc9e0ca314da622be4d38d2dab3ba21714b82eae6c09785a8b"
+  },
+  "windows/renaissance/frames/material-programmable-garden.png": {
+    "bytes": 263838,
+    "sha256": "2653f163c7f46d1c0e8c5c4d1da12541f48e3bb370ec86c6e93ec9a9daa27516"
+  },
+  "windows/renaissance/frames/ramcache/profile-1975a74c71dcf93a027aaadee1ae20f6/area-a-50891cfb2ba4300ad15a8bb883d6ca4d.cypa": {
+    "bytes": 4904870,
+    "sha256": "600ce2b2f82fe90a666c3fcc5984d6eb0a87e8ab18c49fe6f32e4a63244b1c9d"
+  },
+  "windows/renaissance/frames/ramcache/profile-1975a74c71dcf93a027aaadee1ae20f6/area-a-9f9e81a2a5ea2117bba251eba7850ebb.cypa": {
+    "bytes": 4904902,
+    "sha256": "b2647968b738b899e8276b950b7cbbcfbd994b5572ae4f698cf37eed0a52514d"
+  },
+  "windows/renaissance/frames/ramcache/profile-1975a74c71dcf93a027aaadee1ae20f6/area-b-b40f602ab7b819bfe1b05de61cf4da67.cypa": {
+    "bytes": 4904870,
+    "sha256": "0e4806f383727c063c29dfa0b083db4365dfe72aead5a5f17752ac5491861404"
+  },
+  "windows/renaissance/frames/ramcache/profile-1975a74c71dcf93a027aaadee1ae20f6/area-c-62cba3351b586dfa51b29c81f742039f.cypa": {
+    "bytes": 4904870,
+    "sha256": "4adf03daab7ae3270c1a6851137de7aeb2b5935edde9e18d440af7aaaf3957ad"
+  },
+  "windows/renaissance/frames/ramcache/profile-1975a74c71dcf93a027aaadee1ae20f6/current.cypm": {
+    "bytes": 2986,
+    "sha256": "b4a6668c18931339ab4dc262e13643c7f31f769c7354251ef08a08e8101b73a3"
+  },
+  "windows/renaissance/frames/ramcache/profile-1975a74c71dcf93a027aaadee1ae20f6/previous.cypm": {
+    "bytes": 2981,
+    "sha256": "f0dbb4e792e4a7ad931b9a06eb04ccf4e78d7f3a6c2dad8e5b5066eafaf4883b"
+  },
+  "windows/renaissance/frames/ramcache/readback.json": {
+    "bytes": 19410,
+    "sha256": "781b78d2dad05b3b2cae1d8fcf7ef0811aa7e9b0f5243f8395d6a2734195e0bc"
+  },
+  "windows/renaissance/frames/ramcache/profile-1975a74c71dcf93a027aaadee1ae20f6/profile.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "windows/renaissance/frames/readback.json": {
+    "bytes": 24496,
+    "sha256": "9585d004eb1904c061fd4c239e6444c16e350af7663ab63c8fa60f1a4c158aa3"
+  },
+  "windows/renaissance/import.log": {
+    "bytes": 1182,
+    "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+  },
+  "windows/renaissance/import.receipt.json": {
+    "bytes": 437,
+    "sha256": "e69701ec57d5e5eab088c8ff8b44e2161ee059f02283b57da080db1320d8409a"
+  },
+  "windows/renaissance/laboratory/execution.json": {
+    "bytes": 27770,
+    "sha256": "90e957ceea2e461e947f5676990edf7d6c52d7a269b1dd65b28bee25e7b76837"
+  },
+  "windows/renaissance/laboratory/frames/mr002-boundary-atelier-before.png": {
+    "bytes": 101465,
+    "sha256": "56781f3bc416c686a677391a340ad87a5c14e879a73118b5308e1328440d2cd7"
+  },
+  "windows/renaissance/laboratory/frames/mr002-boundary-atelier.png": {
+    "bytes": 103140,
+    "sha256": "c2353e7e388afc39e3711c842a483532a2cf5699aff83511eaa2bbeb1e2ec6ee"
+  },
+  "windows/renaissance/laboratory/frames/mr002-capillary-orchard-before.png": {
+    "bytes": 187519,
+    "sha256": "1a8bfafd99cec726e9c7d5e7012c31f3fb36b9ca244a207a206bc523e6a30c82"
+  },
+  "windows/renaissance/laboratory/frames/mr002-capillary-orchard.png": {
+    "bytes": 187517,
+    "sha256": "518eaa42da714b815a569c90fea601cf465cbd5eccbdc7e5924713d557ce5c0f"
+  },
+  "windows/renaissance/laboratory/frames/mr002-crystal-garden-before.png": {
+    "bytes": 333545,
+    "sha256": "914b0eb92a63fc63131d82e72fae5565f09a6d61ffcbe50b2d5405ec0c2d9c61"
+  },
+  "windows/renaissance/laboratory/frames/mr002-crystal-garden.png": {
+    "bytes": 388980,
+    "sha256": "78c9d48b55581cbf334d318b4747855b701ac743d86fdb5a91e0e9acb0c1e0cb"
+  },
+  "windows/renaissance/laboratory/frames/mr002-foam-foundry.png": {
+    "bytes": 205278,
+    "sha256": "f64a953140154eb4c122fdd01bc7c10d455c99baa28a1d6a6664acfb7079d717"
+  },
+  "windows/renaissance/laboratory/frames/mr002-foam-foundry-before.png": {
+    "bytes": 191260,
+    "sha256": "a34208c68a68ab6ef76007228aedca55eb2f2f7880bdcce52af8f0f38e9d736c"
+  },
+  "windows/renaissance/laboratory/frames/mr002-nutrient-conservatory-before.png": {
+    "bytes": 82784,
+    "sha256": "26d3ca6c805ae301ab6cbeacf2d9f5d28abcc2191c0faa50f023cba9563d12a4"
+  },
+  "windows/renaissance/laboratory/frames/mr002-nutrient-conservatory.png": {
+    "bytes": 87418,
+    "sha256": "a1e87e8faf4305535cf7b90237714c6234a0747023f4bd751e530dc46c5d8930"
+  },
+  "windows/renaissance/laboratory/frames/mr002-remembering-arbor-before.png": {
+    "bytes": 82638,
+    "sha256": "84f272ab35c348ae76e5732880b062927d9a8a96a102b1e4789ca829ed73bd29"
+  },
+  "windows/renaissance/laboratory/frames/mr002-remembering-arbor.png": {
+    "bytes": 81163,
+    "sha256": "60caf221ad1cfd6809aaf6df7e359e24a13cfe1073a78127fd515ac61e52679c"
+  },
+  "windows/renaissance/laboratory/frames/readback.json": {
+    "bytes": 17136,
+    "sha256": "c6e2cb7ed857827f0d71347777d51fdb05dd64e3de4d36a358c91f8d9cb7b9d6"
+  },
+  "windows/renaissance/laboratory/gallery.log": {
+    "bytes": 30860,
+    "sha256": "a2fa777b530b17e8063dbd3ce004c84942d16699cd318e73dff29a2e5e8cd24f"
+  },
+  "windows/renaissance/laboratory/gallery.receipt.json": {
+    "bytes": 22237,
+    "sha256": "9026ef4e4a116ead2c926eb975581b6ad8c3d65eb3bc2eb001465b2a0a50df14"
+  },
+  "windows/renaissance/laboratory/ramcache/execution.json": {
+    "bytes": 18834,
+    "sha256": "dcc5bb7a9daaa6b8889a40a5a12424bc85697a0d8f9190aeee0d76c7a17674e7"
+  },
+  "windows/renaissance/laboratory/ramcache/profile-bc1ed7767841067ec09cd279503303f9/area-a-965bb31f313c45112dea0d61ca2db54f.cypa": {
+    "bytes": 4897802,
+    "sha256": "81f5326b39877da353734dfcdd2715f68747b479408516f153dee1e5ed7089cf"
+  },
+  "windows/renaissance/laboratory/ramcache/profile-bc1ed7767841067ec09cd279503303f9/area-a-db69594c2c4a95cb45518e03cbec13eb.cypa": {
+    "bytes": 4897834,
+    "sha256": "66bb11aa27a3438688c178d0b3a9ab301a25f615ef5d14a329460bd5de047df6"
+  },
+  "windows/renaissance/laboratory/ramcache/profile-bc1ed7767841067ec09cd279503303f9/area-b-a044ad659358c966aa424c5c949f6033.cypa": {
+    "bytes": 4897802,
+    "sha256": "2b89cfb28cf10103e240d0c6c748f94a6e59000cffca12ccfe05b36fa2eedb93"
+  },
+  "windows/renaissance/laboratory/ramcache/profile-bc1ed7767841067ec09cd279503303f9/area-c-d6a56eeeb7a480de87ab8b690c1c0259.cypa": {
+    "bytes": 4897802,
+    "sha256": "91b179307aae90bcb12b7998fe43244afc829868b6f4b5542210edceff4fdb74"
+  },
+  "windows/renaissance/laboratory/ramcache/profile-bc1ed7767841067ec09cd279503303f9/current.cypm": {
+    "bytes": 2990,
+    "sha256": "5f89b3df29b487ec6531113dbc450bb8054ff999b8387a616abf1aaeb49b49cc"
+  },
+  "windows/renaissance/laboratory/ramcache/profile-bc1ed7767841067ec09cd279503303f9/previous.cypm": {
+    "bytes": 2985,
+    "sha256": "00ebe19a336f49057b2415b78095352becc5f98350c32a9b873c8585d2381dec"
+  },
+  "windows/renaissance/laboratory/ramcache/profile-bc1ed7767841067ec09cd279503303f9/profile.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "windows/renaissance/laboratory/ramcache/ramcache.log": {
+    "bytes": 9873,
+    "sha256": "ce6b6ef598b02144398803f44b5cb37ee5b12076b205381d7640470b00bfaf95"
+  },
+  "windows/renaissance/laboratory/ramcache/ramcache.receipt.json": {
+    "bytes": 15866,
+    "sha256": "d6633f059a829a36e4b1e0cf37c75d553f8efc4e5e095fb66c5c750ddc4f1e14"
+  },
+  "windows/renaissance/laboratory/ramcache/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+    "bytes": 9755,
+    "sha256": "1136f2cf5048788e7d925609d4acd738a1b0b9fcaf5d0634e0ffb27bf76e3f3d"
+  },
+  "windows/renaissance/laboratory/ramcache/readback.json": {
+    "bytes": 12442,
+    "sha256": "63bd89faf32ef7f9f5628349fdd2bc9d33c33a80bb0c25d74f37f318e20e9ee4"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/art-traffic/fdb77b4bf0fb98d38a791de01827b15e.jsonl": {
+    "bytes": 1834,
+    "sha256": "4e743ac78924c04bbe95ef0f040bcffc78a929f2c79198eb076ea431c4aec044"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+    "bytes": 30507,
+    "sha256": "667d1b7c565320884380d0f25659ebbef2e05adddad6b33d1fafc6ba0d8ad483"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/070b2bf785790c3ddba9765457a7e3855a598810.cache": {
+    "bytes": 799166,
+    "sha256": "9a16689264cd40e9254dd182551b4c6f26a6351953441e677d544cd2c77ceab5"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/104b6b2525291e2d53908134c06b63b1ff731d31.cache": {
+    "bytes": 32527,
+    "sha256": "6a7ceee8740c1b778ac67cea010ad2389f003fbb2c0070f5389c402f82b25ff8"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/7556f3a3446b2f78948ebe71e1a8526cfc0bd11a.cache": {
+    "bytes": 104315,
+    "sha256": "12e9375857e7108c5b01984a2d965bfae03f1db530ee59d673510d1d19cf1115"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/d13977548adc82a58d5850b79b0378e04ca97285.cache": {
+    "bytes": 33233,
+    "sha256": "5ee80e8e426e636428ceb8280e8e356fec44d48b3952ab38dd9aff73f0014279"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 76182,
+    "sha256": "d3e03c5e0479a6fd827570ef09aa29337d41293d12501a57df28a44d1ffd5d39"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/4fc88d68897a50a9605acc30479eff94f46250a44a55c8cc0df5a9854fcf0455/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 118729,
+    "sha256": "2cd514a26d494c7c4be19b030729e622737444656aacb5aabc99874ae6890d6d"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1R0mNmMTpC_pHlumlFaApF+5mr8=.cache": {
+    "bytes": 43655,
+    "sha256": "86f4f670d7be0a908b4bde90426181c22cff7dc499e35cb9fc6f299ed296cdd7"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1z6eBJGw1w0koU1AhU41AhX3d3U=.cache": {
+    "bytes": 2462,
+    "sha256": "31ea48b2d9ca7c2da94ba1f349a4cda6a5a661adc250e18a5c23ec3a219c49d5"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/8POlCCNihhOG0pwjpMCYhTjFGRw=.cache": {
+    "bytes": 43243,
+    "sha256": "fc1bf88a79dc2789dada8808bb69678284d20e46b2f1a6bade28cce78eeff5ef"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/9c5LmMURzNsNhL0E4mbg6MQcbJM=.cache": {
+    "bytes": 6455,
+    "sha256": "32a8f42ab5c9bc5de8843a315b906602fb7391bdb3585b3087f40b872fc1acd5"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/aNmrpbTuPF3F5qSapOpPbFti_k0=.cache": {
+    "bytes": 2855,
+    "sha256": "5e6c814b296b3728dea8ef0ed307d6e20d5de91d85f1a2bf6461f3c4a1afbd93"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/AV42Cz3Jv8pmrGkLKHBTEzq1oIE=.cache": {
+    "bytes": 1535,
+    "sha256": "09a132a4ec21ab1dd24975536e34d397a97908c317a4d3b702d0f3f1e106dcf7"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/buqQ5O7H9iOawbE5dH8c+klXvkU=.cache": {
+    "bytes": 2237,
+    "sha256": "5e44fbe93e99a1361309effc17c7ec456998e3f32a7bf5eb66f4439568df89e7"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Db7uIBwGDTjnswkle7esOpDKlTw=.cache": {
+    "bytes": 7720,
+    "sha256": "88051f24e5afbd76cdc7a063a60f1edf595520aa1bba1ca859694a237f495132"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/dX5lUByOncqUIyjrY048S92H_MI=.cache": {
+    "bytes": 7566,
+    "sha256": "91e02643ee24e44a860e86b680041601eeb76c9cf3a5601028f613c5973fdd75"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/DjN+1Ql6of6eqrdfKFv1eq5laFE=.cache": {
+    "bytes": 4273,
+    "sha256": "76df2b307e1da3dc6877fe51e188b753a9db2f44ed9749d834956a6a891a1cde"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/E0KSKi78b5Lq4jTAM30tyC3v9nE=.cache": {
+    "bytes": 2184,
+    "sha256": "4b8a08761e6fc802801960d4ab11602671184d6bb537f9250fa748bdc04aa50a"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/FIjN_V8jvYzipsNuan74x+vfrDc=.cache": {
+    "bytes": 2966,
+    "sha256": "38d6fd85759509e9679aedc40268946b104875c90d33985e23297e5cabac2d43"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/h6Zqt4IXEjzJ0H5ioVqfdQrnJUc=.cache": {
+    "bytes": 125521,
+    "sha256": "75fea948fa64f236d346109f73e0be9df3ab3cb5bc0a61157917fe3e074abaf2"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/hba7AO6A6C4hIjgru88INIHWSss=.cache": {
+    "bytes": 2032,
+    "sha256": "ac79720c160126bac23a6c0391bb46c593af53af4fe4cd4f8dcd832b1f77f20b"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/lFlBkVf_QpyRTxNLno_WJhB9Z+Q=.cache": {
+    "bytes": 2147,
+    "sha256": "6ced6159728b8a509f727a0fb5ebdbaecf3b1930a72b68a2175d3a72b86f187d"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MH3eSdY26FHj3u4LU2OJnIhT7Lc=.cache": {
+    "bytes": 2478,
+    "sha256": "c654a75de5130124e5db013a620cd5513c912f0ffb62b2c3acfe6bffcefee32d"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MoAiqGJIb4D1lUIVFO5DlcuG1ic=.cache": {
+    "bytes": 6024,
+    "sha256": "f2d761122e34fc6ea6c29db8ddb30e8444cdf7a1f2e1651fc1b05b38a142ce91"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t5YLeacnlqeywXGhIha7eOT9+3s=.cache": {
+    "bytes": 2381,
+    "sha256": "a8e13531e86e923b7b8959eaf6beb5cb806178ad807283f29ea6fe99dc9f5134"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t0iKWOQgph3JfhQz8hT7GDBcVzE=.cache": {
+    "bytes": 5266,
+    "sha256": "93682b50e8cbb1fe494b1e6be454fc08b6237d6f0167706919c561ce2c50b84e"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U0tW8ZPkTGFauMNexgIPR70NUhY=.cache": {
+    "bytes": 2512,
+    "sha256": "0bed27f04678803eed24af4c7e916470847e310043f41d50c0e48bdc727d943f"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U3KEKDjjvjt6ETOKMx6qhlgJbQ4=.cache": {
+    "bytes": 5974,
+    "sha256": "0a970bbfe20eaa5bf51a4c2d59218143bfd1066d26c6065be1e3449c7408fc5e"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/uDZjmHY6+fJux3gv94RLMj1ysus=.cache": {
+    "bytes": 5450,
+    "sha256": "0a74b3cd86310a3068939e996cfecf7812f6d840ba4719e08de702bebcfac6f6"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/vSwwrZdiEYS3M0lb4kgqgSDtwB4=.cache": {
+    "bytes": 1865,
+    "sha256": "29db1da32bfdb787cfd1195379e86f1d9d6140cbc01f1e14f435b74ccef08eac"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/wsX23YDyFlOpklddx_SOA_IqK3U=.cache": {
+    "bytes": 14803,
+    "sha256": "f08897fd64926b58bfc821098d10e3e39a14a18424c94677d4e98a2c532aa360"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/XMtc58mFGPwjBYjTZQacr3jUKF0=.cache": {
+    "bytes": 2385,
+    "sha256": "b55c050b2125912e0376438de48d4cadfdd31d151e055a0733470731d58f14d7"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Yy1sTWPHZbzU6bvFLvbYgdwghgw=.cache": {
+    "bytes": 2024,
+    "sha256": "947101bc3ba96531a2fc4a9280207a0802cc5d2232eb847b0b52a107bfa2ee94"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/f321a92fe6ec82f8f68d477f1368525d75c46087ded233638400be69485ad209/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 7872,
+    "sha256": "fd63caff637cb139af623dcfb31d4b0dbdb632c4bca18aa1daeb4406a0051d5d"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/4d94a75ab9f2c65a94e886b37bb4d80083b6e77174747cbec9e675287a8d138d/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 15572,
+    "sha256": "77331d215e201ccc865cd79c171224f5ba0391b6ef1191da7f1b3114d6fc72e2"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/5bdf157992731b4951a3584a99bba7eefedd313e8cebca30d4214abea4d961ae/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 729768,
+    "sha256": "2df79cd270b77cb60a322b2c5b7f795d651ba3014265563e6b2d25186188862f"
+  },
+  "windows/renaissance/laboratory/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-material-renaissance-002-native-start.json": {
+    "bytes": 612,
+    "sha256": "8bc97868453ee6c6cc4d477a17731e87b860c25365446990f3030f5ac3184553"
+  },
+  "windows/renaissance/material_renaissance_ramcache_test.log": {
+    "bytes": 14398,
+    "sha256": "4bc7275b9d77329b3dfa8d6d68cda2c49da044324427ed0d572b4a218b8f7198"
+  },
+  "windows/renaissance/material_renaissance_ramcache_test.receipt.json": {
+    "bytes": 25345,
+    "sha256": "c4a5c94eb66736e5a1d82d33f2917441ddc32d5f2bc2e167c613d8515fdc18c5"
+  },
+  "windows/renaissance/material_renaissance_test.log": {
+    "bytes": 26852,
+    "sha256": "89522184f949c7d43e3cce6a03aeb940fc1c97ec2376dce9ea16aca55202d254"
+  },
+  "windows/renaissance/material_renaissance_test.receipt.json": {
+    "bytes": 39257,
+    "sha256": "11870097d7a89be92a8b2eda319f70ef33cc4b22bf518bf1b91c770def9997bf"
+  },
+  "windows/renaissance/profiles/renaissance-viscosity-0.json": {
+    "bytes": 961,
+    "sha256": "8ee44dca62cef76cbe1d7911983967d44a0644dc52365eca3616e2caf7c0481b"
+  },
+  "windows/renaissance/profiles/renaissance-viscosity-128.json": {
+    "bytes": 973,
+    "sha256": "978b296a97aeaa307b648635d5692fc52f62d21baef1545ba5e56069df779788"
+  },
+  "windows/renaissance/profiles/renaissance-viscosity-255.json": {
+    "bytes": 973,
+    "sha256": "b8a6097004f8cb1f0169cd391ff14e77dfa33a0830aa695847547d8c05004867"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/art-traffic/5a934190fae6020ff1eeb3b75e29a5d2.jsonl": {
+    "bytes": 1802,
+    "sha256": "8b4b753dbf5a4d80c84f164414598226901adb5f4b614140668bb3d08680fc9c"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+    "bytes": 26526,
+    "sha256": "856374b4ba31810d0883c9a34c6e475c47f114adb637c684f2cdfd7bdb4160b2"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-02T09.40.16.log": {
+    "bytes": 14280,
+    "sha256": "677cea23d6fe9e9faddbf4f6dae2c235f0aff15fb57f377db6ba671302eb951a"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/070b2bf785790c3ddba9765457a7e3855a598810.cache": {
+    "bytes": 799166,
+    "sha256": "9a16689264cd40e9254dd182551b4c6f26a6351953441e677d544cd2c77ceab5"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/104b6b2525291e2d53908134c06b63b1ff731d31.cache": {
+    "bytes": 32527,
+    "sha256": "6a7ceee8740c1b778ac67cea010ad2389f003fbb2c0070f5389c402f82b25ff8"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/7556f3a3446b2f78948ebe71e1a8526cfc0bd11a.cache": {
+    "bytes": 104315,
+    "sha256": "12e9375857e7108c5b01984a2d965bfae03f1db530ee59d673510d1d19cf1115"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/d13977548adc82a58d5850b79b0378e04ca97285.cache": {
+    "bytes": 33233,
+    "sha256": "5ee80e8e426e636428ceb8280e8e356fec44d48b3952ab38dd9aff73f0014279"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 76182,
+    "sha256": "d3e03c5e0479a6fd827570ef09aa29337d41293d12501a57df28a44d1ffd5d39"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/4fc88d68897a50a9605acc30479eff94f46250a44a55c8cc0df5a9854fcf0455/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 118729,
+    "sha256": "2cd514a26d494c7c4be19b030729e622737444656aacb5aabc99874ae6890d6d"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1R0mNmMTpC_pHlumlFaApF+5mr8=.cache": {
+    "bytes": 43655,
+    "sha256": "86f4f670d7be0a908b4bde90426181c22cff7dc499e35cb9fc6f299ed296cdd7"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1z6eBJGw1w0koU1AhU41AhX3d3U=.cache": {
+    "bytes": 2462,
+    "sha256": "31ea48b2d9ca7c2da94ba1f349a4cda6a5a661adc250e18a5c23ec3a219c49d5"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/8POlCCNihhOG0pwjpMCYhTjFGRw=.cache": {
+    "bytes": 43243,
+    "sha256": "fc1bf88a79dc2789dada8808bb69678284d20e46b2f1a6bade28cce78eeff5ef"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/9c5LmMURzNsNhL0E4mbg6MQcbJM=.cache": {
+    "bytes": 6455,
+    "sha256": "32a8f42ab5c9bc5de8843a315b906602fb7391bdb3585b3087f40b872fc1acd5"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/aNmrpbTuPF3F5qSapOpPbFti_k0=.cache": {
+    "bytes": 2855,
+    "sha256": "5e6c814b296b3728dea8ef0ed307d6e20d5de91d85f1a2bf6461f3c4a1afbd93"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/AV42Cz3Jv8pmrGkLKHBTEzq1oIE=.cache": {
+    "bytes": 1535,
+    "sha256": "09a132a4ec21ab1dd24975536e34d397a97908c317a4d3b702d0f3f1e106dcf7"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/buqQ5O7H9iOawbE5dH8c+klXvkU=.cache": {
+    "bytes": 2237,
+    "sha256": "5e44fbe93e99a1361309effc17c7ec456998e3f32a7bf5eb66f4439568df89e7"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Db7uIBwGDTjnswkle7esOpDKlTw=.cache": {
+    "bytes": 7720,
+    "sha256": "88051f24e5afbd76cdc7a063a60f1edf595520aa1bba1ca859694a237f495132"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/DjN+1Ql6of6eqrdfKFv1eq5laFE=.cache": {
+    "bytes": 4273,
+    "sha256": "76df2b307e1da3dc6877fe51e188b753a9db2f44ed9749d834956a6a891a1cde"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/E0KSKi78b5Lq4jTAM30tyC3v9nE=.cache": {
+    "bytes": 2184,
+    "sha256": "4b8a08761e6fc802801960d4ab11602671184d6bb537f9250fa748bdc04aa50a"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/dX5lUByOncqUIyjrY048S92H_MI=.cache": {
+    "bytes": 7566,
+    "sha256": "91e02643ee24e44a860e86b680041601eeb76c9cf3a5601028f613c5973fdd75"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/FIjN_V8jvYzipsNuan74x+vfrDc=.cache": {
+    "bytes": 2966,
+    "sha256": "38d6fd85759509e9679aedc40268946b104875c90d33985e23297e5cabac2d43"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/h6Zqt4IXEjzJ0H5ioVqfdQrnJUc=.cache": {
+    "bytes": 125521,
+    "sha256": "75fea948fa64f236d346109f73e0be9df3ab3cb5bc0a61157917fe3e074abaf2"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/lFlBkVf_QpyRTxNLno_WJhB9Z+Q=.cache": {
+    "bytes": 2147,
+    "sha256": "6ced6159728b8a509f727a0fb5ebdbaecf3b1930a72b68a2175d3a72b86f187d"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MH3eSdY26FHj3u4LU2OJnIhT7Lc=.cache": {
+    "bytes": 2478,
+    "sha256": "c654a75de5130124e5db013a620cd5513c912f0ffb62b2c3acfe6bffcefee32d"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MoAiqGJIb4D1lUIVFO5DlcuG1ic=.cache": {
+    "bytes": 6024,
+    "sha256": "f2d761122e34fc6ea6c29db8ddb30e8444cdf7a1f2e1651fc1b05b38a142ce91"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/hba7AO6A6C4hIjgru88INIHWSss=.cache": {
+    "bytes": 2032,
+    "sha256": "ac79720c160126bac23a6c0391bb46c593af53af4fe4cd4f8dcd832b1f77f20b"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t0iKWOQgph3JfhQz8hT7GDBcVzE=.cache": {
+    "bytes": 5266,
+    "sha256": "93682b50e8cbb1fe494b1e6be454fc08b6237d6f0167706919c561ce2c50b84e"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t5YLeacnlqeywXGhIha7eOT9+3s=.cache": {
+    "bytes": 2381,
+    "sha256": "a8e13531e86e923b7b8959eaf6beb5cb806178ad807283f29ea6fe99dc9f5134"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U0tW8ZPkTGFauMNexgIPR70NUhY=.cache": {
+    "bytes": 2512,
+    "sha256": "0bed27f04678803eed24af4c7e916470847e310043f41d50c0e48bdc727d943f"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/uDZjmHY6+fJux3gv94RLMj1ysus=.cache": {
+    "bytes": 5450,
+    "sha256": "0a74b3cd86310a3068939e996cfecf7812f6d840ba4719e08de702bebcfac6f6"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U3KEKDjjvjt6ETOKMx6qhlgJbQ4=.cache": {
+    "bytes": 5974,
+    "sha256": "0a970bbfe20eaa5bf51a4c2d59218143bfd1066d26c6065be1e3449c7408fc5e"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/vSwwrZdiEYS3M0lb4kgqgSDtwB4=.cache": {
+    "bytes": 1865,
+    "sha256": "29db1da32bfdb787cfd1195379e86f1d9d6140cbc01f1e14f435b74ccef08eac"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/wsX23YDyFlOpklddx_SOA_IqK3U=.cache": {
+    "bytes": 14803,
+    "sha256": "f08897fd64926b58bfc821098d10e3e39a14a18424c94677d4e98a2c532aa360"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/XMtc58mFGPwjBYjTZQacr3jUKF0=.cache": {
+    "bytes": 2385,
+    "sha256": "b55c050b2125912e0376438de48d4cadfdd31d151e055a0733470731d58f14d7"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Yy1sTWPHZbzU6bvFLvbYgdwghgw=.cache": {
+    "bytes": 2024,
+    "sha256": "947101bc3ba96531a2fc4a9280207a0802cc5d2232eb847b0b52a107bfa2ee94"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/f321a92fe6ec82f8f68d477f1368525d75c46087ded233638400be69485ad209/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 7872,
+    "sha256": "fd63caff637cb139af623dcfb31d4b0dbdb632c4bca18aa1daeb4406a0051d5d"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/4d94a75ab9f2c65a94e886b37bb4d80083b6e77174747cbec9e675287a8d138d/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 15572,
+    "sha256": "77331d215e201ccc865cd79c171224f5ba0391b6ef1191da7f1b3114d6fc72e2"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-material-renaissance-native-start.json": {
+    "bytes": 992,
+    "sha256": "f56329d4531049b0c35b52e5d181cc9843ec15add2889a2b1f2ee24817db30ac"
+  },
+  "windows/renaissance/userdata/Godot/editor_settings-4.7.tres": {
+    "bytes": 17790,
+    "sha256": "b332acf2753a73b2d7860783da561d2d18963f975f02c5eb023fc965b6c8bba5"
+  },
+  "windows/renaissance/userdata/Godot/keystores/debug.keystore": {
+    "bytes": 2193,
+    "sha256": "159b4ea690f4a906e8b5679160b64eded9bfbcdd978d4de415e5e92c3da3121a"
+  },
+  "windows-botanical/app.log": {
+    "bytes": 163791,
+    "sha256": "4fd0499c7a8ecdc30ad03c8e736caceceab9395b56b21fe6c157d6e01ecf0aea"
+  },
+  "windows-botanical/app.receipt.json": {
+    "bytes": 119311,
+    "sha256": "27ea1298803613f2ea8ee644785c0319d3ae27399790cb4325c7ef935991e31d"
+  },
+  "windows-botanical/execution.json": {
+    "bytes": 269816,
+    "sha256": "163634fc4c83f814f36666e68ad370b9d5e3e700fe5838035ffb0ee414e8db31"
+  },
+  "windows-botanical/frames/megaflora-app-readback.json": {
+    "bytes": 74566,
+    "sha256": "ee519817ff56ca8d63ccc2d9e0ea9bcdc2eb27836f65e73bb80a53b2b459eed6"
+  },
+  "windows-botanical/frames/megaflora002-alien-biosphere-before.png": {
+    "bytes": 506218,
+    "sha256": "f9f115b548b597ae29cde69b8e8d324f8b67d6ca6bc2752bdf495fa54478645e"
+  },
+  "windows-botanical/frames/megaflora002-alien-biosphere.png": {
+    "bytes": 651091,
+    "sha256": "fedb34ec733711d197e92d652986e688b5afa3983adb7f73238d55b57ca5c169"
+  },
+  "windows-botanical/frames/megaflora002-fungal-undercity-before.png": {
+    "bytes": 629558,
+    "sha256": "dd60c3b64968a05c4d325d52ad820f29e11b6d5d1b6120b514238772c1471033"
+  },
+  "windows-botanical/frames/megaflora002-fungal-undercity.png": {
+    "bytes": 779493,
+    "sha256": "99698466b5267d3171ac3d6aff4e74dff500ac81663130d800042181720de59c"
+  },
+  "windows-botanical/frames/megaflora002-lantern-grotto-before.png": {
+    "bytes": 326125,
+    "sha256": "5b7b28fce6639b3667b4d762706c83b7bd43bd130e80cfb532ffe653226ad10a"
+  },
+  "windows-botanical/frames/megaflora002-lantern-grotto.png": {
+    "bytes": 486993,
+    "sha256": "532d1228b0d58c2bc666182325f3003e4af0890f7636515b3328b281fd902dd4"
+  },
+  "windows-botanical/frames/megaflora002-megatransect.png": {
+    "bytes": 230124,
+    "sha256": "303be01793fba3b3c92954814100cece4d900aea30f8bf5884d01ccafa767f97"
+  },
+  "windows-botanical/frames/megaflora002-megatransect-before.png": {
+    "bytes": 200605,
+    "sha256": "7de6d2f70e090721d1d0c38806bca626923cce695f072b9c442fd3ea62a9b21d"
+  },
+  "windows/renaissance/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/5bdf157992731b4951a3584a99bba7eefedd313e8cebca30d4214abea4d961ae/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 729768,
+    "sha256": "2df79cd270b77cb60a322b2c5b7f795d651ba3014265563e6b2d25186188862f"
+  },
+  "windows-botanical/frames/megaflora002-overgrown-cloister-before.png": {
+    "bytes": 433773,
+    "sha256": "452a423c208988e46da5a279d6ad4c61829587a863c7ae146ffcf559908ac1b5"
+  },
+  "windows-botanical/frames/megaflora002-overgrown-cloister.png": {
+    "bytes": 580834,
+    "sha256": "fd758ed7ee383cda38d0bd166004ca8b2fe538f27b077cecd68ff31ad4a6f605"
+  },
+  "windows-botanical/frames/megaflora002-prehistoric-understory-before.png": {
+    "bytes": 436437,
+    "sha256": "9918b5d585113705592c4ecb160720d39bd52de8b0ce5ab648e9d87bd1243b34"
+  },
+  "windows-botanical/frames/megaflora002-prehistoric-understory.png": {
+    "bytes": 515205,
+    "sha256": "ec04e6e01f81857200bd7a50412433a77bf8bc45b60d00e11e23edf220b0c63e"
+  },
+  "windows-botanical/frames/megaflora002-recovery-nursery-before.png": {
+    "bytes": 444775,
+    "sha256": "6f39f654299116a6bd362dcf5dfa96ac9424e88faea357d88f245211c1953423"
+  },
+  "windows-botanical/frames/megaflora002-recovery-nursery.png": {
+    "bytes": 503739,
+    "sha256": "0b1d45b791e7009f5b93a33c73e4e174d482cd8bf8990e69f2e934abd6ae6072"
+  },
+  "windows-botanical/frames/megaflora002-redwood-forest-before.png": {
+    "bytes": 346155,
+    "sha256": "ce9a73b8257a3a9f245302f73a77e128256d5416a6467a76158de3d792c7121a"
+  },
+  "windows-botanical/frames/megaflora002-redwood-forest.png": {
+    "bytes": 476566,
+    "sha256": "41e8ab33e5920a90443c3b055a374be6b521c38f184a1b3b03ff8e09526077c4"
+  },
+  "windows-botanical/frames/megaflora002-shoreline-kelp-before.png": {
+    "bytes": 456271,
+    "sha256": "639e0491c84c4088f85ac3970edb9302ec061efecf23540b0a138c9cf3df58c6"
+  },
+  "windows-botanical/frames/megaflora002-shoreline-kelp.png": {
+    "bytes": 486462,
+    "sha256": "c40465a2f5615739ea5789e28fc47a9e5c9a20b34a34cbb2d91379ec5798fee5"
+  },
+  "windows-botanical/frames/megaflora002-temperate-woodland-before.png": {
+    "bytes": 318304,
+    "sha256": "1bddb479e46e7d261c3df70b676b34f51508cbabfc04edb5bb0160d4a72bdaa4"
+  },
+  "windows-botanical/frames/megaflora002-temperate-woodland.png": {
+    "bytes": 388860,
+    "sha256": "9343a2b5e26f916b916168814fd33adfd4546789cb91263df1fe2def6f2e6ff5"
+  },
+  "windows-botanical/frames/megaflora002-tree-sanctuary-before.png": {
+    "bytes": 234044,
+    "sha256": "2990952efa5bd1a80f7ce63c72bd943dbc4b317e39c2878f4f6e9ee4aa31ce67"
+  },
+  "windows-botanical/frames/megaflora002-tree-sanctuary.png": {
+    "bytes": 286761,
+    "sha256": "218280c96b8867564825e942c3d81dd47306fb1c463eeba50938132c9ecdb51c"
+  },
+  "windows-botanical/frames/megaflora002-tropical-megaforest-before.png": {
+    "bytes": 532488,
+    "sha256": "877b4f5ba1cc74b24219659ac38ebfdc9b26ded9f6119904e7eb8a8fd79c7712"
+  },
+  "windows-botanical/frames/megaflora002-tropical-megaforest.png": {
+    "bytes": 723157,
+    "sha256": "dfe4106ad0af58dc0b03bfa339d83ba8df641d5e2524b6b553bc6dbdbdf20e6e"
+  },
+  "windows-botanical/frames/megaflora002-wetland-mosaic-before.png": {
+    "bytes": 589149,
+    "sha256": "116bb705a668629b43d7374b582d66aa1290b83eb261d974730c7acf898ef730"
+  },
+  "windows-botanical/frames/megaflora002-wetland-mosaic.png": {
+    "bytes": 668138,
+    "sha256": "8ce2dcd313a51429d6cfbdf9941aded9ebdbcee500c3375ffb47659f3f55d9f5"
+  },
+  "windows-botanical/import.log": {
+    "bytes": 1182,
+    "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/art-traffic/aa6ee78f89fcf70631c14c233a28d1d4.jsonl": {
+    "bytes": 2660,
+    "sha256": "9b71db52a1bd5df24143cd3aa3a4bb6263df1d89b055b41d932048b7d5ee3df0"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+    "bytes": 161696,
+    "sha256": "228dc8cb59f84f731dd76375231a9e2127f5951757d8ba619bb97290f7f50b4e"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/070b2bf785790c3ddba9765457a7e3855a598810.cache": {
+    "bytes": 799166,
+    "sha256": "9a16689264cd40e9254dd182551b4c6f26a6351953441e677d544cd2c77ceab5"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/104b6b2525291e2d53908134c06b63b1ff731d31.cache": {
+    "bytes": 32527,
+    "sha256": "6a7ceee8740c1b778ac67cea010ad2389f003fbb2c0070f5389c402f82b25ff8"
+  },
+  "windows-botanical/import.receipt.json": {
+    "bytes": 455,
+    "sha256": "e8660214e88fdd97700f276b2257e0539781b52dbb68865cd422eba5b9eab110"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/d13977548adc82a58d5850b79b0378e04ca97285.cache": {
+    "bytes": 33233,
+    "sha256": "5ee80e8e426e636428ceb8280e8e356fec44d48b3952ab38dd9aff73f0014279"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/7556f3a3446b2f78948ebe71e1a8526cfc0bd11a.cache": {
+    "bytes": 104315,
+    "sha256": "12e9375857e7108c5b01984a2d965bfae03f1db530ee59d673510d1d19cf1115"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 76182,
+    "sha256": "d3e03c5e0479a6fd827570ef09aa29337d41293d12501a57df28a44d1ffd5d39"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/4fc88d68897a50a9605acc30479eff94f46250a44a55c8cc0df5a9854fcf0455/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 118729,
+    "sha256": "2cd514a26d494c7c4be19b030729e622737444656aacb5aabc99874ae6890d6d"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1z6eBJGw1w0koU1AhU41AhX3d3U=.cache": {
+    "bytes": 2462,
+    "sha256": "31ea48b2d9ca7c2da94ba1f349a4cda6a5a661adc250e18a5c23ec3a219c49d5"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/8POlCCNihhOG0pwjpMCYhTjFGRw=.cache": {
+    "bytes": 43243,
+    "sha256": "fc1bf88a79dc2789dada8808bb69678284d20e46b2f1a6bade28cce78eeff5ef"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/9c5LmMURzNsNhL0E4mbg6MQcbJM=.cache": {
+    "bytes": 6455,
+    "sha256": "32a8f42ab5c9bc5de8843a315b906602fb7391bdb3585b3087f40b872fc1acd5"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/aNmrpbTuPF3F5qSapOpPbFti_k0=.cache": {
+    "bytes": 2855,
+    "sha256": "5e6c814b296b3728dea8ef0ed307d6e20d5de91d85f1a2bf6461f3c4a1afbd93"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/AV42Cz3Jv8pmrGkLKHBTEzq1oIE=.cache": {
+    "bytes": 1535,
+    "sha256": "09a132a4ec21ab1dd24975536e34d397a97908c317a4d3b702d0f3f1e106dcf7"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1R0mNmMTpC_pHlumlFaApF+5mr8=.cache": {
+    "bytes": 43655,
+    "sha256": "86f4f670d7be0a908b4bde90426181c22cff7dc499e35cb9fc6f299ed296cdd7"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/buqQ5O7H9iOawbE5dH8c+klXvkU=.cache": {
+    "bytes": 2237,
+    "sha256": "5e44fbe93e99a1361309effc17c7ec456998e3f32a7bf5eb66f4439568df89e7"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Db7uIBwGDTjnswkle7esOpDKlTw=.cache": {
+    "bytes": 7720,
+    "sha256": "88051f24e5afbd76cdc7a063a60f1edf595520aa1bba1ca859694a237f495132"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/DjN+1Ql6of6eqrdfKFv1eq5laFE=.cache": {
+    "bytes": 4273,
+    "sha256": "76df2b307e1da3dc6877fe51e188b753a9db2f44ed9749d834956a6a891a1cde"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/dX5lUByOncqUIyjrY048S92H_MI=.cache": {
+    "bytes": 7566,
+    "sha256": "91e02643ee24e44a860e86b680041601eeb76c9cf3a5601028f613c5973fdd75"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/E0KSKi78b5Lq4jTAM30tyC3v9nE=.cache": {
+    "bytes": 2184,
+    "sha256": "4b8a08761e6fc802801960d4ab11602671184d6bb537f9250fa748bdc04aa50a"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/FIjN_V8jvYzipsNuan74x+vfrDc=.cache": {
+    "bytes": 2966,
+    "sha256": "38d6fd85759509e9679aedc40268946b104875c90d33985e23297e5cabac2d43"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/h6Zqt4IXEjzJ0H5ioVqfdQrnJUc=.cache": {
+    "bytes": 125521,
+    "sha256": "75fea948fa64f236d346109f73e0be9df3ab3cb5bc0a61157917fe3e074abaf2"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/hba7AO6A6C4hIjgru88INIHWSss=.cache": {
+    "bytes": 2032,
+    "sha256": "ac79720c160126bac23a6c0391bb46c593af53af4fe4cd4f8dcd832b1f77f20b"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/lFlBkVf_QpyRTxNLno_WJhB9Z+Q=.cache": {
+    "bytes": 2147,
+    "sha256": "6ced6159728b8a509f727a0fb5ebdbaecf3b1930a72b68a2175d3a72b86f187d"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MH3eSdY26FHj3u4LU2OJnIhT7Lc=.cache": {
+    "bytes": 2478,
+    "sha256": "c654a75de5130124e5db013a620cd5513c912f0ffb62b2c3acfe6bffcefee32d"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MoAiqGJIb4D1lUIVFO5DlcuG1ic=.cache": {
+    "bytes": 6024,
+    "sha256": "f2d761122e34fc6ea6c29db8ddb30e8444cdf7a1f2e1651fc1b05b38a142ce91"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t0iKWOQgph3JfhQz8hT7GDBcVzE=.cache": {
+    "bytes": 5266,
+    "sha256": "93682b50e8cbb1fe494b1e6be454fc08b6237d6f0167706919c561ce2c50b84e"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t5YLeacnlqeywXGhIha7eOT9+3s=.cache": {
+    "bytes": 2381,
+    "sha256": "a8e13531e86e923b7b8959eaf6beb5cb806178ad807283f29ea6fe99dc9f5134"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U0tW8ZPkTGFauMNexgIPR70NUhY=.cache": {
+    "bytes": 2512,
+    "sha256": "0bed27f04678803eed24af4c7e916470847e310043f41d50c0e48bdc727d943f"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/uDZjmHY6+fJux3gv94RLMj1ysus=.cache": {
+    "bytes": 5450,
+    "sha256": "0a74b3cd86310a3068939e996cfecf7812f6d840ba4719e08de702bebcfac6f6"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/vSwwrZdiEYS3M0lb4kgqgSDtwB4=.cache": {
+    "bytes": 1865,
+    "sha256": "29db1da32bfdb787cfd1195379e86f1d9d6140cbc01f1e14f435b74ccef08eac"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/wsX23YDyFlOpklddx_SOA_IqK3U=.cache": {
+    "bytes": 14803,
+    "sha256": "f08897fd64926b58bfc821098d10e3e39a14a18424c94677d4e98a2c532aa360"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U3KEKDjjvjt6ETOKMx6qhlgJbQ4=.cache": {
+    "bytes": 5974,
+    "sha256": "0a970bbfe20eaa5bf51a4c2d59218143bfd1066d26c6065be1e3449c7408fc5e"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/XMtc58mFGPwjBYjTZQacr3jUKF0=.cache": {
+    "bytes": 2385,
+    "sha256": "b55c050b2125912e0376438de48d4cadfdd31d151e055a0733470731d58f14d7"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Yy1sTWPHZbzU6bvFLvbYgdwghgw=.cache": {
+    "bytes": 2024,
+    "sha256": "947101bc3ba96531a2fc4a9280207a0802cc5d2232eb847b0b52a107bfa2ee94"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/4d94a75ab9f2c65a94e886b37bb4d80083b6e77174747cbec9e675287a8d138d/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 15572,
+    "sha256": "77331d215e201ccc865cd79c171224f5ba0391b6ef1191da7f1b3114d6fc72e2"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/f321a92fe6ec82f8f68d477f1368525d75c46087ded233638400be69485ad209/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 7872,
+    "sha256": "fd63caff637cb139af623dcfb31d4b0dbdb632c4bca18aa1daeb4406a0051d5d"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/5bdf157992731b4951a3584a99bba7eefedd313e8cebca30d4214abea4d961ae/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 729768,
+    "sha256": "2df79cd270b77cb60a322b2c5b7f795d651ba3014265563e6b2d25186188862f"
+  },
+  "windows-botanical/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-megaflora-native-authored-start.json": {
+    "bytes": 1029,
+    "sha256": "30928e134059473e9bd69f4c394d8a11836a32d51eae7ecef92806b5cc61268f"
+  },
+  "windows-botanical/userdata/Godot/cache/editor_doc_cache-4.7.res": {
+    "bytes": 3268789,
+    "sha256": "37af5d8b452ef62bbc35baa836e0ddec1991ea51ca9f4c020022dc947fb3e69f"
+  },
+  "windows-botanical/userdata/Godot/editor_settings-4.7.tres": {
+    "bytes": 17788,
+    "sha256": "d5ed93cb61c3de648ab8e6e39ea42741f34073435e4b1eb34b517eae058ea6a4"
+  },
+  "windows-botanical/userdata/Godot/keystores/debug.keystore": {
+    "bytes": 2194,
+    "sha256": "0865440e3e7984a2cc00c3b5dfa939a0b304c59443f07a5d4aa00cf5a2d1d735"
+  },
+  "windows-botanical-retained/retained-botany.json": {
+    "bytes": 17567,
+    "sha256": "b17e95e0dc2a58d348d4bd8dbf7667b71f7bd48420ce2a84efb859fab74fb0e2"
+  },
+  "windows-botanical-retained.log": {
+    "bytes": 8485,
+    "sha256": "e0c92b6861af1a4c62eb80785f24b4f9b83f53df8150d302a1d4769c14a4342e"
+  },
+  "windows-native/native-execution.json": {
+    "bytes": 1041,
+    "sha256": "69b332ecbb9bb1dd253109937e4fe8afa0f4b29e0c01f0df7dd680f6b508cdfa"
+  },
+  "windows-native/native-probe.log": {
+    "bytes": 7113,
+    "sha256": "a015ac7b3c79693898ad2847ffc3890beedc87c89b520389eb31b19473ebd72e"
+  },
+  "windows-performance-app/app.log": {
+    "bytes": 826487,
+    "sha256": "a0fe5c8d5dc41ee4f6679ff2d51a235073b5d256e2fe1533cd36875372a4e64c"
+  },
+  "windows-performance-app/app.receipt.json": {
+    "bytes": 1271524,
+    "sha256": "6385761136cafacb2283183020c1fd4751c9ff3c29787d65924b44b7e53bd89b"
+  },
+  "windows-native/native-probe.receipt.json": {
+    "bytes": 327,
+    "sha256": "e15e093e83b3eeae53c8d0bf808e69a1a8fb7dbd532bbc0ca97b5f3df5a78807"
+  },
+  "windows-performance-app/execution.json": {
+    "bytes": 2780990,
+    "sha256": "65331f4d1e1fdcabd43a25656c2d818c117b824b9ccf4c3346282e4c4ea60155"
+  },
+  "windows-performance-app/frames/megaflora-performance-app.json": {
+    "bytes": 1152769,
+    "sha256": "f2c57c2cfdb8f8bea152454d4fa4600560121384040e27ba1541843efb622dc2"
+  },
+  "windows-performance-app/frames/performance-cut.png": {
+    "bytes": 275850,
+    "sha256": "63e9aab118324e911fa1862176343ea6f3a4c7f9489fa7da6f374bc8559c3f90"
+  },
+  "windows-performance-app/frames/performance-live-edit.png": {
+    "bytes": 328536,
+    "sha256": "4e7bd26e4266cc977d8587d6bf030aaee9bb77ab9359b37c0ef39b7c94923889"
+  },
+  "windows-performance-app/frames/performance-recovered.png": {
+    "bytes": 328441,
+    "sha256": "95e7aa6aca1e9039e38feeedec202e0cd4d2cccb8957c8f143e25656af406125"
+  },
+  "windows-performance-app/frames/performance-settled.png": {
+    "bytes": 275805,
+    "sha256": "5b31ba895963c7f2ac32fd54296d4246d70518f0a21c61a4dfdc7cf4fcfb0d28"
+  },
+  "windows-performance-app/import.log": {
+    "bytes": 1182,
+    "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+  },
+  "windows-performance-app/import.receipt.json": {
+    "bytes": 456,
+    "sha256": "6223aec1dd006f54bd01627c36a5d7dcdc55b00b065fd582afd7e1b7b3330f24"
+  },
+  "windows-performance-app/frames/performance-reopened.png": {
+    "bytes": 63428,
+    "sha256": "60e0b5d977e8d95fe3bb5f267cd0a547dce0849aa423900a50c4d3d7ee7da30d"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+    "bytes": 824479,
+    "sha256": "ace0aa1f705827469e1bc93fcff61f7e3826642255f64e0fd80c1611b9ebf398"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/104b6b2525291e2d53908134c06b63b1ff731d31.cache": {
+    "bytes": 32527,
+    "sha256": "6a7ceee8740c1b778ac67cea010ad2389f003fbb2c0070f5389c402f82b25ff8"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/7556f3a3446b2f78948ebe71e1a8526cfc0bd11a.cache": {
+    "bytes": 104315,
+    "sha256": "12e9375857e7108c5b01984a2d965bfae03f1db530ee59d673510d1d19cf1115"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/d13977548adc82a58d5850b79b0378e04ca97285.cache": {
+    "bytes": 33233,
+    "sha256": "5ee80e8e426e636428ceb8280e8e356fec44d48b3952ab38dd9aff73f0014279"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/070b2bf785790c3ddba9765457a7e3855a598810.cache": {
+    "bytes": 799166,
+    "sha256": "9a16689264cd40e9254dd182551b4c6f26a6351953441e677d544cd2c77ceab5"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 52504,
+    "sha256": "4ebd23815333a80a4fbb3b925e6c263aa2d4d357bbef307a14c9a508c01fa119"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/4fc88d68897a50a9605acc30479eff94f46250a44a55c8cc0df5a9854fcf0455/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 118729,
+    "sha256": "2cd514a26d494c7c4be19b030729e622737444656aacb5aabc99874ae6890d6d"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1z6eBJGw1w0koU1AhU41AhX3d3U=.cache": {
+    "bytes": 2462,
+    "sha256": "31ea48b2d9ca7c2da94ba1f349a4cda6a5a661adc250e18a5c23ec3a219c49d5"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1R0mNmMTpC_pHlumlFaApF+5mr8=.cache": {
+    "bytes": 43655,
+    "sha256": "86f4f670d7be0a908b4bde90426181c22cff7dc499e35cb9fc6f299ed296cdd7"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/8POlCCNihhOG0pwjpMCYhTjFGRw=.cache": {
+    "bytes": 43243,
+    "sha256": "fc1bf88a79dc2789dada8808bb69678284d20e46b2f1a6bade28cce78eeff5ef"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/9c5LmMURzNsNhL0E4mbg6MQcbJM=.cache": {
+    "bytes": 6455,
+    "sha256": "32a8f42ab5c9bc5de8843a315b906602fb7391bdb3585b3087f40b872fc1acd5"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/aNmrpbTuPF3F5qSapOpPbFti_k0=.cache": {
+    "bytes": 2855,
+    "sha256": "5e6c814b296b3728dea8ef0ed307d6e20d5de91d85f1a2bf6461f3c4a1afbd93"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/AV42Cz3Jv8pmrGkLKHBTEzq1oIE=.cache": {
+    "bytes": 1535,
+    "sha256": "09a132a4ec21ab1dd24975536e34d397a97908c317a4d3b702d0f3f1e106dcf7"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/buqQ5O7H9iOawbE5dH8c+klXvkU=.cache": {
+    "bytes": 2237,
+    "sha256": "5e44fbe93e99a1361309effc17c7ec456998e3f32a7bf5eb66f4439568df89e7"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Db7uIBwGDTjnswkle7esOpDKlTw=.cache": {
+    "bytes": 7720,
+    "sha256": "88051f24e5afbd76cdc7a063a60f1edf595520aa1bba1ca859694a237f495132"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/DjN+1Ql6of6eqrdfKFv1eq5laFE=.cache": {
+    "bytes": 4273,
+    "sha256": "76df2b307e1da3dc6877fe51e188b753a9db2f44ed9749d834956a6a891a1cde"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/dX5lUByOncqUIyjrY048S92H_MI=.cache": {
+    "bytes": 7566,
+    "sha256": "91e02643ee24e44a860e86b680041601eeb76c9cf3a5601028f613c5973fdd75"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/E0KSKi78b5Lq4jTAM30tyC3v9nE=.cache": {
+    "bytes": 2184,
+    "sha256": "4b8a08761e6fc802801960d4ab11602671184d6bb537f9250fa748bdc04aa50a"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/FIjN_V8jvYzipsNuan74x+vfrDc=.cache": {
+    "bytes": 2966,
+    "sha256": "38d6fd85759509e9679aedc40268946b104875c90d33985e23297e5cabac2d43"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/h6Zqt4IXEjzJ0H5ioVqfdQrnJUc=.cache": {
+    "bytes": 125521,
+    "sha256": "75fea948fa64f236d346109f73e0be9df3ab3cb5bc0a61157917fe3e074abaf2"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/hba7AO6A6C4hIjgru88INIHWSss=.cache": {
+    "bytes": 2032,
+    "sha256": "ac79720c160126bac23a6c0391bb46c593af53af4fe4cd4f8dcd832b1f77f20b"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/lFlBkVf_QpyRTxNLno_WJhB9Z+Q=.cache": {
+    "bytes": 2147,
+    "sha256": "6ced6159728b8a509f727a0fb5ebdbaecf3b1930a72b68a2175d3a72b86f187d"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MH3eSdY26FHj3u4LU2OJnIhT7Lc=.cache": {
+    "bytes": 2478,
+    "sha256": "c654a75de5130124e5db013a620cd5513c912f0ffb62b2c3acfe6bffcefee32d"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MoAiqGJIb4D1lUIVFO5DlcuG1ic=.cache": {
+    "bytes": 5809,
+    "sha256": "093c5afc139155cda21013b54f63c7ba82918bb2330f3840bf156fbf3750cfe0"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t5YLeacnlqeywXGhIha7eOT9+3s=.cache": {
+    "bytes": 2381,
+    "sha256": "a8e13531e86e923b7b8959eaf6beb5cb806178ad807283f29ea6fe99dc9f5134"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U0tW8ZPkTGFauMNexgIPR70NUhY=.cache": {
+    "bytes": 2512,
+    "sha256": "0bed27f04678803eed24af4c7e916470847e310043f41d50c0e48bdc727d943f"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U3KEKDjjvjt6ETOKMx6qhlgJbQ4=.cache": {
+    "bytes": 5974,
+    "sha256": "0a970bbfe20eaa5bf51a4c2d59218143bfd1066d26c6065be1e3449c7408fc5e"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/uDZjmHY6+fJux3gv94RLMj1ysus=.cache": {
+    "bytes": 5450,
+    "sha256": "0a74b3cd86310a3068939e996cfecf7812f6d840ba4719e08de702bebcfac6f6"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/vSwwrZdiEYS3M0lb4kgqgSDtwB4=.cache": {
+    "bytes": 1865,
+    "sha256": "29db1da32bfdb787cfd1195379e86f1d9d6140cbc01f1e14f435b74ccef08eac"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/wsX23YDyFlOpklddx_SOA_IqK3U=.cache": {
+    "bytes": 14803,
+    "sha256": "f08897fd64926b58bfc821098d10e3e39a14a18424c94677d4e98a2c532aa360"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/XMtc58mFGPwjBYjTZQacr3jUKF0=.cache": {
+    "bytes": 2385,
+    "sha256": "b55c050b2125912e0376438de48d4cadfdd31d151e055a0733470731d58f14d7"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Yy1sTWPHZbzU6bvFLvbYgdwghgw=.cache": {
+    "bytes": 2024,
+    "sha256": "947101bc3ba96531a2fc4a9280207a0802cc5d2232eb847b0b52a107bfa2ee94"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/f321a92fe6ec82f8f68d477f1368525d75c46087ded233638400be69485ad209/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 7872,
+    "sha256": "fd63caff637cb139af623dcfb31d4b0dbdb632c4bca18aa1daeb4406a0051d5d"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/4d94a75ab9f2c65a94e886b37bb4d80083b6e77174747cbec9e675287a8d138d/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 15572,
+    "sha256": "77331d215e201ccc865cd79c171224f5ba0391b6ef1191da7f1b3114d6fc72e2"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/5bdf157992731b4951a3584a99bba7eefedd313e8cebca30d4214abea4d961ae/fa7b62523470356194bdf709eb2639ab149a07cc.cache": {
+    "bytes": 729768,
+    "sha256": "2df79cd270b77cb60a322b2c5b7f795d651ba3014265563e6b2d25186188862f"
+  },
+  "windows-performance-app/userdata/Godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-megaflora-performance-authored-start.json": {
+    "bytes": 18737,
+    "sha256": "2ca09a40471dc4349e1c721368b8060e012b9a396707c60ea7f9e72f1cbaf098"
+  },
+  "windows-performance-app/userdata/Godot/cache/editor_doc_cache-4.7.res": {
+    "bytes": 3268789,
+    "sha256": "05678a8c046fefc135460c4202d86deca7688e371220fe70dacb33c9cfd31768"
+  },
+  "windows-performance-app/userdata/Godot/editor_settings-4.7.tres": {
+    "bytes": 17794,
+    "sha256": "e6b37c606c082278934fc3d348505e6e7289fb3a5eece34c702220d50ad3390c"
+  },
+  "windows-performance-app/userdata/Godot/keystores/debug.keystore": {
+    "bytes": 2196,
+    "sha256": "91f7e057397165f8b549039f5f4e9dacf40ed21d4d706fb07a4836562bd8cd5b"
+  },
+  "windows-renaissance-native/material_renaissance002_artistic_tests.log": {
+    "bytes": 604,
+    "sha256": "46e0d8dc826f10532c4cdd714597b16e2d4c4c175551ea7db8762766f3f7745d"
+  },
+  "windows-renaissance-native/material_renaissance002_artistic_tests.receipt.json": {
+    "bytes": 350,
+    "sha256": "595c4ac5fa60a4908b10847b4b93824835be3be89ce06fa3ab5a500f3003d631"
+  },
+  "windows-renaissance-native/material_renaissance002_living_tests.log": {
+    "bytes": 696,
+    "sha256": "b203d68e7c0c5ba2dc1d539838797ae83a77a7c904ab1e671d8e204205959b22"
+  },
+  "windows-renaissance-native/material_renaissance002_living_tests.receipt.json": {
+    "bytes": 349,
+    "sha256": "b74115fb90c1ac3d8bebb594fa96f4be0b6f400f9aa793384a20cfb9fc2b8bf8"
+  },
+  "windows-renaissance-native/native-execution.json": {
+    "bytes": 5055,
+    "sha256": "6eb2139b9736f018abe2357f1390ee626bf28cb020a3f166c450adac61e28f5c"
+  },
+  "windows-renaissance-native/test_material_renaissance_exotic.log": {
+    "bytes": 1307,
+    "sha256": "8f391e2b03091deaff18c2a198fd1802a74a0e621cedcce7ef4d7f2b6031fa59"
+  },
+  "windows-renaissance-native/test_material_renaissance_exotic.receipt.json": {
+    "bytes": 344,
+    "sha256": "5b71f04bef059181b36d7847ff2a52d58fe2a38ba1681c0adae6e640b4d3d062"
+  },
+  "windows-renaissance-native/test_material_renaissance_living.receipt.json": {
+    "bytes": 345,
+    "sha256": "6a8cf657f588973fe6cf86cdb4a910503492b09cc7569982a59d2aabc2d3ba72"
+  },
+  "windows-renaissance-native/test_material_renaissance_living.log": {
+    "bytes": 452,
+    "sha256": "c303ac2966a549f3826f7839a23a2e420c53d460f24fe0b88191db47bba727b4"
+  },
+  "windows-renaissance-native/test_material_renaissance_persistence.receipt.json": {
+    "bytes": 337,
+    "sha256": "38636352e7cf61aa99abe54f469e22070ecd5c09001ec126420f40392339ffc7"
+  },
+  "windows-renaissance-native/test_material_renaissance_persistence.log": {
+    "bytes": 613,
+    "sha256": "5c32ca4fae98ed3ca676fdb35c98759608af5125d804fe4241a0d310fdc3911d"
+  },
+  "windows-renaissance-native/test_material_renaissance_quality.log": {
+    "bytes": 89,
+    "sha256": "fb387a3a2a3baeb362387d5b25a6c0a98828dfb94e9d65779c6ab62e2dca9e89"
+  },
+  "windows-renaissance-native/test_material_renaissance_quality.receipt.json": {
+    "bytes": 346,
+    "sha256": "0198db45f7c877f8a673c6f2caa2c0d5f6a8298573d0278c499133c0a6d16c9c"
+  }
+}

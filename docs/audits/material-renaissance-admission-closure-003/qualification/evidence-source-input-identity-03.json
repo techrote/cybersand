@@ -1,0 +1,14 @@
+{
+  "schema": "cybersand.material-closure.evidence-input-preservation.v1",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "implementation_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "evidence_local_source": "7e6c471ecd1e3405e54ac1435b5edc04bbfd7b24",
+  "evidence_hosted_source": "f3968876229a1920ed30cc33df554d113cae0d7a",
+  "frozen_ledger_sha256": "4cb44e6db43d96c4a95bd84c9ff26c37462e4c7275641b4b1bbf36a4a61d99aa",
+  "native_inputs": 128,
+  "execution_inputs": 2926,
+  "all_registered_input_git_blobs_and_modes_identical": true,
+  "all_changes_are_nonexecution_audit_records": true,
+  "changed_audit_paths": 166,
+  "scope": "Git byte and inventory identity only. Execution remains attributed to581865; evidence commits are not claimed to have executed the application."
+}

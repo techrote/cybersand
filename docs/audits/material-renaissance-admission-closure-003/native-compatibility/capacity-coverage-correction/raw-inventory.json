@@ -1,0 +1,54 @@
+{
+  "schema": "cybersand.material-closure-003.lossless-execution-custody.v1",
+  "archive": "original-execution.tar.xz",
+  "archive_bytes": 433512,
+  "archive_sha256": "8e2e8edcf0f4de98c720a085aa15f512638a9f7b92830f475f70d749d5847567",
+  "members": {
+    "build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "predecessor-capacity-check.json": {
+      "bytes": 2108,
+      "sha256": "a7e213dd647939baceed5301c322566e51b088954d6c1f78550434ba164b0463"
+    },
+    "predecessor-focused-checks.json": {
+      "bytes": 49237,
+      "sha256": "2b2cc17f24a669ad187648ac976e11cf3f1b7b5c7864c4ac16c6053930480a8f"
+    },
+    "receipt.json": {
+      "bytes": 17503,
+      "sha256": "d7bbf4d3d5fbf311dd6ea057f93febe839e3723eedde0bca9465f73507fdac2f"
+    },
+    "run.log": {
+      "bytes": 51,
+      "sha256": "a8e613a3152c5778c224665ff4fb5ea9e2bb0b288812ef3546defb0c185db1d8"
+    },
+    "run_capacity_coverage.py": {
+      "bytes": 6325,
+      "sha256": "53bc6263bf90cd3e9d6352c6e9bab3a799b04f85b748264928f40628df8b31d7"
+    },
+    "source-publication.json": {
+      "bytes": 851,
+      "sha256": "2004ef10675e42a8b178d753564e2e25daf4945ab0df917bd6a6b8624bb632db"
+    },
+    "test_pressure_setup_capacity": {
+      "bytes": 1108264,
+      "sha256": "f09140d8613e9ceab8bb7d1b2d718b04b381ad61b45359a07c91063dee373567"
+    },
+    "test_pressure_setup_capacity.cpp": {
+      "bytes": 19928,
+      "sha256": "adf3abd2d9598853c26c2cdaf9afcfdb9d5ef43a14c1b7da4ec31855950087c8"
+    }
+  },
+  "all_members_independently_reread": true,
+  "source_commit": "8bb3277b448bc67047dc078bbb8f4ba8f81c0218",
+  "source_tree": "7a7a5b29d2ad98682170406e670b60e37fb0fb09",
+  "status": "passed",
+  "native_executions": 1,
+  "observed_assertions": 85,
+  "observed_failures": 0,
+  "production_native_inputs_changed": false,
+  "performance_claimed": false,
+  "principal_source_modified": false
+}

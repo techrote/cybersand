@@ -228,6 +228,154 @@ void installation_and_retirement() {
     }
 }
 
+void broad_box_epoch_dependencies() {
+    // Two separated moving columns produce one job box spanning supported,
+    // already-certified tissue. Its actual neighbours stay unchanged until
+    // the explicit support, donor and source edits below. This exercises the
+    // distinction between a broad dirty box and the radius-one dependency set.
+    for (const unsigned workers : {1U, 4U}) {
+        auto config = configuration(128, workers);
+        config.scheduling_core_size = 64;
+        World cached(config);
+        cached.reserve_region(domain);
+        cached.set_simulation_region(domain);
+        rectangle(cached, -96, 63, 192, 1, Material::Wall);
+        for (const int origin : {-64, 0}) {
+            for (const int offset : {16, 24, 32, 40, 48}) {
+                cached.set(origin + offset, 29, Material::Wall);
+                require(cached.set_cell_state(origin + offset, 28, Material::BroadOak, 0,
+                            mf::encode(mf::Role::Anchor, 1, 0)), "broad-box anchor");
+            }
+        }
+        unchanged(cached, config, 24);
+        // Cross two epoch rollovers with edit-triggered wake and exact restores.
+        for (unsigned tick = 0; tick < 520; ++tick) {
+            compare_tick(cached, config, [tick](World& world) {
+                for (const int origin : {-64, 0}) {
+                    for (const int offset : {4, 60}) {
+                        world.set(origin + offset, 29, Material::Sand);
+                        world.set(origin + offset, 30, Material::Empty);
+                        world.set(origin + offset, 31, Material::Empty);
+                    }
+                }
+                if (tick % 64 == 7) {
+                    world.set(-40, 29, Material::Empty); // Exact supporting neighbour.
+                    world.set(24, 27, Material::NanoFeed); // Finite donor; consumed/erased tuple.
+                    require(world.set_cell_state(24, 28, Material::BroadOak, mf::pack(8, 3),
+                                mf::encode(mf::Role::Anchor, 1, 0)), "funded broad-box source");
+                }
+                if (tick % 64 == 23) {
+                    world.set(-40, 29, Material::Wall);
+                    require(world.set_cell_state(-40, 28, Material::BroadOak, 0,
+                                mf::encode(mf::Role::Anchor, 1, 0)), "restored broad-box source");
+                    world.set(24, 28, Material::Empty); // Erased source and later reconstruction.
+                }
+                if (tick % 64 == 39) {
+                    world.set(24, 27, Material::Empty);
+                    require(world.set_cell_state(24, 28, Material::BroadOak, 0,
+                                mf::encode(mf::Role::Anchor, 1, 0)), "reconstructed broad-box source");
+                }
+            });
+        }
+    }
+}
+
+void sidecar_veto_fallbacks() {
+    // Sidecar-only mutations do not promise an ordinary cell-epoch witness.
+    // All pressure variants and inertial assignments retain the original veto.
+    for (const int family : {3, 4}) for (const int variant : {0, 1, 2}) {
+        if (family == 4 && variant != 0) continue;
+        auto config = configuration(128, 4);
+        config.scheduling_core_size = 64;
+        auto request = LiquidSolverPolicy::default_request();
+        const std::size_t family_word = family == 3 ? 21U : 39U; // Water / Brine.
+        request[family_word] = family;
+        request[family_word + 1U] = variant;
+        const auto decoded = LiquidSolverPolicy::decode(std::span<const std::int32_t>(request));
+        require(decoded.accepted(), "sidecar fallback policy admission");
+        config.liquid_solver_policy = *decoded.policy;
+        if (family == 4) config.maximum_rule_radius = InertialParameters::kExecutionRadius;
+        World cached(config);
+        fixture(cached);
+#if defined(CYBERSAND_BOTANICAL_WORK_CENSUS)
+        const auto before = mf::work_census.snapshot().values[
+            static_cast<unsigned>(mf::WorkEvent::CertificateEpochScans)];
+#endif
+        unchanged(cached, config, 24);
+        for (unsigned tick = 0; tick < 40; ++tick) {
+            compare_tick(cached, config, [tick, family](World& world) {
+                world.set(-60, 20, family == 3 ? Material::Water : Material::Brine);
+                world.set(-4, 20, family == 3 ? Material::Water : Material::Brine);
+                if (tick == 12) world.set(-33, 31, Material::Empty);
+                if (tick == 20) world.set(31, 31, Material::NanoFeed);
+            });
+        }
+#if defined(CYBERSAND_BOTANICAL_WORK_CENSUS)
+        require(mf::work_census.snapshot().values[
+                    static_cast<unsigned>(mf::WorkEvent::CertificateEpochScans)] == before,
+                "sidecar backend used the epoch-only refinement");
+#endif
+    }
+}
+
+void wave_boundary_invalidation() {
+    // Wave can change positive Water mass without stamping the ordinary cell
+    // epoch. Its complete changed bounds must invalidate before cellular jobs.
+    // Wave persistence is unsupported: do not manufacture a Restore oracle.
+    // Literal-on-hit builds independently re-evaluate each retained certificate;
+    // complete stored tuples/flux and deterministic work also agree across the
+    // one/four-worker executions below.
+    struct Snapshot {
+        std::uint64_t state, physical, visited, moved, active, cores;
+        std::vector<std::array<std::int64_t, 6>> cells;
+        bool operator==(const Snapshot&) const = default;
+    };
+    std::vector<Snapshot> reference;
+    for (const unsigned workers : {1U, 4U}) {
+        observed_workers = 0;
+        auto config = configuration(128, workers);
+        config.scheduling_core_size = 64;
+        config.wave_flow.enabled = true;
+        World world(config);
+        fixture(world);
+        require(world.physical_state_format_version() == 0U,
+                "Wave unexpectedly advertised supported physical persistence");
+        for (unsigned tick = 0; tick < 24; ++tick) census(world.tick());
+        std::vector<Snapshot> observed;
+        for (unsigned tick = 0; tick < 280; ++tick) {
+            if (tick % 64 == 0) {
+                require(world.set_cell_state(-50, 18, Material::Water, 8192, 0),
+                        "Wave positive mass donor");
+                require(world.set_cell_state(14, 18, Material::Water, 12288, 0),
+                        "Wave second positive mass donor");
+            }
+            if (tick == 64) world.set(-49, 30, Material::NanoFeed);
+            if (tick == 128) world.set(-48, 27, Material::Empty);
+            if (tick == 192) world.set(16, 27, Material::Empty);
+            const auto stats = world.tick();
+            census(stats);
+            require(!world.has_failed(), "Wave botanical mutation failed");
+            if (tick % 16 != 0 && tick != 279) continue;
+            Snapshot row{world.state_hash(), world.physical_state_hash(),
+                stats.visited_cells, stats.moved_cells, stats.active_blocks_after,
+                stats.scheduled_cores, {}};
+            for (auto y = domain.y; y < domain.y + domain.height; ++y)
+                for (auto x = domain.x; x < domain.x + domain.width; ++x)
+                    row.cells.push_back({static_cast<std::int64_t>(world.stored_material(x, y)),
+                        world.stored_state_a(x, y), world.stored_state_b(x, y),
+                        world.stored_temperature(x, y), world.wave_flow_flux(x, y),
+                        static_cast<std::int64_t>(world.transient_obstacle_at(x, y))});
+            observed.push_back(std::move(row));
+        }
+        require(world.wave_flow_diagnostics().moved_units > 0U,
+                "Wave botanical fixture did not execute Water transport");
+        std::cout << "BOTANICAL_MUTATION_WORKERS family=wave chunk=128 configured="
+                  << workers << " observed=" << observed_workers << '\n';
+        if (workers == 1U) reference = std::move(observed);
+        else require(observed == reference, "Wave botanical tuples/flux/work depend on workers");
+    }
+}
+
 } // namespace
 
 int main() {
@@ -241,8 +389,24 @@ int main() {
         (void)mutations(48, 1, true);
         masked_dependencies();
         installation_and_retirement();
+        broad_box_epoch_dependencies();
+        sidecar_veto_fallbacks();
+        wave_boundary_invalidation();
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
         require(hits > 100 && certifications > 100, "oracle fixture must exercise real cache reuse");
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_WORK_CENSUS) && \
+    !defined(CYBERSAND_DISABLE_BOTANICAL_EPOCH_VETO)
+        const auto work = mf::work_census.snapshot();
+        require(!work.overflow && work.values[static_cast<unsigned>(
+                    mf::WorkEvent::CertificateEpochReleases)] > 0,
+                "mutation fixtures did not exercise the refined certificate path");
+        std::cout << "BOTANICAL_EPOCH_VETO overlaps=" << work.values[static_cast<unsigned>(
+                        mf::WorkEvent::CertificateBoxOverlaps)]
+                  << " scans=" << work.values[static_cast<unsigned>(
+                        mf::WorkEvent::CertificateEpochScans)]
+                  << " releases=" << work.values[static_cast<unsigned>(
+                        mf::WorkEvent::CertificateEpochReleases)] << '\n';
 #endif
         std::cout << "BOTANICAL_MUTATION PASS checks=" << checks
                   << " cache_hits=" << hits << " certificates=" << certifications << '\n';
