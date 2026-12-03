@@ -1,0 +1,57 @@
+name: Mainline final complete application archive readback
+on:
+  push:
+    branches: [qualification/mainline-convergence-002-evidence-001]
+    paths: ['.github/mainline-final-application-inventory-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mainline-final-application-inventory-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  inventory:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/mainline-convergence-002-evidence-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1d92833f4429a88b2e798f54a9c3758193657da2
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: inspector
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 25b57710bac52adbfc0511acb2b274b0b9279f07
+          path: correction-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check inspector syntax and hosted provider policy
+        working-directory: inspector
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/mainline_convergence/inspect_final_application_inventory.py
+          python3 tools/ci/check_ci_provider_policy.py
+      - name: Read actual immutable archives and close the full platform inventory
+        working-directory: inspector
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/mainline_convergence/inspect_final_application_inventory.py --workflow-sha "$GITHUB_SHA" --source-root "$GITHUB_WORKSPACE" --correction-root "$GITHUB_WORKSPACE/correction-source" --output build/final-application-inventory
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-final-complete-application-inventory-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: inspector/build/final-application-inventory
+          if-no-files-found: error
+          retention-days: 90
