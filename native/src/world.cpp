@@ -312,6 +312,13 @@ struct World::Address {
     std::size_t index = 0;
 };
 
+// Keep the two immutable byte classifications together across the dispatch
+// boundary. This transient call value is not World or persistent cell state.
+struct World::RuleDispatch {
+    RuleKernel kernel;
+    Material material;
+};
+
 // Read-only per-cell view of the source chunk. Pointers stay stable across a
 // phased job; cell values are deliberately NOT cached because kernels mutate them.
 struct World::BotanicalEvaluation {
@@ -3664,13 +3671,15 @@ bool World::update_water_cellular_yield(std::int64_t x, std::int64_t y, JobEffec
     return try_lateral(Material::Water, x, y, -direction, false, effects) || changed;
 }
 
-bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
+bool World::update_rule_kernel(RuleDispatch dispatch,
                                std::int64_t x, std::int64_t y,
                                JobEffects* effects, const KernelReadCursor& cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
                                , BotanicalEvaluation* botanical_evaluation
 #endif
                                ) {
+    const auto kernel = dispatch.kernel;
+    const auto source_material = dispatch.material;
     if (pressure_ != nullptr && source_material != Material::Water &&
         MaterialRules::descriptor(source_material).state == MaterialState::Liquid) {
         auto& work = effects != nullptr && effects->pressure_work != nullptr
@@ -4270,7 +4279,7 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
         case RuleKernel::Plant:
         case RuleKernel::Fungus: {
             if (state_b(x, y) != 0U) {
-                return update_rule_kernel(RuleKernel::Combustible, material, x, y, effects, cursor);
+                return update_rule_kernel({RuleKernel::Combustible, material}, x, y, effects, cursor);
             }
             if (contact_chemistry_due && find_neighbour([](Material candidate, auto, auto) {
                     return is_hot(candidate);
@@ -4599,7 +4608,7 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
         botanical_cache_clean(source_address, effects)) {
 #if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
         BotanicalEvaluation observed;
-        if (update_rule_kernel(kernel, material, x, y, effects, cursor, &observed) ||
+        if (update_rule_kernel({kernel, material}, x, y, effects, cursor, &observed) ||
             observed.write_attempted || !botanical_cacheable(cursor, material)) std::terminate();
 #endif
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
@@ -4611,7 +4620,7 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     if (cache_resident) source_chunk->botanical_noop.reset(source_address.index);
     BotanicalEvaluation observed;
 #endif
-    const bool changed = update_rule_kernel(kernel, material, x, y, effects, cursor
+    const bool changed = update_rule_kernel({kernel, material}, x, y, effects, cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
         , botanical ? &observed : nullptr
 #endif

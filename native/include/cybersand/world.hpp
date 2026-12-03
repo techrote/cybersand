@@ -607,6 +607,7 @@ private:
     struct PressureState;
     struct PressureCache;
     struct Address;
+    struct RuleDispatch;
     struct KernelReadCursor;
     struct BotanicalEvaluation;
     struct JobEffects;
@@ -835,7 +836,7 @@ private:
     void merge_pressure_effects(const JobEffects& effects) noexcept;
     [[nodiscard]] bool rule_is_active(Material material, std::uint16_t state_a_value,
                                       std::uint8_t state_b_value) const noexcept;
-    [[nodiscard]] bool update_rule_kernel(RuleKernel kernel, Material source_material,
+    [[nodiscard]] bool update_rule_kernel(RuleDispatch dispatch,
                                           std::int64_t x, std::int64_t y,
                                           JobEffects* effects, const KernelReadCursor& cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
