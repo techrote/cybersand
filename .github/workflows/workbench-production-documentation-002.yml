@@ -1,0 +1,116 @@
+name: Workbench production 002 audit documentation and source custody
+on:
+  push:
+    branches: ['audit/workbench-production-documentation-002']
+    paths:
+      - '.github/workflows/workbench-production-documentation-002.yml'
+      - '.github/workbench-production-documentation-request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: workbench-production-documentation-002-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  audit-documentation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Read the exact audit request
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: dispatcher
+          persist-credentials: false
+      - name: Resolve bounded identities
+        id: request
+        shell: bash
+        run: |
+          python3 - <<'PYCODE'
+          import json,os,re
+          from pathlib import Path
+          r=json.loads(Path('dispatcher/.github/workbench-production-documentation-request.json').read_text())
+          assert r['schema']=='workbench-production-documentation-request-v1'
+          assert r['application_source']=='d22128df5ee785d6b08e5515467a26228d8b7da1'
+          assert re.fullmatch('[0-9a-f]{40}',r['audit_source'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write('audit_source='+r['audit_source']+'\n')
+          print(json.dumps(r,sort_keys=True))
+          PYCODE
+      - name: Check out retained companion documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          path: workspace
+          persist-credentials: false
+      - name: Check out selected audit with historical inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.request.outputs.audit_source }}
+          path: workspace/source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prove unchanged executed application inputs
+        working-directory: workspace/source
+        env:
+          EXPECTED_AUDIT_SOURCE: ${{ steps.request.outputs.audit_source }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../evidence
+          python3 - <<'PYCODE'
+          import json,os,subprocess
+          from pathlib import Path
+          git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+          app='d22128df5ee785d6b08e5515467a26228d8b7da1'
+          selected=os.environ['EXPECTED_AUDIT_SOURCE']
+          assert git('rev-parse','HEAD')==selected
+          subprocess.run(['git','merge-base','--is-ancestor',app,'HEAD'],check=True)
+          changed=git('diff','--name-only',app,'HEAD').splitlines()
+          prefix='docs/audits/workbench-production-completion-002/'
+          assert changed and all(p.startswith(prefix) for p in changed),changed
+          paths=['godot','native','third_party','tools','.github','docs/operations','docs/systems','docs/reference']
+          inputs={p:{'application':git('rev-parse',app+':'+p),'audit':git('rev-parse','HEAD:'+p)} for p in paths}
+          assert all(v['application']==v['audit'] for v in inputs.values())
+          required=['README.md','source-custody.json','maintenance-adoption.md','persistence-qualification.md','ergonomics-review.md','creative-workflow-completion.md','netgraph-performance.md','netgraph-measurements.json','application-compatibility.md','cumulative-qualification.json','runtime-custody.json','owner-evaluator.md','admission-register.md','INTEGRATION-HANDOVER.md']
+          assert all((Path(prefix)/p).is_file() for p in required)
+          for p in Path(prefix).rglob('*.json'):
+              json.loads(p.read_text(encoding='utf-8'))
+          report={'schema':'workbench-final-audit-source-custody-v1','application_source':app,'application_tree':git('rev-parse',app+'^{tree}'),'audit_source':selected,'audit_tree':git('rev-parse','HEAD^{tree}'),'changed_paths':changed,'identical_input_trees':inputs,'required_records':required,'native_or_engine_execution':False,'runtime_scope':'Declared source inputs and committed pointers; actual payload execution is separately bound to Q5 campaign47023753750.'}
+          Path('../evidence/source-custody.json').write_text(json.dumps(report,indent=2)+'\n')
+          print('WORKBENCH_AUDIT_SOURCE_CUSTODY '+json.dumps(report,sort_keys=True))
+          PYCODE
+      - name: Check documentation provenance and retrieval
+        working-directory: workspace/source
+        shell: bash
+        run: |
+          set -euo pipefail
+          allowance=$(python3 tools/ci/execution_policy.py seconds operation_seconds)
+          timeout "$allowance" python3 tools/ci/check_ci_provider_policy.py 2>&1 | tee ../evidence/provider-policy.log
+          timeout "$allowance" python3 tools/ci/check_ci_provider_policy.py --root ../../dispatcher 2>&1 | tee ../evidence/dispatcher-provider-policy.log
+          timeout "$allowance" python3 tools/ci/check_docs.py 2>&1 | tee ../evidence/documentation.log
+          timeout "$allowance" python3 tools/ci/check_m11_consistency.py 2>&1 | tee ../evidence/historical-m11.log
+          timeout "$allowance" python3 tools/ci/check_repository.py 2>&1 | tee ../evidence/repository-provenance.log
+          timeout "$allowance" python3 tools/docs/retrieval_eval.py --output ../evidence/retrieval-current.json
+          timeout "$allowance" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-challenges.json --output ../evidence/retrieval-challenges.json
+          timeout "$allowance" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-workbench-production-002.json --output ../evidence/retrieval-workbench.json
+          timeout "$allowance" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-creative-workflow.json --output ../evidence/retrieval-creative.json
+          git diff --check d22128df5ee785d6b08e5515467a26228d8b7da1 HEAD
+          git diff --exit-code HEAD
+          python3 - <<'PYCODE'
+          import json
+          from pathlib import Path
+          for p in sorted(Path('../evidence').glob('retrieval-*.json')):
+              print('WORKBENCH_AUDIT_RETRIEVAL '+json.dumps({'file':p.name,'summary':json.loads(p.read_text())['summary']},sort_keys=True))
+          PYCODE
+      - name: Retain original audit evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: workbench-production-documentation-002-${{ steps.request.outputs.audit_source }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: workspace/evidence/
+          if-no-files-found: error
+          retention-days: 90
