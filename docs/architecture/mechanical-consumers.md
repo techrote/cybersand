@@ -88,6 +88,61 @@ and mechanical consumption are recorded separately. Once a solver step has
 completed, a refused native continuation produces a partial HOLD and requires
 retirement/replacement; cancellation never claims to rewind evolution.
 
+Native material may also commit before the first solver segment. Interval
+admission records actual World revisions and the authoritative coherent
+inventory's identities, material revisions and geometry revisions. Native
+authoring, ownership transfer, ignition or fragmentation makes subsequent
+cancellation partial even when both consumed-time counters are zero. A Prepared
+reservation has not acquired material and remains reversible. Cancellation
+preserves the actual material and fences further use until explicit recovery.
+
+## ObjectShard material ownership and changing populations
+
+`object_shard_owned_session.gd` binds an actual native coherent-material roster
+to the leased dynamic cohort. Empty ObjectShard populations keep their owner and
+native World; admitting a new fragment changes the roster revision, without
+creating a second solver owner. The scene-backed adapter currently bounds its
+material cohort to 16 bodies; the registered continuity population is
+0, 1, 2, 4, 6, 8 and 12 bodies. These bounds are distinct from the generic
+mechanical cohort's 256-body limit and its aggregate 1,024-shape limit.
+
+| Native material stage | Authoritative inventory | Mechanical representation |
+| --- | --- | --- |
+| Terrain or grounded structure | Native World cells | Native terrain colliders |
+| Prepared detachment | World remains unchanged; reservation is prospective | Frozen reserved body, not active |
+| Committed inactive | Native coherent inventory after exact World debit | Verified geometry awaiting terrain and activation acknowledgements |
+| Active body or fragment | Native coherent inventory | Sole owner advances the acknowledged body and returns completed poses |
+| Geometry pending | Native coherent inventory with a new revision | Geometry, mass, COM and inertia require fresh readback/acknowledgement |
+| Reabsorption prepared | Coherent inventory remains owned until native commit | Frozen and detached before World commitment |
+| World committed / body retired | Material returned through the native contract | Old representation retires; fresh native terrain is installed |
+
+Stale geometry revisions refuse before continued mechanical evolution. Existing
+logical IDs and surviving body RIDs remain stable across supported geometry
+mutation; the adapter updates the COM velocity consistently with the retained
+point velocity. Structural separation admits real new fragments from native
+inventory. Material and mechanical ownership are distinct ledgers, and neither
+a collider nor a detached observation creates material authority.
+
+The whole-world material census and completed-pose witnesses belong to the native
+coordinator. A mechanical capture cannot reconstruct this inventory by itself.
+Reabsorption after motion uses the supported native destination/occupancy
+contract; it is not an arbitrary inverse of prior mechanical integration.
+
+## Consumer command planning and time
+
+The shared adapter reads completed physics and verifies the current authored
+configuration. In a prepared interval, `capture_for_commands` permits this
+planning read without granting semantic reconstruction. The previous observation
+duration and next command duration are separate values. Interval identity, phase,
+segment index, native generation and roster revision fence the plan until queueing.
+
+For four segments, the owner advances four solver segments of 1/240 second, commits four
+native pose/occupancy frontiers and then completes one native tick of 1/60 second.
+An interval load is integrated over their sum; a queued impulse is delivered once.
+Cancelling after two segments records 1/120 second of irreversible mechanical
+progress and does not invent a completed native tick. A later graphical frame
+does not supply an implicit missing segment.
+
 ## Qualification and compatibility
 
 The original #885 research registry and its historical failed/unsupported

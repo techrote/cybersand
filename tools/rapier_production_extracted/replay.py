@@ -23,6 +23,9 @@ import urllib.parse
 import zipfile
 
 HERE = Path(__file__).resolve().parent
+# This reader is authenticated checkout apparatus, never executable package code.
+sys.path.insert(0, str(HERE.parent / "rapier_production"))
+import verify_object_shard_performance
 SPEC = json.loads((HERE / "input.json").read_text(encoding="utf-8"))
 API = "https://api.github.com/repos/techrote/cybersand"
 MANIFEST, SEAL = "physics-package.json", "physics-package.sha256"
@@ -67,7 +70,7 @@ def write(path, value):
 def entry_source(entry):
     """Independently spell the two qualified entry forms, never execute helpers from the ZIP."""
     require(isinstance(entry, str), "Invalid sealed registry entry")
-    if re.fullmatch(r"test_[a-z0-9_]+\.gd", entry):
+    if re.fullmatch(r"(?:test|benchmark)_[a-z0-9_]+\.gd", entry):
         return "godot/tests/" + entry
     require(re.fullmatch(r"[a-z0-9_]+\.tscn", entry), "Invalid sealed registry entry")
     return "godot/" + entry
@@ -238,6 +241,9 @@ def execute(label, command, marker, cwd, env, output, timeout):
         row["diagnostics"] = [line for line in text.splitlines() if DIAGNOSTIC.match(line) or "panicked at" in line]
         require(result.returncode == 0 and not row["diagnostics"], "Engine exit or diagnostic failure")
         row["terminal_report"] = terminal(text, marker)
+        if label == "objectshard-material-populations":
+            row["independent_readback"] = verify_object_shard_performance.verify(text, result.returncode)
+            require(row["independent_readback"]["ok"], "Independent material population readback failed")
         row["status"] = "pass"
     except subprocess.TimeoutExpired:
         row["timed_out"] = True

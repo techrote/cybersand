@@ -1,0 +1,17 @@
+{
+  "schema": "cybersand.mechanical-005.campaign.v1",
+  "campaign": "cumulative-candidate-001",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "scope": "Pinned final native and selected backend runtimes; all60 predecessor application cases plus21 successor cases, including full32-profile actual material benchmark; frozen11-case donor replay;304matched ordinary owned/legacy and256 native interval population processes per platform; independent complete extracted Windows replay.",
+  "publication_scope": "Candidate qualification precedes committed-runtime publication; original publication gates remain unchanged.",
+  "matrices": {
+    "predecessor_application_cases": 60,
+    "successor_application_cases": 21,
+    "native_material_profiles": 32,
+    "frozen_donor_cases": 11,
+    "ordinary_comparison_processes_per_platform": 304,
+    "interval_population_processes_per_platform": 256,
+    "direct_committed_checkout_cases": 12
+  }
+}

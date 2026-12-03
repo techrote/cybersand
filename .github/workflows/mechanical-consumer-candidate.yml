@@ -1,0 +1,513 @@
+name: Mechanical consumer candidate qualification and portable evaluator
+
+on:
+  push:
+    branches: [integration/rapier-mechanical-consumer-convergence-005]
+    paths:
+      - 'tools/rapier_mechanical_consumers/campaign.json'
+      - '.github/workflows/mechanical-consumer-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: mechanical-consumer-candidate-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  objectshard-native-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: [objectshard-test, objectshard-sanitize]
+    env:
+      CXX: g++-13
+      ASAN_OPTIONS: detect_leaks=1:strict_string_checks=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Execute all seven retained material ownership campaigns
+        run: |
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds \
+            --label '${{ matrix.target }}' --output-dir 'build/mechanical-material/${{ matrix.target }}' \
+            -- make -j2 --output-sync=target '${{ matrix.target }}'
+      - name: Preserve exact commands and original native outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mechanical-material-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mechanical-material/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare verified pinned engine and hosted renderer
+        id: engine
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/rapier-production-app').resolve()
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          selection = json.loads(Path('tools/rapier_production/runtime-selection.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+              env.write('BACKEND_BUILD_SOURCE=' + selection['platforms']['linux']['backend']['source'] + '\n')
+              env.write('CYBERSAND_PRODUCTION_CAPTURE=' + str(output / 'graphical-images') + '\n')
+          PYENGINE
+      - name: Materialize exact retained Linux references and ordinary application tool
+        id: lfs
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-production-app/lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/tools/gentek_reciprocal
+          chmod +x godot/tools/gentek_reciprocal
+      - name: Prepare ordinary documentation companions for candidate execution
+        run: python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
+      - name: Verify process memory sampling and handle lifetime on this host
+        run: python -m unittest discover -s tools/rapier_mechanical_consumers -p test_process_memory.py
+      - name: Fetch exact original backend and native archives
+        id: candidates
+        # Candidate execution precedes publication. The original production
+        # workflow retains its strict committed-runtime publication gates.
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection tools/rapier_production/runtime-selection.json --platform linux --output build/rapier-production-app/candidates
+      - name: Run complete cumulative actual-engine application registry
+        id: application
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/qualify_application.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
+            --output build/rapier-production-app/application --wall-budget 3600
+      - name: Replay every unchanged donor assertion on cumulative source
+        id: donor_replay
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_mechanical_consumers/replay_donor.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
+            --output build/rapier-production-app/frozen-donor --wall-budget 1800
+      - name: Compare original ordinary owned and compatibility workloads
+        id: ordinary_comparison
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_mechanical_consumers/run_owned_legacy.py --target-root "$GITHUB_WORKSPACE" --source "$GITHUB_SHA" \
+            --godot "$GODOT_BIN" --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --workers 1 4 --repetitions 4 \
+            --output build/rapier-production-app/ordinary-owned-legacy --wall-budget 2400
+      - name: Independently read every original owned and compatibility observation
+        id: ordinary_readback
+        if: always() && steps.ordinary_comparison.outcome == 'success'
+        run: |
+          python - <<'PYREADBACK'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_mechanical_consumers')
+          import inspect_owned_legacy as reader
+          root = Path.cwd()
+          output = root / 'build/rapier-production-app'
+          campaign = output / 'ordinary-owned-legacy'
+          engine = Path(os.environ['GODOT_BIN'])
+          backend = reader.admission.verify_build(root, output / 'candidates/backend/backend/rapier-build.json', os.environ['BACKEND_BUILD_SOURCE'], engine)
+          native = reader.campaign.native_runtime.verify(root, output / 'candidates/native/native-candidate.json', backend['platform'])
+          record = reader.readback(campaign, os.environ['GITHUB_SHA'], os.environ['GITHUB_SHA'],
+              reader.admission.digest(campaign / 'summary.json'), native['runtime_sha256'], backend['runtime_sha256'])
+          reader.matrix.write(output / 'ordinary-independent-readback.json', record)
+          print('Independent physical readback:', record['processes'], 'processes;', record['reported_physical_checks'], 'checks')
+          PYREADBACK
+      - name: Qualify actual native interval numerics and population scaling
+        id: intervals
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_mechanical_consumers/run_interval_cost.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
+            --workers 1 2 4 6 --output build/rapier-production-app/interval-population --wall-budget 3600
+      - name: Replay original population-two direct cold-input requests
+        id: cold_direct
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter direct --suite smoke \
+            --cases input_cold_direct_custom_central,input_cold_direct_custom_offset,input_cold_direct_custom_force \
+            --bodies 2 --capacity 4096 --seed 1701 --steps 8 --repeat 2 \
+            --output build/rapier-production-app/cold-original-direct
+      - name: Replay original population-two owned cold-input requests
+        id: cold_owned
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter owned --suite smoke \
+            --cases input_cold_owned_custom_central \
+            --bodies 2 --capacity 4096 --seed 1701 --steps 8 --repeat 2 \
+            --output build/rapier-production-app/cold-original-owned
+      - name: Exercise and capture actual hosted graphical application controls
+        id: graphical
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/rapier_production/qualify_application.py \
+            --godot "$GODOT_BIN" --graphical --cases evaluator,production-evaluator,collision-evaluator,collision-entry,evaluator-retirement,workbench-owned,application-retirement-owned,mechanical-consumer-workshop,objectshard-workshop,mechanical-workshop-navigation \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
+            --output build/rapier-production-app/graphical --wall-budget 1200
+      - name: Preserve Linux receipts, images, custody and original runtime archives
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-application-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production-app/
+          retention-days: 90
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    outputs:
+      packaged: ${{ steps.package.outcome }}
+      archive_sha256: ${{ steps.package.outputs.archive_sha256 }}
+      evaluator_artifact_id: ${{ steps.evaluator_upload.outputs.artifact-id }}
+      evaluator_artifact_digest: ${{ steps.evaluator_upload.outputs.artifact-digest }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare verified pinned Windows engine
+        id: engine
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/rapier-production-app').resolve()
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          selection = json.loads(Path('tools/rapier_production/runtime-selection.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+              env.write('BACKEND_BUILD_SOURCE=' + selection['platforms']['windows']['backend']['source'] + '\n')
+              env.write('CYBERSAND_PRODUCTION_CAPTURE=' + str(output / 'graphical-images') + '\n')
+          PYENGINE
+      - name: Materialize exact retained Windows references and ordinary application tool
+        id: lfs
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-production-app/lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/tools/gentek_reciprocal.exe
+      - name: Preserve original Windows acquisition failure diagnostics
+        if: failure() && steps.lfs.outcome == 'failure'
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:GITHUB_WORKSPACE 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
+          $record = @{ path = $target; exists = (Test-Path -LiteralPath $target); lfs = (& git lfs version) }
+          $file = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+          if ($file) { $record.file = @{ length = $file.Length; attributes = "$($file.Attributes)"; link = $file.LinkType } }
+          try { $record.directory_acl = (Get-Acl -LiteralPath (Split-Path $target)).Sddl } catch { $record.acl_error = "$($_.Exception.Message)" }
+          try {
+            $record.protection_events = @(Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Operational'; StartTime=(Get-Date).AddHours(-1)} -ErrorAction Stop |
+              Where-Object { $_.Message -like '*cybersand*' } | Select-Object TimeCreated, Id, Message)
+          } catch { $record.protection_query_error = "$($_.Exception.Message)" }
+          $record | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 build/rapier-production-app/lfs/windows-diagnostics.json
+      - name: Prepare ordinary documentation companions for candidate execution
+        run: python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
+      - name: Verify process memory sampling and handle lifetime on this host
+        run: python -m unittest discover -s tools/rapier_mechanical_consumers -p test_process_memory.py
+      - name: Fetch exact original backend and native archives
+        id: candidates
+        # This workflow qualifies candidates; committed publication remains a separate strict gate.
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection tools/rapier_production/runtime-selection.json --platform windows --output build/rapier-production-app/candidates
+      - name: Run complete cumulative actual-engine application registry
+        id: application
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/qualify_application.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
+            --output build/rapier-production-app/application --wall-budget 3600
+      - name: Replay every unchanged donor assertion on cumulative source
+        id: donor_replay
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_mechanical_consumers/replay_donor.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
+            --output build/rapier-production-app/frozen-donor --wall-budget 1800
+      - name: Compare original ordinary owned and compatibility workloads
+        id: ordinary_comparison
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_mechanical_consumers/run_owned_legacy.py --target-root "$GITHUB_WORKSPACE" --source "$GITHUB_SHA" \
+            --godot "$GODOT_BIN" --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --workers 1 4 --repetitions 4 \
+            --output build/rapier-production-app/ordinary-owned-legacy --wall-budget 2400
+      - name: Independently read every original owned and compatibility observation
+        id: ordinary_readback
+        if: always() && steps.ordinary_comparison.outcome == 'success'
+        run: |
+          python - <<'PYREADBACK'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_mechanical_consumers')
+          import inspect_owned_legacy as reader
+          root = Path.cwd()
+          output = root / 'build/rapier-production-app'
+          campaign = output / 'ordinary-owned-legacy'
+          engine = Path(os.environ['GODOT_BIN'])
+          backend = reader.admission.verify_build(root, output / 'candidates/backend/backend/rapier-build.json', os.environ['BACKEND_BUILD_SOURCE'], engine)
+          native = reader.campaign.native_runtime.verify(root, output / 'candidates/native/native-candidate.json', backend['platform'])
+          record = reader.readback(campaign, os.environ['GITHUB_SHA'], os.environ['GITHUB_SHA'],
+              reader.admission.digest(campaign / 'summary.json'), native['runtime_sha256'], backend['runtime_sha256'])
+          reader.matrix.write(output / 'ordinary-independent-readback.json', record)
+          print('Independent physical readback:', record['processes'], 'processes;', record['reported_physical_checks'], 'checks')
+          PYREADBACK
+      - name: Qualify actual native interval numerics and population scaling
+        id: intervals
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_mechanical_consumers/run_interval_cost.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
+            --workers 1 2 4 6 --output build/rapier-production-app/interval-population --wall-budget 3600
+      - name: Replay original population-two direct cold-input requests
+        id: cold_direct
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter direct --suite smoke \
+            --cases input_cold_direct_custom_central,input_cold_direct_custom_offset,input_cold_direct_custom_force \
+            --bodies 2 --capacity 4096 --seed 1701 --steps 8 --repeat 2 \
+            --output build/rapier-production-app/cold-original-direct
+      - name: Replay original population-two owned cold-input requests
+        id: cold_owned
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter owned --suite smoke \
+            --cases input_cold_owned_custom_central \
+            --bodies 2 --capacity 4096 --seed 1701 --steps 8 --repeat 2 \
+            --output build/rapier-production-app/cold-original-owned
+      - name: Exercise and capture hosted graphical workshop and Workbench
+        id: graphical
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/qualify_application.py --godot "$GODOT_BIN" \
+            --graphical --cases evaluator,production-evaluator,collision-evaluator,collision-entry,evaluator-retirement,workbench-owned,application-retirement-owned,mechanical-consumer-workshop,objectshard-workshop,mechanical-workshop-navigation \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
+            --output build/rapier-production-app/graphical --wall-budget 1200
+      - name: Preserve engine notices and signed redistributable custody
+        id: dependencies
+        if: always() && steps.application.outcome == 'success'
+        shell: pwsh
+        run: ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output build/rapier-production-app/dependencies
+      - name: Assemble and execute the exact-source portable Windows evaluator
+        id: package
+        if: always() && steps.application.outcome == 'success' && steps.cold_direct.outcome == 'success' && steps.cold_owned.outcome == 'success' && steps.dependencies.outcome == 'success' && steps.donor_replay.outcome == 'success' && steps.intervals.outcome == 'success' && steps.ordinary_comparison.outcome == 'success' && steps.ordinary_readback.outcome == 'success' && steps.graphical.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python tools/rapier_production/package_evaluator.py --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/rapier-production-app/application/application-qualification.json \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --engine-notices build/rapier-production-app/dependencies/notices \
+            --vc-runtime build/rapier-production-app/dependencies/vc \
+            --output build/rapier-production-app/evaluator \
+            --zip build/rapier-production-app/distribution/CyberSand-Production-Physics-Windows.zip
+          python - <<'PYRECEIPT'
+          import json, os
+          from pathlib import Path
+          receipt = json.loads(Path('build/rapier-production-app/distribution/CyberSand-Production-Physics-Windows.json').read_text())
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('archive_sha256=' + receipt['sha256'] + '\n')
+          PYRECEIPT
+      - name: Upload portable owner evaluator and original delivery receipt
+        id: evaluator_upload
+        if: always() && steps.package.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/rapier-production-app/distribution/CyberSand-Production-Physics-Windows.zip
+            build/rapier-production-app/distribution/CyberSand-Production-Physics-Windows.json
+          compression-level: 0
+          retention-days: 90
+          if-no-files-found: error
+      - name: Preserve Windows receipts, images, original archives and package smoke evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-application-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/rapier-production-app/
+            !build/rapier-production-app/evaluator/
+            !build/rapier-production-app/distribution/*.zip
+            !build/rapier-production-app/fresh physics ZIP with spaces/
+          retention-days: 90
+          if-no-files-found: error
+
+  windows-independent-archive-review:
+    needs: windows
+    if: always() && needs.windows.outputs.packaged == 'success'
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download only the delivered evaluator and its original receipt
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: rapier-production-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production-archive-review/download
+      - name: Verify independent download custody and execute extracted entry points
+        env:
+          EXPECTED_ARCHIVE_SHA256: ${{ needs.windows.outputs.archive_sha256 }}
+        run: |
+          set -euo pipefail
+          python - <<'PYHASH'
+          import hashlib, os
+          from pathlib import Path
+          archive = Path('build/rapier-production-archive-review/download/CyberSand-Production-Physics-Windows.zip')
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != os.environ['EXPECTED_ARCHIVE_SHA256']:
+              raise SystemExit('Independent artifact download differs from producer output')
+          PYHASH
+          python tools/rapier_production/review_evaluator.py \
+            --archive build/rapier-production-archive-review/download/CyberSand-Production-Physics-Windows.zip \
+            --delivery-receipt build/rapier-production-archive-review/download/CyberSand-Production-Physics-Windows.json \
+            --expected-source "$GITHUB_SHA" --output build/rapier-production-archive-review/review
+      - name: Preserve independent archive inventory, negative controls and actual shutdown receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-independent-archive-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/rapier-production-archive-review/
+            !build/rapier-production-archive-review/download/*.zip
+            !build/rapier-production-archive-review/review/fresh physics ZIP with spaces/
+          retention-days: 90
+          if-no-files-found: error
+
+  windows-independent-registry:
+    needs: windows
+    if: always() && needs.windows.outputs.packaged == 'success'
+    runs-on: windows-2022
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Execute retained independent archive and invocation controls
+        run: python tools/rapier_production_extracted/test_replay.py
+      - name: Pin the original current-attempt hosted artifact and complete source registry
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ needs.windows.outputs.evaluator_artifact_id }}
+          EXPECTED_OUTER_SHA256: ${{ needs.windows.outputs.evaluator_artifact_digest }}
+          EXPECTED_INNER_SHA256: ${{ needs.windows.outputs.archive_sha256 }}
+        run: |
+          python tools/rapier_production_extracted/pin_current.py \
+            --artifact-id "$EXPECTED_ARTIFACT_ID" --outer-sha256 "$EXPECTED_OUTER_SHA256" \
+            --inner-sha256 "$EXPECTED_INNER_SHA256" --expected-source "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --work "$RUNNER_TEMP/rapier registry acquisition" \
+            --output build/rapier-production-extracted/pin
+      - name: Execute every installed registry row from a fresh extraction containing spaces
+        run: |
+          python tools/rapier_production_extracted/replay.py \
+            --input build/rapier-production-extracted/pin/input.json \
+            --outer "$RUNNER_TEMP/rapier registry acquisition/original-artifact.zip" \
+            --work "$RUNNER_TEMP/rapier registry extracted" \
+            --output build/rapier-production-extracted/execution
+      - name: Preserve original metadata, complete execution and sealed-payload receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-extracted-registry-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production-extracted/
+          retention-days: 90
+          if-no-files-found: error

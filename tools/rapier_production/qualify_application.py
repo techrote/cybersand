@@ -21,11 +21,33 @@ import time
 import run_candidate_adversarial as admission
 import native_runtime
 import application_cases
+import verify_object_shard_performance
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/rapier_synthesis'))
 import qualify
 
 CASES = [
+    ('mechanical-workshop-navigation', 'test_mechanical_workshop_navigation.gd', 'MECHANICAL_WORKSHOP_NAVIGATION', True),
+    ('mechanical-segment-collision', 'test_mechanical_segment_collision.gd', 'MECHANICAL_SEGMENT_COLLISION', False),
+    ('mechanical-dynamic-roster', 'test_mechanical_member_roster.gd', 'MECHANICAL_MEMBER_ROSTER', False),
+    ('native-mechanical-interval', 'test_native_mechanical_interval.gd', 'NATIVE_MECHANICAL_INTERVAL', False),
+    ('objectshard-owned-continuity', 'test_object_shard_owned_session.gd', 'OBJECT_SHARD_OWNED_SESSION', False),
+    ('objectshard-owned-chemistry', 'test_object_shard_owned_chemistry.gd', 'OBJECT_SHARD_OWNED_CHEMISTRY', False),
+    ('objectshard-owned-lifecycle', 'test_object_shard_owned_lifecycle.gd', 'OBJECT_SHARD_OWNED_LIFECYCLE', False),
+    ('objectshard-native-cancellation', 'test_object_shard_native_cancellation.gd', 'OBJECT_SHARD_NATIVE_CANCELLATION', False),
+    ('objectshard-material-populations', 'benchmark_object_shard_owned.gd', 'OBJECT_SHARD_OWNED_PERFORMANCE', False),
+    ('mechanical-interval-lifecycle', 'test_mechanical_interval_lifecycle.gd', 'MECHANICAL_INTERVAL_LIFECYCLE', False),
+    ('mechanical-consumer-binding', 'test_mechanical_consumer_binding.gd', 'MECHANICAL_CONSUMER_BINDING', False),
+    ('mechanical-consumer-segments', 'test_mechanical_consumer_segments.gd', 'MECHANICAL_CONSUMER_SEGMENTS', False),
+    ('mechanical-consumer-delivery', 'test_mechanical_consumer_delivery.gd', 'MECHANICAL_CONSUMER_DELIVERY', False),
+    ('mechanical-finite-actuators', 'test_mechanical_finite_actuators.gd', 'MECHANICAL_FINITE_ACTUATORS', False),
+    ('mechanical-fixed-pivot', 'test_mechanical_fixed_pivot.gd', 'MECHANICAL_FIXED_PIVOT', False),
+    ('mechanical-native-boom', 'test_mechanical_native_boom.gd', 'MECHANICAL_NATIVE_BOOM', False),
+    ('mechanical-material-flight', 'test_mechanical_material_flight.gd', 'MECHANICAL_MATERIAL_FLIGHT', False),
+    ('mechanical-vehicle-forces', 'test_mechanical_vehicle_consumers.gd', 'MECHANICAL_VEHICLE_CONSUMERS', False),
+    ('mechanical-consumer-specimens', 'test_mechanical_consumer_specimens.gd', 'MECHANICAL_CONSUMER_SPECIMENS', False),
+    ('mechanical-consumer-workshop', 'test_mechanical_consumer_workshop.gd', 'MECHANICAL_CONSUMER_WORKSHOP_SMOKE', False),
+    ('objectshard-workshop', 'test_object_shard_workshop.gd', 'OBJECT_SHARD_WORKSHOP_SMOKE', False),
     ('native-host-evidence', 'test_liquid_host_evidence.gd', None, False),
     ('consumer-vehicle-wrenches', 'test_rapier_vehicle_command_plan.gd', 'VEHICLE_PHYSICS_SCOUT', False),
     ('consumer-objectshard-boundary', 'test_rapier_consumer_boundary.gd', 'OBJECTSHARD_RAPIER_SCOUT_PROBE', False),
@@ -100,10 +122,15 @@ def inventory(root):
 
 def source_custody():
     result = qualify.source_custody(True)
-    scopes = ('tools/rapier_production', 'tools/rapier_production_extracted', 'research/rapier-backend-repair-001',
+    scopes = ('tools/rapier_production', 'tools/rapier_production_extracted', 'tools/rapier_mechanical_consumers',
+              'tools/rapier_consumer_contracts', 'research/rapier-backend-repair-001',
+              '.github/workflows/mechanical-consumer-candidate.yml',
               '.github/workflows/rapier-production-backend.yml', '.github/workflows/rapier-production-native.yml',
               '.github/workflows/rapier-production-application.yml', '.github/workflows/rapier-production-campaigns.yml')
     admission.require(not admission.git(ROOT, 'diff', '--name-only', 'HEAD', '--', *scopes), 'Uncommitted production qualification source')
+    untracked = admission.git(ROOT, 'ls-files', '--others', '--exclude-standard', '--', *scopes).splitlines()
+    untracked = [path for path in untracked if '/__pycache__/' not in path and not path.endswith('.pyc')]
+    admission.require(not untracked, 'Untracked production qualification source: ' + ', '.join(untracked))
     for relative in admission.git(ROOT, 'ls-files', '--', *scopes).splitlines():
         result['sha256'][relative] = admission.digest(ROOT / relative)
     result['tree'] = admission.git(ROOT, 'rev-parse', 'HEAD^{tree}')
@@ -158,7 +185,13 @@ def main():
         admission.require(remaining > 1, 'Application qualification wall budget exhausted')
         row = qualify.execute(label, command, out, min(600, remaining), marker, cwd=ROOT)
         if marker and row['status'] == 'pass':
-            try: row['terminal_report'] = qualify.terminal_report((out / (label+'.log')).read_text(errors='replace'), marker)
+            try:
+                log_text = (out / (label+'.log')).read_text(errors='replace')
+                row['terminal_report'] = qualify.terminal_report(log_text, marker)
+                if label == 'objectshard-material-populations':
+                    row['independent_readback'] = verify_object_shard_performance.verify(log_text, row['returncode'])
+                    if not row['independent_readback']['ok']:
+                        row.update(status='fail', terminal_error='Independent material population readback failed')
             except ValueError as error: row.update(status='fail', terminal_error=str(error))
             write(out / (label+'.process.json'), row)
         report['rows'].append(row); save()
