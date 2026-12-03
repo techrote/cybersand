@@ -173,7 +173,7 @@ accounts for the extra PowerShell input relative to predecessor 6571. Raw archiv
 identity is checked before canonical source comparison. This source-contract
 pass preserves the original failure and does not authorize runtime publication.
 
-The actual shipped Windows native comparison also completes all 12 ABBA processes
+The [actual shipped Windows native comparison](performance/final-source-581865/shipped-native-final-consumer/README.md) also completes all 12 ABBA processes
 and 294,912 raw work/phase rows, with exact control/candidate work and natural
 completion. Its host is AMD EPYC 9V45 with four logical processors. These are
 actual Windows botanical delivery observations; they do not replace the original

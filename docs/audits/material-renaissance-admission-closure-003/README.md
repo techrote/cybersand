@@ -17,6 +17,8 @@ At **12:46:35 UTC on 3 December 2026**, the principal campaign has 28 jobs: 22 s
 
 The [final 45-record register](final-qualification-register.json) preserves all 37 mandatory scopes: **34 passed, four failed, three incomplete, one invalid, one skipped and two unsupported**. Five mandatory blockers remain. All original rows and seven historical blockers are retained. The [bare 22-gate register](qualification/principal-execution-register-final.json) records 20 passed and two failed; its [original hosted archive](qualification/controller-581865/README.md) reproduces exactly with the unchanged frozen reducer. Review annotations are not publisher input or waivers.
 
+The final register independently reproduces in all three specialist reviews: [native/admission](performance/final-source-581865/admission-review/final-124635/README.md), [botanical science](science/final-source/principal-final-register-independent-review.json), and [delivery/provenance](independent-delivery-review/final-581865/final-register-delivery-peer-review.json). The [final integrity check](qualification/final-source-evidence-integrity.json) confirms the frozen input identities, unchanged historical register and all bound review files after integration.
+
 | Original mandatory identity | Original | Current disposition |
 | --- | --- | --- |
 | `botanical-original-costs` | Failed | Failed: only the two original fixed-8,192-cut guards remain adverse. All eighteen extent/family workloads complete within their budgets. |
