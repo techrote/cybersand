@@ -133,6 +133,7 @@ func camera_modes() -> void:
 	chord(KEY_K,true)
 	await process_frame
 	check(actions.palette.visible and actions.search.has_focus(),"Ctrl+K opens focused searchable production Commands")
+	await command_palette_framebuffers()
 	type_query(actions.palette,"fit world")
 	await process_frame
 	check(actions.search.text=="fit world" and actions._visible_ids==["camera.fit_world"],"typed query filters authoritative action catalogue: " + actions.search.text + " / " + str(actions._visible_ids))
@@ -180,6 +181,26 @@ func camera_modes() -> void:
 		ui._set_view(Vector2(100+index,100),Vector2i(480,270))
 	check(navigation.history.size()==navigation.HISTORY_LIMIT,"camera history is bounded after repeated distinct views")
 	reset_view()
+
+
+func command_palette_framebuffers() -> void:
+	if DisplayServer.get_name() == "headless": return
+	var folder := ""
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--wb-evidence="): folder = argument.trim_prefix("--wb-evidence=")
+	if folder.is_empty(): return
+	DirAccess.make_dir_recursive_absolute(folder)
+	await RenderingServer.frame_post_draw
+	# Native popup windows have their own framebuffer; retain it separately
+	# from the ordinary Workbench instead of claiming a composed desktop image.
+	for item: Dictionary in [
+			{"viewport":root,"file":"command-palette-workbench.png","caption":"Ordinary Workbench while Commands is open"},
+			{"viewport":ui.actions.palette,"file":"command-palette.png","caption":"Actual focused Workbench Commands window"}]:
+		var viewport: Viewport = item.viewport
+		if check(viewport.get_texture().get_image().save_png(folder.path_join(item.file)) == OK,
+				"actual command discovery framebuffer: " + item.file):
+			screenshots.append({"path":item.file,"caption":item.caption,
+				"native_tick":native_tick(),"rapier_tick":physical_tick()})
 
 
 func camera_preference_menu() -> void:
@@ -236,6 +257,7 @@ func camera_preference_menu() -> void:
 func finish() -> void:
 	var record := {"case":"WB-ERGONOMICS-NETGRAPH-002 commands/camera","checks":checks,"failures":failures,
 		"headless":DisplayServer.get_name()=="headless","windows":window_receipts,"navigation":navigation_receipts,"commands":command_receipts,
+		"screenshots":screenshots,
 		"canvas_pointer_events":canvas_pointer_events,"canvas_motion_events":canvas_motion_events}
 	var path := OS.get_environment("CYBERSAND_WB_COMMANDS_REPORT")
 	if not path.is_empty():
