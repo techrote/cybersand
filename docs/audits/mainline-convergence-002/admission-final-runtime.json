@@ -347,5 +347,76 @@
       }
     ],
     "scope": "Read actual committed view bytes, reconstructed exact canonical original bytes and SHA-256/size, and independently compared every bound map entry with all native plus non-GDScript original inputs. Actual LFS binary extraction is covered by the publication/package campaign rather than this metadata-only readback."
+  },
+  "full_application_negative_guard_witnesses": {
+    "run": 47020087562,
+    "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+    "scope": "Two independently inspected final-source full-application cases per OS, additional to the 22 focused runtime cases; aggregate full inventory remains a separate gate.",
+    "receipts": [
+      {
+        "os": "linux",
+        "shard": 23,
+        "job": 143963296494,
+        "markers": [
+          "LIQUID_LEVEL_PREPARATION: 493 assertions; 0 failures; completed={\"legacy_preservation\":true,\"mixed_workers\":true,\"normalization\":true,\"refusals_atomicity\":true,\"thermal_payload\":true,\"token_fences\":true}"
+        ],
+        "tested_source": true,
+        "artifact_log_markers": [
+          "SHA256 digest of uploaded artifact zip is dfc0a941dbea3b17afa720462e2ede3ef7c9929e9cc50062015b0f0a281cebf7",
+          "Artifact linux-godot-shard-23-47020087562-1.zip successfully finalized. Artifact ID 15680017284",
+          "Artifact linux-godot-shard-23-47020087562-1 has been successfully uploaded! Final size is 931915 bytes. Artifact ID is 15680017284"
+        ],
+        "run": 47020087562,
+        "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+      },
+      {
+        "os": "windows",
+        "shard": 28,
+        "job": 143961958555,
+        "markers": [
+          "LIQUID_PREPARED_HOST: 72 assertions; 0 failures\r"
+        ],
+        "tested_source": true,
+        "artifact_log_markers": [
+          "SHA256 digest of uploaded artifact zip is edc173c903c9034e308cb72deb64b1de2b3c63acebcadd8d9f6962cc91e08b91",
+          "Artifact windows-godot-headless-28-47020087562-1.zip successfully finalized. Artifact ID 15678859818",
+          "Artifact windows-godot-headless-28-47020087562-1 has been successfully uploaded! Final size is 1673998 bytes. Artifact ID is 15678859818"
+        ],
+        "run": 47020087562,
+        "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+      },
+      {
+        "os": "linux",
+        "shard": 30,
+        "job": 143963298374,
+        "markers": [
+          "LIQUID_PREPARED_HOST: 72 assertions; 0 failures"
+        ],
+        "tested_source": true,
+        "artifact_log_markers": [
+          "SHA256 digest of uploaded artifact zip is 82d3d3d97156d2362112fbbb12a3aaa9cc39344a0aeb88574f0ee08d7c9060b7",
+          "Artifact linux-godot-shard-30-47020087562-1.zip successfully finalized. Artifact ID 15680940355",
+          "Artifact linux-godot-shard-30-47020087562-1 has been successfully uploaded! Final size is 135401 bytes. Artifact ID is 15680940355"
+        ],
+        "run": 47020087562,
+        "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+      },
+      {
+        "os": "windows",
+        "shard": 25,
+        "job": 143961956918,
+        "markers": [
+          "LIQUID_LEVEL_PREPARATION: 493 assertions; 0 failures; completed={\"legacy_preservation\":true,\"mixed_workers\":true,\"normalization\":true,\"refusals_atomicity\":true,\"thermal_payload\":true,\"token_fences\":true}"
+        ],
+        "tested_source": true,
+        "artifact_log_markers": [
+          "SHA256 digest of uploaded artifact zip is cb54c0e73ca15fbe2f5d8718ce7dc2eb1aaaef7ec06080025ae2f74e133a3b9f",
+          "Artifact windows-godot-headless-25-47020087562-1.zip successfully finalized. Artifact ID 15680112629",
+          "Artifact windows-godot-headless-25-47020087562-1 has been successfully uploaded! Final size is 134478 bytes. Artifact ID is 15680112629"
+        ],
+        "run": 47020087562,
+        "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+      }
+    ]
   }
 }

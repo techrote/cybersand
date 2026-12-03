@@ -50,7 +50,12 @@ Successful prepared admissions execute the selected builder-specific one-pass ac
 
 This payload SHA-256 has a narrower domain than the full candidate physical-state identity. After candidate configuration and transient masks, unchanged generic facts capture still records complete actual native metadata and physical state. Retained-World fingerprinting and the final native commit guard remain separate. A payload match does not authorize a swap or establish full physical equivalence.
 
-Prepared diagnostics deliberately injects one refusal before the native commit boundary; that particular result is not evidence that the negative native commit guard ran. The complete application campaign separately includes `test_liquid_level_preparation` and `test_liquid_prepared_host`, which exercise actual intervening edits, revision/tick changes, replay/supersession and preservation of the retained World on refusal. Full native receipt/oracle qualification is also a separate gate.
+Prepared diagnostics deliberately injects one refusal before the native commit boundary; that particular result is not evidence that the negative native commit guard ran. Independent direct readback of the final-source [complete application campaign 47020087562](https://github.com/techrote/cybersand/actions/runs/47020087562) also confirms the two actual native commit witnesses on **both OSes**:
+
+- `test_liquid_level_preparation`: **493 assertions, zero failures**, all six sections true. Linux job143963296494 and Windows job143961956918. The actual native commit rejects intervening cell edits, execution-revision changes and a completed tick while preserving the retained snapshot; thermal payload, normalization, mixed workers, legacy preservation and token fences also complete.
+- `test_liquid_prepared_host`: **72 assertions, zero failures**. Linux job143963298374 and Windows job143961958555. Actual preparation, commit, discard, replay/supersession and intervening edited-World preservation complete.
+
+The adjacent JSON retains the four actual logs' result markers and produced artifact digests. These four receipts do not substitute for the aggregate full application inventory or full native receipt/oracle qualification.
 
 The final-source blob ledger confirms the selected capture, prepared builder, native World source/header and prepared adapter bytes. The production collector and owner remain unchanged. Eight-byte persistent cells, literal epochs, native material authority, existing receipt/save formats and the frozen 128 chunks / 4 ms terrain budget remain the integration requirements.
 
