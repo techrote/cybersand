@@ -1,0 +1,80 @@
+{
+  "actual_target_execution_repeated": false,
+  "archive_revalidation": {
+    "all_original_members_rehashed": true,
+    "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+    "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+    "payload_bytes": 3260552848,
+    "payload_files": 31363,
+    "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "status": "passed"
+  },
+  "artifact_id": 15680430930,
+  "disposition": "Draft/HOLD",
+  "inner_archive_filename": "CyberSand-Megaflora-Performance-001-Windows.zip",
+  "legacy_scene_ids": [
+    "megaflora-young-woodland",
+    "megaflora-forest-succession",
+    "megaflora-scrubland",
+    "megaflora-reed-marsh",
+    "megaflora-mangrove-bank",
+    "megaflora-kelp-forest",
+    "megaflora-fungal-cavern",
+    "megaflora-alien-garden",
+    "megaflora-burned-landscape",
+    "megaflora-recovering-landscape"
+  ],
+  "native_sha256": "0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc",
+  "original_run_attempt": 1,
+  "original_run_id": 47004333542,
+  "outer_archive": {
+    "bytes": 2187244905,
+    "full_original_zip_rehashed": true,
+    "sha256": "2560a8d9f1d6f424d98a794c302637fd26916491a04a4b3bc348d7dc11fbd4c7"
+  },
+  "outer_inventory": [
+    "CyberSand-Megaflora-Performance-001-Windows.zip",
+    "CyberSand-Megaflora-Performance-001-Windows.identity.json"
+  ],
+  "physical_owner_acceptance": false,
+  "producer_job_id": 143961756172,
+  "review_attempt": "1",
+  "review_run_id": "47027802282",
+  "review_source": "c6f2d447ffcde56a200f645df4b30f9b13ac8d71",
+  "runtime_publication_performed": false,
+  "save_reopen_scope": "Authored-start reconstruction and recorded edits; exact grown live-state or live Wave continuation is not qualified.",
+  "schema": "cybersand.material-convergence.owner-archive-byte-review.v1",
+  "scope": "Independent full outer/inner ZIP and complete payload hashing. Actual relocated and independent Windows execution remain separate mandatory gates.",
+  "sealed_identity": {
+    "archive_bytes": 2196277725,
+    "archive_revalidation": {
+      "all_original_members_rehashed": true,
+      "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+      "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+      "payload_bytes": 3260552848,
+      "payload_files": 31363,
+      "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "passed"
+    },
+    "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+    "disposition": "Draft/HOLD",
+    "execution_status": "RELOCATED_AND_INDEPENDENT_EXECUTION_PENDING",
+    "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+    "physical_owner_acceptance": false,
+    "runtime_publication_eligible": false,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  "shipped_launchers": {
+    "Collect performance diagnostics.cmd": "9971ec83bbea4aebdbcf5c984248fe3256b38449d8cb18ebdd3c342ca678b036",
+    "Compare native performance.cmd": "84e63d241218c507df4e4b5319af52a3d0841b3c630502e92c27e4dcfc903290",
+    "Exercise mature forest.cmd": "94367025c8201c3c9bf9ce127c1a87c62ee86e773beb436f08ba283f8997fc90",
+    "Open Workbench.cmd": "28a13cec32f4b76b24984ef3507471ef7d806c43990a721d8b072ca4c944f395",
+    "Verify performance package.cmd": "27346fa045a134eb79782af6ff8822c4b3a51f1678450dc144e745cdeb0b7370"
+  },
+  "sidecar_sha256": "43cadba7f3188436aad69098bb968995fc3c069e2469548fe0afc5c5154fc05b",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "status": "passed"
+}
