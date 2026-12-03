@@ -1,0 +1,125 @@
+---
+title: Mechanical consumer adapters
+status: Current
+document-kind: contract
+canonical-for: [mechanical-consumer-adapters]
+scope: Draft/HOLD value adapters for captured mechanical consumers, original vessel and flight laws, and finite supported actuation
+keywords: [Rapier, vehicles, vessel, aircraft, traction, actuator, native, generation]
+last-reviewed: 2026-12-03
+related-documents: [rapier-owned-physics-sessions.md]
+---
+
+# Mechanical consumer adapters
+
+**Current implementation in the mechanical convergence candidate; Draft/HOLD.**
+These components supply working consumer interfaces over the selected production
+owner. They do not migrate complete PixelBoats, PixelTanks or PixelFlyers
+applications and do not replace native material or structural authority.
+
+## Authoritative binding and delivery
+
+`mechanical_consumer_adapter.gd` binds one live authority, its verified semantic
+capture provider and the host's live `world_generation` / `roster_revision`
+provider. `sample()` checks the actual command status, capture and completed
+observation, and returns detached values with an adapter-local ticket. The
+configuration supplies authored COM, inertia, supported geometry and joints;
+these properties are never inferred from an observation's bounding size.
+
+`prepare(ticket, intents)` repeats the live capture before retaining a private
+command batch. `submit(ticket)` repeats the boundary check before invoking the
+sole owner's existing queue API. Editing returned observations, source intentions
+or the returned plan cannot mutate the retained batch. A new completed step,
+World/roster identity, property drift, pending owner command or retired binding
+refuses the old plan. Dynamic owners additionally require the actual
+`roster_revision` in their envelope. Static owners keep their existing schema.
+
+The adapter never calls a solver or native World operation. Its successful
+submission is queue acceptance; physical effect is established separately by the
+completed owner observation. `cancel()` cancels only unsubmitted adapter values.
+It cannot undo a queued owner command, a native material effect or a solver step.
+Consumer retirement releases only its own values and binding, not the host's
+mechanical resources or World. Host retirement remains independently owned.
+
+## Command coordinates and bounded work
+
+`mechanical_consumer_commands.gd` accepts central wrenches/impulses, explicit
+torque, sleep/wake and three point conventions. `point_force` / `point_impulse`
+use world points and world vectors. `local_force` / `local_impulse` rotate both
+the authored local point and local vector. `offset_force` / `offset_impulse`
+already carry world-axis offsets relative to body origin. The last convention
+preserves the original flight model's distributed output without subtracting
+COM twice. The backend accounts for COM. Zero-effect commands and unchanged
+sleep publications are omitted, so they consume no queue sequence and do not wake
+a sleeping body.
+
+Complete validation precedes any returned envelope. Capacity remains the owner's
+4,096 commands. Properties, geometry and joints use the existing bounded semantic
+schema. Static sleep is inapplicable in semantic reconstruction even when the
+selected backend's raw sleep field reports a fixed body inactive. Static bodies
+cannot be command targets; their external reactions are reported explicitly.
+
+## Existing vehicle laws
+
+The unchanged `pixelboat_controller.gd` and `pixelboat_profile.gd` are selected
+from #816 at `e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6`. The unchanged
+`pixelflyers/flight_model.gd` is selected from #861 at
+`e78ee70b03696f8a9e49b1afb11f7ac25b20463a`. Full application, native, weather,
+rendering, equipment and save histories are not imported with these pure laws.
+
+`mechanical_environmental_forces.gd` translates their actual outputs. Vessel
+thrust is applied at the authored propulsor; only the remaining steering/brace
+torque is added. Effective-weight changes are an explicit force difference from
+the configured backend gravity, with no change to native Water gravity or mass.
+Wetness still comes from the native host. The flight adapter preserves each
+post-cap force entry and adds only `control_torque`; adding `total_torque` would
+double its application-point moments. It verifies the supplied mass, inertia,
+COM and summed wrench against the captured body. Atmosphere time and cellular
+support/damage remain application/native inputs; this adapter owns no weather
+clock and substitutes no rigid-body damage model.
+
+The same file expresses #860's bounded virtual spring/friction contact law using
+one completed sample, at most 24 copied contacts and a supplied belt speed. Each
+contact is generation/step-bound. Dynamic support receives an equal and opposite
+impulse at the same world point, including its actual COM point velocity. Native
+terrain or fixed support produces an explicit external-reaction receipt. That
+receipt is not a material displacement command or a claim of reciprocal native
+momentum/energy. Native bearing suppression, ground frames, finite drivetrain
+state, cargo and excavation remain the host's obligations.
+
+## Supported finite actuation
+
+`mechanical_finite_actuator.gd` adapts the instantaneous work law from #858 and
+#885. Rotary actuation supports a free pair, a fixed reaction, or one passive,
+zero-softness pin connecting both authored COMs. Passive angular limits are
+allowed and measured independently. Off-COM pins, active backend motors, springs,
+multiple pins and additional endpoint constraints explicitly refuse this rotary
+law. No effective inertia for an arbitrary constrained assembly is guessed.
+
+The angular impulse respects both `torque_limit * segment_delta` and the
+conservative bound `abs(J * relative_omega) + inverse_inertia * J² / 2 <=
+power_limit * segment_delta`. The speed setting is a controller target/cutoff,
+not a hard post-step velocity bound. Contacts, passive limit impulses and the
+selected backend's angular integration cap remain separate effects. Low-rate
+free and COM-pin fixtures measure actual reciprocal angular momentum; that
+scoped result is not generalized to arbitrary machines or high-rate motion.
+
+An axial spring/tether supports unconstrained endpoints, including a fixed
+anchor, with authored attachment points, finite effort and power, optional
+tension-only behavior and explicit external reaction. The same conservative
+instantaneous work bound includes translational and rotational effective mass.
+No solver-cache serialization or native excavation-energy claim follows.
+
+## Qualification and remaining application work
+
+Three actual selected-engine suites cover live binding/force coordinates,
+original vessel/aerial output plus actual six-station ray support, and finite
+rotary/tether response. They measure physical velocity/torque response, explicit
+refusals, no replay, unchanged zero-effect sleep, passive pin limits and natural
+resource completion. The development evidence register retains original failed
+attempts and runtime/source-file identities separately from later passes.
+
+Complete donor application migration still requires actual native material
+ordering, flooding/cargo custody, airframe topology and fragment admission,
+finite track/controller state, supported reconstruction, Workbench integration,
+long-world/performance qualification and Windows owner evaluation. A passed
+mechanical specimen does not satisfy those separate consumer admission gates.
