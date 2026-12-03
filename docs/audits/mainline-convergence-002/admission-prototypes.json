@@ -22,6 +22,24 @@
     }
   },
   "disposition": "Both bulk prototypes excluded from primary capture-only candidate.",
+  "excluded_source_patch": {
+    "applies_cleanly": true,
+    "base_source": "40df42bf1159aad9da480195b61028597c60f153",
+    "base_tree": "fc9d3043c7424f7cdd9ed8dc4f0f0440152a7fc1",
+    "disposition": "UNSELECTED research only; not part of the primary native source and not production qualification.",
+    "path": "excluded-bulk-470b2399.patch",
+    "paths": [
+      "native/include/cybersand/world.hpp",
+      "native/src/world.cpp",
+      "native/include/cybersand/prepared_world.hpp",
+      "native/include/cybersand/liquid_run_receipt_native_capture.hpp",
+      "native/tests/test_liquid_run_receipt.cpp",
+      "native/tests/prepared_world_installation_reference.hpp"
+    ],
+    "reconstructs_target_native_paths": true,
+    "sha256": "8c41d0ac8ac8062f87a904cda33ed0dd54184a22ee6b60c22553de15bcd45f21",
+    "target_native_source": "470b2399d16759bdce58dbf87c2e6212a941b95e"
+  },
   "host": {
     "allowed_logical_cpus": 9,
     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",

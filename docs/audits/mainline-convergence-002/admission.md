@@ -54,8 +54,19 @@ retained digest guard.
 
 ## Isolated bulk investigation and selection
 
-The bulk implementation remains on the independently reviewable
-`mainline-specialist-b` research branch and is excluded from the primary delta.
+The bulk implementation is excluded from the primary native delta. Its local
+research commits are historical evidence labels, rather than required fetchable
+refs. The committed [reproduction patch](excluded-bulk-470b2399.patch) applies to
+published union `40df42bf1159aad9da480195b61028597c60f153` (tree
+`fc9d3043c7424f7cdd9ed8dc4f0f0440152a7fc1`). A clean temporary reconstruction
+passed `git apply --check`, and all six resulting native/source/test paths were
+byte-identical to the corrected prototype. Patch SHA-256:
+`8c41d0ac8ac8062f87a904cda33ed0dd54184a22ee6b60c22553de15bcd45f21`.
+
+The patch includes the tested one-pass capture and excluded bulk changes so the
+measured prototype can be reproduced without scratch-only commits. Apply it
+only to an isolated review checkout of that union; ordinary protected-source
+review and qualification remain required before a future production proposal.
 
 | Checkpoint | Actual disposition |
 |---|---|
@@ -105,7 +116,51 @@ complete physical owner measurements.
 
 ## Selected-source qualification
 
-Selected-source exactness, matched capture-only measurements, source-matched
-Linux/Windows extension builds, target-OS application inventory, MSVC and
-applicable sanitizer/32-bit gates remain to be attached to the final source
-checkpoint. No runtime publication or physical acceptance is claimed here.
+Implementation `0fc8029ba0b0b3def5fd0e0316d7cdba0761b2a6` passed **91 receipt
+assertions**, retaining the prior frozen receipt vectors and new adversarial
+capture guards. The test/harness used GCC 14 `-O0` and linked the original
+optimized `-O3` native core. Dependency-graph and SHA-256 comparisons verified
+all **50 transitive inputs** of the four benchmark core translation units
+against the union before those exact object bytes were reused. The selected
+optimization therefore does not replace the native live writer.
+
+The selected campaign used five short B-C-C-B cycles at one and six workers,
+two samples per fixture/process: **320 completed observations**, or 20 per
+arm/fixture/worker setting. Every initial state/physical hash and fixture count
+matched. First samples remain included; this process/allocation pattern differs
+from the seven-sample prototype campaign, so their timing magnitudes are not one
+matched series.
+
+| Fixture | Workers | Payload capture median, baseline → selected | Complete native builder median, baseline → selected |
+|---|---:|---:|---:|
+| Mixed2048 Current | 1 | 21.405 → 13.066 ms | 100.434 → 93.422 ms |
+| Mixed2048 Wave | 1 | 21.131 → 12.760 ms | 107.178 → 97.029 ms |
+| Wave512 | 1 | 2.432 → 1.903 ms | 17.661 → 16.417 ms |
+| Dense2048 Wave | 1 | 44.976 → 38.106 ms | 290.080 → 277.447 ms |
+| Mixed2048 Current | 6 | 21.305 → 12.735 ms | 102.890 → 92.114 ms |
+| Mixed2048 Wave | 6 | 20.720 → 13.944 ms | 101.928 → 104.691 ms |
+| Wave512 | 6 | 2.434 → 1.965 ms | 16.631 → 16.947 ms |
+| Dense2048 Wave | 6 | 44.588 → 38.208 ms | 293.188 → 292.705 ms |
+
+Payload capture improved in every observed fixture/worker group. Complete
+builder time was adverse for six-worker Mixed2048 Wave (+2.7%) and Wave512
+(+1.9%), while dense Wave was effectively unchanged. Unmodified installation
+phases also varied; no blanket end-to-end improvement is established. The
+[source-bound measurement record](admission-qualified.json) retains all phase
+p50/p95/p99/worst observations, exact native dependencies, object/executable
+hashes and raw-observation checksums.
+
+Fresh source-matched Linux/Windows extensions, complete native/application
+inventories, MSVC and applicable sanitizer/32-bit qualification, runtime custody,
+portable execution and physical owner acceptance remain separate principal
+gates. The targeted local receipt execution does not substitute for them.
+
+## Downstream interface
+
+The count-bound helper takes an immutable prepared setup and a healthy completed
+World boundary. It always scans actual stored cells. Retained or modified Worlds
+continue generic capture unless the prepared canonical count is independently
+proved applicable. Transient occupancy does not replace stored material or
+temperature identity. Derived botanical/physics state and epochs remain governed
+by the actual full physical fingerprint and existing final guard. The helper
+introduces no ISA dependency and retains portable SHA-256 dispatch/fallback.
