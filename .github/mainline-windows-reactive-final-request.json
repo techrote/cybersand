@@ -1,0 +1,14 @@
+{
+  "schema": "mainline-windows-reactive-replay-v1",
+  "expected_parent": "48fcbe50dcff329426bd7b998b6b4adf97308f65",
+  "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+  "control_run": 47020087562,
+  "control_artifact": 15678578426,
+  "archive_sha256": "cae7ba1ddf40763388676a3483ac61b663ed2c2eb0ef1b0058b596c5833066df",
+  "fixtures": [
+    "react_lava_water",
+    "react_blast"
+  ],
+  "pairs_per_fixture": 12,
+  "scope": "Same-host short native CPU comparisons using the exact final Windows executables."
+}
