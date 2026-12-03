@@ -1,0 +1,39 @@
+{
+  "schema": "cybersand.material-convergence.runtime-build-review.v1",
+  "status": "builds-authenticated",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD",
+  "runtimes": [
+    {
+      "platform": "windows",
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+      "native_sha256": "0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc",
+      "native_bytes": 7030272,
+      "native_inputs": 128,
+      "execution_inputs": 2907,
+      "run_id": "47004333542",
+      "run_attempt": "1",
+      "toolchain_sha256": "822b0a15acc8f0b9b2de329950aedd64cdd4d453a2919e40eec59a5530c453d0",
+      "toolchain_drift": false,
+      "custody_verified_against_frozen_checkout": true,
+      "toolchain": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\nLLD 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4) (compatible with GNU linkers)\naebfa9e9247fb77a5f2348d37f3047ef6b0699af5187dca57a58e85615106354  /home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.windows.template_debug.x86_64.a\n"
+    },
+    {
+      "platform": "linux",
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+      "native_sha256": "2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56",
+      "native_bytes": 5770104,
+      "native_inputs": 128,
+      "execution_inputs": 2907,
+      "run_id": "47004333542",
+      "run_attempt": "1",
+      "toolchain_sha256": "2b1bd368392c9fc676520fa1be428d6662261ea97526df121f732960d8d09331",
+      "toolchain_drift": false,
+      "custody_verified_against_frozen_checkout": true,
+      "toolchain": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nGNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\nbc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666  /home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.linux.template_debug.x86_64.a\n"
+    }
+  ]
+}

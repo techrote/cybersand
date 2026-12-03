@@ -1,0 +1,11 @@
+{
+  "id": 15672348330,
+  "name": "windows-legacy",
+  "size": 9632088,
+  "sha256": "e79a022968994d3085deb4f2f9ae280cd20dda451af1aace8975a810853bb173",
+  "members": 67,
+  "expanded_bytes": 12000880,
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "run_id": 47004333542,
+  "run_attempt": 1
+}
