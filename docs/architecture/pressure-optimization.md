@@ -352,3 +352,29 @@ configuration):
 
 The desktop Workbench exposes **Fast PF gas** (cadence 4, recheck 8) as a staged
 construction option; the adapter also accepts the three integers individually.
+
+### Experimental alternate solvers (PF renaissance B1/B2, 2026-12-03)
+
+Both are opt-in `WorldConfig` modes on the Draft/HOLD branch, outside the save
+format and marked in the physical hash domain. Neither is PressureFlow-exact.
+
+- **B1 `bulk_pressure_pockets`** runs the `wave_flow_v1` strip-parallel engine
+  on a gas-enabled PressureFlow Water policy (Wave admits the PF carrier only
+  in this mode). PressureFlow's uncached gas topology keeps trapped air; a
+  pocket's gauge is added to the head of the Water stack directly below it,
+  and cells Wave drains become vacuum. Wave's head response is limited to the
+  top `active_rows` of a stack, so deep pressure does not reach pockets.
+  Native-only (no Workbench switch).
+- **B2 `pressure_bulk_transport`** keeps PressureFlow's prepared head field
+  and gas topology and replaces only the per-cell Water kernel with
+  `world_pressure_bulk.inc`: a column task per chunk column (gravity settle,
+  then the incompressible overfill relay to the free surface) and a row task
+  per 16-row band (PF velocity update from an array stencil equal to
+  `pressure_lateral_gradient`, one momentum or surface-levelling proposal per
+  cell, left-first acceptance into visible then overfill capacity,
+  mass-weighted momentum). Mass moves only between two owned cells, so the
+  Water quantity is conserved exactly; the owner applies the population and
+  visible/overfill ledger shift, render dirt, activity, perimeter wakes and
+  head/gas invalidation. Worker-count deterministic. It omits diagonal falls,
+  coherence, Water-kernel reactions and flow mixing. Workbench switch:
+  **PF bulk**.

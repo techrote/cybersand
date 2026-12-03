@@ -33,6 +33,8 @@ documentation gates remain required.
 | `83dd1380f` | approximate, opt-in | G2 `pressure_gas_cadence` |
 | `9b4e75390` | approximate, opt-in | G3 `pressure_gas_atmosphere_cells`, G4 `pressure_gas_atmosphere_recheck` |
 | `c9a265a31` | wiring/tests | Workbench **Fast PF gas** (cadence 4, recheck 8), adapter options, native regression |
+| `8fded24c6` | experimental | B1 Wave engine + PressureFlow air pockets |
+| `f528e4190`, `8a20cf6dd` | experimental | B2 PressureFlow bulk transport, Workbench **PF bulk** |
 
 ## Method and identities
 
@@ -114,6 +116,54 @@ compartments (~241 k cells); stress-canvas keeps comparable live pocket gas
 while fewer transient splash bubbles become compartments (533 → 168–234). A
 smaller atmosphere threshold (G3) alone treats pockets above it as open air
 (stress-canvas pocket volume 9,979 → 7,756 cells at 2,048).
+
+## Alternate performance-first solvers (owner request, 2026-12-03)
+
+The owner asked for a fresh alternate implementation of the pressure system
+that prioritizes performance. Context measurement (6 workers, single runs):
+the existing bulk `wave_flow_v1` engine moves active Water 3–10× faster than
+the per-cell PressureFlow kernel (vessels 86 → 13 ms, dam break 18.7 → 1.9 ms).
+
+**B1 — Wave engine with PressureFlow air pockets** (`8fded24c6`). Works and is
+fast (my-canvas 2.0 ms, stress-canvas 18.4 ms, vessels 16.8 ms, sealed rooms
+8.6 ms with Fast PF gas) and keeps sealed pockets, but Wave responds to head
+only in the top 32 rows of a stack: a diving bell under a deep pool fills to
+9.4 k of 25.2 k cells exactly as plain Wave does (PressureFlow: 19.3 k with a
+compressed 5.9 k-cell pocket). Retained as a native-only experiment.
+
+**B2 — PressureFlow head field with bulk transport** (`f528e4190`,
+`8a20cf6dd`). PressureFlow's heads, lids, gas gauges and overfill relay drive
+a column/row strip-parallel conservative transport. Diving bell: 16.0 k cells
+with a kept 5.5 k-cell pocket (gas off: 21.1 k; PressureFlow 24.3 k). Final
+ABBA against exact PressureFlow in the same binary (n = 4, medians):
+
+| Workload | PressureFlow mean (p95) ms | B2 mean (p95) ms | Change |
+|---|---:|---:|---:|
+| Communicating vessels 2048×1024 | 86.27 (104.3) | 48.79 (56.2) | −43.4% |
+| Deep column 1024×8192 | 166.13 (232.2) | 65.54 (87.1) | −60.5% |
+| Dam break 2048×1024 | 21.12 (31.2) | 10.83 (14.6) | −48.7% |
+| Diving bell 512², gas on | 15.95 (19.0) | 8.82 (10.1) | −44.7% |
+| my-canvas + bodies + edits, gas on | 8.70 (9.93) | 6.02 (6.86) | −30.7% |
+| my-canvas, Fast PF gas | 3.98 (5.24) | 2.84 (3.64) | −28.6% |
+| Reservoir 1024² + bodies, Fast PF gas | 3.27 (7.78) | 2.17 (4.62) | −33.8% |
+| bench-canvas, gas off | 5.75 (6.79) | 5.50 (6.62) | −4.2% |
+| stress-canvas, gas off | 19.03 (22.72) | 20.64 (25.82) | +8.4% |
+| stress-canvas C2048, Fast PF gas | 20.84 (27.49) | 21.47 (27.37) | +3.0% |
+
+(The first five rows come from the `f528e4190` run; the row-major column pass
+in `8a20cf6dd` is hash-identical and re-measured vessels −42.6%, my-canvas
+−30.7%, stress rows as listed.) B2 wins wherever Water dominates; on
+stress-canvas, where Water is a small part of many materials, its separate
+barriers and setup cost slightly more than the per-cell kernel's share.
+
+B2 qualification: Water quantity conserved and ledger closed every tick,
+1/4/6-worker hash equality, restore continuity (after fixing a solve-set
+capacity defect that dropped neighbours in hash-map order), array stencil
+equal to `pressure_lateral_gradient` on every cell, refusals; native suite
+193/193; Godot pressure/Rapier/microscenario tests pass on DLL
+`947c4bd18eb373a70b715abacfc898efef0b4130eab09f16baf58f48cbce2ce7`.
+Not PressureFlow-exact: no diagonal falls, coherence countdown, Water-kernel
+reactions or flow mixing; physical owner evaluation is required.
 
 ## Optimization register
 
