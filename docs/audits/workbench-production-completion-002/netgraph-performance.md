@@ -239,3 +239,13 @@ The complete-checkout hosted documentation and provenance checks remain required
 for the optional branch. Only this report and its measurement JSON are intended
 for adoption into the cumulative Workbench audit; diagnostic code stays on its
 separate optional candidate.
+
+## Hosted isolated model follow-up
+
+[Run 47002734954](https://github.com/techrote/cybersand/actions/runs/47002734954)
+subsequently passed exact-source control/model fixtures on Linux (50 + 467
+checks) and Windows (50 + 466 checks), plus 52 Python tests on each. The
+[downloaded and independently replayed hosted evidence](netgraph-model-hosted-qualification.md)
+records the exact published source/tree, original artifact identities and all
+model-only paired timings. This follow-up preserves every original adverse
+result above and does not change the production performance HOLD.
