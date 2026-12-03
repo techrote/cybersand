@@ -1,9 +1,9 @@
 {
   "schema": "cybersand.material-convergence.publication-request.v1",
-  "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+  "mission": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
   "intent": "publish-qualified-cumulative-development-runtimes",
   "disposition": "Draft/HOLD",
   "physical_owner_acceptance": "PENDING",
-  "request_sequence": 1,
+  "request_sequence": 2,
   "publish_runtimes": true
 }
