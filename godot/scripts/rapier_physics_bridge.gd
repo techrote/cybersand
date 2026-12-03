@@ -15,6 +15,7 @@ const MAX_POSITIONAL_CORRECTION_AGE_TICKS: int = 1
 const HARD_SURFACE_FRICTION: float = 0.78
 const HARD_SURFACE_BOUNCE: float = 0.0
 const HARD_SURFACE_CHUNK_SIZE: int = 64
+const MAX_HARD_SURFACE_RECTANGLES: int = 32768
 
 var _space: RID
 var _bodies: Array[RigidBody2D] = []
@@ -40,6 +41,10 @@ var _installed_hard_surface_chunk_snapshot: PackedInt32Array = PackedInt32Array(
 var _pending_hard_surface_chunk_snapshot: PackedInt32Array = PackedInt32Array()
 var _pending_hard_surface_scan_cursor: int = 0
 var _pending_hard_surface_chunks: int = 0
+var _hard_surface_install_failure: String = ""
+var _terrain_unreleased: Array[Dictionary] = []
+var _terrain_lifetime: Dictionary = {"created_bodies": 0, "created_shapes": 0,
+	"released_bodies": 0, "released_shapes": 0, "release_failures": 0}
 
 var _initialized: bool = false
 var _sample_serial: int = 0
@@ -74,7 +79,11 @@ func initialize(
 	bodies: Array[RigidBody2D],
 	body_sizes: PackedVector2Array
 ) -> Error:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id():
+		return ERR_UNAUTHORIZED
 	if _initialized:
+		return ERR_ALREADY_IN_USE
+	if not _terrain_unreleased.is_empty():
 		return ERR_ALREADY_IN_USE
 	if not ClassDB.class_exists(EXPECTED_SERVER_CLASS):
 		return ERR_UNAVAILABLE
@@ -84,15 +93,21 @@ func initialize(
 		return ERR_INVALID_PARAMETER
 	if bodies.size() > CyberRigidBodyCoupling.MAX_BODIES:
 		return ERR_OUT_OF_MEMORY
+	_terrain_lifetime = {"created_bodies": 0, "created_shapes": 0,
+		"released_bodies": 0, "released_shapes": 0, "release_failures": 0}
 	var unique_bodies: Dictionary = {}
+	var initial_sleep: Array[bool] = []
 	for index: int in range(bodies.size()):
 		var candidate: RigidBody2D = bodies[index]
 		if not is_instance_valid(candidate) or not candidate.is_inside_tree() \
 			or not candidate.get_rid().is_valid() or unique_bodies.has(candidate.get_rid()) \
+			or PhysicsServer2D.body_get_space(candidate.get_rid()) != space \
 			or not body_sizes[index].is_finite() or body_sizes[index].x <= 0.0 or body_sizes[index].y <= 0.0 \
 			or not is_finite(candidate.mass) or candidate.mass <= 0.0:
 			return ERR_INVALID_DATA
 		unique_bodies[candidate.get_rid()] = true
+		initial_sleep.append(bool(PhysicsServer2D.body_get_state(
+			candidate.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING)))
 
 	_space = space
 	_bodies.assign(bodies)
@@ -146,13 +161,28 @@ func initialize(
 	# then publish authoritative physics-server state to the cellular worker.
 	PhysicsServer2D.space_set_active(_space, false)
 	_initialized = true
+	# Registering friction/CCD policy may wake a body as a backend side effect.
+	# Adapter acquisition is not a mechanical input: preserve the authoritative
+	# sleeping state sampled before any registration mutation. No hidden step is
+	# used to obtain this state, including after semantic reconstruction.
+	for body_index: int in range(_body_rids.size()):
+		if initial_sleep[body_index]:
+			PhysicsServer2D.body_set_state(_body_rids[body_index], PhysicsServer2D.BODY_STATE_SLEEPING, true)
 	refresh_all_states()
 	return OK
 
 
 func shutdown() -> void:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id():
+		return
 	if _initialized and _space.is_valid():
 		PhysicsServer2D.space_set_active(_space, true)
+	# Retry older refusals independently. New refusals remain accounted for and
+	# retryable after clear_state(); one failure never skips an unrelated RID.
+	var retry: Array[Dictionary] = _terrain_unreleased
+	_terrain_unreleased = []
+	for item: Dictionary in retry:
+		_retire_terrain_resource(item.rid, item.kind)
 	_destroy_hard_surface_collider()
 	clear_state()
 
@@ -309,9 +339,13 @@ func rebuild_hard_surface_colliders_from_rectangles(
 		not _initialized
 		or not _hard_surface_body.is_valid()
 		or packed_rectangles.size() % 4 != 0
+		or packed_rectangles.size() / 4 > MAX_HARD_SURFACE_RECTANGLES
 	):
 		return 0
 	var build_start_usec: int = Time.get_ticks_usec()
+	if not _valid_terrain_rectangles(packed_rectangles):
+		_hard_surface_install_failure = "invalid_rectangles"
+		return -1
 	var rectangles: Array[Rect2i] = []
 	rectangles.resize(packed_rectangles.size() / 4)
 	for rectangle_index: int in range(rectangles.size()):
@@ -338,11 +372,15 @@ func rebuild_hard_surface_colliders_from_rectangles_chunked(
 	if (
 		not _initialized
 		or packed_rectangles.size() % 4 != 0
+		or packed_rectangles.size() / 4 > MAX_HARD_SURFACE_RECTANGLES
 		or world_width <= 0
 		or world_height <= 0
 		or chunk_size <= 0
 	):
 		return 0
+	if not _valid_terrain_rectangles(packed_rectangles):
+		_hard_surface_install_failure = "invalid_rectangles"
+		return -1
 	var build_start_usec: int = Time.get_ticks_usec()
 	var chunk_columns: int = ceili(float(world_width) / float(chunk_size))
 	var chunk_rows: int = ceili(float(world_height) / float(chunk_size))
@@ -396,14 +434,22 @@ func rebuild_hard_surface_colliders_from_rectangles_chunked(
 				]))
 				next_chunk_rectangles[chunk_index] = chunk_data
 
-	_ensure_hard_surface_chunk_bodies(chunk_count)
+	var clipped_rectangle_count: int = 0
+	for chunk_rectangles: PackedInt32Array in next_chunk_rectangles:
+		clipped_rectangle_count += chunk_rectangles.size() / 4
+	if clipped_rectangle_count > MAX_HARD_SURFACE_RECTANGLES:
+		_hard_surface_install_failure = "rectangle_capacity"
+		return -1
+	if not _ensure_hard_surface_chunk_bodies(chunk_count):
+		return -1
 	_clear_full_hard_surface_shapes()
 	for chunk_index: int in range(chunk_count):
 		var next_rectangles: PackedInt32Array = next_chunk_rectangles[chunk_index]
 		var previous_rectangles: PackedInt32Array = _hard_surface_chunk_rectangles[chunk_index]
 		if next_rectangles == previous_rectangles:
 			continue
-		_replace_hard_surface_chunk_shapes(chunk_index, next_rectangles)
+		if not _replace_hard_surface_chunk_shapes(chunk_index, next_rectangles):
+			return -1
 		_hard_surface_chunk_rectangles[chunk_index] = next_rectangles
 
 	_hard_surface_shape_count = 0
@@ -412,6 +458,7 @@ func rebuild_hard_surface_colliders_from_rectangles_chunked(
 	_last_hard_surface_build_time_ms = (
 		float(Time.get_ticks_usec() - build_start_usec) / 1000.0
 	)
+	_hard_surface_install_failure = ""
 	return _hard_surface_shape_count
 
 
@@ -424,6 +471,8 @@ func queue_hard_surface_chunk_snapshot(packed_chunks: PackedInt32Array) -> bool:
 	var chunk_count: int = packed_chunks[0]
 	var header_size: int = chunk_count + 2
 	if chunk_count <= 0 or header_size > packed_chunks.size():
+		return false
+	if (packed_chunks.size() - header_size) / 4 > MAX_HARD_SURFACE_RECTANGLES:
 		return false
 	var previous_offset: int = packed_chunks[1]
 	if previous_offset != header_size:
@@ -438,6 +487,8 @@ func queue_hard_surface_chunk_snapshot(packed_chunks: PackedInt32Array) -> bool:
 			return false
 		previous_offset = next_offset
 	if previous_offset != packed_chunks.size():
+		return false
+	if not _valid_terrain_rectangles(packed_chunks.slice(header_size)):
 		return false
 
 	# A repeated immutable publication does not restart a partly completed scan.
@@ -470,7 +521,6 @@ func process_hard_surface_collider_budget(
 	var chunk_count: int = _pending_hard_surface_chunk_snapshot[0]
 	var processed: int = 0
 	var rebuilt: int = 0
-	_clear_full_hard_surface_shapes()
 	# Only replaced chunks consume the chunk budget; an unchanged chunk costs a
 	# slice comparison. The cooperative deadline is checked after each chunk;
 	# one indivisible server update or host preemption can exceed it.
@@ -481,7 +531,8 @@ func process_hard_surface_collider_budget(
 		var next_rectangles: PackedInt32Array = (
 			_pending_hard_surface_chunk_snapshot.slice(rectangle_start, rectangle_end)
 		)
-		_ensure_hard_surface_chunk_bodies(chunk_index + 1)
+		if not _ensure_hard_surface_chunk_bodies(chunk_index + 1):
+			break
 		var previous_rectangles: PackedInt32Array = (
 			_hard_surface_chunk_rectangles[chunk_index]
 		)
@@ -489,13 +540,17 @@ func process_hard_surface_collider_budget(
 			var previous_shape_count: int = (
 				_hard_surface_chunk_shape_rids[chunk_index] as Array
 			).size()
-			_replace_hard_surface_chunk_shapes(chunk_index, next_rectangles)
+			if not _replace_hard_surface_chunk_shapes(chunk_index, next_rectangles):
+				break
 			_hard_surface_chunk_rectangles[chunk_index] = next_rectangles
 			_hard_surface_shape_count += (
 				next_rectangles.size() / 4 - previous_shape_count
 			)
 			rebuilt += 1
 
+		var old_full_count: int = _hard_surface_shape_rids.size()
+		_clear_full_hard_surface_shapes()
+		_hard_surface_shape_count -= old_full_count
 		_pending_hard_surface_scan_cursor = (chunk_index + 1) % chunk_count
 		_pending_hard_surface_chunks -= 1
 		processed += 1
@@ -509,8 +564,10 @@ func process_hard_surface_collider_budget(
 		float(Time.get_ticks_usec() - start_usec) / 1000.0
 	)
 	if _pending_hard_surface_chunks <= 0:
+		_clear_full_hard_surface_shapes()
 		_installed_hard_surface_chunk_snapshot = _pending_hard_surface_chunk_snapshot
 		_pending_hard_surface_chunk_snapshot = PackedInt32Array()
+		_hard_surface_install_failure = ""
 	return processed
 
 
@@ -518,10 +575,56 @@ func pending_hard_surface_chunks() -> int:
 	return _pending_hard_surface_chunks
 
 
+func hard_surface_install_failure() -> String:
+	return _hard_surface_install_failure
+
+
+func terrain_resource_accounting() -> Dictionary:
+	var result: Dictionary = _terrain_lifetime.duplicate(true)
+	var pending: Array[Dictionary] = []
+	for item: Dictionary in _terrain_unreleased:
+		pending.append({"rid_id": (item.rid as RID).get_id(), "kind": item.kind})
+	result["unreleased"] = pending
+	result["registered_bodies"] = int(_hard_surface_body.is_valid()) + _hard_surface_chunk_bodies.size()
+	result["registered_shapes"] = _hard_surface_shape_rids.size()
+	for shapes: Array in _hard_surface_chunk_shape_rids:
+		result.registered_shapes += shapes.size()
+	result["scope"] = "adapter allocation/release calls; backend memory reclamation requires external evidence"
+	return result
+
+
+func _retire_terrain_resource(rid: RID, kind: String) -> void:
+	if not rid.is_valid():
+		return
+	if _release_terrain_resource(rid, kind):
+		var key: String = "released_bodies" if kind == "body" else "released_shapes"
+		_terrain_lifetime[key] = int(_terrain_lifetime[key]) + 1
+	else:
+		_terrain_lifetime.release_failures += 1
+		_terrain_unreleased.append({"rid": rid, "kind": kind})
+
+
+func _release_terrain_resource(rid: RID, _kind: String) -> bool:
+	# The engine API is void; success means the release call completed. Keeping
+	# this one-resource operation separate permits deterministic refusal tests.
+	PhysicsServer2D.free_rid(rid)
+	return true
+
+
+func _valid_terrain_rectangles(rectangles: PackedInt32Array) -> bool:
+	if rectangles.size() % 4 != 0:
+		return false
+	for offset: int in range(0, rectangles.size(), 4):
+		if rectangles[offset + 2] <= 0 or rectangles[offset + 3] <= 0:
+			return false
+	return true
+
+
 func _create_hard_surface_body() -> RID:
 	var body: RID = PhysicsServer2D.body_create()
 	if not body.is_valid():
 		return RID()
+	_terrain_lifetime.created_bodies += 1
 	PhysicsServer2D.body_set_mode(body, PhysicsServer2D.BODY_MODE_STATIC)
 	PhysicsServer2D.body_set_param(
 		body,
@@ -539,21 +642,27 @@ func _create_hard_surface_body() -> RID:
 	return body
 
 
-func _ensure_hard_surface_chunk_bodies(chunk_count: int) -> void:
+func _ensure_hard_surface_chunk_bodies(chunk_count: int) -> bool:
 	while _hard_surface_chunk_bodies.size() < chunk_count:
-		_hard_surface_chunk_bodies.append(_create_hard_surface_body())
+		var body: RID = _create_hard_surface_body()
+		if not body.is_valid():
+			_hard_surface_install_failure = "body_allocation"
+			return false
+		_hard_surface_chunk_bodies.append(body)
 		_hard_surface_chunk_shape_rids.append([])
 		_hard_surface_chunk_body_shape_rids.append([])
 		_hard_surface_chunk_rectangles.append(PackedInt32Array())
+	return true
 
 
 func _replace_hard_surface_chunk_shapes(
 	chunk_index: int,
 	packed_rectangles: PackedInt32Array
-) -> void:
+) -> bool:
 	var body: RID = _hard_surface_chunk_bodies[chunk_index]
 	if not body.is_valid():
-		return
+		_hard_surface_install_failure = "retired_terrain_body"
+		return false
 	var previous_rectangles: PackedInt32Array = _hard_surface_chunk_rectangles[chunk_index]
 	var previous_shapes: Array = _hard_surface_chunk_shape_rids[chunk_index]
 	var previous_body_shapes: Array = _hard_surface_chunk_body_shape_rids[chunk_index]
@@ -583,19 +692,37 @@ func _replace_hard_surface_chunk_shapes(
 			next_shapes[rectangle_index] = shape_rid
 			retained[shape_rid] = true
 
+	# Allocate the complete changed part before detaching any previous shape.
+	# A refused allocation leaves the old geometry and pending packet intact.
+	var staged: Array[RID] = []
+	for rectangle_index: int in range(next_shapes.size()):
+		if next_shapes[rectangle_index].is_valid():
+			continue
+		var offset: int = rectangle_index * 4
+		var rectangle := Rect2i(packed_rectangles[offset], packed_rectangles[offset + 1],
+			packed_rectangles[offset + 2], packed_rectangles[offset + 3])
+		var shape: RID = _create_hard_surface_shape(rectangle)
+		if not shape.is_valid():
+			for allocated: RID in staged:
+				_retire_terrain_resource(allocated, "shape")
+			_hard_surface_install_failure = "shape_allocation"
+			return false
+		staged.append(shape)
+		next_shapes[rectangle_index] = shape
+
 	# Remove in actual server-index order, back to front. The surviving shapes
 	# remain attached at their exact old transforms; new rectangles are appended.
 	for shape_index: int in range(previous_body_shapes.size() - 1, -1, -1):
 		var shape_rid: RID = previous_body_shapes[shape_index]
 		if not retained.has(shape_rid):
 			PhysicsServer2D.body_remove_shape(body, shape_index)
-			PhysicsServer2D.free_rid(shape_rid)
+			_retire_terrain_resource(shape_rid, "shape")
 	var next_body_shapes: Array[RID] = []
 	for shape_rid: RID in previous_body_shapes:
 		if retained.has(shape_rid):
 			next_body_shapes.append(shape_rid)
 	for rectangle_index: int in range(packed_rectangles.size() / 4):
-		if next_shapes[rectangle_index].is_valid():
+		if retained.has(next_shapes[rectangle_index]):
 			continue
 		var offset: int = rectangle_index * 4
 		var rectangle: Rect2i = Rect2i(
@@ -604,31 +731,50 @@ func _replace_hard_surface_chunk_shapes(
 			packed_rectangles[offset + 2],
 			packed_rectangles[offset + 3]
 		)
-		var shape_rid: RID = PhysicsServer2D.rectangle_shape_create()
-		PhysicsServer2D.shape_set_data(shape_rid, Vector2(rectangle.size) * 0.5)
+		var shape_rid: RID = next_shapes[rectangle_index]
 		var center: Vector2 = Vector2(rectangle.position) + Vector2(rectangle.size) * 0.5
 		PhysicsServer2D.body_add_shape(body, shape_rid, Transform2D(0.0, center))
 		next_shapes[rectangle_index] = shape_rid
 		next_body_shapes.append(shape_rid)
 	_hard_surface_chunk_shape_rids[chunk_index] = next_shapes
 	_hard_surface_chunk_body_shape_rids[chunk_index] = next_body_shapes
+	return true
+
+
+func _create_hard_surface_shape(rectangle: Rect2i) -> RID:
+	var shape: RID = PhysicsServer2D.rectangle_shape_create()
+	if shape.is_valid():
+		_terrain_lifetime.created_shapes += 1
+		PhysicsServer2D.shape_set_data(shape, Vector2(rectangle.size) * 0.5)
+	return shape
 
 
 func _replace_hard_surface_colliders(
 	rectangles: Array[Rect2i],
 	build_start_usec: int
 ) -> int:
-	_destroy_chunk_hard_surface_colliders()
-	_clear_full_hard_surface_shapes()
-
+	if rectangles.size() > MAX_HARD_SURFACE_RECTANGLES:
+		_hard_surface_install_failure = "rectangle_capacity"
+		return -1
+	var staged: Array[RID] = []
+	var admitted_rectangles: Array[Rect2i] = []
 	for rectangle: Rect2i in rectangles:
 		if rectangle.size.x <= 0 or rectangle.size.y <= 0:
 			continue
-		var shape_rid: RID = PhysicsServer2D.rectangle_shape_create()
-		PhysicsServer2D.shape_set_data(
-			shape_rid,
-			Vector2(rectangle.size) * 0.5
-		)
+		var shape: RID = _create_hard_surface_shape(rectangle)
+		if not shape.is_valid():
+			for allocated: RID in staged:
+				_retire_terrain_resource(allocated, "shape")
+			_hard_surface_install_failure = "shape_allocation"
+			return -1
+		staged.append(shape)
+		admitted_rectangles.append(rectangle)
+	_destroy_chunk_hard_surface_colliders()
+	_clear_full_hard_surface_shapes()
+
+	for index: int in range(staged.size()):
+		var rectangle: Rect2i = admitted_rectangles[index]
+		var shape_rid: RID = staged[index]
 		var center: Vector2 = (
 			Vector2(rectangle.position) + Vector2(rectangle.size) * 0.5
 		)
@@ -642,6 +788,7 @@ func _replace_hard_surface_colliders(
 	_last_hard_surface_build_time_ms = (
 		float(Time.get_ticks_usec() - build_start_usec) / 1000.0
 	)
+	_hard_surface_install_failure = ""
 	return _hard_surface_shape_count
 
 
@@ -701,7 +848,7 @@ func _destroy_hard_surface_collider() -> void:
 	_destroy_chunk_hard_surface_colliders()
 	_clear_full_hard_surface_shapes()
 	if _hard_surface_body.is_valid():
-		PhysicsServer2D.free_rid(_hard_surface_body)
+		_retire_terrain_resource(_hard_surface_body, "body")
 	_hard_surface_body = RID()
 	_hard_surface_shape_count = 0
 
@@ -711,7 +858,7 @@ func _clear_full_hard_surface_shapes() -> void:
 		PhysicsServer2D.body_clear_shapes(_hard_surface_body)
 	for shape_rid: RID in _hard_surface_shape_rids:
 		if shape_rid.is_valid():
-			PhysicsServer2D.free_rid(shape_rid)
+			_retire_terrain_resource(shape_rid, "shape")
 	_hard_surface_shape_rids.clear()
 
 
@@ -723,9 +870,9 @@ func _destroy_chunk_hard_surface_colliders() -> void:
 		var shapes: Array = _hard_surface_chunk_shape_rids[chunk_index]
 		for shape_rid: RID in shapes:
 			if shape_rid.is_valid():
-				PhysicsServer2D.free_rid(shape_rid)
+				_retire_terrain_resource(shape_rid, "shape")
 		if body.is_valid():
-			PhysicsServer2D.free_rid(body)
+			_retire_terrain_resource(body, "body")
 	_hard_surface_chunk_bodies.clear()
 	_hard_surface_chunk_shape_rids.clear()
 	_hard_surface_chunk_body_shape_rids.clear()
@@ -747,12 +894,21 @@ func step() -> void:
 	# Rapier exposes an active-body batch path, avoiding stale scene-node caches
 	# and preparing the bridge for a larger dynamic-body count.
 	var active_body_rids: Array = ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_get_active_bodies", _space)
+	_last_active_body_count = active_body_rids.size()
+	_refresh_active_transforms(active_body_rids)
+
+	var flush_start_usec: int = Time.get_ticks_usec()
+	ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_flush_queries", _space)
+	_last_flush_time_ms = float(Time.get_ticks_usec() - flush_start_usec) / 1000.0
+	refresh_dynamic_states()
+
+
+func _refresh_active_transforms(active_body_rids: Array) -> void:
 	var active_transforms: Array = ClassDB.class_call_static(
 		EXPECTED_SERVER_CLASS, &"space_get_bodies_transform",
 		_space,
 		active_body_rids
 	)
-	_last_active_body_count = active_body_rids.size()
 	var active_count: int = mini(active_body_rids.size(), active_transforms.size())
 	for active_index: int in range(active_count):
 		var body_rid: RID = active_body_rids[active_index]
@@ -760,11 +916,6 @@ func step() -> void:
 			continue
 		var body_index: int = int(_body_index_by_rid[body_rid])
 		_transforms[body_index] = active_transforms[active_index]
-
-	var flush_start_usec: int = Time.get_ticks_usec()
-	ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_flush_queries", _space)
-	_last_flush_time_ms = float(Time.get_ticks_usec() - flush_start_usec) / 1000.0
-	refresh_dynamic_states()
 
 
 func pack_body_states() -> PackedFloat32Array:
@@ -969,6 +1120,11 @@ func refresh_dynamic_states() -> void:
 		return
 	for body_index: int in range(_body_rids.size()):
 		var body_rid: RID = _body_rids[body_index]
+		# Completed observations report server authority, not the RigidBody2D
+		# property's creation-time cache. Mass can change before this step or in
+		# its query-flush callbacks, including on a sleeping body.
+		_body_masses[body_index] = float(PhysicsServer2D.body_get_param(
+			body_rid, PhysicsServer2D.BODY_PARAM_MASS))
 		_linear_velocities[body_index] = PhysicsServer2D.body_get_state(
 			body_rid,
 			PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY
@@ -1011,3 +1167,4 @@ func clear_state() -> void:
 	_pending_hard_surface_scan_cursor = 0
 	_pending_hard_surface_chunks = 0
 	_hard_surface_shape_count = 0
+	_hard_surface_install_failure = ""

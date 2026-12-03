@@ -1,0 +1,296 @@
+{
+  "schema": "rapier-production-hosted-evidence/v1",
+  "rows": [
+    {
+      "schema": "rapier-hosted-archive-audit/v1",
+      "ok": true,
+      "created_utc": "2026-12-02T07:49:48.697141+00:00",
+      "archive_bytes": 20669161,
+      "archive_sha256": "7399b712122a660a180cfd6391ee7c1a237731b426b9b98619c194fe805d2ee1",
+      "run_id": 46833415254,
+      "artifact_id": 15581453024,
+      "expected_source": "a8949036c4b51ac131f2e2d3f70a411a0a329fa9",
+      "platform": "linux",
+      "auditor_source": "bbf64522b233848b8316f1024962071bfec327f3",
+      "auditor_sha256": "41aed39890b1a3d051ee752d7cac12d5678753c440324c681dbeb29e1eaf0f84",
+      "checks": [
+        "Archive CRC, source/tree, build lock, patches, runtime, compiler and build gates",
+        "Recomputed 162 original and 128 supplemental observations from source-matched raw stdout",
+        "Twelve exact core lifetimes and six retained-owner negative controls"
+      ],
+      "limits": [
+        "Archive inspection is not a fresh Windows or Linux engine execution.",
+        "Core geometry lifetime evidence is not an addon RSS reclamation verdict.",
+        "This earlier artifact records a core executable digest but does not archive the executable itself."
+      ],
+      "members": 600,
+      "manifest_sha256": "ab2e35827b204b3362bc84dfcdf5d3e105c0fb07ff782f001a9b322838a6dc01",
+      "tree": "cda61b63ed825a6e509a767369eaebf872ee3eb7",
+      "runtime_sha256": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "original-162": {
+        "rows": 162,
+        "required_pass": 162,
+        "exploratory_pass": 0,
+        "exploratory_fail": 0,
+        "campaign_sha256": "6c6512244ab580bfa0b524b0e4fdb8f1d6c462271d8c156a9599f7fbe9bad6a4"
+      },
+      "production-supplement": {
+        "rows": 128,
+        "required_pass": 108,
+        "exploratory_pass": 16,
+        "exploratory_fail": 4,
+        "campaign_sha256": "ce00ce1efc4587d36f6b8bebc55cd2732a972860aef333f067eab4c8660e8865"
+      },
+      "core_lifetime_executable_archived": false,
+      "audit_filename": "hosted-linux-audit-a894.json",
+      "audit_sha256": "17f434a0a9a4bd692ca26f391e7cf560b0afdb046fc41c3fadd466c797f86e2e"
+    },
+    {
+      "schema": "rapier-hosted-archive-audit/v1",
+      "ok": false,
+      "created_utc": "2026-12-02T07:49:48.694033+00:00",
+      "archive_bytes": 12059187,
+      "archive_sha256": "535164504a67ae7d270f5e2ecf6a39cf2dc2443785b8c62e7d7e43cdde60d86b",
+      "run_id": 46833415254,
+      "artifact_id": 15581758004,
+      "expected_source": "a8949036c4b51ac131f2e2d3f70a411a0a329fa9",
+      "platform": "windows",
+      "auditor_source": "bbf64522b233848b8316f1024962071bfec327f3",
+      "auditor_sha256": "41aed39890b1a3d051ee752d7cac12d5678753c440324c681dbeb29e1eaf0f84",
+      "checks": [
+        "Archive CRC, source/tree, build lock, patches, runtime, compiler and build gates",
+        "Recomputed 162 original and 128 supplemental observations from source-matched raw stdout"
+      ],
+      "limits": [
+        "Archive inspection is not a fresh Windows or Linux engine execution.",
+        "Core geometry lifetime evidence is not an addon RSS reclamation verdict."
+      ],
+      "members": 599,
+      "manifest_sha256": "811d108b4e2ab53b8cd48a7d5c9c53047de0b07c1d0fe6e9ac2a7c2b086468c9",
+      "tree": "cda61b63ed825a6e509a767369eaebf872ee3eb7",
+      "runtime_sha256": "b43b7c3308f4628ddaedd65b5916968bddf47e15625930b973660f0af3f2c920",
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "original-162": {
+        "rows": 162,
+        "required_pass": 162,
+        "exploratory_pass": 0,
+        "exploratory_fail": 0,
+        "campaign_sha256": "81bb622022bfb0d2f2f6cfc8ddb8a4c798e9e35bef8e21326f7e63573cf54ef7"
+      },
+      "production-supplement": {
+        "rows": 128,
+        "required_pass": 108,
+        "exploratory_pass": 16,
+        "exploratory_fail": 4,
+        "campaign_sha256": "6641cdd43df5cee2bf410fb3cecdf6dcf5036c501ad78a172efd46f1f2cda85e"
+      },
+      "error": "ValueError: Lifetime witness was not successfully executed: ValueError: Uncommitted lifetime apparatus: core_lifetime_probe.rs",
+      "audit_filename": "hosted-windows-audit-a894.json",
+      "audit_sha256": "f5878fde0d3821a8ba4c5a4a2e70d8ab11419644db7fe400720efb8fb678b3ad"
+    },
+    {
+      "schema": "rapier-hosted-archive-audit/v1",
+      "ok": false,
+      "created_utc": "2026-12-02T07:53:19.183439+00:00",
+      "archive_bytes": 20669161,
+      "archive_sha256": "7399b712122a660a180cfd6391ee7c1a237731b426b9b98619c194fe805d2ee1",
+      "run_id": 46833415254,
+      "artifact_id": 15581453024,
+      "expected_source": "a8949036c4b51ac131f2e2d3f70a411a0a329fa9",
+      "platform": "linux",
+      "auditor_source": "001a0de23823191935e61304e92da3717d46ded0",
+      "auditor_sha256": "41aed39890b1a3d051ee752d7cac12d5678753c440324c681dbeb29e1eaf0f84",
+      "checks": [],
+      "limits": [
+        "Archive inspection is not a fresh Windows or Linux engine execution.",
+        "Core geometry lifetime evidence is not an addon RSS reclamation verdict."
+      ],
+      "error": "ValueError: Archive SHA256 differs from pinned artifact digest",
+      "audit_filename": "hosted-audit-wrong-hash-control.json",
+      "audit_sha256": "6e71da266ef309c03052a802eed9337f8db6000b5488a0fad4e6b128d1810de1"
+    },
+    {
+      "schema": "rapier-hosted-archive-audit/v1",
+      "ok": true,
+      "created_utc": "2026-12-02T08:19:37.764476+00:00",
+      "archive_bytes": 24324804,
+      "archive_sha256": "91c79f0446963f03e181415a84d93a37569c44dc047ae41d1f6cd1c9bfca4f75",
+      "run_id": 46837920524,
+      "artifact_id": 15582943371,
+      "expected_source": "5543d7208e9f0b3c741facaae33416a2820ba317",
+      "platform": "linux",
+      "auditor_source": "fec25a2eebdfe963c3e8faad3948de75d0f3fafb",
+      "auditor_sha256": "41aed39890b1a3d051ee752d7cac12d5678753c440324c681dbeb29e1eaf0f84",
+      "checks": [
+        "Archive CRC, source/tree, build lock, patches, runtime, compiler and build gates",
+        "Recomputed 162 original and 128 supplemental observations from source-matched raw stdout",
+        "Twelve exact core lifetimes and six retained-owner negative controls"
+      ],
+      "limits": [
+        "Archive inspection is not a fresh Windows or Linux engine execution.",
+        "Core geometry lifetime evidence is not an addon RSS reclamation verdict."
+      ],
+      "members": 603,
+      "manifest_sha256": "2aa58ae6ecc1f90c969b7d75557e0aadcffb5674ed84a8e2ef06542e0b82dedc",
+      "tree": "73c008dca695be936bd95078a291c3af3bafc2b6",
+      "runtime_sha256": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "original-162": {
+        "rows": 162,
+        "required_pass": 162,
+        "exploratory_pass": 0,
+        "exploratory_fail": 0,
+        "campaign_sha256": "838862beae3fe5c8c1ca459bc028bf207a01d81d6e08e06026bd2672d955b874"
+      },
+      "production-supplement": {
+        "rows": 128,
+        "required_pass": 108,
+        "exploratory_pass": 16,
+        "exploratory_fail": 4,
+        "campaign_sha256": "5088db36c8331b02dc1a3c33a360fef7e1b95c21b849c2ef9f6b3a5681f24a23"
+      },
+      "core_lifetime_executable_archived": true,
+      "audit_filename": "hosted-linux-audit-5543.json",
+      "audit_sha256": "569504b8e62e98ac1dea38f424e175d1ccc39a0d67ffb6d8aa04dc25a030926e"
+    },
+    {
+      "schema": "rapier-hosted-archive-audit/v1",
+      "ok": true,
+      "created_utc": "2026-12-02T08:19:37.758906+00:00",
+      "archive_bytes": 12769046,
+      "archive_sha256": "043c588bfe24bca8afaa899a5b97682e21102206229098bfc87c9e9610e439cd",
+      "run_id": 46837920524,
+      "artifact_id": 15583787673,
+      "expected_source": "5543d7208e9f0b3c741facaae33416a2820ba317",
+      "platform": "windows",
+      "auditor_source": "fec25a2eebdfe963c3e8faad3948de75d0f3fafb",
+      "auditor_sha256": "41aed39890b1a3d051ee752d7cac12d5678753c440324c681dbeb29e1eaf0f84",
+      "checks": [
+        "Archive CRC, source/tree, build lock, patches, runtime, compiler and build gates",
+        "Recomputed 162 original and 128 supplemental observations from source-matched raw stdout",
+        "Twelve exact core lifetimes and six retained-owner negative controls"
+      ],
+      "limits": [
+        "Archive inspection is not a fresh Windows or Linux engine execution.",
+        "Core geometry lifetime evidence is not an addon RSS reclamation verdict."
+      ],
+      "members": 604,
+      "manifest_sha256": "cd5d26e1ab08b4607a8889e45b6add51d32437c87cfb2a0e8fc8293fc9e14cce",
+      "tree": "73c008dca695be936bd95078a291c3af3bafc2b6",
+      "runtime_sha256": "931f5210f8f5df93fb0604ab273db98d0903e1e2472f76c1f1bbe669fea469a7",
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "original-162": {
+        "rows": 162,
+        "required_pass": 162,
+        "exploratory_pass": 0,
+        "exploratory_fail": 0,
+        "campaign_sha256": "b93fc4efff05c9c9febe68e59ca2c26f85eeb7e756814710f7d7e25f7aa0f686"
+      },
+      "production-supplement": {
+        "rows": 128,
+        "required_pass": 108,
+        "exploratory_pass": 16,
+        "exploratory_fail": 4,
+        "campaign_sha256": "17e560390b633b02da24a28947366d945cd1cb9aecf9f5c148973cd82137c645"
+      },
+      "core_lifetime_executable_archived": true,
+      "audit_filename": "hosted-windows-audit-5543.json",
+      "audit_sha256": "543d0d2b160b99a0614157e480e2f9a765d4a277d4171146d1b9940e4b901364"
+    },
+    {
+      "schema": "rapier-hosted-archive-audit/v1",
+      "ok": true,
+      "created_utc": "2026-12-02T09:20:39.836063+00:00",
+      "archive_bytes": 24327643,
+      "archive_sha256": "f9ce5f0fdd9b24e632eccb955ae6c132519916e5c6fa3ec71d855d219aedd86a",
+      "run_id": 46845567488,
+      "artifact_id": 15587745069,
+      "expected_source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+      "platform": "linux",
+      "auditor_source": "42d238f01da84b87838061343f34aecb57c8c981",
+      "auditor_sha256": "41aed39890b1a3d051ee752d7cac12d5678753c440324c681dbeb29e1eaf0f84",
+      "checks": [
+        "Archive CRC, source/tree, build lock, patches, runtime, compiler and build gates",
+        "Recomputed 162 original and 128 supplemental observations from source-matched raw stdout",
+        "Twelve exact core lifetimes and six retained-owner negative controls"
+      ],
+      "limits": [
+        "Archive inspection is not a fresh Windows or Linux engine execution.",
+        "Core geometry lifetime evidence is not an addon RSS reclamation verdict."
+      ],
+      "members": 604,
+      "manifest_sha256": "207b33a602350683d7fafc8771074476a266a08af58525711fb70b91a30d50f3",
+      "tree": "f8eacf2d23da53dbe12a66c1996602acea505a00",
+      "runtime_sha256": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "original-162": {
+        "rows": 162,
+        "required_pass": 162,
+        "exploratory_pass": 0,
+        "exploratory_fail": 0,
+        "campaign_sha256": "054c1156c5e328e78d7c1104236c92d4d5c8e376d01f13a1ef2a7f2e2a276fab"
+      },
+      "production-supplement": {
+        "rows": 128,
+        "required_pass": 108,
+        "exploratory_pass": 16,
+        "exploratory_fail": 4,
+        "campaign_sha256": "1b7f53c7986613960624431cf175e0487904d9cc7aeb44dea5eee4af78163c3a"
+      },
+      "core_lifetime_executable_archived": true,
+      "audit_filename": "hosted-linux-audit-8ff.json",
+      "audit_sha256": "e8deb090f4471b3db05f70ee56252b0f6441469f69f4a19b8f56cfa1b5dd5513"
+    },
+    {
+      "schema": "rapier-hosted-archive-audit/v1",
+      "ok": true,
+      "created_utc": "2026-12-02T09:20:39.815430+00:00",
+      "archive_bytes": 12772494,
+      "archive_sha256": "1891c2bd08d0a03aff6aeb7cb55f45f2e0be02be73b322a5843b5015bfdbc002",
+      "run_id": 46845567488,
+      "artifact_id": 15587047656,
+      "expected_source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+      "platform": "windows",
+      "auditor_source": "42d238f01da84b87838061343f34aecb57c8c981",
+      "auditor_sha256": "41aed39890b1a3d051ee752d7cac12d5678753c440324c681dbeb29e1eaf0f84",
+      "checks": [
+        "Archive CRC, source/tree, build lock, patches, runtime, compiler and build gates",
+        "Recomputed 162 original and 128 supplemental observations from source-matched raw stdout",
+        "Twelve exact core lifetimes and six retained-owner negative controls"
+      ],
+      "limits": [
+        "Archive inspection is not a fresh Windows or Linux engine execution.",
+        "Core geometry lifetime evidence is not an addon RSS reclamation verdict."
+      ],
+      "members": 605,
+      "manifest_sha256": "60ceba11f3166aa6a6a797bd720575064681937f1e7f557cfdd02037b154229f",
+      "tree": "f8eacf2d23da53dbe12a66c1996602acea505a00",
+      "runtime_sha256": "8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf",
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "original-162": {
+        "rows": 162,
+        "required_pass": 162,
+        "exploratory_pass": 0,
+        "exploratory_fail": 0,
+        "campaign_sha256": "cd0c6410fca360d8b0b4838ccd69d2dd6274533073cd8cb0a6465e2a835e1fec"
+      },
+      "production-supplement": {
+        "rows": 128,
+        "required_pass": 108,
+        "exploratory_pass": 16,
+        "exploratory_fail": 4,
+        "campaign_sha256": "571e74c1b9835d0e005490eebe36e08e4307e74d78182623c56c4d28f3bf2783"
+      },
+      "core_lifetime_executable_archived": true,
+      "audit_filename": "hosted-windows-audit-8ff.json",
+      "audit_sha256": "393caaf2862aa98cdfe50ffa431b92673fff66472d4a3c17e7eb5aa8df9b20b9"
+    }
+  ]
+}

@@ -113,17 +113,23 @@
       "query": "Are we using Rapier or Godot physics, which version, and who advances it?",
       "canonical": [
         "operations/rapier-2d-migration-runbook.md",
-        "decisions/ADR-009-rapier-2d-rigid-body-backend.md"
+        "decisions/ADR-009-rapier-2d-rigid-body-backend.md",
+        "architecture/rapier-owned-physics-sessions.md",
+        "operations/rapier-production-convergence.md"
       ],
       "facts": [
-        "Rapier2D 0.35.2 single precision is the selected backend.",
+        "Godot Rapier addon 0.35.2 with Rapier2D core 0.35.1 single precision remains selected; 0.36.1 migration is separate.",
         "The main Godot thread manually steps Rapier; workers receive values, not live physics objects.",
-        "Both Web profiles include Rapier by default; separate dated platform evidence is required."
+        "Both Web profiles include Rapier by default; separate dated platform evidence is required.",
+        "The production candidate adds an opt-in owned Workbench route with shared exclusive leases, preflight before native-response consumption, and quarantine on incomplete integration; physical Windows acceptance remains pending."
       ],
       "sources": [
         "../godot/project.godot",
         "../godot/scripts/rapier_physics_bridge.gd",
-        "../godot/third_party/rapier2d.lock.json"
+        "../godot/third_party/rapier2d.lock.json",
+        "../godot/scripts/rapier_owned_session.gd",
+        "../godot/scripts/workbench_physics_bridge.gd",
+        "../third_party/rapier-bvh-build.lock.json"
       ]
     },
     {
@@ -167,7 +173,7 @@
         "architecture/rigid-body-and-cellular-coupling.md"
       ],
       "facts": [
-        "The prototype packed float32 input/result strides are 11 and 9, with at most 64 accepted bodies after ACT-004; every admitted field is finite and body IDs are exact integers 1 through 64.",
+        "The prototype packed float32 input/result strides are 11 and 9, with at most 4096 accepted bodies in the current bridge; every admitted field is finite and body IDs are exact integers 1 through 4096. Authored Workbench budgets remain independent.",
         "Values carry body/sample identity and numeric rectangle state/results; no Node, RID or live direct state crosses.",
         "This is a prototype layout, not the approved generalized native ABI."
       ],
@@ -181,16 +187,19 @@
       "canonical": [
         "reference/level-saves-and-replay.md",
         "reference/interfaces-and-message-contracts.md",
-        "operations/testing-validation-and-replay.md"
+        "operations/testing-validation-and-replay.md",
+        "architecture/rapier-owned-physics-sessions.md"
       ],
       "facts": [
         "No: CYSD1 reconstructs a finite level; identical re-export proves saved payload restoration only.",
         "Tick/epoch, scheduler activity, complete configuration, pending commands and Rapier internal solver state are omitted.",
-        "A full durable exact-replay checkpoint and general strict mode remain Planned."
+        "A full durable exact-replay checkpoint and general strict mode remain Planned.",
+        "The production helper supports bounded semantic reconstruction of owned rectangle/circle assemblies and pins/springs, with private preparation and pending-state refusal; it does not serialize arbitrary native material or solver caches and does not extend existing save schemas."
       ],
       "sources": [
         "../godot/scripts/demo_save_codec.gd",
-        "../godot/native_extension/cyber_demo_bridge.hpp"
+        "../godot/native_extension/cyber_demo_bridge.hpp",
+        "../godot/scripts/rapier_semantic_reconstruction.gd"
       ]
     },
     {

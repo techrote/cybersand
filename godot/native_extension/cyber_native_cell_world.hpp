@@ -17,6 +17,7 @@
 #include <godot_cpp/variant/vector2.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <memory>
@@ -196,6 +197,10 @@ private:
 
     struct BodyObservation {
         Vector2 impulse{};
+        // Angular impulse about this occupancy proxy's sampled world centre,
+        // in linear-impulse units times one native cell. Workbench combines
+        // it with the proxy-to-coherent-COM moment exactly once.
+        double impulse_moment = 0.0;
         Vector2 bearing{};
         Vector2 correction{};
         std::uint64_t contacts = 0;
@@ -234,6 +239,11 @@ private:
     cybersand::TickStats last_stats_{};
     BodyStates current_bodies_{};
     BodyStates previous_bodies_{};
+    // Inclusive highest valid ID, not population count: sparse authored IDs
+    // remain valid. Every replacement/reset updates these together with storage.
+    std::size_t current_body_high_water_ = 0;
+    std::size_t previous_body_high_water_ = 0;
+    std::size_t observation_high_water_ = 0;
     std::array<BodyObservation, cybersand::World::kMaximumTransientBodies + 1U> observations_{};
     std::vector<std::int32_t> raster_indices_;
     mutable PackedByteArray render_cells_;
@@ -280,6 +290,7 @@ private:
         std::int32_t first = 0, count = 0;
         double budget = 20, gravity = 0;
         bool external_drive = false;
+        Vector2 local_com{};
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -287,6 +298,28 @@ private:
         std::array<WorkbenchBody,kWorkbenchBodies + 1> owners{};
         std::array<std::uint16_t,cybersand::World::kMaximumTransientBodies + 1> owner_of{};
         std::int64_t session = 0, epoch = 0;
+        // Bounds include every slot touched during a partial parse. Failed
+        // admission must be cleared before retry just like a successful roster.
+        std::size_t proxy_high_water = 0, owner_high_water = 0;
+        void clear_active() noexcept {
+            std::fill_n(proxies.begin(), proxy_high_water + 1, BodyState{});
+            std::fill_n(geometry.begin(), proxy_high_water + 1, std::array<double,4>{});
+            std::fill_n(owner_of.begin(), proxy_high_water + 1, std::uint16_t{});
+            std::fill_n(owners.begin(), owner_high_water + 1, WorkbenchBody{});
+            proxy_high_water = owner_high_water = 0;
+            session = epoch = 0;
+        }
+        void assign_active(const WorkbenchSample& other) noexcept {
+            const auto proxy_count = std::max(proxy_high_water, other.proxy_high_water) + 1;
+            const auto owner_count = std::max(owner_high_water, other.owner_high_water) + 1;
+            std::copy_n(other.proxies.begin(), proxy_count, proxies.begin());
+            std::copy_n(other.geometry.begin(), proxy_count, geometry.begin());
+            std::copy_n(other.owner_of.begin(), proxy_count, owner_of.begin());
+            std::copy_n(other.owners.begin(), owner_count, owners.begin());
+            proxy_high_water = other.proxy_high_water;
+            owner_high_water = other.owner_high_water;
+            session = other.session; epoch = other.epoch;
+        }
     };
     struct Workbench {
         String response;
@@ -416,7 +449,12 @@ private:
     void refresh_simulation_region();
     void refresh_render_cells() const;
     void clear_observations();
-    static void parse_body_state_values(BodyStates& out, const PackedFloat32Array& states, bool strict);
+    void reset_body_states() noexcept;
+    void replace_body_states(const BodyStates& states,
+        std::size_t high_water_bound = cybersand::World::kMaximumTransientBodies) noexcept;
+    void retain_previous_body_states() noexcept;
+    static std::size_t parse_body_state_values(BodyStates& out, const PackedFloat32Array& states,
+        bool strict, std::size_t clear_high_water = cybersand::World::kMaximumTransientBodies);
     [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const PackedByteArray& cells, Vector2i extent);
     // Diagnostic: the chunk packet rebuilt in full from the display projection.
     [[nodiscard]] PackedInt32Array diagnostic_full_hard_surface_chunk_rectangles() const;
@@ -447,7 +485,7 @@ private:
                                                 std::int32_t target_x,
                                                 std::int32_t target_y,
                                                 std::uint16_t source_body_id) const;
-    void record_impulse(std::uint16_t body_id, Vector2 impulse);
+    void record_impulse_at(std::uint16_t body_id, Vector2 impulse, Vector2 world_point);
     [[nodiscard]] static std::int32_t symmetric_probe_offset(std::int32_t index);
     [[nodiscard]] bool in_bounds(std::int64_t x, std::int64_t y) const;
 };

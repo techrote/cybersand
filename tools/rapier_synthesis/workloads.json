@@ -1,0 +1,88 @@
+{
+  "schema": "cybersand-rapier-synthesis-workloads/v1",
+  "scope": "Real native World plus owner-thread Rapier session. Headless prototype qualification; no owner hardware capacity claim.",
+  "defaults": {
+    "warmup": 60,
+    "steps": 180,
+    "workers": 1,
+    "extent": [
+      1024,
+      512
+    ]
+  },
+  "cases": [
+    {
+      "id": "empty",
+      "scenario": "empty",
+      "bodies": 0
+    },
+    {
+      "id": "one_body",
+      "scenario": "free",
+      "bodies": 1
+    },
+    {
+      "id": "small_group",
+      "scenario": "free",
+      "bodies": 8
+    },
+    {
+      "id": "bodies_32",
+      "scenario": "free",
+      "bodies": 32
+    },
+    {
+      "id": "bodies_64",
+      "scenario": "free",
+      "bodies": 64
+    },
+    {
+      "id": "bodies_256",
+      "scenario": "free",
+      "bodies": 256
+    },
+    {
+      "id": "resting_fragments",
+      "scenario": "fragments",
+      "bodies": 64,
+      "warmup": 240
+    },
+    {
+      "id": "coupled_sand",
+      "scenario": "sand",
+      "bodies": 32,
+      "workers": 2
+    },
+    {
+      "id": "articulated_mechanism",
+      "scenario": "chain",
+      "bodies": 8
+    },
+    {
+      "id": "moving_vehicle",
+      "scenario": "vehicle",
+      "bodies": 3
+    },
+    {
+      "id": "breakup_proxy",
+      "scenario": "breakup",
+      "bodies": 8
+    },
+    {
+      "id": "terrain_anchor_removal",
+      "scenario": "terrain_removal",
+      "bodies": 2,
+      "warmup": 120
+    },
+    {
+      "id": "wide_terrain",
+      "scenario": "terrain",
+      "bodies": 32,
+      "extent": [
+        2048,
+        512
+      ],
+      "workers": 2
+    }
+  ]
+}

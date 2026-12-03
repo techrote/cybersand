@@ -813,7 +813,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // Bind the actual tick-zero geometry, per-body context and routing,
             // independently of the legacy 11-field physical pose receipt.
             cybersand::setup::encoding::Writer identity;
-            identity.text("cybersand-workbench-physical-input-v1");
+            identity.text("cybersand-workbench-physical-input-v2");
             identity.integer(initial.session); identity.integer(initial.epoch);
             const PackedFloat64Array wire = packet["states"], geometry = packet["geometry"];
             for (const auto& array : {wire,geometry}) {
@@ -830,6 +830,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 identity.integer(std::bit_cast<std::uint64_t>(owner.budget));
                 identity.integer(std::bit_cast<std::uint64_t>(owner.gravity));
                 identity.integer(static_cast<std::uint8_t>(owner.external_drive));
+                identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.x)));
+                identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.y)));
             }
             pending->workbench_initial_digest=prepared_liquid_detail::digest(cybersand::Sha256::of(identity.bytes));
             pending->workbench->sample = initial;
@@ -856,14 +858,25 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 if (physical.valid!=present)
                     throw std::invalid_argument("Workbench physical input and hull roster differ");
                 if (!present) continue;
-                const auto& b=sample.proxies[sample.owners[slot].first];
-                // The legacy physical bridge samples float32. Its centre is the
-                // actual rigid origin, also COM for all admitted workbench rigs.
+                const auto& owner=sample.owners[slot];
+                const auto& b=sample.proxies[owner.first];
+                // The legacy physical bridge samples the actual rigid origin,
+                // which differs from a custom COM. Keep the origin agreement
+                // check, using the explicitly admitted body-local COM offset.
+                const auto origin=b.com-owner.local_com.rotated(static_cast<real_t>(b.rotation));
                 const auto near=[](double left,double right) {
                     const auto scale=std::max({1.,std::abs(left),std::abs(right)});
                     return std::abs(left-right)<=4.*std::numeric_limits<float>::epsilon()*scale;
                 };
-                if (!near(physical.center.x,b.com.x) || !near(physical.center.y,b.com.y) ||
+                // A large authored offset can cancel back to a small origin.
+                // Bound the float32 representation error by the sampled
+                // operands, not just the small result of that subtraction.
+                const double origin_scale=std::max({1.,std::abs(static_cast<double>(physical.center.x)),
+                    std::abs(static_cast<double>(physical.center.y)),std::abs(static_cast<double>(b.com.x)),
+                    std::abs(static_cast<double>(b.com.y)),std::abs(static_cast<double>(owner.local_com.x)),
+                    std::abs(static_cast<double>(owner.local_com.y))});
+                const double origin_tolerance=4.*std::numeric_limits<float>::epsilon()*origin_scale;
+                if (std::abs(physical.center.x-origin.x)>origin_tolerance || std::abs(physical.center.y-origin.y)>origin_tolerance ||
                     !near(physical.rotation,b.rotation) || !near(physical.mass,b.mass) ||
                     !near(physical.angular_velocity,b.angular_velocity) ||
                     !near(physical.velocity.x,b.velocity.x) || !near(physical.velocity.y,b.velocity.y))
@@ -1188,8 +1201,8 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     adapter->last_horizontal_buffer_ = adapter->last_vertical_buffer_ = 0;
     adapter->cadence_lod_enabled_ = pending->cadence;
     adapter->liquid_surface_adhesion_enabled_ = pending->adhesion;
-    adapter->current_bodies_ = adapter->workbench_ ? adapter->workbench_->sample.proxies : pending->initial_bodies;
-    adapter->previous_bodies_ = adapter->current_bodies_; adapter->clear_observations();
+    adapter->replace_body_states(adapter->workbench_ ? adapter->workbench_->sample.proxies : pending->initial_bodies);
+    adapter->retain_previous_body_states(); adapter->clear_observations();
     adapter->raster_indices_.clear(); adapter->last_stats_ = {};
     adapter->simulation_time_ms_ = 0; adapter->tick_failure_count_ = 0; adapter->last_tick_error_ = String();
     adapter->render_cells_revision_ = adapter->hard_surface_rectangles_revision_ = adapter->hard_surface_chunk_rectangles_revision_ = UINT64_MAX;

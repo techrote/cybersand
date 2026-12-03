@@ -49,7 +49,7 @@ MANIFESTS = {
 RAPIER = {
     "linux": (
         "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
-        "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
     ),
     "windows": (windows.RAPIER, windows.RAPIER_SHA256),
 }

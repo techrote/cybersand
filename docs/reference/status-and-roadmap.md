@@ -10,6 +10,24 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Rapier production admission — 2026-12-03
+
+**Implemented narrow corrections / final qualification pending:** the existing
+#863 candidate selects authenticated current native/backend archives, recognizes
+its complete-provenance/native-only observation contract, preserves retired
+native-prepared identity and executes the representative consumer interfaces.
+The [production runbook](../operations/rapier-production-convergence.md#production-admission-successor--3-december-2026)
+keeps actual physical failures, incomplete populations, performance targets,
+unsupported consumer operations and physical-owner acceptance separate.
+
+## Rapier production convergence — 2026-12-02
+
+**Implemented opt-in candidate / Draft/HOLD:** [production adoption](../operations/rapier-production-convergence.md) records selected 0.35.x corrections, Workbench transaction admission, value wrenches, independent resource retirement and bounded semantic reconstruction. Source/platform evidence and unresolved CCD/publication findings remain explicit. Physical Windows acceptance and promotion are pending.
+
+Completion-003 retains the same Draft PR and adds source-bound [admission evidence](../../tools/rapier_production/completion-admission-register.json), strict current MSVC Job retirement, cross-World contact isolation, native property/roster frontiers and bounded owner diagnostics. The production runbook distinguishes passed candidate campaigns from pending final runtime publication, independently extracted Windows execution and physical owner acceptance.
+
+The native body preparation successor bounds clearing and traversal by the highest admitted identity while retaining all 4,097 storage slots and sparse identity semantics. Local identical-state comparisons support fresh pinned desktop qualification; their GCC 14.2 build and compiler contention do not establish release performance. Actual scene-entry qualification now covers collision-bench staging after the SceneTree root finishes attachment; fresh extracted Windows execution remains required.
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.

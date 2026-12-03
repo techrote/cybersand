@@ -1,0 +1,252 @@
+{
+  "schema": "cybersand.rapier-production.water-response-local.v1",
+  "base_source": "2ff9ca69f392c216c627daedcf56fbbd33a21da0",
+  "owner_physical_acceptance": false,
+  "scope": "Exact Godot4.7 Linux local changed-source execution; selected predecessor published libraries. Hosted successor and final-runtime execution remain separate.",
+  "source_sha256": {
+    "godot/scripts/rapier_synthesis_workshop.gd": "0be6da58b135f9e78a5a6b8da9fcf176d3152b60e676ec123939ea0d4a95e53d",
+    "godot/tests/test_rapier_synthesis_evaluator.gd": "65a5e96c79821994340f04389d6228404e6ed758c7c052826748a53a62e1acee",
+    "godot/tests/test_rapier_workshop_response_refusal.gd": "56c8d6b99b88b82f4f9f0c83c980c68fbe5097ec2abcb1c09e98f5357aa4a2de"
+  },
+  "rows": [
+    {
+      "label": "workshop-response-refusal-2",
+      "exit": 0,
+      "ok": true,
+      "checks": 67,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "632843d26363f581c2d7239e8fe48e1bde6b3e9e683359123ed179a37a8ebbf5",
+      "cases": [
+        {
+          "expected_refusals": [
+            "Native response refused: row_count"
+          ],
+          "mode": "row_count",
+          "native_tick": 1,
+          "outcome": {
+            "accepted": false,
+            "phase": "preflight",
+            "reason": "row_count",
+            "tick": 1
+          },
+          "physics_steps": 1
+        },
+        {
+          "expected_refusals": [
+            "Native response refused: nonfinite"
+          ],
+          "mode": "nonfinite",
+          "native_tick": 1,
+          "outcome": {
+            "accepted": false,
+            "phase": "preflight",
+            "reason": "nonfinite",
+            "tick": 1
+          },
+          "physics_steps": 1
+        },
+        {
+          "expected_refusals": [
+            "Native response refused: body_identity"
+          ],
+          "mode": "body_identity",
+          "native_tick": 1,
+          "outcome": {
+            "accepted": false,
+            "phase": "preflight",
+            "reason": "body_identity",
+            "tick": 1
+          },
+          "physics_steps": 1
+        },
+        {
+          "expected_refusals": [
+            "Native response refused: sample_identity"
+          ],
+          "mode": "sample_identity",
+          "native_tick": 1,
+          "outcome": {
+            "accepted": false,
+            "phase": "preflight",
+            "reason": "sample_identity",
+            "tick": 1
+          },
+          "physics_steps": 1
+        },
+        {
+          "expected_refusals": [
+            "Native response refused: completed_frontier"
+          ],
+          "mode": "completed_frontier",
+          "native_tick": 1,
+          "outcome": {
+            "accepted": false,
+            "phase": "preflight",
+            "reason": "completed_frontier",
+            "tick": 2
+          },
+          "physics_steps": 1
+        },
+        {
+          "expected_refusals": [
+            "Native response refused: already_consumed"
+          ],
+          "mode": "already_consumed",
+          "native_tick": 1,
+          "outcome": {
+            "accepted": false,
+            "phase": "preflight",
+            "reason": "already_consumed",
+            "tick": 1
+          },
+          "physics_steps": 1
+        },
+        {
+          "expected_refusals": [
+            "Native response quarantined after stale sample refusal"
+          ],
+          "mode": "stale_age",
+          "native_tick": 1,
+          "outcome": {
+            "accepted": false,
+            "affected_bodies": 0,
+            "count_scope": "affected bodies have a nonzero applied correction or impulse; valid zero-effect rows are consumed",
+            "phase": "quarantined",
+            "stale_rejections": 1,
+            "tick": 1,
+            "validated_rows": 1
+          },
+          "physics_steps": 1
+        },
+        {
+          "expected_refusals": [],
+          "mode": "zero_effect",
+          "native_tick": 2,
+          "outcome": {
+            "accepted": true,
+            "affected_bodies": 0,
+            "count_scope": "affected bodies have a nonzero applied correction or impulse; valid zero-effect rows are consumed",
+            "phase": "applied",
+            "stale_rejections": 0,
+            "tick": 1,
+            "validated_rows": 1
+          },
+          "physics_steps": 2
+        },
+        {
+          "expected_refusals": [],
+          "mode": "normal",
+          "native_tick": 2,
+          "outcome": {
+            "accepted": true,
+            "affected_bodies": 1,
+            "count_scope": "affected bodies have a nonzero applied correction or impulse; valid zero-effect rows are consumed",
+            "phase": "applied",
+            "stale_rejections": 0,
+            "tick": 1,
+            "validated_rows": 1
+          },
+          "physics_steps": 2
+        }
+      ]
+    },
+    {
+      "label": "water-evaluator-development-3",
+      "exit": 0,
+      "ok": true,
+      "checks": 5688,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "016d00b011c1a9408a3cbf1a69e10f27e739a7b354fb2fe7f7b1dfab0802f380",
+      "cases": [
+        {
+          "specimen": "bodies",
+          "completed_steps": 180,
+          "body_count": 32,
+          "mechanics": {
+            "joint_error_max_px": 0.0
+          }
+        },
+        {
+          "specimen": "terrain",
+          "completed_steps": 180,
+          "body_count": 2,
+          "mechanics": {
+            "joint_error_max_px": 0.0,
+            "left_y": 473.008422851562,
+            "right_y": 307.008422851562,
+            "terrain_query_after": [
+              0,
+              1
+            ],
+            "terrain_query_after_first_step": [
+              1,
+              1
+            ],
+            "terrain_query_before": [
+              1,
+              1
+            ],
+            "terrain_query_unstepped": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "specimen": "fragments",
+          "completed_steps": 180,
+          "body_count": 64,
+          "mechanics": {
+            "joint_error_max_px": 0.0
+          }
+        },
+        {
+          "specimen": "mechanism",
+          "completed_steps": 180,
+          "body_count": 8,
+          "mechanics": {
+            "joint_error_max_px": 0.882223844528198
+          }
+        },
+        {
+          "specimen": "vehicle",
+          "completed_steps": 180,
+          "body_count": 3,
+          "mechanics": {
+            "joint_error_max_px": 0.037567138671875,
+            "vehicle_displacement_x": 48.1812438964844
+          }
+        },
+        {
+          "specimen": "breakup",
+          "completed_steps": 180,
+          "body_count": 8,
+          "mechanics": {
+            "joint_error_max_px": 0.826938033103943
+          }
+        },
+        {
+          "specimen": "water",
+          "completed_steps": 180,
+          "body_count": 1,
+          "mechanics": {
+            "joint_error_max_px": 0.0,
+            "water": {
+              "absolute_native_impulse": 317.659455794841,
+              "displaced_cells": 52,
+              "initial_water_integer": 696150,
+              "native_contact_reports": 3493,
+              "quantity_preserved": true,
+              "scope": "Current default Water policy; observed contact, displacement and native response. No equilibrium or reciprocal-energy claim.",
+              "unresolved_cells": 623,
+              "water_integer": 696150
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "final_cosmetic_adjustment": "After the recorded functional runs, visible Workshop title/subtitle and collision target label were clarified; no mechanics or qualification predicate changed."
+}

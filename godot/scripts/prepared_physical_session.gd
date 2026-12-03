@@ -16,6 +16,7 @@ var _verified_physics_frames: int = 0
 var _terrain_installed: bool = false
 var _terrain_ready: bool = false
 var _adopted: bool = false
+var _retirement: RefCounted
 # Optional Main-thread scalar observer. It is not an ownership/ready signal.
 var diagnostic_observer: Callable
 var _diagnostic_started_usec := 0
@@ -26,9 +27,11 @@ func _diagnostic(phase: String, started_usec: int, details: Dictionary = {}) -> 
 
 func prepare(parent: Node, definitions: Array, epoch: int) -> bool:
 	_diagnostic_started_usec = Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
-	if viewport != null or not Session.valid_definitions(definitions) or epoch < 1:
+	if viewport != null or not Session.valid_definitions(definitions) or epoch < 1 \
+			or (_retirement != null and not _retirement.rows().complete):
 		last_error = "Invalid provisional physical owner configuration"
 		return false
+	_retirement = null
 	_diagnostic("definition_validation",_diagnostic_started_usec,{"expected_epoch":epoch,"actors":definitions.size()})
 	var space_started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
 	viewport = SubViewport.new()
@@ -173,7 +176,12 @@ func adopt() -> void:
 	_diagnostic("physical_adopted",_diagnostic_started_usec,{"frozen_physics_frames":_verified_physics_frames})
 
 func close() -> void:
-	_close_prepared_owner()
+	# Reference and trial owners implement this hook without an articulated
+	# session. Their bridge must retire before the private viewport is freed.
+	if session != null or _retirement == null:
+		_close_prepared_owner()
+	elif _retirement != null:
+		_retirement.retry()
 	if viewport != null:
 		viewport.free()
 		viewport = null
@@ -183,4 +191,16 @@ func close() -> void:
 func _close_prepared_owner() -> void:
 	if session != null:
 		session.close()
+		# prepare() may refuse and close internally before Main ever receives a
+		# pending candidate. Keep raw-resource/World custody reachable after the
+		# session and viewport disappear, so the caller can retain it on failure.
+		_retirement = session.retirement_custody()
 		session = null
+
+
+func retirement_custody() -> RefCounted:
+	return _retirement
+
+
+func retirement_rows() -> Dictionary:
+	return _retirement.rows() if _retirement != null else {"complete":false,"reason":"candidate_not_closed"}

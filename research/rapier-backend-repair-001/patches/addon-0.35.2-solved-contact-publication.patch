@@ -1,0 +1,38 @@
+--- a/src/rapier_wrapper/physics_world.rs
++++ b/src/rapier_wrapper/physics_world.rs
+@@ -420,11 +420,18 @@
+                     for manifold in contact_pair.solver_manifolds() {
+                         let manifold_normal = manifold.data.normal;
+                         contact_info.normal = manifold_normal;
+-                        for contact_point in &manifold.points {
+-                            // Any given "contact point" may actually be a predictive point-- these points do not actually represent a contact for this frame.
+-                            // To prune out these false contacts, the below is a direct port of Rapier's own logic (from src/geometry/narrow_phase.rs).
+-                            // This ensures that we prune out the same contacts that Rapier's contact solving prunes.
+-                            // However, ideally we wouldn't have to duplicate this logic, and instead Rapier would expose some mechanism to only push the verified contacts.
++                        for (contact_index, contact_point) in manifold.points.iter().enumerate() {
++                            // An impulse on a selected solver point is a completed contact.
++                            // Rechecking approach using post-solve velocities can discard it
++                            // precisely because the solver already removed that approach.
++                            // Require current solver membership: unselected cached points may
++                            // retain old impulses. Zero-impulse predictive points still use
++                            // the existing distance/approach filter below.
++                            let has_solved_impulse = contact_point.data.impulse > 0.0
++                                && manifold.data.solver_flags.contains(SolverFlags::COMPUTE_IMPULSES)
++                                && manifold.data.solver_contacts.iter().any(|solver_contact| {
++                                    solver_contact.contact_indices()[0] as usize == contact_index
++                                });
+                             let effective_contact_dist = contact_point.dist
+                                 - collider1.contact_skin()
+                                 - collider2.contact_skin();
+@@ -434,8 +441,9 @@
+                                 manifold.subshape_pos2().prepend_to(collider2.position());
+                             let world_pt1 = world_pos1 * contact_point.local_p1;
+                             let world_pt2 = world_pos2 * contact_point.local_p2;
+-                            let keep_solver_contact = effective_contact_dist
+-                                < settings.predictive_contact_allowance_threshold
++                            let keep_solver_contact = has_solved_impulse
++                                || effective_contact_dist
++                                    < settings.predictive_contact_allowance_threshold
+                                     * settings.length_unit
+                                 || {
+                                     let vel1 = body1.velocity_at_point(world_pt1);

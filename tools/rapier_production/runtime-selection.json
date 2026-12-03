@@ -1,0 +1,44 @@
+{
+  "schema": "cybersand.rapier-production.runtime-selection.v1",
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false,
+  "scope": "Admission-004 selects the original Linux and Windows native/backend archives already built and qualified at ec375537. This closes stale 927ded native and 42bcd6 backend selection after later compiled-source changes; exact build input, compiler, binary and artifact verification remains mandatory. Selected native source includes sparse and authored Workbench roster preparation, and selected backend includes the one-way mutation correction. Four exploratory transverse CCD failures and all historical adverse performance remain separately recorded. Selection alone does not publish runtime pointers, qualify later application changes or grant physical owner acceptance. Exact original manifest member paths are selected before qualification; separately retained research copies do not acquire publication authority.",
+  "platforms": {
+    "linux": {
+      "backend": {
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "run_id": 46987534903,
+        "artifact_id": 15662033718,
+        "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241",
+        "artifact_name": "rapier-production-backend-linux-46987534903-1",
+        "manifest_member": "backend/rapier-build.json"
+      },
+      "native": {
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "run_id": 46987534869,
+        "artifact_id": 15663057447,
+        "zip_sha256": "805b606934b8a751b4b416d38043a917e55ef7858f55784ca7e9f6858457c0ab",
+        "artifact_name": "rapier-production-native-linux-46987534869-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "windows": {
+      "backend": {
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "run_id": 46987534903,
+        "artifact_id": 15663767459,
+        "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3",
+        "artifact_name": "rapier-production-backend-windows-46987534903-1",
+        "manifest_member": "backend/rapier-build.json"
+      },
+      "native": {
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "run_id": 46987534869,
+        "artifact_id": 15662757458,
+        "zip_sha256": "aa66ef10e5b061895cb4b72b9bfba23d9ab5b6404bc91d8916f68816a64e313f",
+        "artifact_name": "rapier-production-native-windows-46987534869-1",
+        "manifest_member": "native-candidate.json"
+      }
+    }
+  }
+}

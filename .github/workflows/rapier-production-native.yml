@@ -1,0 +1,180 @@
+name: Rapier production native coupling builds
+
+on:
+  push:
+    branches: [integration/rapier-production-convergence-002]
+    paths:
+      # A production runtime selection requires fresh final-source qualification.
+      - 'tools/rapier_production/runtime-selection.json'
+      - 'godot/native_extension/**'
+      - 'native/**'
+      - 'tools/rapier_production/native_runtime.py'
+      - 'tools/rapier_production/run_msvc.py'
+      - 'tools/rapier_production/test_msvc_process.py'
+      - 'build_windows_msvc.bat'
+      - 'tools/build_native_extension*.sh'
+      - '.github/workflows/rapier-production-native.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rapier-production-native-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+
+jobs:
+  native-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: [linux, windows]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned native dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          git init "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+      - name: Prepare pinned Windows cross compiler
+        if: matrix.target == 'windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          if test ! -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"; then
+            ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+          fi
+      - name: Build exact native candidate and retain compiler custody
+        env:
+          TARGET_PLATFORM: ${{ matrix.target }}
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-production-native
+          if test "$TARGET_PLATFORM" = linux; then
+            export CYBERSAND_NATIVE_OUTPUT="$GITHUB_WORKSPACE/build/rapier-production-native/libcybersand_native.linux.x86_64.so"
+            build_script=tools/build_native_extension.sh
+          else
+            export CYBERSAND_NATIVE_OUTPUT="$GITHUB_WORKSPACE/build/rapier-production-native/cybersand_native.windows.x86_64.dll"
+            build_script=tools/build_native_extension_windows.sh
+          fi
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label godot-cpp --output-dir build/rapier-production-native/dependency-build -- tools/build_pinned_godot_cpp.sh "$TARGET_PLATFORM"
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label extension --output-dir build/rapier-production-native/extension-build -- "$build_script"
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          target=os.environ['TARGET_PLATFORM']
+          compiler=os.environ['LINUX_CXX'] if target=='linux' else os.environ['WINDOWS_CXX']
+          library=Path(os.environ['GODOT_CPP_ROOT'])/'bin'/('libgodot-cpp.'+target+'.template_debug.x86_64.a')
+          record={'compiler':subprocess.check_output([compiler,'--version'],text=True),
+                  'godot_cpp_commit':os.environ['GODOT_CPP_COMMIT'], 'scons':'4.10.1',
+                  'godot_cpp_library_sha256':hashlib.sha256(library.read_bytes()).hexdigest(),
+                  'platform':target,'toolchain_drift':False,
+                  'windows_toolchain_archive_sha256':os.environ['LLVM_MINGW_SHA256'] if target=='windows' else None}
+          Path('build/rapier-production-native/toolchain.json').write_text(json.dumps(record,indent=2)+'\n')
+          PY
+          python3 tools/rapier_production/native_runtime.py --create --manifest build/rapier-production-native/native-candidate.json --library "$CYBERSAND_NATIVE_OUTPUT" --platform "$TARGET_PLATFORM" --toolchain build/rapier-production-native/toolchain.json
+          python3 tools/rapier_production/native_runtime.py --manifest build/rapier-production-native/native-candidate.json --platform "$TARGET_PLATFORM"
+      - name: Upload candidate objects without moving any Git branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          library="$(python3 -c 'import json; print(json.load(open("build/rapier-production-native/native-candidate.json"))["artifact"])')"
+          git lfs install --local
+          git lfs clean "godot/addons/cybersand_native/bin/$library" < "build/rapier-production-native/$library" > build/rapier-production-native/candidate-lfs-pointer.txt
+          object="$(python3 -c 'import json; print(json.load(open("build/rapier-production-native/native-candidate.json"))["sha256"])')"
+          git lfs push --object-id origin "$object"
+      - name: Preserve original source build artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-native-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production-native/
+          if-no-files-found: error
+          retention-days: 90
+
+  native-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        suite: [native-normal, asan-ubsan]
+    env:
+      CXX: g++-13
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run original native family with its existing watchdogs
+        run: bash tools/ci/run_native_family.sh "${{ matrix.suite }}" "build/rapier-production-core/${{ matrix.suite }}"
+      - name: Preserve original native results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-core-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production-core/
+          if-no-files-found: error
+          retention-days: 90
+
+  native-msvc:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Compile and execute original native suite with MSVC
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force build/rapier-production-msvc | Out-Null
+          python tools/rapier_production/test_msvc_process.py --output build/rapier-production-msvc/process-controls
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $installation = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $installation) { throw 'MSVC toolchain unavailable' }
+          $developer = Join-Path $installation 'Common7\Tools\VsDevCmd.bat'
+          python tools/rapier_production/run_msvc.py --developer-command $developer --output build/rapier-production-msvc/original
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve MSVC compiler, binaries and original execution
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-msvc-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production-msvc/
+          if-no-files-found: error
+          retention-days: 90
