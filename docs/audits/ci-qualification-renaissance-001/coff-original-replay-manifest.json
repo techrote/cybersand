@@ -1,0 +1,39 @@
+{
+  "schema": "ci-original-evidence-replay-v1",
+  "repository": "techrote/cybersand",
+  "verifier_source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "verifier_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "scope": "Read-only re-adjudication of original Windows dependency proof; no new build or behavioural execution.",
+  "runs": [
+    {
+      "run_id": 47022481910,
+      "attempt": 1,
+      "api_head": "e5f84f57d1f16cb5879a22179f19432b6226a485",
+      "tree": "01643f450d0ca9ae9aab486f2e13069f89231ccf",
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15679557919,
+          "name": "godot-cpp-coff-preflight-47022481910-1",
+          "size_in_bytes": 828302,
+          "digest": "sha256:8c80005ddb76f84cbf1f7308b1b0cf686afaac0da4c707f7f19585cd78e58c70",
+          "producer_job_id": 143967371767,
+          "producer_job_name": "Windows dependency option validation (windows)",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15679109769,
+          "name": "godot-cpp-coff-repro-proof-windows-47022481910-1",
+          "size_in_bytes": 17363300,
+          "digest": "sha256:ae3081bb1f2cab03b45d498a38c656a973661e6f3093b3b5c47a0d2aa0cf058c",
+          "producer_job_id": 143967371767,
+          "producer_job_name": "Windows dependency option validation (windows)",
+          "producer_conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Dependency-only experiment; ordinary Windows extension and behavioural qualification of the compiler option are not implied."
+  ]
+}

@@ -1,0 +1,95 @@
+name: CI Renaissance original Windows dependency experiment readback
+on:
+  workflow_dispatch:
+  push:
+    branches: [qualification/ci-renaissance-coff-readback-001]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ci-renaissance-coff-readback-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  original-readback:
+    name: Replay original Windows dependency proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Bind this readback to its registered branch
+        shell: bash
+        run: |
+          test "$GITHUB_REPOSITORY" = techrote/cybersand
+          test "$GITHUB_REF_TYPE" = branch
+          test "$GITHUB_REF" = refs/heads/qualification/ci-renaissance-coff-readback-001
+      - name: Check out exact readback apparatus
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: apparatus
+          persist-credentials: false
+      - name: Check out frozen transport verifier source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ef21476c230d19fe900cec103e13ecbc981e5f1a
+          path: frozen
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check out exact original dependency proof verifier
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e5f84f57d1f16cb5879a22179f19432b6226a485
+          path: proof-source
+          persist-credentials: false
+      - name: Validate apparatus and original-evidence sensitivity controls
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir recovery-logs
+          test "$(git -C apparatus rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C frozen rev-parse HEAD)" = ef21476c230d19fe900cec103e13ecbc981e5f1a
+          python3 -m unittest discover -s apparatus/tools/ci -p test_ci_evidence_replay.py -v 2>&1 | tee recovery-logs/collector-controls.log
+          python3 -B apparatus/tools/ci/replay_original_coff_dependency.py --source-dir proof-source --self-test 2>&1 | tee recovery-logs/semantic-controls.log
+          python3 apparatus/tools/ci/check_ci_provider_policy.py 2>&1 | tee recovery-logs/provider-policy.log
+          python3 apparatus/tools/ci/check_ci_scheduling_policy.py 2>&1 | tee recovery-logs/scheduling-policy.log
+      - name: Validate the registered workflow with pinned actionlint
+        working-directory: apparatus
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --max-time 60 --output "$RUNNER_TEMP/actionlint.tar.gz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          printf '%s  %s\n' 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8 "$RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/replay-actionlint"
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP/replay-actionlint" actionlint
+          "$RUNNER_TEMP/replay-actionlint/actionlint" -shellcheck= -pyflakes= .github/workflows/ci-renaissance-coff-readback.yml 2>&1 | tee ../recovery-logs/actionlint.log
+      - name: Authenticate and preserve registered original artifacts
+        timeout-minutes: 16
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 apparatus/tools/ci/ci_evidence_replay.py \
+            --registry apparatus/docs/audits/ci-qualification-renaissance-001/coff-original-replay-manifest.json \
+            --source-dir frozen --output retained --work "$RUNNER_TEMP/ci-replay-extracted" \
+            2>&1 | tee recovery-logs/collection.log
+      - name: Independently adjudicate complete original Windows dependency evidence
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B apparatus/tools/ci/replay_original_coff_dependency.py --source-dir proof-source \
+            --packet "$RUNNER_TEMP/ci-replay-extracted/15679109769" --output retained/replay-coff.json \
+            2>&1 | tee recovery-logs/semantic-readback.log
+      - name: Preserve originals and every incomplete or failed readback
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-renaissance-coff-readback-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            retained/
+            recovery-logs/
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
