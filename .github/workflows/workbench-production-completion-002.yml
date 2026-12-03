@@ -33,6 +33,12 @@ jobs:
       - name: Preserve committed line endings
         working-directory: .
         run: git config --global core.autocrlf false
+      - name: Check out the pinned companion documentation workspace
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          persist-credentials: false
+          path: .
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
@@ -78,9 +84,9 @@ jobs:
         run: |
           set -euo pipefail
           python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-creative-workflow.json --output evidence/creative-workflow-retrieval.json
-          python -c "import json; from pathlib import Path; print('CREATIVE_WORKFLOW_RETRIEVAL ' + json.dumps(json.loads(Path('evidence/creative-workflow-retrieval.json').read_text()), sort_keys=True))"
+          python -c "import json; from pathlib import Path; print('CREATIVE_WORKFLOW_RETRIEVAL ' + json.dumps(json.loads(Path('evidence/creative-workflow-retrieval.json').read_text())['summary'], sort_keys=True))"
           python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-workbench-production-002.json --output evidence/workbench-production-retrieval.json
-          python -c "import json; from pathlib import Path; print('WORKBENCH_PRODUCTION_RETRIEVAL ' + json.dumps(json.loads(Path('evidence/workbench-production-retrieval.json').read_text()), sort_keys=True))"
+          python -c "import json; from pathlib import Path; print('WORKBENCH_PRODUCTION_RETRIEVAL ' + json.dumps(json.loads(Path('evidence/workbench-production-retrieval.json').read_text())['summary'], sort_keys=True))"
       - name: Check complete documentation and acquire the pinned official engine
         shell: bash
         run: |
@@ -253,6 +259,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Archive verification failed' }
           python -c "import hashlib,json; from pathlib import Path; p=Path('build/CyberSand-Workbench-Production-002-Windows'); m=json.loads((p/'candidate-manifest.json').read_text()); z=p.with_suffix('.zip'); print('WORKFLOW_PORTABLE_PACKAGE ' + json.dumps({'source_commit':m['source_commit'],'source_tree':m['source_tree'],'archive_sha256':z.with_suffix('.zip.sha256').read_text().split()[0],'archive_bytes':z.stat().st_size,'manifest_sha256':hashlib.sha256((p/'candidate-manifest.json').read_bytes()).hexdigest(),'immutable_file_count':len(m['files_sha256'])},sort_keys=True))"
           if ($LASTEXITCODE -ne 0) { throw 'Portable identity recording failed' }
+          $archive = Get-Item 'build/CyberSand-Workbench-Production-002-Windows.zip'
+          $manifest = Get-Content 'build/CyberSand-Workbench-Production-002-Windows/candidate-manifest.json' -Raw | ConvertFrom-Json
+          @{schema='workbench-production-002-producer-v1'; source_commit=$manifest.source_commit; source_tree=$manifest.source_tree; archive_sha256=(Get-FileHash $archive.FullName -Algorithm SHA256).Hash.ToLowerInvariant(); archive_bytes=$archive.Length; producer=@{repository=$env:GITHUB_REPOSITORY; run_id=$env:GITHUB_RUN_ID; run_attempt=$env:GITHUB_RUN_ATTEMPT; job=$env:GITHUB_JOB}} | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 'build/workbench-production-002-producer.json'
       - name: Upload Windows evaluator for independent extraction
         if: runner.os == 'Windows' && success()
         id: evaluator_artifact
@@ -262,6 +271,7 @@ jobs:
           path: |
             packaging-source/build/CyberSand-Workbench-Production-002-Windows.zip
             packaging-source/build/CyberSand-Workbench-Production-002-Windows.zip.sha256
+            packaging-source/build/workbench-production-002-producer.json
           if-no-files-found: error
           compression-level: 0
       - name: Retain original source evidence
@@ -296,6 +306,12 @@ jobs:
           $expected = ((Get-Content ($zip + '.sha256') -Raw) -split '\s+')[0]
           $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($actual -ne $expected) { throw 'Archive hash mismatch' }
+          $producer = Get-Content 'downloaded/workbench-production-002-producer.json' -Raw | ConvertFrom-Json
+          if ($producer.schema -ne 'workbench-production-002-producer-v1' -or $producer.source_commit -ne $env:GITHUB_SHA -or $producer.source_tree -ne '${{ needs.windows-source.outputs.application_tree }}') { throw 'Producer source identity mismatch' }
+          if ($producer.producer.repository -ne $env:GITHUB_REPOSITORY -or $producer.producer.run_id -ne $env:GITHUB_RUN_ID -or $producer.archive_sha256 -ne $actual -or $producer.archive_bytes -ne (Get-Item $zip).Length) { throw 'Producer archive custody mismatch' }
+          $evidence = Join-Path $env:RUNNER_TEMP 'independent-evidence'
+          New-Item -ItemType Directory -Force $evidence | Out-Null
+          @{schema='workbench-production-002-independent-transfer-v1'; artifact_id='${{ needs.windows-source.outputs.evaluator_artifact_id }}'; producer=$producer; consumer=@{run_id=$env:GITHUB_RUN_ID; run_attempt=$env:GITHUB_RUN_ATTEMPT; job=$env:GITHUB_JOB}; actual_archive_sha256=$actual; actual_archive_bytes=(Get-Item $zip).Length} | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 (Join-Path $evidence 'archive-transfer.json')
           Write-Output ('WORKFLOW_EXTRACTED_ARCHIVE ' + (@{sha256=$actual; bytes=(Get-Item $zip).Length; expected_source=$env:GITHUB_SHA} | ConvertTo-Json -Compress))
           $destination = Join-Path $env:RUNNER_TEMP 'Independent Workflow Installation'
           Expand-Archive $zip $destination
