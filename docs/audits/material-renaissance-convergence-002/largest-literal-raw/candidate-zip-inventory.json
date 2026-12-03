@@ -1,0 +1,1377 @@
+[
+  {
+    "path": "artifact-manifest.json",
+    "bytes": 47102,
+    "crc32": "b70b58c9"
+  },
+  {
+    "path": "build/candidate/build.json",
+    "bytes": 16825,
+    "crc32": "3b7e7c3a"
+  },
+  {
+    "path": "build/candidate/large_forest_literal",
+    "bytes": 1079672,
+    "crc32": "8dd3f721"
+  },
+  {
+    "path": "build/candidate/link.log",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "build/candidate/material_rules.log",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "build/candidate/material_rules.o",
+    "bytes": 43696,
+    "crc32": "0e8b4b70"
+  },
+  {
+    "path": "build/candidate/scheduler_geometry.log",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "build/candidate/scheduler_geometry.o",
+    "bytes": 6040,
+    "crc32": "135796af"
+  },
+  {
+    "path": "build/candidate/settled_world_discovery.log",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "build/candidate/settled_world_discovery.o",
+    "bytes": 208704,
+    "crc32": "daadb5a3"
+  },
+  {
+    "path": "build/candidate/world.log",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "build/candidate/world.o",
+    "bytes": 1087912,
+    "crc32": "2a77038b"
+  },
+  {
+    "path": "build-plan.json",
+    "bytes": 548,
+    "crc32": "861f7985"
+  },
+  {
+    "path": "captures/post-window-replay.json",
+    "bytes": 153,
+    "crc32": "b4497056"
+  },
+  {
+    "path": "captures/seed-recipe.rects",
+    "bytes": 10915,
+    "crc32": "e5c96ec3"
+  },
+  {
+    "path": "captures/summary.json",
+    "bytes": 603,
+    "crc32": "1419dcc7"
+  },
+  {
+    "path": "captures/tick-0.cells.gz",
+    "bytes": 80622,
+    "crc32": "9e8bfbd2"
+  },
+  {
+    "path": "captures/tick-0.census.json",
+    "bytes": 2347,
+    "crc32": "0746fdc3"
+  },
+  {
+    "path": "captures/tick-0.cyps.gz",
+    "bytes": 74741,
+    "crc32": "8bba3cda"
+  },
+  {
+    "path": "captures/tick-0.state.json",
+    "bytes": 279,
+    "crc32": "d53d2c8a"
+  },
+  {
+    "path": "captures/tick-1024.cells.gz",
+    "bytes": 614484,
+    "crc32": "daa060e4"
+  },
+  {
+    "path": "captures/tick-1024.census.json",
+    "bytes": 2489,
+    "crc32": "d44ea8f5"
+  },
+  {
+    "path": "captures/tick-1024.cyps.gz",
+    "bytes": 620421,
+    "crc32": "006f75dd"
+  },
+  {
+    "path": "captures/tick-1024.state.json",
+    "bytes": 282,
+    "crc32": "024b673a"
+  },
+  {
+    "path": "captures/tick-16384.cells.gz",
+    "bytes": 1447553,
+    "crc32": "eddfaacb"
+  },
+  {
+    "path": "captures/tick-16384.census.json",
+    "bytes": 2486,
+    "crc32": "15e897c9"
+  },
+  {
+    "path": "captures/tick-16384.cyps.gz",
+    "bytes": 1255902,
+    "crc32": "dd224fb3"
+  },
+  {
+    "path": "captures/tick-16384.state.json",
+    "bytes": 283,
+    "crc32": "6006bdc4"
+  },
+  {
+    "path": "captures/tick-21246.cells.gz",
+    "bytes": 1489205,
+    "crc32": "e0c1dc78"
+  },
+  {
+    "path": "captures/tick-21246.census.json",
+    "bytes": 2477,
+    "crc32": "676bb717"
+  },
+  {
+    "path": "captures/tick-21246.cyps.gz",
+    "bytes": 1277032,
+    "crc32": "5e55e3e2"
+  },
+  {
+    "path": "captures/tick-21246.state.json",
+    "bytes": 283,
+    "crc32": "af10518e"
+  },
+  {
+    "path": "captures/tick-21247.cells.gz",
+    "bytes": 1489205,
+    "crc32": "e0c1dc78"
+  },
+  {
+    "path": "captures/tick-21247.census.json",
+    "bytes": 2475,
+    "crc32": "10a7041f"
+  },
+  {
+    "path": "captures/tick-21247.cyps.gz",
+    "bytes": 1277036,
+    "crc32": "1eef539b"
+  },
+  {
+    "path": "captures/tick-21247.state.json",
+    "bytes": 283,
+    "crc32": "bef57fb8"
+  },
+  {
+    "path": "captures/tick-254.cells.gz",
+    "bytes": 402518,
+    "crc32": "995c7b93"
+  },
+  {
+    "path": "captures/tick-254.census.json",
+    "bytes": 2479,
+    "crc32": "55c7b76e"
+  },
+  {
+    "path": "captures/tick-254.cyps.gz",
+    "bytes": 724462,
+    "crc32": "81ddc158"
+  },
+  {
+    "path": "captures/tick-254.state.json",
+    "bytes": 281,
+    "crc32": "3245f35b"
+  },
+  {
+    "path": "captures/tick-255.cells.gz",
+    "bytes": 402987,
+    "crc32": "c97e84b1"
+  },
+  {
+    "path": "captures/tick-255.census.json",
+    "bytes": 2480,
+    "crc32": "66146e06"
+  },
+  {
+    "path": "captures/tick-255.cyps.gz",
+    "bytes": 725433,
+    "crc32": "64d523f1"
+  },
+  {
+    "path": "captures/tick-255.state.json",
+    "bytes": 281,
+    "crc32": "9e1ea3c1"
+  },
+  {
+    "path": "captures/tick-256.cells.gz",
+    "bytes": 403338,
+    "crc32": "829c9dc8"
+  },
+  {
+    "path": "captures/tick-256.census.json",
+    "bytes": 2481,
+    "crc32": "b141009f"
+  },
+  {
+    "path": "captures/tick-256.state.json",
+    "bytes": 281,
+    "crc32": "af755321"
+  },
+  {
+    "path": "captures/tick-256.cyps.gz",
+    "bytes": 420828,
+    "crc32": "422beaff"
+  },
+  {
+    "path": "captures/tick-257.cells.gz",
+    "bytes": 403592,
+    "crc32": "9b59b400"
+  },
+  {
+    "path": "captures/tick-257.census.json",
+    "bytes": 2481,
+    "crc32": "066d1a39"
+  },
+  {
+    "path": "captures/tick-257.cyps.gz",
+    "bytes": 423546,
+    "crc32": "cca49804"
+  },
+  {
+    "path": "captures/tick-257.state.json",
+    "bytes": 281,
+    "crc32": "bec1a678"
+  },
+  {
+    "path": "captures/tick-32768.cells.gz",
+    "bytes": 1489205,
+    "crc32": "e0c1dc78"
+  },
+  {
+    "path": "captures/tick-32768.census.json",
+    "bytes": 2475,
+    "crc32": "c630dca3"
+  },
+  {
+    "path": "captures/tick-32768.cyps.gz",
+    "bytes": 1276569,
+    "crc32": "37409cc6"
+  },
+  {
+    "path": "captures/tick-32768.state.json",
+    "bytes": 283,
+    "crc32": "2d5f9fc5"
+  },
+  {
+    "path": "captures/tick-4096.cells.gz",
+    "bytes": 1049490,
+    "crc32": "429d91f3"
+  },
+  {
+    "path": "captures/tick-4096.census.json",
+    "bytes": 2491,
+    "crc32": "ae03b99b"
+  },
+  {
+    "path": "captures/tick-4096.cyps.gz",
+    "bytes": 970545,
+    "crc32": "8f4aa850"
+  },
+  {
+    "path": "captures/tick-4096.state.json",
+    "bytes": 282,
+    "crc32": "8d0f582e"
+  },
+  {
+    "path": "captures/tick-64.cells.gz",
+    "bytes": 266425,
+    "crc32": "64fd4f87"
+  },
+  {
+    "path": "captures/tick-64.census.json",
+    "bytes": 2467,
+    "crc32": "d77de6d5"
+  },
+  {
+    "path": "captures/tick-64.cyps.gz",
+    "bytes": 408021,
+    "crc32": "219e169c"
+  },
+  {
+    "path": "captures/tick-64.state.json",
+    "bytes": 280,
+    "crc32": "05eef41b"
+  },
+  {
+    "path": "captures/tick-8192.cells.gz",
+    "bytes": 1300505,
+    "crc32": "a2a3420a"
+  },
+  {
+    "path": "captures/tick-8192.census.json",
+    "bytes": 2487,
+    "crc32": "284ad7a3"
+  },
+  {
+    "path": "captures/tick-8192.cyps.gz",
+    "bytes": 1150033,
+    "crc32": "e370bbcf"
+  },
+  {
+    "path": "captures/tick-8192.state.json",
+    "bytes": 282,
+    "crc32": "5cc53c34"
+  },
+  {
+    "path": "captures/ticks.csv",
+    "bytes": 1712145,
+    "crc32": "dfbe8f62"
+  },
+  {
+    "path": "cpuinfo.txt",
+    "bytes": 6852,
+    "crc32": "0c49552a"
+  },
+  {
+    "path": "execution/process.json",
+    "bytes": 756,
+    "crc32": "5a15a708"
+  },
+  {
+    "path": "execution/stderr.log",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "execution/stdout.log",
+    "bytes": 1106,
+    "crc32": "67a9e3ce"
+  },
+  {
+    "path": "fixture-binding.json",
+    "bytes": 434,
+    "crc32": "095f4f72"
+  },
+  {
+    "path": "meminfo-before.txt",
+    "bytes": 1671,
+    "crc32": "4775d55d"
+  },
+  {
+    "path": "role-report.json",
+    "bytes": 3386,
+    "crc32": "95ace316"
+  },
+  {
+    "path": "snapshot-manifest.json",
+    "bytes": 8203,
+    "crc32": "aac3dd56"
+  },
+  {
+    "path": "source-inputs.json",
+    "bytes": 24071,
+    "crc32": "0791a48b"
+  },
+  {
+    "path": "sources/candidate/native/bench/material_largest_literal.cpp",
+    "bytes": 7409,
+    "crc32": "9367b6df"
+  },
+  {
+    "path": "sources/candidate/native/bench/megaflora_scale.cpp",
+    "bytes": 32176,
+    "crc32": "d92acf20"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/ballistic_water.hpp",
+    "bytes": 8495,
+    "crc32": "174a5875"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/botanical_noop_cache.hpp",
+    "bytes": 3450,
+    "crc32": "2f8a5a86"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/bounded_ordered_index.hpp",
+    "bytes": 7902,
+    "crc32": "3152d868"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/c_api.h",
+    "bytes": 14765,
+    "crc32": "24e4472a"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/default_demo_recipe.hpp",
+    "bytes": 2308,
+    "crc32": "f51783a3"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/demo_snapshot.hpp",
+    "bytes": 6848,
+    "crc32": "93c7e839"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/generation_fields.hpp",
+    "bytes": 5486,
+    "crc32": "0f0fecc9"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/generation_grammar.hpp",
+    "bytes": 10120,
+    "crc32": "94829966"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/generation_numeric.hpp",
+    "bytes": 772,
+    "crc32": "ab9b6bd9"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/generation_planes.hpp",
+    "bytes": 10886,
+    "crc32": "3815c6e3"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/generation_spatial.hpp",
+    "bytes": 8745,
+    "crc32": "5a709ac8"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/generation_typed_fields.hpp",
+    "bytes": 7088,
+    "crc32": "fae971b3"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/granular_contact_response.hpp",
+    "bytes": 9479,
+    "crc32": "95d6fa6e"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/inertial_cellular.hpp",
+    "bytes": 7041,
+    "crc32": "b15f2550"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/interaction_policy.hpp",
+    "bytes": 536,
+    "crc32": "4ef91541"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/interaction_rules.hpp",
+    "bytes": 73581,
+    "crc32": "64c28302"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/liquid_comparison.hpp",
+    "bytes": 805,
+    "crc32": "c1b583db"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/liquid_construction_refusal.hpp",
+    "bytes": 6455,
+    "crc32": "c6c43ec5"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/liquid_policy_catalogue.hpp",
+    "bytes": 4188,
+    "crc32": "28a01c42"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/liquid_run_receipt.hpp",
+    "bytes": 22826,
+    "crc32": "b2190a8d"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/liquid_run_receipt_native_capture.hpp",
+    "bytes": 2537,
+    "crc32": "0c44f965"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/liquid_solver_policy.hpp",
+    "bytes": 36727,
+    "crc32": "0c7aa32e"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/material.hpp",
+    "bytes": 43185,
+    "crc32": "679582e7"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/material_appearance.hpp",
+    "bytes": 12588,
+    "crc32": "ff20dc4f"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/material_audition.hpp",
+    "bytes": 4940,
+    "crc32": "9e90d7e2"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/material_baseline.hpp",
+    "bytes": 3708,
+    "crc32": "b4448344"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/material_capabilities.hpp",
+    "bytes": 1265,
+    "crc32": "3a712f57"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/material_rules.hpp",
+    "bytes": 1975,
+    "crc32": "d4acab6c"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/megaflora.hpp",
+    "bytes": 6283,
+    "crc32": "e9319101"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/megaflora_colonies.hpp",
+    "bytes": 31500,
+    "crc32": "9c2e08b1"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/megaflora_fungal.hpp",
+    "bytes": 20737,
+    "crc32": "07db3ff1"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/megaflora_woody.hpp",
+    "bytes": 18994,
+    "crc32": "57f5f6f1"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/megaflora_work_census.hpp",
+    "bytes": 2550,
+    "crc32": "08f069d1"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/native_work_profile.hpp",
+    "bytes": 1776,
+    "crc32": "5a26e264"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/paint_fill_planner.hpp",
+    "bytes": 6844,
+    "crc32": "e3618de4"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/persistent_area_continuation.hpp",
+    "bytes": 6902,
+    "crc32": "c71046bd"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/physics_diagnostics.hpp",
+    "bytes": 2320,
+    "crc32": "50088929"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/precision_storage.hpp",
+    "bytes": 2800,
+    "crc32": "0709b85a"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/prepared_setup_identity.hpp",
+    "bytes": 5883,
+    "crc32": "29ae4697"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/prepared_world.hpp",
+    "bytes": 11887,
+    "crc32": "03c98e91"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/pressure_flow.hpp",
+    "bytes": 7548,
+    "crc32": "16587c43"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/pressure_optimization.hpp",
+    "bytes": 5647,
+    "crc32": "54111f31"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/pressure_setup_capacity.hpp",
+    "bytes": 5987,
+    "crc32": "7862acfb"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/quantity_ledger.hpp",
+    "bytes": 4047,
+    "crc32": "03c489a0"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/render_snapshot.hpp",
+    "bytes": 3429,
+    "crc32": "10c00477"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/scheduler_geometry.hpp",
+    "bytes": 2208,
+    "crc32": "7ea2221f"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/settled_discovery.hpp",
+    "bytes": 18008,
+    "crc32": "3d5c576c"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/settled_regions.hpp",
+    "bytes": 222294,
+    "crc32": "3bcda4fd"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/settled_world_discovery.hpp",
+    "bytes": 13400,
+    "crc32": "ca2ccf41"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/sha256.hpp",
+    "bytes": 5051,
+    "crc32": "8358345a"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/soliding_lifecycle.hpp",
+    "bytes": 16339,
+    "crc32": "e38b3afc"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/transport_policy.hpp",
+    "bytes": 3861,
+    "crc32": "7f6535a1"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/water_cellular_yield.hpp",
+    "bytes": 498,
+    "crc32": "2c5fd7a4"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/water_experiment_policy.hpp",
+    "bytes": 3527,
+    "crc32": "9325c040"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/water_normalization.hpp",
+    "bytes": 20042,
+    "crc32": "ec2937b0"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/wave_flow.hpp",
+    "bytes": 12128,
+    "crc32": "768432bb"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/workbench_authoring_patch.hpp",
+    "bytes": 7673,
+    "crc32": "b85f477b"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/world.hpp",
+    "bytes": 53969,
+    "crc32": "4711fd60"
+  },
+  {
+    "path": "sources/candidate/native/include/cybersand/world_generation.hpp",
+    "bytes": 15733,
+    "crc32": "f4320583"
+  },
+  {
+    "path": "sources/candidate/native/src/c_api.cpp",
+    "bytes": 27466,
+    "crc32": "86aa73c5"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_architecture_classic.inc",
+    "bytes": 83427,
+    "crc32": "1e4c0826"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_architecture_megablock.inc",
+    "bytes": 5625,
+    "crc32": "fc9abbd2"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_architecture_metabolist.inc",
+    "bytes": 7044,
+    "crc32": "a869794f"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_architecture_modules.inc",
+    "bytes": 8824,
+    "crc32": "3bd73879"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_architecture_rosework.inc",
+    "bytes": 7285,
+    "crc32": "1ab6ebd0"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_fields.cpp",
+    "bytes": 30092,
+    "crc32": "557b065c"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_grammar.cpp",
+    "bytes": 78564,
+    "crc32": "954d8a09"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_interlaced_viaduct.inc",
+    "bytes": 6030,
+    "crc32": "3a273445"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_interlock_brutalism.inc",
+    "bytes": 5675,
+    "crc32": "e4ac2712"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_planes.cpp",
+    "bytes": 55771,
+    "crc32": "5e96e884"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_megablock_programme.hpp",
+    "bytes": 2315,
+    "crc32": "9870296f"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_spatial.cpp",
+    "bytes": 30074,
+    "crc32": "48a7cbbe"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_suspended_arcology.inc",
+    "bytes": 6583,
+    "crc32": "38b7f78f"
+  },
+  {
+    "path": "sources/candidate/native/src/generation_typed_fields.cpp",
+    "bytes": 72601,
+    "crc32": "f02f8c10"
+  },
+  {
+    "path": "sources/candidate/native/src/material_renaissance002_artistic.inc",
+    "bytes": 6918,
+    "crc32": "d5f90946"
+  },
+  {
+    "path": "sources/candidate/native/src/material_renaissance002_living.inc",
+    "bytes": 9962,
+    "crc32": "50506602"
+  },
+  {
+    "path": "sources/candidate/native/src/material_renaissance_exotic.inc",
+    "bytes": 16063,
+    "crc32": "ad74b866"
+  },
+  {
+    "path": "sources/candidate/native/src/material_rules.cpp",
+    "bytes": 6703,
+    "crc32": "689322c6"
+  },
+  {
+    "path": "sources/candidate/native/src/persistent_worker_pool.hpp",
+    "bytes": 8789,
+    "crc32": "20da799d"
+  },
+  {
+    "path": "sources/candidate/native/src/render_snapshot.cpp",
+    "bytes": 4659,
+    "crc32": "3731420f"
+  },
+  {
+    "path": "sources/candidate/native/src/render_snapshot_internal.hpp",
+    "bytes": 1549,
+    "crc32": "b4114d85"
+  },
+  {
+    "path": "sources/candidate/native/src/scheduler_geometry.cpp",
+    "bytes": 3363,
+    "crc32": "9195a48a"
+  },
+  {
+    "path": "sources/candidate/native/src/settled_world_discovery.cpp",
+    "bytes": 54297,
+    "crc32": "705d299d"
+  },
+  {
+    "path": "sources/candidate/native/src/world.cpp",
+    "bytes": 313323,
+    "crc32": "a38aa538"
+  },
+  {
+    "path": "sources/candidate/native/src/world_ballistic.inc",
+    "bytes": 43703,
+    "crc32": "3249423a"
+  },
+  {
+    "path": "sources/candidate/native/src/world_generation.cpp",
+    "bytes": 123682,
+    "crc32": "f4483580"
+  },
+  {
+    "path": "sources/candidate/native/src/world_inertial.inc",
+    "bytes": 23384,
+    "crc32": "216ae1b9"
+  },
+  {
+    "path": "sources/candidate/native/src/world_living_kernels.inc",
+    "bytes": 17079,
+    "crc32": "46f78d21"
+  },
+  {
+    "path": "sources/candidate/native/src/world_material_audition.inc",
+    "bytes": 17287,
+    "crc32": "c81471ed"
+  },
+  {
+    "path": "sources/candidate/native/src/world_megaflora.inc",
+    "bytes": 21524,
+    "crc32": "d1196980"
+  },
+  {
+    "path": "sources/candidate/native/src/world_pressure.inc",
+    "bytes": 173618,
+    "crc32": "d376e9fa"
+  },
+  {
+    "path": "sources/candidate/native/src/world_pressure_cache.inc",
+    "bytes": 25700,
+    "crc32": "7f7272d6"
+  },
+  {
+    "path": "sources/candidate/native/src/world_pressure_cache_state.inc",
+    "bytes": 9365,
+    "crc32": "483e9eee"
+  },
+  {
+    "path": "sources/candidate/native/src/world_pressure_column_failure.inc",
+    "bytes": 3232,
+    "crc32": "24375166"
+  },
+  {
+    "path": "sources/candidate/native/src/world_pressure_gas_cache.inc",
+    "bytes": 9799,
+    "crc32": "4c46a3d6"
+  },
+  {
+    "path": "sources/candidate/native/src/world_pressure_state.inc",
+    "bytes": 9621,
+    "crc32": "074b5c4c"
+  },
+  {
+    "path": "sources/candidate/native/src/world_quantity.inc",
+    "bytes": 26220,
+    "crc32": "c059647b"
+  },
+  {
+    "path": "sources/candidate/native/src/world_wave.inc",
+    "bytes": 114211,
+    "crc32": "f619f9f7"
+  },
+  {
+    "path": "sources/control/native/bench/material_largest_literal.cpp",
+    "bytes": 7409,
+    "crc32": "9367b6df"
+  },
+  {
+    "path": "sources/control/native/bench/megaflora_scale.cpp",
+    "bytes": 32176,
+    "crc32": "d92acf20"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/ballistic_water.hpp",
+    "bytes": 8495,
+    "crc32": "174a5875"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/bounded_ordered_index.hpp",
+    "bytes": 7902,
+    "crc32": "3152d868"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/c_api.h",
+    "bytes": 14765,
+    "crc32": "24e4472a"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/default_demo_recipe.hpp",
+    "bytes": 2308,
+    "crc32": "f51783a3"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/demo_snapshot.hpp",
+    "bytes": 6848,
+    "crc32": "93c7e839"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/generation_fields.hpp",
+    "bytes": 5486,
+    "crc32": "0f0fecc9"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/generation_grammar.hpp",
+    "bytes": 10120,
+    "crc32": "94829966"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/generation_numeric.hpp",
+    "bytes": 772,
+    "crc32": "ab9b6bd9"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/generation_planes.hpp",
+    "bytes": 10886,
+    "crc32": "3815c6e3"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/generation_spatial.hpp",
+    "bytes": 8745,
+    "crc32": "5a709ac8"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/generation_typed_fields.hpp",
+    "bytes": 7088,
+    "crc32": "fae971b3"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/granular_contact_response.hpp",
+    "bytes": 9479,
+    "crc32": "95d6fa6e"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/inertial_cellular.hpp",
+    "bytes": 7041,
+    "crc32": "b15f2550"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/interaction_policy.hpp",
+    "bytes": 536,
+    "crc32": "4ef91541"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/interaction_rules.hpp",
+    "bytes": 73581,
+    "crc32": "64c28302"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/liquid_comparison.hpp",
+    "bytes": 805,
+    "crc32": "c1b583db"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/liquid_construction_refusal.hpp",
+    "bytes": 6455,
+    "crc32": "c6c43ec5"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/liquid_policy_catalogue.hpp",
+    "bytes": 4188,
+    "crc32": "28a01c42"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/liquid_run_receipt.hpp",
+    "bytes": 22826,
+    "crc32": "b2190a8d"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/liquid_run_receipt_native_capture.hpp",
+    "bytes": 2537,
+    "crc32": "0c44f965"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/liquid_solver_policy.hpp",
+    "bytes": 36727,
+    "crc32": "0c7aa32e"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/material.hpp",
+    "bytes": 43185,
+    "crc32": "679582e7"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/material_appearance.hpp",
+    "bytes": 12588,
+    "crc32": "ff20dc4f"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/material_audition.hpp",
+    "bytes": 4940,
+    "crc32": "9e90d7e2"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/material_baseline.hpp",
+    "bytes": 3708,
+    "crc32": "b4448344"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/material_capabilities.hpp",
+    "bytes": 1265,
+    "crc32": "3a712f57"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/material_rules.hpp",
+    "bytes": 1975,
+    "crc32": "d4acab6c"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/megaflora.hpp",
+    "bytes": 4011,
+    "crc32": "5abeb67e"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/megaflora_colonies.hpp",
+    "bytes": 31500,
+    "crc32": "9c2e08b1"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/megaflora_fungal.hpp",
+    "bytes": 20737,
+    "crc32": "d0165b64"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/megaflora_woody.hpp",
+    "bytes": 18854,
+    "crc32": "cdc2dd9b"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/paint_fill_planner.hpp",
+    "bytes": 6844,
+    "crc32": "e3618de4"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/persistent_area_continuation.hpp",
+    "bytes": 6902,
+    "crc32": "c71046bd"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/physics_diagnostics.hpp",
+    "bytes": 2320,
+    "crc32": "50088929"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/precision_storage.hpp",
+    "bytes": 2800,
+    "crc32": "0709b85a"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/prepared_setup_identity.hpp",
+    "bytes": 5883,
+    "crc32": "29ae4697"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/prepared_world.hpp",
+    "bytes": 11887,
+    "crc32": "03c98e91"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/pressure_flow.hpp",
+    "bytes": 7548,
+    "crc32": "16587c43"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/pressure_optimization.hpp",
+    "bytes": 5647,
+    "crc32": "54111f31"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/pressure_setup_capacity.hpp",
+    "bytes": 5987,
+    "crc32": "7862acfb"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/quantity_ledger.hpp",
+    "bytes": 4047,
+    "crc32": "03c489a0"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/render_snapshot.hpp",
+    "bytes": 3429,
+    "crc32": "10c00477"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/scheduler_geometry.hpp",
+    "bytes": 2208,
+    "crc32": "7ea2221f"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/settled_discovery.hpp",
+    "bytes": 18008,
+    "crc32": "3d5c576c"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/settled_world_discovery.hpp",
+    "bytes": 13400,
+    "crc32": "ca2ccf41"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/settled_regions.hpp",
+    "bytes": 222294,
+    "crc32": "3bcda4fd"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/sha256.hpp",
+    "bytes": 5051,
+    "crc32": "8358345a"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/soliding_lifecycle.hpp",
+    "bytes": 16339,
+    "crc32": "e38b3afc"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/water_cellular_yield.hpp",
+    "bytes": 498,
+    "crc32": "2c5fd7a4"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/water_experiment_policy.hpp",
+    "bytes": 3527,
+    "crc32": "9325c040"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/transport_policy.hpp",
+    "bytes": 3861,
+    "crc32": "7f6535a1"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/water_normalization.hpp",
+    "bytes": 20042,
+    "crc32": "ec2937b0"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/wave_flow.hpp",
+    "bytes": 12128,
+    "crc32": "768432bb"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/workbench_authoring_patch.hpp",
+    "bytes": 7673,
+    "crc32": "b85f477b"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/world.hpp",
+    "bytes": 51857,
+    "crc32": "522205c3"
+  },
+  {
+    "path": "sources/control/native/include/cybersand/world_generation.hpp",
+    "bytes": 15733,
+    "crc32": "f4320583"
+  },
+  {
+    "path": "sources/control/native/src/c_api.cpp",
+    "bytes": 27466,
+    "crc32": "86aa73c5"
+  },
+  {
+    "path": "sources/control/native/src/generation_architecture_classic.inc",
+    "bytes": 83427,
+    "crc32": "1e4c0826"
+  },
+  {
+    "path": "sources/control/native/src/generation_architecture_megablock.inc",
+    "bytes": 5625,
+    "crc32": "fc9abbd2"
+  },
+  {
+    "path": "sources/control/native/src/generation_architecture_modules.inc",
+    "bytes": 8824,
+    "crc32": "3bd73879"
+  },
+  {
+    "path": "sources/control/native/src/generation_architecture_rosework.inc",
+    "bytes": 7285,
+    "crc32": "1ab6ebd0"
+  },
+  {
+    "path": "sources/control/native/src/generation_architecture_metabolist.inc",
+    "bytes": 7044,
+    "crc32": "a869794f"
+  },
+  {
+    "path": "sources/control/native/src/generation_fields.cpp",
+    "bytes": 30092,
+    "crc32": "557b065c"
+  },
+  {
+    "path": "sources/control/native/src/generation_grammar.cpp",
+    "bytes": 78564,
+    "crc32": "954d8a09"
+  },
+  {
+    "path": "sources/control/native/src/generation_interlaced_viaduct.inc",
+    "bytes": 6030,
+    "crc32": "3a273445"
+  },
+  {
+    "path": "sources/control/native/src/generation_interlock_brutalism.inc",
+    "bytes": 5675,
+    "crc32": "e4ac2712"
+  },
+  {
+    "path": "sources/control/native/src/generation_megablock_programme.hpp",
+    "bytes": 2315,
+    "crc32": "9870296f"
+  },
+  {
+    "path": "sources/control/native/src/generation_planes.cpp",
+    "bytes": 55771,
+    "crc32": "5e96e884"
+  },
+  {
+    "path": "sources/control/native/src/generation_spatial.cpp",
+    "bytes": 30074,
+    "crc32": "48a7cbbe"
+  },
+  {
+    "path": "sources/control/native/src/generation_typed_fields.cpp",
+    "bytes": 72601,
+    "crc32": "f02f8c10"
+  },
+  {
+    "path": "sources/control/native/src/generation_suspended_arcology.inc",
+    "bytes": 6583,
+    "crc32": "38b7f78f"
+  },
+  {
+    "path": "sources/control/native/src/material_renaissance002_artistic.inc",
+    "bytes": 6918,
+    "crc32": "d5f90946"
+  },
+  {
+    "path": "sources/control/native/src/material_renaissance002_living.inc",
+    "bytes": 9962,
+    "crc32": "50506602"
+  },
+  {
+    "path": "sources/control/native/src/material_renaissance_exotic.inc",
+    "bytes": 16063,
+    "crc32": "ad74b866"
+  },
+  {
+    "path": "sources/control/native/src/material_rules.cpp",
+    "bytes": 6703,
+    "crc32": "689322c6"
+  },
+  {
+    "path": "sources/control/native/src/persistent_worker_pool.hpp",
+    "bytes": 8789,
+    "crc32": "20da799d"
+  },
+  {
+    "path": "sources/control/native/src/render_snapshot.cpp",
+    "bytes": 4659,
+    "crc32": "3731420f"
+  },
+  {
+    "path": "sources/control/native/src/render_snapshot_internal.hpp",
+    "bytes": 1549,
+    "crc32": "b4114d85"
+  },
+  {
+    "path": "sources/control/native/src/scheduler_geometry.cpp",
+    "bytes": 3363,
+    "crc32": "9195a48a"
+  },
+  {
+    "path": "sources/control/native/src/settled_world_discovery.cpp",
+    "bytes": 54297,
+    "crc32": "705d299d"
+  },
+  {
+    "path": "sources/control/native/src/world.cpp",
+    "bytes": 291832,
+    "crc32": "11e27aa9"
+  },
+  {
+    "path": "sources/control/native/src/world_ballistic.inc",
+    "bytes": 43703,
+    "crc32": "3249423a"
+  },
+  {
+    "path": "sources/control/native/src/world_generation.cpp",
+    "bytes": 123682,
+    "crc32": "f4483580"
+  },
+  {
+    "path": "sources/control/native/src/world_inertial.inc",
+    "bytes": 23384,
+    "crc32": "216ae1b9"
+  },
+  {
+    "path": "sources/control/native/src/world_living_kernels.inc",
+    "bytes": 17079,
+    "crc32": "46f78d21"
+  },
+  {
+    "path": "sources/control/native/src/world_material_audition.inc",
+    "bytes": 17287,
+    "crc32": "c81471ed"
+  },
+  {
+    "path": "sources/control/native/src/world_megaflora.inc",
+    "bytes": 14665,
+    "crc32": "6a34daf5"
+  },
+  {
+    "path": "sources/control/native/src/world_pressure_cache.inc",
+    "bytes": 25700,
+    "crc32": "7f7272d6"
+  },
+  {
+    "path": "sources/control/native/src/world_pressure.inc",
+    "bytes": 173618,
+    "crc32": "d376e9fa"
+  },
+  {
+    "path": "sources/control/native/src/world_pressure_cache_state.inc",
+    "bytes": 9365,
+    "crc32": "483e9eee"
+  },
+  {
+    "path": "sources/control/native/src/world_pressure_column_failure.inc",
+    "bytes": 3232,
+    "crc32": "24375166"
+  },
+  {
+    "path": "sources/control/native/src/world_pressure_gas_cache.inc",
+    "bytes": 9799,
+    "crc32": "4c46a3d6"
+  },
+  {
+    "path": "sources/control/native/src/world_pressure_state.inc",
+    "bytes": 9621,
+    "crc32": "074b5c4c"
+  },
+  {
+    "path": "sources/control/native/src/world_quantity.inc",
+    "bytes": 26220,
+    "crc32": "c059647b"
+  },
+  {
+    "path": "sources/control/native/src/world_wave.inc",
+    "bytes": 113964,
+    "crc32": "7c253382"
+  }
+]
