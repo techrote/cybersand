@@ -107,7 +107,16 @@ while the measured throughput decays to zero.
 ## Bounds, ownership and overhead
 
 Enabled observation does bounded scalar work per callback and records its wall
-interval into a 512-entry timestamp/value ring. Native/cached owner observation
+interval into a 512-entry timestamp/value ring. The optional corrective successor
+walks that ring newest first when refreshing statistics and stops at the first
+timestamp older than the inclusive ten-second window. `observe_frame` records
+strictly increasing timestamps and clears the ring on clock rollback. The change
+therefore avoids scanning already expired callbacks without dropping stored
+observations, changing percentile values or changing the strictly-greater-than
+50 ms stall definition. A complete oldest-first scalar oracle covers partial,
+full, wrapped, expired, boundary and rollback populations. Model-only timing is
+separate from the registered application observer and frame-interval budgets.
+Native/cached owner observation
 runs at most five times per second. Percentiles refresh at most once per second;
 scheduled text formatting, graph preparation and drawing refresh independently
 at most once per second in Micro and Compact, and twice per second in Expanded and
