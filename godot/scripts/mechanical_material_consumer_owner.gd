@@ -27,6 +27,11 @@ func consumer_command_boundary() -> Dictionary:
 func consumer_material_frame() -> Dictionary:
 	return _consumer_material_frame.duplicate(true)
 
+# Force planning needs the material bodies; callers receive detached values without
+# copying the unrelated terrain/accounting portion of the last completed read.
+func consumer_material_bodies() -> Array:
+	return _consumer_material_frame.get("shards", []).duplicate(true)
+
 func consumer_configuration() -> Dictionary:
 	return _consumer_configuration.duplicate(true)
 
@@ -128,7 +133,10 @@ func capture_for_commands() -> Dictionary:
 	if (command_status() != before or consumer_command_boundary() != boundary
 		or not _native_is_current() or _native_world.get_tick_index() != frame.tick):
 		return _consumer_refuse("material_changed_during_capture")
-	_consumer_material_frame = frame.duplicate(true)
+	# material_snapshot returned fresh detached native values. Retain that private
+	# read directly; both public material views still detach nested/packed values.
+	# Every native, live-property and frontier validation above runs on each call.
+	_consumer_material_frame = frame
 	_consumer_configuration = state.duplicate(true)
 	return {"ok": true, "state": state,
 		"consumer_frontier": {"native_instance_id": _native_instance, "native_generation": _native_generation,

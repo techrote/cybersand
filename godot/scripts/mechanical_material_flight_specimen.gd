@@ -205,9 +205,9 @@ func turn(controls: Dictionary) -> Dictionary:
 			var sample: Dictionary = adapter.sample()
 			if not sample.get("ok", false):
 				return _fault("material_flight_sample", {"sample": sample, "capture": owner.capture_for_commands()})
-			var material_frame: Dictionary = owner.consumer_material_frame()
+			var material_bodies: Array = owner.consumer_material_bodies()
 			var by_id: Dictionary = {}
-			for shard: Dictionary in material_frame.shards:
+			for shard: Dictionary in material_bodies:
 				if shard.get("has_body", false):
 					by_id[int(shard.id)] = shard
 			var intents: Array = []
