@@ -13,16 +13,9 @@ concurrency:
   group: workbench-budget-apparatus-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  qualify:
-    name: ${{ matrix.platform }} parent-budget apparatus
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        include:
-          - {platform: linux, os: ubuntu-24.04}
-          - {platform: windows, os: windows-2022}
-    runs-on: ${{ matrix.os }}
+  linux:
+    name: Linux parent-budget apparatus
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     defaults:
       run:
@@ -99,7 +92,92 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: workbench-budget-apparatus-${{ matrix.platform }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: workbench-budget-apparatus-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+  windows:
+    name: Windows parent-budget apparatus
+    needs: linux
+    if: always()
+    runs-on: windows-2022
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out exact apparatus source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Retain identity and validate policy
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-commit.txt
+          git rev-parse 'HEAD^{tree}' > evidence/source-tree.txt
+          python --version > evidence/python-version.txt
+          python tools/ci/check_ci_provider_policy.py
+          test "$(python tools/ci/execution_policy.py minutes hosted_job_minutes)" = 180
+      - name: Execute apparatus and parent-budget tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tools/ci -p 'test*workbench_session*.py' 2>&1 | tee evidence/apparatus-tests.log
+          python tools/ci/test_bounded_campaign_process.py --output evidence/process-owner 2>&1 | tee evidence/process-owner.log
+      - name: Verify failed collection records incomplete work without an engine
+        run: |
+          set -euo pipefail
+          python - <<'PY' | tee evidence/collector-failure-cli-check.json
+          import json, subprocess, sys
+          from pathlib import Path
+          missing = Path("evidence/no-engine-is-installed-here")
+          assert not missing.exists()
+          target = Path("evidence/collector-failure-cli")
+          result = subprocess.run([sys.executable, "tools/ci/run_workbench_sessions.py",
+                                   "--godot", str(missing), "--output", str(target),
+                                   "--repeat", "3", "--parent-budget-failed"],
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True, timeout=60, check=False)
+          Path("evidence/collector-failure-cli.log").write_text(result.stdout, encoding="utf-8")
+          report = json.loads((target / "session-results.json").read_text(encoding="utf-8"))
+          assert result.returncode == 1, (result.returncode, result.stdout)
+          assert report["planned_processes"] == 45 and len(report["results"]) == 45
+          assert report["status"] == "failed" and report["completed"] is False
+          assert report["incomplete_reason"] == "parent_observation_step_failed"
+          assert all(row["status"] == "incomplete" and row["executed"] is False for row in report["results"])
+          assert report["identity"] == {} and not (target / "identity.json").exists()
+          print(json.dumps({"exit": result.returncode, "planned": 45, "incomplete": 45,
+                            "application_executions": 0, "runtime_identification": False}, sort_keys=True))
+          PY
+      - name: Capture the actual current-attempt parent clock
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python tools/ci/workbench_session_budget.py --parent-minutes 180 --output evidence/live-parent-budget.json
+      - name: Verify remaining allowance without launching a child
+        run: |
+          set -euo pipefail
+          python - <<'PY' | tee evidence/live-parent-budget-check.json
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, "tools/ci")
+          import workbench_session_budget as parent
+          assert "GITHUB_TOKEN" not in os.environ
+          budget, identity = parent.load_budget(Path("evidence/live-parent-budget.json"))
+          admission = budget.admission(3940)
+          assert admission["admitted"], admission
+          print(json.dumps({"application_executions": 0, "receipt_sha256": identity["receipt_sha256"],
+                            "parent_minutes": identity["receipt"]["parent_minutes"],
+                            "job_id": identity["receipt"]["job"]["id"],
+                            "largest_registered_timeout_seconds": 3940,
+                            "admission": admission, "remaining_seconds": budget.remaining()}, sort_keys=True))
+          PY
+      - name: Preserve every original apparatus outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: workbench-budget-apparatus-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
           if-no-files-found: error
           retention-days: 30
