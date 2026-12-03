@@ -393,19 +393,19 @@ def main(argv=None) -> int:
     parser.add_argument("--custody", type=Path)
     parser.add_argument("--execution-plan", type=Path)
     args = parser.parse_args(argv)
+    stage = "artifact_selection" if args.custody or args.execution_plan else "source_admission"
     result = {"schema": "windows-godot-sharded-coverage-v2", "status": "incomplete",
               "source_sha": args.source_sha, "run_id": args.run_id, "attempt": args.attempt,
-              "shard_count": args.shard_count, "stage": "source_admission"}
+              "shard_count": args.shard_count, "stage": stage}
     godot_attempt_custody.write_receipt(args.output, result)
-    stage = "source_admission"
     try:
-        expected = source_contract(Path(__file__).resolve().parents[2], args.source_sha, args.shard_count, args.native_candidate)
-        stage = "artifact_selection"
-        result["stage"] = stage
-        godot_attempt_custody.write_receipt(args.output, result)
         require(bool(args.custody) == bool(args.execution_plan), "Custody and execution plan must be supplied together")
         custody = godot_attempt_custody.verify_plan(args.custody, args.execution_plan, platform="windows",
             source=args.source_sha, run_id=args.run_id, attempt=args.attempt, shard_count=args.shard_count) if args.custody else None
+        stage = "source_admission"
+        result["stage"] = stage
+        godot_attempt_custody.write_receipt(args.output, result)
+        expected = source_contract(Path(__file__).resolve().parents[2], args.source_sha, args.shard_count, args.native_candidate)
         stage = "coverage_verification"
         result["stage"] = stage
         godot_attempt_custody.write_receipt(args.output, result)

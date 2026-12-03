@@ -161,6 +161,107 @@ class WindowsCoverageTests(unittest.TestCase):
         self.assertEqual(interrupted["stage"], "coverage_verification")
         self.assertNotIn("failure_class", interrupted)
 
+    def failed_custody_cli(self, raw):
+        custody = self.root / "custody.json"
+        custody.write_bytes(raw)
+        output = self.root / "coverage.json"
+        with mock.patch.object(subject, "source_contract") as source, \
+                mock.patch.object(subject, "verify") as coverage, \
+                mock.patch("sys.stdout", new=io.StringIO()), mock.patch("sys.stderr", new=io.StringIO()):
+            code = subject.main(["--root", str(self.root), "--source-sha", SOURCE, "--run-id", "123",
+                "--attempt", "1", "--shard-count", "2", "--output", str(output),
+                "--custody", str(custody), "--execution-plan", str(self.root / "absent-plan.json"),
+                "--native-candidate", str(self.root / "absent-native")])
+        source.assert_not_called()
+        coverage.assert_not_called()
+        self.assertEqual(custody.read_bytes(), raw)
+        self.assertEqual(code, 1)
+        return json.loads(output.read_text())
+
+    @staticmethod
+    def failed_custody():
+        return {"schema": "godot-artifact-custody-v1", "status": "failed", "source_sha": SOURCE,
+                "run_id": "123", "consumer_attempt": "1", "platform": "windows", "shard_count": 2,
+                "stage": "artifact_selection", "failure_class": "producer_execution_not_successful",
+                "error": "CustodyError: Latest execution not successful: windows regression shard 0"}
+
+    def test_cli_primary_custody_failure_precedes_missing_runtime_and_preserves_original_hash(self):
+        failure = self.failed_custody()
+        raw = (json.dumps(failure, indent=4) + "\n").encode()
+        report = self.failed_custody_cli(raw)
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["stage"], "artifact_selection")
+        self.assertEqual(report["failure_class"], "upstream_custody_failure")
+        self.assertEqual(report["custody_failure"], {**failure, "receipt_sha256": digest(raw)})
+        self.assertNotIn("unique_case_count", report)
+
+    def test_cli_foreign_or_malformed_failure_receipt_is_never_admitted_as_primary_evidence(self):
+        mutations = [("source_sha", "b" * 40), ("run_id", "456"), ("consumer_attempt", "2"),
+                     ("platform", "linux"), ("shard_count", 3), ("shard_count", 2.0),
+                     ("schema", "other"), ("stage", "application_failure"),
+                     ("failure_class", 19), ("failure_class", ""), ("error", None), ("error", ""), ("error", "  "),
+                     ("status", "incomplete")]
+        for field, value in mutations:
+            with self.subTest(field=field, value=value):
+                failure = self.failed_custody()
+                failure[field] = value
+                report = self.failed_custody_cli(json.dumps(failure).encode())
+                self.assertEqual(report["status"], "failed")
+                self.assertEqual(report["stage"], "artifact_selection")
+                self.assertEqual(report["failure_class"], "invalid_evidence")
+                self.assertNotIn("custody_failure", report)
+        raw = json.dumps(self.failed_custody()).encode()
+        for broken in (b"{", raw.replace(b'"status": "failed"', b'"status": "resolved", "status": "failed"'),
+                       raw[:-1] + b', "metric": NaN}'):
+            with self.subTest(raw=broken[-80:]):
+                report = self.failed_custody_cli(broken)
+                self.assertEqual(report["status"], "failed")
+                self.assertNotIn("custody_failure", report)
+
+    def test_failed_custody_requires_valid_request_identity_as_well_as_matching_fields(self):
+        path = self.root / "custody.json"
+        options = {"platform": "windows", "source": SOURCE, "run_id": "123", "attempt": "1", "shard_count": 2}
+        for key, value in (("source", "bad"), ("run_id", "0"), ("attempt", "0"), ("shard_count", 0),
+                           ("shard_count", 257), ("shard_count", True), ("platform", "other")):
+            with self.subTest(key=key, value=value):
+                request = {**options, key: value}
+                failure = self.failed_custody()
+                failure[{"source": "source_sha", "attempt": "consumer_attempt"}.get(key, key)] = value
+                path.write_text(json.dumps(failure))
+                with self.assertRaisesRegex(subject.godot_attempt_custody.CustodyError,
+                                            "Invalid coverage custody request identity") as raised:
+                    subject.godot_attempt_custody.verify_plan(path, self.root / "absent-plan.json", **request)
+                self.assertIsNone(raised.exception.custody_failure)
+
+    def test_cli_success_still_requires_plan_source_and_full_coverage_in_order(self):
+        calls = []
+        original_verify = subject.verify
+        def plan(*args, **kwargs):
+            calls.append("plan")
+            return None
+        def source(*args, **kwargs):
+            calls.append("source")
+            return self.expected
+        def coverage(*args, **kwargs):
+            calls.append("coverage")
+            return original_verify(*args, **kwargs)
+        output = self.root / "coverage.json"
+        # The plan/source adapters are isolated here; actual coverage still
+        # independently checks every fixture command, return code and log hash.
+        with mock.patch.object(subject.godot_attempt_custody, "verify_plan", side_effect=plan), \
+                mock.patch.object(subject, "source_contract", side_effect=source), \
+                mock.patch.object(subject, "verify", side_effect=coverage), \
+                mock.patch("sys.stdout", new=io.StringIO()):
+            code = subject.main(["--root", str(self.root), "--source-sha", SOURCE, "--run-id", "123",
+                "--attempt", "1", "--shard-count", "2", "--output", str(output),
+                "--custody", str(self.root / "resolved.json"), "--execution-plan", str(self.root / "plan.json")])
+        self.assertEqual(code, 0)
+        self.assertEqual(calls, ["plan", "source", "coverage"])
+        report = json.loads(output.read_text())
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["unique_case_count"], 3)
+        self.assertEqual(report["raw_logs_verified"], 5)
+
     def test_selected_mixed_attempt_reports_reject_wrong_attempt_and_source(self):
         receipt = {"shards": {}}
         for index in range(2):

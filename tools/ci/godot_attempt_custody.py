@@ -6,6 +6,7 @@ preserving their execution clocks. Never select by maximum artifact ID or
 fall back from a newer failed/missing execution to an older success.
 """
 import argparse
+import hashlib
 import http.client
 import json
 import os
@@ -19,9 +20,10 @@ from performance_history import error_name, strict_json
 
 
 class CustodyError(ValueError):
-    def __init__(self, message, failure_class):
+    def __init__(self, message, failure_class, custody_failure=None):
         super().__init__(message)
         self.failure_class = failure_class
+        self.custody_failure = custody_failure
 
 
 def require(condition, message, failure_class="invalid_evidence"):
@@ -57,7 +59,9 @@ def failure_details(error, stage):
         failure_class = {"source_admission": "source_admission_failure",
                          "coverage_verification": "coverage_verification_failure"}.get(stage, "invalid_evidence")
     return {"stage": stage, "failure_class": failure_class,
-            "error": error_name(error) if network else f"{type(error).__name__}: {error}"}
+            "error": error_name(error) if network else f"{type(error).__name__}: {error}",
+            **({"custody_failure": error.custody_failure} if isinstance(error, CustodyError)
+               and error.custody_failure is not None else {})}
 
 
 def positive(value):
@@ -183,12 +187,31 @@ def verify_plan(custody_path, plan_path, *, platform, source, run_id, attempt, s
     import execution_telemetry
     import execution_policy
 
-    custody = strict_json(custody_path.read_text(encoding="utf-8"))
+    require(platform in ("linux", "windows") and type(shard_count) is int and 1 <= shard_count <= 256 and
+            isinstance(source, str) and re.fullmatch(r"[0-9a-f]{40}", source) is not None and
+            all(isinstance(value, str) and re.fullmatch(r"[1-9][0-9]*", value) is not None
+                for value in (run_id, attempt)), "Invalid coverage custody request identity")
+    raw = custody_path.read_bytes()
+    custody = strict_json(raw)
     require(isinstance(custody, dict) and custody.get("schema") == "godot-artifact-custody-v1" and
-            custody.get("status", "resolved") == "resolved" and
             custody.get("source_sha") == source and custody.get("run_id") == run_id and
             custody.get("consumer_attempt") == attempt and custody.get("platform") == platform and
-            custody.get("shard_count") == shard_count and
+            type(custody.get("shard_count")) is int and custody["shard_count"] == shard_count,
+            "Coverage custody receipt identity mismatch")
+    if custody.get("status") == "failed":
+        require(custody.get("stage") in ("source_admission", "artifact_inventory", "artifact_selection", "consumer_outputs") and
+                isinstance(custody.get("failure_class"), str) and
+                re.fullmatch(r"[a-z][a-z0-9_]{0,79}", custody["failure_class"]) is not None and
+                isinstance(custody.get("error"), str) and bool(custody["error"].strip()) and len(custody["error"]) <= 8192,
+                "Coverage custody receipt identity mismatch: malformed failure details")
+        # This records a matched upstream refusal, not an independently inferred
+        # application cause. Hash and parse the same original receipt bytes.
+        failure = {key: custody[key] for key in ("schema", "status", "source_sha", "run_id",
+                   "consumer_attempt", "platform", "shard_count", "stage", "failure_class", "error")}
+        failure["receipt_sha256"] = hashlib.sha256(raw).hexdigest()
+        raise CustodyError("Artifact custody resolver failed before coverage: " + custody["error"],
+                           "upstream_custody_failure", failure)
+    require(custody.get("status", "resolved") == "resolved" and
             set(custody.get("shards", {})) == {str(i) for i in range(shard_count)},
             "Coverage custody receipt identity mismatch")
     prefix = "linux-godot-shard" if platform == "linux" else "windows-godot-headless"
