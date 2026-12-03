@@ -160,8 +160,26 @@ func partial_case(mode: String) -> void:
 	records.append({"case":mode,"outcome":outcome,"native":value.world.mechanical_interval_status()})
 	close(value)
 
+func native_commit_before_mechanics() -> void:
+	var value: Dictionary = fixture()
+	var owner: RefCounted = value.owner
+	check(owner.begin_interval(2).accepted,"native-only effect interval begins")
+	check(value.world.diagnostic_fill_rect(Vector2i(40,40),Vector2i(1,1),1),"actual native material commits at Ready boundary")
+	check(value.world.stored_material_at(40,40) == 1 and value.world.get_tick_index() == 0,"native material exists without semantic time advancement")
+	var result: Dictionary = owner.cancel_interval()
+	check(not result.accepted and result.get("partial",false),"native commitment produces partial disposition before first solver segment")
+	var status: Dictionary = owner.interval_status()
+	check(status.phase == "fault" and status.native_effects_committed and status.consumed_delta == 0.0
+		and status.native_consumed_delta == 0.0 and owner.manual_step_count() == 0,"material effects and zero consumed time remain separately truthful")
+	check(value.world.stored_material_at(40,40) == 1,"cancellation does not roll back committed native matter")
+	check(not owner.begin_interval(2).accepted and not owner.advance().accepted,"native-only partial interval requires explicit replacement")
+	records.append({"case":"native_commit_before_mechanics","result":result,"native":value.world.mechanical_interval_status()})
+	close(value)
+
+
 func run() -> void:
 	cancellation_case()
+	native_commit_before_mechanics()
 	dynamic_case()
 	geometry_case()
 	for mode: String in ["cancel_after_segment","payload_invalid","payload_retire"]:
@@ -170,5 +188,5 @@ func run() -> void:
 	await process_frame
 	check((get_meta(Interval.LEASES_META,{}) as Dictionary).is_empty(),"all owner/space lifetimes complete")
 	print("MECHANICAL_INTERVAL_LIFECYCLE ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":records,
-		"scope":"actual native empty-material intervals and selected-backend cohorts; material coupling qualified separately"}))
+		"scope":"actual native intervals, material-only commitment cancellation and selected-backend cohorts; coherent-body coupling qualified separately"}))
 	quit(0 if failures.is_empty() else 1)

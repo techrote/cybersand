@@ -319,7 +319,8 @@ func cancel_interval() -> Dictionary:
 	_cancel_retained_commands()
 	_sustained_commands.clear()
 	_last_native_receipt = receipt.duplicate(true)
-	if _consumed_delta > 0.0 or not receipt.get("accepted", false):
+	if (_consumed_delta > 0.0 or _native_effects_committed()
+		or not receipt.get("accepted", false)):
 		return _interval_quarantine("partial_interval_requires_replacement")
 	_interval_phase = "idle"
 	_prepared_identity = {}
@@ -338,6 +339,7 @@ func interval_status() -> Dictionary:
 		"native_instance_id": _native_instance, "native_generation": _native_generation,
 		"native_tick_before": _native_tick_before, "cancelled_sustained_loads": _cancelled_loads,
 		"fault": _interval_fault, "last_native_receipt": _last_native_receipt.duplicate(true),
+		"native_effects_committed": _native_effects_committed(),
 		"native_reference_held": _native_world != null, "native_retirement": _native_retirement_receipt.duplicate(true)}
 
 
@@ -403,5 +405,14 @@ func _interval_refuse(reason: String) -> Dictionary:
 func _interval_quarantine(reason: String) -> Dictionary:
 	_interval_fault = reason
 	_interval_phase = "fault"
-	return {"accepted": false, "reason": reason, "partial": _consumed_delta > 0.0,
+	return {"accepted": false, "reason": reason,
+		"partial": _consumed_delta > 0.0 or _native_effects_committed(),
 		"recovery": "retire and replace; committed evolution is not rolled back", "status": interval_status()}
+
+
+func _native_effects_committed() -> bool:
+	# Native ownership or material can commit at a Ready roster boundary before
+	# the first solver segment. Zero mechanical time does not imply zero work.
+	return (bool(_last_native_receipt.get("partial", false))
+		or bool(_last_native_receipt.get("material_effects_committed", false))
+		or bool(_last_native_receipt.get("occupancy_committed", false)))
