@@ -459,9 +459,13 @@ func _refresh_status() -> void:
 			_observation.body_ids.size(), last.get("erased_cells", 0), last.get("segment_count", 4), last.get("terrain_response_observations", 0)]
 	if _diagnostics:
 		var cost: Dictionary = last.get("consumer_cost", {})
-		_status.text += "\nLast turn %d µs · native %d µs · mechanics %d µs · consumer sample/queue %d/%d µs" % [
-			last.get("turn_usec", 0), last.get("native_usec", 0), last.get("mechanical_usec", 0),
-			cost.get("sample_usec", 0), cost.get("deliver_usec", 0)]
+		if _mode == 5:
+			_status.text += "\nCombined material/force/solver turn %d µs · last consumer sample/queue %d/%d µs" % [
+				last.get("turn_usec", 0), cost.get("sample_usec", 0), cost.get("deliver_usec", 0)]
+		else:
+			_status.text += "\nLast turn %d µs · native %d µs · mechanics %d µs · consumer sample/queue %d/%d µs" % [
+				last.get("turn_usec", 0), last.get("native_usec", 0), last.get("mechanical_usec", 0),
+				cost.get("sample_usec", 0), cost.get("deliver_usec", 0)]
 
 func _fail(receipt: Dictionary) -> void:
 	_faulted = true

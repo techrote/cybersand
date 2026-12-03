@@ -301,6 +301,8 @@ func damage_airframe(operation: String) -> Dictionary:
 		return {"ok": false, "reason": "native_material_glider_required"}
 	var result: Dictionary = candidate.damage(operation)
 	adapter = candidate.adapter
+	if result.get("ok", false):
+		last = candidate.last.duplicate(true)
 	return result
 
 func _water_plan(sample: Dictionary, controls: Dictionary) -> Dictionary:

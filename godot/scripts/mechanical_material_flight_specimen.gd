@@ -325,6 +325,9 @@ func damage(operation: String) -> Dictionary:
 	var synced: Dictionary = synchronize()
 	if not synced.get("ok", false):
 		return synced
+	last["erased_cells"] = erased_cells
+	last["active_bodies"] = snapshot().body_ids.size()
+	last["plan"] = {}
 	return {"ok": true, "operation": operation, "removed": removed, "erased_cells": erased_cells,
 		"active_bodies": snapshot().body_ids.size(), "roster_revision": _bound_revision, "receipts": receipts,
 		"scope": "explicit native Workbench erasure; no corrosion or complete aircraft support-law claim"}

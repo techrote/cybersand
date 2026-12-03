@@ -84,6 +84,9 @@ func complete_sequence(workers: int, segments: int) -> String:
 			var changed: Dictionary = specimen.damage("sever_tail" if step == 120 else "erode_wing")
 			check(changed.get("ok", false) and changed.get("removed") == (3 if step == 120 else 4),
 				label + ":actual progressive erasure/separation")
+			check(specimen.last.erased_cells == specimen.erased_cells and specimen.last.plan.is_empty()
+				and specimen.last.active_bodies == specimen.snapshot().body_ids.size(),
+				label + ":damage publishes fresh counts and retires obsolete force drawings")
 			check(not old_adapter.prepare(old_sample.get("ticket", 0), []).get("ok", false),
 				label + ":old geometry/roster ticket retired")
 			check(specimen.owner._material_bodies[parent_id].node.get_rid() == parent_rid,
