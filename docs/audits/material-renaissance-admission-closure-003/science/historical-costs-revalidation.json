@@ -1,0 +1,320 @@
+{
+  "admission_changed": false,
+  "all_six_extents_three_families_complete": true,
+  "failed_processes": [
+    "compare-rested-cut-recovery-2048x1024-candidate-w1",
+    "compare-rested-cut-recovery-2048x1024-candidate-w4"
+  ],
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "cpu_model_source": "/proc/cpuinfo:model name",
+    "frequency_or_contention_controlled": false,
+    "logical_cpus": 4,
+    "machine": "x86_64"
+  },
+  "locally_adapted_reviewer_sha256": "2c0ae4d7bb3b9987971a23be0e9bee26dda886115dfb08995919c9118401256a",
+  "megaflora_i_predecessor_cut_observations": [
+    {
+      "events": [
+        {
+          "active_blocks_before_cut": 0,
+          "before_tick": 8192,
+          "changed_flora_cells": 1411,
+          "direct_edit_block_wakes": null,
+          "kind": "cut",
+          "rect": [
+            256,
+            789,
+            1536,
+            3
+          ]
+        }
+      ],
+      "first_zero_work_rest_tick": 2774,
+      "precut_work": {
+        "active_blocks_after": "0",
+        "active_chunks_after": "0",
+        "active_chunks_before": "0",
+        "chunk_allocations": "0",
+        "deferred_events": "0",
+        "dirty_chunks": "104",
+        "moved_cells": "0",
+        "native_ns": "3923",
+        "observed_workers": "0",
+        "phase_0_jobs": "0",
+        "phase_1_jobs": "0",
+        "phase_2_jobs": "0",
+        "phase_3_jobs": "0",
+        "scheduled_cores": "0",
+        "temperature_field_allocations": "0",
+        "tick": "8191",
+        "visited_cells": "0"
+      },
+      "source": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+      "summary": {
+        "completed_ticks": 16384,
+        "completed_window": true,
+        "content_hash": "a41f1e8dcbd6bed6",
+        "cut_cells": 1411,
+        "final_flora": 34530,
+        "native_seconds": 32.440999569
+      },
+      "workers": 1
+    },
+    {
+      "events": [
+        {
+          "active_blocks_before_cut": 0,
+          "before_tick": 8192,
+          "changed_flora_cells": 1411,
+          "direct_edit_block_wakes": null,
+          "kind": "cut",
+          "rect": [
+            256,
+            789,
+            1536,
+            3
+          ]
+        }
+      ],
+      "first_zero_work_rest_tick": 2774,
+      "precut_work": {
+        "active_blocks_after": "0",
+        "active_chunks_after": "0",
+        "active_chunks_before": "0",
+        "chunk_allocations": "0",
+        "deferred_events": "0",
+        "dirty_chunks": "104",
+        "moved_cells": "0",
+        "native_ns": "3885",
+        "observed_workers": "0",
+        "phase_0_jobs": "0",
+        "phase_1_jobs": "0",
+        "phase_2_jobs": "0",
+        "phase_3_jobs": "0",
+        "scheduled_cores": "0",
+        "temperature_field_allocations": "0",
+        "tick": "8191",
+        "visited_cells": "0"
+      },
+      "source": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+      "summary": {
+        "completed_ticks": 16384,
+        "completed_window": true,
+        "content_hash": "a41f1e8dcbd6bed6",
+        "cut_cells": 1411,
+        "final_flora": 34530,
+        "native_seconds": 15.588973142
+      },
+      "workers": 4
+    }
+  ],
+  "member_inventory_sha256": "c60f99ce9ca17ed93bf8221418fd0c12155629f56649937a7d5ed470a830f525",
+  "members_rehashed": 431,
+  "native_process_logs_authenticated": 47,
+  "native_result_reductions_reproduced": 40,
+  "original_archive_bytes": 14735883,
+  "original_archive_sha256": "97f1d73dd20be25a12791988062fc25652895281563be92079fde69510a191c9",
+  "original_artifact_id": 15674896256,
+  "original_disposition": "failed",
+  "original_execution_sha256": "14240c0cc9d0aa55a1798803244ac645d73ba9a6a65ce06140585a8d51ba4b1e",
+  "original_predecessor_native_inputs_verified": 96,
+  "original_reviewer_sha256": "0e4772f4b0c4238c78ca0722ed970d9f712957eb2f5623cd740762585863ad13",
+  "physical_owner_acceptance": false,
+  "predecessor_binary_sha256": "e2be1686ef9fa3788eabe10b64a7f8bdeb0bb9b092148c1986e200f1a789aaed",
+  "predecessor_input_digest": "0b75f53fac5b39ce5bea6290ce7cf4881849d47f6c0a190882d86cbaf48a7402",
+  "required_one_worker_cases": [
+    {
+      "case": "botanical-monument-512x512",
+      "completed_ticks": 32768,
+      "content_hash": "82a7d8145fc90583",
+      "final_flora": 23841,
+      "native_budget_seconds": 600,
+      "native_seconds": 10.630455204,
+      "planned_ticks": 32768,
+      "rest_ticks": 22681
+    },
+    {
+      "case": "botanical-forest-512x512",
+      "completed_ticks": 32768,
+      "content_hash": "611de37796636853",
+      "final_flora": 47847,
+      "native_budget_seconds": 600,
+      "native_seconds": 19.44641973,
+      "planned_ticks": 32768,
+      "rest_ticks": 23763
+    },
+    {
+      "case": "botanical-fungal-512x512",
+      "completed_ticks": 8192,
+      "content_hash": "a0162a6ae863851d",
+      "final_flora": 8323,
+      "native_budget_seconds": 600,
+      "native_seconds": 0.553377184,
+      "planned_ticks": 8192,
+      "rest_ticks": 6523
+    },
+    {
+      "case": "botanical-monument-1024x512",
+      "completed_ticks": 32768,
+      "content_hash": "69a952d97d916e4c",
+      "final_flora": 23793,
+      "native_budget_seconds": 600,
+      "native_seconds": 9.789214642,
+      "planned_ticks": 32768,
+      "rest_ticks": 22816
+    },
+    {
+      "case": "botanical-forest-1024x512",
+      "completed_ticks": 32768,
+      "content_hash": "1af60ecaf27d1834",
+      "final_flora": 92609,
+      "native_budget_seconds": 600,
+      "native_seconds": 39.539035467,
+      "planned_ticks": 32768,
+      "rest_ticks": 23763
+    },
+    {
+      "case": "botanical-fungal-1024x512",
+      "completed_ticks": 8192,
+      "content_hash": "317dbccf231cbd8c",
+      "final_flora": 35069,
+      "native_budget_seconds": 600,
+      "native_seconds": 2.204216495,
+      "planned_ticks": 8192,
+      "rest_ticks": 5954
+    },
+    {
+      "case": "botanical-monument-1024x1024",
+      "completed_ticks": 32768,
+      "content_hash": "27be536469946d1a",
+      "final_flora": 46519,
+      "native_budget_seconds": 600,
+      "native_seconds": 26.689696584,
+      "planned_ticks": 32768,
+      "rest_ticks": 14341
+    },
+    {
+      "case": "botanical-forest-1024x1024",
+      "completed_ticks": 32768,
+      "content_hash": "2234995e622e0340",
+      "final_flora": 120014,
+      "native_budget_seconds": 600,
+      "native_seconds": 55.191464305,
+      "planned_ticks": 32768,
+      "rest_ticks": 14372
+    },
+    {
+      "case": "botanical-fungal-1024x1024",
+      "completed_ticks": 8192,
+      "content_hash": "721cfc7a1f93b11a",
+      "final_flora": 38087,
+      "native_budget_seconds": 600,
+      "native_seconds": 2.669446079,
+      "planned_ticks": 8192,
+      "rest_ticks": 5163
+    },
+    {
+      "case": "botanical-monument-2048x1024",
+      "completed_ticks": 32768,
+      "content_hash": "45d7f70c4c025a1",
+      "final_flora": 41737,
+      "native_budget_seconds": 600,
+      "native_seconds": 24.002171718,
+      "planned_ticks": 32768,
+      "rest_ticks": 16736
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "completed_ticks": 32768,
+      "content_hash": "78969b4b128a6559",
+      "final_flora": 230498,
+      "native_budget_seconds": 600,
+      "native_seconds": 105.715970855,
+      "planned_ticks": 32768,
+      "rest_ticks": 12457
+    },
+    {
+      "case": "botanical-fungal-2048x1024",
+      "completed_ticks": 8192,
+      "content_hash": "257418139dc73712",
+      "final_flora": 68227,
+      "native_budget_seconds": 600,
+      "native_seconds": 4.683358592,
+      "planned_ticks": 8192,
+      "rest_ticks": 5163
+    },
+    {
+      "case": "botanical-monument-4096x1024",
+      "completed_ticks": 32768,
+      "content_hash": "c143f1048c162977",
+      "final_flora": 33047,
+      "native_budget_seconds": 600,
+      "native_seconds": 16.566584114,
+      "planned_ticks": 32768,
+      "rest_ticks": 20011
+    },
+    {
+      "case": "botanical-forest-4096x1024",
+      "completed_ticks": 32768,
+      "content_hash": "b5bf728702fe8f6c",
+      "final_flora": 431539,
+      "native_budget_seconds": 600,
+      "native_seconds": 198.552365959,
+      "planned_ticks": 32768,
+      "rest_ticks": 11522
+    },
+    {
+      "case": "botanical-fungal-4096x1024",
+      "completed_ticks": 8192,
+      "content_hash": "13ad9f7af927e6ad",
+      "final_flora": 138764,
+      "native_budget_seconds": 600,
+      "native_seconds": 9.108060181,
+      "planned_ticks": 8192,
+      "rest_ticks": 5013
+    },
+    {
+      "case": "botanical-monument-8192x1024",
+      "completed_ticks": 32768,
+      "content_hash": "ef22d04480d899e6",
+      "final_flora": 57866,
+      "native_budget_seconds": 600,
+      "native_seconds": 39.847444319,
+      "planned_ticks": 32768,
+      "rest_ticks": 8801
+    },
+    {
+      "case": "botanical-forest-8192x1024",
+      "completed_ticks": 32768,
+      "content_hash": "417c0de03731a2d1",
+      "final_flora": 812661,
+      "native_budget_seconds": 600,
+      "native_seconds": 357.212206412,
+      "planned_ticks": 32768,
+      "rest_ticks": 11522
+    },
+    {
+      "case": "botanical-fungal-8192x1024",
+      "completed_ticks": 8192,
+      "content_hash": "f78943b6dab3b65f",
+      "final_flora": 274880,
+      "native_budget_seconds": 600,
+      "native_seconds": 19.830689685,
+      "planned_ticks": 8192,
+      "rest_ticks": 4942
+    }
+  ],
+  "retained_evidence_source": "f61556f05881d45bf77b1080b2c68396f1ff3510",
+  "reviewed_output_sha256": "a4d1e186cdde9690c85cfcbbcd89d26428f7b262443b7fb0a8e6f2eb699fafc1",
+  "reviewer_change_scope": "Only ROOT and BASE filesystem paths adapted; all assertions unchanged. Reexecuted full original reducer.",
+  "runtime_execution_repeated": false,
+  "schema": "cybersand.material-closure-003.original-cost-revalidation.v1",
+  "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+}

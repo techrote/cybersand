@@ -57,8 +57,11 @@ Material Renaissance campaign for the unchanged 95% retention gate.
 
 The original 8,192-tick pre-cut-rest refusal is retained. Exact per-tick
 optimisation does not make a still-growing organism mature earlier in semantic
-time. The separately registered 32,768-tick pre-cut fixture is the applicable
-rest-qualified damage comparison. No gate, horizon or organism is weakened.
+time. That fixed time was sufficient for the original Megaflora I cost control
+`19f98ffb`, but the expanded Megaflora II computational control `867b31fc` and
+selected `6571e79c` both reach zero-work rest later. The separately registered
+32,768-tick pre-cut fixture measures rest-qualified damage; it does not pass the
+original requirement. No gate, horizon or organism is weakened.
 
 This apparatus qualifies native Current/FreeMass continuation only. It does not
 establish Wave Flow live-state continuation, Godot graphical behavior, physical
@@ -186,3 +189,69 @@ extra, duplicated, modified or source-mismatched payloads refuse admission.
 The disposable executed copy may acquire Godot import caches; this creates no
 exception to the sealed archive inventory and never rewrites that archive.
 The existing strict pristine-package verifier and frame registry are unchanged.
+
+## Admission-closure scientific supplements
+
+These tools preserve failed original requirements and explicitly require owner
+adjudication before any acceptance-contract revision. They do not publish a
+runtime or modify an admission register.
+
+`censored_review.py` first runs the existing complete original source/build/raw
+review of the failed 8192×1024 forest campaign. It then compares each interrupted
+control with each complete candidate at exactly the common completed semantic
+prefix. Recipe, census and every deterministic work column must match. Its
+conditional full-window lower bound uses only already accrued control time;
+it does not extrapolate unseen ticks or emit a qualified complete speedup.
+
+```sh
+python3 tools/megaflora_performance/censored_review.py \
+  --timing recovered-original-largest/report.json \
+  --candidate 6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b \
+  --output build/largest-censored-review.json
+```
+
+`maturity_witness.py` executes the unchanged original tick-8,192 refusal, then
+observes the same authored World without a cut and with a separately proposed
+cut after 256 consecutive zero-work resting ticks. Both arms finish at tick
+16,384. It compares actual dense cell/CYPS bytes at seven maturity/damage
+boundaries, all work rows, one/four workers and both native sources. Its times
+include observer cache effects and are not primary performance qualification.
+Build the original portable pair first using the unchanged `timing.py` route.
+
+```sh
+python3 tools/megaflora_performance/timing.py \
+  --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a \
+  --candidate-ref 6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b \
+  --output build/original-science-pair --build-only --compiler g++
+python3 tools/megaflora_performance/maturity_witness.py \
+  --candidate-ref 6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b \
+  --original-bundle build/original-science-pair/portable-native \
+  --output build/maturity-supplement --compiler g++
+```
+
+For independent rereading, retain the original bundle manifest unchanged as
+`original-bundle-manifest.json` beside the maturity report. `science_review.py`
+requires a committed observer source through `--apparatus-ref`, rechecks native
+Git inputs and original build custody, authenticates all compressed/original
+bytes, recomputes the rest and cut boundaries, checks the erased-site endpoint
+directly from dense tuples, and repeats source/worker literal comparisons.
+The observer's maximum intermediate erased-site occupancy remains a separate
+native observation; the independent endpoint check does not invent a per-tick
+occupancy ledger.
+
+`extended_window.py` calls the original largest-forest implementation with a
+separately declared 3,600-native-second budget and 4,200-second wall watchdog.
+Its one-worker ABBA retains the 32,768-tick recipe and full work/census parity.
+Optional `--cpu` pins each child on Linux, and host load/affinity are recorded.
+The original 600-second requirement is not edited or passed by this supplement.
+
+```sh
+python3 tools/megaflora_performance/extended_window.py \
+  --candidate-ref 6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b \
+  --output build/largest-extended-supplement --compiler g++ --cpu 1
+```
+
+The supplementary long-duration reader accounts for the original writer's
+twelve-significant-digit total; integer tick nanoseconds remain authoritative.
+Its precision allowance is exactly half the last printed quantum. This does
+not change the existing timing reader or its original budget.
