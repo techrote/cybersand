@@ -93,7 +93,72 @@
       ],
       "message": "docs(materials): register final runtime custody and observer controls\n\n",
       "local_commit_object_base64": "dHJlZSBkYjA1MmUwNjgzYTFkZjk4YTliYzY4YjI1NzNjMTMzM2E0OGY1ZGVmCnBhcmVudCBhYWQ0Y2ViYTI1NWRhYTVhNThmMzA4NjUzMTRkNmFlMGIzZTZjZmFhCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4OTAyNCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODkwMjQgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogcmVnaXN0ZXIgZmluYWwgcnVudGltZSBjdXN0b2R5IGFuZCBvYnNlcnZlciBjb250cm9scwo="
+    },
+    {
+      "local_commit": "c7f76fbd091cbc330f6d655ce04ad8fc5c9fdceb",
+      "hosted_commit": "4a1c044acb902a7a38b9d4041422e6b32ac33754",
+      "identical_tree": "efda82ba3a5d6eaab3db8ad1350ae75bf407a16e",
+      "local_parents": [
+        "d46befb0f417a331c36e62c6e38ce54a78c95e45"
+      ],
+      "hosted_parents": [
+        "49bfa85cc709d9de8d0aa66c067f4d5b17ed9f96"
+      ],
+      "message": "Record exact-tree publication custody for delivery evidence donors",
+      "local_commit_object_base64": "dHJlZSBlZmRhODJiYTNhNWQ2ZWFhYjNkYjhhZDEzNTBhZTc1YmY0MDdhMTZlCnBhcmVudCBkNDZiZWZiMGY0MTdhMzMxYzM2ZTYyYzZlMzhjZTU0YTc4Yzk1ZTQ1CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4OTUyMiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODk1MjIgKzAwMDAKClJlY29yZCBleGFjdC10cmVlIHB1YmxpY2F0aW9uIGN1c3RvZHkgZm9yIGRlbGl2ZXJ5IGV2aWRlbmNlIGRvbm9ycwo="
+    },
+    {
+      "local_commit": "dc1cff0edab20b37d7919dfb363ea75937bbafe1",
+      "hosted_commit": "b7769c4ac309c834dc5f964fcacfbe7079c3bed7",
+      "identical_tree": "ce55b21196d31b1dc981cefee8aec71fd47c1f84",
+      "local_parents": [
+        "c7f76fbd091cbc330f6d655ce04ad8fc5c9fdceb"
+      ],
+      "hosted_parents": [
+        "4a1c044acb902a7a38b9d4041422e6b32ac33754"
+      ],
+      "message": "Reread registered natural-exit process receipts in desktop observers",
+      "local_commit_object_base64": "dHJlZSBjZTU1YjIxMTk2ZDMxYjFkYzk4MWNlZmVlOGFlYzcxZmQ0N2MxZjg0CnBhcmVudCBjN2Y3NmZiZDA5MWNiYzMzMGY2ZDY1NWNlMDRhZDhmYzVjOWZkY2ViCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4OTczMiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODk3MzIgKzAwMDAKClJlcmVhZCByZWdpc3RlcmVkIG5hdHVyYWwtZXhpdCBwcm9jZXNzIHJlY2VpcHRzIGluIGRlc2t0b3Agb2JzZXJ2ZXJzCg=="
+    },
+    {
+      "local_commit": "0897e6fd8ef2e1067e4dee391a727569a999a7d0",
+      "hosted_commit": "4158b93bfcf50c96e334cd7a6e8a299c83f38bf7",
+      "identical_tree": "fb3d927833b80eda5935224c6a9dd612e08ef2a9",
+      "local_parents": [
+        "dc1cff0edab20b37d7919dfb363ea75937bbafe1"
+      ],
+      "hosted_parents": [
+        "b7769c4ac309c834dc5f964fcacfbe7079c3bed7"
+      ],
+      "message": "Identify all final Windows runtime byte differences without transferring execution claims",
+      "local_commit_object_base64": "dHJlZSBmYjNkOTI3ODMzYjgwZWRhNTkzNTIyNGM2YTlkZDYxMmUwOGVmMmE5CnBhcmVudCBkYzFjZmYwZWRhYjIwYjM3ZDc5MTlkZmIzNjNlYTc1OTM3YmJhZmUxCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4OTk5NiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODk5OTYgKzAwMDAKCklkZW50aWZ5IGFsbCBmaW5hbCBXaW5kb3dzIHJ1bnRpbWUgYnl0ZSBkaWZmZXJlbmNlcyB3aXRob3V0IHRyYW5zZmVycmluZyBleGVjdXRpb24gY2xhaW1zCg=="
+    },
+    {
+      "local_commit": "7ae19495f400d24249d6b232b681f8405f21d36b",
+      "hosted_commit": "bc2938de48eae24c6cbfc8b0783e34e0c01c6c8a",
+      "identical_tree": "19a65cc25b7e9a01c84975059c79059a0efe2ff1",
+      "local_parents": [
+        "0897e6fd8ef2e1067e4dee391a727569a999a7d0"
+      ],
+      "hosted_parents": [
+        "4158b93bfcf50c96e334cd7a6e8a299c83f38bf7"
+      ],
+      "message": "Close exact-primary documentation record with actual frozen-source hosted evidence",
+      "local_commit_object_base64": "dHJlZSAxOWE2NWNjMjViN2U5YTAxYzg0OTc1MDU5Yzc5MDU5YTBlZmUyZmYxCnBhcmVudCAwODk3ZTZmZDhlZjJlMTA2N2U0ZGVlMzkxYTcyNzU2OWE5OTlhN2QwCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MDY5MiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTA2OTIgKzAwMDAKCkNsb3NlIGV4YWN0LXByaW1hcnkgZG9jdW1lbnRhdGlvbiByZWNvcmQgd2l0aCBhY3R1YWwgZnJvemVuLXNvdXJjZSBob3N0ZWQgZXZpZGVuY2UK"
+    },
+    {
+      "local_commit": "588eb9162fceac224bcf3119b56179ca08e73311",
+      "hosted_commit": "229886597dd8edee386a34cee17d66024111e742",
+      "identical_tree": "c1bc9320c550aec6b666dc0b53ddf2ee6b1c78d8",
+      "local_parents": [
+        "7ae19495f400d24249d6b232b681f8405f21d36b"
+      ],
+      "hosted_parents": [
+        "bc2938de48eae24c6cbfc8b0783e34e0c01c6c8a"
+      ],
+      "message": "Retain separate final documentation receipt and original-log reread",
+      "local_commit_object_base64": "dHJlZSBjMWJjOTMyMGM1NTBhZWM2YjY2NmRjMGI1M2RkZjJlZTZiMWM3OGQ4CnBhcmVudCA3YWUxOTQ5NWY0MDBkMjQyNDlkNmIyMzJiNjgxZjg0MDVmMjFkMzZiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MDc1MSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTA3NTEgKzAwMDAKClJldGFpbiBzZXBhcmF0ZSBmaW5hbCBkb2N1bWVudGF0aW9uIHJlY2VpcHQgYW5kIG9yaWdpbmFsLWxvZyByZXJlYWQK"
     }
   ],
-  "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the six preceding evidence commits; its own later commit is intentionally outside its self-referential scope."
+  "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the eleven preceding evidence commits, including its earlier six-commit mapping checkpoint; its own later commit is intentionally outside its self-referential scope."
 }
