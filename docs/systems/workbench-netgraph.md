@@ -316,3 +316,53 @@ prior attempts; its bounded range is 1–8. An example request is:
 
 An isolated model pass leaves the optional diagnostic candidate on its existing
 performance hold until the registered application populations qualify.
+
+### Separate original Windows recovery route
+
+The [held Windows recovery workflow](../../.github/workflows/workbench-netgraph-windows-recovery.yml)
+contains only Micro and Laboratory. It has two literal Windows jobs with a
+one-runner matrix cap, no fail-fast cancellation and the unchanged 65-minute
+per-job boundary. Each job uses a fresh checkout and the accepted exact LFS
+materializer for the three original Windows dependencies. The preparation
+allowance remains 600 seconds, with the original bounded service-timeout retry
+policy. A checkout/access/integrity refusal remains a preparation failure; it
+is never reclassified as a measured performance result.
+
+[`windows_recovery_request.py`](../../tools/wb_ergonomics/windows_recovery_request.py)
+binds the exact optional Draft PR source, original #849 ancestry, unchanged
+measurement/reader/engine-setup files, accepted acquisition files and original
+runtime pointers. It preserves the complete original 17-arm schedule per mode:
+four balanced Off/On pairs for each of ordinary and actor workloads, followed
+by the separately identified cadence control. Both use the original 60-second
+warmup, 12-second measurement, 96-entry real owner history and two-worker
+request. Micro retains its 0.10 ms budget; Laboratory retains 0.75 ms. The
+original 5% paired frame-interval and native-throughput targets, actual-callback
+denominator, per-arm watchdog, lifecycle checks and stop-on-first-failed-arm
+policy are unchanged. The independent verification step reads original
+receipts without rewriting their summaries, and always-upload preserves
+preparation and failed-execution evidence.
+
+The workflow remains inactive while
+`.github/workbench-netgraph-windows-recovery-run.json` is absent. Only a separate
+coordinated request on `specialist/workbench-production-002-netgraph` starts
+the two populations. Its example request is:
+
+```json
+{
+  "schema": "workbench-production-002-netgraph-windows-recovery-v1",
+  "run_epoch": 1,
+  "modes": ["micro", "laboratory"],
+  "source_baseline": "8f44c4fda235bdf9b845cc4792b37e524d078694",
+  "disposition": "Draft/HOLD",
+  "scope": "original-windows-micro-and-laboratory-populations",
+  "native_changes": false,
+  "physical_owner_acceptance": false
+}
+```
+
+This route supplies contemporary successor Off/On evidence. It is not a
+same-host predecessor/successor comparison, a continuous-use run, a Blueprint
+survey, an owner evaluation, an evaluator build or ordinary Workbench
+qualification. A green workflow establishes completed valid original
+populations; numerical admission still requires adjudicating every original
+budget, paired target, interval tail and remaining acceptance requirement.

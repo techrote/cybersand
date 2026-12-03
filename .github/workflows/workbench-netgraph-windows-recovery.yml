@@ -1,0 +1,86 @@
+name: Optional NetGraph original Windows Micro and Laboratory recovery
+
+on:
+  push:
+    branches: [specialist/workbench-production-002-netgraph]
+    paths: ['.github/workbench-netgraph-windows-recovery-run.json']
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: workbench-netgraph-windows-recovery-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  windows:
+    name: Windows ${{ matrix.mode }} original matched population
+    runs-on: windows-2022
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mode: [micro, laboratory]
+    defaults:
+      run: {shell: pwsh}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+      WB_MODE: '${{ matrix.mode }}'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Admit the exact Draft/HOLD request and unchanged original contracts
+        env: {GITHUB_TOKEN: '${{ github.token }}'}
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'Provider policy failed' }
+          python -m unittest discover -s tools/wb_ergonomics -p 'test_*.py'
+          if ($LASTEXITCODE -ne 0) { throw 'Observer tool contracts failed' }
+          python tools/wb_ergonomics/windows_recovery_request.py --expected-source $env:GITHUB_SHA --mode $env:WB_MODE --output "$env:RUNNER_TEMP/netgraph-windows-request.json"
+          if ($LASTEXITCODE -ne 0) { throw 'Original Windows recovery request refused' }
+      - name: Materialize exact retained Windows inputs and pinned original engine
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/netgraph-windows-acquisition" --allowance-seconds 600
+          if ($LASTEXITCODE -ne 0) { throw 'Original exact runtime acquisition failed' }
+          python tools/wb_ergonomics/setup_engine.py --output "$env:RUNNER_TEMP/netgraph-windows-engine"
+          if ($LASTEXITCODE -ne 0) { throw 'Original pinned engine acquisition failed' }
+      - name: Execute all original balanced pairs and the separate cadence control
+        id: observe
+        run: |
+          python tools/wb_ergonomics/benchmark.py run --source "$PWD" --godot $env:GODOT_EXE --output "$env:RUNNER_TEMP/netgraph-windows-benchmark" --mode $env:WB_MODE
+          if ($LASTEXITCODE -ne 0) { throw 'Original matched population failed; retain every original attempt' }
+      - name: Independently verify original receipts without changing summaries
+        if: always() && (steps.observe.outcome == 'success' || steps.observe.outcome == 'failure')
+        run: |
+          python tools/wb_ergonomics/benchmark.py verify "$env:RUNNER_TEMP/netgraph-windows-benchmark"
+          if ($LASTEXITCODE -ne 0) { throw 'Original evidence population is incomplete or invalid' }
+      - name: Preserve original preparation and measurement evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netgraph-windows-recovery-${{ matrix.mode }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/netgraph-windows-request.json
+            ${{ runner.temp }}/netgraph-windows-acquisition/
+            ${{ runner.temp }}/netgraph-windows-engine/ENGINE.json
+            ${{ runner.temp }}/netgraph-windows-benchmark/
+            !${{ runner.temp }}/**/profiles/**
+            !${{ runner.temp }}/**/profile/**
+          if-no-files-found: warn
+          retention-days: 90
