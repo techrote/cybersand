@@ -22,5 +22,7 @@
       "bytes": 37032685,
       "sha256": "c5c2e8acac2a1f81cc3c46afc9e9040d1b860f95377f4c65dab071b263fbae4b"
     }
-  }
+  },
+  "dispatch_revision": 2,
+  "dispatch_correction": "Initialize runner-dependent paths in the first shell step; preserve all original source, artifact, reader and population identities."
 }

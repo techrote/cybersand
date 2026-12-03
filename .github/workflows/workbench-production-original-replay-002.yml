@@ -19,11 +19,16 @@ jobs:
     name: Original Windows evidence replay without application execution
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    env:
-      WPC_WORK: ${{ runner.temp }}/wpc002-original-replay
-      WPC_REPORT: ${{ runner.temp }}/wpc002-original-replay-report
-      WPC_PACKAGE: ${{ runner.temp }}/wpc002-original-replay/Fresh evaluator extraction with spaces/CyberSand-Workbench-Production-002-Windows
     steps:
+      - name: Initialize isolated audit paths after runner allocation
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "WPC_WORK=$RUNNER_TEMP/wpc002-original-replay"
+            echo "WPC_REPORT=$RUNNER_TEMP/wpc002-original-replay-report"
+            echo "WPC_PACKAGE=$RUNNER_TEMP/wpc002-original-replay/Fresh evaluator extraction with spaces/CyberSand-Workbench-Production-002-Windows"
+          } >> "$GITHUB_ENV"
       - name: Check out the exact audit dispatcher
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
