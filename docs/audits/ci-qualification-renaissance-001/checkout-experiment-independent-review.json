@@ -21,10 +21,89 @@
       "refused": true
     }
   ],
-  "disposition": "SAFETY GO \u2014 PERFORMANCE BENEFIT INCONCLUSIVE",
+  "disposition": "PERFORMANCE HOLD for production adoption; source-input experiment passed",
   "exact_excluded_bytes": 226722110,
   "exact_excluded_tracked_files": 25,
-  "hosted_performance_observations": false,
+  "hosted_performance_observations": true,
+  "hosted_readback": {
+    "attempt": 1,
+    "disposition": "PERFORMANCE HOLD \u2014 correct source-input experiment, modest observed differences with fetched-ref and cache confounders",
+    "platforms": [
+      {
+        "all_six_receipts_match_original_reduction": true,
+        "archive_sha256": "ba33177b1f17571f13a75b8c600f3197ee26e3f18bbceb1005cf61e6a12fb5de",
+        "archive_size": 167757,
+        "artifact_id": 15670895551,
+        "case_counts": {
+          "linux": 565,
+          "windows": 533
+        },
+        "fetched_ref_counts": [
+          950,
+          951,
+          951,
+          951,
+          951,
+          951
+        ],
+        "fetched_ref_hash_count": 2,
+        "fetched_refs_comparability": "changed-between-arms",
+        "full_median_validated_preparation_seconds": 27.902223,
+        "observed_difference_seconds": -0.467607000000001,
+        "observed_reduction_percent": 1.6758772231158823,
+        "original_producer_job_id": 143894189462,
+        "platform": "ubuntu-24.04",
+        "reachable_object_counts": [
+          39947
+        ],
+        "shard_counts": {
+          "linux": 36,
+          "windows": 34
+        },
+        "sparse_median_validated_preparation_seconds": 27.434616,
+        "zip_members_crc_verified": 31
+      },
+      {
+        "all_six_receipts_match_original_reduction": true,
+        "archive_sha256": "eef75b638fda75ddf38151062a5d6ed900d887351c2ad46478f437758d01c524",
+        "archive_size": 167793,
+        "artifact_id": 15669807498,
+        "case_counts": {
+          "linux": 565,
+          "windows": 533
+        },
+        "fetched_ref_counts": [
+          951,
+          951,
+          951,
+          951,
+          951,
+          951
+        ],
+        "fetched_ref_hash_count": 3,
+        "fetched_refs_comparability": "changed-between-arms",
+        "full_median_validated_preparation_seconds": 39.078,
+        "observed_difference_seconds": -1.4370000000000047,
+        "observed_reduction_percent": 3.677260862889617,
+        "original_producer_job_id": 143895715242,
+        "platform": "windows-2022",
+        "reachable_object_counts": [
+          39947
+        ],
+        "shard_counts": {
+          "linux": 36,
+          "windows": 34
+        },
+        "sparse_median_validated_preparation_seconds": 37.641,
+        "zip_members_crc_verified": 31
+      }
+    ],
+    "qualification": "input-preparation-only; no behavioral or production adoption claim",
+    "run_id": 47001251488,
+    "schema": "ci-checkout-hosted-independent-review-v1",
+    "source": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+    "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+  },
   "original_witnesses": [
     {
       "mutation": "invalid-source-tree",

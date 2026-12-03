@@ -12,7 +12,59 @@
     "tests": 67,
     "working_directory": "tools/ci"
   },
-  "disposition": "SAFETY GO \u2014 PERFORMANCE BENEFIT INCONCLUSIVE, pending independent correction readback",
+  "disposition": "SAFETY GO \u2014 PERFORMANCE BENEFIT INCONCLUSIVE",
+  "independent_readback": {
+    "controls": {
+      "elapsed_seconds": 0.04,
+      "output_sha256": "1a4567ff7ac5667d0e9e5aecd9135b174ab5c2bfaad7b985ac47bb09d4078cdb",
+      "passed": 17
+    },
+    "witness": {
+      "commit": "0a7d948d501e8ae0f4335dc7f5e68c7f50c1dee7",
+      "passed": true,
+      "rows": [
+        {
+          "budget_label": "nan",
+          "client_setup_calls": 0,
+          "error_type": "ValueError",
+          "initial_clock": 100.0,
+          "open_count": 0,
+          "rejected": true,
+          "response_clock": 1000.0
+        },
+        {
+          "budget_label": "infinity",
+          "client_setup_calls": 0,
+          "error_type": "ValueError",
+          "initial_clock": 100.0,
+          "open_count": 0,
+          "rejected": true,
+          "response_clock": 1000.0
+        },
+        {
+          "budget_label": "zero",
+          "client_setup_calls": 0,
+          "error_type": "ValueError",
+          "initial_clock": 100.0,
+          "open_count": 0,
+          "rejected": true,
+          "response_clock": 1000.0
+        },
+        {
+          "budget_label": "valid20",
+          "client_setup_calls": 1,
+          "error_type": "TimeoutError",
+          "initial_clock": 100.0,
+          "open_count": 1,
+          "rejected": true,
+          "response_clock": 1000.0
+        }
+      ],
+      "schema": "ci-renaissance-finite-client-allowance-independent-review-v1",
+      "scope": "Original mock NaN/Infinity/zero witness; no network or credentials",
+      "source_sha256": "177d408613f7eb342eefc670a7a7307036dc7e16ba3959424e377f6f11de63c8"
+    }
+  },
   "limits": [
     "Optional constructor override only; production callers already use finite validated policy defaults.",
     "No network, credentials or behavioral executions are part of the synthetic constructor controls.",

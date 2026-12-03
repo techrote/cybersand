@@ -53,9 +53,14 @@ compiler-tree peak memory. New experiments sample descendant RSS and host memory
 
 Serial extension compilation is a real opportunity, but only about 23% of the
 combined dependency/extension phase. Halving it cannot halve a full workflow.
-The larger pinned godot-cpp phase merits its own bounded experiment. The original
-Linux record reports four logical CPUs while SCons uses two; that observation
-alone does not justify raising the default.
+The larger pinned godot-cpp phase was measured independently: the fresh Linux
+two/four/four/two population reduced mean compilation from 344.512 to 265.221
+seconds (23.0153%) with equal complete archive/object/generated-input inventories.
+Waited-child CPU rose 43.8309%. Conditional four-worker admission now requires
+complete actual hosted CPU, memory, inherited cgroup and clean-source observations.
+Unknown environments retain two; Windows remains two. This separate component
+experiment cannot be added to extension measurements from other workers to claim
+an observed whole-workflow saving.
 
 Worldgen is the contemporary Native tail at 1,281 job-seconds, followed by TSan
 at 1,200. Soliding reuse and independent worldgen showcases are already accepted.

@@ -364,3 +364,25 @@ The [2026-11-29 stock submission reader correction](../audits/2026-11-29-stock-s
 retains full source-derived command equality for the official-engine held-limb
 fixture, including its exact target-OS/shard receipt path. Original failed
 aggregate evidence and the supplemental complete Windows replay remain distinct.
+
+
+## CI renaissance candidate resource admission
+
+The independent Draft/HOLD CI-QUALIFICATION-RENAISSANCE-001 candidate retains
+literal Linux/Windows regression caps 8/8, Native cap 6 and `fail-fast: false`.
+Its named GDExtension producers opt into two fresh extension compiler drivers;
+standalone builders retain their serial default. All source/flag/link/runtime
+identities and original process outcomes remain required. The Windows output
+basename stays canonical inside its private atomic-publication directory.
+
+The Linux dependency producer permits a maximum of four SCons workers only after
+`tools/ci/native_build_capacity.py` authenticates clean workflow source and complete
+hosted CPU, memory and inherited cgroup observations. Four usable CPUs and 4 GiB
+available memory are required; unknown or constrained environments retain two.
+The Windows dependency producer remains maximum two. A pre-build resource snapshot
+is not a peak-memory guarantee. Native/sanitizer parallelism does not change.
+
+The audit's [admission plan](../audits/ci-qualification-renaissance-001/admission-and-rollback.md)
+records paired component benefits, measured CPU increases, provisional scheduling
+estimates and unresolved whole-workflow qualification. Neither the resource
+selector nor an advisory status/model report can grant behavioural success.

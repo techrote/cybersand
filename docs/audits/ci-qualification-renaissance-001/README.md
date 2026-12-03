@@ -5,8 +5,8 @@
 changes no production runtime pointer and grants no physical owner acceptance.
 The independent integration is [Draft PR #877](https://github.com/techrote/cybersand/pull/877).
 
-The mission's implementation has four small mechanisms: bounded fresh extension
-compilation, strict and resilient artifact retrieval, source-derived scheduling
+The mission's implementation has five bounded mechanisms: fresh extension
+compilation, resource-admitted Linux dependency compilation, strict and resilient artifact retrieval, source-derived scheduling
 with provisional cost calibration, and complete retry-aware cost accounting.
 Original command obligations, case populations, watchdogs, platform reducers and
 literal matrix caps remain intact. Expensive filesystem and dependency studies
@@ -25,6 +25,8 @@ live on separate experiment branches.
 | Is RAM-first production-worthy? | [Original RAM-first review](ramfirst-review.md), [all observations](ramfirst-observations.json) |
 | Does failure evidence survive retries? | [Artifact custody](artifact-custody.md), [retry and failure recovery](retry-and-failure-recovery.md), [original Windows failure](windows-original-failure-review.md) |
 | Can the mergedown programmes reuse these contracts? | [Programme qualification mapping](qualification-contracts.md) |
+| What can be admitted independently, and reversed? | [Admission and rollback](admission-and-rollback.md), [integration handover](INTEGRATION-HANDOVER.md) |
+| What is measured, modeled or still unqualified? | [Performance comparison](performance-comparison.json), [qualification register](qualification-register.json) |
 
 ## Measured results and limits
 
@@ -35,6 +37,16 @@ unweighted hosted runner-minutes per measured extension build. All four complete
 runtime payloads match within each successful platform population. This is a
 build-stage result; it does not establish a whole-workflow speedup. Child CPU
 increased by 16.11% and 37.25%, respectively.
+
+The separate Linux dependency population reduced mean godot-cpp compilation from
+344.512 to 265.221 seconds (23.0153%), saving 1.3215 unweighted runner-minutes per
+measured build while increasing waited-child CPU by 43.8309%. All four archive,
+object and generated-input inventories match. The candidate permits four SCons
+workers only on a verified GitHub-hosted Linux worker with at least four usable
+CPUs and 4 GiB available memory after inherited cgroup constraints. Incomplete
+observations retain two. This preflight does not predict future memory pressure.
+Windows dependency compilation remains at two workers; its separate corrected
+experiment failed exact byte equality and is not admitted by Linux evidence.
 
 The original Windows population correctly failed exact byte equality. The cause
 was a random temporary basename embedded in PE metadata, including between two

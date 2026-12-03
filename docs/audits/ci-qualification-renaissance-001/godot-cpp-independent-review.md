@@ -70,3 +70,49 @@ original fault history and the actual new execution identities.
 The adjacent [review record](godot-cpp-independent-review.json) includes snapshot
 hashes, control evidence and the original/corrected witness results. Raw test
 output and ephemeral test artifacts are kept outside Git in the mission evidence.
+
+## Actual format refusal and subsequent apparatus correction
+
+The [original Windows dependency attempt](godot-cpp-original-refusal-review.md)
+subsequently refused its first completed build while decoding an archive long
+name. Its missing library payload cannot be reconstructed by a parser repair.
+That original failure and the earlier review above remain historical records.
+
+On 3 December 2026, independent review of frozen correction
+`f988af4e6a8d0b06a71caeb1eb4e084e65ce9826` (tree
+`a04b70b1d0fe2b021ff8f56ea51e9e59d1e98508`) confirms explicit COFF
+NUL-terminated long-name support alongside the existing GNU and BSD forms.
+Malformed offsets, offsets into an entry, mixed delimiters, truncated entries
+and unsafe member names still refuse. The exact original synthetic COFF witness
+now returns both expected same-name members with their distinct original
+payload hashes. This remains a synthetic format control; it does not identify
+the unavailable original Windows archive bytes.
+
+The corrected collector writes the completed arm and original command receipt
+before inventory. It retains and hashes the original library before decoding
+it, writes a `preserved_unverified` receipt, and only promotes that receipt to
+`preserved_verified` after complete inventory verification. A later decoding
+failure therefore preserves the original command outcome and library while
+keeping the experiment incomplete.
+
+A cheap preflight uses the actual registered compiler and archiver to build
+three tiny long-name objects, including two different objects with the same
+basename. It checks the complete actual archive and rejects an archive that
+substitutes the first duplicate for the second. Original sources, objects,
+archives and five timed command receipts/logs are retained. This runs before
+the expensive four-arm population. The local independent preflight used GNU;
+the pinned Windows LLVM archiver still requires actual hosted execution.
+
+An immutable 14-file snapshot passes **27 dependency/shared controls in 0.306
+seconds**, including the real local compiler/archiver preflight and archive
+preservation on inventory refusal. The focused Windows workflow uses one
+literal Ubuntu worker, `max-parallel: 1`, `fail-fast: false`, fixed 2/4/4/2
+builds, pinned inputs, the actual execution source, read-only permissions,
+run-unique non-cancelling concurrency and always-uploaded 90-day evidence.
+Routine SCons settings and behavioural gates remain unchanged.
+
+**SAFETY GO for a centrally coordinated fresh Windows experiment.** This source
+review establishes no Windows performance benefit. The original Linux build
+population has a separate [independent readback](godot-cpp-linux-independent-review.md).
+It was re-adjudicated with its original frozen reducer: the corrected apparatus
+adds a retained-archive size field absent from those historical arm records.
