@@ -57,7 +57,7 @@ Production Wave integration MUST use the accepted integer face transfers, before
 
 ## Performance and memory atlas
 
-[benchmark.csv](benchmark.csv): 38 matched configurations, 16 measured steps per configuration (no warm-up), all exact state equality to dense oracle and zero ledger error. Modes 0=uniform rest, 1=single localized hot source, 2=fully active alternating hot/cold field. Dense row workers=0 is the single-thread oracle. Sparse workers 1/2/4/6 when nonuniform. Full activity at 2048 omitted to limit temporary face memory. Last faces column counts nonzero sparse exchanges, not total examined faces; dense placeholder 0 is not comparable. p95/p99 at 16 samples are max; do not overinterpret tails.
+[benchmark.csv](benchmark.csv): 43 matched configurations, 16 measured steps per configuration (no warm-up), all exact state equality to dense oracle and zero ledger error. Modes 0=uniform rest, 1=single localized hot source, 2=fully active alternating hot/cold field. Dense row workers=0 is the single-thread oracle. Sparse workers 1/2/4/6 when nonuniform. Full activity at 2048 omitted to limit temporary face memory. Last faces column counts nonzero sparse exchanges, not total examined faces; dense placeholder 0 is not comparable. p95/p99 at 16 samples are max; do not overinterpret tails.
 
 | Grid/mode | dense p50 ms | sparse 1 p50 ms |
 |---|---:|---:|
