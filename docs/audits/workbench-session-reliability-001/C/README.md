@@ -3,7 +3,7 @@ title: Workbench session qualification apparatus
 status: Current
 document-kind: audit
 scope: Focused ordinary Workbench session coverage and independently retained execution results
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-03
 ---
 
 # Workbench session qualification
@@ -117,6 +117,22 @@ at this checkpoint. They do not establish Windows/default-driver delivery or a
 user-visible performance improvement. The separate original `-9` import attempt
 remains incomplete. Whole fixture times and available direct-process peak RSS
 remain observations; absent resource readings remain null.
+
+## First hosted attempt
+
+[The first hosted register](hosted-attempt-001.json) binds run `46999911850`,
+attempt 1, to source `abed743f898a41c9c7c912efae9bb38010bf3ffe` and its original
+job and artifact identities. Both platform jobs stopped in qualification setup;
+**zero Godot imports and zero Workbench fixture processes executed**.
+
+Linux passed all 61 session apparatus tests, then the workflow incorrectly used
+unittest discovery for the existing process-owner suite whose custom CLI must
+initialize an output directory. Windows passed 60 of 61 apparatus tests; one
+synthetic expectation compared an unresolved 8.3 temporary path with the correctly
+resolved engine identity. These require narrow workflow/test corrections and
+fresh qualification. They do not establish an application defect or an
+application success rate. The portable build and downloaded-launcher job did not
+execute. Original setup failures and decoded log hashes remain retained.
 
 ## Accepted-main baseline
 
