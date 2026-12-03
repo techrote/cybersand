@@ -13,6 +13,30 @@ repeated translation-unit compilations per mode; the latter schedules the seven
 independent showcases within the existing Make two-job budget. Neither is
 reimplemented here. Normal, threaded, sanitizer and release flags remain separate.
 
+The original accepted proof artifacts were also recovered, independently ZIP-hash
+checked and read through their raw family/command receipts and logs. The complete
+two-job inventory for [run 44961498877](https://github.com/techrote/cybersand/actions/runs/44961498877)
+and one-job inventory for [run 44963259696](https://github.com/techrote/cybersand/actions/runs/44963259696)
+are retained with [accepted-build-original-recovery.json](accepted-build-original-recovery.json).
+
+| Already accepted mechanism | Historical family pair | Observed reduction |
+|---|---:|---:|
+| Soliding normal reuse | 190.811701 → 108.006146 s | 43.3965% |
+| Soliding sanitizer reuse | 1,285.232141 → 809.250157 s | 37.0347% |
+| Worldgen independent showcases | 1,748.640267 → 1,232.409098 s | 29.5219% |
+
+These are old single same-worker baseline/candidate pairs, not contemporary
+speedups delivered by this mission. The raw controls authenticate unchanged
+source throughout each arm, the same worker/tool identity, all eight soliding
+test executions per mode, and all sixteen worldgen executions per mode with the
+nine principal tests remaining ordered. Worldgen adds only the two recorded
+`--output-sync=target` outer-command flags for evidence serialization. Every
+original log and scientific output hash was checked; individual binary/object
+payloads were absent from those historical evidence ZIPs, so their recorded
+digests cannot be independently rehashed. The accepted 44→14 compilation count
+comes from the source build graph; hidden Make object recipes are not counted
+as nonexistent simply because stdout does not print their commands.
+
 The six routine Native families and twenty outer command obligations are
 unchanged. No compiler cache, result cache, new Native family, application-source
 change, runtime pointer or binary publication is introduced.
