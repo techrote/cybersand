@@ -6,7 +6,7 @@ Date: 2026-12-03. Mission: MATERIAL-RENAISSANCE-ADMISSION-CLOSURE-003.
 
 This review covers actual downloaded artifacts from [campaign 47066389080, attempt 1](https://github.com/techrote/cybersand/actions/runs/47066389080), executed against principal source `58186571629d0eba0cd9616b14b04b60921c77a5`, tree `ded21457c3c6dbdee19a1c0c52032825272bafb5`. It does not transfer predecessor qualification. The separately tested kernel-boundary experiment remains unselected.
 
-The review remains in progress until the original ordinary-material matrix and both larger forest matched artifacts have been reread. The machine-readable [summary](summary.json) preserves individual group outcomes, every repeat, actual hardware, observed workers, original budgets and remaining work. This record does not change the principal admission register or authorize publication.
+The review remains in progress until the largest forest matched artifact has been reread. The machine-readable [summary](summary.json) preserves individual group outcomes, every repeat, actual hardware, observed workers, original budgets and remaining work. This record does not change the principal admission register or authorize publication.
 
 ## Native exactness and actual Windows MSVC execution
 
@@ -30,23 +30,54 @@ Detailed results are retained in [normal exactness](exact/independent-full-revie
 
 ## Completed matched botanical observations
 
-The five completed families below ran on **Intel Xeon 6975P-C**, four logical CPUs with affinity 0–3. Every family contains all 16 original processes: requested workers 1, 2, 4 and 6, one ABBA block per worker setting, and two complete observations per role. The shared original apparatus, recipe, material identities, native 600-second budget and process watchdog are unchanged.
+The six completed families below ran on **Intel Xeon 6975P-C**, four logical CPUs with affinity 0–3. Every family contains all 16 original processes: requested workers 1, 2, 4 and 6, one ABBA block per worker setting, and two complete observations per role. The shared original apparatus, recipe, material identities, native 600-second budget and process watchdog are unchanged.
 
 The independently reread raw rows reproduce every original statistic. Complete non-time work rows agree across all four observations in each worker group. These are ratios against the original botanical control, computed within each matched host/group. The table shows the one-worker condition; the full reports retain all worker conditions and each p50, p95, p99 and worst tick.
 
 | Original workload | Active-growth throughput ratio | Non-wrap mature-rest throughput ratio |
 |---|---:|---:|
 | `botanical-forest-512x512` | 3.088958002× | 5.124565182× |
+| `botanical-forest-2048x1024` | 3.726084108× | 7.907063193× |
 | `botanical-fungal-512x512` | 2.970573008× | 4.862006589× |
 | `botanical-fungal-8192x1024` | 2.677542186× | 3.207405259× |
 | `botanical-monument-512x512` | 3.216827867× | 4.740809841× |
 | `botanical-rested-cut-recovery-2048x1024` | 3.229984192× | 7.437037731× |
 
-For requested six workers, the monument and 512×512 fungal populations record a peak of four actual participating workers; the other three completed families record six. The requested and observed values remain separate in every raw result. CPU-model differences prevent treating these ratios as direct estimates of change from an earlier host's ratio.
+For requested six workers, the monument and 512×512 fungal populations record a peak of four actual participating workers; the other four completed families record six. The requested and observed values remain separate in every raw result. CPU-model differences prevent treating these ratios as direct estimates of change from an earlier host's ratio.
 
 The original rested-cut case completes 49,152 ticks and cuts before tick 32,768, after 24,474 consecutive pre-cut resting ticks. Its native response returns to rest at tick 33,459. Those observations belong to this separately registered rested-cut workload. They do not satisfy the original tick-8,192 maturity precondition and do not, by themselves, establish biological regeneration or recolonisation.
 
 All completed matched jobs in this record are Intel. They therefore do not renew the separate mandatory `amd-mature-rest-coverage` population. The original EPYC 7763 ordinary-tail failure is also unaffected by these botanical results.
+
+## Original ordinary-material performance on AMD EPYC 7763
+
+The fresh original matrix ran on **AMD EPYC 7763 64-Core Processor**, four logical CPUs, using GCC 13. The actual artifact contains all 108 processes, 156,672 recorded semantic intervals and 24 distinct scene/extent/worker groups. Independent recomputation checks every original repeat, percentile, worst tick, tuple identity, counted work row and worker-parity observation. The original ordinary control is `2e8d81dd9510657e537e52a6e9e493e9576bf89c`; the selected candidate is the frozen final source `58186571629d0eba0cd9616b14b04b60921c77a5`.
+
+The registered median-throughput floor passes: minimum retention is **96.9632021033%**, at 2048×2048 active liquids with four requested workers. The independent tail requirement remains **HOLD**. The affected 512×512, four-worker active-liquid condition has a median-of-repeat p99 ratio of **1.11289273209581**, exceeding the unchanged 1.10 review trigger. Its throughput retention is **97.7099363674%**, and its p95 ratio is 1.0179446692.
+
+| Source | Repeat | Semantic ticks/second | p50 (ms) | p95 (ms) | p99 (ms) | Worst tick (ms) | Peak process RSS (bytes) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original control | 0 | 173.347152406 | 5.748616 | 6.172425 | 6.491606 | 7.257103 | 52,670,464 |
+| Original control | 1 | 171.274586400 | 5.815742 | 6.287494 | 6.646070 | 7.437238 | 52,600,832 |
+| Original control | 2 | 169.017095198 | 5.830654 | 6.831041 | 8.104272 | 9.224478 | 52,543,488 |
+| Final candidate | 0 | 167.352289385 | 5.976750 | 6.400321 | 7.396363 | 7.766210 | 52,604,928 |
+| Final candidate | 1 | 160.904248893 | 6.102525 | 7.080344 | 7.589791 | 7.704220 | 52,719,616 |
+| Final candidate | 2 | 168.336131262 | 5.966932 | 6.245899 | 6.455002 | 6.479426 | 52,604,928 |
+
+Every affected observation reports four participating workers, 7,571,256 visited cells, 4,404,848 moved cells, 8,192 scheduled cores and water quantity 7,050,240. The original measured interval contains no epoch rollover. A periodic epoch-clear explanation is therefore insufficient. Unlike the earlier campaign, this fresh repeat population overlaps: all three final p99 values are not above all three controls. That distinction is retained while the registered median-tail trigger is still exceeded on the original adverse processor model.
+
+All six active-liquid conditions remain separate:
+
+| Side | Requested workers | Median-throughput retention | p99 latency ratio |
+|---|---:|---:|---:|
+| 512 | 1 | 0.9828019923 | 1.0062094440 |
+| 512 | 4 | 0.9770993637 | **1.1128927321** |
+| 1024 | 1 | 0.9813562403 | 1.0158049478 |
+| 1024 | 4 | 0.9715432551 | 1.0645329103 |
+| 2048 | 1 | 0.9885862773 | 1.0207570093 |
+| 2048 | 4 | 0.9696320210 | 1.0330962417 |
+
+The complete [independent ordinary review](ordinary/independent-ordinary-review.json) and retained original reports preserve sparse-rest conditions and candidate-only ecological conditions without pooling them into this adverse liquid condition. Process RSS is reported as actual process memory, separately from certificate payload or reservation estimates. The original raw interval archive remains sealed. These observations demonstrate that corrective engineering or explicit owner adjudication is still needed; the separately qualified native helper extraction has not been selected into this source.
 
 ## Artifact custody and reproducibility
 
@@ -56,6 +87,6 @@ The independent reader is retained byte-for-byte as [review_final_artifacts.py](
 
 ## Remaining requirements
 
-The original ordinary-material matrix, forest 2048×1024 and forest 8192×1024 matched populations are pending independent artifact review at this checkpoint. No complete largest-world ratio is inferred from an incomplete historical control. The original ordinary AMD tail, early-cut requirement, source publication and physical owner acceptance retain their separate dispositions.
+The forest 8192×1024 matched population is pending independent artifact review at this checkpoint. The original ordinary matrix and the complete forest 2048×1024 comparison have now been reread. No complete largest-world ratio is inferred from an incomplete historical control. The original ordinary AMD tail, early-cut requirement, source publication and physical owner acceptance retain their separate dispositions.
 
 The principal 45-requirement register remains authoritative. A passing native exactness review or a favorable matched botanical ratio does not imply production admission.

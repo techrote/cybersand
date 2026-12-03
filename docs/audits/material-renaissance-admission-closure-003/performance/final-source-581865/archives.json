@@ -11,6 +11,17 @@
       "expires_at": "2027-03-03T08:25:30Z",
       "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
     },
+    "matched-forest-2048": {
+      "archive_bytes": 13126186,
+      "archive_members": 190,
+      "archive_sha256": "e72678a9fb8e647c48db863a76b7000610bfc47d3fc508ac1e53a28c46526450",
+      "artifact_id": 15703596233,
+      "artifact_name": "megaflora-performance-001-matched-botanical-forest-2048x1024-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "matched-forest-2048/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15703596233",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    },
     "matched-forest-512": {
       "archive_bytes": 4626705,
       "archive_members": 190,
@@ -87,12 +98,26 @@
       "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15699869090",
       "expires_at": "2027-03-03T08:25:30Z",
       "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    },
+    "ordinary": {
+      "archive_bytes": 185210,
+      "archive_members": 7,
+      "archive_sha256": "10e47639604e2c402538a7dd70ef4e86c394d69d6e758d85842f35fe61828027",
+      "artifact_id": 15701189590,
+      "artifact_name": "megaflora-performance-001-performance-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "ordinary/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15701189590",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
     }
   },
   "independent_reviews": {
     "exact": [
       "exact/independent-full-review.json",
       "exact/independent-sanitized-review.json"
+    ],
+    "matched-forest-2048": [
+      "matched-forest-2048/independent-review.json"
     ],
     "matched-forest-512": [
       "matched-forest-512/independent-review.json"
@@ -115,6 +140,9 @@
     ],
     "native-comparison": [
       "native-comparison/independent-bundle-review.json"
+    ],
+    "ordinary": [
+      "ordinary/independent-ordinary-review.json"
     ]
   },
   "run_attempt": 1,

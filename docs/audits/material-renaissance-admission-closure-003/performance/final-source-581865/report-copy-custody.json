@@ -20,6 +20,16 @@
       "retained_view_sha256": "8d5f56b6573d98e1f7bca27cfa3da53b719a18bbcaa5e0231a36218e5e4f03a5",
       "transformation": "CRLF-to-LF readable JSON view; original archive and raw member are unchanged"
     },
+    "matched-forest-2048/original-report.json": {
+      "archive": "matched-forest-2048",
+      "archive_member": "report.json",
+      "json_values_equal": true,
+      "raw_member_bytes": 927960,
+      "raw_member_sha256": "790e0280b66d1f3de0b4694b68ff6d3d550f1280948600b8bb2b2913fa2c9c95",
+      "retained_view_bytes": 927960,
+      "retained_view_sha256": "790e0280b66d1f3de0b4694b68ff6d3d550f1280948600b8bb2b2913fa2c9c95",
+      "transformation": "CRLF-to-LF readable JSON view; original archive and raw member are unchanged"
+    },
     "matched-forest-512/original-report.json": {
       "archive": "matched-forest-512",
       "archive_member": "report.json",
@@ -118,6 +128,16 @@
       "raw_member_sha256": "73d74d13e399764f8a676311ee2624fb8f721d401ab5a0b782cdd98dd36491dc",
       "retained_view_bytes": 60118,
       "retained_view_sha256": "07b7642d498e480faf6ba6322720a77384afa18fcf115d34b90c7726e871a8d3",
+      "transformation": "CRLF-to-LF readable JSON view; original archive and raw member are unchanged"
+    },
+    "ordinary/original-performance.json": {
+      "archive": "ordinary",
+      "archive_member": "performance.json",
+      "json_values_equal": true,
+      "raw_member_bytes": 35065,
+      "raw_member_sha256": "219d9cfa9f2b089bcb3c1407d7637bf7f25f20d4f0a0b730126be15de0448582",
+      "retained_view_bytes": 35065,
+      "retained_view_sha256": "219d9cfa9f2b089bcb3c1407d7637bf7f25f20d4f0a0b730126be15de0448582",
       "transformation": "CRLF-to-LF readable JSON view; original archive and raw member are unchanged"
     }
   },
