@@ -62,6 +62,16 @@ it does not establish whole-forest regeneration or waive the original tick-8,192
 maturity requirement. Its receipt SHA-256 is
 `af58dbf8bfd3b9ae842c8c23bf3db0b474fcc8d59862678c4332f4d863b0af02`.
 
+The [independent shipped-native review](https://github.com/techrote/cybersand/blob/f145837f21aeba7609fa7ce6c223b1776a9a4507/docs/audits/material-renaissance-admission-closure-003/performance/final-source-581865/shipped-native-final-consumer/README.md)
+binds the actual shipped `/MT` executables and manifest to final source 581865
+and unchanged control 867b31f. All 12 original ABBA processes and 294,912 raw
+work/phase intervals were independently reduced under the original 600-native,
+1,800-process and 7,800-wrapper bounds. The actual Windows host's diagnostics
+identify AMD EPYC 9V45 with four logical CPUs. These one-worker package
+comparisons do not replace the adverse four-worker EPYC 7763 ordinary-liquid
+population. Its result SHA-256 is
+`1dcec1dddf17a3a791af7326d55920f37974910511747973f75e36465200414b`.
+
 Two exact original 1600×900 frames are available for practical inspection:
 [mature settled state](actual-mature-settled.png) and
 [post-damage endpoint](actual-mature-recovered.png). Their original member names
