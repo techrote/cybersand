@@ -1,0 +1,35 @@
+{
+  "schema": "cybersand.material-tail-host-screen.receipt.v1",
+  "protocol": "MATERIAL-CLOSURE-003-ORIGINAL-AMD-SCREEN-001",
+  "allocation": 1,
+  "maximum_allocations": 4,
+  "target_cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "candidate_source": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
+  "execution_source": "3ab635366e1e099d57df549c374749785af8d8f3",
+  "execution_tree": "34fba7f2b1bd21e8813b4ed97594cf024225aa11",
+  "run_id": 47064593196,
+  "run_attempt": 1,
+  "job": "original-amd",
+  "plan_sha256": "84fbafcfdb261bcd0145b6ddcda779ed3d982ff01385b95b0f94e29feabcc96c",
+  "request_sha256": "0d86031c17b9f18fbbcf6a5af55cd0608b5522036f918e00308c553362e2735c",
+  "driver_sha256": "f0b56acf2e247025a12d8ec7aa9b3db66a2e2e636d0acfa6a8d249531aba0d05",
+  "logical_cpus": 4,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "runner_environment": {
+    "RUNNER_OS": "Linux",
+    "RUNNER_ARCH": "X64",
+    "ImageOS": "ubuntu24",
+    "ImageVersion": "20261122.23.1"
+  },
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "supported_host": false,
+  "status": "unsupported-host",
+  "stop_after_this_allocation": false,
+  "admission_requirement_closed": false,
+  "physical_owner_acceptance": false
+}

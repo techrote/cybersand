@@ -24,6 +24,13 @@ def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def validate_timing_request(raw: bytes) -> str:
+    source = timing.validate_request(json.loads(raw))
+    if source != CANDIDATE:
+        raise ValueError('The timed candidate differs from the screened source')
+    return source
+
+
 def read_request(value: object, root: Path, plan_sha256: str) -> int:
     if not isinstance(value, dict) or set(value) != {'schema', 'protocol', 'allocation', 'prior_receipts'}:
         raise ValueError('Exact preregistered request fields are required')
@@ -91,6 +98,8 @@ def main() -> None:
         raise ValueError('Preregistered source, apparatus or bounded population changed')
     request = json.loads(args.request.read_text())
     allocation = read_request(request, ROOT, sha(plan_raw))
+    timing_request = (ROOT / 'tools/material_convergence/admission_tail_request.json').read_bytes()
+    validate_timing_request(timing_request)
     head = timing.git('rev-parse', 'HEAD')
     if head != os.environ.get('GITHUB_SHA'):
         raise ValueError('Host screen requires the exact hosted execution checkout')
@@ -100,6 +109,7 @@ def main() -> None:
     subprocess.run(['git', 'merge-base', '--is-ancestor', CANDIDATE, 'HEAD'], cwd=ROOT, check=True)
     subprocess.run(['git', 'diff', '--exit-code', CANDIDATE, '--', 'native/include', 'native/src'], cwd=ROOT, check=True)
     for relative in ('tools/material_convergence/admission_tail.py', 'tools/material_renaissance/benchmark.py',
+                     'tools/material_convergence/admission_tail_request.json',
                      'tools/material_convergence/tail_host_screen.py', 'tools/material_convergence/tail_host_screen_plan.json'):
         if (ROOT / relative).read_bytes() != subprocess.check_output(['git', 'show', 'HEAD:' + relative], cwd=ROOT):
             raise ValueError('Execution input changed: ' + relative)
@@ -110,6 +120,7 @@ def main() -> None:
                'execution_tree': timing.git('rev-parse', 'HEAD^{tree}'),
                'run_id': int(run_id), 'run_attempt': int(attempt), 'job': os.environ.get('GITHUB_JOB'),
                'plan_sha256': sha(plan_raw), 'request_sha256': sha(args.request.read_bytes()),
+               'timing_request_sha256': sha(timing_request),
                'driver_sha256': sha(Path(__file__).read_bytes()),
                'logical_cpus': os.cpu_count(), 'cpu_affinity': sorted(os.sched_getaffinity(0)),
                'runner_environment': {key: os.environ.get(key) for key in ('RUNNER_OS', 'RUNNER_ARCH', 'ImageOS', 'ImageVersion')},

@@ -1,6 +1,11 @@
 {
   "schema": "cybersand.material-tail-host-screen.request.v1",
   "protocol": "MATERIAL-CLOSURE-003-ORIGINAL-AMD-SCREEN-001",
-  "allocation": 1,
-  "prior_receipts": []
+  "allocation": 2,
+  "prior_receipts": [
+    {
+      "path": "docs/audits/material-renaissance-admission-closure-003/performance/host-screen/allocation-01.json",
+      "sha256": "2e55a1dcef34891b78e3b5f9a7996eb3cd5122ac4f9de3c6a1b2681fe58cd91e"
+    }
+  ]
 }

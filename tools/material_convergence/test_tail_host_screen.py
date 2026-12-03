@@ -8,6 +8,14 @@ import tail_host_screen as subject
 
 
 class HostScreen(unittest.TestCase):
+    def test_timed_source_must_equal_screened_source(self):
+        request = {'schema': 'cybersand.material-admission-tail.request.v1',
+                   'candidate_sha': subject.CANDIDATE, 'purpose': 'Registered source'}
+        self.assertEqual(subject.CANDIDATE, subject.validate_timing_request(json.dumps(request).encode()))
+        request['candidate_sha'] = 'a' * 40
+        with self.assertRaisesRegex(ValueError, 'timed candidate'):
+            subject.validate_timing_request(json.dumps(request).encode())
+
     def request(self, allocation=1, receipts=None):
         return {'schema': 'cybersand.material-tail-host-screen.request.v1',
                 'protocol': subject.PROTOCOL, 'allocation': allocation,
