@@ -6,6 +6,7 @@ func _initialize() -> void:
 
 
 func run() -> void:
+	root.size = Vector2i(1920,1080)
 	var packed: PackedScene = load("res://object_shard_workshop.tscn")
 	if packed == null:
 		print("OBJECT_SHARD_WORKSHOP_SMOKE ",JSON.stringify({"ok":false,"failures":["ordinary workshop scene load"]}))
