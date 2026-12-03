@@ -7,6 +7,7 @@ archive itself, without making a replacement, and leaves owner acceptance HOLD.
 from __future__ import annotations
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -24,6 +25,11 @@ import delivery_contract
 import app as performance_app
 
 ROOT = Path(__file__).resolve().parents[2]
+_legacy_spec = importlib.util.spec_from_file_location("megaflora_performance_legacy_app",
+    ROOT / "tools/material_convergence/legacy_app.py")
+assert _legacy_spec is not None and _legacy_spec.loader is not None
+legacy_app = importlib.util.module_from_spec(_legacy_spec)
+_legacy_spec.loader.exec_module(legacy_app)
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools/ci"))
 import package_materials_lab_candidate as lab
@@ -81,7 +87,7 @@ def verify_exact_report(path, source, repository=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("build", "verify", "smoke", "independent"))
-    for name in ("output", "candidate", "archive", "evidence", "native-bundle", "exact-evidence", "application-evidence", "engine"):
+    for name in ("output", "candidate", "archive", "evidence", "native-bundle", "exact-evidence", "application-evidence", "legacy-evidence", "engine"):
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--archive-sha256")
     parser.add_argument("--source")
@@ -93,7 +99,7 @@ def main():
         custody.require(args.output, "Package output is required")
         if args.command == "build":
             inherited = sys.argv[1:]
-            for key in ("--native-bundle", "--exact-evidence", "--application-evidence"):
+            for key in ("--native-bundle", "--exact-evidence", "--application-evidence", "--legacy-evidence"):
                 if key in inherited:
                     at = inherited.index(key)
                     inherited = inherited[:at] + inherited[at + 2:]
@@ -125,6 +131,12 @@ def verify(package):
     application = package / "qualification/performance-application"
     performance_app.verify_execution(package / "source", application, candidate,
                                      custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+    legacy = package / "qualification/legacy-botanical"
+    legacy_app.verify_execution(legacy, candidate, custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+    custody.require(mission.get("legacy_execution_sha256") == custody.sha(legacy / "execution.json") and
+                    mission.get("legacy_scene_ids") == list(legacy_app.SCENES) and
+                    mission.get("legacy_required_frames") == list(legacy_app.FRAMES),
+                    "Original ten-scene execution or twenty-frame capture contract changed")
     custody.require(mission.get("native_comparison_manifest_sha256") == custody.sha(package / "native-comparison/manifest.json") and
                     mission.get("exact_msvc_report_sha256") == custody.sha(package / "qualification/performance-exact-msvc.json"),
                     "Native comparison or original exact report changed")
@@ -142,10 +154,12 @@ def verify(package):
 def build(args, inherited):
     candidate = custody.verify(ROOT, args.candidate, "windows")
     custody.require(args.native_bundle and args.exact_evidence, "Build requires exact evidence and native bundle")
-    custody.require(args.application_evidence and args.engine,
-                    "Build requires the complete additional ordinary application exercise")
+    custody.require(args.application_evidence and args.legacy_evidence and args.engine,
+                    "Build requires complete mature and original ten-scene application execution")
     performance_app.verify_execution(ROOT, args.application_evidence, candidate,
                                      custody.sha(args.engine.with_name(args.engine.stem + "_console.exe")))
+    legacy_app.verify_execution(args.legacy_evidence, candidate,
+                               custody.sha(args.engine.with_name(args.engine.stem + "_console.exe")))
     verify_bundle(args.native_bundle, candidate["source_commit"])
     verify_exact_report(args.exact_evidence, candidate["source_commit"])
     predecessor(inherited)
@@ -153,6 +167,8 @@ def build(args, inherited):
     shutil.copytree(args.native_bundle, package / "native-comparison")
     shutil.copyfile(args.exact_evidence, package / "qualification/performance-exact-msvc.json")
     shutil.copytree(args.application_evidence, package / "qualification/performance-application",
+                    ignore=shutil.ignore_patterns("userdata"))
+    shutil.copytree(args.legacy_evidence, package / "qualification/legacy-botanical",
                     ignore=shutil.ignore_patterns("userdata"))
     (package / "Performance-evaluation.md").write_text(WRAPPER, encoding="utf-8", newline="\n")
     for name, action in COMMANDS.items():
@@ -170,6 +186,8 @@ def build(args, inherited):
         "native_comparison_manifest_sha256": custody.sha(package / "native-comparison/manifest.json"),
         "exact_msvc_report_sha256": custody.sha(package / "qualification/performance-exact-msvc.json"),
         "application_execution_sha256": custody.sha(package / "qualification/performance-application/execution.json"),
+        "legacy_execution_sha256": custody.sha(package / "qualification/legacy-botanical/execution.json"),
+        "legacy_scene_ids": list(legacy_app.SCENES), "legacy_required_frames": list(legacy_app.FRAMES),
         "authored_start_persistence": True, "wave_flow_exact_live_continuation_qualified": False,
         "comparison_scope": "Matched native workloads; graphical application uses the candidate runtime"}
     identity["files_sha256"] = files(package)
@@ -266,6 +284,10 @@ def independent(archive, evidence, expected_sha, source):
             audition.verified_launcher(evidence, identity, report["shipped_launcher"])
             for name in ("MAT_AUDITION_LAUNCHER_RECEIPT", "MAT_AUDITION_LAUNCHER_NONCE"):
                 environment.pop(name, None)
+            report["processes"]["legacy_botanical"] = custody.run_process([str(python), "-B",
+                str(package / "source/tools/material_convergence/legacy_app.py"), "run", "--root", str(package / "source"),
+                "--candidate", str(package / "qualification/candidate"), "--godot", str(package / "Godot_v4.7-stable_win64_console.exe"),
+                "--evidence", str(evidence / "legacy-botanical")], evidence / "legacy-botanical.log", environment, 3000)
             report["processes"]["botanical"] = custody.run_process([str(python), "-B",
                 str(package / "source/tools/megaflora002/qualification.py"), "run", "--root", str(package / "source"),
                 "--candidate", str(package / "qualification/candidate"), "--godot", str(package / "Godot_v4.7-stable_win64_console.exe"),
@@ -280,12 +302,15 @@ def independent(archive, evidence, expected_sha, source):
                 str(package / "Exercise mature forest.cmd"), "--noninteractive", "--output",
                 str(evidence / "mature-application")], evidence / "mature-application.log", command_environment, 4500)
             candidate = custody.verify(package / "source", package / "qualification/candidate", "windows")
+            legacy_app.verify_execution(evidence / "legacy-botanical", candidate,
+                                        custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
             performance_app.verify_execution(package / "source", evidence / "mature-application", candidate,
                                              custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
             report["archive_revalidation"] = verify_archive_payload(
                 archive, expected_sha, source, report["package_manifest_sha256"])
             report.update(status="passed", fresh_extraction_path_contains_spaces=True, unrelated_working_directory=True,
                 shipped_launcher_natural_shutdown=True, botanical_execution_sha256=custody.sha(evidence / "botanical/execution.json"),
+                legacy_execution_sha256=custody.sha(evidence / "legacy-botanical/execution.json"),
                 native_comparison_sha256=custody.sha(evidence / "native-comparison/report.json"),
                 mature_application_sha256=custody.sha(evidence / "mature-application/execution.json"))
     except BaseException as error:
