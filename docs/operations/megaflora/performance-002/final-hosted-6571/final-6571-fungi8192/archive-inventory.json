@@ -1,0 +1,952 @@
+[
+  {
+    "path": "botanical-fungal-8192x1024-w1-0-control.log",
+    "bytes": 2156,
+    "sha256": "6eae4c00332eb30e54646b31cca52e5231e0fe865370c02b6e67c9bf4117677c"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w1-1-candidate.log",
+    "bytes": 2156,
+    "sha256": "01a2168c487e4cd2c59489774608c6a54e803b10cf123038eb84d42752daed9f"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w1-3-control.log",
+    "bytes": 2155,
+    "sha256": "b9b6d2feecbf9ef99327cd4426c9bf7da009262c8b8406a375264e4646c7ff83"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w1-2-candidate.log",
+    "bytes": 2155,
+    "sha256": "5019f6f5f879e690337f196b6bf8a50fabf081f71b5c8775d24d463e892935bb"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w2-0-control.log",
+    "bytes": 2154,
+    "sha256": "e3ac4fc1f0dcd430e95b5a1a14d0ba9fe4423b14bb1a97ba42790cde38e71730"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w2-1-candidate.log",
+    "bytes": 2153,
+    "sha256": "9d06740d7115356407cdba98a4e39413424d6f654e191adc6c9c20aced2984b7"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w2-2-candidate.log",
+    "bytes": 2153,
+    "sha256": "05fcbf7ece89061ea4ad74078543cba661d3453163934a65c4c90e8347933620"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w2-3-control.log",
+    "bytes": 2156,
+    "sha256": "439fa26961c423324e4f0325ebba5c9f1b48b78f692e9f593e2aeb51b620f1b8"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w4-0-control.log",
+    "bytes": 2154,
+    "sha256": "37f3815037a1d836fa0cdfcac7ae2fd0474a308ad606311d3b18b22b181625ac"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w4-1-candidate.log",
+    "bytes": 2153,
+    "sha256": "f4d7e5774722176c70de9bdd00e7d7f173dc0d87dabcf92546b64f85cfa420d3"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w4-2-candidate.log",
+    "bytes": 2152,
+    "sha256": "b3bca9ab22b1dd6ff10b52bd9dcf5e8793dfe0cfd733456c2e82ae384d661e6b"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w4-3-control.log",
+    "bytes": 2154,
+    "sha256": "767df9373a850a336b01866a271569a43b6c5f3e0ee6877cd1a74d1da790fd9d"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w6-0-control.log",
+    "bytes": 2155,
+    "sha256": "61d729229f596d8c612c70968f40d5171d452c33acabb132c118270c91fbea72"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w6-1-candidate.log",
+    "bytes": 2153,
+    "sha256": "c9fdcf87ea9227777ccac416d16a5f55555a449ccf038643b634ab7060b1f17d"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w6-2-candidate.log",
+    "bytes": 2154,
+    "sha256": "57494856d3791dc95e33ac43e3776b6f56e0c02d6ecd98d9ceab14a5405e835f"
+  },
+  {
+    "path": "botanical-fungal-8192x1024-w6-3-control.log",
+    "bytes": 2154,
+    "sha256": "f0db8bbc07a7e9e249be0df9bd454b66d442a127d04cdeb92a80846e4cb6f467"
+  },
+  {
+    "path": "build/candidate/build.json",
+    "bytes": 16540,
+    "sha256": "ea30795fe3dd048645e51b2159a49e904106e538fd33bcca65a43c010182a6e2"
+  },
+  {
+    "path": "build/candidate/material_rules.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "build/candidate/link.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "build/candidate/scheduler_geometry.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "build/candidate/settled_world_discovery.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "build/candidate/world.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "build/control/build.json",
+    "bytes": 16127,
+    "sha256": "4445dfadfdaecf73753341f5eaa006f4b2e1796cead5ebdcc6fff0b9fc5db202"
+  },
+  {
+    "path": "build/control/link.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "build/control/material_rules.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "build/control/scheduler_geometry.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "build/control/settled_world_discovery.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "build/control/world.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "report.json",
+    "bytes": 822070,
+    "sha256": "529ffffc1330ffb5160974b5dc2bbb9953301a752eff6c48ba43a783b64e88a0"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/0-control/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/0-control/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "1d2f7cd33ba3e90a8eea4fec3acaf8a2fb6212de7a8a81bfd93844b19766ac98"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/0-control/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/0-control/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1330,
+    "sha256": "924122d92cbce3952f2cb87f1195e2e9e31fff41395259feb50d31dc27dc362b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/0-control/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2059,
+    "sha256": "f6bf4935706c0bbd1184c8399718885b849f1b49747d83843256f4654829d82a"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/0-control/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/0-control/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/0-control/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/0-control/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 80619,
+    "sha256": "c6e4cae9dbb351bc8bb27b098ae4045e64011dfb6747aa980c050eb1bc72b835"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/0-control/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/1-candidate/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/1-candidate/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "8c1630fd46aec66d16cb280547fa7663de0cc09e80a8ce6d71693cd3ef163322"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/1-candidate/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/1-candidate/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1349,
+    "sha256": "a0395a0c40d12c0453e21a8e6a6ded5dd915ba054e3cec7e5aa287c8e6012786"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/1-candidate/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2059,
+    "sha256": "0d239e0e81a08e209d1f726cdb2af6511471a04ce8ff06e6490aa9ed7f657952"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/1-candidate/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/1-candidate/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/1-candidate/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/1-candidate/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 75871,
+    "sha256": "f4187374675e2b31faca0d339bcdc54b09d68462eb3368408efa32005704b443"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/1-candidate/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "024f26c72542cf9cb512bf5ec7c3a7fa21e0f4ee47dcdadacd68104d3a3a6c1d"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/2-candidate/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/2-candidate/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "e23f4723c01cd63b863a1cc865a428075521f3d26ddcdb014046265380f1ecdf"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/2-candidate/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/2-candidate/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1349,
+    "sha256": "a0395a0c40d12c0453e21a8e6a6ded5dd915ba054e3cec7e5aa287c8e6012786"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/2-candidate/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2058,
+    "sha256": "02dd0dab7f61f0bf5ea8243b6b500a9efaf824958c2e5164155b3c75d5d54f64"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/2-candidate/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/2-candidate/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/2-candidate/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 76312,
+    "sha256": "865c2b9b56ee81667ef409dbec6ea6e278f6a6da5d4b0c80a8070dc7821fec4c"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/2-candidate/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/2-candidate/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "024f26c72542cf9cb512bf5ec7c3a7fa21e0f4ee47dcdadacd68104d3a3a6c1d"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/3-control/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "9d1daeea632965c9b12381e7e0dd516d4c8c849caa71f6d226eed073743c30cc"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/3-control/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/3-control/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/3-control/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1330,
+    "sha256": "924122d92cbce3952f2cb87f1195e2e9e31fff41395259feb50d31dc27dc362b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/3-control/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/3-control/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2059,
+    "sha256": "c067c0e92be40655a65d5bf65f001d46a6ac1b1aa81dbb91c2f10c835002b0ad"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/3-control/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/3-control/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/3-control/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 80392,
+    "sha256": "658debf1fc9df8653c29120ca247ef45ada5a4d960fa9d1848059fea642eb994"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w1/3-control/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/0-control/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/0-control/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "ca644828fa3b189a8dda585c8c815bac0b26a9f345ee97307fea0ed588fe0a88"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/0-control/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/0-control/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1332,
+    "sha256": "900d9761e3243af697a71fc8b668be0ffb1f3609dade5e7d91550ad9ae21b53c"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/0-control/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2057,
+    "sha256": "b683e3eb5b193d2fca05527c785b16d860bb3d9227d687c1e7f23401e1023275"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/0-control/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/0-control/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/0-control/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/0-control/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 79676,
+    "sha256": "28afe1c2b9665c914d94848526112ff8d2d56a2c9e9b44fa95b255b5e0cdae4b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/0-control/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/1-candidate/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/1-candidate/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "773f301967991245a4acb6d519d5fe06b14d834e295af18bcf5fd793b7bc77a1"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/1-candidate/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/1-candidate/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1352,
+    "sha256": "08d48d228daef79539fc257c05ee8a4165c9e5ed0894d162fdde94261afc0ac2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/1-candidate/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2055,
+    "sha256": "90e8845e786b307c35ff5b02051f73124e295ded7527d25961af8e888402ee7b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/1-candidate/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/1-candidate/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/1-candidate/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/1-candidate/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 76680,
+    "sha256": "04b9f485bdd27a4789604028641b9d4a85f72720afaf1c40795fe04618273174"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/1-candidate/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "024f26c72542cf9cb512bf5ec7c3a7fa21e0f4ee47dcdadacd68104d3a3a6c1d"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/2-candidate/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/2-candidate/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "c07ae39ff1c3a8cf7830573c0d7a752c91c7d5e802ed46ca947588bdbef3eeeb"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/2-candidate/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/2-candidate/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2056,
+    "sha256": "8a34d73a5726010c3cb80c527429a5703ecf85d697334862871e1a2665cd7737"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/2-candidate/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1352,
+    "sha256": "08d48d228daef79539fc257c05ee8a4165c9e5ed0894d162fdde94261afc0ac2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/2-candidate/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/2-candidate/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/2-candidate/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/2-candidate/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 76751,
+    "sha256": "b0ecd20bfcaae3f92d7a61b1bed8d81f73615c1996c287cbfe23b54f17b86b64"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/2-candidate/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "024f26c72542cf9cb512bf5ec7c3a7fa21e0f4ee47dcdadacd68104d3a3a6c1d"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/3-control/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/3-control/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "e3f4ec6db083e366920a72a830aed9f1efdc3d8d9280fe69ce671b2ce60b9ae9"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/3-control/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/3-control/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1332,
+    "sha256": "900d9761e3243af697a71fc8b668be0ffb1f3609dade5e7d91550ad9ae21b53c"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/3-control/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2058,
+    "sha256": "7bce7107d3cc308b8dc477dad281e5723c3075300e01fc0ac147a20b9225d1a4"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/3-control/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/3-control/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/3-control/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/3-control/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 79460,
+    "sha256": "76c2a12ab96744fe43768097695615bf0335ab9aecc3d2f294070c3abfc780b0"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w2/3-control/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/0-control/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/0-control/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "387b3257879e74d8bc5f25b4b8c930970a66a3752e190f7e4a7c95343e752c4f"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/0-control/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/0-control/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1329,
+    "sha256": "05ba24a7bff856d21945a54cdc74980b6a64dd44674f3832dc74331525771559"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/0-control/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2057,
+    "sha256": "24389e2507de0f80ed1a99c29d1f8062112a2a2526520b9cfdb75d70383bc1a8"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/0-control/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/0-control/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/0-control/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/0-control/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 79311,
+    "sha256": "373cee226b8d17e25a66a63281f71eb2a6a9c5709219a7bf63b81a8d7a66fd03"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/0-control/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/1-candidate/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/1-candidate/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "b0c397392c9acfddce46be7888a7c4c6ad26cd5f1d2fddb986800f1fbe49854d"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/1-candidate/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/1-candidate/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1347,
+    "sha256": "e4d91c84219fb66cc216beaf20af2e4ac40e6c1e63ab9846b3cbb7318f5ea9db"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/1-candidate/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2056,
+    "sha256": "d1b1bf510d620a9d5fd35dbb699fd3c0d458609b65be50bc6b52f290867a66cd"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/1-candidate/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/1-candidate/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/1-candidate/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/1-candidate/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "024f26c72542cf9cb512bf5ec7c3a7fa21e0f4ee47dcdadacd68104d3a3a6c1d"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/1-candidate/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 77201,
+    "sha256": "5c46118307baca96c1c74d2553cc73ef30bc545fa7503bab88002bd6e89fe274"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/2-candidate/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/2-candidate/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "aee113d39472ddf9af19f7dcdb2b7daefab71328b91b01cdcb2fb10ae95d2e03"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/2-candidate/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/2-candidate/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1347,
+    "sha256": "e4d91c84219fb66cc216beaf20af2e4ac40e6c1e63ab9846b3cbb7318f5ea9db"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/2-candidate/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2055,
+    "sha256": "b1cb9627a094adf0ca81de218fd14383d837b48f5305e61f69afa448a2f4d52f"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/2-candidate/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/2-candidate/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/2-candidate/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 76150,
+    "sha256": "bbb72e561d72c1e6133250a256d3ff9510109e8737381733db80750307cdfc86"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/2-candidate/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "024f26c72542cf9cb512bf5ec7c3a7fa21e0f4ee47dcdadacd68104d3a3a6c1d"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/2-candidate/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/3-control/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/3-control/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "4b8e08673f05a9b81a7d6c5e91d014a3871cb892e82802ff7921935b6a2db215"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/3-control/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1329,
+    "sha256": "05ba24a7bff856d21945a54cdc74980b6a64dd44674f3832dc74331525771559"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/3-control/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/3-control/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2057,
+    "sha256": "e77231c7ed9d24dda2bf1cf8b68fe6fbf1cdb03c478954828dbb1e797e185ec1"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/3-control/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/3-control/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/3-control/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/3-control/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 79211,
+    "sha256": "216239dbf4fd0a73a2196718cae1516218f0d821a653fe6f9b3a3927439d661e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w4/3-control/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/0-control/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/0-control/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "987589035b5118f91303dfe598816f1b4bf08d30b9d987127cdc32ba75bfedf3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/0-control/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/0-control/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2058,
+    "sha256": "0422d210ba23479e6ae52b427909533696909a22734199b71fbc5c195f8d8b4a"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/0-control/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/0-control/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1329,
+    "sha256": "743d6a7289038b86a194f8b220040411934da2c366e9c7336c3352a05c152475"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/0-control/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/0-control/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/0-control/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 80595,
+    "sha256": "77fd28210eda124b6aa7e6bbba7cc351fffd8fc213c1b247159a0f7939aaa50b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/0-control/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/1-candidate/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/1-candidate/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "adeec5402163b38fe161cc054bf16636c1dd0eeb2e43aac5434ccea4d469154c"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/1-candidate/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/1-candidate/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1350,
+    "sha256": "6986e9a3c2ab783f15d254aaee1b9cd1a0f9812835324395eac251a955594fbf"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/1-candidate/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2056,
+    "sha256": "97cf3af8654b672be753a8616bf8e5aaa3877c79ec1c53357d8b616479b82729"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/1-candidate/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/1-candidate/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/1-candidate/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/1-candidate/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 77447,
+    "sha256": "9278cf84d359eb25c9e963797af8e8b893c487e4f138e75182cbcf63b4d350bf"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/1-candidate/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "024f26c72542cf9cb512bf5ec7c3a7fa21e0f4ee47dcdadacd68104d3a3a6c1d"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/2-candidate/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/2-candidate/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "2104d6178af914ec166556541ffbcebf5072ec4c097f70f263d26b231eb84cb2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/2-candidate/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/2-candidate/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1350,
+    "sha256": "6986e9a3c2ab783f15d254aaee1b9cd1a0f9812835324395eac251a955594fbf"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/2-candidate/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2057,
+    "sha256": "7b973601920ace667f4fbb38f463246fa3259fed280b38bb25cfe636064cd5a4"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/2-candidate/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/2-candidate/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/2-candidate/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/2-candidate/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 76823,
+    "sha256": "950db5f95eb8055df8843c3bd70d88a96f2834542ff62c71b3d75b5af9012ca3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/2-candidate/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "024f26c72542cf9cb512bf5ec7c3a7fa21e0f4ee47dcdadacd68104d3a3a6c1d"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/3-control/botanical-fungal-8192x1024/events.jsonl.gz",
+    "bytes": 20,
+    "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/3-control/botanical-fungal-8192x1024/raw-inventory.json",
+    "bytes": 1609,
+    "sha256": "2e2a8ac2843a72d54089a73b0068ca9277c6e0ad188e48253436fb58238b2b7c"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/3-control/botanical-fungal-8192x1024/seed-recipe.rects",
+    "bytes": 9431,
+    "sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/3-control/botanical-fungal-8192x1024/snapshots.jsonl.gz",
+    "bytes": 1329,
+    "sha256": "743d6a7289038b86a194f8b220040411934da2c366e9c7336c3352a05c152475"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/3-control/botanical-fungal-8192x1024/summary.json",
+    "bytes": 2057,
+    "sha256": "297f95827ee6992d7382f3af99d90947e2271ecd873f181825f377125ea84256"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/3-control/botanical-fungal-8192x1024/tick-0.ppm.gz",
+    "bytes": 27278,
+    "sha256": "b15fcf29dad82e8ad72e2d39b60929d7822e96d6bf0ff2ffa4d70cc0fe60e744"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/3-control/botanical-fungal-8192x1024/tick-256.ppm.gz",
+    "bytes": 174703,
+    "sha256": "ce0099775157bc1e38d24d2bf461796fee7ad73af73652d3ebe3c5eb3fda1dc3"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/3-control/botanical-fungal-8192x1024/tick-8192.ppm.gz",
+    "bytes": 404161,
+    "sha256": "551ed3df6b8f7fda822ee5033e4ae0ad5aa1b494cd116dbe0ea1dca65e4aeb2b"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/3-control/botanical-fungal-8192x1024/ticks.csv.gz",
+    "bytes": 80642,
+    "sha256": "92ced0de0a895731b97db4674ee59c0f8be9ddd9709af57e3abc199148a00aa2"
+  },
+  {
+    "path": "runs/botanical-fungal-8192x1024-w6/3-control/measurement-contract.txt",
+    "bytes": 2756,
+    "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+  },
+  {
+    "path": "source-inputs.json",
+    "bytes": 24062,
+    "sha256": "c04b3ccbce38e5fba318e1c7b8192e2f46df7144b46493ce521250c32447bf70"
+  }
+]

@@ -1,0 +1,317 @@
+{
+  "blocking_profiles": 0,
+  "eligible_amd_one_worker_mature_profiles": 1,
+  "minimum_median_retention": 0.95,
+  "physical_owner_acceptance": false,
+  "profiles": [
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        7604131.066802122,
+        7796468.608923758
+      ],
+      "case": "botanical-fungal-512x512",
+      "control_ticks_per_second": [
+        1571630.2476775092,
+        1655600.028234644
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "dea8fe4ec649a6a05c1e5ad85a80e2d660af35471f39ddb60f6f8ea6c5118f91",
+      "retention": 4.772079572590466,
+      "status": "passed",
+      "workers": 1
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        7781677.066989256,
+        7639035.861258083
+      ],
+      "case": "botanical-fungal-512x512",
+      "control_ticks_per_second": [
+        1503521.0208299102,
+        1739148.5907997782
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "dea8fe4ec649a6a05c1e5ad85a80e2d660af35471f39ddb60f6f8ea6c5118f91",
+      "retention": 4.75556093440468,
+      "status": "passed",
+      "workers": 2
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        7835158.964364921,
+        7655255.461895751
+      ],
+      "case": "botanical-fungal-512x512",
+      "control_ticks_per_second": [
+        1604640.0945643527,
+        1750151.525355243
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "dea8fe4ec649a6a05c1e5ad85a80e2d660af35471f39ddb60f6f8ea6c5118f91",
+      "retention": 4.617399880899885,
+      "status": "passed",
+      "workers": 4
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        7681966.356368985,
+        7735573.637374596
+      ],
+      "case": "botanical-fungal-512x512",
+      "control_ticks_per_second": [
+        1717071.9021546517,
+        1701976.2781653234
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "dea8fe4ec649a6a05c1e5ad85a80e2d660af35471f39ddb60f6f8ea6c5118f91",
+      "retention": 4.509307614466174,
+      "status": "passed",
+      "workers": 6
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        7343494.678215633,
+        7367082.059707913
+      ],
+      "case": "botanical-forest-512x512",
+      "control_ticks_per_second": [
+        1448106.4891138426,
+        1425439.659609586
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "58a6f013cc67db0d71d58f987c122d8ef428fe82073934e639a1c2f9efae7528",
+      "retention": 5.119311114755791,
+      "status": "passed",
+      "workers": 1
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        7317288.059094752,
+        7370059.499141094
+      ],
+      "case": "botanical-forest-512x512",
+      "control_ticks_per_second": [
+        1424779.7550534536,
+        1414541.3536413743
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "58a6f013cc67db0d71d58f987c122d8ef428fe82073934e639a1c2f9efae7528",
+      "retention": 5.172837800296314,
+      "status": "passed",
+      "workers": 2
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        7293995.473223764,
+        7309460.70261612
+      ],
+      "case": "botanical-forest-512x512",
+      "control_ticks_per_second": [
+        1421264.0435388358,
+        1446449.824262763
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "58a6f013cc67db0d71d58f987c122d8ef428fe82073934e639a1c2f9efae7528",
+      "retention": 5.0923686424248995,
+      "status": "passed",
+      "workers": 4
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        7351612.043599066,
+        7263291.716441337
+      ],
+      "case": "botanical-forest-512x512",
+      "control_ticks_per_second": [
+        1127791.1759560066,
+        1549698.1722203738
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "58a6f013cc67db0d71d58f987c122d8ef428fe82073934e639a1c2f9efae7528",
+      "retention": 5.458435817865909,
+      "status": "passed",
+      "workers": 6
+    },
+    {
+      "amd": true,
+      "candidate_ticks_per_second": [
+        751432.6491372949,
+        668488.2865267339
+      ],
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "control_ticks_per_second": [
+        172876.0625017631,
+        181694.30037272512
+      ],
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "e040cb78a40c499e3a25de68f0ae3bf2dad296dc56e7436ddb461f95e1ffcf79",
+      "retention": 4.004623861263487,
+      "status": "passed",
+      "workers": 1
+    },
+    {
+      "amd": true,
+      "candidate_ticks_per_second": [
+        639142.7464965876,
+        780606.7252163657
+      ],
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "control_ticks_per_second": [
+        177372.91049870482,
+        175995.27160338
+      ],
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "e040cb78a40c499e3a25de68f0ae3bf2dad296dc56e7436ddb461f95e1ffcf79",
+      "retention": 4.017762615941468,
+      "status": "passed",
+      "workers": 2
+    },
+    {
+      "amd": true,
+      "candidate_ticks_per_second": [
+        796849.3590850446,
+        889118.7913015467
+      ],
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "control_ticks_per_second": [
+        179845.49549939917,
+        183521.64847253167
+      ],
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "e040cb78a40c499e3a25de68f0ae3bf2dad296dc56e7436ddb461f95e1ffcf79",
+      "retention": 4.639847543609578,
+      "status": "passed",
+      "workers": 4
+    },
+    {
+      "amd": true,
+      "candidate_ticks_per_second": [
+        599931.1858192948,
+        539115.0606361954
+      ],
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "control_ticks_per_second": [
+        186686.37209267038,
+        183605.90825282838
+      ],
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "e040cb78a40c499e3a25de68f0ae3bf2dad296dc56e7436ddb461f95e1ffcf79",
+      "retention": 3.0760734341874763,
+      "status": "passed",
+      "workers": 6
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        137871.52306828398,
+        137290.77765518677
+      ],
+      "case": "botanical-fungal-8192x1024",
+      "control_ticks_per_second": [
+        41996.26668376779,
+        42225.54459799909
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "529ffffc1330ffb5160974b5dc2bbb9953301a752eff6c48ba43a783b64e88a0",
+      "retention": 3.2671144984391995,
+      "status": "passed",
+      "workers": 1
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        137262.72087564357,
+        137110.20219966327
+      ],
+      "case": "botanical-fungal-8192x1024",
+      "control_ticks_per_second": [
+        41801.051200470225,
+        41664.89077335565
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "529ffffc1330ffb5160974b5dc2bbb9953301a752eff6c48ba43a783b64e88a0",
+      "retention": 3.2872440732933628,
+      "status": "passed",
+      "workers": 2
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        133645.8978352867,
+        135235.06846996577
+      ],
+      "case": "botanical-fungal-8192x1024",
+      "control_ticks_per_second": [
+        50857.132807936374,
+        51656.10175895219
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "529ffffc1330ffb5160974b5dc2bbb9953301a752eff6c48ba43a783b64e88a0",
+      "retention": 2.622890277935881,
+      "status": "passed",
+      "workers": 4
+    },
+    {
+      "amd": false,
+      "candidate_ticks_per_second": [
+        132091.36675570533,
+        132807.37798140018
+      ],
+      "case": "botanical-fungal-8192x1024",
+      "control_ticks_per_second": [
+        42237.67912654745,
+        42215.80556844315
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "phase": "rest_nonwrap",
+      "reason": "Additional 95% median ordinary-rest throughput screen",
+      "report_sha256": "529ffffc1330ffb5160974b5dc2bbb9953301a752eff6c48ba43a783b64e88a0",
+      "retention": 3.1366230261996293,
+      "status": "passed",
+      "workers": 6
+    }
+  ],
+  "required_amd_one_worker_mature_profiles": 1,
+  "schema": "cybersand.material-convergence.mature-rest-screen.v1",
+  "scope": "Additional mission mature-rest screen; original ordinary-material retention is unchanged",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "passed"
+}

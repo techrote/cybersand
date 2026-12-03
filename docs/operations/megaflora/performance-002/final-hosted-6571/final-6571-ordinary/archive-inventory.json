@@ -1,0 +1,37 @@
+[
+  {
+    "path": "accepted-source.txt",
+    "bytes": 41,
+    "sha256": "8ff3f6e2a62816e99d6e5ea41a127dbb1bfc38cfeefeda9f78246e22caaefb51"
+  },
+  {
+    "path": "baseline-build.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate-build.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate-source.txt",
+    "bytes": 41,
+    "sha256": "9844620c067eb74992a1a5dcd8bda7c83ab4d76b7790a8a65ed646e2bac80a51"
+  },
+  {
+    "path": "performance.json",
+    "bytes": 35058,
+    "sha256": "f745e6c3c4a0c2812937b766d825ca65463c83171cf92e803a0494cfc4180a5a"
+  },
+  {
+    "path": "performance.runs.jsonl",
+    "bytes": 1668497,
+    "sha256": "b3d410480b6c1b0485176f2cda5dd63a471b82982c784f4e5e1b3cedb99a672f"
+  },
+  {
+    "path": "probe-binaries.sha256",
+    "bytes": 321,
+    "sha256": "c06f699f08ba9d80df041321b80e89f047532f1f895a3914193820ad4a539b71"
+  }
+]
