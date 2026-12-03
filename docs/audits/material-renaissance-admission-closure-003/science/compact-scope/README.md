@@ -69,6 +69,40 @@ limits and the authored-state persistence contract. This static review found no
 required ordinary asset omission. Actual archive-consumer execution remains a
 separate, source-bound delivery requirement.
 
+## Actual Windows import closure
+
+The [PE-table review](windows-imports-review.json) reads both actual shipped Godot
+executables, the native extension, Rapier and `vcruntime140.dll`. It calls the
+unchanged `pe_imports` implementation and existing system/API-set classification
+from frozen `tools/ci/build_workbench_godot.py` (SHA-256
+`9bd4f14084b1fdeb49056a64a435adeb2f693b9ab8208d04d0c3b4a867db4cbe`).
+It introduces no OS-library allowlist.
+
+All five images are x86-64 PE32+ and have empty delay-import tables. Rapier's sole
+non-system import under that policy is `vcruntime140.dll`; the compact archive
+contains the exact 124,544-byte release runtime, SHA-256
+`d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066`.
+Its own imports satisfy the unchanged policy. The archive's retained VC runtime
+and license files match the existing release-staging provenance. No omitted
+statically declared non-system DLL was identified in this dependency population.
+
+Static closure does not observe which path the Windows loader actually chose,
+nor all runtime `LoadLibrary`/`GetProcAddress`, renderer, plugin or driver routes.
+The existing live module probe is identified in the receipt but was not executed
+for this review. A development-equipped CI image therefore cannot be ruled out
+as supplying an unobserved dynamic dependency by this static result alone.
+Physical Windows 11/TITAN RTX acceptance remains pending. The
+[reader](review_windows_imports.py) takes the same actual outer archive and frozen
+repository, writes a fresh receipt and removes its temporary copies automatically;
+it launches no application or native benchmark.
+
+The [initial reader refusal](windows-imports-initial-source-refusal.json) is kept:
+its raw working-tree comparison rejected CRLF normalization in a supporting
+PowerShell staging policy. The corrected reader retains both raw hashes and uses
+only the already registered CRLF-to-LF rule for those two supporting text files;
+the actually executed Python PE reader still matches frozen Git bytes exactly.
+Archive and binary hashes remain raw and unchanged.
+
 ## Reproduction
 
 Run [review_static_scope.py](review_static_scope.py) with `--archive` naming the
