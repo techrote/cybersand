@@ -267,8 +267,17 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 class GitHub:
     def __init__(self, token: str, *, timeout: float | None = None):
+        allowance = execution_policy.watchdog_seconds("operation_seconds") if timeout is None else timeout
+        if type(allowance) not in (int, float):
+            raise ValueError("history collection allowance must be a finite positive number")
+        try:
+            allowance = float(allowance)
+        except OverflowError as error:
+            raise ValueError("history collection allowance must be a finite positive number") from error
+        if not math.isfinite(allowance) or allowance <= 0:
+            raise ValueError("history collection allowance must be a finite positive number")
         self.token = token
-        self.until = time.monotonic() + (timeout or execution_policy.watchdog_seconds("operation_seconds"))
+        self.until = time.monotonic() + allowance
         self.opener = urllib.request.build_opener(NoRedirect())
         # Sanitized observations only: neither API paths nor signed storage URLs
         # belong in diagnostics. The same deadline covers every page and retry.

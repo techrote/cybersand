@@ -362,6 +362,30 @@ class HistoryTransportControls(unittest.TestCase):
         self.assertIsNone(second.get_header("Authorization"))
 
 
+class ReadAllowanceControls(unittest.TestCase):
+    def test_invalid_allowance_refused_before_client_setup(self):
+        invalid = {"nan": float("nan"), "infinity": float("inf"),
+                   "negative-infinity": float("-inf"), "zero": 0, "negative": -1,
+                   "true": True, "false": False, "text": "20", "list": [],
+                   "object": {}, "unrepresentable-integer": 10 ** 1000}
+        for label, value in invalid.items():
+            with self.subTest(allowance=label), \
+                    mock.patch.object(subject.urllib.request, "build_opener") as opener:
+                with self.assertRaisesRegex(ValueError, "finite positive"):
+                    subject.GitHub("fixture-secret", timeout=value)
+                opener.assert_not_called()
+
+    def test_default_and_positive_allowances_keep_one_deadline(self):
+        with mock.patch.object(subject.time, "monotonic", return_value=100), \
+                mock.patch.object(subject.execution_policy, "watchdog_seconds", return_value=60) as policy:
+            self.assertEqual(subject.GitHub("fixture-secret").until, 160)
+            policy.assert_called_once_with("operation_seconds")
+            policy.reset_mock()
+            self.assertEqual(subject.GitHub("fixture-secret", timeout=20).until, 120)
+            self.assertEqual(subject.GitHub("fixture-secret", timeout=0.125).until, 100.125)
+            policy.assert_not_called()
+
+
 class ReadRetryControls(unittest.TestCase):
     def setUp(self):
         self.now = 100.0

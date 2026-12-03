@@ -86,3 +86,28 @@ failed and successful observations retain their original identities either way.
 Canonical CI runbook synchronization is owned by the mission principal. Runtime
 contracts, native/compiler inputs, package extraction, scientific workloads,
 owner controls and physical acceptance are unaffected.
+
+## Constructor allowance sensitivity follow-up
+
+Independent specialist review found an inherited optional-constructor edge:
+`GitHub(timeout=float("nan"))` and an infinite override could admit a mocked
+response after a clock advance from 100 to 1000 because comparisons with the
+nonfinite deadline did not establish expiry. Current production callers use the
+validated finite policy default; no original hosted evidence is invalidated by
+this synthetic observation.
+
+The constructor now accepts `None` for the existing policy default, or an
+explicit finite positive integer/float allowance. Booleans, zero, negative,
+nonfinite, nonnumeric and unrepresentable numeric values fail before creating
+the HTTP opener. Eleven malformed-value controls prove no request-capable
+client is set up; positive controls preserve the one shared deadline and the
+policy-default behavior. The complete history and custody suites pass **67
+tests in 22.657 seconds**, including all existing retry, redirect, truncated
+read, post-read expiry and source/attempt controls.
+
+The [compact original witness and correction register](transport-allowance-review.json)
+retains the observed pre-correction outcomes, changed file hashes and original
+control-output hash. Raw output remains outside Git. This is a safety correction
+with no measured hosted turnaround benefit; reverting this isolated guard and
+its controls restores the prior constructor behavior without changing source,
+artifact selection, test coverage or runtime publication.

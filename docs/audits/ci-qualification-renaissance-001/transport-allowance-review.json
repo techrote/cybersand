@@ -1,0 +1,86 @@
+{
+  "changed_file_sha256": {
+    "tools/ci/performance_history.py": "177d408613f7eb342eefc670a7a7307036dc7e16ba3959424e377f6f11de63c8",
+    "tools/ci/test_performance_history.py": "3e9b1fab35ca3588ea21459a2643b45aac48224d860f9d40eb3406b8034dbcba"
+  },
+  "controls": {
+    "command": "python3 -m unittest test_performance_history test_godot_attempt_custody",
+    "elapsed_seconds": 22.657,
+    "exit_code": 0,
+    "original_output_sha256": "657ff0743abe4375cf03adf7b82c4cc08655404820a9cf8387cd189feda23a13",
+    "passed": 67,
+    "tests": 67,
+    "working_directory": "tools/ci"
+  },
+  "disposition": "SAFETY GO \u2014 PERFORMANCE BENEFIT INCONCLUSIVE, pending independent correction readback",
+  "limits": [
+    "Optional constructor override only; production callers already use finite validated policy defaults.",
+    "No network, credentials or behavioral executions are part of the synthetic constructor controls.",
+    "No original hosted evidence is relabeled by this correction."
+  ],
+  "original_independent_witness": {
+    "reachability": "Current production callers use the finite validated shared-policy default; malformed values enter only through the optional constructor override. This predates the retry patch.",
+    "rows": [
+      {
+        "budget_label": "nan",
+        "deadline_is_finite": false,
+        "initial_clock": 100.0,
+        "open_count": 1,
+        "rejected": false,
+        "response_clock": 1000.0,
+        "returned_bytes": "{}"
+      },
+      {
+        "budget_label": "infinity",
+        "deadline_is_finite": false,
+        "initial_clock": 100.0,
+        "open_count": 1,
+        "rejected": false,
+        "response_clock": 1000.0,
+        "returned_bytes": "{}"
+      },
+      {
+        "budget_label": "zero",
+        "deadline_is_finite": true,
+        "error_type": "TimeoutError",
+        "initial_clock": 100.0,
+        "open_count": 1,
+        "rejected": true,
+        "response_clock": 1000.0
+      },
+      {
+        "budget_label": "valid20",
+        "deadline_is_finite": true,
+        "error_type": "TimeoutError",
+        "initial_clock": 100.0,
+        "open_count": 1,
+        "rejected": true,
+        "response_clock": 1000.0
+      }
+    ],
+    "schema": "ci-renaissance-invalid-client-allowance-witness-v1",
+    "scope": "Local mock transport only; no network or credentials",
+    "source_path": "tools/ci/performance_history.py",
+    "source_sha256": "719e5331f8d8255ff62de4b182b87e5c8243ce318e53d338e2d1e802321c63ee"
+  },
+  "original_witness_sha256": "299a2b67f1447ca82f21ad575021568d66e343cee5e871055611f376d8659165",
+  "positive_controls": [
+    "None uses the validated operation allowance",
+    "positive integer override",
+    "positive fractional override"
+  ],
+  "rejection_before_client_setup": [
+    "nan",
+    "infinity",
+    "negative infinity",
+    "zero",
+    "negative number",
+    "true",
+    "false",
+    "text",
+    "list",
+    "object",
+    "unrepresentable integer"
+  ],
+  "schema": "ci-transport-allowance-review-v1"
+}
