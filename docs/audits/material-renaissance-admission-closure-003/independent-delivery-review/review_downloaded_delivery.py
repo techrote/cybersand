@@ -139,6 +139,19 @@ def runtime(pub, directory, spec):
     }
 
 
+def process_pair(pub, directory, execution, app_timeout):
+    """Reread both original natural-exit receipts with their registered bounds."""
+    cases = execution.get("cases")
+    require(isinstance(cases, list) and len(cases) == 2,
+            "Application needs its original import and graphical process receipts")
+    rows = []
+    for stem, case, timeout in (("import", cases[0], 900), ("app", cases[1], app_timeout)):
+        checked = pub.verify_process(directory, stem, case, timeout)
+        rows.append({key: checked[key] for key in
+                     ("exit_code", "elapsed_seconds", "timeout_seconds", "log_sha256") } | {"name": stem})
+    return rows
+
+
 def desktop(pub, candidate, candidate_directory, application, legacy):
     platform = candidate["platform"]
     windows = platform == "windows"
@@ -177,6 +190,9 @@ def desktop(pub, candidate, candidate_directory, application, legacy):
     mature_path = evidence / ("windows-performance-app" if windows else "performance-app")
     mature = checked("mature_rest_cut_edit_and_authored_reopen", lambda: pub.app.verify_execution(
         pub.ROOT, mature_path, candidate, source_engine), mature_path / "execution.json")
+    processes = {"extended_botanical": process_pair(pub, botanical_path, botanical, 7200),
+                 "original_botanical": process_pair(pub, legacy_path, original, 1800),
+                 "mature_cut_edit_reopen": process_pair(pub, mature_path, mature, 3600)}
     if windows:
         checked("actual_windows_native_consumer", lambda: pub.base.verified_windows_probe(candidate_directory,
             evidence / "windows-native", candidate), evidence / "windows-native/native-execution.json")
@@ -191,6 +207,7 @@ def desktop(pub, candidate, candidate_directory, application, legacy):
         require(read(duplicate) == candidate and sha(duplicate.parent / Path(candidate["artifact"]).name) ==
                 candidate["native_sha256"], "Linux application artifact changed its shared producer runtime")
     return {"status": "passed", "platform": platform, "godot_sha256": source_engine, "checks": checks,
+            "natural_exit_processes": processes,
             "extended_landscapes": botanical["completion"]["workbench_frame_observations"],
             "original_landscapes": original["completion"]["workbench_frame_observations"],
             "original_legacy_frame_registry": list(pub.evaluator.legacy_app.FRAMES),
@@ -238,9 +255,9 @@ def review(root, spec, output):
                     directory = unique(extracted["legacy"], "legacy-botanical/execution.json").parent
                     engine_sha = read(directory / "execution.json")["godot_sha256"]
                     legacy = pub.evaluator.legacy_app.verify_execution(directory, candidate, engine_sha)
-                    for stem, case, timeout in (("import", legacy["cases"][0], 900), ("app", legacy["cases"][1], 1800)):
-                        pub.verify_process(directory, stem, case, timeout)
+                    processes = process_pair(pub, directory, legacy, 1800)
                     report["legacy"] = {"status": "passed", "godot_sha256": engine_sha,
+                        "natural_exit_processes": processes,
                         "receipt_sha256": sha(directory / "execution.json"),
                         "exact_20_frame_registry": list(pub.evaluator.legacy_app.FRAMES),
                         "landscapes": legacy["completion"]["workbench_frame_observations"],

@@ -17,7 +17,7 @@ import sys
 import tempfile
 import zipfile
 
-from review_downloaded_delivery import load_publication, read, require, runtime, sha, unique, unpack, write
+from review_downloaded_delivery import load_publication, process_pair, read, require, runtime, sha, unique, unpack, write
 
 
 def review(root, spec, output):
@@ -98,7 +98,12 @@ def review(root, spec, output):
                 cases=pub.custody.CASES[:1], additional_frames=pub.captures.AUDITION_SCENES)
             botanical = pub.botanical.verify_execution(evidence / "botanical", candidate, engine_sha)
             legacy = pub.evaluator.legacy_app.verify_execution(evidence / "legacy-botanical", candidate, engine_sha)
-            pub.app.verify_execution(root, evidence / "performance-application", candidate, engine_sha)
+            mature = pub.app.verify_execution(root, evidence / "performance-application", candidate, engine_sha)
+            processes = {
+                "extended_botanical": process_pair(pub, evidence / "botanical", botanical, 7200),
+                "original_botanical": process_pair(pub, evidence / "legacy-botanical", legacy, 1800),
+                "mature_cut_edit_reopen": process_pair(pub, evidence / "performance-application", mature, 3600),
+            }
             presentation = pub.renaissance.verify_presentation(evidence / "presentation", candidate, engine_sha)
             pub.verify_process(evidence / "presentation-import", "import", execution["presentation_import"], 900)
             report["checks"] += [{"name": name, "status": "passed",
@@ -113,6 +118,7 @@ def review(root, spec, output):
                 current_scene_frames=7 + len(pub.captures.AUDITION_SCENES), material_slots=198,
                 extended_landscapes=botanical["completion"]["workbench_frame_observations"],
                 original_landscapes=legacy["completion"]["workbench_frame_observations"], presentation_atlas=presentation["atlas"],
+                natural_exit_processes=processes,
                 raw_parent_manifest_sha256=sha(sealed / compact.PARENT),
                 full_engineering_archive_locally_replayed=False,
                 scope="Actual compact archive raw members and selected-source inputs plus complete original Windows consumer receipts, frames and logs independently reread. The large engineering archive is referenced, not downloaded or replayed by this review.")
