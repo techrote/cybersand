@@ -39,6 +39,18 @@ PERSISTENCE_CASES = (
     "test_workbench_canvas-reopen", "test_explore001_generated_workbench",
     "test_explore001_generated_workbench-reopen",
 )
+AUTHORED_POPULATION = (
+    ("shared-helper", "injected-and-native-boundaries", None),
+    *((kind, evidence, fault) for kind in ("ordinary", "generated", "project")
+      for evidence, fault in (("real-writer-fresh-process-reload", None), ("real-os-failure", "locked-target"))),
+    ("helper", "real-os-failure", "locked-source-with-unlocked-destination"),
+    ("helper", "real-process-termination", "process-termination-before-commit"),
+    ("helper", "real-concurrent-processes", None),
+)
+PROFILE_POPULATION = tuple((kind, evidence, fault)
+    for kind in ("worldgen", "material-lab", "transport", "water")
+    for evidence, fault in (("real-public-caller", "none"),
+                            ("public-admission-refusal", "invalid-input"), ("real-os-failure", "locked-target")))
 ERGONOMICS_CASES = (
     "numeric-focus", "input-camera", "native-pixel-camera", "commands",
     "professional-workspace", "preferences-seed", "preferences-reopen",
@@ -98,13 +110,16 @@ def validate_persistence(value: dict, commit: str, tree: str, runtime: dict) -> 
                 and row["returncode"] == 0 and row.get("natural_completion") is True
                 and not row.get("skip_messages") and not row.get("diagnostic_error"),
                 "Persistence contains an unsuccessful original process")
-    for name, schema, count in (("authored", "workbench-save-qualification-v1", 10),
-                                ("profiles", "profile-save-qualification-v1", 12)):
+    for name, schema, population in (("authored", "workbench-save-qualification-v1", AUTHORED_POPULATION),
+                                     ("profiles", "profile-save-qualification-v1", PROFILE_POPULATION)):
         part = value.get(name, {})
         require(part.get("schema") == schema and part.get("source_head") == commit
                 and part.get("platform") == "win32" and part.get("status") == "passed"
-                and part.get("completed") is True and len(part.get("cases", [])) == count,
+                and part.get("completed") is True,
                 "Persistence lacks the complete original " + name + " matrix")
+        require(tuple((row.get("kind"), row.get("evidence_class"), row.get("fault"))
+                      for row in part.get("cases", [])) == population,
+                "Persistence " + name + " matrix is incomplete, duplicated or reordered")
         require(part.get("engine_version") == runtime["version"]
                 and part.get("engine_sha256") == runtime["engine_sha256"]
                 and bool(part.get("input_sha256")), "Persistence caller identity differs")
@@ -141,7 +156,7 @@ def validate_ergonomics(value: dict, commit: str, tree: str, runtime: dict, gui_
     return value
 
 
-def check_original_logs(value, directory: Path) -> int:
+def check_original_logs(value, directory: Path, *, result_marker: str | None = None) -> int:
     count = 0
     if isinstance(value, dict):
         if "log" in value or "log_sha256" in value:
@@ -152,12 +167,21 @@ def check_original_logs(value, directory: Path) -> int:
                     and path.resolve().is_relative_to(directory.resolve()) and path.is_file(),
                     "Persistence original log is missing or outside its evidence directory")
             require(retained.sha(path) == value.get("log_sha256"), "Persistence original log changed")
+            if result_marker is not None:
+                messages = [line[len(result_marker):] for line in path.read_text(encoding="utf-8").splitlines()
+                            if line.startswith(result_marker)]
+                require(len(messages) == 1, "Persistence original log lacks exactly one caller result")
+                original = json.loads(messages[0])
+                require(isinstance(original, dict) and bool(original), "Persistence original caller result is empty")
+                observed = {key: value.get(key) for key in original}
+                require(json.dumps(original, sort_keys=True) == json.dumps(observed, sort_keys=True),
+                        "Persistence caller receipt differs from its original process result")
             count += 1
         for child in value.values():
-            count += check_original_logs(child, directory)
+            count += check_original_logs(child, directory, result_marker=result_marker)
     elif isinstance(value, list):
         for child in value:
-            count += check_original_logs(child, directory)
+            count += check_original_logs(child, directory, result_marker=result_marker)
     return count
 
 
@@ -183,7 +207,8 @@ def verify_build_originals(persistence_path: Path, ergonomics_path: Path,
         part = persistence[name]
         require(read_json(output / name / "report.json") == part,
                 "Persistence caller report differs from its enclosing proof")
-        require(check_original_logs(part["cases"], output / name) > 0,
+        marker = "WORKBENCH_SAVE_RESULT " if name == "authored" else "PROFILE_SAVE_RESULT "
+        require(check_original_logs(part["cases"], output / name, result_marker=marker) > 0,
                 "Persistence matrix lacks original logs")
         for relative, expected in part["input_sha256"].items():
             require(retained.sha(ROOT / relative) == expected,

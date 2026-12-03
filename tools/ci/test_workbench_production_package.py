@@ -36,10 +36,12 @@ def persistence(runtime):
              "cases": [{"name": name, "status": "passed", "returncode": 0,
                         "natural_completion": True, "skip_messages": [], "diagnostic_error": None}
                        for name in package.PERSISTENCE_CASES]}
-    for name, schema, count in (("authored", "workbench-save-qualification-v1", 10),
-                                ("profiles", "profile-save-qualification-v1", 12)):
+    for name, schema, population in (("authored", "workbench-save-qualification-v1", package.AUTHORED_POPULATION),
+                                     ("profiles", "profile-save-qualification-v1", package.PROFILE_POPULATION)):
         value[name] = {"schema": schema, "source_head": SOURCE, "platform": "win32",
-                       "status": "passed", "completed": True, "cases": [{} for _ in range(count)],
+                       "status": "passed", "completed": True,
+                       "cases": [{"kind": kind, "evidence_class": evidence, "fault": fault}
+                                 for kind, evidence, fault in population],
                        "engine_version": runtime["version"], "engine_sha256": runtime["engine_sha256"],
                        "input_sha256": {"fixture.txt": "f" * 64}}
     value["authored"]["native_sha256"] = runtime["payloads"][package.NATIVE]
@@ -126,6 +128,10 @@ class ProofTests(unittest.TestCase):
         with self.assertRaises(ValueError): package.validate_persistence(wrong, SOURCE, TREE, runtime)
         wrong = persistence(runtime); wrong["authored"]["completed"] = False
         with self.assertRaises(ValueError): package.validate_persistence(wrong, SOURCE, TREE, runtime)
+        for name in ("authored", "profiles"):
+            for mutation in (lambda rows: [rows[0], *rows[:-1]], lambda rows: list(reversed(rows))):
+                wrong = persistence(runtime); wrong[name]["cases"] = mutation(wrong[name]["cases"])
+                with self.assertRaises(ValueError): package.validate_persistence(wrong, SOURCE, TREE, runtime)
         wrong = ergonomics(runtime); wrong["cases"][0]["process"]["timed_out"] = True
         with self.assertRaises(ValueError): package.validate_ergonomics(wrong, SOURCE, TREE, runtime, gui_sha)
 
@@ -136,6 +142,18 @@ class ProofTests(unittest.TestCase):
             self.assertEqual(package.check_original_logs(value, root), 1)
             log.write_text("changed\n")
             with self.assertRaises(ValueError): package.check_original_logs(value, root)
+
+    def test_nested_caller_receipt_must_match_unchanged_original_process_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); log = root / "original.log"
+            result = {"error": "", "readable": True, "material": 14}
+            log.write_text("WORKBENCH_SAVE_RESULT " + json.dumps(result) + "\n")
+            value = {"replacement": {**result, "exit_code": 0, "log": log.name,
+                                      "log_sha256": package.retained.sha(log)}}
+            self.assertEqual(package.check_original_logs(value, root, result_marker="WORKBENCH_SAVE_RESULT "), 1)
+            value["replacement"]["material"] = 58
+            with self.assertRaisesRegex(ValueError, "original process result"):
+                package.check_original_logs(value, root, result_marker="WORKBENCH_SAVE_RESULT ")
 
 
 class PackageTests(unittest.TestCase):
