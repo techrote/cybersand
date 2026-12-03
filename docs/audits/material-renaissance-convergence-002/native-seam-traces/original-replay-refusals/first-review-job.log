@@ -1,0 +1,205 @@
+﻿2026-12-03T04:21:26.3023937Z Current runner version: '2.338.2'
+2026-12-03T04:21:26.3061075Z ##[group]Runner Image Provisioner
+2026-12-03T04:21:26.3062532Z Hosted Compute Agent
+2026-12-03T04:21:26.3063648Z Version: 20261111.635
+2026-12-03T04:21:26.3064728Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T04:21:26.3066029Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T04:21:26.3067123Z Worker ID: {eb7479d8-3892-478d-823c-71252dfbd871}
+2026-12-03T04:21:26.3068938Z Region: eastus2
+2026-12-03T04:21:26.3070157Z Cloud: Azure
+2026-12-03T04:21:26.3071095Z ##[endgroup]
+2026-12-03T04:21:26.3073456Z ##[group]Operating System
+2026-12-03T04:21:26.3074473Z Ubuntu
+2026-12-03T04:21:26.3075437Z 24.04.5
+2026-12-03T04:21:26.3076508Z LTS
+2026-12-03T04:21:26.3077451Z ##[endgroup]
+2026-12-03T04:21:26.3078344Z ##[group]Runner Image
+2026-12-03T04:21:26.3079614Z Image: ubuntu-24.04
+2026-12-03T04:21:26.3080702Z Version: 20261129.29.1
+2026-12-03T04:21:26.3083094Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T04:21:26.3085884Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-03T04:21:26.3087618Z ##[endgroup]
+2026-12-03T04:21:26.3089921Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T04:21:26.3092974Z Actions: read
+2026-12-03T04:21:26.3093941Z Contents: read
+2026-12-03T04:21:26.3094830Z Metadata: read
+2026-12-03T04:21:26.3095850Z ##[endgroup]
+2026-12-03T04:21:26.3098816Z Secret source: Actions
+2026-12-03T04:21:26.3100828Z Cache mode: write
+2026-12-03T04:21:26.3102206Z Prepare workflow directory
+2026-12-03T04:21:26.3581450Z Prepare all required actions
+2026-12-03T04:21:26.3685308Z Getting action download info
+2026-12-03T04:21:26.7194708Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-03T04:21:26.9005727Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T04:21:27.1126897Z Complete job name: independent-review
+2026-12-03T04:21:27.2054729Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-03T04:21:27.2056011Z with:
+2026-12-03T04:21:27.2056553Z   ref: b4d9a19be0d8c415635ab75e9dcabeaefa3fc890
+2026-12-03T04:21:27.2057212Z   fetch-depth: 1
+2026-12-03T04:21:27.2057703Z   filter: blob:none
+2026-12-03T04:21:27.2058211Z   persist-credentials: false
+2026-12-03T04:21:27.2058912Z   sparse-checkout: .github
+tools/ci
+tools/material_convergence
+
+2026-12-03T04:21:27.2059889Z   repository: techrote/cybersand
+2026-12-03T04:21:27.2064426Z   token: ***
+2026-12-03T04:21:27.2064908Z   ssh-strict: true
+2026-12-03T04:21:27.2065401Z   ssh-user: git
+2026-12-03T04:21:27.2065876Z   clean: true
+2026-12-03T04:21:27.2066378Z   sparse-checkout-cone-mode: true
+2026-12-03T04:21:27.2066958Z   fetch-tags: false
+2026-12-03T04:21:27.2067445Z   show-progress: true
+2026-12-03T04:21:27.2067929Z   lfs: false
+2026-12-03T04:21:27.2068379Z   submodules: false
+2026-12-03T04:21:27.2068898Z   set-safe-directory: true
+2026-12-03T04:21:27.2069899Z ##[endgroup]
+2026-12-03T04:21:27.5114024Z Syncing repository: techrote/cybersand
+2026-12-03T04:21:27.5116452Z ##[group]Getting Git version info
+2026-12-03T04:21:27.5117857Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-03T04:21:27.5120013Z [command]/usr/bin/git version
+2026-12-03T04:21:27.5214626Z git version 2.56.1
+2026-12-03T04:21:27.5250817Z ##[endgroup]
+2026-12-03T04:21:27.5261187Z Temporarily overriding HOME='/home/runner/work/_temp/2fa09589-b3a5-4cd8-bfa6-a1a63b4310cf' before making global git config changes
+2026-12-03T04:21:27.5263752Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T04:21:27.5265138Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-03T04:21:27.5326466Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-03T04:21:27.5330707Z ##[group]Initializing the repository
+2026-12-03T04:21:27.5336936Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-03T04:21:27.5454058Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T04:21:27.5455929Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T04:21:27.5457769Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T04:21:27.5459537Z hint: call:
+2026-12-03T04:21:27.5460672Z hint:
+2026-12-03T04:21:27.5461990Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T04:21:27.5463065Z hint:
+2026-12-03T04:21:27.5463877Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T04:21:27.5464897Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T04:21:27.5465752Z hint:
+2026-12-03T04:21:27.5466214Z hint: 	git branch -m <name>
+2026-12-03T04:21:27.5466909Z hint:
+2026-12-03T04:21:27.5467706Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T04:21:27.5469501Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-03T04:21:27.5479888Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-03T04:21:27.5572557Z ##[endgroup]
+2026-12-03T04:21:27.5573436Z ##[group]Disabling automatic garbage collection
+2026-12-03T04:21:27.5579636Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T04:21:27.5627769Z ##[endgroup]
+2026-12-03T04:21:27.5628614Z ##[group]Setting up auth
+2026-12-03T04:21:27.5637240Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T04:21:27.5686246Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T04:21:27.6136621Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T04:21:27.6187295Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T04:21:27.6447149Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T04:21:27.6501552Z ##[endgroup]
+2026-12-03T04:21:27.6502865Z ##[group]Fetching the repository
+2026-12-03T04:21:27.6515405Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin b4d9a19be0d8c415635ab75e9dcabeaefa3fc890
+2026-12-03T04:21:27.9226102Z From https://github.com/techrote/cybersand
+2026-12-03T04:21:27.9228226Z  * branch            b4d9a19be0d8c415635ab75e9dcabeaefa3fc890 -> FETCH_HEAD
+2026-12-03T04:21:27.9232920Z ##[endgroup]
+2026-12-03T04:21:27.9234693Z ##[group]Determining the checkout info
+2026-12-03T04:21:27.9236320Z ##[endgroup]
+2026-12-03T04:21:27.9237506Z ##[group]Setting up sparse checkout
+2026-12-03T04:21:27.9241497Z [command]/usr/bin/git sparse-checkout set .github tools/ci tools/material_convergence
+2026-12-03T04:21:27.9318107Z ##[endgroup]
+2026-12-03T04:21:27.9320625Z ##[group]Checking out the ref
+2026-12-03T04:21:27.9324017Z [command]/usr/bin/git checkout --progress --force b4d9a19be0d8c415635ab75e9dcabeaefa3fc890
+2026-12-03T04:21:28.6177331Z Note: switching to 'b4d9a19be0d8c415635ab75e9dcabeaefa3fc890'.
+2026-12-03T04:21:28.6179120Z 
+2026-12-03T04:21:28.6180378Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T04:21:28.6182213Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T04:21:28.6183946Z state without impacting any branches by switching back to a branch.
+2026-12-03T04:21:28.6184952Z 
+2026-12-03T04:21:28.6185624Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T04:21:28.6187391Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T04:21:28.6188960Z 
+2026-12-03T04:21:28.6189753Z   git switch -c <new-branch-name>
+2026-12-03T04:21:28.6190623Z 
+2026-12-03T04:21:28.6191188Z Or undo this operation with:
+2026-12-03T04:21:28.6191984Z 
+2026-12-03T04:21:28.6192478Z   git switch -
+2026-12-03T04:21:28.6193133Z 
+2026-12-03T04:21:28.6194187Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T04:21:28.6195572Z 
+2026-12-03T04:21:28.6196784Z HEAD is now at b4d9a19 audit: independently replay the complete original native seam artifact
+2026-12-03T04:21:28.6268755Z ##[endgroup]
+2026-12-03T04:21:28.6273394Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T04:21:28.6311093Z b4d9a19be0d8c415635ab75e9dcabeaefa3fc890
+2026-12-03T04:21:28.6323673Z ##[group]Removing auth
+2026-12-03T04:21:28.6329386Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T04:21:28.6382553Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T04:21:28.6653285Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T04:21:28.6689024Z http.https://github.com/.extraheader
+2026-12-03T04:21:28.6698880Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T04:21:28.6743371Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T04:21:28.7001903Z ##[endgroup]
+2026-12-03T04:21:28.7279583Z ##[group]Run python3 tools/ci/check_ci_provider_policy.py
+2026-12-03T04:21:28.7281504Z [36;1mpython3 tools/ci/check_ci_provider_policy.py[0m
+2026-12-03T04:21:28.7283610Z [36;1mpython3 -m py_compile tools/material_convergence/native_seam_review.py[0m
+2026-12-03T04:21:28.7334748Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:21:28.7335899Z ##[endgroup]
+2026-12-03T04:21:28.9224319Z {
+2026-12-03T04:21:28.9225510Z   "status": "passed",
+2026-12-03T04:21:28.9226700Z   "scope": "active CI provider and runner routing",
+2026-12-03T04:21:28.9228055Z   "errors": [],
+2026-12-03T04:21:28.9228972Z   "policy": {
+2026-12-03T04:21:28.9230301Z     "routine_provider": "GitHub-hosted Actions",
+2026-12-03T04:21:28.9232243Z     "external_provider_config": "forbidden unless policy is explicitly changed",
+2026-12-03T04:21:28.9234131Z     "runner_indirection": "forbidden"
+2026-12-03T04:21:28.9235306Z   }
+2026-12-03T04:21:28.9236098Z }
+2026-12-03T04:21:28.9764633Z ##[group]Run python3 tools/material_convergence/native_seam_review.py
+2026-12-03T04:21:28.9766750Z [36;1mpython3 tools/material_convergence/native_seam_review.py[0m
+2026-12-03T04:21:28.9814653Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:21:28.9815734Z env:
+2026-12-03T04:21:28.9827103Z   GITHUB_TOKEN: ***
+2026-12-03T04:21:28.9828079Z ##[endgroup]
+2026-12-03T04:21:30.5759996Z MRC_NATIVE_SEAM_REVIEW_JSON {"schema":"cybersand.material-native-seam.independent-review.v1","status":"failed","original_observer":"d77682ff7637257ec698882c88e736927c86a1bf","original_run_id":47032230410,"original_run_attempt":1,"original_job_id":143999617835,"original_artifact":{"id":15683693800,"bytes":9971663,"sha256":"9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"},"sources":{"material":"6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b","composition":"0900f6088d95d213681f99d895604fb66e18e87b"},"native_execution_repeated":false,"performance_qualification":false,"actual_worker_participation_measured":false,"exact_wave_live_state_continuation_claim":false,"physical_owner_acceptance":false,"review_source":"b4d9a19be0d8c415635ab75e9dcabeaefa3fc890","review_run_id":"47034629529","review_run_attempt":"1","error_type":"RuntimeError","error":"Complete original inventory differs","traceback":"Traceback (most recent call last):\n  File \"/home/runner/work/cybersand/cybersand/tools/material_convergence/native_seam_review.py\", line 287, in <module>\n    try: main()\n         ^^^^^^\n  File \"/home/runner/work/cybersand/cybersand/tools/material_convergence/native_seam_review.py\", line 135, in main\n    require(set(members)==set(inventory)|{\"payload-inventory.json\"},\"Complete original inventory differs\")\n  File \"/home/runner/work/cybersand/cybersand/tools/material_convergence/native_seam_review.py\", line 29, in require\n    if not ok: raise RuntimeError(message)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Complete original inventory differs\n"}
+2026-12-03T04:21:30.6704304Z Traceback (most recent call last):
+2026-12-03T04:21:30.6705555Z   File "/home/runner/work/cybersand/cybersand/tools/material_convergence/native_seam_review.py", line 287, in <module>
+2026-12-03T04:21:30.6706691Z     try: main()
+2026-12-03T04:21:30.6707094Z          ^^^^^^
+2026-12-03T04:21:30.6708291Z   File "/home/runner/work/cybersand/cybersand/tools/material_convergence/native_seam_review.py", line 135, in main
+2026-12-03T04:21:30.6710205Z     require(set(members)==set(inventory)|{"payload-inventory.json"},"Complete original inventory differs")
+2026-12-03T04:21:30.6711759Z   File "/home/runner/work/cybersand/cybersand/tools/material_convergence/native_seam_review.py", line 29, in require
+2026-12-03T04:21:30.6712963Z     if not ok: raise RuntimeError(message)
+2026-12-03T04:21:30.6713543Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03T04:21:30.6714201Z RuntimeError: Complete original inventory differs
+2026-12-03T04:21:30.6880080Z ##[error]Process completed with exit code 1.
+2026-12-03T04:21:30.6980227Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-03T04:21:30.6980686Z with:
+2026-12-03T04:21:30.6980990Z   name: independent-native-seam-review-47034629529-1
+2026-12-03T04:21:30.6981363Z   path: build/material-native-seam-review/
+2026-12-03T04:21:30.6981676Z   if-no-files-found: error
+2026-12-03T04:21:30.6981918Z   retention-days: 90
+2026-12-03T04:21:30.6982143Z   compression-level: 6
+2026-12-03T04:21:30.6982379Z   overwrite: false
+2026-12-03T04:21:30.6982596Z   include-hidden-files: false
+2026-12-03T04:21:30.6982841Z ##[endgroup]
+2026-12-03T04:21:30.8719773Z (node:2390) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T04:21:30.8720724Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T04:21:30.8784540Z With the provided path, there will be 3 files uploaded
+2026-12-03T04:21:30.8795272Z Artifact name is valid!
+2026-12-03T04:21:30.8796209Z Root directory input is valid!
+2026-12-03T04:21:31.1111039Z Beginning upload of artifact content to blob storage
+2026-12-03T04:21:31.4051880Z (node:2390) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T04:21:31.6582524Z Uploaded bytes 8388608
+2026-12-03T04:21:31.7164010Z Uploaded bytes 9724359
+2026-12-03T04:21:31.7358810Z Finished uploading artifact content to blob storage!
+2026-12-03T04:21:31.7360112Z SHA256 digest of uploaded artifact zip is 9d1ddf885dcb8a383bccb752e26096085236f5efd64db23f03cc7654525c2ada
+2026-12-03T04:21:31.7362676Z Finalizing artifact upload
+2026-12-03T04:21:32.2932859Z Artifact independent-native-seam-review-47034629529-1.zip successfully finalized. Artifact ID 15685441762
+2026-12-03T04:21:32.2934557Z Artifact independent-native-seam-review-47034629529-1 has been successfully uploaded! Final size is 9724359 bytes. Artifact ID is 15685441762
+2026-12-03T04:21:32.2939327Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/47034629529/artifacts/15685441762
+2026-12-03T04:21:32.3185175Z Post job cleanup.
+2026-12-03T04:21:32.4053027Z [command]/usr/bin/git version
+2026-12-03T04:21:32.4131331Z git version 2.56.1
+2026-12-03T04:21:32.4174452Z Temporarily overriding HOME='/home/runner/work/_temp/c9e2a402-d8f5-42b7-b01a-827a9814bcb9' before making global git config changes
+2026-12-03T04:21:32.4176560Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T04:21:32.4180853Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-03T04:21:32.4225921Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T04:21:32.4283119Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T04:21:32.4587467Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T04:21:32.4629037Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T04:21:32.5139027Z Cleaning up orphan processes
+2026-12-03T04:21:32.5546763Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
