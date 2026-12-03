@@ -1,10 +1,12 @@
 """Original-evidence admission, independent-lane retention and owned cleanup."""
 from contextlib import ExitStack
 import copy
+import csv
 import json
 import os
 from pathlib import Path
 import signal
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -261,21 +263,37 @@ class ProcessOwnershipTests(unittest.TestCase):
             code = ("import subprocess,sys,time,json; from pathlib import Path; "
                     "child=subprocess.Popen([sys.executable,'-c','import time; time.sleep(30)']); "
                     "Path(" + repr(str(marker)) + ").write_text(json.dumps({'pid':child.pid})); time.sleep(30)")
-            result = q.execute([sys.executable, "-c", code], root / "process.log", timeout=1)
+            # Windows cold Python startup needs room before exercising the
+            # timeout. This is only the disposable host fixture's watchdog.
+            result = q.execute([sys.executable, "-c", code], root / "process.log",
+                               timeout=5 if os.name == "nt" else 1)
             self.assertTrue(marker.exists(), "Disposable child must actually start before timeout")
             self.assertTrue(result["timed_out"])
+            child = json.loads(marker.read_text())["pid"]
+            child_retired = False
             try:
                 self.assertTrue(result["cleanup_confirmed"], result)
                 self.assertTrue(result["termination"]["confirmed"], result)
-                if os.name != "nt":
-                    self.assertFalse(q.group_has_live_processes(result["pid"]))
+                if os.name == "nt":
+                    # Do not infer the child's retirement from taskkill's exit
+                    # status or the parent's wait; inspect this owned PID.
+                    listing = subprocess.run(["tasklist", "/FI", f"PID eq {child}", "/FO", "CSV", "/NH"],
+                        capture_output=True, text=True, check=True, timeout=15)
+                    child_retired = not any(len(row) > 1 and row[1] == str(child)
+                                            for row in csv.reader(listing.stdout.splitlines()))
+                else:
+                    child_retired = not q.group_has_live_processes(result["pid"])
+                self.assertTrue(child_retired, "Owned child remained alive after timeout cleanup")
             finally:
                 # A regression in the cleanup under test must not leak its child.
-                if not result["cleanup_confirmed"]:
-                    child = json.loads(marker.read_text())["pid"]
+                if not child_retired:
                     try:
-                        os.kill(child, signal.SIGTERM)
-                    except ProcessLookupError:
+                        if os.name == "nt":
+                            subprocess.run(["taskkill", "/PID", str(child), "/T", "/F"],
+                                           capture_output=True, check=False, timeout=15)
+                        else:
+                            os.kill(child, signal.SIGTERM)
+                    except (OSError, subprocess.TimeoutExpired):
                         pass
 
 
