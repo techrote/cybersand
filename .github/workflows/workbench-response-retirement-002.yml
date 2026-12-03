@@ -1,0 +1,145 @@
+name: Workbench response-retirement paired source controls
+
+on:
+  push:
+    branches: [qualification/workbench-response-retirement-002]
+    paths: [.github/workbench-response-retirement-run.json]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: wb-response-retirement-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  paired:
+    name: Original actor and native witness - ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout the separately identified dispatcher
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: dispatcher
+          persist-credentials: false
+          fetch-depth: 0
+          lfs: false
+      - name: Checkout the frozen predecessor
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: candidate-before
+          ref: '3268316c8e4b971b65d6526596b5a47d53647481'
+          persist-credentials: false
+          fetch-depth: 0
+          lfs: false
+      - name: Checkout the frozen two-path application repair
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: candidate-after
+          ref: '1abcdaca57e379736309e2fcfe579dd7d8f58d2c'
+          persist-credentials: false
+          fetch-depth: 0
+          lfs: false
+      - name: Checkout the separately qualified packaging and reader tools
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: packaging-tests
+          ref: 'd2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5'
+          persist-credentials: false
+          fetch-depth: 0
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Bind source and identical witness overlay; run real LFS and reader preflights
+        id: preflight
+        run: |
+          python dispatcher/tools/wb_ergonomics/response_retirement_pair.py preflight --before "$GITHUB_WORKSPACE/candidate-before" --after "$GITHUB_WORKSPACE/candidate-after" --tools "$GITHUB_WORKSPACE/packaging-tests" --output "$RUNNER_TEMP/response-retirement-pair"
+      - name: Materialize each source's exact three original platform inputs
+        id: materialize
+        run: |
+          python - <<'PY'
+          import os, pathlib, subprocess, sys
+          root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          output = pathlib.Path(os.environ["RUNNER_TEMP"])
+          target = "windows" if os.name == "nt" else "linux"
+          paths = {
+              "linux": ("godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+                        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+                        "godot/tools/gentek_reciprocal"),
+              "windows": ("godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+                          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+                          "godot/tools/gentek_reciprocal.exe"),
+          }[target]
+          for name, source_sha in (("before", "3268316c8e4b971b65d6526596b5a47d53647481"),
+                                   ("after", "1abcdaca57e379736309e2fcfe579dd7d8f58d2c")):
+              source = root / ("candidate-" + name)
+              command = [sys.executable, "tools/ci/materialize_lfs.py", "--expected-source", source_sha,
+                         "--output", str(output / ("retirement-" + name + "-acquisition.json")),
+                         "--allowance-seconds", "600"]
+              for path in paths:
+                  command += ["--include", path]
+              subprocess.run(command, cwd=source, check=True)
+              if target == "linux":
+                  (source / paths[-1]).chmod(0o755)
+          PY
+      - name: Acquire and authenticate the original pinned Godot engine
+        working-directory: candidate-before
+        run: |
+          python tools/wb_ergonomics/setup_engine.py --output "$RUNNER_TEMP/response-retirement-engine"
+      - name: Install the original Linux graphical prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri libxi6 libxrandr2 libxcursor1 libxinerama1 libasound2t64
+      - name: Execute paired original populations on Linux
+        if: runner.os == 'Linux'
+        id: linux
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+        run: |
+          xvfb-run -a -s '-screen 0 1600x1000x24' python dispatcher/tools/wb_ergonomics/response_retirement_pair.py run --before "$GITHUB_WORKSPACE/candidate-before" --after "$GITHUB_WORKSPACE/candidate-after" --tools "$GITHUB_WORKSPACE/packaging-tests" --output "$RUNNER_TEMP/response-retirement-pair" --engine-record "$RUNNER_TEMP/response-retirement-engine/ENGINE.json"
+      - name: Execute paired original populations on Windows
+        if: runner.os == 'Windows'
+        id: windows
+        run: |
+          python dispatcher/tools/wb_ergonomics/response_retirement_pair.py run --before "$GITHUB_WORKSPACE/candidate-before" --after "$GITHUB_WORKSPACE/candidate-after" --tools "$GITHUB_WORKSPACE/packaging-tests" --output "$RUNNER_TEMP/response-retirement-pair" --engine-record "$RUNNER_TEMP/response-retirement-engine/ENGINE.json"
+      - name: Independently replay source-bound original receipts and commands
+        if: always() && (steps.linux.outcome == 'success' || steps.linux.outcome == 'failure' || steps.windows.outcome == 'success' || steps.windows.outcome == 'failure')
+        run: |
+          python dispatcher/tools/wb_ergonomics/response_retirement_pair.py replay --before "$GITHUB_WORKSPACE/candidate-before" --after "$GITHUB_WORKSPACE/candidate-after" --tools "$GITHUB_WORKSPACE/packaging-tests" --output "$RUNNER_TEMP/response-retirement-pair" --engine-record "$RUNNER_TEMP/response-retirement-engine/ENGINE.json"
+      - name: Preserve all preparation and application outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-response-retirement-paired-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/response-retirement-pair/
+            ${{ runner.temp }}/retirement-before-acquisition.json
+            ${{ runner.temp }}/retirement-after-acquisition.json
+            ${{ runner.temp }}/response-retirement-engine/ENGINE.json
+            !${{ runner.temp }}/**/profiles/**
+          if-no-files-found: warn
+          retention-days: 90
