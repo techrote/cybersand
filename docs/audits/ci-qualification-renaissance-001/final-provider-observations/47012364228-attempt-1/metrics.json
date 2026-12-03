@@ -1,0 +1,482 @@
+{
+  "schema": "renaissance-final-provider-review-v1",
+  "run_id": 47012364228,
+  "attempt": 1,
+  "execution_api_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "source_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "event": "push",
+  "event_created_at": "2026-12-03T01:32:12Z",
+  "last_job_completed_at": "2026-12-03T01:55:07.000Z",
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "api_job_records": 9,
+  "executed_jobs": 8,
+  "skipped_jobs": [
+    {
+      "id": 143933174154,
+      "name": "ready validation scope"
+    }
+  ],
+  "event_to_final_job_seconds": 1375,
+  "unweighted_runner_seconds": 4240,
+  "unweighted_runner_minutes": 70.66666666666667,
+  "actual_simultaneous_job_peak": 6,
+  "artifact_count": 9,
+  "artifact_bytes": 426494,
+  "jobs": [
+    {
+      "id": 143933172492,
+      "name": "Native evidence and provider policy",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:32:12Z",
+      "started_at": "2026-12-03T01:32:15Z",
+      "completed_at": "2026-12-03T01:33:14Z",
+      "runner_name": "GitHub Actions 1000182570",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 59,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Check out source",
+          "conclusion": "success",
+          "duration_seconds": 11
+        },
+        {
+          "name": "Derive complete family and hosted job allowances",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Check hosted provider and evidence failure controls",
+          "conclusion": "success",
+          "duration_seconds": 41
+        },
+        {
+          "name": "Preserve Native policy check results",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Check out source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933662361,
+      "name": "Native family / tsan",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:14Z",
+      "started_at": "2026-12-03T01:33:16Z",
+      "completed_at": "2026-12-03T01:45:46Z",
+      "runner_name": "GitHub Actions 1000182577",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 750,
+      "created_to_started_seconds": 2,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Check out source",
+          "conclusion": "success",
+          "duration_seconds": 11
+        },
+        {
+          "name": "Record compiler, linker and exact source identity",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Execute complete test family with shared watchdogs",
+          "conclusion": "success",
+          "duration_seconds": 736
+        },
+        {
+          "name": "Retain original family outcome and source fingerprints",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Preserve original family logs and scientific outputs",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Check out source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933662385,
+      "name": "Native family / soliding-asan",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:14Z",
+      "started_at": "2026-12-03T01:33:16Z",
+      "completed_at": "2026-12-03T01:47:14Z",
+      "runner_name": "GitHub Actions 1000182580",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 838,
+      "created_to_started_seconds": 2,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Check out source",
+          "conclusion": "success",
+          "duration_seconds": 12
+        },
+        {
+          "name": "Record compiler, linker and exact source identity",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Execute complete test family with shared watchdogs",
+          "conclusion": "success",
+          "duration_seconds": 821
+        },
+        {
+          "name": "Retain original family outcome and source fingerprints",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Preserve original family logs and scientific outputs",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Check out source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933662441,
+      "name": "Native family / worldgen",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:14Z",
+      "started_at": "2026-12-03T01:33:17Z",
+      "completed_at": "2026-12-03T01:54:37Z",
+      "runner_name": "GitHub Actions 1000182582",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 1280,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Check out source",
+          "conclusion": "success",
+          "duration_seconds": 12
+        },
+        {
+          "name": "Record compiler, linker and exact source identity",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Execute complete test family with shared watchdogs",
+          "conclusion": "success",
+          "duration_seconds": 1263
+        },
+        {
+          "name": "Retain original family outcome and source fingerprints",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Preserve original family logs and scientific outputs",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Check out source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933662449,
+      "name": "Native family / asan-ubsan",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:14Z",
+      "started_at": "2026-12-03T01:33:17Z",
+      "completed_at": "2026-12-03T01:45:35Z",
+      "runner_name": "GitHub Actions 1000182579",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 738,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Check out source",
+          "conclusion": "success",
+          "duration_seconds": 13
+        },
+        {
+          "name": "Record compiler, linker and exact source identity",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Execute complete test family with shared watchdogs",
+          "conclusion": "success",
+          "duration_seconds": 717
+        },
+        {
+          "name": "Retain original family outcome and source fingerprints",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Preserve original family logs and scientific outputs",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Check out source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933662525,
+      "name": "Native family / soliding-normal",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:14Z",
+      "started_at": "2026-12-03T01:33:17Z",
+      "completed_at": "2026-12-03T01:35:22Z",
+      "runner_name": "GitHub Actions 1000182581",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 125,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Check out source",
+          "conclusion": "success",
+          "duration_seconds": 11
+        },
+        {
+          "name": "Record compiler, linker and exact source identity",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Execute complete test family with shared watchdogs",
+          "conclusion": "success",
+          "duration_seconds": 110
+        },
+        {
+          "name": "Retain original family outcome and source fingerprints",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Preserve original family logs and scientific outputs",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Check out source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933662548,
+      "name": "Native family / native-normal",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:14Z",
+      "started_at": "2026-12-03T01:33:17Z",
+      "completed_at": "2026-12-03T01:40:20Z",
+      "runner_name": "GitHub Actions 1000182578",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 423,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Check out source",
+          "conclusion": "success",
+          "duration_seconds": 13
+        },
+        {
+          "name": "Record compiler, linker and exact source identity",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Execute complete test family with shared watchdogs",
+          "conclusion": "success",
+          "duration_seconds": 401
+        },
+        {
+          "name": "Retain original family outcome and source fingerprints",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Preserve original family logs and scientific outputs",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Post Check out source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143943531882,
+      "name": "native",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:54:37Z",
+      "started_at": "2026-12-03T01:54:40Z",
+      "completed_at": "2026-12-03T01:55:07Z",
+      "runner_name": "GitHub Actions 1000182611",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 27,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Check out exact verifier source",
+          "conclusion": "success",
+          "duration_seconds": 12
+        },
+        {
+          "name": "Download all original family evidence",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Verify complete exact-source Native qualification",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Retain Native aggregate proof and failures",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Retain advisory history across comparable native runs",
+          "conclusion": "success",
+          "duration_seconds": 7
+        },
+        {
+          "name": "Publish native execution performance observations",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Check out exact verifier source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Provider job timestamps have one-second precision.",
+    "Job created-to-start includes queue and provisioning; neither is independently observable here.",
+    "API completion is a status observation, not replacement for original behavioural evidence.",
+    "This independent JavaScript readback was performed after local execution became unavailable; it is not a claimed re-execution of the frozen Python reporting tool."
+  ]
+}

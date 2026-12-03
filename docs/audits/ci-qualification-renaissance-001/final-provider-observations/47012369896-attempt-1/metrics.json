@@ -1,0 +1,602 @@
+{
+  "schema": "renaissance-final-provider-review-v1",
+  "run_id": 47012369896,
+  "attempt": 1,
+  "execution_api_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "source_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "event": "push",
+  "event_created_at": "2026-12-03T01:32:14Z",
+  "last_job_completed_at": "2026-12-03T01:39:20.000Z",
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "api_job_records": 8,
+  "executed_jobs": 8,
+  "skipped_jobs": [],
+  "event_to_final_job_seconds": 426,
+  "unweighted_runner_seconds": 1287,
+  "unweighted_runner_minutes": 21.45,
+  "actual_simultaneous_job_peak": 5,
+  "artifact_count": 9,
+  "artifact_bytes": 2852654598,
+  "jobs": [
+    {
+      "id": 143933191246,
+      "name": "plan",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:32:15Z",
+      "started_at": "2026-12-03T01:32:17Z",
+      "completed_at": "2026-12-03T01:33:01Z",
+      "runner_name": "GitHub Actions 1000182571",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 44,
+      "created_to_started_seconds": 2,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Check out exact source and preserved native baseline",
+          "conclusion": "success",
+          "duration_seconds": 28
+        },
+        {
+          "name": "Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Derive complete registered inventory and every outer budget",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Acquire all four exact retained runtimes once for this attempt",
+          "conclusion": "success",
+          "duration_seconds": 6
+        },
+        {
+          "name": "Retain original runtime acquisition and exact payload",
+          "conclusion": "success",
+          "duration_seconds": 4
+        },
+        {
+          "name": "Retain exact plan and provider control",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Select Python",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Check out exact source and preserved native baseline",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933562097,
+      "name": "linux (linux, main-cache, 0, 1, 350, 235, 66, 14082, 3910, 15, 300, 240, 41, 300, 300, 300, 300, ...",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:01Z",
+      "started_at": "2026-12-03T01:34:57Z",
+      "completed_at": "2026-12-03T01:36:59Z",
+      "runner_name": "GitHub Actions 1000182585",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 122,
+      "created_to_started_seconds": 116,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 28
+        },
+        {
+          "name": "Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Download exact same-attempt retained runtime payload",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Materialize source-pinned dependencies and run portable adverse controls",
+          "conclusion": "success",
+          "duration_seconds": 17
+        },
+        {
+          "name": "Execute actual native GL cohort with full source-policy allowances",
+          "conclusion": "success",
+          "duration_seconds": 51
+        },
+        {
+          "name": "Independently reread retained source, pixels and cache lineage",
+          "conclusion": "success",
+          "duration_seconds": 4
+        },
+        {
+          "name": "Preserve every original success, failure, raw frame and managed cache",
+          "conclusion": "success",
+          "duration_seconds": 16
+        },
+        {
+          "name": "Post Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933562098,
+      "name": "linux (linux, visual, 1, 2, 320, 213, 66, 12764, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 300,...",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:01Z",
+      "started_at": "2026-12-03T01:33:04Z",
+      "completed_at": "2026-12-03T01:35:59Z",
+      "runner_name": "GitHub Actions 1000182574",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 175,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 27
+        },
+        {
+          "name": "Select Python",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Download exact same-attempt retained runtime payload",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Materialize source-pinned dependencies and run portable adverse controls",
+          "conclusion": "success",
+          "duration_seconds": 18
+        },
+        {
+          "name": "Execute actual native GL cohort with full source-policy allowances",
+          "conclusion": "success",
+          "duration_seconds": 100
+        },
+        {
+          "name": "Independently reread retained source, pixels and cache lineage",
+          "conclusion": "success",
+          "duration_seconds": 6
+        },
+        {
+          "name": "Preserve every original success, failure, raw frame and managed cache",
+          "conclusion": "success",
+          "duration_seconds": 17
+        },
+        {
+          "name": "Post Select Python",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933562143,
+      "name": "windows (win32, main-cache, 0, 1, 350, 235, 66, 14082, 3910, 15, 300, 240, 41, 300, 300, 300, 300...",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:01Z",
+      "started_at": "2026-12-03T01:33:04Z",
+      "completed_at": "2026-12-03T01:36:53Z",
+      "runner_name": "GitHub Actions 1000182573",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_seconds": 229,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Preserve exact source text bytes before checkout",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 37
+        },
+        {
+          "name": "Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Download exact same-attempt retained runtime payload",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Materialize source-pinned dependencies and run portable adverse controls",
+          "conclusion": "success",
+          "duration_seconds": 30
+        },
+        {
+          "name": "Execute actual Windows ANGLE cohort with full source-policy allowances",
+          "conclusion": "success",
+          "duration_seconds": 121
+        },
+        {
+          "name": "Independently reread retained source, pixels and cache lineage",
+          "conclusion": "success",
+          "duration_seconds": 12
+        },
+        {
+          "name": "Preserve every original success, failure, raw frame and managed cache",
+          "conclusion": "success",
+          "duration_seconds": 19
+        },
+        {
+          "name": "Post Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933562159,
+      "name": "windows (win32, visual, 1, 2, 290, 179, 66, 10683, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 30...",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:01Z",
+      "started_at": "2026-12-03T01:33:04Z",
+      "completed_at": "2026-12-03T01:36:58Z",
+      "runner_name": "GitHub Actions 1000182572",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_seconds": 234,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Preserve exact source text bytes before checkout",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 30
+        },
+        {
+          "name": "Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Download exact same-attempt retained runtime payload",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Materialize source-pinned dependencies and run portable adverse controls",
+          "conclusion": "success",
+          "duration_seconds": 26
+        },
+        {
+          "name": "Execute actual Windows ANGLE cohort with full source-policy allowances",
+          "conclusion": "success",
+          "duration_seconds": 139
+        },
+        {
+          "name": "Independently reread retained source, pixels and cache lineage",
+          "conclusion": "success",
+          "duration_seconds": 11
+        },
+        {
+          "name": "Preserve every original success, failure, raw frame and managed cache",
+          "conclusion": "success",
+          "duration_seconds": 17
+        },
+        {
+          "name": "Post Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933562215,
+      "name": "linux (linux, visual, 0, 2, 320, 213, 66, 12764, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 300,...",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:01Z",
+      "started_at": "2026-12-03T01:33:04Z",
+      "completed_at": "2026-12-03T01:34:54Z",
+      "runner_name": "GitHub Actions 1000182575",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 110,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 24
+        },
+        {
+          "name": "Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Download exact same-attempt retained runtime payload",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Materialize source-pinned dependencies and run portable adverse controls",
+          "conclusion": "success",
+          "duration_seconds": 12
+        },
+        {
+          "name": "Execute actual native GL cohort with full source-policy allowances",
+          "conclusion": "success",
+          "duration_seconds": 52
+        },
+        {
+          "name": "Independently reread retained source, pixels and cache lineage",
+          "conclusion": "success",
+          "duration_seconds": 4
+        },
+        {
+          "name": "Preserve every original success, failure, raw frame and managed cache",
+          "conclusion": "success",
+          "duration_seconds": 13
+        },
+        {
+          "name": "Post Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143933562542,
+      "name": "windows (win32, visual, 0, 2, 330, 213, 66, 12764, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 30...",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:33:01Z",
+      "started_at": "2026-12-03T01:33:04Z",
+      "completed_at": "2026-12-03T01:37:45Z",
+      "runner_name": "GitHub Actions 1000182576",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_seconds": 281,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Preserve exact source text bytes before checkout",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 42
+        },
+        {
+          "name": "Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Download exact same-attempt retained runtime payload",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Materialize source-pinned dependencies and run portable adverse controls",
+          "conclusion": "success",
+          "duration_seconds": 30
+        },
+        {
+          "name": "Execute actual Windows ANGLE cohort with full source-policy allowances",
+          "conclusion": "success",
+          "duration_seconds": 169
+        },
+        {
+          "name": "Independently reread retained source, pixels and cache lineage",
+          "conclusion": "success",
+          "duration_seconds": 12
+        },
+        {
+          "name": "Preserve every original success, failure, raw frame and managed cache",
+          "conclusion": "success",
+          "duration_seconds": 19
+        },
+        {
+          "name": "Post Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Check out exact source",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143935821857,
+      "name": "readback",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:37:46Z",
+      "started_at": "2026-12-03T01:37:48Z",
+      "completed_at": "2026-12-03T01:39:20Z",
+      "runner_name": "GitHub Actions 1000182588",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 92,
+      "created_to_started_seconds": 2,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Check out the independently expected source",
+          "conclusion": "success",
+          "duration_seconds": 29
+        },
+        {
+          "name": "Select Python",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Retrieve all six original cohorts without merging their files",
+          "conclusion": "success",
+          "duration_seconds": 16
+        },
+        {
+          "name": "Prepare the independently pinned pixel readers",
+          "conclusion": "success",
+          "duration_seconds": 15
+        },
+        {
+          "name": "Require the complete source-bound inventory and same-variant native versus ANGLE pixels",
+          "conclusion": "success",
+          "duration_seconds": 27
+        },
+        {
+          "name": "Preserve the final independent verdict, including missing or failed cohorts",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Select Python",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Check out the independently expected source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Provider job timestamps have one-second precision.",
+    "Job created-to-start includes queue and provisioning; neither is independently observable here.",
+    "API completion is a status observation, not replacement for original behavioural evidence.",
+    "This independent JavaScript readback was performed after local execution became unavailable; it is not a claimed re-execution of the frozen Python reporting tool."
+  ]
+}

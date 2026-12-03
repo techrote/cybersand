@@ -1,0 +1,288 @@
+{
+  "schema": "renaissance-final-provider-review-v1",
+  "run_id": 47009300296,
+  "attempt": 1,
+  "execution_api_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "source_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "event": "pull_request",
+  "event_created_at": "2026-12-03T01:10:17Z",
+  "last_job_completed_at": "2026-12-03T01:45:51.000Z",
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "api_job_records": 4,
+  "executed_jobs": 4,
+  "skipped_jobs": [],
+  "event_to_final_job_seconds": 2134,
+  "unweighted_runner_seconds": 2669,
+  "unweighted_runner_minutes": 44.483333333333334,
+  "actual_simultaneous_job_peak": 2,
+  "artifact_count": 4,
+  "artifact_bytes": 129222229,
+  "jobs": [
+    {
+      "id": 143922680684,
+      "name": "Identify separately registered mergedown campaign",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:10:18Z",
+      "started_at": "2026-12-03T01:11:50Z",
+      "completed_at": "2026-12-03T01:12:24Z",
+      "runner_name": "GitHub Actions 1000182451",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 34,
+      "created_to_started_seconds": 92,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "duration_seconds": 31
+        },
+        {
+          "name": "Keep ordinary qualification for any application change",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143923705102,
+      "name": "Verify application qualification source",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:12:25Z",
+      "started_at": "2026-12-03T01:12:52Z",
+      "completed_at": "2026-12-03T01:13:31Z",
+      "runner_name": "GitHub Actions 1000182465",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 39,
+      "created_to_started_seconds": 27,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Checkout exact source and qualification ancestry",
+          "conclusion": "success",
+          "duration_seconds": 32
+        },
+        {
+          "name": "Test application evidence boundaries",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Prove reuse or require full application qualification",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Retain application qualification decision",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Checkout exact source and qualification ancestry",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143924241980,
+      "name": "Windows 4.7 collaborative Art and installed evaluator",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:13:31Z",
+      "started_at": "2026-12-03T01:14:19Z",
+      "completed_at": "2026-12-03T01:45:51Z",
+      "runner_name": "GitHub Actions 1000182478",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_seconds": 1892,
+      "created_to_started_seconds": 48,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Checkout exact source",
+          "conclusion": "success",
+          "duration_seconds": 18
+        },
+        {
+          "name": "Materialize source-matched native runtime",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Authenticate official Godot 4.7",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Import and execute fresh user-data Workbench tests",
+          "conclusion": "success",
+          "duration_seconds": 1125
+        },
+        {
+          "name": "Execute fresh collaborative native and displayed owner-control gates",
+          "conclusion": "success",
+          "duration_seconds": 613
+        },
+        {
+          "name": "Download verified application qualification decision",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Checkout fresh committed packaging inputs",
+          "conclusion": "success",
+          "duration_seconds": 30
+        },
+        {
+          "name": "Materialize and check fresh packaging inputs",
+          "conclusion": "success",
+          "duration_seconds": 4
+        },
+        {
+          "name": "Package exact source with retained Windows runtime",
+          "conclusion": "success",
+          "duration_seconds": 16
+        },
+        {
+          "name": "Exercise actual delivered launcher from an extracted installation",
+          "conclusion": "success",
+          "duration_seconds": 63
+        },
+        {
+          "name": "Retain qualified Windows evaluator",
+          "conclusion": "success",
+          "duration_seconds": 4
+        },
+        {
+          "name": "Retain evidence",
+          "conclusion": "success",
+          "duration_seconds": 5
+        },
+        {
+          "name": "Post Checkout fresh committed packaging inputs",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Checkout exact source",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143924242076,
+      "name": "Linux 4.7 native and displayed collaborative Art",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:13:31Z",
+      "started_at": "2026-12-03T01:14:28Z",
+      "completed_at": "2026-12-03T01:26:12Z",
+      "runner_name": "GitHub Actions 1000182480",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 704,
+      "created_to_started_seconds": 57,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Checkout exact source",
+          "conclusion": "success",
+          "duration_seconds": 13
+        },
+        {
+          "name": "Materialize source-matched native runtime",
+          "conclusion": "success",
+          "duration_seconds": 15
+        },
+        {
+          "name": "Authenticate official Godot 4.7",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Import exact project",
+          "conclusion": "success",
+          "duration_seconds": 7
+        },
+        {
+          "name": "Execute session isolation and native regressions",
+          "conclusion": "success",
+          "duration_seconds": 185
+        },
+        {
+          "name": "Execute fresh collaborative native and owner-control gates",
+          "conclusion": "success",
+          "duration_seconds": 65
+        },
+        {
+          "name": "Exercise displayed Godot UI and native authoring",
+          "conclusion": "success",
+          "duration_seconds": 408
+        },
+        {
+          "name": "Retain evidence",
+          "conclusion": "success",
+          "duration_seconds": 5
+        },
+        {
+          "name": "Post Checkout exact source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Provider job timestamps have one-second precision.",
+    "Job created-to-start includes queue and provisioning; neither is independently observable here.",
+    "API completion is a status observation, not replacement for original behavioural evidence.",
+    "This independent JavaScript readback was performed after local execution became unavailable; it is not a claimed re-execution of the frozen Python reporting tool."
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "schema": "renaissance-final-provider-review-v1",
+  "run_id": 47014652763,
+  "attempt": 1,
+  "execution_api_head": "aa9ef41c36789be791ac81c47a0d11c667d22af3",
+  "source_tree": "1b54505271948da972fbef9c59a0a11e36e47909",
+  "event": "push",
+  "event_created_at": "2026-12-03T01:48:57Z",
+  "last_job_completed_at": "2026-12-03T01:59:21.000Z",
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "api_job_records": 2,
+  "executed_jobs": 2,
+  "skipped_jobs": [],
+  "event_to_final_job_seconds": 624,
+  "unweighted_runner_seconds": 617,
+  "unweighted_runner_minutes": 10.283333333333333,
+  "actual_simultaneous_job_peak": 1,
+  "artifact_count": 2,
+  "artifact_bytes": 447199,
+  "jobs": [
+    {
+      "id": 143940980938,
+      "name": "source acquisition / ubuntu-24.04",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:48:57Z",
+      "started_at": "2026-12-03T01:49:01Z",
+      "completed_at": "2026-12-03T01:53:12Z",
+      "runner_name": "GitHub Actions 1000182601",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 251,
+      "created_to_started_seconds": 4,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Register the complete preparation clock before Python provisioning",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Select the same Python 3.12 for every arm",
+          "conclusion": "success",
+          "duration_seconds": 4
+        },
+        {
+          "name": "Stage exact trusted bootstrap before any checkout",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Capture validated settings and retain all trusted-preparation cost",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Register fresh arm 01 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Current pinned all-ref full-history checkout 01",
+          "conclusion": "success",
+          "duration_seconds": 34
+        },
+        {
+          "name": "Observe conservative admission then common source controls 01",
+          "conclusion": "success",
+          "duration_seconds": 27
+        },
+        {
+          "name": "Remove only registered child 01 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Register fresh arm 02 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Single exact-source fetch plus every new mandatory guard 02",
+          "conclusion": "success",
+          "duration_seconds": 17
+        },
+        {
+          "name": "Observe conservative admission then common source controls 02",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Remove only registered child 02 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Register fresh arm 03 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Single exact-source fetch plus every new mandatory guard 03",
+          "conclusion": "success",
+          "duration_seconds": 20
+        },
+        {
+          "name": "Observe conservative admission then common source controls 03",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Remove only registered child 03 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Register fresh arm 04 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Current pinned all-ref full-history checkout 04",
+          "conclusion": "success",
+          "duration_seconds": 27
+        },
+        {
+          "name": "Observe conservative admission then common source controls 04",
+          "conclusion": "success",
+          "duration_seconds": 27
+        },
+        {
+          "name": "Remove only registered child 04 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Register fresh arm 05 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Current pinned all-ref full-history checkout 05",
+          "conclusion": "success",
+          "duration_seconds": 29
+        },
+        {
+          "name": "Observe conservative admission then common source controls 05",
+          "conclusion": "success",
+          "duration_seconds": 27
+        },
+        {
+          "name": "Remove only registered child 05 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Register fresh arm 06 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Single exact-source fetch plus every new mandatory guard 06",
+          "conclusion": "success",
+          "duration_seconds": 18
+        },
+        {
+          "name": "Observe conservative admission then common source controls 06",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Independently reduce all six original trial receipts",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Retain all original source acquisition evidence",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Remove only registered child 06 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Current pinned all-ref full-history checkout 05",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Current pinned all-ref full-history checkout 04",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Current pinned all-ref full-history checkout 01",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Select the same Python 3.12 for every arm",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143942895579,
+      "name": "source acquisition / windows-2022",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:53:12Z",
+      "started_at": "2026-12-03T01:53:15Z",
+      "completed_at": "2026-12-03T01:59:21Z",
+      "runner_name": "GitHub Actions 1000182609",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_seconds": 366,
+      "created_to_started_seconds": 3,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Register the complete preparation clock before Python provisioning",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Select the same Python 3.12 for every arm",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Stage exact trusted bootstrap before any checkout",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Capture validated settings and retain all trusted-preparation cost",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Register fresh arm 01 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Single exact-source fetch plus every new mandatory guard 01",
+          "conclusion": "success",
+          "duration_seconds": 30
+        },
+        {
+          "name": "Observe conservative admission then common source controls 01",
+          "conclusion": "success",
+          "duration_seconds": 9
+        },
+        {
+          "name": "Remove only registered child 01 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Register fresh arm 02 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Current pinned all-ref full-history checkout 02",
+          "conclusion": "success",
+          "duration_seconds": 41
+        },
+        {
+          "name": "Observe conservative admission then common source controls 02",
+          "conclusion": "success",
+          "duration_seconds": 36
+        },
+        {
+          "name": "Remove only registered child 02 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Register fresh arm 03 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Current pinned all-ref full-history checkout 03",
+          "conclusion": "success",
+          "duration_seconds": 44
+        },
+        {
+          "name": "Observe conservative admission then common source controls 03",
+          "conclusion": "success",
+          "duration_seconds": 35
+        },
+        {
+          "name": "Remove only registered child 03 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Register fresh arm 04 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Single exact-source fetch plus every new mandatory guard 04",
+          "conclusion": "success",
+          "duration_seconds": 22
+        },
+        {
+          "name": "Observe conservative admission then common source controls 04",
+          "conclusion": "success",
+          "duration_seconds": 8
+        },
+        {
+          "name": "Remove only registered child 04 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Register fresh arm 05 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Single exact-source fetch plus every new mandatory guard 05",
+          "conclusion": "success",
+          "duration_seconds": 25
+        },
+        {
+          "name": "Observe conservative admission then common source controls 05",
+          "conclusion": "success",
+          "duration_seconds": 9
+        },
+        {
+          "name": "Remove only registered child 05 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Register fresh arm 06 with bounded storage",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Current pinned all-ref full-history checkout 06",
+          "conclusion": "success",
+          "duration_seconds": 54
+        },
+        {
+          "name": "Observe conservative admission then common source controls 06",
+          "conclusion": "success",
+          "duration_seconds": 36
+        },
+        {
+          "name": "Independently reduce all six original trial receipts",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Retain all original source acquisition evidence",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Remove only registered child 06 after retaining original evidence",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Current pinned all-ref full-history checkout 06",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Current pinned all-ref full-history checkout 03",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Current pinned all-ref full-history checkout 02",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Post Select the same Python 3.12 for every arm",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Provider job timestamps have one-second precision.",
+    "Job created-to-start includes queue and provisioning; neither is independently observable here.",
+    "API completion is a status observation, not replacement for original behavioural evidence.",
+    "This independent JavaScript readback was performed after local execution became unavailable; it is not a claimed re-execution of the frozen Python reporting tool."
+  ]
+}

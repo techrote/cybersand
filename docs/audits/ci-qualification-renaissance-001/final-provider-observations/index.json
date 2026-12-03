@@ -1,0 +1,202 @@
+{
+  "schema": "renaissance-final-provider-index-v1",
+  "collected_at": "2026-12-03 02:06:38 UTC",
+  "implementation_source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "implementation_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "gdextension_state": "incomplete-at-checkpoint",
+  "artifacts_are_original_zip_replacements": false,
+  "entries": [
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47012364228-attempt-1/run.json",
+      "git_blob_sha": "c593c24e7c09dccfd63efeb7d0bc138e1871fbd6",
+      "kind": "provider-response",
+      "run_id": 47012364228,
+      "component": "run",
+      "characters": 12083
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47012364228-attempt-1/jobs.json",
+      "git_blob_sha": "acf1f858204f47f00cf44f094375e27a09505325",
+      "kind": "provider-response",
+      "run_id": 47012364228,
+      "component": "jobs",
+      "characters": 19602
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47012364228-attempt-1/artifacts.json",
+      "git_blob_sha": "d47c54978a2b2b9674e494276510c433be2971c8",
+      "kind": "provider-response",
+      "run_id": 47012364228,
+      "component": "artifacts",
+      "characters": 6652
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47012364228-attempt-1/metrics.json",
+      "git_blob_sha": "88bace512d4a787eac1cb7de9f79dcab0d7f80e4",
+      "kind": "independent-derived-summary",
+      "run_id": 47012364228,
+      "component": "metrics",
+      "characters": 13914
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009385062-attempt-1/run.json",
+      "git_blob_sha": "d3b64c8bb9e89a63cac254a49033855c09701a9d",
+      "kind": "provider-response",
+      "run_id": 47009385062,
+      "component": "run",
+      "characters": 12104
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009385062-attempt-1/jobs.json",
+      "git_blob_sha": "31af8332a9fe38de7a80a819423c468983686c6b",
+      "kind": "provider-response",
+      "run_id": 47009385062,
+      "component": "jobs",
+      "characters": 6536
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009385062-attempt-1/artifacts.json",
+      "git_blob_sha": "0f1412c0ee1c3addc9cf6ccf269d8dc3bcf2d0c6",
+      "kind": "provider-response",
+      "run_id": 47009385062,
+      "component": "artifacts",
+      "characters": 2989
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009385062-attempt-1/metrics.json",
+      "git_blob_sha": "5ed96eecc4a2fbebede64a8acb195ffef90bcbb2",
+      "kind": "independent-derived-summary",
+      "run_id": 47009385062,
+      "component": "metrics",
+      "characters": 6213
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47012369896-attempt-1/run.json",
+      "git_blob_sha": "ccf1820fe64fe3706aff277d44fd5bec464124a4",
+      "kind": "provider-response",
+      "run_id": 47012369896,
+      "component": "run",
+      "characters": 12128
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47012369896-attempt-1/jobs.json",
+      "git_blob_sha": "9226f980cae2fd1da296013b9c631c7cd5d49088",
+      "kind": "provider-response",
+      "run_id": 47012369896,
+      "component": "jobs",
+      "characters": 24213
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47012369896-attempt-1/artifacts.json",
+      "git_blob_sha": "6d35cb6b5e27af2d6053837e0db401ff31d075ad",
+      "kind": "provider-response",
+      "run_id": 47012369896,
+      "component": "artifacts",
+      "characters": 6767
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47012369896-attempt-1/metrics.json",
+      "git_blob_sha": "d3331e8b288988d1c73c91d846a480c097229837",
+      "kind": "independent-derived-summary",
+      "run_id": 47012369896,
+      "component": "metrics",
+      "characters": 18386
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009300296-attempt-1/run.json",
+      "git_blob_sha": "22f3be34c647fd0d50b37591018026e71b0dbeed",
+      "kind": "provider-response",
+      "run_id": 47009300296,
+      "component": "run",
+      "characters": 12634
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009300296-attempt-1/jobs.json",
+      "git_blob_sha": "df88a3bb2497c686e023357da7c63ae611915b7d",
+      "kind": "provider-response",
+      "run_id": 47009300296,
+      "component": "jobs",
+      "characters": 10886
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009300296-attempt-1/artifacts.json",
+      "git_blob_sha": "81bf4bb7e976a62472d589d2a2094e44ea53af3e",
+      "kind": "provider-response",
+      "run_id": 47009300296,
+      "component": "artifacts",
+      "characters": 3142
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009300296-attempt-1/metrics.json",
+      "git_blob_sha": "948a5094816f04865018c7966b479c8ea1c575c9",
+      "kind": "independent-derived-summary",
+      "run_id": 47009300296,
+      "component": "metrics",
+      "characters": 8724
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009300294-attempt-1/run.json",
+      "git_blob_sha": "b480cec4acd47772a484fdd86aea2e197ca05e87",
+      "kind": "provider-response",
+      "run_id": 47009300294,
+      "component": "run",
+      "characters": 12639
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009300294-attempt-1/jobs.json",
+      "git_blob_sha": "c7a5d63f75c4615ab17633b8987f25e576c46c61",
+      "kind": "provider-response",
+      "run_id": 47009300294,
+      "component": "jobs",
+      "characters": 12140
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009300294-attempt-1/artifacts.json",
+      "git_blob_sha": "11bb2109c464642edbf237af9ad0e2b53d847a41",
+      "kind": "provider-response",
+      "run_id": 47009300294,
+      "component": "artifacts",
+      "characters": 4435
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47009300294-attempt-1/metrics.json",
+      "git_blob_sha": "0238ba5e9eb70a7428dea940ea1bb5361e9bf806",
+      "kind": "independent-derived-summary",
+      "run_id": 47009300294,
+      "component": "metrics",
+      "characters": 8988
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47014652763-attempt-1/run.json",
+      "git_blob_sha": "9bba9f993b9e9766a3e51027ae2d10556c2d1ecd",
+      "kind": "provider-response",
+      "run_id": 47014652763,
+      "component": "run",
+      "characters": 12148
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47014652763-attempt-1/jobs.json",
+      "git_blob_sha": "df4f5cd306963f35db97cc1b15d2346c15c5a682",
+      "kind": "provider-response",
+      "run_id": 47014652763,
+      "component": "jobs",
+      "characters": 18283
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47014652763-attempt-1/artifacts.json",
+      "git_blob_sha": "53b0a5e83a4459dfabf6850694665410c4c1253a",
+      "kind": "provider-response",
+      "run_id": 47014652763,
+      "component": "artifacts",
+      "characters": 1542
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/final-provider-observations/47014652763-attempt-1/metrics.json",
+      "git_blob_sha": "14db61b30a7f0a4b263a7cb3172223c4d72a19b7",
+      "kind": "independent-derived-summary",
+      "run_id": 47014652763,
+      "component": "metrics",
+      "characters": 13737
+    }
+  ]
+}

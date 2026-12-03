@@ -1,0 +1,305 @@
+{
+  "schema": "renaissance-final-provider-review-v1",
+  "run_id": 47009300294,
+  "attempt": 1,
+  "execution_api_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "source_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "event": "pull_request",
+  "event_created_at": "2026-12-03T01:10:17Z",
+  "last_job_completed_at": "2026-12-03T01:15:29.000Z",
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "api_job_records": 6,
+  "executed_jobs": 6,
+  "skipped_jobs": [],
+  "event_to_final_job_seconds": 312,
+  "unweighted_runner_seconds": 97,
+  "unweighted_runner_minutes": 1.6166666666666667,
+  "actual_simultaneous_job_peak": 2,
+  "artifact_count": 6,
+  "artifact_bytes": 2542,
+  "jobs": [
+    {
+      "id": 143922680002,
+      "name": "linux build x86_64",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:10:18Z",
+      "started_at": "2026-12-03T01:12:27Z",
+      "completed_at": "2026-12-03T01:12:34Z",
+      "runner_name": "GitHub Actions 1000182456",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 7,
+      "created_to_started_seconds": 129,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Create synthetic exact-source runtime",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Publish immutable producer artifact",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143922680389,
+      "name": "complete execution budgets",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:10:18Z",
+      "started_at": "2026-12-03T01:12:52Z",
+      "completed_at": "2026-12-03T01:13:25Z",
+      "runner_name": "GitHub Actions 1000182464",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 33,
+      "created_to_started_seconds": 154,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Check out exact control source",
+          "conclusion": "success",
+          "duration_seconds": 14
+        },
+        {
+          "name": "Run permanent artifact and coverage regressions",
+          "conclusion": "success",
+          "duration_seconds": 10
+        },
+        {
+          "name": "Create synthetic source-bound plan",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Retain immutable synthetic plan",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Post Check out exact control source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143924193295,
+      "name": "linux regression shard 2",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:13:25Z",
+      "started_at": "2026-12-03T01:14:12Z",
+      "completed_at": "2026-12-03T01:14:18Z",
+      "runner_name": "GitHub Actions 1000182476",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 6,
+      "created_to_started_seconds": 47,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Download exact producer even when retained from an older attempt",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Verify source and digest; retain deliberate first-attempt failure",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Preserve the original report, including negative evidence",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143924193380,
+      "name": "linux regression shard 1",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:13:25Z",
+      "started_at": "2026-12-03T01:14:21Z",
+      "completed_at": "2026-12-03T01:14:25Z",
+      "runner_name": "GitHub Actions 1000182479",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 4,
+      "created_to_started_seconds": 56,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Download exact producer even when retained from an older attempt",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Verify source and digest; retain deliberate first-attempt failure",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Preserve the original report, including negative evidence",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143924193382,
+      "name": "linux regression shard 0",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:13:25Z",
+      "started_at": "2026-12-03T01:14:12Z",
+      "completed_at": "2026-12-03T01:14:17Z",
+      "runner_name": "GitHub Actions 1000182477",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 5,
+      "created_to_started_seconds": 47,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Download exact producer even when retained from an older attempt",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Verify source and digest; retain deliberate first-attempt failure",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Preserve the original report, including negative evidence",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0
+        }
+      ]
+    },
+    {
+      "id": 143924680818,
+      "name": "synthetic original-artifact coverage",
+      "conclusion": "success",
+      "created_at": "2026-12-03T01:14:26Z",
+      "started_at": "2026-12-03T01:14:47Z",
+      "completed_at": "2026-12-03T01:15:29Z",
+      "runner_name": "GitHub Actions 1000182482",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_seconds": 42,
+      "created_to_started_seconds": 21,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 3
+        },
+        {
+          "name": "Check out exact control source",
+          "conclusion": "success",
+          "duration_seconds": 28
+        },
+        {
+          "name": "Select actual original producer, plan and every shard",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Download selected original shards",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Download selected producer",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Download selected plan",
+          "conclusion": "success",
+          "duration_seconds": 2
+        },
+        {
+          "name": "Verify complete synthetic source and runtime identity",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Retain synthetic custody receipt",
+          "conclusion": "success",
+          "duration_seconds": 1
+        },
+        {
+          "name": "Post Check out exact control source",
+          "conclusion": "success",
+          "duration_seconds": 0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 1
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Provider job timestamps have one-second precision.",
+    "Job created-to-start includes queue and provisioning; neither is independently observable here.",
+    "API completion is a status observation, not replacement for original behavioural evidence.",
+    "This independent JavaScript readback was performed after local execution became unavailable; it is not a claimed re-execution of the frozen Python reporting tool."
+  ]
+}
