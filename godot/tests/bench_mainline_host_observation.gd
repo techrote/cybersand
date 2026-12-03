@@ -82,6 +82,8 @@ func run() -> void:
 		finish();return
 	var claims: Dictionary = owner_record.values.host_claims.values.duplicate(true)
 	var physical_before: String = world.get_physical_state_hash()
+	report["physical_state_hash"] = physical_before
+	report["native_receipt_canonical_sha256"] = JSON.stringify(receipt,"",true,true).sha256_text()
 	var historical: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(NATIVE_ONLY_FIXTURE))
 	report["historical_native_only_fixture_sha256"] = FileAccess.get_sha256(NATIVE_ONLY_FIXTURE)
 	for sample: int in range(3):
