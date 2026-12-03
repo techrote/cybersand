@@ -1,0 +1,517 @@
+{
+  "admission_metadata": {
+    "additional_findings_sha256": "403eae45a830abfc756ac988ed15a73e7bfd7bb070b527b0a1d88acff67b6e4b",
+    "blocking_requirements": [
+      "botanical-original-costs",
+      "windows-package",
+      "windows-assembly",
+      "windows-independent-extraction",
+      "matched-botanical-forest-8192x1024",
+      "ordinary-material-tail",
+      "original-early-cut-rest-precondition",
+      "final-runtime-lfs-publication",
+      "documentation-and-provenance"
+    ],
+    "hosted_execution_gates_passed": false,
+    "register_sha256": "e869f6fd30a1a97c2c5c0dd94aab681c243169cd2b32e5ec60634be76a278aa8",
+    "requirements": [
+      {
+        "id": "registration",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "native-materials",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "material-retention",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "native-exactness",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "windows-build",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "windows-msvc",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "linux-build",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "linux-application",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "windows-application",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "linux-legacy-application",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "windows-legacy-application",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "botanical-original-costs",
+        "required_for_hosted_admission": true,
+        "status": "failed"
+      },
+      {
+        "id": "windows-package",
+        "required_for_hosted_admission": true,
+        "status": "incomplete"
+      },
+      {
+        "id": "windows-assembly",
+        "required_for_hosted_admission": true,
+        "status": "incomplete"
+      },
+      {
+        "id": "windows-independent-extraction",
+        "required_for_hosted_admission": true,
+        "status": "incomplete"
+      },
+      {
+        "id": "matched-botanical-monument-512x512",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "matched-botanical-forest-512x512",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "matched-botanical-fungal-512x512",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "matched-botanical-forest-2048x1024",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "matched-botanical-forest-8192x1024",
+        "required_for_hosted_admission": true,
+        "status": "incomplete"
+      },
+      {
+        "id": "matched-botanical-fungal-8192x1024",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "matched-botanical-rested-cut-recovery-2048x1024",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "ordinary-material-tail",
+        "required_for_hosted_admission": true,
+        "status": "failed"
+      },
+      {
+        "id": "independent-linux-exact-byte-review",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "independent-msvc-native-byte-review",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "original-largest-candidate-single-worker",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "original-early-cut-rest-precondition",
+        "required_for_hosted_admission": true,
+        "status": "failed"
+      },
+      {
+        "id": "amd-mature-rest-coverage",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "renewed-monumental-native-preservation",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "renewed-native-world-residency",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "source-bound-desktop-runtime-custody",
+        "required_for_hosted_admission": true,
+        "status": "passed"
+      },
+      {
+        "id": "final-runtime-lfs-publication",
+        "required_for_hosted_admission": true,
+        "status": "incomplete"
+      },
+      {
+        "id": "documentation-and-provenance",
+        "required_for_hosted_admission": true,
+        "status": "failed"
+      },
+      {
+        "id": "standard-draft-suppressed-pr-gates",
+        "required_for_hosted_admission": false,
+        "status": "skipped"
+      },
+      {
+        "id": "pre-reset-unpublished-raw-custody",
+        "required_for_hosted_admission": false,
+        "status": "invalid"
+      },
+      {
+        "id": "exact-live-wave-save-continuation",
+        "required_for_hosted_admission": false,
+        "status": "unsupported"
+      },
+      {
+        "id": "cumulative-wasm-runtime-execution",
+        "required_for_hosted_admission": false,
+        "status": "unsupported"
+      },
+      {
+        "id": "physical-owner-windows-acceptance",
+        "required_for_hosted_admission": false,
+        "status": "incomplete"
+      }
+    ],
+    "scope": "Exact-attempt hosted metadata and explicitly scoped additional findings; not artifact-byte qualification."
+  },
+  "artifacts": {
+    "windows-app": {
+      "bytes": 41800191,
+      "full_original_zip_rehashed": true,
+      "id": 15679485723,
+      "payload_files": 421,
+      "sha256": "549472b2c2b45e916e7b5a525c9f4ae9c8afaba1b404161b60706034d98fb2b7"
+    },
+    "windows-build": {
+      "bytes": 11430645,
+      "full_original_zip_rehashed": true,
+      "id": 15671616836,
+      "payload_files": 24,
+      "sha256": "d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5"
+    },
+    "windows-legacy": {
+      "bytes": 9632088,
+      "full_original_zip_rehashed": true,
+      "id": 15672348330,
+      "payload_files": 67,
+      "sha256": "e79a022968994d3085deb4f2f9ae280cd20dda451af1aace8975a810853bb173"
+    }
+  },
+  "complete_both_platform_application_review": false,
+  "disposition": "Draft/HOLD",
+  "original_run_attempt": 1,
+  "original_run_id": 47004333542,
+  "original_visual_exports": [
+    {
+      "exported": false,
+      "file": "windows-app/windows-botanical/frames/megaflora002-redwood-forest.png",
+      "reason": "Original PNG exceeds optional 150 KiB log-export bound"
+    },
+    {
+      "exported": false,
+      "file": "windows-app/windows-botanical/frames/megaflora002-tropical-megaforest.png",
+      "reason": "Original PNG exceeds optional 150 KiB log-export bound"
+    },
+    {
+      "exported": false,
+      "file": "windows-app/windows/presentation/frames/material-id-slots-000-197.png",
+      "reason": "Original PNG exceeds optional 150 KiB log-export bound"
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "platforms": {
+    "windows": {
+      "actual_target_execution_repeated": false,
+      "botanical_checks": 1976,
+      "botanical_species": 31,
+      "current_frames": 26,
+      "current_scene_ids": [
+        "megaflora002-redwood-forest",
+        "megaflora002-tree-sanctuary",
+        "megaflora002-temperate-woodland",
+        "megaflora002-tropical-megaforest",
+        "megaflora002-prehistoric-understory",
+        "megaflora002-overgrown-cloister",
+        "megaflora002-wetland-mosaic",
+        "megaflora002-shoreline-kelp",
+        "megaflora002-fungal-undercity",
+        "megaflora002-alien-biosphere",
+        "megaflora002-lantern-grotto",
+        "megaflora002-megatransect",
+        "megaflora002-recovery-nursery"
+      ],
+      "disposition": "Draft/HOLD",
+      "execution_input_count": 2907,
+      "full_frozen_application_validator_passed": true,
+      "global_admission_checked": false,
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "legacy_checks": 1084,
+      "legacy_frames": 20,
+      "material_catalogue_slots": 198,
+      "mature_observations": {
+        "cut_cells": 2670,
+        "cut_tick": 33028,
+        "local_wake_observed": true,
+        "natural_shutdown": true,
+        "regrown_cut_cells": 1961,
+        "response_steps": 672
+      },
+      "mature_play_windows": [
+        {
+          "completed_ticks": 32771,
+          "elapsed_seconds": 860.233645,
+          "first_tick": 0,
+          "frame_ms_max": 475.389,
+          "frame_ms_p50": 340.864,
+          "frame_ms_p95": 393.263,
+          "frames": 2481,
+          "last_tick": 32771,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "mature_processes": [
+        {
+          "elapsed_seconds": 4.265999999999622,
+          "exit_code": 0,
+          "status": "passed",
+          "timeout_seconds": 900
+        },
+        {
+          "elapsed_seconds": 2079.9539999999997,
+          "exit_code": 0,
+          "status": "passed",
+          "timeout_seconds": 3600
+        }
+      ],
+      "native_input_count": 128,
+      "native_sha256": "0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc",
+      "original_scene_ids": [
+        "megaflora-young-woodland",
+        "megaflora-forest-succession",
+        "megaflora-scrubland",
+        "megaflora-reed-marsh",
+        "megaflora-mangrove-bank",
+        "megaflora-kelp-forest",
+        "megaflora-fungal-cavern",
+        "megaflora-alien-garden",
+        "megaflora-burned-landscape",
+        "megaflora-recovering-landscape"
+      ],
+      "physical_owner_acceptance": false,
+      "platform": "windows",
+      "receipt_sha256": {
+        "audition_validation_sha256": "d6337bccd59838e148e534973f3f8bee5dad4590020a5bbabf5e575b43450846",
+        "botanical_validation_sha256": "af4664e4b180d9dfd5a47b080563ec3ece6b2716799bdb5100e70487f06aa223",
+        "mature_application_validation_sha256": "d8483c443a952ea6fb61c5390f4016793c6a25ff19419f9f133eab270343ffa8",
+        "original_botanical_validation_sha256": "310a8a7e58cf6955f6907abfb907659d8e029dc2ce1a8e60536a5cd2f00a20d8",
+        "presentation_validation_sha256": "0404b06075927ee8d4324ee297cf79ee71f94c5086fe8f39750d92134d8d56e1",
+        "renaissance_validation_sha256": "175d23996395e061821c19d9dd5a6a157032ee06520d1633bfaba26f2c400b9d"
+      },
+      "reserved_invalid_id": 10,
+      "runtime_publication_performed": false,
+      "save_reopen_scope": "Authored-start reconstruction, including the retained local Sand edit; exact grown live-state and exact Wave Flow live continuation are not qualified.",
+      "scene_observations": {
+        "megaflora002-alien-biosphere": {
+          "elapsed_seconds": 150.021599,
+          "frame_ms_max": 727.361,
+          "frame_ms_p50": 378.912,
+          "frame_ms_p95": 400.952,
+          "frames": 397,
+          "semantic_ticks": 2055,
+          "semantic_ticks_per_second": 13.6980275753493,
+          "target_semantic_ticks": 2048,
+          "timeout_seconds": 480
+        },
+        "megaflora002-fungal-undercity": {
+          "elapsed_seconds": 170.321772,
+          "frame_ms_max": 1115.876,
+          "frame_ms_p50": 380.878,
+          "frame_ms_p95": 401.472,
+          "frames": 450,
+          "semantic_ticks": 2052,
+          "semantic_ticks_per_second": 12.0477844723222,
+          "target_semantic_ticks": 2048,
+          "timeout_seconds": 480
+        },
+        "megaflora002-lantern-grotto": {
+          "elapsed_seconds": 128.603183,
+          "frame_ms_max": 549.878,
+          "frame_ms_p50": 274.572,
+          "frame_ms_p95": 288.436,
+          "frames": 470,
+          "semantic_ticks": 2049,
+          "semantic_ticks_per_second": 15.9327316183146,
+          "target_semantic_ticks": 2048,
+          "timeout_seconds": 480
+        },
+        "megaflora002-megatransect": {
+          "elapsed_seconds": 373.443017,
+          "frame_ms_max": 1424.898,
+          "frame_ms_p50": 639.24,
+          "frame_ms_p95": 803.296,
+          "frames": 587,
+          "semantic_ticks": 2048,
+          "semantic_ticks_per_second": 5.48410308071178,
+          "target_semantic_ticks": 2048,
+          "timeout_seconds": 1200
+        },
+        "megaflora002-overgrown-cloister": {
+          "elapsed_seconds": 138.569485,
+          "frame_ms_max": 805.657,
+          "frame_ms_p50": 380.194,
+          "frame_ms_p95": 398.711,
+          "frames": 370,
+          "semantic_ticks": 2049,
+          "semantic_ticks_per_second": 14.7868053345222,
+          "target_semantic_ticks": 2048,
+          "timeout_seconds": 480
+        },
+        "megaflora002-prehistoric-understory": {
+          "elapsed_seconds": 64.590778,
+          "frame_ms_max": 841.962,
+          "frame_ms_p50": 368.439,
+          "frame_ms_p95": 387.784,
+          "frames": 177,
+          "semantic_ticks": 2051,
+          "semantic_ticks_per_second": 31.7537590273336,
+          "target_semantic_ticks": 2048,
+          "timeout_seconds": 480
+        },
+        "megaflora002-recovery-nursery": {
+          "elapsed_seconds": 52.192699,
+          "frame_ms_max": 320.115,
+          "frame_ms_p50": 290.858,
+          "frame_ms_p95": 306.186,
+          "frames": 182,
+          "semantic_ticks": 2052,
+          "semantic_ticks_per_second": 39.3158437734749,
+          "target_semantic_ticks": 2048,
+          "timeout_seconds": 480
+        },
+        "megaflora002-redwood-forest": {
+          "elapsed_seconds": 256.730643,
+          "frame_ms_max": 735.663,
+          "frame_ms_p50": 370.25,
+          "frame_ms_p95": 389.563,
+          "frames": 696,
+          "semantic_ticks": 4098,
+          "semantic_ticks_per_second": 15.9622550394189,
+          "target_semantic_ticks": 4096,
+          "timeout_seconds": 600
+        },
+        "megaflora002-shoreline-kelp": {
+          "elapsed_seconds": 206.757586,
+          "frame_ms_max": 1082.518,
+          "frame_ms_p50": 382.321,
+          "frame_ms_p95": 401.024,
+          "frames": 543,
+          "semantic_ticks": 2048,
+          "semantic_ticks_per_second": 9.90531974967051,
+          "target_semantic_ticks": 2048,
+          "timeout_seconds": 480
+        },
+        "megaflora002-temperate-woodland": {
+          "elapsed_seconds": 149.795336,
+          "frame_ms_max": 574.532,
+          "frame_ms_p50": 266.753,
+          "frame_ms_p95": 283.433,
+          "frames": 563,
+          "semantic_ticks": 4097,
+          "semantic_ticks_per_second": 27.3506512913059,
+          "target_semantic_ticks": 4096,
+          "timeout_seconds": 600
+        },
+        "megaflora002-tree-sanctuary": {
+          "elapsed_seconds": 103.912074,
+          "frame_ms_max": 508.161,
+          "frame_ms_p50": 258.451,
+          "frame_ms_p95": 273.542,
+          "frames": 405,
+          "semantic_ticks": 4103,
+          "semantic_ticks_per_second": 39.4853056248305,
+          "target_semantic_ticks": 4096,
+          "timeout_seconds": 600
+        },
+        "megaflora002-tropical-megaforest": {
+          "elapsed_seconds": 302.738582,
+          "frame_ms_max": 1095.142,
+          "frame_ms_p50": 379.508,
+          "frame_ms_p95": 398.594,
+          "frames": 801,
+          "semantic_ticks": 4097,
+          "semantic_ticks_per_second": 13.5331280636044,
+          "target_semantic_ticks": 4096,
+          "timeout_seconds": 600
+        },
+        "megaflora002-wetland-mosaic": {
+          "elapsed_seconds": 133.266784,
+          "frame_ms_max": 469.114,
+          "frame_ms_p50": 372.728,
+          "frame_ms_p95": 392.745,
+          "frames": 359,
+          "semantic_ticks": 2051,
+          "semantic_ticks_per_second": 15.3901815474139,
+          "target_semantic_ticks": 2048,
+          "timeout_seconds": 480
+        }
+      },
+      "shipped_archive_execution_status": "separate mandatory consumers; not established by application receipt replay",
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "source_declared_owner_launchers": [
+        "Open Workbench.cmd",
+        "Verify performance package.cmd",
+        "Compare native performance.cmd",
+        "Collect performance diagnostics.cmd",
+        "Exercise mature forest.cmd"
+      ],
+      "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+      "status": "passed"
+    }
+  },
+  "review_source": "eea6d3a4bca04b4af241d4fcd49aad673172a08d",
+  "review_workflow_attempt": "1",
+  "review_workflow_run_id": "47020984506",
+  "runtime_publication_performed": false,
+  "schema": "cybersand.material-convergence.hosted-delivery-receipt-review.v1",
+  "scope": "Independent original-byte receipt review for the explicitly registered platforms only; no target application is rerun and no overall admission is granted.",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "status": "passed"
+}
