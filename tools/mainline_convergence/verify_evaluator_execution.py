@@ -6,7 +6,7 @@ import math
 import stat
 import hashlib
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import zipfile
 
@@ -108,6 +108,25 @@ def validate_expected(expected):
             "Expected package producer differs")
     return expected
 
+
+def verify_launcher_locations(report):
+    package=PureWindowsPath(report["package_path"])
+    working=PureWindowsPath(report["launcher_working_directory"])
+    require(package.is_absolute() and working.is_absolute()
+            and ".." not in package.parts and ".." not in working.parts
+            and " " in str(package) and package!=working
+            and package not in working.parents and working not in package.parents,
+            "Extracted package and launcher cwd must be absolute, spaced and unrelated")
+    return package,working
+
+def verify_launcher_command(row,report,phase):
+    package,working=verify_launcher_locations(report)
+    mode="--headless" if phase=="headless" else "--graphical-smoke"
+    expected=["cmd.exe","/d","/c","call",str(package/"Open Workbench.cmd"),mode]
+    require(row.get("command")==expected
+            and row.get("working_directory")==report["launcher_working_directory"],
+            "Exact shipped launcher, invocation mode or cwd differs")
+
 def verify(path,phase,expected):
     SOURCE=expected["source"]
     NATIVE=expected["native_sha256"]
@@ -144,8 +163,7 @@ def verify(path,phase,expected):
                 "Hosted execution identity or completion differs")
         require(report.get("required_case_names")==spec["cases"]
                 and [row["name"] for row in report["cases"]]==spec["cases"],"Incomplete execution inventory")
-        require(" " in report["package_path"] and report["launcher_working_directory"]!=report["package_path"],
-                "Extracted path/cwd contract differs")
+        verify_launcher_locations(report)
         logs={}
         for row in report["cases"]:
             require(type(row.get("seconds")) in (int,float) and math.isfinite(row["seconds"]) and row["seconds"]>=0,
@@ -166,9 +184,8 @@ def verify(path,phase,expected):
                 require(len(values)==1 and json.loads(values[0])["assertions"]>0
                         and json.loads(values[0])["failures"]==0,"Workbench Wave marker differs")
             if row["name"].startswith("launcher"):
-                require("SHARED_WORKBENCH_LAUNCH_READY" in text
-                        and row.get("working_directory")==report["launcher_working_directory"]
-                        and any("Open Workbench.cmd" in part for part in row["command"]),"Shipped launcher/cwd witness missing")
+                require("SHARED_WORKBENCH_LAUNCH_READY" in text,"Shipped launcher ready witness missing")
+                verify_launcher_command(row,report,phase)
         require(report["log_sha256"]==logs,"Complete execution log inventory differs")
         if phase=="graphical":
             frame=archive.read("workbench-canvas.png")

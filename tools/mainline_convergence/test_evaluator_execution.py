@@ -60,5 +60,49 @@ class ExpectedCustody(unittest.TestCase):
         with self.assertRaises(ValueError):
             reader.strict_json('{"seconds":NaN}')
 
+
+class ExactLauncherCustody(unittest.TestCase):
+    def setUp(self):
+        self.report={"package_path":r"D:\a\_temp\Independent cumulative evaluator with spaces",
+            "launcher_working_directory":r"D:\a\cybersand\cybersand\build\unrelated-working-directory"}
+        self.row={"command":["cmd.exe","/d","/c","call",
+            r"D:\a\_temp\Independent cumulative evaluator with spaces\Open Workbench.cmd","--headless"],
+            "working_directory":self.report["launcher_working_directory"]}
+
+    def test_exact_shipped_modes(self):
+        reader.verify_launcher_command(self.row,self.report,"headless")
+        self.row["command"][-1]="--graphical-smoke"
+        reader.verify_launcher_command(self.row,self.report,"graphical")
+
+    def test_package_subdirectory_is_not_unrelated(self):
+        self.report["launcher_working_directory"]=self.report["package_path"]+r"\child"
+        with self.assertRaises(ValueError):
+            reader.verify_launcher_locations(self.report)
+
+    def test_package_ancestor_is_not_unrelated(self):
+        self.report["launcher_working_directory"]=r"D:\a\_temp"
+        with self.assertRaises(ValueError):
+            reader.verify_launcher_locations(self.report)
+
+    def test_relative_paths_refused(self):
+        self.report["package_path"]=r"relative package"
+        with self.assertRaises(ValueError):
+            reader.verify_launcher_locations(self.report)
+
+    def test_external_same_basename_launcher_refused(self):
+        self.row["command"][4]=r"D:\unrelated\Open Workbench.cmd"
+        with self.assertRaises(ValueError):
+            reader.verify_launcher_command(self.row,self.report,"headless")
+
+    def test_wrong_mode_refused(self):
+        self.row["command"][-1]="--graphical-smoke"
+        with self.assertRaises(ValueError):
+            reader.verify_launcher_command(self.row,self.report,"headless")
+
+    def test_missing_call_token_refused(self):
+        self.row["command"].remove("call")
+        with self.assertRaises(ValueError):
+            reader.verify_launcher_command(self.row,self.report,"headless")
+
 if __name__=="__main__":
     unittest.main()
