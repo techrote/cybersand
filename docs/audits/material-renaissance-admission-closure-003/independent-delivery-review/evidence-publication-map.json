@@ -1,0 +1,99 @@
+{
+  "schema": "material-closure-003-delivery-evidence-git-publication/v1",
+  "principal_source": {
+    "commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+    "run_id": 47066389080,
+    "run_attempt": 1,
+    "unchanged": true
+  },
+  "branch": "work/material-closure-003-delivery",
+  "scope": "Read-only observer apparatus and independently reread execution evidence; no principal implementation, runtime pointer, publication gate, physical acceptance or source-attribution change.",
+  "transport": "Connected GitHub Git-data API; local and hosted commit headers differ, complete trees and ordered parent lineage are preserved.",
+  "base": {
+    "local_commit": "ccd063643e22bdf6c9581ff87cd664f197b74437",
+    "hosted_commit": "db89828c63a7578e90e67304b51ae7c1cb77e6b6",
+    "identical_tree": "d3488fb7b23c284dcfbedba2cceac5a226fa01bb"
+  },
+  "mappings": [
+    {
+      "local_commit": "bafdbcd6fd7021550045f11173406f0469959711",
+      "hosted_commit": "d70a83c3a10488ed901ff1a0188ef5fbc8989efa",
+      "identical_tree": "f98e2c8e40433e084aa2832e9d8bd98ad5934d36",
+      "local_parents": [
+        "ccd063643e22bdf6c9581ff87cd664f197b74437"
+      ],
+      "hosted_parents": [
+        "db89828c63a7578e90e67304b51ae7c1cb77e6b6"
+      ],
+      "message": "docs(materials): retain actual preliminary PR merge documentation execution\n\n",
+      "local_commit_object_base64": "dHJlZSBmOThlMmM4ZTQwNDMzZTA4NGFhMjgzMmU5ZDhiZDk4YWQ1OTM0ZDM2CnBhcmVudCBjY2QwNjM2NDNlMjJiZGY2Yzk1ODFmZjg3Y2Q2NjRmMTk3Yjc0NDM3CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NTg3MyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODU4NzMgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogcmV0YWluIGFjdHVhbCBwcmVsaW1pbmFyeSBQUiBtZXJnZSBkb2N1bWVudGF0aW9uIGV4ZWN1dGlvbgo="
+    },
+    {
+      "local_commit": "cfe7889301315e03e0b6db1eaa128fe059e7d59c",
+      "hosted_commit": "1e7eabdd307b3557226568d950021aeb411b0def",
+      "identical_tree": "b2c1108336b04f6e5b4614d6dc55ebf675d42ed3",
+      "local_parents": [
+        "bafdbcd6fd7021550045f11173406f0469959711"
+      ],
+      "hosted_parents": [
+        "d70a83c3a10488ed901ff1a0188ef5fbc8989efa"
+      ],
+      "message": "docs(materials): add separate final artifact byte-review observers\n\n",
+      "local_commit_object_base64": "dHJlZSBiMmMxMTA4MzM2YjA0ZjZlNWI0NjE0ZDZkYzU1ZWJmNjc1ZDQyZWQzCnBhcmVudCBiYWZkYmNkNmZkNzAyMTU1MDA0NWYxMTE3MzQwNmYwNDY5OTU5NzExCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NjU4NCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODY1ODQgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogYWRkIHNlcGFyYXRlIGZpbmFsIGFydGlmYWN0IGJ5dGUtcmV2aWV3IG9ic2VydmVycwo="
+    },
+    {
+      "local_commit": "b00e7cc195dfa9cd3bbb89d2cef894768a4e765a",
+      "hosted_commit": "df09d2c3e304189c9f096c811106aea62d70d05f",
+      "identical_tree": "02c1cbb3586a59f349937cc9216a39cc89e8d0f2",
+      "local_parents": [
+        "cfe7889301315e03e0b6db1eaa128fe059e7d59c"
+      ],
+      "hosted_parents": [
+        "1e7eabdd307b3557226568d950021aeb411b0def"
+      ],
+      "message": "docs(materials): independently verify both final runtime producer archives\n\n",
+      "local_commit_object_base64": "dHJlZSAwMmMxY2JiMzU4NmE1OWYzNDk5MzdjYzkyMTZhMzljYzg5ZThkMGYyCnBhcmVudCBjZmU3ODg5MzAxMzE1ZTAzZTBiNmRiMWVhYTEyOGZlMDU5ZTdkNTljCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4Njk5OSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODY5OTkgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogaW5kZXBlbmRlbnRseSB2ZXJpZnkgYm90aCBmaW5hbCBydW50aW1lIHByb2R1Y2VyIGFyY2hpdmVzCg=="
+    },
+    {
+      "local_commit": "b76ec6606bd3ae4c3bc0e4c8ac6f54ba375dceab",
+      "hosted_commit": "e3270eca984fc1c91c04e62007a99eb570495c20",
+      "identical_tree": "3a0a0b83f0632886ea03bc67c81f6aafc5b88a17",
+      "local_parents": [
+        "b00e7cc195dfa9cd3bbb89d2cef894768a4e765a"
+      ],
+      "hosted_parents": [
+        "df09d2c3e304189c9f096c811106aea62d70d05f"
+      ],
+      "message": "docs(materials): reread all final Linux original landscape frames\n\n",
+      "local_commit_object_base64": "dHJlZSAzYTBhMGI4M2YwNjMyODg2ZWEwM2JjNjdjODFmNmFhZmM1Yjg4YTE3CnBhcmVudCBiMDBlN2NjMTk1ZGZhOWNkM2JiYjg5ZDJjZWY4OTQ3NjhhNGU3NjVhCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NzQzMiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODc0MzIgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogcmVyZWFkIGFsbCBmaW5hbCBMaW51eCBvcmlnaW5hbCBsYW5kc2NhcGUgZnJhbWVzCg=="
+    },
+    {
+      "local_commit": "aad4ceba255daa5a58f30865314d6ae0b3e6cfaa",
+      "hosted_commit": "cf35dcbd1bc7154912493c059dcd61124abdc3f5",
+      "identical_tree": "0ee57bce01b56bdec13618924d6b1f78516cd284",
+      "local_parents": [
+        "b76ec6606bd3ae4c3bc0e4c8ac6f54ba375dceab"
+      ],
+      "hosted_parents": [
+        "e3270eca984fc1c91c04e62007a99eb570495c20"
+      ],
+      "message": "docs(materials): reread all final Windows original landscape frames\n\n",
+      "local_commit_object_base64": "dHJlZSAwZWU1N2JjZTAxYjU2YmRlYzEzNjE4OTI0ZDZiMWY3ODUxNmNkMjg0CnBhcmVudCBiNzZlYzY2MDZiZDNhZTRjM2JjMGU0YzhhYzZmNTRiYTM3NWRjZWFiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4Nzk1OSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODc5NTkgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogcmVyZWFkIGFsbCBmaW5hbCBXaW5kb3dzIG9yaWdpbmFsIGxhbmRzY2FwZSBmcmFtZXMK"
+    },
+    {
+      "local_commit": "d46befb0f417a331c36e62c6e38ce54a78c95e45",
+      "hosted_commit": "49bfa85cc709d9de8d0aa66c067f4d5b17ed9f96",
+      "identical_tree": "db052e0683a1df98a9bc68b2573c1333a48f5def",
+      "local_parents": [
+        "aad4ceba255daa5a58f30865314d6ae0b3e6cfaa"
+      ],
+      "hosted_parents": [
+        "cf35dcbd1bc7154912493c059dcd61124abdc3f5"
+      ],
+      "message": "docs(materials): register final runtime custody and observer controls\n\n",
+      "local_commit_object_base64": "dHJlZSBkYjA1MmUwNjgzYTFkZjk4YTliYzY4YjI1NzNjMTMzM2E0OGY1ZGVmCnBhcmVudCBhYWQ0Y2ViYTI1NWRhYTVhNThmMzA4NjUzMTRkNmFlMGIzZTZjZmFhCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4OTAyNCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODkwMjQgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogcmVnaXN0ZXIgZmluYWwgcnVudGltZSBjdXN0b2R5IGFuZCBvYnNlcnZlciBjb250cm9scwo="
+    }
+  ],
+  "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the six preceding evidence commits; its own later commit is intentionally outside its self-referential scope."
+}
