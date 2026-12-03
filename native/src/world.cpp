@@ -3664,6 +3664,32 @@ bool World::update_water_cellular_yield(std::int64_t x, std::int64_t y, JobEffec
     return try_lateral(Material::Water, x, y, -direction, false, effects) || changed;
 }
 
+bool World::update_megaflora_kernel(Material material,
+                                   std::int64_t x, std::int64_t y,
+                                   JobEffects* effects, const KernelReadCursor& cursor,
+                                   bool contact_chemistry_due
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+                                   , BotanicalEvaluation* botanical_evaluation
+#endif
+                                   ) {
+    // Keep the unchanged botanical body outside the common dispatch frame.
+    // Pair reactions still execute in update_rule_kernel before this call;
+    // ordinary materials do not reserve planner temporaries they cannot use.
+    const auto temporal_lane_due = [this, x, y](std::uint64_t period,
+                                               std::uint32_t stream) {
+        return tick_index_ % period == temporal_lane_phase(x, y, period, stream);
+    };
+    const auto write_kernel_cell = [&](std::int64_t wx, std::int64_t wy, Material product,
+        std::uint16_t a, std::uint8_t b, JobEffects* job) {
+        return write_cell(wx, wy, product, a, b, job, false, false,
+            {QuantityKind::KernelConversion, quantity_kernel_rule(RuleKernel::Megaflora)});
+    };
+    switch (RuleKernel::Megaflora) {
+#include "world_megaflora.inc"
+        default: return false;
+    }
+}
+
 bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                                std::int64_t x, std::int64_t y,
                                JobEffects* effects, const KernelReadCursor& cursor
@@ -3790,7 +3816,13 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
 #include "world_living_kernels.inc"
 #include "material_renaissance002_artistic.inc"
 #include "material_renaissance002_living.inc"
-#include "world_megaflora.inc"
+        case RuleKernel::Megaflora:
+            return update_megaflora_kernel(material, x, y, effects, cursor,
+                                           contact_chemistry_due
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+                                           , botanical_evaluation
+#endif
+                                           );
         case RuleKernel::None:
             return false;
 
