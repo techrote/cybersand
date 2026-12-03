@@ -1,0 +1,46 @@
+{
+  "schema": "cybersand.material-convergence.sealed-evaluator-observation.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "run_id": 47004333542,
+  "run_attempt": 1,
+  "producer_job_id": 143961756172,
+  "producer_status": "passed",
+  "build_seal_and_pristine_validation": "passed",
+  "outer_artifact": {
+    "id": 15680430930,
+    "name": "megaflora-performance-001-owner-windows-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+    "size_in_bytes": 2187244905,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680430930",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680430930/zip",
+    "expired": false,
+    "created_at": "2026-12-03T02:43:11Z",
+    "expires_at": "2027-03-03T00:34:06Z",
+    "updated_at": "2026-12-03T02:43:11Z",
+    "digest": "sha256:2560a8d9f1d6f424d98a794c302637fd26916491a04a4b3bc348d7dc11fbd4c7",
+    "workflow_run": {
+      "id": 47004333542,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+    }
+  },
+  "download_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/artifacts/15680430930",
+  "retained_performance_disposition": "HOLD_FOR_TAIL_REVIEW",
+  "runtime_publication_eligible": false,
+  "physical_owner_acceptance": false,
+  "inner_archive_identity": null,
+  "inner_identity_status": "Awaiting actual independent consumer completion receipt; the outer provider ZIP digest is not substituted for the inner evaluator ZIP identity.",
+  "consumers": {
+    "relocated": {
+      "job_id": 143965664230,
+      "status": "incomplete"
+    },
+    "independent": {
+      "job_id": 143965664130,
+      "status": "incomplete"
+    }
+  },
+  "disposition": "Draft/HOLD"
+}
