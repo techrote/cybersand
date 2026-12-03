@@ -1098,6 +1098,206 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  scientific-maturity-supplement:
+    name: Supplemental exact-source maturity and independently reread cut witness
+    needs: registration
+    if: github.ref == 'refs/heads/integration/material-renaissance-convergence-002' && needs.registration.outputs.run_native_timing == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    # This separate experiment cannot replace the original botanical-cost gate.
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build unchanged original control and final candidate apparatus
+        run: python3 tools/megaflora_performance/timing.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output build/closure003-original-pair --compiler g++-13 --build-only
+      - name: Retain original refusals and execute separately registered resting cut
+        run: python3 tools/megaflora_performance/maturity_witness.py --candidate-ref "$GITHUB_SHA" --original-bundle build/closure003-original-pair/portable-native --output evidence/maturity --compiler g++-13
+      - name: Independently reread every literal pair and original work row
+        run: python3 tools/megaflora_performance/science_review.py --report evidence/maturity/report.json --apparatus-ref "$GITHUB_SHA" --output evidence/maturity/independent-review.json
+      - name: Retain the complete supplementary population and original failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-closure-003-maturity-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/maturity/
+          if-no-files-found: error
+          retention-days: 90
+
+  compact-package:
+    name: Derive compact ordinary evaluator from the unchanged engineering archive
+    needs: windows-package
+    if: github.ref == 'refs/heads/integration/material-renaissance-convergence-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      archive_artifact_id: ${{ steps.compact_archive.outputs.artifact-id }}
+      archive_sha256: ${{ steps.compact_seal.outputs.archive_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download the exact complete engineering producer artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-package.outputs.archive_artifact_id }}
+          merge-multiple: true
+          path: downloaded
+      - name: Verify every original member and seal the additive compact package
+        id: compact_seal
+        env:
+          EXPECTED_ENGINEERING_SHA256: ${{ needs.windows-package.outputs.archive_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, sys
+          identity_path = pathlib.Path('downloaded/CyberSand-Megaflora-Performance-001-Windows.identity.json')
+          parent = json.loads(identity_path.read_text())
+          if parent['source_commit'] != os.environ['GITHUB_SHA'] or parent['archive_sha256'] != os.environ['EXPECTED_ENGINEERING_SHA256']:
+              raise SystemExit('Engineering producer identity differs')
+          if pathlib.Path('downloaded/CyberSand-Megaflora-Performance-001-Windows.zip').stat().st_size != parent['archive_bytes']:
+              raise SystemExit('Engineering archive size differs')
+          directory = pathlib.Path(os.environ['RUNNER_TEMP']) / 'material-closure-003-compact'
+          archive = pathlib.Path('compact-delivery/CyberSand-Material-Renaissance-Windows.zip')
+          subprocess.run([sys.executable, '-B', 'tools/material_convergence/compact.py', 'build', '--output', str(directory), '--archive', 'downloaded/CyberSand-Megaflora-Performance-001-Windows.zip', '--archive-sha256', parent['archive_sha256'], '--manifest-sha256', parent['package_manifest_sha256'], '--source-sha', os.environ['GITHUB_SHA']], check=True)
+          subprocess.run([sys.executable, '-B', 'tools/material_convergence/compact.py', 'seal', '--output', str(directory), '--archive', str(archive)], check=True)
+          sealed = json.loads(archive.with_suffix('.identity.json').read_text())
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
+              stream.write('archive_sha256=' + sealed['archive_sha256'] + '\n')
+          evidence = pathlib.Path('evidence'); evidence.mkdir(exist_ok=True)
+          (evidence / 'engineering-producer.identity.json').write_bytes(identity_path.read_bytes())
+          (evidence / 'compact-candidate-manifest.json').write_bytes((directory / 'candidate-manifest.json').read_bytes())
+          PY
+      - name: Retain compact Draft evaluator for both independent consumers
+        id: compact_archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-closure-003-owner-compact-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: compact-delivery/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain compact derivation and original engineering identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-closure-003-compact-package-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  compact-relocated:
+    name: Compact evaluator independently relocated Windows execution
+    needs: [compact-package, windows]
+    if: github.ref == 'refs/heads/integration/material-renaissance-convergence-002'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    # A separate job preserves the original full-package 150-minute allowance.
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '3'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_CONFIG_KEY_1: core.eol
+          GIT_CONFIG_VALUE_1: lf
+          GIT_CONFIG_KEY_2: core.longpaths
+          GIT_CONFIG_VALUE_2: 'true'
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download the exact compact producer artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.compact-package.outputs.archive_artifact_id }}
+          merge-multiple: true
+          path: downloaded-compact
+      - name: Execute actual shipped compact launcher and complete application population
+        env:
+          EXPECTED_COMPACT_SHA256: ${{ needs.compact-package.outputs.archive_sha256 }}
+        shell: pwsh
+        run: |
+          git config --local core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw 'Git long-path configuration failed' }
+          $identity = Get-Content downloaded-compact/CyberSand-Material-Renaissance-Windows.identity.json -Raw | ConvertFrom-Json
+          if ($identity.source_commit -ne $env:GITHUB_SHA -or $identity.archive_sha256 -ne $env:EXPECTED_COMPACT_SHA256) { throw 'Compact producer identity differs' }
+          if ((Get-Item downloaded-compact/CyberSand-Material-Renaissance-Windows.zip).Length -ne $identity.archive_bytes) { throw 'Compact archive size differs' }
+          python -B tools/material_convergence/compact_execution.py --archive downloaded-compact/CyberSand-Material-Renaissance-Windows.zip --archive-sha256 $env:EXPECTED_COMPACT_SHA256 --source-sha $env:GITHUB_SHA --evidence evidence/compact-relocated
+          if ($LASTEXITCODE -ne 0) { throw 'Actual compact relocated execution failed' }
+      - name: Retain complete compact relocated execution and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-closure-003-compact-relocated-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            downloaded-compact/*.identity.json
+          if-no-files-found: error
+          retention-days: 90
+
+  compact-independent:
+    name: Compact evaluator independently downloaded Windows execution
+    needs: [compact-package, independent-windows]
+    if: github.ref == 'refs/heads/integration/material-renaissance-convergence-002'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '3'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_CONFIG_KEY_1: core.eol
+          GIT_CONFIG_VALUE_1: lf
+          GIT_CONFIG_KEY_2: core.longpaths
+          GIT_CONFIG_VALUE_2: 'true'
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download the exact compact producer artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.compact-package.outputs.archive_artifact_id }}
+          merge-multiple: true
+          path: downloaded-compact
+      - name: Execute actual shipped compact launcher and complete application population
+        env:
+          EXPECTED_COMPACT_SHA256: ${{ needs.compact-package.outputs.archive_sha256 }}
+        shell: pwsh
+        run: |
+          git config --local core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw 'Git long-path configuration failed' }
+          $identity = Get-Content downloaded-compact/CyberSand-Material-Renaissance-Windows.identity.json -Raw | ConvertFrom-Json
+          if ($identity.source_commit -ne $env:GITHUB_SHA -or $identity.archive_sha256 -ne $env:EXPECTED_COMPACT_SHA256) { throw 'Compact producer identity differs' }
+          if ((Get-Item downloaded-compact/CyberSand-Material-Renaissance-Windows.zip).Length -ne $identity.archive_bytes) { throw 'Compact archive size differs' }
+          python -B tools/material_convergence/compact_execution.py --archive downloaded-compact/CyberSand-Material-Renaissance-Windows.zip --archive-sha256 $env:EXPECTED_COMPACT_SHA256 --source-sha $env:GITHUB_SHA --evidence evidence/compact-independent
+          if ($LASTEXITCODE -ne 0) { throw 'Actual compact independent execution failed' }
+      - name: Retain complete compact independent execution and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-closure-003-compact-independent-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            downloaded-compact/*.identity.json
+          if-no-files-found: error
+          retention-days: 90
+
   material-admission-register:
     name: Cumulative source-bound material admission register
     needs: [registration, source, performance, linux-build, linux, linux-legacy-app, windows-build, windows-app, windows-legacy-app, windows-package, windows, windows-native, botanical-costs, exact-optimizations, matched-timing, independent-windows]

@@ -90,7 +90,9 @@ class DeliveryPipeline(unittest.TestCase):
                 self.assertIn("          merge-multiple: false", step)
             else:
                 self.assertIn("          merge-multiple: true", step)
-        self.assertEqual(count, 13)
+        # The additive compact producer and its two consumers each download
+        # exactly one immutable artifact ID; the original thirteen remain.
+        self.assertEqual(count, 16)
 
 
 if __name__ == "__main__":

@@ -67,8 +67,26 @@ The reviewed documentation and publication-source corrections are integrated by
 normal merge. The source-bound documentation helper passes on integration
 `063d6b98e7bf852bb4d04ff4314b272a2c47a876`; all 70 material-convergence controls
 pass at that checkpoint. Subsequent source changes need their own qualification.
+An independent local documentation-helper execution also passed directly at
+principal `bc6d54d53ad0aac84703a9832010fd785217addc`. Hosted Documentation/
+provenance run [47061100306](https://github.com/techrote/cybersand/actions/runs/47061100306)
+passed applicable checks on the synthetic PR merge
+`e69df9a373305db83be0e7bc61b736664d798b9e`; its published-runtime provenance
+step was Draft-skipped. Neither observation qualifies stale runtime pointers.
+
+The scientific supplement preserves original refusals and separately executes
+the resting-cut observer with independent literal reread. The additive compact
+evaluator derives bytes from the verified full archive and has two fresh Windows
+consumer jobs. The original engineering package, 22 execution gates and scientific
+budgets remain intact; each compact consumer follows its corresponding original
+consumer with a separate job allowance.
+
+The native frame-extraction experiment is separate. Its first hosted 108-process
+counterbalance retained exact state/work on AMD EPYC 9V74, which did not reproduce
+the original EPYC 7763 regression. That result does not close the historical tail.
 No final runtime publication, main merge, Ready promotion or physical owner
-acceptance is claimed here.
+acceptance is claimed here. Final execution evidence is kept separately so the
+running source lease is not moved underneath qualification.
 
 Save Setup/Reopen reconstructs authored starting state and supported recorded
 edits. Exact live mature-World and live Wave continuation remain unsupported.
