@@ -1,0 +1,57 @@
+name: Final Windows reactive CPU replay
+on:
+  push:
+    branches: [qualification/mainline-convergence-002-windows-reactive-final]
+    paths: ['.github/mainline-windows-reactive-final-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: final-windows-reactive-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  replay:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/mainline-convergence-002-windows-reactive-final'
+    runs-on: windows-2022
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 8
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 5
+        with: {python-version: '3.12'}
+      - name: Download immutable final Windows native control archive
+        timeout-minutes: 10
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force build/reactive-input | Out-Null
+          $url = 'https://api.github.com/repos/techrote/cybersand/actions/artifacts/15678578426'
+          $header = "Authorization: Bearer $env:GH_TOKEN"
+          curl.exe --fail --silent --show-error --max-time 60 --header $header --output build/reactive-input/github-artifact.json $url
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          curl.exe --fail --location --silent --show-error --max-time 300 --header $header --output build/reactive-input/controls.zip "$url/zip"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify full archive and controls, then execute 48 exact native processes
+        timeout-minutes: 65
+        shell: pwsh
+        run: |
+          python -m py_compile tools/mainline_convergence/windows_reactive_final.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/mainline_convergence/windows_reactive_final.py --inputs build/reactive-input --output build/reactive-results
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        timeout-minutes: 5
+        with:
+          name: final-windows-reactive-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/reactive-results
+          if-no-files-found: error
+          retention-days: 90
