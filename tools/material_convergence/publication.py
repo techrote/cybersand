@@ -476,9 +476,11 @@ def verify_relocated(directory: Path, archive: Path, candidate: dict, candidate_
             engine_sha = hashlib.file_digest(stream, "sha256").hexdigest()
     botanical.verify_execution(directory / "botanical", candidate, engine_sha)
     report = read(directory / "package-execution.json")
+    revalidated = evaluator.verify_archive_payload(archive, custody.sha(archive), candidate["source_commit"], manifest_sha)
     custody.require(report.get("schema") == "cybersand.megaflora002.package-execution.v1" and
                     report.get("status") == "passed" and report.get("source_commit") == candidate["source_commit"] and
                     report.get("relocated_zip_executed") is True and report.get("owner_acceptance") == "PENDING" and
+                    report.get("sealed_archive_consumed") is True and report.get("archive_revalidation") == revalidated and
                     report.get("archive_sha256") == custody.sha(archive) and report.get("archive_bytes") == archive.stat().st_size and
                     report.get("package_manifest_sha256") == manifest_sha and
                     report.get("inherited_execution_sha256") == custody.sha(directory / "inherited/package-execution.json") and

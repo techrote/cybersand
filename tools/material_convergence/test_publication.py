@@ -316,5 +316,48 @@ class PublicationGuards(unittest.TestCase):
                 pub.verify_independent(directory, archive, candidate)
 
 
+    def test_relocated_requires_the_same_sealed_archive_after_execution(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            archive = directory / "owner.zip"
+            payload = {"payload": b"exact delivery", "Godot_v4.7-stable_win64_console.exe": b"engine fixture"}
+            manifest_bytes = json.dumps({"source_commit": SOURCE, "files_sha256": {
+                name: hashlib.sha256(value).hexdigest() for name, value in payload.items()}}).encode()
+            with zipfile.ZipFile(archive, "w") as zipped:
+                zipped.writestr(pub.evaluator.MANIFEST, manifest_bytes)
+                for name, value in payload.items(): zipped.writestr(name, value)
+            for relative in ("inherited/package-execution.json", "botanical/execution.json"):
+                write(directory / relative, {"fixture": relative})
+            process(directory, "botanical-extraction", timeout=7800)
+            report = {"schema": "cybersand.megaflora002.package-execution.v1", "status": "passed",
+                "source_commit": SOURCE, "relocated_zip_executed": True, "owner_acceptance": "PENDING",
+                "sealed_archive_consumed": True, "archive_sha256": pub.custody.sha(archive),
+                "archive_bytes": archive.stat().st_size,
+                "package_manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+                "inherited_execution_sha256": pub.custody.sha(directory / "inherited/package-execution.json"),
+                "botanical_execution_sha256": pub.custody.sha(directory / "botanical/execution.json")}
+            report["archive_revalidation"] = pub.evaluator.verify_archive_payload(
+                archive, report["archive_sha256"], SOURCE, report["package_manifest_sha256"])
+            candidate = {"source_commit": SOURCE}
+            with patch.object(pub.renaissance_package, "verify_archive_execution"), \
+                 patch.object(pub.botanical, "verify_execution"):
+                write(directory / "package-execution.json", report)
+                self.assertEqual(pub.verify_relocated(directory, archive, candidate, NATIVE), report)
+                for field in ("sealed_archive_consumed", "archive_revalidation"):
+                    changed = deepcopy(report); changed.pop(field)
+                    write(directory / "package-execution.json", changed)
+                    with self.subTest(field=field), self.assertRaisesRegex(ValueError, "another archive"):
+                        pub.verify_relocated(directory, archive, candidate, NATIVE)
+                changed = deepcopy(report); changed["archive_revalidation"]["payload_files"] = 0
+                write(directory / "package-execution.json", changed)
+                with self.assertRaisesRegex(ValueError, "another archive"):
+                    pub.verify_relocated(directory, archive, candidate, NATIVE)
+                write(directory / "package-execution.json", report)
+                with zipfile.ZipFile(archive, "a") as zipped:
+                    zipped.writestr("unlisted-after-execution", b"mutation")
+                with self.assertRaises(ValueError):
+                    pub.verify_relocated(directory, archive, candidate, NATIVE)
+
+
 if __name__ == "__main__":
     unittest.main()
