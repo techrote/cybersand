@@ -1,0 +1,170 @@
+{
+  "README.md": {
+    "bytes": 12067,
+    "sha256": "e2e3ca4a2c54cbc9214319f5691c05c0eed981c9f725f61d5ce1203cc75135e0"
+  },
+  "archives.json": {
+    "bytes": 8208,
+    "sha256": "2b53d5c5895065da534dad0a7b1a440bb65e0a42f1d41cb9afb17bc57e4d05d0"
+  },
+  "exact/download-receipt.json": {
+    "bytes": 688749,
+    "sha256": "8160cd6599116a8fbd724d50167c59bdfa375bfc0a667681098048a997ef0dbc"
+  },
+  "exact/independent-full-review.json": {
+    "bytes": 51105,
+    "sha256": "d67b9e2f4be5dfa68c9eaf3743842964c3c83346984d72b0faed1b35ff0c6f6b"
+  },
+  "exact/independent-sanitized-review.json": {
+    "bytes": 21832,
+    "sha256": "ddae69d60d0cd357568707c5dc20cc0d085c8e92d19604ee9551a139feb38c80"
+  },
+  "exact/original-exact-report.json": {
+    "bytes": 173657,
+    "sha256": "8a3e8bc627cdf952561d0dd6973688dd7295ca9bb707aafd8f741e4a97b68006"
+  },
+  "exact/original-sanitized-report.json": {
+    "bytes": 103778,
+    "sha256": "8d5f56b6573d98e1f7bca27cfa3da53b719a18bbcaa5e0231a36218e5e4f03a5"
+  },
+  "matched-forest-2048/download-receipt.json": {
+    "bytes": 39166,
+    "sha256": "74bae11acaeffff3c957fb6a5dc46a918bcddbef85e28fa80c24450d12cfc944"
+  },
+  "matched-forest-2048/independent-review.json": {
+    "bytes": 120082,
+    "sha256": "96e2ce00c4f58b485887009cc910a71572d6f8d6b129e6fa86d06b68cf660310"
+  },
+  "matched-forest-2048/original-report.json": {
+    "bytes": 927960,
+    "sha256": "790e0280b66d1f3de0b4694b68ff6d3d550f1280948600b8bb2b2913fa2c9c95"
+  },
+  "matched-forest-512/download-receipt.json": {
+    "bytes": 38490,
+    "sha256": "8b399439352e41bd92e34a9408247330cefa1c0a24c790530ec26069f932897f"
+  },
+  "matched-forest-512/independent-review.json": {
+    "bytes": 119372,
+    "sha256": "6fbd26d51a0a7677d1abaadec9a5f1b6f749bc14a0d0f84ece749a24ffc7e533"
+  },
+  "matched-forest-512/original-report.json": {
+    "bytes": 863801,
+    "sha256": "61485b58f5aaae877425811418e285807409fee4b0b2a956ada4068dbb9673d5"
+  },
+  "matched-fungal-512/download-receipt.json": {
+    "bytes": 38442,
+    "sha256": "f060f60128de1f99f1c2df58d2ab77e3f6c9d9323c36d6fdb5945a9497099777"
+  },
+  "matched-fungal-512/independent-review.json": {
+    "bytes": 118808,
+    "sha256": "b51cc175384d56ff82a438cfcfaaa872ac221971c40070a60db5cf72a0f2de5a"
+  },
+  "matched-fungal-512/original-report.json": {
+    "bytes": 817403,
+    "sha256": "aec6b0135a1ec613ddbee4ba88f3432ea3a89a21acfe8d46b0ec3f44ef6583aa"
+  },
+  "matched-fungal-8192/download-receipt.json": {
+    "bytes": 39164,
+    "sha256": "4489dbb10afc63dcda47169f61d8c691391495b0eeb5124621044f0926d8d12d"
+  },
+  "matched-fungal-8192/independent-review.json": {
+    "bytes": 119766,
+    "sha256": "a2e6274f9fb937ed85ae1bdb42050a04a5e13b9660cd22625561b5c50bd371aa"
+  },
+  "matched-fungal-8192/original-report.json": {
+    "bytes": 822072,
+    "sha256": "b355a92b39123c15effd00fef7026b116d092bf9150921264b7f325bba76b133"
+  },
+  "matched-monument-512/download-receipt.json": {
+    "bytes": 39116,
+    "sha256": "c1dee0ba64ae97529dd48dbd1b12c456efce2ef2341b4918ca75a6c3ee85b3db"
+  },
+  "matched-monument-512/independent-review.json": {
+    "bytes": 119346,
+    "sha256": "dbed64892df341297992e6a6ef7347d3516ea794ec321490ed6eab2d252055a5"
+  },
+  "matched-monument-512/original-report.json": {
+    "bytes": 803661,
+    "sha256": "8680fce539ba130e0b0e09374da731587f1f7a6ada532b2cd8a0306e4ceb560d"
+  },
+  "matched-rested-cut/download-receipt.json": {
+    "bytes": 47049,
+    "sha256": "a309aff7968a0787dffda958ca71f013dd292d11b687f532502d1eff00bba481"
+  },
+  "matched-rested-cut/independent-review.json": {
+    "bytes": 184298,
+    "sha256": "702703e79fcb7ba65895a72b2c403b736e8242fa896cb3396866e16f925d8acc"
+  },
+  "matched-rested-cut/original-report.json": {
+    "bytes": 972955,
+    "sha256": "5050df08113b22726c660629ec4b131e252b0822fd3db30f7ba4b4e6e2431375"
+  },
+  "msvc/download-receipt.json": {
+    "bytes": 314726,
+    "sha256": "b43b89fa80eeb1064e2438957942bd23e991d8b92f3f596c029a49264761c9c6"
+  },
+  "msvc/independent-exact-review.json": {
+    "bytes": 21622,
+    "sha256": "2415c7e93d42118bb66803f18e1402198de168fe8e8cbe425f0ec418122caf37"
+  },
+  "msvc/independent-native-qualification.json": {
+    "bytes": 36116,
+    "sha256": "c22766afa2f3bcd7b683c42815658b8efa25af1cf2fa796954ec6e9274321620"
+  },
+  "msvc/original-build-native-comparison-report.json": {
+    "bytes": 60549,
+    "sha256": "66ccc11817eda2ecfe9631a469d88a2c70cced6a5e3fbea08c4c6af3f000b197"
+  },
+  "msvc/original-evidence-exact-report.json": {
+    "bytes": 99507,
+    "sha256": "13e4e6e9fd73f5c0dc290af8d3d9fd74129a9212dc7f6f1d910a7c2d07b39d82"
+  },
+  "msvc/original-native-receipt.json": {
+    "bytes": 89520,
+    "sha256": "1a040e7f4ec47df172dfceaedc93ff98e5f61f42696e537f393058575ecc69ac"
+  },
+  "native-comparison/download-receipt.json": {
+    "bytes": 1836,
+    "sha256": "1dd6f13a4ebf6915f32d63f181ce91fe28229d232165b81cc3f3b0c982f75ea0"
+  },
+  "native-comparison/independent-bundle-review.json": {
+    "bytes": 2703,
+    "sha256": "3b3688036f2c0bbbb227f69fb27fc9ed9244b8dcbe6bdfb417a6437d3f19326f"
+  },
+  "native-comparison/original-exact-report.json": {
+    "bytes": 99507,
+    "sha256": "13e4e6e9fd73f5c0dc290af8d3d9fd74129a9212dc7f6f1d910a7c2d07b39d82"
+  },
+  "native-comparison/original-portable-manifest.json": {
+    "bytes": 60118,
+    "sha256": "07b7642d498e480faf6ba6322720a77384afa18fcf115d34b90c7726e871a8d3"
+  },
+  "ordinary/download-receipt.json": {
+    "bytes": 2176,
+    "sha256": "7a5c1acc86cf1c26ba13445a412bc3fd7a14dcf7e7dffd9e57c4676c698613f5"
+  },
+  "ordinary/independent-ordinary-review.json": {
+    "bytes": 96839,
+    "sha256": "b895b6465ddf837ef3f13db86125e609966bf21ed534093f6f62db20f47d8f86"
+  },
+  "ordinary/original-performance.json": {
+    "bytes": 35065,
+    "sha256": "219d9cfa9f2b089bcb3c1407d7637bf7f25f20d4f0a0b730126be15de0448582"
+  },
+  "ordinary/original-runs.jsonl": {
+    "bytes": 1662706,
+    "sha256": "987a682cb9df209a45100f8f98eee77c1e946a5f78d120bda2f4d90c7579328f"
+  },
+  "report-copy-custody.json": {
+    "bytes": 7718,
+    "sha256": "f2e8c4ac2a83b1b4d46b0dac1b69c858bdb9591ddb35d634b1baef08a7dde01c"
+  },
+  "review_final_artifacts.py": {
+    "bytes": 34000,
+    "sha256": "f1f9e45ac6b5a77de7e033b1d4d32337412994f51437b6b1fb9f2bb83fbca2e8"
+  },
+  "summary.json": {
+    "bytes": 956731,
+    "sha256": "2be6c847fe0de19012a4702ab5b3e5a60b202ce3f62fec5ed3611bca5c096124"
+  }
+}
