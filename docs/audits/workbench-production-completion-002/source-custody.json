@@ -1,6 +1,6 @@
 {
   "schema": "workbench-production-002-source-custody-v1",
-  "recorded_at": "2026-12-03T03:28:25.506442+00:00",
+  "recorded_at": "2026-12-03 04:38:00 UTC",
   "disposition": "Draft/HOLD",
   "repository": "https://github.com/techrote/cybersand",
   "working_branch": "integration/workbench-production-completion-002",
@@ -8,7 +8,7 @@
     "name": "main",
     "commit": "7b991938a2b66e3d82e062873eac654eada02282",
     "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
-    "checked_at": "2026-12-03 02:58:53 UTC"
+    "checked_at": "2026-12-03 04:38:00 UTC"
   },
   "initial_cumulative": {
     "commit": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
@@ -18,7 +18,7 @@
   "principal_and_independent_sources": [
     {
       "number": 871,
-      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 A \u2014 verified save integrity",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 A — verified save integrity",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -29,7 +29,7 @@
     },
     {
       "number": 873,
-      "title": "WORKBENCH-MAINTENANCE-CONVERGENCE-001 B \u2014 independent ergonomics, no NetGraph dependency",
+      "title": "WORKBENCH-MAINTENANCE-CONVERGENCE-001 B — independent ergonomics, no NetGraph dependency",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -40,7 +40,7 @@
     },
     {
       "number": 872,
-      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 C \u2014 recoverable creative authoring",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 C — recoverable creative authoring",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -51,7 +51,7 @@
     },
     {
       "number": 874,
-      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 \u2014 cumulative A+B+C qualification",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 — cumulative A+B+C qualification",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -62,7 +62,7 @@
     },
     {
       "number": 848,
-      "title": "SAVE-INTEGRITY-CLOSURE-001 \u2014 verified authored JSON and profile replacement",
+      "title": "SAVE-INTEGRITY-CLOSURE-001 — verified authored JSON and profile replacement",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -73,7 +73,7 @@
     },
     {
       "number": 796,
-      "title": "[Draft/HOLD] WB-ERGONOMICS-NETGRAPH-002 \u2014 Professional Workbench, bounded diagnostics and interaction",
+      "title": "[Draft/HOLD] WB-ERGONOMICS-NETGRAPH-002 — Professional Workbench, bounded diagnostics and interaction",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -108,7 +108,7 @@
   "accepted_maintenance": [
     {
       "number": 821,
-      "title": "[Draft] GARDENING-001 \u2014 incremental repository repairs",
+      "title": "[Draft] GARDENING-001 — incremental repository repairs",
       "state": "closed",
       "draft": false,
       "merged_at": "2026-12-01T22:09:26Z",
@@ -121,7 +121,7 @@
     },
     {
       "number": 822,
-      "title": "[Draft] DEVCRUFT-CLOSURE-001 \u2014 runtime and qualification truth repairs",
+      "title": "[Draft] DEVCRUFT-CLOSURE-001 — runtime and qualification truth repairs",
       "state": "closed",
       "draft": false,
       "merged_at": "2026-12-01T22:08:57Z",
@@ -134,7 +134,7 @@
     },
     {
       "number": 845,
-      "title": "CI-RERUN-ARTIFACT-CUSTODY-001 \u2014 reconstruct exact artifacts through failed-job retries",
+      "title": "CI-RERUN-ARTIFACT-CUSTODY-001 — reconstruct exact artifacts through failed-job retries",
       "state": "closed",
       "draft": false,
       "merged_at": "2026-12-01T23:43:15Z",
@@ -175,7 +175,7 @@
     },
     {
       "number": 863,
-      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 \u2014 selected backend and production-owned mechanics",
+      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 — selected backend and production-owned mechanics",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -188,7 +188,7 @@
     },
     {
       "number": 851,
-      "title": "CYBERSAND \u2014 OBJECTSHARD-M4-ADMISSION-CLOSURE-001: cumulative destructible matter candidate [Draft/HOLD]",
+      "title": "CYBERSAND — OBJECTSHARD-M4-ADMISSION-CLOSURE-001: cumulative destructible matter candidate [Draft/HOLD]",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -201,7 +201,7 @@
     },
     {
       "number": 876,
-      "title": "[Draft/HOLD] MATERIAL-RENAISSANCE-CONVERGENCE-002 \u2014 cumulative ecosystem and production qualification",
+      "title": "[Draft/HOLD] MATERIAL-RENAISSANCE-CONVERGENCE-002 — cumulative ecosystem and production qualification",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -214,7 +214,7 @@
     },
     {
       "number": 816,
-      "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 \u2014 large worlds, hydromechanics and Physics Lab",
+      "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 — large worlds, hydromechanics and Physics Lab",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -227,7 +227,7 @@
     },
     {
       "number": 860,
-      "title": "PIXELTANKS-MECHANOGENESIS-001 \u2014 playable environmental machinery [Draft/HOLD]",
+      "title": "PIXELTANKS-MECHANOGENESIS-001 — playable environmental machinery [Draft/HOLD]",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -240,7 +240,7 @@
     },
     {
       "number": 861,
-      "title": "PIXELFLYERS-AEROGENESIS-002 \u2014 shared atmosphere, cellular flight and progressive destruction [DRAFT/HOLD]",
+      "title": "PIXELFLYERS-AEROGENESIS-002 — shared atmosphere, cellular flight and progressive destruction [DRAFT/HOLD]",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -253,7 +253,7 @@
     },
     {
       "number": 875,
-      "title": "[Draft/HOLD] WEB-DESKTOP-COMPATIBILITY-SCOUT-001 \u2014 source-bound compatibility seams",
+      "title": "[Draft/HOLD] WEB-DESKTOP-COMPATIBILITY-SCOUT-001 — source-bound compatibility seams",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -288,7 +288,17 @@
     "retirement_fixture_and_strict_reader_correction": "d22128df5ee785d6b08e5515467a26228d8b7da1",
     "ordinary_optional_engineering_status": "e6906ce032bd6811b49027d7cfa0c9e167c260fd"
   },
-  "exact_qualified_successor": null,
+  "exact_qualified_successor": {
+    "commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "run": 47023753750,
+    "attempt": 1,
+    "all_three_original_jobs": "passed",
+    "independent_original_archive_replay": "passed",
+    "portable_artifact": 15682949186,
+    "installed_artifact": 15685756288,
+    "original_archive_audit": 47035840630
+  },
   "restrictions": {
     "main_merge": false,
     "ready_promotion": false,
@@ -317,10 +327,12 @@
     "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
     "qualification_run": 47023753750,
     "linux": "passed; original A/B/C reports and logs,117-check retirement and actual ten-frame gallery independently replayed",
-    "windows": "in_progress",
-    "independent_package": "pending",
+    "windows": "passed: original A+B+C,117-check retirement,gallery and actual package assembly",
+    "independent_package": "passed: actual archive, unrelated-directory shipped CMD, all original installed A+B+C,117-check witness,gallery,original receipt/frame checks and independent actual-archive reader replay",
     "qualification_attempt": 1,
-    "note": "Frozen Q5 application; subsequent audit-only commits must explicitly preserve execution-sensitive inputs."
+    "note": "Frozen Q5 application; subsequent audit-only commits must explicitly preserve execution-sensitive inputs.",
+    "all_original_jobs": "success",
+    "engineering_disposition": "READY FOR OWNER REVIEW; ACCEPTABLE FOR PHYSICAL OWNER EVALUATION"
   },
   "independent_successors": [
     {
@@ -328,8 +340,8 @@
       "source_commit": "4239af72e7cbd491e587bed1e407ac63727e4e91",
       "source_tree": "2bee3484bb8f1f71e76b031c2dc45cfadc865657",
       "run": 47025680632,
-      "disposition": "HOLD \u2014 FUNCTIONAL QUALIFICATION",
-      "reason": "Corrected focused Linux/Windows before-after pair47024528355 passed. Original full independent three-job campaign running; its separate gate is not replaced by focused success.",
+      "disposition": "READY FOR OWNER REVIEW",
+      "reason": "All three jobs47025680632 passed; both complete21-case original platform archives independently authenticated and replayed. Cumulative delivery remains separate.",
       "base_pr": 873,
       "historical_attempts": [
         {
@@ -346,8 +358,9 @@
           "result": "92 checks passed; original hosted schedule not reproduced"
         }
       ],
-      "linux": "passed; all21 graphical cases independently replayed",
-      "windows": "in_progress"
+      "linux": "passed",
+      "windows": "passed",
+      "physical_owner_acceptance": false
     },
     {
       "pull_request": 881,
@@ -363,7 +376,7 @@
       "pull_request": 882,
       "source_commit": "8855a059a47f44a8f74b2721f06e65240b4dd6fa",
       "source_tree": "6c8f1ae7e1bd099cdc55bc5d3f65cd31663dcbca",
-      "disposition": "HOLD \u2014 PERFORMANCE QUALIFICATION",
+      "disposition": "HOLD — PERFORMANCE QUALIFICATION",
       "reason": "34 Windows Micro/Laboratory arms completed; all16 primary enabled means within budgets, adverse tails and Laboratory uncertainty remain. Full contemporary1200-second continuous execution independently replayed. No ordinary adoption.",
       "base_pr": 849,
       "matched_run": 47004034640,
@@ -385,7 +398,7 @@
     "lfs_helper_sha256": "974a42f76f79346aeea4e96329b2bca440a313da0371342b4a2e11e06318c64f"
   },
   "original_candidates_recheck": {
-    "checked_at": "2026-12-03T03:09:56.480060+00:00",
+    "checked_at": "2026-12-03 04:16:59 UTC",
     "pull_requests": [
       871,
       873,
@@ -393,7 +406,128 @@
       874
     ],
     "all_recorded_heads_unchanged": true,
-    "all_open_draft_unmerged": true
+    "all_open_draft_unmerged": true,
+    "recheck_started_at": "2026-12-03 04:16:59 UTC",
+    "actual_observations": [
+      {
+        "key": "main",
+        "sha": "7b991938a2b66e3d82e062873eac654eada02282"
+      },
+      {
+        "key": "pr871",
+        "sha": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+        "draft": true,
+        "merged": false,
+        "state": "open"
+      },
+      {
+        "key": "pr872",
+        "sha": "9ff27f77ec79b737e53892b65569188dea961137",
+        "draft": true,
+        "merged": false,
+        "state": "open"
+      },
+      {
+        "key": "pr873",
+        "sha": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+        "draft": true,
+        "merged": false,
+        "state": "open"
+      },
+      {
+        "key": "pr874",
+        "sha": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+        "draft": true,
+        "merged": false,
+        "state": "open"
+      }
+    ]
   },
-  "adjacent_final_recheck": "evidence/adjacent-final-pr-recheck.json"
+  "adjacent_final_recheck": "evidence/adjacent-final-pr-recheck.json",
+  "final_local_executor_interruption": {
+    "scope": "After actual Q5 archive download and2054-file verification; hosted execution continued",
+    "application_or_runtime_mutation": false,
+    "unexecuted_local_followups": "Additional Windows A/B and package source comparisons moved to a separate hosted read-only audit",
+    "completed_alternative": "Read-only hosted audit47035840630 downloaded the actual archives and replayed all source/installed original readers, runtime/source bindings and launcher originals; no interrupted local step was counted."
+  },
+  "audit_publication_scope": {
+    "application_source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "prefix": "docs/audits/workbench-production-completion-002/",
+    "unchanged_input_trees": [
+      "godot",
+      "native",
+      "third_party",
+      "tools",
+      ".github",
+      "docs/operations",
+      "docs/systems",
+      "docs/reference"
+    ],
+    "exact_final_commit_gate": "The PR handover links the separate source-bound documentation/custody result for the delivered audit commit; the packaged application retains its original Q5 source and tree."
+  },
+  "application_delta_from_initial_cumulative": {
+    "base": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+    "head": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "status": "ahead",
+    "commit_count": 35,
+    "changed_path_count": 79,
+    "production_gd": [
+      {
+        "path": "godot/scripts/main.gd",
+        "blob": "b274659abea984908c585c0859674e6a0b80fe47",
+        "additions": 38,
+        "deletions": 0
+      },
+      {
+        "path": "godot/scripts/simulation_worker.gd",
+        "blob": "fc52e0c2f682defa1c31fd078ff6387d95be43da",
+        "additions": 50,
+        "deletions": 4
+      },
+      {
+        "path": "godot/scripts/workbench_engine_lab.gd",
+        "blob": "74adc447f7dc1444ab15b95f7bd411e52d246b5a",
+        "additions": 3,
+        "deletions": 1
+      },
+      {
+        "path": "godot/scripts/workbench_file_transaction.gd",
+        "blob": "aa76b5b9e39365a5b7a8e545e61aefaa634783bc",
+        "additions": 31,
+        "deletions": 1
+      },
+      {
+        "path": "godot/scripts/workbench_paint_editor_controller.gd",
+        "blob": "601743d3336f56c4ec1b8cb2d11dd5ae39f69550",
+        "additions": 8,
+        "deletions": 0
+      },
+      {
+        "path": "godot/scripts/workbench_workspace_layout.gd",
+        "blob": "3004acc154688a76b84de802e2cfd677230e4c09",
+        "additions": 2,
+        "deletions": 0
+      }
+    ],
+    "native_and_third_party_changed_paths": [],
+    "scope": "GitHub exact cumulative-base-to-executed-source comparison. Later audit-only changes are separately bounded."
+  },
+  "prepublication_ref_observation": {
+    "checked_at": "2026-12-03 04:38:00 UTC",
+    "refs": [
+      {
+        "key": "main",
+        "sha": "7b991938a2b66e3d82e062873eac654eada02282"
+      },
+      {
+        "key": "principal",
+        "sha": "d22128df5ee785d6b08e5515467a26228d8b7da1"
+      },
+      {
+        "key": "audit",
+        "sha": "9aebaa3f51319d729e067b81ac3365d134b8ec96"
+      }
+    ]
+  }
 }

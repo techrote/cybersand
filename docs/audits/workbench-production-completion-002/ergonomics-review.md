@@ -20,6 +20,11 @@ The dictionary's repeated registration of `workspace.controls` replaces the same
 entry rather than adding another command. The 59-command diagnostic donor is not
 the inventory of this independent projection.
 
+The complete source-derived labels and exact owner blobs are preserved in
+[`evidence/q5-command-inventory.json`](evidence/q5-command-inventory.json).
+That static inventory records the final overwritten `workspace.controls` label
+and retains generated pan-ID expressions without guessing runtime float formatting.
+
 | Group | Count | Registered scope |
 | --- | ---: | --- |
 | Camera | 22 | Fit World, Fit Selection, previous view, one-shot actor Focus, Free, Follow, fine/discrete zoom; four pan sensitivities; store/recall five bookmarks |
@@ -50,12 +55,20 @@ visual reference only and does not enable snapping or change native-cell picking
 
 ## Corrected Commands-to-menu interaction
 
-Specialist corrective commit `81c8430b279a3775482fef13cd66826eba2a97af`
+The original local specialist correction `81c8430b279a3775482fef13cd66826eba2a97af`
 connects the Workspace PopupMenu's `about_to_popup` signal to the existing
 `_sync_preference_menu` method. Reading shared state when the menu opens keeps its
 checkmarks truthful without adding periodic work, changing camera settings or
 forcing a preference save. No `main.gd`, native ownership, session transition or
 permission interface changes are part of this correction.
+
+The published cumulative adoption is
+[`b5d823707b3e4c93a9bb003d155bbf42aa93b9ff`](https://github.com/techrote/cybersand/commit/b5d823707b3e4c93a9bb003d155bbf42aa93b9ff).
+The initial independent menu successor was prepared locally as
+`391caa4917f44678a9e79386528e04387e6d7e71` and published as
+`da13045e3519c9178bd121c00a998f33a5c6c89b`, with identical tree
+`ff251bc8579b6c26b9234ac80b2f6651b05ff301`. These identities remain separate
+from the subsequent repaired successor and its fresh qualification.
 
 The existing Commands fixture gained 32 assertions through real production
 viewport routes. It opens Ctrl+K, types a query, presses Enter, then clicks the
@@ -135,19 +148,36 @@ case to 139 without removing any original assertion.
 
 Original Windows captures of the normal, Creative and 960-pixel Architecture
 layouts were inspected during intake. They are historical application output.
-The final-source gallery must be obtained from the final cumulative campaign;
-these images are not relabeled as successor screenshots.
+The final Q5 campaign separately produced actual source and installed galleries,
+which were reviewed against their own source-bound receipts. Historical images
+remain historical; see the final evaluator and creative workflow records.
 
 ## Admission and owner limits
 
 **Independent original ergonomics: READY FOR OWNER REVIEW** on the actual #873
 Linux/Windows graphical evidence. Its admission remains independent of NetGraph.
 The menu correction and subsequent response-retirement repair are separately
-consumable. Their selected independent successor is
-`4239af72e7cbd491e587bed1e407ac63727e4e91`, tree
-`2bee3484bb8f1f71e76b031c2dc45cfadc865657`. Its original three-job, 21-case
-qualification remains a distinct admission gate; neither a focused actor pass
-nor a cumulative pass substitutes for it. The original #873 branch is unchanged.
+consumable. **Independent corrected ergonomics: READY FOR OWNER REVIEW** on the
+complete successor campaign and independently replayed original artifacts.
+Its exact source is `4239af72e7cbd491e587bed1e407ac63727e4e91`, tree
+`2bee3484bb8f1f71e76b031c2dc45cfadc865657`. Its original three-job campaign
+[47025680632](https://github.com/techrote/cybersand/actions/runs/47025680632)
+passed admission and both complete graphical populations. Each original archive
+was independently downloaded, authenticated and replayed against that source,
+the actual pinned engine and all 119 retained native/Rapier inputs.
+
+| Full successor original replay | Graphical cases | Executed assertions | Declared payloads | Commands assertions | Actor assertions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Linux | 21 | 4,057 | 78 | 139 | 92, no failures |
+| Windows | 21 | 4,060 | 78 | 139 | 92, no failures |
+
+Both complete original readers verify all case summaries, source/log hashes,
+graphical arguments and distinct-process canvas/preferences recovery. These
+assertion totals are actual observations; the 21-case population is identical.
+[Correction PR #883](https://github.com/techrote/cybersand/pull/883) remains
+Draft/HOLD pending owner admission and physical acceptance. The original #873
+branch is unchanged. This independent source disposition does not qualify the
+cumulative portable evaluator.
 
 Physical Windows 11 acceptance remains outstanding for the owner's 1920×1080
 display, display scaling, actual keyboard/mouse focus, readable contrast and
@@ -216,30 +246,76 @@ consumed and that consumption adds no material write, native/mechanical tick or
 pose change. Local pinned-engine execution produced the exact registered
 23-check/two-failure predecessor and a clean 117/0 corrected cumulative result,
 both with natural completion and no leaked-object/RID diagnostics. The identical
-corrected fixture and unchanged before/after production sources are being
-qualified on both hosted platforms in
+corrected fixture and unchanged before/after production sources passed on both
+hosted platforms in
 [paired epoch 2, 47024528355](https://github.com/techrote/cybersand/actions/runs/47024528355).
+Both platforms produced the exact 23-check/two-failure predecessor and clean
+117/0 successor, with natural completion and no leaked-object/RID diagnostics.
+Both original graphical actor arms passed all 92 assertions and six phases.
+The independently authenticated original readers, all 48 input comparisons and
+the preserved failed first attempt are recorded in
+[`response-retirement-paired-qualification.md`](response-retirement-paired-qualification.md).
 
 The new fixture controls a reachable ordering with an exclusive unstarted
 worker. It does not claim to reproduce the original hosted thread schedule.
 The original threaded actor population and independent full ergonomics campaign
-remain required. The current cumulative Q5 source also executes the additive
-117-check witness separately from the original populations and repeats it in
-the extracted evaluator.
+were separately satisfied by the completed #883 campaign above. Q5's additive
+117-check witness remains separate from the original cumulative populations.
+The independent installed gate was subsequently satisfied by Q5's complete
+original populations and additive replay. It retains its own artifact and source
+identity; #883 qualification is not substituted for that execution.
 
 ## Fresh cumulative ergonomics replay
 
 Q2 at `3f32af22` passed complete original replay on both platforms: 21 displayed
-cases, all 80 recorded payloads and 141 Commands assertions. Q4 Linux at
-`368a9243` also passed those complete original readers, including exact current
-runtime bytes, all declared case-source and process hashes, canvas reopen and
-preference restart. Q4's later additive-fixture failure remains a cumulative
-failure. The two extra Commands checks in the cumulative population retain the
-actual open-palette framebuffer; the independent menu successor retains its
-139-check case. Neither population drops an original assertion.
+cases, all 80 recorded payloads and 141 Commands assertions. Q3 Windows at
+`5bff73ff` and both Q4 platforms at `368a9243` also passed those complete
+original readers using the actual engine and retained runtime bytes, including
+source/log hashes, canvas reopening and preference restart. Q3's later package
+failure and Q4's later additive-fixture failure remain cumulative failures.
 
-[`evidence/ab-replay-ledger.json`](evidence/ab-replay-ledger.json) records exact
-source/platform/artifact identities, fresh replay scope and the pending final
-gates. The final cumulative source is Q5 `d22128df`; its Linux, Windows and
-independent extracted-package results must be read from the final cumulative
-register, not inferred from earlier passing source populations.
+Q5 Linux at the final `d22128df` source independently passed the complete
+21-case/80-payload/141-Commands original replay and its separate 117-check
+retirement witness. The final Windows source and actual independently extracted
+Windows package also passed their complete original populations and the separate
+117-check gate. The subsequent read-only
+[audit 47035840630](https://github.com/techrote/cybersand/actions/runs/47035840630)
+downloaded and authenticated the exact original source, evaluator and installed
+archives, then reran the unchanged source/package readers in separate Python
+processes against the actual packaged runtime and engine bytes. It launched no
+engine and did not replace any original application execution.
+
+| Final original Windows replay | Cases | Executed assertions | Payloads | Commands assertions | Separate retirement witness |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Exact Q5 source | 21 | 4,059 | 80 | 141 | 117, no failures |
+| Independently extracted Q5 package | 21 | 4,059 | 80 | 141 | 117, no failures |
+
+The source B receipt SHA-256 is
+`3d3380fdb578a897647e6990ecdf73d45821785f526f3b4c3937ea178829688b`;
+the installed B receipt is
+`d1125f310f68c1c4291c2248bcd6d3dfca286c8df97fe824c6eeb3d3472e321f`.
+The same audit verified the actual 2,054-file package inventory, 443 committed
+source files, all 119 native/Rapier inputs and the original shipped-CMD records.
+The launcher completed naturally from an unrelated directory containing spaces
+and recorded both Workbench readiness and normal teardown. Its original Windows
+execution and the later read-only receipt interpretation remain different scopes.
+
+**Cumulative ordinary Workbench ergonomics: READY FOR OWNER REVIEW.** The actual
+portable application is **ACCEPTABLE FOR PHYSICAL OWNER EVALUATION**. This is a
+hosted functional result; owner display scaling, physical input, artistic
+preference and target-machine performance remain owner acceptance requirements.
+The audit's four earlier zero-job workflow-validation failures are preserved in
+the ledger; correcting when runner-dependent paths are initialized changed no
+application source, artifact identity, reader or functional requirement.
+
+The two extra Commands checks in the cumulative population preserve the actual
+open-palette framebuffer. Independent #883 retains its 139-check case. Neither
+population removes an original assertion, and the 54-command inventory is a
+different count from either assertion total.
+
+[`evidence/ab-replay-ledger.json`](evidence/ab-replay-ledger.json) preserves exact
+source, platform, artifact and replay scopes. Its reconstruction from the
+published audit base and authenticated original results does not claim to
+recreate the bytes of an unpublished local documentation commit. The exact
+application remains Q5 `d22128df`; cumulative Windows source and independent
+installed execution are complete, while physical owner acceptance remains open.

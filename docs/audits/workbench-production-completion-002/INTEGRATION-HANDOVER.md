@@ -1,7 +1,8 @@
 # Workbench production 002 integration handover
 
-Historical engineering handover. **Draft/HOLD — final functional qualification running**
-is the current cumulative disposition. No mainline merge, Ready promotion, shared
+Engineering handover. **READY FOR OWNER REVIEW / ACCEPTABLE FOR PHYSICAL OWNER
+EVALUATION** is the cumulative engineering disposition. The PR remains Draft/HOLD
+pending the owner's explicit decision. No mainline merge, Ready promotion, shared
 runtime publication or physical owner acceptance is authorized by this record.
 
 ## Source and implemented corrections
@@ -18,8 +19,9 @@ The cumulative working branch is
 `7b991938a2b66e3d82e062873eac654eada02282`. It does not reconstruct the original
 donor projections or absorb unrelated production programmes. Exact PR heads,
 accepted maintenance and application checkpoints are in
-[source-custody.json](source-custody.json); the final qualified successor is
-deliberately unset until its own campaign is authenticated.
+[source-custody.json](source-custody.json); the exact qualified and packaged application remains Q5. All three original
+source/installed jobs and the independent actual-archive original-reader review
+passed; their source identities stay separate from later audit-only commits.
 
 | Change | Reason and scope |
 | --- | --- |
@@ -85,7 +87,11 @@ exactly two registered failures, repair 117/0, clean natural completion, and
 original threaded actor 92/0 before and after on both platforms. Original
 artifacts and unchanged result readers were independently replayed. This
 constructs a reachable defect; the precise earlier hosted actor schedule is not
-claimed to be reproduced. Full independent B qualification remains separate.
+claimed to be reproduced. The full independent B successor then passed all three jobs in 47025680632 at
+`4239af72e7cbd491e587bed1e407ac63727e4e91`. Both original archives were
+authenticated and replayed with 21 cases each, 4,057 Linux / 4,060 Windows
+executed assertions, 139 Commands assertions and 92 actor assertions. This
+completed successor evidence remains separate from the controlled witness.
 
 The [qualification ledger](cumulative-qualification.json),
 [retirement audit](response-retirement-qualification.md) and
@@ -98,7 +104,7 @@ The implemented workflow is
 [workbench-production-completion-002.yml](../../../.github/workflows/workbench-production-completion-002.yml).
 It preserves the fixed A/B/C populations through three source/package scopes.
 
-| Scope | Required execution and evidence |
+| Scope | Executed scope, passed in Q5 |
 | --- | --- |
 | Linux source | Authenticated engine/runtime inputs; original accepted-main save control; full persistence population, 21 graphical ergonomics cases and 32 headless plus 11 displayed creative cases under the retained software display |
 | Windows source/package | Original platform-specific persistence faults and nine ordinary regressions; 21 graphical ergonomics cases; 32 headless and 11 displayed creative cases; pristine exact-source packaging with replay of original proofs |
@@ -111,9 +117,16 @@ disposition. A rerun may resolve a gate but does not erase the previous failure.
 
 Final package custody needs the producing source commit/tree, run/attempt,
 artifact ID and download URL, inner archive SHA-256 and byte count, manifest
-SHA-256 and immutable-file count. Those fields are initially pending in
-[owner-evaluator.md](owner-evaluator.md). A filename, local unit-test pass or
-predecessor archive is not evidence of the actual produced evaluator.
+SHA-256 and immutable-file count. The actual Q5 producer artifact is **15682949186** in run **47023753750**, attempt 1.
+Its inner ZIP is **99,362,347 bytes**, SHA-256
+`691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e`;
+the manifest SHA-256 is
+`c0370a1f4123e8b7eb67f4bf7ced9ecceb9b3a338b71007d1353c27177666ab8`.
+Actual independent download and all **2,054 immutable-file** checks passed.
+The hosted fresh spaced-directory extraction and unrelated-directory CMD step
+passed; complete installed execution, additive 117-check witness, original
+receipt/frame replay and immutable package checks passed. Exact receipts and final
+download are in [owner-evaluator.md](owner-evaluator.md).
 
 Runtime reuse remains conditional on complete unchanged build inputs and exact
 materialized payload/pointer comparison. [Runtime custody](runtime-custody.json)
@@ -178,3 +191,33 @@ are demonstrated by applicable matched execution and valid continuous-use
 coverage. It does not delay independently qualified ordinary Workbench changes.
 All source remains Draft/HOLD until the owner makes an explicit admission
 decision; no physical acceptance is inferred from hosted success.
+
+## Completed independent archive and final audit review
+
+The separate [original-archive audit 47035840630](https://github.com/techrote/cybersand/actions/runs/47035840630)
+passed at dispatcher `f6f4de840f37fb971fd9ab13e0c915ba324aeb02`.
+It independently downloaded and authenticated the actual Windows source,
+producer and installed evidence archives. Separate Python processes reran the
+unchanged original source/installed readers: persistence 10 authored rows,
+153 helper checks, 12 profile rows and nine regressions; ergonomics 21 cases,
+4,059 executed assertions, 80 payloads and 141 Commands assertions; creative
+32 headless/4,505 and 11 displayed/1,834; additive retirement 117/0. The audit
+started no engine. Actual Windows execution remains in Q5.
+
+Package custody verifies all 2,054 immutable files, 443 committed source files,
+119 native/Rapier build inputs, retained pointers and six static PE files. The
+original CMD launched from an unrelated spaced directory, reached native
+readiness, exited naturally with code zero and completed teardown. Hosted first
+readiness was 35.572136 seconds and total smoke duration 40.736842 seconds; these
+first-launch observations do not estimate steady-state or physical owner latency.
+The [package review](evidence/q5-package-source-runtime-review.json) preserves
+the actual launcher/transfer originals and recorded redistribution provenance.
+
+Four earlier audit preparation/activation pushes were rejected before any job
+executed because runner temporary paths were initialized in an unavailable
+job-level context. The successful correction moves those same paths into the
+first allocated-runner step. These zero-job attempts remain in the qualification
+ledger; no application, original acceptance requirement or artifact identity
+changed. The final delivered audit commit receives its own exact-input and
+documentation validation, linked in the PR handover. Its application and runtime
+inputs must remain identical to Q5.

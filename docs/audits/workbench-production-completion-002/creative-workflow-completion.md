@@ -47,17 +47,26 @@ was produced. The separately executed exact-Q2 assembly rehearsal ran on Linux
 with actual Windows source proofs and authenticated Windows payloads; it is
 explicitly not Windows application or final evaluator qualification.
 
-The cumulative [Q3 Linux campaign](https://github.com/techrote/cybersand/actions/runs/47010605505/job/143927161165)
-passed source `5bff73ff22318170ed078b6e71b5e9affa8cbd96`, tree
-`6770e483bc8b65ff565d7bf6ebbcc07c30fafed6`. Independent original-reader replay passed
-32 headless cases / 4,505 checks and 11 displayed cases / 1,834 checks, including
-the completed context-feedback correction. Q3 Windows subsequently completed the
-full original A+B+C source step successfully, then failed at the same three-path
-LFS source-clean packaging gate; no archive was produced and extraction was
-skipped. The [fresh remote Windows job observation](evidence/q3-windows-source-packaging-observation.json)
-binds its original job log and artifact metadata. Independent ZIP replay of that
-new Windows artifact was unavailable after executor loss. Final successor archive
-delivery and extracted execution remain separate gates.
+The cumulative [Q3 campaign](https://github.com/techrote/cybersand/actions/runs/47010605505)
+passed complete Linux and Windows A+B+C source populations on
+`5bff73ff22318170ed078b6e71b5e9affa8cbd96`, tree
+`6770e483bc8b65ff565d7bf6ebbcc07c30fafed6`. The Windows package preparation then
+failed the same three-path LFS source-clean gate; extraction was skipped and no
+hosted archive was produced. After the executor was restored, fresh independent
+[Windows original-reader replay](evidence/core-q3-windows-creative-replay.json)
+passed all 32 headless cases / 4,505 checks and 11 displayed cases / 1,834 checks.
+The earlier environment limitation no longer applies to that source replay.
+
+The [Q4 campaign](https://github.com/techrote/cybersand/actions/runs/47021301269)
+also passed both complete original source populations, including the same C
+totals. Independent [Linux](evidence/q4-linux-creative-replay.json) and
+[Windows](evidence/q4-windows-creative-replay.json) replay preserved those passes.
+Its later additional retirement fixture failed with 102 checks / 18 failures and
+real cleanup diagnostics. Those failures were retained, packaging was not reached
+and no Q4 archive exists. The corrected additional fixture in Q5 preserves the
+original assertions, adds two stop-only cancellation assertions and checks actual
+RID state without advancing a legacy publication counter; application repair bytes
+are unchanged between those Q4/Q5 fixture versions.
 
 [Recovered executed receipts and their provenance](creative-delivery-recovery.md)
 preserve exact sources, original Actions artifacts, package identities and the
@@ -65,6 +74,93 @@ scope of the Linux-only rehearsal. These audit receipts were reconstructed from
 retained executed-evidence records after executor loss; they do not claim exact
 recovery of the lost local file bytes or a new post-outage execution. All PRs
 remain Draft pending owner approval; physical acceptance is not claimed.
+
+## Final ordinary Workbench source and archive
+
+[Q5](https://github.com/techrote/cybersand/actions/runs/47023753750) binds frozen
+source `d22128df5ee785d6b08e5515467a26228d8b7da1`, tree
+`589eb82b62f8311a7cb20312a06f3c73a5f9b517`. Both Linux and Windows source jobs passed
+the complete original A+B+C populations, the strict 117-check retirement witness
+and the actual ten-frame gallery. C retained **32 headless cases / 4,505 checks**
+and **11 displayed cases / 1,834 checks** on each platform. All 54 native authority
+checks passed, with zero model requests in that fixture.
+
+The [Linux original-reader and gallery replay](evidence/q5-linux-creative-gallery-replay.json)
+reparsed every original C log, rehashed declared artifacts, validated the
+headless/displayed native cross-proof and reproduced the hosted HTML/JSON gallery
+byte for byte. Independent Windows source replay also completed before the next
+executor interruption. Its source summary hashes are
+`de20ec0423eb6e6a4ecb647cde303c92a9c517142a16c75a3471bd50189d97a0`
+(headless) and
+`052881a53e19e2c5ffa51b6212076e0aa0138fd08842947140307fd1bda42cdf`
+(displayed).
+
+The subsequent [read-only original-artifact audit](https://github.com/techrote/cybersand/actions/runs/47035840630)
+passed at audit source `f6f4de840f37fb971fd9ab13e0c915ba324aeb02`, separately from
+the frozen application source. It authenticated the actual Windows source and
+installed artifacts and invoked unchanged Q5 readers in separate source/package
+processes. All four original lanes passed in each scope, including all 32 / 4,505
+headless and 11 / 1,834 displayed C checks, native catalogue cross-proofs, and the
+117-check retirement witness with normal cleanup. No Godot process ran in this
+audit. The full source replay receipt is 3,283 bytes, SHA-256
+`cf420a909febf0031465fca5116d33b16904c04bff191d41d5d7dcc365e442f5`;
+the installed replay receipt is 3,298 bytes, SHA-256
+`011d3ff3e06f1e286bea8870e888bbe3697240b105660ed51859b16c963ce4c6`.
+
+[Audit artifact 15686305597](https://github.com/techrote/cybersand/actions/runs/47035840630/artifacts/15686305597)
+is 6,682,248 bytes, SHA-256
+`42e7217494fcb34e85a9d7eac43a50bff63837980483407ae7083f1550697cae`.
+The [actual-package review](evidence/q5-package-source-runtime-review.json) binds
+all 2,054 immutable files, 443 committed source files, 119 native/Rapier input
+comparisons and two committed runtime pointers. It also replays the original
+Windows CMD receipt: natural exit zero, no timeout within the original 240-second
+bound, a caller directory containing spaces outside the fresh spaced installation,
+and ordinary readiness followed by completed teardown. The producer and consumer
+attempts remain separately recorded. This is reinspection of the actual Windows
+execution and its archive, not a new Windows application run.
+
+All ten actual [Windows source frames](evidence/q5-windows-source-gallery-review.json)
+were directly inspected from the original completed job log. They show ordinary
+editing and camera controls, the actual command popup, both workspace sizes,
+restored text scaling, finite Art review, the notebook, verified arcology feedback
+and completed multipart Architecture. They establish displayed appearance only;
+native outcomes come from the accompanying original readbacks.
+
+The actual [compact cumulative archive](https://github.com/techrote/cybersand/actions/runs/47023753750/artifacts/15682949186)
+is 99,362,347 bytes inside its Actions transport ZIP. Its inner SHA-256 is
+`691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e`;
+the manifest SHA-256 is
+`c0370a1f4123e8b7eb67f4bf7ced9ecceb9b3a338b71007d1353c27177666ab8`,
+covering 2,054 immutable files. The [completed independent download record](evidence/q5-independent-download-receipt.json)
+binds its fresh spaced extraction, complete inventory and shipped verifier exit
+zero from an unrelated spaced directory without Git. This Linux-hosted reader
+execution does not substitute for the actual Windows launcher.
+
+Independent Windows job `143992634486` completed successfully, including the actual
+shipped CMD, every installed A+B+C population, the strict 117-check additive
+witness, all 2,054 immutable payload checks after execution and the actual
+ten-frame gallery. The [installed original creative and gallery review](evidence/q5-installed-creative-gallery-review.json)
+binds 32 headless cases / 4,505 checks and 11 displayed cases / 1,834 checks to
+source kind `extracted-package` and the actual manifest above. Its summary hashes
+are `03ac632f6fd4bae9041b34aac26afd8a092ee3fbdf26604f7cc60843139ad7aa`
+and `f5d2dda6d44900fc649cfdd73591f779d6a564ef26b6f06d3f676c307a2bb116`.
+The installed displayed native catalogue came from that same installed headless
+population, and the original cross-proof remained intact.
+
+The complete installed evidence is
+[artifact 15685756288](https://github.com/techrote/cybersand/actions/runs/47023753750/artifacts/15685756288),
+37,032,685 bytes, SHA-256
+`c5c2e8acac2a1f81cc3c46afc9e9040d1b860f95377f4c65dab071b263fbae4b`.
+All ten original installed PNGs were directly inspected, including material and
+camera affordances, Ctrl+K, 130% reopened text, finite review, notebook reuse,
+verified arcology and completed Architecture. The gallery contains 1,112,395
+original PNG bytes. No generated imagery or static-frame inference of native
+success is used.
+
+The cumulative application is **READY FOR OWNER REVIEW** and its archive is
+**ACCEPTABLE FOR PHYSICAL OWNER EVALUATION**. All PRs remain Draft/HOLD pending
+explicit owner approval and applicable physical acceptance; this record grants
+no merge, Ready promotion, runtime publication or model-request permission.
 
 ## Completed context feedback correction
 
@@ -102,8 +198,11 @@ retains its verified 4,071-cell construction result. The 1,449 count describes t
 final protected-passage context readback. The frame SHA-256 is
 `b4c2bdad36808a3bd9853b1fc091c22201a38341cafc856b82b80600eef9b129`
 in [artifact 15675982722](https://github.com/techrote/cybersand/actions/runs/47010605505/artifacts/15675982722).
-Final cumulative Windows and independently extracted package qualification remain
-separate requirements.
+Q5 Windows source subsequently passed the same authority and displayed creative
+population; its actual completed arcology frame shows the corrected feedback.
+Q5 independent installed qualification subsequently passed the same authority and
+creative populations; its actual arcology frame shows the same corrected message
+while the separate native receipt still records 4,071 changed cells.
 
 ## Original extraction failure
 
@@ -169,6 +268,32 @@ changes of 2,184 / 1,247 / 640 cells and final hash
 `896a66d1bca2c4216504358d01aa80fe88734858ec0bb137a59dfda13021f91e`.
 This is scripted offline-native evidence, not owner artistic preference.
 
+## Retained offline creative specimens
+
+The original qualification population remains intact. The final Q5 source
+populations on both platforms and the independent installed Windows population
+retained these native outcomes:
+
+| Specimen | Actual native result retained | Approval and history scope |
+| --- | --- | --- |
+| Relay Nine | 3,840 changed/read-back cells with identical material hash in Rapid, Guided and Structured | Three verified stages per mode; each mode independently completed three Undo and three Redo operations |
+| Terraced arcology | Changes of 2,184 / 1,247 / 640 cells, 4,071 total, with three verified native receipts | Guided finite plan; protected-region and later source-drift checks remain |
+| Pier and bearing gallery | Changes of 624 / 928 / 934 cells | Three individually approved Architecture stages |
+| Twin-pier crossing | Changes of 624 / 624 / 928 / 928 / 1,877 cells | Five individually approved Architecture stages |
+| Installed-part continuation | 838 changed cells with retained native result hash | Fresh target inspection and one separate stage approval |
+
+Architecture still requires approval for each stage. Its successful static native
+contacts do not establish structural strength or actor traversal. Art's reviewed
+remaining plan remains immutable, session-bound and limited to 120 seconds, with
+fresh native admission/readback between stages. The geometry notebook retains its
+24-entry / 2 MiB bounds; reuse restores geometry and authored text without old
+external-disclosure or native-construction permission.
+
+The comparison counts actual shipped widget signal activations after common
+setup. It does not measure human click minima, input latency or artistic quality.
+Registered transport fixtures use deterministic local loopback mocks; no paid or
+live external inference was initiated.
+
 ## Compact cumulative evaluator implementation
 
 `tools/package_workbench_production_002.py` extends the retained creative packager.
@@ -195,8 +320,8 @@ fixtures are not executable Windows or native qualification.
 The initial local creative Python verifier suite passed **28 tests** and the
 initial cumulative package/harness suite passed **8 tests**. Later focused host
 fixtures also cover Windows path normalization and actual assembled guide-link
-resolution. Fresh final-source
-Windows source and downloaded-package execution remain separate gates recorded
-by the principal integration campaign. The [owner guide](../../operations/workbench-production-002-evaluation.md)
+resolution. Both final-source platforms, actual archive production, the shipped
+Windows CMD and every original installed population have passed, as recorded
+above and in the [owner evaluator record](owner-evaluator.md). The [owner guide](../../operations/workbench-production-002-evaluation.md)
 provides camera, preferences, Save/Reopen, offline Art, multipart Architecture and
 recovery routes without paid inference.

@@ -92,7 +92,7 @@ display scaling, human input feel or artistic preference.
 
 Accepted main was rechecked as
 `7b991938a2b66e3d82e062873eac654eada02282`
-before Q4 preparation. Session reliability #879 is now frozen at
+before Q4 preparation. At that review checkpoint, session reliability #879 was frozen at
 `2d12b471d28ef473c22a791f070fa128dd3f0316`.
 Compared with the previously reviewed `abed743f898a41c9c7c912efae9bb38010bf3ffe`,
 its eleven commits change two application files: the shared Instance picker

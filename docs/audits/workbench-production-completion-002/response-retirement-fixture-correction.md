@@ -55,6 +55,8 @@ Earlier failures were already rejected by their accompanying ERROR/RID/resource
 diagnostics; this closes the narrower standalone-warning case. Negative reader
 tests preserve strict process, footer, observation and cleanup requirements.
 
-The next paired campaign must execute this identical corrected fixture on both
-frozen production arms. The full cumulative and independent B campaigns retain
-their original populations, source identities, time limits and failure history.
+The subsequent [paired campaign](response-retirement-paired-qualification.md)
+executed this identical corrected fixture on both frozen production arms and
+passed on Linux and Windows. The full cumulative and independent B campaigns
+retain their original populations, source identities, time limits and failure
+history; their actual outcomes are recorded in [the final ledger](cumulative-qualification.json).

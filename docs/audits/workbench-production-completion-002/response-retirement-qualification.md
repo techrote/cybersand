@@ -1,6 +1,7 @@
 # Native response retirement and application recovery
 
-**Draft/HOLD pending the exact corrective source's hosted results.** This is an
+**Draft/HOLD pending owner admission.** The completed paired hosted results are
+recorded below; whole-application outcomes have their own ledger. This is an
 application-layer repair. Native inputs and runtime pointers remain unchanged.
 
 ## Original failure and causal limit
@@ -108,4 +109,7 @@ passed both platforms with the exact registered negative control and repaired
 117-check result. The [paired qualification](response-retirement-paired-qualification.md)
 retains both failed first-attempt archives, both successful successor archives,
 original graphical actor outcomes and independent original-reader replay.
-Full independent B and cumulative installed qualification remain separate.
+Full independent B subsequently passed all three jobs in [47025680632](https://github.com/techrote/cybersand/actions/runs/47025680632)
+at `4239af72e7cbd491e587bed1e407ac63727e4e91`, with both original platform
+archives independently replayed. Cumulative source and installed qualification
+remain separately bound in [the final ledger](cumulative-qualification.json).

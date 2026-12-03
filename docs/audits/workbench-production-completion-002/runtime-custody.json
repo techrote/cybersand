@@ -1,7 +1,7 @@
 {
   "schema": "workbench-production-002-runtime-custody-v1",
   "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
-  "scope": "Exact normalized source inputs and committed pointers; local payload execution is Linux only until hosted qualification.",
+  "scope": "Complete unchanged native and Rapier source inputs and committed pointers; Linux and Windows Q5 source and actual independent Windows installation passed. Actual produced archive is independently authenticated. Supplemental package source/runtime review is separately recorded.",
   "native_source_changed": false,
   "shared_runtime_published": false,
   "runtimes": [
@@ -119,5 +119,76 @@
     "sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d",
     "bytes": 3283968,
     "shared_runtime_published": false
+  },
+  "hosted_source_qualification": {
+    "run": 47023753750,
+    "attempt": 1,
+    "linux_job": 143971535996,
+    "windows_job": 143971536376,
+    "both_passed": true,
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+  },
+  "actual_windows_package": {
+    "artifact_id": 15682949186,
+    "archive_sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e",
+    "archive_bytes": 99362347,
+    "manifest_sha256": "c0370a1f4123e8b7eb67f4bf7ced9ecceb9b3a338b71007d1353c27177666ab8",
+    "immutable_file_count": 2054,
+    "independent_inventory": "passed",
+    "download_receipt": "evidence/q5-independent-download-receipt.json",
+    "producer_input_reuse_observation": "evidence/q5-packaging-input-reuse-observation.json",
+    "installed_execution": "passed: original Q5 independent Windows job143992634486",
+    "supplemental_custody_review": {
+      "run": 47035840630,
+      "job": 144011673152,
+      "artifact": 15686305597,
+      "status": "passed",
+      "receipt": "evidence/q5-package-source-runtime-review.json",
+      "source_files": 443,
+      "immutable_files": 2054,
+      "engine_processes_started": 0,
+      "scope": "Actual package byte/source/runtime/provenance custody and static PE inspection; original A/B/C acceptance is replayed separately by the unchanged Q5 readers.",
+      "full_report": {
+        "bytes": 550100,
+        "path": "package-original-custody.json",
+        "sha256": "b6d236ee2f9599f18e82ce68dcbfbce12e3ee3430eee086a4a7b975e4b86cb2b"
+      }
+    },
+    "visual_c_runtime": {
+      "files": [
+        {
+          "bytes": 39644,
+          "path": "Microsoft-Visual-C-Runtime-LICENSE.docx",
+          "sha256": "f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1"
+        },
+        {
+          "bytes": 63513,
+          "path": "Microsoft-Visual-Studio-2022-LICENSE.docx",
+          "sha256": "9c0cd52b20db9d081854c75bd1b50c75514b8f8cb09c8cad15e89d90b97b5bf3"
+        },
+        {
+          "bytes": 124544,
+          "path": "vcruntime140.dll",
+          "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+        }
+      ],
+      "provenance_sha256": "b69c6a8d3c79e525e2920d9e7b675601dbcabc72fdc29e29a8cf27b3fb6f0a90",
+      "scope": "Rehashed actual package bytes and authenticated producer-recorded Windows staging observations. This Linux reader does not re-execute Authenticode verification or decide licence rights."
+    },
+    "actual_shipped_cmd": {
+      "source_job": 143992634486,
+      "source_run": 47023753750,
+      "exit_code": 0,
+      "timed_out": false,
+      "working_directory_outside_package": true,
+      "package_directory": "D:\\a\\_temp\\Independent Workflow Installation\\CyberSand-Workbench-Production-002-Windows",
+      "caller_directory": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand external launcher d9tnm7y3",
+      "native_readiness_usec": 35572136,
+      "teardown_completed": true,
+      "duration_usec": 40736842,
+      "automatic_requests": false,
+      "interpretation": "Adjacent main-loop gaps include Workbench rendering and native activity. This is diagnostic evidence, not proof of physical playability or a fixed no-server freeze."
+    }
   }
 }

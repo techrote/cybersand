@@ -57,8 +57,11 @@ the reported replacement refusal.
 ## Adopted correction and preservation
 
 [Commit a577739b](https://github.com/techrote/cybersand/commit/a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516)
-was adopted verbatim with `git cherry-pick -x` as cumulative commit
-`fb4c7e5bd7c029e66dc6fabc899081a4c04c4e3f`. It retries only the native atomic-move
+was adopted verbatim with `git cherry-pick -x` as the original local cumulative
+commit `fb4c7e5bd7c029e66dc6fabc899081a4c04c4e3f`. Its published cumulative
+equivalent is [`1e9d7f89ad38174ae9ac5db85e6ca43bdf824163`](https://github.com/techrote/cybersand/commit/1e9d7f89ad38174ae9ac5db85e6ca43bdf824163).
+The local/published mapping is retained in [`source-custody.json`](source-custody.json).
+The correction retries only the native atomic-move
 refusal strings for Windows errors 5, 32 and 33. Four delays of 5, 10, 20 and
 40 milliseconds permit at most five attempts and 75 milliseconds of scheduled
 retry delay. This bounds the additional wait; it is not a bound on complete
@@ -130,16 +133,50 @@ extracted cumulative evaluator.
 | --- | --- | --- | --- |
 | [Q2, 47002546392](https://github.com/techrote/cybersand/actions/runs/47002546392), `3f32af22` | Linux | 13 / 162 / 16 / 9 | Passed; complete original replay passed |
 | Same Q2 source | Windows | 10 / 153 / 12 / 9 | Passed; complete original replay passed |
-| [Q3, 47010605505](https://github.com/techrote/cybersand/actions/runs/47010605505), `5bff73ff` | Linux and Windows | Retained source populations | Both source jobs completed their A+B+C step; later Windows packaging failed. Original A+B replay is tracked separately in the ledger. |
+| [Q3, 47010605505](https://github.com/techrote/cybersand/actions/runs/47010605505), `5bff73ff` | Windows | 10 / 153 / 12 / 9 | Passed; complete original replay passed with authenticated GUI/console and retained runtime bytes. Later packaging failed. |
+| Same Q3 source | Linux | Retained source population | The original A+B+C step passed; its original replay scope remains separately recorded. |
 | [Q4, 47021301269](https://github.com/techrote/cybersand/actions/runs/47021301269), `368a9243` | Linux | 13 / 162 / 16 / 9 | Passed; complete original replay passed. The later additive retirement fixture failed. |
-| [Q5, 47023753750](https://github.com/techrote/cybersand/actions/runs/47023753750), `d22128df` | Linux and Windows | Original requirements unchanged | Current exact-source qualification; use the final cumulative register for completed results. |
+| Same Q4 source | Windows | 10 / 153 / 12 / 9 | Passed; complete original replay passed. The later old additive fixture failed; no evaluator was produced. |
+| [Q5, 47023753750](https://github.com/techrote/cybersand/actions/runs/47023753750), `d22128df` | Linux | 13 / 162 / 16 / 9 | Passed; complete original replay passed on the exact final source and retained runtime bytes. |
+| Same Q5 source | Windows source | 10 / 153 / 12 / 9 | Passed; the unchanged original reader passed again after independent artifact acquisition. |
+| Actual Q5 Windows evaluator | Independently extracted Windows | 10 / 153 / 12 / 9 | Passed through the shipped package; the unchanged installed reader also passed independent original-artifact replay. |
 
-The Q4 Linux replay also independently decoded all three accepted-main negative
+The final Q5 campaign completed all three jobs successfully, including actual
+Windows archive transfer, fresh extraction, the shipped launcher and complete
+installed populations. The additional read-only
+[audit 47035840630](https://github.com/techrote/cybersand/actions/runs/47035840630)
+downloaded the exact source, evaluator and installed artifacts again, verified
+their API identities, lengths, SHA-256 hashes, CRCs and extraction paths, and ran
+the unchanged readers against the actual packaged engine/runtime bytes. Source
+and installed A each passed all 10 authored cases, 153 helper assertions,
+12 profile cases and nine ordinary regressions. The two reader processes used
+their respective exact source/package roots. This audit launched no engine;
+its evidence is a replay of the actual prior Windows executions.
+
+The source and installed supplemental replay receipts are respectively
+`cf420a909febf0031465fca5116d33b16904c04bff191d41d5d7dcc365e442f5`
+and `011d3ff3e06f1e286bea8870e888bbe3697240b105660ed51859b16c963ce4c6`.
+The complete audit artifact is [15686305597](https://github.com/techrote/cybersand/actions/runs/47035840630/artifacts/15686305597),
+6,682,248 bytes, SHA-256
+`42e7217494fcb34e85a9d7eac43a50bff63837980483407ae7083f1550697cae`.
+Its four earlier preparation/activation attempts failed workflow validation
+before any job was allocated; their IDs, exact commits and narrow context
+correction are retained in the ledger. They are audit-tooling failures, not
+application executions.
+
+The Q4 and Q5 Linux replays also independently decoded all three accepted-main negative
 control processes. The original 475-byte valid save became an unreadable
 128-byte file under the registered file-size fault, and a distinct fresh process
 confirmed that outcome. The accepted-main writer, fixture, native input set and
 before/after bytes matched their retained identities. This remains a negative
 control for accepted main, not a failure of the repaired candidate.
+
+The separate Q5 Linux retirement witness passed its original strict reader with
+117 assertions, natural process completion, confirmed cleanup and no error or
+leaked-resource diagnostics. All five declared source inputs, both runtime
+manifests and the pinned engine matched. Both Windows source and independently extracted execution passed the same
+117-check gate, and their original strict readers passed the additional audit.
+Source and independently extracted execution retain separate receipts.
 
 Exact campaign/artifact identities and replay scope are in
 [`evidence/ab-replay-ledger.json`](evidence/ab-replay-ledger.json). A source pass
@@ -179,11 +216,14 @@ remain subject to their separate diagnostic candidate.
 Linux and Windows results for `a577739b`. Retain that independently consumable
 candidate even if optional diagnostics remain held.
 
-**Cumulative correction:** the justified source correction is present; final
-source-bound Linux/Windows outcomes and the resulting disposition are recorded in
+**Cumulative persistence: READY FOR OWNER REVIEW.** The exact final Q5 source
+passed fresh Linux and Windows qualification, and its actual independently
+extracted Windows evaluator passed the same original functional requirements.
+The overall ordinary evaluator is **ACCEPTABLE FOR PHYSICAL OWNER EVALUATION**;
+that disposition is separate from the original #871 independent pass, any
+mainline merge and physical acceptance. Exact outcomes are recorded in
 [`cumulative-qualification.json`](cumulative-qualification.json) and
-[`admission-register.md`](admission-register.md). Do not substitute the original
-independent pass for those new cumulative runs.
+[`admission-register.md`](admission-register.md).
 
 Saving is verified at the application/OS replacement boundary. These results do
 not establish survival of power loss, faulty storage hardware, physical-media

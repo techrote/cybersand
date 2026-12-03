@@ -5,11 +5,12 @@ This directory records source custody, corrections, qualification and admission
 limits. It grants no merge, Ready promotion, shared runtime publication, external
 model request or native construction permission.
 
-**Current disposition: Draft/HOLD — final functional qualification running.**
+**Engineering disposition: READY FOR OWNER REVIEW / ACCEPTABLE FOR PHYSICAL OWNER EVALUATION.**
+The PR remains Draft/HOLD pending explicit owner approval and physical acceptance.
 The selected Q5 application is `d22128df5ee785d6b08e5515467a26228d8b7da1`,
 tree `589eb82b62f8311a7cb20312a06f3c73a5f9b517`, executing in
 [campaign 47023753750](https://github.com/techrote/cybersand/actions/runs/47023753750).
-The original #874 union remains its base. The result ledger is
+Both complete source jobs passed. The original #874 union remains its base. The result ledger is
 [cumulative-qualification.json](cumulative-qualification.json); exact source
 custody and the actual portable archive remain separately bound.
 
@@ -20,12 +21,20 @@ The corrected fixture now retains all 115 intended assertions plus two explicit
 cancellation checks. The identical hosted before/after pair passed on both
 platforms and its original artifacts were independently replayed. Final Q5 Linux
 also passed every original population, the strict 117-check witness and the
-ten-frame actual application gallery. Windows source and installed gates remain
-in progress; focused or predecessor passes do not replace them.
+ten-frame actual application gallery. Q5 Windows source passed the same original
+populations, strict 117-check witness, gallery and actual package assembly.
+The independently downloaded archive passed all 2,054 immutable-file checks;
+the actual shipped CMD passed its unrelated-directory Windows step. Complete
+installed A+B+C execution, the strict 117-check witness, actual gallery and
+original receipt/frame checks have now passed. The separate [read-only audit 47035840630](https://github.com/techrote/cybersand/actions/runs/47035840630)
+authenticated the actual produced archives, replayed all original source and
+installed readers, and checked source/runtime/launcher custody without starting
+another engine.
 
 The independent creative successor #881 completed both source platforms and
 actual extracted Windows execution. Original #871 persistence and #873 ergonomics
-remain untouched. The corrected #883 successor requires its own full campaign.
+remain untouched. Corrected #883 passed all three jobs in 47025680632 and both
+complete original platform archives were independently authenticated and replayed.
 Optional NetGraph completed all 34 Windows Micro/Laboratory arms and the full
 registered contemporary 1,200-second continuous run, but stays on its separate
 performance hold because adverse tails and uncertainty remain.
@@ -40,10 +49,10 @@ maintenance and unadopted adjacent programme heads are authenticated in
 
 | Area | Implemented or recovered result | Evidence and remaining boundary |
 | --- | --- | --- |
-| Persistence | Adopted the exact later #871 Windows replacement correction omitted from #874; retained all seven production writers | [Persistence qualification](persistence-qualification.md); final-source Linux passed, Windows and installed gates remain separate |
+| Persistence | Adopted the exact later #871 Windows replacement correction omitted from #874; retained all seven production writers | [Persistence qualification](persistence-qualification.md); final-source Linux, Windows and actual installed populations passed |
 | Ergonomics | Preserved diagnostic-free #873 and corrected stale Workspace navigation checkmarks after Commands changes | [Ergonomics review](ergonomics-review.md); native failing-before/passing-after witness is distinct from final displayed qualification |
 | Creative authoring | Preserved #874 Art/Architecture, corrected drift-fixture synchronization and completed native context feedback before callbacks | [Creative completion](creative-workflow-completion.md); original assertions and native readbacks remain intact |
-| Delivery | Implemented compact cumulative packaging, exact Windows source proofs, Git-free installed qualification and unrelated-directory launcher execution | [Owner evaluator](owner-evaluator.md); no actual successor archive is claimed yet |
+| Delivery | Implemented compact cumulative packaging, exact Windows source proofs, Git-free installed qualification and unrelated-directory launcher execution | [Owner evaluator](owner-evaluator.md); actual 99,362,347-byte archive independently verified and complete installed qualification passed |
 | NetGraph | Recovered original measurements, completed new Micro/Laboratory populations and independently replayed full contemporary continuous use; kept optional code separate | [Performance disposition](netgraph-performance.md) and [measurements](netgraph-measurements.json); HOLD — PERFORMANCE QUALIFICATION |
 | Compatibility | Reviewed shared native/session and adjacent application seams without importing unrelated programmes | [Application compatibility](application-compatibility.md) and [Web review](web-compatibility-review.md); source review does not establish combined runtime qualification |
 
@@ -81,13 +90,23 @@ the application authorities.
 The independently passing #871 persistence and original #873 ergonomics candidates
 remain available for owner review. Corrected creative #881 is qualified with an
 explicit status-text limitation; cumulative feedback is corrected separately.
-Corrected #883 and the cumulative successor retain their own outstanding gates.
+Corrected #883 is ready for owner review. The cumulative successor passed its
+separate complete installed gate and independent actual-archive report review.
 NetGraph is absent and cannot block independently qualified maintenance.
 
-The final owner package must be downloaded by artifact ID, checked against its
-actual archive identity, extracted into a fresh path containing spaces, launched
-from an unrelated working directory and exercised through the full original
-A/B/C populations. Hosted success remains separate from physical Windows 11,
+The [actual owner evaluator](https://github.com/techrote/cybersand/actions/runs/47023753750/artifacts/15682949186)
+contains `CyberSand-Workbench-Production-002-Windows.zip`, 99,362,347 bytes,
+SHA-256 `691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e`.
+Its actual independent download and complete immutable inventory are verified.
+Fresh spaced-directory Windows extraction and the unrelated-directory CMD step
+passed; full original installed A/B/C execution and final immutable integrity
+checks passed. Hosted success remains separate from physical Windows 11,
 Ryzen 5 5600X, TITAN RTX, 1920×1080 input/display and creative acceptance. The
 [practical owner guide](../../operations/workbench-production-002-evaluation.md)
 describes offline routes without requiring paid model access.
+
+The complete [54-command inventory](evidence/q5-command-inventory.json) binds
+its source owners and final labels. The [installed creative/gallery review](evidence/q5-installed-creative-gallery-review.json)
+and [package source/runtime review](evidence/q5-package-source-runtime-review.json)
+retain actual output and compact custody; full original reports stay in the
+linked campaign artifacts.

@@ -49,8 +49,18 @@ fallback from source verification to a self-declared package identity.
 
 ## Recommended sequence
 
-Review A first, then B and its narrow menu successor, then C and its unchanged-
-assertion fixture successor. Use the cumulative candidate to demonstrate
+Review A first, then B with its independently qualified menu and response-
+retirement successor, then C with its unchanged-assertion fixture successor. Use the cumulative candidate to demonstrate
 compatibility and supply the ordinary owner evaluator. Keep optional NetGraph
 separate until the original application performance gates are met. Every actual
 admission remains the owner's decision; no PR is merged or promoted Ready here.
+
+## Final independently reviewable results
+
+#883 at `4239af72e7cbd491e587bed1e407ac63727e4e91` completed its own three-job
+campaign 47025680632 and both original platform-archive replays. #881 at
+`7e9581411b35542f5e124fb74fb3cd19b7544cae` completed source and actual installed
+creative qualification in 47002580544. Neither changes the original #873/#872
+heads. #871 remains independently qualified and unchanged. The separate
+[admission register](admission-register.md) records their owner-review dispositions
+and the cumulative application's own source, archive and installed gates.
