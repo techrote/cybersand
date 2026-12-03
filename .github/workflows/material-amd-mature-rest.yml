@@ -1,0 +1,43 @@
+name: Material closure final-source AMD mature-rest renewal
+on:
+  push:
+    branches: [work/material-closure-003-amd-mature-rest]
+    paths:
+      - 'tools/material_convergence/amd_mature_rest_request.json'
+permissions:
+  contents: read
+concurrency:
+  group: material-closure-003-amd-mature-rest
+  cancel-in-progress: false
+
+jobs:
+  original-amd-population:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Validate policy and bounded original-population controls
+        run: |
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 -m unittest discover -s tools/material_convergence -p test_amd_mature_rest.py -v > evidence/controller-controls.log 2>&1
+      - name: Record actual host before any native build or timing
+        id: screen
+        run: python3 tools/material_convergence/amd_mature_rest.py --request tools/material_convergence/amd_mature_rest_request.json --screen evidence/host-screen.json
+      - name: Execute the unchanged original full AMD mature-rest population
+        if: steps.screen.outputs.supported == 'true'
+        run: python3 tools/material_convergence/amd_mature_rest.py --request tools/material_convergence/amd_mature_rest_request.json --screen evidence/host-screen.json --execute --output evidence/matched
+      - name: Retain all original host, source and execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-closure-003-amd-mature-rest-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
