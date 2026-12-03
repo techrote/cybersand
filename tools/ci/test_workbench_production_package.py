@@ -15,11 +15,13 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import package_workbench_production_002 as package
 import test_creative_workflow_003 as original
+from wb_production import package_identity as installed_identity
 
 SOURCE, TREE = original.SOURCE, original.TREE
 
@@ -225,6 +227,102 @@ class LauncherHarnessTests(unittest.TestCase):
             self.assertTrue(result["launcher_working_directory_outside_package"])
             self.assertEqual(result["launcher_working_directory"], observed["cwd"])
             self.assertFalse(Path(observed["cwd"]).exists())
+
+
+class AssemblyCompositionTests(unittest.TestCase):
+    def test_actual_wrapper_assembly_binds_committed_inputs_for_independent_reader(self):
+        """Synthetic host assembly: no native/Windows process or source proof claim.
+
+        Only the underlying Windows builder and already tested original-evidence
+        replay are replaced. The wrapper's Git export, source inventory, LFS
+        pointers, proof validation, launcher update, ZIP and independent runtime
+        reader all execute against a small real committed fixture repository.
+        """
+        with tempfile.TemporaryDirectory(prefix="workbench assembly ") as directory:
+            area = Path(directory)
+            source = area / "Fixture source"; source.mkdir()
+            destination = area / "Portable Workbench"
+            engine = area / "Godot_v4.7-stable_win64.exe"
+            engine.write_bytes(b"Synthetic non-executable GUI")
+            payloads = {package.NATIVE: b"Synthetic non-executable native",
+                        package.RAPIER: b"Synthetic non-executable Rapier"}
+            sources = {name: b"Synthetic committed package source\n" for name in package.EXTRA}
+            input_name = "native/src/fixture.cpp"
+            sources[input_name] = b"// Synthetic retained input\n"
+            sources["tools/wb_production/package_identity.py"] = (
+                ROOT / "tools/wb_production/package_identity.py").read_bytes()
+            for name, artifact in zip(package.RUNTIME_MANIFESTS, payloads):
+                digest = hashlib.sha256(payloads[artifact]).hexdigest()
+                sources[name] = json.dumps({"artifact": artifact, "sha256": digest,
+                    "size": len(payloads[artifact]), "source_commit": "c" * 40,
+                    "source_inputs": {input_name: hashlib.sha256(sources[input_name]).hexdigest()}}).encode()
+                sources[artifact] = (f"version https://git-lfs.github.com/spec/v1\n"
+                    f"oid sha256:{digest}\nsize {len(payloads[artifact])}\n").encode()
+            for name, content in sources.items():
+                path = source / name; path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(content)
+            def git(*arguments):
+                return subprocess.check_output(["git", "-c", "core.autocrlf=false", "-C", str(source),
+                                                *arguments], stderr=subprocess.PIPE, text=True).strip()
+            git("init", "--quiet")
+            git("add", ".")
+            git("-c", "user.name=Workbench fixture", "-c", "user.email=fixture@example.invalid",
+                "commit", "--quiet", "-m", "Synthetic package source")
+            commit, tree = git("rev-parse", "HEAD"), git("rev-parse", "HEAD^{tree}")
+            headless = original.proof()
+            headless["source"].update(commit=commit, tree=tree)
+            headless["runtime"]["payloads"] = {
+                name: hashlib.sha256(content).hexdigest() for name, content in payloads.items()}
+            catalogue = next(row for row in headless["cases"] if row["name"] == "test_native_module_catalogue_native")
+            catalogue["artifacts_sha256"] = {"curated-library-v2.json": "2" * 64,
+                                             "native-catalogue-report.json": "3" * 64}
+            headless_bytes = json.dumps(headless).encode()
+            displayed = original.proof(True)
+            displayed["source"].update(commit=commit, tree=tree)
+            displayed["runtime"] = deepcopy(headless["runtime"])
+            displayed["prerequisites"][0].update(source_commit=commit, source_tree=tree,
+                summary_sha256=hashlib.sha256(headless_bytes).hexdigest())
+            proofs = {"headless": headless_bytes, "displayed": json.dumps(displayed).encode()}
+            save = persistence(headless["runtime"])
+            save.update(source_commit=commit, source_tree=tree)
+            for name in ("authored", "profiles"): save[name]["source_head"] = commit
+            ergonomics_proof = ergonomics(headless["runtime"], package.retained.sha(engine))
+            ergonomics_proof.update(source_commit=commit, source_tree=tree)
+            proofs.update(persistence=json.dumps(save).encode(), ergonomics=json.dumps(ergonomics_proof).encode())
+            for name, content in proofs.items(): (area / (name + ".json")).write_bytes(content)
+            args = argparse.Namespace(output=destination, engine=engine,
+                **{name: area / (name + ".json") for name in proofs})
+
+            def synthetic_base(_args):
+                identity = original.write_package(destination)
+                identity.update(source_commit=commit, source_tree=tree, status="Draft/HOLD",
+                                automatic_model_requests=False)
+                for name in ("headless", "displayed"):
+                    (destination / "qualification" / (name + ".json")).write_bytes(proofs[name])
+                for name, content in payloads.items():
+                    path = destination / name; path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(content)
+                shutil.copyfile(engine, destination / engine.name)
+                (destination / "Open Workbench.cmd").write_bytes(b"@echo off\r\nsetlocal\r\n")
+                return identity
+
+            with patch.object(package, "ROOT", source), patch.object(package.retained, "ROOT", source), \
+                 patch.object(package.creative, "build", side_effect=synthetic_base), \
+                 patch.object(package, "verify_build_originals", return_value={"scope": "synthetic host fixture"}):
+                identity = package.build(args)
+                bundle = package.archive(destination)
+            self.assertEqual(identity["source_commit"], commit)
+            self.assertEqual(identity["source_tree"], tree)
+            self.assertEqual(set(identity["committed_runtime_pointers"]), set(payloads))
+            extracted = area / "Fresh extraction with spaces"; extracted.mkdir()
+            with zipfile.ZipFile(bundle) as archive: archive.extractall(extracted)
+            installed = extracted / destination.name
+            shutil.rmtree(source)
+            with patch("subprocess.check_output", side_effect=AssertionError("No source checkout is available")):
+                records = installed_identity.runtime(installed)
+                self.assertEqual(len(records), 2)
+                self.assertTrue(all(row["unchanged_source_inputs"] == 1 for row in records.values()))
+                self.assertEqual(installed_identity.source_identity(installed)["source_tree"], tree)
 
 
 if __name__ == "__main__":

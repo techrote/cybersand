@@ -84,7 +84,7 @@ def validate_persistence(value: dict, commit: str, tree: str, runtime: dict) -> 
     require(value.get("import", {}).get("exit_code") == 0, "Persistence import did not complete")
     engine, native = value.get("engine", {}), value.get("runtime", {})
     # The Windows receipt separately identifies the invoked console wrapper and
-    # its GUI engine. Creative/ergonomics engine_sha256 identifies the wrapper.
+    # its GUI engine. Creative engine_sha256 identifies the console wrapper.
     require(engine.get("version") == runtime["version"]
             and engine.get("console_sha256") == runtime["engine_sha256"], "Persistence executed another engine")
     require(native.get("native_sha256") == runtime["payloads"][NATIVE]
