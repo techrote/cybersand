@@ -310,7 +310,7 @@ refusals, no replay, unchanged zero-effect sleep, passive pin limits and natural
 resource completion. The development evidence register retains original failed
 attempts and runtime/source-file identities separately from later passes.
 
-`mechanical_consumer_specimen.gd` is a reusable executable host for five opt-in
+`mechanical_consumer_specimen.gd` is a reusable executable host for six opt-in
 workshop specimens. Its Water case uses the existing Workbench bridge as the
 semantic assembly's one owner. It samples one actual native propulsor cell,
 queues original-controller commands, performs real native coupling preparation
@@ -328,7 +328,7 @@ remain configured independently. Traction, flight and rotary hosts exercise
 capture, fresh-generation reconstruction and subsequent actual evolution. The
 flight host retains the original finite actuator continuation; native hosts
 refuse mechanical-only capture. Ordinary application smoke selects the
-five visible specimens, replaces worker populations, returns to the launcher
+six visible specimens, replaces worker populations, returns to the launcher
 and verifies that the retired scene and mechanical leases are released.
 
 The additive native Sand boom uses the same one-owner Workbench route with a
@@ -369,8 +369,33 @@ does not qualify startup: the first local development attempt exposed a root
 and the adverse attempt is retained in the evidence register.
 
 Complete donor application migration still requires actual native material
-ordering beyond the existing single-segment bridge, flooding/cargo custody,
-airframe topology and fragment admission, finite track/controller state,
+ordering for the vessel/machinery applications beyond their existing single-segment bridge,
+flooding/cargo custody, full aircraft support/linkage authority beyond the admitted
+ObjectShard glider seam, finite track/controller state,
 broader supported reconstruction, complete Workbench consumer integration,
 long-world/performance qualification and Windows owner evaluation. A passed
 mechanical specimen does not satisfy those separate consumer admission gates.
+
+
+## Consumer admission register
+
+| Capability | Disposition | Qualified boundary and remaining obligation |
+|---|---|---|
+| Shared value force, impulse and torque interface | Implemented and qualified | Completed live properties, generations, optional native material frontier, correct application points and stale-plan refusal. Submission alone is not response evidence. |
+| Prepared native segment consumer commands | Implemented and qualified | Actual native preparation/readback with distinct observed and next-segment durations; cancellation and partial effects remain owner-controlled. |
+| Native material flight planning | Implemented with identified limitations | Same-World native Wood, actual erasure/ignition frontier, dynamic fragments, material-derived surface and drag geometry, changed mass/COM/inertia and terrain landing. No native inventory reconstruction or full aircraft support graph. |
+| Original vessel force/control adapter | Implemented with identified limitations | Five original six-rectangle hull controllers and application-point thrust; actual native Water wetness, existing bounded pressure and exact Water accounting. Distributed hydrostatic buoyancy, flooding, anchors and complete PixelBoats hydrodynamics remain outside this runtime. |
+| Virtual tracked contact adapter | Implemented with identified limitations | Actual six-ray suspension, bounded friction, reciprocal impulse to admitted dynamic support, explicit fixed-support reaction. Full drivetrain/terramechanics migration remains outstanding. |
+| Finite rotary and fixed-pivot actuation | Implemented with identified limitations | Measured free/COM-pin pairs, separately bounded single fixed passive pivot, limits and instantaneous work controls. Arbitrary joint networks, active backend motor combinations and conserved work with additional native contact are not admitted. |
+| Native Sand boom | Implemented with identified limitations | Actual supported native contact/displacement, reversal and exact Sand/Stone census on four worker settings. The absent native bucket/cargo excavation subsystem is not replaced. |
+| Supported mechanical reconstruction | Implemented and qualified | The three original non-native specimens retain public mechanical state and admitted flight controller continuation. Native Water, Sand and glider capture is explicitly refused. |
+| Practical Mechanical Consumers workshop | Implemented and qualified locally | Six families, pause/single-step, native workers, damage, optional timing, control bounds and natural launcher return. Final independent extracted Windows execution and physical owner review belong to cumulative delivery gates. |
+| Complete individual vehicle applications | Research/integration work remains | No wholesale PixelBoats, PixelTanks or PixelFlyers programme admission follows from these shared components and specimens. |
+
+The initial COM false refusal and out-of-residency flight probe remain adverse
+observations. Earlier full-fuselage-per-fragment traces are superseded by the
+native-area partition. The four-body atomic delivery timing regression and
+64-body capture cost remain in receipt003. Process durations on different builds
+or a shared host are not a matched performance comparison. These limitations do
+not alter the ordinary Structures-off default, material identities, renderer
+bound, native authority or existing save contracts.
