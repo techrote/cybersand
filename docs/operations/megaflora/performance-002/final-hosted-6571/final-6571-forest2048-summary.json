@@ -1,0 +1,896 @@
+{
+  "complete_independent_review_gzip_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5",
+  "complete_independent_review_original_bytes": 1054855,
+  "complete_independent_review_original_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
+  "groups": [
+    {
+      "all_tick_biological_scheduling_work_equal": true,
+      "case": "botanical-forest-2048x1024",
+      "failures": [],
+      "qualified_comparison": true,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            12.355141,
+            12.800627
+          ],
+          "candidate_over_control": 3.753735953844095,
+          "candidate_p95_ms": [
+            10.892972,
+            10.891075
+          ],
+          "candidate_p99_ms": [
+            11.494008,
+            11.493521
+          ],
+          "candidate_ticks_per_second": [
+            192.44682597925038,
+            192.53453655509995
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            41.329309,
+            38.965878
+          ],
+          "control_p95_ms": [
+            34.778467,
+            34.558127
+          ],
+          "control_p99_ms": [
+            37.209408,
+            37.207719
+          ],
+          "control_ticks_per_second": [
+            51.26964964784519,
+            51.289871657882706
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            12.355141,
+            12.800627
+          ],
+          "candidate_over_control": 3.7543569243680808,
+          "candidate_p95_ms": [
+            10.300948,
+            10.287909
+          ],
+          "candidate_p99_ms": [
+            11.394248,
+            11.388223
+          ],
+          "candidate_ticks_per_second": [
+            310.45216317881955,
+            310.59324572885134
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            41.329309,
+            38.965878
+          ],
+          "control_p95_ms": [
+            34.090466,
+            33.998776
+          ],
+          "control_p99_ms": [
+            36.713772,
+            36.796164
+          ],
+          "control_ticks_per_second": [
+            82.69404452592855,
+            82.72587196541649
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.017311,
+            0.021723
+          ],
+          "candidate_over_control": 11.460517224529548,
+          "candidate_p95_ms": [
+            0.000681,
+            0.000701
+          ],
+          "candidate_p99_ms": [
+            0.000877,
+            0.000898
+          ],
+          "candidate_ticks_per_second": [
+            1477544.6308741947,
+            1454142.1104356556
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.621786,
+            1.534537
+          ],
+          "control_p95_ms": [
+            0.005548,
+            0.005597
+          ],
+          "control_p99_ms": [
+            0.008139,
+            0.012585
+          ],
+          "control_ticks_per_second": [
+            130359.1549072478,
+            125448.38709748887
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.017311,
+            0.021723
+          ],
+          "candidate_over_control": 540.520610633148,
+          "candidate_p95_ms": [
+            0.000899,
+            0.00092
+          ],
+          "candidate_p99_ms": [
+            0.017311,
+            0.021723
+          ],
+          "candidate_ticks_per_second": [
+            823335.6857210068,
+            754554.2740109949
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.621786,
+            1.534537
+          ],
+          "control_p95_ms": [
+            0.714726,
+            0.866524
+          ],
+          "control_p99_ms": [
+            1.621786,
+            1.534537
+          ],
+          "control_ticks_per_second": [
+            1426.256194790969,
+            1492.9478627263081
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.009692,
+            0.01082
+          ],
+          "candidate_over_control": 7.5547880879773945,
+          "candidate_p95_ms": [
+            0.00068,
+            0.0007
+          ],
+          "candidate_p99_ms": [
+            0.000826,
+            0.000821
+          ],
+          "candidate_ticks_per_second": [
+            1482195.5559218838,
+            1459485.8582313214
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.030147,
+            0.041452
+          ],
+          "control_p95_ms": [
+            0.005533,
+            0.005583
+          ],
+          "control_p99_ms": [
+            0.006268,
+            0.007037
+          ],
+          "control_ticks_per_second": [
+            202733.85492314363,
+            186645.88411077633
+          ]
+        }
+      },
+      "workers": 1
+    },
+    {
+      "all_tick_biological_scheduling_work_equal": true,
+      "case": "botanical-forest-2048x1024",
+      "failures": [],
+      "qualified_comparison": true,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            10.109489,
+            10.329679
+          ],
+          "candidate_over_control": 3.4739818339723936,
+          "candidate_p95_ms": [
+            6.058923,
+            6.03957
+          ],
+          "candidate_p99_ms": [
+            6.445031,
+            6.372495
+          ],
+          "candidate_ticks_per_second": [
+            328.325082080025,
+            330.92995704302945
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            28.410791,
+            28.066456
+          ],
+          "control_p95_ms": [
+            17.974215,
+            17.839804
+          ],
+          "control_p99_ms": [
+            19.370888,
+            19.334461
+          ],
+          "control_ticks_per_second": [
+            94.71247084042584,
+            95.05681139246836
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            10.109489,
+            10.329679
+          ],
+          "candidate_over_control": 3.4751315436605883,
+          "candidate_p95_ms": [
+            5.698004,
+            5.673181
+          ],
+          "candidate_p99_ms": [
+            6.332016,
+            6.295203
+          ],
+          "candidate_ticks_per_second": [
+            529.6194754533407,
+            533.8198072334783
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            28.410791,
+            28.066456
+          ],
+          "control_p95_ms": [
+            17.722309,
+            17.588679
+          ],
+          "control_p99_ms": [
+            19.171968,
+            19.111139
+          ],
+          "control_ticks_per_second": [
+            152.72909711847254,
+            153.28501179397088
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.021864,
+            0.021973
+          ],
+          "candidate_over_control": 11.883327710643432,
+          "candidate_p95_ms": [
+            0.000678,
+            0.000688
+          ],
+          "candidate_p99_ms": [
+            0.000873,
+            0.000893
+          ],
+          "candidate_ticks_per_second": [
+            1488612.1825286858,
+            1468322.6797330922
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.586627,
+            1.719249
+          ],
+          "control_p95_ms": [
+            0.005489,
+            0.005492
+          ],
+          "control_p99_ms": [
+            0.013066,
+            0.012646
+          ],
+          "control_ticks_per_second": [
+            123628.35250973793,
+            125202.18841806689
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.021864,
+            0.021973
+          ],
+          "candidate_over_control": 518.9647375625867,
+          "candidate_p95_ms": [
+            0.000914,
+            0.000926
+          ],
+          "candidate_p99_ms": [
+            0.021864,
+            0.021973
+          ],
+          "candidate_ticks_per_second": [
+            760232.1035156857,
+            749831.6704413295
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.586627,
+            1.719249
+          ],
+          "control_p95_ms": [
+            0.84398,
+            1.095713
+          ],
+          "control_p99_ms": [
+            1.586627,
+            1.719249
+          ],
+          "control_ticks_per_second": [
+            1429.138709140669,
+            1480.6231005909651
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.00956,
+            0.009443
+          ],
+          "candidate_over_control": 7.946454279246844,
+          "candidate_p95_ms": [
+            0.000677,
+            0.000687
+          ],
+          "candidate_p99_ms": [
+            0.0007,
+            0.00082
+          ],
+          "candidate_ticks_per_second": [
+            1494265.8991252498,
+            1473899.9263762755
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.032941,
+            0.031852
+          ],
+          "control_p95_ms": [
+            0.005485,
+            0.005486
+          ],
+          "control_p99_ms": [
+            0.006771,
+            0.007646
+          ],
+          "control_ticks_per_second": [
+            186655.82073194685,
+            186864.96239937504
+          ]
+        }
+      },
+      "workers": 2
+    },
+    {
+      "all_tick_biological_scheduling_work_equal": true,
+      "case": "botanical-forest-2048x1024",
+      "failures": [],
+      "qualified_comparison": true,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            7.328057,
+            7.263693
+          ],
+          "candidate_over_control": 3.3537695383080246,
+          "candidate_p95_ms": [
+            5.604017,
+            5.574304
+          ],
+          "candidate_p99_ms": [
+            5.987486,
+            5.954419
+          ],
+          "candidate_ticks_per_second": [
+            352.8396468032074,
+            352.8458069191238
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            19.349081,
+            19.087579
+          ],
+          "control_p95_ms": [
+            15.862293,
+            15.771153
+          ],
+          "control_p99_ms": [
+            16.874827,
+            16.767189
+          ],
+          "control_ticks_per_second": [
+            104.93464668512456,
+            105.48096048815464
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            7.328057,
+            7.263693
+          ],
+          "candidate_over_control": 3.3547781079613714,
+          "candidate_p95_ms": [
+            5.262158,
+            5.246713
+          ],
+          "candidate_p99_ms": [
+            5.921905,
+            5.895669
+          ],
+          "candidate_ticks_per_second": [
+            569.1538194387772,
+            569.166750760672
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            19.349081,
+            19.087579
+          ],
+          "control_p95_ms": [
+            15.510015,
+            15.408383
+          ],
+          "control_p99_ms": [
+            16.71331,
+            16.620564
+          ],
+          "control_ticks_per_second": [
+            169.21385003331443,
+            170.09937235181164
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.023128,
+            0.023419
+          ],
+          "candidate_over_control": 10.065454553386305,
+          "candidate_p95_ms": [
+            0.000718,
+            0.000698
+          ],
+          "candidate_p99_ms": [
+            0.000918,
+            0.000897
+          ],
+          "candidate_ticks_per_second": [
+            1416286.625397247,
+            1466829.0222784446
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.728667,
+            1.661548
+          ],
+          "control_p95_ms": [
+            0.00552,
+            0.005434
+          ],
+          "control_p99_ms": [
+            0.008031,
+            0.007049
+          ],
+          "control_ticks_per_second": [
+            138591.58815702226,
+            147845.11794342208
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.023128,
+            0.023419
+          ],
+          "candidate_over_control": 499.14014832642744,
+          "candidate_p95_ms": [
+            0.000955,
+            0.000953
+          ],
+          "candidate_p99_ms": [
+            0.023128,
+            0.023419
+          ],
+          "candidate_ticks_per_second": [
+            725506.7442514695,
+            729329.4634218948
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.728667,
+            1.661548
+          ],
+          "control_p95_ms": [
+            0.958794,
+            0.691505
+          ],
+          "control_p99_ms": [
+            1.728667,
+            1.661548
+          ],
+          "control_ticks_per_second": [
+            1404.1327236684567,
+            1510.5520848994393
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.009059,
+            0.00942
+          ],
+          "candidate_over_control": 6.222935456093607,
+          "candidate_p95_ms": [
+            0.000718,
+            0.000698
+          ],
+          "candidate_p99_ms": [
+            0.000834,
+            0.000815
+          ],
+          "candidate_ticks_per_second": [
+            1421632.0193510607,
+            1472710.0000427286
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.029158,
+            0.031089
+          ],
+          "control_p95_ms": [
+            0.005514,
+            0.005427
+          ],
+          "control_p99_ms": [
+            0.006053,
+            0.005618
+          ],
+          "control_ticks_per_second": [
+            225658.20340497277,
+            239450.59288819775
+          ]
+        }
+      },
+      "workers": 4
+    },
+    {
+      "all_tick_biological_scheduling_work_equal": true,
+      "case": "botanical-forest-2048x1024",
+      "failures": [],
+      "qualified_comparison": true,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            6.937498,
+            7.064816
+          ],
+          "candidate_over_control": 3.362478673349786,
+          "candidate_p95_ms": [
+            5.393601,
+            5.42371
+          ],
+          "candidate_p99_ms": [
+            5.714183,
+            5.744401
+          ],
+          "candidate_ticks_per_second": [
+            357.7269940720968,
+            357.58756209014115
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            19.110102,
+            18.80365
+          ],
+          "control_p95_ms": [
+            15.680162,
+            15.770191
+          ],
+          "control_p99_ms": [
+            16.63201,
+            16.77094
+          ],
+          "control_ticks_per_second": [
+            106.61805945105377,
+            106.11624332137797
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            6.937498,
+            7.064816
+          ],
+          "candidate_over_control": 3.3637073832372537,
+          "candidate_p95_ms": [
+            5.092905,
+            5.113428
+          ],
+          "candidate_p99_ms": [
+            5.633455,
+            5.666595
+          ],
+          "candidate_ticks_per_second": [
+            577.0395644620071,
+            576.8152777841136
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            19.110102,
+            18.80365
+          ],
+          "control_p95_ms": [
+            15.345421,
+            15.406738
+          ],
+          "control_p99_ms": [
+            16.467975,
+            16.587725
+          ],
+          "control_ticks_per_second": [
+            171.92260894668948,
+            171.10807439879326
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.030922,
+            0.018795
+          ],
+          "candidate_over_control": 11.62381691296872,
+          "candidate_p95_ms": [
+            0.000688,
+            0.000683
+          ],
+          "candidate_p99_ms": [
+            0.000885,
+            0.000877
+          ],
+          "candidate_ticks_per_second": [
+            1471436.9715400913,
+            1481670.3802589218
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.608014,
+            1.657704
+          ],
+          "control_p95_ms": [
+            0.005489,
+            0.005491
+          ],
+          "control_p99_ms": [
+            0.013752,
+            0.012522
+          ],
+          "control_ticks_per_second": [
+            131193.6277874275,
+            122862.96772761573
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.030922,
+            0.018795
+          ],
+          "candidate_over_control": 496.907661843444,
+          "candidate_p95_ms": [
+            0.000953,
+            0.00091
+          ],
+          "candidate_p99_ms": [
+            0.030922,
+            0.018795
+          ],
+          "candidate_ticks_per_second": [
+            663103.0516273091,
+            795428.7198467582
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.608014,
+            1.657704
+          ],
+          "control_p95_ms": [
+            0.760976,
+            0.914951
+          ],
+          "control_p99_ms": [
+            1.608014,
+            1.657704
+          ],
+          "control_ticks_per_second": [
+            1512.0814847751446,
+            1423.1354246666604
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.010908,
+            0.008441
+          ],
+          "candidate_over_control": 7.728299776466433,
+          "candidate_p95_ms": [
+            0.000687,
+            0.000682
+          ],
+          "candidate_p99_ms": [
+            0.000843,
+            0.000711
+          ],
+          "candidate_ticks_per_second": [
+            1478554.7008637653,
+            1486735.665036825
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.056121,
+            0.03082
+          ],
+          "control_p95_ms": [
+            0.005483,
+            0.005489
+          ],
+          "control_p99_ms": [
+            0.00685,
+            0.005843
+          ],
+          "control_ticks_per_second": [
+            198383.2690892694,
+            185309.19259942468
+          ]
+        }
+      },
+      "workers": 6
+    }
+  ],
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "logical_cpus": 4,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+  },
+  "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+  "original_report_sha256": "bfe92cdb404c6c65fb70ddc46aede435bc7fa9da8aff717f0a05a317287ad957",
+  "original_status": "passed",
+  "physical_owner_acceptance": false,
+  "schema": "cybersand.material-convergence.final-forest2048-independent-summary.v1",
+  "scope": "All 16 original ABBA processes and four worker groups independently reproduce. This passes the original 2048 matched profile; original 8192 control qualification remains separate and pending.",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "worker_parity": [
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "control",
+      "sequence": 0,
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "candidate",
+      "sequence": 1,
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "candidate",
+      "sequence": 2,
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "control",
+      "sequence": 3,
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "control",
+      "sequence": 0,
+      "workers": 2
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "candidate",
+      "sequence": 1,
+      "workers": 2
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "candidate",
+      "sequence": 2,
+      "workers": 2
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "control",
+      "sequence": 3,
+      "workers": 2
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "control",
+      "sequence": 0,
+      "workers": 4
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "candidate",
+      "sequence": 1,
+      "workers": 4
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "candidate",
+      "sequence": 2,
+      "workers": 4
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "control",
+      "sequence": 3,
+      "workers": 4
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "control",
+      "sequence": 0,
+      "workers": 6
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "candidate",
+      "sequence": 1,
+      "workers": 6
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "candidate",
+      "sequence": 2,
+      "workers": 6
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_intermediate_census": true,
+      "role": "control",
+      "sequence": 3,
+      "workers": 6
+    }
+  ]
+}
