@@ -20,6 +20,7 @@ jobs:
     outputs:
       applications: ${{ steps.scope.outputs.applications }}
       causal: ${{ steps.scope.outputs.causal }}
+      owner_archive: ${{ steps.scope.outputs.owner_archive }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -41,11 +42,14 @@ jobs:
           assert type(value['applications_enabled']) is bool and type(value['causal_enabled']) is bool
           metadata_only = value.get('metadata_only', False)
           assert type(metadata_only) is bool
-          assert value['applications_enabled'] or value['causal_enabled'] or metadata_only
-          assert not (metadata_only and (value['applications_enabled'] or value['causal_enabled']))
+          owner_archive = value.get('owner_archive_enabled', False)
+          assert type(owner_archive) is bool
+          assert value['applications_enabled'] or value['causal_enabled'] or owner_archive or metadata_only
+          assert not (metadata_only and (value['applications_enabled'] or value['causal_enabled'] or owner_archive))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('applications=' + str(value['applications_enabled']).lower() + '\n')
               output.write('causal=' + str(value['causal_enabled']).lower() + '\n')
+              output.write('owner_archive=' + str(owner_archive).lower() + '\n')
           print(json.dumps(value, sort_keys=True))
           PY
   admission:
@@ -95,6 +99,52 @@ jobs:
         with:
           name: material-convergence-002-independent-register-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/admission/
+          if-no-files-found: error
+          retention-days: 90
+  owner-archive:
+    name: Independently hash the exact sealed Windows evaluator
+    needs: scope
+    if: needs.scope.outputs.owner_archive == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: review-code
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            docs/audits/material-renaissance-convergence-002/cloud-delivery-review
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b
+          path: frozen
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            native
+            materials
+            godot/scripts
+            godot/tests/support
+            third_party
+      - name: Exercise strict immutable owner-archive controls
+        run: |
+          python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_review_owner_archive.py' -v
+          python3 frozen/tools/ci/check_ci_provider_policy.py --root review-code
+      - name: Download and rehash the complete original outer and inner archives
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -B review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/review_owner_archive.py
+          --source-root frozen --output evidence/owner-archive
+      - name: Retain compact authenticated archive identities and full manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-convergence-002-independent-owner-identity-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/owner-archive/*.json
           if-no-files-found: error
           retention-days: 90
   causal:

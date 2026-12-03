@@ -1,11 +1,12 @@
 {
   "schema": "cybersand.material-convergence.auxiliary-review-request.v1",
-  "revision": "exact-attempt-register-after-sealed-archive-04",
+  "revision": "complete-sealed-owner-byte-replay-and-largest-functional-05",
   "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
   "applications_enabled": false,
   "causal_enabled": false,
   "runtime_publication": false,
   "physical_owner_acceptance": false,
-  "findings_git_blob": "ab2d3cb81ac97785ebb6bd1d9a398a4a232f4e4c",
-  "metadata_only": true
+  "findings_git_blob": "1b28bc1918dd0d1de4b7c73537b3799145718fd5",
+  "metadata_only": false,
+  "owner_archive_enabled": true
 }

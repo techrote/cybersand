@@ -216,5 +216,16 @@
       "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143906277638",
       "https://github.com/techrote/cybersand/actions/runs/47004333542/artifacts/15680532843"
     ]
+  },
+  {
+    "id": "largest-forest-literal-state-and-supported-restore",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "reason": "The original 8192x1024 one-worker 32,768-tick forest now has an independently authenticated functional comparison against complete Megaflora II control867b31fc. All 26 complete cell-tuple/CYPS pairs across 13 checkpoints (1,312,594,694 logical bytes per role), all 32,768 semantic-work rows and every required census/hash agree. Both roles end at 812,661 flora with 21,246 active and 11,522 rest ticks; supported Restore matches for 64 additional ticks. The observer uses a separate 3,600-second wall watchdog and deliberately records no native timing; it neither executes nor replaces the original failed 600-native-second matched performance gate.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/actions/runs/47020868305/job/143976378601",
+      "https://github.com/techrote/cybersand/blob/fe658aa63d79d7bd4ace18c02e088bafc3c91ffd/docs/audits/material-renaissance-convergence-002/largest-literal/independent-stream-review.json"
+    ]
   }
 ]
