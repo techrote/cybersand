@@ -33,6 +33,17 @@
       "expires_at": "2027-03-03T08:25:30Z",
       "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
     },
+    "matched-forest-8192": {
+      "archive_bytes": 34208062,
+      "archive_members": 190,
+      "archive_sha256": "4e54b2fa9ff3861387051a6c56f4b4bb1af99e494aef0f6c464f7d318dc41254",
+      "artifact_id": 15707154768,
+      "artifact_name": "megaflora-performance-001-matched-botanical-forest-8192x1024-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "matched-forest-8192/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15707154768",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    },
     "matched-fungal-512": {
       "archive_bytes": 1177184,
       "archive_members": 190,
@@ -121,6 +132,9 @@
     ],
     "matched-forest-512": [
       "matched-forest-512/independent-review.json"
+    ],
+    "matched-forest-8192": [
+      "matched-forest-8192/independent-review.json"
     ],
     "matched-fungal-512": [
       "matched-fungal-512/independent-review.json"

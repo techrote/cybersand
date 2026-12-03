@@ -1,11 +1,11 @@
 {
   "README.md": {
-    "bytes": 12297,
-    "sha256": "32ba9348b56518766a58258e944f77719b31ade0e833abfd94dddcc141fa53ff"
+    "bytes": 15925,
+    "sha256": "49858a6524f1756fea6ce30fb88a28a02c1297e1ccdd9ca2ecd232383dd9ea41"
   },
   "archives.json": {
-    "bytes": 8208,
-    "sha256": "2b53d5c5895065da534dad0a7b1a440bb65e0a42f1d41cb9afb17bc57e4d05d0"
+    "bytes": 9028,
+    "sha256": "d08dcca231273e5f3e9424a83cbabcb8a365c1a58b3df712916e0d3513007780"
   },
   "exact/download-receipt.json": {
     "bytes": 688749,
@@ -50,6 +50,26 @@
   "matched-forest-512/original-report.json": {
     "bytes": 863801,
     "sha256": "61485b58f5aaae877425811418e285807409fee4b0b2a956ada4068dbb9673d5"
+  },
+  "matched-forest-8192/download-receipt-initial.json": {
+    "bytes": 39259,
+    "sha256": "0fae3806c28a8d9a54dfe76ce4ea9cd0f491147aec72bacadef85ee03c4f44a7"
+  },
+  "matched-forest-8192/download-receipt.json": {
+    "bytes": 39315,
+    "sha256": "5dd1a2482a9428ec5064d233a1754ed63d944a3f09d6bd10ad11c22de5ce1717"
+  },
+  "matched-forest-8192/independent-review.json": {
+    "bytes": 109508,
+    "sha256": "1554bc37d22408cbf54c8a1683817309e9c2645038209f024e04a01899a74492"
+  },
+  "matched-forest-8192/original-report.json": {
+    "bytes": 919166,
+    "sha256": "e40ddd82b4017fa38f0c4b749cefe5ef5b1fc9892649dab3a55504590692e895"
+  },
+  "matched-forest-8192/reader-invocation-01.json": {
+    "bytes": 447,
+    "sha256": "cdc0e7540046ecc49d507672c93c6f9cca46fcdb41ea9b283c2fdf571287ed61"
   },
   "matched-fungal-512/download-receipt.json": {
     "bytes": 38442,
@@ -156,15 +176,15 @@
     "sha256": "987a682cb9df209a45100f8f98eee77c1e946a5f78d120bda2f4d90c7579328f"
   },
   "report-copy-custody.json": {
-    "bytes": 7718,
-    "sha256": "f2e8c4ac2a83b1b4d46b0dac1b69c858bdb9591ddb35d634b1baef08a7dde01c"
+    "bytes": 8254,
+    "sha256": "6d402eb244df8ea00e1c067e2667e3c4033e6d9c484355db0b264eea5d91ced9"
   },
   "review_final_artifacts.py": {
     "bytes": 34000,
     "sha256": "f1f9e45ac6b5a77de7e033b1d4d32337412994f51437b6b1fb9f2bb83fbca2e8"
   },
   "summary.json": {
-    "bytes": 957484,
-    "sha256": "7aeaa54f5bbace2ffe3a7b774296fc999a5699dca81d831c19f770ab22b5c83c"
+    "bytes": 1075737,
+    "sha256": "baf1467fd057ee7f7c5a0d2454c99e2ab534b46d0e6679079894439f070658a7"
   }
 }
