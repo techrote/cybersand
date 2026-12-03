@@ -1,64 +1,85 @@
 # Portable Workbench owner evaluation
 
-**Draft/HOLD — no portable evaluator was produced.** Windows qualification
-recorded one unsuccessful execution out of 45. Package creation and independent
-shipped-launcher execution were skipped.
+**Draft/HOLD — portable evaluator available, with scoped hosted execution.**
+The exact cc27 Linux and Windows session matrices passed. A separate Windows job
+downloaded the produced artifact, authenticated its archive and manifest,
+verified all declared files in a fresh extraction path containing spaces, and
+ran the actual shipped CMD from an unrelated working directory.
 
-## Source and evidence identity
+The existing launcher gate passed both routes. Its process-owner receipts
+report no active descendants or cleanup error, but both retain **historical
+exact-handle retirement as unproven**. Physical owner acceptance and complete
+production admission remain pending.
 
-| Item | Current record |
+## Download and source identity
+
+Download the
+[Workbench session evaluator artifact](https://github.com/techrote/cybersand/actions/runs/47025000305/artifacts/15683178452).
+The GitHub artifact ZIP contains **CyberSand-Workbench-Sessions-Windows.zip**.
+Extract that inner ZIP into a writable folder; keep **Open Workbench.cmd**, the
+engine executables and the `godot` directory together.
+
+| Item | Authenticated identity |
 | --- | --- |
-| Frozen application source | `2d12b471d28ef473c22a791f070fa128dd3f0316` |
-| Frozen source tree | `32f665f43b9525b4a41b82345f9a02f73f346c6c` |
-| Original qualification | [47009608375, attempt 1](https://github.com/techrote/cybersand/actions/runs/47009608375) |
-| Evaluator artifact, archive and manifest | Not produced |
-| Downloaded default-renderer launcher | Not executed; delivery job skipped |
+| Executed and packaged source | `cc27cc9926cf9129b7dca7b4d1038da07cc77be1` |
+| Source tree | `fdafc563b3c87eedf4478e7860a852d9b4ca4395` |
+| Source qualification | [47025000305, attempt 1](https://github.com/techrote/cybersand/actions/runs/47025000305): Linux 45/45, 2,262/0; Windows 45/45, 2,271/0 |
+| GitHub artifact | `15683178452`, 97,307,291 bytes |
+| Outer artifact SHA-256 | `c8d7bb905499936b80d53f6bc08015ca9834ea151ea21999131e6e8b1e4ba8da` |
+| Inner evaluator ZIP SHA-256 | `e1b5751da37bad933e889996956db88101eaba9299dc1f832621867c942774ba` |
+| evaluation-manifest.json SHA-256 | `788e04425eece7a2bc2f3e6d7cef15ad3f3255b1f521f0c7871032f22bf0175c` |
+| Independent downloaded execution | [Job 143997542334](https://github.com/techrote/cybersand/actions/runs/47025000305/job/143997542334) |
 | Physical Windows 11 owner acceptance | Not performed |
 
-The [original Windows qualification artifact](https://github.com/techrote/cybersand/actions/runs/47009608375/artifacts/15676448868)
-contains evidence: **20,633,833 bytes**, SHA-256
-`464cf5cd3dbc49841d30aca68a02135691ac6c501ab019c49ccffda7b4d46216`.
-The separate [read-only export](https://github.com/techrote/cybersand/actions/runs/47021335601)
-authenticated the complete archive against that identity. Independent
-reconstruction verified all 21 exported original members, 1,336,684 bytes, against
-their byte counts and SHA-256 hashes. The export ran no application and produced
-no evaluator.
+The production scripts are unchanged from `2d12b471d28ef473c22a791f070fa128dd3f0316`;
+cc27 adds bounded test observations. Later evidence-only source commits do not
+replace this package identity. The evaluator uses the authenticated retained
+Godot 4.7, CyberSand native and Rapier binaries; this mission built no replacement
+runtime. The exact identities are retained in the manifest and
+[qualification register](qualification-register.json).
 
-The [Windows job](https://github.com/techrote/cybersand/actions/runs/47009608375/job/143930533788)
-recorded 44 natural-zero passes and one failure. Native-session repeat 2 exited
-naturally with status 1 after 100.529 seconds. Its original footer has three
-checks and one failure: `actual native Workbench session is ready`. The existing
-90-second readiness wait did not observe the compound ready condition; its
-individual operands were not recorded. This execution did not reach the later
-capture/cancellation checks. The underlying readiness cause remains unresolved.
-The outer 1,200-second process watchdog was not reached. The standalone reducer
-and package/delivery steps were not reached after the producer failed.
+## Open and retain your session
 
-Review that failure and qualify a complete source-matched Windows matrix before
-building a package. The routes below are prepared instructions; they have not
-been exercised from a delivered evaluator.
+Double-click **Open Workbench.cmd**. It checks/imports the project and opens
+Workbench directly. The first opening can take additional import time; the
+same import check runs on later openings. An unsuccessful import or application
+exit preserves the actual status and leaves the console available.
 
-## Opening a future qualified package
-
-Download the declared GitHub artifact and retain its archive receipt. It will
-contain the evaluator ZIP. Extract that complete ZIP into a writable folder;
-keep **Open Workbench.cmd**, the engine executables and the `godot` directory
-together. Double-click **Open Workbench.cmd**. It checks/imports the project and
-then opens Workbench directly. The first opening can take additional import
-time; the same import check runs on later openings. An unsuccessful import or
-application exit preserves the actual status and leaves the console available.
-
-The launcher keeps preferences and saved starts below its extracted
-`userdata` directory. Reopen the same package to reuse that profile. Ordinary
-opening does not launch a repeated test campaign. Separate **TEST IT** launcher
-support is not included.
+Preferences and saved starts live below the extracted `userdata` directory.
+Reopen the same package to reuse that profile. Ordinary opening does not start a
+repeated test campaign. Separate **TEST IT** launcher support is not included.
 
 The intended owner system is **Windows 11, Ryzen 5 5600X, NVIDIA TITAN RTX,
-1920×1080, Compatibility renderer**. Retain the shipped normal rendering route.
-The hosted ANGLE results do not qualify the default-driver command or physical
-owner hardware. The future `evaluation-manifest.json` must identify the actual
-shipped source, engine, native extension, Rapier extension and every declared
-file; later documentation commits do not replace that runtime identity.
+1920×1080, Compatibility renderer**. Preserve the shipped rendering route.
+The actual hosted commands supplied no rendering override; their original logs
+show Compatibility through ANGLE on Microsoft Basic Render Driver. Those results
+do not establish behavior on the owner's NVIDIA hardware.
+
+## What the downloaded package actually exercised
+
+The fresh delivery job used `Workbench session evaluation` as its extraction
+folder and a separate `unrelated working directory`. It checked the original
+inventory before opening and rechecked original package bytes afterwards.
+
+Cold opening reached an installed native Workbench with a complete presentation
+and no pending hard chunks, then used the existing opt-in normal-quit route.
+The second shipped-CMD invocation executed the original Menu/F2 fixture with
+31 checks and zero failures; both routes reported worker joining. Their process
+owner elapsed times were 82.922 and 16.125 seconds, including their actual
+launcher work. Both returned zero, with no timeout or active descendant reported.
+
+The complete eight original delivery files were independently reconstructed
+from an authenticated [read-only export](https://github.com/techrote/cybersand/actions/runs/47032488069);
+summary, raw footers, readiness, per-process records and original hashes agree.
+The source-bound [delivery review](C/delivered-windows-cc27-review.json)
+retains the unchanged `retirement-unproven` results: seven and five lifetime
+processes respectively, with only root process handles retained historically.
+No complete historical retirement proof is claimed.
+
+These two routes do not exercise every packaged Save/Reopen, settings,
+cancellation or authoring operation. The deliberate routes below remain owner
+evaluation instructions. Automated normal quit does not exercise physical
+title-bar closing.
 
 ## Deliberate owner routes
 
@@ -104,12 +125,10 @@ partial trace. Include the environment/project and saved-start names, worker
 request, temporary controls, exact action sequence and whether normal close
 completed. Preserve relevant saved starts before retrying.
 
-The prepared package gate requires fresh extraction into a path containing
-spaces, an unrelated working directory, actual shipped CMD execution, cold
-native admission, Menu/F2 navigation, natural process completion and unchanged
-original package bytes. Its two invocations do not cover every packaged
-Save/Reopen, settings or authoring route. Automated normal `SceneTree.quit`
-also leaves the physical title-bar close interaction for the owner.
+The hosted package gate completed its declared extraction, authentication and
+shipped-launcher routes. Its two invocations do not cover every packaged
+Save/Reopen, settings, authoring or cancellation route. Physical title-bar close
+and owner-hardware acceptance remain separate checks.
 
 The [portable delivery contract](C/portable-evaluation.md) retains complete
 process-owner records and existing descendant-retirement proof limitations.

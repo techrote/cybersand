@@ -162,16 +162,16 @@
     "hosted_workflow_affected": false
   },
   "latest_original_campaign": {
-    "run": 47009608375,
+    "run": 47025000305,
     "attempt": 1,
     "source": {
-      "commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
-      "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+      "commit": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+      "tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395",
       "pull_request": 879
     },
     "linux": "45/45 natural zero; 2262 checks/0 failures",
-    "windows": "44/45 natural zero; 2231 checks/1 failure",
-    "delivery": "Skipped; no session evaluator"
+    "windows": "45/45 natural zero; 2271 checks/0 failures",
+    "delivery": "Actual downloaded archive and two shipped CMD routes passed existing contract; historical exact-handle retirement remains unproven."
   },
   "selected_windows_evidence_recovery": {
     "export_run": 47021335601,
@@ -193,7 +193,7 @@
     "source_tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395",
     "run_id": 47025000305,
     "attempt": 1,
-    "status_at_this_documentation_checkpoint": "in_progress",
+    "status_at_this_documentation_checkpoint": "complete_success_with_original_readiness_cause_unresolved",
     "planned_processes_per_platform": 45,
     "production_runtime_runner_policy_unchanged": true,
     "fixture_sha256": "8922aaf682066e66d88a59e583af0ede8741c77be5872b05fd81548e6eff316e",
@@ -204,5 +204,76 @@
       "Specialist C"
     ],
     "raw_log_storage": "Original hosted artifact15676448868 and read-only export47021335601; raw log removed from branch head under AGENTS.md evidence-storage rule."
-  }
+  },
+  "historical_2d12_campaign": {
+    "run": 47009608375,
+    "attempt": 1,
+    "source": {
+      "commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+      "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+      "pull_request": 879
+    },
+    "linux": "45/45 natural zero; 2262 checks/0 failures",
+    "windows": "44/45 natural zero; 2231 checks/1 failure",
+    "delivery": "Skipped; no session evaluator"
+  },
+  "independent_apparatus": {
+    "pull_request": 884,
+    "branch": "qualification/workbench-session-budget-001",
+    "qualified_source": "e9e52801dda9e5397c50d8a750182f11443bbf3b",
+    "qualified_tree": "f890683438c5d8f52b5ec244d8493570c481c396",
+    "documentation_head": "6de2a875d24cf932de7100a2739e3b388d652dc6",
+    "qualified_run": 47031590821,
+    "application_executions": 0,
+    "used_by_cc27_campaign": false
+  },
+  "owner_evaluator": {
+    "source": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+    "artifact": 15683178452,
+    "outer_sha256": "c8d7bb905499936b80d53f6bc08015ca9834ea151ea21999131e6e8b1e4ba8da",
+    "archive_sha256": "e1b5751da37bad933e889996956db88101eaba9299dc1f832621867c942774ba",
+    "manifest_sha256": "788e04425eece7a2bc2f3e6d7cef15ad3f3255b1f521f0c7871032f22bf0175c",
+    "delivery_job": 143997542334,
+    "physical_owner_acceptance": false,
+    "original_receipt_replay": {
+      "artifact_id": 15683797697,
+      "artifact_bytes": 11883,
+      "artifact_sha256": "a4bc6c7d91c80a23c15fe0d01d52e0bda0e7263259cbe8301d58da9bc1646053",
+      "members": 8,
+      "bytes": 91261,
+      "export_run": 47032488069,
+      "export_job": 144000490847,
+      "exporter_source": "088adefc370f96874cf62828f74fe2638bdec1ee",
+      "application_executions": 0,
+      "independently_replayed_by": [
+        "Principal",
+        "Specialist C"
+      ],
+      "raw_footers_and_per_process_hashes_match": true
+    }
+  },
+  "selected_diagnostic_evidence_recovery": [
+    {
+      "run_id": 47027742804,
+      "job_id": 143984744799,
+      "source": "84a901872816a0de09c4499e7efd370c01dbd62e",
+      "platform": "linux",
+      "members": 23,
+      "bytes": 1450872,
+      "application_executions": 0,
+      "review": "C/hosted-linux-cc27-qualification.json"
+    },
+    {
+      "run_id": 47032012258,
+      "job_id": 143998896925,
+      "source": "014edce72b7b12b829530b912d037e5208c2edfe",
+      "platform": "windows",
+      "members": 23,
+      "bytes": 1463376,
+      "chunks": 177,
+      "decoded_log_bytes": 2027186,
+      "decoded_log_sha256": "441af38130454b98a94be3da9fdbfbfa093b76ea3fe25e95c5b8fcfdea184b3c",
+      "application_executions": 0
+    }
+  ]
 }

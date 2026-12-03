@@ -4,7 +4,7 @@
 `2d12b471d28ef473c22a791f070fa128dd3f0316`, tree
 `32f665f43b9525b4a41b82345f9a02f73f346c6c`.
 Accepted-main base: `7b991938a2b66e3d82e062873eac654eada02282`.
-Later evidence-only commits do not replace an earlier campaign's actual source identity.
+The later diagnostic fixture checkpoint is `cc27cc9926cf9129b7dca7b4d1038da07cc77be1`, tree `fdafc563b3c87eedf4478e7860a852d9b4ca4395`. Its production inputs are unchanged from 2d12. Later documentation commits do not replace any campaign's actual source identity.
 
 ## Reviewable application increments
 
@@ -57,6 +57,29 @@ did not exercise capture/Pause/F2. Its original log was recovered through an
 authenticated read-only export; missing readiness operands prevent attribution.
 Three original Windows panel images were actually reviewed. Package construction
 and independent delivery were skipped.
+
+## Latest complete qualification and evaluator
+
+[Run 47025000305, attempt 1](https://github.com/techrote/cybersand/actions/runs/47025000305)
+executed cc27: Linux 45/45 natural zero with 2,262 checks; Windows 45/45 with
+2,271 checks, zero functional failures. The diagnostic-only fixture retained all
+original assertions and deadlines. Its successful readiness observations do not
+explain or erase the earlier 2d12 failure.
+
+The actual hosted evaluator was independently downloaded, authenticated,
+extracted to a fresh path containing spaces and launched twice through its
+shipped CMD from an unrelated working directory. Both commands returned zero;
+the receipts retain historical exact-handle retirement as unproven. The
+[owner guide](owner-evaluation.md) supplies the exact source/ZIP/manifest and
+remaining manual routes.
+
+The independent parent-budget apparatus correction is stacked Draft
+[PR #884](https://github.com/techrote/cybersand/pull/884). Its source
+`e9e52801dda9e5397c50d8a750182f11443bbf3b` passed 79 unit tests per platform,
+ordinary process-owner controls, reporting-only CLI execution and actual
+current-attempt clock replay. It changes no application source and did not
+participate in cc27. Review and run a complete future session cohort under it
+before treating that integration as qualified.
 
 ## Recommended incremental admission
 
