@@ -80,10 +80,11 @@ qualification, separate from physical owner acceptance and long-term reliability
 ## Open and close
 
 Extract the complete archive into a writable folder. Double-click
-**Open Workbench.cmd**. First launch imports the packaged resources before opening
-ordinary Workbench. An unsuccessful process exit keeps the console open so you
-can copy its output before pressing a key. Your preferences
-and projects stay inside this extracted folder's `userdata` directory.
+**Open Workbench.cmd**. The launcher checks/imports the packaged resources before
+each ordinary opening and starts Workbench directly. An unsuccessful process exit
+keeps the console open so you can copy its output before pressing a key. Your
+preferences and saved starting maps stay inside this extracted folder's
+`userdata` directory.
 
 The intended owner environment is Windows 11, Ryzen 5 5600X, TITAN RTX and
 1920×1080 using the existing Compatibility renderer. Keep the supplied runtime
@@ -95,17 +96,34 @@ files together when evaluating this exact package.
    confirm the active material, camera and simulation controls remain usable.
 2. Preview and Place a generated environment. Try Reset and Restore. Cancel a
    second preview and verify the installed World remains available.
-3. Save a project, return through Menu or F2, reopen it and check the native
-   materials. Close the whole application and repeat the reopen in a new process.
-4. In Engine Lab, save a worker request. The active worker keeps its current
-   request; the next new Workbench worker uses the saved setting. Reopen the
-   application and check the setting again, including an Advanced value.
-5. Start a bounded capture, Stop it, then start another. Pause or change World
-   while an ordinary request is pending. The panel must report the current
-   request and let you continue using Workbench.
+3. Enter a name beside **Save start [Ctrl+S]** and save before returning through
+   **Menu [F2]**. This saves the supported authored starting map, not the complete
+   evolved simulation. Open **Development workbench** again, enter the same name
+   and choose **Load start**; complete the preview/Place route if shown. Check the
+   starting materials. Close the whole application and repeat the reopen using
+   the same extracted package.
+4. In Engine Lab, choose and save a worker request. Editing or saving leaves the
+   active worker unchanged. Return through **Menu [F2]** and open a new Workbench
+   to apply it; reopening the same package also preserves the saved request. An
+   Advanced saved value such as 32 must reopen as 32 with Advanced enabled.
+   Record the request separately from observed active workers.
+5. With a flyer selected under **Pilot** and Play active, start **Measure while I
+   fly**, use **Cancel capture**, then retry and allow the new request its own
+   ten-second interval. For **Trace poses: manual**, **Stop trace** saves the
+   partial trace; **Cancel capture** marks it cancelled. Pause during an active
+   capture and check cancellation before resuming. Use these ordinary controls;
+   the separate **TEST IT** launcher support is not included in this compact
+   evaluator.
 6. Repeat the Menu/F2 return and reopen route, then close the application normally.
    Exercise Liquid, Wave and supported equipment controls as ordinary evaluation;
    forthcoming physics, vehicle and material programmes remain separate.
+
+Closing only the Engine Lab window hides it: active capture and current-session
+settings remain. **Restore baseline** restores baseline rates, coupling and ACK
+without changing the saved worker request. Returning to the launcher closes the
+Workbench session and restores its entry frame-rate cap, VSync and Rapier cadence.
+The latest reported action result remains below separate live counters until
+another operation reports a result; numerical field changes need not replace it.
 
 ## Report an unexpected result
 
