@@ -1,4 +1,21 @@
 {
+  "actual_admission_controller": {
+    "conclusion": "failure",
+    "evidence": "qualification/controller-581865/independent-review.json",
+    "failed": 2,
+    "failed_ids": [
+      "botanical-original-costs",
+      "matched-botanical-forest-8192x1024"
+    ],
+    "job_id": 144243703338,
+    "original_execution_requirements": 22,
+    "passed": 20,
+    "run_attempt": 1,
+    "run_id": 47066389080,
+    "scope": "Actual original controller artifact independently reproduced by the commander. The separate complete 45-requirement register preserves additional scientific and tail requirements.",
+    "status": "completed"
+  },
+  "actual_controller_snapshot_sha256": "7bb96d5ab8385913d8db9363df43c46d8f690eef65f3ea592f6ab40aad9b74b1",
   "actual_runtime_publication_performed": false,
   "candidate_overlay_is_published_checkout": false,
   "candidate_runtime_artifacts": {
@@ -18,6 +35,27 @@
       "runtime_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
       "scope": "Actual freshly built source-bound candidate; complete producer bytes independently reviewed."
     }
+  },
+  "complete_publication_consumer_contract": {
+    "actual_replay_sha256": "3f07c9aa692ee8ee3a19def4ba96fb090f21e238f387d66ea1d3cfa901d7e9d3",
+    "actual_runtime_publication_performed": false,
+    "actual_windows_artifact": 15716342504,
+    "actual_windows_job": 144193471474,
+    "archived_source_bytes": 44670429,
+    "distinct_observer_artifact": 15720895578,
+    "distinct_observer_run_attempt": 1,
+    "distinct_observer_run_id": 47105952265,
+    "distinct_observer_source": "8767c0604e1567a0237c9ae0e9a030d6a90386e8",
+    "evidence": "independent-delivery-review/final-581865/owner-byte-observer/review.json",
+    "execution_inputs": 2926,
+    "native_inputs": 128,
+    "normalized_powershell_inputs": 31,
+    "normalized_retained_raw_crlf_fixtures": 4,
+    "primary_run_attempt": 1,
+    "primary_run_id": 47066389080,
+    "raw_canonical_differences": 35,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
   },
   "current_integration_pointer_provenance": {
     "linux": {
@@ -92,7 +130,11 @@
   "evidence": [
     "independent-delivery-review/final-581865/runtime-producer-cross-review.json",
     "independent-delivery-review/final-581865/runtime-pointer-check/review.json",
-    "https://github.com/techrote/cybersand/actions/runs/47066389080"
+    "https://github.com/techrote/cybersand/actions/runs/47066389080",
+    "independent-delivery-review/final-581865/runtime-pointer-check/post-publisher-review.json",
+    "qualification/controller-581865/independent-review.json",
+    "qualification/principal-snapshot-1222.json",
+    "independent-delivery-review/final-581865/owner-byte-observer/review.json"
   ],
   "final_source_published_checkout_execution": {
     "reason": "No final-source runtime publication is established. The fresh pointer checkout intentionally retained exact Git LFS pointers and did not execute inherited runtime objects.",
@@ -154,19 +196,22 @@
     "frozen_workflow": ".github/workflows/megaflora-performance-001.yml",
     "hosted_publisher_executed_for_this_assessment": false,
     "kind": "static-frozen-code-and-actual-performance-review-assessment",
-    "limitation": "The successful separate AMD renewal establishes actual final-native-source mature-rest coverage, but the frozen staging selection does not automatically consume it. This is a future evidence-join constraint, separate from the actual original-cost, ordinary-tail and incomplete-control blockers and separate from the eventual hosted publisher conclusion.",
+    "limitation": "The successful separate AMD renewal establishes actual final-native-source mature-rest coverage, but the frozen staging selection does not automatically consume it. This is a future evidence-join constraint, separate from the actual original-cost, ordinary-tail and incomplete-control blockers and separate from the actual skipped hosted publisher disposition.",
     "performance_review": "performance/final-source-581865/summary.json",
     "performance_review_sha256": "baf1467fd057ee7f7c5a0d2454c99e2ab534b46d0e6679079894439f070658a7",
     "required_followup": "Before a later publication can succeed, explicitly qualify the selected evidence population and its guarded consumption without dropping any original family, historical failure, source binding or AMD requirement. Preserve the frozen source and gate during this campaign.",
     "workflow_sha256": "264bd5ac816f44cedb3cdefcb0d574a00866758cc34402200ca94b03aa0c0365"
   },
   "guarded_publisher": {
-    "conclusion": null,
-    "job_id": null,
+    "actual_publisher_stage_executed": false,
+    "completed_at": "2026-12-03T12:15:35Z",
+    "conclusion": "skipped",
+    "job_id": 144244313382,
     "run_attempt": 1,
     "run_id": 47066389080,
-    "scope": "The primary campaign is still running; this pending observation must be replaced by its actual final job disposition.",
-    "status": "not-yet-created-at-observation",
+    "scope": "The actual hosted publisher was skipped after the unchanged original admission controller failed. Its API timestamps are retained literally; they are not an execution duration. No runtime stage, four-path commit or guarded push occurred.",
+    "started_at": "2026-12-03T12:15:36Z",
+    "status": "completed",
     "workflow_job": "Publish qualified cumulative development runtimes under source lease"
   },
   "local_source_guard_probe": {
@@ -185,15 +230,17 @@
     "raw_log_sha256": "5370dc655d64fb724d4a31869c8e95072bfe6768d0db320c54292d066b408201",
     "scope": "Local read-only probe outside the hosted GitHub repository context. No environment values were forged and no publisher stage, commit or push was attempted. This is not the result of the hosted publication job."
   },
+  "observed_utc": "2026-12-03T12:31:17.152417+00:00",
   "physical_owner_acceptance": false,
-  "publication_prerequisites": "Original botanical costs and the original AMD ordinary-tail requirement remain failed; largest matched-control and actual package consumers retain their actual pending or incomplete scopes. No gate was changed to authorize publication.",
+  "publication_prerequisites": "Original botanical costs and largest matched-control execution gates failed. The independent original AMD ordinary-tail requirement also remains failed. Both original full Windows consumers and the complete frozen publication consumer replay actually passed; they do not waive these remaining requirements. The separate read-only sealed-owner archive observer is recorded in its own evidence. No publication gate or frozen source was changed.",
   "publisher_sha256": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
   "schema": "material-closure-003-runtime-publication/v1",
   "selected_source_lease": {
     "expected_source_lease": "58186571629d0eba0cd9616b14b04b60921c77a5",
-    "four_path_pointer_review": "review.json",
+    "four_path_pointer_review": "independent-delivery-review/final-581865/runtime-pointer-check/post-publisher-review.json",
+    "four_path_pointer_review_sha256": "7a0b8b4a77704dacd41cca1b23cac988806d5d8a0f184b236e30fecc143ecc41",
     "observed_ls_remote": "58186571629d0eba0cd9616b14b04b60921c77a5\trefs/heads/integration/material-renaissance-convergence-002\n",
-    "observed_utc": "2026-12-03T10:05:14.022942+00:00",
+    "observed_utc": "2026-12-03T12:31:17.152417+00:00",
     "remote_ref": "refs/heads/integration/material-renaissance-convergence-002",
     "source_lease_mutated": false
   },

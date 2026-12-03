@@ -1,5 +1,47 @@
 # Publication source contract — admission closure 003
 
+## Final-source executed result
+
+The corrected complete publication-consumer contract **passed against the actual
+final engineering archive** for `58186571629d0eba0cd9616b14b04b60921c77a5`
+and tree `ded21457c3c6dbdee19a1c0c52032825272bafb5`. The original independent
+Windows job `144193471474` in run `47066389080`, attempt 1, first executed the
+shipped package and then passed the full frozen consumer replay at
+12:14:10–12:14:27 UTC on 3 December 2026. Its actual replay receipt SHA-256 is
+`3f07c9aa692ee8ee3a19def4ba96fb090f21e238f387d66ea1d3cfa901d7e9d3`.
+The [original consumer byte review](independent-delivery-review/final-581865/full-independent/README.md)
+retains its complete original artifact and exact source/runtime/receipt joins.
+
+A distinct read-only hosted observer, source
+`8767c0604e1567a0237c9ae0e9a030d6a90386e8`, run
+[47105952265](https://github.com/techrote/cybersand/actions/runs/47105952265),
+attempt 1, then downloaded the actual full owner archive and both actual
+consumer artifacts. It ran the unchanged frozen `delivery_review.py` and
+`verify_relocated` against the original bytes. Both complete joins passed.
+The engineering inner ZIP remains **2,196,721,808 bytes**, SHA-256
+`b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451`;
+all **31,413 payload members**, containing **3,261,585,679 bytes**, retain their
+original manifest identity. The raw manifest SHA-256 is
+`156752fc56ba5433387ad319caf28264751d7f09bea2dfb15b4f5e1b6fd7da4a`.
+
+The actual final source population is **2,926 execution inputs**, representing
+**44,670,429 archived source bytes**, with **35 raw/canonical differences**:
+31 PowerShell inputs and the four retained raw-CRLF fixtures. The added
+`tools/material_convergence/compact_owner.ps1` explains the increase from the
+predecessor's 34 differences. All differences obey the unchanged registered
+text policy. Every native input remains bound by the separate 128-input ledger.
+The [complete observer review](independent-delivery-review/final-581865/owner-byte-observer/README.md)
+retains the actual full-archive proof, all normalization records, original
+consumer inventories and the three raw shipped native comparison members.
+Its resulting 22-member artifact was independently downloaded and reread; the
+two consumer inventories exactly equal the separately downloaded originals.
+
+This closes the corrected **source-contract** requirement for the final source.
+It does not rewrite the frozen 6571 failure below. The actual admission controller
+still failed its original costs and largest-control gates, and the actual
+runtime publisher was **skipped**. The original AMD p99 requirement also remains
+failed. No publication, source movement or admission waiver occurred.
+
 ## Original refusal retained
 
 Frozen source `6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b` remains failed in the
@@ -76,12 +118,11 @@ cut/reopen, seven original natural-exit processes, nonce-bound launcher capture
 and all twelve shipped native comparison processes. The separate
 `frozen-consumer-receipt-review.json` keeps that **6571-only** scope explicit.
 
-The 2.187 GB outer evaluator exceeds the connector's 512 MiB artifact-download
-ceiling. The local workspace had approximately 5.1 GB free before additional
-build work. The complete owner archive was therefore not downloaded or replayed
-locally. The original successful 2,907-member helper diagnostic remains useful
-historical evidence; neither it nor the fresh receipt-only replay passes the
-new full consumer route. The actual source-bound hosted invocation is required.
+The historical 2.187 GB outer evaluator exceeded the connector's 512 MiB
+artifact-download ceiling and was not replayed locally. The successful
+2,907-input helper diagnostic and 6571 receipt-only reread remain historical
+evidence. The final-source full hosted invocations described above now supply
+the complete actual route; they are distinct from those earlier limited checks.
 
 ## Publication gate review
 
@@ -127,4 +168,4 @@ change the existing gate or describe an observed publisher failure. It is
 separate from current original-cost, ordinary-tail and largest-control blockers.
 A later publication requires an explicit, source-bound evidence join preserving
 all original families and requirements. `runtime-publication.json` records the
-actual selection, review identity and pending/current publisher scope separately.
+actual selection, review identity and actual skipped publisher scope separately.

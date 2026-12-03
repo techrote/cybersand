@@ -1,502 +1,515 @@
 {
-  "schema": "material-closure-003-delivery-evidence-git-publication/v1",
-  "principal_source": {
-    "commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
-    "tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
-    "run_id": 47066389080,
-    "run_attempt": 1,
-    "unchanged": true
+  "base": {
+    "hosted_commit": "db89828c63a7578e90e67304b51ae7c1cb77e6b6",
+    "identical_tree": "d3488fb7b23c284dcfbedba2cceac5a226fa01bb",
+    "local_commit": "ccd063643e22bdf6c9581ff87cd664f197b74437"
   },
   "branch": "work/material-closure-003-delivery",
-  "scope": "Read-only observer apparatus and independently reread execution evidence; no principal implementation, runtime pointer, publication gate, physical acceptance or source-attribution change.",
-  "transport": "Connected GitHub Git-data API; local and hosted commit headers differ, complete trees and ordered parent lineage are preserved.",
-  "base": {
-    "local_commit": "ccd063643e22bdf6c9581ff87cd664f197b74437",
-    "hosted_commit": "db89828c63a7578e90e67304b51ae7c1cb77e6b6",
-    "identical_tree": "d3488fb7b23c284dcfbedba2cceac5a226fa01bb"
-  },
   "mappings": [
     {
-      "local_commit": "bafdbcd6fd7021550045f11173406f0469959711",
       "hosted_commit": "d70a83c3a10488ed901ff1a0188ef5fbc8989efa",
-      "identical_tree": "f98e2c8e40433e084aa2832e9d8bd98ad5934d36",
-      "local_parents": [
-        "ccd063643e22bdf6c9581ff87cd664f197b74437"
-      ],
       "hosted_parents": [
         "db89828c63a7578e90e67304b51ae7c1cb77e6b6"
       ],
+      "identical_tree": "f98e2c8e40433e084aa2832e9d8bd98ad5934d36",
+      "local_commit": "bafdbcd6fd7021550045f11173406f0469959711",
       "local_commit_object_base64": "dHJlZSBmOThlMmM4ZTQwNDMzZTA4NGFhMjgzMmU5ZDhiZDk4YWQ1OTM0ZDM2CnBhcmVudCBjY2QwNjM2NDNlMjJiZGY2Yzk1ODFmZjg3Y2Q2NjRmMTk3Yjc0NDM3CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NTg3MyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODU4NzMgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogcmV0YWluIGFjdHVhbCBwcmVsaW1pbmFyeSBQUiBtZXJnZSBkb2N1bWVudGF0aW9uIGV4ZWN1dGlvbgo=",
+      "local_parents": [
+        "ccd063643e22bdf6c9581ff87cd664f197b74437"
+      ],
       "message": "docs(materials): retain actual preliminary PR merge documentation execution\n"
     },
     {
-      "local_commit": "cfe7889301315e03e0b6db1eaa128fe059e7d59c",
       "hosted_commit": "1e7eabdd307b3557226568d950021aeb411b0def",
-      "identical_tree": "b2c1108336b04f6e5b4614d6dc55ebf675d42ed3",
-      "local_parents": [
-        "bafdbcd6fd7021550045f11173406f0469959711"
-      ],
       "hosted_parents": [
         "d70a83c3a10488ed901ff1a0188ef5fbc8989efa"
       ],
+      "identical_tree": "b2c1108336b04f6e5b4614d6dc55ebf675d42ed3",
+      "local_commit": "cfe7889301315e03e0b6db1eaa128fe059e7d59c",
       "local_commit_object_base64": "dHJlZSBiMmMxMTA4MzM2YjA0ZjZlNWI0NjE0ZDZkYzU1ZWJmNjc1ZDQyZWQzCnBhcmVudCBiYWZkYmNkNmZkNzAyMTU1MDA0NWYxMTE3MzQwNmYwNDY5OTU5NzExCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NjU4NCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODY1ODQgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogYWRkIHNlcGFyYXRlIGZpbmFsIGFydGlmYWN0IGJ5dGUtcmV2aWV3IG9ic2VydmVycwo=",
+      "local_parents": [
+        "bafdbcd6fd7021550045f11173406f0469959711"
+      ],
       "message": "docs(materials): add separate final artifact byte-review observers\n"
     },
     {
-      "local_commit": "b00e7cc195dfa9cd3bbb89d2cef894768a4e765a",
       "hosted_commit": "df09d2c3e304189c9f096c811106aea62d70d05f",
-      "identical_tree": "02c1cbb3586a59f349937cc9216a39cc89e8d0f2",
-      "local_parents": [
-        "cfe7889301315e03e0b6db1eaa128fe059e7d59c"
-      ],
       "hosted_parents": [
         "1e7eabdd307b3557226568d950021aeb411b0def"
       ],
+      "identical_tree": "02c1cbb3586a59f349937cc9216a39cc89e8d0f2",
+      "local_commit": "b00e7cc195dfa9cd3bbb89d2cef894768a4e765a",
       "local_commit_object_base64": "dHJlZSAwMmMxY2JiMzU4NmE1OWYzNDk5MzdjYzkyMTZhMzljYzg5ZThkMGYyCnBhcmVudCBjZmU3ODg5MzAxMzE1ZTAzZTBiNmRiMWVhYTEyOGZlMDU5ZTdkNTljCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4Njk5OSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODY5OTkgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogaW5kZXBlbmRlbnRseSB2ZXJpZnkgYm90aCBmaW5hbCBydW50aW1lIHByb2R1Y2VyIGFyY2hpdmVzCg==",
+      "local_parents": [
+        "cfe7889301315e03e0b6db1eaa128fe059e7d59c"
+      ],
       "message": "docs(materials): independently verify both final runtime producer archives\n"
     },
     {
-      "local_commit": "b76ec6606bd3ae4c3bc0e4c8ac6f54ba375dceab",
       "hosted_commit": "e3270eca984fc1c91c04e62007a99eb570495c20",
-      "identical_tree": "3a0a0b83f0632886ea03bc67c81f6aafc5b88a17",
-      "local_parents": [
-        "b00e7cc195dfa9cd3bbb89d2cef894768a4e765a"
-      ],
       "hosted_parents": [
         "df09d2c3e304189c9f096c811106aea62d70d05f"
       ],
+      "identical_tree": "3a0a0b83f0632886ea03bc67c81f6aafc5b88a17",
+      "local_commit": "b76ec6606bd3ae4c3bc0e4c8ac6f54ba375dceab",
       "local_commit_object_base64": "dHJlZSAzYTBhMGI4M2YwNjMyODg2ZWEwM2JjNjdjODFmNmFhZmM1Yjg4YTE3CnBhcmVudCBiMDBlN2NjMTk1ZGZhOWNkM2JiYjg5ZDJjZWY4OTQ3NjhhNGU3NjVhCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NzQzMiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODc0MzIgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogcmVyZWFkIGFsbCBmaW5hbCBMaW51eCBvcmlnaW5hbCBsYW5kc2NhcGUgZnJhbWVzCg==",
+      "local_parents": [
+        "b00e7cc195dfa9cd3bbb89d2cef894768a4e765a"
+      ],
       "message": "docs(materials): reread all final Linux original landscape frames\n"
     },
     {
-      "local_commit": "aad4ceba255daa5a58f30865314d6ae0b3e6cfaa",
       "hosted_commit": "cf35dcbd1bc7154912493c059dcd61124abdc3f5",
-      "identical_tree": "0ee57bce01b56bdec13618924d6b1f78516cd284",
-      "local_parents": [
-        "b76ec6606bd3ae4c3bc0e4c8ac6f54ba375dceab"
-      ],
       "hosted_parents": [
         "e3270eca984fc1c91c04e62007a99eb570495c20"
       ],
+      "identical_tree": "0ee57bce01b56bdec13618924d6b1f78516cd284",
+      "local_commit": "aad4ceba255daa5a58f30865314d6ae0b3e6cfaa",
       "local_commit_object_base64": "dHJlZSAwZWU1N2JjZTAxYjU2YmRlYzEzNjE4OTI0ZDZiMWY3ODUxNmNkMjg0CnBhcmVudCBiNzZlYzY2MDZiZDNhZTRjM2JjMGU0YzhhYzZmNTRiYTM3NWRjZWFiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4Nzk1OSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODc5NTkgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogcmVyZWFkIGFsbCBmaW5hbCBXaW5kb3dzIG9yaWdpbmFsIGxhbmRzY2FwZSBmcmFtZXMK",
+      "local_parents": [
+        "b76ec6606bd3ae4c3bc0e4c8ac6f54ba375dceab"
+      ],
       "message": "docs(materials): reread all final Windows original landscape frames\n"
     },
     {
-      "local_commit": "d46befb0f417a331c36e62c6e38ce54a78c95e45",
       "hosted_commit": "49bfa85cc709d9de8d0aa66c067f4d5b17ed9f96",
-      "identical_tree": "db052e0683a1df98a9bc68b2573c1333a48f5def",
-      "local_parents": [
-        "aad4ceba255daa5a58f30865314d6ae0b3e6cfaa"
-      ],
       "hosted_parents": [
         "cf35dcbd1bc7154912493c059dcd61124abdc3f5"
       ],
+      "identical_tree": "db052e0683a1df98a9bc68b2573c1333a48f5def",
+      "local_commit": "d46befb0f417a331c36e62c6e38ce54a78c95e45",
       "local_commit_object_base64": "dHJlZSBkYjA1MmUwNjgzYTFkZjk4YTliYzY4YjI1NzNjMTMzM2E0OGY1ZGVmCnBhcmVudCBhYWQ0Y2ViYTI1NWRhYTVhNThmMzA4NjUzMTRkNmFlMGIzZTZjZmFhCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4OTAyNCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODkwMjQgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogcmVnaXN0ZXIgZmluYWwgcnVudGltZSBjdXN0b2R5IGFuZCBvYnNlcnZlciBjb250cm9scwo=",
+      "local_parents": [
+        "aad4ceba255daa5a58f30865314d6ae0b3e6cfaa"
+      ],
       "message": "docs(materials): register final runtime custody and observer controls\n"
     },
     {
-      "local_commit": "c7f76fbd091cbc330f6d655ce04ad8fc5c9fdceb",
       "hosted_commit": "4a1c044acb902a7a38b9d4041422e6b32ac33754",
-      "identical_tree": "efda82ba3a5d6eaab3db8ad1350ae75bf407a16e",
-      "local_parents": [
-        "d46befb0f417a331c36e62c6e38ce54a78c95e45"
-      ],
       "hosted_parents": [
         "49bfa85cc709d9de8d0aa66c067f4d5b17ed9f96"
       ],
+      "identical_tree": "efda82ba3a5d6eaab3db8ad1350ae75bf407a16e",
+      "local_commit": "c7f76fbd091cbc330f6d655ce04ad8fc5c9fdceb",
       "local_commit_object_base64": "dHJlZSBlZmRhODJiYTNhNWQ2ZWFhYjNkYjhhZDEzNTBhZTc1YmY0MDdhMTZlCnBhcmVudCBkNDZiZWZiMGY0MTdhMzMxYzM2ZTYyYzZlMzhjZTU0YTc4Yzk1ZTQ1CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4OTUyMiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODk1MjIgKzAwMDAKClJlY29yZCBleGFjdC10cmVlIHB1YmxpY2F0aW9uIGN1c3RvZHkgZm9yIGRlbGl2ZXJ5IGV2aWRlbmNlIGRvbm9ycwo=",
+      "local_parents": [
+        "d46befb0f417a331c36e62c6e38ce54a78c95e45"
+      ],
       "message": "Record exact-tree publication custody for delivery evidence donors\n"
     },
     {
-      "local_commit": "dc1cff0edab20b37d7919dfb363ea75937bbafe1",
       "hosted_commit": "b7769c4ac309c834dc5f964fcacfbe7079c3bed7",
-      "identical_tree": "ce55b21196d31b1dc981cefee8aec71fd47c1f84",
-      "local_parents": [
-        "c7f76fbd091cbc330f6d655ce04ad8fc5c9fdceb"
-      ],
       "hosted_parents": [
         "4a1c044acb902a7a38b9d4041422e6b32ac33754"
       ],
+      "identical_tree": "ce55b21196d31b1dc981cefee8aec71fd47c1f84",
+      "local_commit": "dc1cff0edab20b37d7919dfb363ea75937bbafe1",
       "local_commit_object_base64": "dHJlZSBjZTU1YjIxMTk2ZDMxYjFkYzk4MWNlZmVlOGFlYzcxZmQ0N2MxZjg0CnBhcmVudCBjN2Y3NmZiZDA5MWNiYzMzMGY2ZDY1NWNlMDRhZDhmYzVjOWZkY2ViCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4OTczMiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODk3MzIgKzAwMDAKClJlcmVhZCByZWdpc3RlcmVkIG5hdHVyYWwtZXhpdCBwcm9jZXNzIHJlY2VpcHRzIGluIGRlc2t0b3Agb2JzZXJ2ZXJzCg==",
+      "local_parents": [
+        "c7f76fbd091cbc330f6d655ce04ad8fc5c9fdceb"
+      ],
       "message": "Reread registered natural-exit process receipts in desktop observers\n"
     },
     {
-      "local_commit": "0897e6fd8ef2e1067e4dee391a727569a999a7d0",
       "hosted_commit": "4158b93bfcf50c96e334cd7a6e8a299c83f38bf7",
-      "identical_tree": "fb3d927833b80eda5935224c6a9dd612e08ef2a9",
-      "local_parents": [
-        "dc1cff0edab20b37d7919dfb363ea75937bbafe1"
-      ],
       "hosted_parents": [
         "b7769c4ac309c834dc5f964fcacfbe7079c3bed7"
       ],
+      "identical_tree": "fb3d927833b80eda5935224c6a9dd612e08ef2a9",
+      "local_commit": "0897e6fd8ef2e1067e4dee391a727569a999a7d0",
       "local_commit_object_base64": "dHJlZSBmYjNkOTI3ODMzYjgwZWRhNTkzNTIyNGM2YTlkZDYxMmUwOGVmMmE5CnBhcmVudCBkYzFjZmYwZWRhYjIwYjM3ZDc5MTlkZmIzNjNlYTc1OTM3YmJhZmUxCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4OTk5NiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODk5OTYgKzAwMDAKCklkZW50aWZ5IGFsbCBmaW5hbCBXaW5kb3dzIHJ1bnRpbWUgYnl0ZSBkaWZmZXJlbmNlcyB3aXRob3V0IHRyYW5zZmVycmluZyBleGVjdXRpb24gY2xhaW1zCg==",
+      "local_parents": [
+        "dc1cff0edab20b37d7919dfb363ea75937bbafe1"
+      ],
       "message": "Identify all final Windows runtime byte differences without transferring execution claims\n"
     },
     {
-      "local_commit": "7ae19495f400d24249d6b232b681f8405f21d36b",
       "hosted_commit": "bc2938de48eae24c6cbfc8b0783e34e0c01c6c8a",
-      "identical_tree": "19a65cc25b7e9a01c84975059c79059a0efe2ff1",
-      "local_parents": [
-        "0897e6fd8ef2e1067e4dee391a727569a999a7d0"
-      ],
       "hosted_parents": [
         "4158b93bfcf50c96e334cd7a6e8a299c83f38bf7"
       ],
+      "identical_tree": "19a65cc25b7e9a01c84975059c79059a0efe2ff1",
+      "local_commit": "7ae19495f400d24249d6b232b681f8405f21d36b",
       "local_commit_object_base64": "dHJlZSAxOWE2NWNjMjViN2U5YTAxYzg0OTc1MDU5Yzc5MDU5YTBlZmUyZmYxCnBhcmVudCAwODk3ZTZmZDhlZjJlMTA2N2U0ZGVlMzkxYTcyNzU2OWE5OTlhN2QwCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MDY5MiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTA2OTIgKzAwMDAKCkNsb3NlIGV4YWN0LXByaW1hcnkgZG9jdW1lbnRhdGlvbiByZWNvcmQgd2l0aCBhY3R1YWwgZnJvemVuLXNvdXJjZSBob3N0ZWQgZXZpZGVuY2UK",
+      "local_parents": [
+        "0897e6fd8ef2e1067e4dee391a727569a999a7d0"
+      ],
       "message": "Close exact-primary documentation record with actual frozen-source hosted evidence\n"
     },
     {
-      "local_commit": "588eb9162fceac224bcf3119b56179ca08e73311",
       "hosted_commit": "229886597dd8edee386a34cee17d66024111e742",
-      "identical_tree": "c1bc9320c550aec6b666dc0b53ddf2ee6b1c78d8",
-      "local_parents": [
-        "7ae19495f400d24249d6b232b681f8405f21d36b"
-      ],
       "hosted_parents": [
         "bc2938de48eae24c6cbfc8b0783e34e0c01c6c8a"
       ],
+      "identical_tree": "c1bc9320c550aec6b666dc0b53ddf2ee6b1c78d8",
+      "local_commit": "588eb9162fceac224bcf3119b56179ca08e73311",
       "local_commit_object_base64": "dHJlZSBjMWJjOTMyMGM1NTBhZWM2YjY2NmRjMGI1M2RkZjJlZTZiMWM3OGQ4CnBhcmVudCA3YWUxOTQ5NWY0MDBkMjQyNDlkNmIyMzJiNjgxZjg0MDVmMjFkMzZiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MDc1MSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTA3NTEgKzAwMDAKClJldGFpbiBzZXBhcmF0ZSBmaW5hbCBkb2N1bWVudGF0aW9uIHJlY2VpcHQgYW5kIG9yaWdpbmFsLWxvZyByZXJlYWQK",
+      "local_parents": [
+        "7ae19495f400d24249d6b232b681f8405f21d36b"
+      ],
       "message": "Retain separate final documentation receipt and original-log reread\n"
     },
     {
-      "local_commit": "c2574af10537f00797acf3f3113305d1efe4b7f4",
       "hosted_commit": "4d8155c9dd1641f47e53943514279be96e62a7ed",
-      "identical_tree": "8003452701489d9036d7a20d2fedb38bf75df209",
-      "local_parents": [
-        "588eb9162fceac224bcf3119b56179ca08e73311"
-      ],
       "hosted_parents": [
         "229886597dd8edee386a34cee17d66024111e742"
       ],
+      "identical_tree": "8003452701489d9036d7a20d2fedb38bf75df209",
+      "local_commit": "c2574af10537f00797acf3f3113305d1efe4b7f4",
       "local_commit_object_base64": "dHJlZSA4MDAzNDUyNzAxNDg5ZDkwMzZkN2EyMGQyZmVkYjM4YmY3NWRmMjA5CnBhcmVudCA1ODhlYjkxNjJmY2VhYzIyNGJjZjMxMTliNTYxNzljYTA4ZTczMzExCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MDk4NCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTA5ODQgKzAwMDAKCkV4dGVuZCBleGFjdC10cmVlIGRlbGl2ZXJ5IGV2aWRlbmNlIHB1YmxpY2F0aW9uIGN1c3RvZHkK",
+      "local_parents": [
+        "588eb9162fceac224bcf3119b56179ca08e73311"
+      ],
       "message": "Extend exact-tree delivery evidence publication custody\n"
     },
     {
-      "local_commit": "5a606dcdc45a8349b5b88b355e82f3bdd32b8f11",
       "hosted_commit": "e496cfe85e0972df4e637f0101c3148c25cfba61",
-      "identical_tree": "2628e857a07170c0033315c85fa8090420725efa",
-      "local_parents": [
-        "c2574af10537f00797acf3f3113305d1efe4b7f4"
-      ],
       "hosted_parents": [
         "4d8155c9dd1641f47e53943514279be96e62a7ed"
       ],
+      "identical_tree": "2628e857a07170c0033315c85fa8090420725efa",
+      "local_commit": "5a606dcdc45a8349b5b88b355e82f3bdd32b8f11",
       "local_commit_object_base64": "dHJlZSAyNjI4ZTg1N2EwNzE3MGMwMDMzMzE1Yzg1ZmE4MDkwNDIwNzI1ZWZhCnBhcmVudCBjMjU3NGFmMTA1MzdmMDA3OTdhY2YzZjMxMTMzMDVkMWVmZTRiN2Y0CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MTA0OCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTEwNDggKzAwMDAKClJldGFpbiBpbmRlcGVuZGVudCBvcmRpbmFyeS10YWlsIGludGVycHJldGF0aW9uIGFuZCBtYXR1cmUtcmVhZGVyIHJldmlldwo=",
+      "local_parents": [
+        "c2574af10537f00797acf3f3113305d1efe4b7f4"
+      ],
       "message": "Retain independent ordinary-tail interpretation and mature-reader review\n"
     },
     {
-      "local_commit": "116176131e7a4966d474b52b4443f5fdfc481d3a",
       "hosted_commit": "41cdd83f8acdd8365a104db82498be07900951cf",
-      "identical_tree": "700d75bf1a5a5076c266df8bf784bc563e8fcb8c",
-      "local_parents": [
-        "5a606dcdc45a8349b5b88b355e82f3bdd32b8f11"
-      ],
       "hosted_parents": [
         "e496cfe85e0972df4e637f0101c3148c25cfba61"
       ],
+      "identical_tree": "700d75bf1a5a5076c266df8bf784bc563e8fcb8c",
+      "local_commit": "116176131e7a4966d474b52b4443f5fdfc481d3a",
       "local_commit_object_base64": "dHJlZSA3MDBkNzViZjFhNWE1MDc2YzI2NmRmOGJmNzg0YmM1NjNlOGZjYjhjCnBhcmVudCA1YTYwNmRjZGM0NWE4MzQ5YjViODhiMzU1ZTgyZjNiZGQzMmI4ZjExCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MTc4NiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTE3ODYgKzAwMDAKClJldGFpbiBjb21wbGV0ZSBhY3R1YWwgTGludXggZGVza3RvcCBhcnRpZmFjdHMgYW5kIGZyb3plbi1zb3VyY2UgYnl0ZSByZXZpZXcK",
+      "local_parents": [
+        "5a606dcdc45a8349b5b88b355e82f3bdd32b8f11"
+      ],
       "message": "Retain complete actual Linux desktop artifacts and frozen-source byte review\n"
     },
     {
-      "local_commit": "f6e4beebcd81d9c647e4b9adf6775775397946e9",
       "hosted_commit": "8cd96fc4d7fe8fb520576cfe21f15db74c3297f1",
-      "identical_tree": "77ac4aeded6aafcd392ba744a88df0187648613e",
-      "local_parents": [
-        "116176131e7a4966d474b52b4443f5fdfc481d3a"
-      ],
       "hosted_parents": [
         "41cdd83f8acdd8365a104db82498be07900951cf"
       ],
+      "identical_tree": "77ac4aeded6aafcd392ba744a88df0187648613e",
+      "local_commit": "f6e4beebcd81d9c647e4b9adf6775775397946e9",
       "local_commit_object_base64": "dHJlZSA3N2FjNGFlZGVkNmFhZmNkMzkyYmE3NDRhODhkZjAxODc2NDg2MTNlCnBhcmVudCAxMTYxNzYxMzFlN2E0OTY2ZDQ3NGI1MmI0NDQzZjVmZGZjNDgxZDNhCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MjAyNCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTIwMjQgKzAwMDAKCkJpbmQgY29tcGxldGUgTGludXggYXJ0aWZhY3QgcmV0ZW50aW9uIHRvIGV4YWN0IGV2aWRlbmNlIHB1YmxpY2F0aW9uIHRyZWVzCg==",
+      "local_parents": [
+        "116176131e7a4966d474b52b4443f5fdfc481d3a"
+      ],
       "message": "Bind complete Linux artifact retention to exact evidence publication trees\n"
     },
     {
-      "local_commit": "dc5d7ae9ef82f7f3eea64a75693e1cac03580cb4",
       "hosted_commit": "025b639ec31e893352241d675a1e8c06b0a940ac",
-      "identical_tree": "81f5c669573515f1f9dad90cc01e9dbe6a255dfe",
-      "local_parents": [
-        "f6e4beebcd81d9c647e4b9adf6775775397946e9"
-      ],
       "hosted_parents": [
         "8cd96fc4d7fe8fb520576cfe21f15db74c3297f1"
       ],
+      "identical_tree": "81f5c669573515f1f9dad90cc01e9dbe6a255dfe",
+      "local_commit": "dc5d7ae9ef82f7f3eea64a75693e1cac03580cb4",
       "local_commit_object_base64": "dHJlZSA4MWY1YzY2OTU3MzUxNWYxZjlkYWQ5MGNjMDFlOWRiZTZhMjU1ZGZlCnBhcmVudCBmNmU0YmVlYmNkODFkOWM2NDdlNGI5YWRmNjc3NTc3NTM5Nzk0NmU5CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MjMxNSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTIzMTUgKzAwMDAKCkRpc3Rpbmd1aXNoIGZpbmFsIGFyY2hpdmUgY2FuZGlkYXRlcyBmcm9tIGZyZXNoIGludGVncmF0aW9uIHJ1bnRpbWUgcG9pbnRlcnMK",
+      "local_parents": [
+        "f6e4beebcd81d9c647e4b9adf6775775397946e9"
+      ],
       "message": "Distinguish final archive candidates from fresh integration runtime pointers\n"
     },
     {
-      "local_commit": "e7e1a179ec954f9aa9c27a16e74ec6284bb81cb0",
       "hosted_commit": "87cb85459c5963c510f20ef739269cdbc39baa59",
-      "identical_tree": "866d542e9d120c7153fa8ef7e4bc00012b017370",
-      "local_parents": [
-        "dc5d7ae9ef82f7f3eea64a75693e1cac03580cb4"
-      ],
       "hosted_parents": [
         "025b639ec31e893352241d675a1e8c06b0a940ac"
       ],
+      "identical_tree": "866d542e9d120c7153fa8ef7e4bc00012b017370",
+      "local_commit": "e7e1a179ec954f9aa9c27a16e74ec6284bb81cb0",
       "local_commit_object_base64": "dHJlZSA4NjZkNTQyZTlkMTIwYzcxNTNmYThlZjdlNGJjMDAwMTJiMDE3MzcwCnBhcmVudCBkYzVkN2FlOWVmODJmN2YzZWVhNjRhNzU2OTNlMWNhYzAzNTgwY2I0CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MjY2NCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTI2NjQgKzAwMDAKCkRvY3VtZW50IGV4YWN0IGZyb3plbiBXb3JrYmVuY2ggb3duZXIgcm91dGVzIGFuZCBwb3J0YWJsZSBwYWNrYWdlIHNjb3BlCg==",
+      "local_parents": [
+        "dc5d7ae9ef82f7f3eea64a75693e1cac03580cb4"
+      ],
       "message": "Document exact frozen Workbench owner routes and portable package scope\n"
     },
     {
-      "local_commit": "86b80e2e3b9f682291dbc7b8d93dce75a177a3c9",
       "hosted_commit": "47526b196ee4d09d2760507388fdb6f2f7e0986a",
-      "identical_tree": "f0dad604f9ada8681a7db4ba9c2573abb4205bc1",
-      "local_parents": [
-        "e7e1a179ec954f9aa9c27a16e74ec6284bb81cb0"
-      ],
       "hosted_parents": [
         "87cb85459c5963c510f20ef739269cdbc39baa59"
       ],
+      "identical_tree": "f0dad604f9ada8681a7db4ba9c2573abb4205bc1",
+      "local_commit": "86b80e2e3b9f682291dbc7b8d93dce75a177a3c9",
       "local_commit_object_base64": "dHJlZSBmMGRhZDYwNGY5YWRhODY4MWE3ZGI0YmE5YzI1NzNhYmI0MjA1YmMxCnBhcmVudCBlN2UxYTE3OWVjOTU0ZjlhYTljMjdhMTZlNzRlYzYyODRiYjgxY2IwCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5Mjc4NyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTI3ODcgKzAwMDAKCkluZGVwZW5kZW50bHkgcmVyZWFkIGNvbXBsZXRlIG9yaWdpbmFsIEFNRCBtYXR1cmUtcmVzdCBhcnRpZmFjdCBhbmQgY29udHJvbGxlcgo=",
+      "local_parents": [
+        "e7e1a179ec954f9aa9c27a16e74ec6284bb81cb0"
+      ],
       "message": "Independently reread complete original AMD mature-rest artifact and controller\n"
     },
     {
-      "local_commit": "aeb6bb5060cab652149e314820818d6c546fb915",
       "hosted_commit": "f03e3429e050f3d62ee18cb31bff14c58ccba4b6",
-      "identical_tree": "245f794a826013490091bead666d4809314b3b84",
-      "local_parents": [
-        "86b80e2e3b9f682291dbc7b8d93dce75a177a3c9"
-      ],
       "hosted_parents": [
         "47526b196ee4d09d2760507388fdb6f2f7e0986a"
       ],
+      "identical_tree": "245f794a826013490091bead666d4809314b3b84",
+      "local_commit": "aeb6bb5060cab652149e314820818d6c546fb915",
       "local_commit_object_base64": "dHJlZSAyNDVmNzk0YTgyNjAxMzQ5MDA5MWJlYWQ2NjZkNDgwOTMxNGIzYjg0CnBhcmVudCA4NmI4MGUyZTNiOWY2ODIyOTFkYmM3YjhkOTNkY2U3NWExNzdhM2M5CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5Mjg0MCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTI4NDAgKzAwMDAKCkJpbmQgcG9pbnRlciwgb3duZXItZ3VpZGUgYW5kIEFNRCBwZWVyIGV2aWRlbmNlIHRvIGV4YWN0IHB1YmxpY2F0aW9uIHRyZWVzCg==",
+      "local_parents": [
+        "86b80e2e3b9f682291dbc7b8d93dce75a177a3c9"
+      ],
       "message": "Bind pointer, owner-guide and AMD peer evidence to exact publication trees\n"
     },
     {
-      "local_commit": "e9cfe19805d3ab3452137ab9d8439814d9884ba9",
       "hosted_commit": "ed8992f7d20417da173486bd8585051e44bbf674",
-      "identical_tree": "d1ae1a39ab02704cd68ebeb1e9d36e118f415b12",
-      "local_parents": [
-        "aeb6bb5060cab652149e314820818d6c546fb915"
-      ],
       "hosted_parents": [
         "f03e3429e050f3d62ee18cb31bff14c58ccba4b6"
       ],
+      "identical_tree": "d1ae1a39ab02704cd68ebeb1e9d36e118f415b12",
+      "local_commit": "e9cfe19805d3ab3452137ab9d8439814d9884ba9",
       "local_commit_object_base64": "dHJlZSBkMWFlMWEzOWFiMDI3MDRjZDY4ZWJlYjFlOWQzNmUxMThmNDE1YjEyCnBhcmVudCBhZWI2YmI1MDYwY2FiNjUyMTQ5ZTMxNDgyMDgxOGQ2YzU0NmZiOTE1CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MjkxMyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTI5MTMgKzAwMDAKCkNsYXJpZnkgcmV2aWV3ZWQgc291cmNlLWNvbnRyYWN0IGNoZWNrcG9pbnQgYW5kIGZpbmFsIHB1YmxpY2F0aW9uIG9yZGVyaW5nCg==",
+      "local_parents": [
+        "aeb6bb5060cab652149e314820818d6c546fb915"
+      ],
       "message": "Clarify reviewed source-contract checkpoint and final publication ordering\n"
     },
     {
-      "local_commit": "d00be297d570380e0643b3dc84544e5bca14b1ff",
       "hosted_commit": "28c312b9f02e474f1494e5ace9eeddc0e3cf549b",
-      "identical_tree": "6de5082dad8a1157923e4a152c1297078f2885dc",
-      "local_parents": [
-        "e9cfe19805d3ab3452137ab9d8439814d9884ba9"
-      ],
       "hosted_parents": [
         "ed8992f7d20417da173486bd8585051e44bbf674"
       ],
+      "identical_tree": "6de5082dad8a1157923e4a152c1297078f2885dc",
+      "local_commit": "d00be297d570380e0643b3dc84544e5bca14b1ff",
       "local_commit_object_base64": "dHJlZSA2ZGU1MDgyZGFkOGExMTU3OTIzZTRhMTUyYzEyOTcwNzhmMjg4NWRjCnBhcmVudCBlOWNmZTE5ODA1ZDNhYjM0NTIxMzdhYjlkODQzOTgxNGQ5ODg0YmE5CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MzAxNyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTMwMTcgKzAwMDAKClByZXNlcnZlIGFjdHVhbCBncmFwaGljYWwgcmVjb2xvbml6YXRpb24gYW5kIGF1dGhvcmVkLXJlb3BlbiBzY29wZQo=",
+      "local_parents": [
+        "e9cfe19805d3ab3452137ab9d8439814d9884ba9"
+      ],
       "message": "Preserve actual graphical recolonization and authored-reopen scope\n"
     },
     {
-      "local_commit": "8399060865b97df2816faabb8079b048ed4139fd",
       "hosted_commit": "97bf9ac69291eed16a7eff2a641c7b784a1995da",
-      "identical_tree": "5f0536b7bd9d474855c03b3d6b8ac5052422cbef",
-      "local_parents": [
-        "d00be297d570380e0643b3dc84544e5bca14b1ff"
-      ],
       "hosted_parents": [
         "28c312b9f02e474f1494e5ace9eeddc0e3cf549b"
       ],
+      "identical_tree": "5f0536b7bd9d474855c03b3d6b8ac5052422cbef",
+      "local_commit": "8399060865b97df2816faabb8079b048ed4139fd",
       "local_commit_object_base64": "dHJlZSA1ZjA1MzZiN2JkOWQ0NzQ4NTVjMDNiM2Q2YjhhYzUwNTI0MjJjYmVmCnBhcmVudCBkMDBiZTI5N2Q1NzAzODBlMDY0M2IzZGM4NDU0NGU1YmNhMTRiMWZmCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MzA5MSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTMwOTEgKzAwMDAKCkNsYXJpZnkgbG9zc2xlc3MgYXJjaGl2ZSByZXRlbnRpb24gYW5kIHNlcGFyYXRlIGxhcmdlLXBhY2thZ2Ugb2JzZXJ2ZXIgc2NvcGUK",
+      "local_parents": [
+        "d00be297d570380e0643b3dc84544e5bca14b1ff"
+      ],
       "message": "Clarify lossless archive retention and separate large-package observer scope\n"
     },
     {
-      "local_commit": "e38ae9689db932c2b12d10d4350a1d0270f1fdd3",
       "hosted_commit": "4af9d43f50606c01c8bc87ebfb46b7ade8d99817",
-      "identical_tree": "376bf09e13374d59d3f73ca2d7cdcf7401d43955",
-      "local_parents": [
-        "8399060865b97df2816faabb8079b048ed4139fd"
-      ],
       "hosted_parents": [
         "97bf9ac69291eed16a7eff2a641c7b784a1995da"
       ],
+      "identical_tree": "376bf09e13374d59d3f73ca2d7cdcf7401d43955",
+      "local_commit": "e38ae9689db932c2b12d10d4350a1d0270f1fdd3",
       "local_commit_object_base64": "dHJlZSAzNzZiZjA5ZTEzMzc0ZDU5ZDNmNzNjYTJkN2NkY2Y3NDAxZDQzOTU1CnBhcmVudCA4Mzk5MDYwODY1Yjk3ZGYyODE2ZmFhYmI4MDc5YjA0OGVkNDEzOWZkCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NDEwOSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTQxMDkgKzAwMDAKClJlY29yZCBzZXBhcmF0ZSBBTUQgZXZpZGVuY2UgY29uc3VtcHRpb24gbGltaXQgd2l0aG91dCBjaGFuZ2luZyBmcm96ZW4gZ2F0ZXMK",
+      "local_parents": [
+        "8399060865b97df2816faabb8079b048ed4139fd"
+      ],
       "message": "Record separate AMD evidence consumption limit without changing frozen gates\n"
     },
     {
-      "local_commit": "f7bef648f543acf68532193b65d4dd97a3282d3b",
       "hosted_commit": "f1ea54814b7917f3d85d55e1d7d85e51e1dc8a7d",
-      "identical_tree": "3d406420713a664ad261d463e93aed1b8da003ee",
-      "local_parents": [
-        "e38ae9689db932c2b12d10d4350a1d0270f1fdd3"
-      ],
       "hosted_parents": [
         "4af9d43f50606c01c8bc87ebfb46b7ade8d99817"
       ],
+      "identical_tree": "3d406420713a664ad261d463e93aed1b8da003ee",
+      "local_commit": "f7bef648f543acf68532193b65d4dd97a3282d3b",
       "local_commit_object_base64": "dHJlZSAzZDQwNjQyMDcxM2E2NjRhZDI2MWQ0NjNlOTNhZWQxYjhkYTAwM2VlCnBhcmVudCBlMzhhZTk2ODlkYjkzMmMyYjEyZDEwZDQzNTBhMWQwMjcwZjFmZGQzCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NDgwNiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTQ4MDYgKzAwMDAKClJldGFpbiBjb21wbGV0ZSBmaW5hbCBXaW5kb3dzIGRlc2t0b3AgWklQcyBhbmQgaW5kZXBlbmRlbnRseSBjbG9zZSBib3RoIHBsYXRmb3JtIGJ5dGUgcmV2aWV3cwo=",
+      "local_parents": [
+        "e38ae9689db932c2b12d10d4350a1d0270f1fdd3"
+      ],
       "message": "Retain complete final Windows desktop ZIPs and independently close both platform byte reviews\n"
     },
     {
-      "local_commit": "f1a61f04777b02e0ec7a0f6d49000813819f4ef7",
       "hosted_commit": "ba4045063059f8313a71d0f91ba806bdcccb0688",
-      "identical_tree": "9136ea508d326c97b68b4057a34beba4c76530cb",
-      "local_parents": [
-        "f7bef648f543acf68532193b65d4dd97a3282d3b"
-      ],
       "hosted_parents": [
         "f1ea54814b7917f3d85d55e1d7d85e51e1dc8a7d"
       ],
+      "identical_tree": "9136ea508d326c97b68b4057a34beba4c76530cb",
+      "local_commit": "f1a61f04777b02e0ec7a0f6d49000813819f4ef7",
       "local_commit_object_base64": "dHJlZSA5MTM2ZWE1MDhkMzI2Yzk3YjY4YjQwNTdhMzRiZWJhNGM3NjUzMGNiCnBhcmVudCBmN2JlZjY0OGY1NDNhY2Y2ODUzMjE5M2I2NWQ0ZGQ5N2EzMjgyZDNiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NTAxNyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTUwMTcgKzAwMDAKCkJpbmQgY29tcGxldGUgZmluYWwgZGVza3RvcCBldmlkZW5jZSBhbmQgcHVibGljYXRpb24gc2NvcGUgdG8gZXhhY3QgaG9zdGVkIHRyZWVzCg==",
+      "local_parents": [
+        "f7bef648f543acf68532193b65d4dd97a3282d3b"
+      ],
       "message": "Bind complete final desktop evidence and publication scope to exact hosted trees\n"
     },
     {
-      "local_commit": "2e8803ca34fedbf71a1958b6940732aed9b32161",
       "hosted_commit": "a4d3a67aae1bd949004e82750c878ad79937f35c",
-      "identical_tree": "9a9c27537e9e352ef0e7b05299a8ac405a86b420",
-      "local_parents": [
-        "f1a61f04777b02e0ec7a0f6d49000813819f4ef7"
-      ],
       "hosted_parents": [
         "ba4045063059f8313a71d0f91ba806bdcccb0688"
       ],
+      "identical_tree": "9a9c27537e9e352ef0e7b05299a8ac405a86b420",
+      "local_commit": "2e8803ca34fedbf71a1958b6940732aed9b32161",
       "local_commit_object_base64": "dHJlZSA5YTljMjc1MzdlOWUzNTJlZjBlN2IwNTI5OWE4YWM0MDVhODZiNDIwCnBhcmVudCBmMWE2MWYwNDc3N2IwMmUwZWM3YTBmNmQ0OTAwMDgxMzgxOWY0ZWY3CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NTI1MiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTUyNTIgKzAwMDAKCkluZGVwZW5kZW50bHkgdmVyaWZ5IGFuZCBwcmVzZXJ2ZSBhY3R1YWwgY29tcGFjdCBwcm9kdWNlciBhcmNoaXZlIGFuZCBwcmFjdGljYWwgc2l6ZSByZWR1Y3Rpb24K",
+      "local_parents": [
+        "f1a61f04777b02e0ec7a0f6d49000813819f4ef7"
+      ],
       "message": "Independently verify and preserve actual compact producer archive and practical size reduction\n"
     },
     {
-      "local_commit": "94fafd9a3d8e0ec1f5b79fa78cb9241b684c7939",
       "hosted_commit": "a1d8e1944036174c285d93b0f5bb184f49720bdf",
-      "identical_tree": "b6bb82c5497e1b61a84136c3e4f442e84fa9e428",
-      "local_parents": [
-        "2e8803ca34fedbf71a1958b6940732aed9b32161"
-      ],
       "hosted_parents": [
         "a4d3a67aae1bd949004e82750c878ad79937f35c"
       ],
+      "identical_tree": "b6bb82c5497e1b61a84136c3e4f442e84fa9e428",
+      "local_commit": "94fafd9a3d8e0ec1f5b79fa78cb9241b684c7939",
       "local_commit_object_base64": "dHJlZSBiNmJiODJjNTQ5N2UxYjYxYTg0MTM2YzNlNGY0NDJlODRmYTllNDI4CnBhcmVudCAyZTg4MDNjYTM0ZmVkYmY3MWExOTU4YjY5NDA3MzJhZWQ5YjMyMTYxCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NTQ3OCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTU0NzggKzAwMDAKCkNsYXJpZnkgcGVuZGluZyBlbmdpbmVlcmluZyBmYWxsYmFjayBhbmQgcmV0YWluIGluZGVwZW5kZW50IGNvbXBhY3Qgc2NvcGUgcmV2aWV3Cg==",
+      "local_parents": [
+        "2e8803ca34fedbf71a1958b6940732aed9b32161"
+      ],
       "message": "Clarify pending engineering fallback and retain independent compact scope review\n"
     },
     {
-      "local_commit": "984464652671035b1084d65dd28f513e7ae612cf",
       "hosted_commit": "e6055cdf4c775ca5e06ac2fa4308ec777b2fd85c",
-      "identical_tree": "207bf56335417bb61586a97939d43f96f4dfce52",
-      "local_parents": [
-        "94fafd9a3d8e0ec1f5b79fa78cb9241b684c7939"
-      ],
       "hosted_parents": [
         "a1d8e1944036174c285d93b0f5bb184f49720bdf"
       ],
+      "identical_tree": "207bf56335417bb61586a97939d43f96f4dfce52",
+      "local_commit": "984464652671035b1084d65dd28f513e7ae612cf",
       "local_commit_object_base64": "dHJlZSAyMDdiZjU2MzM1NDE3YmI2MTU4NmE5NzkzOWQ0M2Y5NmY0ZGZjZTUyCnBhcmVudCA5NGZhZmQ5YTNkOGUwZWMxZjViNzlmYTc4Y2I5MjQxYjY4NGM3OTM5CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NTQ5MiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTU0OTIgKzAwMDAKCkJpbmQgYWN0dWFsIGNvbXBhY3QgYXJjaGl2ZSBwcmVzZXJ2YXRpb24gdG8gaWRlbnRpY2FsIGhvc3RlZCBldmlkZW5jZSB0cmVlCg==",
+      "local_parents": [
+        "94fafd9a3d8e0ec1f5b79fa78cb9241b684c7939"
+      ],
       "message": "Bind actual compact archive preservation to identical hosted evidence tree\n"
     },
     {
-      "local_commit": "947e1596c84d85301d88c361dce75a237d6b4ee8",
       "hosted_commit": "d91867348de3631c6e707c9163ce0ecb928d6025",
-      "identical_tree": "624c83efbc284ccb12448691f035db5216286681",
-      "local_parents": [
-        "984464652671035b1084d65dd28f513e7ae612cf"
-      ],
       "hosted_parents": [
         "e6055cdf4c775ca5e06ac2fa4308ec777b2fd85c"
       ],
+      "identical_tree": "624c83efbc284ccb12448691f035db5216286681",
+      "local_commit": "947e1596c84d85301d88c361dce75a237d6b4ee8",
       "local_commit_object_base64": "dHJlZSA2MjRjODNlZmJjMjg0Y2NiMTI0NDg2OTFmMDM1ZGI1MjE2Mjg2NjgxCnBhcmVudCA5ODQ0NjQ2NTI2NzEwMzViMTA4NGQ2NWRkMjhmNTEzZTdhZTYxMmNmCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NTg4NyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTU4ODcgKzAwMDAKCkF1dGhlbnRpY2F0ZSBoaXN0b3JpY2FsIGdyYXBoaWNhbCByZWNvbG9uaXphdGlvbiBhbmQgcHJlc2VydmUgdW5yZXNvbHZlZCB6ZXJvLXJlc3VsdCBhdHRyaWJ1dGlvbgo=",
+      "local_parents": [
+        "984464652671035b1084d65dd28f513e7ae612cf"
+      ],
       "message": "Authenticate historical graphical recolonization and preserve unresolved zero-result attribution\n"
     },
     {
-      "local_commit": "e37ec6e252160db992be0c1dec4a4e714777b01e",
       "hosted_commit": "e5773775b84201d175790e80b1e37d285afe8e76",
-      "identical_tree": "250ed6ef10fbebacb5ad95dea5006ca54c04ea92",
-      "local_parents": [
-        "947e1596c84d85301d88c361dce75a237d6b4ee8"
-      ],
       "hosted_parents": [
         "d91867348de3631c6e707c9163ce0ecb928d6025"
       ],
+      "identical_tree": "250ed6ef10fbebacb5ad95dea5006ca54c04ea92",
+      "local_commit": "e37ec6e252160db992be0c1dec4a4e714777b01e",
       "local_commit_object_base64": "dHJlZSAyNTBlZDZlZjEwZmJlYmFjYjVhZDk1ZGVhNTAwNmNhNTRjMDRlYTkyCnBhcmVudCA5NDdlMTU5NmM4NGQ4NTMwMWQ4OGMzNjFkY2U3NWEyMzdkNmI0ZWU4CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NjAwNyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTYwMDcgKzAwMDAKCkJpbmQgaGlzdG9yaWNhbCByZWNlaXB0IHJldmlldyBhbmQgbm9ybWFsaXplIHZlcmlmaWVkIGV2aWRlbmNlIG1hcHBpbmcgZmllbGRzCg==",
+      "local_parents": [
+        "947e1596c84d85301d88c361dce75a237d6b4ee8"
+      ],
       "message": "Bind historical receipt review and normalize verified evidence mapping fields\n"
     },
     {
-      "local_commit": "16a03cc57f345163eb7ea05e1e0cf4a696804fd6",
       "hosted_commit": "9a05cbda8b69b3ab621f91cd80377cc586e9ac10",
-      "identical_tree": "95ccc2c41812bf4691df4a3c1aabba266c5f3765",
-      "local_parents": [
-        "e37ec6e252160db992be0c1dec4a4e714777b01e"
-      ],
       "hosted_parents": [
         "e5773775b84201d175790e80b1e37d285afe8e76"
       ],
+      "identical_tree": "95ccc2c41812bf4691df4a3c1aabba266c5f3765",
+      "local_commit": "16a03cc57f345163eb7ea05e1e0cf4a696804fd6",
       "local_commit_object_base64": "dHJlZSA5NWNjYzJjNDE4MTJiZjQ2OTFkZjRhM2MxYWFiYmEyNjZjNWYzNzY1CnBhcmVudCBlMzdlYzZlMjUyMTYwZGI5OTJiZTBjMWRlYzRhNGU3MTQ3NzdiMDFlCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NjYyNiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTY2MjYgKzAwMDAKClJldGFpbiBpbmRlcGVuZGVudCBmdWxsLXJlZ2lzdGVyIHJlcHJvZHVjdGlvbiBhbmQgaGlzdG9yaWNhbCBhcHBsaWNhdGlvbiBwZWVyIHJldmlldwo=",
+      "local_parents": [
+        "e37ec6e252160db992be0c1dec4a4e714777b01e"
+      ],
       "message": "Retain independent full-register reproduction and historical application peer review\n"
     },
     {
-      "local_commit": "94004f5512c90db68340d761cd4e603aa5a43876",
       "hosted_commit": "21d0ebedce408db936416093575f8bb3cb969fba",
-      "identical_tree": "4ff0e2f16a78fe3d6ee6e0a8ff7e776be8f26a52",
-      "local_parents": [
-        "16a03cc57f345163eb7ea05e1e0cf4a696804fd6"
-      ],
       "hosted_parents": [
         "9a05cbda8b69b3ab621f91cd80377cc586e9ac10"
       ],
+      "identical_tree": "4ff0e2f16a78fe3d6ee6e0a8ff7e776be8f26a52",
+      "local_commit": "94004f5512c90db68340d761cd4e603aa5a43876",
       "local_commit_object_base64": "dHJlZSA0ZmYwZTJmMTZhNzhmZTNkNmVlNmUwYThmZjdlNzc2YmU4ZjI2YTUyCnBhcmVudCAxNmEwM2NjNTdmMzQ1MTYzZWI3ZWEwNWUxZTBjZjRhNjk2ODA0ZmQ2CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NjY2OCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTY2NjggKzAwMDAKCkJpbmQgaW5kZXBlbmRlbnQgYWRtaXNzaW9uIGFuZCBoaXN0b3JpY2FsIHBlZXIgcmV2aWV3cyB0byBleGFjdCBwdWJsaWNhdGlvbiB0cmVlcwo=",
+      "local_parents": [
+        "16a03cc57f345163eb7ea05e1e0cf4a696804fd6"
+      ],
       "message": "Bind independent admission and historical peer reviews to exact publication trees\n"
     },
     {
-      "local_commit": "6b910b335f660c6e944ad73de23e2ed8ccd27c62",
       "hosted_commit": "8815dae2eadfefa39e88ade062522b5881e5ad80",
-      "identical_tree": "f96245ff76500f3bc2b62c6ff49cc3b8fd291a9b",
-      "local_parents": [
-        "94004f5512c90db68340d761cd4e603aa5a43876"
-      ],
       "hosted_parents": [
         "21d0ebedce408db936416093575f8bb3cb969fba"
       ],
+      "identical_tree": "f96245ff76500f3bc2b62c6ff49cc3b8fd291a9b",
+      "local_commit": "6b910b335f660c6e944ad73de23e2ed8ccd27c62",
       "local_commit_object_base64": "dHJlZSBmOTYyNDVmZjc2NTAwZjNiYzJiNjJjNmZmNDljYzNiOGZkMjkxYTliCnBhcmVudCA5NDAwNGY1NTEyYzkwZGI2ODM0MGQ3NjFjZDRlNjAzYWE1YTQzODc2CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NzU0NyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTc1NDcgKzAwMDAKClJlY29yZCBpbmRlcGVuZGVudCBzb3VyY2UgYW5kIGRlbGl2ZXJ5IHJldmlldyBvZiBpbnRlcmltIGhhbmRvdmVyCg==",
+      "local_parents": [
+        "94004f5512c90db68340d761cd4e603aa5a43876"
+      ],
       "message": "Record independent source and delivery review of interim handover\n"
     },
     {
-      "local_commit": "130f7c8fd56005a310bcca89453e80188946c8e4",
       "hosted_commit": "4f4fd6655130454e52af4d785fff9a0f92dcae22",
-      "identical_tree": "703fc619542c7a4116b76d7088b8e6f111e12903",
-      "local_parents": [
-        "6b910b335f660c6e944ad73de23e2ed8ccd27c62"
-      ],
       "hosted_parents": [
         "8815dae2eadfefa39e88ade062522b5881e5ad80"
       ],
+      "identical_tree": "703fc619542c7a4116b76d7088b8e6f111e12903",
+      "local_commit": "130f7c8fd56005a310bcca89453e80188946c8e4",
       "local_commit_object_base64": "dHJlZSA3MDNmYzYxOTU0MmM3YTQxMTZiNzZkNzA4OGI4ZTZmMTExZTEyOTAzCnBhcmVudCA2YjkxMGIzMzVmNjYwYzZlOTQ0YWQ3M2RlMjNlMmVkOGNjZDI3YzYyCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5ODM4MyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTgzODMgKzAwMDAKCkNsYXJpZnkgb3duZXIgcGFja2FnZSBkaWFnbm9zdGljIGxpbWl0cyBhbmQgTTEgdmVyc3VzIE0yIGN1dCBzY29wZQo=",
+      "local_parents": [
+        "6b910b335f660c6e944ad73de23e2ed8ccd27c62"
+      ],
       "message": "Clarify owner package diagnostic limits and M1 versus M2 cut scope\n"
     },
     {
-      "local_commit": "b2c9a688c9b09484bc58707076afec461b03dc24",
       "hosted_commit": "0d5b960894dbf86c61747e832acb9e9934874dbf",
-      "identical_tree": "013d514611be8d475c5ef110f62704d38bd1e7a4",
-      "local_parents": [
-        "130f7c8fd56005a310bcca89453e80188946c8e4"
-      ],
       "hosted_parents": [
         "4f4fd6655130454e52af4d785fff9a0f92dcae22"
       ],
+      "identical_tree": "013d514611be8d475c5ef110f62704d38bd1e7a4",
+      "local_commit": "b2c9a688c9b09484bc58707076afec461b03dc24",
       "local_commit_object_base64": "dHJlZSAwMTNkNTE0NjExYmU4ZDQ3NWM1ZWYxMTBmNjI3MDRkMzhiZDFlN2E0CnBhcmVudCAxMzBmN2M4ZmQ1NjAwNWEzMTBiY2NhODk0NTNlODAxODg5NDZjOGU0CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5ODQ3MSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTg0NzEgKzAwMDAKCkJpbmQgb3duZXIgZ3VpZGFuY2UgYW5kIGludGVyaW0gZGVsaXZlcnkgcmV2aWV3IHRvIGlkZW50aWNhbCBob3N0ZWQgdHJlZXMK",
+      "local_parents": [
+        "130f7c8fd56005a310bcca89453e80188946c8e4"
+      ],
       "message": "Bind owner guidance and interim delivery review to identical hosted trees\n"
     },
     {
-      "local_commit": "dcb0eb17f60a4a6dbb9c21f4b37bbf0cfa09a551",
       "hosted_commit": "c5d7bf6ac0c488d1b2f37f6a11de67d883ce58e7",
-      "identical_tree": "53f356a163b43f50e30f57a6efa3bac85cfdf20c",
-      "local_parents": [
-        "b2c9a688c9b09484bc58707076afec461b03dc24"
-      ],
       "hosted_parents": [
         "0d5b960894dbf86c61747e832acb9e9934874dbf"
       ],
+      "identical_tree": "53f356a163b43f50e30f57a6efa3bac85cfdf20c",
+      "local_commit": "dcb0eb17f60a4a6dbb9c21f4b37bbf0cfa09a551",
       "local_commit_object_base64": "dHJlZSA1M2YzNTZhMTYzYjQzZjUwZTMwZjU3YTZlZmEzYmFjODVjZmRmMjBjCnBhcmVudCBiMmM5YTY4OGM5YjA5NDg0YmM1ODcwNzA3NmFmZWM0NjFiMDNkYzI0CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjMwMDEwMCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYzMDAxMDAgKzAwMDAKClJldGFpbiBhY3R1YWwgcmVsb2NhdGVkIFdpbmRvd3MgY29uc3VtZXIgYW5kIHNlcGFyYXRlIGNvbXBhY3QgZGVsaXZlcnkgcmVnaXN0ZXIK",
+      "local_parents": [
+        "b2c9a688c9b09484bc58707076afec461b03dc24"
+      ],
       "message": "Retain actual relocated Windows consumer and separate compact delivery register\n"
     },
     {
-      "local_commit": "0bc97613d8ffff35cb4df6e0b12218eaf35269f6",
       "hosted_commit": "3dd7f7ca9d666a835e11df59bda847e8a220908f",
-      "identical_tree": "b997dec7c6feb3d164e11cbbb00b66f59f8a0dc9",
-      "local_parents": [
-        "dcb0eb17f60a4a6dbb9c21f4b37bbf0cfa09a551"
-      ],
       "hosted_parents": [
         "c5d7bf6ac0c488d1b2f37f6a11de67d883ce58e7"
       ],
+      "identical_tree": "b997dec7c6feb3d164e11cbbb00b66f59f8a0dc9",
+      "local_commit": "0bc97613d8ffff35cb4df6e0b12218eaf35269f6",
       "local_commit_object_base64": "dHJlZSBiOTk3ZGVjN2M2ZmViM2QxNjRlMTFjYmJiMDBiNjZmNTlmOGEwZGM5CnBhcmVudCBkY2IwZWIxN2Y2MGE0YTZkYmI5YzIxZjRiMzdiYmYwY2ZhMDlhNTUxCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjMwMDE3NiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYzMDAxNzYgKzAwMDAKCkxpbmsgaW5kZXBlbmRlbnQgc2NpZW50aWZpYyByZXJlYWQgb2YgYWN0dWFsIHJlbG9jYXRlZCBjb25zdW1lcgo=",
+      "local_parents": [
+        "dcb0eb17f60a4a6dbb9c21f4b37bbf0cfa09a551"
+      ],
       "message": "Link independent scientific reread of actual relocated consumer\n"
+    },
+    {
+      "hosted_commit": "b2be947350f1c3d98fd6c4157c104a252b5c90cb",
+      "hosted_parents": [
+        "3dd7f7ca9d666a835e11df59bda847e8a220908f"
+      ],
+      "identical_tree": "d4967346e4e9188d0a3590e870bf4f1869b4fc79",
+      "local_commit": "24bfb744e7e71a5803354abc3f7ea1122edb7c38",
+      "local_commit_object_base64": "dHJlZSBkNDk2NzM0NmU0ZTkxODhkMGEzNTkwZTg3MGJmNGYxODY5YjRmYzc5CnBhcmVudCAwYmM5NzYxM2Q4ZmZmZjM1Y2I0ZGY2ZTBiMTIyMThlYWYzNTI2OWY2CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjMwMDMzOSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYzMDAzMzkgKzAwMDAKCkJpbmQgY29tcGxldGUgcmVsb2NhdGVkIGNvbnN1bWVyIGV2aWRlbmNlIHRvIGlkZW50aWNhbCBob3N0ZWQgdHJlZXMK",
+      "local_parents": [
+        "0bc97613d8ffff35cb4df6e0b12218eaf35269f6"
+      ],
+      "message": "Bind complete relocated consumer evidence to identical hosted trees\n"
     }
   ],
-  "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the fourteen preceding evidence commits, including earlier mapping checkpoints; its own later commit is intentionally outside its self-referential scope."
+  "principal_source": {
+    "commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "run_attempt": 1,
+    "run_id": 47066389080,
+    "tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+    "unchanged": true
+  },
+  "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the fourteen preceding evidence commits, including earlier mapping checkpoints; its own later commit is intentionally outside its self-referential scope.",
+  "schema": "material-closure-003-delivery-evidence-git-publication/v1",
+  "scope": "Read-only observer apparatus and independently reread execution evidence; no principal implementation, runtime pointer, publication gate, physical acceptance or source-attribution change.",
+  "transport": "Connected GitHub Git-data API; local and hosted commit headers differ, complete trees and ordered parent lineage are preserved."
 }
