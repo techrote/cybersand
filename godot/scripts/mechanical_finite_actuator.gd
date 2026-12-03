@@ -58,19 +58,81 @@ static func _rotary_scope(configuration: Dictionary, a_id: int, b_id: int, a: Di
 			return Commands.fail("multiple_rotary_constraints")
 	return {"ok": true, "kind": "passive_com_pin" if pins == 1 else "free_pair"}
 
-static func rotary(sample: Dictionary, request: Dictionary, segment_delta: float = -1.0) -> Dictionary:
+static func _rotary_frame(sample: Dictionary, request: Dictionary, segment_delta: float) -> Dictionary:
 	if not Commands.keys(request, ROTARY_KEYS) or request.mode not in ["position", "velocity", "torque", "brake", "free"]:
 		return Commands.fail("request_schema")
 	if not Commands.number(request.target) or not Commands.number(request.kp, 0.0, 1000.0) or not Commands.number(request.kd, 0.0, 100000.0) or not Commands.number(request.speed_limit, 0.0, 100.0) or not Commands.number(request.torque_limit, 0.0, 100000.0) or not Commands.number(request.power_limit, 0.0, 1000000.0):
 		return Commands.fail("ratings")
-	var current: Dictionary = _frame(sample, request, segment_delta)
+	return _frame(sample, request, segment_delta)
+
+static func rotary(sample: Dictionary, request: Dictionary, segment_delta: float = -1.0) -> Dictionary:
+	var current: Dictionary = _rotary_frame(sample, request, segment_delta)
+	if not current.ok:
+		return current
+	var constraint: Dictionary = _rotary_scope(sample.configuration, request.a, request.b, current.a, current.b)
+	if not constraint.ok:
+		return constraint
+	return _rotary_plan(current, request, constraint.kind)
+
+# One fixed endpoint and one free body joined by one passive pin. This narrow
+# admission is separate from rotary(): a free pair with displaced pivots still
+# needs a coupled multibody response model and remains refused there.
+static func fixed_pivot(sample: Dictionary, request: Dictionary, segment_delta: float = -1.0) -> Dictionary:
+	var current: Dictionary = _rotary_frame(sample, request, segment_delta)
 	if not current.ok:
 		return current
 	var a: Dictionary = current.a
 	var b: Dictionary = current.b
-	var constraint: Dictionary = _rotary_scope(sample.configuration, request.a, request.b, a, b)
-	if not constraint.ok:
-		return constraint
+	if bool(a.static) == bool(b.static):
+		return Commands.fail("one_fixed_pivot_endpoint_required")
+	var retained: Dictionary = {}
+	for joint: Dictionary in sample.configuration.joints:
+		if joint.a not in [request.a, request.b] and joint.b not in [request.a, request.b]:
+			continue
+		if joint.kind != "pin" or joint.a not in [request.a, request.b] or joint.b not in [request.a, request.b]:
+			return Commands.fail("unsupported_fixed_pivot_constraint")
+		if joint.parameters.motor_enabled or float(joint.parameters.softness) != 0.0:
+			return Commands.fail("active_or_soft_fixed_pivot_constraint")
+		if not retained.is_empty():
+			return Commands.fail("multiple_fixed_pivot_constraints")
+		retained = joint
+	if retained.is_empty():
+		return Commands.fail("passive_fixed_pin_required")
+	var first: Dictionary = a if retained.a == request.a else b
+	var second: Dictionary = b if retained.b == request.b else a
+	var world_a: Vector2 = Transform2D(first.pose) * Vector2(retained.anchor_a)
+	var world_b: Vector2 = Transform2D(second.pose) * Vector2(retained.anchor_b)
+	var error: float = world_a.distance_to(world_b)
+	if error > 0.05:
+		return Commands.fail("separated_fixed_pivot_constraint")
+	var moving: Dictionary = b if a.static else a
+	var moving_id: int = request.b if a.static else request.a
+	var fixed_id: int = request.a if a.static else request.b
+	var local_anchor: Vector2 = retained.anchor_a if retained.a == moving_id else retained.anchor_b
+	var local_lever: Vector2 = Vector2(moving.com) - local_anchor
+	var world_pivot: Vector2 = world_a if first.static else world_b
+	var world_com: Vector2 = Transform2D(moving.pose) * Vector2(moving.com)
+	var inertia: float = float(moving.inertia) + float(moving.mass) * local_lever.length_squared()
+	if not is_finite(inertia) or inertia <= 0.0:
+		return Commands.fail("fixed_pivot_inertia")
+	var result: Dictionary = _rotary_plan(current, request, "single_fixed_passive_pin")
+	var body_impulse: float = float(result.law.impulse) * (1.0 if a.static else -1.0)
+	var isolated_delta: float = body_impulse / inertia
+	var lever: Vector2 = world_com - world_pivot
+	result["pivot"] = {"joint_id": retained.id, "fixed_body_id": fixed_id, "moving_body_id": moving_id,
+		"world_point": world_pivot, "world_com": world_com, "anchor_error": error,
+		"intrinsic_inertia": moving.inertia, "effective_inertia": inertia,
+		"isolated_from_rest_delta_omega": isolated_delta,
+		"isolated_from_rest_delta_velocity": Vector2(-lever.y, lever.x) * isolated_delta}
+	# The solver projects the instantaneous torque impulse onto the pin. Its
+	# projected inertia must not be used to increase the preprojection work
+	# budget. _rotary_plan deliberately retains the body's intrinsic 1/I bound.
+	result["scope"] = "single fixed passive pin; intrinsic-inertia command work bound; pivot response prediction is isolated from rest; fixed motor reaction excludes passive-pin reaction"
+	return result
+
+static func _rotary_plan(current: Dictionary, request: Dictionary, constraint_kind: String) -> Dictionary:
+	var a: Dictionary = current.a
+	var b: Dictionary = current.b
 	var angle: float = wrapf(Transform2D(b.pose).get_rotation() - Transform2D(a.pose).get_rotation(), -PI, PI)
 	var speed: float = float(b.omega) - float(a.omega)
 	var inverse_inertia: float = (0.0 if a.static else 1.0 / float(a.inertia)) + (0.0 if b.static else 1.0 / float(b.inertia))
@@ -96,7 +158,7 @@ static func rotary(sample: Dictionary, request: Dictionary, segment_delta: float
 			intents.append({"kind": "central_impulse", "body_id": request.a, "vector": Vector2.ZERO, "torque": -impulse})
 		if not b.static:
 			intents.append({"kind": "central_impulse", "body_id": request.b, "vector": Vector2.ZERO, "torque": impulse})
-	return {"ok": true, "reason": "", "intents": intents, "dispatch_required": not intents.is_empty(), "constraint_scope": constraint.kind,
+	return {"ok": true, "reason": "", "intents": intents, "dispatch_required": not intents.is_empty(), "constraint_scope": constraint_kind,
 		"law": {"mode": request.mode, "angle": angle, "relative_speed": speed, "requested_impulse": requested,
 			"impulse": impulse, "segment_delta": delta, "effort": impulse / delta, "inverse_inertia": inverse_inertia,
 			"absolute_instantaneous_work_bound": absf(impulse * speed) + 0.5 * inverse_inertia * impulse * impulse,

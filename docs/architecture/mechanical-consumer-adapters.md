@@ -130,7 +130,7 @@ state, cargo and excavation remain the host's obligations.
 ## Supported finite actuation
 
 `mechanical_finite_actuator.gd` adapts the instantaneous work law from #858 and
-#885. Rotary actuation supports a free pair, a fixed reaction, or one passive,
+#885. `rotary()` supports a free pair, a fixed reaction, or one passive,
 zero-softness pin connecting both authored COMs. Passive angular limits are
 allowed and measured independently. Off-COM pins, active backend motors, springs,
 multiple pins and additional endpoint constraints explicitly refuse this rotary
@@ -143,6 +143,26 @@ not a hard post-step velocity bound. Contacts, passive limit impulses and the
 selected backend's angular integration cap remain separate effects. Low-rate
 free and COM-pin fixtures measure actual reciprocal angular momentum; that
 scoped result is not generalized to arbitrary machines or high-rate motion.
+
+The separately scoped `fixed_pivot()` admits exactly one fixed endpoint and one
+moving body joined by a single zero-softness passive pin. Its anchors may differ
+from the body's COM. It refuses free displaced-pin pairs, active motors, springs,
+multiple joints, additional endpoint constraints and a separated current anchor.
+Its immediate command work still uses the moving body's intrinsic inertia. The
+parallel-axis value `I + mass * distance(COM, pivot)²` describes the isolated
+post-constraint response; using it to enlarge the pre-constraint impulse budget
+would incorrectly admit excess instantaneous work.
+
+The fixed-pivot receipt reports that effective inertia, actual anchor error and
+the isolated-from-rest angular and COM-velocity response. A fixed motor reaction
+receipt represents the opposite authored torque impulse; it does not incorporate
+the passive pin's separate solver reaction. Native/contact impulses are also
+additional work. The actual campaign covers 60 first-response combinations,
+120 passive continuation steps per combination, sustained forward/reverse,
+brake, position and free modes, passive limits, eight actual refusal assemblies
+and a power-budget negative control. It preserves measured passive angular-rate
+drift in free mode rather than interpreting zero motor commands as exact solver
+energy conservation.
 
 An axial spring/tether supports unconstrained endpoints, including a fixed
 anchor, with authored attachment points, finite effort and power, optional
@@ -166,7 +186,8 @@ Linux runtime measured these medians of repeated p50 costs:
 
 This supports selecting the atomic path for the synchronous workshop hosts.
 Full live geometry/property verification remains expensive: the 64-body p50 is
-still about 10.8 ms before the solver or native turn. All repeat distributions,+cold costs, p95/p99/worst latency and separately measured mechanical advancement
+still about 10.8 ms before the solver or native turn. All repeat distributions,
+cold costs, p95/p99/worst latency and separately measured mechanical advancement
 remain in the source-bound delivery receipt. This result measures one consumer
 boundary on the local shared host; it is not ordinary Workbench legacy throughput,
 native semantic throughput, graphical FPS or owner-machine performance.
@@ -188,7 +209,7 @@ refusals, no replay, unchanged zero-effect sleep, passive pin limits and natural
 resource completion. The development evidence register retains original failed
 attempts and runtime/source-file identities separately from later passes.
 
-`mechanical_consumer_specimen.gd` is a reusable executable host for four opt-in
+`mechanical_consumer_specimen.gd` is a reusable executable host for five opt-in
 workshop specimens. Its Water case uses the existing Workbench bridge as the
 semantic assembly's one owner. It samples one actual native propulsor cell,
 queues original-controller commands, performs real native coupling preparation
@@ -204,10 +225,27 @@ an actual dry control, exact retained Water quantity and the combined native
 impulse plus original-controller force/torque response. Native mechanical workers
 remain configured independently. Traction, flight and rotary hosts exercise
 capture, fresh-generation reconstruction and subsequent actual evolution. The
-flight host retains the original finite actuator continuation; the native Water
-host refuses mechanical-only capture. Ordinary application smoke selects the
-four visible specimens, replaces worker populations, returns to the launcher
+flight host retains the original finite actuator continuation; native hosts
+refuse mechanical-only capture. Ordinary application smoke selects the
+five visible specimens, replaces worker populations, returns to the launcher
 and verifies that the retired scene and mechanical leases are released.
+
+The additive native Sand boom uses the same one-owner Workbench route with a
+fixed base, a displaced passive pin and a finite driven beam. Real native contact
+receipts and actual material displacement accompany ordinary native evolution.
+Its completed-sample motor ratings are 6,000 torque units and 1,200 power units;
+native impulses are applied separately before advancement, so these ratings are
+not a bound on the combined solver/native system's work. Sand retains material
+ID 2 in the native World; no copied cargo bank or paint-based deletion is used.
+The fixture measures forward resistance, reverse release, exact Sand/Stone
+quantities and matched empty-terrain/neutral controls on 1/2/4/6 native workers.
+Original Water, virtual-track, flight and COM-pin populations remain unchanged.
+
+The #860 `mechanical_terrain_command`, cargo and terramechanics subsystem is not
+present in this selected production native runtime. Its established native
+custody operations require a separate selective integration before bucket
+capture/dump or complete excavation can be admitted. The boom demonstrates
+native contact and conservative cell displacement, not that absent cargo seam.
 
 Run the opt-in scene at `res://mechanical_consumer_workshop.tscn`. W/S drive,
 A/D steer, Shift brakes/braces, P pauses, N steps and R creates a fresh World.

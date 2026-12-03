@@ -2,7 +2,7 @@ extends Node2D
 
 const Specimen = preload("res://scripts/mechanical_consumer_specimen.gd")
 const RETIREMENT_META: StringName = &"_cybersand_physics_retirement_custody_v1"
-const LABELS: Array[String] = ["Water + propulsor", "Virtual tracks", "Distributed flight forces", "Finite rotary equipment"]
+const LABELS: Array[String] = ["Water + propulsor", "Virtual tracks", "Distributed flight forces", "Finite rotary equipment", "Native Sand boom"]
 const WORKERS: Array[int] = [1, 2, 4, 6]
 
 class ExitWitness extends Node:
@@ -84,7 +84,7 @@ func _ready() -> void:
 	_sprite.z_index = -1
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var shader := Shader.new()
-	shader.code = "shader_type canvas_item; render_mode unshaded; void fragment(){float m=round(texture(TEXTURE,UV).r*255.0);vec3 c=vec3(0.035,0.055,0.085);if(m==1.0)c=vec3(0.30,0.38,0.46);else if(m==3.0)c=vec3(0.15,0.46,0.70);else if(m>0.0)c=vec3(0.55,0.60,0.66);COLOR=vec4(c,1.0);}"
+	shader.code = "shader_type canvas_item; render_mode unshaded; void fragment(){float m=round(texture(TEXTURE,UV).r*255.0);vec3 c=vec3(0.035,0.055,0.085);if(m==1.0)c=vec3(0.30,0.38,0.46);else if(m==2.0)c=vec3(0.77,0.66,0.35);else if(m==3.0)c=vec3(0.15,0.46,0.70);else if(m>0.0)c=vec3(0.55,0.60,0.66);COLOR=vec4(c,1.0);}"
 	var surface := ShaderMaterial.new()
 	surface.shader = shader
 	_sprite.material = surface
@@ -210,6 +210,8 @@ func select_specimen(index: int) -> bool:
 	_notice.text = "White cross: centre of mass. Green point: propulsor. Cyan arrows: delivered forces or contact impulses."
 	if index == 0:
 		_notice.text = "Pressure lift in zero gravity. Thrust stops when the green propulsor leaves actual Water. Reset to repeat the interaction."
+	elif index == 4:
+		_notice.text = "W lowers the boom into Sand; S lifts it; Shift brakes. Cyan arcs mark passive joint limits. Sand remains in the native World."
 	_observation = _specimen.snapshot()
 	_geometry = _specimen.geometry()
 	_publish_cells()
@@ -260,7 +262,7 @@ func capture_state() -> Dictionary:
 		_captured = captured.state.duplicate(true)
 		_notice.text = "Captured supported mechanics and admitted actuator state. Reconstruct creates a fresh owner generation."
 	else:
-		_notice.text = "Water capture needs the native material handoff; this mechanical-only reconstruction is unavailable here."
+		_notice.text = "Capture is available for the three specimens without native material. Use Fresh world to restart Water or the Sand boom."
 	return captured
 
 func reconstruct() -> Dictionary:
@@ -389,6 +391,13 @@ func _draw() -> void:
 			_arrow(Transform2D(poses[101]).origin + Vector2(force.offset), force.force, 2.0)
 	elif _mode == 3:
 		draw_arc(_point(Vector2(128, 128)), 34.0 * _scale, -0.85, 0.85, 32, Color(0.3, 0.75, 0.9), 2.0, true)
+	elif _mode == 4:
+		draw_arc(_point(Vector2(84, 136)), 67.0 * _scale, -0.65, 0.85, 32, Color(0.3, 0.75, 0.9), 2.0, true)
+		draw_circle(_point(Vector2(84, 136)), 4.0, Color(0.3, 0.95, 0.57))
+		if poses.has(202):
+			for action: Dictionary in _specimen.last.get("native_action", {}).get("bodies", []):
+				if action.get("id") == 2 and action.has("impulse"):
+					_arrow(Transform2D(poses[202]).origin, action.impulse, 12.0)
 
 func _refresh_status() -> void:
 	if _specimen == null or _observation.is_empty():
@@ -404,6 +413,13 @@ func _refresh_status() -> void:
 		_specimen.elapsed, asleep, _observation.generation, _replacements]
 	if _mode == 0:
 		_status.text += "   Propulsor %s" % ("wet" if last.get("plan", {}).get("wetness", 0.0) > 0.0 else "dry")
+	elif _mode == 4:
+		var contacts: int = 0
+		var displaced: int = 0
+		for row: Dictionary in last.get("native_contact", []):
+			contacts += int(row.get("contacts", 0))
+			displaced += int(row.get("displaced", 0))
+		_status.text += "   Native contacts %d   Displaced %d" % [contacts, displaced]
 	if _diagnostics:
 		var cost: Dictionary = last.get("consumer_cost", {})
 		_status.text += "\nLast turn %d µs · native %d µs · mechanics %d µs · consumer sample/queue %d/%d µs" % [
@@ -456,18 +472,22 @@ func _run_smoke() -> void:
 		if not select_specimen(mode):
 			failures.append("select " + Specimen.FAMILIES[mode])
 			continue
-		_drive.value = 0.35
-		for step: int in range(30):
+		_drive.value = 0.8 if Specimen.FAMILIES[mode] == "sand_boom" else 0.35
+		for step: int in range(240 if Specimen.FAMILIES[mode] == "sand_boom" else 30):
 			checks += 1
 			if not step_once().get("ok", false):
 				failures.append("step " + Specimen.FAMILIES[mode])
 				break
-		if mode > 0:
+		if _specimen.native == null:
 			checks += 2
 			if not capture_state().get("ok", false) or not reconstruct().get("ok", false):
 				failures.append("capture/reconstruct " + Specimen.FAMILIES[mode])
 			if not step_once().get("ok", false):
 				failures.append("continue " + Specimen.FAMILIES[mode])
+		else:
+			checks += 1
+			if capture_state().get("ok", true):
+				failures.append("native capture scope " + Specimen.FAMILIES[mode])
 		_refresh_status()
 		_refresh_view()
 		await get_tree().process_frame

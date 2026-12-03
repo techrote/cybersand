@@ -1,7 +1,7 @@
 extends RefCounted
 
 # Executable hosts for the opt-in Physics Workshop. Each has one semantic
-# assembly and one mechanical owner. Water uses the existing one-segment
+# assembly and one mechanical owner. Water and Sand use the existing one-segment
 # Workbench route; complete vehicle applications are not migrated here.
 const Semantic = preload("res://scripts/rapier_semantic_reconstruction.gd")
 const Adapter = preload("res://scripts/mechanical_consumer_adapter.gd")
@@ -14,7 +14,7 @@ const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Contract = preload("res://scripts/microscenario_contract.gd")
 const DT: float = 1.0 / 60.0
 const EXTENT := Vector2i(256, 256)
-const FAMILIES: Array[String] = ["water", "traction", "flight", "rotary"]
+const FAMILIES: Array[String] = ["water", "traction", "flight", "rotary", "sand_boom"]
 const DAM: String = "res://tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json"
 
 class NativeAssembly extends "res://scripts/rapier_semantic_reconstruction.gd":
@@ -92,6 +92,14 @@ func _description() -> Dictionary:
 				"anchor_a": Vector2.ZERO, "anchor_b": Vector2.ZERO, "collisions_disabled": true,
 				"parameters": {"softness": 0.0, "lower": -0.85, "upper": 0.85,
 					"motor_velocity": 0.0, "limit_enabled": true, "motor_enabled": false}}]
+		"sand_boom":
+			var fixed: Dictionary = body(101, Vector2(84, 136), Vector2(8, 8), true)
+			var moving: Dictionary = body(202, Vector2(116, 136), Vector2(70, 7), false, 2.0, 820.0)
+			bodies = [fixed, moving]
+			joints = [{"id": 501, "kind": "pin", "a": 101, "b": 202,
+				"anchor_a": Vector2.ZERO, "anchor_b": Vector2(-32, 0), "collisions_disabled": true,
+				"parameters": {"softness": 0.0, "lower": -0.65, "upper": 0.85,
+					"motor_velocity": 0.0, "limit_enabled": true, "motor_enabled": false}}]
 	return {"schema": 1, "source_generation": 0, "source_step": 0,
 		"fixed_delta": DT, "bodies": bodies, "joints": joints}
 
@@ -105,17 +113,18 @@ func initialize(tree: SceneTree, requested_family: String, workers: int = 1,
 	worker_count = workers
 	_failed = false
 	_retired = false
-	candidate = NativeAssembly.new() if family == "water" else Semantic.new()
+	candidate = NativeAssembly.new() if family in ["water", "sand_boom"] else Semantic.new()
 	var staged: Dictionary = candidate.stage(tree, _description())
 	if not staged.get("ok", false):
 		return _fault("stage", staged)
 	var active: Dictionary = candidate.activate()
 	if not active.get("ok", false):
 		return _fault("activate", active)
-	if family == "water":
-		var prepared: Dictionary = _create_water(with_water)
+	if family in ["water", "sand_boom"]:
+		var prepared: Dictionary = _create_native(with_water)
 		if not prepared.ok:
 			return _fault("native_world", prepared)
+	if family == "water":
 		controller = Boat.new()
 		if not controller.configure(definition.boat, definition.boat_thrust):
 			return _fault("vessel_controller", {})
@@ -143,7 +152,7 @@ func geometry() -> Array:
 	return candidate._spec.bodies.duplicate(true) if candidate != null and not _retired else []
 
 func capture_state() -> Dictionary:
-	if _retired or _failed or family == "water":
+	if _retired or _failed or native != null:
 		return {"ok": false, "reason": "native_or_inactive_capture_scope"}
 	var captured: Dictionary = candidate.capture()
 	if not captured.ok:
@@ -152,7 +161,7 @@ func capture_state() -> Dictionary:
 		"elapsed": elapsed, "controller": controller.continuation_state() if family == "flight" else {}}}
 
 func reconstruct(value: Dictionary) -> Dictionary:
-	if _retired or _failed or family == "water" or not Commands.keys(value, ["family", "mechanics", "elapsed", "controller"]) \
+	if _retired or _failed or native != null or not Commands.keys(value, ["family", "mechanics", "elapsed", "controller"]) \
 		or value.family != family or not value.mechanics is Dictionary or not value.controller is Dictionary \
 		or not Commands.number(value.elapsed, 0.0, 1000000000.0):
 		return {"ok": false, "reason": "reconstruction_scope"}
@@ -215,7 +224,7 @@ func _identity() -> Dictionary:
 	return {"world_generation": int(native.get_liquid_policy_session_generation()) if native != null else candidate.generation(),
 		"roster_revision": 1}
 
-func _create_water(with_water: bool) -> Dictionary:
+func _create_native(with_material: bool) -> Dictionary:
 	if not ClassDB.class_exists(&"CyberNativeCellWorld") or not ClassDB.class_exists(&"CyberDemoBridge"):
 		return {"ok": false, "reason": "native_extensions"}
 	native = ClassDB.instantiate(&"CyberNativeCellWorld")
@@ -223,18 +232,33 @@ func _create_water(with_water: bool) -> Dictionary:
 	var checked: Dictionary = Contract.validate(Contract.parse(FileAccess.get_file_as_string(DAM)).definition)
 	if not checked.get("ok", false):
 		return {"ok": false, "reason": "liquid_contract"}
-	var rig := NativeRig.new()
-	rig.body = candidate._bodies[101]
-	rig.rectangles = definition.parts[0].collision_rects.duplicate(true)
 	var owner: RefCounted = candidate._owner
-	if owner.configure_instances([{"instance_id": 101,
-		"workbench_options": {"response": "LA-SELECTIVE", "budget": 20.0}}], [rig], 1) != OK:
+	var rigs: Array = []
+	var definitions: Array = []
+	for description: Dictionary in candidate._spec.bodies:
+		var rig := NativeRig.new()
+		rig.body = candidate._bodies[description.id]
+		if family == "water":
+			rig.rectangles = definition.parts[0].collision_rects.duplicate(true)
+		else:
+			rig.rectangles = [{"center": Vector2.ZERO, "size": description.shapes[0].data}]
+		rigs.append(rig)
+		definitions.append({"instance_id": description.id,
+			"workbench_options": {"response": "LA-SELECTIVE", "budget": 20.0}})
+	if owner.configure_instances(definitions, rigs, 1) != OK:
 		return {"ok": false, "reason": "native_roster"}
-	var drives: Array[bool] = [false]
+	var drives: Array[bool] = []
+	drives.resize(rigs.size())
+	drives.fill(false)
 	var sample: Dictionary = owner.pack_sample(drives)
 	var placements := PackedInt32Array([44, 88, 3, 64, 1, 209, 88, 3, 64, 1, 44, 149, 168, 3, 1])
-	if with_water:
-		placements.append_array(PackedInt32Array([47, 98, 162, 51, 3]))
+	if family == "water":
+		if with_material:
+			placements.append_array(PackedInt32Array([47, 98, 162, 51, 3]))
+	else:
+		placements = PackedInt32Array([44, 100, 3, 93, 1, 209, 100, 3, 93, 1, 44, 190, 168, 3, 1])
+		if with_material:
+			placements.append_array(PackedInt32Array([125, 140, 64, 50, 2]))
 	var options: Dictionary = {"workbench_extent": EXTENT, "workbench_response": "LA-SELECTIVE",
 		"workbench_sample": sample, "region": PackedInt32Array([0, 0, EXTENT.x, EXTENT.y]),
 		"intent": "exploratory", "definition_hash": checked.hash,
@@ -245,7 +269,7 @@ func _create_water(with_water: bool) -> Dictionary:
 	if token <= 0 or not native_adapter.commit_liquid_world(native, token):
 		return {"ok": false, "reason": "native_commit", "detail": native_adapter.get_last_error()}
 	_native_generation = int(native.get_liquid_policy_session_generation())
-	return {"ok": true, "reason": "native_water_committed", "native_generation": _native_generation}
+	return {"ok": true, "reason": "native_environment_committed", "native_generation": _native_generation}
 
 func scope() -> String:
 	match family:
@@ -253,6 +277,7 @@ func scope() -> String:
 		"traction": return "Six actual suspension rays, bounded spring/friction response and explicit fixed-ground reaction; excavation and complete finite tank drivetrain remain outside this specimen."
 		"flight": return "Original distributed aerodynamic model and propulsor; host-owned spatial wind samples. Native cellular damage and full aircraft application remain outside this specimen."
 		"rotary": return "Finite rotary effort and instantaneous work bound at a passive COM pin with angular limits. Off-COM and compound constrained actuation remain refused."
+		"sand_boom": return "One fixed passive pin, finite boom drive and actual native Sand contact/displacement. Drive ratings use the completed mechanical sample; native work is additional. Bucket cargo, calibrated soil work and general multibody actuation remain outside this specimen."
 	return ""
 
 func _water_plan(sample: Dictionary, controls: Dictionary) -> Dictionary:
@@ -320,6 +345,14 @@ func _rotary_plan(sample: Dictionary, controls: Dictionary) -> Dictionary:
 		"target": float(controls.get("drive", 0.0)) * 1.2, "kp": 2.0, "kd": 500.0,
 		"speed_limit": 1.5, "torque_limit": 400.0, "power_limit": 80.0})
 
+func _boom_plan(sample: Dictionary, controls: Dictionary) -> Dictionary:
+	if native == null or int(native.get_liquid_policy_session_generation()) != _native_generation:
+		return {"ok": false, "reason": "native_generation_changed"}
+	return Actuator.fixed_pivot(sample, {"a": 101, "b": 202,
+		"mode": "brake" if bool(controls.get("brake", false)) else "velocity",
+		"target": float(controls.get("drive", 0.0)) * 0.6, "kp": 2.0, "kd": 15000.0,
+		"speed_limit": 0.8, "torque_limit": 6000.0, "power_limit": 1200.0})
+
 func turn(controls: Dictionary = {}) -> Dictionary:
 	if _retired or _failed or OS.get_thread_caller_id() != OS.get_main_thread_id():
 		return {"ok": false, "reason": "inactive_specimen"}
@@ -336,6 +369,7 @@ func turn(controls: Dictionary = {}) -> Dictionary:
 		"traction": plan = _traction_plan(sample, controls)
 		"flight": plan = _flight_plan(sample, controls)
 		"rotary": plan = _rotary_plan(sample, controls)
+		"sand_boom": plan = _boom_plan(sample, controls)
 	if not plan.get("ok", false):
 		return _fault("consumer_plan", plan)
 	var submitted: Dictionary = adapter.deliver(sample.ticket, plan.intents)
@@ -345,17 +379,28 @@ func turn(controls: Dictionary = {}) -> Dictionary:
 	var native_applied: int = 0
 	var native_usec: int = 0
 	var native_action: Dictionary = {}
+	var native_contact: Array = []
+	var native_completed_readback: Dictionary = {}
 	if native != null:
 		var begin_native: int = Time.get_ticks_usec()
 		native_before = int(native.get_tick_index())
 		var owner: RefCounted = candidate._owner
-		var drives: Array[bool] = [Vector2(plan.control_force) != Vector2.ZERO or float(plan.control_torque) != 0.0]
+		var drives: Array[bool] = []
+		if family == "water":
+			drives.assign([Vector2(plan.control_force) != Vector2.ZERO or float(plan.control_torque) != 0.0])
+		else:
+			drives.assign([false, float(plan.law.impulse) != 0.0])
 		var native_sample: Dictionary = owner.pack_sample(drives)
 		if not native.prepare_workbench_coupling(native_sample.states, native_sample.geometry,
 			native_sample.bodies, native_sample.session, native_sample.epoch, true):
 			return _fault("native_prepare_after_queued_commands", {})
 		_snapshot_serial += 1
-		native_applied = owner.apply_packet(_snapshot_serial, native.workbench_coupling_results())
+		var packet: Dictionary = native.workbench_coupling_results()
+		for row: Dictionary in packet.get("rows", []):
+			native_contact.append({"id": row.id, "contacts": row.contacts, "displaced": row.displaced,
+				"unresolved": row.unresolved, "passive_impulse": row.passive_impulse,
+				"passive_torque": row.passive_torque})
+		native_applied = owner.apply_packet(_snapshot_serial, packet)
 		native_action = owner.last_application.duplicate(true)
 		if not native_action.get("accepted", false):
 			return _fault("native_response", native_action)
@@ -369,12 +414,20 @@ func turn(controls: Dictionary = {}) -> Dictionary:
 		var begin_native: int = Time.get_ticks_usec()
 		if not native.simulation_tick():
 			return _fault("native_tick_after_consumed_mechanics", {"consumed_delta": DT})
+		if family == "sand_boom":
+			# These counters retain preparation observations across the native
+			# tick. This readback is a completion witness, not another transfer.
+			native_completed_readback = {"contacts": int(native.get_rigid_body_contacts_last_tick()),
+				"displaced": int(native.get_rigid_body_displaced_last_tick()),
+				"unresolved": int(native.get_rigid_body_unresolved_last_tick()),
+				"scope": "retained preparation observations after native completion; not additive effects"}
 		native_usec += Time.get_ticks_usec() - begin_native
 	elapsed += DT
 	last = {"ok": true, "family": family, "mechanical_steps": candidate.observe().step,
 		"native_tick": int(native.get_tick_index()) if native != null else -1,
 		"native_tick_before": native_before, "elapsed": elapsed, "consumed_delta": DT,
 		"segment_count": 1, "native_applied": native_applied, "native_action": native_action,
+		"native_contact": native_contact, "native_completed_readback": native_completed_readback,
 		"plan": plan, "mechanical_usec": mechanical_usec, "native_usec": native_usec,
 		"turn_usec": Time.get_ticks_usec() - started, "consumer_cost": adapter.statistics()}
 	return last.duplicate(true)
