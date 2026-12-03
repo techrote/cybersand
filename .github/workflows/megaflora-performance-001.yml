@@ -189,7 +189,7 @@ jobs:
           retention-days: 90
 
   linux-build:
-    name: Pinned Linux native build
+    name: Source-bound Linux runtime for cumulative botanical applications
     needs: registration
     if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: ubuntu-24.04

@@ -1,5 +1,7 @@
 """Adversarial source, attempt and execution-boundary tests for admission."""
 from copy import deepcopy
+from pathlib import Path
+import re
 import unittest
 import admission
 SOURCE = 'a' * 40
@@ -22,6 +24,30 @@ def snapshot(gate=None, source=SOURCE, attempt=1):
 
 
 class Admission(unittest.TestCase):
+    def test_required_gates_match_actual_workflow_jobs_steps_and_uploads(self):
+        workflow = (Path(__file__).resolve().parents[2] /
+                    '.github/workflows/megaflora-performance-001.yml').read_text()
+        blocks = re.findall(r'(?ms)^  [\w-]+:\n.*?(?=^  [\w-]+:\n|\Z)', workflow)
+        for gate in admission.GATES:
+            candidates = blocks
+            if gate.key.startswith('matched-'):
+                case = gate.key.removeprefix('matched-')
+                candidates = [block.replace('${{ matrix.case }}', case) for block in blocks
+                              if re.search(r'(?m)^          - ' + re.escape(case) + '$', block)]
+            matches = [block for block in candidates
+                       if re.search(r'(?m)^    name: ' + re.escape(gate.job) + '$', block)]
+            with self.subTest(gate=gate.key):
+                self.assertEqual(len(matches), 1, 'Missing or ambiguous actual job: ' + gate.job)
+                block = matches[0]
+                for name in gate.steps:
+                    self.assertEqual(len(re.findall(r'(?m)^      - name: ' + re.escape(name) + '$', block)), 1)
+                uploads = [step for step in re.split(r'(?m)(?=^      - )', block)
+                           if 'uses: actions/upload-artifact@' in step]
+                for kind in gate.artifacts:
+                    prefix = '          name: ' + admission.PREFIX + kind + '-${{ github.sha }}-'
+                    self.assertEqual(sum(prefix in step for step in uploads), 1,
+                                     'Missing or ambiguous producer upload: ' + kind)
+
     def observe(self, data, gate=None):
         return admission.observation(data, gate or admission.GATES[0], data['jobs']['jobs'][0])
 
