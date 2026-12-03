@@ -51,8 +51,8 @@ jobs:
           mkdir -p evidence
           git rev-parse HEAD > evidence/source-commit.txt
           python3 tools/ci/check_ci_provider_policy.py
-          python3 -m unittest discover -s tools/ci -p 'test*workbench_session*.py'
-          python3 -m unittest discover -s tools/ci -p test_bounded_campaign_process.py
+          python3 -m unittest discover -s tools/ci -p 'test*workbench_session*.py' 2>&1 | tee evidence/apparatus-tests.log
+          python3 tools/ci/test_bounded_campaign_process.py --output evidence/process-owner 2>&1 | tee evidence/process-owner.log
           git lfs install --local
           git lfs pull --include='godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so,godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
       - name: Authenticate pinned Godot and prepare display
@@ -124,10 +124,14 @@ jobs:
         '@ | python -
         if ($LASTEXITCODE -ne 0) { throw 'Source-matched retained runtime verification failed' }
 
-        python -m unittest discover -s tools/ci -p 'test*workbench_session*.py'
-        if ($LASTEXITCODE -ne 0) { throw 'Session apparatus tests failed' }
-        python -m unittest discover -s tools/ci -p test_bounded_campaign_process.py
-        if ($LASTEXITCODE -ne 0) { throw 'Existing process ownership tests failed' }
+        python -m unittest discover -s tools/ci -p 'test*workbench_session*.py' *> evidence/apparatus-tests.log
+        $apparatusExit = $LASTEXITCODE
+        Get-Content evidence/apparatus-tests.log
+        if ($apparatusExit -ne 0) { throw 'Session apparatus tests failed' }
+        python tools/ci/test_bounded_campaign_process.py --output evidence/process-owner *> evidence/process-owner.log
+        $ownerExit = $LASTEXITCODE
+        Get-Content evidence/process-owner.log
+        if ($ownerExit -ne 0) { throw 'Existing process ownership tests failed' }
     - name: Authenticate pinned Godot and portable Windows dependencies
       shell: pwsh
       run: |
