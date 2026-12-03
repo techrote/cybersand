@@ -56,7 +56,7 @@ using a preregistered counterbalance on the actual adverse processor. Keep
 instrumented phase attribution separate. Do not extend an exhausted host screen
 or substitute another AMD model while calling it EPYC 7763 evidence.
 
-The private transient dispatch-value experiment is on
+The transient dispatch-value experiment is on
 `experiment/material-closure-003-dispatch-value`, evidence head
 `83f1cb50dcae9e4885a733493875860ed5ed824b`; published commit alias of the locally executed native source
 `1a2bf517de9c411041dd1a1348efbb7d038baa33`. Its 108 local comparisons preserve
