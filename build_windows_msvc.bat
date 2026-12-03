@@ -20,7 +20,7 @@ if not "%errorlevel%"=="0" exit /b 1
 rem Preserve signed Windows exception status before TYPE replaces it.
 build\tests.exe > build\msvc-native-tests.log 2>&1
 set "CYBERSAND_NATIVE_TEST_STATUS=%errorlevel%"
-echo %CYBERSAND_NATIVE_TEST_STATUS%> build\msvc-native-tests.exit-code.txt
+> build\msvc-native-tests.exit-code.txt echo %CYBERSAND_NATIVE_TEST_STATUS%
 type build\msvc-native-tests.log
 if not "%CYBERSAND_NATIVE_TEST_STATUS%"=="0" (
     echo Native test process failed with exit code %CYBERSAND_NATIVE_TEST_STATUS%.

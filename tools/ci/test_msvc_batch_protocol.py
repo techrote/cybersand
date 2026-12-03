@@ -50,11 +50,21 @@ def main():
         commands=command_file.read_text().splitlines() if command_file.exists() else []
         require(result.returncode==expected,"Wrong batch exit for "+label+": "+str(result.returncode))
         require(len(commands)==(3 if expected==0 else 1),"Later compilation ran after a rejected test/compiler")
-        if label=="corrected-negative":
-            recorded=int((work/"build/msvc-native-tests.exit-code.txt").read_text())
-            require(recorded & 0xffffffff == 0xc00000fd,"Signed exception status was not preserved")
+        recorded = None
+        if label.startswith("corrected-") and mode != "compiler-negative":
+            status_path = work/"build/msvc-native-tests.exit-code.txt"
+            status_text = status_path.read_text().strip()
+            require(status_text and status_text.lstrip("-").isdigit(),
+                    "Process status file is not an integer for "+label)
+            recorded = int(status_text)
+            if mode == "negative":
+                require(recorded & 0xffffffff == 0xc00000fd,
+                        "Signed exception status was not preserved")
+            else:
+                require(recorded == (7 if mode == "positive" else 0),
+                        "Exact child process status was not preserved for "+label)
         records.append({"fixture":label,"expected_batch_exit":expected,"batch_exit":result.returncode,
-            "compiler_calls":commands,"batch_sha256":hashlib.sha256(batch).hexdigest(),
+            "recorded_process_exit":recorded,"compiler_calls":commands,"batch_sha256":hashlib.sha256(batch).hexdigest(),
             "log_sha256":hashlib.sha256((work/"process.log").read_bytes()).hexdigest()})
     receipt={"schema":"msvc-batch-failure-protocol-v1","source_sha":subprocess.check_output(
         ["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip(),"baseline":BASELINE,
