@@ -392,6 +392,32 @@
       ],
       "local_commit_object_base64": "dHJlZSA2MjRjODNlZmJjMjg0Y2NiMTI0NDg2OTFmMDM1ZGI1MjE2Mjg2NjgxCnBhcmVudCA5ODQ0NjQ2NTI2NzEwMzViMTA4NGQ2NWRkMjhmNTEzZTdhZTYxMmNmCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NTg4NyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTU4ODcgKzAwMDAKCkF1dGhlbnRpY2F0ZSBoaXN0b3JpY2FsIGdyYXBoaWNhbCByZWNvbG9uaXphdGlvbiBhbmQgcHJlc2VydmUgdW5yZXNvbHZlZCB6ZXJvLXJlc3VsdCBhdHRyaWJ1dGlvbgo=",
       "message": "Authenticate historical graphical recolonization and preserve unresolved zero-result attribution\n"
+    },
+    {
+      "local_commit": "e37ec6e252160db992be0c1dec4a4e714777b01e",
+      "hosted_commit": "e5773775b84201d175790e80b1e37d285afe8e76",
+      "identical_tree": "250ed6ef10fbebacb5ad95dea5006ca54c04ea92",
+      "local_parents": [
+        "947e1596c84d85301d88c361dce75a237d6b4ee8"
+      ],
+      "hosted_parents": [
+        "d91867348de3631c6e707c9163ce0ecb928d6025"
+      ],
+      "local_commit_object_base64": "dHJlZSAyNTBlZDZlZjEwZmJlYmFjYjVhZDk1ZGVhNTAwNmNhNTRjMDRlYTkyCnBhcmVudCA5NDdlMTU5NmM4NGQ4NTMwMWQ4OGMzNjFkY2U3NWEyMzdkNmI0ZWU4CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NjAwNyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTYwMDcgKzAwMDAKCkJpbmQgaGlzdG9yaWNhbCByZWNlaXB0IHJldmlldyBhbmQgbm9ybWFsaXplIHZlcmlmaWVkIGV2aWRlbmNlIG1hcHBpbmcgZmllbGRzCg==",
+      "message": "Bind historical receipt review and normalize verified evidence mapping fields\n"
+    },
+    {
+      "local_commit": "16a03cc57f345163eb7ea05e1e0cf4a696804fd6",
+      "hosted_commit": "9a05cbda8b69b3ab621f91cd80377cc586e9ac10",
+      "identical_tree": "95ccc2c41812bf4691df4a3c1aabba266c5f3765",
+      "local_parents": [
+        "e37ec6e252160db992be0c1dec4a4e714777b01e"
+      ],
+      "hosted_parents": [
+        "e5773775b84201d175790e80b1e37d285afe8e76"
+      ],
+      "local_commit_object_base64": "dHJlZSA5NWNjYzJjNDE4MTJiZjQ2OTFkZjRhM2MxYWFiYmEyNjZjNWYzNzY1CnBhcmVudCBlMzdlYzZlMjUyMTYwZGI5OTJiZTBjMWRlYzRhNGU3MTQ3NzdiMDFlCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NjYyNiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTY2MjYgKzAwMDAKClJldGFpbiBpbmRlcGVuZGVudCBmdWxsLXJlZ2lzdGVyIHJlcHJvZHVjdGlvbiBhbmQgaGlzdG9yaWNhbCBhcHBsaWNhdGlvbiBwZWVyIHJldmlldwo=",
+      "message": "Retain independent full-register reproduction and historical application peer review\n"
     }
   ],
   "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the fourteen preceding evidence commits, including earlier mapping checkpoints; its own later commit is intentionally outside its self-referential scope."
