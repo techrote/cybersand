@@ -1,0 +1,377 @@
+{
+  "disposition": "UNSELECTED_AUXILIARY_EXPERIMENT",
+  "forest_hardware": {
+    "affinity": [
+      8
+    ],
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 9,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "forest_speedups": {
+    "active": {
+      "candidate_max_ms": [
+        48.310618,
+        56.109394
+      ],
+      "candidate_over_control": 0.9529434455348643,
+      "candidate_p95_ms": [
+        4.413215,
+        4.214061
+      ],
+      "candidate_p99_ms": [
+        6.294338,
+        5.063633
+      ],
+      "candidate_ticks_per_second": [
+        374.89255630335055,
+        389.8215010273163
+      ],
+      "comparable": true,
+      "control_max_ms": [
+        13.130946,
+        13.40554
+      ],
+      "control_p95_ms": [
+        4.009412,
+        4.153201
+      ],
+      "control_p99_ms": [
+        4.849563,
+        6.029455
+      ],
+      "control_ticks_per_second": [
+        407.90596407201383,
+        394.5698396221405
+      ]
+    },
+    "all": {
+      "candidate_max_ms": [
+        48.310618,
+        56.109394
+      ],
+      "candidate_over_control": 0.9529588313872237,
+      "candidate_p95_ms": [
+        3.780277,
+        3.681134
+      ],
+      "candidate_p99_ms": [
+        4.611178,
+        4.359632
+      ],
+      "candidate_ticks_per_second": [
+        1363.9604191959656,
+        1418.293669472795
+      ],
+      "comparable": true,
+      "control_max_ms": [
+        13.130946,
+        13.40554
+      ],
+      "control_p95_ms": [
+        3.538737,
+        3.632425
+      ],
+      "control_p99_ms": [
+        4.095369,
+        4.31641
+      ],
+      "control_ticks_per_second": [
+        1484.057066196729,
+        1435.5381954565248
+      ]
+    },
+    "rest": {
+      "candidate_max_ms": [
+        0.170719,
+        0.062726
+      ],
+      "candidate_over_control": 1.052136928702589,
+      "candidate_p95_ms": [
+        0.000145,
+        0.000141
+      ],
+      "candidate_p99_ms": [
+        0.000209,
+        0.0002
+      ],
+      "candidate_ticks_per_second": [
+        6028118.536001538,
+        6784634.742366322
+      ],
+      "comparable": true,
+      "control_max_ms": [
+        0.14717,
+        0.147878
+      ],
+      "control_p95_ms": [
+        0.000139,
+        0.000141
+      ],
+      "control_p99_ms": [
+        0.00018,
+        0.000209
+      ],
+      "control_ticks_per_second": [
+        6177163.963502145,
+        6000674.233059894
+      ]
+    },
+    "rest_epoch_wraps": {
+      "candidate_max_ms": [
+        0.008031,
+        0.029309
+      ],
+      "candidate_over_control": 0.7600264055613879,
+      "candidate_p95_ms": [
+        0.000205,
+        0.000231
+      ],
+      "candidate_p99_ms": [
+        0.008031,
+        0.029309
+      ],
+      "candidate_ticks_per_second": [
+        3962843.0202829386,
+        2033898.3050847459
+      ],
+      "comparable": true,
+      "control_max_ms": [
+        0.008075,
+        0.008276
+      ],
+      "control_p95_ms": [
+        0.000194,
+        0.00021
+      ],
+      "control_p99_ms": [
+        0.008075,
+        0.008276
+      ],
+      "control_ticks_per_second": [
+        3988677.303139475,
+        3901497.6716868733
+      ]
+    },
+    "rest_nonwrap": {
+      "candidate_max_ms": [
+        0.170719,
+        0.062726
+      ],
+      "candidate_over_control": 1.0560532483701504,
+      "candidate_p95_ms": [
+        0.000143,
+        0.00014
+      ],
+      "candidate_p99_ms": [
+        0.000209,
+        0.000199
+      ],
+      "candidate_ticks_per_second": [
+        6040487.342537739,
+        6847476.298532609
+      ],
+      "comparable": true,
+      "control_max_ms": [
+        0.14717,
+        0.147878
+      ],
+      "control_p95_ms": [
+        0.000136,
+        0.000138
+      ],
+      "control_p99_ms": [
+        0.00018,
+        0.000209
+      ],
+      "control_ticks_per_second": [
+        6190509.193573064,
+        6013386.453697433
+      ]
+    }
+  },
+  "native_inputs_sha256": "8eae19993d941f53765c4d0fba77a3a812467f08e888581f2f8b937086b94890",
+  "ordinary_comparisons": {
+    "outlined_over_legacy": {
+      "baseline": {
+        "deterministic_repeat_digests": true,
+        "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+        "living_cells": 0.0,
+        "maximum_active_blocks": 256.0,
+        "mean_active_blocks": 256.0,
+        "median_tick_ms": 3.9716329999999997,
+        "nano_cells": 0.0,
+        "observed_workers_maximum": 4,
+        "p95_tick_ms": 4.8400355,
+        "p99_tick_ms": 7.075378499999999,
+        "peak_process_rss_bytes": 50409472.0,
+        "repeats": 12,
+        "resident_chunks": 28.0,
+        "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+        "ticks_per_second": 242.902971767,
+        "zero_work_ticks": 0.0
+      },
+      "candidate": {
+        "deterministic_repeat_digests": true,
+        "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+        "living_cells": 0.0,
+        "maximum_active_blocks": 256.0,
+        "mean_active_blocks": 256.0,
+        "median_tick_ms": 3.9492760000000002,
+        "nano_cells": 0.0,
+        "observed_workers_maximum": 4,
+        "p95_tick_ms": 4.772349500000001,
+        "p99_tick_ms": 5.718523,
+        "peak_process_rss_bytes": 50507776.0,
+        "repeats": 12,
+        "resident_chunks": 28.0,
+        "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+        "ticks_per_second": 246.463860619,
+        "zero_work_ticks": 0.0
+      },
+      "median_throughput_gate_pass": true,
+      "p95_tail_ratio": 0.9860153918292544,
+      "p99_tail_ratio": 0.8082285633199695,
+      "scene": "active_liquids",
+      "side": 512,
+      "tail_review_required": false,
+      "throughput_retention": 1.0146597171129537,
+      "tuple_identity_pass": true,
+      "unchanged_default_workload": true,
+      "workers": 4
+    },
+    "outlined_over_selected": {
+      "baseline": {
+        "deterministic_repeat_digests": true,
+        "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+        "living_cells": 0.0,
+        "maximum_active_blocks": 256.0,
+        "mean_active_blocks": 256.0,
+        "median_tick_ms": 3.980261,
+        "nano_cells": 0.0,
+        "observed_workers_maximum": 4,
+        "p95_tick_ms": 5.246827,
+        "p99_tick_ms": 6.809751,
+        "peak_process_rss_bytes": 50497536.0,
+        "repeats": 12,
+        "resident_chunks": 28.0,
+        "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+        "ticks_per_second": 241.7615325555,
+        "zero_work_ticks": 0.0
+      },
+      "candidate": {
+        "deterministic_repeat_digests": true,
+        "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+        "living_cells": 0.0,
+        "maximum_active_blocks": 256.0,
+        "mean_active_blocks": 256.0,
+        "median_tick_ms": 3.9492760000000002,
+        "nano_cells": 0.0,
+        "observed_workers_maximum": 4,
+        "p95_tick_ms": 4.772349500000001,
+        "p99_tick_ms": 5.718523,
+        "peak_process_rss_bytes": 50507776.0,
+        "repeats": 12,
+        "resident_chunks": 28.0,
+        "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+        "ticks_per_second": 246.463860619,
+        "zero_work_ticks": 0.0
+      },
+      "median_throughput_gate_pass": true,
+      "p95_tail_ratio": 0.9095686783650387,
+      "p99_tail_ratio": 0.8397550806189537,
+      "scene": "active_liquids",
+      "side": 512,
+      "tail_review_required": false,
+      "throughput_retention": 1.0194502740522648,
+      "tuple_identity_pass": true,
+      "unchanged_default_workload": true,
+      "workers": 4
+    },
+    "selected_over_legacy": {
+      "baseline": {
+        "deterministic_repeat_digests": true,
+        "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+        "living_cells": 0.0,
+        "maximum_active_blocks": 256.0,
+        "mean_active_blocks": 256.0,
+        "median_tick_ms": 3.9716329999999997,
+        "nano_cells": 0.0,
+        "observed_workers_maximum": 4,
+        "p95_tick_ms": 4.8400355,
+        "p99_tick_ms": 7.075378499999999,
+        "peak_process_rss_bytes": 50409472.0,
+        "repeats": 12,
+        "resident_chunks": 28.0,
+        "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+        "ticks_per_second": 242.902971767,
+        "zero_work_ticks": 0.0
+      },
+      "candidate": {
+        "deterministic_repeat_digests": true,
+        "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+        "living_cells": 0.0,
+        "maximum_active_blocks": 256.0,
+        "mean_active_blocks": 256.0,
+        "median_tick_ms": 3.980261,
+        "nano_cells": 0.0,
+        "observed_workers_maximum": 4,
+        "p95_tick_ms": 5.246827,
+        "p99_tick_ms": 6.809751,
+        "peak_process_rss_bytes": 50497536.0,
+        "repeats": 12,
+        "resident_chunks": 28.0,
+        "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+        "ticks_per_second": 241.7615325555,
+        "zero_work_ticks": 0.0
+      },
+      "median_throughput_gate_pass": true,
+      "p95_tail_ratio": 1.084047214116508,
+      "p99_tail_ratio": 0.962457485489999,
+      "scene": "active_liquids",
+      "side": 512,
+      "tail_review_required": false,
+      "throughput_retention": 0.9953008429530664,
+      "tuple_identity_pass": true,
+      "unchanged_default_workload": true,
+      "workers": 4
+    }
+  },
+  "ordinary_configuration": {
+    "processes_per_role": 12,
+    "scene": "active_liquids",
+    "seed": 807,
+    "side": 512,
+    "ticks": 128,
+    "warmup": 32,
+    "workers": 4
+  },
+  "ordinary_hardware": {
+    "affinity": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 9,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "original_inapplicable_apparatus_failure": "Build driver also attempted later Megaflora scale apparatus against original legacy baseline 2e8, which lacks those botanical identities. That requested compile/link failed and its diagnostics remain retained. The three actually executed ordinary binaries and the two executed forest binaries all compiled/linked naturally.",
+  "primary_native_source": "e8d49d56440cbfc90f92df480559a403ac2ebcfd",
+  "reasons": [
+    "The local ordinary throughput benefit is about 1.9 percent versus selected source; local p99 improves, but the selected source itself does not reproduce its hosted AMD tail in this block.",
+    "Botanical active throughput falls to 0.9529434455348643 of the selected source in the retained original ABBA block.",
+    "One narrow cache-miss-only successor may test whether the added function call on hits caused botanical overhead; this original adverse block remains retained."
+  ],
+  "schema": "cybersand.material-convergence.outlined-cache-experiment-disposition.v1",
+  "semantic_scope": "36 ordinary processes preserve setup/final tuple digests and actual four-worker participation; all four original forest windows preserve every observed work row and intermediate native census. A separately performed bounded mutation/prepared/exotic/pressure checks. This is not full target-platform or AMD qualification.",
+  "source": {
+    "commit": "06fa17627a75c04c543e321657a260a9ada8862a",
+    "parent": "e8d49d56440cbfc90f92df480559a403ac2ebcfd",
+    "scope": "Auxiliary unselected diagnostic; no primary activation or qualification claim",
+    "tree": "1a897a5fc19c7b57669962353b548daa633c67a7"
+  }
+}
