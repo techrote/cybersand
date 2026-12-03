@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "reviewed_utc": "2026-12-03T02:18:25Z",
+  "status": "passed_narrow_documentation_correction",
+  "original_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "original_requirement": {
+    "run": 47004351014,
+    "attempt": 1,
+    "job": 143905291315,
+    "status": "failed",
+    "later_unexecuted_gates_remain_unexecuted": true
+  },
+  "correction_commit": "ba8df97caebeb1701ebdbc3814bbdfb201f3eeec",
+  "validation_source": "c93be292e29c07c5daefa380c171ae1136b1a213",
+  "validation_tree": "3240915ac6d897120a94cf8fa613ba2169e2340c",
+  "run_id": 47018272646,
+  "run_attempt": 1,
+  "job_id": 143953188125,
+  "executed_checks": [
+    "Original manifest reproduces exactly the seven focused-document refusals",
+    "Corrected documentation has no errors or warnings",
+    "All 33 frozen retrieval canonical ranks unchanged",
+    "All 170 challenge retrieval canonical ranks unchanged",
+    "Exactly two current guides enter default retrieval; five named source-specific records stay excluded",
+    "Removing one newly required guide is refused with its exact missing-registration error",
+    "Unchanged checker, evaluator, policy, history, query fixtures and native/runtime source trees"
+  ],
+  "evidence": {
+    "summary": "hosted-summary.json",
+    "decoded_job_log": "hosted-job.log",
+    "run": "hosted-run.json",
+    "jobs": "hosted-jobs.json",
+    "artifact": "hosted-artifact.json"
+  },
+  "artifact_custody": {
+    "id": 15677809815,
+    "name": "material-docs-corpus-47018272646-1",
+    "size_in_bytes": 3110271,
+    "provider_digest": "sha256:fbe4932a5b51d798ddcb3c5134754c22d4b16cec8d7842a3e827b01be6d75437",
+    "producer_source": "c93be292e29c07c5daefa380c171ae1136b1a213",
+    "expired": false,
+    "independently_downloaded_or_rehashed": false,
+    "reason": "The local executor is unavailable. This review authenticates actual GitHub job execution and complete decoded log; the provider-retained artifact remains available separately."
+  },
+  "independent_static_review": {
+    "reviewer": "Specialist B",
+    "observer_commit": "c93be292e29c07c5daefa380c171ae1136b1a213",
+    "observer_blob": "722d84ff4a680cf5d8f1bd48e54656d2b6bfbe00",
+    "disposition": "No blocker for the actual fresh checkout execution",
+    "manual_reuse_limit": "Observer output directory is intended for a fresh invocation. The existing implementation can overwrite prior receipts if manually invoked repeatedly at the same output path; no such reuse occurred in this hosted job."
+  },
+  "disposition": {
+    "primary_unchanged": true,
+    "prepared_correction_requires_integration_decision": true,
+    "runtime_native_application_package_qualification_granted": false,
+    "production_admission": "HOLD",
+    "physical_owner_acceptance": "not_performed"
+  }
+}

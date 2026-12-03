@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "base_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "correction_commit": "ba8df97caebeb1701ebdbc3814bbdfb201f3eeec",
+  "executed_source": "c93be292e29c07c5daefa380c171ae1136b1a213",
+  "executed_tree": "3240915ac6d897120a94cf8fa613ba2169e2340c",
+  "run_id": "47018272646",
+  "run_attempt": "1",
+  "runner_name": "GitHub Actions 1000182790",
+  "runner_os": "Linux",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "observer_sha256": "be6f497597b2727feb4f4742b370613f2e5decc7cc7db0f4b88abf5aaedf2310",
+  "workflow_sha256": "5aaacb29d6a51615d079d145f85bbdf55b0bb29b5200655e792819960ba7d32b",
+  "scope": "DOCS_CORPUS_CORRECTION_ONLY_NOT_PRODUCTION_ADMISSION",
+  "original_documentation_run": {
+    "id": 47004351014,
+    "attempt": 1,
+    "job_id": 143905291315,
+    "status": "failed"
+  },
+  "unchanged_input_git_objects": {
+    "tools/ci/check_docs.py": "10d4793e6a0db8b1ac153c78a6acf5b2cc3effd2",
+    "tools/docs/retrieval_eval.py": "22c80abd1e5fda6d23f27409271c4320d38a9a3c",
+    "tools/docs/retrieval_policy.py": "3b6ff9d79c50a67778d68e7482e6a3d011a96d68",
+    "tools/docs/engineering_history.py": "19d26e76d05eea6ed0eba889956cccf7f957adf1",
+    "docs/reference/retrieval-questions.json": "cb5d92d671ccc2301712bceb01eaeb0c321dbcc7",
+    "docs/reference/retrieval-challenges.json": "83bbd862630445d9448d4f502a82f350c155fff1",
+    "native": "a63efeaf2f09bc32eda74e3d8b11f2705fbead74",
+    "godot": "9a470f9b50150b0899388279c7b7c7a9dba39e37",
+    "materials": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+    "third_party": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+  },
+  "manifest_sha256": {
+    "original": "3f9619beb993606741f0ce346ce71f25ad32070c3a22e77453de77c902e27db5",
+    "candidate": "d4de76d81f2eaf00963ff31b9caed9ebe528859b5ae7a5061a313674a4bb4fc5"
+  },
+  "preserved_preexisting_cross_section_duplicates": [
+    "README.md",
+    "operations/workbench-water-lab.md",
+    "reference/retrieval-index.md"
+  ],
+  "original_refusal": {
+    "status": "failed",
+    "documents": 240,
+    "navigation_link_documents": 8,
+    "canonical_claims": 401,
+    "local_links": 5235,
+    "heading_anchors": 850,
+    "questions": 33,
+    "errors": [
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/README.md",
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/cross-programme/README.md",
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/process-residency/README.md",
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/intake/early-rest/README.md",
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/intake/a569-amd-cost/README.md",
+      "Focused document has no corpus or explicit excluded entry: operations/megaflora/performance-002/additional-observations.md",
+      "Focused document has no corpus or explicit excluded entry: operations/megaflora/performance-002/README.md"
+    ],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "corrected_documentation": {
+    "status": "passed",
+    "documents": 242,
+    "navigation_link_documents": 8,
+    "canonical_claims": 403,
+    "local_links": 5244,
+    "heading_anchors": 850,
+    "questions": 33,
+    "errors": [],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "negative_control": {
+    "status": "failed",
+    "documents": 241,
+    "navigation_link_documents": 8,
+    "canonical_claims": 402,
+    "local_links": 5237,
+    "heading_anchors": 850,
+    "questions": 33,
+    "errors": [
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/README.md"
+    ],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "retrieval": {
+    "frozen": {
+      "before": {
+        "questions": 33,
+        "canonical_hit_at_1": 19,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7348,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "after": {
+        "questions": 33,
+        "canonical_hit_at_1": 19,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7348,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "changed_ranks": [],
+      "fixture_sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7"
+    },
+    "challenges": {
+      "before": {
+        "questions": 170,
+        "canonical_hit_at_1": 128,
+        "canonical_hit_at_k": 166,
+        "mrr_at_k": 0.8498,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "after": {
+        "questions": 170,
+        "canonical_hit_at_1": 128,
+        "canonical_hit_at_k": 166,
+        "mrr_at_k": 0.8498,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "changed_ranks": [],
+      "fixture_sha256": "7fc65b65b5d66662e6ba9e276f00c4eabc91214c075d1977a3f9b78a703dd517"
+    }
+  },
+  "limitations": [
+    "A natural exit from the lexical evaluator is not answer correctness.",
+    "No runtime-provenance, native compilation, application or package gate runs here.",
+    "The frozen primary source retains its original documentation failure.",
+    "Integration of the reviewed correction remains a separate owner/principal decision."
+  ],
+  "manifest_restored_sha256": "d4de76d81f2eaf00963ff31b9caed9ebe528859b5ae7a5061a313674a4bb4fc5",
+  "completed_utc": "2026-12-03T02:16:40Z"
+}
