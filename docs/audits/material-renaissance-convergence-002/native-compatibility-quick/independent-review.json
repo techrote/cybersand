@@ -1,0 +1,16 @@
+{
+  "schema": "cybersand.material-native-compatibility.quick-exact-independent-review.v1",
+  "status": "passed",
+  "control": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "candidate": "0900f6088d95d213681f99d895604fb66e18e87b",
+  "source_comparisons": 16,
+  "worker_comparisons": 16,
+  "natural_native_processes": 32,
+  "retained_snapshot_files": 864,
+  "retained_logical_snapshot_bytes": 861056528,
+  "literal_snapshot_pair_comparisons": 864,
+  "trace_pair_comparisons": 2688,
+  "observed_work_equal": true,
+  "report_sha256": "664941ca9e4e933aa7292fc376ddcf9fe7dae6270c81e22695e30af4f356e006",
+  "scope": "Original quick matrix only, workers1/4, six families, chunk128 plus species/dormant-wake chunk48,1024ticks; no production admission, full-matrix, performance, Windows or application claim."
+}

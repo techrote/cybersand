@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "complete",
+      "returncode": 0,
+      "output": "{\"status\": \"verified\", \"files\": 1228, \"archive_sha256\": \"a630f376b5feb10040fea3a3d0f1a178a032bdfb3bc45f6cdde859b75838108b\", \"output\": \"/tmp/cybersand-mrc002/reconstructed auxiliary exact evidence\"}\n"
+    },
+    {
+      "case": "existing-refused",
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/03c50fbb00ef/retained-evidence/native-compat-exact-publication/reconstruct.py\", line 8, in <module>\n    if target.exists():raise ValueError('Output must not already exist')\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Output must not already exist\n"
+    },
+    {
+      "case": "modified-part-refused",
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"/tmp/cybersand-mrc002/reconstruction-negative/reconstruct.py\", line 15, in <module>\n    if len(data)!=row['bytes'] or hashlib.sha256(data).hexdigest()!=row['sha256']:raise ValueError('Part identity differs: '+str(name))\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Part identity differs: evidence.tar.gz.part05\n"
+    }
+  ]
+}

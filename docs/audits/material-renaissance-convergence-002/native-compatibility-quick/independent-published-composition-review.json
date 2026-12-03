@@ -1,0 +1,28 @@
+{
+  "schema": "cybersand.material-native-compatibility.independent-published-receipt-review.v1",
+  "auxiliary_source": "0900f6088d95d213681f99d895604fb66e18e87b",
+  "source_tree": "cc3107fbf8dbe668488c02958bd1d20825059719",
+  "native_tree": "5f6cdbf9cf1f152f7a2850778bb89f03f8e98a29",
+  "parents": [
+    "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "20f7486413eae49c62dc81b59a6f006b1daac6d9"
+  ],
+  "world_cpp_sha256": "78e00cdf246c330731737eff6dedfb0270c1ce8784387181e5fe5f54fd1fc291",
+  "all_public_native_files_byte_verified": 336,
+  "qualified_receipt_publication": "e21af10306329c64ab2b5d4b0f8645ddc2e314e7",
+  "qualified_receipt_sha256": "ff7dc700a709c8dfc348972a7e6068cff446bfc461aacaadd4f889cfa19d8fcd",
+  "tests": [
+    "test_material_convergence_prepared",
+    "test_botanical_cache_mutations",
+    "test_botanical_cache_residency",
+    "test_epoch_clear_certificate",
+    "test_epoch_wrap",
+    "test_physical_hash_oracle",
+    "test_wave_mask_extremes",
+    "test_persistent_worker_pool"
+  ],
+  "actual_existing_binaries_and_logs_rehashed": true,
+  "additional_native_execution_in_this_review": false,
+  "accepted_main_refreshed": "7b991938a2b66e3d82e062873eac654eada02282",
+  "scope": "Independent source/binary/log validation of the original eight focused auxiliary checks. No full production, Windows, application, performance or physical-owner claim; all original apparatus refusals remain retained."
+}
