@@ -1,0 +1,66 @@
+{
+  "schema": "material-closure-003-original-desktop-artifact-custody/v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "run_id": 47066389080,
+  "run_attempt": 1,
+  "platform": "linux",
+  "artifacts": {
+    "runtime": {
+      "id": 15700096071,
+      "name": "megaflora-performance-001-linux-build-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "size_in_bytes": 2329169,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15700096071",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15700096071/zip",
+      "expired": false,
+      "created_at": "2026-12-03T08:32:55Z",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "updated_at": "2026-12-03T08:32:55Z",
+      "digest": "sha256:dbf45d40b7c37a44d7e44044e660f7ca592fb439d6b4bf0cc4ede8eae3c232cc",
+      "workflow_run": {
+        "id": 47066389080,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/material-renaissance-convergence-002",
+        "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5"
+      }
+    },
+    "application": {
+      "id": 15706041043,
+      "name": "megaflora-performance-001-linux-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "size_in_bytes": 51022762,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15706041043",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15706041043/zip",
+      "expired": false,
+      "created_at": "2026-12-03T09:49:22Z",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "updated_at": "2026-12-03T09:49:22Z",
+      "digest": "sha256:dae073798c42f52667be4c9f38ca52448264e19c1a905e03d4dcd933b5b2a783",
+      "workflow_run": {
+        "id": 47066389080,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/material-renaissance-convergence-002",
+        "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5"
+      }
+    },
+    "legacy": {
+      "id": 15701360473,
+      "name": "megaflora-performance-001-linux-legacy-botanical-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "size_in_bytes": 6392032,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15701360473",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15701360473/zip",
+      "expired": false,
+      "created_at": "2026-12-03T08:40:19Z",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "updated_at": "2026-12-03T08:40:19Z",
+      "digest": "sha256:0a272ea93e780095617044d0ebed46c4fe712615c56dc14636d889b75d9e4ec1",
+      "workflow_run": {
+        "id": 47066389080,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/material-renaissance-convergence-002",
+        "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5"
+      }
+    }
+  }
+}
