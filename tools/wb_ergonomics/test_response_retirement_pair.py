@@ -1,6 +1,9 @@
 """Synthetic negative-control reader tests; no application execution."""
 import copy
 import json
+import os
+from pathlib import Path
+from types import SimpleNamespace
 import unittest
 import response_retirement_pair as pair
 
@@ -35,6 +38,23 @@ class ExpectedPredecessor(unittest.TestCase):
                 pair.expected_before(self.log(changed),self.process)
         with self.assertRaises(ValueError):
             pair.expected_before(self.log()+pair.MARKER+json.dumps(self.data)+"\n",self.process)
+
+class OwnedProcessBoundary(unittest.TestCase):
+    def test_uncertain_cleanup_blocks_every_later_owned_launch(self):
+        calls = []
+        def execute(command, log, *, timeout):
+            calls.append(command)
+            return {"exit_code": None, "timed_out": True, "cleanup_confirmed": False}
+        common = SimpleNamespace(environment=lambda *a, **kw: dict(os.environ))
+        owner = SimpleNamespace(execute=execute)
+        record = {}
+        arguments = (common, owner, ["synthetic-unexecuted"], Path("synthetic.log"),
+                     Path("profile"), Path("source"), {}, 900, record)
+        self.assertFalse(pair.execute_owned(*arguments)["cleanup_confirmed"])
+        self.assertTrue(record["ownership_uncertain"])
+        with self.assertRaises(ValueError):
+            pair.execute_owned(*arguments)
+        self.assertEqual(len(calls), 1)
 
 if __name__=="__main__":
     unittest.main()

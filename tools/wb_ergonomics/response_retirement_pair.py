@@ -96,6 +96,15 @@ def isolated(environment):
         os.environ.clear()
         os.environ.update(previous)
 
+def execute_owned(common, owner, command, log, profile, source, who, timeout, record):
+    need(not record.get("ownership_uncertain"), "No new owned process after unconfirmed cleanup")
+    with isolated(common.environment(source, profile, source_identity=who)):
+        result = owner.execute(command, log, timeout=timeout)
+    if result.get("cleanup_confirmed") is not True:
+        record["ownership_uncertain"] = True
+        record["ownership_uncertain_process"] = str(log)
+    return result
+
 def expected_before(text, process):
     need(process.get("exit_code") == 1 and process.get("timed_out") is False
          and process.get("cleanup_confirmed") is True, "Predecessor must complete naturally as the registered failed fixture")
@@ -202,9 +211,15 @@ def preflight(args):
             record["sources"][arm] = {**identity(source), "input_sha256": inputs(source)}
         common, original, witness = modules(roots["predecessor"], tools)
         need([case for case in original.CASES if case[0] == ACTOR[0]] == [ACTOR], "Original actor case contract changed")
+        policy_log = output / "provider-policy.log"
+        policy_command = [sys.executable, str(ROOT / "tools/ci/check_ci_provider_policy.py")]
+        policy = witness.owner.execute(policy_command, policy_log, timeout=300)
+        record["provider_policy"] = {"process": policy, "checker_sha256": digest(ROOT / "tools/ci/check_ci_provider_policy.py")}
+        need(policy["exit_code"] == 0 and policy["timed_out"] is False and policy["cleanup_confirmed"] is True
+             and read(policy_log)["status"] == "passed", "Required hosted CI provider-policy preflight failed")
         tests = (("git-lfs", [sys.executable, str(tools / "tools/ci/test_reuse_verified_lfs.py")], 3),
                  ("retirement-reader", [sys.executable, "-m", "unittest", "discover", "-s", str(tools / "tools/wb_production"), "-p", "test_retirement.py"], 3),
-                 ("paired-reader", [sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tools/wb_ergonomics"), "-p", "test_response_retirement_pair.py"], 4))
+                 ("paired-reader", [sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tools/wb_ergonomics"), "-p", "test_response_retirement_pair.py"], 5))
         for name, command, count in tests:
             log = output / (name + ".log")
             process = witness.owner.execute(command, log, timeout=300)
@@ -237,14 +252,18 @@ def run(args):
         location.mkdir(exist_ok=False)
         row = {"arm": arm, "source": identity(source), "cases": [], "passed": False}
         record["arms"].append(row)
+        if record.get("ownership_uncertain"):
+            row["error"] = "Blocked: previous owned engine process was not confirmed retired"
+            write(output / "qualification.json", record)
+            continue
         try:
             need(row["source"] == {key: pre["sources"][arm][key] for key in ("source_commit", "source_tree")}
                  and inputs(source) == pre["sources"][arm]["input_sha256"], "Selected app/overlay changed")
             row["runtime"] = common.runtime(source, common.platform())
             need(not record["arms"][:-1] or row["runtime"] == record["arms"][0]["runtime"], "Before/after runtimes differ")
             def execute(command, log, profile, timeout):
-                with isolated(common.environment(source, profile, source_identity=row["source"])):
-                    return witness.owner.execute(command, log, timeout=timeout)
+                return execute_owned(common, witness.owner, command, log, profile, source,
+                                     row["source"], timeout, record)
             row["import"] = execute(common.engine_flags(console, source, graphical=False) + ["--editor", "--quit"],
                                     location / "import.log", location / "profiles/import", IMPORT_SECONDS)
             import_text = (location / "import.log").read_text(encoding="utf-8", errors="replace")
@@ -257,6 +276,10 @@ def run(args):
                 row["cases"].append(case)
                 folder = location / kind
                 folder.mkdir()
+                if record.get("ownership_uncertain"):
+                    case["error"] = "Blocked: previous owned engine process was not confirmed retired"
+                    write(output / "qualification.json", record)
+                    continue
                 try:
                     script = Path(FIXTURE).name if kind == "witness" else ACTOR[1]
                     command = common.engine_flags(console if kind == "witness" else engine, source, graphical=kind != "witness")
@@ -305,7 +328,8 @@ def replay(args):
     engine, console = selected_engine(record["engine"], common, witness)
     need(record["engine_console_sha256"] == digest(console), "Recorded engine console differs")
     need(record["schema"] == SCHEMA and record["preflight_sha256"] == digest(output / "preflight.json")
-         and pre["passed"] is True and record["passed"] is True, "Incomplete paired attempt")
+         and pre["passed"] is True and record["passed"] is True
+         and not record.get("ownership_uncertain"), "Incomplete or unretired paired attempt")
     need([record[k] for k in ("process_seconds", "import_seconds", "actor_phase_seconds")] == [900, 300, 300],
          "Original process/phase bounds changed")
     need(file_inventory(output) == record["files_sha256"], "Original paired inventory or bytes changed")

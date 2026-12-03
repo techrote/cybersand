@@ -29,7 +29,9 @@ The repaired witness must finish naturally with exit 0, exactly 115 checks, no f
 
 The separate original graphical actor population retains 92 checks, all six phases, its original final twelve mechanical steps, the 300-second phase bound, 900-second process bound and 300-second source-import bound. The baseline original actor result remains independently reported, including a natural failed result if observed; the repaired original actor must pass the unchanged original reader and coupled native/mechanical progression assertions. Missing phases or abnormal execution cannot be interpreted as an expected baseline outcome. The original refusal trace has capacity 16,384, no dropped events, and remains preserved.
 
-Before native acquisition, each OS runs the three real Git/LFS tests, the three reviewed root witness-reader tests and four new synthetic predecessor-reader rejection tests. Synthetic reader tests are not application evidence. The native and Rapier binaries are reused only after exact manifest, source-input and committed LFS-pointer comparison. No native build is relabeled.
+Any unconfirmed owned-process cleanup blocks every remaining engine case and source import; failed process evidence is retained.
+
+The repository CI provider-policy checker runs against the dispatcher and both jobs use literal GitHub-hosted runner labels. Before native acquisition, each OS runs the three real Git/LFS tests, the three reviewed root witness-reader tests and five new synthetic reader/ownership rejection tests. Synthetic reader tests are not application evidence. The native and Rapier binaries are reused only after exact manifest, source-input and committed LFS-pointer comparison. No native build is relabeled.
 
 ## Custody and activation
 
