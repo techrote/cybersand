@@ -1,0 +1,33 @@
+{
+  "schema": "cybersand.material-tail-host-screen.plan.v1",
+  "protocol": "MATERIAL-CLOSURE-003-ORIGINAL-AMD-SCREEN-001",
+  "target_cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "maximum_allocations": 4,
+  "candidate_source": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
+  "registered_control": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "frozen_material": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "cases": [
+    [
+      512,
+      4
+    ],
+    [
+      1024,
+      4
+    ],
+    [
+      512,
+      1
+    ]
+  ],
+  "repeats": 12,
+  "seed": 807,
+  "warmup_ticks": 32,
+  "measured_ticks": 128,
+  "runner": "ubuntu-24.04",
+  "compiler": "g++-13",
+  "selection": "First exact CPU-model match only; stop regardless of its timing outcome.",
+  "nonmatching_outcomes": "Retain every unsupported allocation; do not execute timing.",
+  "timing_driver_sha256": "b02b64335b832b0483628d5b850752eb2b9eaa82020b3920fd60ea6747c0427f",
+  "registered_reducer_sha256": "453dbb5ef3da7feaed8f78e618745192ade9950c998d6d7c9ecb11dfac22c877"
+}

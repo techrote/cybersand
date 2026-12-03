@@ -1,0 +1,55 @@
+name: Material ordinary-tail original AMD host screen
+
+on:
+  push:
+    branches: [work/material-closure-003-performance]
+    paths: [tools/material_convergence/tail_host_screen_request.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: material-original-amd-screen
+  cancel-in-progress: false
+
+jobs:
+  original-amd:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CYBERSAND_CI_WATCHDOG_SCALE: 1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check provider policy and bounded-selection refusals
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m unittest discover -s tools/material_convergence -p test_tail_host_screen.py -v
+          python3 -m unittest discover -s tools/material_convergence -p test_admission_tail.py -v
+      - name: Record the actual allocated processor before timing
+        id: screen
+        run: >-
+          python3 tools/material_convergence/tail_host_screen.py
+          --request tools/material_convergence/tail_host_screen_request.json
+          --output evidence/original-amd-screen/host-screen.json
+      - name: Execute the unchanged counterbalance on the first original processor
+        if: steps.screen.outputs.supported == 'true'
+        run: >-
+          python3 tools/material_convergence/admission_tail.py
+          --request tools/material_convergence/admission_tail_request.json
+          --output evidence/original-amd-screen/timing --compiler g++-13
+      - name: Retain every allocation including unsupported hosts and incomplete runs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-original-amd-screen-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/original-amd-screen/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
+          overwrite: false
