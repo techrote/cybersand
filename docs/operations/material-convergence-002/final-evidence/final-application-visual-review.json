@@ -1,0 +1,42 @@
+{
+  "schema": "cybersand.material-convergence.final-application-visual-review.v1",
+  "reviewed_utc": "2026-12-03T03:01:34.183169+00:00",
+  "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "run_id": 47004333542,
+  "run_attempt": 1,
+  "windows_artifact": {
+    "id": 15679485723,
+    "bytes": 41800191,
+    "sha256": "549472b2c2b45e916e7b5a525c9f4ae9c8afaba1b404161b60706034d98fb2b7"
+  },
+  "inspection": "Original PNG payloads viewed directly without resizing, cropping or generation. Separate strict image dimensions/hash/native-readback qualification is retained by the independent application reviewer.",
+  "files": [
+    {
+      "archive": "final-windows-application.zip",
+      "member": "windows-botanical/frames/megaflora002-redwood-forest.png",
+      "bytes": 476579,
+      "sha256": "d9bf72874199b078d3ec35e75c3a3b1d05643e3f8884c7828b49e4ea423aa9e9"
+    },
+    {
+      "archive": "final-windows-application.zip",
+      "member": "windows-botanical/frames/megaflora002-tropical-megaforest.png",
+      "bytes": 723091,
+      "sha256": "8a0854d7448879c6c7d25b114c5d87a9fa25a8ef7444ebf3b5ea0d96560bfc8d"
+    },
+    {
+      "archive": "final-windows-application.zip",
+      "member": "windows/presentation/frames/material-id-slots-000-197.png",
+      "bytes": 463660,
+      "sha256": "62f6841c2c361e329f7ded55790f40aa2a592ccd4fa7e0bc104ea764ee9d5ca1"
+    }
+  ],
+  "observations": [
+    "Redwood forest renders in ordinary Workbench with eight distinct developing trees, visible roots/soil/groundcover and material selection controls.",
+    "Tropical megaforest renders differentiated trees, bamboo and groundcover in ordinary Workbench. The tested 4096-tick scene is not represented as the 32768-tick mature native specimen.",
+    "Material atlas visibly retains varied original and appended appearances; exact 198-slot identity rests on native/catalogue validators, not image counting."
+  ],
+  "boundaries": [
+    "Visual review of actual hosted Windows application captures, not physical owner execution.",
+    "Visual similarity does not replace literal native tuple, CYPS or worker-parity evidence."
+  ]
+}

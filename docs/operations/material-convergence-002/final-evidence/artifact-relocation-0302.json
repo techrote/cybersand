@@ -1,0 +1,8 @@
+{
+  "reason": "Workspace volume reached ENOSPC; exact redundant downloaded artifact relocated, not discarded.",
+  "source": "/workspace/scratch/03c50fbb00ef/retained-evidence/material-a569-exact-15668036239.zip",
+  "destination": "/tmp/cybersand-mrc002/retained-artifact-relocation/material-a569-exact-15668036239.zip",
+  "bytes": 102780785,
+  "sha256": "0f69d462b59f2af1a2afa3949613c5bc9fac7be3d8dbbc68aa508ad95f0cef8e",
+  "original_hosted_artifact_id": 15668036239
+}
