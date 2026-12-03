@@ -80,13 +80,19 @@ func run() -> void:
 		var resource_paths: Array[String] = []
 		for key: Variant in manifest.get("build_inputs",{}):
 			if key is String and key.begins_with("godot/") and key.ends_with(".gd"): resource_paths.append(key)
-		expect(not resource_paths.is_empty() and runtime.publication_manifest.script_status == "observed"
-			and runtime.publication_manifest.resource_script_observations.size() == resource_paths.size(),
-			"older script-promising publication retains real nonempty declared resource observations")
+		resource_paths.sort()
+		var expected_count: int = mini(resource_paths.size(),Evidence.MAX_SCRIPT_INPUTS)
+		var expected_status: String = "capacity_refused" if resource_paths.size() > Evidence.MAX_SCRIPT_INPUTS else "observed"
+		expect(not resource_paths.is_empty() and runtime.publication_manifest.script_status == expected_status
+			and runtime.publication_manifest.resource_script_observations.size() == expected_count,
+			"actual script-promising publication retains the exact bounded prefix and truthful capacity status")
+		var resource_index: int = 0
 		for item: Dictionary in runtime.publication_manifest.resource_script_observations:
-			expect(item.status == "observed" and item.declared_sha256 == manifest.build_inputs.get(item.path)
+			expect(resource_index < resource_paths.size() and item.path == resource_paths[resource_index]
+				and item.status == "observed" and item.declared_sha256 == manifest.build_inputs.get(item.path)
 				and item.raw_file_sha256 == FileAccess.get_sha256("res://"+item.path.trim_prefix("godot/")),
 				"actual declared resource records its independent current-file hash without executed-script authority")
+			resource_index += 1
 	var script_path: String = "godot/tests/test_liquid_host_evidence.gd"
 	var script_hash: String = FileAccess.get_file_as_string("res://tests/test_liquid_host_evidence.gd").replace("\r\n","\n").sha256_text()
 	var listed: Dictionary = Evidence.resource_script_observations({"build_inputs":{script_path:script_hash}})
@@ -94,7 +100,11 @@ func run() -> void:
 		and listed.resource_script_observations[0].status == "observed"
 		and listed.resource_script_observations[0].matches_declared_git_text,
 		"a declared current script has its actual bounded file hash")
-	var native_only: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://addons/cybersand_native/runtime-provenance.linux.json"))
+	# Authenticated #800 historical data fixture, independent of today's selected
+	# publication schema. It is not a claim about this process's native runtime.
+	# Donor485cb89e7e50bdddb7681abfc6b271ed430cfc84, original Git blob
+	# d826897c9067d8ae5e38477af73715b2e06cab56.
+	var native_only: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/wb800_native_only_runtime_provenance.json"))
 	var absent: Dictionary = Evidence.resource_script_observations(native_only)
 	expect(absent.script_status == "not_declared_native_only" and absent.resource_script_observations.is_empty(),
 		"known internally source-bound native-only publication declares no script-file identity")
