@@ -1,0 +1,337 @@
+{
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "binaries": {
+    "candidate": {
+      "path": "/tmp/cybersand-mrc002/final-residency-recovery/candidate-observer",
+      "sha256": "2489e0c3d3e021d188d99f40d0fe8c4d07e275144449d776d3acfe9a5164b1a3"
+    },
+    "eager": {
+      "path": "/tmp/cybersand-mrc002/final-residency-recovery/build/control/observer",
+      "sha256": "5127cd1df7775f25a5bd0f77ae6da0461bbc3d82adb60f4a27668b3cbdefb3ab"
+    }
+  },
+  "control": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+  "host_after": {
+    "memory": [
+      "MemAvailable:    3837424 kB",
+      "Shmem:           5157172 kB"
+    ],
+    "oom_kill": 45
+  },
+  "host_before": {
+    "memory": [
+      "MemAvailable:    4056980 kB",
+      "Shmem:           5119928 kB"
+    ],
+    "oom_kill": 45
+  },
+  "physical_owner_acceptance": false,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runs": [
+    {
+      "botanical_chunks": 16,
+      "cohort": "sparse",
+      "command": [
+        "taskset",
+        "-c",
+        "4-7",
+        "/tmp/cybersand-mrc002/final-residency-recovery/build/control/observer",
+        "12",
+        "16",
+        "1"
+      ],
+      "generations": 12,
+      "host_after": {
+        "memory": [
+          "MemAvailable:    3946404 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "host_before": {
+        "memory": [
+          "MemAvailable:    3809396 kB",
+          "Shmem:           5153028 kB"
+        ],
+        "oom_kill": 45
+      },
+      "raw_file": "sparse-01-eager.jsonl",
+      "raw_sha256": "8c6901a1ba96cefeb1b6cafea46a9ac66d268d6f059e0fc2a0716a0172045572",
+      "returncode": 0,
+      "role": "eager",
+      "sequence": 1,
+      "stderr_file": "sparse-01-eager.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds_observer_not_benchmark": 6.170255453002028,
+      "workers": 1
+    },
+    {
+      "botanical_chunks": 16,
+      "cohort": "sparse",
+      "command": [
+        "taskset",
+        "-c",
+        "4-7",
+        "/tmp/cybersand-mrc002/final-residency-recovery/candidate-observer",
+        "12",
+        "16",
+        "1"
+      ],
+      "generations": 12,
+      "host_after": {
+        "memory": [
+          "MemAvailable:    3903748 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "host_before": {
+        "memory": [
+          "MemAvailable:    3946404 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "raw_file": "sparse-02-candidate.jsonl",
+      "raw_sha256": "c5fd3f385f944002b93ca25921594c4290779355c1d0f38ba6d5906472cb5b88",
+      "returncode": 0,
+      "role": "candidate",
+      "sequence": 2,
+      "stderr_file": "sparse-02-candidate.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds_observer_not_benchmark": 5.658150184997794,
+      "workers": 1
+    },
+    {
+      "botanical_chunks": 16,
+      "cohort": "sparse",
+      "command": [
+        "taskset",
+        "-c",
+        "4-7",
+        "/tmp/cybersand-mrc002/final-residency-recovery/candidate-observer",
+        "12",
+        "16",
+        "1"
+      ],
+      "generations": 12,
+      "host_after": {
+        "memory": [
+          "MemAvailable:    3844600 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "host_before": {
+        "memory": [
+          "MemAvailable:    3906028 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "raw_file": "sparse-03-candidate.jsonl",
+      "raw_sha256": "d0f1bf2e1c9fe5fc5d0e61bd05a560538bdfa5df55d85febc7ebd179a5ad5622",
+      "returncode": 0,
+      "role": "candidate",
+      "sequence": 3,
+      "stderr_file": "sparse-03-candidate.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds_observer_not_benchmark": 5.183772590000444,
+      "workers": 1
+    },
+    {
+      "botanical_chunks": 16,
+      "cohort": "sparse",
+      "command": [
+        "taskset",
+        "-c",
+        "4-7",
+        "/tmp/cybersand-mrc002/final-residency-recovery/build/control/observer",
+        "12",
+        "16",
+        "1"
+      ],
+      "generations": 12,
+      "host_after": {
+        "memory": [
+          "MemAvailable:    3866084 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "host_before": {
+        "memory": [
+          "MemAvailable:    3844828 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "raw_file": "sparse-04-eager.jsonl",
+      "raw_sha256": "64260cf17aa8e9bc2ecc9ca8635fdcbf02105b71a0d9901ce7673ad6749761d6",
+      "returncode": 0,
+      "role": "eager",
+      "sequence": 4,
+      "stderr_file": "sparse-04-eager.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds_observer_not_benchmark": 5.184791757001221,
+      "workers": 1
+    },
+    {
+      "botanical_chunks": 512,
+      "cohort": "full",
+      "command": [
+        "taskset",
+        "-c",
+        "4-7",
+        "/tmp/cybersand-mrc002/final-residency-recovery/build/control/observer",
+        "16",
+        "512",
+        "4"
+      ],
+      "generations": 16,
+      "host_after": {
+        "memory": [
+          "MemAvailable:    3900612 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "host_before": {
+        "memory": [
+          "MemAvailable:    3866084 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "raw_file": "full-01-eager.jsonl",
+      "raw_sha256": "8dff46d8fb5297a809ebcc7cd8d48b2e06e779074593ad789ac8b949db598282",
+      "returncode": 0,
+      "role": "eager",
+      "sequence": 1,
+      "stderr_file": "full-01-eager.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds_observer_not_benchmark": 6.846871670997643,
+      "workers": 4
+    },
+    {
+      "botanical_chunks": 512,
+      "cohort": "full",
+      "command": [
+        "taskset",
+        "-c",
+        "4-7",
+        "/tmp/cybersand-mrc002/final-residency-recovery/candidate-observer",
+        "16",
+        "512",
+        "4"
+      ],
+      "generations": 16,
+      "host_after": {
+        "memory": [
+          "MemAvailable:    3862836 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "host_before": {
+        "memory": [
+          "MemAvailable:    3900612 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "raw_file": "full-02-candidate.jsonl",
+      "raw_sha256": "1f10b4bb7838aef87edef8cef8395a0e0d7db1a0536e5e1e820f96b6128274a8",
+      "returncode": 0,
+      "role": "candidate",
+      "sequence": 2,
+      "stderr_file": "full-02-candidate.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds_observer_not_benchmark": 6.983746527999756,
+      "workers": 4
+    },
+    {
+      "botanical_chunks": 512,
+      "cohort": "full",
+      "command": [
+        "taskset",
+        "-c",
+        "4-7",
+        "/tmp/cybersand-mrc002/final-residency-recovery/candidate-observer",
+        "16",
+        "512",
+        "4"
+      ],
+      "generations": 16,
+      "host_after": {
+        "memory": [
+          "MemAvailable:    3864916 kB",
+          "Shmem:           5157172 kB"
+        ],
+        "oom_kill": 45
+      },
+      "host_before": {
+        "memory": [
+          "MemAvailable:    3862836 kB",
+          "Shmem:           5154872 kB"
+        ],
+        "oom_kill": 45
+      },
+      "raw_file": "full-03-candidate.jsonl",
+      "raw_sha256": "f39bb1dc1f8825b9c62f62c8ecfd6b1c5a7f0702caa301e196ff1cabdea4d9ac",
+      "returncode": 0,
+      "role": "candidate",
+      "sequence": 3,
+      "stderr_file": "full-03-candidate.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds_observer_not_benchmark": 7.087951312001678,
+      "workers": 4
+    },
+    {
+      "botanical_chunks": 512,
+      "cohort": "full",
+      "command": [
+        "taskset",
+        "-c",
+        "4-7",
+        "/tmp/cybersand-mrc002/final-residency-recovery/build/control/observer",
+        "16",
+        "512",
+        "4"
+      ],
+      "generations": 16,
+      "host_after": {
+        "memory": [
+          "MemAvailable:    3837424 kB",
+          "Shmem:           5157172 kB"
+        ],
+        "oom_kill": 45
+      },
+      "host_before": {
+        "memory": [
+          "MemAvailable:    3864684 kB",
+          "Shmem:           5157172 kB"
+        ],
+        "oom_kill": 45
+      },
+      "raw_file": "full-04-eager.jsonl",
+      "raw_sha256": "12ea05fb6bcceac067f32020f75f6b2648cee7783843474df86f13cfbfec4d34",
+      "returncode": 0,
+      "role": "eager",
+      "sequence": 4,
+      "stderr_file": "full-04-eager.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds_observer_not_benchmark": 6.964333676001843,
+      "workers": 4
+    }
+  ],
+  "schema": "cybersand.material-convergence.final-process-residency.v2",
+  "scope": "Linux/glibc process residency; instrumented durations are not throughput",
+  "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "completed"
+}

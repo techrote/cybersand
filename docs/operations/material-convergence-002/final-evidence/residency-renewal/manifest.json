@@ -1,0 +1,117 @@
+{
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "files": {
+    "candidate-build.json": {
+      "bytes": 31884,
+      "sha256": "0457f93d5675b2d19a56a0484689845915a9d07e816ea6e3503ff45cf3d46f01"
+    },
+    "candidate-link.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "eager-build.json": {
+      "bytes": 16254,
+      "sha256": "c0cb8221a412b4e14e1a8689c7a959d238d63e990347debce3d662ceb3059026"
+    },
+    "eager-link.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "eager-material_rules.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "eager-scheduler_geometry.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "eager-settled_world_discovery.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "eager-world.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full-01-eager.jsonl": {
+      "bytes": 33281,
+      "sha256": "8dff46d8fb5297a809ebcc7cd8d48b2e06e779074593ad789ac8b949db598282"
+    },
+    "full-01-eager.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full-02-candidate.jsonl": {
+      "bytes": 33345,
+      "sha256": "1f10b4bb7838aef87edef8cef8395a0e0d7db1a0536e5e1e820f96b6128274a8"
+    },
+    "full-02-candidate.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full-03-candidate.jsonl": {
+      "bytes": 33337,
+      "sha256": "f39bb1dc1f8825b9c62f62c8ecfd6b1c5a7f0702caa301e196ff1cabdea4d9ac"
+    },
+    "full-03-candidate.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full-04-eager.jsonl": {
+      "bytes": 33346,
+      "sha256": "12ea05fb6bcceac067f32020f75f6b2648cee7783843474df86f13cfbfec4d34"
+    },
+    "full-04-eager.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent-review.json": {
+      "bytes": 25910,
+      "sha256": "9672310836dad3006a614d4b7967842cfbd86682590e186b353f909e14a8cb79"
+    },
+    "renew-residency.py": {
+      "bytes": 4748,
+      "sha256": "62339aaa83c082eede947340329cbc5fe685542277585bdf5126a5fb7850f8f6"
+    },
+    "report.json": {
+      "bytes": 9497,
+      "sha256": "42bc9fa8ab60611cfdba03d264f1f874ed7771eb5d75a8e5264e98e9f5089ef4"
+    },
+    "source-inputs.json": {
+      "bytes": 24328,
+      "sha256": "a3dc24fd80a3bf4172fc0859f4a9390499a8b6166c31b97c081d0aa678fa36d1"
+    },
+    "sparse-01-eager.jsonl": {
+      "bytes": 25018,
+      "sha256": "8c6901a1ba96cefeb1b6cafea46a9ac66d268d6f059e0fc2a0716a0172045572"
+    },
+    "sparse-01-eager.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sparse-02-candidate.jsonl": {
+      "bytes": 25000,
+      "sha256": "c5fd3f385f944002b93ca25921594c4290779355c1d0f38ba6d5906472cb5b88"
+    },
+    "sparse-02-candidate.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sparse-03-candidate.jsonl": {
+      "bytes": 25000,
+      "sha256": "d0f1bf2e1c9fe5fc5d0e61bd05a560538bdfa5df55d85febc7ebd179a5ad5622"
+    },
+    "sparse-03-candidate.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sparse-04-eager.jsonl": {
+      "bytes": 25018,
+      "sha256": "64260cf17aa8e9bc2ecc9ca8635fdcbf02105b71a0d9901ce7673ad6749761d6"
+    },
+    "sparse-04-eager.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

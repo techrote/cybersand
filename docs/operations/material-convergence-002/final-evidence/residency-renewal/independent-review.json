@@ -1,0 +1,1011 @@
+{
+  "schema": "cybersand.material-convergence.process-residency-review.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "control_source": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+  "status": "passed",
+  "completed_processes": 8,
+  "completed_world_lifetimes": 112,
+  "cohorts": {
+    "sparse": {
+      "generations_per_process": 12,
+      "botanical_chunks": 16,
+      "configured_and_observed_workers": 1,
+      "physical_hashes": {
+        "ordinary-resident": "9907e923ab672875",
+        "botanical-resident": "d1d7ec591807c63d",
+        "cleared-live-world": "7f9450cae375bb16",
+        "world-destroyed": "0000000000000000"
+      },
+      "metrics": {
+        "ordinary-resident": {
+          "rss_bytes": {
+            "median": {
+              "eager": 166772736.0,
+              "candidate": 158502912.0
+            },
+            "eager_minus_candidate": 8269824.0,
+            "ranges": {
+              "eager": [
+                166756352,
+                167583744
+              ],
+              "candidate": [
+                158388224,
+                159936512
+              ]
+            }
+          },
+          "pss_bytes": {
+            "median": {
+              "eager": 165697536.0,
+              "candidate": 157427712.0
+            },
+            "eager_minus_candidate": 8269824.0,
+            "ranges": {
+              "eager": [
+                165672960,
+                166508544
+              ],
+              "candidate": [
+                157313024,
+                158861312
+              ]
+            }
+          },
+          "malloc_heap_in_use_bytes": {
+            "median": {
+              "eager": 77806872.0,
+              "candidate": 69417856.0
+            },
+            "eager_minus_candidate": 8389016.0,
+            "ranges": {
+              "eager": [
+                43162128,
+                77808176
+              ],
+              "candidate": [
+                9473520,
+                69417984
+              ]
+            }
+          },
+          "malloc_free_arena_bytes": {
+            "median": {
+              "eager": 115432.0,
+              "candidate": 124032.0
+            },
+            "eager_minus_candidate": -8600.0,
+            "ranges": {
+              "eager": [
+                114128,
+                132592
+              ],
+              "candidate": [
+                111808,
+                140592
+              ]
+            }
+          },
+          "malloc_mapped_bytes": {
+            "median": {
+              "eager": 86249472.0,
+              "candidate": 86249472.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                86249472,
+                121933824
+              ],
+              "candidate": [
+                86249472,
+                148021248
+              ]
+            }
+          },
+          "storage_estimate_bytes": {
+            "median": {
+              "eager": 163917896.0,
+              "candidate": 155533384.0
+            },
+            "eager_minus_candidate": 8384512.0,
+            "ranges": {
+              "eager": [
+                163917896,
+                163917896
+              ],
+              "candidate": [
+                155533384,
+                155533384
+              ]
+            }
+          },
+          "reservation_estimate_bytes": {
+            "median": {
+              "eager": 727912520.0,
+              "candidate": 698568776.0
+            },
+            "eager_minus_candidate": 29343744.0,
+            "ranges": {
+              "eager": [
+                727912520,
+                727912520
+              ],
+              "candidate": [
+                698568776,
+                698568776
+              ]
+            }
+          }
+        },
+        "botanical-resident": {
+          "rss_bytes": {
+            "median": {
+              "eager": 166772736.0,
+              "candidate": 158502912.0
+            },
+            "eager_minus_candidate": 8269824.0,
+            "ranges": {
+              "eager": [
+                166764544,
+                167587840
+              ],
+              "candidate": [
+                158425088,
+                160038912
+              ]
+            }
+          },
+          "pss_bytes": {
+            "median": {
+              "eager": 165697536.0,
+              "candidate": 157427712.0
+            },
+            "eager_minus_candidate": 8269824.0,
+            "ranges": {
+              "eager": [
+                165681152,
+                166512640
+              ],
+              "candidate": [
+                157349888,
+                158963712
+              ]
+            }
+          },
+          "malloc_heap_in_use_bytes": {
+            "median": {
+              "eager": 77806968.0,
+              "candidate": 69450976.0
+            },
+            "eager_minus_candidate": 8355992.0,
+            "ranges": {
+              "eager": [
+                43162224,
+                77808272
+              ],
+              "candidate": [
+                9506640,
+                69451104
+              ]
+            }
+          },
+          "malloc_free_arena_bytes": {
+            "median": {
+              "eager": 115336.0,
+              "candidate": 90880.0
+            },
+            "eager_minus_candidate": 24456.0,
+            "ranges": {
+              "eager": [
+                114032,
+                132496
+              ],
+              "candidate": [
+                78688,
+                107472
+              ]
+            }
+          },
+          "malloc_mapped_bytes": {
+            "median": {
+              "eager": 86249472.0,
+              "candidate": 86249472.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                86249472,
+                121933824
+              ],
+              "candidate": [
+                86249472,
+                148021248
+              ]
+            }
+          },
+          "storage_estimate_bytes": {
+            "median": {
+              "eager": 163917896.0,
+              "candidate": 155566152.0
+            },
+            "eager_minus_candidate": 8351744.0,
+            "ranges": {
+              "eager": [
+                163917896,
+                163917896
+              ],
+              "candidate": [
+                155566152,
+                155566152
+              ]
+            }
+          },
+          "reservation_estimate_bytes": {
+            "median": {
+              "eager": 727912520.0,
+              "candidate": 698568776.0
+            },
+            "eager_minus_candidate": 29343744.0,
+            "ranges": {
+              "eager": [
+                727912520,
+                727912520
+              ],
+              "candidate": [
+                698568776,
+                698568776
+              ]
+            }
+          }
+        },
+        "cleared-live-world": {
+          "rss_bytes": {
+            "median": {
+              "eager": 166772736.0,
+              "candidate": 156143616.0
+            },
+            "eager_minus_candidate": 10629120.0,
+            "ranges": {
+              "eager": [
+                133660672,
+                166772736
+              ],
+              "candidate": [
+                100028416,
+                158429184
+              ]
+            }
+          },
+          "pss_bytes": {
+            "median": {
+              "eager": 165697536.0,
+              "candidate": 155068416.0
+            },
+            "eager_minus_candidate": 10629120.0,
+            "ranges": {
+              "eager": [
+                132577280,
+                165697536
+              ],
+              "candidate": [
+                98953216,
+                157353984
+              ]
+            }
+          },
+          "malloc_heap_in_use_bytes": {
+            "median": {
+              "eager": 2026576.0,
+              "candidate": 2026080.0
+            },
+            "eager_minus_candidate": 496.0,
+            "ranges": {
+              "eager": [
+                284720,
+                2027648
+              ],
+              "candidate": [
+                284816,
+                2026208
+              ]
+            }
+          },
+          "malloc_free_arena_bytes": {
+            "median": {
+              "eager": 75895504.0,
+              "candidate": 65156448.0
+            },
+            "eager_minus_candidate": 10739056.0,
+            "ranges": {
+              "eager": [
+                43010000,
+                75896256
+              ],
+              "candidate": [
+                9320304,
+                67532320
+              ]
+            }
+          },
+          "malloc_mapped_bytes": {
+            "median": {
+              "eager": 86249472.0,
+              "candidate": 86249472.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                86249472,
+                88006656
+              ],
+              "candidate": [
+                86249472,
+                88006656
+              ]
+            }
+          },
+          "storage_estimate_bytes": {
+            "median": {
+              "eager": 88166472.0,
+              "candidate": 88166472.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                88166472,
+                88166472
+              ],
+              "candidate": [
+                88166472,
+                88166472
+              ]
+            }
+          },
+          "reservation_estimate_bytes": {
+            "median": {
+              "eager": 727928904.0,
+              "candidate": 698585160.0
+            },
+            "eager_minus_candidate": 29343744.0,
+            "ranges": {
+              "eager": [
+                727928904,
+                727928904
+              ],
+              "candidate": [
+                698585160,
+                698585160
+              ]
+            }
+          }
+        },
+        "world-destroyed": {
+          "rss_bytes": {
+            "median": {
+              "eager": 80523264.0,
+              "candidate": 69894144.0
+            },
+            "eager_minus_candidate": 10629120.0,
+            "ranges": {
+              "eager": [
+                45768704,
+                80523264
+              ],
+              "candidate": [
+                12136448,
+                72179712
+              ]
+            }
+          },
+          "pss_bytes": {
+            "median": {
+              "eager": 79448064.0,
+              "candidate": 68818944.0
+            },
+            "eager_minus_candidate": 10629120.0,
+            "ranges": {
+              "eager": [
+                44685312,
+                79448064
+              ],
+              "candidate": [
+                11061248,
+                71104512
+              ]
+            }
+          },
+          "malloc_heap_in_use_bytes": {
+            "median": {
+              "eager": 87376.0,
+              "candidate": 86880.0
+            },
+            "eager_minus_candidate": 496.0,
+            "ranges": {
+              "eager": [
+                86592,
+                88448
+              ],
+              "candidate": [
+                86688,
+                87008
+              ]
+            }
+          },
+          "malloc_free_arena_bytes": {
+            "median": {
+              "eager": 77834704.0,
+              "candidate": 67095616.0
+            },
+            "eager_minus_candidate": 10739088.0,
+            "ranges": {
+              "eager": [
+                43208128,
+                77835456
+              ],
+              "candidate": [
+                9518432,
+                69471520
+              ]
+            }
+          },
+          "malloc_mapped_bytes": {
+            "median": {
+              "eager": 0.0,
+              "candidate": 0.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                0,
+                0
+              ],
+              "candidate": [
+                0,
+                0
+              ]
+            }
+          },
+          "storage_estimate_bytes": {
+            "median": {
+              "eager": 0.0,
+              "candidate": 0.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                0,
+                0
+              ],
+              "candidate": [
+                0,
+                0
+              ]
+            }
+          },
+          "reservation_estimate_bytes": {
+            "median": {
+              "eager": 0.0,
+              "candidate": 0.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                0,
+                0
+              ],
+              "candidate": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "full": {
+      "generations_per_process": 16,
+      "botanical_chunks": 512,
+      "configured_and_observed_workers": 4,
+      "physical_hashes": {
+        "ordinary-resident": "9907e923ab672875",
+        "botanical-resident": "f50e52cd9dc9b433",
+        "cleared-live-world": "7f9450cae375bb16",
+        "world-destroyed": "0000000000000000"
+      },
+      "metrics": {
+        "ordinary-resident": {
+          "rss_bytes": {
+            "median": {
+              "eager": 166944768.0,
+              "candidate": 159117312.0
+            },
+            "eager_minus_candidate": 7827456.0,
+            "ranges": {
+              "eager": [
+                166899712,
+                167759872
+              ],
+              "candidate": [
+                158527488,
+                160104448
+              ]
+            }
+          },
+          "pss_bytes": {
+            "median": {
+              "eager": 165785600.0,
+              "candidate": 157956096.0
+            },
+            "eager_minus_candidate": 7829504.0,
+            "ranges": {
+              "eager": [
+                165740544,
+                166620160
+              ],
+              "candidate": [
+                157366272,
+                158961664
+              ]
+            }
+          },
+          "malloc_heap_in_use_bytes": {
+            "median": {
+              "eager": 77819320.0,
+              "candidate": 69428696.0
+            },
+            "eager_minus_candidate": 8390624.0,
+            "ranges": {
+              "eager": [
+                40017760,
+                77820464
+              ],
+              "candidate": [
+                9606368,
+                69429168
+              ]
+            }
+          },
+          "malloc_free_arena_bytes": {
+            "median": {
+              "eager": 647496.0,
+              "candidate": 780928.0
+            },
+            "eager_minus_candidate": -133432.0,
+            "ranges": {
+              "eager": [
+                131232,
+                649968
+              ],
+              "candidate": [
+                133920,
+                1620688
+              ]
+            }
+          },
+          "malloc_mapped_bytes": {
+            "median": {
+              "eager": 86249472.0,
+              "candidate": 86249472.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                86249472,
+                125177856
+              ],
+              "candidate": [
+                86249472,
+                147886080
+              ]
+            }
+          },
+          "storage_estimate_bytes": {
+            "median": {
+              "eager": 163918256.0,
+              "candidate": 155533744.0
+            },
+            "eager_minus_candidate": 8384512.0,
+            "ranges": {
+              "eager": [
+                163918256,
+                163918256
+              ],
+              "candidate": [
+                155533744,
+                155533744
+              ]
+            }
+          },
+          "reservation_estimate_bytes": {
+            "median": {
+              "eager": 727912880.0,
+              "candidate": 698569136.0
+            },
+            "eager_minus_candidate": 29343744.0,
+            "ranges": {
+              "eager": [
+                727912880,
+                727912880
+              ],
+              "candidate": [
+                698569136,
+                698569136
+              ]
+            }
+          }
+        },
+        "botanical-resident": {
+          "rss_bytes": {
+            "median": {
+              "eager": 166948864.0,
+              "candidate": 159588352.0
+            },
+            "eager_minus_candidate": 7360512.0,
+            "ranges": {
+              "eager": [
+                166903808,
+                167833600
+              ],
+              "candidate": [
+                159584256,
+                161161216
+              ]
+            }
+          },
+          "pss_bytes": {
+            "median": {
+              "eager": 165789696.0,
+              "candidate": 158429184.0
+            },
+            "eager_minus_candidate": 7360512.0,
+            "ranges": {
+              "eager": [
+                165744640,
+                166693888
+              ],
+              "candidate": [
+                158423040,
+                160018432
+              ]
+            }
+          },
+          "malloc_heap_in_use_bytes": {
+            "median": {
+              "eager": 77819416.0,
+              "candidate": 70485568.0
+            },
+            "eager_minus_candidate": 7333848.0,
+            "ranges": {
+              "eager": [
+                40017856,
+                77820560
+              ],
+              "candidate": [
+                10663232,
+                70486032
+              ]
+            }
+          },
+          "malloc_free_arena_bytes": {
+            "median": {
+              "eager": 647400.0,
+              "candidate": 555400.0
+            },
+            "eager_minus_candidate": 92000.0,
+            "ranges": {
+              "eager": [
+                131136,
+                649872
+              ],
+              "candidate": [
+                23232,
+                662064
+              ]
+            }
+          },
+          "malloc_mapped_bytes": {
+            "median": {
+              "eager": 86249472.0,
+              "candidate": 86249472.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                86249472,
+                125177856
+              ],
+              "candidate": [
+                86249472,
+                147886080
+              ]
+            }
+          },
+          "storage_estimate_bytes": {
+            "median": {
+              "eager": 163918256.0,
+              "candidate": 156582320.0
+            },
+            "eager_minus_candidate": 7335936.0,
+            "ranges": {
+              "eager": [
+                163918256,
+                163918256
+              ],
+              "candidate": [
+                156582320,
+                156582320
+              ]
+            }
+          },
+          "reservation_estimate_bytes": {
+            "median": {
+              "eager": 727912880.0,
+              "candidate": 698569136.0
+            },
+            "eager_minus_candidate": 29343744.0,
+            "ranges": {
+              "eager": [
+                727912880,
+                727912880
+              ],
+              "candidate": [
+                698569136,
+                698569136
+              ]
+            }
+          }
+        },
+        "cleared-live-world": {
+          "rss_bytes": {
+            "median": {
+              "eager": 166916096.0,
+              "candidate": 159588352.0
+            },
+            "eager_minus_candidate": 7327744.0,
+            "ranges": {
+              "eager": [
+                130621440,
+                166957056
+              ],
+              "candidate": [
+                100364288,
+                159596544
+              ]
+            }
+          },
+          "pss_bytes": {
+            "median": {
+              "eager": 165756928.0,
+              "candidate": 158427136.0
+            },
+            "eager_minus_candidate": 7329792.0,
+            "ranges": {
+              "eager": [
+                129481728,
+                165797888
+              ],
+              "candidate": [
+                99224576,
+                158435328
+              ]
+            }
+          },
+          "malloc_heap_in_use_bytes": {
+            "median": {
+              "eager": 2039024.0,
+              "candidate": 2036952.0
+            },
+            "eager_minus_candidate": 2072.0,
+            "ranges": {
+              "eager": [
+                286464,
+                2040112
+              ],
+              "candidate": [
+                286624,
+                2037920
+              ]
+            }
+          },
+          "malloc_free_arena_bytes": {
+            "median": {
+              "eager": 76428048.0,
+              "candidate": 69003744.0
+            },
+            "eager_minus_candidate": 7424304.0,
+            "ranges": {
+              "eager": [
+                39862528,
+                76429712
+              ],
+              "candidate": [
+                9474144,
+                69012496
+              ]
+            }
+          },
+          "malloc_mapped_bytes": {
+            "median": {
+              "eager": 86249472.0,
+              "candidate": 86249472.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                86249472,
+                88006656
+              ],
+              "candidate": [
+                86249472,
+                88006656
+              ]
+            }
+          },
+          "storage_estimate_bytes": {
+            "median": {
+              "eager": 88166832.0,
+              "candidate": 88166832.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                88166832,
+                88166832
+              ],
+              "candidate": [
+                88166832,
+                88166832
+              ]
+            }
+          },
+          "reservation_estimate_bytes": {
+            "median": {
+              "eager": 727929264.0,
+              "candidate": 698585520.0
+            },
+            "eager_minus_candidate": 29343744.0,
+            "ranges": {
+              "eager": [
+                727929264,
+                727929264
+              ],
+              "candidate": [
+                698585520,
+                698585520
+              ]
+            }
+          }
+        },
+        "world-destroyed": {
+          "rss_bytes": {
+            "median": {
+              "eager": 80666624.0,
+              "candidate": 71215104.0
+            },
+            "eager_minus_candidate": 9451520.0,
+            "ranges": {
+              "eager": [
+                42766336,
+                80707584
+              ],
+              "candidate": [
+                12509184,
+                73347072
+              ]
+            }
+          },
+          "pss_bytes": {
+            "median": {
+              "eager": 79507456.0,
+              "candidate": 70054912.0
+            },
+            "eager_minus_candidate": 9452544.0,
+            "ranges": {
+              "eager": [
+                41607168,
+                79548416
+              ],
+              "candidate": [
+                11350016,
+                72185856
+              ]
+            }
+          },
+          "malloc_heap_in_use_bytes": {
+            "median": {
+              "eager": 99632.0,
+              "candidate": 97488.0
+            },
+            "eager_minus_candidate": 2144.0,
+            "ranges": {
+              "eager": [
+                97232,
+                100720
+              ],
+              "candidate": [
+                97392,
+                98464
+              ]
+            }
+          },
+          "malloc_free_arena_bytes": {
+            "median": {
+              "eager": 78367440.0,
+              "candidate": 68809584.0
+            },
+            "eager_minus_candidate": 9557856.0,
+            "ranges": {
+              "eager": [
+                40592432,
+                78369040
+              ],
+              "candidate": [
+                10204048,
+                70951824
+              ]
+            }
+          },
+          "malloc_mapped_bytes": {
+            "median": {
+              "eager": 0.0,
+              "candidate": 0.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                0,
+                0
+              ],
+              "candidate": [
+                0,
+                0
+              ]
+            }
+          },
+          "storage_estimate_bytes": {
+            "median": {
+              "eager": 0.0,
+              "candidate": 0.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                0,
+                0
+              ],
+              "candidate": [
+                0,
+                0
+              ]
+            }
+          },
+          "reservation_estimate_bytes": {
+            "median": {
+              "eager": 0.0,
+              "candidate": 0.0
+            },
+            "eager_minus_candidate": 0.0,
+            "ranges": {
+              "eager": [
+                0,
+                0
+              ],
+              "candidate": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "all_physical_hashes_equal": true,
+  "all_natural_exits": true,
+  "all_destructions_one_process_thread": true,
+  "no_malloc_mappings_after_destruction": true,
+  "host_oom_counter_unchanged": true,
+  "scope": "Linux/glibc process RSS and allocator observations. Instrumented durations are not performance. Native owned allocation is a separate witness. No target-platform application or general leak-free claim.",
+  "physical_owner_acceptance": false
+}
