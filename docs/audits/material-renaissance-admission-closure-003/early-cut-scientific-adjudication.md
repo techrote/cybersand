@@ -106,6 +106,30 @@ The full source-bound report and sealed raw receipts are retained in the
 `science/` evidence directory. Independent rereading is required before the
 supplement is used in an owner adjudication decision.
 
+## Fresh final-source renewal and independent rereading
+
+The final principal `58186571629d0eba0cd9616b14b04b60921c77a5` has now executed
+the same separately identified scientific population against unchanged M2
+control `867b31fcb3bee9a7b092e74641e30053fe1bb27a` in
+[run 47066389080](https://github.com/techrote/cybersand/actions/runs/47066389080),
+artifact `15700394171`. The original ZIP contains 30,118,482 bytes and has
+SHA-256 `393da3e4251ee66fea3d5f087dbbc8554e143a1c158ff1ec8eac86ff54565519`.
+All original ZIP members are retained byte-for-byte in verified lossless parts.
+
+The unchanged frozen independent scientific reader authenticated all four
+original refusals and eight complete observers. It compared all 112 literal
+source/worker pairs and the complete 16,384-row work ledgers. All scientific
+boundaries and endpoint observations reported above recur on the exact final
+principal. The final original cost job independently retains the two candidate
+guard refusals. Neither the successful supplementary reader nor its fresh source
+identity changes either original failed requirement.
+
+The independently reexecuted receipt is
+[`science/final-source/maturity-15700394171-independent-review.json`](science/final-source/maturity-15700394171-independent-review.json).
+The concrete proposed owner decision, its changed cut and post-cut interval,
+and bounded interpretation of erased-site occupancy are recorded in
+[`science/final-source/owner-adjudication-proposal.json`](science/final-source/owner-adjudication-proposal.json).
+
 ## Recovery interpretation and earlier evidence
 
 The existing `botanical-rested-cut-recovery-2048x1024` is a separate 49,152-tick
