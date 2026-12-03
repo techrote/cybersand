@@ -1,0 +1,91 @@
+{
+  "schema": "cybersand.material-closure-003.ordinary-triplet.v1",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_model": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cases": [
+    [
+      512,
+      4
+    ],
+    [
+      1024,
+      4
+    ]
+  ],
+  "orders": [
+    [
+      "baseline",
+      "selected",
+      "kernel-isolated"
+    ],
+    [
+      "selected",
+      "kernel-isolated",
+      "baseline"
+    ],
+    [
+      "kernel-isolated",
+      "baseline",
+      "selected"
+    ],
+    [
+      "kernel-isolated",
+      "selected",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "kernel-isolated",
+      "selected"
+    ],
+    [
+      "selected",
+      "baseline",
+      "kernel-isolated"
+    ],
+    [
+      "baseline",
+      "selected",
+      "kernel-isolated"
+    ],
+    [
+      "selected",
+      "kernel-isolated",
+      "baseline"
+    ],
+    [
+      "kernel-isolated",
+      "baseline",
+      "selected"
+    ],
+    [
+      "kernel-isolated",
+      "selected",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "kernel-isolated",
+      "selected"
+    ],
+    [
+      "selected",
+      "baseline",
+      "kernel-isolated"
+    ]
+  ],
+  "other_host_work": "Other material and Rapier lanes share this host; task affinity is not exclusive hardware or a replacement for AMD qualification.",
+  "binaries": {
+    "baseline": "908f930701a033453a02926b65f171369ff586c8b684196f00e3e9037c5827e5",
+    "selected": "2bd14ea82631d56681c3d00f22038fde02c567927033b512cf91494a49eda4a5",
+    "kernel-isolated": "f1b02c5d8e4b2dd2bb2c5b99985cb705299f27ea4757224e602c94ef81bcc462"
+  },
+  "started_utc": "2026-12-03T07:30:35Z"
+}

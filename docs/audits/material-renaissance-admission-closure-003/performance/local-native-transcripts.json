@@ -1,0 +1,507 @@
+{
+  "baseline-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c128-w1.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c128-w2.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c128-w4.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c128-w6.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c32-w1.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c32-w2.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c32-w4.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c32-w6.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c48-w1.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c48-w2.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c48-w4.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-dormant-wake-c48-w6.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-fungal-c128-w1.log": {
+    "bytes": 70,
+    "sha256": "86f613e35afbc2bf6d4d3e15567a5409a6acc525ea3d3fe1c1ac69e8af390862",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-fungal-c128-w2.log": {
+    "bytes": 70,
+    "sha256": "86f613e35afbc2bf6d4d3e15567a5409a6acc525ea3d3fe1c1ac69e8af390862",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-fungal-c128-w4.log": {
+    "bytes": 70,
+    "sha256": "86f613e35afbc2bf6d4d3e15567a5409a6acc525ea3d3fe1c1ac69e8af390862",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-fungal-c128-w6.log": {
+    "bytes": 70,
+    "sha256": "86f613e35afbc2bf6d4d3e15567a5409a6acc525ea3d3fe1c1ac69e8af390862",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-mixed-c128-w1.log": {
+    "bytes": 69,
+    "sha256": "168d455e7e81fa67ada5304c81ffd6f6cf2d928eb1d9685e52d38a65567abb15",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-mixed-c128-w2.log": {
+    "bytes": 69,
+    "sha256": "168d455e7e81fa67ada5304c81ffd6f6cf2d928eb1d9685e52d38a65567abb15",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-mixed-c128-w4.log": {
+    "bytes": 69,
+    "sha256": "168d455e7e81fa67ada5304c81ffd6f6cf2d928eb1d9685e52d38a65567abb15",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-mixed-c128-w6.log": {
+    "bytes": 69,
+    "sha256": "168d455e7e81fa67ada5304c81ffd6f6cf2d928eb1d9685e52d38a65567abb15",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c128-w1.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c128-w2.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c128-w4.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c128-w6.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c32-w1.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c32-w2.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c32-w4.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c32-w6.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c48-w1.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c48-w2.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c48-w4.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-species-c48-w6.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-wetland-c128-w1.log": {
+    "bytes": 71,
+    "sha256": "82a6e8de5dcf119b82219f5f1e0ef6dd240fd6b6737073e9a116e27e4d36fdb0",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-wetland-c128-w2.log": {
+    "bytes": 71,
+    "sha256": "82a6e8de5dcf119b82219f5f1e0ef6dd240fd6b6737073e9a116e27e4d36fdb0",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-wetland-c128-w4.log": {
+    "bytes": 71,
+    "sha256": "82a6e8de5dcf119b82219f5f1e0ef6dd240fd6b6737073e9a116e27e4d36fdb0",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-wetland-c128-w6.log": {
+    "bytes": 71,
+    "sha256": "82a6e8de5dcf119b82219f5f1e0ef6dd240fd6b6737073e9a116e27e4d36fdb0",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-woody-c128-w1.log": {
+    "bytes": 69,
+    "sha256": "2370e10a3f0a416147b2aaa39b9f58132d939f45d6e7bb0275a4e1689afa6d4a",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-woody-c128-w2.log": {
+    "bytes": 69,
+    "sha256": "2370e10a3f0a416147b2aaa39b9f58132d939f45d6e7bb0275a4e1689afa6d4a",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-woody-c128-w4.log": {
+    "bytes": 69,
+    "sha256": "2370e10a3f0a416147b2aaa39b9f58132d939f45d6e7bb0275a4e1689afa6d4a",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/candidate-woody-c128-w6.log": {
+    "bytes": 69,
+    "sha256": "2370e10a3f0a416147b2aaa39b9f58132d939f45d6e7bb0275a4e1689afa6d4a",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c128-w1.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c128-w2.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c128-w4.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c128-w6.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c32-w1.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c32-w2.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c32-w4.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c32-w6.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c48-w1.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c48-w2.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c48-w4.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-dormant-wake-c48-w6.log": {
+    "bytes": 76,
+    "sha256": "6c0d26463270b08a7a4ec67ac05287a1ac54f1925809aeac69b3d439d77c117e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-fungal-c128-w1.log": {
+    "bytes": 70,
+    "sha256": "86f613e35afbc2bf6d4d3e15567a5409a6acc525ea3d3fe1c1ac69e8af390862",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-fungal-c128-w2.log": {
+    "bytes": 70,
+    "sha256": "86f613e35afbc2bf6d4d3e15567a5409a6acc525ea3d3fe1c1ac69e8af390862",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-fungal-c128-w4.log": {
+    "bytes": 70,
+    "sha256": "86f613e35afbc2bf6d4d3e15567a5409a6acc525ea3d3fe1c1ac69e8af390862",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-fungal-c128-w6.log": {
+    "bytes": 70,
+    "sha256": "86f613e35afbc2bf6d4d3e15567a5409a6acc525ea3d3fe1c1ac69e8af390862",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-mixed-c128-w1.log": {
+    "bytes": 69,
+    "sha256": "168d455e7e81fa67ada5304c81ffd6f6cf2d928eb1d9685e52d38a65567abb15",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-mixed-c128-w2.log": {
+    "bytes": 69,
+    "sha256": "168d455e7e81fa67ada5304c81ffd6f6cf2d928eb1d9685e52d38a65567abb15",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-mixed-c128-w4.log": {
+    "bytes": 69,
+    "sha256": "168d455e7e81fa67ada5304c81ffd6f6cf2d928eb1d9685e52d38a65567abb15",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-mixed-c128-w6.log": {
+    "bytes": 69,
+    "sha256": "168d455e7e81fa67ada5304c81ffd6f6cf2d928eb1d9685e52d38a65567abb15",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c128-w1.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c128-w2.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c128-w4.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c128-w6.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c32-w1.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c32-w2.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c32-w4.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c32-w6.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c48-w1.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c48-w2.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c48-w4.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-species-c48-w6.log": {
+    "bytes": 71,
+    "sha256": "169c902ac52e3beff79b2605158ee98315a92d5cf83d349ca24b6c6ca3414579",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-wetland-c128-w1.log": {
+    "bytes": 71,
+    "sha256": "82a6e8de5dcf119b82219f5f1e0ef6dd240fd6b6737073e9a116e27e4d36fdb0",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-wetland-c128-w2.log": {
+    "bytes": 71,
+    "sha256": "82a6e8de5dcf119b82219f5f1e0ef6dd240fd6b6737073e9a116e27e4d36fdb0",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-wetland-c128-w4.log": {
+    "bytes": 71,
+    "sha256": "82a6e8de5dcf119b82219f5f1e0ef6dd240fd6b6737073e9a116e27e4d36fdb0",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-wetland-c128-w6.log": {
+    "bytes": 71,
+    "sha256": "82a6e8de5dcf119b82219f5f1e0ef6dd240fd6b6737073e9a116e27e4d36fdb0",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-woody-c128-w1.log": {
+    "bytes": 69,
+    "sha256": "2370e10a3f0a416147b2aaa39b9f58132d939f45d6e7bb0275a4e1689afa6d4a",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-woody-c128-w2.log": {
+    "bytes": 69,
+    "sha256": "2370e10a3f0a416147b2aaa39b9f58132d939f45d6e7bb0275a4e1689afa6d4a",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-woody-c128-w4.log": {
+    "bytes": 69,
+    "sha256": "2370e10a3f0a416147b2aaa39b9f58132d939f45d6e7bb0275a4e1689afa6d4a",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=274\n"
+  },
+  "kernel-exactness-full/control-woody-c128-w6.log": {
+    "bytes": 69,
+    "sha256": "2370e10a3f0a416147b2aaa39b9f58132d939f45d6e7bb0275a4e1689afa6d4a",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=274\n"
+  },
+  "kernel-focused-normal/test_botanical_cache_mutations-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-focused-normal/test_botanical_cache_mutations-run.log": {
+    "bytes": 3192,
+    "sha256": "36fa387ab17f02459dea7148ad8e8252f00915364b9a90e5dca42dd16ffad1ee",
+    "text": "BOTANICAL_MUTATION family=phased chunk=18 workers=1 content=4166364272518595624 physical=11670302143155017721\nBOTANICAL_MUTATION_WORKERS family=phased chunk=18 configured=1 observed=1\nBOTANICAL_MUTATION family=phased chunk=18 workers=2 content=4166364272518595624 physical=11670302143155017721\nBOTANICAL_MUTATION_WORKERS family=phased chunk=18 configured=2 observed=2\nBOTANICAL_MUTATION family=phased chunk=18 workers=4 content=4166364272518595624 physical=11670302143155017721\nBOTANICAL_MUTATION_WORKERS family=phased chunk=18 configured=4 observed=4\nBOTANICAL_MUTATION family=phased chunk=18 workers=6 content=4166364272518595624 physical=11670302143155017721\nBOTANICAL_MUTATION_WORKERS family=phased chunk=18 configured=6 observed=6\nBOTANICAL_MUTATION family=phased chunk=32 workers=1 content=4094128590093120807 physical=11598565733243398394\nBOTANICAL_MUTATION_WORKERS family=phased chunk=32 configured=1 observed=1\nBOTANICAL_MUTATION family=phased chunk=32 workers=2 content=4094128590093120807 physical=11598565733243398394\nBOTANICAL_MUTATION_WORKERS family=phased chunk=32 configured=2 observed=2\nBOTANICAL_MUTATION family=phased chunk=32 workers=4 content=4094128590093120807 physical=11598565733243398394\nBOTANICAL_MUTATION_WORKERS family=phased chunk=32 configured=4 observed=4\nBOTANICAL_MUTATION family=phased chunk=32 workers=6 content=4094128590093120807 physical=11598565733243398394\nBOTANICAL_MUTATION_WORKERS family=phased chunk=32 configured=6 observed=5\nBOTANICAL_MUTATION family=phased chunk=48 workers=1 content=3268457615555291999 physical=717918672775211668\nBOTANICAL_MUTATION_WORKERS family=phased chunk=48 configured=1 observed=1\nBOTANICAL_MUTATION family=phased chunk=48 workers=2 content=3268457615555291999 physical=717918672775211668\nBOTANICAL_MUTATION_WORKERS family=phased chunk=48 configured=2 observed=2\nBOTANICAL_MUTATION family=phased chunk=48 workers=4 content=3268457615555291999 physical=717918672775211668\nBOTANICAL_MUTATION_WORKERS family=phased chunk=48 configured=4 observed=3\nBOTANICAL_MUTATION family=phased chunk=48 workers=6 content=3268457615555291999 physical=717918672775211668\nBOTANICAL_MUTATION_WORKERS family=phased chunk=48 configured=6 observed=5\nBOTANICAL_MUTATION family=phased chunk=128 workers=1 content=5324023467183042635 physical=15262830631927067730\nBOTANICAL_MUTATION_WORKERS family=phased chunk=128 configured=1 observed=1\nBOTANICAL_MUTATION family=phased chunk=128 workers=2 content=5324023467183042635 physical=15262830631927067730\nBOTANICAL_MUTATION_WORKERS family=phased chunk=128 configured=2 observed=2\nBOTANICAL_MUTATION family=phased chunk=128 workers=4 content=5324023467183042635 physical=15262830631927067730\nBOTANICAL_MUTATION_WORKERS family=phased chunk=128 configured=4 observed=4\nBOTANICAL_MUTATION family=phased chunk=128 workers=6 content=5324023467183042635 physical=15262830631927067730\nBOTANICAL_MUTATION_WORKERS family=phased chunk=128 configured=6 observed=5\nBOTANICAL_MUTATION family=serial chunk=48 workers=1 content=7850444665474220684 physical=1133741529298831485\nBOTANICAL_MUTATION_WORKERS family=serial chunk=48 configured=1 observed=0\nBOTANICAL_MUTATION PASS checks=22996 cache_hits=0 certificates=0\n"
+  },
+  "kernel-focused-normal/test_botanical_cache_residency-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-focused-normal/test_botanical_cache_residency-run.log": {
+    "bytes": 4307,
+    "sha256": "fc950e28f61ce07cf8fddeaf5c6bff8e39836cbf06fd9eaf81bd5d196e8352bb",
+    "text": "Requested new/delete bytes exclude allocator retention and OS working set; no throughput claim.\n{\"kind\":\"immutable-policy-bootstrap\",\"requested_bytes\":608}\n{\"kind\":\"botanical-residency\",\"requested_chunks\":512,\"botanical_chunks\":0,\"workers\":1,\"resident_entries\":8388608,\"maximum_chunk_count\":2048,\"initial_estimate\":88157400,\"ordinary_estimate\":155533384,\"populated_estimate\":155533384,\"reservation_estimate\":698576088,\"resident_cell_and_activity_bytes\":67239936,\"after_clear_estimate\":88166472,\"allocation_counter_enabled\":true,\"ordinary_requested_allocation\":155547560,\"populated_requested_allocation\":155547560,\"after_clear_requested_allocation\":88184744,\"requested_bytes_after_destruction\":0}\n{\"kind\":\"botanical-residency\",\"requested_chunks\":512,\"botanical_chunks\":16,\"workers\":1,\"resident_entries\":8388608,\"maximum_chunk_count\":2048,\"initial_estimate\":88157400,\"ordinary_estimate\":155533384,\"populated_estimate\":155566152,\"reservation_estimate\":698576088,\"resident_cell_and_activity_bytes\":67239936,\"after_clear_estimate\":88166472,\"allocation_counter_enabled\":true,\"ordinary_requested_allocation\":155547560,\"populated_requested_allocation\":155580328,\"after_clear_requested_allocation\":88184744,\"requested_bytes_after_destruction\":0}\n{\"kind\":\"botanical-residency\",\"requested_chunks\":64,\"botanical_chunks\":16,\"workers\":4,\"resident_entries\":1048576,\"maximum_chunk_count\":2048,\"initial_estimate\":88157760,\"ordinary_estimate\":96579424,\"populated_estimate\":96612192,\"reservation_estimate\":698576448,\"resident_cell_and_activity_bytes\":8404992,\"after_clear_estimate\":88158560,\"allocation_counter_enabled\":true,\"ordinary_requested_allocation\":96597376,\"populated_requested_allocation\":96630144,\"after_clear_requested_allocation\":88177024,\"requested_bytes_after_destruction\":0}\n{\"kind\":\"optional-allocation-refusal\",\"workers\":1,\"serial\":true,\"refused_requests\":16,\"state_and_save_bytes_equal\":true}\n{\"kind\":\"optional-allocation-refusal\",\"workers\":1,\"serial\":false,\"refused_requests\":16,\"state_and_save_bytes_equal\":true}\n{\"kind\":\"optional-allocation-refusal\",\"workers\":4,\"serial\":false,\"refused_requests\":16,\"state_and_save_bytes_equal\":true}\n{\"kind\":\"repeated-world-retirement\",\"generations\":32,\"requested_bytes_retained\":0}\n{\"kind\":\"fallback-geometry-allocation\",\"chunk_size\":18,\"core_size\":6,\"workers\":1,\"observed_workers\":1,\"packed\":true,\"cache_bytes_per_chunk\":41,\"populated_chunks\":16,\"cache_estimate_delta\":656,\"declared_per_world\":8082040,\"combined_requested_bytes\":13676896,\"refused_requests\":16,\"retained_requested_bytes\":0,\"state_work_and_save_equal\":true}\n{\"kind\":\"fallback-geometry-allocation\",\"chunk_size\":18,\"core_size\":6,\"workers\":2,\"observed_workers\":2,\"packed\":false,\"cache_bytes_per_chunk\":324,\"populated_chunks\":16,\"cache_estimate_delta\":5184,\"declared_per_world\":8100480,\"combined_requested_bytes\":13682272,\"refused_requests\":16,\"retained_requested_bytes\":0,\"state_work_and_save_equal\":true}\n{\"kind\":\"fallback-geometry-allocation\",\"chunk_size\":18,\"core_size\":6,\"workers\":4,\"observed_workers\":2,\"packed\":false,\"cache_bytes_per_chunk\":324,\"populated_chunks\":16,\"cache_estimate_delta\":5184,\"declared_per_world\":8100512,\"combined_requested_bytes\":13682528,\"refused_requests\":16,\"retained_requested_bytes\":0,\"state_work_and_save_equal\":true}\n{\"kind\":\"fallback-geometry-allocation\",\"chunk_size\":18,\"core_size\":6,\"workers\":6,\"observed_workers\":4,\"packed\":false,\"cache_bytes_per_chunk\":324,\"populated_chunks\":16,\"cache_estimate_delta\":5184,\"declared_per_world\":8100544,\"combined_requested_bytes\":13682784,\"refused_requests\":16,\"retained_requested_bytes\":0,\"state_work_and_save_equal\":true}\n{\"kind\":\"fallback-geometry-allocation\",\"chunk_size\":24,\"core_size\":6,\"workers\":4,\"observed_workers\":2,\"packed\":false,\"cache_bytes_per_chunk\":576,\"populated_chunks\":16,\"cache_estimate_delta\":9216,\"declared_per_world\":13177696,\"combined_requested_bytes\":23486112,\"refused_requests\":16,\"retained_requested_bytes\":0,\"state_work_and_save_equal\":true}\n{\"kind\":\"fallback-geometry-allocation\",\"chunk_size\":30,\"core_size\":10,\"workers\":4,\"observed_workers\":3,\"packed\":false,\"cache_bytes_per_chunk\":900,\"populated_chunks\":16,\"cache_estimate_delta\":14400,\"declared_per_world\":8800928,\"combined_requested_bytes\":14281568,\"refused_requests\":16,\"retained_requested_bytes\":0,\"state_work_and_save_equal\":true}\nPASS 7652 checks\n"
+  },
+  "kernel-focused-normal/test_material_renaissance_living-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-focused-normal/test_material_renaissance_living-run.log": {
+    "bytes": 444,
+    "sha256": "7c21e4cd4c8f3221fc4bef140ab901efbd1721ca0ce19a4de93bf75928222493",
+    "text": "LIVING_FORM id=150 cells=65 width=28 height=26 potential=65\nLIVING_FORM id=151 cells=65 width=6 height=55 potential=65\nLIVING_FORM id=152 cells=65 width=58 height=2 potential=65\nLIVING_FORM id=153 cells=65 width=2 height=57 potential=65\nLIVING_FORM id=154 cells=65 width=6 height=32 potential=65\nLIVING_FORM id=155 cells=34 width=18 height=5 potential=34\nLIVING_WORKERS configured=4 observed=4\nMATERIAL_RENAISSANCE_LIVING: PASS assertions=1107\n"
+  },
+  "kernel-focused-normal/test_megaflora-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-focused-normal/test_megaflora-run.log": {
+    "bytes": 3246,
+    "sha256": "2bd7e201ea41795bcd7587a1dafb02aef5a09055709d080a112d049c9202bfd4",
+    "text": "MEGA_REPLAY bytes=1385798 workers_observed=4\nMEGA_FORM 167 cells=3606 width=96 height=185 roots=1140 stems=138 branches=2161 foliage=81 visits=1905604\nMEGA_FORM 168 cells=3791 width=68 height=227 roots=1140 stems=180 branches=2470 foliage=0 visits=1934494\nMEGA_FORM 169 cells=3507 width=141 height=177 roots=1140 stems=130 branches=1393 foliage=551 visits=1791104\nMEGA_FORM 170 cells=2829 width=83 height=166 roots=1140 stems=90 branches=1276 foliage=158 visits=1716039\nMEGA_FORM 171 cells=8042 width=188 height=209 roots=2195 stems=247 branches=3628 foliage=1521 visits=4026722\nMEGA_FORM 172 cells=3680 width=147 height=174 roots=1140 stems=127 branches=1489 foliage=813 visits=1870916\nMEGA_FORM 173 cells=3371 width=254 height=64 roots=332 stems=802 branches=368 foliage=1070 visits=511454\nMEGA_FORM 174 cells=184 width=9 height=51 roots=0 stems=34 branches=16 foliage=29 visits=194693\nMEGA_FORM 175 cells=5388 width=254 height=54 roots=332 stems=528 branches=608 foliage=3064 visits=889981\nMEGA_FORM 176 cells=782 width=254 height=27 roots=332 stems=61 branches=126 foliage=261 visits=70841\nMEGA_FORM 177 cells=1185 width=254 height=9 roots=332 stems=0 branches=8 foliage=844 visits=124460\nMEGA_FORM 178 cells=22 width=17 height=6 roots=17 stems=4 branches=0 foliage=0 visits=84463\nMEGA_FORM 179 cells=124 width=35 height=5 roots=7 stems=0 branches=34 foliage=82 visits=131257\nMEGA_FORM 180 cells=824 width=254 height=27 roots=823 stems=0 branches=0 foliage=0 visits=3740819\nMEGA_FORM 181 cells=1519 width=11 height=144 roots=0 stems=143 branches=0 foliage=271 visits=831349\nMEGA_FORM 182 cells=205 width=20 height=45 roots=2 stems=42 branches=37 foliage=112 visits=213791\nMEGA_FORM 183 cells=1951 width=131 height=139 roots=407 stems=112 branches=78 foliage=155 visits=845166\nMEGA_FORM 184 cells=3272 width=113 height=192 roots=351 stems=311 branches=203 foliage=967 visits=1389486\nMEGA_FORM 185 cells=2824 width=121 height=193 roots=381 stems=165 branches=189 foliage=667 visits=1248275\nMEGA_FORM 186 cells=3965 width=68 height=166 roots=1140 stems=119 branches=2705 foliage=0 visits=2009194\nMEGA_FORM 187 cells=8860 width=210 height=204 roots=3270 stems=233 branches=3359 foliage=1583 visits=3891385\nMEGA_FORM 188 cells=3663 width=118 height=183 roots=1140 stems=136 branches=1853 foliage=317 visits=1832601\nMEGA_FORM 189 cells=3753 width=116 height=183 roots=1140 stems=128 branches=2281 foliage=118 visits=1888031\nMEGA_FORM 190 cells=5251 width=254 height=77 roots=332 stems=490 branches=1469 foliage=2296 visits=1388285\nMEGA_FORM 191 cells=7429 width=254 height=189 roots=332 stems=952 branches=718 foliage=1622 visits=3310134\nMEGA_FORM 192 cells=144 width=56 height=7 roots=6 stems=0 branches=55 foliage=66 visits=24676\nMEGA_FORM 193 cells=438 width=48 height=63 roots=0 stems=62 branches=43 foliage=274 visits=50122\nMEGA_FORM 194 cells=199 width=65 height=5 roots=0 stems=3 branches=64 foliage=5 visits=54308\nMEGA_FORM 195 cells=1531 width=83 height=56 roots=0 stems=54 branches=80 foliage=63 visits=926981\nMEGA_FORM 196 cells=141 width=9 height=21 roots=2 stems=19 branches=0 foliage=26 visits=168190\nMEGA_FORM 197 cells=3574 width=125 height=177 roots=330 stems=299 branches=181 foliage=731 visits=1513762\nMEGAFLORA PASS checks=1544\n"
+  },
+  "kernel-focused-normal/test_megaflora002_state-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-focused-normal/test_megaflora002_state-run.log": {
+    "bytes": 65,
+    "sha256": "7b78ae42b458e3cb15c9bda12b15d0f96c002376fa01a272e8dd16a94237b16d",
+    "text": "MEGAFLORA002_STATE PASS checks=162968 cell_bytes=8 added_bytes=0\n"
+  },
+  "kernel-forest-01/botanical-forest-512x512-w1-0-control.log": {
+    "bytes": 2138,
+    "sha256": "c0710247cabe84ec5e47039328ae65fbc09e1587b4fb1159b160615076c117b0",
+    "text": "MEGAFLORA_SCALE_RESULT {\"case\":\"botanical-forest-512x512\",\"source_label\":\"6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b\",\"width\":512,\"height\":512,\"nominal_scale_tier\":0,\"specimen_seed_x\":null,\"specimen_seed_y\":null,\"specimen_ground_y\":null,\"specimen_empty_rows_above_seed\":null,\"specimen_seed_inclusive_upward_span\":null,\"planned_ticks\":32768,\"completed_ticks\":32768,\"completed_window\":true,\"native_budget_seconds\":600,\"native_seconds\":22.451541909,\"semantic_ticks_per_second\":1459.49886795,\"tick_p50_ms\":0.000132,\"tick_p95_ms\":3.459075,\"tick_max_ms\":108.044904,\"active_ticks\":9005,\"active_native_seconds\":22.448068261,\"active_ticks_per_second\":401.148103048,\"active_tick_p50_ms\":2.495455,\"active_tick_p95_ms\":4.266656,\"active_visited_cells\":226780225,\"rest_ticks\":23763,\"rest_native_seconds\":0.003473648,\"rest_tick_p50_ms\":0.000131,\"rest_tick_p95_ms\":0.000137,\"configured_workers\":1,\"observed_workers\":1,\"parallel_job_threshold\":8,\"activity_block_size\":32,\"scheduling_core_size\":64,\"active_core_capacity\":8192,\"active_chunk_capacity\":2048,\"maximum_chunk_count\":2048,\"pre_growth_owned_storage_estimate_bytes\":90262504,\"visited_cells\":226780225,\"moved_cells\":4034499,\"zero_visit_ticks\":23763,\"max_tick_visits\":39925,\"max_active_blocks\":152,\"max_active_chunks\":14,\"late_window_ticks\":8192,\"late_native_seconds\":0.001145097,\"late_visited_cells\":0,\"initial_flora\":6,\"final_flora\":47847,\"final_candidate_frontier_cells\":486,\"final_funded_candidate_frontier_cells\":0,\"dormant_cells\":null,\"cell_wakeups\":null,\"final_flora_in_sleeping_blocks_when_all_sleep\":47847,\"final_active_blocks\":0,\"physics_diagnostics_enabled\":false,\"block_wakes_excluding_setup\":null,\"block_sleeps_excluding_setup\":null,\"cut_cells\":0,\"exact_water_conserved\":true,\"resident_cell_bytes\":2626560,\"owned_storage_estimate_bytes\":90811496,\"final_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":430},\"final_aerial_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":335},\"content_hash\":\"611de37796636853\",\"process_seconds\":22.656342163,\"native_capture_only\":true,\"owner_physical_acceptance\":false,\"disposition\":\"Draft-HOLD\"}\nMEGAFLORA_SCALE_CAMPAIGN {\"selected\":1,\"complete\":1,\"budget_truncated\":0}\n"
+  },
+  "kernel-forest-01/botanical-forest-512x512-w1-1-candidate.log": {
+    "bytes": 2135,
+    "sha256": "b09d5d26b38eca13577bf4d7982d5eccb2c5dfa502bbfa92d582b01168e30aed",
+    "text": "MEGAFLORA_SCALE_RESULT {\"case\":\"botanical-forest-512x512\",\"source_label\":\"6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b\",\"width\":512,\"height\":512,\"nominal_scale_tier\":0,\"specimen_seed_x\":null,\"specimen_seed_y\":null,\"specimen_ground_y\":null,\"specimen_empty_rows_above_seed\":null,\"specimen_seed_inclusive_upward_span\":null,\"planned_ticks\":32768,\"completed_ticks\":32768,\"completed_window\":true,\"native_budget_seconds\":600,\"native_seconds\":21.055562899,\"semantic_ticks_per_second\":1556.26330947,\"tick_p50_ms\":0.000131,\"tick_p95_ms\":3.368247,\"tick_max_ms\":64.64927,\"active_ticks\":9005,\"active_native_seconds\":21.052082707,\"active_ticks_per_second\":427.748652014,\"active_tick_p50_ms\":2.388164,\"active_tick_p95_ms\":3.799248,\"active_visited_cells\":226780225,\"rest_ticks\":23763,\"rest_native_seconds\":0.003480192,\"rest_tick_p50_ms\":0.00013,\"rest_tick_p95_ms\":0.000135,\"configured_workers\":1,\"observed_workers\":1,\"parallel_job_threshold\":8,\"activity_block_size\":32,\"scheduling_core_size\":64,\"active_core_capacity\":8192,\"active_chunk_capacity\":2048,\"maximum_chunk_count\":2048,\"pre_growth_owned_storage_estimate_bytes\":90262504,\"visited_cells\":226780225,\"moved_cells\":4034499,\"zero_visit_ticks\":23763,\"max_tick_visits\":39925,\"max_active_blocks\":152,\"max_active_chunks\":14,\"late_window_ticks\":8192,\"late_native_seconds\":0.001339314,\"late_visited_cells\":0,\"initial_flora\":6,\"final_flora\":47847,\"final_candidate_frontier_cells\":486,\"final_funded_candidate_frontier_cells\":0,\"dormant_cells\":null,\"cell_wakeups\":null,\"final_flora_in_sleeping_blocks_when_all_sleep\":47847,\"final_active_blocks\":0,\"physics_diagnostics_enabled\":false,\"block_wakes_excluding_setup\":null,\"block_sleeps_excluding_setup\":null,\"cut_cells\":0,\"exact_water_conserved\":true,\"resident_cell_bytes\":2626560,\"owned_storage_estimate_bytes\":90811496,\"final_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":430},\"final_aerial_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":335},\"content_hash\":\"611de37796636853\",\"process_seconds\":21.305336124,\"native_capture_only\":true,\"owner_physical_acceptance\":false,\"disposition\":\"Draft-HOLD\"}\nMEGAFLORA_SCALE_CAMPAIGN {\"selected\":1,\"complete\":1,\"budget_truncated\":0}\n"
+  },
+  "kernel-forest-01/botanical-forest-512x512-w1-2-candidate.log": {
+    "bytes": 2136,
+    "sha256": "7681f55a9dcc4129431e3c1aa87d8000fb48e3b3f8384634fff9d0c0653ec91b",
+    "text": "MEGAFLORA_SCALE_RESULT {\"case\":\"botanical-forest-512x512\",\"source_label\":\"6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b\",\"width\":512,\"height\":512,\"nominal_scale_tier\":0,\"specimen_seed_x\":null,\"specimen_seed_y\":null,\"specimen_ground_y\":null,\"specimen_empty_rows_above_seed\":null,\"specimen_seed_inclusive_upward_span\":null,\"planned_ticks\":32768,\"completed_ticks\":32768,\"completed_window\":true,\"native_budget_seconds\":600,\"native_seconds\":21.127087252,\"semantic_ticks_per_second\":1550.99468323,\"tick_p50_ms\":0.000131,\"tick_p95_ms\":3.354938,\"tick_max_ms\":75.698337,\"active_ticks\":9005,\"active_native_seconds\":21.123708115,\"active_ticks_per_second\":426.298259329,\"active_tick_p50_ms\":2.389583,\"active_tick_p95_ms\":3.798884,\"active_visited_cells\":226780225,\"rest_ticks\":23763,\"rest_native_seconds\":0.003379137,\"rest_tick_p50_ms\":0.00013,\"rest_tick_p95_ms\":0.000137,\"configured_workers\":1,\"observed_workers\":1,\"parallel_job_threshold\":8,\"activity_block_size\":32,\"scheduling_core_size\":64,\"active_core_capacity\":8192,\"active_chunk_capacity\":2048,\"maximum_chunk_count\":2048,\"pre_growth_owned_storage_estimate_bytes\":90262504,\"visited_cells\":226780225,\"moved_cells\":4034499,\"zero_visit_ticks\":23763,\"max_tick_visits\":39925,\"max_active_blocks\":152,\"max_active_chunks\":14,\"late_window_ticks\":8192,\"late_native_seconds\":0.001296952,\"late_visited_cells\":0,\"initial_flora\":6,\"final_flora\":47847,\"final_candidate_frontier_cells\":486,\"final_funded_candidate_frontier_cells\":0,\"dormant_cells\":null,\"cell_wakeups\":null,\"final_flora_in_sleeping_blocks_when_all_sleep\":47847,\"final_active_blocks\":0,\"physics_diagnostics_enabled\":false,\"block_wakes_excluding_setup\":null,\"block_sleeps_excluding_setup\":null,\"cut_cells\":0,\"exact_water_conserved\":true,\"resident_cell_bytes\":2626560,\"owned_storage_estimate_bytes\":90811496,\"final_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":430},\"final_aerial_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":335},\"content_hash\":\"611de37796636853\",\"process_seconds\":21.392496771,\"native_capture_only\":true,\"owner_physical_acceptance\":false,\"disposition\":\"Draft-HOLD\"}\nMEGAFLORA_SCALE_CAMPAIGN {\"selected\":1,\"complete\":1,\"budget_truncated\":0}\n"
+  },
+  "kernel-forest-01/botanical-forest-512x512-w1-3-control.log": {
+    "bytes": 2136,
+    "sha256": "0d2b001f21b4d1cf128c25057a117f35412060ca2673cb9ed89f54e7987dd1bb",
+    "text": "MEGAFLORA_SCALE_RESULT {\"case\":\"botanical-forest-512x512\",\"source_label\":\"6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b\",\"width\":512,\"height\":512,\"nominal_scale_tier\":0,\"specimen_seed_x\":null,\"specimen_seed_y\":null,\"specimen_ground_y\":null,\"specimen_empty_rows_above_seed\":null,\"specimen_seed_inclusive_upward_span\":null,\"planned_ticks\":32768,\"completed_ticks\":32768,\"completed_window\":true,\"native_budget_seconds\":600,\"native_seconds\":21.047027159,\"semantic_ticks_per_second\":1556.89446079,\"tick_p50_ms\":0.000132,\"tick_p95_ms\":3.371245,\"tick_max_ms\":40.132181,\"active_ticks\":9005,\"active_native_seconds\":21.043808446,\"active_ticks_per_second\":427.91683944,\"active_tick_p50_ms\":2.366805,\"active_tick_p95_ms\":3.835922,\"active_visited_cells\":226780225,\"rest_ticks\":23763,\"rest_native_seconds\":0.003218713,\"rest_tick_p50_ms\":0.000131,\"rest_tick_p95_ms\":0.000152,\"configured_workers\":1,\"observed_workers\":1,\"parallel_job_threshold\":8,\"activity_block_size\":32,\"scheduling_core_size\":64,\"active_core_capacity\":8192,\"active_chunk_capacity\":2048,\"maximum_chunk_count\":2048,\"pre_growth_owned_storage_estimate_bytes\":90262504,\"visited_cells\":226780225,\"moved_cells\":4034499,\"zero_visit_ticks\":23763,\"max_tick_visits\":39925,\"max_active_blocks\":152,\"max_active_chunks\":14,\"late_window_ticks\":8192,\"late_native_seconds\":0.001094055,\"late_visited_cells\":0,\"initial_flora\":6,\"final_flora\":47847,\"final_candidate_frontier_cells\":486,\"final_funded_candidate_frontier_cells\":0,\"dormant_cells\":null,\"cell_wakeups\":null,\"final_flora_in_sleeping_blocks_when_all_sleep\":47847,\"final_active_blocks\":0,\"physics_diagnostics_enabled\":false,\"block_wakes_excluding_setup\":null,\"block_sleeps_excluding_setup\":null,\"cut_cells\":0,\"exact_water_conserved\":true,\"resident_cell_bytes\":2626560,\"owned_storage_estimate_bytes\":90811496,\"final_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":430},\"final_aerial_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":335},\"content_hash\":\"611de37796636853\",\"process_seconds\":21.249515567,\"native_capture_only\":true,\"owner_physical_acceptance\":false,\"disposition\":\"Draft-HOLD\"}\nMEGAFLORA_SCALE_CAMPAIGN {\"selected\":1,\"complete\":1,\"budget_truncated\":0}\n"
+  },
+  "kernel-forest-01/botanical-forest-512x512-w1-4-candidate.log": {
+    "bytes": 2135,
+    "sha256": "be01735b5f9a272cceb1a6be5d4e5e82af6fb6fd8a2dbeb344db4325c02cfff5",
+    "text": "MEGAFLORA_SCALE_RESULT {\"case\":\"botanical-forest-512x512\",\"source_label\":\"6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b\",\"width\":512,\"height\":512,\"nominal_scale_tier\":0,\"specimen_seed_x\":null,\"specimen_seed_y\":null,\"specimen_ground_y\":null,\"specimen_empty_rows_above_seed\":null,\"specimen_seed_inclusive_upward_span\":null,\"planned_ticks\":32768,\"completed_ticks\":32768,\"completed_window\":true,\"native_budget_seconds\":600,\"native_seconds\":22.149267412,\"semantic_ticks_per_second\":1479.41687598,\"tick_p50_ms\":0.000131,\"tick_p95_ms\":3.430517,\"tick_max_ms\":52.295603,\"active_ticks\":9005,\"active_native_seconds\":22.145879171,\"active_ticks_per_second\":406.621924127,\"active_tick_p50_ms\":2.543912,\"active_tick_p95_ms\":4.215182,\"active_visited_cells\":226780225,\"rest_ticks\":23763,\"rest_native_seconds\":0.003388241,\"rest_tick_p50_ms\":0.00013,\"rest_tick_p95_ms\":0.000137,\"configured_workers\":1,\"observed_workers\":1,\"parallel_job_threshold\":8,\"activity_block_size\":32,\"scheduling_core_size\":64,\"active_core_capacity\":8192,\"active_chunk_capacity\":2048,\"maximum_chunk_count\":2048,\"pre_growth_owned_storage_estimate_bytes\":90262504,\"visited_cells\":226780225,\"moved_cells\":4034499,\"zero_visit_ticks\":23763,\"max_tick_visits\":39925,\"max_active_blocks\":152,\"max_active_chunks\":14,\"late_window_ticks\":8192,\"late_native_seconds\":0.001177771,\"late_visited_cells\":0,\"initial_flora\":6,\"final_flora\":47847,\"final_candidate_frontier_cells\":486,\"final_funded_candidate_frontier_cells\":0,\"dormant_cells\":null,\"cell_wakeups\":null,\"final_flora_in_sleeping_blocks_when_all_sleep\":47847,\"final_active_blocks\":0,\"physics_diagnostics_enabled\":false,\"block_wakes_excluding_setup\":null,\"block_sleeps_excluding_setup\":null,\"cut_cells\":0,\"exact_water_conserved\":true,\"resident_cell_bytes\":2626560,\"owned_storage_estimate_bytes\":90811496,\"final_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":430},\"final_aerial_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":335},\"content_hash\":\"611de37796636853\",\"process_seconds\":22.33231223,\"native_capture_only\":true,\"owner_physical_acceptance\":false,\"disposition\":\"Draft-HOLD\"}\nMEGAFLORA_SCALE_CAMPAIGN {\"selected\":1,\"complete\":1,\"budget_truncated\":0}\n"
+  },
+  "kernel-forest-01/botanical-forest-512x512-w1-5-control.log": {
+    "bytes": 2133,
+    "sha256": "ae1d98c16ce9b182e43a371271fe780bdb9a3483a8e51a63ae817c0f115b2689",
+    "text": "MEGAFLORA_SCALE_RESULT {\"case\":\"botanical-forest-512x512\",\"source_label\":\"6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b\",\"width\":512,\"height\":512,\"nominal_scale_tier\":0,\"specimen_seed_x\":null,\"specimen_seed_y\":null,\"specimen_ground_y\":null,\"specimen_empty_rows_above_seed\":null,\"specimen_seed_inclusive_upward_span\":null,\"planned_ticks\":32768,\"completed_ticks\":32768,\"completed_window\":true,\"native_budget_seconds\":600,\"native_seconds\":21.62734975,\"semantic_ticks_per_second\":1515.11860578,\"tick_p50_ms\":0.000131,\"tick_p95_ms\":3.421787,\"tick_max_ms\":89.527413,\"active_ticks\":9005,\"active_native_seconds\":21.623835945,\"active_ticks_per_second\":416.4386015,\"active_tick_p50_ms\":2.453029,\"active_tick_p95_ms\":3.906077,\"active_visited_cells\":226780225,\"rest_ticks\":23763,\"rest_native_seconds\":0.003513805,\"rest_tick_p50_ms\":0.00013,\"rest_tick_p95_ms\":0.000143,\"configured_workers\":1,\"observed_workers\":1,\"parallel_job_threshold\":8,\"activity_block_size\":32,\"scheduling_core_size\":64,\"active_core_capacity\":8192,\"active_chunk_capacity\":2048,\"maximum_chunk_count\":2048,\"pre_growth_owned_storage_estimate_bytes\":90262504,\"visited_cells\":226780225,\"moved_cells\":4034499,\"zero_visit_ticks\":23763,\"max_tick_visits\":39925,\"max_active_blocks\":152,\"max_active_chunks\":14,\"late_window_ticks\":8192,\"late_native_seconds\":0.001140177,\"late_visited_cells\":0,\"initial_flora\":6,\"final_flora\":47847,\"final_candidate_frontier_cells\":486,\"final_funded_candidate_frontier_cells\":0,\"dormant_cells\":null,\"cell_wakeups\":null,\"final_flora_in_sleeping_blocks_when_all_sleep\":47847,\"final_active_blocks\":0,\"physics_diagnostics_enabled\":false,\"block_wakes_excluding_setup\":null,\"block_sleeps_excluding_setup\":null,\"cut_cells\":0,\"exact_water_conserved\":true,\"resident_cell_bytes\":2626560,\"owned_storage_estimate_bytes\":90811496,\"final_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":430},\"final_aerial_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":335},\"content_hash\":\"611de37796636853\",\"process_seconds\":21.829273524,\"native_capture_only\":true,\"owner_physical_acceptance\":false,\"disposition\":\"Draft-HOLD\"}\nMEGAFLORA_SCALE_CAMPAIGN {\"selected\":1,\"complete\":1,\"budget_truncated\":0}\n"
+  },
+  "kernel-forest-01/botanical-forest-512x512-w1-6-control.log": {
+    "bytes": 2136,
+    "sha256": "8caf830ea005c1483cb8299b6eb8b41b80e4e1142908ca58d6816de47a58d438",
+    "text": "MEGAFLORA_SCALE_RESULT {\"case\":\"botanical-forest-512x512\",\"source_label\":\"6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b\",\"width\":512,\"height\":512,\"nominal_scale_tier\":0,\"specimen_seed_x\":null,\"specimen_seed_y\":null,\"specimen_ground_y\":null,\"specimen_empty_rows_above_seed\":null,\"specimen_seed_inclusive_upward_span\":null,\"planned_ticks\":32768,\"completed_ticks\":32768,\"completed_window\":true,\"native_budget_seconds\":600,\"native_seconds\":21.448826154,\"semantic_ticks_per_second\":1527.72929226,\"tick_p50_ms\":0.000131,\"tick_p95_ms\":3.387078,\"tick_max_ms\":73.380712,\"active_ticks\":9005,\"active_native_seconds\":21.444691591,\"active_ticks_per_second\":419.917440257,\"active_tick_p50_ms\":2.459402,\"active_tick_p95_ms\":3.870975,\"active_visited_cells\":226780225,\"rest_ticks\":23763,\"rest_native_seconds\":0.004134563,\"rest_tick_p50_ms\":0.00013,\"rest_tick_p95_ms\":0.000141,\"configured_workers\":1,\"observed_workers\":1,\"parallel_job_threshold\":8,\"activity_block_size\":32,\"scheduling_core_size\":64,\"active_core_capacity\":8192,\"active_chunk_capacity\":2048,\"maximum_chunk_count\":2048,\"pre_growth_owned_storage_estimate_bytes\":90262504,\"visited_cells\":226780225,\"moved_cells\":4034499,\"zero_visit_ticks\":23763,\"max_tick_visits\":39925,\"max_active_blocks\":152,\"max_active_chunks\":14,\"late_window_ticks\":8192,\"late_native_seconds\":0.001134763,\"late_visited_cells\":0,\"initial_flora\":6,\"final_flora\":47847,\"final_candidate_frontier_cells\":486,\"final_funded_candidate_frontier_cells\":0,\"dormant_cells\":null,\"cell_wakeups\":null,\"final_flora_in_sleeping_blocks_when_all_sleep\":47847,\"final_active_blocks\":0,\"physics_diagnostics_enabled\":false,\"block_wakes_excluding_setup\":null,\"block_sleeps_excluding_setup\":null,\"cut_cells\":0,\"exact_water_conserved\":true,\"resident_cell_bytes\":2626560,\"owned_storage_estimate_bytes\":90811496,\"final_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":430},\"final_aerial_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":335},\"content_hash\":\"611de37796636853\",\"process_seconds\":21.677381801,\"native_capture_only\":true,\"owner_physical_acceptance\":false,\"disposition\":\"Draft-HOLD\"}\nMEGAFLORA_SCALE_CAMPAIGN {\"selected\":1,\"complete\":1,\"budget_truncated\":0}\n"
+  },
+  "kernel-forest-01/botanical-forest-512x512-w1-7-candidate.log": {
+    "bytes": 2137,
+    "sha256": "b64f01b7932a1be9cab0a1885ef39f528e738dba2c39c205b32694f5124fa546",
+    "text": "MEGAFLORA_SCALE_RESULT {\"case\":\"botanical-forest-512x512\",\"source_label\":\"6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b\",\"width\":512,\"height\":512,\"nominal_scale_tier\":0,\"specimen_seed_x\":null,\"specimen_seed_y\":null,\"specimen_ground_y\":null,\"specimen_empty_rows_above_seed\":null,\"specimen_seed_inclusive_upward_span\":null,\"planned_ticks\":32768,\"completed_ticks\":32768,\"completed_window\":true,\"native_budget_seconds\":600,\"native_seconds\":22.853235235,\"semantic_ticks_per_second\":1433.84512797,\"tick_p50_ms\":0.000132,\"tick_p95_ms\":3.479509,\"tick_max_ms\":32.548914,\"active_ticks\":9005,\"active_native_seconds\":22.849912404,\"active_ticks_per_second\":394.093414486,\"active_tick_p50_ms\":2.813868,\"active_tick_p95_ms\":3.932876,\"active_visited_cells\":226780225,\"rest_ticks\":23763,\"rest_native_seconds\":0.003322831,\"rest_tick_p50_ms\":0.000131,\"rest_tick_p95_ms\":0.000137,\"configured_workers\":1,\"observed_workers\":1,\"parallel_job_threshold\":8,\"activity_block_size\":32,\"scheduling_core_size\":64,\"active_core_capacity\":8192,\"active_chunk_capacity\":2048,\"maximum_chunk_count\":2048,\"pre_growth_owned_storage_estimate_bytes\":90262504,\"visited_cells\":226780225,\"moved_cells\":4034499,\"zero_visit_ticks\":23763,\"max_tick_visits\":39925,\"max_active_blocks\":152,\"max_active_chunks\":14,\"late_window_ticks\":8192,\"late_native_seconds\":0.001124936,\"late_visited_cells\":0,\"initial_flora\":6,\"final_flora\":47847,\"final_candidate_frontier_cells\":486,\"final_funded_candidate_frontier_cells\":0,\"dormant_cells\":null,\"cell_wakeups\":null,\"final_flora_in_sleeping_blocks_when_all_sleep\":47847,\"final_active_blocks\":0,\"physics_diagnostics_enabled\":false,\"block_wakes_excluding_setup\":null,\"block_sleeps_excluding_setup\":null,\"cut_cells\":0,\"exact_water_conserved\":true,\"resident_cell_bytes\":2626560,\"owned_storage_estimate_bytes\":90811496,\"final_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":430},\"final_aerial_bounds\":{\"x\":1,\"y\":1,\"width\":510,\"height\":335},\"content_hash\":\"611de37796636853\",\"process_seconds\":23.067016497,\"native_capture_only\":true,\"owner_physical_acceptance\":false,\"disposition\":\"Draft-HOLD\"}\nMEGAFLORA_SCALE_CAMPAIGN {\"selected\":1,\"complete\":1,\"budget_truncated\":0}\n"
+  },
+  "kernel-isolated-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "selected-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  }
+}

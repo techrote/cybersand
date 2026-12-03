@@ -1,0 +1,50 @@
+[
+  {
+    "role": "baseline",
+    "command": [
+      "taskset",
+      "-c",
+      "5",
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-pthread",
+      "-I",
+      "/workspace/scratch/53dd52080383/performance-a/baseline/native/include",
+      "/workspace/scratch/53dd52080383/performance-a/baseline/native/src/world.cpp",
+      "/workspace/scratch/53dd52080383/performance-a/baseline/native/src/material_rules.cpp",
+      "/workspace/scratch/53dd52080383/performance-a/baseline/native/src/scheduler_geometry.cpp",
+      "/workspace/scratch/53dd52080383/performance-a/baseline/native/src/settled_world_discovery.cpp",
+      "/workspace/scratch/53dd52080383/material-a/native/bench/material_renaissance.cpp",
+      "-o",
+      "/workspace/scratch/53dd52080383/performance-a/baseline-ordinary"
+    ],
+    "exit": 0,
+    "wall_seconds": 24.797518014907837,
+    "binary_sha256": "908f930701a033453a02926b65f171369ff586c8b684196f00e3e9037c5827e5"
+  },
+  {
+    "role": "selected",
+    "command": [
+      "taskset",
+      "-c",
+      "5",
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-pthread",
+      "-I",
+      "/workspace/scratch/53dd52080383/performance-a/selected/native/include",
+      "/workspace/scratch/53dd52080383/performance-a/selected/native/src/world.cpp",
+      "/workspace/scratch/53dd52080383/performance-a/selected/native/src/material_rules.cpp",
+      "/workspace/scratch/53dd52080383/performance-a/selected/native/src/scheduler_geometry.cpp",
+      "/workspace/scratch/53dd52080383/performance-a/selected/native/src/settled_world_discovery.cpp",
+      "/workspace/scratch/53dd52080383/material-a/native/bench/material_renaissance.cpp",
+      "-o",
+      "/workspace/scratch/53dd52080383/performance-a/selected-ordinary"
+    ],
+    "exit": 0,
+    "wall_seconds": 29.48216986656189,
+    "binary_sha256": "2bd14ea82631d56681c3d00f22038fde02c567927033b512cf91494a49eda4a5"
+  }
+]

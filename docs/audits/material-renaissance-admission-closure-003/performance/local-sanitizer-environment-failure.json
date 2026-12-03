@@ -1,0 +1,7 @@
+{
+  "original_log_sha256": "61a2aeadda9fe377b7502b6f62d27ebefcfc4a7030d19db538f94a77a36e0d0f",
+  "original_log": "==52==LeakSanitizer has encountered a fatal error.\n==52==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==52==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+  "original_exit": 1,
+  "disposition": "UNSUPPORTED_LEAKSANITIZER_UNDER_PTRACE",
+  "supplementary_address_undefined_replay": "Initial detect_leaks=0 replay interrupted by shared filesystem ENOSPC; incomplete, no population pass."
+}

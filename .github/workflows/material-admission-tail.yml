@@ -1,0 +1,47 @@
+name: Material admission ordinary-tail experiment
+
+on:
+  push:
+    branches: [work/material-closure-003-performance]
+    paths: [tools/material_convergence/admission_tail_request.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: material-admission-tail-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  ordinary-tail:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CYBERSAND_CI_WATCHDOG_SCALE: 1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check provider policy and observer refusal controls
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m unittest discover -s tools/material_convergence -p test_admission_tail.py -v
+      - name: Execute frozen three-source counterbalance
+        run: >-
+          python3 tools/material_convergence/admission_tail.py
+          --request tools/material_convergence/admission_tail_request.json
+          --output evidence/ordinary-tail --compiler g++-13
+      - name: Retain all original outcomes and source identities
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-admission-tail-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/ordinary-tail/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
+          overwrite: false

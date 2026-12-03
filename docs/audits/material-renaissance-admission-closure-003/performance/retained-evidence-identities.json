@@ -1,0 +1,69 @@
+{
+  "files": {
+    "performance/gcc14-dispatch-machine-code.json": {
+      "bytes": 10012,
+      "sha256": "a680acdef5ee57cb8dedc682a32668be0be39b9d89ae871d14370f339dfc5c83"
+    },
+    "performance/local-focused-native.json": {
+      "bytes": 70728,
+      "sha256": "5503a551f0184ed88ee695f990e5c1efa7319194561073971fa821e056ee3762"
+    },
+    "performance/local-forest-preservation.json": {
+      "bytes": 460639,
+      "sha256": "41ad8b535964ba7869c26870fb96126a6102d4ef4d8690735fd6a02252316700"
+    },
+    "performance/local-native-identity.json": {
+      "bytes": 12057,
+      "sha256": "0a1fa6c0c34c2e3059e73d35af34149fff8891085217a65f61a46e098f01c916"
+    },
+    "performance/local-native-output-identities.json": {
+      "bytes": 469124,
+      "sha256": "abe43f7033b1fefc66b8c25fb12e655078beea3bcf0d9c85fcdb231d45d7cee6"
+    },
+    "performance/local-native-transcripts.json": {
+      "bytes": 53965,
+      "sha256": "c8deff5a723dfed198d56bc80c0cd2c4e9965170af0205572db03b6ce934f432"
+    },
+    "performance/local-ordinary-execution.json": {
+      "bytes": 1726,
+      "sha256": "c60c0ebeb91f481c3665066d1afd0e6edb85b862c883d23d9154eec0684eb995"
+    },
+    "performance/local-ordinary-runs.jsonl": {
+      "bytes": 178158,
+      "sha256": "063f851c63731bf0ab3510d6e913f963eba0c7266a1b47645dc3d25beec4d16d"
+    },
+    "performance/local-ordinary-summary.json": {
+      "bytes": 29417,
+      "sha256": "8d7ee3db2d3e3a4d29790c81e103a733a6a4b424e58db3f58c95c41e066ebe80"
+    },
+    "performance/local-three-oracle-full.json": {
+      "bytes": 181379,
+      "sha256": "b634a76e3f4d090a3042ec4054502eedfd1191a0bc838e2cc2fbc16cb7d7d600"
+    },
+    "performance/ordinary-candidate-build.json": {
+      "bytes": 919,
+      "sha256": "85f5a783dfbd14389f34214df80029e7dc76eda4360db7cbc1a029aa44ec942a"
+    },
+    "performance/ordinary-candidate-source-inputs.json": {
+      "bytes": 11737,
+      "sha256": "603ec6ec3ba304ed0233aecfdd38375ebab59e89a123d24e73efaa6b40b30efe"
+    },
+    "performance/ordinary-original-builds.json": {
+      "bytes": 1900,
+      "sha256": "82c4d8264913db0bf248e7d1b02b3eaae0c7279b1d1ce39e6957a0a25ea45d81"
+    },
+    "performance/ordinary-original-source-inputs.json": {
+      "bytes": 22638,
+      "sha256": "6641750257b995059529574db521d6c616b4649ebbf64a53169f8c830b9258eb"
+    },
+    "performance/original-amd-tail.json": {
+      "bytes": 25115,
+      "sha256": "2f175be7c0a69d54182f4b2e85068d4167054ed1d12ee28d0c41fc370a151111"
+    },
+    "performance/protected-source-original-refusal.json": {
+      "bytes": 162,
+      "sha256": "c1049e110f53b2822514170d2168253228f7ea132a03ca4543ebbd290f32d81f"
+    }
+  },
+  "schema": "cybersand.material-closure-003.retained-performance-evidence.v1"
+}

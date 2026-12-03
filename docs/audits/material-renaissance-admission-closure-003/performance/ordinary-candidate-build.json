@@ -1,0 +1,23 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "5",
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-pthread",
+    "-I",
+    "/workspace/scratch/53dd52080383/performance-a/kernel-isolated/native/include",
+    "/workspace/scratch/53dd52080383/performance-a/kernel-isolated/native/src/world.cpp",
+    "/workspace/scratch/53dd52080383/performance-a/kernel-isolated/native/src/material_rules.cpp",
+    "/workspace/scratch/53dd52080383/performance-a/kernel-isolated/native/src/scheduler_geometry.cpp",
+    "/workspace/scratch/53dd52080383/performance-a/kernel-isolated/native/src/settled_world_discovery.cpp",
+    "/workspace/scratch/53dd52080383/material-a/native/bench/material_renaissance.cpp",
+    "-o",
+    "/workspace/scratch/53dd52080383/performance-a/kernel-isolated-ordinary"
+  ],
+  "exit": 0,
+  "wall_seconds": 29.63502025604248,
+  "binary_sha256": "f1b02c5d8e4b2dd2bb2c5b99985cb705299f27ea4757224e602c94ef81bcc462"
+}
