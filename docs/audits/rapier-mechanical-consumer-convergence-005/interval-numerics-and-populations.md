@@ -15,7 +15,7 @@ contact, graphical performance, Windows delivery or physical owner acceptance.
 
 The [measurement receipt](../../../tools/rapier_mechanical_consumers/evidence/interval-populations-linux-20261203.json)
 retains every profile's repeated throughput, phase p50/p95/p99/worst latency,
-cold latency, active population and process RSS. Its original file hashes were
+cold latency, backend-enumerated roster count and process RSS. Its original file hashes were
 read back independently of the runner's completion flag; all complete original
 results reproduce the runner's measurements. The older
 [selected-backend baseline](backend-performance-baseline.md) and its adverse
@@ -140,6 +140,37 @@ Each profile runs in a fresh process; this is a population footprint observation
 not a resource-growth measurement. The raw evidence separately retains Godot
 allocator memory, process RSS/virtual-memory samples, cold intervals and every
 segment's timing.
+
+## Active-roster counter interpretation correction
+
+The original timing column `active_bodies` and derived summary
+`active_population` record `last_active_body_count()`, whose source is the
+selected backend's `space_get_active_bodies` enumeration. They are **backend-enumerated
+roster counts**, not awake-body counts. Preserve their original values and schema.
+Awake/sleep claims must use the original per-body `BODY_STATE_SLEEPING` flags.
+
+Independent readback of source `321bb67ccd34d50890b34f2302e6aeb1f5d244e3`,
+[hosted run 47223886001](https://github.com/techrote/cybersand/actions/runs/47223886001),
+found that every nonempty sleeping profile reports its entire roster in that raw
+counter: 56 profiles executed twice, or 112 process rows per platform. Each
+retained individual sleep flag is nevertheless `true`, with the original motion
+checks passing. This is an interpretation limitation of the counter, not evidence
+that sleeping bodies moved or completed observations became stale.
+
+For each platform, the independent reader checked 1,024 retained observations and
+64,128 individual sleep flags. All sampled counts match their workload: an active
+N-body specimen has N awake and zero sleeping bodies; a sleeping specimen has
+zero awake and N sleeping bodies; the empty cohort has zero of each. These are
+counts at retained observation boundaries, not continuous per-interval awake
+measurements. At equal segment count, all 192 comparisons across native workers
+1/2/4/6 preserve literal body observations and native hashes. The scope remains
+free/sleeping mechanical bodies, empty coherent occupancy and separate native
+Water activity. It does not extend to contact-rich material or vehicle traces.
+
+The external `hosted-005-candidate002-worker-observation-readback.json` preserves
+the original raw-counter discrepancies alongside every derived sampled count.
+This correction changes no physics, benchmark instrumentation, original result,
+timing value, population, acceptance threshold or payload schema.
 
 ## Original evidence and reproduction
 
