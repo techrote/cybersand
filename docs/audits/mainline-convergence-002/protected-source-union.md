@@ -76,8 +76,16 @@ Portable polling passed 2,000 joined lifetimes and all 23 injected Win32 control
 The harness checkpoint is `23b5fdf3` over the identical initial native union;
 compiler/input/binary records are retained by that lane.
 
-These are local Linux diagnostic results. Full inherited fingerprint coverage,
-the complete differential corpus, independent fallback/sanitizer builds, MSVC,
+The subsequent independent local full-suite run passed **197/197 native tests**
+and **43,592 production fingerprint comparisons**, with zero differences.
+It used the exact optimized O2/g1 native core and O0/g0 test translation
+units to fit available compiler memory. The complete configuration, source
+dependency and object identities, failures, and result digests are bound in
+[native-local-qualification.json](native-local-qualification.json). The
+standalone and full-suite oracle populations overlap and are not pooled.
+
+These are local Linux diagnostic results. The complete differential corpus,
+independent fallback/sanitizer builds, MSVC,
 full target-OS application qualification, fresh runtime publication and the
 portable evaluator remain separate required gates. Historical donor results
 retain their original source and hardware scopes. Host-killed compiler attempts
