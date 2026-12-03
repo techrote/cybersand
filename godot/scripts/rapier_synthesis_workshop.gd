@@ -219,6 +219,11 @@ func _make_ui() -> void:
 		_metrics.visible = enabled
 		_update_status(true))
 	diagnostics.add_child(live)
+	var consumers := HBoxContainer.new()
+	consumers.add_theme_constant_override("separation", 10)
+	column.add_child(consumers)
+	_button(consumers, "Vehicle mechanics", func() -> void: get_tree().change_scene_to_file("res://mechanical_consumer_workshop.tscn"))
+	_button(consumers, "Destructible matter + segments", func() -> void: get_tree().change_scene_to_file("res://object_shard_workshop.tscn"))
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size", 16)
 	column.add_child(_status)
@@ -242,8 +247,8 @@ func _button(row: HBoxContainer, text: String, action: Callable) -> Button:
 func _layout_world() -> void:
 	var size: Vector2 = get_viewport_rect().size
 	var extent: Vector2i = _extent()
-	_world_scale = maxf(0.1, minf((size.x - 64.0) / extent.x, (size.y - 384.0) / extent.y))
-	_world_origin = Vector2((size.x - extent.x * _world_scale) * 0.5, 320)
+	_world_scale = maxf(0.1, minf((size.x - 64.0) / extent.x, (size.y - 426.0) / extent.y))
+	_world_origin = Vector2((size.x - extent.x * _world_scale) * 0.5, 362)
 	if _sprite != null:
 		_sprite.position = _world_origin
 		_sprite.scale = Vector2.ONE * _world_scale

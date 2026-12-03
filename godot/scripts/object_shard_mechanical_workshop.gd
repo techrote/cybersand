@@ -45,6 +45,8 @@ var _smoke_stage_steps: int = 0
 var _smoke_total: int = 0
 var _smoke_wood_target: int = 4
 var _smoke_records: Array[Dictionary] = []
+var _smoke_captures: Array[Dictionary] = []
+var _smoke_capture_pending: bool = false
 
 
 class ExitWitness extends Node:
@@ -347,7 +349,7 @@ func _step(commands: Array[Dictionary] = []) -> bool:
 
 
 func _process(delta: float) -> void:
-	if _smoke:
+	if _smoke and not _smoke_capture_pending:
 		_smoke_update()
 	elif not _paused and not _stopped:
 		_clock = minf(0.25,_clock + delta)
@@ -596,6 +598,29 @@ func _smoke_check(ok: bool, label: String) -> void:
 		_failures.append(label)
 
 
+func _request_smoke_capture(label: String) -> bool:
+	if OS.get_environment("CYBERSAND_PRODUCTION_CAPTURE").is_empty() or DisplayServer.get_name() == "headless":
+		return false
+	_smoke_capture_pending = true
+	_capture_smoke.call_deferred(label)
+	return true
+
+
+func _capture_smoke(label: String) -> void:
+	_present()
+	await RenderingServer.frame_post_draw
+	var directory: String = OS.get_environment("CYBERSAND_PRODUCTION_CAPTURE")
+	DirAccess.make_dir_recursive_absolute(directory)
+	var path: String = directory.path_join("object-shard-%s.png" % label)
+	var rendered: Image = get_tree().root.get_texture().get_image()
+	var saved: bool = rendered != null and rendered.save_png(path) == OK
+	_smoke_check(saved,"actual rendered material capture: " + label)
+	_smoke_captures.append({"case":label,"path":path,"saved":saved,
+		"width":rendered.get_width() if rendered != null else 0,
+		"height":rendered.get_height() if rendered != null else 0})
+	_smoke_capture_pending = false
+
+
 func _smoke_update() -> void:
 	if _smoke_stage < 0:
 		return
@@ -603,6 +628,14 @@ func _smoke_update() -> void:
 		_smoke_check(false,"ordinary workshop continuation completed within its finite budget")
 		_finish_smoke()
 		return
+	if _smoke_stage == 30:
+		_preset = 0
+		_population = 0
+		_workers = 6
+		_segments = 16
+		_replace_world()
+		_smoke_stage = 4
+		_smoke_stage_steps = 0
 	for step: int in range(8):
 		if not _step():
 			return
@@ -617,6 +650,8 @@ func _smoke_update() -> void:
 			_smoke_records.append({"case":"fall_contact_split_wake","bodies":_owner.roster_status().body_ids.size(),"native_tick":frame.tick})
 			_smoke_stage = 1
 			_smoke_stage_steps = 0
+			if _request_smoke_capture("fall-contact-fragments"):
+				return
 		elif _smoke_stage == 1 and _smoke_stage_steps == 24:
 			_preset = 1
 			_replace_world()
@@ -630,6 +665,8 @@ func _smoke_update() -> void:
 			if _smoke_wood_target > 0:
 				_smoke_wood_target -= 1
 				_reagent(12)
+				if _smoke_wood_target == 3 and _request_smoke_capture("actual-acid-fragments"):
+					return
 			else:
 				_smoke_check(int(frame.accounting.destroyed[7]) == 5 and int(frame.accounting.authored_destroyed[7]) == 0,
 					"repeated actual Acid consumes fragments without synthetic erasure")
@@ -641,6 +678,9 @@ func _smoke_update() -> void:
 				_smoke_stage_steps = 0
 		elif _smoke_stage == 3 and int(frame.accounting.external_ignitions) > 0:
 			_smoke_records.append({"case":"actual_lava_ignition","external_ignitions":frame.accounting.external_ignitions,"native_tick":frame.tick})
+			if _request_smoke_capture("actual-lava-ignition"):
+				_smoke_stage = 30
+				return
 			_preset = 0
 			_population = 0
 			_workers = 6
@@ -667,6 +707,7 @@ func _finish_smoke() -> void:
 	witness.previous_world = weakref(_world)
 	witness.space_id = _viewport.world_2d.space.get_id()
 	witness.report = {"failures":_failures.duplicate(),"cases":_smoke_records.duplicate(true),
+		"captures":_smoke_captures.duplicate(true),"display":DisplayServer.get_name(),
 		"completed_intervals":_smoke_total,"world_replacements":_replacements,
 		"engine":Engine.get_version_info().string,"platform":OS.get_name()}
 	get_tree().root.add_child(witness)
