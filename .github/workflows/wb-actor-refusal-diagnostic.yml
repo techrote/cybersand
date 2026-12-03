@@ -1,0 +1,95 @@
+name: Workbench actor refusal focused graphical diagnostic
+
+on:
+  push:
+    branches: [qualification/workbench-actor-refusal-002]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: wb-actor-refusal-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  QUALIFIED_SOURCE: '3268316c8e4b971b65d6526596b5a47d53647481'
+  QUALIFIED_TREE: 'f7b4c4934155b24003d18dd02fc16d9dd7d8e849'
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  linux:
+    name: One original actor interaction with refusal trace
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+    steps:
+      - name: Checkout the diagnostic dispatcher
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {path: dispatcher, persist-credentials: false, fetch-depth: 1, lfs: false}
+      - name: Checkout the exact diagnostic-only source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: candidate
+          ref: '3268316c8e4b971b65d6526596b5a47d53647481'
+          persist-credentials: false
+          fetch-depth: 0
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Record separate source and dispatcher identities
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          source = pathlib.Path('candidate').resolve()
+          actual = {key: subprocess.check_output(['git', '-C', str(source), 'rev-parse', ref], text=True).strip()
+                    for key, ref in [('commit', 'HEAD'), ('tree', 'HEAD^{tree}')]}
+          expected = {'commit': os.environ['QUALIFIED_SOURCE'], 'tree': os.environ['QUALIFIED_TREE']}
+          custody = {'schema': 'wb-actor-refusal-dispatch-v1', 'scope': 'focused-diagnostic-only',
+                     'source': actual, 'expected_source': expected,
+                     'dispatcher': {key: os.environ.get(key, '') for key in ['GITHUB_SHA', 'GITHUB_WORKFLOW_REF', 'GITHUB_WORKFLOW_SHA']},
+                     'producer': {key: os.environ.get(key, '') for key in ['GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_JOB']}}
+          pathlib.Path(os.environ['RUNNER_TEMP'], 'actor-source-custody.json').write_text(json.dumps(custody, indent=2) + '\n')
+          assert actual == expected, 'Pinned diagnostic source differs'
+          PY
+      - name: Materialize the original retained Linux runtime and official engine
+        id: prepare
+        working-directory: candidate
+        run: |
+          python3 tools/ci/materialize_lfs.py --expected-source "$QUALIFIED_SOURCE" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/actor-linux-acquisition.json" --allowance-seconds 600
+          chmod +x godot/tools/gentek_reciprocal
+          python3 tools/wb_ergonomics/setup_engine.py --output "$RUNNER_TEMP/actor-linux-engine"
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri libxi6 libxrandr2 libxcursor1 libxinerama1 libasound2t64
+      - name: Execute the one original graphical actor process
+        id: diagnostic
+        run: |
+          xvfb-run -a -s '-screen 0 1600x1000x24' python3 dispatcher/tools/wb_ergonomics/actor_refusal_diagnostic.py run --source "$GITHUB_WORKSPACE/candidate" --engine "$GODOT_EXE" --output "$RUNNER_TEMP/actor-refusal-diagnostic" --expected-source "$QUALIFIED_SOURCE" --expected-tree "$QUALIFIED_TREE"
+      - name: Independently replay the original actor footer and trace
+        id: replay
+        if: always() && (steps.diagnostic.outcome == 'failure' || steps.diagnostic.outcome == 'success')
+        run: |
+          python3 dispatcher/tools/wb_ergonomics/actor_refusal_diagnostic.py replay --source "$GITHUB_WORKSPACE/candidate" --engine "$GODOT_EXE" --output "$RUNNER_TEMP/actor-refusal-diagnostic" --expected-source "$QUALIFIED_SOURCE" --expected-tree "$QUALIFIED_TREE"
+      - name: Retain startup, process and independent-reader evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-actor-refusal-focused-${{ steps.diagnostic.outcome }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/actor-source-custody.json
+            ${{ runner.temp }}/actor-linux-acquisition.json
+            ${{ runner.temp }}/actor-linux-engine/ENGINE.json
+            ${{ runner.temp }}/actor-refusal-diagnostic/
+            !${{ runner.temp }}/**/profiles/**
+          if-no-files-found: warn
+          retention-days: 90
