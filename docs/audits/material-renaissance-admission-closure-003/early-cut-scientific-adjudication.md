@@ -150,7 +150,12 @@ processes. Review a separately registered M2 successor using observed sustained
 rest, the same authored geometry, the same finite resources and the same damage
 operation. Require explicit source/worker exactness and actual post-cut outcomes.
 The proposed 256-tick quiet interval and later cut are disclosed differences,
-not retroactive interpretations of the original 8,192-tick condition.
+not retroactive interpretations of the original 8,192-tick condition. Retaining
+the 16,384 endpoint shortens the cut-label-to-end span from 8,192 to 7,834
+ticks, or 358 fewer. Under the actual inclusive native loop and the original
+reducer's `tick >= cut_tick` convention, these correspond to 8,193 and 7,835
+post-mutation update rows. Owner review must explicitly cover this shortened
+recovery horizon as well as the changed maturity premise.
 
 No owner adjudication has occurred in this document. The mandatory historical
 record, overall publication gate and physical-owner acceptance remain unchanged.

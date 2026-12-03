@@ -1,9 +1,11 @@
 # Actual frozen-source scientific execution
 
 The candidate is `58186571629d0eba0cd9616b14b04b60921c77a5`, tree
-`ded21457c3c6dbdee19a1c0c52032825272bafb5`. These are new executions against
-that source. The principal branch and both running campaign sources stay frozen;
-this directory is evidence on a separate branch.
+`ded21457c3c6dbdee19a1c0c52032825272bafb5`. The hosted renewals below execute
+that exact source. The separately identified local extended comparison still
+names its actually executed older `6571e79c` source; complete native-input
+equality does not relabel an execution. Principal and observer source identities
+stay frozen; this directory is evidence on a separate branch.
 
 ## Completed independent raw reviews
 
@@ -13,6 +15,9 @@ this directory is evidence on a separate branch.
 | Renewed native World residency | Observer run [47068777381](https://github.com/techrote/cybersand/actions/runs/47068777381), artifact [15701101501](https://github.com/techrote/cybersand/actions/runs/47068777381/artifacts/15701101501) | All 112 World lifetimes, eight natural process completions, actual one/four workers and complete physical-hash agreement passed. |
 | Renewed monumental native preservation | Observer run [47068777381](https://github.com/techrote/cybersand/actions/runs/47068777381), artifact [15700529049](https://github.com/techrote/cybersand/actions/runs/47068777381/artifacts/15700529049) | Four complete woody specimens and full Megatransect passed: 84+21 exact image/tuple/CYPS pairs, 24+7 non-timing census pairs, ten natural native completions. |
 | Largest forest literal state and supported Restore | Observer run [47068777381](https://github.com/techrote/cybersand/actions/runs/47068777381), artifact [15704111536](https://github.com/techrote/cybersand/actions/runs/47068777381/artifacts/15704111536) | Both sources complete 32,768 ticks, 13 dense checkpoints/26 exact tuple/CYPS pairs, all semantic work rows and supported Restore with 64 continuation ticks. The separate 3,600-second wall bound is functional qualification. |
+| Original botanical costs | Principal run [47066389080](https://github.com/techrote/cybersand/actions/runs/47066389080), artifact [15702412719](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15702412719) | All eighteen extent/family workloads fit the original 600 native seconds on AMD 7763. The original two early-cut guard refusals remain, so the full requirement fails. |
+| Original timed largest forest | Principal run [47066389080](https://github.com/techrote/cybersand/actions/runs/47066389080), artifact [15707154768](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15707154768) | Fresh Intel 6975P-C: all eight candidates and the four-/six-worker controls complete within 600 native seconds. One-/two-worker controls remain censored; the original full-population requirement still fails. Eight exact censored-prefix pairs and the two complete group comparisons are retained separately. |
+| Final AMD mature-rest and late-cut science | Separate bounded run [47075696474](https://github.com/techrote/cybersand/actions/runs/47075696474), artifact [15705426562](https://github.com/techrote/cybersand/actions/runs/47075696474/artifacts/15705426562) | All sixteen original ABBA processes and 786,432 raw tick rows pass on AMD 7763. The original native apparatus measures damage activity and final resource/state censuses; it emits no erased-site regrowth counter. |
 
 The maturity ZIP is 30,118,482 bytes with SHA-256
 `393da3e4251ee66fea3d5f087dbbc8554e143a1c158ff1ec8eac86ff54565519`.
@@ -135,6 +140,12 @@ post-cut observation duration; owner approval is required before it can become
 an acceptance contract. Scheduler rest is the measured property, not a general
 claim of physiological maturity.
 
+The cut-label-to-final-tick span shrinks from 8,192 to 7,834, or 358 fewer
+ticks. Actual post-mutation update-row counts are 8,193 and 7,835 because the
+loops cut before the labelled update and include the final update. The original
+reducer likewise includes the cut-labelled tick in its post-cut phase. Owner
+review must cover the shorter recovery horizon as well as the new rest predicate.
+
 The cut erases 2,670 botanical cells. The exact dense tuples show 471 erased
 sites occupied by flora after the first post-cut tick and 2,010 occupied at the
 end. Activity continues for 692 ticks, through tick 9,241; zero-work rest resumes
@@ -192,6 +203,28 @@ retained capacities are not live World ownership. This bounded native lifetime
 population does not establish general application leak freedom.
 
 ## Reproduction and custody
+
+The final original timed-largest mixed population is independently reduced in
+`largest-15707154768-mixed-independent-review.json`. The original all-censored
+v1 supplement remains unchanged and its expected refusal of the mixed final
+population is retained. The new audit reader applies that same strict prefix
+function only to the two censored groups; four-/six-worker comparisons keep
+their original complete qualification. No full-population ratio is fabricated.
+
+`amd-late-cut-scientific-review.json` rechecks all sixteen actual native late-cut
+processes. The original review was independently reexecuted and its output bytes
+exactly match the retained performance review. Final biological censuses and
+native images agree. The 691 active-response rows and zero funded frontier
+count establish neither regenerated biomass nor a zero positional regrowth
+counter. The fresh native archive did not emit that counter. The historical
+zero-regrowth statement and separate positive graphical/near-rest observations
+are retained in their original evidence scopes.
+
+`owner-adjudication-proposal.json` now records the actual final failed costs,
+early-cut and full-population largest-timing identities. It proposes explicit
+contract decisions, preserves every historical failure and contains no owner
+approval. `final-scientific-reread-custody.json` binds the original reader outputs,
+the expected v1 refusal and all new read-only scientific interpretation inputs.
 
 `observer-source-mapping.json` records the exact local/hosted observer tree mapping
 and nine verified API blobs. The hosted observer is
