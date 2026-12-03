@@ -1,0 +1,533 @@
+{
+  "schema": "workbench-production-002-netgraph-continuous-qualification-v1",
+  "source": {
+    "source_commit": "8855a059a47f44a8f74b2721f06e65240b4dd6fa",
+    "source_tree": "6c8f1ae7e1bd099cdc55bc5d3f65cd31663dcbca"
+  },
+  "producer": {
+    "run_id": 47015075067,
+    "job_id": 143942400560,
+    "run_url": "https://github.com/techrote/cybersand/actions/runs/47015075067",
+    "artifact_id": 15677222984,
+    "artifact_url": "https://github.com/techrote/cybersand/actions/runs/47015075067/artifacts/15677222984",
+    "archive_bytes": 553321,
+    "archive_sha256": "ff13338b992f046b64550cd183e580ce2d7e626caa9c2e71420f2a3e4067a814",
+    "hosted_reader_tests": 86,
+    "engine_job_result": "success"
+  },
+  "memory_precondition": {
+    "candidate_copy_started": false,
+    "engine_phase_seconds": 0,
+    "engine_started": false,
+    "metric": "Linux /proc/meminfo MemAvailable",
+    "observed_bytes": 15345065984,
+    "observed_utc": "2026-12-03T01:53:27.103711+00:00",
+    "passed": true,
+    "policy": "One pre-copy observation; no guard relaxation or polling for a favorable sample",
+    "required_bytes": 2147483648
+  },
+  "warmup": {
+    "callback_count": 512,
+    "ended_usec": 80886538,
+    "limit_usec": 300000000,
+    "minimum_seconds": 60.0,
+    "owner_count": 96,
+    "started_usec": 20877949
+  },
+  "warmup_seconds": 60.008589,
+  "original_checks": 521,
+  "original_failures": [],
+  "original_records": 123,
+  "original_summary": {
+    "historical_driver_byte_equivalence": false,
+    "matched_performance_comparison": false,
+    "phases": [
+      {
+        "callbacks": 7875,
+        "elapsed_seconds": 720.04866,
+        "mechanical_steps": 8223,
+        "mode": "laboratory",
+        "native_ticks": 8045,
+        "records": 73
+      },
+      {
+        "callbacks": 1308,
+        "elapsed_seconds": 120.082456,
+        "mechanical_steps": 1374,
+        "mode": "off",
+        "native_ticks": 1340,
+        "records": 13
+      },
+      {
+        "callbacks": 4084,
+        "elapsed_seconds": 360.064041,
+        "mechanical_steps": 4270,
+        "mode": "compact",
+        "native_ticks": 4149,
+        "records": 37
+      }
+    ],
+    "production_admission": false,
+    "registration_sha256": "01cecf615a8a0857fb61a781aebc15fc8957326ad643be0ac28d981d1765be1c",
+    "source": {
+      "source_commit": "8855a059a47f44a8f74b2721f06e65240b4dd6fa",
+      "source_tree": "6c8f1ae7e1bd099cdc55bc5d3f65cd31663dcbca"
+    },
+    "status": "complete_continuous_scope",
+    "timed_seconds": 1200.195157
+  },
+  "phases": [
+    {
+      "mode": "laboratory",
+      "requested_seconds": 720,
+      "started_usec": 81010143,
+      "ended_usec": 801058803,
+      "elapsed_usec": 720048660,
+      "records": 73,
+      "callbacks": 7875,
+      "missed_record_intervals": 0,
+      "native_ticks_first": 692,
+      "native_ticks_last": 8737,
+      "physical_steps_first": 702,
+      "physical_steps_last": 8925,
+      "native_progress_every_record": true,
+      "mechanical_progress_every_record": true,
+      "owner_history_entries": 96,
+      "callback_history_entries": 512,
+      "observer_counter_deltas": {
+        "processing_calls": 7875,
+        "sampling_calls": 2754,
+        "presentation_calls": 1282,
+        "draw_calls": 1282,
+        "processing_cpu_usec": 1196114,
+        "sampling_cpu_usec": 385152,
+        "presentation_cpu_usec": 738564,
+        "draw_submission_cpu_usec": 193240,
+        "acquisition_wall_usec": 111054,
+        "model_wall_usec": 272890,
+        "scheduled_phase_deferrals": 200,
+        "scheduled_phase_fallbacks": 0
+      },
+      "observer_elapsed_wall_mean_ms_per_actual_callback": 0.17642590476190478,
+      "observer_mean_scope": "descriptive continuous phase only; processing plus draw elapsed wall divided by every actual phase callback; not matched performance admission"
+    },
+    {
+      "mode": "off",
+      "requested_seconds": 120,
+      "started_usec": 801189034,
+      "ended_usec": 921271490,
+      "elapsed_usec": 120082456,
+      "records": 13,
+      "callbacks": 1308,
+      "missed_record_intervals": 0,
+      "native_ticks_first": 8739,
+      "native_ticks_last": 10079,
+      "physical_steps_first": 8927,
+      "physical_steps_last": 10301,
+      "native_progress_every_record": true,
+      "mechanical_progress_every_record": true,
+      "owner_history_entries": 0,
+      "callback_history_entries": 0,
+      "observer_counter_deltas": {
+        "processing_calls": 0,
+        "sampling_calls": 0,
+        "presentation_calls": 0,
+        "draw_calls": 0,
+        "processing_cpu_usec": 0,
+        "sampling_cpu_usec": 0,
+        "presentation_cpu_usec": 0,
+        "draw_submission_cpu_usec": 0,
+        "acquisition_wall_usec": 0,
+        "model_wall_usec": 0,
+        "scheduled_phase_deferrals": 0,
+        "scheduled_phase_fallbacks": 0
+      },
+      "observer_elapsed_wall_mean_ms_per_actual_callback": 0.0,
+      "observer_mean_scope": "descriptive continuous phase only; processing plus draw elapsed wall divided by every actual phase callback; not matched performance admission"
+    },
+    {
+      "mode": "compact",
+      "requested_seconds": 360,
+      "started_usec": 921378750,
+      "ended_usec": 1281442791,
+      "elapsed_usec": 360064041,
+      "records": 37,
+      "callbacks": 4084,
+      "missed_record_intervals": 0,
+      "native_ticks_first": 10081,
+      "native_ticks_last": 14230,
+      "physical_steps_first": 10304,
+      "physical_steps_last": 14574,
+      "native_progress_every_record": true,
+      "mechanical_progress_every_record": true,
+      "owner_history_entries": 96,
+      "callback_history_entries": 512,
+      "observer_counter_deltas": {
+        "processing_calls": 4084,
+        "sampling_calls": 1395,
+        "presentation_calls": 338,
+        "draw_calls": 338,
+        "processing_cpu_usec": 331299,
+        "sampling_cpu_usec": 154449,
+        "presentation_cpu_usec": 144262,
+        "draw_submission_cpu_usec": 33444,
+        "acquisition_wall_usec": 34013,
+        "model_wall_usec": 119819,
+        "scheduled_phase_deferrals": 59,
+        "scheduled_phase_fallbacks": 0
+      },
+      "observer_elapsed_wall_mean_ms_per_actual_callback": 0.08931023506366308,
+      "observer_mean_scope": "descriptive continuous phase only; processing plus draw elapsed wall divided by every actual phase callback; not matched performance admission"
+    }
+  ],
+  "shutdown": {
+    "host_freed": true,
+    "host_tree_exited": true,
+    "native_thread_stopped": true
+  },
+  "registration": {
+    "driver_sha256": "3427b3b043199c87687d8e913189938b199ce58942e159806375a0aa3443daf7",
+    "execution_policy": {
+      "advisories": {
+        "drift_ratio": 1.2,
+        "drift_window": 5,
+        "minimum_baseline_samples": 3,
+        "prominent_ratio": 2.0,
+        "rolling_window": 10,
+        "warning_ratio": 1.5
+      },
+      "path": "godot/tests/support/ci_execution_policy.json",
+      "policy_id": "github-hosted-complete-execution-v1",
+      "scale": 1.0,
+      "schema_version": 1,
+      "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+      "watchdogs": {
+        "aggregate_headroom_seconds": 600.0,
+        "complex_fixture_seconds": 3600.0,
+        "dependency_prepare_seconds": 1200.0,
+        "diagnostic_capture_seconds": 30.0,
+        "godot_import_seconds": 1200.0,
+        "godot_job_minutes": 360.0,
+        "godot_metadata_seconds": 900.0,
+        "godot_setup_seconds": 4200.0,
+        "graphical_case_seconds": 1200.0,
+        "hosted_job_minutes": 180.0,
+        "main_ack_seconds": 600.0,
+        "native_case_seconds": 3600.0,
+        "native_compile_seconds": 3600.0,
+        "native_suite_seconds": 7200.0,
+        "operation_seconds": 300.0,
+        "ordinary_case_seconds": 1200.0,
+        "terminate_grace_seconds": 10.0
+      }
+    },
+    "historical_driver_available": false,
+    "historical_driver_byte_equivalence": false,
+    "historical_registration_sha256": "694c20fdedad7683856c534b3c64ff5c68603a0d03edb427635499381faf04fa",
+    "history_warmup": {
+      "callback_entries": 512,
+      "limit_seconds": 300,
+      "minimum_seconds": 60,
+      "owner_entries": 96
+    },
+    "maximum_records": 128,
+    "original_contract_inputs_sha256": {
+      "godot/scripts/workbench_setup.gd": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+      "godot/tests/measure_workbench_netgraph.gd": "6c444b7462f4a4417930d593fd1cdb683979f7a8601c9964bd6bc8c23c1bed8b",
+      "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+      "tools/wb_ergonomics/common.py": "026b0bcf938320fc62230984486627e2339ee06a37494c2321d559d6949853cd",
+      "tools/wb_ergonomics/setup_engine.py": "05f951bc86a24de415e285cfdb7af21f61bc2eae31fe43cb22aae7f09c8b3eeb"
+    },
+    "phases": [
+      {
+        "mode": "laboratory",
+        "seconds": 720
+      },
+      {
+        "mode": "off",
+        "seconds": 120
+      },
+      {
+        "mode": "compact",
+        "seconds": 360
+      }
+    ],
+    "process_watchdog_seconds": 3940.0,
+    "production_admission": false,
+    "reader_sha256": "f7c808b6106156f547739f03833670f778137e3c52e42217e1fc55aecb45cfa4",
+    "record_interval_seconds": 10,
+    "request": {
+      "disposition": "Draft/HOLD",
+      "historical_driver_byte_equivalence": false,
+      "minimum_memavailable_bytes": 2147483648,
+      "phases": [
+        {
+          "mode": "laboratory",
+          "seconds": 720
+        },
+        {
+          "mode": "off",
+          "seconds": 120
+        },
+        {
+          "mode": "compact",
+          "seconds": 360
+        }
+      ],
+      "run_epoch": 1,
+      "schema": "workbench-production-002-netgraph-continuous-run-v1",
+      "scope": "new-full-1200-second-continuous-actor-workshop"
+    },
+    "runtime": {
+      "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+        "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "bytes": 5633848,
+        "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "unchanged_source_inputs": 115
+      },
+      "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+        "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "bytes": 117275416,
+        "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+        "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "unchanged_source_inputs": 4
+      }
+    },
+    "schema": "workbench-production-002-continuous-registration-v1",
+    "settings": {
+      "actors": 6,
+      "blueprint": false,
+      "bodies": 24,
+      "camera_mode": 2,
+      "extent": [
+        1024,
+        512
+      ],
+      "frame_cap": 60,
+      "material_target_hz": 60,
+      "native_pixel_target_hz": 60,
+      "native_sample_wake": true,
+      "native_workers_requested": 2,
+      "physics_ticks_per_second": 60,
+      "rapier_waits_for_native_sample": true,
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "setup_sha256": "18314645b21ec2e990cd5117bdc06ae779093a1f5c08e39818dda490ab654c3e",
+    "source": {
+      "source_commit": "8855a059a47f44a8f74b2721f06e65240b4dd6fa",
+      "source_tree": "6c8f1ae7e1bd099cdc55bc5d3f65cd31663dcbca"
+    },
+    "source_inputs_sha256": "b33b3a97d9e7e57ee51e4608dbd17655605b0b8490805410b6e091da212ded16"
+  },
+  "copied_input_count": 1491,
+  "engine": {
+    "archive": "/home/runner/work/_temp/netgraph-continuous/pinned-engine/Godot_v4.7-stable_linux.x86_64.zip",
+    "archive_algorithm": "sha256",
+    "archive_digest": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+    "engine": "/home/runner/work/_temp/netgraph-continuous/pinned-engine/engine/Godot_v4.7-stable_linux.x86_64",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "platform": "linux",
+    "retained_runtime": {
+      "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+        "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "bytes": 5633848,
+        "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "unchanged_source_inputs": 115
+      },
+      "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+        "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "bytes": 117275416,
+        "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+        "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "unchanged_source_inputs": 4
+      }
+    },
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "wrapper": "/home/runner/work/_temp/netgraph-continuous/pinned-engine/engine/Godot_v4.7-stable_linux.x86_64"
+  },
+  "platform": "Linux",
+  "display": "X11",
+  "renderer": "opengl3",
+  "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "process": {
+    "argv": [
+      "/home/runner/work/_temp/netgraph-continuous/pinned-engine/engine/Godot_v4.7-stable_linux.x86_64",
+      "--path",
+      "/home/runner/work/_temp/netgraph-continuous/Continuous Actor Workshop Source/godot",
+      "--render-thread",
+      "safe",
+      "--audio-driver",
+      "Dummy",
+      "--rendering-method",
+      "gl_compatibility",
+      "--rendering-driver",
+      "opengl3",
+      "--max-fps",
+      "60",
+      "--script",
+      "res://tests/observe_workbench_netgraph_continuous.gd",
+      "--",
+      "--wb-evidence=/home/runner/work/_temp/netgraph-continuous/engine-evidence"
+    ],
+    "exit_code": 0,
+    "log_sha256": "107bc3bd8f06f3eb73245a907c1ed3cc012262dd2eecec9352fb187ff3f7f640",
+    "pid": 2907,
+    "seconds": 1282.018642504,
+    "timed_out": false
+  },
+  "external_process_memory": {
+    "interval_seconds": 0.5,
+    "max_bytes": 1206681600,
+    "scope": "external process resident/working-set bytes; includes engine, native and graphics allocations; not native heap"
+  },
+  "external_memory_sample_count": 2563,
+  "independent_replay": {
+    "schema": "workbench-production-002-continuous-independent-local-replay-v1",
+    "source_commit": "8855a059a47f44a8f74b2721f06e65240b4dd6fa",
+    "source_tree": "6c8f1ae7e1bd099cdc55bc5d3f65cd31663dcbca",
+    "archive_sha256": "ff13338b992f046b64550cd183e580ce2d7e626caa9c2e71420f2a3e4067a814",
+    "archive_bytes": 553321,
+    "artifact_id": 15677222984,
+    "original_run_id": 47015075067,
+    "original_files": {
+      "netgraph-continuous/engine-acquisition.log": {
+        "bytes": 1873,
+        "sha256": "64d81c8687245700b09cbbe7b7b9031832e8a191224c3538f7d8ce452adde3e7"
+      },
+      "netgraph-continuous/engine-evidence/compact-complete.png": {
+        "bytes": 135223,
+        "sha256": "7fce90709d144487bae339fe1512578e1121f7ae5ad3676e1c480e4f8aeb1672"
+      },
+      "netgraph-continuous/engine-evidence/continuous.json": {
+        "bytes": 839401,
+        "sha256": "3445d1ff5920002e95e158174b56594f67cf05d420b7207d7dd670144c8b3115"
+      },
+      "netgraph-continuous/engine-evidence/laboratory-start.png": {
+        "bytes": 151593,
+        "sha256": "250b77bdf7adfe21d5c08abbfff9fadec2272f829366648be5736b62950b412f"
+      },
+      "netgraph-continuous/engine-evidence/observations.jsonl": {
+        "bytes": 487264,
+        "sha256": "994d496a319f4ba32530a6826f48b6fa07d88ffac701b6a966b464b3cf5be8dd"
+      },
+      "netgraph-continuous/engine-evidence/process.log": {
+        "bytes": 603,
+        "sha256": "107bc3bd8f06f3eb73245a907c1ed3cc012262dd2eecec9352fb187ff3f7f640"
+      },
+      "netgraph-continuous/memory-precondition.json": {
+        "bytes": 374,
+        "sha256": "c7db7b7f9fa15ab9b79fa0a879796618b63cbe2c6443126e0eb60276b56e8166"
+      },
+      "netgraph-continuous/pinned-engine/ENGINE.json": {
+        "bytes": 1592,
+        "sha256": "401978cbe659e4252aa6ef2f478496be412f250337f0e36a72b8353a7b843a77"
+      },
+      "netgraph-continuous/receipt.json": {
+        "bytes": 381420,
+        "sha256": "a787ba72128e6809a8a5e2697590837fc61e542c7f273ed3755585225455683a"
+      },
+      "netgraph-continuous/registration.json": {
+        "bytes": 252669,
+        "sha256": "01cecf615a8a0857fb61a781aebc15fc8957326ad643be0ac28d981d1765be1c"
+      },
+      "netgraph-continuous/summary.json": {
+        "bytes": 994,
+        "sha256": "679cd4f52cfc7c0e977a627c41d69d268a3fdc01598278ce9ab3982dc239baac"
+      },
+      "netgraph-continuous-acquisition/lfs-pull-1.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "netgraph-continuous-acquisition/lfs-setup.log": {
+        "bytes": 40,
+        "sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875"
+      },
+      "netgraph-continuous-acquisition/receipt.json": {
+        "bytes": 2477,
+        "sha256": "92c7395e92c23e8652362d3b8439aa0f20cd082f224405eb8505dae7507f4640"
+      }
+    },
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/home/agent/cybersand-netgraph-audit/tools/wb_ergonomics/continuous.py",
+      "verify",
+      "/home/agent/workbench-netgraph-evidence/continuous-47015075067/Independent Original Continuous Evidence/netgraph-continuous",
+      "--expected-source",
+      "8855a059a47f44a8f74b2721f06e65240b4dd6fa"
+    ],
+    "exit_code": 0,
+    "timeout_seconds": 300,
+    "reader_sha256": "f7c808b6106156f547739f03833670f778137e3c52e42217e1fc55aecb45cfa4",
+    "stdout_sha256": "983c05c038faa13828d6b2ebfc201a6abd63c437c543225a5e25faf02c4bcb9b",
+    "untouched_summary_replayed": true,
+    "original_inventory_unchanged": true,
+    "engine_executed_during_replay": false,
+    "replayed_summary": {
+      "phases": [
+        {
+          "mode": "laboratory",
+          "elapsed_seconds": 720.04866,
+          "native_ticks": 8045,
+          "mechanical_steps": 8223,
+          "records": 73,
+          "callbacks": 7875
+        },
+        {
+          "mode": "off",
+          "elapsed_seconds": 120.082456,
+          "native_ticks": 1340,
+          "mechanical_steps": 1374,
+          "records": 13,
+          "callbacks": 1308
+        },
+        {
+          "mode": "compact",
+          "elapsed_seconds": 360.064041,
+          "native_ticks": 4149,
+          "mechanical_steps": 4270,
+          "records": 37,
+          "callbacks": 4084
+        }
+      ],
+      "timed_seconds": 1200.195157,
+      "production_admission": false,
+      "matched_performance_comparison": false,
+      "status": "complete_continuous_scope",
+      "source": {
+        "source_commit": "8855a059a47f44a8f74b2721f06e65240b4dd6fa",
+        "source_tree": "6c8f1ae7e1bd099cdc55bc5d3f65cd31663dcbca"
+      },
+      "registration_sha256": "01cecf615a8a0857fb61a781aebc15fc8957326ad643be0ac28d981d1765be1c",
+      "historical_driver_byte_equivalence": false
+    }
+  },
+  "independent_replay_receipt_sha256": "62b17ed27165d9d74067eaee2b0d19f0812cda985012cfd61c7a151f31d16097",
+  "original_registration_sha256": "01cecf615a8a0857fb61a781aebc15fc8957326ad643be0ac28d981d1765be1c",
+  "original_receipt_sha256": "a787ba72128e6809a8a5e2697590837fc61e542c7f273ed3755585225455683a",
+  "original_summary_sha256": "679cd4f52cfc7c0e977a627c41d69d268a3fdc01598278ce9ab3982dc239baac",
+  "local_replay_environment_note": "Initial invocation preceded sparse checkout materialization and could not open its Python reader. No application or reader ran in that preparation attempt. After materialization, the unchanged committed reader completed; missing partial-clone Git blobs were hydrated without changing source or originals.",
+  "disposition": {
+    "continuous_scope": "ACCEPTABLE WITH EXPLICIT LIMITATIONS \u2014 full registered contemporary continuous use completed and independently replayed",
+    "optional_netgraph": "HOLD \u2014 PERFORMANCE QUALIFICATION",
+    "production_admission": false,
+    "matched_comparison": false,
+    "physical_owner_acceptance": false,
+    "historical_driver_byte_equivalence": false,
+    "ordinary_workbench_contains_this_diagnostic_source": false
+  },
+  "remaining_performance_limits": [
+    "Windows Laboratory actor p50 interval crosses the original 5% primary target",
+    "Windows Laboratory ordinary p95 deterioration retained",
+    "Prior original #849 and #796 adverse results remain preserved",
+    "This Linux software-rendered serial phase sequence is not an Off/enabled randomized matched comparison"
+  ]
+}

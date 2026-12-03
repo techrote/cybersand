@@ -204,7 +204,7 @@ measurements and setup failures are separately recorded, never pooled or
 substituted for the pinned result. This correction cannot resolve the separate
 hundreds-of-milliseconds drawing observations by itself.
 
-## Continuous use and remaining admission gates
+## Historical continuous preflight and remaining admission gates
 
 The original 20-minute protocol remains Laboratory 720 seconds, Off 120 seconds
 and Compact 360 seconds on the real actor workshop, with full required histories,
@@ -222,13 +222,14 @@ as setup failures, separately from the later pinned control pass. The import's
 termination cause is not established by its exit code alone.
 
 Before any optional diagnostic admission, retain the independent ordinary
-Workbench and obtain source-matched Linux/Windows application campaigns using
-the unchanged original requirements. Outstanding work includes Windows Micro
-input preparation, the incomplete Laboratory actor population, the exceeded
-Compact/Expanded budgets, adverse tails, a controlled current-main/#873/#796/#849
-comparison, full callback-ring saturation where required, interaction-heavy
-and workspace performance, the actual 20-minute protocol, and owner physical
-Windows/NVIDIA evaluation. No diagnostic default should be activated meanwhile.
+Workbench and preserve the unchanged original requirements. The subsequent
+Windows Micro/Laboratory populations and full contemporary continuous campaign
+are recorded separately below; those completed executions do not erase this
+earlier preflight refusal. Remaining gates include exceeded Compact/Expanded
+budgets, adverse tails and inconclusive matched intervals, a controlled
+current-main/#873/#796/#849 comparison, full callback-ring saturation where
+required, interaction-heavy/workspace performance and physical Windows/NVIDIA
+owner evaluation. No diagnostic default should be activated meanwhile.
 
 The local documentation, repository, historical M11 and both retrieval checks
 reported absent inputs in the intentionally sparse checkout. M11 stopped at
@@ -257,3 +258,24 @@ The frozen optional source `2ea6f12fd5fd6b80a9a3a36192e53ddaedcc09c7` completed 
 **The optional candidate remains HOLD — PERFORMANCE QUALIFICATION.** Laboratory actor p50 overhead is +2.728% median with a descriptive interval [−0.452%, +7.324%], crossing the 5% target. Ordinary Laboratory p95 overhead is +43.650% median with all four pairs adverse; ordinary Micro p95 median is +29.615%. The corresponding p99 and all adverse actor pairs remain in the full report. Required owner histories are full, while actor callback rings are not saturated. Historical Compact/Expanded failures, broader interaction populations and physical owner acceptance remain separate unresolved gates. No causal predecessor speedup is inferred.
 
 See [complete source-bound Windows successor report](netgraph-windows-successor-qualification.md) and [original measurements, custody and all per-arm metrics](netgraph-windows-successor-qualification.json). This distinct 34-arm population is never pooled into the original #849 154-arm recovery or the historical #796 population. The ordinary Workbench adopts this audit only, with diagnostic application code excluded.
+
+## Completed contemporary continuous-use campaign
+
+The exact optional source `8855a059a47f44a8f74b2721f06e65240b4dd6fa`
+completed all 1,200 registered seconds in [run 47015075067](https://github.com/techrote/cybersand/actions/runs/47015075067).
+The original fourteen-file archive was independently downloaded and hashed;
+the unchanged committed reader reproduced its untouched summary and preserved
+every original file. Actual timed duration was 1,200.195157 seconds: Laboratory
+720.048660, Off 120.082456 and Compact 360.064041. All 521 checks and 123 scheduled
+observations completed, with native/mechanical progression at every observation,
+full enabled endpoint histories, zero Off observer work and normal teardown.
+
+The single pre-copy memory reading was 15,345,065,984 bytes against the unchanged
+2,147,483,648-byte threshold; real full-history warmup was 60.008589 seconds.
+See [continuous qualification and limits](netgraph-continuous-qualification.md)
+and [original source/receipt/inventory bindings](netgraph-continuous-qualification.json).
+This newly registered driver does not claim byte equivalence to the unavailable
+historical driver. Hosted software-rendered continuous execution is not a matched
+performance campaign or physical owner acceptance. **Optional NetGraph remains
+HOLD — PERFORMANCE QUALIFICATION**, with all adverse Windows tails, the
+Laboratory actor 5% interval crossing and older failures retained.
