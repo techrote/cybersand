@@ -1,0 +1,26 @@
+{
+  "actual_consumer_or_observer_artifact_verdict": "not-yet-reviewed-by-this-static-peer-check",
+  "blockers_found": [],
+  "frozen_helpers_sha256": {
+    "tools/megaflora_performance/atlas.py": "6ddb3d9c3672373c53dfd3357a6778c62db16e651349e105162d0e22960dced2",
+    "tools/megaflora_performance/compare.py": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373",
+    "tools/megaflora_performance/delivery_contract.py": "8903358d8e7514c0ed90be4700b3fbf14502d42cea293268bf7e0e50977f0df0",
+    "tools/megaflora_performance/review.py": "fbf2180596ca610ef4b1072422e3d85512e6b408ffaf5e0d47efb9fa6573af6a",
+    "tools/megaflora_performance/timing.py": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566"
+  },
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "new_application_processes": 0,
+  "new_native_processes": 0,
+  "reader_sha256": "d5e03a73e7fdbc997da2686d4400cfc58a973d7232b299a06634a9ed40efa8da",
+  "review_scope": [
+    "Actual hosted ZIP metadata, archive size/digest and complete regular-member hashing precede interpretation.",
+    "Three exact shipped bundle members are matched to fixed raw hashes and the original engineering manifest; unchanged validator binds /MT MSVC builds, exact native inventory, source trees and original apparatus.",
+    "Consumer receipt must be exact-source passed, original archive-bound and naturally completed; the native parent launcher retains its7800-second bound and unrelated output path.",
+    "The unchanged original reducer validates all raw compressed inventories, phase/census/work definitions, native child arguments and ABBA ordering. Extra reader checks require all12 natural1800-second child processes, original600-native-second bounds and contiguous294912 tick rows.",
+    "Full quick population is three original512-square workloads at one worker. The reader does not transfer its timing to largest forest, early-cut, ordinary AMD tail, live persistence or physical owner acceptance.",
+    "A failure before all checks leaves no successful output receipt; original artifacts are only read, and no native executable is launched."
+  ],
+  "runtime_publication_authorized": false,
+  "schema": "cybersand.material-closure.shipped-native-reader-peer-review.v1",
+  "status": "static-review-passed"
+}
