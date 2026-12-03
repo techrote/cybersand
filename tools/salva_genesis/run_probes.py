@@ -98,6 +98,20 @@ def main():
             report["cases"].append({"name": name, "status": "PASS" if passed else "FAIL",
                                     "exit": code, "wall_seconds": elapsed, "receipt": rec, "errors": errors})
             print(name, report["cases"][-1]["status"], flush=True)
+        if not args.graphical:
+            code, log, elapsed = run(base + ["--headless", "res://experimental/salva_flow/hybrid_probe.tscn"],
+                                     out / "hybrid-frozen-exchange.log", 180)
+            marker = "SALVA_HYBRID_RESULT "
+            receipts = [json.loads(line[len(marker):]) for line in log.splitlines() if line.startswith(marker)]
+            rec = receipts[0] if len(receipts) == 1 else {}
+            errors = [line for line in log.splitlines() if re.search(r"(^ERROR:|SCRIPT ERROR:|Parse Error)", line)]
+            passed = (code == 0 and len(receipts) == 1 and rec.get("status") == "PASS"
+                      and rec.get("transfers") == 6 and rec.get("refusal_checks") == 3
+                      and rec.get("native_final") == rec.get("baseline") and rec.get("escrow_final") == 0
+                      and rec.get("particle_count_final") == 0 and not errors)
+            report["cases"].append({"name": "hybrid-frozen-exchange", "status": "PASS" if passed else "FAIL",
+                                    "exit": code, "wall_seconds": elapsed, "receipt": rec, "errors": errors})
+            print("hybrid-frozen-exchange", report["cases"][-1]["status"], flush=True)
         if all(case["status"] == "PASS" for case in report["cases"]) and report["cases"]:
             report["status"] = "PASS"
     except Exception:
