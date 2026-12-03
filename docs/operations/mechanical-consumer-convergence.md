@@ -200,6 +200,35 @@ authored mass/COM/inertia remain exact, and both platforms meet the existing
 landing/contact predicates. This does not establish platform-independent flight
 trajectories; the original differences remain qualification evidence.
 
+The second complete candidate, `321bb67ccd`, again passed all 81 application
+cases on Linux and Windows, including the new 2,072-check chemistry suite and
+its continuous same-World gravity, corrosion, separation, wake and return
+sequence. Its documentation and protected-material compatibility gate also
+passed. The Windows job still failed one of sixteen process-memory tests: the
+miniature fixture never exposed its identity receipt, and its original child
+diagnostics were lost. All 275 actual Windows interval, numerical and control
+processes separately authenticated the real engine child and retained positive
+memory samples. The [second correction register](../audits/rapier-mechanical-consumer-convergence-005/candidate-002-corrections.json)
+keeps that failed gate distinct from the actual sampler results. The revised
+fixture uses the exercised command-line transport and retains diagnostics before
+assertions. Evaluator assembly now explicitly requires the memory gate to pass.
+
+Independent image inspection also found that the original Windows material
+smoke wrapper produced 1028-by-578 captures despite its command-line resolution.
+The successor explicitly sets its actual root viewport to 1920-by-1080, as the
+vehicle wrapper already does. This changes the capture viewport, not image
+pixels after rendering or the ordinary renderer default. Fresh Windows images
+and the unchanged independent size/integrity checks remain required.
+
+A [focused native glider latency baseline](../audits/mechanical-consumer-convergence-005/vehicle-glider-latency-001.md)
+retains a separate adverse consumer measurement on source `321bb67ccd`: one
+native worker, four segments and the original 600-turn damage/landing sequence
+produced 19.955 ms median, 60.500 ms p95 and 163.793 ms worst public-turn latency
+on the shared Linux executor. The physical trace and exact 269 remaining Wood
+cells passed. This neither measures graphical FPS nor predicts the owner's
+machine, and it prevents the generic-body matrix from being presented as a
+demonstration of interactive destructible-aircraft performance.
+
 ## Owner experience
 
 The Physics Workshop links to Vehicle mechanics and Destructible matter plus
