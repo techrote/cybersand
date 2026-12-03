@@ -126,6 +126,11 @@ jobs:
         run: |
           python tools/mainline_convergence/verify_windows_results.py --directory build/mainline-windows-performance --source-sha "$env:GITHUB_SHA"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Measure native worker scaling and execution host
+        shell: pwsh
+        run: |
+          python tools/mainline_convergence/native_worker_scaling.py --controls build/mainline-windows-controls --identity build/mainline-windows-performance/identity.json --source-sha "$env:GITHUB_SHA" --out build/mainline-windows-performance/worker-scaling.jsonl
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
