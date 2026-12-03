@@ -10,5 +10,17 @@
       "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15700096071",
       "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15698704683"
     ]
+  },
+  {
+    "id": "independent-desktop-application-byte-review",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed",
+    "reason": "Both actual final-source Linux and Windows application producer chains completed. This independent observer downloaded and rehashed all six original build/current/legacy ZIPs and all 1,055 members, then ran the unchanged frozen 581865 validators for identical 128 native and 2,926 execution inputs, all 23 scenes, complete 198-slot presentation, exact 40 current/26 extended/20 original graphical frames per platform, mature rest/cutting/live editing and authored reopening. All original import/application natural-exit receipts passed under unchanged watchdogs. The six original ZIPs are retained in lossless ordered parts with full provider custody and part/archive inventories. These byte reviews do not establish the separately required delivered-archive consumer passes, LFS publication or physical owner acceptance.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/desktop-producer-cross-review.json",
+      "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15706041043",
+      "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15709856133"
+    ]
   }
 ]

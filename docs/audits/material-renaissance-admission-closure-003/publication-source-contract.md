@@ -20,12 +20,16 @@ the surrounding publisher.
 
 ## Narrow integration
 
-The existing `publication-source-identity-successor.patch` is applied to the
-actual frozen principal source. Its helper is AST-identical to the reviewed
-standalone helper. Removing that added function and substituting back the one
-original raw-versus-canonical predicate reproduces the complete original module
-AST. The existing legacy botanical, runtime-copy, native-comparison, launcher,
-actual-application, post-execution archive and source-lease checks remain intact.
+The existing `publication-source-identity-successor.patch` was applied to the
+actual frozen predecessor source. At that narrow integration checkpoint, its
+helper was AST-identical to the reviewed standalone helper; removing the added
+function and restoring the original raw-versus-canonical predicate reproduced
+the complete predecessor module AST. That comparison is retained in the local
+integration controls. The final principal successor additionally includes the
+commander's documentation and prepublication checks; the historical AST witness
+does not claim that the entire final publisher is unchanged. The legacy
+botanical, runtime-copy, native-comparison, launcher, actual-application,
+post-execution archive and source-lease checks remain intact.
 
 `verify_independent` first invokes the existing complete raw archive validator.
 The added helper then requires each candidate execution input to identify one
@@ -45,8 +49,8 @@ DLL/toolchain bytes, invokes the full consumer validator, and then rechecks the
 original archive, execution receipt and source. It writes a separate review
 receipt; it stages no runtime and grants no admission waiver.
 
-The principal workflow should invoke this route after independent package
-execution and retain its output as a required consumer step:
+The frozen principal workflow invokes this route after independent package
+execution and retains its output as a required consumer step:
 
 ```text
 python -B tools/material_convergence/delivery_review.py --source-sha SOURCE --archive downloaded/CyberSand-Megaflora-Performance-001-Windows.zip --archive-sha256 PRODUCER_SHA256 --evidence evidence/independent-windows --output evidence/publication-consumer-review.json
@@ -87,9 +91,40 @@ required. It also requires all seven original botanical matched families and
 the original execution gates. The 22-job execution register alone does not
 include documentation; an omitted optional finding cannot enforce that
 requirement. The principal closure adds the documentation/prepublication join
-separately and preserves the complete 45-requirement historical record.
+separately and preserves the complete 45-requirement historical record. The
+exact-source documentation gate at `58186571629d0eba0cd9616b14b04b60921c77a5`
+has actually passed in primary run `47066389080`, attempt 1; its independent
+byte reread is in `documentation-correction.md`. A successful source-docs gate
+does not establish a successful runtime publication transaction.
+
+After staging qualified runtime bytes, the publisher makes its four-path local
+commit, validates those actual committed pointers with the existing repository
+checker and all four documentation checks, then performs the first guarded
+remote push. The exact parent and branch source lease remain required. A later
+fresh checkout still independently materializes and checks the published
+pointers. This ordering avoids pretending that preexisting HEAD pointers
+already describe newly staged bytes.
 
 The final LFS-publication record is an outcome, so it cannot be a prerequisite
 to its own transaction. This distinction does not waive a scientific,
 documentation, source, execution or provenance prerequisite. Draft/HOLD and
 physical-owner acceptance remain separate.
+
+## Separate AMD evidence consumption limit
+
+The frozen `verify_matched` joins exactly seven selected main-run family reports
+and requires an eligible AMD one-worker forest or rested-cut mature-rest profile
+inside that population. The final primary run's seven actual families are all
+on Intel Xeon 6975P-C. The separately registered AMD renewal
+`a82aee095d4ed79167e7469ddce22b6a349d2725`, run `47075696474`, attempt 1,
+actually qualifies native source `58186571629d0eba0cd9616b14b04b60921c77a5`
+on EPYC 7763. Its original 16-process population and both actual executable
+identities have independent byte reviews. It is not automatically included in
+the frozen seven-artifact staging selection.
+
+This static future-consumption limit does not negate the executed AMD result,
+change the existing gate or describe an observed publisher failure. It is
+separate from current original-cost, ordinary-tail and largest-control blockers.
+A later publication requires an explicit, source-bound evidence join preserving
+all original families and requirements. `runtime-publication.json` records the
+actual selection, review identity and pending/current publisher scope separately.
