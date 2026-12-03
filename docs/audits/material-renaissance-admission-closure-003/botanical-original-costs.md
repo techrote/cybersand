@@ -99,3 +99,67 @@ The complete scientific interpretation, new independent observation and
 separately registered successor proposal are in
 [early-cut-scientific-adjudication.md](early-cut-scientific-adjudication.md).
 The original two failed processes and mandatory record remain preserved.
+
+## Fresh frozen-source renewal on AMD EPYC 7763
+
+Final source `58186571629d0eba0cd9616b14b04b60921c77a5` executed the complete
+unchanged original campaign in [run 47066389080](https://github.com/techrote/cybersand/actions/runs/47066389080),
+artifact [15702412719](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15702412719).
+This is fresh execution on AMD EPYC 7763, GCC 13.3.0, Linux and four available
+logical/affinity CPUs. The original 600-native-second and 1,200-second process
+bounds remain unchanged. The original requirement remains **FAILED**.
+
+An independent reader authenticated the actual 14,638,771-byte ZIP, SHA-256
+`9f7f93e340fe694dfa7752dfbe2506d3b0826feca3d319c53a0eca16abff3965`, all 431
+raw members, all 47 process logs, all 96 retained Megaflora I source inputs and
+the actual predecessor executable. It checked the final candidate's complete
+98-input build receipt against Git, the original apparatus and equal compiler
+flags. It reproduced all 40 completed original reductions from complete raw
+tick ledgers using the unchanged final-source reducer. The candidate benchmark
+executable's bytes are not inside this particular artifact; its exact identity
+`3c3559517b7ffcc067593f3f239c674d1936b2cd36da3508fde5ed3a55d9da86` is bound
+by the producer's original build/execution receipt. The fresh independent
+literal/scientific populations retain and verify their own actual binaries.
+
+All 18 required extent/family workloads complete:
+
+| Final-source one-worker case | Ticks | Native seconds | Botanical cells | Rest ticks |
+|---|---:|---:|---:|---:|
+| Monument 512×512 | 32,768 | 15.822041788 | 23,841 | 22,681 |
+| Forest 512×512 | 32,768 | 28.192236859 | 47,847 | 23,763 |
+| Fungi 512×512 | 8,192 | 0.878769180 | 8,323 | 6,523 |
+| Monument 1024×512 | 32,768 | 14.617919067 | 23,793 | 22,816 |
+| Forest 1024×512 | 32,768 | 56.546457356 | 92,609 | 23,763 |
+| Fungi 1024×512 | 8,192 | 3.490191557 | 35,069 | 5,954 |
+| Monument 1024×1024 | 32,768 | 39.689725638 | 46,519 | 14,341 |
+| Forest 1024×1024 | 32,768 | 78.972254991 | 120,014 | 14,372 |
+| Fungi 1024×1024 | 8,192 | 4.479877691 | 38,087 | 5,163 |
+| Monument 2048×1024 | 32,768 | 35.251690287 | 41,737 | 16,736 |
+| Forest 2048×1024 | 32,768 | 151.370174305 | 230,498 | 12,457 |
+| Fungi 2048×1024 | 8,192 | 7.354331357 | 68,227 | 5,163 |
+| Monument 4096×1024 | 32,768 | 24.517186243 | 33,047 | 20,011 |
+| Forest 4096×1024 | 32,768 | 291.764364137 | 431,539 | 11,522 |
+| Fungi 4096×1024 | 8,192 | 14.228795846 | 138,764 | 5,013 |
+| Monument 8192×1024 | 32,768 | 57.751708083 | 57,866 | 8,801 |
+| Forest 8192×1024 | 32,768 | 549.076617470 | 812,661 | 11,522 |
+| Fungi 8192×1024 | 8,192 | 31.282652226 | 274,880 | 4,942 |
+
+The complete largest candidate forest also finishes in 290.629187023 seconds
+at two workers and 249.411052086 at four workers. The original three worker
+parity groups and the distinct later rested-cut wake-observer comparison pass.
+Their original content hashes and biological observations agree. These
+candidate-only observations do not establish an original matched full-window
+ratio against computational control `867b31f`.
+
+The only two unsuccessful native processes are the unchanged early-cut
+candidate at one and four workers. Both stop after exactly 8,191 ticks with
+16 active blocks and 61 moved cells, before any cut. Their original assertion
+remains `rested cut fixture has not reached sleep`; all raw failure logs and
+partial ledgers are preserved. The rest-based successor remains separately
+proposed for owner adjudication.
+
+Complete raw member identities, the executable independent reader and every
+original reduction are under [`science/final-source/`](science/final-source/README.md).
+Four verified XZ parts retain the unchanged original ZIP, total 13,444,216
+bytes. The historical campaign and its separate source attribution remain
+intact above.
