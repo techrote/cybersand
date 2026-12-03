@@ -99,6 +99,67 @@
     "status": "incomplete"
   },
   "fresh_pointer_checkout_clean": true,
+  "future_publication_evidence_consumption": {
+    "actual_amd_renewal": {
+      "artifact_id": 15705426562,
+      "automatically_included_in_frozen_seven_artifact_staging_selection": false,
+      "c_peer_byte_review": "independent-delivery-review/final-581865/amd-mature-peer-review.json",
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "evidence": "performance/amd-mature-rest/summary.json",
+      "independent_qualification_status": "passed",
+      "native_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "observer_source": "a82aee095d4ed79167e7469ddce22b6a349d2725",
+      "run_attempt": 1,
+      "run_id": 47075696474
+    },
+    "actual_main_run_matched_hardware": [
+      {
+        "artifact_id": 15703596233,
+        "artifact_name": "megaflora-performance-001-matched-botanical-forest-2048x1024-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C"
+      },
+      {
+        "artifact_id": 15699933889,
+        "artifact_name": "megaflora-performance-001-matched-botanical-forest-512x512-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C"
+      },
+      {
+        "artifact_id": 15707154768,
+        "artifact_name": "megaflora-performance-001-matched-botanical-forest-8192x1024-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C"
+      },
+      {
+        "artifact_id": 15698214906,
+        "artifact_name": "megaflora-performance-001-matched-botanical-fungal-512x512-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C"
+      },
+      {
+        "artifact_id": 15700376564,
+        "artifact_name": "megaflora-performance-001-matched-botanical-fungal-8192x1024-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C"
+      },
+      {
+        "artifact_id": 15700915452,
+        "artifact_name": "megaflora-performance-001-matched-botanical-monument-512x512-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C"
+      },
+      {
+        "artifact_id": 15701135983,
+        "artifact_name": "megaflora-performance-001-matched-botanical-rested-cut-recovery-2048x1024-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C"
+      }
+    ],
+    "current_selection": "Exactly seven main-run matched-family report.json artifacts. The frozen verifier requires all seven complete families and at least one eligible AMD one-worker forest or rested-cut mature-rest profile among that selected population.",
+    "frozen_verifier": "tools/material_convergence/publication.py::verify_matched/mature_rest_screen",
+    "frozen_workflow": ".github/workflows/megaflora-performance-001.yml",
+    "hosted_publisher_executed_for_this_assessment": false,
+    "kind": "static-frozen-code-and-actual-performance-review-assessment",
+    "limitation": "The successful separate AMD renewal establishes actual final-native-source mature-rest coverage, but the frozen staging selection does not automatically consume it. This is a future evidence-join constraint, separate from the actual original-cost, ordinary-tail and incomplete-control blockers and separate from the eventual hosted publisher conclusion.",
+    "performance_review": "performance/final-source-581865/summary.json",
+    "performance_review_sha256": "baf1467fd057ee7f7c5a0d2454c99e2ab534b46d0e6679079894439f070658a7",
+    "required_followup": "Before a later publication can succeed, explicitly qualify the selected evidence population and its guarded consumption without dropping any original family, historical failure, source binding or AMD requirement. Preserve the frozen source and gate during this campaign.",
+    "workflow_sha256": "264bd5ac816f44cedb3cdefcb0d574a00866758cc34402200ca94b03aa0c0365"
+  },
   "guarded_publisher": {
     "conclusion": null,
     "job_id": null,

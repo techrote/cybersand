@@ -109,3 +109,22 @@ The final LFS-publication record is an outcome, so it cannot be a prerequisite
 to its own transaction. This distinction does not waive a scientific,
 documentation, source, execution or provenance prerequisite. Draft/HOLD and
 physical-owner acceptance remain separate.
+
+## Separate AMD evidence consumption limit
+
+The frozen `verify_matched` joins exactly seven selected main-run family reports
+and requires an eligible AMD one-worker forest or rested-cut mature-rest profile
+inside that population. The final primary run's seven actual families are all
+on Intel Xeon 6975P-C. The separately registered AMD renewal
+`a82aee095d4ed79167e7469ddce22b6a349d2725`, run `47075696474`, attempt 1,
+actually qualifies native source `58186571629d0eba0cd9616b14b04b60921c77a5`
+on EPYC 7763. Its original 16-process population and both actual executable
+identities have independent byte reviews. It is not automatically included in
+the frozen seven-artifact staging selection.
+
+This static future-consumption limit does not negate the executed AMD result,
+change the existing gate or describe an observed publisher failure. It is
+separate from current original-cost, ordinary-tail and largest-control blockers.
+A later publication requires an explicit, source-bound evidence join preserving
+all original families and requirements. `runtime-publication.json` records the
+actual selection, review identity and pending/current publisher scope separately.
