@@ -1,4 +1,4 @@
-name: Mainline frozen MSVC x64 diagnostic recovery
+name: Mainline MSVC fixture ownership recovery
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
       - '.github/workflows/mainline-convergence-msvc-recovery.yml'
       - 'tools/mainline_convergence/msvc_recovery.py'
       - '.github/mainline-msvc-recovery-request.json'
+      - 'native/tests/test_pressure_setup_capacity.cpp'
 
 permissions:
   contents: read
@@ -24,30 +25,35 @@ jobs:
     if: github.repository == 'techrote/cybersand'
     runs-on: windows-2022
     timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {architecture: [x64, x86]}
     steps:
       - name: Check out the separate diagnostic driver
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           path: harness
           persist-credentials: false
-      - name: Check out the unchanged qualified-source candidate
+      - name: Check out the explicitly corrected test source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 20f7486413eae49c62dc81b59a6f006b1daac6d9
+          ref: ${{ github.sha }}
+          fetch-depth: 0
           path: frozen-source
           persist-credentials: false
       - name: Capture signed process exits and complete native evidence
         shell: cmd
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" ${{ matrix.architecture }}
           if not "%errorlevel%"=="0" exit /b %errorlevel%
-          python harness\tools\mainline_convergence\msvc_recovery.py --source frozen-source --evidence evidence
+          python harness\tools\mainline_convergence\msvc_recovery.py --source frozen-source --evidence evidence --architecture ${{ matrix.architecture }}
           exit /b %errorlevel%
       - name: Retain diagnostic receipt, raw process logs and exact executable
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mainline-msvc-diagnostic-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: mainline-msvc-recovery-${{ matrix.architecture }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             evidence/
             frozen-source/build/tests.exe

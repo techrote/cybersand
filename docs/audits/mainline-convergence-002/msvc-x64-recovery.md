@@ -24,3 +24,21 @@ The receipt binds the complete tracked native source input ledger, original batc
 ## Disposition
 
 The original x64 full native qualification is incomplete despite its green job label. This diagnostic does not change the primary source or authorize production admission. A subsequent correction, if required, must name its precise scope and retain this original adverse observation.
+
+## Actual diagnostic result
+
+[Diagnostic run 47010401525](https://github.com/techrote/cybersand/actions/runs/47010401525), driver `e5d09b10bdece186a4d943c277c218902ccbd03c`, reproduced the incomplete execution at unchanged production source 20f. Compilation returned zero. The executable SHA-256 is `d9dee3c03c576e3718e700032ea6c10017909c7413b5ef857f8bdb0d548d3464`; its x64 PE header reserves 1,048,576 stack bytes and commits 4,096. The isolated case 153 and complete invocation both returned `0xC00000FD` (unsigned 3,221,225,725; signed −1,073,741,571). The isolated case produced no pass line; the complete invocation produced 152, then no completion or hash trailer. All 289 native/build inputs were unchanged after execution, and 15 reducer controls passed.
+
+The raw logs and exact executable are retained in artifact 15674323442; archive digest `12df6b01bdf7bd0210eda4bc6def1b15ce4e97b126d8f1e202029d7a4ccc133b`. Source-input-ledger digest: `620fd11d6ab607621e25c6976209a34b90631bf88c59ea0be9512de2d9631955`. Full process log digest: `5529b1030d86f0fa89e7e16397eab16d1504e6aa3862ae705c604de1c55ebe48`.
+
+## Selected fixture correction
+
+The pressure-capacity fixture still held eight native World objects directly on the stack: three expected-refusal construction specimens, the old-format control, the low/high receipt pair, each loop's demo World, and the outer large World. The outer World remains alive while the nested capacity contract runs. These are test-owned objects.
+
+Only those eight objects move to explicit `std::unique_ptr<World>` ownership. Reference aliases preserve all existing method calls, construction order, scopes and destruction order. Assertions, inputs, expected counts, saved bytes, physical hashes and case registration are unchanged. No production source or header changes.
+
+The strict auxiliary retry runs x64 and x86 with the original literal `/Od /Zi` compilation command. It rejects implicit compiler/linker options and verifies that the PE stack reserve remains 1 MiB with 4 KiB initial commit. There is no stack-reserve increase. It permits exactly the reviewed test-file delta under `native/` and verifies the `native/include` and `native/src` Git trees against 20f. The receipt separately identifies the corrected test-source commit and frozen production-source commit. Full qualification requires 197 ordered passes and 43,592 zero-difference hashes after a zero process exit.
+
+The x64 retry also compiles and executes the unchanged actual Win32 worker-poll fixture against its unchanged platform header. Its 2,000 serial joined lifetimes and 12 simultaneous workers must complete, report 6 checks and 0 failures, and show no process-handle growth. Both the test source and Godot platform header are included in the before/after input ledger. The original independently successful actual-Windows polling observations remain retained.
+
+No successful corrected execution is claimed at the time this change is prepared.

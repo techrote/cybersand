@@ -16,6 +16,8 @@ import time
 SOURCE = "20f7486413eae49c62dc81b59a6f006b1daac6d9"
 CASE = "LCB-003 prepared initial pressure gas capacity"
 CASES, HASHES = 197, 43592
+FIXTURE = "native/tests/test_pressure_setup_capacity.cpp"
+POLL_HEADER = "godot/native_extension/worker_poll_wait.hpp"
 
 
 def sha(path):
@@ -103,29 +105,48 @@ def invoke(command, source, logfile, timeout):
     return record, text
 
 
-def pe_identity(path):
+def pe_identity(path, architecture):
     data = path.read_bytes()
     if data[:2] != b"MZ":
         raise ValueError("test executable is not PE")
     pe = struct.unpack_from("<I", data, 0x3c)[0]
     machine = struct.unpack_from("<H", data, pe + 4)[0]
     magic = struct.unpack_from("<H", data, pe + 24)[0]
-    if data[pe:pe+4] != b"PE\0\0" or machine != 0x8664 or magic != 0x20b:
-        raise ValueError("test executable is not x64 PE32+")
-    reserve, commit = struct.unpack_from("<QQ", data, pe + 24 + 72)
+    expected_machine, expected_magic, stack_format = (0x8664, 0x20b, "<QQ") if architecture == "x64" else (0x14c, 0x10b, "<II")
+    if data[pe:pe+4] != b"PE\0\0" or machine != expected_machine or magic != expected_magic:
+        raise ValueError("test executable architecture differs from the requested MSVC target")
+    reserve, commit = struct.unpack_from(stack_format, data, pe + 24 + 72)
+    if reserve != 1048576 or commit != 4096:
+        raise ValueError("test executable changed the retained 1 MiB reserve / 4 KiB commit")
     return {"sha256": sha(path), "bytes": len(data), "machine": hex(machine),
             "stack_reserve_bytes": reserve, "stack_commit_bytes": commit}
 
 
-def execute(source, evidence, driver, receipt):
+def execute(source, evidence, driver, receipt, architecture):
     if os.name != "nt":
         raise RuntimeError("actual Windows execution required")
-    if git(source, "rev-parse", "HEAD") != SOURCE:
-        raise ValueError("source differs from frozen primary")
+    actual_source = git(source, "rev-parse", "HEAD")
+    if actual_source != git(driver, "rev-parse", "HEAD"):
+        raise ValueError("qualification source and driver differ")
+    delta = git(source, "diff", "--name-only", SOURCE, actual_source, "--", "native", "build_windows_msvc.bat", POLL_HEADER).splitlines()
+    if delta != [FIXTURE]:
+        raise ValueError("only the reviewed pressure-test ownership correction may differ from frozen production inputs")
+    fixture_patch = git(source, "diff", SOURCE, actual_source, "--", FIXTURE) + "\n"
+    (evidence / "fixture-ownership.patch").write_text(fixture_patch, encoding="utf-8")
+    receipt["fixture_patch_sha256"] = sha(evidence / "fixture-ownership.patch")
+    receipt["production_source_commit"] = SOURCE
+    receipt["production_source_tree"] = git(source, "rev-parse", SOURCE + "^{tree}")
+    receipt["native_production_trees"] = {}
+    for path in ("native/include", "native/src"):
+        base_tree = git(source, "rev-parse", SOURCE + ":" + path)
+        actual_tree = git(source, "rev-parse", "HEAD:" + path)
+        if base_tree != actual_tree:
+            raise ValueError("production source tree changed: " + path)
+        receipt["native_production_trees"][path] = base_tree
     if git(source, "status", "--porcelain", "--untracked-files=no"):
         raise ValueError("tracked source modifications")
-    if os.environ.get("CL") or os.environ.get("_CL_"):
-        raise ValueError("implicit CL/_CL_ options would alter the frozen build")
+    if any(os.environ.get(name) for name in ("CL", "_CL_", "LINK", "_LINK_")):
+        raise ValueError("implicit compiler/linker environment options would alter the frozen build")
     text = (source / "native/tests/test_world.cpp").read_text(encoding="utf-8")
     parts = text.split("const Test tests[] = {")
     if len(parts) != 2:
@@ -134,17 +155,17 @@ def execute(source, evidence, driver, receipt):
     names = re.findall(r'\{"([^"]+)",\s*[A-Za-z_]\w*\}', block)
     if len(names) != CASES or len(set(names)) != CASES or names[152] != CASE:
         raise ValueError("frozen 197-case inventory or case153 changed")
-    receipt.update({"source_commit": SOURCE, "source_tree": git(source, "rev-parse", "HEAD^{tree}"),
+    receipt.update({"source_commit": actual_source, "source_tree": git(source, "rev-parse", "HEAD^{tree}"),
                     "driver_commit": git(driver, "rev-parse", "HEAD"),
                     "driver_tree": git(driver, "rev-parse", "HEAD^{tree}"),
                     "reducer_self_tests": self_test(names), "inventory": names})
-    paths = git(source, "ls-files", "native", "build_windows_msvc.bat").splitlines()
+    paths = git(source, "ls-files", "native", "build_windows_msvc.bat", POLL_HEADER).splitlines()
     ledger = {name: sha(source / name) for name in paths}
     ledger_path = evidence / "source-inputs.json"
     ledger_path.write_text(json.dumps(ledger, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     receipt["source_input_ledger_sha256"] = sha(ledger_path)
     receipt["source_input_count"] = len(ledger)
-    receipt["compiler_environment"] = {name: os.environ.get(name) for name in ["VCToolsVersion", "VSCMD_VER", "VSCMD_ARG_HOST_ARCH", "VSCMD_ARG_TGT_ARCH", "CL", "_CL_"]}
+    receipt["compiler_environment"] = {name: os.environ.get(name) for name in ["VCToolsVersion", "VSCMD_VER", "VSCMD_ARG_HOST_ARCH", "VSCMD_ARG_TGT_ARCH", "CL", "_CL_", "LINK", "_LINK_"]}
     receipt["compiler_identity"], _ = invoke(["cl"], source, evidence / "compiler.txt", 60)
     receipt["driver_inputs"] = {p: sha(driver / p) for p in [
         "tools/mainline_convergence/msvc_recovery.py",
@@ -159,38 +180,67 @@ def execute(source, evidence, driver, receipt):
     if built["exit"]["raw"] != 0:
         raise RuntimeError("unchanged test compilation did not return zero")
     binary = source / "build/tests.exe"
-    receipt["test_executable"] = pe_identity(binary)
+    receipt["test_executable"] = pe_identity(binary, architecture)
     isolated, text = invoke([str(binary), CASE], source, evidence / "case-153.log", 1800)
     receipt["isolated"] = isolated | inspect(text, isolated["exit"]["raw"], [CASE], None)
     receipt["isolated"]["pressure_summary"] = re.findall(r"^PRESSURE_SETUP_CAPACITY: .+$", text, re.M)
     # Preserve an independent full-process observation even when case153 failed.
     full, text = invoke([str(binary)], source, evidence / "full-native.log", 3600)
     receipt["full"] = full | inspect(text, full["exit"]["raw"], names, HASHES)
+    if architecture == "x64":
+        receipt["worker_poll"] = worker_poll(source, evidence)
     if git(source, "status", "--porcelain", "--untracked-files=no"):
         raise ValueError("tracked source changed during execution")
     changed = [name for name, expected in ledger.items() if sha(source / name) != expected]
     if changed:
         raise ValueError("input bytes changed: " + ", ".join(changed))
     receipt["source_ledger_verified_after_execution"] = True
-    receipt["status"] = "complete" if receipt["isolated"]["passed"] and receipt["full"]["passed"] else "incomplete"
+    receipt["status"] = "complete" if receipt["isolated"]["passed"] and receipt["full"]["passed"] and receipt.get("worker_poll", {"passed": True})["passed"] else "incomplete"
+
+
+def worker_poll(source, evidence):
+    binary = evidence / "worker_poll_test.exe"
+    command = ["cl", "/nologo", "/std:c++20", "/O2", "/EHsc", "/W4",
+               r"native\tests\test_worker_poll_wait.cpp", "/Fe:" + str(binary)]
+    built, _ = invoke(command, source, evidence / "worker-poll-build.log", 600)
+    result = {"build": built, "passed": False, "simultaneous_workers_in_unchanged_source": 12}
+    if built["exit"]["raw"] != 0:
+        result["error"] = "actual Win32 worker test compilation failed"
+        return result
+    result["binary_sha256"] = sha(binary)
+    execution, text = invoke([str(binary)], source, evidence / "worker-poll.log", 600)
+    result["execution"] = execution
+    handles = re.findall(r"^WORKER_POLL_HANDLES lifetimes=(\d+) before=(\d+) after=(\d+)$", text, re.M)
+    platform_rows = re.findall(r"^WORKER_POLL_PLATFORM checks=(\d+) failures=(\d+) lifetimes=(\d+)$", text, re.M)
+    result["handles"] = [{"lifetimes": int(n), "before": int(b), "after": int(a)} for n, b, a in handles]
+    result["platform"] = [{"checks": int(c), "failures": int(f), "lifetimes": int(n)} for c, f, n in platform_rows]
+    result["passed"] = (execution["exit"]["raw"] == 0 and len(handles) == 1
+                        and handles[0][0] == "2000" and int(handles[0][2]) <= int(handles[0][1])
+                        and platform_rows == [("6", "0", "2000")]
+                        and not re.search(r"^FAIL:", text, re.M))
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--architecture", choices=("x64", "x86"), required=True)
     args = parser.parse_args()
     evidence = args.evidence.resolve()
     evidence.mkdir(parents=True, exist_ok=True)
-    receipt = {"schema": "mainline-msvc-recovery/v1", "status": "incomplete",
-               "scope": "unchanged frozen MSVC x64 /Od /Zi; no stack adjustment",
+    receipt = {"schema": "mainline-msvc-recovery/v2", "status": "incomplete",
+               "scope": "frozen production inputs, test-only World ownership correction, original /Od /Zi and 1 MiB stack reserve",
+               "architecture": args.architecture, "diagnostic_run": 47010401525,
+               "diagnostic_source": "e5d09b10bdece186a4d943c277c218902ccbd03c",
+               "diagnostic_exit_hex": "0xC00000FD",
                "original_run": 47003623589, "original_job": 143903862727,
                "original_green_label_observation": {"cases": 152, "required": CASES, "completion_trailers": False},
                "started_utc": datetime.now(timezone.utc).isoformat(), "platform": platform.platform(),
                "python": sys.version, "run_id": os.environ.get("GITHUB_RUN_ID"),
                "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"), "runner": os.environ.get("RUNNER_NAME")}
     try:
-        execute(args.source.resolve(), evidence, Path(__file__).resolve().parents[2], receipt)
+        execute(args.source.resolve(), evidence, Path(__file__).resolve().parents[2], receipt, args.architecture)
     except Exception as exc:
         receipt["error"] = repr(exc)
     receipt["finished_utc"] = datetime.now(timezone.utc).isoformat()
