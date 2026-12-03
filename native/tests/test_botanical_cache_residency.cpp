@@ -26,12 +26,16 @@
 #if !defined(BOTANICAL_RESIDENCY_ASAN)
 namespace allocation_observer {
 std::atomic<std::size_t> outstanding{0}, refused{0}, requests{0};
+std::atomic<std::size_t> watched_size{0}, matching_requests{0}, matching_refusals{0};
 std::atomic<bool> refuse{false};
 struct Header { void* base; std::size_t bytes; };
 void* allocate(std::size_t bytes, std::size_t alignment) {
     requests.fetch_add(1, std::memory_order_relaxed);
+    const bool watched = bytes == watched_size.load(std::memory_order_relaxed);
+    if (watched) matching_requests.fetch_add(1, std::memory_order_relaxed);
     if (refuse.load(std::memory_order_relaxed)) {
         refused.fetch_add(1, std::memory_order_relaxed);
+        if (watched) matching_refusals.fetch_add(1, std::memory_order_relaxed);
         throw std::bad_alloc();
     }
     alignment = std::max(alignment, alignof(Header));
@@ -218,11 +222,120 @@ void repeated_retirement() {
 #endif
              <<"}\n";
 }
+
+void fallback_geometry_allocation(int chunk_size,int core_size,unsigned workers) {
+#if !defined(BOTANICAL_RESIDENCY_ASAN)
+    // Compute the expected representation independently of the production
+    // cache helper. One worker can pack an unaligned row; parallel owners need
+    // an eight-cell-aligned chunk AND core to share no certificate byte.
+    const bool packed=workers==1 || (chunk_size%8==0 && core_size%8==0);
+    const auto cells=static_cast<std::size_t>(chunk_size)*static_cast<std::size_t>(chunk_size);
+    const auto expected_bytes=packed?(cells+7)/8:cells;
+    constexpr unsigned botanical_chunks=16;
+    const auto baseline=outstanding();
+    const auto requests_before=allocation_observer::matching_requests.load();
+    const auto refusals_before=allocation_observer::matching_refusals.load();
+    std::size_t declared=0,estimate_delta=0,requested=0;
+    unsigned observed_workers=0;
+    {
+        auto config=configuration(workers,64);
+        config.chunk_size=chunk_size;
+        config.activity_block_size=config.scheduling_core_size=core_size;
+        const auto core_axis=static_cast<std::size_t>(chunk_size/core_size);
+        config.active_core_capacity=64*core_axis*core_axis;
+        World actual(config),reference(config);
+        // Padding keeps all target source chunks inside the prepared region.
+        // Signed coordinates exercise the same floor addressing as admission.
+        const RectI64 area{-4*chunk_size,-4*chunk_size,8*chunk_size,8*chunk_size};
+        for(auto* world:{&actual,&reference}) {
+            world->reserve_region(area);world->set_simulation_region(area);
+            for(int y=-4;y<4;++y)for(int x=-4;x<4;++x)
+                world->set(x*chunk_size+chunk_size/2,y*chunk_size+chunk_size-2,Material::Wall);
+            warm(*world);
+            require(world->chunk_count()==64,"fallback ordinary preparation changed resident geometry");
+            for(int y=-2;y<2;++y)for(int x=-2;x<2;++x)
+                tissue(*world,x*chunk_size+chunk_size/2,y*chunk_size+chunk_size-3);
+        }
+        declared=actual.current_resident_reservation_bytes();
+        require(declared==reference.current_resident_reservation_bytes(),"equal fallback owners have different reservation");
+        for(unsigned tick=0;tick<40;++tick) {
+            allocation_observer::watched_size.store(expected_bytes);
+            allocation_observer::refuse.store(true);
+            TickStats a,b;
+            try { a=actual.tick(); }
+            catch(...) {
+                allocation_observer::refuse.store(false);
+                allocation_observer::watched_size.store(0);
+                throw;
+            }
+            allocation_observer::refuse.store(false);
+            b=reference.tick();
+            allocation_observer::watched_size.store(0);
+            observed_workers=std::max({observed_workers,a.worker_threads_observed,b.worker_threads_observed});
+            require(a.visited_cells==b.visited_cells && a.moved_cells==b.moved_cells &&
+                    a.active_blocks_after==b.active_blocks_after,"fallback allocation refusal changed native work");
+            same(actual,reference);
+        }
+        const auto matching=allocation_observer::matching_requests.load()-requests_before;
+        const auto denied=allocation_observer::matching_refusals.load()-refusals_before;
+        require(denied==botanical_chunks,"fallback refusal did not deny exactly one real cache allocation per botanical chunk");
+        require(matching==2*botanical_chunks,"fallback cache byte requests differ from independently expected representation");
+        const auto absent=actual.current_resident_storage_bytes();
+        const auto resident=reference.current_resident_storage_bytes();
+        estimate_delta=resident-absent;
+        require(resident>=absent && estimate_delta==botanical_chunks*expected_bytes,
+                "resident estimate undercounts or misrepresents fallback cache allocation");
+        require(actual.current_resident_reservation_bytes()==declared &&
+                reference.current_resident_reservation_bytes()==declared,
+                "cache allocation changed its declared worst-case reservation");
+        requested=outstanding()-baseline;
+        require(absent<=declared && resident<=declared && requested<=2*declared,
+                "fallback storage or observed allocations exceed admitted reservation");
+        const auto denied_after=allocation_observer::refused.load();
+        for(unsigned tick=0;tick<8;++tick) {
+            (void)actual.tick();(void)reference.tick();same(actual,reference);
+        }
+        require(allocation_observer::refused.load()==denied_after,
+                "cache allocation refusal was not latched");
+        require(actual.current_resident_storage_bytes()==absent,
+                "refused cache unexpectedly reallocated after memory pressure ended");
+        auto restored=World::restore_physical_state(config,actual.save_physical_state());
+        same(actual,*restored);
+        tissue(actual,chunk_size/2+1,chunk_size-3);
+        tissue(*restored,chunk_size/2+1,chunk_size-3);
+        for(unsigned tick=0;tick<16;++tick) {
+            const auto a=actual.tick(),b=restored->tick();
+            require(a.visited_cells==b.visited_cells && a.moved_cells==b.moved_cells &&
+                    a.active_blocks_after==b.active_blocks_after,"restored fallback owner changed native work");
+            same(actual,*restored);
+        }
+        require(restored->current_resident_storage_bytes()<=restored->current_resident_reservation_bytes(),
+                "restored fallback cache exceeds its reservation");
+        actual.clear();reference.clear();restored->clear();
+        require(actual.chunk_count()==0 && reference.chunk_count()==0 && restored->chunk_count()==0,
+                "fallback clear retained chunk ownership");
+    }
+    require(outstanding()==baseline,"fallback refusal or retirement retained requested allocations");
+    std::cout<<"{\"kind\":\"fallback-geometry-allocation\",\"chunk_size\":"<<chunk_size
+             <<",\"core_size\":"<<core_size<<",\"workers\":"<<workers
+             <<",\"observed_workers\":"<<observed_workers<<",\"packed\":"<<(packed?"true":"false")
+             <<",\"cache_bytes_per_chunk\":"<<expected_bytes<<",\"populated_chunks\":"<<botanical_chunks
+             <<",\"cache_estimate_delta\":"<<estimate_delta<<",\"declared_per_world\":"<<declared
+             <<",\"combined_requested_bytes\":"<<requested<<",\"refused_requests\":"
+             <<allocation_observer::matching_refusals.load()-refusals_before
+             <<",\"retained_requested_bytes\":"<<outstanding()-baseline
+             <<",\"state_work_and_save_equal\":true}\n";
+#else
+    (void)chunk_size;(void)core_size;(void)workers;
+    std::cout<<"{\"kind\":\"fallback-geometry-allocation\",\"status\":\"unsupported-under-asan-interception\"}\n";
+#endif
+}
 } // namespace
 
 int main(int argc,char** argv) {
     try {
         const bool memory_only=argc==2&&std::string(argv[1])=="--memory-only";
+        const bool fallback_only=argc==2&&std::string(argv[1])=="--fallback-only";
         std::cout<<"Requested new/delete bytes exclude allocator retention and OS working set; no throughput claim.\n";
         // WorldConfig initializes process-wide immutable policy tables. Admit
         // those once, explicitly, before measuring per-World ownership.
@@ -235,20 +348,28 @@ int main(int argc,char** argv) {
                  <<",\"allocation_counter_enabled\":false"
 #endif
                  <<"}\n";
-        memory_case(512,0,1);
-        memory_case(512,16,1);
-        memory_case(64,16,4);
-        if(!memory_only) {
+        if(!fallback_only) {
+            memory_case(512,0,1);
+            memory_case(512,16,1);
+            memory_case(64,16,4);
+        }
+        if(!memory_only && !fallback_only) {
             refused_optional_allocation(1,true);
             refused_optional_allocation(1,false);
             refused_optional_allocation(4,false);
             repeated_retirement();
+        }
+        if(!memory_only) {
+            for(unsigned workers:{1U,2U,4U,6U}) fallback_geometry_allocation(18,6,workers);
+            fallback_geometry_allocation(24,6,4);
+            fallback_geometry_allocation(30,10,4);
         }
         std::cout<<"PASS "<<checks<<" checks\n";
         return 0;
     } catch(const std::exception& error) {
 #if !defined(BOTANICAL_RESIDENCY_ASAN)
         allocation_observer::refuse.store(false);
+        allocation_observer::watched_size.store(0);
 #endif
         std::cerr<<"FAIL: "<<error.what()<<"\n";
         return 1;
