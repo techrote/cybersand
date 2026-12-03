@@ -144,6 +144,40 @@ class RequestTests(unittest.TestCase):
             with self.subTest(sequence=sequence), self.assertRaisesRegex(RuntimeError, "positive integer"):
                 request.request_value(self.parent, sequence)
 
+    def paired_request(self, **changes):
+        value = request.publication_request_value(self.parent, 1) | changes
+        path = self.root / request.PUBLICATION_REQUEST
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value) + "\n")
+        self.amend()
+        return value
+
+    def test_atomic_pair_binds_one_source_tree_and_one_implementation_parent(self):
+        publication = self.paired_request()
+        value = request.check(self.source)
+        self.assertTrue(value["paired_publication_requested"])
+        self.assertEqual(value["publication_request"], publication)
+        self.assertEqual(value["request"]["expected_parent"], publication["expected_parent"])
+        self.assertEqual(request.validate(self.source, require_publication=True), value)
+
+    def test_publication_cannot_change_parent_scope_sequence_or_fields(self):
+        for changes in ({"expected_parent": "f" * 40}, {"scope": "smoke"}, {"request_sequence": 2}, {"extra": True}):
+            self.paired_request(**changes)
+            with self.subTest(changes=changes), self.assertRaises(RuntimeError):
+                request.check(self.source)
+
+    def test_atomic_pair_still_refuses_every_non_request_change(self):
+        self.paired_request()
+        (self.root / "source.txt").write_text("changed simulation\n")
+        self.amend()
+        with self.assertRaisesRegex(RuntimeError, "changed inputs beyond"):
+            request.check(self.source)
+
+    def test_qualification_only_checkpoint_cannot_arm_publication(self):
+        self.assertFalse(request.check(self.source)["paired_publication_requested"])
+        with self.assertRaisesRegex(RuntimeError, "atomic paired request"):
+            request.validate(self.source, require_publication=True)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,12 +7,15 @@ and physical owner acceptance remains outstanding.
 ## Admission and source custody
 
 `.github/workflows/mainline-convergence-qualification.yml` runs only after a
-request-only commit changes `.github/mainline-convergence-qualification-request.json`
+request-only checkpoint changes `.github/mainline-convergence-qualification-request.json`
 on `integration/mainline-convergence-002`. Its source check requires the exact
 checkout, clean tracked source, the full request schema, a single expected
 implementation parent, a monotonically increasing request sequence and complete
 ancestry from accepted main and both donors. Changing an implementation file in
-the request commit is refused. Creating or editing the workflow does not request
+the request commit is refused. The final atomic checkpoint may additionally
+change exactly `tools/ci/mainline_runtime_publish_request.json`, with its strict
+scope, sequence and identical expected parent; full qualification and publication
+then execute the same SHA. Creating or editing the workflow does not request
 the campaign.
 
 The execution source is the request commit. Its implementation parent is recorded
