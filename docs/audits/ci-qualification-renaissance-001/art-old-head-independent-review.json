@@ -1,0 +1,78 @@
+{
+  "schema": "ci-renaissance-independent-review-v2",
+  "reconstructed_after_executor_outage": true,
+  "unpublished_local_predecessor": "e1043be7b",
+  "basis": "Retained provider records and directly observed completed checks; this is a new summary, not a byte-identical recovery of the unavailable local derivative.",
+  "review": "Original preceding-source Windows Art evidence",
+  "run_id": 47003327311,
+  "attempt": 1,
+  "source": "4f3951b7ce20d1432ccdada19bbe153e3e025916",
+  "tree": "30826dc2ec46a834284c49f2c0178763118f1880",
+  "producer_job_id": 143902646320,
+  "provider_conclusion": "success",
+  "provider_completed_at": "2026-12-03T01:05:01Z",
+  "artifacts": [
+    {
+      "id": 15672718079,
+      "role": "Windows evidence",
+      "size_bytes": 13006696,
+      "sha256": "cbab9886e611606d2689a64f512ff31c7dc4128dc4ddebe2118206f9772ab5da",
+      "members": 1011,
+      "independent_digest_size_crc": true
+    },
+    {
+      "id": 15670537626,
+      "role": "Scope",
+      "size_bytes": 60013,
+      "sha256": "41c0c841e767bf44e56c188016e10c2acdb618835637df6b0bb0c9bdd11ce9b9",
+      "members": 4,
+      "independent_digest_size_crc": true
+    },
+    {
+      "id": 15672972843,
+      "role": "Portable package",
+      "size_bytes": 98866261,
+      "sha256": "e21ac7b1d5c994ae82b43a242d5a2cd42b308dc0c35481c5a1d61153f10da5f1",
+      "independent_download": false
+    },
+    {
+      "id": 15671144399,
+      "role": "Linux evidence",
+      "size_bytes": 17278038,
+      "sha256": "2ccb63bb5bd8e213818ad241bb8c7da9436a4310eea496f5350dd54b06cf5625",
+      "independent_download": false
+    }
+  ],
+  "producer_log": {
+    "bytes": 542909,
+    "sha256": "4846f84aa03b4cacb93c1d9582a3d75518c9377111072142da90fabeb9fbed7a"
+  },
+  "checks": {
+    "full_required_scope": true,
+    "reuse": false,
+    "source_tree_clean": true,
+    "headless_cases": 9,
+    "displayed_cases": 9,
+    "all18_original_exits_zero": true,
+    "no_case_timeout": true,
+    "case_artifact_hashes": 135,
+    "windows_scope_copy_byte_equal": true,
+    "actual_installed_launcher": {
+      "status": "passed",
+      "exit_code": 0,
+      "timed_out": false,
+      "watchdog_seconds": 240
+    },
+    "three_expected_packaged_loaded_dll_hashes_match": true
+  },
+  "module_probe_note": "The separate module inspection intentionally terminated its owned probe (exit -1, error null, environment restored). Its cleanup is not described as natural test success.",
+  "disposition": "SAFETY GO — observed original Windows scope",
+  "limitations": [
+    "Applies to 4f3951b7, not the later ef21476 source.",
+    "Portable package and Linux bytes were not downloaded in this particular readback; their metadata/producer bindings were checked.",
+    "Physical owner acceptance is not established."
+  ],
+  "references": [
+    "https://github.com/techrote/cybersand/actions/runs/47003327311"
+  ]
+}

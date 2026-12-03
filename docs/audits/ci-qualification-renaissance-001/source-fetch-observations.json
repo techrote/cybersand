@@ -1,0 +1,63 @@
+{
+  "schema": "ci-source-fetch-original-observation-summary-v1",
+  "source": "aa9ef41c36789be791ac81c47a0d11c667d22af3",
+  "tree": "1b54505271948da972fbef9c59a0a11e36e47909",
+  "reviewed_tree_source": "275aa593664640562fada3eebe92ff27419917cc",
+  "run_id": 47014652763,
+  "run_attempt": 1,
+  "provider_conclusion": "success",
+  "frozen_trials": 12,
+  "admission_medians_seconds": {
+    "linux": {
+      "control": 29.367668874999993,
+      "fresh": 24.090734792000006
+    },
+    "windows": {
+      "control": 45.031000000000006,
+      "fresh": 27.54699999999997
+    }
+  },
+  "observations": {
+    "linux_seconds_difference": -5.276934082999986,
+    "linux_percent_reduction": 17.96851532704428,
+    "windows_seconds_difference": -17.484000000000037,
+    "windows_percent_reduction": 38.826586129555274,
+    "actual_study_runner_seconds": 617,
+    "actual_study_runner_minutes": 10.283333333333333,
+    "event_to_last_job_seconds": 624,
+    "actual_study_peak": 1
+  },
+  "local_readback": {
+    "linux": {
+      "zip_sha256_verified": true,
+      "zip_crc_verified": true,
+      "members": 40,
+      "frozen_receipt_replay": "matches"
+    },
+    "windows": {
+      "provider_original_zip_recovered": true,
+      "producer_digest_id_size_bound": true,
+      "local_zip_sha256_crc_and_receipt_replay": "pending-executor-unavailable"
+    }
+  },
+  "qualifications": {
+    "source_input_execution": "both original provider reducers passed",
+    "behavioral": "not performed by this study",
+    "production": "PERFORMANCE HOLD",
+    "ordinary_runner_minute_change": null
+  },
+  "artifacts": [
+    {
+      "id": 15676198099,
+      "producer_job_id": 143940980938,
+      "bytes": 221860,
+      "sha256": "31100bea3e7393167018cd4d4c9be16e3b5a87ca863094dca7a2a418d48b8042"
+    },
+    {
+      "id": 15674834874,
+      "producer_job_id": 143942895579,
+      "bytes": 225339,
+      "sha256": "16af7a0a0b2dee9a22571808e988b78f45f91dfeb0bcc4deb58692d5439400a4"
+    }
+  ]
+}

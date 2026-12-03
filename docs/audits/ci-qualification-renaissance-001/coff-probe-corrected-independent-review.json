@@ -1,0 +1,36 @@
+{
+  "schema": "ci-renaissance-independent-review-v2",
+  "reconstructed_after_executor_outage": true,
+  "unpublished_local_predecessor": "e1043be7b",
+  "basis": "Retained provider records and directly observed completed checks; this is a new summary, not a byte-identical recovery of the unavailable local derivative.",
+  "original_source": "5a74bd29f4f39065f757a46dfe03d0d0c1801ad3",
+  "corrected_source": "177cfc7b2424a5d2397e183c58ca0199a2656453",
+  "original_witness": {
+    "mutation": "Prefix a real receipt with duplicate returncode19 while retaining its later returncode0, leaving embedded arm metadata unchanged.",
+    "old_false_admission": true,
+    "mutated_receipt_sha256": "d57158df650e12beef8a34ff542c99d7c3208403fbb8ecfb16bf9b0ed75b52ed"
+  },
+  "correction": [
+    "Strict original receipt decoding; duplicate/nonfinite values refuse.",
+    "Exact receipt schema/command label/finite watchdog/source/run/attempt binding.",
+    "Strict reader included in registered build inputs."
+  ],
+  "independent_replay": {
+    "immutable_git_snapshot": true,
+    "valid_control_passed": true,
+    "exact_duplicate_witness_refused": true,
+    "refusal": "ValueError: duplicate JSON field",
+    "focused_controls": 17,
+    "seconds": 0.217,
+    "real_partial_object_success_footer_exit19_retained": true,
+    "pinned_actionlint": "1.7.12"
+  },
+  "disposition": "SAFETY GO — isolated experiment apparatus",
+  "limitations": [
+    "Hosted tiny-probe results have a separate original readback.",
+    "No full godot-cpp or runtime/performance qualification follows from this source review."
+  ],
+  "references": [
+    "https://github.com/techrote/cybersand/actions/runs/47013145784"
+  ]
+}

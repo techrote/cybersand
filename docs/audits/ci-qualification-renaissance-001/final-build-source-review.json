@@ -1,0 +1,101 @@
+{
+  "schema": "ci-renaissance-final-build-source-review-v1",
+  "method": "Independent exact GitHub source readback during executor outage; raw UTF-8 bytes and literal complete command arrays compared",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "candidate": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "candidate_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "files": [
+    {
+      "path": "tools/build_pinned_godot_cpp.sh",
+      "main": {
+        "bytes": 6957,
+        "sha256": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1"
+      },
+      "candidate": {
+        "bytes": 6957,
+        "sha256": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "path": "tools/build_native_extension.sh",
+      "main": {
+        "bytes": 6249,
+        "sha256": "6f62b57e0a8745bc5b3fccb3ece03a4caf96d1d25005475c8b664efcb608dc1c"
+      },
+      "candidate": {
+        "bytes": 6825,
+        "sha256": "5677527c55e24a52820488a5906b1f3e0b4b6eee8c533ce7f7080a36369c9075"
+      },
+      "whole_file_equal": false,
+      "command_array_equal": true,
+      "command_array_sha256": "e8c04fbfb4e2884886fd60560b56e2f730e34201106ea3112a247780e8389bbf",
+      "cpp_sources": 16
+    },
+    {
+      "path": "tools/build_native_extension_windows.sh",
+      "main": {
+        "bytes": 6256,
+        "sha256": "acf2c508f955a472d6aab27971a1124f754276417f4559fdd852b464d6761415"
+      },
+      "candidate": {
+        "bytes": 7155,
+        "sha256": "7f83e839cd8cbe10982442592e02f4b609ddcbcb49d08e2f6e58c20ff09ed8e6"
+      },
+      "whole_file_equal": false,
+      "command_array_equal": true,
+      "command_array_sha256": "c0ba7d3bae351d51a3fcd3734a9af28eb583000994c96035525022706bf73601",
+      "cpp_sources": 16
+    },
+    {
+      "path": ".github/workflows/gdextension.yml",
+      "main": {
+        "bytes": 45605,
+        "sha256": "c8c9d3bfc14dcd22d4135b161d8377d766ac6d904c9df69b07e02d196bb8c90e"
+      },
+      "candidate": {
+        "bytes": 46975,
+        "sha256": "7b3affc151d89c7df46d21a04ebcfe264c04d95885489b38ae0be794eb696cb9"
+      },
+      "whole_file_equal": false
+    }
+  ],
+  "helper": {
+    "path": "tools/ci/parallel_native_compile.py",
+    "candidate": {
+      "bytes": 14579,
+      "sha256": "5bf7f026d8a0986475f81636d930a9466e7e3c00b85703146b0cc4df94b1687c"
+    },
+    "compared_proof_source": "6def6512960b2d762b7a7e3965e8b216e9c5ca88",
+    "whole_file_equal": true,
+    "paired_source_comparisons": [
+      {
+        "source": "598fee78337703965a68debdb2335954e8cabbc3",
+        "bytes": 14579,
+        "sha256": "5bf7f026d8a0986475f81636d930a9466e7e3c00b85703146b0cc4df94b1687c",
+        "equal_candidate": true
+      },
+      {
+        "source": "83a1a61086c1371ad1133ddfdc469b64e7325f9b",
+        "bytes": 14579,
+        "sha256": "5bf7f026d8a0986475f81636d930a9466e7e3c00b85703146b0cc4df94b1687c",
+        "equal_candidate": true
+      }
+    ]
+  },
+  "capacity": {
+    "source": {
+      "bytes": 8166,
+      "sha256": "467456ba00843ecbd15682bda8458e0907be979ee05cb6c906abc18eba90e526"
+    },
+    "linux_maximum": 4,
+    "windows_maximum": 2,
+    "allowed_values": [
+      2,
+      4
+    ],
+    "source_and_tree": "complete40hex, actualGITHUB_SHA, positive run/attempt, nonemptyjob, explicitclean telemetry plus bounded independent Gitdiff",
+    "resources": "actual hosted Linux; CPUcount and affinity>=4; observable complete ancestor CPU quota and memory headroom; MemAvailable>=4GiB; unknown/restricted falls back2"
+  },
+  "disposition": "No new source/configuration blocker found. Final original artifact resource observations, helper process outcomes and runtime manifests still await independent extraction. This is not final behavioural qualification."
+}

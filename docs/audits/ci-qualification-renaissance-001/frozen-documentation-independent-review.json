@@ -1,0 +1,77 @@
+{
+  "schema": "ci-renaissance-independent-review-v2",
+  "reconstructed_after_executor_outage": true,
+  "unpublished_local_predecessor": "e1043be7b",
+  "basis": "Retained provider records and directly observed completed checks; this is a new summary, not a byte-identical recovery of the unavailable local derivative.",
+  "review": "Full exact-source Documentation and materialized-runtime provenance",
+  "run_id": 47009385062,
+  "attempt": 1,
+  "producer_job_id": 143922969995,
+  "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "event": "push",
+  "branch": "qualification/ci-renaissance-documentation-001",
+  "provider_conclusion": "success",
+  "original_producer_log": {
+    "bytes": 340189,
+    "sha256": "1645a559203c3b4e1f7247fe839c3097c6b4f289189510985c291d9a6927f009"
+  },
+  "materialized_provenance": {
+    "actual_command": "timeout \"$(python3 tools/ci/execution_policy.py seconds operation_seconds)\" python3 tools/ci/check_repository.py --require-materialized",
+    "status": "passed",
+    "materialized_runtime_files": 20,
+    "unmaterialized_runtime_files": 0,
+    "errors": []
+  },
+  "artifacts": [
+    {
+      "id": 15675435439,
+      "role": "Retrieval",
+      "size_bytes": 1500258,
+      "sha256": "b3dd2db118aa4e876233d40289a9612a6e01441947e9713c53aafdec0bc6db0c",
+      "members": 4
+    },
+    {
+      "id": 15674178088,
+      "role": "Material parity",
+      "size_bytes": 9388,
+      "sha256": "0c05d8236a70e2fe06b416e0c6787072bf65f9b679f7e763d6fc4f2cf4ce58d9",
+      "members": 1
+    },
+    {
+      "id": 15673614669,
+      "role": "Workflow inventory",
+      "size_bytes": 31140,
+      "sha256": "c0d1400f2c4500bc01423d1c248827167de75fffdba1a4481a35c9d8191a5053",
+      "members": 1
+    },
+    {
+      "id": 15672359419,
+      "role": "Soliding inventory",
+      "size_bytes": 1412,
+      "sha256": "8e6aac6c517aa02aee783783421c54afee72374c2bcc528228a8afabb3d8c6af",
+      "members": 1
+    }
+  ],
+  "checks": {
+    "all_four_zip_digests_sizes_crcs": true,
+    "all_original_upload_ids_digests_sizes_match": true,
+    "provider_sources_and_attempts_match": true,
+    "artifact_creation_inside_producer_envelope": true,
+    "workflow_inventory": {
+      "status": "passed",
+      "workflows": 153,
+      "errors": []
+    }
+  },
+  "limitations": [
+    "Material parity retains a historical source snapshot at 0fd4af5987e77db4da3e37c757cf2c0917ae9e15; its producer is bound to ef21476. It is not a fresh World runtime campaign.",
+    "Retrieval hit rates are not answer correctness.",
+    "Documentation success does not establish all behavioral gates."
+  ],
+  "disposition": "SAFETY GO — full exact-source Documentation/provenance gate",
+  "references": [
+    "https://github.com/techrote/cybersand/actions/runs/47009385062",
+    "https://github.com/techrote/cybersand/actions/runs/47009385062/job/143922969995"
+  ]
+}

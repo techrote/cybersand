@@ -2,7 +2,7 @@
 
 This evidence branch records results for frozen implementation commit `ef21476c230d19fe900cec103e13ecbc981e5f1a`, tree `872a12562e6bbe7749a3e180b9ad407815046397`. It does not change or extend the qualification of that implementation source.
 
-Collection checkpoint: 2026-12-03 02:06:38 UTC. GDExtension run 47014910818 is still incomplete at this checkpoint. The independent source-acquisition experiment uses its own source `aa9ef41c36789be791ac81c47a0d11c667d22af3` and is not part of the frozen implementation.
+Collection checkpoint: 2026-12-03 02:38:23 UTC. GDExtension run 47014910818 completed successfully at this source: 79 job records, 77 executed successes and two expected skips. The separate source-acquisition experiment uses source `aa9ef41c36789be791ac81c47a0d11c667d22af3` and is not part of the frozen implementation.
 
 ## Captured originals and derived measurements
 
@@ -29,3 +29,9 @@ Native's final observation is 1,375 seconds and 4,240 runner-seconds, versus the
 The separately matched extension and Linux dependency experiments establish component effects, including increased child CPU time. Whole-workflow before/after records are uncontrolled observations. The final report must not add component gains, historical accepted gains and observed runner variability into an invented overall speedup.
 
 Disposition remains Draft/HOLD. Metadata-only green states cannot establish owner acceptance or authorise merge, publication or feature promotion.
+
+## Completed GDExtension observation
+
+Run 47014910818 attempt 1 completed its last job at 2026-12-03T02:18:53Z: 1,681 seconds from its own event, 17,276 unweighted runner-seconds, and peak 17 actual simultaneous jobs. Linux and Windows source-bound reducers passed 565/36 and 533/34 case/shard populations. The first frozen-source CI event to that last job is 4,116 seconds (68m36s), including the separately registered 2,435-second dispatch stagger. This is not a 68-minute provider queue.
+
+Compared with the recovered accepted-main record, GDExtension used 143 fewer runner-seconds than the original failed attempt (0.82%) and 571 fewer than original plus retry attempts (3.20%). The latter includes the absence of that historical retry. Linux/Windows shard runner-seconds changed from 7,314/9,106 to 7,318/8,958. These uncontrolled observations do not establish a causal whole-workflow saving or a production planner performance benefit.

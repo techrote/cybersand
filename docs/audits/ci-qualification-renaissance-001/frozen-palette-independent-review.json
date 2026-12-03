@@ -1,0 +1,278 @@
+{
+  "schema": "ci-renaissance-independent-review-v2",
+  "review": "Final Palette original compact readback and preserved negative diagnostic",
+  "reconstructed_after_executor_outage": true,
+  "basis": "Retained provider records and directly observed completed checks; this is a new summary, not a byte-identical recovery of the unavailable local derivative.",
+  "run_id": 47012369896,
+  "attempt": 1,
+  "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "provider_conclusion": "success",
+  "actual_producer_bindings": [
+    {
+      "id": 15676076202,
+      "name": "palette-shader-cohort-win32-main-cache-0-47012369896-1",
+      "size_in_bytes": 464039753,
+      "digest": "sha256:93947086008f1eedb8babe27a358c8f36ed6c96e1c7b55f6dd4b5b9d0aba5605",
+      "expires_at": "2027-01-02T01:36:29Z",
+      "producer": {
+        "job_id": 143933562143,
+        "job_name": "windows (win32, main-cache, 0, 1, 350, 235, 66, 14082, 3910, 15, 300, 240, 41, 300, 300, 300, 300...",
+        "log": {
+          "bytes": 197397,
+          "sha256": "52581a5ba646d97c688ba888ac7c56b7d2f1fa7b2b92e8294a8bdd977f7899fb"
+        }
+      }
+    },
+    {
+      "id": 15675981485,
+      "name": "palette-shader-cohort-linux-main-cache-0-47012369896-1",
+      "size_in_bytes": 466652656,
+      "digest": "sha256:c1d248f52004847c7f22c87f8137d0d4562dcb5906fd8632956c2711cbfc8536",
+      "expires_at": "2027-01-02T01:36:43Z",
+      "producer": {
+        "job_id": 143933562097,
+        "job_name": "linux (linux, main-cache, 0, 1, 350, 235, 66, 14082, 3910, 15, 300, 240, 41, 300, 300, 300, 300, ...",
+        "log": {
+          "bytes": 194517,
+          "sha256": "d1119939a4876278bb35a7fc35a9c1e6d094af940faffad39fd2c66309b0e8dd"
+        }
+      }
+    },
+    {
+      "id": 15675788993,
+      "name": "palette-shader-cohort-win32-visual-1-47012369896-1",
+      "size_in_bytes": 471886174,
+      "digest": "sha256:abf4587422409279a06ff45293f9bd278930cb4d8e480f9d87f23cdcb2497f40",
+      "expires_at": "2027-01-02T01:36:36Z",
+      "producer": {
+        "job_id": 143933562159,
+        "job_name": "windows (win32, visual, 1, 2, 290, 179, 66, 10683, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 30...",
+        "log": {
+          "bytes": 197326,
+          "sha256": "7344441637e696ab57da13fc6a348ad8c0d020f8a37f4b2ef569c9555609f151"
+        }
+      }
+    },
+    {
+      "id": 15675289684,
+      "name": "palette-shader-cohort-win32-visual-0-47012369896-1",
+      "size_in_bytes": 464215621,
+      "digest": "sha256:563cfe71c490e873a99d88c775a392749f060a46d530c5c61809ef6d7cb3b1a7",
+      "expires_at": "2027-01-02T01:37:23Z",
+      "producer": {
+        "job_id": 143933562542,
+        "job_name": "windows (win32, visual, 0, 2, 330, 213, 66, 12764, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 30...",
+        "log": {
+          "bytes": 197632,
+          "sha256": "77ee68d8feea3f7e28c671b8bd615eb7120b0c3cc364eb9661dbb0a47b8dfb3a"
+        }
+      }
+    },
+    {
+      "id": 15674939443,
+      "name": "palette-shader-cohort-linux-visual-1-47012369896-1",
+      "size_in_bytes": 491458958,
+      "digest": "sha256:7ef5773421b79636a09fa6f22664f78d49009f603968b50c68222c3c26d9dd19",
+      "expires_at": "2027-01-02T01:35:40Z",
+      "producer": {
+        "job_id": 143933562098,
+        "job_name": "linux (linux, visual, 1, 2, 320, 213, 66, 12764, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 300,...",
+        "log": {
+          "bytes": 194746,
+          "sha256": "2a07fb9f46ad77a4a1c2e9d926de1cc7bdd9b5a0b0b57fba42bd78b169f26290"
+        }
+      }
+    },
+    {
+      "id": 15674768291,
+      "name": "palette-shader-readback-47012369896-1",
+      "size_in_bytes": 4554,
+      "digest": "sha256:f2ea2467e12002758072cc06b40b5b22666f13eca16cc82c44c3507e3e091cbb",
+      "expires_at": "2027-01-02T01:39:18Z",
+      "producer": {
+        "job_id": 143935821857,
+        "job_name": "readback",
+        "log": {
+          "bytes": 192127,
+          "sha256": "47ea91c691966f636e4f2ba98c5c5196a6d82e15fb25c1919c84529346fc932a"
+        }
+      }
+    },
+    {
+      "id": 15674542150,
+      "name": "palette-lfs-runtime-47012369896-1",
+      "size_in_bytes": 28073581,
+      "digest": "sha256:c89b83066367289607d4f0b1709feedca9fbe725095bd4b90a16bbd7f71d1747",
+      "expires_at": "2027-01-02T01:32:54Z",
+      "producer": {
+        "job_id": 143933191246,
+        "job_name": "plan",
+        "log": {
+          "bytes": 166606,
+          "sha256": "35fea9fe8d10e8b472ec946c83501ff80e9f37d6b37d7f52d4964f6d6d55dfe9"
+        }
+      }
+    },
+    {
+      "id": 15674422586,
+      "name": "palette-shader-cohort-linux-visual-0-47012369896-1",
+      "size_in_bytes": 466322394,
+      "digest": "sha256:60a7eb05571b1ae80e77941db796836611c24868a31e35ce0f496dd2c91eed79",
+      "expires_at": "2027-01-02T01:34:39Z",
+      "producer": {
+        "job_id": 143933562215,
+        "job_name": "linux (linux, visual, 0, 2, 320, 213, 66, 12764, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 300,...",
+        "log": {
+          "bytes": 194538,
+          "sha256": "e12b64ba0e3f803332ac255137a7e9832775e1892e60314540b5a3ada7d85395"
+        }
+      }
+    },
+    {
+      "id": 15673843202,
+      "name": "palette-shader-plan-47012369896-1",
+      "size_in_bytes": 907,
+      "digest": "sha256:efa5ab80f4b712b20361b61b9f31351dd46c3a4ceb6dfa28e50d374d1a4a2c7e",
+      "expires_at": "2027-01-02T01:32:58Z",
+      "producer": {
+        "job_id": 143933191246,
+        "job_name": "plan",
+        "log": {
+          "bytes": 166606,
+          "sha256": "35fea9fe8d10e8b472ec946c83501ff80e9f37d6b37d7f52d4964f6d6d55dfe9"
+        }
+      }
+    }
+  ],
+  "independent_before_outage": {
+    "plan_artifact": 15673843202,
+    "readback_artifact": 15674768291,
+    "both_small_zip_digests_sizes_crcs": true,
+    "all_nine_actual_producer_bindings": true,
+    "large_cohort_zip_bytes": 2824575556,
+    "large_cohort_archives_independently_downloaded": false
+  },
+  "original_suite_from_authenticated_producer_stdout": {
+    "bounded_cross_backend": {
+      "finished_image_diagnostic": {
+        "frames": [
+          {
+            "blend": 0,
+            "condition": 0,
+            "max_rgba_difference": 0.0009804069995880127,
+            "pixels_exceeding_original_threshold": 0,
+            "total_pixels": 2304
+          },
+          {
+            "blend": 0.5,
+            "condition": 0,
+            "max_rgba_difference": 0.15097513794898987,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          },
+          {
+            "blend": 1,
+            "condition": 0,
+            "max_rgba_difference": 0.3009393513202667,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          },
+          {
+            "blend": 0,
+            "condition": 128,
+            "max_rgba_difference": 0.0019492805004119873,
+            "pixels_exceeding_original_threshold": 0,
+            "total_pixels": 2304
+          },
+          {
+            "blend": 0.5,
+            "condition": 128,
+            "max_rgba_difference": 0.15079322457313538,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          },
+          {
+            "blend": 1,
+            "condition": 128,
+            "max_rgba_difference": 0.3009393513202667,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          },
+          {
+            "blend": 0,
+            "condition": 255,
+            "max_rgba_difference": 0.0019608139991760254,
+            "pixels_exceeding_original_threshold": 0,
+            "total_pixels": 2304
+          },
+          {
+            "blend": 0.5,
+            "condition": 255,
+            "max_rgba_difference": 0.15134277939796448,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          },
+          {
+            "blend": 1,
+            "condition": 255,
+            "max_rgba_difference": 0.3009393513202667,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          }
+        ],
+        "original_threshold": 0.00784313725490196,
+        "scope": "Retained v2 finished-image identity diagnostic, not the v3 acceptance predicate. Procedural hash finish is stable on one GPU; no tolerated-pixel allowance is introduced.",
+        "status": "failed"
+      },
+      "outgoing_base_frames": [
+        {
+          "blend": 0,
+          "condition": 0,
+          "max_rgba_difference": 0.0009804069995880127,
+          "pixels_exceeding_original_threshold": 0,
+          "total_pixels": 2304
+        },
+        {
+          "blend": 0,
+          "condition": 128,
+          "max_rgba_difference": 0.0019492805004119873,
+          "pixels_exceeding_original_threshold": 0,
+          "total_pixels": 2304
+        },
+        {
+          "blend": 0,
+          "condition": 255,
+          "max_rgba_difference": 0.0019608139991760254,
+          "pixels_exceeding_original_threshold": 0,
+          "total_pixels": 2304
+        }
+      ],
+      "schema": "palette-bounded-semantics-v3",
+      "scope": "Each backend independently passes all base/blend/full-current/camera and actual GPU-input controls; cross-backend CPU-base remains a positive fixed-tolerance gate.",
+      "status": "passed"
+    },
+    "cohorts": 6,
+    "process_cases": 19,
+    "schema": "palette-shader-suite-v3",
+    "scope": "versioned actual-input and bounded-semantic contract; separate exact native full parity and actual Main cache pairs; retained finished-image diagnostic is explicit",
+    "source_commit": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "status": "passed",
+    "tolerance": 0.00784313725490196
+  },
+  "unchanged_acceptance_contract": "The versioned v3 suite/bounded-semantic predicate matched accepted main. The retained v2 finished-image diagnostic remained explicitly failed; it was not erased or relabeled.",
+  "original_unweighted_runner_seconds": 1287,
+  "original_event_to_last_job_seconds": 426,
+  "disposition": "SAFETY GO — exact-source provider suite and compact original readback",
+  "limitations": [
+    "All19 raw case receipt/image payloads were not independently revalidated in this compact readback; the actual required provider reducer performed that qualification.",
+    "The six large original galleries remain provider-retained; no lossy replacement, compression change or gallery deletion was made.",
+    "Artifact expiry is the actual30-day policy shown per artifact, not a claimed90-day research retention.",
+    "These costs are actual observations, not a matched speedup estimate."
+  ],
+  "references": [
+    "https://github.com/techrote/cybersand/actions/runs/47012369896",
+    "https://github.com/techrote/cybersand/actions/runs/47012369896/job/143935821857"
+  ],
+  "unavailable_local_derivative": "This later completed readback was not committed before the second executor outage."
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "ci-renaissance-independent-review-v2",
+  "reconstructed_after_executor_outage": true,
+  "unpublished_local_predecessor": "e1043be7b",
+  "basis": "Retained provider records and directly observed completed checks; this is a new summary, not a byte-identical recovery of the unavailable local derivative.",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "reviewed_local_source": "59c1f2acced53360c8f0600becc9ca4c013a4dc0",
+  "reviewed_tree": "4af695123ef27ad48c25048a309c0d4c418abc4f",
+  "scope": {
+    "production_modules": [
+      "performance_history.py",
+      "godot_attempt_custody.py",
+      "verify_linux_godot_shards.py",
+      "verify_windows_godot_shards.py"
+    ],
+    "matching_tests": 4,
+    "handover": 1
+  },
+  "findings": [
+    "All eight code/test blobs equal the frozen cumulative candidate. The donor has no dependency on cumulative reporting or planner changes.",
+    "Bounded retries repeat the same authenticated read-only GET under one finite positive deadline, preserving signed redirect token rules and refusing stale fallback.",
+    "Strict JSON rejects duplicate/nonfinite evidence. Legacy successful receipts with absent optional status remain compatible; explicit failed/incomplete outcomes refuse.",
+    "The failure diagnostic binds source/run/attempt/shard count and original receipt hash before missing-runtime diagnostics.",
+    "Every original success-path source/runtime/plan/coverage/natural-exit check remains. No workflow, runtime or feature change."
+  ],
+  "validation": {
+    "principal_main_based_focused_groups": 4,
+    "all_reported_passed": true,
+    "custody_review": "Independent source/interface review; did not duplicate the principal's four runs."
+  },
+  "disposition": "SAFETY GO — independently reviewable Draft/HOLD donor",
+  "limitations": [
+    "The local reviewed tree must be matched to the later published donor identity.",
+    "Cumulative ef21476 success does not qualify this distinct donor source.",
+    "No performance benefit claimed."
+  ],
+  "references": [
+    "https://github.com/techrote/cybersand/pull/845",
+    "https://github.com/techrote/cybersand/commit/7b991938a2b66e3d82e062873eac654eada02282"
+  ]
+}

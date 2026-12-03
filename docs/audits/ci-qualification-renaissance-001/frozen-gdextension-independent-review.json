@@ -1,0 +1,1046 @@
+{
+  "schema": "ci-independent-provider-custody-readback-v1",
+  "original_run_id": 47014910818,
+  "attempt": 1,
+  "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "status": "passed",
+  "linux": {
+    "original_stdout_json_authenticated": true,
+    "cases": 565,
+    "shards": 36,
+    "source_inputs_verified": 45,
+    "producer_metadata_bindings_checked": 38,
+    "read_retries": [],
+    "original_custody": {
+      "consumer_attempt": "1",
+      "plan": {
+        "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "artifact_digest": "sha256:ffd9f6aca4d14093dba32369c6b68e755e505ac3ac74eaad802fc35d85cee033",
+        "artifact_id": 15674874113,
+        "completed_at": "2026-12-03T01:52:04Z",
+        "job_id": 143941844467,
+        "job_name": "complete execution budgets",
+        "name": "godot-execution-plan-47014910818-1",
+        "producer_attempt": "1",
+        "started_at": "2026-12-03T01:50:56Z"
+      },
+      "platform": "linux",
+      "read_retries": [],
+      "run_id": "47014910818",
+      "runtime": {
+        "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "artifact_digest": "sha256:825f18ae0a7cd578348c3ce917d6750586e2a119ea0d345de468ee05e4028eb3",
+        "artifact_id": 15675824976,
+        "completed_at": "2026-12-03T01:56:48Z",
+        "job_id": 143941844497,
+        "job_name": "linux build x86_64",
+        "name": "linux-runtime-47014910818-1",
+        "producer_attempt": "1",
+        "started_at": "2026-12-03T01:50:55Z"
+      },
+      "schema": "godot-artifact-custody-v1",
+      "shard_count": 36,
+      "shards": {
+        "0": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:0f336d19e6d67863d57565a15f3a1c01e77700684860de80c06d8614343d7654",
+          "artifact_id": 15676234955,
+          "completed_at": "2026-12-03T02:02:21Z",
+          "job_id": 143944518249,
+          "job_name": "linux regression shard 0",
+          "name": "linux-godot-shard-0-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T01:56:51Z"
+        },
+        "1": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:b1dd4a3b60aed761e464287b1b78b8db9e6a1f1936c9d1fa5fffc7fd28a39b4a",
+          "artifact_id": 15678210883,
+          "completed_at": "2026-12-03T02:05:34Z",
+          "job_id": 143944518276,
+          "job_name": "linux regression shard 1",
+          "name": "linux-godot-shard-1-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T01:56:51Z"
+        },
+        "2": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:d5412dd82728ce2cc8c601426cf7178cf581d45331feca2705d8ffda8d2b20ae",
+          "artifact_id": 15676571571,
+          "completed_at": "2026-12-03T02:01:43Z",
+          "job_id": 143944518175,
+          "job_name": "linux regression shard 2",
+          "name": "linux-godot-shard-2-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T01:56:51Z"
+        },
+        "3": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:0195e6c9efaf6010c7399f41b89546e707a442666658832da774a9678fbb1188",
+          "artifact_id": 15676369265,
+          "completed_at": "2026-12-03T02:02:19Z",
+          "job_id": 143944518148,
+          "job_name": "linux regression shard 3",
+          "name": "linux-godot-shard-3-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T01:56:51Z"
+        },
+        "4": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:cd917a8a3d6badbc0120463307fc425ccb74cf938813fa8f64f8dd70cbaa2e25",
+          "artifact_id": 15676354181,
+          "completed_at": "2026-12-03T02:01:40Z",
+          "job_id": 143944518285,
+          "job_name": "linux regression shard 4",
+          "name": "linux-godot-shard-4-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T01:56:52Z"
+        },
+        "5": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:a1d26ccbd2a358db046bc1e4b8f5a27e92855b0ec2c041c736cc3485cfb5b1a3",
+          "artifact_id": 15677305552,
+          "completed_at": "2026-12-03T02:00:37Z",
+          "job_id": 143944518299,
+          "job_name": "linux regression shard 5",
+          "name": "linux-godot-shard-5-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T01:56:52Z"
+        },
+        "6": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:3952c9210698e1d355c0d5d902f94ea0b0ee01aaf05e663e092fab3e128a4fd3",
+          "artifact_id": 15676388689,
+          "completed_at": "2026-12-03T01:59:53Z",
+          "job_id": 143944518260,
+          "job_name": "linux regression shard 6",
+          "name": "linux-godot-shard-6-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T01:56:51Z"
+        },
+        "7": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:bf6eec3bfc8cdfb383225e33a8474196a2491a4242642f7af48de1174e0d8826",
+          "artifact_id": 15676746410,
+          "completed_at": "2026-12-03T02:01:48Z",
+          "job_id": 143944518254,
+          "job_name": "linux regression shard 7",
+          "name": "linux-godot-shard-7-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T01:56:51Z"
+        },
+        "8": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:f057102a66d1e9ef13cd0eca5f5382e50b30a2f698b8967d3299dd0227808d5f",
+          "artifact_id": 15676471684,
+          "completed_at": "2026-12-03T02:03:45Z",
+          "job_id": 143944518241,
+          "job_name": "linux regression shard 8",
+          "name": "linux-godot-shard-8-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:00:13Z"
+        },
+        "9": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:86c147220a4eedaca697360696b03208015d8dae0ea6ac31571d820a19821d4c",
+          "artifact_id": 15678185161,
+          "completed_at": "2026-12-03T02:04:54Z",
+          "job_id": 143944518224,
+          "job_name": "linux regression shard 9",
+          "name": "linux-godot-shard-9-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:01:07Z"
+        },
+        "10": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:cd2ba3d364fd60a5d68522635ca85b2e9ba301a7aea7f4fb69bb78f123b89334",
+          "artifact_id": 15676881678,
+          "completed_at": "2026-12-03T02:04:42Z",
+          "job_id": 143944518250,
+          "job_name": "linux regression shard 10",
+          "name": "linux-godot-shard-10-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:01:51Z"
+        },
+        "11": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:e316a4213003cacd9bb3cd929bee63b8f89e1a73fb34c129e6b5722c97e58a38",
+          "artifact_id": 15678101644,
+          "completed_at": "2026-12-03T02:05:10Z",
+          "job_id": 143944518279,
+          "job_name": "linux regression shard 11",
+          "name": "linux-godot-shard-11-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:02:08Z"
+        },
+        "12": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:6d73c8aec5a588c1b9b9acb5673e0f89a69f9ae9a8a346b61a14453e86a2832f",
+          "artifact_id": 15676816502,
+          "completed_at": "2026-12-03T02:05:42Z",
+          "job_id": 143944518204,
+          "job_name": "linux regression shard 12",
+          "name": "linux-godot-shard-12-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:02:18Z"
+        },
+        "13": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:bb20302c1ecc9198e8e617ffbfbfd279c0f129153a8bbbccac59d166913e234d",
+          "artifact_id": 15677826399,
+          "completed_at": "2026-12-03T02:06:54Z",
+          "job_id": 143944518229,
+          "job_name": "linux regression shard 13",
+          "name": "linux-godot-shard-13-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:02:21Z"
+        },
+        "14": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:bb9e9ddd03a20a3d6f18b21bf5a0e2b0135005fe034a98dc74193354df71ad03",
+          "artifact_id": 15677091574,
+          "completed_at": "2026-12-03T02:04:45Z",
+          "job_id": 143944518419,
+          "job_name": "linux regression shard 14",
+          "name": "linux-godot-shard-14-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:02:25Z"
+        },
+        "15": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:3ab47ac639a6c95f31f32668eeaa3e6f756bc69e31964758e7bf24d2a60bbcd7",
+          "artifact_id": 15677287021,
+          "completed_at": "2026-12-03T02:08:43Z",
+          "job_id": 143944518281,
+          "job_name": "linux regression shard 15",
+          "name": "linux-godot-shard-15-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:04:16Z"
+        },
+        "16": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:5195943efc76fb5f031b502e53a77a4e8cd9f7aec52949ff5659b2cf1df59c2b",
+          "artifact_id": 15678040798,
+          "completed_at": "2026-12-03T02:07:06Z",
+          "job_id": 143944518267,
+          "job_name": "linux regression shard 16",
+          "name": "linux-godot-shard-16-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:04:44Z"
+        },
+        "17": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:b797197581a704b901ab1d452cdfa9a40953cd0c3eb0396a361db48e9683fdd3",
+          "artifact_id": 15677596695,
+          "completed_at": "2026-12-03T02:07:55Z",
+          "job_id": 143944518271,
+          "job_name": "linux regression shard 17",
+          "name": "linux-godot-shard-17-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:04:55Z"
+        },
+        "18": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:4eabbff69693d6a8852c570957c85f932821706ef5e940908d03c4419831ed9f",
+          "artifact_id": 15676417486,
+          "completed_at": "2026-12-03T02:08:39Z",
+          "job_id": 143944520267,
+          "job_name": "linux regression shard 18",
+          "name": "linux-godot-shard-18-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:04:57Z"
+        },
+        "19": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:0ddc9b8e56c301b2c966859214dddb7bd1c245d8dcb258eaae75f1cdb432718f",
+          "artifact_id": 15676766752,
+          "completed_at": "2026-12-03T02:08:17Z",
+          "job_id": 143944520077,
+          "job_name": "linux regression shard 19",
+          "name": "linux-godot-shard-19-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:05:12Z"
+        },
+        "20": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:d5566289d521df1e0127cba89f5ba56497382daa5af9fb1744e6e595d4515867",
+          "artifact_id": 15676873897,
+          "completed_at": "2026-12-03T02:08:17Z",
+          "job_id": 143944520270,
+          "job_name": "linux regression shard 20",
+          "name": "linux-godot-shard-20-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:05:37Z"
+        },
+        "21": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:69148b062bc7d0d997ed914b24afe357e3286861612f35263f7c428395032295",
+          "artifact_id": 15677796712,
+          "completed_at": "2026-12-03T02:08:30Z",
+          "job_id": 143944520294,
+          "job_name": "linux regression shard 21",
+          "name": "linux-godot-shard-21-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:05:45Z"
+        },
+        "22": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:9e07f537050813ce9ebd824d176f276ca4a6dae413f33c2c42db63299d36a9c4",
+          "artifact_id": 15677721860,
+          "completed_at": "2026-12-03T02:09:24Z",
+          "job_id": 143944520241,
+          "job_name": "linux regression shard 22",
+          "name": "linux-godot-shard-22-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:06:57Z"
+        },
+        "23": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:6bc54c3e5544169beff8cef4a7dba49b3c966b90f8e94554046a7f33b457030a",
+          "artifact_id": 15676532142,
+          "completed_at": "2026-12-03T02:09:30Z",
+          "job_id": 143944520425,
+          "job_name": "linux regression shard 23",
+          "name": "linux-godot-shard-23-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:07:09Z"
+        },
+        "24": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:86697b3f038dd1c6528fa1f4f546589d05e32d0438c9139ff6cc1e0df4882678",
+          "artifact_id": 15677427158,
+          "completed_at": "2026-12-03T02:10:10Z",
+          "job_id": 143944520525,
+          "job_name": "linux regression shard 24",
+          "name": "linux-godot-shard-24-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:07:58Z"
+        },
+        "25": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:7b6d812bb993c846abe9e2f383287cae43129b1949e844c3150d38077af74135",
+          "artifact_id": 15677733562,
+          "completed_at": "2026-12-03T02:10:50Z",
+          "job_id": 143944520424,
+          "job_name": "linux regression shard 25",
+          "name": "linux-godot-shard-25-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:08:20Z"
+        },
+        "26": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:ab6062be527cd0ff38bfc119cbd748cf6944a46e024d4c35585bccf1629e31cf",
+          "artifact_id": 15676714398,
+          "completed_at": "2026-12-03T02:10:17Z",
+          "job_id": 143944520380,
+          "job_name": "linux regression shard 26",
+          "name": "linux-godot-shard-26-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:08:20Z"
+        },
+        "27": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:86c61c1652b16e89c225bac09975c525c7bc53dc7307533649e354e90c7fa3d6",
+          "artifact_id": 15677916579,
+          "completed_at": "2026-12-03T02:11:40Z",
+          "job_id": 143944520520,
+          "job_name": "linux regression shard 27",
+          "name": "linux-godot-shard-27-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:08:33Z"
+        },
+        "28": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:e0551ef63909edd8e34feaeaffb9c4514258f96267c9cf44b3d31e1febb29f66",
+          "artifact_id": 15677391695,
+          "completed_at": "2026-12-03T02:10:35Z",
+          "job_id": 143944522080,
+          "job_name": "linux regression shard 28",
+          "name": "linux-godot-shard-28-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:08:42Z"
+        },
+        "29": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:4f97af3f7f92af00971d91f0b69f00d42ec7629698ccea88b3acede00ae2bec4",
+          "artifact_id": 15677608820,
+          "completed_at": "2026-12-03T02:11:26Z",
+          "job_id": 143944522386,
+          "job_name": "linux regression shard 29",
+          "name": "linux-godot-shard-29-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:08:45Z"
+        },
+        "30": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:e4eb0ca5aa10ce63c462b94761b9a5ea9772372c3989f326249d12facf1739e0",
+          "artifact_id": 15676497589,
+          "completed_at": "2026-12-03T02:12:46Z",
+          "job_id": 143944522392,
+          "job_name": "linux regression shard 30",
+          "name": "linux-godot-shard-30-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:09:49Z"
+        },
+        "31": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:af6524e24654df6bcd3513afe4cd79cec4edf9881dd8a1516291d17132fb8f57",
+          "artifact_id": 15677696722,
+          "completed_at": "2026-12-03T02:12:21Z",
+          "job_id": 143944522339,
+          "job_name": "linux regression shard 31",
+          "name": "linux-godot-shard-31-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:09:48Z"
+        },
+        "32": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:d68669e9802d9caef2927861574606e18370a58804375531dd8a476f1c432754",
+          "artifact_id": 15676598351,
+          "completed_at": "2026-12-03T02:13:28Z",
+          "job_id": 143944522391,
+          "job_name": "linux regression shard 32",
+          "name": "linux-godot-shard-32-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:10:12Z"
+        },
+        "33": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:fd620b08d811d3ab3f14f64a84741de53704bbe3798cfef80514a3708eb4c3d6",
+          "artifact_id": 15677137110,
+          "completed_at": "2026-12-03T02:13:27Z",
+          "job_id": 143944522436,
+          "job_name": "linux regression shard 33",
+          "name": "linux-godot-shard-33-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:10:20Z"
+        },
+        "34": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:8096429775032a030e8dc6bdd12809f9f2e35cbe4a2175fe091e38acf7c6dde8",
+          "artifact_id": 15677499239,
+          "completed_at": "2026-12-03T02:12:58Z",
+          "job_id": 143944522893,
+          "job_name": "linux regression shard 34",
+          "name": "linux-godot-shard-34-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:10:37Z"
+        },
+        "35": {
+          "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "artifact_digest": "sha256:3b0c5e956f3e376fa6879fe45258050bca7ec8207a888541891d83421661306d",
+          "artifact_id": 15678016603,
+          "completed_at": "2026-12-03T02:12:54Z",
+          "job_id": 143944522880,
+          "job_name": "linux regression shard 35",
+          "name": "linux-godot-shard-35-47014910818-1",
+          "producer_attempt": "1",
+          "started_at": "2026-12-03T02:10:53Z"
+        }
+      },
+      "source_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "status": "resolved"
+    }
+  },
+  "windows": {
+    "original_stdout_summary_authenticated": true,
+    "cases": 533,
+    "shards": 34,
+    "original_reducer_verified_logs": 567,
+    "actual_successful_shard_jobs": 34,
+    "original_consumer_download_digests_matched": 34,
+    "full_custody_json_independent_extraction": "pending",
+    "actual_producer_upload_bindings_verified": 34,
+    "original_producer_log_bytes": 17859511,
+    "original_producer_upload_bindings": [
+      {
+        "job_id": 143944089009,
+        "job_name": "windows regression shard 4",
+        "artifact_id": 15677565762,
+        "digest": "sha256:23e175ff83300f570d94fc0aec7e0ead1a051baff8c611a71c870d131abce5e7",
+        "size_in_bytes": 398129,
+        "log": {
+          "bytes": 426526,
+          "sha256": "c027662ba0c8e59bad75914705e35c2d9ed0672f846a39dc3503e17847f95679"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089030,
+        "job_name": "windows regression shard 6",
+        "artifact_id": 15677480237,
+        "digest": "sha256:55915b71d40b5bf489ec7f15749830656f9eb0d5faabc3b1388e2811fa4b90c0",
+        "size_in_bytes": 259162,
+        "log": {
+          "bytes": 316041,
+          "sha256": "fe32ba0f48aa1da0c859753b8fa92d2078aee910d65d7088a9092321ec53b50a"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089037,
+        "job_name": "windows regression shard 5",
+        "artifact_id": 15677945629,
+        "digest": "sha256:f77bffcd2a5a58fb042a20a5fc7457d50fadcd431730408b0bad0075960f15ed",
+        "size_in_bytes": 1066887,
+        "log": {
+          "bytes": 335655,
+          "sha256": "8d6a5b0ce47c160cbba584f2e02a0c4b7380dd980341a97729a28a3cda3dbf65"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089050,
+        "job_name": "windows regression shard 2",
+        "artifact_id": 15677815472,
+        "digest": "sha256:42ba6014defdf83483c771524908cad659efa3d9ce5781c54bc3671119803fdf",
+        "size_in_bytes": 123888,
+        "log": {
+          "bytes": 387275,
+          "sha256": "b3983d773e47b7ef71d0bd775f993b6efbde3613436d2d35a14262443f8c960d"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089059,
+        "job_name": "windows regression shard 3",
+        "artifact_id": 15677941481,
+        "digest": "sha256:d5b5ade1a8f370b3e840af0ad4ff7d9fddfbbe35103c6ecdf79a94d6f81f5ad6",
+        "size_in_bytes": 2191949,
+        "log": {
+          "bytes": 1826189,
+          "sha256": "0a4fa0b8de24591fe861d63d4d86700afbd0b091edd6d5488462b187fa31a3ac"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089060,
+        "job_name": "windows regression shard 11",
+        "artifact_id": 15676617455,
+        "digest": "sha256:facde4003640d83c4e6cbb05cd1a5817e9b36668f2d1cda95d7bf40da9ee51c2",
+        "size_in_bytes": 131546,
+        "log": {
+          "bytes": 363042,
+          "sha256": "728197d9ce7fd93ccf75875f6b9506937946d08ef50dda1a045f4bc275026cb4"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089062,
+        "job_name": "windows regression shard 0",
+        "artifact_id": 15678045577,
+        "digest": "sha256:f871d4f6dba158087fc6b2670fa984864c2425c1bff7711ea9e005ee354e1159",
+        "size_in_bytes": 2136131,
+        "log": {
+          "bytes": 314232,
+          "sha256": "99590b90cc70fa6128d65976965f71fe086532aed8939873f8573f2bbcdfca99"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089087,
+        "job_name": "windows regression shard 8",
+        "artifact_id": 15676926082,
+        "digest": "sha256:54d187afddb85f7431a043f1522f8909001edf30690c2259abaab8f6b9c0e573",
+        "size_in_bytes": 387999,
+        "log": {
+          "bytes": 516823,
+          "sha256": "53ec043f4c55654ccffe1947926273b5cdbccc11f8c7637b0b64c24ef31c1eed"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089089,
+        "job_name": "windows regression shard 1",
+        "artifact_id": 15676946902,
+        "digest": "sha256:b1a5481caa0dc08bef24b383f2a03a9f31a19147383b3ee826808d37d70aa9af",
+        "size_in_bytes": 11094834,
+        "log": {
+          "bytes": 393259,
+          "sha256": "7ab04104e2708c196e519675d927b8cf49b3d450025e129e2294c3e15530e038"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089093,
+        "job_name": "windows regression shard 13",
+        "artifact_id": 15677312158,
+        "digest": "sha256:f683fa5ff1ea2ed76956fb05ce05a49dee4b432e1575130e55448c931a5b05ba",
+        "size_in_bytes": 3996923,
+        "log": {
+          "bytes": 401110,
+          "sha256": "ad83861146f75a508926a019c3cd80a98a87db6ebb689b66552f61aaaa2b689a"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089114,
+        "job_name": "windows regression shard 10",
+        "artifact_id": 15676611433,
+        "digest": "sha256:7cbcc04fc470201f658350afb35a6d4960d6ad2b989756141ff7f60949aa9bea",
+        "size_in_bytes": 170248,
+        "log": {
+          "bytes": 382239,
+          "sha256": "a722374255bdc824d236bbdfe66e6c935e05dd56ee6685354f9853aa72f8c22c"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089116,
+        "job_name": "windows regression shard 15",
+        "artifact_id": 15678196630,
+        "digest": "sha256:b210eb4febde4b8bd1b8114923dcc8335a427627f437c9a0f50108dfa89e031e",
+        "size_in_bytes": 262679,
+        "log": {
+          "bytes": 373039,
+          "sha256": "e99f1408b9b7aec8baaa56d1870a6adc72dfcd2a2c4d1d203ebb270d1094e683"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089147,
+        "job_name": "windows regression shard 9",
+        "artifact_id": 15677246539,
+        "digest": "sha256:8ffdc1834d6b2ca8c1d5f2f43c9f811a45ce0a5672f41bbf3ddb51b81c278afc",
+        "size_in_bytes": 130335,
+        "log": {
+          "bytes": 430433,
+          "sha256": "eeb7aa1d1a1dddc513c91da604924419ecd013a48edf582710eaf9ee46ba3c82"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089175,
+        "job_name": "windows regression shard 17",
+        "artifact_id": 15676572470,
+        "digest": "sha256:7c9758c6142d8cc90f87b0365d07529e247f472e3414e5d64fb382211c205b88",
+        "size_in_bytes": 246722,
+        "log": {
+          "bytes": 870660,
+          "sha256": "78fbd9e647048472ddcd5197ae042bbbf9d4a3d2891208a88a60357a7ef5614f"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089205,
+        "job_name": "windows regression shard 7",
+        "artifact_id": 15677260526,
+        "digest": "sha256:45a28f4c66b33fdb2f324c5437079da23ee7737c75fe9268afb94f4e8e4a41c8",
+        "size_in_bytes": 538809,
+        "log": {
+          "bytes": 349634,
+          "sha256": "6b7014f2a642ab8a0caa286262ff57d82e4f84f4c6910a9a2b5a628ce3817aff"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089213,
+        "job_name": "windows regression shard 14",
+        "artifact_id": 15677216962,
+        "digest": "sha256:acab3e9b5de3fef3be53f2a5b41cf3eba15e6291cbdf297852d61010a338d2a5",
+        "size_in_bytes": 168385,
+        "log": {
+          "bytes": 586498,
+          "sha256": "c8b20fbf41eb66414b999941912cd032be500c1cc791f25d31802a447e425ada"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089237,
+        "job_name": "windows regression shard 16",
+        "artifact_id": 15676572447,
+        "digest": "sha256:2d214564a12033b0778f6938e900f46dfdabfeb1d637c3b69b0f21e92d8f33ec",
+        "size_in_bytes": 277804,
+        "log": {
+          "bytes": 1079897,
+          "sha256": "1533b5cfcdaa8093c2fba1889f54de930ea91a6ff9893307682ecfb48a12bf00"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944089542,
+        "job_name": "windows regression shard 12",
+        "artifact_id": 15676992057,
+        "digest": "sha256:fcf85c8b6b9ded2f70795c2047d85a114a668d66e5f255658f62db555d341f83",
+        "size_in_bytes": 126490,
+        "log": {
+          "bytes": 370311,
+          "sha256": "cd18fba33d27914f9133416c64087b79ce4786c311453a6dbac3aaf920c0906b"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944091376,
+        "job_name": "windows regression shard 18",
+        "artifact_id": 15677471406,
+        "digest": "sha256:2bf081eb7c8cbb6e1fad3a2f20c79be9b187395613df9b48e3c96d0465d963cf",
+        "size_in_bytes": 209832,
+        "log": {
+          "bytes": 725829,
+          "sha256": "5873758256b2a4b7ce72291ac9e884cf4087c198ceee46056ef1439797e71314"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944092402,
+        "job_name": "windows regression shard 19",
+        "artifact_id": 15676432755,
+        "digest": "sha256:16f78484b4d09b0cdba58f27f42da4839420aad05ec74c436b769feefa3a74f5",
+        "size_in_bytes": 368267,
+        "log": {
+          "bytes": 887952,
+          "sha256": "9ff13d2e274b1022e2468e982a6757d81e86a170b3c1d8dad38fb5aeb92b6396"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944092486,
+        "job_name": "windows regression shard 21",
+        "artifact_id": 15678436100,
+        "digest": "sha256:089a9fa77d4a769d9fa50eec556a9d8d89946a9efe10630728fb1f8c6b7ea394",
+        "size_in_bytes": 1398731,
+        "log": {
+          "bytes": 497507,
+          "sha256": "6af5ebda984d0fc3e0f70f5709a697c38674f37c61f6639e035d752ce729cd5e"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944092505,
+        "job_name": "windows regression shard 20",
+        "artifact_id": 15676467590,
+        "digest": "sha256:f3b77a7cea3beedf300524ffa6c68d4a3dff665657bbaf8c824b7e57f8a26ceb",
+        "size_in_bytes": 475090,
+        "log": {
+          "bytes": 887320,
+          "sha256": "d4a38c1b9462cf83504b6472f7319cc6833a56d6358aa3d093af21075579dfdd"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944093215,
+        "job_name": "windows regression shard 23",
+        "artifact_id": 15676817169,
+        "digest": "sha256:451c2ba82b47eeb20195785238418f956ee6c9bc65bf494798b1305d0216f4ee",
+        "size_in_bytes": 1135906,
+        "log": {
+          "bytes": 479488,
+          "sha256": "a8360d6cf73098f7ac10d239b5750ef87d626294697261c4df39a6fed4a78ebf"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944093238,
+        "job_name": "windows regression shard 22",
+        "artifact_id": 15677906499,
+        "digest": "sha256:3c748989bae27c5bd3092193b8d6749db4613c9743ef93e22733027a5f9fc3cb",
+        "size_in_bytes": 232500,
+        "log": {
+          "bytes": 384775,
+          "sha256": "1b1fb120aad10e3eb75921a2270eb0bd126f3cc3160790f0a2caf57dbb23cf37"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944093382,
+        "job_name": "windows regression shard 26",
+        "artifact_id": 15676992870,
+        "digest": "sha256:f56bbc6844684d9640ab7a699cc5659d2932f5785dc5edc03f1c77bbc19f2254",
+        "size_in_bytes": 504025,
+        "log": {
+          "bytes": 506587,
+          "sha256": "0b51d2ba19ae3feee428619341f2e452455438a5e132055eb4e3af29ce11f1b5"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944093396,
+        "job_name": "windows regression shard 24",
+        "artifact_id": 15677601800,
+        "digest": "sha256:202998f6ea5546c5d37035af6d52522754c2f37188390ebc1fc3f52fa4c18bf0",
+        "size_in_bytes": 424353,
+        "log": {
+          "bytes": 393707,
+          "sha256": "fc74dde0349e2803a8f20c24bfcfb0ff42498a55df028f8d3a1a66130a034ffd"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944093431,
+        "job_name": "windows regression shard 27",
+        "artifact_id": 15678431917,
+        "digest": "sha256:cc6dfc7c7201dcc76b5df055c8150b1dfe7274a5a89a8978291896956aff1cf1",
+        "size_in_bytes": 4685165,
+        "log": {
+          "bytes": 531237,
+          "sha256": "1610ca44f30ee1daa612405f2dba3142d8694519473d8a36a481d48e9f0c9700"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944093446,
+        "job_name": "windows regression shard 25",
+        "artifact_id": 15678061450,
+        "digest": "sha256:69f48e2f96dee476d71b788aaaad273b3565e845cfa233acef0a5b1a1f0836f2",
+        "size_in_bytes": 506015,
+        "log": {
+          "bytes": 456459,
+          "sha256": "865801c2b22d33f8dc7d6b8156a105135c37c7f0291f043fd6fab0b100fc0566"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944094296,
+        "job_name": "windows regression shard 28",
+        "artifact_id": 15678422096,
+        "digest": "sha256:10473b50f937d8dd4c039cddb1a221e83fe6fa313e5c8262ae037dad01555e66",
+        "size_in_bytes": 375242,
+        "log": {
+          "bytes": 372493,
+          "sha256": "7f121e347d2219acaa7212de461270607aa8e1a99989bf48cfdf93f016b7fbe7"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944094855,
+        "job_name": "windows regression shard 31",
+        "artifact_id": 15677901874,
+        "digest": "sha256:46079e2c9ff972e5c8468aa16f8ca5c359b9f666104ff5371b140289a6c12319",
+        "size_in_bytes": 128447,
+        "log": {
+          "bytes": 365023,
+          "sha256": "0e02fea2085e9701a388e527918a084711e248d3a818d111f6c69ea0c54b1276"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944094922,
+        "job_name": "windows regression shard 29",
+        "artifact_id": 15678096561,
+        "digest": "sha256:d782bccaf1c685dc308e697cf2a0a45f09062667dbe66c74ca4cc97f2ac82625",
+        "size_in_bytes": 114719,
+        "log": {
+          "bytes": 317842,
+          "sha256": "ea2ceaf43a43df1e9381e30b7c5551deabd8cb654f8793f825b343648df7590a"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944094962,
+        "job_name": "windows regression shard 30",
+        "artifact_id": 15678302550,
+        "digest": "sha256:d2bb97b5b47db30cc409da8f28aedb47b0915a9b6598373182c3321cc4be7954",
+        "size_in_bytes": 147653,
+        "log": {
+          "bytes": 522925,
+          "sha256": "7e2a366ab567d85de1fd7b0c10e5c83b4ece7cec0d30dd0c16a68cf3c7c20be0"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944095872,
+        "job_name": "windows regression shard 32",
+        "artifact_id": 15677107672,
+        "digest": "sha256:d968825aed3c6c4d372b626150ca5441d7793321f079d5dcba595a26d3773cf1",
+        "size_in_bytes": 2656035,
+        "log": {
+          "bytes": 474248,
+          "sha256": "fa2037fcf90de23764c0c30406333ac5a30ee6f53db8f9b07e9db91915312b92"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      },
+      {
+        "job_id": 143944095878,
+        "job_name": "windows regression shard 33",
+        "artifact_id": 15677849694,
+        "digest": "sha256:5acbea51854a0523da9256011f264f4facb4bef49dbe89d0b134e7c68d553c8b",
+        "size_in_bytes": 1544010,
+        "log": {
+          "bytes": 333256,
+          "sha256": "5d43063491874f3551aa8ba08e21e8a4299aee850747b5ffe4d95fc6407ada44"
+        },
+        "checks": {
+          "id": true,
+          "digest": true,
+          "size": true
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "limits": [
+    "Provider-original logs and complete API metadata were authenticated independently.",
+    "No local ZIP download, CRC or extracted-package re-verification is claimed after the executor outage.",
+    "Both original required reducers actually ran and passed at ef21476."
+  ],
+  "original_reducer_logs": [
+    {
+      "job_id": 143952174480,
+      "bytes": 149484,
+      "sha256": "ff4ea23c032e29c27359c45d8e32be58438502615db25de027d639e5e14448bb"
+    },
+    {
+      "job_id": 143953876667,
+      "bytes": 64645,
+      "sha256": "a638a647254a7af5127ac3293e0958ab20a3789c8678906ab4086e8d1b13a9f0"
+    }
+  ],
+  "original_coverage_artifacts": [
+    {
+      "id": 15678372050,
+      "name": "linux-coverage-47014910818-1",
+      "size_in_bytes": 91291,
+      "digest": "sha256:f96239769bf5116a3d5314fd9e11ceb35f6a34dcb4b8d1c15a726fd560aa765a",
+      "expires_at": "2027-03-03T01:50:52Z",
+      "producer_job_id": 143952174480
+    },
+    {
+      "id": 15677172812,
+      "name": "windows-coverage-47014910818-1",
+      "size_in_bytes": 92614,
+      "digest": "sha256:7847c3a28ba53a4f488eb462a5b188f52cba160d006d8a82a7867f7242867163",
+      "expires_at": "2027-01-02T02:17:59Z",
+      "producer_job_id": 143953876667
+    }
+  ],
+  "disposition": "SAFETY GO — exact-source hosted qualification passed; independent ZIP replay remains an identified readback limitation",
+  "references": [
+    "https://github.com/techrote/cybersand/actions/runs/47014910818",
+    "https://github.com/techrote/cybersand/actions/runs/47014910818/job/143952174480",
+    "https://github.com/techrote/cybersand/actions/runs/47014910818/job/143953876667"
+  ],
+  "created_after_executor_outage": true
+}

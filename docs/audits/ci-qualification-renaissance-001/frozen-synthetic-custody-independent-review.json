@@ -1,0 +1,199 @@
+{
+  "schema": "ci-renaissance-independent-review-v2",
+  "review": "Final synthetic custody workflow originals",
+  "reconstructed_after_executor_outage": true,
+  "basis": "Retained provider records and directly observed completed checks; this is a new summary, not a byte-identical recovery of the unavailable local derivative.",
+  "run_id": 47009300294,
+  "attempt": 1,
+  "api_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "tested_source": "3ca6ed716c3ab3c25e6c7e13e0a13c340eddb2a7",
+  "tested_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "tested_commit_parents": [
+    "7b991938a2b66e3d82e062873eac654eada02282",
+    "ef21476c230d19fe900cec103e13ecbc981e5f1a"
+  ],
+  "provider_conclusion": "success",
+  "actual_producer_bindings": [
+    {
+      "id": 15673885442,
+      "name": "linux-runtime-47009300294-1",
+      "size_in_bytes": 554,
+      "digest": "sha256:94a86f34afc73b33f978834c91796aa7684498bfa151fb9a44ea069bf831427d",
+      "expires_at": "2027-01-02T01:12:32Z",
+      "producer": {
+        "job_id": 143922680002,
+        "job_name": "linux build x86_64",
+        "log": {
+          "bytes": 5173,
+          "sha256": "1aac82e4a4a78289bb5127d17d016159254777f4c5750a2f0effb8c444869e35"
+        }
+      }
+    },
+    {
+      "id": 15672759257,
+      "name": "godot-execution-plan-47009300294-1",
+      "size_in_bytes": 229,
+      "digest": "sha256:d3425174719ffa176330a3bcc86b181df7f8e0cd3864ef254e319e8436cb2a3b",
+      "expires_at": "2027-01-02T01:13:21Z",
+      "producer": {
+        "job_id": 143922680389,
+        "job_name": "complete execution budgets",
+        "log": {
+          "bytes": 18483,
+          "sha256": "fedd6ca08dddb131c6d24d155ab642d5134fd6797499da17ba5eab956e9d3a44"
+        }
+      }
+    },
+    {
+      "id": 15672634612,
+      "name": "linux-godot-shard-2-47009300294-1",
+      "size_in_bytes": 287,
+      "digest": "sha256:b5933c1172707be29a0a6cc9fe10e37d2f1c8ea25deac1971b0779fa0ff675ea",
+      "expires_at": "2027-01-02T01:14:15Z",
+      "producer": {
+        "job_id": 143924193295,
+        "job_name": "linux regression shard 2",
+        "log": {
+          "bytes": 9265,
+          "sha256": "e9280bac8e0a72c8a01d424b1df7cf908e2f85aa07992edcb9f35adc7c305665"
+        }
+      }
+    },
+    {
+      "id": 15672558984,
+      "name": "linux-godot-shard-1-47009300294-1",
+      "size_in_bytes": 287,
+      "digest": "sha256:1838bfb3c40bd749c6db950fef25542eef509ac35f233630b277cffb5fb02336",
+      "expires_at": "2027-01-02T01:14:24Z",
+      "producer": {
+        "job_id": 143924193380,
+        "job_name": "linux regression shard 1",
+        "log": {
+          "bytes": 9263,
+          "sha256": "8214be99aa028c6853c0980766f14552cb0419b1a18bbf8d3b1cb7afa29cab54"
+        }
+      }
+    },
+    {
+      "id": 15672509224,
+      "name": "synthetic-custody-47009300294-1",
+      "size_in_bytes": 898,
+      "digest": "sha256:d095633de1a6b4e8ed7c125e16d4523134aeab6f6f4be6647c5f8f373670ab10",
+      "expires_at": "2027-01-02T01:15:25Z",
+      "producer": {
+        "job_id": 143924680818,
+        "job_name": "synthetic original-artifact coverage",
+        "log": {
+          "bytes": 31613,
+          "sha256": "dc5bd0663d01dae1b91d0e953c5cf9c5563cc19227193bc6358d4087533cca2f"
+        }
+      }
+    },
+    {
+      "id": 15672199815,
+      "name": "linux-godot-shard-0-47009300294-1",
+      "size_in_bytes": 287,
+      "digest": "sha256:243f74d7dd7c1ff50205da9034fdc7d23ac91b3ca889fda4654bff1c1984aae2",
+      "expires_at": "2027-01-02T01:14:15Z",
+      "producer": {
+        "job_id": 143924193382,
+        "job_name": "linux regression shard 0",
+        "log": {
+          "bytes": 9263,
+          "sha256": "3b49956924a2289cdf14c5aa4462ede7440b4a4e321a5083cdd4c48756dbe825"
+        }
+      }
+    }
+  ],
+  "independent_before_outage": {
+    "all_six_zip_digests_sizes_crcs": true,
+    "original_payload_plan_and_three_shard_receipts_verified": true,
+    "original_payload_sha256": "a7dc6f96e9e4f093ca132da056e92ae27f380b3f68a4e6cff9b76a0b8cbe64ce",
+    "all_three_shards_source_run_attempt_runtime_agree": true,
+    "hosted_tooling_group_counts": [
+      18,
+      17,
+      58,
+      10,
+      6
+    ]
+  },
+  "original_custody_from_authenticated_stdout": {
+    "consumer_attempt": "1",
+    "plan": {
+      "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "artifact_digest": "sha256:d3425174719ffa176330a3bcc86b181df7f8e0cd3864ef254e319e8436cb2a3b",
+      "artifact_id": 15672759257,
+      "completed_at": "2026-12-03T01:13:25Z",
+      "job_id": 143922680389,
+      "job_name": "complete execution budgets",
+      "name": "godot-execution-plan-47009300294-1",
+      "producer_attempt": "1",
+      "started_at": "2026-12-03T01:12:52Z"
+    },
+    "platform": "linux",
+    "read_retries": [],
+    "run_id": "47009300294",
+    "runtime": {
+      "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "artifact_digest": "sha256:94a86f34afc73b33f978834c91796aa7684498bfa151fb9a44ea069bf831427d",
+      "artifact_id": 15673885442,
+      "completed_at": "2026-12-03T01:12:34Z",
+      "job_id": 143922680002,
+      "job_name": "linux build x86_64",
+      "name": "linux-runtime-47009300294-1",
+      "producer_attempt": "1",
+      "started_at": "2026-12-03T01:12:27Z"
+    },
+    "schema": "godot-artifact-custody-v1",
+    "shard_count": 3,
+    "shards": {
+      "0": {
+        "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "artifact_digest": "sha256:243f74d7dd7c1ff50205da9034fdc7d23ac91b3ca889fda4654bff1c1984aae2",
+        "artifact_id": 15672199815,
+        "completed_at": "2026-12-03T01:14:17Z",
+        "job_id": 143924193382,
+        "job_name": "linux regression shard 0",
+        "name": "linux-godot-shard-0-47009300294-1",
+        "producer_attempt": "1",
+        "started_at": "2026-12-03T01:14:12Z"
+      },
+      "1": {
+        "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "artifact_digest": "sha256:1838bfb3c40bd749c6db950fef25542eef509ac35f233630b277cffb5fb02336",
+        "artifact_id": 15672558984,
+        "completed_at": "2026-12-03T01:14:25Z",
+        "job_id": 143924193380,
+        "job_name": "linux regression shard 1",
+        "name": "linux-godot-shard-1-47009300294-1",
+        "producer_attempt": "1",
+        "started_at": "2026-12-03T01:14:21Z"
+      },
+      "2": {
+        "api_head_sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "artifact_digest": "sha256:b5933c1172707be29a0a6cc9fe10e37d2f1c8ea25deac1971b0779fa0ff675ea",
+        "artifact_id": 15672634612,
+        "completed_at": "2026-12-03T01:14:18Z",
+        "job_id": 143924193295,
+        "job_name": "linux regression shard 2",
+        "name": "linux-godot-shard-2-47009300294-1",
+        "producer_attempt": "1",
+        "started_at": "2026-12-03T01:14:12Z"
+      }
+    },
+    "source_sha": "3ca6ed716c3ab3c25e6c7e13e0a13c340eddb2a7",
+    "status": "resolved"
+  },
+  "disposition": "SAFETY GO — first-attempt synthetic custody qualification",
+  "limitations": [
+    "API head ef21476 and actually tested merge commit3ca6ed are explicitly distinct; their trees agree.",
+    "No actual failed-job retry occurred in this positive first-attempt campaign.",
+    "Synthetic payload qualification does not substitute for CyberSand behavioral execution.",
+    "The completed local archive readback predates the executor outage; this derivative is reconstructed. Original producer-log/upload bindings were checked again afterward."
+  ],
+  "references": [
+    "https://github.com/techrote/cybersand/actions/runs/47009300294"
+  ],
+  "unavailable_local_derivative": "This later completed readback was not committed before the second executor outage."
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "ci-renaissance-frozen-candidate-independent-source-review-v2",
+  "recovery": {
+    "reconstructed_after_executor_outage": true,
+    "unpublished_local_predecessor": "e1043be7b",
+    "basis": "Retained provider records and directly observed completed checks; this is a new summary, not a byte-identical recovery of the unavailable local derivative."
+  },
+  "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "disposition": "SAFETY GO for frozen-source hosted qualification; source inspection is not behavioral qualification",
+  "source_scope": "CI workflows, CI/build tooling, tests and audit/operations documents only. Application trees, Makefile and runtime pointers unchanged.",
+  "native_families": 6,
+  "native_original_command_obligations": 20,
+  "platform_plans": {
+    "linux": {
+      "cases": 565,
+      "shards": 36,
+      "case_contract_sha256": "c7c360699f8c30c288da482ca5651c06b4d22e2c05e8dc0ec011e2e618b1f7d6"
+    },
+    "windows": {
+      "cases": 533,
+      "shards": 34,
+      "case_contract_sha256": "12a3b3fe46d80d2425c5cde8c752a27149d53756e8a4eaca51962feddfb05f3a"
+    }
+  },
+  "case_names_flags_display_watchdogs_equal_to_original": true,
+  "unique_exactly_once_per_applicable_platform": true,
+  "execution_policy_equal_to_original": true,
+  "execution_minutes": 280,
+  "job_minutes": 360,
+  "plan_output_sha256": "8be39e36f81070c3edde4e531e6ff7ce43499ab7c8268c43a342289fcdcfdfa0",
+  "unchanged_contract_inputs": [
+    "Makefile",
+    "tools/ci/native_execution_policy.py",
+    "tools/ci/run_native_family.sh",
+    "tools/build_pinned_godot_cpp.sh",
+    "godot/tests/support/ci_execution_policy.json",
+    "tools/ci/godot_scheduling_profile.json"
+  ],
+  "successful_extension_proof_source": "83a1a61086c1371ad1133ddfdc469b64e7325f9b",
+  "identical_proven_mechanism_blobs": {
+    "tools/build_native_extension.sh": "5677527c55e24a52820488a5906b1f3e0b4b6eee8c533ce7f7080a36369c9075",
+    "tools/build_native_extension_windows.sh": "7f83e839cd8cbe10982442592e02f4b609ddcbcb49d08e2f6e58c20ff09ed8e6",
+    "tools/ci/parallel_native_compile.py": "5bf7f026d8a0986475f81636d930a9466e7e3c00b85703146b0cc4df94b1687c",
+    "tools/ci/run_timed_command.py": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da"
+  },
+  "unchanged_matrix_caps": {
+    "linux": 8,
+    "windows": 8,
+    "native": 6,
+    "fail_fast": false
+  },
+  "limitations": [
+    "Planner performance remains provisional.",
+    "Windows dependency compilation remains capped at two.",
+    "Physical acceptance and runtime publication are separate obligations."
+  ]
+}

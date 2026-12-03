@@ -1,0 +1,82 @@
+{
+  "schema": "ci-renaissance-independent-review-v2",
+  "review": "Independent readback of the original tiny pinned COFF option probe",
+  "reconstructed_after_executor_outage": true,
+  "basis": "Retained provider records and directly observed completed checks; this is a new summary, not a byte-identical recovery of the unavailable local derivative.",
+  "run_id": 47013145784,
+  "attempt": 1,
+  "source": "6def6512960b2d762b7a7e3965e8b216e9c5ca88",
+  "tree": "308417c4f97c250de52d96c71b24c7711cec5ba5",
+  "reviewed_tree_equal_source": "177cfc7b2424a5d2397e183c58ca0199a2656453",
+  "producer_job_id": 143935849921,
+  "artifact": {
+    "id": 15674872433,
+    "size_bytes": 772039,
+    "sha256": "56bf7fc0a447c04822cbfe76335ef64a7b05480a6e9feb36282062cdf236ea92",
+    "members": 106
+  },
+  "independent_before_outage": {
+    "all_zip_digests_sizes_crcs": true,
+    "all_extracted_original_bytes_verified": true,
+    "exact_provider_run_attempt_producer_upload_binding": true,
+    "source_build_inputs": 9,
+    "original_natural_zero_exit_receipts": 24,
+    "original_log_hashes": 24,
+    "frozen_reducer_pass_reproduced": true,
+    "copied_original_duplicate_returncode_negative_refused": true,
+    "original_zip_digest_unchanged_after_negative": true
+  },
+  "option": "-mno-incremental-linker-compatible",
+  "order": [
+    "control",
+    "repro",
+    "repro",
+    "control"
+  ],
+  "observed_object_timestamp_values": [
+    [
+      1796261894,
+      1796261894,
+      1796261894
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1796261899,
+      1796261899,
+      1796261899
+    ]
+  ],
+  "archive_sha256": [
+    "25a84298fb8648439ac1cb5aa9600a92f0fdfa3d3f8feefb0bdff1839b6030bf",
+    "18ebe086b2c27cecbc4db69300b880a5458a1d7a559ac52bd4dbd4a9c3e89eda",
+    "18ebe086b2c27cecbc4db69300b880a5458a1d7a559ac52bd4dbd4a9c3e89eda",
+    "629e598d810b357bfb31531ecc7c4b62e4c03167c3d35e069bae49bd2bf6baa0"
+  ],
+  "all_four_linked_fixture_dll_sha256": "4a0f41f7ea2d0df6be8c084208873fd76bc02399d49fd103d188d53fe4005cb7",
+  "toolchain": {
+    "archive_bytes": 83880560,
+    "archive_sha256": "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65",
+    "producer_toolchain_input_hashes": 1335,
+    "independently_reacquired_toolchain": false
+  },
+  "disposition": "SAFETY GO — tiny compiler/archive/link fixture only",
+  "limitations": [
+    "This proves the original tiny fixture's option/byte behavior. It does not qualify full godot-cpp, Windows runtime execution or a performance improvement.",
+    "The compilation option was not added to routine production workflows.",
+    "The complete independent readback finished before the executor outage; this document reconstructs its recorded result, not its unavailable derivative bytes."
+  ],
+  "references": [
+    "https://github.com/techrote/cybersand/actions/runs/47013145784",
+    "https://github.com/techrote/cybersand/actions/runs/47013145784/job/143935849921"
+  ],
+  "unavailable_local_derivative": "This later completed readback was not committed before the second executor outage."
+}

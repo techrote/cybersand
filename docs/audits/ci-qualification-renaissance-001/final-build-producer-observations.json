@@ -1,0 +1,42 @@
+{
+  "run_id": 47014910818,
+  "run_attempt": 1,
+  "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "linux": {
+    "producer_job_id": 143941844497,
+    "selected_scons_jobs": 4,
+    "reason": "reviewed-four-worker-resource-floor-observed",
+    "dependency_seconds_rounded": 257.51,
+    "extension_seconds_rounded": 53.142,
+    "extension_jobs": 2,
+    "job_seconds": 353,
+    "timing_artifact_id": 15677720063,
+    "timing_artifact_sha256": "ecbb480ce5d7340a604f1b95074338b6e46e54c74274c676651b81a9bbcba8f0"
+  },
+  "windows": {
+    "producer_job_id": 143941844480,
+    "selected_scons_jobs": 2,
+    "reason": "four-worker-configuration-not-admitted-for-target",
+    "dependency_seconds_rounded": 229.312,
+    "extension_seconds_rounded": 32.637,
+    "extension_jobs": 2,
+    "job_seconds": 295,
+    "timing_artifact_id": 15676745540,
+    "timing_artifact_sha256": "15520f55916a8a11d4cf2bc4b8a7a99749a9ec2beb814219732489a814e1d2b6"
+  },
+  "limitations": "Decoded original producer logs and exact-attempt API metadata only. Unpacked timing/resource/helper/runtime receipts not independently reviewed yet because executor unavailable. Not a paired speedup estimate.",
+  "producer_logs": [
+    {
+      "job_id": 143941844497,
+      "bytes": 173707,
+      "sha256": "abc5e91a3687e39309c4dc03386a35bd49e0e45aa6a95eaec1d50c5ca6918360",
+      "scope": "Original connector-decoded producer log encoded as UTF-8; no newline or BOM changes"
+    },
+    {
+      "job_id": 143941844480,
+      "bytes": 138845,
+      "sha256": "cd9bd6ad492e1dc8f354d578a9f792c7509c442f233a9c4ce19ac33fed995847",
+      "scope": "Original connector-decoded producer log encoded as UTF-8; no newline or BOM changes"
+    }
+  ]
+}

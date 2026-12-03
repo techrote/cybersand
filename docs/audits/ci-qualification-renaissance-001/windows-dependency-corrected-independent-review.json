@@ -1,0 +1,69 @@
+{
+  "schema": "ci-renaissance-independent-review-v2",
+  "reconstructed_after_executor_outage": true,
+  "unpublished_local_predecessor": "e1043be7b",
+  "basis": "Retained provider records and directly observed completed checks; this is a new summary, not a byte-identical recovery of the unavailable local derivative.",
+  "source": "fedc8a566f96d35767370d6fd5182d4dc1f99682",
+  "tree": "a04b70b1d0fe2b021ff8f56ea51e9e59d1e98508",
+  "run_id": 47003976799,
+  "attempt": 1,
+  "producer_job_id": 143903933602,
+  "artifact": {
+    "id": 15672445642,
+    "size_bytes": 52874765,
+    "sha256": "2cfc75a7ce6e68e10187c0e5c1aa9cfee1579313b485a888373c4e3ded03335f",
+    "zip_members": 58
+  },
+  "original_result": {
+    "status": "failed",
+    "complete": false
+  },
+  "independent_checks": {
+    "all_zip_crcs": true,
+    "source_inputs": 267,
+    "inner_logs": 13,
+    "natural_zero_exit_commands": 4,
+    "archive_member_payloads_hashed": 4356,
+    "objects_per_arm": 1089,
+    "generated_inputs_per_arm": 2135,
+    "archive_bytes_per_arm": 66374316,
+    "frozen_reducer_failure_reproduced": true,
+    "actual_preflight_duplicate_object_negative_retained": true
+  },
+  "producer_log": {
+    "bytes": 400772,
+    "sha256": "8b96007c9190bcd1357efb3bf69197871f0277893e37980307e56c2008732ec5"
+  },
+  "arm_jobs": [
+    2,
+    4,
+    4,
+    2
+  ],
+  "arm_wall_seconds": [
+    174.846638092,
+    146.504854923,
+    146.275517536,
+    174.501075314
+  ],
+  "findings": [
+    "Every compilation exited zero; exact object/archive equality failed in arms2–4, including serial repeat.",
+    "All2135 generated inputs agreed; all1089 later object hashes differed from arm1.",
+    "Independent frozen-reducer replay preserved failed/incomplete."
+  ],
+  "separate_diagnosis": {
+    "author": "Compilation specialist",
+    "finding": "All3267 later object comparisons differ only in COFF TimeDateStamp bytes4–7.",
+    "custody_limit": "Custody authenticated all member hashes but did not repeat every timestamp byte comparison."
+  },
+  "recovery_note": "ZIP was independently re-downloaded/replayed after the first reset and matched its original digest. This summary reconstructs completed observations after the second outage; it is not a replacement original.",
+  "disposition": "PERFORMANCE HOLD",
+  "limitations": [
+    "No admitted Windows dependency speedup or runner-minute saving.",
+    "Routine Windows remains two jobs.",
+    "Original byte-equality failure was not normalized away."
+  ],
+  "references": [
+    "https://github.com/techrote/cybersand/actions/runs/47003976799"
+  ]
+}
