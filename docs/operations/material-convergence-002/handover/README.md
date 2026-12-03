@@ -1,6 +1,6 @@
 # MATERIAL-RENAISSANCE-CONVERGENCE-002 — principal handover
 
-**Checkpoint: 2026-12-03 04:16:56 UTC. Relocated Windows execution and the auxiliary trace producer pass. Independent Windows execution and separate final receipt replays remain pending.**
+**Checkpoint: 2026-12-03 04:54:49 UTC. Relocated Windows execution and its original artifact byte review pass. Independent Windows execution and the final two-consumer receipt replay remain pending.**
 
 ## Purpose and disposition
 
@@ -122,7 +122,7 @@ The sealed evaluator's exact download and identities are given below. Relocated 
 
 The native-only composition `0900` also passes the unchanged quick cross-source botanical comparison against `6571`: 16 source cases, 16 worker cases, 864 literal pairs, 2,688 trace pairs and 861,056,528 logical snapshot bytes. All 1,228 original source/build/binary/process/raw files are retained in the authenticated 21,714,266-byte archive. [Full original comparison custody](https://github.com/techrote/cybersand/tree/278d6a2fce9588d282f6e176a3bf99ce00b763b3/docs/audits/material-renaissance-convergence-002/native-compatibility-quick).
 
-The unchanged Wave-mask fixture and all four original epoch-layout modes also passed in [auxiliary run 47032230410, attempt 1, job 143999617835](https://github.com/techrote/cybersand/actions/runs/47032230410/job/143999617835). Observer `d77682ff` compiles pinned `6571` and `0900` with the same eight verification defines, requires 20 natural-zero native processes, 10 cross-source comparisons, 10 configured-worker comparisons and 6,640 complete physical-hash trace rows per source. The full 9,971,663-byte artifact 15683693800 hashes to `9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa`. The initial strict byte replay failed because the original upload omitted exactly one copied workflow, `observer/.github/workflows/material-native-seam-trace.yml`; no native input, executable, log or trace was missing. A separately labelled reconstruction restores only that file from original observer `d77682ff`, Git blob `8e2470e473934abffa8d7c89b053cfdf6d1cceba`, after matching the original inventory's size/hash. Unchanged strict replay of the separately reconstructed directory passed in [run 47036032864, attempt 1, job 144012333225](https://github.com/techrote/cybersand/actions/runs/47036032864/job/144012333225), reader `e49ce51c`. Its review artifact `15685523237` is 19,555,992 bytes with SHA-256 `0f61e749ad5524d49d7c6366e84748d91d8ebd58ecb09a1a8779046396fc5d3b`. This replay adds no native execution. Original ZIP completeness remains failed and its bytes/hash are unchanged. Future uploads are corrected separately at [`d43d2325`](https://github.com/techrote/cybersand/commit/d43d23257342ff3f7892448b62b74b11671fffff); that one-line upload fix has not been used to relabel or rerun the original native result.
+The unchanged Wave-mask fixture and all four original epoch-layout modes also passed in [auxiliary run 47032230410, attempt 1, job 143999617835](https://github.com/techrote/cybersand/actions/runs/47032230410/job/143999617835). Observer `d77682ff` compiles pinned `6571` and `0900` with the same eight verification defines, requires 20 natural-zero native processes, 10 cross-source comparisons, 10 configured-worker comparisons and 6,640 complete physical-hash trace rows per source. The full 9,971,663-byte artifact 15683693800 hashes to `9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa`. The initial strict byte replay failed because the original upload omitted exactly one copied workflow, `observer/.github/workflows/material-native-seam-trace.yml`; no native input, executable, log or trace was missing. A separately labelled reconstruction restores only that file from original observer `d77682ff`, Git blob `8e2470e473934abffa8d7c89b053cfdf6d1cceba`, after matching the original inventory's size/hash. Unchanged strict replay of the separately reconstructed ZIP passed in [run 47036032864, attempt 1, job 144012333225](https://github.com/techrote/cybersand/actions/runs/47036032864/job/144012333225), reader `e49ce51c`. Its review artifact `15685523237` is 19,555,992 bytes with SHA-256 `0f61e749ad5524d49d7c6366e84748d91d8ebd58ecb09a1a8779046396fc5d3b`. This replay adds no native execution. Original ZIP completeness remains failed and its bytes/hash are unchanged. Future uploads are corrected separately at [`d43d2325`](https://github.com/techrote/cybersand/commit/d43d23257342ff3f7892448b62b74b11671fffff); that one-line upload fix has not been used to relabel or rerun the original native result.
 
 These original fixtures observe physical hashes and configured workers; they do not establish literal CYPS/epoch-byte equivalence, measured participation, performance qualification, combined Windows application execution or exact Wave live continuation. The separately retained complete-cell botanical and other native witnesses keep their own scopes. Initial invalid apparatus attempts remain distinguishable from qualified successful runs.
 
@@ -278,24 +278,14 @@ does not promise continuation of the mature live World or exact live Wave Flow
 state. Existing stale-policy refusals remain intact. Hosted execution does not
 establish physical Windows 11 / Ryzen 5600X/TITAN RTX acceptance.
 
-## Admission at this checkpoint
+## Final admission evidence
 
-The 03:28 exact-attempt register retains 22 original gates and 21 typed findings:
-30 passed, 5 failed, 4 incomplete, 1 skipped, 1 invalid and 2 unsupported. It adds
-the independently completed largest-world functional tuple/CYPS/Restore
-comparison without treating its separate 3,600-second functional watchdog as
-a pass of the original 600-native-second matched-performance gate.
+The consolidated admission register is refreshed from the exact campaign attempt and separately authenticated findings. The preserved 04:02 snapshot has 44 requirements: 31 passed, 5 failed, 4 incomplete, 1 skipped, 1 invalid and 2 unsupported. It predates the completed relocated consumer and is retained as a historical checkpoint, not presented as the final outcome.
 
-At 03:33 UTC, relocated consumer 143965664230 and independent
-consumer 143965664130 are still executing their original mandatory commands.
-They have not been counted as passes. The unchanged early-cut failures,
-incomplete matched largest controls, original AMD ordinary-material p99 HOLD,
-exact-source Documentation/provenance failure and blocked runtime publication
-remain separate requirements. The prepared documentation correction belongs
-to an auxiliary successor and has not been substituted for 6571 qualification.
+Relocated Windows job 143965664230 completed successfully at 04:08:56 UTC. A separate download of its original artifact verified all 664 payload files, totaling 95,873,309 logical bytes, and the original execution receipt binds the unchanged inner evaluator and 31,363-file package manifest. Independent job 143965664130 is still executing its original mandatory commands. Final comparison of both consumer receipts remains pending.
 
-The large owner artifact exceeds the connector's 512 MiB download limit, and no
-supported direct Library URL-import mechanism is available. No connector limit
-was bypassed. The exact GitHub artifact link remains the delivery route; hosted
-GitHub Actions performed the independently authenticated full download. Actual
-target-platform execution is still owned by the two original Windows jobs.
+The original AMD ordinary-material p99 finding, historical early-cut precondition failure, incomplete matched largest-control windows, exact-primary Documentation/provenance failure and blocked runtime publication remain distinct requirements. The qualified documentation correction belongs to an auxiliary successor and cannot inherit 6571 desktop or package qualification. Physical owner acceptance remains unexecuted.
+
+The actual hosted evaluator link above is the delivery artifact. Its sealed sidecar records its original assembly stage; later authenticated receipts establish subsequent execution without rewriting the package.
+
+[Fresh independent handover and frozen-catalogue review](https://github.com/techrote/cybersand/tree/92c16b5abb2a4e1dcac47f2476b35120debfbc91/docs/audits/material-renaissance-convergence-002/handover-integrity-review) confirms the static identity/generated projection, authored persistence boundary and separately scoped execution counts. Its exact-public helper receipt also reconstructs and verifies the unchanged original auxiliary seam archive from the retained parts, without running a native simulation.

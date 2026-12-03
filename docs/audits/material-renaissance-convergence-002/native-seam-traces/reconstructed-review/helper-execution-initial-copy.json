@@ -1,0 +1,12 @@
+{
+  "script_sha256": "6a044fa0f876ff01fff6ac135a0e9c5cbc3bbc297a863f03d61749d1597760b9",
+  "returncode": 0,
+  "seconds": 0.39153673200053163,
+  "stdout": "{\n  \"all_original_present_members_and_reconstruction_verified\": true,\n  \"missing_original_files\": [\n    \"observer/.github/workflows/material-native-seam-trace.yml\"\n  ],\n  \"native_execution_repeated\": false,\n  \"original_inventory_status\": \"failed\",\n  \"original_output\": \"/tmp/cybersand-mrc002/material-helper-verify/reconstructed-original.zip\",\n  \"original_zip_bytes\": 9971663,\n  \"original_zip_sha256\": \"9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa\",\n  \"proof_archive_sha256\": \"bf58e3ffce51beb19276c6522489844a7806c038cf8d9e2c44177fa0ccd62b41\",\n  \"proof_members\": 92,\n  \"restored_workflow_git_blob\": \"8e2470e473934abffa8d7c89b053cfdf6d1cceba\"\n}\n",
+  "stderr": "",
+  "original_artifact_id": 15683693800,
+  "native_execution_repeated": false,
+  "reconstructed_original_byte_equal": true,
+  "reconstructed_original_sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa",
+  "scope": "The initial local transport copy had one extra trailing newline. This successful run is preserved but does not qualify the exact published helper; helper-execution-exact.json records the corrected byte-authenticated execution."
+}

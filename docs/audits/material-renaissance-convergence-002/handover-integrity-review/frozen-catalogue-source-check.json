@@ -1,0 +1,44 @@
+{
+  "scope": "Static frozen-source catalogue and generated inspection parity; compiled descriptors remain covered by separately executed native/runtime qualification.",
+  "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "schema": 5,
+  "slots": 198,
+  "valid": 197,
+  "reserved_ids": [
+    10
+  ],
+  "added_ids": [
+    132,
+    197
+  ],
+  "added_count": 66,
+  "botanical_ids": [
+    167,
+    197
+  ],
+  "botanical_count": 31,
+  "botanical_kernels": [
+    33
+  ],
+  "capability_entries": 256,
+  "appearance_entries": 256,
+  "generated_native_projection_equal": true,
+  "files": [
+    {
+      "git_blob": "55171d0ca4625d56616da5000b4af6916466328d",
+      "path": "materials/catalogue/catalogue.json"
+    },
+    {
+      "git_blob": "26e422d59e57270177afdd33c8af905289fefa03",
+      "path": "materials/catalogue/generated/inspection.json"
+    },
+    {
+      "git_blob": "78a2604e3480e3bcaa1ac86429fc38015a950294",
+      "path": "materials/catalogue/generated/manifest.json"
+    },
+    {
+      "git_blob": "119d94c125fd229c080a21a494647acf924ddbc8",
+      "path": "materials/catalogue/compatibility-lock.json"
+    }
+  ]
+}

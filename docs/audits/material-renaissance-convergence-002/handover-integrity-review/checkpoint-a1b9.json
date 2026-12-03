@@ -1,0 +1,159 @@
+{
+  "schema": "cybersand.material-convergence.handover-semantic-review.v1",
+  "status": "reviewed_with_concrete_updates",
+  "reviewed_checkpoint": "a1b9f2f64cd997b7999a725a414055405e7ee932",
+  "handover_path": "docs/operations/material-convergence-002/handover/README.md",
+  "handover_git_blob": "fc76c5358eeed5e19ceb8b938e87f0b2a111f6aa",
+  "frozen_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "native_execution_repeated": false,
+  "architecture_changed": false,
+  "confirmed": [
+    {
+      "subject": "Exact Linux and sanitizer counts",
+      "source": "bb417287cc317f15f2e3380fc14f451394d0afee",
+      "normal": {
+        "source_pairs": 40,
+        "worker_pairs": 60,
+        "literal_snapshot_pairs": 2700,
+        "trace_row_pairs": 27400
+      },
+      "sanitizer": {
+        "source_pairs": 16,
+        "worker_pairs": 16,
+        "literal_snapshot_pairs": 864,
+        "trace_row_pairs": 2688
+      },
+      "scope": "Full and sanitizer counts remain separate; actual participation remains per case."
+    },
+    {
+      "subject": "Epiphyte and Myco specimen scope",
+      "source": "8f1365201851886600106c2af00e86836d866078",
+      "epiphyte": {
+        "cells": 2774,
+        "ticks": 3072
+      },
+      "myco": {
+        "botanical_cells_including_funded_descendants": 21846,
+        "ticks": 4096
+      },
+      "scope": "Actual final-source MSVC fixture census, assertions, diagnostic pixels and natural exits; no dedicated complete-CYPS pair claimed."
+    },
+    {
+      "subject": "Authored persistence",
+      "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "files": [
+        {
+          "path": "godot/scripts/workbench_setup.gd",
+          "git_blob": "893f28ed0a2a7b4e08ea0854bb56ebe5657469de"
+        },
+        {
+          "path": "godot/scripts/demo_save_codec.gd",
+          "git_blob": "b2cc562f4d93cb19143b261d4877749c4e649a85"
+        }
+      ],
+      "scope": "Setup-v2 authored recipes/edits and reconstructable CYSD1 levels are distinct from mature live-state or mid-tick continuation. Stale policy refusal remains required."
+    },
+    {
+      "subject": "Exact-source runtime boundary",
+      "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "file": "tools/material_convergence/publication.py",
+      "git_blob": "df52bea185dc1b3cc480c1a3b4d215224b88dc2a",
+      "scope": "Frozen consumers require exact source/tree, candidate runtime, input inventories, identical sealed archive and strict post-execution revalidation. No source transfer to evidence or documentation successor heads."
+    },
+    {
+      "subject": "Frozen complete catalogue and generated projection",
+      "scope": "Static frozen-source catalogue and generated inspection parity; compiled descriptors remain covered by separately executed native/runtime qualification.",
+      "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "schema": 5,
+      "slots": 198,
+      "valid": 197,
+      "reserved_ids": [
+        10
+      ],
+      "added_ids": [
+        132,
+        197
+      ],
+      "added_count": 66,
+      "botanical_ids": [
+        167,
+        197
+      ],
+      "botanical_count": 31,
+      "botanical_kernels": [
+        33
+      ],
+      "capability_entries": 256,
+      "appearance_entries": 256,
+      "generated_native_projection_equal": true,
+      "files": [
+        {
+          "git_blob": "55171d0ca4625d56616da5000b4af6916466328d",
+          "path": "materials/catalogue/catalogue.json"
+        },
+        {
+          "git_blob": "26e422d59e57270177afdd33c8af905289fefa03",
+          "path": "materials/catalogue/generated/inspection.json"
+        },
+        {
+          "git_blob": "78a2604e3480e3bcaa1ac86429fc38015a950294",
+          "path": "materials/catalogue/generated/manifest.json"
+        },
+        {
+          "git_blob": "119d94c125fd229c080a21a494647acf924ddbc8",
+          "path": "materials/catalogue/compatibility-lock.json"
+        }
+      ]
+    }
+  ],
+  "requested_updates": [
+    {
+      "subject": "Auxiliary Wave/epoch replay",
+      "change": "Replace pending replay status with completed reconstructed-evidence replay; retain original archive completeness failure and both initial strict refusals.",
+      "evidence": "4b4f05c1c7227c9696ad66ffa5f1eeded297c031"
+    },
+    {
+      "subject": "Stale relocated consumer status",
+      "change": "The appended 03:33 section says relocated execution is running, whereas the checkpoint header reports its 04:08:56 completion. Label historic snapshots or replace current status with the final exact-attempt snapshot; do not edit the immutable seal sidecar."
+    },
+    {
+      "subject": "Largest post-Restore witness",
+      "change": "Specify 64-tick post-Restore physical-hash continuation, rather than imply additional complete literal/CYPS pairs.",
+      "evidence": "fe658aa63d79d7bd4ace18c02e088bafc3c91ffd",
+      "fields": [
+        "supported_restore_replay.initial_physical_equal",
+        "supported_restore_replay.continued_physical_equal"
+      ]
+    },
+    {
+      "subject": "Durable largest raw archives",
+      "change": "Add a link to largest-literal-raw at04ea53a4 or later4b4f05c1 alongside the compact original receipt."
+    }
+  ],
+  "pending": "Independent review of the final consumer receipt after both original Windows jobs and the prepared full-byte replay complete.",
+  "additional_evidence": {
+    "native_seam_helper": {
+      "public_source": "4b4f05c1c7227c9696ad66ffa5f1eeded297c031",
+      "script_git_blob": "a182240904f22048135454b5e2315d943fe1b8fd",
+      "status": "passed",
+      "native_execution_repeated": false
+    },
+    "relocated_consumer": {
+      "status": "passed_limited_receipt_and_inventory_review",
+      "source": "740ffa71cc09eb15750c8ba258f7ebdcbd0673d3",
+      "original_receipt_sha256": "5e95c8603efd43f31ff7ef7be3e6211825c5d748e2af82ef86cdb086ad13e95f",
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+      "full_frozen_replay_performed": false,
+      "full_original_zip_rehashed_by_this_review": false,
+      "source_transfer": false,
+      "inventory_records": 664,
+      "inventory_bytes": 95873309,
+      "linked_receipts_verified": 3,
+      "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+      "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+      "owner_acceptance": "PENDING"
+    }
+  },
+  "note": "This receipt reviews the a1b9 checkpoint. Later principal edits and the pending final consumer replay retain their own exact-source receipts; this is not a new qualification of another implementation head."
+}
