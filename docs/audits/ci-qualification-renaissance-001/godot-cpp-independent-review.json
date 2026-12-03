@@ -1,0 +1,87 @@
+{
+  "archive_name_controls": {
+    "bsd_extended_name_payload_verified": true,
+    "real_gnu_long_member_verified": true,
+    "source": "eec544dddc808c8ce23287637fa9839ae69023e7"
+  },
+  "disposition": "SAFETY GO for coordinated experimental execution; PERFORMANCE HOLD until actual hosted results",
+  "hosted_builds_executed_by_reviewer": 0,
+  "initial_source": "3fb418da86d93071495a7bdf42e85bf3a86fa243",
+  "original_controls": [
+    {
+      "mutation": "missing registered source commit/tree in matching baseline and all arm receipt envelopes",
+      "result": {
+        "complete": true,
+        "failures": [],
+        "status": "passed"
+      }
+    },
+    {
+      "archive_members": [
+        "unit.o",
+        "unit.o"
+      ],
+      "archive_sha256": "b9efdbc42628d82cfb3b08dfc4588ad3ac1cf8b36bcc6049389096fba714b5d3",
+      "declared_objects": {
+        "0/unit.o": "89010130afc9f46ad16d0b53c04d51ae21092582128a508fc3c6f3952da69f1d",
+        "1/unit.o": "e98b5c4c3a9c23afca5c53db0c907a899806248df3c8ea16b18acea70dd2828d"
+      },
+      "inventory_refused": false,
+      "mutation": "archive contains the first object twice, omitting distinct second object with the same basename"
+    }
+  ],
+  "performance_claim": null,
+  "qualification": [
+    {
+      "errors": 0,
+      "failures": 0,
+      "output_sha256": "137e6113f212b8401b027a0e07cb666d45515a88a85cddccafb9b0f3fe02339b",
+      "seconds": 0.098,
+      "source": "3fb418da86d93071495a7bdf42e85bf3a86fa243",
+      "tests_run": 19
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "output_sha256": "e6d2e3a83a6e1f8118090351abf52174ce171832f9e114aa6786f6c60b6a8b54",
+      "seconds": 0.098,
+      "source": "eec544dddc808c8ce23287637fa9839ae69023e7",
+      "tests_run": 23
+    }
+  ],
+  "repaired_source": "eec544dddc808c8ce23287637fa9839ae69023e7",
+  "repaired_witnesses": {
+    "duplicate_member_content_witness": {
+      "reason": "Archive membership does not exactly cover compiled object multiplicity",
+      "refused": true
+    },
+    "missing_source_witness": {
+      "complete": false,
+      "failures": [
+        "Invalid registered source/run/attempt envelope"
+      ],
+      "status": "failed"
+    },
+    "source_commit": "eec544dddc808c8ce23287637fa9839ae69023e7"
+  },
+  "review_date": "2026-12-02",
+  "schema": "ci-renaissance-godot-cpp-independent-review-v1",
+  "snapshot": {
+    "commit": "eec544dddc808c8ce23287637fa9839ae69023e7",
+    "files": {
+      ".github/workflows/ci-renaissance-godot-cpp-proof.yml": "6144bcb3858d0eb89511e3754d01d30e39bad4ea4352d4d12469bbc880e9ab71",
+      "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+      "tools/build_pinned_godot_cpp.sh": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+      "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+      "tools/ci/execution_telemetry.py": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137",
+      "tools/ci/godot_cpp_compile_pair.py": "58fa7442b72ccdd6076c383b8a651b341434ce220683dcd234f9abee6990ffde",
+      "tools/ci/godot_timeout_diagnostics.py": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd",
+      "tools/ci/native_compile_pair.py": "f1c5ea86442ec4b7fc6f839859d636870e18635cff1453c8856bec96541f6891",
+      "tools/ci/run_timed_command.py": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+      "tools/ci/test_godot_cpp_compile_pair.py": "9d9718991819154278a0a19188b2fbe60c13477848330bc3466fc6c4d5ec1333",
+      "tools/ci/test_native_compile_pair.py": "183f2f60d0f533588897ebadd9823459f0a2aee2c6806251e5ad9a2bfd426182",
+      "tools/requirements-build.txt": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409",
+      "tools/toolchains/g++": "6f0fe037fbff10470be5f6861f5a1e06b9e37ea4638839ed9bc326c440ef4bd2"
+    }
+  }
+}
