@@ -1,0 +1,34 @@
+{
+  "schema": "cybersand.material-convergence.predecessor-delivery-observation.v1",
+  "source_commit": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+  "run_id": 46968083509,
+  "run_attempt": 1,
+  "job_id": 143892494909,
+  "hosted_independent_execution": "passed",
+  "completion_marker_utc": "2026-12-03T02:10:46.2199420Z",
+  "original_job_log": "original-job.log",
+  "artifact": {
+    "id": 15676752614,
+    "name": "megaflora-performance-001-independent-windows-ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c-46968083509-1",
+    "size_in_bytes": 23482085,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676752614",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676752614/zip",
+    "expired": false,
+    "created_at": "2026-12-03T02:10:48Z",
+    "expires_at": "2027-03-02T20:52:07Z",
+    "updated_at": "2026-12-03T02:10:48Z",
+    "digest": "sha256:492d50cc6e5bca1d68c0b7afef15691f14688a6558e3911fb3603885faea8c2b",
+    "workflow_run": {
+      "id": 46968083509,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "scouting/material-megaflora-convergence-002",
+      "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
+    }
+  },
+  "artifact_bytes_independently_replayed_in_this_checkpoint": false,
+  "source_transfer_to_6571": false,
+  "runtime_publication_performed": false,
+  "physical_owner_acceptance": false,
+  "disposition": "PREDECESSOR_EVIDENCE_ONLY"
+}
