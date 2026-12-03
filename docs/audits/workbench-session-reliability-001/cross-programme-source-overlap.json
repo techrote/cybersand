@@ -1,0 +1,232 @@
+{
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "reviewer": "Specialist A",
+  "scope": "Read-only PR metadata and selected production-path overlap. No feature branches imported, no programme source modified, no external messages, no combined runtime execution.",
+  "observed_utc": "2026-12-02T23:53:01Z",
+  "session_base": "7b991938a2b66e3d82e062873eac654eada02282",
+  "selected_session_production_paths": [
+    "godot/scripts/feature_launcher.gd",
+    "godot/scripts/feature_navigation.gd",
+    "godot/scripts/shared_workbench.gd",
+    "godot/scripts/workbench_engine_lab.gd",
+    "godot/scripts/workbench_worker_preferences.gd"
+  ],
+  "programmes": [
+    {
+      "programme": "Native production performance",
+      "pr": 815,
+      "url": "https://github.com/techrote/cybersand/pull/815",
+      "head_ref": "integration/production-convergence-closeout-001",
+      "head_commit": "dcb3d450e14232cea143ff8b2227b9e9f2792c05",
+      "base_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "declared_changed_files": 81,
+      "returned_changed_filenames": 81,
+      "file_list_complete_by_declared_count": true,
+      "head_unchanged_on_second_read": true,
+      "base_differs_from_session_base": true,
+      "selected_changed_path_overlap": [],
+      "overlap_evidence": "Complete returned PR changed-file list equals declared changed-file count; comparison is relative to this PR's declared base.",
+      "compatibility_qualification": "Not executed by this mission; source overlap is not behavioral qualification."
+    },
+    {
+      "programme": "Workbench admission performance",
+      "pr": 800,
+      "url": "https://github.com/techrote/cybersand/pull/800",
+      "head_ref": "perf/workbench-native-admission-phases",
+      "head_commit": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+      "base_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "declared_changed_files": 57,
+      "returned_changed_filenames": 57,
+      "file_list_complete_by_declared_count": true,
+      "head_unchanged_on_second_read": true,
+      "base_differs_from_session_base": true,
+      "selected_changed_path_overlap": [
+        "godot/scripts/shared_workbench.gd"
+      ],
+      "overlap_evidence": "Complete returned PR changed-file list equals declared changed-file count; comparison is relative to this PR's declared base.",
+      "compatibility_qualification": "Not executed by this mission; source overlap is not behavioral qualification."
+    },
+    {
+      "programme": "Production Rapier",
+      "pr": 863,
+      "url": "https://github.com/techrote/cybersand/pull/863",
+      "head_ref": "integration/rapier-production-convergence-002",
+      "head_commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "declared_changed_files": 436,
+      "returned_changed_filenames": 436,
+      "file_list_complete_by_declared_count": true,
+      "head_unchanged_on_second_read": true,
+      "base_differs_from_session_base": false,
+      "selected_changed_path_overlap": [],
+      "overlap_evidence": "Complete returned PR changed-file list equals declared changed-file count; comparison is relative to this PR's declared base.",
+      "compatibility_qualification": "Not executed by this mission; source overlap is not behavioral qualification."
+    },
+    {
+      "programme": "Material Renaissance",
+      "pr": 876,
+      "url": "https://github.com/techrote/cybersand/pull/876",
+      "head_ref": "integration/material-renaissance-convergence-002",
+      "head_commit": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+      "base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "declared_changed_files": 5398,
+      "returned_changed_filenames": 3000,
+      "file_list_complete_by_declared_count": false,
+      "head_unchanged_on_second_read": true,
+      "base_differs_from_session_base": false,
+      "selected_changed_path_overlap": [
+        "godot/scripts/shared_workbench.gd"
+      ],
+      "overlap_evidence": "Exact frozen-head Git blob comparison for all five selected paths; changed-file API returned only 3000 of 5398 paths.",
+      "compatibility_qualification": "Not executed by this mission; source overlap is not behavioral qualification."
+    },
+    {
+      "programme": "PixelTanks",
+      "pr": 860,
+      "url": "https://github.com/techrote/cybersand/pull/860",
+      "head_ref": "integration/pixeltanks-mechanogenesis-001",
+      "head_commit": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+      "base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "declared_changed_files": 373,
+      "returned_changed_filenames": 373,
+      "file_list_complete_by_declared_count": true,
+      "head_unchanged_on_second_read": true,
+      "base_differs_from_session_base": false,
+      "selected_changed_path_overlap": [
+        "godot/scripts/feature_launcher.gd",
+        "godot/scripts/shared_workbench.gd"
+      ],
+      "overlap_evidence": "Complete returned PR changed-file list equals declared changed-file count; comparison is relative to this PR's declared base.",
+      "compatibility_qualification": "Not executed by this mission; source overlap is not behavioral qualification."
+    },
+    {
+      "programme": "PixelFlyers",
+      "pr": 861,
+      "url": "https://github.com/techrote/cybersand/pull/861",
+      "head_ref": "integration/pixelflyers-aerogenesis-002",
+      "head_commit": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "declared_changed_files": 210,
+      "returned_changed_filenames": 210,
+      "file_list_complete_by_declared_count": true,
+      "head_unchanged_on_second_read": true,
+      "base_differs_from_session_base": false,
+      "selected_changed_path_overlap": [
+        "godot/scripts/feature_launcher.gd",
+        "godot/scripts/shared_workbench.gd"
+      ],
+      "overlap_evidence": "Complete returned PR changed-file list equals declared changed-file count; comparison is relative to this PR's declared base.",
+      "compatibility_qualification": "Not executed by this mission; source overlap is not behavioral qualification."
+    },
+    {
+      "programme": "Vehicle physics scout",
+      "pr": 869,
+      "url": "https://github.com/techrote/cybersand/pull/869",
+      "head_ref": "scouting/vehicle-physics-convergence-001",
+      "head_commit": "80901977aa3e60293961b250584b05c232efc9e1",
+      "base_commit": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "declared_changed_files": 8,
+      "returned_changed_filenames": 8,
+      "file_list_complete_by_declared_count": true,
+      "head_unchanged_on_second_read": true,
+      "base_differs_from_session_base": true,
+      "selected_changed_path_overlap": [],
+      "overlap_evidence": "Complete returned PR changed-file list equals declared changed-file count; comparison is relative to this PR's declared base.",
+      "compatibility_qualification": "Not executed by this mission; source overlap is not behavioral qualification."
+    },
+    {
+      "programme": "Web compatibility scout",
+      "pr": 875,
+      "url": "https://github.com/techrote/cybersand/pull/875",
+      "head_ref": "scouting/web-desktop-compatibility-001",
+      "head_commit": "ddceec3955bbb06f8c70e983e6608e1780d4a7c0",
+      "base_commit": "e0d87528017e79a7457cca60b883976281a433f0",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "declared_changed_files": 24,
+      "returned_changed_filenames": 24,
+      "file_list_complete_by_declared_count": true,
+      "head_unchanged_on_second_read": true,
+      "base_differs_from_session_base": true,
+      "selected_changed_path_overlap": [],
+      "overlap_evidence": "Complete returned PR changed-file list equals declared changed-file count; comparison is relative to this PR's declared base.",
+      "compatibility_qualification": "Not executed by this mission; source overlap is not behavioral qualification."
+    }
+  ],
+  "material_api_limit_control": {
+    "pr": 876,
+    "head_commit": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+    "returned_prefix_last_path": "docs/operations/megaflora/performance-001/evidence/independent-first/artifact-identities/15583328552.json",
+    "reason": "The partial changed-file list contains no godot scripts. Its absence cannot establish no overlap. Exact selected-file identities reveal SharedWorkbench overlap.",
+    "selected_file_blob_comparisons": [
+      {
+        "path": "godot/scripts/feature_launcher.gd",
+        "accepted_main_blob": "623a480041b04975ebe7e25f09de440d3c84a65d",
+        "frozen_material_head_blob": "623a480041b04975ebe7e25f09de440d3c84a65d",
+        "exists_in_material_head": true,
+        "absent_file_evidence": null,
+        "differs_from_accepted_main": false
+      },
+      {
+        "path": "godot/scripts/feature_navigation.gd",
+        "accepted_main_blob": "1f0125e8ed8bf1a117b80cab3bf5e8e417dc685c",
+        "frozen_material_head_blob": "1f0125e8ed8bf1a117b80cab3bf5e8e417dc685c",
+        "exists_in_material_head": true,
+        "absent_file_evidence": null,
+        "differs_from_accepted_main": false
+      },
+      {
+        "path": "godot/scripts/shared_workbench.gd",
+        "accepted_main_blob": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109",
+        "frozen_material_head_blob": "95ef297bc7cc115b47666a9f04127f9fa83c7ce4",
+        "exists_in_material_head": true,
+        "absent_file_evidence": null,
+        "differs_from_accepted_main": true
+      },
+      {
+        "path": "godot/scripts/workbench_engine_lab.gd",
+        "accepted_main_blob": "2650b54f2d28a0606c92293cb588762cd1d74387",
+        "frozen_material_head_blob": "2650b54f2d28a0606c92293cb588762cd1d74387",
+        "exists_in_material_head": true,
+        "absent_file_evidence": null,
+        "differs_from_accepted_main": false
+      },
+      {
+        "path": "godot/scripts/workbench_worker_preferences.gd",
+        "accepted_main_blob": null,
+        "frozen_material_head_blob": null,
+        "exists_in_material_head": false,
+        "absent_file_evidence": "GitHub contents API404 at exact head; repository and other selected paths accessible.",
+        "differs_from_accepted_main": false
+      }
+    ]
+  },
+  "limits": [
+    "No conflict-free application integration is claimed, even for an empty overlap set.",
+    "An older or stacked PR base can omit inherited differences from its changed-file list; exact accepted-main reconciliation remains required.",
+    "Runtime artifacts, native/mechanical authority, persistence schemas, performance claims and package acceptance remain each programme's independent gates.",
+    "Heads may advance after this frozen review; recompute before adoption."
+  ]
+}

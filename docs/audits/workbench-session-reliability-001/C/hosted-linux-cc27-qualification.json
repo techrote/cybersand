@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "reviewer": "Specialist C",
+  "status": "passed",
+  "scope": "Scoped Linux functional qualification; current Windows and package outcomes remain separate.",
+  "source": {
+    "commit": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+    "tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395",
+    "source_status": [],
+    "inputs_unchanged": true,
+    "input_count": 2849,
+    "fixture_sha256": "8922aaf682066e66d88a59e583af0ede8741c77be5872b05fd81548e6eff316e",
+    "docs_only_successor": "acf5cbfff1e1acf8712e54631f0ed1465c053e70"
+  },
+  "campaign": {
+    "run_id": 47025000305,
+    "run_attempt": 1,
+    "job_id": 143975615124,
+    "started_utc": "2026-12-03T03:06:07Z",
+    "completed_utc": "2026-12-03T03:19:17Z",
+    "phases": 45,
+    "natural_zero": 45,
+    "checks": 2262,
+    "failures": 0,
+    "session_apparatus_tests": 64,
+    "owner_tests_passed": 8,
+    "owner_windows_skips": 3
+  },
+  "artifact": {
+    "id": 15681498934,
+    "bytes": 15341252,
+    "sha256": "6b1bb08d9e8e4b6f588b29e079e300edc9655ada7ba47b99deaddad0eeb8118e",
+    "members": 591,
+    "hosted_archive_hash_verified": true,
+    "independent_selected_members": 23,
+    "independent_selected_bytes": 1450872,
+    "identity_sha256": "3c6e473e1fa3ebfaa4a9a98be55f3b214d8443f3d4fad591edcf8f5c3dec1d97",
+    "results_sha256": "44324c18e3f68c0ccb01687dce2a145009fed27f4f790e1e58a891076f1156dc",
+    "full_local_archive_replay": false
+  },
+  "export": {
+    "run_id": 47027742804,
+    "run_attempt": 1,
+    "job_id": 143984744799,
+    "source": "84a901872816a0de09c4499e7efd370c01dbd62e",
+    "workflow_sha256": "5e4312849d90f753c71dc20e33bf376d623dec4bbef4d59a36f6a2426a5a2917",
+    "status": "success",
+    "application_executions": 0,
+    "chunks_verified": 177,
+    "validation_errors": [],
+    "original_job_log_sha256": "8795fe88a8b287b574bf7050549c2e71db2f9a92d55d1a79f5e3dcf4bcb02fda",
+    "export_log": {
+      "bytes": 2010073,
+      "sha256": "4077292eca7676041683600da2eab95b0f5da3adc20a3fa13ddf988f1bd736cd"
+    }
+  },
+  "runtime": {
+    "engine": {
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "native": {
+      "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "source_inputs_verified": 115
+    },
+    "rapier": {
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "source_inputs_verified": 4
+    }
+  },
+  "native": [
+    {
+      "repeat": 1,
+      "checks": 42,
+      "failures": [],
+      "exit": 0,
+      "natural": true,
+      "seconds": 27.708,
+      "log_sha256": "6db41a71c73b1929af6b8914d1e3caccf89ee2b4cfa2c765fb559b9a87dc306a",
+      "context_sha256": "3b137ef66a1ddbc27d7c42ebe52d1e350c2ba9e847ffdb9fe985f93787149090",
+      "readiness_records": 4,
+      "readiness": {
+        "first_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 2738158,
+          "predicate_calls": 4,
+          "last_result": true,
+          "since_last_predicate_usec": 3,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        },
+        "second_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 979392,
+          "predicate_calls": 4,
+          "last_result": true,
+          "since_last_predicate_usec": 4,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "checks": 42,
+      "failures": [],
+      "exit": 0,
+      "natural": true,
+      "seconds": 27.199,
+      "log_sha256": "b8db7aa0053b62fbaf7f84d8c7e884b1ed14c5746d4e66ab24f9ff508207b55d",
+      "context_sha256": "f60aff6ea99a56e9ba71123d2b4e7bb427f8bfb044ca5ac486152dc6d781a37a",
+      "readiness_records": 4,
+      "readiness": {
+        "first_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 2611740,
+          "predicate_calls": 4,
+          "last_result": true,
+          "since_last_predicate_usec": 4,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        },
+        "second_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 953098,
+          "predicate_calls": 4,
+          "last_result": true,
+          "since_last_predicate_usec": 4,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "checks": 42,
+      "failures": [],
+      "exit": 0,
+      "natural": true,
+      "seconds": 27.338,
+      "log_sha256": "ea46f243c23a2ef7f850f5a372de6cb72959249498e4bae675ba7fcc6c547818",
+      "context_sha256": "a97726f3ff816c526896d7fe71dcb8c76a68c63590893c52323b7d0dbc661cdf",
+      "readiness_records": 4,
+      "readiness": {
+        "first_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 2654176,
+          "predicate_calls": 4,
+          "last_result": true,
+          "since_last_predicate_usec": 4,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        },
+        "second_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 963986,
+          "predicate_calls": 4,
+          "last_result": true,
+          "since_last_predicate_usec": 3,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        }
+      }
+    }
+  ],
+  "reports": [
+    {
+      "repeat": 1,
+      "phase": "uninterrupted_native_benchmark",
+      "sha256": "d5397a2abb3fb0e37fe12699236c36f87a7336cc3e92e3cc79cf548100ab57a9",
+      "elapsed_seconds": 9.931307,
+      "native_ticks": 592,
+      "rapier_steps": 0
+    },
+    {
+      "repeat": 1,
+      "phase": "successor_after_cancelled_capture",
+      "sha256": "cf7c9a6cbbf1555436c775e3c10f0d0054e5d3de0961028ed0b0b92302a275d0",
+      "elapsed_seconds": 9.899267,
+      "native_ticks": 590,
+      "rapier_steps": 0
+    },
+    {
+      "repeat": 2,
+      "phase": "uninterrupted_native_benchmark",
+      "sha256": "18b07e6853dfb1863caf8ecc925a27415bfbcb083bab97753728a815498407ce",
+      "elapsed_seconds": 9.97357,
+      "native_ticks": 594,
+      "rapier_steps": 0
+    },
+    {
+      "repeat": 2,
+      "phase": "successor_after_cancelled_capture",
+      "sha256": "46b02d233648f3494116b886e8842f736c275bae5f63bfea79c57f5cccf3c20a",
+      "elapsed_seconds": 9.818733,
+      "native_ticks": 589,
+      "rapier_steps": 0
+    },
+    {
+      "repeat": 3,
+      "phase": "uninterrupted_native_benchmark",
+      "sha256": "18dc5f5bda51f14fbd1231c41f33094741d4f895cc8c5dc2c494da2b278f59fc",
+      "elapsed_seconds": 9.966511,
+      "native_ticks": 594,
+      "rapier_steps": 0
+    },
+    {
+      "repeat": 3,
+      "phase": "successor_after_cancelled_capture",
+      "sha256": "dd0af83f73ec88d774f2c97055f45c826ac6bfca07afa4dc01fd4e1b651509b6",
+      "elapsed_seconds": 9.844248,
+      "native_ticks": 586,
+      "rapier_steps": 0
+    }
+  ],
+  "screenshots": [
+    {
+      "repeat": 1,
+      "member": "linux-sessions/repeat-001/test_workbench_engine_lab/exercise/engine-lab.png",
+      "sha256": "c4ea889c641caa1dd56d35edff1f469ed085962ddb14011a597438cc2ff9047a",
+      "bytes": 100945,
+      "completion_checks": 114,
+      "completion_failures": []
+    },
+    {
+      "repeat": 2,
+      "member": "linux-sessions/repeat-002/test_workbench_engine_lab/exercise/engine-lab.png",
+      "sha256": "1cb97af405dabe267519d0fd88e86aa35850b44ab95ce66d4150ce37b2ca9330",
+      "bytes": 100947,
+      "completion_checks": 114,
+      "completion_failures": []
+    },
+    {
+      "repeat": 3,
+      "member": "linux-sessions/repeat-003/test_workbench_engine_lab/exercise/engine-lab.png",
+      "sha256": "95695587d2567d53ff0db094ff02bd50b543a3fc907b4ce125cae58d46b2ec35",
+      "bytes": 100839,
+      "completion_checks": 114,
+      "completion_failures": []
+    }
+  ],
+  "graphics": [
+    "OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)"
+  ],
+  "peer_review": {
+    "reviewer": "A",
+    "blob": "6375c7faa61230f9620fba12cb95b374f7738c9c",
+    "sha256": "5f6568b7eef5d3bd7716e94b2e9d00db6a80d97c0b445699508b4498c6a30779",
+    "scope": "All three actual 760x650 PNGs individually displayed; visible labels/controls/action/counter text readable. All six native saved reports independently matched."
+  },
+  "limits": [
+    "23 selected original members were reconstructed; the exporter checked all 45 original process log/context hashes. Full 591-member local extraction and 2,849-source Git replay were not repeated during executor unavailability.",
+    "Production, runner and policy remain unchanged from 2d12. The fixture adds bounded observations with the same 90-second readiness limit; this does not establish a correction to the earlier Windows readiness failure.",
+    "Blank native captures have 0 Rapier steps; no mechanical workload inference.",
+    "Windows and owner delivery are outside this Linux record; no physical-owner acceptance.",
+    "Execution remains attributed to cc27, not documentation successor acf5."
+  ],
+  "reviewed_utc": "2026-12-03 03:34:05 UTC"
+}

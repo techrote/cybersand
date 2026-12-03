@@ -1,0 +1,26 @@
+{
+  "scope": "Independent synthetic receipt replay only; no Godot or graphical execution",
+  "corrected_commit": "c9c67b1213dc1054df1a88042bf834e010a6e83f",
+  "verifier_sha256": "aa9fc0bc9d5f43b69f0c1a4137b01d69c9c3e50a20c9b88b2cfbb3d58646b2c6",
+  "results": [
+    {
+      "configuration": "missing",
+      "outcome": "refused",
+      "error": "Missing graphical Engine Lab capture contract"
+    },
+    {
+      "configuration": "null",
+      "outcome": "refused",
+      "error": "Missing graphical Engine Lab capture contract"
+    },
+    {
+      "configuration": "empty",
+      "outcome": "refused",
+      "error": "Missing graphical Engine Lab capture contract"
+    },
+    {
+      "configuration": "bound context/images",
+      "outcome": "positive accepted; modified/missing images and altered context refused"
+    }
+  ]
+}

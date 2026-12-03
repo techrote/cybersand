@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "scope": "One independently executed added Instance-selection fixture on clean cumulative source; supplementary headless Linux qualification.",
+  "source": {
+    "source_commit": "4eef6a11e1820f5a39d86c9ced920a0acbf98228",
+    "source_tree": "92215be26e6cae6e64d24ca8b3cdbcac54a9edc6",
+    "source_status": [],
+    "allow_worktree": false
+  },
+  "campaign_id": "75a97d06c460446cb12611e2bf67f04f",
+  "started_utc": "2026-12-03T00:12:59.310345+00:00",
+  "finished_utc": "2026-12-03T00:13:27.752353+00:00",
+  "engine": {
+    "files": {
+      "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "path": "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "native": {
+    "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+    "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "provenance": "/workspace/scratch/5cadb9262b0e/lane-c/godot/addons/cybersand_native/runtime-provenance.linux.json",
+    "provenance_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+    "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "size": 5633848,
+    "source_inputs_verified": 115
+  },
+  "rapier": {
+    "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+    "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+    "provenance": "/workspace/scratch/5cadb9262b0e/lane-c/godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+    "provenance_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+    "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "size": 117275416,
+    "source_inputs_verified": 4
+  },
+  "manifest_sha256": "18f7b3207de29a45fe1cc4ad4e5a43ab0be41fdfce34bf9a03ec53df0acd01ea",
+  "fixture_sha256": "caf69c6a202cacc8b468b94f4e0920a2db0c62b322480677b28cf568763376b3",
+  "inputs_unchanged": true,
+  "graphical": false,
+  "summary": {
+    "complete_and_passed": true,
+    "duration_seconds": {
+      "test_workbench_instance_selection/exercise": {
+        "maximum": 15.955,
+        "median": 15.955,
+        "minimum": 15.955,
+        "samples": 1
+      }
+    },
+    "executed_processes": 1,
+    "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+    "natural_zero_exits": 1,
+    "phase_statuses": {
+      "passed": 1
+    },
+    "planned_processes": 1,
+    "recorded_phases": 1,
+    "unsuccessful_exits": 0
+  },
+  "import": {
+    "natural_completion": true,
+    "returncode": 0,
+    "seconds": 10.189,
+    "timeout_seconds": 1200.0,
+    "log_sha256": "355c8a0003736e0600714941cb078862c3df13c2f06203726944cde93c4db993"
+  },
+  "fixture": {
+    "case": "test_workbench_instance_selection",
+    "phase": "exercise",
+    "completion": {
+      "checks": 31,
+      "display": "headless",
+      "failures": [],
+      "observations": [
+        {
+          "admitted_id": 2,
+          "message": "Refused · Wait for owner acknowledgement.",
+          "operation": "Reset",
+          "pending_request_serial": 4,
+          "phase": "refused_selection",
+          "requested_id": 1,
+          "selected_id": 2,
+          "visible_id": 2
+        },
+        {
+          "message": "Selected Reference Barrel #1.",
+          "operation": "Reset",
+          "pending": false,
+          "phase": "selection_retry",
+          "selected_id": 1,
+          "visible_id": 1
+        },
+        {
+          "admitted_id": 1,
+          "message": "Refused · Wait for owner acknowledgement.",
+          "operation": "Restore",
+          "pending_request_serial": 5,
+          "phase": "refused_selection",
+          "requested_id": 0,
+          "selected_id": 1,
+          "visible_id": 1
+        },
+        {
+          "message": "Observer selected.",
+          "operation": "Restore",
+          "pending": false,
+          "phase": "selection_retry",
+          "selected_id": 0,
+          "visible_id": 0
+        }
+      ],
+      "physical_input_qualified": false,
+      "real_native_workbench": true
+    },
+    "process": {
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 15.955,
+      "timeout_seconds": 3940.0,
+      "log_sha256": "f891a451d946842950ba228e8ab8f3f0e44cab9eec826ad64db0d5372592668f",
+      "resources": {
+        "available": true,
+        "cpu_seconds": 18.57,
+        "peak_rss_bytes": 874242048,
+        "scope": "direct_process_only"
+      }
+    },
+    "phase_context_sha256": "187c5da0266715b686e8230f4d32836fadbb7d8991399b1edd73c82da979ab5a"
+  },
+  "independent_replay": {
+    "original_process_logs": "passed",
+    "original_completion": "passed",
+    "original_phase_context": "passed",
+    "full_matrix_admission": "not claimed; this selected case is not the complete 15-phase matrix"
+  },
+  "raw_evidence_directory": "/dev/shm/workbench-session-c-selection-4eef6a11e",
+  "source_report_sha256": "3496fee7ad75f22cdff09a6c71e5ec149afdf47a8023a34ec91fe804c8f011d1",
+  "source_identity_sha256": "11c82bb740d9e99f4c53fd9c54d514d18065b9f460b7c878681dc255a9ffcb63",
+  "limitations": [
+    "One ordinary local headless execution; no graphical, Windows or physical input qualification.",
+    "Earlier fourteen-phase results retain their original fb25592ff source identity.",
+    "Whole-process timings are observations, not an isolated transition benchmark or performance improvement."
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+  "base_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+  "branch": "maintenance/workbench-session-reliability-001",
+  "pr": "https://github.com/techrote/cybersand/pull/879",
+  "scope": "Ordinary Workbench application maintenance; runtime and dependency implementations unchanged.",
+  "publication_method": "Implementation increments were published through the connected GitHub API after each published tree was checked against its attributed local tree. The final evidence-only handover is newly assembled from retained observations during executor unavailability; it is not a reconstruction of the inaccessible local documentation checkpoint.",
+  "initial_publication": [
+    {
+      "local": "ffe9bd0b194a7ba71fea9f15c0959da647ef12e7",
+      "remote": "51a5e22a829509c1cd9b1e7a5847f0dee34a8f05",
+      "tree": "f179761e20ec8ef3beb0cf956ceb6bd6cd7859da"
+    },
+    {
+      "local": "c78fb55b5f290ae30265e5fb9d0a463a26c5feb4",
+      "remote": "bb6b1bda58d1eed55f6d93b46b5384b9a614e933",
+      "tree": "4ca27d64d0ee95514e958dc88e0dfa0e8c6c3a0b"
+    },
+    {
+      "local": "0e379c5e4e23ca2d834976593a3cddf3c70fbaac",
+      "remote": "4bf30c4058fdddeda9d7b6c8710dc30c828628ee",
+      "tree": "206f13f925f086e01a70b222a309e596a496a49e"
+    },
+    {
+      "local": "753747330289de9d7c91327757de084bebdc8c8a",
+      "remote": "87841031610fc3cbb1d7d2d9b524528616f5a33b",
+      "tree": "b3a547c0799291da128d9097fdbe28bbb69fede3"
+    },
+    {
+      "local": "d7c01a6dc9a2e8fe66b1da508a26988ee35b8e0b",
+      "remote": "9c42c6e31e5a3aa6aa3d03b6cc5b5234e5f817f4",
+      "tree": "e4e2d0498a108312b2543f2da950244d76438e17"
+    },
+    {
+      "local": "5dd7f45adb7955e03be1b89b0d7ed839d180bb27",
+      "remote": "728ead0665a0cb89726603875ed67f4e1c38f2ef",
+      "tree": "fa45e9234a5143f167c16f4363ac41ead36e1231"
+    }
+  ],
+  "runtime_custody": "Every actual campaign must validate exact engine, native and Rapier binary hashes plus retained native source inputs; see source-specific session receipts.",
+  "physical_owner_acceptance": false,
+  "subsequent_publications": [
+    {
+      "local": "c3a32019d0336f3b991f9e4274e9b5bc72275466",
+      "remote": "a3f5a14c82ab134e7cfd3592a8d291948f6f6231",
+      "tree": "c5735e844ee5af0e7e033ecf48ea77e0a36efdf7"
+    },
+    {
+      "local": "5f0763f5567701d8355fd0ff23a9a07f3b72097f",
+      "remote": "71774257acc4932455c4a334e77a3d9b245e124a",
+      "tree": "316e69ba555631e5aedc662b341626a6366f5238"
+    },
+    {
+      "local": "02e3fa120e5eae6bbd148df319a68ac0ddfeb6a1",
+      "remote": "78dff543cace4f247b0697cf71351689d819ce47",
+      "tree": "f0f6e7accdc1ed0789fea5c5a127c93ab2f5e135"
+    },
+    {
+      "local": "0b68335b9aad6f75f01cfb8433852e71f03f5b58",
+      "remote": "836de1f213ec7931e0e7593d9fa7ff6d70866783",
+      "tree": "29f6b43d151e758895bec3e0024d334ad077d78c"
+    },
+    {
+      "local": "4efa1e5aee4270c3e4df0eb789eb7ec8dd3cae67",
+      "remote": "33f0ec00bb93ca5cdcf233e3665c242a0cfad34c",
+      "tree": "9e9a3757d746183bee6b9f624bd49538125d9966"
+    },
+    {
+      "local": "eccaf10b2833764701df34dc45b6e4a091424b36",
+      "remote": "e634b9898c854aae63b17a818ad830d685b0953c",
+      "tree": "bad2f0cb362ec5ae166390055f7758600ba55ff5"
+    },
+    {
+      "local": "2e0f9b1a10106d01da982d14050b98606133fdee",
+      "remote": "0b89b84b3e1793a03733953439440210a32f12fa",
+      "tree": "23429f05c61f2a1693019c8b2138382d9d77b85d"
+    },
+    {
+      "local": "7b7615b5c7c6e7b227518e63a44ecbe9ae00f322",
+      "remote": "abed743f898a41c9c7c912efae9bb38010bf3ffe",
+      "tree": "71684fa0a3513201604c2e358ae5b3798cdf1450"
+    },
+    {
+      "local": "a0ca083e1bbae8d329da326cb5f2fbf3e8c91379",
+      "remote": "70e91cd2182198f5c889fe9f1ae9bf69fbbb8f3f",
+      "tree": "7426ec359590afca22f7edc8c52a695501df1046"
+    },
+    {
+      "local": "58651fd0725320e39431c38ab850df463269b1df",
+      "remote": "2d7f25b0fcbde20714765e2fc472a838ff4a8af4",
+      "tree": "9ac0ad629e04a926bbe5e39e3f7ec02a57e047d0"
+    },
+    {
+      "local": "9b4067420c68d97f54b0b0774426160af838b351",
+      "remote": "4bf0350e270e8558b8d3c00d082a237d46343987",
+      "tree": "a572d4285fe9ae61aa9fab98d9fc4c4d906d2690"
+    },
+    {
+      "local": "4eef6a11e1820f5a39d86c9ced920a0acbf98228",
+      "remote": "6feec18f9ec9d7b5ab509e26ebf999b76e407c56",
+      "tree": "92215be26e6cae6e64d24ca8b3cdbcac54a9edc6"
+    },
+    {
+      "local": "ac75ffa769767f27ad4f49383a5b4de557edba93",
+      "remote": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+      "tree": "cc52bbe0d0ebbc628494ebeef68a20dbbdd5c402"
+    },
+    {
+      "local": "7bb72893dc343d46683bbd8f1bab4e1be40026ef",
+      "remote": "e810b20d31463fd5ddccbd028ce58f961e3d022b",
+      "tree": "c57377b173e2c38b89518752bf3d8b32ab19120a"
+    },
+    {
+      "local": "0539ee185876565d5ef3476c9ad86d720499887a",
+      "remote": "411d5462e65ad395f443a46f2caf1f957a280f61",
+      "tree": "22c8c07f1bf5fc3101ddc3eff67b48b2882dc69d"
+    },
+    {
+      "local": "b97138d5a292e1f44529b1dc0ce080c2d2493d27",
+      "remote": "a462011466bd805dbb202ad2e5855faf535b4ddb",
+      "tree": "a6f72c2ce6d35ff2630179ff6a794617edcc3a39"
+    },
+    {
+      "local": "2390adde99e6d514f3fb189cb522d65b22f0ab25",
+      "remote": "ee3cccc164ea1797b09280102881e0946f214c8f",
+      "tree": "8ad6b65fd7cba1f1db71acb68fa16929abdc34de"
+    },
+    {
+      "local": "ce91cca1febd4f559cdfa271bf857e4f52b178ff",
+      "remote": "1f4ba961d532d859116c69fa98742c4dff53b3df",
+      "tree": "b1216e501bdaf41c862eb6193a5cc68ad19a8a55"
+    },
+    {
+      "local": "67166dbe46ca4f24106f5e107112d42615015296",
+      "remote": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+      "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c"
+    }
+  ],
+  "execution_identity_rule": "Local runs retain their actual local commit/tree and measured input hashes. Equal published trees are verified publication mappings, not replacement execution identities. Hosted runs use their actual public head.",
+  "frozen_application_source": {
+    "commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+    "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+    "run_id": 47009608375,
+    "run_attempt": 1,
+    "scope": "Later documentation commits do not replace this actual hosted execution identity."
+  },
+  "local_documentation_checkpoint": {
+    "commit": "a058f6971f37c8e5a3ccdeb23b3e96afc5a4ed95",
+    "tree": "451b29c5814cef6e3cd032a7926ef31d9eec6ea3",
+    "published": false,
+    "application_and_tool_inputs_equal_frozen_candidate": true,
+    "scope": "18 evidence/documentation files committed locally before executor unavailability; a later newly assembled handover is not this tree."
+  },
+  "executor_unavailability": {
+    "observed_utc": "2026-12-03T01:56:00Z",
+    "timestamp_precision": "approximate first observation",
+    "status": "Executor unavailable; command transport could not resume.",
+    "local_files": "Currently inaccessible; no assumption of deletion.",
+    "published_source_affected": false,
+    "hosted_workflow_affected": false
+  },
+  "latest_original_campaign": {
+    "run": 47025000305,
+    "attempt": 1,
+    "source": {
+      "commit": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+      "tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395",
+      "pull_request": 879
+    },
+    "linux": "45/45 natural zero; 2262 checks/0 failures",
+    "windows": "45/45 natural zero; 2271 checks/0 failures",
+    "delivery": "Actual downloaded archive and two shipped CMD routes passed existing contract; historical exact-handle retirement remains unproven."
+  },
+  "selected_windows_evidence_recovery": {
+    "export_run": 47021335601,
+    "source_commit": "5a9a32f2c874e2c9753c52a705a0c86377d26a59",
+    "application_executions": 0,
+    "archive_sha256": "464cf5cd3dbc49841d30aca68a02135691ac6c501ab019c49ccffda7b4d46216",
+    "members": 21,
+    "bytes": 1336684,
+    "readers": [
+      "Principal",
+      "Specialist A",
+      "Specialist B",
+      "Specialist C"
+    ],
+    "full_local_archive_download_during_outage": false
+  },
+  "diagnostic_followup": {
+    "source_commit": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+    "source_tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395",
+    "run_id": 47025000305,
+    "attempt": 1,
+    "status_at_this_documentation_checkpoint": "complete_success_with_original_readiness_cause_unresolved",
+    "planned_processes_per_platform": 45,
+    "production_runtime_runner_policy_unchanged": true,
+    "fixture_sha256": "8922aaf682066e66d88a59e583af0ede8741c77be5872b05fd81548e6eff316e",
+    "original_wait_ms": 90000,
+    "reviewers": [
+      "Principal",
+      "Specialist B",
+      "Specialist C"
+    ],
+    "raw_log_storage": "Original hosted artifact15676448868 and read-only export47021335601; raw log removed from branch head under AGENTS.md evidence-storage rule."
+  },
+  "historical_2d12_campaign": {
+    "run": 47009608375,
+    "attempt": 1,
+    "source": {
+      "commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+      "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+      "pull_request": 879
+    },
+    "linux": "45/45 natural zero; 2262 checks/0 failures",
+    "windows": "44/45 natural zero; 2231 checks/1 failure",
+    "delivery": "Skipped; no session evaluator"
+  },
+  "independent_apparatus": {
+    "pull_request": 884,
+    "branch": "qualification/workbench-session-budget-001",
+    "qualified_source": "e9e52801dda9e5397c50d8a750182f11443bbf3b",
+    "qualified_tree": "f890683438c5d8f52b5ec244d8493570c481c396",
+    "documentation_head": "6de2a875d24cf932de7100a2739e3b388d652dc6",
+    "qualified_run": 47031590821,
+    "application_executions": 0,
+    "used_by_cc27_campaign": false
+  },
+  "owner_evaluator": {
+    "source": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+    "artifact": 15683178452,
+    "outer_sha256": "c8d7bb905499936b80d53f6bc08015ca9834ea151ea21999131e6e8b1e4ba8da",
+    "archive_sha256": "e1b5751da37bad933e889996956db88101eaba9299dc1f832621867c942774ba",
+    "manifest_sha256": "788e04425eece7a2bc2f3e6d7cef15ad3f3255b1f521f0c7871032f22bf0175c",
+    "delivery_job": 143997542334,
+    "physical_owner_acceptance": false,
+    "original_receipt_replay": {
+      "artifact_id": 15683797697,
+      "artifact_bytes": 11883,
+      "artifact_sha256": "a4bc6c7d91c80a23c15fe0d01d52e0bda0e7263259cbe8301d58da9bc1646053",
+      "members": 8,
+      "bytes": 91261,
+      "export_run": 47032488069,
+      "export_job": 144000490847,
+      "exporter_source": "088adefc370f96874cf62828f74fe2638bdec1ee",
+      "application_executions": 0,
+      "independently_replayed_by": [
+        "Principal",
+        "Specialist C"
+      ],
+      "raw_footers_and_per_process_hashes_match": true
+    }
+  },
+  "selected_diagnostic_evidence_recovery": [
+    {
+      "run_id": 47027742804,
+      "job_id": 143984744799,
+      "source": "84a901872816a0de09c4499e7efd370c01dbd62e",
+      "platform": "linux",
+      "members": 23,
+      "bytes": 1450872,
+      "application_executions": 0,
+      "review": "C/hosted-linux-cc27-qualification.json"
+    },
+    {
+      "run_id": 47032012258,
+      "job_id": 143998896925,
+      "source": "014edce72b7b12b829530b912d037e5208c2edfe",
+      "platform": "windows",
+      "members": 23,
+      "bytes": 1463376,
+      "chunks": 177,
+      "decoded_log_bytes": 2027186,
+      "decoded_log_sha256": "441af38130454b98a94be3da9fdbfbfa093b76ea3fe25e95c5b8fcfdea184b3c",
+      "application_executions": 0
+    }
+  ]
+}

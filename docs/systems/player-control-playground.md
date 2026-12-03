@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Experimental movement controls and shared asynchronous desktop composition, input and lap lifetime, lifecycle and bounded native failure validation; isolated Sand and Water player fields
 canonical-for: [player-control-playground, player-movement-presets, player-material-field]
-last-reviewed: 2026-11-05
+last-reviewed: 2026-12-02
 related-documents: [physical-actor-rigs.md, ../architecture/data-ownership-and-lifetimes.md, ../architecture/rigid-body-and-cellular-coupling.md, ../reference/interfaces-and-message-contracts.md, ../reference/configuration-reference.md, ../operations/local-build-and-validation.md, ../audits/2026-10-20-player-control-playground.md]
 ---
 
@@ -793,6 +793,16 @@ The workbench palette also paints Lava, Oil, Acid, Wood, Ice and Metal; the powd
 
 Open **Details** during play to see the native pool size, the peak number of workers claiming jobs in a sampled solver phase, the jobs by phase and the native tick time. These values describe one completed tick. The OS CPU meter also includes time between ticks. Native and Rapier can advance while the renderer holds its previous frame. The [edge conversion and parallelism measurements](../audits/2026-11-04-workbench-boundary-and-pacing.md) include a fixed-work comparison and the graphical pacing control.
 
+**Engine Lab** keeps its live FPS, VSync and physics-cadence changes within the
+current Workbench session. Hiding and reopening the panel preserves them;
+returning to the launcher restores the values observed when the session began.
+**Cancel capture** stops an unfinished measurement and releases its scripted
+input. **Stop trace** saves the current partial pose trace; starting another
+trace gives it its own full ten-second deadline. Pause, World replacement,
+pilot changes and leaving Workbench cancel pending measurements, with an explicit
+cancelled result rather than a combined rate across sessions. See the
+[measurement ownership contract](../architecture/data-ownership-and-lifetimes.md#engine-lab-measurement-and-session-ownership).
+
 The common desktop application is the destination for future playable capabilities. A new map supplies bounded extent, terrain and authored setup to this runtime. A controlled scientific fixture can still supply separate evidence. The [consolidation audit](../audits/2026-11-04-workbench-consolidation.md) owns tested platform results, failures and compatibility disposition. The [live-editing follow-up](../audits/2026-11-04-workbench-live-editing.md) records the pilot, reset, conversion and recovery tests. The [cleanup qualification](../audits/2026-11-04-workbench394-cleanup.md) records retained tuning, fleet registry lifetime and the corrected core-log citation. The [protected source transition](../audits/2026-11-04-workbench394-material-source-transition.md) separately owns MAT admission.
 
 The flyer authoring registry is a bounded copied-value cache owned by the current main loop. Its stateless façade shares accepted definitions across live workbench sessions and retires them before script shutdown. It owns no scene nodes, scripts, resources, callables, physics bodies or native cells. Reload validation and defensive-copy getters preserve the authored values and existing flight/contact laws.
@@ -800,3 +810,41 @@ The flyer authoring registry is a bounded copied-value cache owned by the curren
 The workbench bridge likewise obtains its monotonically increasing session ID from main-loop-owned integer metadata. Retiring a scene cannot recycle that ID within the same process. It holds no GDScript static state: complete host qualification exposed static-script lifetime leaks and Windows exit faults beyond the earlier fleet-only controls. The [final-validation record](../audits/2026-11-04-workbench394-ready-validation.md) preserves those failures and the scoped repair; the response history, material laws and authored controls are unchanged.
 
 The [owner-accepted final-validation record](../audits/2026-11-04-workbench394-ready-validation.md) distinguishes the tested package, current-main reconciliation, rebuilt runtime identities and resulting-source hosted gates. Owner acceptance of this desktop workbench does not close the broader PLAY or REM-004 programmes.
+
+### Ordinary session navigation and completion status
+
+**Current maintenance implementation; Draft/HOLD qualification:** the Workbench's
+visible **Menu [F2]** action and the F2 shortcut use the same
+[`FeatureNavigation.return_to_launcher`](../../godot/scripts/feature_navigation.gd)
+route. Repeated requests before its deferred scene admission are coalesced.
+The existing persistent-area owner still controls publication before navigation.
+The ordinary launcher clears the completed feature selection on admission; if
+Godot refuses the scene change, the current scene and selection remain available
+and Workbench shows the refusal with explicit retry guidance.
+
+[`FeatureLauncher.launch`](../../godot/scripts/feature_launcher.gd) accepts only
+the advertised features and existing Blacksite trial arms. Once a scene change
+is admitted, another click on the retiring menu cannot replace that feature
+selection. A refused scene change restores the previous selection and leaves
+the menu available. This uses the documented `SceneTree.change_scene_to_file`
+return contract; it does not alter engine or extension cleanup.
+
+After a Water comparison scene is acknowledged,
+[`SharedWorkbench.installed`](../../godot/scripts/shared_workbench.gd) preserves
+that scene's label and interaction instructions in the common status display.
+The paint-editor refresh and generic actor-placement hint no longer overwrite
+the completed selection's guidance. Existing inventory reporting is retained.
+
+The **Instance** selector displays the admitted selection while Reset, Restore
+or another owner transaction is pending. `SharedWorkbench.select_instance`
+retains its ordinary refusal and retry message; the mounted selector restores
+its displayed choice when that request is refused. Selecting another actor or
+Observer remains available once acknowledgement completes. The focused
+`test_workbench_instance_selection.gd` exercises both actual replacement paths
+and successful selection retries. This follow-on currently has local Linux
+headless qualification; it is separate from the frozen hosted session candidate.
+
+The [focused maintenance evidence](../audits/workbench-session-reliability-001/session-navigation.md)
+separates an identical-fixture accepted-main comparison, supported error-return
+controls and actual native Workbench sessions. These checks do not establish
+physical input, Windows appearance or broad application-exit reliability.

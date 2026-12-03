@@ -113,6 +113,12 @@ separates actual platform evidence from owner playfeel acceptance.
 
 The [Workbench publication and progression evaluation](operations/pubpres-integration-evaluation.md) tracks PUBPRES-INTEGRATION-001 and its Draft/HOLD gates.
 
+The [Workbench session reliability guide](operations/workbench-session-reliability.md)
+owns the maintenance candidate for launcher transitions, saved worker requests,
+session-scoped Engine Lab settings and cancellable measurements. Its
+[qualification record](audits/workbench-session-reliability-001/README.md) keeps
+ordinary functional results separate from pending platform and owner acceptance.
+
 The separate [PUBPRES-PLAYABILITY-001 evaluation](operations/pubpres-playability-evaluation.md)
 owns the opt-in staging change, default-off same-frame continuation, prospective
 v3 matched progression campaign and new Windows evaluator. The original negative

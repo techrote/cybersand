@@ -1,0 +1,51 @@
+{
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "scope": "Read-only current PR source overlap review. No donor branch imports, code modifications, combined runtime execution or external messages.",
+  "observed_utc": "2026-12-02T23:43:13Z",
+  "sources": [
+    {
+      "pull_request": 873,
+      "url": "https://github.com/techrote/cybersand/pull/873",
+      "head_ref": "integration/workbench-maintenance-ergonomics-001",
+      "head_commit": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-12-02T21:44:36Z"
+    },
+    {
+      "pull_request": 874,
+      "url": "https://github.com/techrote/cybersand/pull/874",
+      "head_ref": "integration/workbench-maintenance-cumulative-001",
+      "head_commit": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-12-02T21:44:37Z"
+    }
+  ],
+  "heads_unchanged_on_second_read": true,
+  "direct_production_overlaps": [
+    "godot/scripts/feature_navigation.gd",
+    "godot/scripts/shared_workbench.gd"
+  ],
+  "shared_patch_comparison": {
+    "feature_navigation_identical_between_donors": true,
+    "shared_workbench_identical_between_donors": true
+  },
+  "supporting_frozen_blobs": {
+    "workbench_workspace_layout": "4d151fd5acab16b10a3ad51c3a5526d773a39a75",
+    "workbench_workspace_preferences": "d3695eee575d898eba1a1caa1d3dd3625c388c99",
+    "workbench_maintenance_professional_fixture": "7725075706b3aeee695039f21b0fb735ace51247"
+  },
+  "adoption_requirements": [
+    "Preserve the ergonomics confirmation and transaction admission authority. Consume its exact owner/request permission and perform the checked scene change in the same deferred turn; do not insert a second deferred gap.",
+    "Integrate session-navigation metadata rollback, duplicate-request coalescing and visible refusal reporting into that final admitted scene change.",
+    "Keep one navigation_failed observer after workspace construction; retain the donor Workspace launcher action without recreating the obsolete standalone Menu button.",
+    "Keep the corrected Water completion-help ordering while using the donor _select_camera_mode helper.",
+    "Keep interface preferences and worker requests in their separate existing files; live experimental settings belong to the mounted Engine Lab session.",
+    "Update combined-branch navigation fixtures to exercise Stay/confirm/cancel semantics while preserving their ordinary assertion coverage and existing watchdogs."
+  ],
+  "qualification": "Source review only. No combined #873/#874 plus #879 application qualification has been performed by Specialist A.",
+  "disposition": "Draft/HOLD compatibility requirement"
+}

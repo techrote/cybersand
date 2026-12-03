@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "scope": "Recovered original texture-feedback comparison; no new Godot execution",
+  "archive": {
+    "file": "workbench-feedback-retry-evidence.tar.gz",
+    "bytes": 572782,
+    "sha256": "bdc7cf6847966943ff8c02e08ca12939f7229feee5a7c6871753a94e50a080e8"
+  },
+  "source_baseline": {
+    "commit": "6e915d7eb5eff744a72d5b2c3b699afa159f3167",
+    "tree": "84983a69e1be6b8e3d212ffbe22244a3c2726a93"
+  },
+  "source_candidate": {
+    "commit": "e93eb319d5710393b5ac1c939c124481182523cf",
+    "tree": "d818c4748e4f03ccde7226ecc0578f62a544e5f3"
+  },
+  "matched_input_count": 2849,
+  "changed_inputs": [
+    "godot/scripts/workbench_engine_lab.gd"
+  ],
+  "recovered_source_parity": [
+    {
+      "path": "godot/scripts/workbench_engine_lab.gd",
+      "recovered_sha256": "aad6b5ce3587889d154de4062d2bfc0a13ceb155dc862af32f627e7d8b75fcbc",
+      "matches_recorded_candidate_input": true
+    },
+    {
+      "path": "godot/tests/test_workbench_session_preferences.gd",
+      "recovered_sha256": "3b95a34b1f1f94ccb6cec865e88d6c5cee1acb61ece7428ce684e17ee8c9fee7",
+      "matches_recorded_candidate_input": true
+    }
+  ],
+  "attempts": [
+    {
+      "name": "feedback-retry-baseline",
+      "status": "failed",
+      "completed": true,
+      "summary": {
+        "complete_and_passed": false,
+        "duration_seconds": {},
+        "executed_processes": 1,
+        "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+        "natural_zero_exits": 0,
+        "phase_statuses": {
+          "blocked": 2,
+          "failed": 1
+        },
+        "planned_processes": 3,
+        "recorded_phases": 3,
+        "unsuccessful_exits": 1
+      },
+      "error": null,
+      "phases": [
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "unit",
+          "status": "failed",
+          "executed": true,
+          "completion": null,
+          "returncode": 1,
+          "natural_completion": true
+        },
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "write",
+          "status": "blocked",
+          "executed": false,
+          "completion": null,
+          "returncode": null,
+          "natural_completion": null
+        },
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "read",
+          "status": "blocked",
+          "executed": false,
+          "completion": null,
+          "returncode": null,
+          "natural_completion": null
+        }
+      ]
+    },
+    {
+      "name": "feedback-retry-candidate",
+      "status": "failed",
+      "completed": false,
+      "summary": {
+        "complete_and_passed": false,
+        "duration_seconds": {},
+        "executed_processes": 0,
+        "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+        "natural_zero_exits": 0,
+        "phase_statuses": {},
+        "planned_processes": 3,
+        "recorded_phases": 0,
+        "unsuccessful_exits": 0
+      },
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/e48ae732449c/runtime/godot-4.7-stable_linux.x86_64'",
+      "phases": []
+    },
+    {
+      "name": "feedback-retry-candidate-002",
+      "status": "passed",
+      "completed": true,
+      "summary": {
+        "complete_and_passed": true,
+        "duration_seconds": {
+          "test_workbench_session_preferences/read": {
+            "maximum": 1.808,
+            "median": 1.808,
+            "minimum": 1.808,
+            "samples": 1
+          },
+          "test_workbench_session_preferences/unit": {
+            "maximum": 4.965,
+            "median": 4.965,
+            "minimum": 4.965,
+            "samples": 1
+          },
+          "test_workbench_session_preferences/write": {
+            "maximum": 1.871,
+            "median": 1.871,
+            "minimum": 1.871,
+            "samples": 1
+          }
+        },
+        "executed_processes": 3,
+        "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+        "natural_zero_exits": 3,
+        "phase_statuses": {
+          "passed": 3
+        },
+        "planned_processes": 3,
+        "recorded_phases": 3,
+        "unsuccessful_exits": 0
+      },
+      "error": null,
+      "phases": [
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "unit",
+          "status": "passed",
+          "executed": true,
+          "completion": {
+            "assertions": 121,
+            "failures": [],
+            "phase": "unit",
+            "saved_native_threads": 4,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "e93eb319d5710393b5ac1c939c124481182523cf"
+          },
+          "returncode": 0,
+          "natural_completion": true
+        },
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "write",
+          "status": "passed",
+          "executed": true,
+          "completion": {
+            "assertions": 30,
+            "failures": [],
+            "phase": "write",
+            "saved_native_threads": 32,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "e93eb319d5710393b5ac1c939c124481182523cf"
+          },
+          "returncode": 0,
+          "natural_completion": true
+        },
+        {
+          "case": "test_workbench_session_preferences",
+          "phase": "read",
+          "status": "passed",
+          "executed": true,
+          "completion": {
+            "assertions": 7,
+            "failures": [],
+            "phase": "read",
+            "saved_native_threads": 32,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "e93eb319d5710393b5ac1c939c124481182523cf"
+          },
+          "returncode": 0,
+          "natural_completion": true
+        }
+      ]
+    }
+  ]
+}
