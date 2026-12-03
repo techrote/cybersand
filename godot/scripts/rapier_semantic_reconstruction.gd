@@ -374,6 +374,9 @@ func resources() -> Dictionary:
 func observe() -> Dictionary:
 	return _owner.observe() if _main_thread() and _owner != null and not _retired else {}
 
+func command_status() -> Dictionary:
+	return _owner.command_status() if _main_thread() and _owner != null and not _retired else {}
+
 func submit_commands(envelope: Dictionary) -> Dictionary:
 	if not _main_thread() or not _active or _retired:
 		return {"accepted": false, "reason": "inactive"}

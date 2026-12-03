@@ -9,6 +9,7 @@ const MAX_ID: int = 9007199254740991
 const MAX_COMMANDS: int = 4096
 const MAX_COMMAND_COMPONENT: float = 1000000.0
 const OBSERVATION_STRIDE: int = 10
+const MemberRoster = preload("res://scripts/mechanical_member_roster.gd")
 
 var _generation: int = 0
 var _logical_ids := PackedInt64Array()
@@ -36,6 +37,12 @@ var _last_outcome: Dictionary = {}
 var _compatibility_mode: bool = false
 var _published_sequence: int = 0
 var _lease_space_id: int = 0
+var _dynamic_roster: bool = false
+var _roster_revision: int = 0
+var _geometry_revisions: Dictionary = {}
+var _member_configurations: Dictionary = {}
+var _cohort_fault: String = ""
+var _cohort_sampling: bool = false
 
 
 # Existing Workbench consumers can retain the accepted bridge route while one
@@ -113,7 +120,7 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 	if _initialized or _stepping or _lease_space_id != 0:
 		return ERR_ALREADY_IN_USE
 	var loop: MainLoop = Engine.get_main_loop()
-	if (loop == null or not space.is_valid() or bodies.is_empty()
+	if (loop == null or not space.is_valid() or (bodies.is_empty() and not _dynamic_roster)
 			or bodies.size() != body_sizes.size() or logical_ids.size() != bodies.size()
 			or bodies.size() > CyberRigidBodyCoupling.MAX_BODIES):
 		return ERR_INVALID_PARAMETER
@@ -153,9 +160,89 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 	_manual_step_count = 0
 	_sample_serial = 0
 	_last_result_snapshot_serial = -1
+	_roster_revision = 1
+	_geometry_revisions = {}
+	_member_configurations = {}
+	_cohort_fault = ""
+	for index: int in range(_logical_ids.size()):
+		_geometry_revisions[_logical_ids[index]] = 0
+		if _dynamic_roster:
+			_member_configurations[_logical_ids[index]] = MemberRoster.configuration(_body_rids[index], _bodies[index])
 	_last_outcome = {"accepted": true, "reason": "initialized", "generation": _generation}
 	_publish()
 	return OK
+
+
+func initialize_cohort(space: RID, bodies: Array[RigidBody2D], body_sizes: PackedVector2Array,
+		logical_ids: PackedInt64Array) -> Error:
+	# Explicit opt-in preserves the historical static-roster/compatibility API.
+	if not _on_owner_thread():
+		return ERR_UNAUTHORIZED
+	if _initialized or _stepping or _lease_space_id != 0:
+		return ERR_ALREADY_IN_USE
+	_dynamic_roster = true
+	var error: Error = initialize_owned(space, bodies, body_sizes, logical_ids)
+	if error != OK:
+		_dynamic_roster = false
+	return error
+
+
+func _allows_empty_roster() -> bool:
+	return _dynamic_roster
+
+
+func roster_status() -> Dictionary:
+	if not _on_owner_thread():
+		return {}
+	return {"generation": _generation, "roster_revision": _roster_revision,
+		"dynamic": _dynamic_roster, "body_ids": _logical_ids.duplicate(),
+		"geometry_revisions": _geometry_revisions.duplicate(), "fault": _cohort_fault}
+
+
+func _cohort_reconciliation_allowed() -> bool:
+	return true
+
+
+func reconcile_members(expected_generation: int, expected_revision: int,
+		members: Array[Dictionary]) -> Dictionary:
+	return MemberRoster.reconcile(self, expected_generation, expected_revision, members)
+
+
+func pack_body_states() -> PackedFloat32Array:
+	if _dynamic_roster and not _cohort_sampling:
+		return PackedFloat32Array()
+	return super.pack_body_states()
+
+
+func pack_cohort_body_states(expected_generation: int, expected_revision: int) -> Dictionary:
+	if not _on_owner_thread():
+		return {"accepted": false, "reason": "owner_thread"}
+	if (not _initialized or not _dynamic_roster or _stepping or not _live_members()
+			or not _cohort_fault.is_empty() or expected_generation != _generation or expected_revision != _roster_revision):
+		return _refuse_command("roster_frontier")
+	_cohort_sampling = true
+	var values: PackedFloat32Array = pack_body_states()
+	_cohort_sampling = false
+	return {"accepted": true, "generation": _generation, "roster_revision": _roster_revision,
+		"body_ids": _logical_ids.duplicate(), "states": values}
+
+
+func apply_cellular_results(snapshot_serial: int, results: PackedFloat32Array) -> int:
+	# Legacy positional samples do not identify a dynamic roster generation.
+	if _dynamic_roster:
+		return 0
+	return super.apply_cellular_results(snapshot_serial, results)
+
+
+func apply_cohort_cellular_results(expected_generation: int, expected_revision: int,
+		snapshot_serial: int, results: PackedFloat32Array) -> Dictionary:
+	if not _on_owner_thread():
+		return {"accepted": false, "reason": "owner_thread"}
+	if (not _initialized or not _dynamic_roster or _stepping or not _live_members()
+			or not _cohort_fault.is_empty() or expected_generation != _generation or expected_revision != _roster_revision):
+		return _refuse_command("roster_frontier")
+	return {"accepted": true, "generation": _generation, "roster_revision": _roster_revision,
+		"applied": super.apply_cellular_results(snapshot_serial, results)}
 
 
 func generation() -> int:
@@ -177,10 +264,17 @@ func submit_commands(envelope: Dictionary) -> Dictionary:
 		return _refuse_command("compatibility_route")
 	if _stepping:
 		return _refuse_command("step_in_progress")
+	if not _cohort_fault.is_empty():
+		return _refuse_command("cohort_quarantined")
 	if not _live_members():
 		return _refuse_command("retired_body")
-	if not _exact_keys(envelope, ["generation", "sequence", "target_step", "commands"]):
+	var envelope_keys: Array = ["generation", "sequence", "target_step", "commands"]
+	if _dynamic_roster:
+		envelope_keys.append("roster_revision")
+	if not _exact_keys(envelope, envelope_keys):
 		return _refuse_command("envelope")
+	if _dynamic_roster and (typeof(envelope.roster_revision) != TYPE_INT or envelope.roster_revision != _roster_revision):
+		return _refuse_command("roster_frontier")
 	for key: String in ["generation", "sequence", "target_step"]:
 		if typeof(envelope[key]) != TYPE_INT:
 			return _refuse_command("identity_type")
@@ -280,6 +374,8 @@ func can_advance() -> Dictionary:
 		return _refuse_command("compatibility_route")
 	if _stepping:
 		return _refuse_command("step_in_progress")
+	if not _cohort_fault.is_empty():
+		return _refuse_command("cohort_quarantined")
 	if not _live_members():
 		return _refuse_command("retired_body")
 	# New consumers admit a complete terrain generation before commands/steps.
@@ -332,6 +428,7 @@ func command_status() -> Dictionary:
 	if not _on_owner_thread():
 		return {}
 	return {"generation": _generation, "accepted_sequence": _accepted_sequence,
+		"roster_revision": _roster_revision, "dynamic_roster": _dynamic_roster,
 		"retained_count": _queued_commands.size(), "dispatched_sequence": _applied_sequence,
 		"published_sequence": _published_sequence, "completed_step": _manual_step_count,
 		"published_step": int(_publication.get("step", -1)), "retired": not _initialized,
@@ -421,6 +518,9 @@ func shutdown() -> void:
 	_release_space_lease_if_retired()
 	_logical_slots.clear()
 	_logical_ids = PackedInt64Array()
+	_geometry_revisions.clear()
+	_member_configurations.clear()
+	_dynamic_roster = false
 	_clear_completed_values()
 	_publication = {"schema": 1, "generation": _generation, "step": _manual_step_count,
 		"retired": true, "body_ids": PackedInt64Array(), "states": PackedFloat64Array(),
@@ -480,6 +580,9 @@ func _publish() -> void:
 		"retired": false, "body_ids": _logical_ids.duplicate(), "states": PackedFloat64Array(),
 		"stride": OBSERVATION_STRIDE, "fixed_delta": fixed_delta(),
 		"applied_sequence": _applied_sequence}
+	if _dynamic_roster:
+		_publication["roster_revision"] = _roster_revision
+		_publication["geometry_revisions"] = _geometry_revisions.duplicate()
 
 
 func _materialize_publication() -> void:
