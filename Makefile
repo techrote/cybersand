@@ -15,6 +15,21 @@ GENERATION_OPT_THREADED_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worl
 GENERATION_SAN_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worldgen-objects/sanitized/%.o,$(GENERATION_SOURCES))
 GENERATION_SAN_THREADED_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worldgen-objects/sanitized-threaded/%.o,$(GENERATION_SOURCES))
 CORE_HEADERS := $(wildcard native/include/cybersand/*.hpp native/include/cybersand/*.h native/src/*.hpp native/src/*.inc)
+OBJECTSHARD_SOURCES := $(SIMULATION_SOURCES) native/src/object_shard.cpp native/src/object_shard_coordinator.cpp
+OBJECTSHARD_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/%.o,$(OBJECTSHARD_SOURCES))
+OBJECTSHARD_TESTS := storage contact chemistry coordinator admission external_fire material_census
+
+$(BUILD_DIR)/objectshard-objects/%.o: native/src/%.cpp $(CORE_HEADERS)
+	mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -c $< -o $@
+
+$(BUILD_DIR)/test_object_shard_%: native/tests/test_object_shard_%.cpp $(OBJECTSHARD_OBJECTS) $(CORE_HEADERS)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $< $(OBJECTSHARD_OBJECTS) -o $@
+
+.PHONY: objectshard-test
+objectshard-test: $(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS))
+	@set -e; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$$name; done
+
 TEST_SOURCES := native/tests/test_lcb_inertial.cpp native/tests/test_water_inertial.cpp native/tests/test_world.cpp native/tests/test_liquid_solver_policy.cpp native/tests/test_lcb_pressure.cpp native/tests/test_pressure_moving_mask.cpp native/tests/test_pressure_setup_capacity.cpp native/tests/test_water_cellular_yield.cpp native/tests/test_water_normalization.cpp native/tests/test_liquid_run_receipt.cpp native/tests/test_liquid_construction_refusal.cpp native/tests/test_quantity_ledger.cpp native/tests/test_ballistic_water.cpp native/tests/test_workbench_pressure_heads.cpp
 TEST_HEADERS := $(wildcard native/tests/*.inc native/tests/*.hpp)
 # Soliding's six core-linked fixtures share only exact-configuration objects.

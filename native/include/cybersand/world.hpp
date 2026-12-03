@@ -31,6 +31,7 @@ namespace cybersand {
 
 class RenderSnapshotExchange;
 class PreparedWorldBuilder;
+namespace object_shard { class Coordinator; class MutationJournal; }
 
 enum class SimulationBackend : std::uint8_t {
     SerialInPlace = 0,
@@ -203,6 +204,14 @@ struct PlayerMaterialFieldResult {
     bool truncated = false;
 };
 
+struct StoredMaterialCensus {
+    bool complete = false;
+    std::uint64_t resident_chunks = 0;
+    std::uint64_t scanned_cells = 0;
+    std::array<std::uint64_t, kQuantityMaterialSlots> material_cells{};
+    std::array<std::uint64_t, kQuantityMaterialSlots> outside_region_cells{};
+};
+
 class PrecisionProbe;
 
 class World {
@@ -317,6 +326,33 @@ public:
     }
     void set_liquid_surface_adhesion_enabled(bool enabled) noexcept;
     [[nodiscard]] bool liquid_surface_adhesion_enabled() const noexcept;
+
+    // M4 opt-in value-only composition. Both sources supply a complete, strictly
+    // increasing row-major list; the two body-ID namespaces must not overlap.
+    // Validation finishes before the existing mask is modified. A failed
+    // installation quarantines this World rather than publishing partial contact.
+    // Legacy GCR calls remain unchanged until their owner wires this transaction.
+    struct TransientCompositionCell {
+        std::int64_t x{}, y{};
+        std::uint16_t body_id{};
+    };
+    enum class TransientCompositionOutcome : std::uint8_t {
+        Applied, Invalid, Overlap, Capacity, Held, Quarantined
+    };
+    struct TransientCompositionReceipt {
+        TransientCompositionOutcome outcome{TransientCompositionOutcome::Invalid};
+        // A native World token prevents same-revision ABA after replacement.
+        std::uint64_t world_token{}, revision{}, completed_tick{};
+        std::size_t gcr_cells{}, shard_cells{};
+    };
+    [[nodiscard]] TransientCompositionReceipt compose_transient_obstacles(
+        std::span<const TransientCompositionCell> immutable_gcr,
+        std::span<const TransientCompositionCell> mutable_shards,
+        std::uint16_t first_shard_body_id);
+    // A legacy GCR or Lab clear/set invalidates even an earlier successful
+    // composition receipt. Does not borrow the mask or its scratch storage.
+    [[nodiscard]] bool transient_composition_current(
+        const TransientCompositionReceipt& receipt) const noexcept;
 
     // Dynamic rigid bodies are represented by a transient collision field,
     // separate from authoritative material storage. The field is immutable
@@ -456,6 +492,10 @@ public:
     [[nodiscard]] std::uint32_t gas_next_id() const noexcept;
     [[nodiscard]] PressureFlowLedger pressure_flow_ledger() const noexcept;
     [[nodiscard]] QuantityLedgerSnapshot quantity_ledger() const;
+    // Explicit serialized-owner diagnostic, independent of the quantity
+    // ledger and viewport projection. Refuses before scanning if the complete
+    // resident authority exceeds maximum_cells. No state mutation/allocation.
+    [[nodiscard]] StoredMaterialCensus material_census(RectI64 region, std::size_t maximum_cells) const;
     [[nodiscard]] PressureFlowDiagnostics pressure_flow_diagnostics() const noexcept;
     // WAVE-MT-001 wave_flow_v1: whether this World runs it, and cumulative
     // diagnostic work/timing counters (all zero when disabled).
@@ -576,6 +616,13 @@ private:
         std::optional<LiquidStateProjection> projection) const;
     friend class PreparedWorldBuilder;
     friend class RenderSnapshotExchange;
+    friend class object_shard::Coordinator;
+
+    // Optional standalone ObjectShard Lab witness. Disabled in ordinary Worlds.
+    // It observes committed serial writes and owner-merged worker effects only;
+    // it never grants a worker transfer or Godot authority.
+    std::unique_ptr<object_shard::MutationJournal> object_shard_mutations_;
+    void enable_object_shard_mutation_watch(RectI64 bounds);
 
     struct Chunk;
     struct PressureChunk;
