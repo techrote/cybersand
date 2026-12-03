@@ -20,7 +20,7 @@ class ExpectedPredecessor(unittest.TestCase):
     def test_exact_constructed_native_counterexample_only(self):
         self.assertEqual(pair.expected_before(self.log(),self.process),self.data)
     def test_parser_native_and_cleanup_errors_are_not_counterexamples(self):
-        for bad in ("SCRIPT ERROR: bad","ERROR: unrelated native failure","ObjectDB instances leaked","RID allocations of type body","resources still in use at exit"):
+        for bad in ("SCRIPT ERROR: bad","ERROR: unrelated native failure","ObjectDB instances leaked","RID allocations of type body","resources still in use at exit", "WARNING: ObjectDB instances were leaked at exit", "WARNING: 31 RIDs of type Canvas were leaked."):
             with self.subTest(bad=bad),self.assertRaises(ValueError):
                 pair.expected_before(bad+"\n"+self.log(),self.process)
     def test_natural_failure_and_exact_assertion_population_are_required(self):

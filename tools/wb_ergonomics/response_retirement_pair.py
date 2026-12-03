@@ -16,9 +16,9 @@ APPS = {
     "predecessor": ("3268316c8e4b971b65d6526596b5a47d53647481", "f7b4c4934155b24003d18dd02fc16d9dd7d8e849"),
     "repair": ("1abcdaca57e379736309e2fcfe579dd7d8f58d2c", "c2376b2d43b4797994caecb882b221860afcbe81"),
 }
-TOOLS_SOURCE = "d2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5"
-FIXTURE_SOURCE = "498cd14a103380f2c7b312a5456ad2258e835aa7"
-FIXTURE_BLOB = "96b612a4bbe473ab7a4339d65b856343509d7f8b"
+TOOLS_SOURCE = "d22128df5ee785d6b08e5515467a26228d8b7da1"
+FIXTURE_SOURCE = "4239af72e7cbd491e587bed1e407ac63727e4e91"
+FIXTURE_BLOB = "80df5792fc82457ed9156bbbe3d1440015f15fbe"
 FIXTURE = "godot/tests/test_workbench_response_retirement.gd"
 REQUEST = ".github/workbench-response-retirement-run.json"
 BRANCH = "qualification/workbench-response-retirement-002"
@@ -110,7 +110,7 @@ def expected_before(text, process):
          and process.get("cleanup_confirmed") is True, "Predecessor must complete naturally as the registered failed fixture")
     clean = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", text)
     forbidden = ("SCRIPT ERROR:", "Parse Error:", "Failed to load script", "ObjectDB instances leaked",
-                 "resources still in use at exit", "RID allocations of type")
+                 "resources still in use at exit", "RID allocations of type", "were leaked")
     need(not any(term in clean for term in forbidden), "Preparation/runtime/leak failure is not the predecessor counterexample")
     errors = [line.strip() for line in clean.splitlines() if "ERROR:" in line]
     need(sorted(errors) == sorted("ERROR: WB_RESPONSE_RETIREMENT_CHECK " + label for label in FAILURES),
@@ -179,7 +179,7 @@ def preflight(args):
               "producer": {key: os.environ.get(key, "") for key in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_JOB")}}
     try:
         request = read(ROOT / REQUEST)
-        need(request == {"schema": SCHEMA, "run_epoch": 1, "disposition": "Draft/HOLD"}, "Unrecognized paired activation")
+        need(request == {"schema": SCHEMA, "run_epoch": 2, "disposition": "Draft/HOLD"}, "Unrecognized paired activation")
         if os.environ.get("GITHUB_ACTIONS") == "true":
             need(os.environ.get("GITHUB_SHA") == record["dispatcher"]["source_commit"]
                  and os.environ.get("GITHUB_REF") == "refs/heads/" + BRANCH
