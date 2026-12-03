@@ -1,0 +1,1446 @@
+{
+  "schema": "cybersand-cumulative-source-register-v1",
+  "disposition": "PREFLIGHT PARTIAL — PRINCIPAL PROGRAMME DEPENDENCIES OUTSTANDING",
+  "observation_date_utc": "2026-12-03",
+  "baseline": {
+    "branch": "main",
+    "sha": "7b991938a2b66e3d82e062873eac654eada02282",
+    "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+    "runtime_tree_entries": [
+      {
+        "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e376af0d92d0b726d349b94775c0dcc9f7d2f153"
+      },
+      {
+        "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b0de366051c7b8f9cc1f4ed440b0deab1af21dae"
+      },
+      {
+        "path": "godot/addons/cybersand_native/cybersand_native.gdextension",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7c1fe4a2fe94d0e6ef4b23df4c67ecdf2e6e3a71"
+      },
+      {
+        "path": "godot/addons/cybersand_native/runtime-provenance.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb"
+      },
+      {
+        "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d826897c9067d8ae5e38477af73715b2e06cab56"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8521d30d28abefafbe9ec5243ccbe2b403111704"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1faaed64a7a180873fec171861f411e9ff246ca7"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd08685589587cf05e207e0be27fa0db7d31b294"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "747cf697837d48010bd53a6882cb751e68892ded"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98edeedc965173a8b5a30444ae097dd302364913"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "079ef708e429f11448492440ea34065021f618c7"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc5d2c295c2412fc89f4d1b47c32c1213c651c60"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1eaabd7aa771015944618c37c1b3f31b97816ee8"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8baa34bb8be55430725eaff5c861d5501ebe41d"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "279b5f3cc33e2ca981cc21a9e95c2476bddfdb93"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "17941e625d597c5212ca3de75a7eb1406aa1398b"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d4e9870d87c0711303f173ba4424ada468613380"
+      }
+    ],
+    "runtime_identity_limit": "Git tree/blob identities only; no LFS payload or mapped-library bytes authenticated by this preflight.",
+    "leaf_count": 7495
+  },
+  "programmes": {
+    "native": {
+      "pr": 878,
+      "branch": "integration/mainline-convergence-002",
+      "sha": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+      "tree": "ef23bb86c929cb7e8dd02ffaf7d4a8dcd45da6fd",
+      "retained_ancestry": [
+        "dcb3d450e14232cea143ff8b2227b9e9f2792c05",
+        "485cb89e7e50bdddb7681abfc6b271ed430cfc84"
+      ],
+      "qualification": [
+        {
+          "run": 47027779621,
+          "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+          "status": "success",
+          "scope": "runtime publication"
+        },
+        {
+          "run": 47027779666,
+          "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+          "status": "failure",
+          "scope": "full cumulative qualification; diagnostic-spill job 143985223075 failed at retained full-law TSan spill control"
+        }
+      ],
+      "outstanding": [
+        "Retained TSan spill failure",
+        "Final published evaluator and full source qualification distinct from runtime publication",
+        "250-ms physical owner admission objective unproven"
+      ],
+      "rationale": "Select full #878 rather than duplicate #815/#800 merges. Pending native union.",
+      "runtime_tree_entries": [
+        {
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "feecc0213626c13968d42e62393b3dfe58558dd9"
+        },
+        {
+          "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "da8a3257f8b9b907bc294fee379cbc7cb9526139"
+        },
+        {
+          "path": "godot/addons/cybersand_native/cybersand_native.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7c1fe4a2fe94d0e6ef4b23df4c67ecdf2e6e3a71"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "42f82bffe145030a4c6ee845eea2b0c6137db456"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "49031528575f9a88e3b27e4ec63322aebc45de1a"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8521d30d28abefafbe9ec5243ccbe2b403111704"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1faaed64a7a180873fec171861f411e9ff246ca7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd08685589587cf05e207e0be27fa0db7d31b294"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "747cf697837d48010bd53a6882cb751e68892ded"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "98edeedc965173a8b5a30444ae097dd302364913"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "079ef708e429f11448492440ea34065021f618c7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fc5d2c295c2412fc89f4d1b47c32c1213c651c60"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1eaabd7aa771015944618c37c1b3f31b97816ee8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8baa34bb8be55430725eaff5c861d5501ebe41d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "279b5f3cc33e2ca981cc21a9e95c2476bddfdb93"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17941e625d597c5212ca3de75a7eb1406aa1398b"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4e9870d87c0711303f173ba4424ada468613380"
+        }
+      ],
+      "runtime_identity_limit": "Git tree/blob identities only; no LFS payload or mapped-library bytes authenticated by this preflight.",
+      "leaf_count": 7669,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "owner_acceptance": false,
+      "draft": true,
+      "provisional_checkpoint": false,
+      "url": "https://github.com/techrote/cybersand/pull/878",
+      "changed_paths": 227
+    },
+    "mechanical": {
+      "pr": 886,
+      "branch": "integration/rapier-mechanical-consumer-convergence-005",
+      "sha": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3",
+      "tree": "f1729572433a52b48d9c5d3e66ca8508622f42e5",
+      "retained_ancestry": [
+        "44a31859e10d270505d17a78d099d6088328581c"
+      ],
+      "qualification": [
+        {
+          "run": 47223886001,
+          "source": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3",
+          "status": "in_progress",
+          "scope": "corrected full consumer campaign"
+        },
+        {
+          "run": 47223894498,
+          "source": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3",
+          "status": "success",
+          "scope": "Native"
+        }
+      ],
+      "outstanding": [
+        "Original thin-circle/thin-wall CCD predicate above 0.25 px bound",
+        "Owned/compatibility throughput medians 0.943932 Linux, 0.922679 Windows on first candidate",
+        "Final runtime publication and extracted graphical consumer gate",
+        "Unsupported broad environmental and reconstruction cases"
+      ],
+      "rationale": "Provisional successor includes #863. #885 diverges by one commit; compare 8f1ffb77d05aeddfd006a948cf1e08eeafdc1e2d, no automatic extra merge.",
+      "runtime_tree_entries": [
+        {
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e1ef01b3a3e456d020f1b80bb4f018b4d4ab0c7c"
+        },
+        {
+          "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a57d347cf109039b4c4b14255740d07ef9b582d"
+        },
+        {
+          "path": "godot/addons/cybersand_native/cybersand_native.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7c1fe4a2fe94d0e6ef4b23df4c67ecdf2e6e3a71"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "53ebb255da009055e507cbd886a9320d7e4a0f03"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ab4ae32988ad139ab145d1b25e62b388840d0835"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8521d30d28abefafbe9ec5243ccbe2b403111704"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1faaed64a7a180873fec171861f411e9ff246ca7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd08685589587cf05e207e0be27fa0db7d31b294"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "747cf697837d48010bd53a6882cb751e68892ded"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "98edeedc965173a8b5a30444ae097dd302364913"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "079ef708e429f11448492440ea34065021f618c7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2ce64981f722dbbed2f9abebfb7046699a30df23"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1eaabd7aa771015944618c37c1b3f31b97816ee8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8baa34bb8be55430725eaff5c861d5501ebe41d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7c8f4a4b4e584d7c413c869404bf8191768aff7c"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17941e625d597c5212ca3de75a7eb1406aa1398b"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "184c8aad84fd120a9a0a30b72cebf7d0346ea955"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6aaa7e6a97a3bdd6dceb56dd8d3cf8f8df723cda"
+        }
+      ],
+      "runtime_identity_limit": "Git tree/blob identities only; no LFS payload or mapped-library bytes authenticated by this preflight.",
+      "leaf_count": 8012,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "owner_acceptance": false,
+      "draft": true,
+      "provisional_checkpoint": true,
+      "url": "https://github.com/techrote/cybersand/pull/886",
+      "changed_paths": 632
+    },
+    "material": {
+      "pr": 887,
+      "branch": "integration/material-renaissance-performance-closure-004",
+      "sha": "3e9a3928802c29be9bbebff4b7866762908ffebb",
+      "tree": "f9745042e1265f872dff588be047026f87e3a548",
+      "retained_ancestry": [
+        "58186571629d0eba0cd9616b14b04b60921c77a5",
+        "bb6134be20232ea3754ba0879decb312113aa7f5"
+      ],
+      "qualification": [
+        {
+          "run": 47217431855,
+          "source": "3e9a3928802c29be9bbebff4b7866762908ffebb",
+          "status": "in_progress",
+          "scope": "full final-source campaign"
+        },
+        {
+          "run": 47217449335,
+          "source": "3e9a3928802c29be9bbebff4b7866762908ffebb",
+          "status": "failure",
+          "scope": "Documentation consistency: workflow inventory/scheduling policies and retention"
+        }
+      ],
+      "outstanding": [
+        "ordinary-material-tail retained FAIL: EPYC 9V45 allocation 4 p99 ratios 1.1949106114 (512) and 1.5214945958 (1024), min median 95.817547%",
+        "original-early-cut-rest-precondition FAIL; owner adjudication required",
+        "matched-botanical-forest-8192x1024 current-source composite pending",
+        "botanical-original-costs early-cut failures retained",
+        "final-runtime-lfs-publication HOLD",
+        "Native automatic workflow also observed failed; specific job cause not recovered"
+      ],
+      "rationale": "Provisional successor includes #876 and #864. Preserve 5,837 changed docs paths separately from actual engine scope; no indiscriminate donor adoption.",
+      "runtime_tree_entries": [
+        {
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e376af0d92d0b726d349b94775c0dcc9f7d2f153"
+        },
+        {
+          "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b0de366051c7b8f9cc1f4ed440b0deab1af21dae"
+        },
+        {
+          "path": "godot/addons/cybersand_native/cybersand_native.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7c1fe4a2fe94d0e6ef4b23df4c67ecdf2e6e3a71"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d826897c9067d8ae5e38477af73715b2e06cab56"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8521d30d28abefafbe9ec5243ccbe2b403111704"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1faaed64a7a180873fec171861f411e9ff246ca7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd08685589587cf05e207e0be27fa0db7d31b294"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "747cf697837d48010bd53a6882cb751e68892ded"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "98edeedc965173a8b5a30444ae097dd302364913"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "079ef708e429f11448492440ea34065021f618c7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fc5d2c295c2412fc89f4d1b47c32c1213c651c60"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1eaabd7aa771015944618c37c1b3f31b97816ee8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8baa34bb8be55430725eaff5c861d5501ebe41d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "279b5f3cc33e2ca981cc21a9e95c2476bddfdb93"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17941e625d597c5212ca3de75a7eb1406aa1398b"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4e9870d87c0711303f173ba4424ada468613380"
+        }
+      ],
+      "runtime_identity_limit": "Git tree/blob identities only; no LFS payload or mapped-library bytes authenticated by this preflight.",
+      "leaf_count": 13623,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "owner_acceptance": false,
+      "draft": true,
+      "provisional_checkpoint": true,
+      "url": "https://github.com/techrote/cybersand/pull/887",
+      "changed_paths": 6248
+    },
+    "workbench": {
+      "pr": 880,
+      "branch": "integration/workbench-production-completion-002",
+      "sha": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "tree": "de6c5f9b68b389ebe9f488ddd98cfec533727d88",
+      "retained_ancestry": [
+        "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22"
+      ],
+      "qualification": [
+        {
+          "run": 47023753750,
+          "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "status": "success",
+          "scope": "Q5 source and extracted Windows evaluator"
+        },
+        {
+          "run": 47036805635,
+          "source": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+          "status": "success",
+          "scope": "final audit documentation"
+        }
+      ],
+      "outstanding": [
+        "Physical owner evaluation",
+        "No transfer of Q5 success to changed cumulative source",
+        "#882 NetGraph optional HOLD excluded"
+      ],
+      "rationale": "Integrated in first source union. #874 already ancestor; retain original persistence, ergonomics and creative populations.",
+      "runtime_tree_entries": [
+        {
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e376af0d92d0b726d349b94775c0dcc9f7d2f153"
+        },
+        {
+          "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b0de366051c7b8f9cc1f4ed440b0deab1af21dae"
+        },
+        {
+          "path": "godot/addons/cybersand_native/cybersand_native.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7c1fe4a2fe94d0e6ef4b23df4c67ecdf2e6e3a71"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d826897c9067d8ae5e38477af73715b2e06cab56"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8521d30d28abefafbe9ec5243ccbe2b403111704"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1faaed64a7a180873fec171861f411e9ff246ca7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd08685589587cf05e207e0be27fa0db7d31b294"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "747cf697837d48010bd53a6882cb751e68892ded"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "98edeedc965173a8b5a30444ae097dd302364913"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "079ef708e429f11448492440ea34065021f618c7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fc5d2c295c2412fc89f4d1b47c32c1213c651c60"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1eaabd7aa771015944618c37c1b3f31b97816ee8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8baa34bb8be55430725eaff5c861d5501ebe41d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "279b5f3cc33e2ca981cc21a9e95c2476bddfdb93"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17941e625d597c5212ca3de75a7eb1406aa1398b"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4e9870d87c0711303f173ba4424ada468613380"
+        }
+      ],
+      "runtime_identity_limit": "Git tree/blob identities only; no LFS payload or mapped-library bytes authenticated by this preflight.",
+      "leaf_count": 7619,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "owner_acceptance": false,
+      "draft": true,
+      "provisional_checkpoint": false,
+      "url": "https://github.com/techrote/cybersand/pull/880",
+      "changed_paths": 173
+    },
+    "session": {
+      "pr": 879,
+      "branch": "maintenance/workbench-session-reliability-001",
+      "sha": "9ba91b366ec80bad838d6e1ec70ac5ff90db05c1",
+      "tree": "25e35dba7d9323bd1add7e2a10c29a8ebd2f00dd",
+      "retained_ancestry": [],
+      "qualification": [
+        {
+          "run": 47025000305,
+          "source": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+          "status": "success",
+          "scope": "45 graphical Linux and 45 graphical Windows natural zero exits; separate extraction"
+        }
+      ],
+      "outstanding": [
+        "Historical exact-handle retirement not proven",
+        "Deferred paint supplement incomplete; no evolved full-simulation restore claim",
+        "Manual title-bar close and physical owner acceptance",
+        "#884 remaining-parent guard not fully exercised with application cohort"
+      ],
+      "rationale": "Retain as separate lane; reconcile navigation, shared Workbench and Engine Lab after authoritative owner interfaces.",
+      "runtime_tree_entries": [
+        {
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e376af0d92d0b726d349b94775c0dcc9f7d2f153"
+        },
+        {
+          "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b0de366051c7b8f9cc1f4ed440b0deab1af21dae"
+        },
+        {
+          "path": "godot/addons/cybersand_native/cybersand_native.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7c1fe4a2fe94d0e6ef4b23df4c67ecdf2e6e3a71"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d826897c9067d8ae5e38477af73715b2e06cab56"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8521d30d28abefafbe9ec5243ccbe2b403111704"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1faaed64a7a180873fec171861f411e9ff246ca7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd08685589587cf05e207e0be27fa0db7d31b294"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "747cf697837d48010bd53a6882cb751e68892ded"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "98edeedc965173a8b5a30444ae097dd302364913"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "079ef708e429f11448492440ea34065021f618c7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fc5d2c295c2412fc89f4d1b47c32c1213c651c60"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1eaabd7aa771015944618c37c1b3f31b97816ee8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8baa34bb8be55430725eaff5c861d5501ebe41d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "279b5f3cc33e2ca981cc21a9e95c2476bddfdb93"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17941e625d597c5212ca3de75a7eb1406aa1398b"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4e9870d87c0711303f173ba4424ada468613380"
+        }
+      ],
+      "runtime_identity_limit": "Git tree/blob identities only; no LFS payload or mapped-library bytes authenticated by this preflight.",
+      "leaf_count": 7581,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "owner_acceptance": false,
+      "draft": true,
+      "provisional_checkpoint": false,
+      "url": "https://github.com/techrote/cybersand/pull/879",
+      "changed_paths": 99
+    },
+    "ci": {
+      "pr": 877,
+      "branch": "integration/ci-qualification-renaissance-001",
+      "sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+      "retained_ancestry": [],
+      "qualification": [
+        {
+          "run": 47014910818,
+          "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "status": "success",
+          "scope": "GDExtension full 565/533 case gate"
+        }
+      ],
+      "outstanding": [
+        "No whole-workflow speedup established",
+        "Preserve #845 custody and 8/8/6 cap, fail-fast false",
+        "Unselected higher caps, sparse checkout, cache and Windows dependency experiments remain HOLD"
+      ],
+      "rationale": "Integrated in first source union; zero changed-path overlap with #880.",
+      "runtime_tree_entries": [
+        {
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e376af0d92d0b726d349b94775c0dcc9f7d2f153"
+        },
+        {
+          "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b0de366051c7b8f9cc1f4ed440b0deab1af21dae"
+        },
+        {
+          "path": "godot/addons/cybersand_native/cybersand_native.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7c1fe4a2fe94d0e6ef4b23df4c67ecdf2e6e3a71"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb"
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d826897c9067d8ae5e38477af73715b2e06cab56"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8521d30d28abefafbe9ec5243ccbe2b403111704"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1faaed64a7a180873fec171861f411e9ff246ca7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd08685589587cf05e207e0be27fa0db7d31b294"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "747cf697837d48010bd53a6882cb751e68892ded"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "98edeedc965173a8b5a30444ae097dd302364913"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "079ef708e429f11448492440ea34065021f618c7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fc5d2c295c2412fc89f4d1b47c32c1213c651c60"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1eaabd7aa771015944618c37c1b3f31b97816ee8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8baa34bb8be55430725eaff5c861d5501ebe41d"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "279b5f3cc33e2ca981cc21a9e95c2476bddfdb93"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17941e625d597c5212ca3de75a7eb1406aa1398b"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4e9870d87c0711303f173ba4424ada468613380"
+        }
+      ],
+      "runtime_identity_limit": "Git tree/blob identities only; no LFS payload or mapped-library bytes authenticated by this preflight.",
+      "leaf_count": 7579,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "owner_acceptance": false,
+      "draft": true,
+      "provisional_checkpoint": false,
+      "url": "https://github.com/techrote/cybersand/pull/877",
+      "changed_paths": 106
+    }
+  },
+  "substrate": {
+    "sha": "020f3dab25ebf03015ed50f62df1c55ece91e7ba",
+    "tree": "ed5515242a5a1c880b0c7c784c66c0c36990f7eb",
+    "included": [
+      "ci",
+      "workbench"
+    ],
+    "verified_leaf_count": 7703,
+    "expected_union_mismatches": 0,
+    "combined_engine_qualification": "NOT_RUN"
+  },
+  "next_stages": [
+    "native",
+    "material",
+    "mechanical",
+    "session"
+  ],
+  "separate_programmes": [
+    "#882 NetGraph performance HOLD",
+    "#884 session remaining-parent supplement (not full application qualified)",
+    "Salva Genesis",
+    "PressureFlow research",
+    "Rapier 0.36.1 migration",
+    "complete vehicle histories",
+    "Web Renaissance",
+    "Thermodynamics",
+    "continuous-world streaming"
+  ],
+  "notes": "Tree inventories were complete and untruncated. Source identity and ancestry observations are distinct from engine qualification. No runtime pointer changes were made by the first union."
+}
