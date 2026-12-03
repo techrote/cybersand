@@ -187,5 +187,22 @@
       "Specialist C"
     ],
     "full_local_archive_download_during_outage": false
+  },
+  "diagnostic_followup": {
+    "source_commit": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+    "source_tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395",
+    "run_id": 47025000305,
+    "attempt": 1,
+    "status_at_this_documentation_checkpoint": "in_progress",
+    "planned_processes_per_platform": 45,
+    "production_runtime_runner_policy_unchanged": true,
+    "fixture_sha256": "8922aaf682066e66d88a59e583af0ede8741c77be5872b05fd81548e6eff316e",
+    "original_wait_ms": 90000,
+    "reviewers": [
+      "Principal",
+      "Specialist B",
+      "Specialist C"
+    ],
+    "raw_log_storage": "Original hosted artifact15676448868 and read-only export47021335601; raw log removed from branch head under AGENTS.md evidence-storage rule."
   }
 }

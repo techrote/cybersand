@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "scope": "Independent B replay of selected original Windows evidence; newly derived during unavailable local executor",
+  "disposition": "HOLD — original Windows matrix failed; readiness cause unresolved",
+  "application_source": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+  "application_tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+  "original": {
+    "run": 47009608375,
+    "attempt": 1,
+    "windows_job": 143930533788,
+    "artifact": 15676448868,
+    "archive_bytes": 20633833,
+    "archive_sha256": "464cf5cd3dbc49841d30aca68a02135691ac6c501ab019c49ccffda7b4d46216",
+    "executed": 45,
+    "passed": 44,
+    "failed": 1,
+    "checks_in_successful_footers": 2228,
+    "checks_in_failed_original_footer": 3,
+    "total_observed_checks": 2231,
+    "observed_assertion_failures": 1
+  },
+  "export": {
+    "run": 47021335601,
+    "attempt": 1,
+    "job": 143963505437,
+    "source": "5a9a32f2c874e2c9753c52a705a0c86377d26a59",
+    "workflow_sha256": "99ce04c8eef8f80606c739bd8f961442aa13931867e6ad8b60221159fa338dd8",
+    "conclusion": "success",
+    "new_application_executions": 0,
+    "complete_archive_verified_by_exporter": true,
+    "independently_reconstructed_members": 21,
+    "independently_reconstructed_bytes": 1336684,
+    "records": 185,
+    "validation_errors": [],
+    "decoded_job_log_utf8_sha256": "f268b8ba0b52463d93f1dde24217e1b203f6d85e1ddb6a30bb5ab106d2152bb7",
+    "identity_sha256": "a2b9a7a631e9418b88fab39ee391b3718c5ce32e5f4194f7de39d5371ff927f7",
+    "results_sha256": "9af80ee2fc3566513b57a32630554ec511f1ee30349026968ece879bd15dd543"
+  },
+  "failed": {
+    "case": "test_workbench_engine_lab_session_native",
+    "repeat": 2,
+    "phase": "exercise",
+    "returncode": 1,
+    "natural_completion": true,
+    "seconds": 100.529,
+    "timeout_kind": null,
+    "outer_watchdog_seconds": 1200,
+    "fixture_readiness_wait_ms": 90000,
+    "diagnostic_error": true,
+    "launch_error": null,
+    "checks": 3,
+    "failures": [
+      "actual native Workbench session is ready"
+    ],
+    "observations": [],
+    "log_bytes": 1192,
+    "log_sha256": "bbe43ebb6c20a25e6e27b356d297220472fc12babe0c9a98de6c00498c3c2469",
+    "context_sha256": "2c3e19b740bcc7ac746325b165e044d27cf4677fb298c5ef3545d55ad245d7e",
+    "not_reached": "Later Engine Lab controls, Pause cancellation, complete capture, active-capture F2 and successor-capture checks.",
+    "readiness_predicate": "Main scene, SharedWorkbench available, nonempty admitted configuration, no pending microscenario apply, and latest snapshot available.",
+    "unobserved": "The original fixture did not emit the individual readiness predicate operands. No responsible application operation or resource is identified."
+  },
+  "independent_checks": {
+    "positive_synthetic_transport_control": 1,
+    "negative_synthetic_transport_controls_rejected": 8,
+    "semantic_checks_passed": 38,
+    "ordered_registered_phase_records": 45,
+    "direct_native_contexts_and_raw_footers": 3,
+    "saved_native_report_byte_and_payload_matches": 4,
+    "png_phase_hash_matches": 3,
+    "critical_frozen_git_source_inputs_compared": 10,
+    "critical_source_mismatches": 0,
+    "original_input_map_entries": 2849,
+    "original_clean_source_declaration": true,
+    "original_inputs_unchanged_declaration": true
+  },
+  "successful_native": [
+    {
+      "repeat": 1,
+      "checks": 43,
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 89.413,
+      "pause_capture_cancelled": true,
+      "retired_timeout_deliveries": 0,
+      "reports": [
+        {
+          "phase": "uninterrupted_native_benchmark",
+          "sha256": "9078d62405eb4cda734d3230558a96ab220c26931baf191240ad4351db484d09",
+          "elapsed_seconds": 10.102865,
+          "native_ticks": 425,
+          "capture_request": 3
+        },
+        {
+          "phase": "successor_after_cancelled_capture",
+          "sha256": "d051314fa393582c5a13689a33b8b7027fe5b0f22019821e249122e14de3e2fe",
+          "elapsed_seconds": 9.885093,
+          "native_ticks": 369,
+          "capture_request": 1
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "checks": 43,
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 101.372,
+      "pause_capture_cancelled": true,
+      "retired_timeout_deliveries": 0,
+      "reports": [
+        {
+          "phase": "uninterrupted_native_benchmark",
+          "sha256": "bdddc4f5c4710ffa03934e16cca644b28dea646c4bf309c3549923dc2da50f95",
+          "elapsed_seconds": 10.093404,
+          "native_ticks": 384,
+          "capture_request": 3
+        },
+        {
+          "phase": "successor_after_cancelled_capture",
+          "sha256": "0da6df6881c9e61ac95239d5a110a82554c0291d736d0f9f61047b1ebca0f385",
+          "elapsed_seconds": 9.947401,
+          "native_ticks": 367,
+          "capture_request": 1
+        }
+      ]
+    }
+  ],
+  "pngs": [
+    {
+      "repeat": 1,
+      "sha256": "ce5bc39ee468ff433797c5a322984cf055163f1fb0aac73c0b7815d6a9f8bb9f",
+      "bytes": 101524,
+      "width": 760,
+      "height": 650,
+      "checks": 116,
+      "failures": 0,
+      "render_thread": "safe"
+    },
+    {
+      "repeat": 2,
+      "sha256": "108b3c00bf3d48aa9dfb31bda75b37a46c3b86bde4703883dc3dcb76d7b5ef2f",
+      "bytes": 101683,
+      "width": 760,
+      "height": 650,
+      "checks": 116,
+      "failures": 0,
+      "render_thread": "safe"
+    },
+    {
+      "repeat": 3,
+      "sha256": "e911207d18bc552366ba16457c80ddfe05e5cddcbdea0adbd2eb89e5b8d0d673",
+      "bytes": 101545,
+      "width": 760,
+      "height": 650,
+      "checks": 116,
+      "failures": 0,
+      "render_thread": "safe"
+    }
+  ],
+  "limits": [
+    "The hosted exporter checked the entire archive digest and all 45 original log/context hashes. B independently decoded selected original members through completed job output, not a local complete-ZIP extraction.",
+    "Only three native contexts/footers were exported for direct B replay. The remaining 42 raw log/context byte sets were checked by the source-reviewed hosted exporter.",
+    "The 2,849-input map is authenticated original evidence. Ten critical inputs exactly match frozen Git; a full 2,849-input Windows Git/EOL/LFS comparison was not repeated during outage.",
+    "Windows Compatibility used hosted ANGLE on Windows Server 2022 software graphics. It does not establish shipped default-driver or physical Windows 11/TITAN RTX behavior.",
+    "The standalone original Windows reducer, evaluator build and delivery were skipped. No owner evaluator, launcher qualification or physical acceptance is claimed.",
+    "The original readiness operands were not emitted. The failed execution cannot be attributed to capture cancellation, native initialization, performance or another mechanism from these records."
+  ]
+}
