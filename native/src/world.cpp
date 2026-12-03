@@ -4578,7 +4578,7 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     // the bounded body/cell overlap path. It must not execute a cellular kernel
     // using the body occupancy proxy as source or contact authority.
     if (transient_obstacle_at(x, y) != 0U) return false;
-    const auto& definition = MaterialRules::descriptor(material);
+    const auto& definition = material_definition(material);
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     const bool botanical = definition.kernel == RuleKernel::Megaflora;
