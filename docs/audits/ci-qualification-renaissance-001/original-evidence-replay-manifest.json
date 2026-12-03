@@ -1,0 +1,240 @@
+{
+  "schema": "ci-original-evidence-replay-v1",
+  "repository": "techrote/cybersand",
+  "verifier_source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "verifier_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "scope": "Read-only replay of retained original evidence. No new application, compiler, or performance execution.",
+  "runs": [
+    {
+      "run_id": 47012364228,
+      "attempt": 1,
+      "api_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15677280542,
+          "name": "native-qualification-47012364228-1",
+          "size_in_bytes": 12306,
+          "digest": "sha256:d86d4ef0ff61e8e91bda20f95344363e0223207c1cee93787e7760b1f9fc8064",
+          "producer_job_id": 143943531882,
+          "producer_job_name": "native",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15676770410,
+          "name": "execution-performance-native-47012364228-1",
+          "size_in_bytes": 11692,
+          "digest": "sha256:f642125bd3940cc9b824aa5aa59d59a1635964ba62825daa07cc454263eb7797",
+          "producer_job_id": 143943531882,
+          "producer_job_name": "native",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15675593557,
+          "name": "native-shard-tsan-47012364228-1",
+          "size_in_bytes": 29791,
+          "digest": "sha256:59261ea2563579508bca7eb6edcb8d89da3d479bad00f363e02ef6c3f56c9eaf",
+          "producer_job_id": 143933662361,
+          "producer_job_name": "Native family / tsan",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15675514000,
+          "name": "native-shard-worldgen-47012364228-1",
+          "size_in_bytes": 173462,
+          "digest": "sha256:c15f1f2a4ae3dcc73ecde8bde89972c603aafb9561f72a6cf0aba58c71440a6f",
+          "producer_job_id": 143933662441,
+          "producer_job_name": "Native family / worldgen",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15674883344,
+          "name": "native-shard-native-normal-47012364228-1",
+          "size_in_bytes": 45046,
+          "digest": "sha256:8e7c48a4db35cd954901b92467bef60c311a6783ed5f54963c706ba17c50fe35",
+          "producer_job_id": 143933662548,
+          "producer_job_name": "Native family / native-normal",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15674403860,
+          "name": "native-shard-asan-ubsan-47012364228-1",
+          "size_in_bytes": 31313,
+          "digest": "sha256:b52078f402609f1a9ce33cb51ea35eff59d55ea72cbc0743e6198c20215e16fa",
+          "producer_job_id": 143933662449,
+          "producer_job_name": "Native family / asan-ubsan",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15674209136,
+          "name": "native-shard-soliding-asan-47012364228-1",
+          "size_in_bytes": 20890,
+          "digest": "sha256:21adaef1a21ec85f2c9e3da98efab8329de746ff46813ca8e2c8db74d30e89ae",
+          "producer_job_id": 143933662385,
+          "producer_job_name": "Native family / soliding-asan",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15673928245,
+          "name": "native-shard-soliding-normal-47012364228-1",
+          "size_in_bytes": 83437,
+          "digest": "sha256:67d00fd8b2eefa6755e5090dd94415f9ff1e7e2c3b8ff818debea5b504cb6bcf",
+          "producer_job_id": 143933662525,
+          "producer_job_name": "Native family / soliding-normal",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15673858068,
+          "name": "native-policy-47012364228-1",
+          "size_in_bytes": 18557,
+          "digest": "sha256:fe9b3fa7a024232655b2673a0981158ebdbff9f4c4479692ca1468d42cca5e98",
+          "producer_job_id": 143933172492,
+          "producer_job_name": "Native evidence and provider policy",
+          "producer_conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47009300296,
+      "attempt": 1,
+      "api_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15676093135,
+          "name": "art-workbench-windows-evidence-ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "size_in_bytes": 13005195,
+          "digest": "sha256:1272d4fe8156ce024051d0e9a00b2af5472428e43ea29d0fd057cf5f97f59e99",
+          "producer_job_id": 143924241980,
+          "producer_job_name": "Windows 4.7 collaborative Art and installed evaluator",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15676083113,
+          "name": "art-workbench-collaborative-002-windows-ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "size_in_bytes": 98865343,
+          "digest": "sha256:8bcc67d41bbd9058c443d7ebb3d3f7100d6f4bcc0a32db91f47a70b311023323",
+          "producer_job_id": 143924241980,
+          "producer_job_name": "Windows 4.7 collaborative Art and installed evaluator",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15675190733,
+          "name": "art-workbench-linux-ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "size_in_bytes": 17291476,
+          "digest": "sha256:515a035b82122b4a5e29b1ed559fc1f6d9252c3a9b6838ee5662ff57c844dc9c",
+          "producer_job_id": 143924242076,
+          "producer_job_name": "Linux 4.7 native and displayed collaborative Art",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15674280032,
+          "name": "art-workbench-qualification-scope-ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "size_in_bytes": 60215,
+          "digest": "sha256:b1b2dab66f722fe26017adbe6f7860838378df4f49685efb128d7af80f117bbd",
+          "producer_job_id": 143923705102,
+          "producer_job_name": "Verify application qualification source",
+          "producer_conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47014652763,
+      "attempt": 1,
+      "api_head": "aa9ef41c36789be791ac81c47a0d11c667d22af3",
+      "tree": "1b54505271948da972fbef9c59a0a11e36e47909",
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15676198099,
+          "name": "source-fetch-experiment-ubuntu-24.04-47014652763-1",
+          "size_in_bytes": 221860,
+          "digest": "sha256:31100bea3e7393167018cd4d4c9be16e3b5a87ca863094dca7a2a418d48b8042",
+          "producer_job_id": 143940980938,
+          "producer_job_name": "source acquisition / ubuntu-24.04",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15674834874,
+          "name": "source-fetch-experiment-windows-2022-47014652763-1",
+          "size_in_bytes": 225339,
+          "digest": "sha256:16af7a0a0b2dee9a22571808e988b78f45f91dfeb0bcc4deb58692d5439400a4",
+          "producer_job_id": 143942895579,
+          "producer_job_name": "source acquisition / windows-2022",
+          "producer_conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47014910818,
+      "attempt": 1,
+      "api_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15674874113,
+          "name": "godot-execution-plan-47014910818-1",
+          "size_in_bytes": 19959,
+          "digest": "sha256:ffd9f6aca4d14093dba32369c6b68e755e505ac3ac74eaad802fc35d85cee033",
+          "producer_job_id": 143941844467,
+          "producer_job_name": "complete execution budgets",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15678372050,
+          "name": "linux-coverage-47014910818-1",
+          "size_in_bytes": 91291,
+          "digest": "sha256:f96239769bf5116a3d5314fd9e11ceb35f6a34dcb4b8d1c15a726fd560aa765a",
+          "producer_job_id": 143952174480,
+          "producer_job_name": "linux x86_64",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15677172812,
+          "name": "windows-coverage-47014910818-1",
+          "size_in_bytes": 92614,
+          "digest": "sha256:7847c3a28ba53a4f488eb462a5b188f52cba160d006d8a82a7867f7242867163",
+          "producer_job_id": 143953876667,
+          "producer_job_name": "windows sharded execution coverage",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15677720063,
+          "name": "godot-build-timing-linux-47014910818-1",
+          "size_in_bytes": 25965,
+          "digest": "sha256:ecbb480ce5d7340a604f1b95074338b6e46e54c74274c676651b81a9bbcba8f0",
+          "producer_job_id": 143941844497,
+          "producer_job_name": "linux build x86_64",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15676745540,
+          "name": "godot-build-timing-windows-47014910818-1",
+          "size_in_bytes": 21586,
+          "digest": "sha256:15520f55916a8a11d4cf2bc4b8a7a99749a9ec2beb814219732489a814e1d2b6",
+          "producer_job_id": 143941844480,
+          "producer_job_name": "windows x86_64",
+          "producer_conclusion": "success"
+        },
+        {
+          "id": 15677653441,
+          "name": "execution-performance-godot-47014910818-1",
+          "size_in_bytes": 746093,
+          "digest": "sha256:f347bf6f834fa6f200ea91c914556a522f09568ea4ca4194ca139aa7dd77bb6c",
+          "producer_job_id": 143953876581,
+          "producer_job_name": "retained execution and physical timing history",
+          "producer_conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Palette galleries are excluded; this manifest authorizes no Gallery transfer or compression change.",
+    "Source-fetch originals are collected, but require their separate exact-source reducer for replay.",
+    "The adapter cannot relabel these retained originals as fresh execution.",
+    "The six GDExtension packets are collection-only in the Native/Art adapter. Complete original GD job/reducer success is separately authenticated; this subset is not an independent replay of all seventy shard archives."
+  ]
+}
