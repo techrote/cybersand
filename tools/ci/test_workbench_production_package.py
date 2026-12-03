@@ -9,6 +9,7 @@ import hashlib
 import inspect
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -268,6 +269,8 @@ class AssemblyCompositionTests(unittest.TestCase):
             payloads = {package.NATIVE: b"Synthetic non-executable native",
                         package.RAPIER: b"Synthetic non-executable Rapier"}
             sources = {name: b"Synthetic committed package source\n" for name in package.EXTRA}
+            sources[package.GUIDE] = (ROOT / package.GUIDE).read_bytes()
+            sources[package.creative.GUIDE] = (ROOT / package.creative.GUIDE).read_bytes()
             input_name = "native/src/fixture.cpp"
             sources[input_name] = b"// Synthetic retained input\n"
             sources["tools/wb_production/package_identity.py"] = (
@@ -325,6 +328,9 @@ class AssemblyCompositionTests(unittest.TestCase):
                     path = destination / name; path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_bytes(content)
                 shutil.copyfile(engine, destination / engine.name)
+                guide = destination / package.creative.GUIDE
+                guide.parent.mkdir(parents=True, exist_ok=True)
+                guide.write_bytes(sources[package.creative.GUIDE])
                 (destination / "Open Workbench.cmd").write_bytes(b"@echo off\r\nsetlocal\r\n")
                 return identity
 
@@ -344,6 +350,16 @@ class AssemblyCompositionTests(unittest.TestCase):
             # TemporaryDirectory owns permission-aware fixture cleanup.
             source.rename(area / "Retired fixture checkout")
             self.assertFalse(source.exists())
+            # Resolve the real owner's local links from the installed root,
+            # after extracting the produced ZIP and retiring its source path.
+            local_links = [target.split("#", 1)[0] for target in re.findall(
+                r"\[[^\]]+\]\(([^)]+)\)", (installed / "READ-ME.md").read_text(encoding="utf-8"))
+                if "://" not in target and not target.startswith("#")]
+            self.assertTrue(local_links, "The actual owner guide must exercise a local follow-up route")
+            for target in local_links:
+                self.assertTrue((installed / target).is_file(), "Broken installed READ-ME link: " + target)
+            self.assertEqual((installed / package.GUIDE).read_bytes(), sources[package.GUIDE],
+                             "The canonical committed guide remains byte-identical")
             with patch("subprocess.check_output", side_effect=AssertionError("No source checkout is available")):
                 records = installed_identity.runtime(installed)
                 self.assertEqual(len(records), 2)

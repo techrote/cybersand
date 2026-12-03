@@ -12,7 +12,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 import zipfile
@@ -285,7 +284,11 @@ def build(args: argparse.Namespace) -> dict:
                               "oid_sha256": parsed[1].decode(), "size": int(parsed[2])}
     for name, data in (("persistence", persistence_bytes), ("ergonomics", ergonomics_bytes)):
         (output / "qualification" / (name + ".json")).write_bytes(data)
-    shutil.copyfile(output / GUIDE, output / "READ-ME.md")
+    # The canonical guide lives beside the Art guide; the root READ-ME has a
+    # different base directory and must point to that shipped document.
+    readme = (output / GUIDE).read_text(encoding="utf-8").replace(
+        "](" + Path(creative.GUIDE).name + ")", "](" + creative.GUIDE + ")")
+    (output / "READ-ME.md").write_text(readme, encoding="utf-8")
     launcher = output / "Open Workbench.cmd"
     launcher.write_text(launcher.read_text(encoding="utf-8").replace(
         "setlocal\n", 'setlocal\nset "WB_WORKBENCH_EVALUATOR=1"\n', 1), encoding="utf-8", newline="\r\n")
