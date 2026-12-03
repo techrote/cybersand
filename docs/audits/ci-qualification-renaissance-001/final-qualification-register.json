@@ -245,7 +245,8 @@
     "Provider branch-protection administration endpoint unavailable; external required-context settings not independently read",
     "Six large Palette gallery ZIPs and all70 GDExtension shard ZIPs were not re-extracted locally; original independent hosted required reducers completed",
     "Timing-only packets authenticate recorded runtime hashes, not separate runtime-payload extraction",
-    "Local executor was unavailable approximately01:57–03:19UTC; recovery/reconstruction boundaries remain recorded"
+    "Local executor was unavailable approximately01:57–03:19UTC; recovery/reconstruction boundaries remain recorded",
+    "A final local Git diff could not run after executor return because the partial-clone object store was incomplete; final main/integration/evidence ref and tree checks used authenticated provider data."
   ],
   "automatic_merge": false,
   "runtime_pointer_publication": false,
@@ -266,6 +267,43 @@
     "disposition": "PERFORMANCE HOLD",
     "original_packet_complete": false,
     "ordinary_windows_option_changed": false,
-    "ordinary_windows_dependency_cap": 2
+    "ordinary_windows_dependency_cap": 2,
+    "supplemented_readback": {
+      "run_id": 47027963454,
+      "source": "777f8a78497f1c47e8f4452209bcc53211693a6b",
+      "tree": "f3849be23ef3be14d734300d6430bfb9c23a7b81",
+      "conclusion": "success",
+      "collector_controls": 16,
+      "adapter_adverse_controls": 27,
+      "original_packet_complete": false,
+      "source_supplement_bytes": 526,
+      "source_supplement_sha256": "66dff96da38e39dec0aad6d4db6989756c3fc04b7f73ac8fc33281bb1256de6d",
+      "supplemented_verdict": {
+        "complete": true,
+        "failures": [],
+        "status": "passed"
+      },
+      "observed_component_seconds": {
+        "two_jobs": 168.093565147,
+        "four_jobs": 138.4121231985
+      },
+      "conditional_stage_reduction_percent": 17.65769077629068,
+      "child_cpu_change_percent": 56.67115915601828,
+      "performance_admission": "HOLD",
+      "artifact_id": 15681946968,
+      "artifact_bytes": 28197408,
+      "artifact_digest": "sha256:a6f1df0102a2fd590ec0fbd79e7f8c3e4daf64ce7b39a161e6de69b466b5e8bc",
+      "expires_at": "2027-03-03T03:28:49Z",
+      "runner_seconds": 47,
+      "event_to_final_job_seconds": 50
+    }
+  },
+  "final_review": {
+    "observation_completed_at": "2026-12-03 03:32:55 UTC",
+    "main": "7b991938a2b66e3d82e062873eac654eada02282",
+    "integration": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "pull_request_draft": true,
+    "pull_request_merged": false,
+    "evidence_branch_non_docs_equal_frozen": true
   }
 }
