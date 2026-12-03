@@ -415,9 +415,10 @@ func run() -> void:
 	check(owner._workbench_prepared_sample==serial,"retirement_preserves_native_prepared_identity")
 	var receipt: Dictionary = snapshot.lab_context.get("workbench_retired_response",{})
 	check(not receipt.is_empty(),"retirement_publishes_explicit_fresh_observation_receipt")
-	check(not prepare(owner._workbench_sample),"same_native_sample_is_still_refused")
+	var same_refused: bool = not prepare(owner._workbench_sample)
+	check(same_refused,"same_native_sample_is_still_refused")
 	check(not owner._world.has_failed(),"repeat_refusal_does_not_fail_native_world")
-	observations["same_native_sample_refused"] = true
+	observations["same_native_sample_refused"] = same_refused
 	if receipt.is_empty() or not host.has_method("_refresh_retired_workbench_sample"):
 		await finish()
 		return
