@@ -1,26 +1,54 @@
 [
   {
-    "id": "source-bound-desktop-runtime-custody",
-    "required_for_hosted_admission": true,
-    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
-    "status": "passed",
-    "reason": "Both actual final-source producer ZIPs were independently downloaded, matched against their original GitHub SHA-256 and byte size, completely inventoried, and reread through the frozen source's native candidate and ELF/PE validators. Both immutable manifests bind tree ded21457c3c6dbdee19a1c0c52032825272bafb5, primary run 47066389080 attempt 1, identical 128 native and 2,926 execution-input ledgers. Windows DLL: aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40, 7,030,272 bytes. Linux SO: 2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56, 5,770,104 bytes. The original requirement is build custody; application execution and retained LFS publication remain separate requirements.",
     "evidence": [
       "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/runtime-producer-cross-review.json",
       "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15700096071",
       "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15698704683"
-    ]
-  },
-  {
-    "id": "independent-desktop-application-byte-review",
+    ],
+    "id": "source-bound-desktop-runtime-custody",
+    "reason": "Both actual final-source producer ZIPs were independently downloaded, matched against their original GitHub SHA-256 and byte size, completely inventoried, and reread through the frozen source's native candidate and ELF/PE validators. Both immutable manifests bind tree ded21457c3c6dbdee19a1c0c52032825272bafb5, primary run 47066389080 attempt 1, identical 128 native and 2,926 execution-input ledgers. Windows DLL: aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40, 7,030,272 bytes. Linux SO: 2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56, 5,770,104 bytes. The original requirement is build custody; application execution and retained LFS publication remain separate requirements.",
     "required_for_hosted_admission": true,
     "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
-    "status": "passed",
-    "reason": "Both actual final-source Linux and Windows application producer chains completed. This independent observer downloaded and rehashed all six original build/current/legacy ZIPs and all 1,055 members, then ran the unchanged frozen 581865 validators for identical 128 native and 2,926 execution inputs, all 23 scenes, complete 198-slot presentation, exact 40 current/26 extended/20 original graphical frames per platform, mature rest/cutting/live editing and authored reopening. All original import/application natural-exit receipts passed under unchanged watchdogs. The six original ZIPs are retained in lossless ordered parts with full provider custody and part/archive inventories. These byte reviews do not establish the separately required delivered-archive consumer passes, LFS publication or physical owner acceptance.",
+    "status": "passed"
+  },
+  {
     "evidence": [
       "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/desktop-producer-cross-review.json",
       "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15706041043",
       "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15709856133"
-    ]
+    ],
+    "id": "independent-desktop-application-byte-review",
+    "reason": "Both actual final-source Linux and Windows application producer chains completed. This independent observer downloaded and rehashed all six original build/current/legacy ZIPs and all 1,055 members, then ran the unchanged frozen 581865 validators for identical 128 native and 2,926 execution inputs, all 23 scenes, complete 198-slot presentation, exact 40 current/26 extended/20 original graphical frames per platform, mature rest/cutting/live editing and authored reopening. All original import/application natural-exit receipts passed under unchanged watchdogs. The six original ZIPs are retained in lossless ordered parts with full provider custody and part/archive inventories. These byte reviews do not establish the separately required delivered-archive consumer passes, LFS publication or physical owner acceptance.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/review.json",
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/original-output/review.json",
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/original-output/raw-and-canonical-source-review.json",
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/full-independent/review.json",
+      "https://github.com/techrote/cybersand/actions/runs/47105952265/artifacts/15720895578"
+    ],
+    "id": "independent-sealed-owner-archive-byte-review",
+    "reason": "The distinct read-only hosted observer source 8767c060, run 47105952265 attempt 1, downloaded and validated the actual full engineering archive and both actual original Windows consumer artifacts only after all original producer jobs passed. Unchanged frozen 581865 delivery_review.py and verify_relocated both passed against the original 2,196,721,808-byte inner archive, 31,413 payload members and exact raw manifest. Its 22-member artifact 15720895578 was independently downloaded and reread; both retained consumer inventories exactly equal the separately downloaded originals, and the three shipped native members match the raw manifest. No new target execution, runtime publication or physical acceptance is claimed.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/review.json",
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/original-output/review.json",
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/original-output/raw-and-canonical-source-review.json",
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/full-independent/review.json",
+      "https://github.com/techrote/cybersand/actions/runs/47105952265/artifacts/15720895578"
+    ],
+    "id": "frozen-publication-source-contract",
+    "reason": "The original frozen 6571 failure is preserved. The reviewed raw-before-canonical correction in final 581865 passed the complete actual independent Windows consumer replay and a separate unchanged full hosted replay against the original engineering ZIP. All 2,926 execution inputs and 44,670,429 archived source bytes passed; 35 raw/canonical differences consist of 31 PowerShell files plus 4 retained raw-CRLF fixtures under the unchanged registered policy. All 128 native inputs remain source-bound. No missing input, binary normalization, reconstructed archive or admission waiver was accepted. The actual publisher was skipped after scientific gate failures; this corrected source-contract pass is not a runtime-publication claim.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
   }
 ]

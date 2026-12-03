@@ -6,18 +6,21 @@ The final-source archives for `58186571629d0eba0cd9616b14b04b60921c77a5`
 (tree `ded21457c3c6dbdee19a1c0c52032825272bafb5`) are built and hosted.
 Both final-source Linux and Windows desktop producer populations passed all 23
 landscapes, the 198-slot presentation and the original graphical contracts.
-At the 12:04 UTC observation on 3 December 2026, the full engineering relocated
-consumer had passed and the independent consumer was still executing. The first
-compact Windows consumer was executing; its independent companion was pending.
-**These downloads are candidates awaiting their actual archive qualification.**
+Both original full engineering Windows consumers have now passed, including
+the actual full frozen publication-consumer replay. The distinct complete owner
+archive byte observer also passed at 12:30 UTC on 3 December 2026 and its original
+artifact was independently reread. **The complete engineering evaluator is the
+qualified archive fallback for owner evaluation with the limitations below.**
+At the 12:31 UTC observation, both compact Windows consumers were still executing;
+the compact download remains unqualified until those separate routes pass.
 Registered AMD tail and botanical acceptance requirements still hold principal
 production admission. Runtime LFS publication and physical owner acceptance
 remain separate and incomplete.
 
 | Actual final-source download | Outer artifact bytes | Inner application ZIP bytes | Qualification at this observation |
 |---|---:|---:|---|
-| [Compact ordinary evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15710202344) | 97,041,314 | 97,455,689 | Actual producer bytes verified; relocated Windows consumer executing and independent companion pending |
-| [Complete engineering evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15709387705) | 2,187,677,370 | 2,196,721,808 | Relocated consumer passed and original artifact reread; independent consumer executing |
+| [Compact ordinary evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15710202344) | 97,041,314 | 97,455,689 | Actual producer bytes verified; both separate Windows consumers executing |
+| [Complete engineering evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15709387705) | 2,187,677,370 | 2,196,721,808 | Both actual Windows consumers, full frozen replay and distinct complete owner archive byte review passed |
 
 The compact inner ZIP SHA-256 is
 `b2ec84d1a7f03ed0aaa686514306a448473b43252e19cf46af81190e9d5dbc74`;
@@ -45,9 +48,14 @@ confirms the retained catalogue, species, landscapes and ordinary application
 resources in those actual compact bytes; it contains no application execution.
 The [actual relocated consumer review](independent-delivery-review/final-581865/full-relocated/README.md)
 records its original 40-frame, thirteen-landscape, shipped-launcher and bundled
-authoring execution. The second full consumer and complete archive byte observer
-remain required. A fully qualified engineering evaluator remains the permitted
-fallback if the compact route is still pending.
+authoring execution. The [independent full consumer](independent-delivery-review/final-581865/full-independent/README.md)
+adds actual shipped commands, all 23 landscape windows, mature cutting/editing,
+authored reopening and the native comparison. The [distinct full archive observer](independent-delivery-review/final-581865/owner-byte-observer/README.md)
+revalidates both consumers against every original archive member and the complete
+2,926-input source ledger. These completed routes qualify the engineering archive
+delivery while the principal production admission remains HOLD. The
+[separate compact register](compact-delivery-register.json) keeps its three
+additive delivery requirements outside the original 45 admission records.
 
 ## Preserved predecessor package
 
@@ -118,7 +126,7 @@ material, thirteen-landscape, ten-landscape, mature/cut/reopen and full-catalogu
 presentation validators against private copies of the compact project's actual
 bytes. Scene/frame populations and existing watchdogs remain unchanged.
 
-Once separately qualified, the full engineering delivery remains the fallback
+The separately qualified full engineering delivery remains the fallback
 until those compact conditions are demonstrated. The compact package deliberately leaves
 source authoring, compile/test and native comparative tools in the full package;
 the ordinary catalogue and current-scene editing routes remain in the compact

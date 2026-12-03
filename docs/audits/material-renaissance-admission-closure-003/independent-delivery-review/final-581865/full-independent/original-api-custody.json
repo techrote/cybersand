@@ -1,0 +1,173 @@
+{
+  "artifacts": {
+    "consumer": {
+      "archive": "/workspace/scratch/53dd52080383/delivery-artifacts/final-independent-15716342504.zip",
+      "metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15716342504/zip",
+        "created_at": "2026-12-03T12:14:29Z",
+        "digest": "sha256:527fe643f4d6c4c4c25f33efc8c42ea3fc5eb18d3cebafb43e1cbe437062e51b",
+        "expired": false,
+        "expires_at": "2027-03-03T08:25:30Z",
+        "id": 15716342504,
+        "name": "megaflora-performance-001-independent-windows-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNTcxNjM0MjUwNA==",
+        "size_in_bytes": 32931763,
+        "updated_at": "2026-12-03T12:14:29Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15716342504",
+        "workflow_run": {
+          "head_branch": "integration/material-renaissance-convergence-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+          "id": 47066389080,
+          "repository_id": 1350077435
+        }
+      }
+    },
+    "runtime": {
+      "archive": "/workspace/scratch/53dd52080383/delivery-artifacts/final-windows-build-15698704683.zip",
+      "metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698704683/zip",
+        "created_at": "2026-12-03T08:32:32Z",
+        "digest": "sha256:df93098b8d3fbac96b125eab6576a0600fc16102131c9fa2aef7c07b271b04a9",
+        "expired": false,
+        "expires_at": "2027-03-03T08:25:30Z",
+        "id": 15698704683,
+        "name": "megaflora-performance-001-windows-build-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "size_in_bytes": 11431491,
+        "updated_at": "2026-12-03T08:32:32Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698704683",
+        "workflow_run": {
+          "head_branch": "integration/material-renaissance-convergence-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+          "id": 47066389080,
+          "repository_id": 1350077435
+        }
+      }
+    }
+  },
+  "engineering_archive_bytes": 2196721808,
+  "engineering_archive_sha256": "b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451",
+  "engineering_manifest_sha256": "156752fc56ba5433387ad319caf28264751d7f09bea2dfb15b4f5e1b6fd7da4a",
+  "original_engineering_manifest_gzip": "/workspace/scratch/53dd52080383/material-c/docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/compact-producer/original-engineering-manifest.json.gz",
+  "platform": "windows",
+  "producer_job": {
+    "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/144193471474",
+    "completed_at": "2026-12-03T12:14:32Z",
+    "conclusion": "success",
+    "created_at": "2026-12-03T10:45:36Z",
+    "head_branch": "integration/material-renaissance-convergence-002",
+    "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144193471474",
+    "id": 144193471474,
+    "labels": [
+      "windows-2022"
+    ],
+    "name": "Independently downloaded Windows archive and shipped commands",
+    "node_id": "CR_kwDOUHiL-88AAAAhkpnD8g",
+    "run_attempt": 1,
+    "run_id": 47066389080,
+    "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47066389080",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000184093,
+    "runner_name": "GitHub Actions 1000184093",
+    "started_at": "2026-12-03T10:45:38Z",
+    "status": "completed",
+    "steps": [
+      {
+        "completed_at": "2026-12-03T10:45:40Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-12-03T10:45:39Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T10:46:31Z",
+        "conclusion": "success",
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 2,
+        "started_at": "2026-12-03T10:45:40Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T10:46:31Z",
+        "conclusion": "success",
+        "name": "Retain scoped long-path checkout support",
+        "number": 3,
+        "started_at": "2026-12-03T10:46:31Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T10:46:32Z",
+        "conclusion": "success",
+        "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "number": 4,
+        "started_at": "2026-12-03T10:46:31Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T10:47:25Z",
+        "conclusion": "success",
+        "name": "Download the exact sealed owner artifact",
+        "number": 5,
+        "started_at": "2026-12-03T10:46:32Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T12:14:10Z",
+        "conclusion": "success",
+        "name": "Verify and execute the exact published archive from a new machine",
+        "number": 6,
+        "started_at": "2026-12-03T10:47:25Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T12:14:27Z",
+        "conclusion": "success",
+        "name": "Replay complete publication consumer contract against the actual archive",
+        "number": 7,
+        "started_at": "2026-12-03T12:14:10Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T12:14:29Z",
+        "conclusion": "success",
+        "name": "Retain independent execution and original archive identity",
+        "number": 8,
+        "started_at": "2026-12-03T12:14:27Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T12:14:29Z",
+        "conclusion": "success",
+        "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "number": 15,
+        "started_at": "2026-12-03T12:14:29Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T12:14:30Z",
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 16,
+        "started_at": "2026-12-03T12:14:29Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T12:14:30Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 17,
+        "started_at": "2026-12-03T12:14:30Z",
+        "status": "completed"
+      }
+    ],
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/144193471474",
+    "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation"
+  },
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}
