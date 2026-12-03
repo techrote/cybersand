@@ -62,6 +62,8 @@ Try **Pause + capture**, then **Reconstruct** on an admitted mechanical specimen
 
 From Physics Workshop, open **Destructible matter + segments**. This route uses the actual native coherent-material owner and the same production mechanical authority. Follow the scene's actions to create material, admit detached bodies, corrode or separate them, observe continued motion and supported chemistry, and reabsorb settled matter. Native material identity and inventory remain authoritative as the shape, mass, centre of mass and inertia change. Geometry acknowledgement precedes further mechanical participation.
 
+**New world** applies the preset, spawn population and native worker selections. Spawn population counts the initial bodies; the live body count can change after separation. Chemistry presets have a fixed specimen, so their population selector is disabled. Segment selection applies to subsequent intervals.
+
 Compare the supported body populations and segment counts. One completed interval consumes one native semantic tick of 1/60 second, divided into the selected number of mechanical solver segments. A segment is not another native chemistry tick or another graphical frame. The display keeps these counts separate. An interval with no consumed time and no committed native effects can be cancelled. Material changes made before the first solver segment still require an explicit partial disposition and may require a fresh World. No control promises rollback of committed material or physical time. Structures in the ordinary Workbench remain disabled by default.
 
 ## Collision bench

@@ -34,6 +34,10 @@ var _last_occupancy_usec: float = 0.0
 var _diagnostics_enabled: bool = false
 var _failures: Array[String] = []
 var _pause_button: Button
+var _preset_picker: OptionButton
+var _population_picker: OptionButton
+var _worker_picker: OptionButton
+var _segment_picker: OptionButton
 var _status: Label
 var _notice: Label
 var _detail: Label
@@ -123,14 +127,16 @@ func _make_ui() -> void:
 	var settings := HBoxContainer.new()
 	settings.add_theme_constant_override("separation",12)
 	column.add_child(settings)
-	var preset := OptionButton.new()
+	_preset_picker = OptionButton.new()
 	for label: String in PRESETS:
-		preset.add_item(label)
-	preset.item_selected.connect(func(index: int) -> void: _preset = index)
-	settings.add_child(preset)
-	_selector(settings,"Population",POPULATIONS,3,func(index: int) -> void: _population = POPULATIONS[index])
-	_selector(settings,"Native workers",WORKERS,0,func(index: int) -> void: _workers = WORKERS[index])
-	_selector(settings,"Segments",SEGMENTS,2,func(index: int) -> void: _segments = SEGMENTS[index])
+		_preset_picker.add_item(label)
+	_preset_picker.item_selected.connect(func(index: int) -> void:
+		_preset = index
+		_population_picker.disabled = index != 0)
+	settings.add_child(_preset_picker)
+	_population_picker = _selector(settings,"Spawn population",POPULATIONS,3,func(index: int) -> void: _population = POPULATIONS[index])
+	_worker_picker = _selector(settings,"Native workers",WORKERS,0,func(index: int) -> void: _workers = WORKERS[index])
+	_segment_picker = _selector(settings,"Segments",SEGMENTS,2,func(index: int) -> void: _segments = SEGMENTS[index])
 	_button(settings,"New world",_replace_world)
 	var controls := HBoxContainer.new()
 	controls.add_theme_constant_override("separation",10)
@@ -183,7 +189,7 @@ func _button(parent: Control, label: String, action: Callable) -> Button:
 	return result
 
 
-func _selector(parent: Control, label: String, values: Array[int], selected: int, action: Callable) -> void:
+func _selector(parent: Control, label: String, values: Array[int], selected: int, action: Callable) -> OptionButton:
 	var heading := Label.new()
 	heading.text = label
 	parent.add_child(heading)
@@ -193,6 +199,7 @@ func _selector(parent: Control, label: String, values: Array[int], selected: int
 	choice.select(selected)
 	choice.item_selected.connect(action)
 	parent.add_child(choice)
+	return choice
 
 
 func _layout() -> void:
@@ -209,6 +216,14 @@ func _layout() -> void:
 func _replace_world() -> void:
 	if not _retire_world():
 		return
+	# Reflect programmatic replacements as well as ordinary control changes.
+	# Authored population stays distinct from a later fragment roster.
+	_preset_picker.select(_preset)
+	_population_picker.select(POPULATIONS.find(_population))
+	_population_picker.disabled = _preset != 0
+	_worker_picker.select(WORKERS.find(_workers))
+	_segment_picker.select(SEGMENTS.find(_segments))
+	_pause_button.text = "Resume" if _paused else "Pause"
 	_stopped = false
 	_clock = 0.0
 	_intervals = 0
