@@ -331,6 +331,14 @@ int main(int argc, char** argv) {
                       << " wake_resets=" << snap.wake_resets << " index_rebuilds=" << c.index_rebuilds
                       << " gas_ref=" << c.gas_reference_passes << " gas_reuse=" << c.gas_reuses
                       << " water_calls=" << c.water_material_calls << " cert_saved=" << c.certificate_saved_calls << '\n';
+            std::cout << "GAS seed_cells=" << c.gas_seed_cells << " seed_probes=" << c.gas_seed_probes
+                      << " bfs_cells=" << c.gas_bfs_cells << " bfs_probes=" << c.gas_bfs_probes << " bfs_nodes=" << c.gas_bfs_nodes
+                      << " member_validations=" << c.gas_member_validations << " member_stamps=" << c.gas_member_stamps
+                      << " component_reuses=" << c.gas_component_reuses << " cache_build_cells=" << c.gas_cache_build_cells
+                      << " proof_checks=" << c.gas_component_proof_checks << " member_builds=" << c.gas_member_builds
+                      << " relabel=" << c.gas_relabel_cells << " identity_nodes=" << c.gas_identity_nodes
+                      << " stamp_clear=" << c.gas_stamp_clear_cells << " invalidation_pairs=" << c.gas_invalidation_pairs
+                      << " fallbacks=" << c.gas_capacity_fallbacks << "/" << c.gas_budget_fallbacks << "/" << c.gas_restart_fallbacks << '\n';
         }
     } catch (const std::exception& e) {
         std::cerr << "PF_RENAISSANCE_BENCH_FAIL " << e.what() << '\n';

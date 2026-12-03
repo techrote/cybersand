@@ -413,7 +413,12 @@ void World::prepare_pressure_tick() {
         cache->gas_dirty = state.parameters.gas_enabled && !state.gas_fixed_point;
         cache->use_heads = false;
         if (cache->complete) {
-            if (gas_ran) {
+            // PF renaissance P2a: a fixed-point gas pass changed no compartment
+            // (so no gauge), no label and allocated no chunk; every gas-derived
+            // head, wake and certificate input is then exactly what the cache
+            // already holds. Mask and producer edits keep their own precise
+            // invalidation, so only a changing gas pass revokes everything.
+            if (gas_ran && !state.gas_fixed_point) {
                 // The motion stencil samples gas gauges directly at x+-2.
                 // A remote compartment change can alter that gradient without
                 // changing any lidded Water head. Revoke those assumptions
