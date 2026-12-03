@@ -45,13 +45,34 @@ service uses Python and C++20, and Workbench reads `examples/worldgen` outside
 the Godot directory. Existing benchmark launchers and the source-bound full
 engineering archive must remain intact.
 
-No compact replacement is declared qualified by this review. A separate compact
-candidate needs explicit optional-authoring behavior, complete required resource
-and notice coverage, its actual shipped launchers, all intended application
-routes, and both independent actual Windows archive consumers. The full
-qualified engineering delivery remains the reliable fallback until those
-conditions are demonstrated. File-count reduction alone proves neither runtime
-completeness nor a final download size.
+An additive compact builder now reuses the retained desktop verifier and the
+private-copy launcher sequence independently executed by #878. It derives the
+ordinary application only after verifying the complete raw engineering archive
+and its canonical execution-input ledger. It retains the original complete
+material candidate and parent manifest, Godot, native and Rapier runtime bytes,
+all Godot project resources, world-generation examples, material catalogue and
+required notices. It preserves the full engineering archive and its launchers.
+
+Applying its layout rule to the authenticated original manifest plus the two
+new required source files selects 1,651 parent members; the longest selected
+relative path is 82 characters. These are a manifest projection, not an actual
+assembled archive or compressed-size measurement. The final compact manifest,
+launcher and guide copies add a small declared member population.
+
+No compact replacement is declared qualified by local controls. The supplied
+`compact_execution.py` must run on both actual Windows archive consumers. It
+executes the delivered launcher from an unrelated working directory with the
+existing nonce-bound native/frame witness, and then the original ordinary
+material, thirteen-landscape, ten-landscape, mature/cut/reopen and full-catalogue
+presentation validators against private copies of the compact project's actual
+bytes. Scene/frame populations and existing watchdogs remain unchanged.
+
+The full qualified engineering delivery remains the reliable fallback until
+those conditions are demonstrated. The compact package deliberately leaves
+source authoring, compile/test and native comparative tools in the full package;
+the ordinary catalogue and current-scene editing routes remain in the compact
+application. File-count reduction alone proves neither runtime completeness nor
+a final download size.
 
 ## Physical evaluation route
 

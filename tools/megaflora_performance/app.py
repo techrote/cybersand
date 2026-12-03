@@ -192,15 +192,19 @@ def validate(directory: Path, value: dict, candidate: dict, authored: dict) -> N
                     "Graphical publication regresses within the same native World")
 
 
-def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path) -> dict:
+def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path, *,
+            project: Path | None = None) -> dict:
     root, candidate_directory, godot, evidence = (p.resolve() for p in (root, candidate_directory, godot, evidence))
     target = "windows" if os.name == "nt" else "linux"
     candidate = custody.verify(root, candidate_directory, target)
+    selected_project = project.resolve() if project is not None else root / "godot"
+    if project is not None:
+        custody.verify_project_inputs(selected_project, candidate)
     authored = fixture(root)
     custody.require(not evidence.exists(), "Keep original observations; use a new evidence directory")
     version = subprocess.check_output([str(godot), "--version"], text=True, timeout=30).strip()
     custody.require(version == custody.VERSION, "Use the exact pinned Godot engine")
-    custody.require(custody.sha(root / custody.RUNTIMES[target]) == candidate["native_sha256"], "Installed runtime differs")
+    custody.require(custody.sha(selected_project / custody.RUNTIMES[target].removeprefix("godot/")) == candidate["native_sha256"], "Installed runtime differs")
     evidence.mkdir(parents=True)
     environment = dict(os.environ)
     environment.pop("MEGAFLORA_APP_SCENES", None)
@@ -212,7 +216,7 @@ def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path) 
               **{key: candidate[key] for key in ("source_commit", "source_tree", "native_sha256", "platform")},
               "godot_sha256": custody.sha(godot), "godot_version": version, "graphical": True,
               "physical_owner_acceptance": False, "disposition": "Draft/HOLD"}
-    command = [str(godot), "--audio-driver", "Dummy", "--path", str(root / "godot")]
+    command = [str(godot), "--audio-driver", "Dummy", "--path", str(selected_project)]
     try:
         report["cases"].append(custody.run_process(command + ["--headless", "--editor", "--import", "--quit"],
                                                   evidence / "import.log", environment, 900))
@@ -224,7 +228,9 @@ def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path) 
         report["completion"] = result["completion"]
         validate(evidence / "frames", report["completion"], candidate, authored)
         custody.verify(root, candidate_directory, target)
-        custody.require(custody.sha(root / custody.RUNTIMES[target]) == candidate["native_sha256"], "Runtime changed")
+        if project is not None:
+            custody.verify_project_inputs(selected_project, candidate, after_import=True)
+        custody.require(custody.sha(selected_project / custody.RUNTIMES[target].removeprefix("godot/")) == candidate["native_sha256"], "Runtime changed")
         report["status"] = "passed"
     except BaseException as error:
         report.update(status="failed", error=str(error))

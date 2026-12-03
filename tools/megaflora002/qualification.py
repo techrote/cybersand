@@ -177,14 +177,18 @@ def verify_execution(directory: Path, candidate: dict, engine_sha: str) -> dict:
     return report
 
 
-def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path) -> dict:
+def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path, *,
+            project: Path | None = None) -> dict:
     root, candidate_directory, godot, evidence = (p.resolve() for p in (root, candidate_directory, godot, evidence))
     target = "windows" if os.name == "nt" else "linux"
     candidate = custody.verify(root, candidate_directory, target)
+    selected_project = project.resolve() if project is not None else root / "godot"
+    if project is not None:
+        custody.verify_project_inputs(selected_project, candidate)
     custody.require(not evidence.exists(), "Evidence is immutable; use a new directory")
     version = subprocess.check_output([str(godot), "--version"], text=True, timeout=30).strip()
     custody.require(version == custody.VERSION, "Use the exact pinned Godot engine")
-    runtime = root / custody.RUNTIMES[target]
+    runtime = selected_project / custody.RUNTIMES[target].removeprefix("godot/")
     custody.require(custody.sha(runtime) == candidate["native_sha256"], "Installed runtime differs from candidate")
     evidence.mkdir(parents=True)
     environment = dict(os.environ)
@@ -199,7 +203,7 @@ def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path) 
               **{k: candidate[k] for k in ("source_commit", "source_tree", "native_sha256", "platform")},
               "godot_version": version, "godot_sha256": custody.sha(godot), "platform_detail": platform.platform(),
               "physical_owner_acceptance": False, "disposition": "Draft/HOLD", "cases": []}
-    command = [str(godot), "--audio-driver", "Dummy", "--path", str(root / "godot")]
+    command = [str(godot), "--audio-driver", "Dummy", "--path", str(selected_project)]
     try:
         report["cases"].append(custody.run_process(command + ["--headless", "--editor", "--import", "--quit"],
                                evidence / "import.log", environment, 900))
@@ -211,6 +215,8 @@ def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path) 
         report["completion"] = result["completion"]
         validate_readback(evidence / "frames", result["completion"], candidate)
         custody.verify(root, candidate_directory, target)
+        if project is not None:
+            custody.verify_project_inputs(selected_project, candidate, after_import=True)
         custody.require(custody.sha(runtime) == candidate["native_sha256"], "Runtime changed during execution")
         report["status"] = "passed"
     except BaseException as error:
