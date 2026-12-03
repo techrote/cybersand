@@ -578,6 +578,7 @@ func _run_smoke() -> void:
 		"engine": Engine.get_version_info(), "physics_server": PhysicsServer2D.get_class(),
 		"scene": scene_file_path, "executable_path": OS.get_executable_path(),
 		"project_path": ProjectSettings.globalize_path("res://"), "platform": OS.get_name(), "display": DisplayServer.get_name(),
+		"renderer": RenderingServer.get_current_rendering_method(),
 		"scope": "actual consumer scene controls, reconstruction, worker replacement and ordinary launcher return"}
 	get_tree().root.add_child(witness)
 	get_tree().change_scene_to_file("res://feature_launcher.tscn")

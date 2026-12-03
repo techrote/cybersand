@@ -708,6 +708,7 @@ func _finish_smoke() -> void:
 	witness.space_id = _viewport.world_2d.space.get_id()
 	witness.report = {"failures":_failures.duplicate(),"cases":_smoke_records.duplicate(true),
 		"captures":_smoke_captures.duplicate(true),"display":DisplayServer.get_name(),
+		"renderer":RenderingServer.get_current_rendering_method(),
 		"completed_intervals":_smoke_total,"world_replacements":_replacements,
 		"engine":Engine.get_version_info().string,"platform":OS.get_name()}
 	get_tree().root.add_child(witness)
