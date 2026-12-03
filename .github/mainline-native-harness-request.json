@@ -1,7 +1,7 @@
 {
   "schema": "mainline-native-harness-contracts-v1",
-  "sequence": 1,
-  "expected_parent": "58bae5a5ee624701f7a10507ba5df9fc85dca823",
+  "sequence": 2,
+  "expected_parent": "2a259486cce2483bd58e96d97ef581bc45776a56",
   "production_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
-  "purpose": "execute-signed-Windows-failure-and-completion-protocols"
+  "purpose": "execute-corrected-signed-Windows-failure-and-actual-completion-trailers"
 }
