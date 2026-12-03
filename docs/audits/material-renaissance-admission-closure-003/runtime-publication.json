@@ -1,0 +1,142 @@
+{
+  "actual_runtime_publication_performed": false,
+  "candidate_overlay_is_published_checkout": false,
+  "candidate_runtime_artifacts": {
+    "linux": {
+      "artifact_id": 15700096071,
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "runtime_bytes": 5770104,
+      "runtime_sha256": "2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56",
+      "scope": "Actual freshly built source-bound candidate; complete producer bytes independently reviewed."
+    },
+    "windows": {
+      "artifact_id": 15698704683,
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "runtime_bytes": 7030272,
+      "runtime_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+      "scope": "Actual freshly built source-bound candidate; complete producer bytes independently reviewed."
+    }
+  },
+  "current_integration_pointer_provenance": {
+    "linux": {
+      "provenance": {
+        "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "checkout_bytes": 44618,
+        "checkout_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "exact_original_copy": "linux-runtime-provenance.original.json",
+        "git_blob": "d826897c9067d8ae5e38477af73715b2e06cab56",
+        "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "platform": "linux x86_64",
+        "publication_attempt": "1",
+        "publication_branch": "codex/pubpres-playability-final-001-20261124",
+        "publication_run": "46143827387",
+        "publication_workflow": ".github/workflows/pubpres-mainline.yml",
+        "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "size": 5633848,
+        "source_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "source_tree": "5d292e17fdeba0466ee744d8d23e719039908c7f",
+        "status": "validated-development-runtime",
+        "workflow_attempt": "1",
+        "workflow_run": "46132881112"
+      },
+      "runtime_pointer": {
+        "actual_lfs_object_materialized": false,
+        "checkout_bytes": 132,
+        "checkout_sha256": "28bf0db68a0bbb89d394525604dff05abfdaa5dec2cc328d25afabad12084fdd",
+        "exact_original_copy": "linux-runtime.git-lfs.txt",
+        "git_blob": "b0de366051c7b8f9cc1f4ed440b0deab1af21dae",
+        "lfs_declared_bytes": 5633848,
+        "lfs_oid_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+      }
+    },
+    "windows": {
+      "provenance": {
+        "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "checkout_bytes": 44716,
+        "checkout_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+        "exact_original_copy": "windows-runtime-provenance.original.json",
+        "git_blob": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb",
+        "path": "godot/addons/cybersand_native/runtime-provenance.json",
+        "platform": "windows x86_64",
+        "publication_attempt": "1",
+        "publication_branch": "codex/pubpres-playability-final-001-20261124",
+        "publication_run": "46143827387",
+        "publication_workflow": ".github/workflows/pubpres-mainline.yml",
+        "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "size": 6901760,
+        "source_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "source_tree": "5d292e17fdeba0466ee744d8d23e719039908c7f",
+        "status": "validated-development-runtime",
+        "workflow_attempt": "1",
+        "workflow_run": "46132881112"
+      },
+      "runtime_pointer": {
+        "actual_lfs_object_materialized": false,
+        "checkout_bytes": 132,
+        "checkout_sha256": "7a43dc316fa9606d10baf3b8878b08666823a9fba2adf06b41e4145fe0eff43f",
+        "exact_original_copy": "windows-runtime.git-lfs.txt",
+        "git_blob": "e376af0d92d0b726d349b94775c0dcc9f7d2f153",
+        "lfs_declared_bytes": 6901760,
+        "lfs_oid_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+      }
+    }
+  },
+  "current_integration_pointer_source": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+  "disposition": "Draft/HOLD",
+  "evidence": [
+    "independent-delivery-review/final-581865/runtime-producer-cross-review.json",
+    "independent-delivery-review/final-581865/runtime-pointer-check/review.json",
+    "https://github.com/techrote/cybersand/actions/runs/47066389080"
+  ],
+  "final_source_published_checkout_execution": {
+    "reason": "No final-source runtime publication is established. The fresh pointer checkout intentionally retained exact Git LFS pointers and did not execute inherited runtime objects.",
+    "status": "incomplete"
+  },
+  "fresh_pointer_checkout_clean": true,
+  "guarded_publisher": {
+    "conclusion": null,
+    "job_id": null,
+    "run_attempt": 1,
+    "run_id": 47066389080,
+    "scope": "The primary campaign is still running; this pending observation must be replaced by its actual final job disposition.",
+    "status": "not-yet-created-at-observation",
+    "workflow_job": "Publish qualified cumulative development runtimes under source lease"
+  },
+  "local_source_guard_probe": {
+    "command": [
+      "python3",
+      "-B",
+      "tools/material_convergence/publication.py",
+      "check-source",
+      "--source-sha",
+      "58186571629d0eba0cd9616b14b04b60921c77a5"
+    ],
+    "exit_code": 1,
+    "log": "local-source-guard-refusal.log.gz",
+    "observed_result": "refused: Unexpected repository",
+    "raw_log_bytes": 970,
+    "raw_log_sha256": "5370dc655d64fb724d4a31869c8e95072bfe6768d0db320c54292d066b408201",
+    "scope": "Local read-only probe outside the hosted GitHub repository context. No environment values were forged and no publisher stage, commit or push was attempted. This is not the result of the hosted publication job."
+  },
+  "physical_owner_acceptance": false,
+  "publication_prerequisites": "Original botanical costs and the original AMD ordinary-tail requirement remain failed; largest matched-control and actual package consumers retain their actual pending or incomplete scopes. No gate was changed to authorize publication.",
+  "publisher_sha256": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
+  "schema": "material-closure-003-runtime-publication/v1",
+  "selected_source_lease": {
+    "expected_source_lease": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "four_path_pointer_review": "review.json",
+    "observed_ls_remote": "58186571629d0eba0cd9616b14b04b60921c77a5\trefs/heads/integration/material-renaissance-convergence-002\n",
+    "observed_utc": "2026-12-03T10:05:14.022942+00:00",
+    "remote_ref": "refs/heads/integration/material-renaissance-convergence-002",
+    "source_lease_mutated": false
+  },
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "incomplete"
+}
