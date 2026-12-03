@@ -97,6 +97,8 @@ func mount(workbench: Control) -> void:
 	popup.add_separator("", MENU_SEPARATOR + 2)
 	popup.add_item("Feature launcher… [F2]", MENU_LAUNCHER)
 	popup.id_pressed.connect(_workspace_action)
+	# Commands can change shared navigation preferences while this menu is closed.
+	popup.about_to_popup.connect(_sync_preference_menu)
 	shelf = ScrollContainer.new()
 	shelf.name = "WorkbenchControlShelf"
 	shelf.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
