@@ -35,6 +35,65 @@ func _workbench_ready() -> bool:
 func _launcher_ready() -> bool:
 	return current_scene != null and current_scene.scene_file_path == "res://feature_launcher.tscn"
 
+func _complete_uninterrupted_benchmark(host: Control, lab: Window) -> void:
+	if not check(host.shared_workbench.toggle_pause() and not host.paused,
+			"ordinary Play resumes the same native session for a complete measurement"):
+		return
+	var owner := {"host":host.get_instance_id(),
+		"world_generation":int(host.latest_snapshot.render_world_generation),
+		"request_serial":int(host._microscenario_request_serial),
+		"actor_session":host.physical_actor_session.get_instance_id() \
+			if host.physical_actor_session != null else 0,
+		"pilot":host.shared_workbench.pilot_id()}
+	var started: int = Time.get_ticks_usec()
+	lab.start_benchmark(false)
+	if not check(lab._capturing, "same native session admits an uninterrupted manual benchmark"):
+		return
+	var request: int = lab._capture_serial
+	# Leave the production ten-second Timer unchanged. Only its natural timeout
+	# may finish this request; the ordinary fixture watchdog bounds the wait.
+	if not check(await _until(func() -> bool: return not lab._capturing),
+			"production Timer completes the native benchmark within the existing watchdog"):
+		lab.cancel_capture("Native session fixture reached its ordinary watchdog.")
+		return
+	var display_value: Variant = JSON.parse_string(lab._output.text)
+	var display: Dictionary = display_value if display_value is Dictionary else {}
+	check(display.get("capture_status", "") == "completed" \
+		and int(display.get("capture_request", -1)) == request,
+		"actual completed display belongs to the uninterrupted request")
+	var path: String = str(display.get("path", ""))
+	var report: Dictionary = {}
+	if check(not path.is_empty() and FileAccess.file_exists(path),
+			"completed native benchmark writes its declared report"):
+		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if saved is Dictionary: report = saved
+	check(report.get("schema", "") == "engine-lab-001-actual-clock-v1" \
+		and report.get("capture_status", "") == "completed" \
+		and int(report.get("capture_request", -1)) == request,
+		"saved native report records completed status and the same request")
+	var reported_owner: Dictionary = report.get("session_identity", {})
+	var same_owner: bool = reported_owner.size() == owner.size()
+	for key: String in owner:
+		same_owner = same_owner and int(reported_owner.get(key, -1)) == int(owner[key])
+	check(same_owner and current_scene == host and lab._session_identity() == owner,
+		"completed report and still-active Workbench retain the same World and assembly owner")
+	var elapsed: float = float(report.get("elapsed_seconds", 0.0))
+	var wall_seconds: float = float(Time.get_ticks_usec()-started)/1000000.0
+	# Timer delivery is frame-quantized; do not impose a performance ceiling.
+	check(elapsed >= EngineLab.BENCH_SECONDS-0.25 and wall_seconds >= EngineLab.BENCH_SECONDS-0.25,
+		"native measurement retains the production ten-second interval")
+	var counts: Dictionary = report.get("counts", {})
+	check(int(counts.get("native_ticks", 0)) > 0 and int(counts.get("process_frames", 0)) > 0 \
+		and int(counts.get("physics_frames", 0)) > 0 and int(counts.get("rapier_steps", -1)) >= 0,
+		"completed native report contains observed simulation and application progress")
+	check(lab._capture_timer == null and lab._capture_before.is_empty() and not lab.is_processing(),
+		"natural completion releases the request Timer, retained counters and polling")
+	check(Engine.max_fps == 83 and Engine.physics_ticks_per_second == 97,
+		"completed measurement retains current-session overrides until F2")
+	observations.append({"phase":"uninterrupted_native_benchmark", "wall_seconds":wall_seconds,
+		"report_path":path, "report_sha256":FileAccess.get_sha256(path) if not path.is_empty() else "",
+		"report":report})
+
 func _run() -> void:
 	var original := {"fps":Engine.max_fps, "physics":Engine.physics_ticks_per_second,
 		"vsync":int(DisplayServer.window_get_vsync_mode()),
@@ -95,6 +154,7 @@ func _run() -> void:
 		await process_frame
 		check(not lab._capturing and "cancelled" in lab._status.text.to_lower(),
 			"ordinary pause cancels the measurement without a mixed report")
+		await _complete_uninterrupted_benchmark(host, lab)
 		started = Time.get_ticks_usec()
 		root.get_node("FeatureNavigation").return_to_launcher()
 		if check(await _until(_launcher_ready), "ordinary F2 route returns to launcher"):
