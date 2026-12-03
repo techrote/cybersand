@@ -86,6 +86,18 @@ std::uint64_t allocate_discovery_incarnation() {
 // non-reacting neighbours before MaterialRules::pair_reaction (same answer as
 // its own first test; interaction_rules.hpp is unchanged).
 constexpr auto kPairPartners = cybersand::InteractionRules::build_partner_sets();
+
+// MaterialRules::descriptor delegates to the same immutable definition. Keep
+// only its kernel byte in this shared projection so every source-cell dispatch
+// avoids an out-of-line descriptor call and a larger descriptor-table read.
+// All 256 byte values, including reserved and out-of-range identities, retain
+// material_definition's exact kernel selection. No World or cell state is added.
+constexpr auto kMaterialKernels = [] {
+    std::array<RuleKernel, 256> result{};
+    for (std::size_t value = 0; value < result.size(); ++value)
+        result[value] = material_definition(static_cast<Material>(value)).kernel;
+    return result;
+}();
 [[nodiscard]] inline bool may_pair_react(cybersand::Material source, cybersand::Material target) noexcept {
     const auto s = static_cast<std::uint8_t>(source);
     const auto t = static_cast<std::uint8_t>(target);
@@ -4578,16 +4590,16 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     // the bounded body/cell overlap path. It must not execute a cellular kernel
     // using the body occupancy proxy as source or contact authority.
     if (transient_obstacle_at(x, y) != 0U) return false;
-    const auto& definition = MaterialRules::descriptor(material);
+    const auto kernel = kMaterialKernels[static_cast<std::uint8_t>(material)];
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-    const bool botanical = definition.kernel == RuleKernel::Megaflora;
+    const bool botanical = kernel == RuleKernel::Megaflora;
     const bool cache_resident = botanical && !source_chunk->botanical_noop.empty();
     if (cache_resident && source_chunk->botanical_noop.contains(source_address.index) &&
         botanical_cache_clean(source_address, effects)) {
 #if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
         BotanicalEvaluation observed;
-        if (update_rule_kernel(definition.kernel, material, x, y, effects, cursor, &observed) ||
+        if (update_rule_kernel(kernel, material, x, y, effects, cursor, &observed) ||
             observed.write_attempted || !botanical_cacheable(cursor, material)) std::terminate();
 #endif
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
@@ -4599,7 +4611,7 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     if (cache_resident) source_chunk->botanical_noop.reset(source_address.index);
     BotanicalEvaluation observed;
 #endif
-    const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor
+    const bool changed = update_rule_kernel(kernel, material, x, y, effects, cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
         , botanical ? &observed : nullptr
 #endif
