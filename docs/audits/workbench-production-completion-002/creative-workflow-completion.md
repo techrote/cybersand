@@ -3,6 +3,64 @@
 Historical engineering evidence for WORKBENCH-PRODUCTION-COMPLETION-002.
 This record grants no merge, runtime publication, model-request or native-construction permission.
 
+## Executed admission and delivery status
+
+The narrow [independent correction, Draft PR #881](https://github.com/techrote/cybersand/pull/881),
+is **READY FOR OWNER REVIEW**. Its application source is
+`7e9581411b35542f5e124fb74fb3cd19b7544cae`, tree
+`8eb78d52a7a563307c87d870b0deb87d0af6367b`. The original #872 remains unchanged.
+The [dedicated campaign](https://github.com/techrote/cybersand/actions/runs/47002580544)
+passed Linux source, Windows source and actual independent Windows extraction.
+Before executor loss, the exact original reader independently reparsed every case
+log, rehashed every declared artifact and verified the displayed/headless native
+cross-proof. Each scope passed **32 headless cases / 4,490 checks** and
+**11 displayed cases / 1,834 checks**, including all original drift assertions.
+
+[The actual independent creative evaluator](https://github.com/techrote/cybersand/actions/runs/47002580544/artifacts/15672371057)
+is **ACCEPTABLE FOR PHYSICAL OWNER EVALUATION** with the explicit display limitation
+below. Its inner Windows ZIP is 97,327,654 bytes, SHA-256
+`7f608b11440ab290688cbebd4ced3f5cd3a9e6b80b1a9db81e0a55966f9afe34`.
+Its manifest is
+`5fc3ca6e3c4ef54afdd87a25eda12316149bb1a3c75b671ab7789ce78c312abd`,
+covering 1,634 immutable files. The actual archive was independently downloaded,
+extracted into a fresh path containing spaces and checked against its complete
+inventory. Hosted Windows executed the shipped CMD to natural exit zero, ran the
+complete extracted populations and rechecked immutable package integrity.
+
+That independent CMD smoke uses the package directory as its working directory.
+The cumulative evaluator adds the actual unrelated-working-directory CMD gate.
+A local Python verifier passed from an unrelated directory without Git; that
+separate observation is not substituted for a native application launch.
+
+The frozen independent source retains the stale main Paint capture-status issue
+described below, while its native receipts and original requirements passed.
+It does not include the separate cumulative feedback correction. The actual
+extracted Windows arcology image in
+[artifact 15671369557](https://github.com/techrote/cybersand/actions/runs/47002580544/artifacts/15671369557)
+has SHA-256
+`21cc7cae95945d28f19dfce7f4a9590d02c010b04869c8acadac95444d1c1221`.
+
+The cumulative [Q2 campaign](https://github.com/techrote/cybersand/actions/runs/47002546392)
+passed complete Linux and Windows A+B+C source populations, then its Windows
+packaging preparation failed the unchanged source-clean gate. No Q2 hosted archive
+was produced. The separately executed exact-Q2 assembly rehearsal ran on Linux
+with actual Windows source proofs and authenticated Windows payloads; it is
+explicitly not Windows application or final evaluator qualification.
+
+The cumulative [Q3 Linux campaign](https://github.com/techrote/cybersand/actions/runs/47010605505/job/143927161165)
+passed source `5bff73ff22318170ed078b6e71b5e9affa8cbd96`, tree
+`6770e483bc8b65ff565d7bf6ebbcc07c30fafed6`. Independent original-reader replay passed
+32 headless cases / 4,505 checks and 11 displayed cases / 1,834 checks, including
+the completed context-feedback correction. Final cumulative Windows, archive
+delivery and extracted execution remain separate gates.
+
+[Recovered executed receipts and their provenance](creative-delivery-recovery.md)
+preserve exact sources, original Actions artifacts, package identities and the
+scope of the Linux-only rehearsal. These audit receipts were reconstructed from
+retained executed-evidence records after executor loss; they do not claim exact
+recovery of the lost local file bytes or a new post-outage execution. All PRs
+remain Draft pending owner approval; physical acceptance is not claimed.
+
 ## Completed context feedback correction
 
 The authenticated Q2 Linux source gallery at `3f32af2215d275d7f2eaf871eefe35f6f0540d43`
@@ -32,8 +90,15 @@ were reverified after the local execution environment reset.
 
 [The before/after receipt](evidence/context-feedback-regression.json) binds source,
 test and application bytes, natural process exits, original logs and runtime
-identities. This local headless witness does not replace fresh cumulative Linux,
-Windows, displayed or independently extracted package qualification.
+identities. The subsequent Q3 Linux original-reader replay passed all 54 authority
+checks and all displayed creative cases. The actual arcology frame now shows
+`Native context captured · 1449 cells.` on the main feedback surfaces while Art
+retains its verified 4,071-cell construction result. The 1,449 count describes the
+final protected-passage context readback. The frame SHA-256 is
+`b4c2bdad36808a3bd9853b1fc091c22201a38341cafc856b82b80600eef9b129`
+in [artifact 15675982722](https://github.com/techrote/cybersand/actions/runs/47010605505/artifacts/15675982722).
+Final cumulative Windows and independently extracted package qualification remain
+separate requirements.
 
 ## Original extraction failure
 
@@ -122,8 +187,10 @@ tests cover changed/foreign/incomplete receipts, missing runtime pointers, compa
 archive inventory and imports from a separate extracted tool tree. Their synthetic
 fixtures are not executable Windows or native qualification.
 
-The complete existing creative Python verifier suite passed **28 tests** and the
-new cumulative package/harness suite passed **8 tests** locally. Fresh final-source
+The initial local creative Python verifier suite passed **28 tests** and the
+initial cumulative package/harness suite passed **8 tests**. Later focused host
+fixtures also cover Windows path normalization and actual assembled guide-link
+resolution. Fresh final-source
 Windows source and downloaded-package execution remain separate gates recorded
 by the principal integration campaign. The [owner guide](../../operations/workbench-production-002-evaluation.md)
 provides camera, preferences, Save/Reopen, offline Art, multipart Architecture and
