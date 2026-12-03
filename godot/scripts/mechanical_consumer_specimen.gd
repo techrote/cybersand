@@ -11,10 +11,11 @@ const Actuator = preload("res://scripts/mechanical_finite_actuator.gd")
 const Boat = preload("res://scripts/pixelboat_controller.gd")
 const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
+const MaterialFlight = preload("res://scripts/mechanical_material_flight_specimen.gd")
 const Contract = preload("res://scripts/microscenario_contract.gd")
 const DT: float = 1.0 / 60.0
 const EXTENT := Vector2i(256, 256)
-const FAMILIES: Array[String] = ["water", "traction", "flight", "rotary", "sand_boom"]
+const FAMILIES: Array[String] = ["water", "traction", "flight", "rotary", "sand_boom", "material_glider"]
 const DAM: String = "res://tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json"
 
 class NativeAssembly extends "res://scripts/rapier_semantic_reconstruction.gd":
@@ -113,6 +114,14 @@ func initialize(tree: SceneTree, requested_family: String, workers: int = 1,
 	worker_count = workers
 	_failed = false
 	_retired = false
+	if family == "material_glider":
+		candidate = MaterialFlight.new()
+		var material_admission: Dictionary = candidate.initialize(tree, workers)
+		native = candidate.native
+		adapter = candidate.adapter
+		last = material_admission.duplicate(true)
+		_failed = not material_admission.get("ok", false)
+		return material_admission
 	candidate = NativeAssembly.new() if family in ["water", "sand_boom"] else Semantic.new()
 	var staged: Dictionary = candidate.stage(tree, _description())
 	if not staged.get("ok", false):
@@ -146,9 +155,13 @@ func initialize(tree: SceneTree, requested_family: String, workers: int = 1,
 	return last.duplicate(true)
 
 func snapshot() -> Dictionary:
+	if family == "material_glider":
+		return candidate.snapshot() if candidate != null and not _retired else {}
 	return candidate.observe() if candidate != null and not _retired else {}
 
 func geometry() -> Array:
+	if family == "material_glider":
+		return candidate.geometry() if candidate != null and not _retired else []
 	return candidate._spec.bodies.duplicate(true) if candidate != null and not _retired else []
 
 func capture_state() -> Dictionary:
@@ -193,6 +206,8 @@ func reconstruct(value: Dictionary) -> Dictionary:
 	return last.duplicate(true)
 
 func cancel_controls() -> void:
+	if family == "material_glider" and candidate != null:
+		candidate.cancel_controls()
 	if controller != null:
 		controller.cancel()
 
@@ -278,7 +293,15 @@ func scope() -> String:
 		"flight": return "Original distributed aerodynamic model and propulsor; host-owned spatial wind samples. Native cellular damage and full aircraft application remain outside this specimen."
 		"rotary": return "Finite rotary effort and instantaneous work bound at a passive COM pin with angular limits. Off-COM and compound constrained actuation remain refused."
 		"sand_boom": return "One fixed passive pin, finite boom drive and actual native Sand contact/displacement. Drive ratings use the completed mechanical sample; native work is additional. Bucket cargo, calibrated soil work and general multibody actuation remain outside this specimen."
+		"material_glider": return candidate.scope() if candidate != null else "Native material glider"
 	return ""
+
+func damage_airframe(operation: String) -> Dictionary:
+	if family != "material_glider" or _retired or _failed:
+		return {"ok": false, "reason": "native_material_glider_required"}
+	var result: Dictionary = candidate.damage(operation)
+	adapter = candidate.adapter
+	return result
 
 func _water_plan(sample: Dictionary, controls: Dictionary) -> Dictionary:
 	if native == null or int(native.get_liquid_policy_session_generation()) != _native_generation:
@@ -356,6 +379,12 @@ func _boom_plan(sample: Dictionary, controls: Dictionary) -> Dictionary:
 func turn(controls: Dictionary = {}) -> Dictionary:
 	if _retired or _failed or OS.get_thread_caller_id() != OS.get_main_thread_id():
 		return {"ok": false, "reason": "inactive_specimen"}
+	if family == "material_glider":
+		last = candidate.turn(controls)
+		elapsed = candidate.elapsed
+		adapter = candidate.adapter
+		_failed = not last.get("ok", false)
+		return last.duplicate(true)
 	for key: String in ["drive", "steer"]:
 		if not Commands.number(controls.get(key, 0.0), -1.0, 1.0):
 			return {"ok": false, "reason": "control_range"}

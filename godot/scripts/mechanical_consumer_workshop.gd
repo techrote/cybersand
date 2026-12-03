@@ -2,7 +2,7 @@ extends Node2D
 
 const Specimen = preload("res://scripts/mechanical_consumer_specimen.gd")
 const RETIREMENT_META: StringName = &"_cybersand_physics_retirement_custody_v1"
-const LABELS: Array[String] = ["Water + propulsor", "Virtual tracks", "Distributed flight forces", "Finite rotary equipment", "Native Sand boom"]
+const LABELS: Array[String] = ["Water + propulsor", "Virtual tracks", "Distributed flight forces", "Finite rotary equipment", "Native Sand boom", "Destructible Wood glider"]
 const WORKERS: Array[int] = [1, 2, 4, 6]
 
 class ExitWitness extends Node:
@@ -68,6 +68,8 @@ var _pause_button: Button
 var _drive: HSlider
 var _steer: HSlider
 var _brake: CheckButton
+var _erode_button: Button
+var _sever_button: Button
 var _status: Label
 var _scope: Label
 var _notice: Label
@@ -175,6 +177,11 @@ func _make_ui() -> void:
 	diagnostics.text = "Timing"
 	diagnostics.toggled.connect(func(enabled: bool) -> void: _diagnostics = enabled)
 	controls.add_child(diagnostics)
+	var damage_row := HBoxContainer.new()
+	damage_row.add_theme_constant_override("separation", 12)
+	column.add_child(damage_row)
+	_erode_button = _button(damage_row, "Erode glider wing", func() -> void: damage_airframe("erode_wing"))
+	_sever_button = _button(damage_row, "Sever glider tail", func() -> void: damage_airframe("sever_tail"))
 	_status = Label.new()
 	column.add_child(_status)
 	_scope = Label.new()
@@ -206,12 +213,17 @@ func select_specimen(index: int) -> bool:
 	_drive.value = 0.2
 	_steer.value = 0.0
 	_brake.button_pressed = false
+	_erode_button.disabled = index != 5
+	_sever_button.disabled = index != 5
 	_scope.text = _specimen.scope()
 	_notice.text = "White cross: centre of mass. Green point: propulsor. Cyan arrows: delivered forces or contact impulses."
 	if index == 0:
 		_notice.text = "Pressure lift in zero gravity. Thrust stops when the green propulsor leaves actual Water. Reset to repeat the interaction."
 	elif index == 4:
 		_notice.text = "W lowers the boom into Sand; S lifts it; Shift brakes. Cyan arcs mark passive joint limits. Sand remains in the native World."
+	elif index == 5:
+		_drive.value = 0.0
+		_notice.text = "One launch impulse, then native gravity and distributed aero. W flaps; S airbrake; A/D pitch. Erode removes four real Wood cells; sever admits the tail as a continuing fragment. Damage pauses the specimen."
 	_observation = _specimen.snapshot()
 	_geometry = _specimen.geometry()
 	_publish_cells()
@@ -250,9 +262,26 @@ func step_once() -> Dictionary:
 		_fail(result)
 		return result
 	_steps += 1
+	var prior_revision: int = int(_observation.get("roster_revision", 0))
 	_observation = _specimen.snapshot()
+	if int(_observation.get("roster_revision", 0)) != prior_revision:
+		_geometry = _specimen.geometry()
 	_publish_cells()
 	_refresh_view()
+	return result
+
+func damage_airframe(operation: String) -> Dictionary:
+	set_paused(true)
+	var result: Dictionary = _specimen.damage_airframe(operation)
+	if result.get("ok", false):
+		_observation = _specimen.snapshot()
+		_geometry = _specimen.geometry()
+		_notice.text = "Native edit removed %d Wood cells; %d active mechanical bodies. Resume or single-step to continue." % [result.removed, result.active_bodies]
+		_publish_cells()
+		_refresh_view()
+		_refresh_status()
+	else:
+		_notice.text = "Material edit refused: " + str(result.get("reason", "unknown"))
 	return result
 
 func capture_state() -> Dictionary:
@@ -262,7 +291,7 @@ func capture_state() -> Dictionary:
 		_captured = captured.state.duplicate(true)
 		_notice.text = "Captured supported mechanics and admitted actuator state. Reconstruct creates a fresh owner generation."
 	else:
-		_notice.text = "Capture is available for the three specimens without native material. Use Fresh world to restart Water or the Sand boom."
+		_notice.text = "Capture is available for the three specimens without native material. Use Fresh world to restart native material specimens."
 	return captured
 
 func reconstruct() -> Dictionary:
@@ -398,6 +427,11 @@ func _draw() -> void:
 			for action: Dictionary in _specimen.last.get("native_action", {}).get("bodies", []):
 				if action.get("id") == 2 and action.has("impulse"):
 					_arrow(Transform2D(poses[202]).origin, action.impulse, 12.0)
+	elif _mode == 5:
+		for body: Dictionary in plan.get("bodies", []):
+			if poses.has(body.id):
+				for force: Dictionary in body.model.get("forces", []):
+					_arrow(Transform2D(poses[body.id]).origin + Vector2(force.offset), force.force, 0.005)
 
 func _refresh_status() -> void:
 	if _specimen == null or _observation.is_empty():
@@ -420,6 +454,9 @@ func _refresh_status() -> void:
 			contacts += int(row.get("contacts", 0))
 			displaced += int(row.get("displaced", 0))
 		_status.text += "   Native contacts %d   Displaced %d" % [contacts, displaced]
+	elif _mode == 5:
+		_status.text += "   Bodies %d   Wood removed %d   Segments/interval %d   Terrain responses %d" % [
+			_observation.body_ids.size(), last.get("erased_cells", 0), last.get("segment_count", 4), last.get("terrain_response_observations", 0)]
 	if _diagnostics:
 		var cost: Dictionary = last.get("consumer_cost", {})
 		_status.text += "\nLast turn %d µs · native %d µs · mechanics %d µs · consumer sample/queue %d/%d µs" % [
@@ -472,8 +509,13 @@ func _run_smoke() -> void:
 		if not select_specimen(mode):
 			failures.append("select " + Specimen.FAMILIES[mode])
 			continue
-		_drive.value = 0.8 if Specimen.FAMILIES[mode] == "sand_boom" else 0.35
-		for step: int in range(240 if Specimen.FAMILIES[mode] == "sand_boom" else 30):
+		_drive.value = 0.0 if mode == 5 else (0.8 if Specimen.FAMILIES[mode] == "sand_boom" else 0.35)
+		for step: int in range(600 if mode == 5 else (240 if Specimen.FAMILIES[mode] == "sand_boom" else 30)):
+			if mode == 5 and step in [60, 90, 120]:
+				checks += 1
+				var changed: Dictionary = damage_airframe("sever_tail" if step == 120 else "erode_wing")
+				if not changed.get("ok", false):
+					failures.append("native glider damage sequence")
 			checks += 1
 			if not step_once().get("ok", false):
 				failures.append("step " + Specimen.FAMILIES[mode])

@@ -118,6 +118,88 @@ COM and summed wrench against the captured body. Atmosphere time and cellular
 support/damage remain application/native inputs; this adapter owns no weather
 clock and substitutes no rigid-body damage model.
 
+The flight wrench check distinguishes the model's angle-rotated COM from the
+captured float32 rigid basis. Both centres must already agree under the existing
+property check. The donor wrench is checked about its declared centre with the
+original rejection tolerance; the adapter separately reports the moment about
+the actual captured-basis centre and com_roundoff_moment. A larger 280-cell
+native body exposed a 0.039 torque-unit difference at approximately 6,862 force
+units, despite a valid original model result. Treating that small basis rounding
+difference as an invalid donor sum incorrectly halted the prepared interval.
+No donor formula, force location or declared-wrench tolerance was changed.
+
+## Native material glider
+
+The planning wrapper mechanical_material_consumer_owner.gd extends the existing
+object_shard_owned_session.gd solely with a command-planning capture.
+It does not override advancement, native ownership, admission, geometry
+installation or retirement. The view fences the native World, material session,
+body generation, active mechanical roster, completed publication and acknowledged
+geometry. It reads actual properties/shapes and refuses an out-of-contract
+mutation. A native Draining record that retains residual inventory after its
+collider retires is not a force recipient: has_body and the exact active roster
+are required. This planning view is not semantic reconstruction of material,
+complete solver capture, or admission of foreign joints.
+
+The host mechanical_material_flight_specimen.gd constructs 280 actual Wood cells
+over a native Stone landing surface. The sole material owner promotes the coherent
+glider and accepts one launch impulse. Every subsequent aerodynamic command uses
+the unchanged #861 force model through the common consumer adapter, followed by
+that owner's explicit preparation, advancement and native completion. Four
+segments form one 1/60-second native interval. This host admits one, two, four,
+six or eight segments; sixteen would violate the donor's 1/600-second minimum
+planning duration and is refused before resources are admitted.
+
+Main-wing and tail regions are authored provenance metadata, not duplicate
+material. Surviving native structural Wood cells determine each region's area
+fraction and body-local centroid. Native mass, COM, inertia and rectangles remain
+authoritative. After a cut, the child fragment's native origin and parent
+provenance identify its retained tail cells. The parent loses that area, while
+the child continues receiving passive aerodynamic forces at its own material
+centroid. Control authority is retained only by the actual native body containing
+the authored control cell. No aircraft root/linkage flags are fabricated.
+
+The representative physical sequence removes four wing cells twice, then
+removes the three-cell tail connection through the established native Workbench
+erasure contract. Native geometry acknowledgements precede the next command
+sample. The parent keeps its RID; the child joins the roster; old adapter tickets
+retire. Exactly 269 Wood cells remain. Both bodies continue through real terrain
+contact and settle. This is progressive **explicit native erasure**, not an Acid
+corrosion claim. Existing ObjectShard campaigns own the chemistry qualification.
+Native material records and existing save formats are unchanged.
+
+The specimen samples a caller-owned analytic atmosphere at each actual surface
+centroid using elapsed mechanical time. It has no second weather clock and does
+not import the absent PixelFlyers atmosphere/support/linkage application.
+Continuous external aerodynamic commands can keep the settled bodies awake;
+this specimen does not establish sleeping-flight behavior. Large-world flight,
+Water landing, native aircraft support laws and complete PixelFlyers migration
+remain outstanding. An earlier higher launch left the bounded native World and
+was correctly refused as NotResident; that adverse probe is retained. The
+practical fixture starts nearer its landing surface rather than changing the
+native boundary or claiming rollback.
+
+The sixth Mechanical Consumers workshop family exposes the native glider,
+wing-erasure and tail-separation controls. Damage pauses play; resume and
+single-step continue the same World. Rendering geometry refreshes when the
+authoritative roster revision changes. The original five families and their
+qualification populations remain intact. The added smoke sequence performs
+600 native intervals including both wing edits and tail separation, checks the
+1920×1080 control bounds, and returns naturally to the launcher. Native material
+capture/reconstruction remains explicitly unavailable.
+
+The development actual-engine campaign passes 40,397 assertions over 10,564
+owned solver segments and 2,041 native ticks, including three complete 600-tick
+damage/landing sequences. One and four native workers produce identical full
+traces at four segments per interval; eight segments has separately retained
+physical output. With aerodynamics disabled, the same undamaged body descends
+to y=175.225 with vy=54.371 after two seconds; the aerodynamic counterpart is at
+y=128.312 with vy=3.443. The unchanged original vehicle regression remains
+3,915 assertions / 842 steps. The six-family headless scene smoke passes 1,076
+checks and eleven World admissions with natural launcher return. These are
+development execution results on native SHA f48d6f1df8506e94fca979cc0ec3c513859b023f5b7d880f01e6df1933c7ab06,
+not a physical owner or independently extracted Windows claim.
+
 The same file expresses #860's bounded virtual spring/friction contact law using
 one completed sample, at most 24 copied contacts and a supplied belt speed. Each
 contact is generation/step-bound. Dynamic support receives an equal and opposite

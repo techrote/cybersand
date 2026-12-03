@@ -73,6 +73,8 @@ static func flight(sample: Dictionary, body_id: int, model: Dictionary) -> Dicti
 	var intents: Array[Dictionary] = []
 	var total_force := Vector2.ZERO
 	var moment: float = float(model.control_torque)
+	var model_moment: float = float(model.control_torque)
+	var model_com: Vector2 = model.center_of_mass_world_offset
 	for raw: Variant in model.forces:
 		if not raw is Dictionary or not Commands.vector(raw.get("force")) or not Commands.vector(raw.get("offset")):
 			return Commands.fail("flight_force")
@@ -80,15 +82,28 @@ static func flight(sample: Dictionary, body_id: int, model: Dictionary) -> Dicti
 		var offset: Vector2 = raw.offset
 		total_force += force
 		moment += (offset - com).cross(force)
+		model_moment += (offset - model_com).cross(force)
 		intents.append({"kind": "offset_force", "body_id": body_id, "vector": force, "point": offset})
 	if not _close(total_force.x, float(model.total_force.x)) \
-		or not _close(total_force.y, float(model.total_force.y)) or not _close(moment, float(model.total_torque)):
-		return Commands.fail("flight_wrench_mismatch")
+		or not _close(total_force.y, float(model.total_force.y)) or not _close(model_moment, float(model.total_torque)):
+		var refused: Dictionary = Commands.fail("flight_wrench_mismatch")
+		refused["computed_force"] = total_force
+		refused["computed_torque"] = model_moment
+		refused["declared_force"] = model.total_force
+		refused["declared_torque"] = model.total_torque
+		refused["computed_com"] = com
+		refused["declared_com"] = model.center_of_mass_world_offset
+		return refused
 	# Each distributed force already contributes its COM moment. Only residual
 	# control torque is added; using total_torque here would apply it twice.
 	intents.append({"kind": "torque", "body_id": body_id, "torque": float(model.control_torque)})
 	return {"ok": true, "reason": "", "intents": intents,
 		"total_force": total_force, "total_torque": moment,
+		# The donor rotates its COM with an angle; the observed float32 rigid
+		# basis can differ by rounding. Validate its wrench about its already
+		# verified COM, then report the actual captured-basis moment separately.
+		# This does not widen the declared-wrench rejection tolerance.
+		"model_total_torque": model_moment, "com_roundoff_moment": moment - model_moment,
 		"scope": "original cellular flight force output; weather/structure/cargo identities remain host-owned"}
 
 static func virtual_contacts(sample: Dictionary, body_id: int, contacts: Array,
