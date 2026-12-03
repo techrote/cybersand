@@ -1,0 +1,42 @@
+name: Bounded export of authenticated native seam evidence
+on:
+  push:
+    branches: [experiments/material-convergence-002-native-seam-export]
+    paths:
+      - tools/material_convergence/native_seam_export.py
+      - .github/workflows/material-native-seam-export.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: native-seam-bounded-export-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4]
+    steps:
+      - name: Check out exact read-only transport
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/material_convergence
+      - name: Verify accepted CI policy and syntax
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m py_compile tools/material_convergence/native_seam_export.py
+      - name: Emit exact authenticated evidence group
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/material_convergence/native_seam_export.py --group ${{ matrix.group }}
