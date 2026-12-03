@@ -18,6 +18,7 @@ from test_production_runtime_publication import SUCCESS_LOGS as PRODUCTION_LOGS
 
 engine = profile.engine
 SUCCESS_LOGS = dict(PRODUCTION_LOGS, **{
+    "test_liquid_host_evidence": "LIQUID_HOST_EVIDENCE: 59 assertions, 0 failures\n",
     "test_prepared_admission_diagnostics": "PREPARED_ADMISSION_DIAGNOSTICS: 192 assertions; 0 failures\n",
     "test_native_runtime_file_observation": "NATIVE_RUNTIME_FILE_OBSERVATION: 215 assertions; 0 failures\n",
     "test_native_sha256_paths": "NATIVE_SHA256_PATHS: compression=x86_sha_extensions qualification=accelerated_and_portable lengths=37\nNATIVE_SHA256_PATHS: 75 assertions; 0 failures\n",
@@ -67,7 +68,7 @@ class SourceAdmission(unittest.TestCase):
         self.assertEqual(predecessor.engine.BRANCH, "integration/production-convergence-closeout-001")
         self.assertEqual(predecessor.engine.BUNDLE_PREFIX, "production-convergence-runtime")
         self.assertEqual(len(predecessor.engine.CASE_MARKERS), 13)
-        self.assertEqual(len(engine.CASE_MARKERS), 21)
+        self.assertEqual(len(engine.CASE_MARKERS), 22)
         self.assertEqual(list(engine.CASE_MARKERS)[:13], list(predecessor.engine.CASE_MARKERS))
         self.assertIsNot(engine, predecessor.engine)
         self.assertIsNot(engine.runner, predecessor.engine.runner)

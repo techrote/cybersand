@@ -2,7 +2,7 @@ name: Mainline convergence source-matched runtime publication
 
 # Temporary branch-scoped publisher. Runtime/manifests are deliberately absent
 # from this filter, and existing ready-for-review acceptance gates are unchanged.
-# Each target OS executes all twenty-one retained and admission cases across four
+# Each target OS executes all twenty-two retained and admission cases across four
 # source-bound shards with complete registered watchdog and cleanup allowances.
 # An atomic paired request binds full qualification and runtime publication to
 # one source. Editing a workflow or retaining an older request cannot arm builds.
@@ -12,6 +12,8 @@ on:
     paths:
       - '.github/workflows/mainline-runtime-publication.yml'
       - 'tools/ci/mainline_runtime_publication.py'
+      - 'tools/ci/mainline_native_publication_view.py'
+      - 'tools/ci/test_mainline_native_publication_view.py'
       - 'tools/ci/mainline_runtime_shards.py'
       - 'tools/ci/test_mainline_runtime_shards.py'
       - 'tools/ci/test_mainline_runtime_publication.py'
@@ -26,6 +28,8 @@ on:
       - 'tools/ci/mainline_runtime_publish_request.json'
       - '.github/workflows/mainline-runtime-publication.yml'
       - 'tools/ci/mainline_runtime_publication.py'
+      - 'tools/ci/mainline_native_publication_view.py'
+      - 'tools/ci/test_mainline_native_publication_view.py'
       - 'tools/ci/mainline_runtime_shards.py'
       - 'tools/ci/test_mainline_runtime_shards.py'
       - 'tools/ci/test_mainline_runtime_publication.py'
@@ -72,6 +76,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/test_mainline_native_publication_view.py
           python3 tools/ci/test_mainline_runtime_publication.py
           python3 tools/ci/test_mainline_evaluator.py
           python3 tools/ci/test_mainline_runtime_shards.py
@@ -114,6 +119,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/test_mainline_native_publication_view.py
           python3 tools/ci/test_mainline_runtime_publication.py
           python3 tools/ci/test_mainline_evaluator.py
           python3 tools/ci/test_mainline_runtime_shards.py
@@ -187,6 +193,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/test_mainline_native_publication_view.py
           python3 tools/ci/test_mainline_runtime_publication.py
           python3 tools/ci/test_mainline_evaluator.py
           python3 tools/ci/test_mainline_runtime_shards.py
@@ -361,7 +368,7 @@ jobs:
           run-id: ${{ github.run_id }}
           merge-multiple: false
           path: build/mainline-shards
-      - name: Recheck complete source, runtime and all twenty-one case contracts
+      - name: Recheck complete source, runtime and all twenty-two case contracts
         run: python tools/ci/mainline_runtime_shards.py assemble --platform linux --source-sha "$GITHUB_SHA" --build-bundle build/mainline-build --shards build/mainline-shards --custody build/mainline-custody.json --bundle build/mainline-convergence-linux
       - name: Bind validated bundle producer attempt
         if: always()
@@ -406,7 +413,7 @@ jobs:
           run-id: ${{ github.run_id }}
           merge-multiple: false
           path: build/mainline-shards
-      - name: Recheck complete source, runtime and all twenty-one case contracts
+      - name: Recheck complete source, runtime and all twenty-two case contracts
         run: python tools/ci/mainline_runtime_shards.py assemble --platform windows --source-sha "$GITHUB_SHA" --build-bundle build/mainline-build --shards build/mainline-shards --custody build/mainline-custody.json --bundle build/mainline-convergence-windows
       - name: Fetch pinned Windows Rapier and reciprocal helper
         run: |
@@ -549,6 +556,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/test_mainline_native_publication_view.py
           python3 tools/ci/test_mainline_runtime_publication.py
           python3 tools/ci/test_mainline_evaluator.py
           python3 tools/ci/test_mainline_runtime_shards.py
@@ -600,7 +608,7 @@ jobs:
             echo '### Mainline convergence runtime publication'
             echo "Built source: $GITHUB_SHA"
             echo "Runtime publication commit: $(git rev-parse HEAD)"
-            echo 'Both exact runtimes passed all twenty-one runtime contracts in source-bound target-OS shards; downloaded evaluator headless and graphical execution also passed.'
+            echo 'Both exact runtimes passed all twenty-two runtime contracts in source-bound target-OS shards; downloaded evaluator headless and graphical execution also passed.'
             echo 'The existing full ready-for-review validation gates remain required on the resulting PR head.'
           } >> "$GITHUB_STEP_SUMMARY"
 

@@ -2,6 +2,7 @@
 """Budget, producer and complete receipt refusal tests for runtime shards."""
 import argparse
 import copy
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -13,7 +14,7 @@ from test_mainline_evaluator import RuntimeEvidenceTests as EvidenceFixture
 
 
 def dump(path, value):
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_bytes(shards.publication.canonical_bytes(value))
 
 
 class PlanTests(unittest.TestCase):
@@ -62,6 +63,8 @@ class CompleteArtifactTests(unittest.TestCase):
                 "platform": "windows", "execution_platform": "win32", "runtime": self.fixture.runtime,
                 "godot": self.fixture.report["godot"], "rapier_sha256": self.fixture.report["rapier_sha256"],
                 "build_provenance_sha256": shards.digest(self.fixture.manifest_path),
+                "native_publication_view_sha256": hashlib.sha256(shards.publication.canonical_bytes(
+                    shards.publication.make_native_publication_view(self.fixture.manifest_path.read_bytes()))).hexdigest(),
                 "workflow_run": self.manifest["workflow_run"], "workflow_attempt": "1",
                 "shard_count": shards.SHARD_COUNT, "shard_index": index, "selection": plan,
                 "status": "passed", "completed": True,

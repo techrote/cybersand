@@ -1,4 +1,8 @@
 import copy
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ci'))
+from mainline_native_publication_view import canonical_bytes, make_native_publication_view
 import unittest
 
 import published_runtime as custody
@@ -32,6 +36,16 @@ class PublicationCustodyTests(unittest.TestCase):
                 ([self.publication, self.source], files[:-1])):
             with self.assertRaises(ValueError):
                 custody.check_transition(self.publication, self.source, parents, changed)
+
+
+    def test_native_view_retains_every_full_source_input_and_receipt(self):
+        view = make_native_publication_view(canonical_bytes(self.manifest))
+        self.verify(view)
+        for field in ("source_tree", "validation_sha256", "build_inputs"):
+            changed = copy.deepcopy(view)
+            changed["full_build_custody"]["manifest"][field] = {} if field == "build_inputs" else "f" * (40 if field == "source_tree" else 64)
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.verify(changed)
 
     def test_complete_publication_manifest(self):
         self.verify(self.manifest)

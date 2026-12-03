@@ -24,15 +24,14 @@ unchanged built source. Accepted main is never a publication target.
 
 The private profile retains all thirteen #815 runtime cases and adds eight #800
 admission, runtime-file, SHA-256, rectangle memo, physical transaction, collider,
-inertial and pressure witnesses. The ordered 21-case receipt retains original
+inertial and pressure witnesses, plus cumulative host evidence. The ordered 22-case receipt retains original
 markers, required sections, process statuses, error/skip rejection, isolated
 per-case user data and log digests. Accelerated and portable-only SHA execution
 are named according to the actual host path.
 
 Current registered watchdogs exceed one serial hosted job. Four shards per
 platform retain complete test/import, cleanup, setup and metadata allowances.
-The largest current shard admits 20,660 seconds within a 360-minute job; at most
-two shards per platform run concurrently. Consolidation resolves actual
+Each source-derived complete shard budget must fit its 360-minute job; at most two shards per platform run concurrently. Consolidation resolves actual
 successful producer executions and immutable artifact IDs, including retained
 successes after partial reruns. Failed newer attempts, missing artifacts,
 foreign sources, changed binaries, shorter watchdogs, partial inventories and
@@ -66,3 +65,11 @@ application routes and separately scoped native comparison commands. Complete
 Native/Godot, differential, invariants, performance, memory and owner physical
 qualification remain independently reported gates. The physical 250 ms
 Mixed2048 objective remains unestablished by this preparation record.
+
+## Corrective fresh-build publication scope
+
+Fresh final-source builds retain their complete original source_inputs/build_inputs manifests and target-OS validation receipts. After full verification, the publisher emits the existing recognized native-only view, binds its exact original canonical manifest SHA-256, and embeds the complete unchanged original under full_build_custody. The evaluator also retains original source-built-runtime-provenance.json bytes and all validation logs. Fresh-checkout and package readers verify the full application/build ledger, native bytes and exact view. No earlier binary is relabelled.
+
+The ordinary observer truthfully reports not_declared_native_only. Fresh native-library, extension-config and manifest hashing remain active; both native World fingerprint guards remain active. Production native and GDScript code are unchanged. Native binding retains every native source and every non-GDScript build entry within the existing 1,024-entry bound. All script identities remain in complete build custody. This does not claim executed-script or mapped-module identity; host eligibility remains false.
+
+All runtime shards stage and authenticate the built-not-executed view before case execution. The added host-evidence case exercises that actual contract. The final evaluator and publication use the validated view of the completed full manifest. Component timing, original admission observations and final complete admission windows remain separately source-bound evidence.

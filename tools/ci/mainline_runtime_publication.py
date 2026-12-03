@@ -16,6 +16,10 @@ from pathlib import Path
 import re
 import sys
 
+from mainline_native_publication_view import (
+    canonical_bytes, make_native_publication_view, verify_native_publication_view,
+)
+
 import mainline_convergence_request as checkpoint
 from mainline_convergence_request import REQUIRED_ANCESTORS
 
@@ -34,6 +38,7 @@ engine.EVIDENCE = "docs/audits/mainline-convergence-002/runtime-publication.md"
 engine.BUNDLE_PREFIX = "mainline-convergence-runtime"
 engine.REQUEST_VALUE = dict(checkpoint.PUBLICATION_VALUE)
 engine.CASE_MARKERS = dict(engine.CASE_MARKERS, **{
+    "test_liquid_host_evidence": r"(?m)^LIQUID_HOST_EVIDENCE: [1-9][0-9]* assertions, 0 failures\s*$",
     "test_prepared_admission_diagnostics": r"(?m)^PREPARED_ADMISSION_DIAGNOSTICS: [1-9][0-9]* assertions; 0 failures\s*$",
     "test_native_runtime_file_observation": r"(?m)^NATIVE_RUNTIME_FILE_OBSERVATION: [1-9][0-9]* assertions; 0 failures\s*$",
     "test_native_sha256_paths": r"(?m)^NATIVE_SHA256_PATHS: [1-9][0-9]* assertions; 0 failures\s*$",
@@ -44,9 +49,9 @@ engine.CASE_MARKERS = dict(engine.CASE_MARKERS, **{
     "test_lcb_pressure_reference": r"(?m)^LCB_PRESSURE_REFERENCE: [1-9][0-9]* assertions; 0 failures; completed=(\{[^\n]+\})\s*$",
 })
 engine.EXECUTION_SCOPE = (
-    "Import and twenty-one headless regressions covering the retained native "
+    "Import and twenty-two headless regressions covering the retained native "
     "Wave/spill, worker, lockstep, pacing and persistent-area lifecycle contracts, "
-    "plus prepared admission, runtime identity, accelerated/portable SHA-256, "
+    "plus prepared admission, exact scoped host provenance, runtime identity, accelerated/portable SHA-256, "
     "terrain memoisation, exact physical transactions, collider extraction and "
     "supported Current pressure/inertial continuation, on the actual target OS "
     "with independent per-case user-data directories. Full cumulative Native, "
@@ -56,6 +61,7 @@ engine.EXECUTION_SCOPE = (
 engine.BUILD_EXACT = (set(engine.BUILD_EXACT) - {_old_workflow, _old_request, _old_evidence}) | {
     engine.WORKFLOW, engine.REQUEST, checkpoint.REQUEST, engine.EVIDENCE,
     "tools/ci/mainline_runtime_publication.py", "tools/ci/test_mainline_runtime_publication.py",
+    "tools/ci/mainline_native_publication_view.py", "tools/ci/test_mainline_native_publication_view.py",
     "tools/ci/test_mainline_evaluator.py", "tools/package_mainline_convergence.py",
     "tools/ci/mainline_runtime_shards.py", "tools/ci/test_mainline_runtime_shards.py",
     "tools/ci/godot_attempt_custody.py", "tools/ci/performance_history.py",
@@ -193,6 +199,38 @@ def admit(args):
         output.write("armed=" + str(armed).lower() + "\n")
     print("Source-matched publication request admitted" if armed else "No new request-only source checkpoint; runtime build/publication disabled")
 
+
+
+_stage_full_bundles = engine.stage
+_check_full_index = engine.check_index
+
+
+def stage(args):
+    """Verify unchanged full bundles, then publish their exactly bound native view."""
+    _stage_full_bundles(args)
+    for platform, directory in (("linux", args.linux_bundle), ("windows", args.windows_bundle)):
+        raw = engine.manifest_path(directory, platform).read_bytes()
+        view = make_native_publication_view(raw)
+        verify_native_publication_view(view, raw)
+        engine.write_json(engine.ROOT / engine.MANIFESTS[platform], view)
+
+
+def check_index(args):
+    _check_full_index(args)
+    expected = engine.context(args.source_sha) | engine.input_ledgers(args.source_sha)
+    expected.pop("workflow_attempt")
+    for platform, relative in engine.MANIFESTS.items():
+        view = json.loads((engine.ROOT / relative).read_bytes())
+        full = verify_native_publication_view(view)
+        identity = engine.runtime_identity(engine.ROOT / engine.RUNTIMES[platform], platform)
+        required = expected | identity | {"schema_version": 1, "platform": platform,
+            "status": "validated-development-runtime", "evidence": engine.EVIDENCE}
+        engine.require(all(full.get(key) == value for key, value in required.items()),
+                       "Published native view changed complete fresh build/application custody: " + platform)
+
+
+engine.stage = stage
+engine.check_index = check_index
 
 engine.require_publication_request = require_publication_request
 engine.check_source = check_source

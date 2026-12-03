@@ -9,6 +9,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/ci"))
+from mainline_native_publication_view import KIND, verify_native_publication_view
 NATIVE = {
     "linux": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
     "windows": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
@@ -45,6 +47,8 @@ def check_transition(publication, implementation, parents, changed):
 
 
 def check_manifest(manifest, platform, implementation, source_tree, inputs, runtime, workflow_run):
+    if manifest.get("kind") == KIND or "full_build_custody" in manifest:
+        manifest = verify_native_publication_view(manifest)
     expected = dict(source_commit=implementation, build_commit=implementation, source_tree=source_tree,
                     schema_version=1, platform=platform, status="validated-development-runtime",
                     evidence="docs/audits/mainline-convergence-002/runtime-publication.md", workflow_run=workflow_run,

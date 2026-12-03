@@ -110,6 +110,12 @@ def execute(args):
     args.output.mkdir(parents=True, exist_ok=False)
     binary = args.build_bundle / Path(engine.RUNTIMES[args.platform]).name
     shutil.copyfile(binary, engine.ROOT / engine.RUNTIMES[args.platform])
+    original_bytes = engine.manifest_path(args.build_bundle, args.platform).read_bytes()
+    native_view = publication.make_native_publication_view(original_bytes)
+    publication.verify_native_publication_view(native_view, original_bytes)
+    staged_manifest = engine.ROOT / engine.MANIFESTS[args.platform]
+    engine.write_json(staged_manifest, native_view)
+    view_digest = digest(staged_manifest)
     rapier_path, rapier_hash = engine.RAPIER[args.platform]
     engine.require(digest(engine.ROOT / rapier_path) == rapier_hash, "Rapier runtime differs from its pin")
     godot, godot_identity = prepare_godot(args)
@@ -117,6 +123,7 @@ def execute(args):
         "platform": args.platform, "execution_platform": sys.platform,
         "runtime": engine.runtime_identity(binary, args.platform), "godot": godot_identity, "rapier_sha256": rapier_hash,
         "build_provenance_sha256": digest(engine.manifest_path(args.build_bundle, args.platform)),
+        "native_publication_view_sha256": view_digest,
         "workflow_run": "https://github.com/techrote/cybersand/actions/runs/" + os.environ["GITHUB_RUN_ID"],
         "workflow_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "shard_count": SHARD_COUNT,
         "shard_index": args.shard_index, "selection": plan[args.shard_index],
@@ -139,6 +146,8 @@ def execute(args):
         engine.require(report["status"] != "failed", "Runtime shard failed; no validated runtime was produced")
         engine.require(engine.runtime_identity(engine.ROOT / engine.RUNTIMES[args.platform], args.platform) == report["runtime"], "Runtime changed during shard execution")
         engine.require(engine.input_ledgers(args.source_sha) == {key: manifest[key] for key in ("source_inputs", "build_inputs")}, "Runtime shard source inputs changed")
+        engine.require(digest(staged_manifest) == view_digest, "Runtime publication view changed during execution")
+        publication.verify_native_publication_view(json.loads(staged_manifest.read_bytes()), original_bytes)
         report.update(status="passed", completed=True)
         engine.write_json(path, report)
     except Exception as error:
@@ -175,6 +184,10 @@ def verify_shard(directory, manifest, platform, source, index, selected):
                    and value.get("selection") == plan[index]
                    and value.get("status") == "passed" and value.get("completed") is True,
                    "Incomplete or foreign runtime shard: " + str(index))
+    expected_view = publication.make_native_publication_view(publication.canonical_bytes(manifest))
+    engine.require(value.get("native_publication_view_sha256") ==
+                   hashlib.sha256(publication.canonical_bytes(expected_view)).hexdigest(),
+                   "Runtime shard did not execute the exact native publication view")
     engine.require(value.get("runtime") == {key: manifest[key] for key in ("artifact", "sha256", "size")}
                    and value.get("rapier_sha256") == engine.RAPIER[platform][1], "Runtime shard binary/physics identity differs")
     archive_key = "archive_sha512" if platform == "windows" else "archive_sha256"

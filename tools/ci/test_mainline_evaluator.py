@@ -23,6 +23,25 @@ package = mainline.package
 engine = package.publication.engine
 
 
+def seal_native_view_fixture(root, manifest, source):
+    """Synthetic custody values only; this function never executes a runtime."""
+    runtime = root / engine.RUNTIMES["windows"]
+    full = {"schema_version": 1, "platform": "windows", "status": "validated-development-runtime",
+        "source_commit": source, "build_commit": source, "source_tree": "b" * 40,
+        "artifact": engine.RUNTIMES["windows"], "sha256": package.sha(runtime),
+        "size": runtime.stat().st_size, "toolchain": "synthetic protocol fixture only",
+        "source_inputs": {"native/src/world.cpp": "c" * 64},
+        "build_inputs": {"godot/scripts/example.gd": "d" * 64}, "validation_sha256": "e" * 64}
+    raw = mainline.publication.canonical_bytes(full)
+    (root / mainline.PUBLICATION_ORIGINAL).write_bytes(raw)
+    target = root / engine.MANIFESTS["windows"]
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(mainline.publication.canonical_bytes(
+        mainline.publication.make_native_publication_view(raw)))
+    manifest.update(source_commit=source, runtime_publication_view=mainline.publication_record(root),
+                    files_sha256=package.files(root))
+
+
 class CumulativeFixtureMixin:
     def setUp(self):
         # Re-execute the retained tampering/source/receipt tests with the complete
@@ -38,15 +57,28 @@ class PayloadTests(CumulativeFixtureMixin, retained_tests.PayloadTests):
     def setUp(self):
         super().setUp()
         self.manifest["mission"] = package.MISSION
+        seal_native_view_fixture(self.root, self.manifest, "a" * 40)
         retained_tests.dump(self.path, self.manifest)
         self.seal = package.sha(self.path)
+
+
+    def test_resealed_native_view_cannot_change_original_full_custody(self):
+        path = self.root / engine.MANIFESTS["windows"]
+        view = json.loads(path.read_bytes())
+        view["full_build_custody"]["manifest"]["build_inputs"]["godot/scripts/example.gd"] = "f" * 64
+        path.write_bytes(mainline.publication.canonical_bytes(view))
+        changed = dict(self.manifest, files_sha256=package.files(self.root),
+                       runtime_publication_view=mainline.publication_record(self.root))
+        retained_tests.dump(self.path, changed)
+        with self.assertRaises(ValueError):
+            package.verify(self.root)
 
 
 class RuntimeEvidenceTests(CumulativeFixtureMixin, retained_tests.RuntimeEvidenceTests):
     def setUp(self):
         super().setUp()
         self.manifest["validation_output"] = "mainline-convergence-runtime-windows-1234-1/validation.json"
-        retained_tests.dump(self.manifest_path, self.manifest)
+        self.manifest_path.write_bytes(mainline.publication.canonical_bytes(self.manifest))
 
 
 class IndependentExecutionProtocol(unittest.TestCase):
@@ -63,6 +95,7 @@ class IndependentExecutionProtocol(unittest.TestCase):
         self.source = "a" * 40
         self.manifest = {"mission": package.MISSION, "owner_acceptance": "HOLD", "launcher": "Open Workbench.cmd",
             "source_commit": self.source, "native_sha256": package.sha(runtime), "files_sha256": package.files(self.payload)}
+        seal_native_view_fixture(self.payload, self.manifest, self.source)
         retained_tests.dump(self.payload / "candidate-manifest.json", self.manifest)
         self.output = self.root / "execution evidence"
         self.observed = []
