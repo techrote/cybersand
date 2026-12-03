@@ -14,6 +14,14 @@ $sources = @{accepted_main='7b991938a2b66e3d82e062873eac654eada02282';
     admission_donor='485cb89e7e50bdddb7681abfc6b271ed430cfc84'; cumulative=$ExpectedSource}
 $targets = @('engine_bench','world_lifecycle','test_epoch_wrap','test_wave_mask_extremes')
 
+function Get-NativeHash([string]$Path) {
+    # Match the ordinary evaluator: no PowerShell module autoload dependency.
+    $stream = [IO.File]::OpenRead($Path)
+    $algorithm = [Security.Cryptography.SHA256]::Create()
+    try { return ([BitConverter]::ToString($algorithm.ComputeHash($stream))).Replace('-', '').ToLowerInvariant() }
+    finally { $algorithm.Dispose(); $stream.Dispose() }
+}
+
 function Assert-Package {
     if ($manifest.schema -cne 'mainline-native-owner-benchmark-v1' -or
         $manifest.source_sha -cne $ExpectedSource -or
@@ -26,7 +34,7 @@ function Assert-Package {
     } | ForEach-Object { $_.FullName.Substring($root.Length + 1).Replace('\', '/') } | Sort-Object)
     if (@(Compare-Object $expected $actual).Count -ne 0) { throw 'Native comparison inventory differs' }
     foreach ($entry in $manifest.files_sha256.PSObject.Properties) {
-        $observed = (Get-FileHash -LiteralPath (Join-Path $root $entry.Name) -Algorithm SHA256).Hash.ToLowerInvariant()
+        $observed = Get-NativeHash (Join-Path $root $entry.Name)
         if ($observed -cne $entry.Value) { throw ('Payload bytes differ: ' + $entry.Name) }
     }
     if (@(Compare-Object ($roles | Sort-Object) @($manifest.controls.PSObject.Properties.Name | Sort-Object)).Count -ne 0) {
@@ -44,7 +52,7 @@ function Assert-Package {
             throw ('Build identity differs: ' + $role)
         }
         foreach ($binary in $control.executables.PSObject.Properties) {
-            $observed = (Get-FileHash -LiteralPath (Join-Path $root ($role + '/' + $binary.Name + '.exe')) -Algorithm SHA256).Hash.ToLowerInvariant()
+            $observed = Get-NativeHash (Join-Path $root ($role + '/' + $binary.Name + '.exe'))
             if ($observed -cne $binary.Value -or $build.executables.PSObject.Properties[$binary.Name].Value -cne $binary.Value) {
                 throw ('Executable identity differs: ' + $role + '/' + $binary.Name)
             }
