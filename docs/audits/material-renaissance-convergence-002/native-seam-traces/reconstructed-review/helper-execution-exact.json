@@ -1,0 +1,41 @@
+{
+  "schema": "cybersand.material-native-seam.published-helper-execution.v1",
+  "public_commit": "4b4f05c1c7227c9696ad66ffa5f1eeded297c031",
+  "script_git_blob": "a182240904f22048135454b5e2315d943fe1b8fd",
+  "source_files": [
+    {
+      "path": "reconstruct.py",
+      "bytes": 5354,
+      "git_blob_sha1": "a182240904f22048135454b5e2315d943fe1b8fd",
+      "sha256": "6d19908b20545aea75ce40d0adc9319b30339e78f80a838c8b0d27b8d59b550a"
+    },
+    {
+      "path": "archive-parts.json",
+      "bytes": 862,
+      "git_blob_sha1": "16fe3e85e17e5ca1166d4108e490a9377b7344df",
+      "sha256": "c6754be499e79d651879f43dcd761701d15c5f0cc37e731f694e66bca9a7eaff"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 16817,
+      "git_blob_sha1": "3cd8869d908064233b1b1716984887a446ea3de6",
+      "sha256": "54db0e94287a4e5a72d086e414abc788f14005279d6ebc7d44165132babb7b36"
+    },
+    {
+      "path": "independent-review.json",
+      "bytes": 11756,
+      "git_blob_sha1": "de75739478960f70adee5cefbf8692fe565ec449",
+      "sha256": "3135aa9972e7f8c9b540213954fdd0e64a0bae3fc11ba561e3ab05047da572ef"
+    }
+  ],
+  "returncode": 0,
+  "natural_exit": true,
+  "seconds": 0.406924324001011,
+  "stdout": "{\n  \"all_original_present_members_and_reconstruction_verified\": true,\n  \"missing_original_files\": [\n    \"observer/.github/workflows/material-native-seam-trace.yml\"\n  ],\n  \"native_execution_repeated\": false,\n  \"original_inventory_status\": \"failed\",\n  \"original_output\": \"/tmp/cybersand-mrc002/material-helper-verify/exact-public-original.zip\",\n  \"original_zip_bytes\": 9971663,\n  \"original_zip_sha256\": \"9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa\",\n  \"proof_archive_sha256\": \"bf58e3ffce51beb19276c6522489844a7806c038cf8d9e2c44177fa0ccd62b41\",\n  \"proof_members\": 92,\n  \"restored_workflow_git_blob\": \"8e2470e473934abffa8d7c89b053cfdf6d1cceba\"\n}\n",
+  "stderr": "",
+  "native_execution_repeated": false,
+  "initial_copy_boundary": "The first local transport copy had one extra trailing newline. Its successful execution is retained separately and is not the exact-source helper result.",
+  "reconstructed_original_bytes": 9971663,
+  "reconstructed_original_sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa",
+  "status": "passed"
+}

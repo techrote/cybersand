@@ -1,0 +1,16 @@
+{
+  "status": "passed_limited_receipt_and_inventory_review",
+  "source": "740ffa71cc09eb15750c8ba258f7ebdcbd0673d3",
+  "original_receipt_sha256": "5e95c8603efd43f31ff7ef7be3e6211825c5d748e2af82ef86cdb086ad13e95f",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "full_frozen_replay_performed": false,
+  "full_original_zip_rehashed_by_this_review": false,
+  "source_transfer": false,
+  "inventory_records": 664,
+  "inventory_bytes": 95873309,
+  "linked_receipts_verified": 3,
+  "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+  "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+  "owner_acceptance": "PENDING"
+}
