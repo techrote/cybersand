@@ -274,3 +274,45 @@ material publication advancement during measurement. Two balanced pairs per
 workload are descriptive breadth evidence, not full four-pair acceptance.
 Paused throughput remains not applicable; it is never reported as a zero-loss
 pass. Resume/Pause/Step lifecycle checks occur after the measured paused window.
+
+### Isolated model successor checks
+
+[`model_qualification.py`](../../tools/wb_ergonomics/model_qualification.py)
+stages the exact two control tests, three supporting scripts and retained script
+class cache in a small headless project. It requires the pinned Godot 4.7 engine,
+matches the complete original assertion population and binds the source, input,
+engine, log and report bytes. Linux executes 50 basic control assertions and
+467 mode assertions; Windows retains the 50 basic assertions and 466 mode
+assertions because `/dev/full` is Linux-specific. These counts include export
+receipts and the independent callback-statistics oracle. Native extensions and
+the real Workbench are not loaded. This supplements the graphical/native gates;
+it does not replace them.
+
+```text
+python tools/wb_ergonomics/model_qualification.py --godot <pinned-engine> --expected-source <exact-checkout-commit> --output <fresh-evidence-directory>
+```
+
+The optional `--model-timing` runs the separate four-pair statistics
+microbenchmark after successful controls. It reports elapsed wall time per
+model refresh, with no observer-budget or throughput acceptance claim.
+
+The [optional hosted workflow](../../.github/workflows/workbench-netgraph-model.yml)
+has two bounded GitHub-hosted jobs and no application performance campaign.
+It only activates when a new request is committed to
+`.github/workbench-netgraph-model-run.json` on
+`specialist/workbench-production-002-netgraph`. The source checkout and request
+are checked independently on each platform. Incrementing `run_epoch` preserves
+prior attempts; its bounded range is 1–8. An example request is:
+
+```json
+{
+  "schema": "workbench-production-002-netgraph-model-run-v1",
+  "run_epoch": 1,
+  "model_timing": true,
+  "disposition": "Draft/HOLD",
+  "scope": "isolated-control-model-only"
+}
+```
+
+An isolated model pass leaves the optional diagnostic candidate on its existing
+performance hold until the registered application populations qualify.
