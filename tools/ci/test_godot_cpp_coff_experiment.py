@@ -41,7 +41,7 @@ class OriginalDependencyEvidenceTests(unittest.TestCase):
                         "toolchain_archive": {"path": "/pinned/archive.tar.xz", "resolved": "/pinned/archive.tar.xz",
                                               "size": 123, "sha256": proof.probe.PIN_SHA256},
                         "build_inputs": inputs, "toolchain_inputs": {"bin/target.cfg": "c" * 64},
-                        "project_root": "/host/repository", "workspace_root": "/host/workspace",
+                        "project_root": "/host/repository", "workspace_root": "/host/workspace", "output_root": str(self.root),
                         "effective_environment": proof.probe.EFFECTIVE_ENVIRONMENT,
                         "version": compiler["version"], "logging_override": "verbose=yes", "execution_policy": policy,
                         "components": {left: components[right] for left, right in
@@ -63,6 +63,7 @@ class OriginalDependencyEvidenceTests(unittest.TestCase):
                      "generated_inputs": {"gen/one.hpp": "d" * 64, "gen/two.cpp": "e" * 64},
                      "archive_members": list(proof.probe.OBJECT_NAMES),
                      "archive_member_contents": proof.dependency.archive_member_contents(proof.probe.ArchiveBuffer(archive))}
+        self.prepare_archive_preflight(objects)
         self.control, self.option = self.logs(list(objects))
         for index, jobs in enumerate(proof.dependency.ORDER, 1):
             arm = self.root / f"{index}-jobs{jobs}"
@@ -116,6 +117,73 @@ class OriginalDependencyEvidenceTests(unittest.TestCase):
         self.assertEqual(result["status"], "failed", result)
         self.assertFalse(result["complete"])
         self.assertTrue(result["failures"])
+
+    def prepare_archive_preflight(self, objects):
+        directory = self.root / "archive-format-preflight"
+        directory.mkdir()
+        baseline = self.baseline
+        compiler = baseline["compiler"]["components"]["driver"]
+        archiver = {**baseline["compiler"]["components"]["llvm-ar"], "path": "/pinned/bin/x86_64-w64-mingw32-gcc-ar"}
+        record = {"schema": "ci-renaissance-actual-archive-format-preflight-v1", "status": "passed", "complete": True,
+                  "source": baseline["execution_source"], "compiler": compiler, "archiver": archiver,
+                  "commands": [], "source_files": {}, "objects": {}, "duplicate_content_rejected": True}
+        paths = []
+        for index, (object_name, value) in enumerate(objects.items()):
+            source_name = f"{index}/archive_format_fixture.cpp"
+            (directory / str(index)).mkdir()
+            data = f'extern "C" int archive_fixture_{index}() {{ return {index + 1}; }}\n'.encode()
+            (directory / source_name).write_bytes(data)
+            (directory / object_name).write_bytes(value)
+            record["source_files"][source_name] = proof.probe.sha(data)
+            record["objects"][object_name] = proof.probe.sha(value)
+            paths.append(str(directory / object_name))
+            command = [compiler["path"], "-c", "-O0", str(directory / source_name), "-o", paths[-1]]
+            record["commands"].append(self.receipt(directory / f"compile-{index}", b"Original synthetic format command\n",
+                                      command, f"compile-{index}", "operation_seconds"))
+        positive = archive_bytes(list(objects.values()))
+        values = list(objects.values())
+        negative = archive_bytes([values[0], values[0], values[2]])
+        for label, name, value, arguments in (
+            ("archive-positive", "actual-compiler-archive.a", positive, ["rcs", *paths]),
+            ("archive-negative", "duplicate-first-object.a", negative, ["qc", paths[0], paths[0], paths[2]])):
+            (directory / name).write_bytes(value)
+            command = [archiver["path"], arguments[0], str(directory / name), *arguments[1:]]
+            record["commands"].append(self.receipt(directory / label, b"Original synthetic format archive\n",
+                                      command, label, "operation_seconds"))
+        record.update(archive_sha256=proof.probe.sha(positive), archive_bytes=len(positive),
+                      negative_archive_sha256=proof.probe.sha(negative), negative_archive_bytes=len(negative),
+                      archive_member_contents=proof.dependency.archive_member_contents(proof.probe.ArchiveBuffer(positive)))
+        self.record["archive_format_preflight"] = record
+        (directory / "preflight.json").write_text(json.dumps(record))
+
+    def test_missing_failed_or_contradictory_archive_preflight_refuses(self):
+        original = deepcopy(self.record)
+        for mutate in (lambda row: row.pop("archive_format_preflight"),
+                       lambda row: row["archive_format_preflight"].update(status="failed"),
+                       lambda row: row["archive_format_preflight"].update(complete=False),
+                       lambda row: row["archive_format_preflight"].update(duplicate_content_rejected=False)):
+            self.record = deepcopy(original)
+            mutate(self.record)
+            self.reject()
+
+    def test_original_archive_preflight_negative_payload_must_remain_sensitive(self):
+        directory = self.root / "archive-format-preflight"
+        data = (directory / "actual-compiler-archive.a").read_bytes()
+        (directory / "duplicate-first-object.a").write_bytes(data)
+        record = self.record["archive_format_preflight"]
+        record.update(negative_archive_sha256=proof.probe.sha(data), negative_archive_bytes=len(data))
+        (directory / "preflight.json").write_text(json.dumps(record))
+        self.reject()
+
+    def test_original_archive_preflight_duplicate_outcome_and_changed_source_refuse(self):
+        path = self.root / "archive-format-preflight/compile-0/receipt.json"
+        original = path.read_bytes()
+        path.write_bytes(b'{"returncode":19,' + original[1:])
+        self.reject()
+        path.write_bytes(original)
+        source = self.root / "archive-format-preflight/0/archive_format_fixture.cpp"
+        source.write_bytes(source.read_bytes() + b"// altered original\n")
+        self.reject()
 
     def test_complete_original_byte_population_passes(self):
         self.assertTrue(proof.adjudicate(self.record, self.root)["complete"])

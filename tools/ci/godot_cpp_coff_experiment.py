@@ -185,6 +185,54 @@ def receipt_from_original(root: Path, relative: str, registered: dict, command: 
     return log
 
 
+def verify_archive_preflight(record: dict, output: Path, baseline: dict) -> None:
+    """Authenticate the original tiny producer/negative control, not its summary."""
+    original = performance_history.strict_json(probe.original_bytes(output, "archive-format-preflight/preflight.json"))
+    if (original != record.get("archive_format_preflight") or not isinstance(original, dict)
+            or original.get("schema") != "ci-renaissance-actual-archive-format-preflight-v1"
+            or original.get("status") != "passed" or original.get("complete") is not True
+            or original.get("duplicate_content_rejected") is not True
+            or original.get("source") != baseline["execution_source"]):
+        raise ValueError("Missing, failed or contradictory original archive-format preflight")
+    registered = Path(baseline["coff_reproducible"]["output_root"]) / "archive-format-preflight"
+    directory = output / "archive-format-preflight"
+    components = baseline["compiler"]["components"]
+    compiler = components["driver"]["path"]
+    archiver = str(Path(baseline["environment"]["LLVM_MINGW_ROOT"]) / "bin/x86_64-w64-mingw32-gcc-ar")
+    expected_ar = {**components["llvm-ar"], "path": archiver}
+    if original.get("compiler") != components["driver"] or original.get("archiver") != expected_ar:
+        raise ValueError("Original archive-format tools contradict the pinned configuration")
+    sources, objects, paths, planned = {}, {}, [], []
+    for index in range(3):
+        source_name = f"{index}/archive_format_fixture.cpp"
+        object_name = f"{index}/" + probe.OBJECT_NAMES[index]
+        source = probe.original_bytes(directory, source_name)
+        if source != f'extern "C" int archive_fixture_{index}() {{ return {index + 1}; }}\n'.encode():
+            raise ValueError("Original archive-format fixture source changed")
+        sources[source_name] = probe.sha(source)
+        objects[object_name] = probe.sha(probe.original_bytes(directory, object_name))
+        paths.append(str(registered / object_name))
+        planned.append((f"compile-{index}", [compiler, "-c", "-O0", str(registered / source_name), "-o", paths[-1]]))
+    planned.extend((("archive-positive", [archiver, "rcs", str(registered / "actual-compiler-archive.a"), *paths]),
+                    ("archive-negative", [archiver, "qc", str(registered / "duplicate-first-object.a"), paths[0], paths[0], paths[2]])))
+    if (sources != original.get("source_files") or objects != original.get("objects")
+            or not isinstance(original.get("commands"), list) or len(original["commands"]) != len(planned)):
+        raise ValueError("Original archive-format input/command inventory is incomplete")
+    for receipt, (label, command) in zip(original["commands"], planned):
+        receipt_from_original(directory, label, receipt, command, label, baseline, "operation_seconds")
+    positive = probe.original_bytes(directory, "actual-compiler-archive.a")
+    negative = probe.original_bytes(directory, "duplicate-first-object.a")
+    members = dependency.archive_member_contents(probe.ArchiveBuffer(positive))
+    if (original.get("archive_sha256") != probe.sha(positive) or original.get("archive_bytes") != len(positive)
+            or original.get("negative_archive_sha256") != probe.sha(negative)
+            or original.get("negative_archive_bytes") != len(negative)
+            or original.get("archive_member_contents") != members
+            or [row["name"] for row in members] != list(probe.OBJECT_NAMES)
+            or not dependency.member_content_matches(objects, members)
+            or dependency.member_content_matches(objects, dependency.archive_member_contents(probe.ArchiveBuffer(negative)))):
+        raise ValueError("Original archive-format payload or substitution sensitivity is invalid")
+
+
 def adjudicate(record: dict, output: Path) -> dict:
     """Authenticate original commands and byte inventory before performance."""
     failures = []
@@ -232,6 +280,7 @@ def adjudicate(record: dict, output: Path) -> dict:
                        or not math.isfinite(policy["watchdogs"][key]) or policy["watchdogs"][key] <= 0
                        for key in ("operation_seconds", "native_compile_seconds"))):
             raise ValueError("Invalid registered finite watchdog policy")
+        verify_archive_preflight(record, output, baseline)
         common = dependency.adjudicate(record["arms"], baseline)
         if not common["complete"]:
             raise ValueError("; ".join(common["failures"]))

@@ -106,12 +106,13 @@ jobs:
           retention-days: 90
 
       - name: Prove complete original command plans and execute four reproducible dependency builds
-        if: github.ref_name == 'qualification/ci-renaissance-windows-godot-cpp-repro-proof-001'
+        if: github.ref == 'refs/heads/qualification/ci-renaissance-windows-godot-cpp-repro-proof-001'
         run: |
+          test "$GITHUB_REF" = 'refs/heads/qualification/ci-renaissance-windows-godot-cpp-repro-proof-001'
           python3 tools/ci/godot_cpp_compile_pair.py --target ${{ matrix.target }} --expected-source "$GITHUB_SHA" --seed-source "$GODOT_CPP_ROOT" --workspace-root "$RUNNER_TEMP/godot-cpp-pairs" --output-dir build/godot-cpp-coff-proof --coff-reproducible --coff-toolchain-archive "$RUNNER_TEMP/llvm-mingw.tar.xz"
 
       - name: Retain original dependency attempts, logs, identities and resources
-        if: always() && github.ref_name == 'qualification/ci-renaissance-windows-godot-cpp-repro-proof-001'
+        if: always() && github.ref == 'refs/heads/qualification/ci-renaissance-windows-godot-cpp-repro-proof-001'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: godot-cpp-coff-repro-proof-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
