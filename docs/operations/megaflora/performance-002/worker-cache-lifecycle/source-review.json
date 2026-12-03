@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "kind": "static_source_audit",
+  "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "native_source": "e8d49d56440cbfc90f92df480559a403ac2ebcfd",
+  "reviewed_at_utc": "2026-12-03T03:35:14.529602+00:00",
+  "conclusion": "No implementation path found that changes worker count or chunk/core geometry beneath a live BotanicalNoopCache.",
+  "new_runtime_execution": false,
+  "qualification_scope": "Exact frozen-source static lifecycle trace only; no new benchmark, platform execution, complete lifecycle closure or admission promotion.",
+  "inputs": [
+    {
+      "path": "native/include/cybersand/world.hpp",
+      "bytes": 53969,
+      "sha256": "6665dce0f5fbf6f5e5ab592cce6f47857ff37b5706446a7a3116c66a599b80be",
+      "git_blob": "01289b47a7d16e7a6d88a3978d6334112dbee754",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/native/include/cybersand/world.hpp"
+    },
+    {
+      "path": "native/include/cybersand/botanical_noop_cache.hpp",
+      "bytes": 3450,
+      "sha256": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939",
+      "git_blob": "5cb6bcaeccb750b19c3da3209ce8af984d063688",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/native/include/cybersand/botanical_noop_cache.hpp"
+    },
+    {
+      "path": "native/include/cybersand/prepared_world.hpp",
+      "bytes": 11887,
+      "sha256": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2",
+      "git_blob": "cecd14c581e8b7be9aaa159d2da29760df8ab37a",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/native/include/cybersand/prepared_world.hpp"
+    },
+    {
+      "path": "native/src/world.cpp",
+      "bytes": 313323,
+      "sha256": "b2a0912d335acc717e1c17e016b6871e1b90257733850ffccd5927f9dd63d477",
+      "git_blob": "355af0c6a5b7ac3f21dab7ad910ab7400183558e",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/native/src/world.cpp"
+    },
+    {
+      "path": "native/src/world_pressure.inc",
+      "bytes": 173618,
+      "sha256": "afebf3acd88b43405e3ab0f858beeb3d31dbc453c6c20a6f3dc86aad075caf04",
+      "git_blob": "4f942975dddb9d376be053b72ede636efc2967fd",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/native/src/world_pressure.inc"
+    },
+    {
+      "path": "godot/scripts/workbench_engine_lab.gd",
+      "bytes": 21803,
+      "sha256": "e45112831610c7d1996e4044ea3c6a2a370ff8ad41fe22ccde0b3956f9c24ecf",
+      "git_blob": "2650b54f2d28a0606c92293cb588762cd1d74387",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/scripts/workbench_engine_lab.gd"
+    },
+    {
+      "path": "godot/scripts/feature_launcher.gd",
+      "bytes": 7587,
+      "sha256": "61bea9d568ba4c1828c6e934b2736d9d2e804907a41201ab3013d92b7509296d",
+      "git_blob": "623a480041b04975ebe7e25f09de440d3c84a65d",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/scripts/feature_launcher.gd"
+    },
+    {
+      "path": "godot/scripts/workbench_water_spray_panel.gd",
+      "bytes": 60233,
+      "sha256": "e47f1ddc48090fa08dc182c389dfb36d459eb15f6d9db4b6928e7efa06c91894",
+      "git_blob": "afa7719cd8e106aac418c97cecd82e400d4dd035",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/scripts/workbench_water_spray_panel.gd"
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "bytes": 114887,
+      "sha256": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+      "git_blob": "95ef297bc7cc115b47666a9f04127f9fa83c7ce4",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/scripts/shared_workbench.gd"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "bytes": 440871,
+      "sha256": "4152e1f04ba31907cbf41b8684009602e07961611c46f0ea78738f26a8eaa9fa",
+      "git_blob": "08570462a1486b40bd8c1053e5cce1790880c71e",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/scripts/main.gd"
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "bytes": 251326,
+      "sha256": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+      "git_blob": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/scripts/simulation_worker.gd"
+    },
+    {
+      "path": "godot/scripts/microscenario_host.gd",
+      "bytes": 37874,
+      "sha256": "5cf0e058c628f29f2cc56bfbb0d1e0b783943548a92a2e91f288db25823e19ff",
+      "git_blob": "cfab23a66d46ece446ea37ab31c50590ab9db5b5",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/scripts/microscenario_host.gd"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "bytes": 25780,
+      "sha256": "6aec9297fd67a219ad8cd21f598bc8893eb0e1143bf4b2c88bfb91b7ae4e6d2d",
+      "git_blob": "4a6c1c742a31ea1938f2829a17fb9e61ad1e0e2a",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/native_extension/cyber_native_cell_world.hpp"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "bytes": 159832,
+      "sha256": "b1fd6f02787d3293795a681feb0893aadb7935c655fa61ec17a27b58ef47faf9",
+      "git_blob": "f186c95fc353addd2068cca28f5c101859c329cc",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/native_extension/cyber_native_cell_world.cpp"
+    },
+    {
+      "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+      "bytes": 85886,
+      "sha256": "12a9fcd3babb6303d8ce96990fa63e317e89c48ccb3237c186e3dd1734474c3b",
+      "git_blob": "2ec41f11fa06e24ade4dddf697ce0fc9b92dbd2a",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/native_extension/cyber_prepared_liquid_world.hpp"
+    },
+    {
+      "path": "godot/native_extension/workbench_retained_setup.hpp",
+      "bytes": 9104,
+      "sha256": "b4435a99fe95c29294efa679c9565c681abca1be06503153f575a1205155ec22",
+      "git_blob": "f64019efb060c52c8a9de6a84064a7662abe9fce",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/native_extension/workbench_retained_setup.hpp"
+    },
+    {
+      "path": "godot/native_extension/cyber_demo_bridge.hpp",
+      "bytes": 73437,
+      "sha256": "8e09e35203218d2f48aa1f74c3caa9d7cfd26d6a7679823c8ca2ae307f1aaffe",
+      "git_blob": "f52e5eecebe33f3682e9fa34d9d09704d048d541",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/native_extension/cyber_demo_bridge.hpp"
+    },
+    {
+      "path": "godot/native_extension/cyber_persistent_area_residency.hpp",
+      "bytes": 25588,
+      "sha256": "7f503d818aa52b3bf21d298b96d49740b3b9cab856ce81085ab21296d3c5a082",
+      "git_blob": "012516ca4912f3f862a3586185e6c22f44674caf",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/native_extension/cyber_persistent_area_residency.hpp"
+    },
+    {
+      "path": "godot/native_extension/cyber_world_generator.cpp",
+      "bytes": 71783,
+      "sha256": "7c0570357f3f3a191c131b076ae914980250644ebe8cd017dfed9c57fd2676bd",
+      "git_blob": "da3124a53feec1ec804dac30a30fe9e42389be9b",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/native_extension/cyber_world_generator.cpp"
+    },
+    {
+      "path": "godot/tests/test_feature_worker_preference.gd",
+      "bytes": 3341,
+      "sha256": "3156d6ffae50a6fe8219ff9e952bedefd05f8af1b8727837894b7d81359a3094",
+      "git_blob": "0c035d1c6d00f9374874ad4052a98796f801bbda",
+      "url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/godot/tests/test_feature_worker_preference.gd"
+    }
+  ],
+  "findings": [
+    {
+      "id": "native_configuration",
+      "status": "no_live_geometry_mutation_found",
+      "sources": [
+        "native/include/cybersand/world.hpp",
+        "native/include/cybersand/botanical_noop_cache.hpp",
+        "native/include/cybersand/prepared_world.hpp",
+        "native/src/world.cpp"
+      ],
+      "functions": [
+        "World::World(WorldConfig)",
+        "World::config() const noexcept",
+        "World::ParallelState::ParallelState(const WorldConfig&)",
+        "World::operator=(World&&)"
+      ],
+      "observation": "World copies execution configuration at construction, exposes only a const reference, validates aligned parallel geometry, and constructs its persistent worker pool from that configuration. No assignment to config_.worker_threads, config_.chunk_size or config_.scheduling_core_size occurs in the tracked native sources. Default move operations move the complete World, including configuration, chunks and worker state."
+    },
+    {
+      "id": "cache_representation",
+      "status": "bound_to_world_geometry",
+      "sources": [
+        "native/include/cybersand/botanical_noop_cache.hpp",
+        "native/src/world.cpp"
+      ],
+      "functions": [
+        "BotanicalNoopCache::packed_geometry",
+        "BotanicalNoopCache::prepare",
+        "World::finish_tick",
+        "World::tick_phased"
+      ],
+      "observation": "Packing is selected for one worker or chunk/core sizes divisible by eight. Multiworker construction also requires aligned divisibility. Optional allocation occurs on the coordinator after writers drain. An allocated cache never changes representation. Both preparation sites read the owning World configuration. Clear destroys the chunks and their caches without changing execution geometry."
+    },
+    {
+      "id": "engine_lab_preference",
+      "status": "future_launch_only",
+      "sources": [
+        "godot/scripts/workbench_engine_lab.gd",
+        "godot/scripts/feature_launcher.gd",
+        "godot/scripts/simulation_worker.gd",
+        "godot/native_extension/cyber_native_cell_world.cpp",
+        "godot/tests/test_feature_worker_preference.gd"
+      ],
+      "functions": [
+        "workbench_engine_lab._save_workers",
+        "feature_launcher._ready",
+        "CyberNativeCellWorld::create_world"
+      ],
+      "observation": "The Engine Lab control writes user://cybersand-engine-lab-workers.json and tells the user to close and relaunch. It does not mutate the live World or ProjectSettings. A later launcher validates an integral finite 0..32 request and sets ProjectSettings before constructing a new SimulationWorker/native adapter. Native create_world constructs a new World; no-thread Web forces one worker. The existing preference test was read but not rerun for this audit."
+    },
+    {
+      "id": "ordinary_workbench_pool",
+      "status": "staged_prepared_replacement",
+      "sources": [
+        "godot/scripts/workbench_water_spray_panel.gd",
+        "godot/scripts/shared_workbench.gd",
+        "godot/scripts/main.gd",
+        "godot/scripts/simulation_worker.gd",
+        "godot/scripts/microscenario_host.gd",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp"
+      ],
+      "functions": [
+        "workbench_water_spray_panel.build",
+        "workbench_water_spray_panel._apply_wave",
+        "shared_workbench.apply_liquids",
+        "shared_workbench.apply",
+        "main.workbench_apply",
+        "simulation_worker._prepared_liquid_install_options",
+        "simulation_worker._commit_controlled_liquid_candidate",
+        "microscenario_host.install",
+        "CyberDemoBridge::prepare_liquid_candidate",
+        "CyberDemoBridge::commit_liquid_world"
+      ],
+      "observation": "Pool workers changes only host.workbench_water_options. Apply solver/tuning or explicit Load copies the staged option into a prepared request. The native bridge validates an integer 1..32 request (only one on no-thread Web), modifies a copied WorldConfig, builds a separate World, and publishes it only after token/generation/revision/physical-hash checks. commit_liquid_world swaps the entire native owner and derives worker_threads_ from the installed World. It never resizes a live pool or transfers an old certificate into differently configured storage."
+    },
+    {
+      "id": "fine_cores_and_chunk_size",
+      "status": "no_live_setter",
+      "sources": [
+        "godot/scripts/workbench_water_spray_panel.gd",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/native_extension/cyber_world_generator.cpp"
+      ],
+      "functions": [
+        "workbench_water_spray_panel._construction",
+        "CyberDemoBridge::prepare_liquid_candidate",
+        "parse_recipe"
+      ],
+      "observation": "Fine cores is staged until the same explicit Apply/Load path, which chooses 32 or default 64 in the copied configuration before constructing the candidate. Both fit eight-cell byte ownership, and incompatible geometry is rejected. No adapter setter changes native World chunk size. The generator recipe chunk_size option belongs to generation data, not a live World configuration. Fine-core geometry is explicitly different from the default and is not an exact cross-geometry trajectory claim."
+    },
+    {
+      "id": "restore_and_resident_handoffs",
+      "status": "whole_owner_preserved",
+      "sources": [
+        "native/src/world.cpp",
+        "native/src/world_pressure.inc",
+        "godot/native_extension/cyber_native_cell_world.cpp",
+        "godot/native_extension/cyber_demo_bridge.hpp",
+        "godot/native_extension/cyber_persistent_area_residency.hpp"
+      ],
+      "functions": [
+        "World::restore_physical_state",
+        "CyberDemoBridge::import_physical_state",
+        "CyberDemoBridge::install",
+        "CyberNativeCellWorld::diagnostic_reset",
+        "CyberNativeCellWorld::reset_demo_world",
+        "CyberDemoBridge::resident_take_active",
+        "CyberDemoBridge::resident_install"
+      ],
+      "observation": "Restore decodes saved geometry into a new World before installation; diagnostic/demo reset also constructs and swaps a fresh World. Persistent-area suspension transfers the entire World unique_ptr; reinstall restores that same World/configuration/cache/pool together and refreshes worker readback. A suspended World may retain its cache capacity. These are not live configuration mutations."
+    }
+  ],
+  "retained_limits": [
+    "Engine Lab worker preference applies at a future launcher construction; it is not a live worker switch.",
+    "Pool workers and Fine cores apply by native World replacement under the existing retained-cell reconstruction contract. Do not claim exact live Wave continuation or exact trajectories across 32/64 core geometry.",
+    "Useful participating workers can be fewer than the requested pool size.",
+    "Ordinary Worlds with no botanical history allocate zero certificate payload. Boundary source-core requests can allocate neighboring ordinary chunks, and allocated capacity can persist after flora removal or while the whole World is suspended."
+  ]
+}
