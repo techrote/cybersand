@@ -1,0 +1,16 @@
+{
+  "schema": "mainline-windows-wrapper-recovery-v1",
+  "expected_parent": "2ab68d05dc56343e650bf4f9cf23e2b520cdcb61",
+  "native_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "origin": {
+    "run_id": 47003623589,
+    "job_id": 143903863796,
+    "attempt": 1,
+    "artifact_id": 15671631897,
+    "artifact_sha256": "9a1203acf6b6d053f4f24799da3c61b1e06d942d5ef372e96076c225b36b542b",
+    "artifact_size": 23207518,
+    "package_sha256": "eba1ca456b302991258c19f0e79e043747a3cc2261fb4b1ed5784eb67a1e3aac",
+    "package_size": 11494475
+  },
+  "intent": "repair-wrapper-and-execute-complete-native-comparison"
+}
