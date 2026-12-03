@@ -1,0 +1,123 @@
+{
+  "archives": {
+    "exact": {
+      "archive_bytes": 102834989,
+      "archive_members": 3910,
+      "archive_sha256": "9a7530583efc6bfa1ce6c0f64eae296283f410cc45fce210a44260eb0aa72bf8",
+      "artifact_id": 15700463409,
+      "artifact_name": "megaflora-performance-001-exact-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "exact/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15700463409",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    },
+    "matched-forest-512": {
+      "archive_bytes": 4626705,
+      "archive_members": 190,
+      "archive_sha256": "0af6d4713270ba6d4406e28927feae34c909d08a43a99b06f58f3c8cbf8e21f0",
+      "artifact_id": 15699933889,
+      "artifact_name": "megaflora-performance-001-matched-botanical-forest-512x512-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "matched-forest-512/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15699933889",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    },
+    "matched-fungal-512": {
+      "archive_bytes": 1177184,
+      "archive_members": 190,
+      "archive_sha256": "b1170182fcc0608efadc66bc11bf052d011c2cc5adff24db0e685953e44ad8c2",
+      "artifact_id": 15698214906,
+      "artifact_name": "megaflora-performance-001-matched-botanical-fungal-512x512-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "matched-fungal-512/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15698214906",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    },
+    "matched-fungal-8192": {
+      "archive_bytes": 9973852,
+      "archive_members": 190,
+      "archive_sha256": "ac799f955e672ca6c02cfef93ce2f7e4ac81e25d394d41a2dc6c72a52c518e32",
+      "artifact_id": 15700376564,
+      "artifact_name": "megaflora-performance-001-matched-botanical-fungal-8192x1024-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "matched-fungal-8192/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15700376564",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    },
+    "matched-monument-512": {
+      "archive_bytes": 3618475,
+      "archive_members": 190,
+      "archive_sha256": "56ebda709a5c025bf37bc664d9036f2b99a35a556f12c2b91c848de18708c365",
+      "artifact_id": 15700915452,
+      "artifact_name": "megaflora-performance-001-matched-botanical-monument-512x512-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "matched-monument-512/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15700915452",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    },
+    "matched-rested-cut": {
+      "archive_bytes": 8408010,
+      "archive_members": 206,
+      "archive_sha256": "b251c08175b517abbd1b783b7e9eb869058af23c151553ac9d2f413efa37306f",
+      "artifact_id": 15701135983,
+      "artifact_name": "megaflora-performance-001-matched-botanical-rested-cut-recovery-2048x1024-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "matched-rested-cut/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15701135983",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    },
+    "msvc": {
+      "archive_bytes": 27321888,
+      "archive_members": 1684,
+      "archive_sha256": "87e2602873d2ec15fad988762f198ffd87f11b352cd8caf66bab406e15835410",
+      "artifact_id": 15700066714,
+      "artifact_name": "megaflora-performance-001-msvc-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "msvc/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15700066714",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    },
+    "native-comparison": {
+      "archive_bytes": 1070969,
+      "archive_members": 4,
+      "archive_sha256": "33548a31a9ebdc2d89a6219fbf36d9cdbbb0730965384fca91390cf79c22ae8f",
+      "artifact_id": 15699869090,
+      "artifact_name": "megaflora-performance-001-native-comparison-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "custody_receipt": "native-comparison/download-receipt.json",
+      "download": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15699869090",
+      "expires_at": "2027-03-03T08:25:30Z",
+      "raw_archive_retention": "Original ZIP retained in execution workspace; actual hosted artifact linked. ZIP bytes are not duplicated here."
+    }
+  },
+  "independent_reviews": {
+    "exact": [
+      "exact/independent-full-review.json",
+      "exact/independent-sanitized-review.json"
+    ],
+    "matched-forest-512": [
+      "matched-forest-512/independent-review.json"
+    ],
+    "matched-fungal-512": [
+      "matched-fungal-512/independent-review.json"
+    ],
+    "matched-fungal-8192": [
+      "matched-fungal-8192/independent-review.json"
+    ],
+    "matched-monument-512": [
+      "matched-monument-512/independent-review.json"
+    ],
+    "matched-rested-cut": [
+      "matched-rested-cut/independent-review.json"
+    ],
+    "msvc": [
+      "msvc/independent-exact-review.json",
+      "msvc/independent-native-qualification.json"
+    ],
+    "native-comparison": [
+      "native-comparison/independent-bundle-review.json"
+    ]
+  },
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "source": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}
