@@ -1,0 +1,861 @@
+{
+  "schema": "mainline-sequence-2-workbench-summary-v1",
+  "scope": {
+    "admission_cases": 96,
+    "combined_sha256": "492ecc0b4ba065091b032cb5fd512f58f8edb42124224f08566a4d81f1b68552",
+    "physical_owner_acceptance": false,
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "processes": 16,
+    "publication": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+    "recording_modes": [
+      "on",
+      "off"
+    ],
+    "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+  },
+  "hosts": [
+    {
+      "case_count": 48,
+      "host": {
+        "MemAvailable_kB": 14901716,
+        "MemTotal_kB": 16078392,
+        "cpu_models": [
+          "Intel(R) Xeon(R) 6975P-C"
+        ],
+        "logical_processors": 4,
+        "machine": "x86_64",
+        "observed_at_utc": "2026-12-03T02:53:56.860948+00:00",
+        "processor": "x86_64",
+        "release": "7.0.0-1018-aws",
+        "scope": "Execution host observation, not owner hardware or graphical performance",
+        "source_sha": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+        "system": "Linux"
+      },
+      "implementation": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "platform": "linux",
+      "process_count": 8,
+      "publication": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+      "scope": "Cumulative-only hosted graphical1280x720 ordinary Workbench. Two reversed recording-order repeats; no predecessor/owner250ms inference. Recorder-off completion sampling is an upper bound; actual recorder gaps require recorder-on. CPU callbacks are not GPU time or display scanout. Whole-process memory/CPU include setup/capture; samples are not aligned to Godot case clocks. Godot static bytes are distinct from RSS/commit and do not measure native allocation. No leak inference."
+    },
+    {
+      "case_count": 48,
+      "host": {
+        "logical_processors": 4,
+        "machine": "AMD64",
+        "observed_at_utc": "2026-12-03T02:54:36.016771+00:00",
+        "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+        "release": "2022Server",
+        "scope": "Execution host observation, not owner hardware or graphical performance",
+        "source_sha": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+        "system": "Windows",
+        "windows": {
+          "caption": "Microsoft Windows Server 2022 Datacenter",
+          "free_physical_memory_kib": 14025500,
+          "processors": [
+            {
+              "Manufacturer": "GenuineIntel",
+              "Name": "Intel(R) Xeon(R) 6973P-C",
+              "NumberOfCores": 2,
+              "NumberOfLogicalProcessors": 4
+            }
+          ],
+          "total_visible_memory_kib": 16771836
+        }
+      },
+      "implementation": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "platform": "windows",
+      "process_count": 8,
+      "publication": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+      "scope": "Cumulative-only hosted graphical1280x720 ordinary Workbench. Two reversed recording-order repeats; no predecessor/owner250ms inference. Recorder-off completion sampling is an upper bound; actual recorder gaps require recorder-on. CPU callbacks are not GPU time or display scanout. Whole-process memory/CPU include setup/capture; samples are not aligned to Godot case clocks. Godot static bytes are distinct from RSS/commit and do not measure native allocation. No leak inference."
+    }
+  ],
+  "case_window_ranges": [
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "off",
+      "metrics": {
+        "owner_admission_observed_usec": {
+          "count": 12,
+          "min": 540009,
+          "max": 615973
+        },
+        "first_coherent_draw_observed_usec": {
+          "count": 12,
+          "min": 539551,
+          "max": 605698
+        },
+        "observed_draw_callback_gaps.maximum_usec": {
+          "count": 12,
+          "min": 54746,
+          "max": 85965
+        },
+        "observed_draw_callback_gaps.p50_usec": {
+          "count": 12,
+          "min": 27848,
+          "max": 68293
+        },
+        "observed_draw_callback_gaps.p95_usec": {
+          "count": 12,
+          "min": 40139,
+          "max": 75735
+        },
+        "post_admission.native_ticks_per_second": {
+          "count": 12,
+          "min": 13.601112887339134,
+          "max": 15.774758715786172
+        },
+        "post_admission.physical_steps_per_second": {
+          "count": 12,
+          "min": 14.75429034783547,
+          "max": 51.829205280219526
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "recording": "on",
+      "metrics": {
+        "owner_admission_observed_usec": {
+          "count": 12,
+          "min": 523522,
+          "max": 649064
+        },
+        "first_coherent_draw_observed_usec": {
+          "count": 12,
+          "min": 518077,
+          "max": 643300
+        },
+        "observed_draw_callback_gaps.maximum_usec": {
+          "count": 12,
+          "min": 52940,
+          "max": 90259
+        },
+        "observed_draw_callback_gaps.p50_usec": {
+          "count": 12,
+          "min": 28964,
+          "max": 69048
+        },
+        "observed_draw_callback_gaps.p95_usec": {
+          "count": 12,
+          "min": 40643,
+          "max": 76083
+        },
+        "post_admission.native_ticks_per_second": {
+          "count": 12,
+          "min": 13.475623380770662,
+          "max": 15.486520090441278
+        },
+        "post_admission.physical_steps_per_second": {
+          "count": 12,
+          "min": 14.686561245714124,
+          "max": 50.60192420977457
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "off",
+      "metrics": {
+        "owner_admission_observed_usec": {
+          "count": 12,
+          "min": 178310,
+          "max": 266453
+        },
+        "first_coherent_draw_observed_usec": {
+          "count": 12,
+          "min": 174072,
+          "max": 266017
+        },
+        "observed_draw_callback_gaps.maximum_usec": {
+          "count": 12,
+          "min": 35689,
+          "max": 68145
+        },
+        "observed_draw_callback_gaps.p50_usec": {
+          "count": 12,
+          "min": 25666,
+          "max": 52785
+        },
+        "observed_draw_callback_gaps.p95_usec": {
+          "count": 12,
+          "min": 27811,
+          "max": 56239
+        },
+        "post_admission.native_ticks_per_second": {
+          "count": 12,
+          "min": 18.035792674698392,
+          "max": 29.437910594154086
+        },
+        "post_admission.physical_steps_per_second": {
+          "count": 12,
+          "min": 29.102060613646675,
+          "max": 58.62917854366416
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "recording": "on",
+      "metrics": {
+        "owner_admission_observed_usec": {
+          "count": 12,
+          "min": 175433,
+          "max": 242045
+        },
+        "first_coherent_draw_observed_usec": {
+          "count": 12,
+          "min": 173077,
+          "max": 237151
+        },
+        "observed_draw_callback_gaps.maximum_usec": {
+          "count": 12,
+          "min": 35251,
+          "max": 61335
+        },
+        "observed_draw_callback_gaps.p50_usec": {
+          "count": 12,
+          "min": 25346,
+          "max": 47526
+        },
+        "observed_draw_callback_gaps.p95_usec": {
+          "count": 12,
+          "min": 28268,
+          "max": 51983
+        },
+        "post_admission.native_ticks_per_second": {
+          "count": 12,
+          "min": 17.902973556029274,
+          "max": 29.409664015595524
+        },
+        "post_admission.physical_steps_per_second": {
+          "count": 12,
+          "min": 30.83760662023011,
+          "max": 58.97585051716664
+        }
+      }
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "off",
+      "metrics": {
+        "owner_admission_observed_usec": {
+          "count": 12,
+          "min": 923741,
+          "max": 1202225
+        },
+        "first_coherent_draw_observed_usec": {
+          "count": 12,
+          "min": 882339,
+          "max": 1119151
+        },
+        "observed_draw_callback_gaps.maximum_usec": {
+          "count": 12,
+          "min": 142645,
+          "max": 283328
+        },
+        "observed_draw_callback_gaps.p50_usec": {
+          "count": 12,
+          "min": 80844,
+          "max": 127875
+        },
+        "observed_draw_callback_gaps.p95_usec": {
+          "count": 12,
+          "min": 106268,
+          "max": 167105
+        },
+        "post_admission.native_ticks_per_second": {
+          "count": 12,
+          "min": 10.704148630671787,
+          "max": 13.32810709982207
+        },
+        "post_admission.physical_steps_per_second": {
+          "count": 12,
+          "min": 18.60872749319431,
+          "max": 31.43869768338716
+        }
+      }
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "recording": "on",
+      "metrics": {
+        "owner_admission_observed_usec": {
+          "count": 12,
+          "min": 909784,
+          "max": 1304838
+        },
+        "first_coherent_draw_observed_usec": {
+          "count": 12,
+          "min": 897237,
+          "max": 1214725
+        },
+        "observed_draw_callback_gaps.maximum_usec": {
+          "count": 12,
+          "min": 145174,
+          "max": 296703
+        },
+        "observed_draw_callback_gaps.p50_usec": {
+          "count": 12,
+          "min": 81591,
+          "max": 127824
+        },
+        "observed_draw_callback_gaps.p95_usec": {
+          "count": 12,
+          "min": 98198,
+          "max": 270735
+        },
+        "post_admission.native_ticks_per_second": {
+          "count": 12,
+          "min": 10.200851678380129,
+          "max": 13.982127865666856
+        },
+        "post_admission.physical_steps_per_second": {
+          "count": 12,
+          "min": 17.310536181493553,
+          "max": 31.271997519890043
+        }
+      }
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "off",
+      "metrics": {
+        "owner_admission_observed_usec": {
+          "count": 12,
+          "min": 370885,
+          "max": 740066
+        },
+        "first_coherent_draw_observed_usec": {
+          "count": 12,
+          "min": 314283,
+          "max": 676537
+        },
+        "observed_draw_callback_gaps.maximum_usec": {
+          "count": 12,
+          "min": 117487,
+          "max": 280481
+        },
+        "observed_draw_callback_gaps.p50_usec": {
+          "count": 12,
+          "min": 77530,
+          "max": 108746
+        },
+        "observed_draw_callback_gaps.p95_usec": {
+          "count": 12,
+          "min": 81341,
+          "max": 162782
+        },
+        "post_admission.native_ticks_per_second": {
+          "count": 12,
+          "min": 14.695347085728981,
+          "max": 21.81612373606729
+        },
+        "post_admission.physical_steps_per_second": {
+          "count": 12,
+          "min": 35.67506209966905,
+          "max": 45.25355905482438
+        }
+      }
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "recording": "on",
+      "metrics": {
+        "owner_admission_observed_usec": {
+          "count": 12,
+          "min": 336054,
+          "max": 664026
+        },
+        "first_coherent_draw_observed_usec": {
+          "count": 12,
+          "min": 300197,
+          "max": 604321
+        },
+        "observed_draw_callback_gaps.maximum_usec": {
+          "count": 12,
+          "min": 115111,
+          "max": 283456
+        },
+        "observed_draw_callback_gaps.p50_usec": {
+          "count": 12,
+          "min": 77371,
+          "max": 111334
+        },
+        "observed_draw_callback_gaps.p95_usec": {
+          "count": 12,
+          "min": 81301,
+          "max": 121368
+        },
+        "post_admission.native_ticks_per_second": {
+          "count": 12,
+          "min": 15.181036783068238,
+          "max": 21.31039441886859
+        },
+        "post_admission.physical_steps_per_second": {
+          "count": 12,
+          "min": 37.17905552111949,
+          "max": 47.372439643486786
+        }
+      }
+    }
+  ],
+  "memory": [
+    {
+      "platform": "linux",
+      "scene": "mixed2048",
+      "processes": 4,
+      "process_memory_maxima_bytes": {
+        "rss_bytes": {
+          "min": 1457197056,
+          "max": 1457803264,
+          "count": 4
+        },
+        "peak_rss_bytes": {
+          "min": 1457197056,
+          "max": 1457803264,
+          "count": 4
+        },
+        "commit_bytes": null,
+        "virtual_bytes": {
+          "min": 4100788224,
+          "max": 4251820032,
+          "count": 4
+        }
+      },
+      "godot_end_state_bytes_range": [
+        160350220,
+        161437900
+      ],
+      "cpu_core_equivalents_range": [
+        2.053571828512863,
+        2.541047114888687
+      ],
+      "process_seconds_range": [
+        37.86347491099997,
+        46.39751524600001
+      ],
+      "whole_draw_max_gap_usec": 898859,
+      "whole_recorded_physical_max_gap_usec": 690158,
+      "recorder_losses": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "platform": "linux",
+      "scene": "wave512",
+      "processes": 4,
+      "process_memory_maxima_bytes": {
+        "rss_bytes": {
+          "min": 1194160128,
+          "max": 1196896256,
+          "count": 4
+        },
+        "peak_rss_bytes": {
+          "min": 1194160128,
+          "max": 1196896256,
+          "count": 4
+        },
+        "commit_bytes": null,
+        "virtual_bytes": {
+          "min": 3765432320,
+          "max": 3851452416,
+          "count": 4
+        }
+      },
+      "godot_end_state_bytes_range": [
+        135556775,
+        136377262
+      ],
+      "cpu_core_equivalents_range": [
+        2.4877295130313932,
+        2.511407296035696
+      ],
+      "process_seconds_range": [
+        34.83588597299996,
+        34.84870419699999
+      ],
+      "whole_draw_max_gap_usec": 843830,
+      "whole_recorded_physical_max_gap_usec": 271897,
+      "recorder_losses": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "mixed2048",
+      "processes": 4,
+      "process_memory_maxima_bytes": {
+        "rss_bytes": {
+          "min": 1001451520,
+          "max": 1012301824,
+          "count": 4
+        },
+        "peak_rss_bytes": {
+          "min": 1008148480,
+          "max": 1014075392,
+          "count": 4
+        },
+        "commit_bytes": {
+          "min": 1043271680,
+          "max": 1055645696,
+          "count": 4
+        },
+        "virtual_bytes": null
+      },
+      "godot_end_state_bytes_range": [
+        164310408,
+        167749375
+      ],
+      "cpu_core_equivalents_range": [
+        1.8119398207426376,
+        1.8473481155752853
+      ],
+      "process_seconds_range": [
+        96.40600000000006,
+        99.17200000000003
+      ],
+      "whole_draw_max_gap_usec": 1175576,
+      "whole_recorded_physical_max_gap_usec": 1348536,
+      "recorder_losses": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "platform": "windows",
+      "scene": "wave512",
+      "processes": 4,
+      "process_memory_maxima_bytes": {
+        "rss_bytes": {
+          "min": 783740928,
+          "max": 796647424,
+          "count": 4
+        },
+        "peak_rss_bytes": {
+          "min": 788017152,
+          "max": 799367168,
+          "count": 4
+        },
+        "commit_bytes": {
+          "min": 806354944,
+          "max": 817745920,
+          "count": 4
+        },
+        "virtual_bytes": null
+      },
+      "godot_end_state_bytes_range": [
+        139731816,
+        141720046
+      ],
+      "cpu_core_equivalents_range": [
+        1.6770567215786438,
+        1.6984910127089716
+      ],
+      "process_seconds_range": [
+        91.07799999999997,
+        95.35900000000004
+      ],
+      "whole_draw_max_gap_usec": 1113036,
+      "whole_recorded_physical_max_gap_usec": 688815,
+      "recorder_losses": [
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  ],
+  "whole_process_cadence": [
+    {
+      "platform": "linux",
+      "recording": "on",
+      "repeat": 1,
+      "scene": "mixed2048",
+      "whole_observer_draw_gaps": {
+        "count": 605,
+        "maximum_usec": 852215,
+        "p50_usec": 37494,
+        "p95_usec": 63093,
+        "p99_usec": 71163
+      },
+      "whole_recording_physical_gaps": {
+        "count": 795,
+        "maximum_usec": 690158,
+        "p50_usec": 26487,
+        "p95_usec": 61592,
+        "p99_usec": 77836
+      }
+    },
+    {
+      "platform": "linux",
+      "recording": "off",
+      "repeat": 1,
+      "scene": "mixed2048",
+      "whole_observer_draw_gaps": {
+        "count": 615,
+        "maximum_usec": 872388,
+        "p50_usec": 35829,
+        "p95_usec": 68530,
+        "p99_usec": 75735
+      },
+      "whole_recording_physical_gaps": null
+    },
+    {
+      "platform": "linux",
+      "recording": "on",
+      "repeat": 1,
+      "scene": "wave512",
+      "whole_observer_draw_gaps": {
+        "count": 685,
+        "maximum_usec": 823639,
+        "p50_usec": 27380,
+        "p95_usec": 47953,
+        "p99_usec": 52537
+      },
+      "whole_recording_physical_gaps": {
+        "count": 942,
+        "maximum_usec": 267550,
+        "p50_usec": 24865,
+        "p95_usec": 45187,
+        "p99_usec": 47227
+      }
+    },
+    {
+      "platform": "linux",
+      "recording": "off",
+      "repeat": 1,
+      "scene": "wave512",
+      "whole_observer_draw_gaps": {
+        "count": 673,
+        "maximum_usec": 817858,
+        "p50_usec": 28073,
+        "p95_usec": 48151,
+        "p99_usec": 54380
+      },
+      "whole_recording_physical_gaps": null
+    },
+    {
+      "platform": "linux",
+      "recording": "off",
+      "repeat": 2,
+      "scene": "mixed2048",
+      "whole_observer_draw_gaps": {
+        "count": 599,
+        "maximum_usec": 898859,
+        "p50_usec": 38532,
+        "p95_usec": 63306,
+        "p99_usec": 77363
+      },
+      "whole_recording_physical_gaps": null
+    },
+    {
+      "platform": "linux",
+      "recording": "on",
+      "repeat": 2,
+      "scene": "mixed2048",
+      "whole_observer_draw_gaps": {
+        "count": 602,
+        "maximum_usec": 843442,
+        "p50_usec": 36902,
+        "p95_usec": 69454,
+        "p99_usec": 76083
+      },
+      "whole_recording_physical_gaps": {
+        "count": 803,
+        "maximum_usec": 634159,
+        "p50_usec": 26185,
+        "p95_usec": 68522,
+        "p99_usec": 74056
+      }
+    },
+    {
+      "platform": "linux",
+      "recording": "off",
+      "repeat": 2,
+      "scene": "wave512",
+      "whole_observer_draw_gaps": {
+        "count": 673,
+        "maximum_usec": 828349,
+        "p50_usec": 27527,
+        "p95_usec": 53162,
+        "p99_usec": 56239
+      },
+      "whole_recording_physical_gaps": null
+    },
+    {
+      "platform": "linux",
+      "recording": "on",
+      "repeat": 2,
+      "scene": "wave512",
+      "whole_observer_draw_gaps": {
+        "count": 689,
+        "maximum_usec": 843830,
+        "p50_usec": 27101,
+        "p95_usec": 48140,
+        "p99_usec": 54225
+      },
+      "whole_recording_physical_gaps": {
+        "count": 938,
+        "maximum_usec": 271897,
+        "p50_usec": 24794,
+        "p95_usec": 45296,
+        "p99_usec": 48321
+      }
+    },
+    {
+      "platform": "windows",
+      "recording": "on",
+      "repeat": 1,
+      "scene": "mixed2048",
+      "whole_observer_draw_gaps": {
+        "count": 310,
+        "maximum_usec": 1114464,
+        "p50_usec": 90038,
+        "p95_usec": 146954,
+        "p99_usec": 288518
+      },
+      "whole_recording_physical_gaps": {
+        "count": 543,
+        "maximum_usec": 1309923,
+        "p50_usec": 33808,
+        "p95_usec": 97324,
+        "p99_usec": 951251
+      }
+    },
+    {
+      "platform": "windows",
+      "recording": "off",
+      "repeat": 1,
+      "scene": "mixed2048",
+      "whole_observer_draw_gaps": {
+        "count": 315,
+        "maximum_usec": 1096833,
+        "p50_usec": 90491,
+        "p95_usec": 144080,
+        "p99_usec": 235871
+      },
+      "whole_recording_physical_gaps": null
+    },
+    {
+      "platform": "windows",
+      "recording": "on",
+      "repeat": 1,
+      "scene": "wave512",
+      "whole_observer_draw_gaps": {
+        "count": 295,
+        "maximum_usec": 1113036,
+        "p50_usec": 79763,
+        "p95_usec": 115111,
+        "p99_usec": 283456
+      },
+      "whole_recording_physical_gaps": {
+        "count": 860,
+        "maximum_usec": 688815,
+        "p50_usec": 12888,
+        "p95_usec": 77324,
+        "p99_usec": 90567
+      }
+    },
+    {
+      "platform": "windows",
+      "recording": "off",
+      "repeat": 1,
+      "scene": "wave512",
+      "whole_observer_draw_gaps": {
+        "count": 296,
+        "maximum_usec": 1109716,
+        "p50_usec": 79959,
+        "p95_usec": 113265,
+        "p99_usec": 280481
+      },
+      "whole_recording_physical_gaps": null
+    },
+    {
+      "platform": "windows",
+      "recording": "off",
+      "repeat": 2,
+      "scene": "mixed2048",
+      "whole_observer_draw_gaps": {
+        "count": 319,
+        "maximum_usec": 1148974,
+        "p50_usec": 92460,
+        "p95_usec": 146237,
+        "p99_usec": 238308
+      },
+      "whole_recording_physical_gaps": null
+    },
+    {
+      "platform": "windows",
+      "recording": "on",
+      "repeat": 2,
+      "scene": "mixed2048",
+      "whole_observer_draw_gaps": {
+        "count": 310,
+        "maximum_usec": 1175576,
+        "p50_usec": 95243,
+        "p95_usec": 145076,
+        "p99_usec": 282897
+      },
+      "whole_recording_physical_gaps": {
+        "count": 505,
+        "maximum_usec": 1348536,
+        "p50_usec": 38275,
+        "p95_usec": 97204,
+        "p99_usec": 930494
+      }
+    },
+    {
+      "platform": "windows",
+      "recording": "off",
+      "repeat": 2,
+      "scene": "wave512",
+      "whole_observer_draw_gaps": {
+        "count": 300,
+        "maximum_usec": 1096397,
+        "p50_usec": 79391,
+        "p95_usec": 113411,
+        "p99_usec": 163620
+      },
+      "whole_recording_physical_gaps": null
+    },
+    {
+      "platform": "windows",
+      "recording": "on",
+      "repeat": 2,
+      "scene": "wave512",
+      "whole_observer_draw_gaps": {
+        "count": 291,
+        "maximum_usec": 1110600,
+        "p50_usec": 79478,
+        "p95_usec": 112447,
+        "p99_usec": 163229
+      },
+      "whole_recording_physical_gaps": {
+        "count": 899,
+        "maximum_usec": 407229,
+        "p50_usec": 12296,
+        "p95_usec": 76789,
+        "p99_usec": 88721
+      }
+    }
+  ]
+}
