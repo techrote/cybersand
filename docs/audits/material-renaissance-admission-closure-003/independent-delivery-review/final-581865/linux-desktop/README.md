@@ -42,6 +42,19 @@ unchanged 1,200-second bound. These graphical observations are distinct from
 native-only benchmark windows, original early-cut maturity and complete-world
 mature-rest qualification.
 
+The original mature/cut application receipt also preserves a positive,
+fixture-specific recolonization observation. The ordinary PAINT cut at tick
+33,026 removed exactly 2,670 botanical cells from its complete 4,608-coordinate
+plane. Independent recomputation of all before/erased/after material arrays
+finds 1,968 previously botanical coordinates occupied by botanical material
+after 677 response steps and the required final 32 idle steps. Total botanical
+tissue nevertheless falls from 130,711 cells before damage to 58,706 afterward.
+The [graphical recovery review](graphical-recovery-review.json) retains these
+counts, the exact original recipe identity and receipt hash. Authored reopening
+returns to 62 seed cells with the recorded 13-cell Sand edit and tick zero.
+This actual graphical result does not substitute for native rested-cut
+zero-regrowth evidence or the failed historical 8,192-tick maturity condition.
+
 The two selected original frames are convenient visual copies; their hashes
 match the full application inventory. Giant Tree Sanctuary shows developed
 trunks, branches and roots at its registered growth window. Megatransect shows
