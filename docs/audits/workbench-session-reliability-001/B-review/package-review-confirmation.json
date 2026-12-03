@@ -1,0 +1,41 @@
+{
+  "scope": "Independent synthetic receipt review only; no archive or Windows execution",
+  "source_inputs": {
+    "tools/ci/run_workbench_sessions.py": "d95f7acc31b65d8d12bca338194493283b402aca96029e21b3e69e03e0faaa96",
+    "tools/ci/verify_workbench_sessions.py": "c23bf6af49afb8affd2470a955770b6430d573ef7bb07647ff6b9ae4f52cc975",
+    "tools/package_workbench_sessions.py": "40df95ec71a6639e9dcb6d94780d536349caec7a7d3e35e9f2f47026a1719340",
+    "tools/ci/verify_workbench_session_launcher.py": "1b3193efa282ff946a2665e8772e750e00d515fa86d416070832c37e1354c0ad"
+  },
+  "existing_unit_tests": {
+    "runner": 29,
+    "reducer": 17,
+    "package": 6,
+    "launcher": 6,
+    "failures": 0
+  },
+  "results": [
+    {
+      "case": "complete-contract",
+      "outcome": "accepted-synthetic-receipt",
+      "godot_invocations": 0
+    },
+    {
+      "case": "preflight-version-command",
+      "outcome": "refused",
+      "error": "Import command or watchdog differs",
+      "godot_invocations": 0
+    },
+    {
+      "case": "missing-project-path",
+      "outcome": "refused",
+      "error": "Process did not execute its registered fixture",
+      "godot_invocations": 0
+    },
+    {
+      "case": "duplicate-script",
+      "outcome": "refused",
+      "error": "Process did not execute its registered fixture",
+      "godot_invocations": 0
+    }
+  ]
+}

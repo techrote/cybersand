@@ -60,12 +60,51 @@ active authoring work owns that feature. Any follow-up should preserve Hide's
 continue policy, use supported window and request interfaces, and exercise a
 local fixture without sending an external provider request.
 
+## Independent delivery apparatus review
+
+The subsequent delivery review exercised synthetic receipts and ordinary benign
+Python process groups on Linux. Compact receipts and the SHA-256 manifest are
+in [B-review](B-review/manifest.json). Original logs remain in the separately
+identified external evidence directory and archive; no raw logs are committed.
+These records establish the following narrower claims; they do not establish
+Windows or shipped-package execution:
+
+- The initial 58-test apparatus suite passed. Independent receipt probes
+  accepted a complete registered context and refused a version-only command
+  substituted for import, a missing project path, and a duplicate script
+  argument. The review records the exact four script hashes it inspected.
+- After the launcher adopted the existing bounded process-owner helper, all
+  61 apparatus tests passed. The existing owner suite separately declared 11
+  cases: eight executed and passed on Linux, and three Windows-only cases were
+  explicitly skipped. Original results and external logs are retained unchanged.
+- The helper's new environment and output parameters apply only to the owned
+  child. Its existing ownership, cleanup and refusal rules remain in place.
+  Launcher qualification rejects retained owned descendants and retirement
+  errors. Existing Windows exact-handle proof limitations remain explicit.
+
+The original hosted attempt subsequently stopped before any Godot execution.
+Its Windows test compared canonical engine identity paths with temporary paths
+using a DOS short-name alias. The isolated test correction
+`f0879ef4238cfc90101fedf35df07969b9d2c8d5` resolves both expected paths, as the
+production identity already does. It preserves selected-engine and companion
+hash checks, missing-companion refusal, and companion-byte mutation sensitivity.
+All 61 apparatus tests passed on Linux after this change. That local result is
+not a Windows pass; the next hosted attempt must validate it there. The original
+log is `/dev/shm/workbench-session-b/windows-path-correction-tests.log`; its hash
+and command are recorded in [windows-path-correction.json](B-review/windows-path-correction.json).
+
+The older launcher source hash in the first receipt predates the later
+process-owner integration. Each receipt retains its own source hashes and scope;
+the earlier runs are not relabelled as tests of the final cumulative source.
+
 ## Remaining scope
 
-The native Engine Lab fixture establishes real start/Pause cancellation and two
-ordinary Workbench sessions with F2, Hide and session-setting restoration. Its
-existing local results do not establish a full uninterrupted ten-second native
-benchmark or graphical VSync behavior. The principal's exact-source cumulative
-campaign and any Windows package execution remain independent qualification
-steps. No historical runtime fault or complete application-shutdown cure is
-claimed by these application corrections.
+The original Specialist B native Engine Lab results establish real start/Pause
+cancellation and two ordinary Workbench sessions with F2, Hide and
+session-setting restoration. Specialist A subsequently extended that fixture
+with an uninterrupted ten-second native benchmark and retained 27 successful
+assertions with natural exit zero; see [native-benchmark-local.json](native-benchmark-local.json).
+Graphical VSync behavior, the principal's exact-source cumulative campaigns and
+Windows package execution remain independent qualification steps. No historical
+runtime fault or complete application-shutdown cure is claimed by these
+application corrections.
