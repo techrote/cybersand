@@ -30,7 +30,8 @@ the window for the intended 1920 × 1080 assessment. The project retains Godot's
 Compatibility renderer. Windows 11, Ryzen 5 5600X and TITAN RTX remain the target
 physical evaluation configuration; hosted software rendering is separate evidence.
 The evaluator uses its own `profile/` and `profile-local/` folders. It starts no
-model request. Keep those folders when returning to the same authored session.
+model request. Keep those folders to retain saved preferences, notebooks and
+authored files between launches.
 
 **Open diagnostics.cmd** opens saved launcher/import logs. **Ctrl+F12** saves the
 retained bounded timing report; normal close also saves it. Frame gaps include
@@ -78,10 +79,12 @@ Use a disposable copy of this evaluator for any deliberate malformed-file check.
 
 ## Save, reopen and ordinary transitions
 
-Use a named disposable Setup for this route. Choose a World, Place it, author a
-small distinctive material pattern and save. Close normally, reopen and load the
-saved Setup; compare native material and the named document. Then exercise Reset
-and Restore deliberately, checking the displayed operation result after each.
+Use a named disposable Setup for this route. Choose a World, Place it, pause and
+author a small distinctive material pattern. Choose **Save start [Ctrl+S]**. Close
+normally, reopen and use **Load start** for that name; compare the authored native
+material and named document. This format stores the authored starting map;
+evolved simulation state is not part of that save. Then exercise Reset and
+Restore deliberately, checking the displayed operation result after each.
 Repeat with a generated map or architectural project if those are your normal
 workflows. Save and Apply remain separate operations.
 
@@ -97,6 +100,8 @@ In a paused New blank World, open **Art batches → Collaborate** and keep **Gui
 Choose **Focus 256 × 256**, allow **Hard Wall (58)** in the Creative brief and choose
 **Apply brief**. Select **Terraced arcology study** from **Offline examples**. Inspect
 its terraces, supports, crown and protected passage in the zero-write preview.
+To retain this geometry before construction, open **Saved proposals…**, enter a
+name and choose **Save displayed proposal**.
 
 Choose **Review remaining plan…**, read the three ordered stages and bounds, then
 explicitly choose **Approve 3 remaining stages**. Each stage still receives a fresh
@@ -105,16 +110,16 @@ expiry, source drift or conflict retires the remainder and retains acknowledged
 work. Inspect **Readback: verified** and the separate stage receipts. Undo and Redo
 remain individual native history steps.
 
-Before construction, **Saved proposals… → Save displayed proposal** can preserve
-the geometry. The notebook holds at most 24 entries and 2 MiB. Reopen an entry with
+The notebook holds at most 24 entries and 2 MiB. Reopen an entry with
 **Reuse with fresh preview**: it must capture the current World, compile and preview
 again without restoring an earlier construction approval or model disclosure.
 Explicit alignment may translate its original footprint to the selected region;
 it does not resize the geometry or expand permitted bounds.
 
 For recovery, cancel a review, reinspect the same retained proposal and review it
-again. Invalid local edits should show a precise refusal while retaining useful
-earlier geometry. Correct and revalidate locally before a fresh preview. Rapid
+again. **Edit / revalidate locally** opens the bounded proposal editor. Invalid
+edits should show a precise refusal while retaining useful earlier geometry.
+Correct the proposal and choose **Revalidate locally** before a fresh preview. Rapid
 provides the same finite-plan option; Structured keeps deliberate individual-stage
 approvals. No route here needs external model inference. The complete
 [Art and Architecture guide](art-architecture-workflow-003-evaluation.md) supplies
