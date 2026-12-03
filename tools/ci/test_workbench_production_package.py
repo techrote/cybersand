@@ -265,6 +265,7 @@ class AssemblyCompositionTests(unittest.TestCase):
                 return subprocess.check_output(["git", "-c", "core.autocrlf=false", "-C", str(source),
                                                 *arguments], stderr=subprocess.PIPE, text=True).strip()
             git("init", "--quiet")
+            git("config", "core.autocrlf", "false")
             git("add", ".")
             git("-c", "user.name=Workbench fixture", "-c", "user.email=fixture@example.invalid",
                 "commit", "--quiet", "-m", "Synthetic package source")
@@ -317,7 +318,11 @@ class AssemblyCompositionTests(unittest.TestCase):
             extracted = area / "Fresh extraction with spaces"; extracted.mkdir()
             with zipfile.ZipFile(bundle) as archive: archive.extractall(extracted)
             installed = extracted / destination.name
-            shutil.rmtree(source)
+            # Removing Git's readonly object files with shutil.rmtree is not
+            # portable to Windows. Retire the original source path; the outer
+            # TemporaryDirectory owns permission-aware fixture cleanup.
+            source.rename(area / "Retired fixture checkout")
+            self.assertFalse(source.exists())
             with patch("subprocess.check_output", side_effect=AssertionError("No source checkout is available")):
                 records = installed_identity.runtime(installed)
                 self.assertEqual(len(records), 2)
