@@ -36,10 +36,22 @@ def launchers(root, source):
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = $PSScriptRoot
+function Get-PackageSha256([string]$Path) {
+    $stream = $null
+    $hasher = $null
+    try {
+        $stream = [IO.File]::OpenRead($Path)
+        $hasher = [System.Security.Cryptography.SHA256]::Create()
+        return ([BitConverter]::ToString($hasher.ComputeHash($stream))).Replace('-', '').ToLowerInvariant()
+    } finally {
+        if ($null -ne $hasher) { $hasher.Dispose() }
+        if ($null -ne $stream) { $stream.Dispose() }
+    }
+}
 try {
     $manifestPath = Join-Path $root 'salva-package.json'
     $seal = (Get-Content -Raw -LiteralPath (Join-Path $root 'salva-package.sha256')).Trim()
-    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $manifestPath).Hash.ToLowerInvariant() -cne $seal) { throw 'Manifest hash mismatch' }
+    if ((Get-PackageSha256 $manifestPath) -cne $seal) { throw 'Manifest hash mismatch' }
     $manifest = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
     if ($manifest.schema -cne 'cybersand-salva-genesis-windows-v1' -or $manifest.source -cne '__SOURCE__') { throw 'Package source/schema mismatch' }
     $entries = @($manifest.files_sha256.PSObject.Properties)
@@ -49,7 +61,7 @@ try {
         $path = [IO.Path]::GetFullPath((Join-Path $root $entry.Name))
         if (-not $path.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { throw 'Invalid inventory path' }
         if ($entry.Value -cnotmatch '^[0-9a-f]{64}$') { throw 'Invalid inventory digest' }
-        if ((Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash.ToLowerInvariant() -cne $entry.Value) { throw ('Payload mismatch: ' + $entry.Name) }
+        if ((Get-PackageSha256 $path) -cne $entry.Value) { throw ('Payload mismatch: ' + $entry.Name) }
     }
     $engine = Join-Path $root '__ENGINE__'
     $project = Join-Path $root 'godot'
