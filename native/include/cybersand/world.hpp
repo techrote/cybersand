@@ -110,6 +110,15 @@ struct WorldConfig {
     // WAVE-MT-001 wave_flow_v1 (experimental): opt-in bulk strip-parallel Water
     // law. Disabled leaves every Current kernel, hash and format unchanged.
     WaveFlowConfig wave_flow{};
+    // PF renaissance B1 "bulk pressure" (experimental, opt-in, NOT a
+    // PressureFlow-exact mode): the wave_flow_v1 strip-parallel engine moves
+    // Water while PressureFlow's gas topology keeps trapped air pockets and
+    // their gauges. A pocket's gauge is added to the head of the Water stack
+    // directly below it, so sealed air pushes Water back and suction pulls it
+    // up. Requires wave_flow.enabled and a gas-enabled PressureFlow Water
+    // policy; PressureFlow heads, certificates and the per-cell PF kernel do
+    // not run. Gas cadence/atmosphere options apply. Hash domain, not saved.
+    bool bulk_pressure_pockets = false;
 };
 
 struct WorkerPoolDiagnostics {

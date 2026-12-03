@@ -17,6 +17,7 @@
 //   w=W h=H (synthetic extent) csv=PATH (per-tick rows) fine=0|1 ballistic=0|1
 #include "cybersand/world.hpp"
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -59,6 +60,7 @@ struct Scene {
     std::vector<std::array<int, 5>> rects;
     std::vector<std::pair<int, int>> actors;
     std::pair<int, int> edit{-1, -1};
+    std::array<int, 4> probe{0, 0, 0, 0};  // region whose Water quantity is reported
 };
 
 Scene load_canvas(const std::string& path) {
@@ -138,6 +140,18 @@ Scene synthetic(const std::string& name, int w, int h) {
                 box(s, x0 + rw / 2 - 2, y0 + 4, x0 + rw / 2 + 2, y0 + rh - 4 - fill - 8, W);
             }
         s.edit = {16 + 96 / 2, 64 + 2};
+    } else if (name == "bell") {
+        // Diving bell: an inverted container whose trapped air is pushed on by
+        // a deep pool. With air-pocket pressure the inside level stays well
+        // below the outside surface; without it, Water fills the bell.
+        box(s, 4, h / 4, w - 4, h - 8, Wt);
+        const int x0 = w / 2 - w / 8, x1 = w / 2 + w / 8, top = h / 3, mouth = h * 3 / 4;
+        box(s, x0, top, x1, top + 4, W);
+        box(s, x0, top, x0 + 4, mouth, W);
+        box(s, x1 - 4, top, x1, mouth, W);
+        box(s, x0 + 4, top + 4, x1 - 4, mouth - 8, 0);
+        s.probe = {x0 + 4, top + 4, x1 - x0 - 8, mouth - top - 4};
+        s.edit = {w / 2, top + 2};
     } else {
         throw std::runtime_error("unknown scene " + name);
     }
@@ -176,14 +190,18 @@ WorldConfig make_config(const Args& a, int w, int h) {
     if (a.kv.count("budget")) cfg.pressure_optimization.head_repair_cell_budget = static_cast<std::uint64_t>(std::stoull(a.get("budget", "0")));
     cfg.pressure_gas_compartment_capacity = static_cast<std::uint16_t>(a.num("c2048", 0) != 0 ? 2048 : 1024);
     const auto variant = a.get("variant", "2");
-    if (variant != "fm") {
+    if (variant == "wave") cfg.wave_flow.enabled = true;  // contextual bulk-law reference
+#ifndef PF_RENAISSANCE_BASELINE
+    if (variant == "bulk") { cfg.wave_flow.enabled = true; cfg.bulk_pressure_pockets = true; }
+#endif
+    if (variant != "fm" && variant != "wave") {
         auto request = LiquidSolverPolicy::default_request();
         request[21] = 3;
-        request[22] = std::stoi(variant);
+        request[22] = variant == "bulk" ? 2 : std::stoi(variant);
         const auto family_count_at = request.size() - 2U;
         request[family_count_at] = 1;
         request.insert(request.begin() + static_cast<std::ptrdiff_t>(family_count_at) + 1,
-                       {3, 1, 2, a.num("gas", 0) != 0 ? 1 : 0, 32});
+                       {3, 1, 2, (a.num("gas", 0) != 0 || variant == "bulk") ? 1 : 0, 32});
         const auto decoded = LiquidSolverPolicy::decode(std::span<const std::int32_t>(request));
         require(decoded.accepted(), "pressure policy refused");
         cfg.liquid_solver_policy = *decoded.policy;
@@ -313,6 +331,11 @@ int main(int argc, char** argv) {
                     const auto g = world.gas_ledger();
                     require(g.amount_live + g.vented + g.collapsed == g.created + g.absorbed, "gas ledger did not close");
                 }
+                const auto q = world.quantity_ledger();
+                std::uint64_t produced = q.baseline_water, consumed = 0;
+                for (const auto& flow : q.kinds) { produced += flow.produced; consumed += flow.consumed; }
+                require(produced >= consumed && q.water_visible + q.water_overfill + q.water_ballistic == produced - consumed,
+                        "Water quantity ledger did not close at tick " + std::to_string(t));
                 if (verify > 0) std::cerr << "CHECK tick=" << t << " hash=" << hex(h) << '\n';
             }
         }
@@ -333,6 +356,13 @@ int main(int argc, char** argv) {
                   << " tps=" << (measured_wall > 0 ? static_cast<double>(samples.size()) / (measured_wall / 1e9) : 0)
                   << " wall_s=" << wall << " stream=" << hex(stream.v)
                   << " final_hash=" << hex(world.physical_state_hash()) << '\n';
+        if (scene.probe[2] > 0) {
+            // Mean fill of the probe region in full-cell units (maximum per cell).
+            const auto quantity = world.water_quantity(RectI64{scene.probe[0], scene.probe[1], scene.probe[2], scene.probe[3]});
+            const auto maximum = static_cast<double>(cfg.water_experiment_policy.maximum());
+            std::cout << "PROBE water_cells=" << static_cast<double>(quantity) / maximum
+                      << " capacity_cells=" << scene.probe[2] * scene.probe[3] << '\n';
+        }
         if (world.pressure_flow_enabled()) {
             const auto snap = world.pressure_optimization_snapshot();
             const auto& c = snap.counters;

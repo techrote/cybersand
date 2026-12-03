@@ -407,6 +407,20 @@ void World::prepare_pressure_tick() {
     const bool gas_cadence_tick = config_.pressure_gas_cadence <= 1U ||
         tick_index_ % config_.pressure_gas_cadence == 0U;
     const bool gas_deferred_dirty = !gas_cadence_tick && cache != nullptr && cache->gas_dirty;
+    if (config_.bulk_pressure_pockets) {
+        // B1: Wave moves Water. Only the (uncached) gas topology runs: the
+        // derived gas cache relies on producer dirty queues Wave does not fill.
+        if (gas_cadence_tick && (state.bulk_gas_dirty || !state.gas_fixed_point)) {
+            state.bulk_gas_dirty = false;
+            resolve_gas_topology(false);
+            ++state.optimization.gas_reference_passes;
+        } else ++state.optimization.gas_reuses;
+        const auto end = Clock::now();
+        const auto spent = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count());
+        state.optimization.gas_nanoseconds += spent;
+        state.optimization.preparation_nanoseconds += spent;
+        return;
+    }
     if (state.parameters.gas_enabled) {
         if (gas_cadence_tick && (cache == nullptr || !cache->complete || cache->gas_dirty)) {
             resolve_gas_topology();
@@ -2310,6 +2324,7 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
         if (config_.pressure_gas_atmosphere_cells != PressureFlowParameters::kCompartmentVolumeLimit &&
             pressure_->parameters.gas_enabled)
             hash_integer(hash, std::uint64_t{0x6761732d61746d6fULL} ^ config_.pressure_gas_atmosphere_cells);
+        if (config_.bulk_pressure_pockets) hash_integer(hash, std::uint64_t{0x62756c6b2d706f63ULL});
         if (config_.pressure_gas_atmosphere_recheck >= 2U && pressure_->parameters.gas_enabled)
             hash_integer(hash, std::uint64_t{0x6761732d72636b00ULL} ^ config_.pressure_gas_atmosphere_recheck);
     }

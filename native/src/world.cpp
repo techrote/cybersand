@@ -684,6 +684,10 @@ World::World(WorldConfig config)
         throw std::invalid_argument("pressure gas atmosphere threshold outside 256..16384 cells");
     if (config_.pressure_gas_atmosphere_recheck > 64U)
         throw std::invalid_argument("pressure gas atmosphere recheck outside 0..64 passes");
+    if (config_.bulk_pressure_pockets &&
+        (!config_.wave_flow.enabled || !pressure_requested ||
+         !pressure_parameters_from(config_.liquid_solver_policy).gas_enabled))
+        throw std::invalid_argument("bulk pressure pockets require wave_flow and gas-enabled PressureFlow Water");
     for (const auto& item : config_.liquid_solver_policy.assignments()) {
         if (item.family != LiquidSolverFamily::InertialCellularV1) continue;
         inertial_materials_[item.material] = true;

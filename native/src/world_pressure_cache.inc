@@ -244,6 +244,7 @@ void World::invalidate_pressure_certificates(ChunkCoord coord, std::int32_t min_
 
 void World::invalidate_pressure_input(ChunkCoord coord, std::int32_t min_x, std::int32_t min_y,
                                       std::int32_t max_x, std::int32_t max_y, bool gas) {
+    if (pressure_ != nullptr && gas) pressure_->bulk_gas_dirty = true;
     if (pressure_ == nullptr || pressure_->cache == nullptr) return;
     auto& cache = *pressure_->cache;
     ++pressure_->optimization.invalidation_rects;

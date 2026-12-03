@@ -287,7 +287,12 @@ void World::validate_wave_flow_config() const {
     if (config_.water_experiment_policy.mass_bits() != 8U)
         throw std::invalid_argument("wave_flow requires 8-bit fractional Water mass");
     const auto water = config_.liquid_solver_policy.assignment(static_cast<std::uint16_t>(Material::Water));
-    if (!water || water->family != LiquidSolverFamily::FreeMassV1)
+    // Bulk pressure (B1) keeps the same fractional cell carrier under the
+    // PressureFlow family so its gas topology owns air pockets; the per-cell
+    // PressureFlow kernel never runs beside wave_flow.
+    const bool bulk_carrier = config_.bulk_pressure_pockets && water &&
+                              water->family == LiquidSolverFamily::PressureFlowV1;
+    if (!water || (water->family != LiquidSolverFamily::FreeMassV1 && !bulk_carrier))
         throw std::invalid_argument("wave_flow requires Water assigned to freemass_v1 (the fractional carrier)");
     if (config_.chunk_size < 2 || config_.chunk_size % 2 != 0)
         throw std::invalid_argument("wave_flow requires an even chunk size");
@@ -707,6 +712,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         std::int64_t carried = 0;
         std::int32_t index = 0;
         bool confined = false;
+        const bool bulk_pockets = config_.bulk_pressure_pockets && pressure_ != nullptr;
         bool oil_above_group = false;
         if (above != nullptr && above->wave->included(lx, size - 1)) {
             const auto bottom = static_cast<std::size_t>(size - 1) * static_cast<std::size_t>(size) +
@@ -753,6 +759,26 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 carried = 0; index = 0; confined = false; ceiling = false;
                 continue;
             }
+            // Bulk pressure (B1): the gauge of an air pocket directly above a
+            // stack top presses on (or, as suction, lifts) the whole stack.
+            std::int64_t pocket = 0;
+            if (bulk_pockets && index == 0) {
+                const Chunk* holder = nullptr;
+                std::size_t cell_at = 0;
+                if (r > 0) {
+                    if (mass[r - 1] == 0) {
+                        holder = entries[(r - 1) / size].chunk;
+                        cell_at = static_cast<std::size_t>((r - 1) % size) * static_cast<std::size_t>(size) +
+                                  static_cast<std::size_t>(lx);
+                    }
+                } else if (above != nullptr) {
+                    holder = above;
+                    cell_at = static_cast<std::size_t>(size - 1) * static_cast<std::size_t>(size) + static_cast<std::size_t>(lx);
+                }
+                if (holder != nullptr && holder->pressure != nullptr &&
+                    holder->cells[cell_at].material_value() == Material::Empty)
+                    pocket = pressure_->gauge_of_label(holder->pressure->cells[cell_at].gas);
+            }
             if (index == 0) {
                 const bool under_oil = r == 0 ? oil_above_group : flags[r - 1] == WaveChunk::kOilLid;
                 confined = !under_oil && (value > maximum || (value == maximum && ceiling));
@@ -766,6 +792,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             }
             carried = std::min<std::int64_t>(P::kMaximumHead,
                 static_cast<std::int64_t>(value) + (value >= maximum ? carried : 0));
+            if (pocket != 0) carried = std::clamp<std::int64_t>(carried + pocket, 0, P::kMaximumHead);
             weight[r] = static_cast<std::int32_t>(carried);
             flags[r] = static_cast<std::uint8_t>(
                 WaveChunk::kWet | (value >= maximum ? WaveChunk::kFull : 0U) |
@@ -925,6 +952,11 @@ void World::wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, s
     if (after == 0) {
         cell = Chunk::Cell::for_material(Material::Empty);
         cell.set_epoch(update_epoch_);
+        // Bulk pressure (B1): a cell Water left is vacuum, as in PressureFlow.
+        if (config_.bulk_pressure_pockets && chunk.pressure != nullptr) {
+            chunk.pressure->cells[at] = {};
+            chunk.pressure->cells[at].gas = kVacuumLabel;
+        }
         // The retained flux of this face is left alone here: the apply pass of
         // the neighbouring strip may still be reading it.
         --half.non_empty_delta;
@@ -943,6 +975,7 @@ void World::wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, s
         cell = Chunk::Cell::for_material(Material::Water);
         cell.set_state_b(0);
         cell.set_epoch(update_epoch_);
+        if (config_.bulk_pressure_pockets && chunk.pressure != nullptr) chunk.pressure->cells[at] = {};
         ++half.non_empty_delta;
         ++half.transitions;
     }
@@ -1629,6 +1662,7 @@ void World::advance_wave_flow(TickStats& stats) {
             loaded_oil = loaded_oil || half.oil_last >= 0;
             invalid += half.invalid;
             transitions += half.transitions;
+            if (half.transitions != 0U && pressure_ != nullptr) pressure_->bulk_gas_dirty = true;
             pending_flux = pending_flux || half.pending_flux;
             stats.moved_cells += half.changed;
             if (half.max_x >= half.min_x) { bounds.touch(half.min_x, half.min_y); bounds.touch(half.max_x, half.max_y); }
