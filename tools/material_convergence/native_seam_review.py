@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only independent authentication of the complete original Wave/epoch artifact."""
+"""Read-only Wave/epoch evidence replay with one authenticated source-file reconstruction."""
 from __future__ import annotations
 import base64, datetime, gzip, hashlib, io, json, math, os, re, stat, tarfile, traceback
 import urllib.error, urllib.request, zipfile
