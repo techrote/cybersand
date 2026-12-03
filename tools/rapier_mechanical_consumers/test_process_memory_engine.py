@@ -82,49 +82,105 @@ class WindowsEngineIdentityTests(unittest.TestCase):
         target = engine.official_target(console, root / 'third_party/workbench-godot.lock.json')
         script = """extends SceneTree
 var started: int = Time.get_ticks_msec()
+var config: Dictionary = {}
 func _initialize() -> void:
-    var receipt := FileAccess.open(OS.get_environment("CYBERSAND_MEMORY_TEST_RECEIPT"), FileAccess.WRITE)
+    for argument: String in OS.get_cmdline_user_args():
+        if argument.begins_with("--config="):
+            var decoded: Variant = JSON.parse_string(FileAccess.get_file_as_string(argument.trim_prefix("--config=")))
+            if decoded is Dictionary: config = decoded
+    if not config.has_all(["receipt", "finish"]):
+        push_error("Missing memory fixture command-line configuration")
+        quit(2)
+        return
+    var receipt := FileAccess.open(str(config.receipt), FileAccess.WRITE)
+    if receipt == null:
+        push_error("Memory identity receipt could not open: " + str(FileAccess.get_open_error()))
+        quit(2)
+        return
     receipt.store_string(JSON.stringify({"pid":OS.get_process_id(), "executable":OS.get_executable_path()}))
     receipt.close()
 func _process(_delta: float) -> bool:
-    if FileAccess.file_exists(OS.get_environment("CYBERSAND_MEMORY_TEST_FINISH")) or Time.get_ticks_msec() - started > 10000:
+    if not config.is_empty() and (FileAccess.file_exists(str(config.finish)) or Time.get_ticks_msec() - started > 45000):
         quit(0)
     return false
 """
-        with tempfile.TemporaryDirectory() as temporary:
-            directory = Path(temporary)
-            receipt, finish = directory / 'engine.json', directory / 'finish'
-            (directory / 'project.godot').write_text('config_version=5\n')
-            (directory / 'memory.gd').write_text(script)
-            env = dict(os.environ, CYBERSAND_MEMORY_TEST_RECEIPT=str(receipt), CYBERSAND_MEMORY_TEST_FINISH=str(finish))
-            command = [str(console), '--headless', '--audio-driver', 'Dummy', '--path', str(directory), '--script', 'res://memory.gd']
-            with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=directory, env=env) as process:
+        # Keep the complete Windows fixture, child output and identity record in
+        # the existing uploaded campaign evidence. A failed assertion must not
+        # discard the diagnostic that explains a missing readiness receipt.
+        evidence = root / 'build/rapier-production-app/process-memory-tests'
+        evidence.mkdir(parents=True, exist_ok=True)
+        directory = Path(tempfile.mkdtemp(prefix='official-wrapper-', dir=evidence))
+        receipt, finish = directory / 'engine.json', directory / 'finish'
+        config_path = directory / 'config.json'
+        (directory / 'project.godot').write_text('config_version=5\n')
+        (directory / 'memory.gd').write_text(script)
+        config_path.write_text(json.dumps({'receipt': receipt.as_posix(), 'finish': finish.as_posix()}))
+        command = [str(console), '--headless', '--audio-driver', 'Dummy', '--path', str(directory),
+                   '--script', 'res://memory.gd', '--', '--config=' + config_path.as_posix()]
+        started = time.monotonic()
+        sample, proof, timed_out = {}, {}, False
+        wrong_sample, wrong_proof, wrapper_control_live = None, {}, False
+        with (directory / 'stdout.txt').open('wb') as out, (directory / 'stderr.txt').open('wb') as err:
+            with subprocess.Popen(command, stdout=out, stderr=err, cwd=directory) as process:
                 sampler = engine.EngineSampler(process.pid, target, receipt)
-                sample = {}
                 try:
-                    deadline = time.monotonic() + 10
+                    # This is a bounded cold-start handshake, outside every
+                    # physics measurement. Identity and memory predicates stay exact.
+                    deadline = time.monotonic() + 30
                     while process.poll() is None and time.monotonic() < deadline:
                         sample = sampler.sample()
-                        if sample:
+                        if sample or sampler.refused:
                             break
                         time.sleep(.02)
-                    self.assertTrue(sample, sampler.proof)
-                    self.assertTrue(sampler.proof['authenticated'])
-                    self.assertNotEqual(sampler.proof['engine_pid'], process.pid)
-                    self.assertEqual(sampler.proof['engine_executable_sha256'], target['sha256'])
-                    self.assertGreater(sample['peak_working_set_bytes'], 0)
-                    # Supplying the real wrapper PID cannot become an engine sample.
+                    # Exercise the wrapper refusal while the actual pair is live,
+                    # then assert only after all child diagnostics are retained.
+                    wrapper_control_live = process.poll() is None
                     wrong_receipt = directory / 'wrong.json'
                     wrong_receipt.write_text(json.dumps({'pid': process.pid, 'executable': target['path']}))
                     wrong = engine.EngineSampler(process.pid, target, wrong_receipt)
-                    self.assertEqual(wrong.sample(), {})
-                    wrong.close()
-                    print('WINDOWS_ENGINE_MEMORY_ACTUAL ' + json.dumps({'proof': sampler.proof, 'memory': sample}))
+                    try:
+                        wrong_sample = wrong.sample()
+                        wrong_proof = dict(wrong.proof)
+                    finally:
+                        wrong.close()
                 finally:
+                    proof = dict(sampler.proof)
                     sampler.close()
                     finish.write_text('complete')
-                    stdout, stderr = process.communicate(timeout=15)
-                self.assertEqual(process.returncode, 0, stdout + stderr)
-                self.assertNotIn('SCRIPT ERROR:', stdout + stderr)
+                    try:
+                        process.wait(timeout=15)
+                    except subprocess.TimeoutExpired:
+                        timed_out = True
+                        process.kill()  # Pinned wrapper closes its child-process job.
+                        process.wait(timeout=10)
+                    record = {'command': command, 'launcher_pid': process.pid,
+                        'returncode': process.returncode, 'timed_out': timed_out,
+                        'natural_completion': process.returncode == 0 and not timed_out,
+                        'elapsed_seconds': time.monotonic() - started,
+                        'handshake_limit_seconds': 30, 'memory': sample, 'proof': proof,
+                        'identity_receipt_observed': receipt.is_file(),
+                        'wrapper_control_live': wrapper_control_live,
+                        'wrapper_control_memory': wrong_sample, 'wrapper_control_proof': wrong_proof,
+                        'fixture_sha256': engine.digest(directory / 'memory.gd')}
+                    (directory / 'process.json').write_text(json.dumps(record, indent=2) + '\n')
+        stdout = (directory / 'stdout.txt').read_text(errors='replace')
+        stderr = (directory / 'stderr.txt').read_text(errors='replace')
+        diagnostic = json.dumps(record) + '\n' + stdout + stderr
+        self.assertTrue(record['natural_completion'], diagnostic)
+        self.assertNotIn('SCRIPT ERROR:', stdout + stderr, diagnostic)
+        self.assertNotIn('ERROR:', stdout + stderr, diagnostic)
+        self.assertTrue(sample, diagnostic)
+        self.assertTrue(proof['authenticated'], diagnostic)
+        self.assertNotEqual(proof['engine_pid'], record['launcher_pid'])
+        self.assertEqual(proof['engine_executable_sha256'], target['sha256'])
+        self.assertGreater(sample['peak_working_set_bytes'], 0)
+        identity = json.loads(receipt.read_text())
+        self.assertEqual(identity['pid'], proof['engine_pid'])
+        self.assertEqual(engine.canonical(identity['executable']), target['path'])
+        self.assertTrue(wrapper_control_live, diagnostic)
+        self.assertEqual(wrong_sample, {})
+        self.assertFalse(wrong_proof['authenticated'])
+        print('WINDOWS_ENGINE_MEMORY_ACTUAL ' + json.dumps({'proof': proof, 'memory': sample,
+            'natural_completion': True, 'evidence': str(directory)}))
 
 if __name__=='__main__':unittest.main()
