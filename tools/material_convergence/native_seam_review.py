@@ -132,7 +132,11 @@ def main():
             require(name in members,"Missing original member: "+name)
             return zipped.read(name)
         inventory=json.loads(read("payload-inventory.json"))
-        require(set(members)==set(inventory)|{"payload-inventory.json"},"Complete original inventory differs")
+        difference={"missing":sorted(set(inventory)-set(members)),
+        "unlisted":sorted(set(members)-set(inventory)-{"payload-inventory.json"})}
+        REPORT["original_inventory_difference"]=difference
+        require(not difference["missing"] and not difference["unlisted"],
+        "Complete original inventory differs: "+json.dumps(difference,sort_keys=True))
         logical=0
         for name,row in inventory.items():
             with zipped.open(name) as stream: digest=hashlib.file_digest(stream,"sha256").hexdigest()
