@@ -1,0 +1,976 @@
+{
+  "amd_models_observed": [],
+  "binary_identity_across_producers": {
+    "legacy": {
+      "identical": true,
+      "sha256_by_replica": {
+        "1": "2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404",
+        "2": "2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404",
+        "3": "2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404"
+      }
+    },
+    "miss_outlined": {
+      "identical": true,
+      "sha256_by_replica": {
+        "1": "8a484190b4d346b7830c0138848bb19315171495443dec3d64cb65fb8de22d9f",
+        "2": "8a484190b4d346b7830c0138848bb19315171495443dec3d64cb65fb8de22d9f",
+        "3": "8a484190b4d346b7830c0138848bb19315171495443dec3d64cb65fb8de22d9f"
+      }
+    },
+    "outlined": {
+      "identical": true,
+      "sha256_by_replica": {
+        "1": "a975a638e2ace9286f79d91c399680277d92b4a52b4a091394366a6f48b17d2a",
+        "2": "a975a638e2ace9286f79d91c399680277d92b4a52b4a091394366a6f48b17d2a",
+        "3": "a975a638e2ace9286f79d91c399680277d92b4a52b4a091394366a6f48b17d2a"
+      }
+    },
+    "selected": {
+      "identical": true,
+      "sha256_by_replica": {
+        "1": "f08445866d069a82b159a0768279da5d0db7bec42344f9e8490c3153bc20dd38",
+        "2": "f08445866d069a82b159a0768279da5d0db7bec42344f9e8490c3153bc20dd38",
+        "3": "f08445866d069a82b159a0768279da5d0db7bec42344f9e8490c3153bc20dd38"
+      }
+    }
+  },
+  "disposition": "EXPERIMENT_ONLY_NOT_ADMISSION_QUALIFICATION",
+  "native_tick_intervals": 24576,
+  "new_native_execution_performed": false,
+  "observer_source": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+  "original_rows": 192,
+  "original_run_attempt": 1,
+  "original_run_id": 47016308236,
+  "physical_owner_acceptance": false,
+  "replicas": [
+    {
+      "actual_worker_count": 4,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_native_intervals_revalidated": true,
+      "binary_identity": {
+        "legacy": {
+          "bytes": 888840,
+          "path": "evidence/build/legacy/material-probe",
+          "sha256": "2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404"
+        },
+        "miss_outlined": {
+          "bytes": 997856,
+          "path": "evidence/build/miss_outlined/material-probe",
+          "sha256": "8a484190b4d346b7830c0138848bb19315171495443dec3d64cb65fb8de22d9f"
+        },
+        "outlined": {
+          "bytes": 997856,
+          "path": "evidence/build/outlined/material-probe",
+          "sha256": "a975a638e2ace9286f79d91c399680277d92b4a52b4a091394366a6f48b17d2a"
+        },
+        "selected": {
+          "bytes": 997720,
+          "path": "evidence/build/selected/material-probe",
+          "sha256": "f08445866d069a82b159a0768279da5d0db7bec42344f9e8490c3153bc20dd38"
+        }
+      },
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "compiler_version": "13.3.0",
+      "cpu_models": [
+        "Intel(R) Xeon(R) 6975P-C"
+      ],
+      "native_tick_intervals": 8192,
+      "new_native_execution_performed": false,
+      "original_artifact": {
+        "bytes": 4096895,
+        "full_original_zip_rehashed": true,
+        "id": 15677497622,
+        "payload_files": 609,
+        "sha256": "2f50a53836a9542297405c9868b295bc9f20e2bc938a3bb67a257884f8509edb"
+      },
+      "original_reduction": {
+        "all_original_samples_retained": true,
+        "comparisons": [
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 5.786451,
+              "median_tick_ms": 4.158383,
+              "p95_tick_ms": 4.4430595,
+              "p99_repeat_ms": [
+                4.492092,
+                4.687062,
+                4.605765,
+                4.682728,
+                4.556258,
+                4.722993,
+                4.689094,
+                4.609684
+              ],
+              "p99_tick_ms": 4.646205999999999,
+              "ticks_per_second": 240.94239554450002
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "selected",
+            "scene": "active_liquids",
+            "side": 512,
+            "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+            "versus_legacy": {
+              "p95_ratio": 1.038064422448012,
+              "p99_ratio": 1.046223533559014,
+              "throughput_ratio": 0.9640799934959798
+            },
+            "versus_selected": {
+              "p95_ratio": 1.0,
+              "p99_ratio": 1.0,
+              "throughput_ratio": 1.0
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 5.418204,
+              "median_tick_ms": 4.0946195,
+              "p95_tick_ms": 4.3103465,
+              "p99_repeat_ms": [
+                4.425299,
+                4.507035,
+                4.669697,
+                4.704566,
+                4.700347,
+                4.218487,
+                4.491794,
+                4.31731
+              ],
+              "p99_tick_ms": 4.4994145,
+              "ticks_per_second": 244.8027674935
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "outlined",
+            "scene": "active_liquids",
+            "side": 512,
+            "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5",
+            "versus_legacy": {
+              "p95_ratio": 1.007057715538878,
+              "p99_ratio": 1.0131693121520366,
+              "throughput_ratio": 0.9795264546929534
+            },
+            "versus_selected": {
+              "p95_ratio": 0.9701302672178933,
+              "p99_ratio": 0.968406157626244,
+              "throughput_ratio": 1.016021970480853
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 5.272327,
+              "median_tick_ms": 4.1003345,
+              "p95_tick_ms": 4.312905000000001,
+              "p99_repeat_ms": [
+                4.465671,
+                4.544391,
+                4.524023,
+                4.558381,
+                4.781899,
+                4.359394,
+                4.436613,
+                4.56169
+              ],
+              "p99_tick_ms": 4.534207,
+              "ticks_per_second": 243.901629937
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "miss_outlined",
+            "scene": "active_liquids",
+            "side": 512,
+            "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+            "versus_legacy": {
+              "p95_ratio": 1.007655476569275,
+              "p99_ratio": 1.021003818906871,
+              "throughput_ratio": 0.9759207435118796
+            },
+            "versus_selected": {
+              "p95_ratio": 0.9707061091574399,
+              "p99_ratio": 0.9758945255548293,
+              "throughput_ratio": 1.01228191653782
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 20.782801,
+              "median_tick_ms": 15.5973945,
+              "p95_tick_ms": 16.475788,
+              "p99_repeat_ms": [
+                17.554428,
+                20.781886,
+                16.86393,
+                17.973113,
+                16.850841,
+                17.395373,
+                16.348993,
+                16.908217
+              ],
+              "p99_tick_ms": 17.151795,
+              "ticks_per_second": 63.75547812255
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "selected",
+            "scene": "active_liquids",
+            "side": 1024,
+            "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+            "versus_legacy": {
+              "p95_ratio": 1.0210665547998958,
+              "p99_ratio": 1.0337142719213916,
+              "throughput_ratio": 0.9803444107993592
+            },
+            "versus_selected": {
+              "p95_ratio": 1.0,
+              "p99_ratio": 1.0,
+              "throughput_ratio": 1.0
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 19.124738,
+              "median_tick_ms": 15.444465999999998,
+              "p95_tick_ms": 16.4919555,
+              "p99_repeat_ms": [
+                16.390932,
+                16.831278,
+                17.045071,
+                16.742129,
+                16.705696,
+                16.873331,
+                18.304695,
+                17.200602
+              ],
+              "p99_tick_ms": 16.852304500000002,
+              "ticks_per_second": 64.0567383227
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "outlined",
+            "scene": "active_liquids",
+            "side": 1024,
+            "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5",
+            "versus_legacy": {
+              "p95_ratio": 1.0220685155877336,
+              "p99_ratio": 1.0156644057613267,
+              "throughput_ratio": 0.9849767774933341
+            },
+            "versus_selected": {
+              "p95_ratio": 1.000981288421531,
+              "p99_ratio": 0.9825388246536297,
+              "throughput_ratio": 1.0047252441518972
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 18.532536,
+              "median_tick_ms": 15.361849,
+              "p95_tick_ms": 16.346548499999997,
+              "p99_repeat_ms": [
+                17.331928,
+                16.30967,
+                17.601936,
+                16.604456,
+                17.468571,
+                16.407957,
+                16.425079,
+                16.964534
+              ],
+              "p99_tick_ms": 16.784495,
+              "ticks_per_second": 64.4857188014
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "miss_outlined",
+            "scene": "active_liquids",
+            "side": 1024,
+            "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+            "versus_legacy": {
+              "p95_ratio": 1.013057096860217,
+              "p99_ratio": 1.011577623711876,
+              "throughput_ratio": 0.9915730516805844
+            },
+            "versus_selected": {
+              "p95_ratio": 0.9921557924877399,
+              "p99_ratio": 0.978585331739331,
+              "throughput_ratio": 1.0114537715088001
+            },
+            "workers": 4
+          }
+        ],
+        "disposition": "EXPERIMENT_ONLY_NOT_ADMISSION_QUALIFICATION",
+        "exact_reported_tuples_and_counted_work": true,
+        "independent_processes": 64,
+        "measured_native_tick_intervals": 8192,
+        "scope": "Two unchanged ordinary cases with eight independent process repeats. This subset cannot replace the complete registered matrix, erase earlier negative observations, qualify botanical performance, or authorize runtime publication."
+      },
+      "original_rows": 64,
+      "original_runs_sha256": "7dd11a8b71945d7c14b08fb99a6af0dcd5d519e4c9bdb32822a243fe43eb643e",
+      "original_summary_sha256": "75db186202a85be439caafc54f24bab9dc095e515dc5fbd0b5a6903a7b23dfc4",
+      "physical_owner_acceptance": false,
+      "producer_host": {
+        "GITHUB_JOB": "collect",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "47016308236",
+        "GITHUB_SHA": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261122.23.1",
+        "RUNNER_ARCH": "X64",
+        "RUNNER_NAME": "GitHub Actions 1000182669",
+        "RUNNER_OS": "Linux"
+      },
+      "producer_runner_id": 1000182669,
+      "replica": 1,
+      "source_files_verified": {
+        "legacy": 86,
+        "miss_outlined": 98,
+        "outlined": 98,
+        "selected": 98
+      },
+      "status": "passed"
+    },
+    {
+      "actual_worker_count": 4,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_native_intervals_revalidated": true,
+      "binary_identity": {
+        "legacy": {
+          "bytes": 888840,
+          "path": "evidence/build/legacy/material-probe",
+          "sha256": "2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404"
+        },
+        "miss_outlined": {
+          "bytes": 997856,
+          "path": "evidence/build/miss_outlined/material-probe",
+          "sha256": "8a484190b4d346b7830c0138848bb19315171495443dec3d64cb65fb8de22d9f"
+        },
+        "outlined": {
+          "bytes": 997856,
+          "path": "evidence/build/outlined/material-probe",
+          "sha256": "a975a638e2ace9286f79d91c399680277d92b4a52b4a091394366a6f48b17d2a"
+        },
+        "selected": {
+          "bytes": 997720,
+          "path": "evidence/build/selected/material-probe",
+          "sha256": "f08445866d069a82b159a0768279da5d0db7bec42344f9e8490c3153bc20dd38"
+        }
+      },
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "compiler_version": "13.3.0",
+      "cpu_models": [
+        "Intel(R) Xeon(R) 6975P-C"
+      ],
+      "native_tick_intervals": 8192,
+      "new_native_execution_performed": false,
+      "original_artifact": {
+        "bytes": 4096753,
+        "full_original_zip_rehashed": true,
+        "id": 15677516432,
+        "payload_files": 609,
+        "sha256": "dd1c3b35a77695cf4eb0804f52672e1c2f2b72cf075f88e3cde2960153a22d48"
+      },
+      "original_reduction": {
+        "all_original_samples_retained": true,
+        "comparisons": [
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 6.466131,
+              "median_tick_ms": 4.104744999999999,
+              "p95_tick_ms": 4.445944,
+              "p99_repeat_ms": [
+                4.848795,
+                4.479942,
+                5.620112,
+                4.705788,
+                4.332444,
+                4.334809,
+                4.496471,
+                4.672979
+              ],
+              "p99_tick_ms": 4.584725,
+              "ticks_per_second": 245.4292465565
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "selected",
+            "scene": "active_liquids",
+            "side": 512,
+            "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+            "versus_legacy": {
+              "p95_ratio": 1.0512353648921506,
+              "p99_ratio": 1.0553734853561312,
+              "throughput_ratio": 0.9779404870912255
+            },
+            "versus_selected": {
+              "p95_ratio": 1.0,
+              "p99_ratio": 1.0,
+              "throughput_ratio": 1.0
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 5.968667,
+              "median_tick_ms": 4.095463499999999,
+              "p95_tick_ms": 4.341216,
+              "p99_repeat_ms": [
+                4.4708,
+                5.404399,
+                4.619058,
+                4.58012,
+                4.732927,
+                4.508201,
+                4.332571,
+                4.315095
+              ],
+              "p99_tick_ms": 4.5441605,
+              "ticks_per_second": 245.188419579
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "outlined",
+            "scene": "active_liquids",
+            "side": 512,
+            "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5",
+            "versus_legacy": {
+              "p95_ratio": 1.026472619951048,
+              "p99_ratio": 1.0460358047435037,
+              "throughput_ratio": 0.9769808848637589
+            },
+            "versus_selected": {
+              "p95_ratio": 0.976444147744551,
+              "p99_ratio": 0.9911522501349591,
+              "throughput_ratio": 0.9990187519177973
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 5.113007,
+              "median_tick_ms": 4.0503545,
+              "p95_tick_ms": 4.2704474999999995,
+              "p99_repeat_ms": [
+                4.560636,
+                4.338831,
+                4.357663,
+                4.270161,
+                4.744966,
+                4.442941,
+                4.635268,
+                4.31063
+              ],
+              "p99_tick_ms": 4.400302,
+              "ticks_per_second": 248.171957363
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "miss_outlined",
+            "scene": "active_liquids",
+            "side": 512,
+            "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+            "versus_legacy": {
+              "p95_ratio": 1.0097395369611655,
+              "p99_ratio": 1.0129205259551128,
+              "throughput_ratio": 0.9888691273396545
+            },
+            "versus_selected": {
+              "p95_ratio": 0.9605266058231952,
+              "p99_ratio": 0.9597744684795708,
+              "throughput_ratio": 1.011175158808421
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 17.496605,
+              "median_tick_ms": 15.407235499999999,
+              "p95_tick_ms": 16.337813,
+              "p99_repeat_ms": [
+                16.552429,
+                16.608739,
+                16.808996,
+                17.208192,
+                16.687483,
+                16.371571,
+                16.407358,
+                16.568154
+              ],
+              "p99_tick_ms": 16.5884465,
+              "ticks_per_second": 64.33906212555
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "selected",
+            "scene": "active_liquids",
+            "side": 1024,
+            "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+            "versus_legacy": {
+              "p95_ratio": 1.012353167453731,
+              "p99_ratio": 1.0011754804311916,
+              "throughput_ratio": 0.9801667950554985
+            },
+            "versus_selected": {
+              "p95_ratio": 1.0,
+              "p99_ratio": 1.0,
+              "throughput_ratio": 1.0
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 17.296975,
+              "median_tick_ms": 15.332594,
+              "p95_tick_ms": 16.4235855,
+              "p99_repeat_ms": [
+                16.346708,
+                16.828797,
+                16.320191,
+                16.856472,
+                16.794555,
+                17.273288,
+                16.710394,
+                16.334933
+              ],
+              "p99_tick_ms": 16.752474499999998,
+              "ticks_per_second": 64.65076654915
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "outlined",
+            "scene": "active_liquids",
+            "side": 1024,
+            "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5",
+            "versus_legacy": {
+              "p95_ratio": 1.017667958488212,
+              "p99_ratio": 1.0110751905519775,
+              "throughput_ratio": 0.9849154238945147
+            },
+            "versus_selected": {
+              "p95_ratio": 1.0052499376752568,
+              "p99_ratio": 1.0098880868681706,
+              "throughput_ratio": 1.0048447150658142
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 20.914213,
+              "median_tick_ms": 15.371779499999999,
+              "p95_tick_ms": 16.317583,
+              "p99_repeat_ms": [
+                16.461092,
+                16.242164,
+                16.388837,
+                16.606041,
+                20.267895,
+                17.044069,
+                16.292049,
+                17.890553
+              ],
+              "p99_tick_ms": 16.5335665,
+              "ticks_per_second": 64.4422350957
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "miss_outlined",
+            "scene": "active_liquids",
+            "side": 1024,
+            "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+            "versus_legacy": {
+              "p95_ratio": 1.0110996395441147,
+              "p99_ratio": 0.9978632648861093,
+              "throughput_ratio": 0.9817385730104048
+            },
+            "versus_selected": {
+              "p95_ratio": 0.9987617681754589,
+              "p99_ratio": 0.9966916733281805,
+              "throughput_ratio": 1.0016035821278941
+            },
+            "workers": 4
+          }
+        ],
+        "disposition": "EXPERIMENT_ONLY_NOT_ADMISSION_QUALIFICATION",
+        "exact_reported_tuples_and_counted_work": true,
+        "independent_processes": 64,
+        "measured_native_tick_intervals": 8192,
+        "scope": "Two unchanged ordinary cases with eight independent process repeats. This subset cannot replace the complete registered matrix, erase earlier negative observations, qualify botanical performance, or authorize runtime publication."
+      },
+      "original_rows": 64,
+      "original_runs_sha256": "9b749825bf4476e17d16879377a0ff8c638215b54989e718f0c745747b69e31a",
+      "original_summary_sha256": "1f633dabb1ee30bd3b85124fe589cdb856f8ab2a86333816c50e9a07e3daff70",
+      "physical_owner_acceptance": false,
+      "producer_host": {
+        "GITHUB_JOB": "collect",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "47016308236",
+        "GITHUB_SHA": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1",
+        "RUNNER_ARCH": "X64",
+        "RUNNER_NAME": "GitHub Actions 1000182670",
+        "RUNNER_OS": "Linux"
+      },
+      "producer_runner_id": 1000182670,
+      "replica": 2,
+      "source_files_verified": {
+        "legacy": 86,
+        "miss_outlined": 98,
+        "outlined": 98,
+        "selected": 98
+      },
+      "status": "passed"
+    },
+    {
+      "actual_worker_count": 4,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_native_intervals_revalidated": true,
+      "binary_identity": {
+        "legacy": {
+          "bytes": 888840,
+          "path": "evidence/build/legacy/material-probe",
+          "sha256": "2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404"
+        },
+        "miss_outlined": {
+          "bytes": 997856,
+          "path": "evidence/build/miss_outlined/material-probe",
+          "sha256": "8a484190b4d346b7830c0138848bb19315171495443dec3d64cb65fb8de22d9f"
+        },
+        "outlined": {
+          "bytes": 997856,
+          "path": "evidence/build/outlined/material-probe",
+          "sha256": "a975a638e2ace9286f79d91c399680277d92b4a52b4a091394366a6f48b17d2a"
+        },
+        "selected": {
+          "bytes": 997720,
+          "path": "evidence/build/selected/material-probe",
+          "sha256": "f08445866d069a82b159a0768279da5d0db7bec42344f9e8490c3153bc20dd38"
+        }
+      },
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "compiler_version": "13.3.0",
+      "cpu_models": [
+        "Intel(R) Xeon(R) 6975P-C"
+      ],
+      "native_tick_intervals": 8192,
+      "new_native_execution_performed": false,
+      "original_artifact": {
+        "bytes": 4097225,
+        "full_original_zip_rehashed": true,
+        "id": 15676896316,
+        "payload_files": 609,
+        "sha256": "309ed35428972edf465a7a43db6a56abbbcaaf9c720a7494abbbdcbe4e255431"
+      },
+      "original_reduction": {
+        "all_original_samples_retained": true,
+        "comparisons": [
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 5.210347,
+              "median_tick_ms": 4.103631,
+              "p95_tick_ms": 4.317433,
+              "p99_repeat_ms": [
+                4.5495,
+                4.540072,
+                4.581436,
+                4.544274,
+                4.315951,
+                4.762173,
+                4.729999,
+                4.696518
+              ],
+              "p99_tick_ms": 4.565468,
+              "ticks_per_second": 245.112369811
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "selected",
+            "scene": "active_liquids",
+            "side": 512,
+            "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+            "versus_legacy": {
+              "p95_ratio": 1.0087622907939406,
+              "p99_ratio": 0.9968272918836882,
+              "throughput_ratio": 0.9812773237785251
+            },
+            "versus_selected": {
+              "p95_ratio": 1.0,
+              "p99_ratio": 1.0,
+              "throughput_ratio": 1.0
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 5.193347,
+              "median_tick_ms": 4.075109,
+              "p95_tick_ms": 4.4903505,
+              "p99_repeat_ms": [
+                4.362372,
+                4.338972,
+                5.04689,
+                4.778997,
+                4.747123,
+                4.574693,
+                4.696972,
+                4.219715
+              ],
+              "p99_tick_ms": 4.635832499999999,
+              "ticks_per_second": 244.6997970645
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "outlined",
+            "scene": "active_liquids",
+            "side": 512,
+            "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5",
+            "versus_legacy": {
+              "p95_ratio": 1.0491642271802981,
+              "p99_ratio": 1.0121907231857472,
+              "throughput_ratio": 0.9796256393659364
+            },
+            "versus_selected": {
+              "p95_ratio": 1.0400509978962036,
+              "p99_ratio": 1.0154123301269442,
+              "throughput_ratio": 0.9983168016089187
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 5.365775,
+              "median_tick_ms": 4.069126,
+              "p95_tick_ms": 4.3190135000000005,
+              "p99_repeat_ms": [
+                4.344619,
+                4.674002,
+                4.530548,
+                4.696497,
+                4.542468,
+                5.017698,
+                4.470103,
+                4.49906
+              ],
+              "p99_tick_ms": 4.5365079999999995,
+              "ticks_per_second": 246.99414246499998
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "miss_outlined",
+            "scene": "active_liquids",
+            "side": 512,
+            "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+            "versus_legacy": {
+              "p95_ratio": 1.0091315724482477,
+              "p99_ratio": 0.9905041463982851,
+              "throughput_ratio": 0.9888107699089693
+            },
+            "versus_selected": {
+              "p95_ratio": 1.000366074007402,
+              "p99_ratio": 0.9936567291677435,
+              "throughput_ratio": 1.0076771835523886
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 21.846615,
+              "median_tick_ms": 15.4300695,
+              "p95_tick_ms": 16.407651,
+              "p99_repeat_ms": [
+                20.321104,
+                16.456343,
+                21.377377,
+                16.555797,
+                17.043288,
+                16.391061,
+                16.996935,
+                16.925209
+              ],
+              "p99_tick_ms": 16.961072,
+              "ticks_per_second": 64.19573682085
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "selected",
+            "scene": "active_liquids",
+            "side": 1024,
+            "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+            "versus_legacy": {
+              "p95_ratio": 1.0225621597710082,
+              "p99_ratio": 1.026533207627277,
+              "throughput_ratio": 0.9787983209921095
+            },
+            "versus_selected": {
+              "p95_ratio": 1.0,
+              "p99_ratio": 1.0,
+              "throughput_ratio": 1.0
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 20.66635,
+              "median_tick_ms": 15.366207,
+              "p95_tick_ms": 16.408486500000002,
+              "p99_repeat_ms": [
+                16.619903,
+                20.386508,
+                17.384492,
+                16.527785,
+                16.513241,
+                17.017752,
+                16.44597,
+                16.29103
+              ],
+              "p99_tick_ms": 16.573844,
+              "ticks_per_second": 64.33962880275001
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "outlined",
+            "scene": "active_liquids",
+            "side": 1024,
+            "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5",
+            "versus_legacy": {
+              "p95_ratio": 1.0226142300328933,
+              "p99_ratio": 1.003097047405618,
+              "throughput_ratio": 0.9809922553133402
+            },
+            "versus_selected": {
+              "p95_ratio": 1.0000509213658921,
+              "p99_ratio": 0.9771696034307266,
+              "throughput_ratio": 1.0022414569724711
+            },
+            "workers": 4
+          },
+          {
+            "exact_reported_tuples_and_counted_work": true,
+            "observations": {
+              "maximum_tick_ms": 22.683646,
+              "median_tick_ms": 15.333396,
+              "p95_tick_ms": 16.478292,
+              "p99_repeat_ms": [
+                16.508533,
+                16.402519,
+                19.562284,
+                19.29527,
+                20.258989,
+                16.340135,
+                17.028847,
+                16.989235
+              ],
+              "p99_tick_ms": 17.009041,
+              "ticks_per_second": 64.36793873685
+            },
+            "original_numeric_floor_met_in_this_subset": true,
+            "original_tail_review_triggered_in_this_subset": false,
+            "processes": 8,
+            "role": "miss_outlined",
+            "scene": "active_liquids",
+            "side": 1024,
+            "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+            "versus_legacy": {
+              "p95_ratio": 1.0269646676941948,
+              "p99_ratio": 1.0294364304563925,
+              "throughput_ratio": 0.98142389948999
+            },
+            "versus_selected": {
+              "p95_ratio": 1.0043053694889048,
+              "p99_ratio": 1.0028281820866038,
+              "throughput_ratio": 1.002682450962134
+            },
+            "workers": 4
+          }
+        ],
+        "disposition": "EXPERIMENT_ONLY_NOT_ADMISSION_QUALIFICATION",
+        "exact_reported_tuples_and_counted_work": true,
+        "independent_processes": 64,
+        "measured_native_tick_intervals": 8192,
+        "scope": "Two unchanged ordinary cases with eight independent process repeats. This subset cannot replace the complete registered matrix, erase earlier negative observations, qualify botanical performance, or authorize runtime publication."
+      },
+      "original_rows": 64,
+      "original_runs_sha256": "f1e56ee391c1993665417313737ea4a781b6ce74d9d2114ae6b097dff95ee57f",
+      "original_summary_sha256": "b98e12487145d83d569ccf65cff74e3494d1e844242ad981036a7078184166aa",
+      "physical_owner_acceptance": false,
+      "producer_host": {
+        "GITHUB_JOB": "collect",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "47016308236",
+        "GITHUB_SHA": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1",
+        "RUNNER_ARCH": "X64",
+        "RUNNER_NAME": "GitHub Actions 1000182671",
+        "RUNNER_OS": "Linux"
+      },
+      "producer_runner_id": 1000182671,
+      "replica": 3,
+      "source_files_verified": {
+        "legacy": 86,
+        "miss_outlined": 98,
+        "outlined": 98,
+        "selected": 98
+      },
+      "status": "passed"
+    }
+  ],
+  "runtime_publication_performed": false,
+  "schema": "cybersand.material-convergence.independent-tail-replay.v1",
+  "scope": "Original native streams, all128 intervals per process, source inputs, actual workers and unchanged reduction independently replayed. Three collection jobs do not establish AMD coverage or replace the full registered material matrix.",
+  "selected_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "passed"
+}
