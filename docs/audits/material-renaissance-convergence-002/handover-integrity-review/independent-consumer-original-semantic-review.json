@@ -1,0 +1,133 @@
+{
+  "schema": "cybersand.material-convergence.independent-consumer-semantic-review.v1",
+  "status": "passed_scoped_original_receipt_review",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "run_id": 47004333542,
+  "run_attempt": 1,
+  "producer_job_id": 143965664130,
+  "artifact": {
+    "id": 15687761134,
+    "bytes": 33029320,
+    "sha256": "73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991"
+  },
+  "all_original_zip_members_and_extracted_bytes_compared": true,
+  "payload_files": 343,
+  "payload_bytes": 48427811,
+  "inventory_canonical_sha256": "025aced1c7388a6e79406ad5ac649286bebbd8ce2ccdfefa4da5a3703ecc56da",
+  "execution_receipt_sha256": "1b5efc723fc2512b97b8ebc6a6f2b35d183e886d81fa0e5befeb386beeddd7a0",
+  "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+  "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+  "native_sha256": "0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc",
+  "processes": [
+    {
+      "name": "verify",
+      "exit_code": 0,
+      "timeout_seconds": 1200,
+      "elapsed_seconds": 45.375,
+      "log_sha256": "87dbe101a022081afcb6d1abed429768bfbb2662d9e49f32c1dc4ef6da79614b"
+    },
+    {
+      "name": "diagnostics",
+      "exit_code": 0,
+      "timeout_seconds": 1200,
+      "elapsed_seconds": 6.6099999999999,
+      "log_sha256": "6e2496f6aba2ddf66064d8f9238d647aa5e9afba1e935674d3dd95b16b47f6dc"
+    },
+    {
+      "name": "botanical",
+      "exit_code": 0,
+      "timeout_seconds": 7800,
+      "elapsed_seconds": 3707.9219999999996,
+      "log_sha256": "074737c72c9ec045bd18c0af8dfd046dc7c8002a7385a9d1e1b2871827546854"
+    },
+    {
+      "name": "legacy_botanical",
+      "exit_code": 0,
+      "timeout_seconds": 3000,
+      "elapsed_seconds": 672.796,
+      "log_sha256": "970d3b18bcea8a93d1e8a1426722366e3ee89e2e8c9db72ba1aee812f9a6cfb4"
+    },
+    {
+      "name": "native_comparison",
+      "exit_code": 0,
+      "timeout_seconds": 7800,
+      "elapsed_seconds": 468.95300000000043,
+      "log_sha256": "a38185e4c0e28282bb7e2c17dfee03983e3d56be92fee9c99a39c9d7b05d6106"
+    },
+    {
+      "name": "mature_application",
+      "exit_code": 0,
+      "timeout_seconds": 4500,
+      "elapsed_seconds": 2650.219000000001,
+      "log_sha256": "8ab30a392cc930b78d2fc5cea0c6f37347dba94735710b6bc8cb99ae91fe0bee"
+    },
+    {
+      "name": "shipped_launcher",
+      "exit_code": 0,
+      "timeout_seconds": 300,
+      "elapsed_seconds": 86.59400000000005,
+      "log_sha256": "8b6e6e395d5fbfbef0bcfec208eb103f2cb0671efbb21390a97cd1db027643ee"
+    }
+  ],
+  "linked_receipts": [
+    {
+      "path": "botanical/execution.json",
+      "sha256": "55264d4bfe34012ad25aa28702326137054c8fb50683ac6eee39d87452d6876c"
+    },
+    {
+      "path": "legacy-botanical/execution.json",
+      "sha256": "ced0c8cae78a6c7b629d3a14cf8eaf9a147911f20883db0b337b3d40cbb5d8a4"
+    },
+    {
+      "path": "mature-application/execution.json",
+      "sha256": "213991fee40b27a85429347271798527cf45f719f222c3dacbaccae7fa4d0d74"
+    },
+    {
+      "path": "native-comparison/report.json",
+      "sha256": "4d9a6d4749b99af667a0f7f6b2af11868eaf6f6129d01f5bc3337f670fae8a3a"
+    }
+  ],
+  "botanical_landscapes": 13,
+  "legacy_landscapes": 10,
+  "persistence": {
+    "scope": "Authored seed start, including recorded erasure and Sand paint; not exact live-state continuation.",
+    "seed_flora": 62,
+    "mature_flora": 130711,
+    "reopened_flora": 62,
+    "transition": {
+      "applied_request_serial": 3,
+      "native_tick": 0,
+      "previous_generation": 3,
+      "request_applied": true,
+      "request_serial": 3,
+      "scene": "performance-authored-reopen",
+      "world_generation": 4
+    }
+  },
+  "regrowth": {
+    "cut_cells": 2670,
+    "cut_tick": 33033,
+    "recolonized_coordinates": 2010,
+    "response_steps": 723,
+    "scope": "Observed recolonisation of erased coordinates; zero remains an adverse result, not an automatic repair claim.",
+    "comparison_boundary": "This independent-extraction run remains separate from earlier Windows1961/Linux2005 graphical observations and the original native zero-regrowth witness."
+  },
+  "shipped_native_comparison": {
+    "cases": [
+      "botanical-monument-512x512",
+      "botanical-forest-512x512",
+      "botanical-fungal-512x512"
+    ],
+    "workers": [
+      1
+    ],
+    "original_95_percent_gate_evaluated": false
+  },
+  "full_frozen_same_archive_validator_replay": "pending separate hosted observer",
+  "source_head_transfer": false,
+  "runtime_publication_performed": false,
+  "physical_owner_acceptance": false,
+  "new_native_or_windows_execution": false,
+  "disposition": "Draft/HOLD"
+}

@@ -1,0 +1,513 @@
+{
+  "schema": "cybersand.material-convergence.handover-reference-audit.v1",
+  "status": "passed",
+  "reviewed_checkpoint": "0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+  "handover_git_blob": "367d239fd098e6236c51128d9ce4a930e0ea1233",
+  "observed_at": "2026-12-03 04:59:11 UTC",
+  "distinct_links": 25,
+  "repository_links": [
+    {
+      "url": "https://github.com/techrote/cybersand/tree/ee178bf8e5d4a65cc12274ccb6e038ae56630583/docs/operations/megaflora/performance-002/outlined-gcc13-hosted",
+      "type": "tree",
+      "ref": "ee178bf8e5d4a65cc12274ccb6e038ae56630583",
+      "path": "docs/operations/megaflora/performance-002/outlined-gcc13-hosted",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/operations/megaflora/performance-002/outlined-gcc13-hosted?ref=ee178bf8e5d4a65cc12274ccb6e038ae56630583",
+      "status": "resolved",
+      "entries": 7,
+      "member_types": [
+        "dir",
+        "file"
+      ],
+      "entry_names": [
+        "full",
+        "independent-review.json",
+        "independent_replay.py",
+        "miss",
+        "modules",
+        "public-revalidation.json",
+        "selection-disposition.json"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/ee178bf8e5d4a65cc12274ccb6e038ae56630583/docs/operations/megaflora/performance-002/final-hosted-largest",
+      "type": "tree",
+      "ref": "ee178bf8e5d4a65cc12274ccb6e038ae56630583",
+      "path": "docs/operations/megaflora/performance-002/final-hosted-largest",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/operations/megaflora/performance-002/final-hosted-largest?ref=ee178bf8e5d4a65cc12274ccb6e038ae56630583",
+      "status": "resolved",
+      "entries": 16,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "archive-inventory.json",
+        "archive-parts.json",
+        "independent-review.json.gz",
+        "original.zip.part01",
+        "original.zip.part02",
+        "original.zip.part03",
+        "original.zip.part04",
+        "original.zip.part05",
+        "original.zip.part06",
+        "original.zip.part07",
+        "producer.json",
+        "public-revalidation.json",
+        "reconstruct_archive.py",
+        "seven-profile-comparison.json",
+        "summarize_and_check.py",
+        "summary.json"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/7e9d038eddfe9fa710e21b98c0958edf78b65142/docs/audits/material-renaissance-convergence-002/largest-literal",
+      "type": "tree",
+      "ref": "7e9d038eddfe9fa710e21b98c0958edf78b65142",
+      "path": "docs/audits/material-renaissance-convergence-002/largest-literal",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/audits/material-renaissance-convergence-002/largest-literal?ref=7e9d038eddfe9fa710e21b98c0958edf78b65142",
+      "status": "resolved",
+      "entries": 4,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "README.md",
+        "independent-stream-review.json",
+        "receipt-inventory.json",
+        "receipts.tar.gz"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/4b4f05c1c7227c9696ad66ffa5f1eeded297c031/docs/audits/material-renaissance-convergence-002/largest-literal-raw",
+      "type": "tree",
+      "ref": "4b4f05c1c7227c9696ad66ffa5f1eeded297c031",
+      "path": "docs/audits/material-renaissance-convergence-002/largest-literal-raw",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/audits/material-renaissance-convergence-002/largest-literal-raw?ref=4b4f05c1c7227c9696ad66ffa5f1eeded297c031",
+      "status": "resolved",
+      "entries": 17,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "README.md",
+        "candidate-zip-inventory.json",
+        "candidate.zip.part01",
+        "candidate.zip.part02",
+        "candidate.zip.part03",
+        "candidate.zip.part04",
+        "candidate.zip.part05",
+        "control-zip-inventory.json",
+        "control.zip.part01",
+        "control.zip.part02",
+        "control.zip.part03",
+        "control.zip.part04",
+        "control.zip.part05",
+        "parts.json",
+        "public-reconstruction.json",
+        "reconstruct.py",
+        "reconstruction-controls.json"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/264ab0aaa4cbd5ac64de179fab1d1f598da178d0/docs/audits/material-renaissance-convergence-002/documentation-correction",
+      "type": "tree",
+      "ref": "264ab0aaa4cbd5ac64de179fab1d1f598da178d0",
+      "path": "docs/audits/material-renaissance-convergence-002/documentation-correction",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/audits/material-renaissance-convergence-002/documentation-correction?ref=264ab0aaa4cbd5ac64de179fab1d1f598da178d0",
+      "status": "resolved",
+      "entries": 11,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "README.md",
+        "hosted-artifact.json",
+        "hosted-job.log",
+        "hosted-jobs.json",
+        "hosted-review.json",
+        "hosted-run.json",
+        "hosted-summary.json",
+        "original-job.log",
+        "original-jobs.json",
+        "original-run.json",
+        "review.json"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/evidence/material-convergence-002-final",
+      "type": "tree",
+      "ref": "0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+      "path": "",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/git/commits/0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+      "status": "resolved",
+      "git_commit": "0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+      "tree": "2f692dbc28e3deb5fbb5ddc36689529bfc452438",
+      "parents": [
+        "ad7e874f099c9e6dfb9cbe7754fb69d52c55b761",
+        "92c16b5abb2a4e1dcac47f2476b35120debfbc91"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/blob/8f88ea6765c9ff9165ea700ff2dcf805c7598141/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/admission-register-0402.json",
+      "type": "blob",
+      "ref": "8f88ea6765c9ff9165ea700ff2dcf805c7598141",
+      "path": "docs/audits/material-renaissance-convergence-002/cloud-delivery-review/admission-register-0402.json",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/admission-register-0402.json?ref=8f88ea6765c9ff9165ea700ff2dcf805c7598141",
+      "status": "resolved",
+      "git_blob": "aef73efcd21a906abd948111dee5fed360bf1953",
+      "characters": 61807,
+      "validation": "Direct immutable file API; the generic contents fetch returns decoded file payload rather than GitHub metadata."
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/integration/material-renaissance-convergence-002/docs/operations/material-convergence-002/cross-programme",
+      "type": "tree",
+      "ref": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "path": "docs/operations/material-convergence-002/cross-programme",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/operations/material-convergence-002/cross-programme?ref=6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "status": "resolved",
+      "entries": 2,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "README.md",
+        "source-ledger.json"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/evidence/material-convergence-002-final/docs/audits/material-renaissance-convergence-002/mechanical-seams",
+      "type": "tree",
+      "ref": "0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+      "path": "docs/audits/material-renaissance-convergence-002/mechanical-seams",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/audits/material-renaissance-convergence-002/mechanical-seams?ref=0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+      "status": "resolved",
+      "entries": 2,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "README.md",
+        "source-review.json"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/commit/0900f6088d95d213681f99d895604fb66e18e87b",
+      "type": "commit",
+      "ref": "0900f6088d95d213681f99d895604fb66e18e87b",
+      "path": "",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/git/commits/0900f6088d95d213681f99d895604fb66e18e87b",
+      "status": "resolved",
+      "git_commit": "0900f6088d95d213681f99d895604fb66e18e87b",
+      "tree": "cc3107fbf8dbe668488c02958bd1d20825059719",
+      "parents": [
+        "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "20f7486413eae49c62dc81b59a6f006b1daac6d9"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/e21af10306329c64ab2b5d4b0f8645ddc2e314e7/docs/audits/material-renaissance-convergence-002/native-composition",
+      "type": "tree",
+      "ref": "e21af10306329c64ab2b5d4b0f8645ddc2e314e7",
+      "path": "docs/audits/material-renaissance-convergence-002/native-composition",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/audits/material-renaissance-convergence-002/native-composition?ref=e21af10306329c64ab2b5d4b0f8645ddc2e314e7",
+      "status": "resolved",
+      "entries": 36,
+      "member_types": [
+        "file",
+        "dir"
+      ],
+      "entry_names": [
+        "README.md",
+        "attempt-2-standalone-link-configuration",
+        "build-material_rules.log",
+        "build-scheduler_geometry.log",
+        "build-settled_world_discovery.log",
+        "build-world.log",
+        "combined-source.json",
+        "expected-tree.json",
+        "focused-checks.json",
+        "independent-material-review.json",
+        "link-test_botanical_cache_mutations.log",
+        "link-test_botanical_cache_residency.log",
+        "link-test_epoch_clear_certificate.log",
+        "link-test_epoch_wrap.log",
+        "link-test_material_convergence_prepared.log",
+        "link-test_persistent_worker_pool.log",
+        "link-test_physical_hash_oracle.log",
+        "link-test_wave_mask_extremes.log",
+        "merge-receipt.json",
+        "merge.stderr",
+        "merge.stdout",
+        "native-delta.json",
+        "qualified-checks.json",
+        "resolve_native_compat.py",
+        "run-test_botanical_cache_mutations.log",
+        "run-test_botanical_cache_residency.log",
+        "run-test_epoch_clear_certificate.log",
+        "run-test_epoch_wrap.log",
+        "run-test_material_convergence_prepared.log",
+        "run-test_persistent_worker_pool.log",
+        "run-test_physical_hash_oracle.log",
+        "run-test_wave_mask_extremes.log",
+        "run_focused_checks.py",
+        "standalone-pool-build.log",
+        "standalone-pool-check.json",
+        "standalone-pool-run.log"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/278d6a2fce9588d282f6e176a3bf99ce00b763b3/docs/audits/material-renaissance-convergence-002/native-compatibility-quick",
+      "type": "tree",
+      "ref": "278d6a2fce9588d282f6e176a3bf99ce00b763b3",
+      "path": "docs/audits/material-renaissance-convergence-002/native-compatibility-quick",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/audits/material-renaissance-convergence-002/native-compatibility-quick?ref=278d6a2fce9588d282f6e176a3bf99ce00b763b3",
+      "status": "resolved",
+      "entries": 12,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "README.md",
+        "evidence.tar.gz.part01",
+        "evidence.tar.gz.part02",
+        "evidence.tar.gz.part03",
+        "evidence.tar.gz.part04",
+        "evidence.tar.gz.part05",
+        "independent-published-composition-review.json",
+        "independent-review.json",
+        "inventory.json",
+        "parts.json",
+        "reconstruct.py",
+        "reconstruction-checks.json"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/commit/d43d23257342ff3f7892448b62b74b11671fffff",
+      "type": "commit",
+      "ref": "d43d23257342ff3f7892448b62b74b11671fffff",
+      "path": "",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/git/commits/d43d23257342ff3f7892448b62b74b11671fffff",
+      "status": "resolved",
+      "git_commit": "d43d23257342ff3f7892448b62b74b11671fffff",
+      "tree": "e94059cb1ad4ace460e1a9f2e0d3ae70766c3e34",
+      "parents": [
+        "d77682ff7637257ec698882c88e736927c86a1bf"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/4b4f05c1c7227c9696ad66ffa5f1eeded297c031/docs/audits/material-renaissance-convergence-002/native-seam-traces/reconstructed-review",
+      "type": "tree",
+      "ref": "4b4f05c1c7227c9696ad66ffa5f1eeded297c031",
+      "path": "docs/audits/material-renaissance-convergence-002/native-seam-traces/reconstructed-review",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/audits/material-renaissance-convergence-002/native-seam-traces/reconstructed-review?ref=4b4f05c1c7227c9696ad66ffa5f1eeded297c031",
+      "status": "resolved",
+      "entries": 13,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "README.md",
+        "archive-parts.json",
+        "evidence.tar.gz",
+        "independent-review.json",
+        "inventory.json",
+        "original.zip.part01",
+        "original.zip.part02",
+        "provider-receipts.json",
+        "public-retrieval.json",
+        "publication-input-verification.json",
+        "reconstruct.py",
+        "reconstruction.json",
+        "transport-receipts.json"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/430f212051fc82652a831d11902d89d444e5a59d/docs/operations/megaflora/performance-002/six-level-renewal",
+      "type": "tree",
+      "ref": "430f212051fc82652a831d11902d89d444e5a59d",
+      "path": "docs/operations/megaflora/performance-002/six-level-renewal",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/operations/megaflora/performance-002/six-level-renewal?ref=430f212051fc82652a831d11902d89d444e5a59d",
+      "status": "resolved",
+      "entries": 4,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "README.md",
+        "archive-manifest.json",
+        "independent-review.json",
+        "raw-evidence.tar.gz"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/blob/evidence/material-convergence-002-final/docs/operations/megaflora/performance-002/dispatch-selection.json",
+      "type": "blob",
+      "ref": "0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+      "path": "docs/operations/megaflora/performance-002/dispatch-selection.json",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/operations/megaflora/performance-002/dispatch-selection.json?ref=0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+      "status": "resolved",
+      "git_blob": "fa80c6da4c7adb6b08f1cc49ad9cf8e6378f1a09",
+      "characters": 10911,
+      "validation": "Direct immutable file API; the generic contents fetch returns decoded file payload rather than GitHub metadata."
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/blob/evidence/material-convergence-002-final/docs/operations/megaflora/performance-002/final-hosted-largest/percentile-annex.json",
+      "type": "blob",
+      "ref": "0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+      "path": "docs/operations/megaflora/performance-002/final-hosted-largest/percentile-annex.json",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/operations/megaflora/performance-002/final-hosted-largest/percentile-annex.json?ref=0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+      "status": "resolved",
+      "git_blob": "e3858b3b1c0800dd151f209b52cd00bc153fddd5",
+      "characters": 66849,
+      "validation": "Direct immutable file API; the generic contents fetch returns decoded file payload rather than GitHub metadata."
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/8f1365201851886600106c2af00e86836d866078/docs/audits/material-renaissance-convergence-002/remaining-specimens",
+      "type": "tree",
+      "ref": "8f1365201851886600106c2af00e86836d866078",
+      "path": "docs/audits/material-renaissance-convergence-002/remaining-specimens",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/audits/material-renaissance-convergence-002/remaining-specimens?ref=8f1365201851886600106c2af00e86836d866078",
+      "status": "resolved",
+      "entries": 4,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "README.md",
+        "evidence.tar.gz",
+        "independent-review.json",
+        "inventory.json"
+      ]
+    },
+    {
+      "url": "https://github.com/techrote/cybersand/tree/92c16b5abb2a4e1dcac47f2476b35120debfbc91/docs/audits/material-renaissance-convergence-002/handover-integrity-review",
+      "type": "tree",
+      "ref": "92c16b5abb2a4e1dcac47f2476b35120debfbc91",
+      "path": "docs/audits/material-renaissance-convergence-002/handover-integrity-review",
+      "endpoint": "https://api.github.com/repos/techrote/cybersand/contents/docs/audits/material-renaissance-convergence-002/handover-integrity-review?ref=92c16b5abb2a4e1dcac47f2476b35120debfbc91",
+      "status": "resolved",
+      "entries": 3,
+      "member_types": [
+        "file"
+      ],
+      "entry_names": [
+        "checkpoint-a1b9.json",
+        "frozen-catalogue-source-check.json",
+        "relocated-receipt-review.json"
+      ]
+    }
+  ],
+  "resolved_branch_heads": {
+    "evidence/material-convergence-002-final": "0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+    "integration/material-renaissance-convergence-002": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  "workflow_runs": [
+    {
+      "id": 47004333542,
+      "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "attempt": 1,
+      "name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "path": ".github/workflows/megaflora-performance-001.yml",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-03T00:34:05Z",
+      "updated_at": "2026-12-03T04:57:45Z"
+    },
+    {
+      "id": 47004351014,
+      "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "attempt": 1,
+      "name": "Documentation and provenance",
+      "path": ".github/workflows/documentation.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T00:34:13Z",
+      "updated_at": "2026-12-03T00:37:12Z"
+    },
+    {
+      "id": 47032230410,
+      "source": "d77682ff7637257ec698882c88e736927c86a1bf",
+      "attempt": 1,
+      "name": "Auxiliary material-native Wave and epoch trace comparison",
+      "path": ".github/workflows/material-native-seam-trace.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T04:02:29Z",
+      "updated_at": "2026-12-03T04:05:28Z"
+    },
+    {
+      "id": 47036032864,
+      "source": "e49ce51c4b9d9832c38f85677f91e5d8461f7bd6",
+      "attempt": 1,
+      "name": "Independent complete native seam artifact review",
+      "path": ".github/workflows/material-native-seam-review.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T04:32:39Z",
+      "updated_at": "2026-12-03T04:33:08Z"
+    },
+    {
+      "id": 47027802282,
+      "source": "c6f2d447ffcde56a200f645df4b30f9b13ac8d71",
+      "attempt": 1,
+      "name": "MATERIAL-CONVERGENCE-002 independent retained-receipt review",
+      "path": ".github/workflows/material-convergence-delivery-review.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T03:27:33Z",
+      "updated_at": "2026-12-03T03:31:10Z"
+    }
+  ],
+  "workflow_jobs": [
+    {
+      "run": 47032230410,
+      "id": 143999617835,
+      "name": "trace-comparison",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 47036032864,
+      "id": 144012333225,
+      "name": "independent-review",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 47027802282,
+      "id": 143985076642,
+      "name": "Independently hash the exact sealed Windows evaluator",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "owner_artifact_metadata": {
+    "id": 15680430930,
+    "run": 47004333542,
+    "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "bytes": 2187244905,
+    "sha256": "2560a8d9f1d6f424d98a794c302637fd26916491a04a4b3bc348d7dc11fbd4c7",
+    "expired": false
+  },
+  "linked_admission_snapshot": {
+    "requirements": 44,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "statuses": {
+      "passed": 31,
+      "failed": 5,
+      "incomplete": 4,
+      "skipped": 1,
+      "invalid": 1,
+      "unsupported": 2
+    }
+  },
+  "broken_or_misdirected_links": [],
+  "artifact_payloads_downloaded_during_this_audit": false,
+  "native_execution_repeated": false,
+  "scope": "Reference resolution and source/attempt metadata only. No transfer of source-bound qualification or reevaluation of artifact payloads.",
+  "fetch_adapter_note": {
+    "initial_status": "three undecidable file checks",
+    "cause": "Generic contents fetch automatically decoded file payload; file type metadata was not exposed.",
+    "correction": "Direct immutable fetch_file authenticated each path and Git blob.",
+    "repository_link_defect": false
+  }
+}

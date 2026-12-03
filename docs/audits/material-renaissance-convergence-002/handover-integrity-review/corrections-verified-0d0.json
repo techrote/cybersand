@@ -1,0 +1,19 @@
+{
+  "reviewed_checkpoint": "0d0bcd55e27b0749cd95431b3a5ebfb6b2fc290f",
+  "handover_git_blob": "367d239fd098e6236c51128d9ce4a930e0ea1233",
+  "status": "requested_semantic_corrections_verified",
+  "checks": {
+    "no_obsolete_0333_status": true,
+    "no_obsolete_0328_current_register": true,
+    "post_restore_physical_hash": true,
+    "reconstructed_zip": true,
+    "original_completeness_failure": true,
+    "raw_archive_durable_link": true,
+    "frozen_source": true,
+    "hold": true,
+    "authored_persistence": true
+  },
+  "final_independent_consumer_review": "pending",
+  "source_transfer": false,
+  "native_execution_repeated": false
+}
