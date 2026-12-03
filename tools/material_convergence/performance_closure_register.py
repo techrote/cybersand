@@ -19,9 +19,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PREVIOUS = ROOT / 'docs/audits/material-renaissance-admission-closure-003/final-qualification-register.json'
 PREVIOUS_SHA256 = '720a591afdfc25639c4c19fd870eac8f3458b78454b8d4ead7993633e2badd4c'
 PREVIOUS_SOURCE = '58186571629d0eba0cd9616b14b04b60921c77a5'
-SCIENTIFIC = frozenset(('botanical-original-costs', 'matched-botanical-forest-8192x1024',
-                        'original-early-cut-rest-precondition'))
-BLOCKERS = SCIENTIFIC | {'ordinary-material-tail', 'final-runtime-lfs-publication'}
+SCIENTIFIC = frozenset(('botanical-original-costs', 'original-early-cut-rest-precondition'))
+BLOCKERS = SCIENTIFIC | {'matched-botanical-forest-8192x1024',
+                        'ordinary-material-tail', 'final-runtime-lfs-publication'}
 
 
 def require(condition, reason):
@@ -82,6 +82,11 @@ def build(historical_bytes, previous_bytes, current, findings=None, runtimes=Non
         original_mandatory_blockers_retained=sorted(BLOCKERS),
         runtime_identities=identities,
         owner_scientific_decisions=[],
+        authorized_extended_predecessor_observation={
+            'requirement': 'matched-botanical-forest-8192x1024',
+            'authority': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004 sections 4 and 8',
+            'scope': 'Separately registered unchanged predecessor completion only. Original timeouts remain censored; every candidate retains its 600-native-second budget. Complete same-host balanced comparisons and all current-source custody checks are still required.',
+            'original_outcomes_rewritten': False},
         acceptance_contract_replacement_authorized=False,
         predecessor_outcomes_transferred=False,
         scope='Original 45 requirements and complete closure-003 outcomes retained verbatim. Fresh source-bound observations determine current status. Scientific supplements do not replace historical failures; all physical-owner acceptance remains pending.')

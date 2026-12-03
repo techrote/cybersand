@@ -196,9 +196,10 @@ def check_source(source: str) -> dict:
     return context
 
 
-def verify_admission(value: dict, source: str, snapshots: list[dict], findings: list[dict]) -> dict:
+def verify_admission(value: dict, source: str, snapshots: list[dict], findings: list[dict],
+                     extended_forest: dict | None = None) -> dict:
     admission = private_module("admission", "tools/material_convergence/admission.py")
-    expected = admission.build_register(source, snapshots, findings)
+    expected = admission.build_register(source, snapshots, findings, extended_forest=extended_forest)
     custody.require(value == expected, "Admission register does not reproduce from its exact-attempt snapshots")
     custody.require(value["hosted_execution_gates_passed"] is True and not value["blocking_requirements"],
                     "Mandatory cumulative qualification remains failed, incomplete, skipped, invalid or unsupported")
@@ -397,28 +398,59 @@ def mature_rest_screen(reports: list[dict], source: str) -> dict:
             "scope": "Additional mission mature-rest screen; original ordinary-material retention is unchanged"}
 
 
-def verify_matched(paths: list[Path], source: str, renewals: list[dict] | None = None) -> list[dict]:
+def verify_matched(paths: list[Path], source: str, renewals: list[dict] | None = None,
+                   extended_forest: dict | None = None) -> list[dict]:
     custody.require(len(paths) == len(timing.FULL), "All seven original matched botanical families are required")
     results = []
     cases = []
+    screen_inputs = []
     for path in paths:
         original = read(path)
         custody.require(original.get("cases") and len(original["cases"]) == 1 and
-                        original.get("workers") == [1, 2, 4, 6] and original.get("status") == "passed",
-                        "Matched evidence changed its original workers or contains an incomplete window")
+                        original.get("workers") == [1, 2, 4, 6],
+                        "Matched evidence changed its original workers or case population")
         result = review.review(path, ROOT, source)
-        custody.require(all(group["qualified_comparison"] for group in result["groups"]),
-                        "Incomplete botanical workloads cannot authorize runtime publication")
+        if original['cases'] == ['botanical-forest-8192x1024'] and extended_forest is not None:
+            custody.require(BRANCH == CLOSURE_BRANCH and extended_forest.get('status') == 'passed' and
+                            extended_forest.get('source_commit') == source,
+                            'Largest forest requires the authorized exact-source complete observation join')
+            views = extended_forest.get('current', {}).get('mature_reports', [])
+            custody.require(len(views) == 3 and
+                            [sorted(group.get('workers') for group in row['groups']) for row in views]
+                            == [[4, 6], [1], [2]] and
+                            views[0].get('report_sha256') == result.get('report_sha256') and
+                            all(group.get('case') == 'botanical-forest-8192x1024' and group.get('qualified_comparison')
+                                for row in views for group in row['groups']),
+                            'Complete same-host forest views differ from the retained original and extended reports')
+            screen_inputs.extend(views)
+            # The original report, including censored groups, remains unchanged.
+            # Separate views provide measured phases only from complete groups.
+            result['authorized_extended_observation'] = {
+                'status': 'passed', 'original_report_preserved': True,
+                'mature_report_sha256': [row['report_sha256'] for row in views]}
+        else:
+            custody.require(original.get('status') == 'passed' and
+                            all(group['qualified_comparison'] for group in result['groups']),
+                            'Incomplete botanical workloads cannot authorize runtime publication')
+            screen_inputs.append(result)
         cases += original["cases"]
         results.append(result)
     custody.require(len(set(cases)) == len(timing.FULL) and set(cases) == set(timing.FULL),
                     "Matched evidence duplicates or omits an original botanical family")
-    # Additional exact-source AMD observations can complete the hardware join,
-    # but every original family above must still complete and qualify unchanged.
-    screen = mature_rest_screen(results + (renewals or []), source)
+    # Additional exact-source AMD observations complete hardware coverage. The
+    # largest forest's authorized extension retains the original failed record
+    # and uses complete within-host comparisons for its measured rest phases.
+    screen = mature_rest_screen(screen_inputs + (renewals or []), source)
     custody.require(screen["status"] == "passed",
                     "Mature-rest screen requires complete AMD one-worker forest coverage and >=95% retention: " +
                     json.dumps(screen, sort_keys=True))
+    if extended_forest is not None:
+        prior = extended_forest.get('prior', {})
+        if prior.get('mature_reports'):
+            prior_screen = mature_rest_screen(prior['mature_reports'], prior['source_commit'])
+            custody.require(prior_screen['blocking_profiles'] == 0,
+                            'A retained prior forest has an adverse or incomplete mature-rest observation')
+            screen['retained_prior_forest_screen'] = prior_screen
     for result in results:
         result["mature_rest_screen"] = screen
     return results
@@ -596,8 +628,17 @@ def stage(args: argparse.Namespace) -> None:
     custody.require(not custody.git(ROOT, "diff", "--cached", "--name-only").strip(), "Publication requires an initially empty index")
     allowed = allowed_paths()
     custody.git(ROOT, "diff", "--exit-code", "HEAD", "--", *allowed)
+    forest = None
+    if BRANCH == CLOSURE_BRANCH:
+        custody.require(getattr(args, 'extended_forest', None) is not None,
+                        'Performance closure requires the complete original and extended forest evidence')
+        forest_reader = private_module('extended_admission', 'tools/material_convergence/extended_admission.py')
+        forest = forest_reader.replay(args.extended_forest, args.source_sha, sys.modules[__name__])
+        custody.require(forest.get('status') == 'passed',
+                        'Extended forest observation remains failed, invalid or incomplete')
     admission = verify_admission(read(args.admission), args.source_sha,
-        [read(path) for path in args.snapshot], json.loads(args.findings.read_text()) if args.findings else [])
+        [read(path) for path in args.snapshot], json.loads(args.findings.read_text()) if args.findings else [],
+        extended_forest=forest)
     performance = performance_status.evaluate(args.source_sha, args.performance, "success")
     custody.require(performance["registered_performance_eligible"] is True,
                     "Registered ordinary-material retention or tail review remains HOLD")
@@ -607,7 +648,8 @@ def stage(args: argparse.Namespace) -> None:
             'admission': private_module('renewal_admission', 'tools/material_convergence/admission.py'),
             'collect': private_module('renewal_collect', 'tools/material_convergence/collect.py', {
                 'admission': private_module('renewal_collect_admission', 'tools/material_convergence/admission.py')})})
-        renewal_receipt, renewed = renewal.cohort(args.amd_cohort, args.source_sha, sys.modules[__name__])
+        renewal_receipt, renewed = (renewal.joint_cohort if BRANCH == CLOSURE_BRANCH else renewal.cohort)(
+            args.amd_cohort, args.source_sha, sys.modules[__name__])
         custody.require(renewal_receipt['status'] == 'passed',
                         'Source-bound AMD ordinary/mature cohort remains failed, invalid or incomplete')
     custody.require(BRANCH != CLOSURE_BRANCH or renewal_receipt is not None,
@@ -637,7 +679,7 @@ def stage(args: argparse.Namespace) -> None:
                                 0 < context['run_attempt'] <= int(publisher_attempt) and
                                 context.get('job') == expected_job,
                                 'Reciprocal evidence does not belong to the current publisher producer run')
-    matched = verify_matched(args.matched, args.source_sha, renewed)
+    matched = verify_matched(args.matched, args.source_sha, renewed, extended_forest=forest)
     linux_directory, linux_evidence = args.linux_bundle / "build/renaissance-linux", args.linux_bundle / "evidence"
     linux_manifest, linux = retained_manifest(args.source_sha, "linux", linux_directory, linux_evidence, args.linux_legacy_evidence)
     windows_manifest, windows = retained_manifest(args.source_sha, "windows", args.windows_candidate, args.windows_evidence,
@@ -670,6 +712,8 @@ def stage(args: argparse.Namespace) -> None:
     }
     if renewal_receipt is not None:
         common['amd_source_bound_renewal'] = renewal_receipt
+    if forest is not None:
+        common['authorized_extended_predecessor_observation'] = forest
     if reciprocal:
         common['existing_reciprocal_consumer_renewal'] = {
             target: {key: value for key, value in row.items() if key not in ('cli_payload', 'binding')}
@@ -693,7 +737,7 @@ def main() -> int:
     parser.add_argument("--source-sha", required=True)
     for name in ("linux-bundle", "source-bundle", "windows-candidate", "windows-evidence", "windows-archive",
                  "linux-legacy-evidence", "windows-legacy-evidence",
-                 "relocated-evidence", "independent-evidence", "performance", "admission", "findings", "amd-cohort",
+                 "relocated-evidence", "independent-evidence", "performance", "admission", "findings", "amd-cohort", "extended-forest",
                  "reciprocal-linux-bundle", "reciprocal-linux-execution",
                  "reciprocal-windows-bundle", "reciprocal-windows-execution"):
         parser.add_argument("--" + name, type=Path)

@@ -1,6 +1,7 @@
 """Reduce source-bound hosted evidence; skipped and prior-source work never pass."""
 from __future__ import annotations
 import argparse
+from copy import deepcopy
 from dataclasses import dataclass
 import hashlib
 import json
@@ -176,7 +177,62 @@ def observation(snapshot: dict, gate: Gate, job: dict, peers: list[dict] | None 
     return dict(record, status="passed", reason="Exact-source job, required steps and retained producer artifacts agree")
 
 
-def build_register(source: str, snapshots: list[dict], findings: list[dict] | None = None) -> dict:
+def apply_extended_forest(requirement: dict, source: str, receipt: dict) -> dict:
+    """Account for the explicitly authorized complete predecessor observation.
+
+    The caller must replay the retained archives before supplying this receipt.
+    Publication performs that raw replay again. The original job and requirement
+    remain verbatim below the separately identified composite observation.
+    """
+    identity = 'matched-botanical-forest-8192x1024'
+    if requirement['id'] != identity or receipt.get('source_commit') != source:
+        raise ValueError('Extended forest observation must bind this requirement and current source')
+    status = receipt.get('status')
+    if status not in STATES:
+        raise ValueError('Extended forest observation needs an explicit admission state')
+    original = deepcopy(requirement)
+    observed = original.get('selected_observation')
+    current = receipt.get('current', {})
+    original_receipt = current.get('original_observation', {})
+    artifact = current.get('original_artifact', {})
+    if status == 'passed':
+        keys = ('source_commit', 'run_id', 'run_attempt', 'job_id', 'status')
+        if not observed or any(observed.get(key) != original_receipt.get(key) for key in keys):
+            raise ValueError('Composite original producer differs from current execution metadata')
+        if observed['status'] not in ('passed', 'failed'):
+            raise ValueError('A missing, invalid or skipped original execution cannot be completed by a supplement')
+        expected_name = (f'{PREFIX}{identity}-{source}-'
+                         f'{observed["run_id"]}-{observed["run_attempt"]}')
+        producer = artifact.get('workflow_run', {})
+        if (artifact.get('name') != expected_name or not positive_int(artifact.get('id')) or
+                not positive_int(artifact.get('size_in_bytes')) or artifact.get('expired') is not False or
+                producer.get('id') != observed['run_id'] or producer.get('head_sha') != source or
+                not re.fullmatch(r'sha256:[0-9a-f]{64}', str(artifact.get('digest', '')))):
+            raise ValueError('Composite lacks the authenticated original timing archive')
+    reason = ('User-authorized extended predecessor comparison passed; original job outcome and censoring are retained'
+              if status == 'passed' else
+              'Extended predecessor comparison remains ' + status + '; original and supplementary outcomes are retained')
+    result = deepcopy(requirement)
+    result.update(status=status, reason=reason, source_commit=source,
+                  original_execution_requirement=original,
+                  extended_predecessor_observation=deepcopy(receipt))
+    if observed is not None:
+        selected = deepcopy(observed)
+        selected.update(status=status, reason=reason,
+                        observation_kind='authorized-extended-predecessor-composite',
+                        original_job_observation=deepcopy(observed),
+                        composite_receipt_sha256=hashlib.sha256(json.dumps(
+                            receipt, sort_keys=True, separators=(',', ':')).encode()).hexdigest())
+        if status == 'passed':
+            selected['artifacts'] = [{key: artifact[key] for key in ('id', 'name', 'digest', 'size_in_bytes')}]
+        result['selected_observation'] = selected
+    else:
+        result['evidence'] = ['Retained extended predecessor observation receipt']
+    return result
+
+
+def build_register(source: str, snapshots: list[dict], findings: list[dict] | None = None,
+                   extended_forest: dict | None = None) -> dict:
     if not SHA.fullmatch(source):
         raise ValueError("A full final candidate source SHA is required")
     requirements = []
@@ -199,6 +255,10 @@ def build_register(source: str, snapshots: list[dict], findings: list[dict] | No
                              "status": latest["status"] if latest else "incomplete",
                              "reason": latest["reason"] if latest else "No execution for the selected final source",
                              "selected_observation": latest, "observations": observations})
+    if extended_forest is not None:
+        requirements = [apply_extended_forest(row, source, extended_forest)
+                        if row['id'] == 'matched-botanical-forest-8192x1024' else row
+                        for row in requirements]
     for finding in findings or []:
         if finding.get("status") not in STATES or not isinstance(finding.get("id"), str):
             raise ValueError("Finding requires an ID and an explicit admission state")

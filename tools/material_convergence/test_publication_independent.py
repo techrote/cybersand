@@ -97,7 +97,8 @@ class PublisherContext(unittest.TestCase):
     def test_current_run_attempt_and_actual_producer_jobs_are_required(self):
         class ReachedMatched(Exception): pass
         args = SimpleNamespace(source_sha=SOURCE, admission=Path("reader-fixture"), snapshot=[Path("reader-fixture")],
-            findings=None, performance=Path("reader-fixture"), amd_cohort=Path("reader-fixture"), matched=[],
+            findings=None, performance=Path("reader-fixture"), amd_cohort=Path("reader-fixture"),
+            extended_forest=Path("reader-fixture"), matched=[],
             reciprocal_linux_bundle=Path("linux"), reciprocal_linux_execution=Path("linux-exec"),
             reciprocal_windows_bundle=Path("windows"), reciprocal_windows_execution=Path("windows-exec"))
         outcomes = {target: {"status": "passed", "platform": target,
@@ -106,7 +107,8 @@ class PublisherContext(unittest.TestCase):
             for target in ("linux", "windows")}
         actual = deepcopy(outcomes)
         def private(name, *unused):
-            if name == "renewal": return SimpleNamespace(cohort=lambda *a: ({"status": "passed"}, []))
+            if name == "extended_admission": return SimpleNamespace(replay=lambda *a: {"status": "passed"})
+            if name == "renewal": return SimpleNamespace(joint_cohort=lambda *a: ({"status": "passed"}, []))
             if name == "reciprocal_renewal": return SimpleNamespace(verify=lambda source, bundle, execution: actual[str(bundle)])
             return SimpleNamespace()
         with patch.object(subject, "BRANCH", subject.CLOSURE_BRANCH), \

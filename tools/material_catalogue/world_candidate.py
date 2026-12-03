@@ -171,13 +171,14 @@ def _stage(directory: Path, source: dict[str, bytes], catalogue: dict, *, candid
             # Legacy candidates retain the original World source byte-for-byte.
             header = directory / "generated/lab-reaction-effects.hpp"
             header.write_bytes(reaction_effects.header(definition, catalogue["native"]))
-            path = directory / "native/src/world.cpp"
-            before = path.read_bytes()
-            after = reaction_effects.stage_world(before.decode("utf-8")).encode("utf-8")
-            path.write_bytes(after)
-            transformations.append({"path": "native/src/world.cpp",
-                "before_sha256": _sha256(before), "after_sha256": _sha256(after),
-                "kind": "external-endpoint-effects-v2"})
+            names = (reaction_effects.WORLD_SOURCE, reaction_effects.SHARED_PRELUDE,
+                     reaction_effects.SHARED_PAIR)
+            originals = {name: (directory / name).read_bytes() for name in names if name in source}
+            for name, after in reaction_effects.stage_world_sources(originals).items():
+                (directory / name).write_bytes(after)
+                transformations.append({"path": name,
+                    "before_sha256": _sha256(originals[name]), "after_sha256": _sha256(after),
+                    "kind": "external-endpoint-effects-v2"})
     files = {path.relative_to(directory).as_posix(): _sha256(path.read_bytes())
              for path in sorted(directory.rglob("*")) if path.is_file()}
     return {"files_sha256": files, "digest": lab.digest(files), "transformations": transformations,

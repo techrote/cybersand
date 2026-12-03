@@ -1304,7 +1304,7 @@ jobs:
 
   material-admission-register:
     name: Cumulative source-bound material admission register
-    needs: [registration, source, performance, linux-build, linux, linux-legacy-app, windows-build, windows-app, windows-legacy-app, windows-package, windows, windows-native, botanical-costs, exact-optimizations, matched-timing, independent-windows]
+    needs: [registration, source, performance, linux-build, linux, linux-legacy-app, windows-build, windows-app, windows-legacy-app, windows-package, windows, windows-native, botanical-costs, exact-optimizations, matched-timing, independent-windows, forest-evidence-join]
     if: ${{ always() && github.ref == 'refs/heads/integration/material-renaissance-performance-closure-004' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -1313,10 +1313,19 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          fetch-depth: 0
+      - name: Download retained original and extended forest observations
+        if: ${{ needs.forest-evidence-join.outputs.artifact_id != '' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.forest-evidence-join.outputs.artifact_id }}
+          merge-multiple: true
+          path: evidence/forest-cohort
       - name: Collect every original execution and enforce current-source gates
+        if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 tools/material_convergence/collect.py --output evidence/admission --enforce
+        run: python3 tools/material_convergence/collect.py --output evidence/admission --extended-forest evidence/forest-cohort --enforce
       - name: Retain the admission register including failures and skipped requirements
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -1328,13 +1337,14 @@ jobs:
 
   material-runtime-publication:
     name: Publish qualified cumulative development runtimes under source lease
-    needs: [registration, material-admission-register, amd-evidence-join, compact-relocated, compact-independent, reciprocal-linux, reciprocal-windows-build, reciprocal-windows]
+    needs: [registration, material-admission-register, amd-evidence-join, forest-evidence-join, compact-relocated, compact-independent, reciprocal-linux, reciprocal-windows-build, reciprocal-windows]
     if: >-
       github.event_name == 'push' &&
       github.ref == 'refs/heads/integration/material-renaissance-performance-closure-004' &&
       needs.registration.outputs.publish_runtimes == 'true' &&
       needs.material-admission-register.result == 'success' &&
       needs.amd-evidence-join.result == 'success' &&
+      needs.forest-evidence-join.result == 'success' &&
       needs.reciprocal-linux.result == 'success' && needs.reciprocal-windows-build.result == 'success' &&
       needs.reciprocal-windows.result == 'success' &&
       needs.compact-relocated.result == 'success' &&
@@ -1354,6 +1364,12 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           lfs: false
+      - name: Download complete original and extended forest evidence for independent replay
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.forest-evidence-join.outputs.artifact_id }}
+          merge-multiple: true
+          path: build/publication/forest-cohort
       - name: Authenticate publication scope and repeat all current-source admission checks
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -1361,7 +1377,7 @@ jobs:
           set -euo pipefail
           python3 tools/material_convergence/publication.py check-source --source-sha "$GITHUB_SHA"
           python3 -m unittest discover -s tools/material_convergence -p 'test_*.py' -q
-          python3 tools/material_convergence/collect.py --output evidence/runtime-publication/admission --enforce
+          python3 tools/material_convergence/collect.py --output evidence/runtime-publication/admission --extended-forest build/publication/forest-cohort --enforce
           git lfs install --local
       - name: Select immutable artifact IDs from authenticated producer attempts
         id: artifacts
@@ -1375,7 +1391,8 @@ jobs:
           root = Path('evidence/runtime-publication/admission')
           snapshots = sorted(root.glob('attempt-*.json'), key=lambda p: int(p.stem.split('-')[1]))
           register = publication.verify_admission(publication.read(root / 'admission-register.json'),
-              os.environ['GITHUB_SHA'], [publication.read(p) for p in snapshots], [])
+              os.environ['GITHUB_SHA'], [publication.read(p) for p in snapshots], [],
+              extended_forest=publication.read(root / 'forest-composite.json'))
           selected = {row['id']: row['selected_observation'] for row in register['requirements']
                       if row.get('selected_observation') is not None}
           mapping = {
@@ -1510,6 +1527,7 @@ jobs:
               '--independent-evidence', str(base / 'independent-windows/evidence/independent-windows'),
               '--admission', str(admission / 'admission-register.json'),
               '--amd-cohort', str(base / 'amd-cohort'),
+              '--extended-forest', str(base / 'forest-cohort'),
               '--reciprocal-linux-bundle', str(base / 'reciprocal-linux/build/reciprocal-linux'),
               '--reciprocal-linux-execution', str(base / 'reciprocal-linux/evidence/reciprocal-linux'),
               '--reciprocal-windows-bundle', str(base / 'reciprocal-windows-build'),
@@ -1699,7 +1717,7 @@ jobs:
       - name: Recompute all producer-bound ordinary and mature results
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 tools/material_convergence/renewal.py --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --cohort --output evidence/amd-cohort
+        run: python3 tools/material_convergence/renewal.py --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --cohort --include-prior-cohort --output evidence/amd-cohort
       - name: Retain downloaded archives and recomputable source-bound join
         id: receipt
         if: always()
@@ -1758,6 +1776,35 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+
+  forest-evidence-join:
+    name: Independently join complete largest-forest observations
+    needs: [registration, matched-timing, extended-controls]
+    if: ${{ always() && needs.registration.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      artifact_id: ${{ steps.forest.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Replay original censoring and every complete same-host extended comparison
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/material_convergence/extended_admission.py --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output evidence/forest-cohort
+      - name: Preserve the complete source-bound forest observation join
+        id: forest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-closure-004-forest-cohort-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/forest-cohort/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
 
   published-linux:
     name: Execute materialized published linux runtime
@@ -1907,6 +1954,7 @@ jobs:
             build/reciprocal-linux/
             evidence/reciprocal-linux/
             evidence/reciprocal-linux-review.json
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
 
@@ -1941,6 +1989,7 @@ jobs:
         with:
           name: material-closure-004-reciprocal-windows-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/reciprocal-windows/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
 
@@ -1956,6 +2005,10 @@ jobs:
         shell: pwsh
         run: git config --global core.autocrlf false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.longpaths
+          GIT_CONFIG_VALUE_0: 'true'
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0

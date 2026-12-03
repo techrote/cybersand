@@ -17,11 +17,19 @@ The request retains the existing explicit boolean, positive sequence,
 `publish-qualified-cumulative-development-runtimes` intent and Draft/HOLD
 disposition, with this mission's exact name.
 
-All 22 original hosted gate identities, the original seven botanical comparisons,
-original fixed-cut failures, 600-native-second allowances, ordinary 95% retention
-and 1.10 tail limits remain authoritative. A supplementary maturity protocol or
-extended predecessor observation cannot turn an original failed gate into a pass.
-No owner scientific contract replacement is authorized by this source contract.
+All 22 original hosted gate identities, the seven botanical families, fixed-cut
+failures, candidate 600-native-second allowances, ordinary 95% retention and 1.10
+tail limits remain retained. The mission explicitly authorizes extended
+predecessor observation for the largest forest. Its composite admission requires
+all eight original candidates, the complete original four/six-worker comparisons,
+complete same-host one/two-worker extended ABBA, and every supplementary candidate
+within 600 seconds. It retains the original failed requirement and job verbatim
+beside the explicitly identified composite outcome. Original and supplementary
+source/build/raw receipts are replayed before admission and again before writes;
+ratios never mix hosts. Original timing binary bytes were not retained by that
+producer and are not claimed as independently rehashed; the extended binaries
+and source snapshots are retained and rehashed. Other native exactness and runtime
+gates remain mandatory. No maturity-contract replacement is authorized.
 
 The source-bound AMD cohort registers four allocation slots once. Every actual
 supported AMD allocation executes the full original ordinary matrix and the
@@ -31,6 +39,12 @@ adverse or unsupported draw. At least one completed original adverse EPYC 7763
 four-logical-CPU configuration is required. The publisher independently replays
 actual raw ZIPs after validating producer-attempt metadata, archive size/hash,
 source snapshots, compiler and linked/invoked executable identities.
+
+The apparatus-only successor additionally retains all four original Q allocations
+and its complete original/extended forest population. Exact native, measurement
+and execution-job equality is required. Any supported adverse Q AMD result or
+candidate forest-budget failure remains blocking. Q is never relabeled as the
+successor, and the successor independently executes its own full populations.
 
 Both complete original engineering consumers and both compact consumers remain
 required. Compact consumers may start as soon as their archive exists; this

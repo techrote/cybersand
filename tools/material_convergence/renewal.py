@@ -27,6 +27,20 @@ SCHEMA = 'cybersand.material-closure-004.renewal-join.v1'
 MAX_ARCHIVE_BYTES = 256 * 1024 * 1024
 MAX_EXPANDED_BYTES = 1024 * 1024 * 1024
 MAX_MEMBERS = 8192
+PRIOR_COHORT = {
+    'source_commit': '4c0d9ef37e4f3581e23f52cfd9abf458a3ad31aa',
+    'run_id': 47206857481,
+    'allocations': [1, 2, 3, 4],
+    'policy': 'retain-all-supported-outcomes',
+}
+MEASUREMENT_INPUTS = (
+    'tools/material_convergence/amd_renewal.py',
+    'tools/material_renaissance/benchmark.py',
+    'tools/megaflora_performance/compare.py',
+    'tools/megaflora_performance/timing.py',
+)
+COHORT_WORKFLOW = '.github/workflows/material-performance-closure-004.yml'
+COHORT_REGISTRATION = '.github/megaflora-performance-001-run.json'
 
 
 def require(condition, message):
@@ -333,6 +347,125 @@ def cohort(directory, source, publication, client=None):
     return result, matched
 
 
+def prior_input_equivalence(source, publication):
+    """Permit one preregistered apparatus repair, never different measured work."""
+    prior = PRIOR_COHORT['source_commit']
+    require(source != prior and admission.SHA.fullmatch(source), 'corrected source must be distinct and complete')
+    git = lambda *args: publication.custody.git(publication.ROOT, *args)
+    git('merge-base', '--is-ancestor', prior, source)
+    registration = strict_json(git('show', source + ':' + COHORT_REGISTRATION))
+    require(json.dumps(registration.get('prior_amd_cohort'), sort_keys=True) == json.dumps(PRIOR_COHORT, sort_keys=True),
+            'corrected source did not preregister the complete fixed prior cohort')
+    trees = {role: git('rev-parse', ref + ':native').decode().strip()
+             for role, ref in (('prior', prior), ('current', source))}
+    require(trees['prior'] == trees['current'], 'complete native tree changed across the apparatus repair')
+    native = {}
+    for item in git('ls-tree', '-r', '-z', prior, '--', 'native').split(b'\0'):
+        if not item:
+            continue
+        header, name = item.split(b'\t', 1)
+        mode, kind, blob = header.decode().split()
+        path = name.decode()
+        require(kind == 'blob' and mode in ('100644', '100755'), 'native input is not an ordinary committed file')
+        native[path] = {'mode': mode, 'git_blob': blob, 'sha256': sha(git('show', prior + ':' + path))}
+    require(native and any(path.startswith('native/bench/') for path in native), 'native measurement tree is incomplete')
+    measured = {}
+    for path in MEASUREMENT_INPUTS:
+        before, after = (git('show', ref + ':' + path) for ref in (prior, source))
+        require(before == after, 'native measurement or execution driver changed: ' + path)
+        measured[path] = sha(before)
+    # The job block fixes host allocation count, labels, watchdog, screen and
+    # execution commands. Other jobs may repair unrelated qualification tools.
+    blocks, environments = [], []
+    for ref in (prior, source):
+        workflow = git('show', ref + ':' + COHORT_WORKFLOW)
+        matches = re.findall(rb'^  amd-renewal:\n.*?(?=^  [A-Za-z0-9_-]+:\n|\Z)', workflow, re.M | re.S)
+        require(len(matches) == 1, 'AMD execution job is absent or ambiguous')
+        blocks.append(matches[0])
+        environment = re.findall(rb'^env:\n.*?(?=^[^ \n]|\Z)', workflow, re.M | re.S)
+        require(len(environment) == 1, 'shared workflow execution environment is absent or ambiguous')
+        environments.append(environment[0])
+    require(blocks[0] == blocks[1], 'registered AMD allocation or execution job changed')
+    require(environments[0] == environments[1], 'shared native measurement environment changed')
+    return {'status': 'passed', 'prior_source_commit': prior, 'source_commit': source,
+            'native_tree': trees['prior'], 'native_file_count': len(native), 'native_inputs': native,
+            'measurement_inputs_sha256': measured, 'amd_execution_job_sha256': sha(blocks[0]),
+            'shared_workflow_environment_sha256': sha(environments[0]),
+            'registration': PRIOR_COHORT,
+            'scope': 'Exact committed native tree (including benchmarks and fixture dependencies), execution drivers and AMD job; no timing result is relabelled as the corrected source.'}
+
+
+def _prior_metadata(directory, client=None):
+    """Retain the latest observed attempt history of the single fixed prior run."""
+    endpoint = '/repos/techrote/cybersand/actions/runs/' + str(PRIOR_COHORT['run_id'])
+    if client is not None:
+        require(not directory.exists(), 'prior cohort evidence cannot be overwritten')
+        directory.mkdir(parents=True)
+        live = client.json(endpoint)
+        (directory / 'live-run-before.json').write_text(json.dumps(live, indent=2) + '\n')
+    else:
+        live = strict_json((directory / 'live-run-before.json').read_bytes())
+    require(live.get('id') == PRIOR_COHORT['run_id'] and live.get('head_sha') == PRIOR_COHORT['source_commit'] and
+            admission.positive_int(live.get('run_attempt')), 'fixed prior run identity or attempt is invalid')
+    if client is not None:
+        collect.collect(client, PRIOR_COHORT['run_id'], live['run_attempt'],
+                        PRIOR_COHORT['source_commit'], directory / 'metadata')
+    snapshots = [strict_json(path.read_bytes()) for path in sorted((directory / 'metadata').glob('attempt-*.json'),
+                                                                  key=lambda path: int(path.stem.split('-')[1]))]
+    require(len(snapshots) == live['run_attempt'] and
+            [item['run']['run_attempt'] for item in snapshots] == list(range(1, live['run_attempt'] + 1)) and
+            all(item['run']['id'] == PRIOR_COHORT['run_id'] and item['run']['head_sha'] == PRIOR_COHORT['source_commit']
+                for item in snapshots), 'complete fixed prior attempt history is absent or ambiguous')
+    return live
+
+
+def joint_cohort(directory, source, publication, client=None):
+    """Require current AMD coverage and every original supported Q observation.
+
+Only the current source's mature reports are returned to runtime admission.
+The complete prior decision keeps Q's actual source and any unsupported host.
+An apparatus correction never starts a favourable replacement population.
+"""
+    current, matched = cohort(directory, source, publication, client)
+    prior_root = directory / 'prior-cohort'
+    prior = {'source_commit': PRIOR_COHORT['source_commit'], 'status': 'invalid', 'allocations': []}
+    equality = {'status': 'invalid'}
+    try:
+        equality = prior_input_equivalence(source, publication)
+        live = _prior_metadata(prior_root, client)
+        prior, _ = cohort(prior_root, PRIOR_COHORT['source_commit'], publication, client)
+        if client is not None:
+            after = client.json('/repos/techrote/cybersand/actions/runs/' + str(PRIOR_COHORT['run_id']))
+            (prior_root / 'live-run-after.json').write_text(json.dumps(after, indent=2) + '\n')
+        else:
+            after = strict_json((prior_root / 'live-run-after.json').read_bytes())
+        require(all(after.get(key) == live.get(key) for key in ('id', 'head_sha', 'run_attempt')),
+                'prior run attempt changed while original evidence was replayed')
+        require([row.get('allocation') for row in prior['allocations']] == [1, 2, 3, 4],
+                'prior decision omitted or duplicated a fixed allocation')
+        require(prior.get('source_commit') == PRIOR_COHORT['source_commit'] and
+                prior.get('status') in ('passed', 'incomplete') and not prior.get('blocking_allocations') and
+                prior.get('original_contracts_changed') is False,
+                'prior cohort decision is adverse or belongs to another source')
+        require(all(row.get('status') in ('passed', 'unsupported') for row in prior['allocations']),
+                'a supported prior allocation is failed, invalid or incomplete')
+        prior_eligible = True
+    except Exception as error:
+        prior_eligible = False
+        prior['joint_refusal'] = str(error)
+    passed = current['status'] == 'passed' and prior_eligible
+    result = {'schema': 'cybersand.material-closure-004.amd-joint-cohort.v1', 'source_commit': source,
+              'status': 'passed' if passed else ('incomplete' if prior_eligible and current['status'] == 'incomplete' else 'failed'),
+              'current_cohort': current, 'prior_cohort': prior, 'input_equivalence': equality,
+              'prior_registration': PRIOR_COHORT, 'prior_all_supported_outcomes_passed': prior_eligible,
+              'original_adverse_configurations_passed': current['original_adverse_configurations_passed'],
+              'blocking_allocations': {'current': current['blocking_allocations'],
+                                      'prior': prior.get('blocking_allocations', [])},
+              'original_contracts_changed': False, 'physical_owner_acceptance': False,
+              'scope': 'Two separately registered fixed four-allocation cohorts; every supported prior outcome must pass, current source independently requires the original AMD configuration, and no source or run may redraw an allocation.'}
+    return result, matched
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-sha', required=True)
@@ -340,15 +473,17 @@ def main():
     parser.add_argument('--attempt', required=True, type=int)
     parser.add_argument('--allocation', type=int, choices=range(1, 5))
     parser.add_argument('--cohort', action='store_true')
+    parser.add_argument('--include-prior-cohort', action='store_true')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
+    require(not args.include_prior_cohort or args.cohort, 'prior cohort join requires the complete current cohort')
     require(not args.output.exists(), 'output must be fresh')
     client = GitHub(os.environ['GITHUB_TOKEN'], timeout=900)
     snapshots = collect.collect(client, args.run_id, args.attempt, args.source_sha, args.output / 'metadata')
     if args.cohort:
         require(args.allocation is None, 'cohort cannot select one favourable allocation')
         import publication
-        result, _ = cohort(args.output, args.source_sha, publication, client)
+        result, _ = (joint_cohort if args.include_prior_cohort else cohort)(args.output, args.source_sha, publication, client)
         (args.output / 'cohort.json').write_text(json.dumps(result, indent=2) + '\n')
         print(json.dumps({key: result[key] for key in ('source_commit', 'status', 'original_adverse_configurations_passed', 'blocking_allocations')}))
         if result['status'] != 'passed':

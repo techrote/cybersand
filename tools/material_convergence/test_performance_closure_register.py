@@ -32,6 +32,18 @@ class CompleteAdmissionAccounting(unittest.TestCase):
         self.assertFalse(result['mandatory_requirements_passed'])
         self.assertFalse(result['acceptance_contract_replacement_authorized'])
 
+    def test_extended_control_authority_does_not_waive_candidate_or_missing_evidence(self):
+        result = self.build()
+        rows = {row['id']: row for row in result['requirements']}
+        forest = rows['matched-botanical-forest-8192x1024']
+        self.assertFalse(forest['owner_scientific_adjudication_required'])
+        self.assertIn(forest['id'], result['blocking_requirements'])
+        self.assertEqual('incomplete', forest['final_admission_outcome'])
+        authority = result['authorized_extended_predecessor_observation']
+        self.assertEqual(forest['id'], authority['requirement'])
+        self.assertFalse(authority['original_outcomes_rewritten'])
+        self.assertIn('600-native-second', authority['scope'])
+
     def test_successor_protocol_pass_never_replaces_an_original_failure(self):
         result = self.build(findings=[{'id': 'matched-postdamage-supplement', 'source_commit': SOURCE,
             'executed_source_commit': SOURCE, 'status': 'passed', 'required_for_hosted_admission': False,

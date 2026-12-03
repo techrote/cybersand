@@ -63,9 +63,19 @@ population retained failed tail/retention predicates. A first dense-four-worker
 slowdown was not reproduced in the separately registered larger dense population.
 None of those populations is deleted or used to claim AMD closure. Emitted-code
 review finds unchanged ordinary instruction sequences and stack frames between
-the ordinary-only and combined builds; host and code-placement discrimination
-continues before final selection. Final hosted qualification must execute the
-selected combined source and complete original workload populations.
+the ordinary-only and combined builds. The native candidate remains public
+implementation `abdc119f935d2a0f36bbd5cb9b28710cada12366`, also executed by Q.
+The later compact-cell-entry prototype remains unselected after its registered
+population worsened timing and whole-child CPU cost despite a smaller frame.
+
+Q's original registered EPYC 7763 population passed with minimum median retention
+98.625576% and maximum p99 ratio 1.058042. Its separately registered allocation 2
+also passed on EPYC 7763, and allocation 1 passed on EPYC 9V74. Allocation 3 was
+an unsupported Intel host. Allocation 4 failed on EPYC 9V45: one-worker p99 ratios
+1.1949106114 and 1.5214945958 exceed 1.10. Its actual ELF bytes match the passing
+allocations. The actual AMD join refused admission with allocation 4 blocking.
+This failure remains binding on the unchanged-native qualification repair;
+neither host variation nor the passing original configuration waives it.
 
 ## Maturity and recovery science
 
@@ -100,6 +110,17 @@ persistence routes without requiring a compiler or Python installation.
 byte counts, SHA-256 identities and owner-accessible original experiment archives.
 The source-matched hosted archive and runtime identities will be recorded after
 their actual production jobs finish. No predecessor result is transferred.
+
+The [development source bundle](intake/development-source.bundle), with its
+[verified identity](intake/development-source.identity.json), preserves the local
+experimental commits named by the raw observations, including the unselected
+ordinary prototype and the combined literal oracle. Import its advertised refs
+into a checkout containing the stated public prerequisites before inspecting those
+identities. They remain separate from public qualification source Q.
+
+The [qualification apparatus repair record](intake/qualification-apparatus-repair.md)
+retains Q's copied-input, archive and Windows checkout failures. Its successor
+requires new qualification and preserves the entire fixed prior AMD cohort.
 
 All original contracts remain in force. No owner scientific replacement,
 mainline merge, Ready promotion or physical Windows acceptance has occurred.

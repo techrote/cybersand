@@ -729,6 +729,43 @@ runpy.run_path({str(script)!r},run_name='__main__')
         self.assertTrue("source inputs changed" in str(error.exception) or "source-byte drift" in str(error.exception))
         self.assertFalse(destination.exists())
 
+    def test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified(self):
+        # A missing copied input must not masquerade as the intended drift
+        # refusal. Every extracted rule fragment is tracked before validation,
+        # changed only after validation, and refused before publishing a receipt.
+        original_root = lab.ROOT
+        fragments = (
+            "native/src/world_base_kernels.inc",
+            "native/src/world_pair_reaction.inc",
+            "native/src/world_rule_prelude.inc",
+            "native/src/world_water_rule.inc",
+        )
+        for fragment in fragments:
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, lab.SOURCE_FILES)
+                copied_root = self.directory / (Path(fragment).stem + "-source")
+                for name in set(lab.SOURCE_FILES) | set(compatibility.SOURCE_ROLES):
+                    target = copied_root / name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(original_root / name, target)
+                original_toolchain, original_check = lab._toolchain, compatibility.check
+
+                def change_after_validation(cxx=None):
+                    selected = original_toolchain(cxx)
+                    source = copied_root / fragment
+                    source.write_bytes(source.read_bytes() + b"\n// injected post-validation source drift\n")
+                    return selected
+
+                destination = self.directory / (Path(fragment).stem + "-must-not-publish")
+                with mock.patch.object(lab, "ROOT", copied_root), \
+                     mock.patch.object(lab, "_toolchain", side_effect=change_after_validation) as toolchain, \
+                     mock.patch.object(compatibility, "check", side_effect=lambda: original_check(root=copied_root, baseline_repository=original_root)):
+                    with self.assertRaises((lab.LabError, compatibility.CompatibilityError)) as error:
+                        lab.compile_test(lab.create_candidate(3), output_dir=destination)
+                toolchain.assert_called_once()
+                self.assertTrue("source inputs changed" in str(error.exception) or "source-byte drift" in str(error.exception))
+                self.assertFalse(destination.exists())
+
     def test_source_drift_during_real_compilation_cannot_publish_a_tested_receipt(self):
         candidate = lab.create_candidate(2)
         before = lab._source_identity()
