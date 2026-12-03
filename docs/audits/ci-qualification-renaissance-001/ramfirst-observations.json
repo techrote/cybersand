@@ -1,0 +1,2730 @@
+{
+  "campaigns": [
+    {
+      "all_case_and_import_telemetry_source_bound": true,
+      "api_inputs": [
+        {
+          "name": "run-44976089046.json",
+          "sha256": "d0c16a8ced38a7ea24f322685a8ae39b971fe99ba318bdda69d82fe19e35b968"
+        },
+        {
+          "name": "jobs-44976089046-1.json",
+          "sha256": "98134827afe5d38219f128dbbc09fadf9437b369daa1402a02fc074c3e931f32"
+        },
+        {
+          "name": "artifacts-44976089046-1.json",
+          "sha256": "72c8bb38ff96440855bf041b2d895c5d5fc216ac3e3579d96fcdbd04ab478cbf"
+        }
+      ],
+      "hosts": [
+        {
+          "arms": {
+            "filesystem": {
+              "normal_filesystem": {
+                "available_bytes": 93711130624,
+                "total_bytes": 154894188544,
+                "type": "ext2/ext3"
+              },
+              "ram_filesystem": {
+                "available_bytes": 8232062976,
+                "total_bytes": 8232148992,
+                "type": "tmpfs"
+              }
+            },
+            "source_copy_bytes": 933438029
+          },
+          "artifact_id": 14735778474,
+          "case_names": [
+            "test_interaction_policy",
+            "test_material_lab_readability",
+            "test_paint_editor_native",
+            "test_physical_flight_lab_scene",
+            "test_play_input011_acrobat",
+            "test_play_life004_jetbarrel",
+            "test_play_pace001_jetbarrel",
+            "test_player_vehicle_controls",
+            "test_water_presentation_model",
+            "test_workbench_hard_placement",
+            "test_worldgen_typed"
+          ],
+          "cpu": "Intel(R) Xeon(R) 6975P-C",
+          "logical_cpus": 4,
+          "median_execution_seconds": {
+            "ram": 88.94435582999995,
+            "stock": 89.47791718300005
+          },
+          "order": [
+            "stock",
+            "ram",
+            "ram",
+            "stock",
+            "stock",
+            "ram"
+          ],
+          "ram_execution_change_percent": 0.5963050658732445,
+          "runtime_identity": {
+            "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "native_runtime_hashes": {
+              "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "a15fc422313eb01e79bc904f44cc8879816484ae4fc98c63ac4b815afdb6a5e7",
+              "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+            }
+          },
+          "shard": 2,
+          "source_tree": "a5d64af99de187f2958635347c7efa112e1136f9",
+          "trials": [
+            {
+              "case_count": 11,
+              "case_process_seconds": 81.657,
+              "copyback_seconds": 0.001343308000059551,
+              "execution_seconds": 93.8826443160001,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 92472,
+                "filesystem_outputs": 255440,
+                "major_page_faults": 243,
+                "max_process_rss_kib": 734828,
+                "minor_page_faults": 1068915,
+                "reported_swaps": 0
+              },
+              "import_seconds": 9.042,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15226617856
+              },
+              "mode": "stock",
+              "original_members": {
+                "01-stock-1/gnu-time.txt": "f2d0d7b1da95adf6e29ddcea887da86578cb9fbcdd2f7428261b5cd5bf58e9e8",
+                "01-stock-1/original-output/performance.jsonl": "51c0b7cde5e678be5e87a60919f296324f3d7b7447a6e90e928118a63d72f997",
+                "01-stock-1/trial.json": "1e0dcf7044b1d1efd3dd94c29a3e0e73bf3d0330da36078eb651bd574d35fc68"
+              },
+              "readback_seconds": 0.164304914000013,
+              "repeat": 1,
+              "sequence": 1,
+              "stage_seconds": 0.5203880960000333,
+              "status": "passed"
+            },
+            {
+              "case_count": 11,
+              "case_process_seconds": 81.299,
+              "copyback_seconds": 0.0012827079999624402,
+              "execution_seconds": 88.94435582999995,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 734212,
+                "minor_page_faults": 1070094,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.023,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14165901312
+              },
+              "mode": "ram",
+              "original_members": {
+                "02-ram-1/gnu-time.txt": "a345a695034a409e45eb59629e2b9e0388794609ccf9c3a1c6f047bfc378513b",
+                "02-ram-1/original-output/performance.jsonl": "6f703625702e87e9cf78f371b08c4eb22d2763f8f764734fd68f09ffd3bed8d1",
+                "02-ram-1/trial.json": "9a5777ce00cdd2856c22662ed62c15dacefef559c936917f9fb545ddc498bbb0"
+              },
+              "readback_seconds": 0.16430918099990777,
+              "repeat": 1,
+              "sequence": 2,
+              "stage_seconds": 0.516699946000017,
+              "status": "passed"
+            },
+            {
+              "case_count": 11,
+              "case_process_seconds": 81.403,
+              "copyback_seconds": 0.0012571879999541125,
+              "execution_seconds": 89.05951261099995,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 184,
+                "filesystem_outputs": 64,
+                "major_page_faults": 1,
+                "max_process_rss_kib": 734196,
+                "minor_page_faults": 1067769,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.023,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14107332608
+              },
+              "mode": "ram",
+              "original_members": {
+                "03-ram-2/gnu-time.txt": "1644f8455ac19838131616851ac9a88b8ca09462ee992c4631616ea8e72d471c",
+                "03-ram-2/original-output/performance.jsonl": "40598c3a3572a1522d3ec7724521f1390e216ad7319162483c3cbee52c0c49f0",
+                "03-ram-2/trial.json": "2c2b46e74695ed01f23c2e302496656ec322e9e65c31c168bb84edebf885e251"
+              },
+              "readback_seconds": 0.16434424499993838,
+              "repeat": 2,
+              "sequence": 3,
+              "stage_seconds": 0.517048505000048,
+              "status": "passed"
+            },
+            {
+              "case_count": 11,
+              "case_process_seconds": 81.572,
+              "copyback_seconds": 0.0013259930001368048,
+              "execution_seconds": 89.28422372900013,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 255440,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 734760,
+                "minor_page_faults": 1064931,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.056,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15169163264
+              },
+              "mode": "stock",
+              "original_members": {
+                "04-stock-2/gnu-time.txt": "bd7577da6b746459aba0b217bfc695f28840e86b678196af8ed2d49c7b711cca",
+                "04-stock-2/original-output/performance.jsonl": "dd6271f420674f1a51be11de839be54d5a7e430c005c8b0e3b814dd3d1fe919e",
+                "04-stock-2/trial.json": "b34aa8b680915f9add139679641843c57a4e13f74a7f7ac857efc0c248ae028d"
+              },
+              "readback_seconds": 0.16460276299994803,
+              "repeat": 2,
+              "sequence": 4,
+              "stage_seconds": 0.5126031209999837,
+              "status": "passed"
+            },
+            {
+              "case_count": 11,
+              "case_process_seconds": 81.768,
+              "copyback_seconds": 0.0013053879999915807,
+              "execution_seconds": 89.47791718300005,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 255440,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 734784,
+                "minor_page_faults": 1073473,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.056,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15262048256
+              },
+              "mode": "stock",
+              "original_members": {
+                "05-stock-3/gnu-time.txt": "bffb73175f002eb63fea53f3a804176ec7cd0f2003b561710becb4bde1cfc8ba",
+                "05-stock-3/original-output/performance.jsonl": "4a372fef5e5e3296f4d07c6986d9a3bc237c8c0f776d6c9cf81f3a269bc0be9b",
+                "05-stock-3/trial.json": "91198dd871f0290252a6702039c4714283b7ec3be43048ce978e7728605a7dfe"
+              },
+              "readback_seconds": 0.1644899190000615,
+              "repeat": 3,
+              "sequence": 5,
+              "stage_seconds": 0.5127016530000219,
+              "status": "passed"
+            },
+            {
+              "case_count": 11,
+              "case_process_seconds": 81.115,
+              "copyback_seconds": 0.0012970390000646148,
+              "execution_seconds": 88.78907452099997,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 734280,
+                "minor_page_faults": 1072309,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.058,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14062952448
+              },
+              "mode": "ram",
+              "original_members": {
+                "06-ram-3/gnu-time.txt": "97f4a9dc45bf692ae23ec2c5ceaba8ec862b19b624d5410fbdb023b3b03c4d58",
+                "06-ram-3/original-output/performance.jsonl": "6717922252d5555cab0fe0dff00219598c5626844927d2c19a5e8654495e0339",
+                "06-ram-3/trial.json": "7a720fc79447dfee60671eae0b2a4e77af1d1c3814d1e83007112f6a931064b8"
+              },
+              "readback_seconds": 0.16433906199995363,
+              "repeat": 3,
+              "sequence": 6,
+              "stage_seconds": 0.565765951000003,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "arms": {
+            "filesystem": {
+              "normal_filesystem": {
+                "available_bytes": 93711106048,
+                "total_bytes": 154894188544,
+                "type": "ext2/ext3"
+              },
+              "ram_filesystem": {
+                "available_bytes": 8232062976,
+                "total_bytes": 8232148992,
+                "type": "tmpfs"
+              }
+            },
+            "source_copy_bytes": 933439353
+          },
+          "artifact_id": 14735449503,
+          "case_names": [
+            "test_explore001_dialog_native_saved_render",
+            "test_lcb_pressure_optimization",
+            "test_liquid_synchronous_reference_body",
+            "test_material_appearance_lut",
+            "test_native_edge_contact_regression",
+            "test_physical_actor_rigs",
+            "test_play_comp001_existing_host_spike",
+            "test_play_life003_acrobat",
+            "test_play_life011_acrobat",
+            "test_play_wait001_stuntbuggy",
+            "test_thunderbowl_arena",
+            "test_workbench_failure_containment",
+            "test_world_design_pack_adapter"
+          ],
+          "cpu": "Intel(R) Xeon(R) 6975P-C",
+          "logical_cpus": 4,
+          "median_execution_seconds": {
+            "ram": 132.33482888999993,
+            "stock": 132.31678732
+          },
+          "order": [
+            "ram",
+            "stock",
+            "stock",
+            "ram",
+            "ram",
+            "stock"
+          ],
+          "ram_execution_change_percent": -0.013635133051024423,
+          "runtime_identity": {
+            "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "native_runtime_hashes": {
+              "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "a15fc422313eb01e79bc904f44cc8879816484ae4fc98c63ac4b815afdb6a5e7",
+              "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+            }
+          },
+          "shard": 6,
+          "source_tree": "a5d64af99de187f2958635347c7efa112e1136f9",
+          "trials": [
+            {
+              "case_count": 13,
+              "case_process_seconds": 130.853,
+              "copyback_seconds": 0.0018792079999911948,
+              "execution_seconds": 144.50671816300002,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 258368,
+                "filesystem_outputs": 64,
+                "major_page_faults": 1178,
+                "max_process_rss_kib": 734376,
+                "minor_page_faults": 1744133,
+                "reported_swaps": 0
+              },
+              "import_seconds": 9.544,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14201778176
+              },
+              "mode": "ram",
+              "original_members": {
+                "01-ram-1/gnu-time.txt": "39e3667a27405bb2c0fe587b8c1f6546a9cdebca7688deb29149b0229f9ce46f",
+                "01-ram-1/original-output/performance.jsonl": "8b76ea70af56f3259308fd32871c15e7fc88b5a28c5ffe4457b0f1deee816c1c",
+                "01-ram-1/trial.json": "46e87c97bf3d8e605927c397ca4b8c07812583501c8aecac8494fcb2de5a7db1"
+              },
+              "readback_seconds": 0.16437356500000533,
+              "repeat": 1,
+              "sequence": 1,
+              "stage_seconds": 0.5161266770000452,
+              "status": "passed"
+            },
+            {
+              "case_count": 13,
+              "case_process_seconds": 123.846,
+              "copyback_seconds": 0.0019355780000296363,
+              "execution_seconds": 132.00934649099997,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 260664,
+                "major_page_faults": 11,
+                "max_process_rss_kib": 734816,
+                "minor_page_faults": 1718526,
+                "reported_swaps": 0
+              },
+              "import_seconds": 4.986,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15277993984
+              },
+              "mode": "stock",
+              "original_members": {
+                "02-stock-1/gnu-time.txt": "501c2697986695a56f738e48260d9bdebed9c917165671a7373e6f9752fe3d30",
+                "02-stock-1/original-output/performance.jsonl": "330d578747b052129bdde2d036113fd870b19f8bf87bb06425c3fc9bc67c9d3b",
+                "02-stock-1/trial.json": "cb1ee31ccf5ab55d7b979fe21511f4665c88cc320694b6a2deca99589151c630"
+              },
+              "readback_seconds": 0.1643910920000735,
+              "repeat": 1,
+              "sequence": 2,
+              "stage_seconds": 0.512923264000051,
+              "status": "passed"
+            },
+            {
+              "case_count": 13,
+              "case_process_seconds": 128.959,
+              "copyback_seconds": 0.0019166980000591138,
+              "execution_seconds": 137.14013200600004,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 260664,
+                "major_page_faults": 11,
+                "max_process_rss_kib": 734856,
+                "minor_page_faults": 1733432,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.024,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15321337856
+              },
+              "mode": "stock",
+              "original_members": {
+                "03-stock-2/gnu-time.txt": "edb9b411242688fd7ab2da9cdc6eed2be87111fee323abb1cd47d30a769cd484",
+                "03-stock-2/original-output/performance.jsonl": "fa0cc7ca024e7f4a5ae3fdfa7cde16d958b79da9b3f2da9e9608c02b49819d51",
+                "03-stock-2/trial.json": "9d13df717881b40900b8d660f451251ed58239af0ebf196c4bc08b3a023f5a97"
+              },
+              "readback_seconds": 0.16449967599999127,
+              "repeat": 2,
+              "sequence": 3,
+              "stage_seconds": 0.5165940599999885,
+              "status": "passed"
+            },
+            {
+              "case_count": 13,
+              "case_process_seconds": 124.096,
+              "copyback_seconds": 0.0017594759999610687,
+              "execution_seconds": 132.33482888999993,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 734468,
+                "minor_page_faults": 1708904,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.088,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14076715008
+              },
+              "mode": "ram",
+              "original_members": {
+                "04-ram-2/gnu-time.txt": "1e970b75a1d256a7e18578df7f06e6a4b0fe6f3d20a76dd0d01c077012fd49a5",
+                "04-ram-2/original-output/performance.jsonl": "406a74918f039060baf121f8146fc87fda7e2da951c47ce4d5e761795e8bbd30",
+                "04-ram-2/trial.json": "d352eb66d37484c3c0fc1305c1aa294076170d304b6fabf675b22c69f877b0d4"
+              },
+              "readback_seconds": 0.16433069000004252,
+              "repeat": 2,
+              "sequence": 4,
+              "stage_seconds": 0.5191691410000203,
+              "status": "passed"
+            },
+            {
+              "case_count": 13,
+              "case_process_seconds": 123.522,
+              "copyback_seconds": 0.0017914119998749811,
+              "execution_seconds": 131.70630894700003,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 734040,
+                "minor_page_faults": 1748608,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.023,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14190944256
+              },
+              "mode": "ram",
+              "original_members": {
+                "05-ram-3/gnu-time.txt": "52b5cc099836284790e4b797078b40803f7d5dd4fa669672e7694b8b407f37bf",
+                "05-ram-3/original-output/performance.jsonl": "e65616c27fbf5d3ed63de729dc69549d13c7823e40038e9d391ef43117564c0b",
+                "05-ram-3/trial.json": "ee57d78823ad0adf9a323c9e1b87f203206cf7553106d7fd7c0e38e3737f5131"
+              },
+              "readback_seconds": 0.16426534299989726,
+              "repeat": 3,
+              "sequence": 5,
+              "stage_seconds": 0.5656830020000143,
+              "status": "passed"
+            },
+            {
+              "case_count": 13,
+              "case_process_seconds": 124.096,
+              "copyback_seconds": 0.001912019999963377,
+              "execution_seconds": 132.31678732,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 260688,
+                "major_page_faults": 11,
+                "max_process_rss_kib": 734640,
+                "minor_page_faults": 1579218,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.04,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15247384576
+              },
+              "mode": "stock",
+              "original_members": {
+                "06-stock-3/gnu-time.txt": "8e33aba994ca24462f04eef0c0915016d9e7c6a3900ee5db68a377ff4d20d884",
+                "06-stock-3/original-output/performance.jsonl": "b2e58c46c27dd23ea53f1c6d45d649bbb99f1ee5cdfe89dad681f2ed0081e722",
+                "06-stock-3/trial.json": "6d1bdcc040added5aa60c2031dd1d9c9951f0c531c1781265bc2cf8612cf6122"
+              },
+              "readback_seconds": 0.1644485500000883,
+              "repeat": 3,
+              "sequence": 6,
+              "stage_seconds": 0.5129614810000476,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "arms": {
+            "filesystem": {
+              "normal_filesystem": {
+                "available_bytes": 93711294464,
+                "total_bytes": 154894188544,
+                "type": "ext2/ext3"
+              },
+              "ram_filesystem": {
+                "available_bytes": 8232062976,
+                "total_bytes": 8232148992,
+                "type": "tmpfs"
+              }
+            },
+            "source_copy_bytes": 933274356
+          },
+          "artifact_id": 14737061119,
+          "case_names": [
+            "test_architectural_generator",
+            "test_art_undo",
+            "test_depth_compositor",
+            "test_gen007_qualification_render",
+            "test_liquid_owner_observation",
+            "test_material_vapour_pipeline_render",
+            "test_pchar001_player_representations",
+            "test_physical_usable_course",
+            "test_physics_async",
+            "test_play_life001_acrobat",
+            "test_play_life009_acrobat",
+            "test_play_pace002_jetbarrel",
+            "test_play_ui004_gamepad_events",
+            "test_rapier_manual_step",
+            "test_workbench_actor_catalog",
+            "test_workbench_liquid_equipment"
+          ],
+          "cpu": "Intel(R) Xeon(R) 6975P-C",
+          "logical_cpus": 4,
+          "median_execution_seconds": {
+            "ram": 216.39402183699997,
+            "stock": 216.87437968400013
+          },
+          "order": [
+            "stock",
+            "ram",
+            "ram",
+            "stock",
+            "stock",
+            "ram"
+          ],
+          "ram_execution_change_percent": 0.22149128343332952,
+          "runtime_identity": {
+            "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "native_runtime_hashes": {
+              "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "a15fc422313eb01e79bc904f44cc8879816484ae4fc98c63ac4b815afdb6a5e7",
+              "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+            }
+          },
+          "shard": 12,
+          "source_tree": "a5d64af99de187f2958635347c7efa112e1136f9",
+          "trials": [
+            {
+              "case_count": 16,
+              "case_process_seconds": 217.666,
+              "copyback_seconds": 0.0016089469999656103,
+              "execution_seconds": 229.982615808,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 258800,
+                "filesystem_outputs": 266288,
+                "major_page_faults": 1195,
+                "max_process_rss_kib": 919760,
+                "minor_page_faults": 1883393,
+                "reported_swaps": 0
+              },
+              "import_seconds": 9.046,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15357042688
+              },
+              "mode": "stock",
+              "original_members": {
+                "01-stock-1/gnu-time.txt": "b3f3f99fe39484111da2b810983553d6d51ee8c1eb7b1fe34bb08e73e58aff31",
+                "01-stock-1/original-output/performance.jsonl": "a73ba70453416ba8d6574152c76434523a4fe72dfa06811fc87ed68dd756277e",
+                "01-stock-1/trial.json": "8e4a987d1765b918d82a228e4e45ee8422dc5c0740c33475062849aebc65a327"
+              },
+              "readback_seconds": 0.1643621860000053,
+              "repeat": 1,
+              "sequence": 1,
+              "stage_seconds": 0.5199522879999847,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 208.89,
+              "copyback_seconds": 0.0014863779999814142,
+              "execution_seconds": 216.39402183699997,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 919168,
+                "minor_page_faults": 1970494,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.022,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14258880512
+              },
+              "mode": "ram",
+              "original_members": {
+                "02-ram-1/gnu-time.txt": "1789649a2f55889ca257423cfeeaa4b45b294ea410c97ec9eca943f3ebfa4b3a",
+                "02-ram-1/original-output/performance.jsonl": "fc2003556cb0b7b5211403239eeb07cabda7678ad702372b83ea32fa638c0435",
+                "02-ram-1/trial.json": "528c7cedf1194f27771e92b4109703848354fc91281119ab792f2d40730389dd"
+              },
+              "readback_seconds": 0.16421498200008955,
+              "repeat": 1,
+              "sequence": 2,
+              "stage_seconds": 0.5139046869999788,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 208.522,
+              "copyback_seconds": 0.0015114689999791153,
+              "execution_seconds": 216.10686307800006,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 919260,
+                "minor_page_faults": 1875551,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.088,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14236848128
+              },
+              "mode": "ram",
+              "original_members": {
+                "03-ram-2/gnu-time.txt": "607b642a5f683f62eab65636a4cc9c7b8a32fee079332208a9958b4a33e64fb1",
+                "03-ram-2/original-output/performance.jsonl": "2222cf5b0d0170d0fba4dc54a13e2e9be9dfb83e05b3ea3da4a8f13d8e8e3992",
+                "03-ram-2/trial.json": "99c8192f40c92a00881001f5a767ad96e31919c37de26785aa13762bd9ddc492"
+              },
+              "readback_seconds": 0.16446558799998456,
+              "repeat": 2,
+              "sequence": 3,
+              "stage_seconds": 0.5152259679999815,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 208.694,
+              "copyback_seconds": 0.0015083030000369035,
+              "execution_seconds": 216.400279427,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 266304,
+                "major_page_faults": 11,
+                "max_process_rss_kib": 920568,
+                "minor_page_faults": 1889772,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.225,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15329017856
+              },
+              "mode": "stock",
+              "original_members": {
+                "04-stock-2/gnu-time.txt": "27b6fa9af7f536ef99ed2b572b95eaaebb694bbdac8c6521951aaffb7a1b0287",
+                "04-stock-2/original-output/performance.jsonl": "6ef078e17f4a5a290df2c94778ebbf4c15d2aa8af9e10215979e272d489f75f7",
+                "04-stock-2/trial.json": "1e67ea330939fa789dc174332df7b2856fb7475dd602eb7cd06b6d7ba2bf9b46"
+              },
+              "readback_seconds": 0.16422561200010932,
+              "repeat": 2,
+              "sequence": 4,
+              "stage_seconds": 0.515402917000074,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 209.452,
+              "copyback_seconds": 0.0015876530001150968,
+              "execution_seconds": 216.87437968400013,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 266288,
+                "major_page_faults": 11,
+                "max_process_rss_kib": 920488,
+                "minor_page_faults": 1866014,
+                "reported_swaps": 0
+              },
+              "import_seconds": 4.934,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15323926528
+              },
+              "mode": "stock",
+              "original_members": {
+                "05-stock-3/gnu-time.txt": "6069ef5eb2dbbe50659d1f1f5c2846e96e7121ec5cbd9b1df9e9b7176852be88",
+                "05-stock-3/original-output/performance.jsonl": "8d7d7ac5d638372e48b8650523d214ac585bf6a631c54d7b3f9bb720ea040ebb",
+                "05-stock-3/trial.json": "19eda5847e909067902aedfc26d1d474a25ebbf30fcf1094a5aaaa837cc243ba"
+              },
+              "readback_seconds": 0.16434097799992742,
+              "repeat": 3,
+              "sequence": 5,
+              "stage_seconds": 0.5118968839999525,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 209.518,
+              "copyback_seconds": 0.001529778000076476,
+              "execution_seconds": 217.0210179789999,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 16,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 919156,
+                "minor_page_faults": 1892383,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.022,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14231494656
+              },
+              "mode": "ram",
+              "original_members": {
+                "06-ram-3/gnu-time.txt": "bc2fc1321f22ab074ac62e359600eb82a9f564ffafab8e109cc6ceaebbab9437",
+                "06-ram-3/original-output/performance.jsonl": "ea1778c251adcf266cd44a1dfd3ab681697d0b752de5cb4b9041bd47459f8c75",
+                "06-ram-3/trial.json": "7315a0b60e3f69379df135abcad9fe57d1bc029f2a93013f9c862a988fc1a89d"
+              },
+              "readback_seconds": 0.1642231719999927,
+              "repeat": 3,
+              "sequence": 6,
+              "stage_seconds": 0.5200666079999792,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "arms": {
+            "filesystem": {
+              "normal_filesystem": {
+                "available_bytes": 90264903680,
+                "total_bytes": 154894188544,
+                "type": "ext2/ext3"
+              },
+              "ram_filesystem": {
+                "available_bytes": 8380084224,
+                "total_bytes": 8380170240,
+                "type": "tmpfs"
+              }
+            },
+            "source_copy_bytes": 933471439
+          },
+          "artifact_id": 14736254917,
+          "case_names": [
+            "test_actor_prototype_session",
+            "test_art_history_durability",
+            "test_building_material_integration",
+            "test_explore001_dialog_native_render",
+            "test_lcb_negative_contracts",
+            "test_liquid_reference_body_poses",
+            "test_microscenario_reference_contract",
+            "test_microscenario_stress",
+            "test_physical_actor_effect_admission",
+            "test_physical_usables_runtime",
+            "test_play_life002_arcadelander",
+            "test_play_life010_arcadelander",
+            "test_play_ui007_stuntbuggy",
+            "test_semantic_planes_examples",
+            "test_workbench_canvas",
+            "test_workbench_retained_pressure"
+          ],
+          "cpu": "AMD EPYC 7763 64-Core Processor",
+          "logical_cpus": 4,
+          "median_execution_seconds": {
+            "ram": 186.98441706200003,
+            "stock": 191.07131713300004
+          },
+          "order": [
+            "ram",
+            "stock",
+            "stock",
+            "ram",
+            "ram",
+            "stock"
+          ],
+          "ram_execution_change_percent": 2.138939602407834,
+          "runtime_identity": {
+            "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "native_runtime_hashes": {
+              "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "a15fc422313eb01e79bc904f44cc8879816484ae4fc98c63ac4b815afdb6a5e7",
+              "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+            }
+          },
+          "shard": 19,
+          "source_tree": "a5d64af99de187f2958635347c7efa112e1136f9",
+          "trials": [
+            {
+              "case_count": 16,
+              "case_process_seconds": 169.715,
+              "copyback_seconds": 0.019663602000008495,
+              "execution_seconds": 179.962623691,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 258448,
+                "filesystem_outputs": 64,
+                "major_page_faults": 1180,
+                "max_process_rss_kib": 985492,
+                "minor_page_faults": 2074986,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.726,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14506287104
+              },
+              "mode": "ram",
+              "original_members": {
+                "01-ram-1/gnu-time.txt": "d36786a23036213d059a88c4975caf992f9421b8e4b504aa09765b70efda290c",
+                "01-ram-1/original-output/performance.jsonl": "21e45557d9d8dff894ca99578deb363185fa41b354f557dd0995f4bde4674892",
+                "01-ram-1/trial.json": "b7d47b3e7522c85f3d687f1264f442c4ae648cd7b0b9cc4ab90836c79985815d"
+              },
+              "readback_seconds": 0.21431564099998468,
+              "repeat": 1,
+              "sequence": 1,
+              "stage_seconds": 0.9022945960000044,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 176.533,
+              "copyback_seconds": 0.021171700999957466,
+              "execution_seconds": 187.48276367800003,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 8,
+                "filesystem_outputs": 346248,
+                "major_page_faults": 14,
+                "max_process_rss_kib": 990700,
+                "minor_page_faults": 1938570,
+                "reported_swaps": 0
+              },
+              "import_seconds": 6.496,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15627309056
+              },
+              "mode": "stock",
+              "original_members": {
+                "02-stock-1/gnu-time.txt": "f26b7925fd5d80ed2f307201624fd45e633d278385e1c724d149564283a6eff2",
+                "02-stock-1/original-output/performance.jsonl": "86b4b2dce5c362056105f5911aa1125831a83c92af4b298e6e107a443343fdf2",
+                "02-stock-1/trial.json": "4e4f90e28f58e51e48334269dac595d49212b052b5d3ab1e3c8764875cab58c5"
+              },
+              "readback_seconds": 0.21488256100002445,
+              "repeat": 1,
+              "sequence": 2,
+              "stage_seconds": 0.782750937000003,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 179.599,
+              "copyback_seconds": 0.01823946900003648,
+              "execution_seconds": 191.07131713300004,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 346248,
+                "major_page_faults": 14,
+                "max_process_rss_kib": 994568,
+                "minor_page_faults": 2123328,
+                "reported_swaps": 0
+              },
+              "import_seconds": 6.741,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15519473664
+              },
+              "mode": "stock",
+              "original_members": {
+                "03-stock-2/gnu-time.txt": "4f9dc483a4559bb1539a3e53bef150d6a3ab3e67874ad85f78cc8b237ea123b3",
+                "03-stock-2/original-output/performance.jsonl": "fd730ae55a97bbb7b2c5688932a96ba32bb59140c6cbfc3df1d2bd59c4a640ab",
+                "03-stock-2/trial.json": "9278f75ea60f2d5f63a4bc8e118d23ffc40311bfa791c771c885d652272cb456"
+              },
+              "readback_seconds": 0.2147223289999829,
+              "repeat": 2,
+              "sequence": 3,
+              "stage_seconds": 0.8429689649999546,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 176.72,
+              "copyback_seconds": 0.020912815000087903,
+              "execution_seconds": 187.98450247200003,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 1010536,
+                "minor_page_faults": 2107790,
+                "reported_swaps": 0
+              },
+              "import_seconds": 6.637,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14355603456
+              },
+              "mode": "ram",
+              "original_members": {
+                "04-ram-2/gnu-time.txt": "2c7e46ce0bc14826d26c0fa882f5e960f6aae9d1fa21161288a51fb2f94c4be5",
+                "04-ram-2/original-output/performance.jsonl": "cd5bf28313afd5fb6b0d07e1769df0c6cac4fdf86e7b30f19979c865a83f425e",
+                "04-ram-2/trial.json": "89661ec2b3f503b3f0b1090dc3401d256c97de962a224da4aad8e67cf6d30637"
+              },
+              "readback_seconds": 0.21455708899998172,
+              "repeat": 2,
+              "sequence": 4,
+              "stage_seconds": 1.0063214179999704,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 175.764,
+              "copyback_seconds": 0.02019136299998081,
+              "execution_seconds": 186.98441706200003,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 1014820,
+                "minor_page_faults": 2022356,
+                "reported_swaps": 0
+              },
+              "import_seconds": 6.535,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 14311276544
+              },
+              "mode": "ram",
+              "original_members": {
+                "05-ram-3/gnu-time.txt": "5cec8e0b7b3ea8da0db555c06c58748939a207c65aca0408eba792665b702288",
+                "05-ram-3/original-output/performance.jsonl": "793020ee4b76b666be1a20a94dc4441100d76828deafc8a774e78b2faea6c1ae",
+                "05-ram-3/trial.json": "cb79d11b2a69c77e893d3b0f2715384d80c10890ec02df97d21544fb84acf674"
+              },
+              "readback_seconds": 0.21471174700002393,
+              "repeat": 3,
+              "sequence": 5,
+              "stage_seconds": 1.0071448170000394,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 180.032,
+              "copyback_seconds": 0.019517610000093555,
+              "execution_seconds": 191.3491314549999,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 346248,
+                "major_page_faults": 14,
+                "max_process_rss_kib": 961292,
+                "minor_page_faults": 2231197,
+                "reported_swaps": 0
+              },
+              "import_seconds": 6.737,
+              "memory_snapshot": {
+                "available_after_execution_bytes": 15748685824
+              },
+              "mode": "stock",
+              "original_members": {
+                "06-stock-3/gnu-time.txt": "d2306b276ebbfddfbe68ae7308e61cba5ca53ee1f5f2367f3e9e3becc7d974e6",
+                "06-stock-3/original-output/performance.jsonl": "433ba6e1e49a2707af1f5da4887ce60f5cf8ddbee317c2aa22d7c1fe33258fb9",
+                "06-stock-3/trial.json": "607e0994394c8c65d5be0f0a5d7e85c57f0d25014e8e7eb451e3261ec0a7c33f"
+              },
+              "readback_seconds": 0.214663992999931,
+              "repeat": 3,
+              "sequence": 6,
+              "stage_seconds": 0.8362996089999797,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "job_records": 6,
+      "natural_successful_case_executions": 336,
+      "original_artifacts": [
+        {
+          "digest": "sha256:58c69fd61a9457fc8da6a2f2a2215e94f7040c1e04797c32246e5af2f9a6bed0",
+          "download_verified": true,
+          "id": 14735778474,
+          "name": "ramdisk-four-shard-2-44976089046-1",
+          "size_in_bytes": 613200
+        },
+        {
+          "digest": "sha256:c7554e932d24606ba5fa2e48c99a7f5df39a61841f7a042f24d13952e29bc14e",
+          "download_verified": true,
+          "id": 14735449503,
+          "name": "ramdisk-four-shard-6-44976089046-1",
+          "size_in_bytes": 1134045
+        },
+        {
+          "digest": "sha256:3d1c53329275a802e401957111950d75ffbd3401787c93f22844526be13bc45b",
+          "download_verified": true,
+          "id": 14737061119,
+          "name": "ramdisk-four-shard-12-44976089046-1",
+          "size_in_bytes": 1489618
+        },
+        {
+          "digest": "sha256:ad72ab595d9d329ee4ef02a24e320b9119d9fe9f2cc5a1bcefc884073303ced6",
+          "download_verified": true,
+          "id": 14736254917,
+          "name": "ramdisk-four-shard-19-44976089046-1",
+          "size_in_bytes": 2055642
+        },
+        {
+          "digest": "sha256:89470d421f61cb6e43df04b22c3c049a6cc08b5c65dc301b3b502b1a775c60d5",
+          "download_verified": true,
+          "id": 14736721982,
+          "name": "ramdisk-four-final-44976089046-1",
+          "size_in_bytes": 4969
+        }
+      ],
+      "pr": 732,
+      "production_disposition": "PERFORMANCE HOLD",
+      "run_id": 44976089046,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/44976089046",
+      "runner_seconds": 4518.0,
+      "source_commit": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+      "trials": 24,
+      "unique_selected_cases": 56,
+      "workflow_conclusion": "success",
+      "workflow_created_to_updated_seconds": 1945.0
+    },
+    {
+      "all_case_and_import_telemetry_source_bound": true,
+      "api_inputs": [
+        {
+          "name": "run-44976706404.json",
+          "sha256": "54926b866b4f828cc0463b09ccaa20f83c4e40ecea2f33d7ef34af5edbdceb74"
+        },
+        {
+          "name": "jobs-44976706404-1.json",
+          "sha256": "19a333587a751c1a2ee4e27ffdb7cdfb1b79d81e9b96b7ad8cd7ed971d5de651"
+        },
+        {
+          "name": "artifacts-44976706404-1.json",
+          "sha256": "dcfc0598848364ecd3ed982d556ef085451800bcd089a9b030cb9b56102f9508"
+        }
+      ],
+      "hosts": [
+        {
+          "arms": {
+            "ram": {
+              "end_prepare_mem": {
+                "Cached": 3710648320,
+                "MemAvailable": 14316081152,
+                "MemTotal": 16759308288,
+                "Shmem": 1370279936,
+                "SwapFree": 3221221376,
+                "SwapTotal": 3221221376
+              },
+              "preparation": {
+                "cpp_fetch_seconds": 1.066,
+                "godot_download_seconds": 4.222,
+                "godot_extract_seconds": 1.116,
+                "godotcpp_build_seconds": 356.94,
+                "lfs_seconds": 0.032,
+                "native_build_seconds": 99.323,
+                "plan_seconds": 0.715,
+                "rapier_fetch_seconds": 8.133,
+                "runtime_floor_seconds": 0.032,
+                "scons_install_seconds": 2.519,
+                "scons_pip_seconds": 1.167
+              },
+              "preparation_seconds": 475.265,
+              "prepared_bytes": 482157913,
+              "project_bytes": 132075753,
+              "source": {
+                "fs": "tmpfs",
+                "git_bytes": 345256208,
+                "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+                "tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6"
+              },
+              "start_mem": {
+                "Cached": 2969255936,
+                "MemAvailable": 14934896640,
+                "MemTotal": 16759308288,
+                "Shmem": 628944896,
+                "SwapFree": 3221221376,
+                "SwapTotal": 3221221376
+              }
+            },
+            "stock": {
+              "end_prepare_mem": {
+                "Cached": 2969264128,
+                "MemAvailable": 14934941696,
+                "MemTotal": 16759308288,
+                "Shmem": 628944896,
+                "SwapFree": 3221221376,
+                "SwapTotal": 3221221376
+              },
+              "preparation": {
+                "cpp_fetch_seconds": 1.166,
+                "godot_download_seconds": 4.376,
+                "godot_extract_seconds": 1.118,
+                "godotcpp_build_seconds": 359.707,
+                "lfs_seconds": 0.064,
+                "native_build_seconds": 101.171,
+                "plan_seconds": 0.515,
+                "rapier_fetch_seconds": 8.683,
+                "runtime_floor_seconds": 0.164,
+                "scons_install_seconds": 2.619,
+                "scons_pip_seconds": 1.217
+              },
+              "preparation_seconds": 480.8,
+              "prepared_bytes": 482159364,
+              "project_bytes": 132075753,
+              "source": {
+                "fs": "ext2/ext3",
+                "git_bytes": 345262476,
+                "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+                "tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6"
+              },
+              "start_mem": {
+                "Cached": 2002284544,
+                "MemAvailable": 14847062016,
+                "MemTotal": 16759308288,
+                "Shmem": 626495488,
+                "SwapFree": 3221221376,
+                "SwapTotal": 3221221376
+              }
+            }
+          },
+          "artifact_id": 14737320711,
+          "case_names": [
+            "test_interaction_policy",
+            "test_material_lab_readability",
+            "test_paint_editor_native",
+            "test_physical_flight_lab_scene",
+            "test_play_input011_acrobat",
+            "test_play_life004_jetbarrel",
+            "test_play_pace001_jetbarrel",
+            "test_player_vehicle_controls",
+            "test_water_presentation_model",
+            "test_workbench_hard_placement",
+            "test_worldgen_typed"
+          ],
+          "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+          "logical_cpus": 4,
+          "median_execution_seconds": {
+            "ram": 108.276,
+            "stock": 107.729
+          },
+          "order": [
+            "stock",
+            "ram",
+            "ram",
+            "stock",
+            "stock",
+            "ram"
+          ],
+          "ram_execution_change_percent": -0.5077555718515878,
+          "runtime_identity": {
+            "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+            "runtime_sha256": "a15fc422313eb01e79bc904f44cc8879816484ae4fc98c63ac4b815afdb6a5e7"
+          },
+          "shard": 2,
+          "source_tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6",
+          "trials": [
+            {
+              "case_count": 11,
+              "case_process_seconds": 102.965,
+              "copyback_seconds": null,
+              "execution_seconds": 111.841,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 92784,
+                "filesystem_outputs": 36688,
+                "major_page_faults": 249,
+                "max_process_rss_kib": 734732,
+                "minor_page_faults": 1035370,
+                "reported_swaps": 0
+              },
+              "import_seconds": 7.834,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3816972288,
+                  "MemAvailable": 14103584768,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1370361856,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 3710648320,
+                  "MemAvailable": 14316081152,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1370279936,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-01-stock-1/gnu-time.txt": "04a80a4151378b225ad925a168805ef4b4344c0cdb4dc1f9a84ca6be2385b456",
+                "stock-volume/repo/build/ramfirst-evidence/trial-01-stock-1/original/performance.jsonl": "f6ee9eff0e4237527ae2cec38d881a78cc213453350063745615cf10d11714e2",
+                "stock-volume/repo/build/ramfirst-evidence/trial-01-stock-1/trial.json": "6855f9315caa225b7db7b156f360e235d319d7ed22b662d9ff9fe22d4962916b"
+              },
+              "readback_seconds": 0.214,
+              "repeat": 1,
+              "sequence": 1,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 11,
+              "case_process_seconds": 102.676,
+              "copyback_seconds": null,
+              "execution_seconds": 110.129,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 734464,
+                "minor_page_faults": 1044011,
+                "reported_swaps": 0
+              },
+              "import_seconds": 6.289,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3824001024,
+                  "MemAvailable": 14252707840,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1377374208,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 3816960000,
+                  "MemAvailable": 14103584768,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1370361856,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-02-ram-1/gnu-time.txt": "902b84fdfe3633807d294d25e6d65fc88a4b0d5e760bd3a87d47b9658a30dd6d",
+                "ram-volume/repo/build/ramfirst-evidence/trial-02-ram-1/original/performance.jsonl": "dc64c4bcab7147ffd0af9c330aee53369c949124759115954d423ed675b0f580",
+                "ram-volume/repo/build/ramfirst-evidence/trial-02-ram-1/trial.json": "22f8583d73061e262aa1069a985f08a085455842ea5bc3f0b62623ccd25708b2"
+              },
+              "readback_seconds": 0.214,
+              "repeat": 1,
+              "sequence": 2,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 11,
+              "case_process_seconds": 102.847,
+              "copyback_seconds": null,
+              "execution_seconds": 106.676,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 0,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710264,
+                "minor_page_faults": 1002666,
+                "reported_swaps": 0
+              },
+              "import_seconds": 3.177,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3824758784,
+                  "MemAvailable": 14097412096,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1378123776,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 3824001024,
+                  "MemAvailable": 14252707840,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1377374208,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-03-ram-2/gnu-time.txt": "ac0d2101cf497ed60c26d678c07a9f36bdbe280b961b7e2e6850585e01624778",
+                "ram-volume/repo/build/ramfirst-evidence/trial-03-ram-2/original/performance.jsonl": "ab5eea5ef6cfe776f8dee68861dd9a6b4267e0ecf5ed7b2b57133fd2210e1812",
+                "ram-volume/repo/build/ramfirst-evidence/trial-03-ram-2/trial.json": "c70647de6d1f6a7f3a92bc8850c51b65a76d54d827497d1288ba16f90c6f6a31"
+              },
+              "readback_seconds": 0.214,
+              "repeat": 2,
+              "sequence": 3,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 11,
+              "case_process_seconds": 103.891,
+              "copyback_seconds": null,
+              "execution_seconds": 107.729,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 25104,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710340,
+                "minor_page_faults": 1004128,
+                "reported_swaps": 0
+              },
+              "import_seconds": 3.177,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3825655808,
+                  "MemAvailable": 14105579520,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1378144256,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 3824758784,
+                  "MemAvailable": 14097412096,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1378123776,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-04-stock-2/gnu-time.txt": "db2604af3784ecbf5de047d03f2a3d317e5c2e70caed8586e8b09bc2bb2f3cb7",
+                "stock-volume/repo/build/ramfirst-evidence/trial-04-stock-2/original/performance.jsonl": "f1a4cc3cdc416e8ef931ca7b81b243442b12e76ba0e9e78115228e632e97fa68",
+                "stock-volume/repo/build/ramfirst-evidence/trial-04-stock-2/trial.json": "bd8c5b537e1debc68d40bb6d79798203ba17dfbb63e225244d018f3f756d6687"
+              },
+              "readback_seconds": 0.214,
+              "repeat": 2,
+              "sequence": 4,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 11,
+              "case_process_seconds": 103.634,
+              "copyback_seconds": null,
+              "execution_seconds": 107.483,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 25096,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710560,
+                "minor_page_faults": 1001613,
+                "reported_swaps": 0
+              },
+              "import_seconds": 3.178,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3826606080,
+                  "MemAvailable": 14027481088,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1378213888,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 3825643520,
+                  "MemAvailable": 14105579520,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1378144256,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-05-stock-3/gnu-time.txt": "57defb22d7c858f6321cc21b40e72ca27bfbb76e80eac9f1401ea98ed7f367d4",
+                "stock-volume/repo/build/ramfirst-evidence/trial-05-stock-3/original/performance.jsonl": "8dc5b40cbe68c1f9ec9d35a5502dd57f380dc24a5762169a793c1ae9d43a87d4",
+                "stock-volume/repo/build/ramfirst-evidence/trial-05-stock-3/trial.json": "96bcda9750dd4a1072ddc93cfa434124434db7b6a0359fb678f1e717a36eaf77"
+              },
+              "readback_seconds": 0.214,
+              "repeat": 3,
+              "sequence": 5,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 11,
+              "case_process_seconds": 104.434,
+              "copyback_seconds": null,
+              "execution_seconds": 108.276,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 0,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710036,
+                "minor_page_faults": 1011254,
+                "reported_swaps": 0
+              },
+              "import_seconds": 3.177,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3827531776,
+                  "MemAvailable": 14072958976,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1379131392,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 3826593792,
+                  "MemAvailable": 14027481088,
+                  "MemTotal": 16759308288,
+                  "Shmem": 1378213888,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-06-ram-3/gnu-time.txt": "04fea890c6f89ae13794901a481b26f060003c642fe552ba10595b6ea8bbfc65",
+                "ram-volume/repo/build/ramfirst-evidence/trial-06-ram-3/original/performance.jsonl": "676a4dfa9fd81a2502ea8ae6294efa0ec3d1336b1d1916310258dea6c8cc0993",
+                "ram-volume/repo/build/ramfirst-evidence/trial-06-ram-3/trial.json": "39fac03e89b81c8ac31d789131f040925ad5f78a6c221e2aff6e84948eaf8f3e"
+              },
+              "readback_seconds": 0.215,
+              "repeat": 3,
+              "sequence": 6,
+              "stage_seconds": null,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "arms": {
+            "ram": {
+              "end_prepare_mem": {
+                "Cached": 2952622080,
+                "MemAvailable": 14029348864,
+                "MemTotal": 16464306176,
+                "Shmem": 1370255360,
+                "SwapFree": 0,
+                "SwapTotal": 0
+              },
+              "preparation": {
+                "cpp_fetch_seconds": 1.166,
+                "godot_download_seconds": 5.174,
+                "godot_extract_seconds": 0.866,
+                "godotcpp_build_seconds": 278.008,
+                "lfs_seconds": 0.032,
+                "native_build_seconds": 77.266,
+                "plan_seconds": 0.565,
+                "rapier_fetch_seconds": 20.253,
+                "runtime_floor_seconds": 0.114,
+                "scons_install_seconds": 2.669,
+                "scons_pip_seconds": 0.966
+              },
+              "preparation_seconds": 387.079,
+              "prepared_bytes": 482157082,
+              "project_bytes": 132075753,
+              "source": {
+                "fs": "tmpfs",
+                "git_bytes": 345240982,
+                "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+                "tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6"
+              },
+              "start_mem": {
+                "Cached": 1987416064,
+                "MemAvailable": 14563745792,
+                "MemTotal": 16464306176,
+                "Shmem": 627744768,
+                "SwapFree": 0,
+                "SwapTotal": 0
+              }
+            },
+            "stock": {
+              "end_prepare_mem": {
+                "Cached": 3693359104,
+                "MemAvailable": 13912682496,
+                "MemTotal": 16464306176,
+                "Shmem": 1370591232,
+                "SwapFree": 0,
+                "SwapTotal": 0
+              },
+              "preparation": {
+                "cpp_fetch_seconds": 1.116,
+                "godot_download_seconds": 5.124,
+                "godot_extract_seconds": 0.866,
+                "godotcpp_build_seconds": 268.667,
+                "lfs_seconds": 0.032,
+                "native_build_seconds": 77.263,
+                "plan_seconds": 0.565,
+                "rapier_fetch_seconds": 15.544,
+                "runtime_floor_seconds": 0.032,
+                "scons_install_seconds": 1.917,
+                "scons_pip_seconds": 1.066
+              },
+              "preparation_seconds": 372.19199999999995,
+              "prepared_bytes": 482158448,
+              "project_bytes": 132075753,
+              "source": {
+                "fs": "ext2/ext3",
+                "git_bytes": 344999893,
+                "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+                "tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6"
+              },
+              "start_mem": {
+                "Cached": 2952609792,
+                "MemAvailable": 14028935168,
+                "MemTotal": 16464306176,
+                "Shmem": 1370255360,
+                "SwapFree": 0,
+                "SwapTotal": 0
+              }
+            }
+          },
+          "artifact_id": 14736299708,
+          "case_names": [
+            "test_explore001_dialog_native_saved_render",
+            "test_lcb_pressure_optimization",
+            "test_liquid_synchronous_reference_body",
+            "test_material_appearance_lut",
+            "test_native_edge_contact_regression",
+            "test_physical_actor_rigs",
+            "test_play_comp001_existing_host_spike",
+            "test_play_life003_acrobat",
+            "test_play_life011_acrobat",
+            "test_play_wait001_stuntbuggy",
+            "test_thunderbowl_arena",
+            "test_workbench_failure_containment",
+            "test_world_design_pack_adapter"
+          ],
+          "cpu": "Intel(R) Xeon(R) 6975P-C",
+          "logical_cpus": 4,
+          "median_execution_seconds": {
+            "ram": 121.238,
+            "stock": 120.692
+          },
+          "order": [
+            "ram",
+            "stock",
+            "stock",
+            "ram",
+            "ram",
+            "stock"
+          ],
+          "ram_execution_change_percent": -0.45239121068505495,
+          "runtime_identity": {
+            "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+            "runtime_sha256": "a15fc422313eb01e79bc904f44cc8879816484ae4fc98c63ac4b815afdb6a5e7"
+          },
+          "shard": 6,
+          "source_tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6",
+          "trials": [
+            {
+              "case_count": 13,
+              "case_process_seconds": 126.979,
+              "copyback_seconds": null,
+              "execution_seconds": 137.306,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 258176,
+                "filesystem_outputs": 64,
+                "major_page_faults": 1177,
+                "max_process_rss_kib": 734432,
+                "minor_page_faults": 1732535,
+                "reported_swaps": 0
+              },
+              "import_seconds": 8.222,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3846291456,
+                  "MemAvailable": 13970235392,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1381756928,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3693359104,
+                  "MemAvailable": 13912682496,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1370591232,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-01-ram-1/gnu-time.txt": "c55a395c63f76c906f671696c906d640bc56e4a1f6d7e2aecadf7fd7e165a244",
+                "ram-volume/repo/build/ramfirst-evidence/trial-01-ram-1/original/performance.jsonl": "72a94f71cdc6b6961d1d025d9e0d06bda7a392cb7de31a13badb5ffe82a6e553",
+                "ram-volume/repo/build/ramfirst-evidence/trial-01-ram-1/trial.json": "f797f392bf4269d4870bb9ae3d5ef4722b203aabaa89950ad9423e5681452b99"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 1,
+              "sequence": 1,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 13,
+              "case_process_seconds": 115.546,
+              "copyback_seconds": null,
+              "execution_seconds": 121.975,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 500000,
+                "major_page_faults": 11,
+                "max_process_rss_kib": 734796,
+                "minor_page_faults": 1726668,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.014,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3856728064,
+                  "MemAvailable": 13951221760,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1381834752,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3846291456,
+                  "MemAvailable": 13970235392,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1381756928,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-02-stock-1/gnu-time.txt": "c3017d3a83d1b124745eb220e61c5344d75f2db57b0ade1c868dae4a98103bc5",
+                "stock-volume/repo/build/ramfirst-evidence/trial-02-stock-1/original/performance.jsonl": "bf8b8178fbe7ff3a1ef4d0030bccae0a9fb7e00bc931d38430ec8cde8a306eff",
+                "stock-volume/repo/build/ramfirst-evidence/trial-02-stock-1/trial.json": "72f86e0e6c88fbf268e7c4aaac1d77a77199757a1cd2829417efd149f01c1de7"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 1,
+              "sequence": 2,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 13,
+              "case_process_seconds": 115.077,
+              "copyback_seconds": null,
+              "execution_seconds": 118.622,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 27432,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710452,
+                "minor_page_faults": 1496690,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.507,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3858595840,
+                  "MemAvailable": 13872062464,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1381863424,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3856711680,
+                  "MemAvailable": 13951221760,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1381834752,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-03-stock-2/gnu-time.txt": "12f70993225a9827f8189c1b8a18e6bd65d22358e45b5131c653c63ce05caa2b",
+                "stock-volume/repo/build/ramfirst-evidence/trial-03-stock-2/original/performance.jsonl": "71af3a43823d9e1b7a44673d411c4faec9fc57140d3e1fc199655610c0ad40d5",
+                "stock-volume/repo/build/ramfirst-evidence/trial-03-stock-2/trial.json": "992f6ca429c44072f4902ba62250f4a8b4369e2a61238ec313d25a0a222ccbf6"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 2,
+              "sequence": 3,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 13,
+              "case_process_seconds": 116.611,
+              "copyback_seconds": null,
+              "execution_seconds": 120.132,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 0,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710032,
+                "minor_page_faults": 1595385,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.507,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3860467712,
+                  "MemAvailable": 13967122432,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1383718912,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3858583552,
+                  "MemAvailable": 13872062464,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1381863424,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-04-ram-2/gnu-time.txt": "33349d4da27db01c755fe28300fa09e282f170e462a5c3828a061b88eeec6cc8",
+                "ram-volume/repo/build/ramfirst-evidence/trial-04-ram-2/original/performance.jsonl": "f9ad064a4ea9160a4cf4e9b9e798b7c101c4b8dca0e2e27f4e4ea539f4b2d060",
+                "ram-volume/repo/build/ramfirst-evidence/trial-04-ram-2/trial.json": "6885a768298c810047dddbcdcf0ac7203d37c6287af79d06dc2a13ac289c6c9f"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 2,
+              "sequence": 4,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 13,
+              "case_process_seconds": 117.589,
+              "copyback_seconds": null,
+              "execution_seconds": 121.238,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 0,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710352,
+                "minor_page_faults": 1669217,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.61,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3862376448,
+                  "MemAvailable": 13940109312,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1385623552,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3860467712,
+                  "MemAvailable": 13967122432,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1383718912,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-05-ram-3/gnu-time.txt": "689017dbb9580406fc876da548ce795f07ba5e867d2eccac2e6e78205d1fb9fc",
+                "ram-volume/repo/build/ramfirst-evidence/trial-05-ram-3/original/performance.jsonl": "c2099f1e93cfe4c71fa5bbbb49cbabdd6aecea96728496772a9841b52011dba5",
+                "ram-volume/repo/build/ramfirst-evidence/trial-05-ram-3/trial.json": "2c904295dd77e75dc524b4659c3b1d260e21d7cd64147c4670300dc7d8ccc68e"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 3,
+              "sequence": 5,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 13,
+              "case_process_seconds": 117.037,
+              "copyback_seconds": null,
+              "execution_seconds": 120.692,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 27392,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710464,
+                "minor_page_faults": 1516609,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.61,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3864231936,
+                  "MemAvailable": 13836705792,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1385656320,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3862376448,
+                  "MemAvailable": 13940109312,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1385623552,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-06-stock-3/gnu-time.txt": "b322796865c54a9b63c1b549e68b706f5622f90aaa7f6b522e3d4743533237a4",
+                "stock-volume/repo/build/ramfirst-evidence/trial-06-stock-3/original/performance.jsonl": "c30be9abdc484ada913bce03d4bd09068ce66f9ffa4fccd1ba29fb5ab2ba9ffc",
+                "stock-volume/repo/build/ramfirst-evidence/trial-06-stock-3/trial.json": "35eb13e39632b28d7ed7faded9d4308deb7d569d15c86fc85a6825f3a70695b4"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 3,
+              "sequence": 6,
+              "stage_seconds": null,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "arms": {
+            "ram": {
+              "end_prepare_mem": {
+                "Cached": 3692765184,
+                "MemAvailable": 13973811200,
+                "MemTotal": 16464302080,
+                "Shmem": 1370353664,
+                "SwapFree": 0,
+                "SwapTotal": 0
+              },
+              "preparation": {
+                "cpp_fetch_seconds": 1.167,
+                "godot_download_seconds": 5.176,
+                "godot_extract_seconds": 0.867,
+                "godotcpp_build_seconds": 273.471,
+                "lfs_seconds": 0.032,
+                "native_build_seconds": 78.608,
+                "plan_seconds": 0.565,
+                "rapier_fetch_seconds": 16.712,
+                "runtime_floor_seconds": 0.032,
+                "scons_install_seconds": 1.969,
+                "scons_pip_seconds": 1.117
+              },
+              "preparation_seconds": 379.716,
+              "prepared_bytes": 482157703,
+              "project_bytes": 132075753,
+              "source": {
+                "fs": "tmpfs",
+                "git_bytes": 345066717,
+                "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+                "tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6"
+              },
+              "start_mem": {
+                "Cached": 2952179712,
+                "MemAvailable": 14649651200,
+                "MemTotal": 16464302080,
+                "Shmem": 629755904,
+                "SwapFree": 0,
+                "SwapTotal": 0
+              }
+            },
+            "stock": {
+              "end_prepare_mem": {
+                "Cached": 2952187904,
+                "MemAvailable": 14649851904,
+                "MemTotal": 16464302080,
+                "Shmem": 629755904,
+                "SwapFree": 0,
+                "SwapTotal": 0
+              },
+              "preparation": {
+                "cpp_fetch_seconds": 1.167,
+                "godot_download_seconds": 5.278,
+                "godot_extract_seconds": 0.867,
+                "godotcpp_build_seconds": 284.971,
+                "lfs_seconds": 0.032,
+                "native_build_seconds": 80.639,
+                "plan_seconds": 0.565,
+                "rapier_fetch_seconds": 18.462,
+                "runtime_floor_seconds": 0.064,
+                "scons_install_seconds": 2.72,
+                "scons_pip_seconds": 1.317
+              },
+              "preparation_seconds": 396.082,
+              "prepared_bytes": 482158447,
+              "project_bytes": 132075753,
+              "source": {
+                "fs": "ext2/ext3",
+                "git_bytes": 344999231,
+                "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+                "tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6"
+              },
+              "start_mem": {
+                "Cached": 1986670592,
+                "MemAvailable": 14508007424,
+                "MemTotal": 16464302080,
+                "Shmem": 627609600,
+                "SwapFree": 0,
+                "SwapTotal": 0
+              }
+            }
+          },
+          "artifact_id": 14737077528,
+          "case_names": [
+            "test_architectural_generator",
+            "test_art_undo",
+            "test_depth_compositor",
+            "test_gen007_qualification_render",
+            "test_liquid_owner_observation",
+            "test_material_vapour_pipeline_render",
+            "test_pchar001_player_representations",
+            "test_physical_usable_course",
+            "test_physics_async",
+            "test_play_life001_acrobat",
+            "test_play_life009_acrobat",
+            "test_play_pace002_jetbarrel",
+            "test_play_ui004_gamepad_events",
+            "test_rapier_manual_step",
+            "test_workbench_actor_catalog",
+            "test_workbench_liquid_equipment"
+          ],
+          "cpu": "Intel(R) Xeon(R) 6975P-C",
+          "logical_cpus": 4,
+          "median_execution_seconds": {
+            "ram": 209.107,
+            "stock": 209.02
+          },
+          "order": [
+            "stock",
+            "ram",
+            "ram",
+            "stock",
+            "stock",
+            "ram"
+          ],
+          "ram_execution_change_percent": -0.04162281121423265,
+          "runtime_identity": {
+            "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+            "runtime_sha256": "a15fc422313eb01e79bc904f44cc8879816484ae4fc98c63ac4b815afdb6a5e7"
+          },
+          "shard": 12,
+          "source_tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6",
+          "trials": [
+            {
+              "case_count": 16,
+              "case_process_seconds": 212.428,
+              "copyback_seconds": null,
+              "execution_seconds": 221.255,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 258648,
+                "filesystem_outputs": 505616,
+                "major_page_faults": 1195,
+                "max_process_rss_kib": 919608,
+                "minor_page_faults": 1860157,
+                "reported_swaps": 0
+              },
+              "import_seconds": 7.444,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3848437760,
+                  "MemAvailable": 14008762368,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1371201536,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3692765184,
+                  "MemAvailable": 13973811200,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1370353664,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-01-stock-1/gnu-time.txt": "7d2940ffd3aed16cbdb19bbbc86f1449d7f1e5bf5b8ab883cc4b1f917456a26a",
+                "stock-volume/repo/build/ramfirst-evidence/trial-01-stock-1/original/performance.jsonl": "119d92b6aa813a4d3700fad7a07f785205555cc7c76c78aa04ef226e25d9cf51",
+                "stock-volume/repo/build/ramfirst-evidence/trial-01-stock-1/trial.json": "447afe2d3fb5cc8d7aadef15693f4634f0617e7ce8a1d5d4eaa0113d68fb5443"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 1,
+              "sequence": 1,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 208.194,
+              "copyback_seconds": null,
+              "execution_seconds": 213.958,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 64,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 919328,
+                "minor_page_faults": 1792731,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.053,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3861401600,
+                  "MemAvailable": 13990191104,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1384157184,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3848437760,
+                  "MemAvailable": 14008762368,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1371201536,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-02-ram-1/gnu-time.txt": "5e1167685ae7c890afce6f0a3b041959c5619fa075b1ed0dda5cac62ed63f789",
+                "ram-volume/repo/build/ramfirst-evidence/trial-02-ram-1/original/performance.jsonl": "f2e6eb87570fee3b30838789395a2cac87b6ddba05a7e410444cf7153a2a9493",
+                "ram-volume/repo/build/ramfirst-evidence/trial-02-ram-1/trial.json": "15b7ba0d72d619c36910a22895fcc40fed2a3227ad7b616b724becdf614e9640"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 1,
+              "sequence": 2,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 206.145,
+              "copyback_seconds": null,
+              "execution_seconds": 209.107,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 0,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710232,
+                "minor_page_faults": 1748491,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.611,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3863146496,
+                  "MemAvailable": 14011592704,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1385889792,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3861401600,
+                  "MemAvailable": 13990191104,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1384157184,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-03-ram-2/gnu-time.txt": "958918a93447eb609ebd9b8c435215ab49cbca14e1cdfec798a960431f8d5bd9",
+                "ram-volume/repo/build/ramfirst-evidence/trial-03-ram-2/original/performance.jsonl": "d9ea834e10a600701068ff534d23f4cdf7c90906737583d0ee5c075f4160b053",
+                "ram-volume/repo/build/ramfirst-evidence/trial-03-ram-2/trial.json": "399063c361ba74253a0aa8f1af921611d5cc59ac97fdcfdff6f8ff6b35d01ced"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 2,
+              "sequence": 3,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 206.015,
+              "copyback_seconds": null,
+              "execution_seconds": 209.02,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 30264,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710420,
+                "minor_page_faults": 1758267,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.611,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3865006080,
+                  "MemAvailable": 13988208640,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1386074112,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3863146496,
+                  "MemAvailable": 14011592704,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1385889792,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-04-stock-2/gnu-time.txt": "b9b1b07ab770c833c01d0b5a7340391cf674131f14e17bb12e3fb4520b768ea9",
+                "stock-volume/repo/build/ramfirst-evidence/trial-04-stock-2/original/performance.jsonl": "263099c0b071bb9912cca18d590472e27cb31de5eea04c2d5ced66a871c5f484",
+                "stock-volume/repo/build/ramfirst-evidence/trial-04-stock-2/trial.json": "c75b7046f1e83c47546d36d468abf51eac03ad5c26c9a6d2666079d6f0e56f1d"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 2,
+              "sequence": 4,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 205.403,
+              "copyback_seconds": null,
+              "execution_seconds": 208.363,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 29688,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 710524,
+                "minor_page_faults": 1719642,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.611,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3866787840,
+                  "MemAvailable": 13991501824,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1386467328,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3864993792,
+                  "MemAvailable": 13988208640,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1386074112,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-05-stock-3/gnu-time.txt": "96f28827a508bd3b455b071887453ed8edaf185894f95569a23689120b2a5433",
+                "stock-volume/repo/build/ramfirst-evidence/trial-05-stock-3/original/performance.jsonl": "4f75dda8f0fd58f6574943ba2ac1a455ea3056e42f107b231a7b5dc353f6c705",
+                "stock-volume/repo/build/ramfirst-evidence/trial-05-stock-3/trial.json": "3fc7b8c106e67c7b4ed0af3e18131ea9758171b41d3a7b7462a316fb7cbfc158"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 3,
+              "sequence": 5,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 204.981,
+              "copyback_seconds": null,
+              "execution_seconds": 207.99,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 0,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 709884,
+                "minor_page_faults": 1708386,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.611,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3868413952,
+                  "MemAvailable": 13994475520,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1388085248,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                },
+                "start": {
+                  "Cached": 3866787840,
+                  "MemAvailable": 13991501824,
+                  "MemTotal": 16464302080,
+                  "Shmem": 1386467328,
+                  "SwapFree": 0,
+                  "SwapTotal": 0
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-06-ram-3/gnu-time.txt": "46d8ced81345aae0e3f8fdab9880aceb67ed9fb7372123f18cbec643a9cb5ba6",
+                "ram-volume/repo/build/ramfirst-evidence/trial-06-ram-3/original/performance.jsonl": "e172aac5e7e6c145f10c4af6ccff0f4fb27d6bcf5da8f80069c2806b16110f2d",
+                "ram-volume/repo/build/ramfirst-evidence/trial-06-ram-3/trial.json": "d46020ab58984bb5aae8ed7d64c001c04469a30d28c9d8a741c8d33a265c61bd"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 3,
+              "sequence": 6,
+              "stage_seconds": null,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "arms": {
+            "ram": {
+              "end_prepare_mem": {
+                "Cached": 2956410880,
+                "MemAvailable": 14069272576,
+                "MemTotal": 16464306176,
+                "Shmem": 1370017792,
+                "SwapFree": 3221221376,
+                "SwapTotal": 3221221376
+              },
+              "preparation": {
+                "cpp_fetch_seconds": 0.966,
+                "godot_download_seconds": 5.73,
+                "godot_extract_seconds": 0.95,
+                "godotcpp_build_seconds": 289.841,
+                "lfs_seconds": 0.032,
+                "native_build_seconds": 80.018,
+                "plan_seconds": 0.415,
+                "rapier_fetch_seconds": 5.027,
+                "runtime_floor_seconds": 0.114,
+                "scons_install_seconds": 2.871,
+                "scons_pip_seconds": 1.568
+              },
+              "preparation_seconds": 387.532,
+              "prepared_bytes": 482157909,
+              "project_bytes": 132075753,
+              "source": {
+                "fs": "tmpfs",
+                "git_bytes": 345231052,
+                "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+                "tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6"
+              },
+              "start_mem": {
+                "Cached": 1991643136,
+                "MemAvailable": 14437453824,
+                "MemTotal": 16464306176,
+                "Shmem": 627245056,
+                "SwapFree": 3221221376,
+                "SwapTotal": 3221221376
+              }
+            },
+            "stock": {
+              "end_prepare_mem": {
+                "Cached": 3697758208,
+                "MemAvailable": 13872771072,
+                "MemTotal": 16464306176,
+                "Shmem": 1370591232,
+                "SwapFree": 3221221376,
+                "SwapTotal": 3221221376
+              },
+              "preparation": {
+                "cpp_fetch_seconds": 0.966,
+                "godot_download_seconds": 2.973,
+                "godot_extract_seconds": 0.917,
+                "godotcpp_build_seconds": 273.752,
+                "lfs_seconds": 0.032,
+                "native_build_seconds": 80.683,
+                "plan_seconds": 0.615,
+                "rapier_fetch_seconds": 4.626,
+                "runtime_floor_seconds": 0.032,
+                "scons_install_seconds": 1.969,
+                "scons_pip_seconds": 1.016
+              },
+              "preparation_seconds": 367.581,
+              "prepared_bytes": 482159235,
+              "project_bytes": 132075753,
+              "source": {
+                "fs": "ext2/ext3",
+                "git_bytes": 345237320,
+                "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+                "tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6"
+              },
+              "start_mem": {
+                "Cached": 2956402688,
+                "MemAvailable": 14068871168,
+                "MemTotal": 16464306176,
+                "Shmem": 1370017792,
+                "SwapFree": 3221221376,
+                "SwapTotal": 3221221376
+              }
+            }
+          },
+          "artifact_id": 14736681530,
+          "case_names": [
+            "test_actor_prototype_session",
+            "test_art_history_durability",
+            "test_building_material_integration",
+            "test_explore001_dialog_native_render",
+            "test_lcb_negative_contracts",
+            "test_liquid_reference_body_poses",
+            "test_microscenario_reference_contract",
+            "test_microscenario_stress",
+            "test_physical_actor_effect_admission",
+            "test_physical_usables_runtime",
+            "test_play_life002_arcadelander",
+            "test_play_life010_arcadelander",
+            "test_play_ui007_stuntbuggy",
+            "test_semantic_planes_examples",
+            "test_workbench_canvas",
+            "test_workbench_retained_pressure"
+          ],
+          "cpu": "Intel(R) Xeon(R) 6975P-C",
+          "logical_cpus": 4,
+          "median_execution_seconds": {
+            "ram": 137.761,
+            "stock": 137.503
+          },
+          "order": [
+            "ram",
+            "stock",
+            "stock",
+            "ram",
+            "ram",
+            "stock"
+          ],
+          "ram_execution_change_percent": -0.18763226984139242,
+          "runtime_identity": {
+            "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+            "runtime_sha256": "a15fc422313eb01e79bc904f44cc8879816484ae4fc98c63ac4b815afdb6a5e7"
+          },
+          "shard": 19,
+          "source_tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6",
+          "trials": [
+            {
+              "case_count": 16,
+              "case_process_seconds": 137.636,
+              "copyback_seconds": null,
+              "execution_seconds": 146.767,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 258168,
+                "filesystem_outputs": 64,
+                "major_page_faults": 1177,
+                "max_process_rss_kib": 990900,
+                "minor_page_faults": 2122341,
+                "reported_swaps": 0
+              },
+              "import_seconds": 6.846,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3894829056,
+                  "MemAvailable": 13877235712,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1424220160,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 3697750016,
+                  "MemAvailable": 13872771072,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1370591232,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-01-ram-1/gnu-time.txt": "9faab3381d32e9c764e9cdc413ce58c48b28656c092c31cb4dd3bbb2a9cb4e96",
+                "ram-volume/repo/build/ramfirst-evidence/trial-01-ram-1/original/performance.jsonl": "a6d67480c96801f38b26e41d9d7eac1907b6a6489c428ba84405039cb2ce9246",
+                "ram-volume/repo/build/ramfirst-evidence/trial-01-ram-1/trial.json": "907394d3d78c75ea92fd50e102c3e203accb052d40b568023cb2c2193ec0320e"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 1,
+              "sequence": 1,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 133.128,
+              "copyback_seconds": null,
+              "execution_seconds": 140.146,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 585560,
+                "major_page_faults": 11,
+                "max_process_rss_kib": 990880,
+                "minor_page_faults": 2032786,
+                "reported_swaps": 0
+              },
+              "import_seconds": 5.024,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3948920832,
+                  "MemAvailable": 13811007488,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1424908288,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 3894829056,
+                  "MemAvailable": 13877235712,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1424220160,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-02-stock-1/gnu-time.txt": "cd0d54e17467c6434d293ac25d00489850c37a62df806cb14acc7b04b42d106f",
+                "stock-volume/repo/build/ramfirst-evidence/trial-02-stock-1/original/performance.jsonl": "47976d53d480d12693edb7b1e43ef69afc5aac32c8a1ce0f94f23fe779061fcf",
+                "stock-volume/repo/build/ramfirst-evidence/trial-02-stock-1/trial.json": "637ae8c25d980113abd62503bbc9c8dd33962b34098504e1ea14d4346a921e79"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 1,
+              "sequence": 2,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 132.284,
+              "copyback_seconds": null,
+              "execution_seconds": 136.598,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 113104,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 990788,
+                "minor_page_faults": 1919234,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.712,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 3993759744,
+                  "MemAvailable": 13844217856,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1424941056,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 3948908544,
+                  "MemAvailable": 13811007488,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1424908288,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-03-stock-2/gnu-time.txt": "a786e700acf3f6a3e92f5c7604b477a62bc278ae757fdce4e5e50267cfa97835",
+                "stock-volume/repo/build/ramfirst-evidence/trial-03-stock-2/original/performance.jsonl": "3cc420b5be0eb6cae9cb1160fc153cd772ea8ede460443112698e49c7dbaf884",
+                "stock-volume/repo/build/ramfirst-evidence/trial-03-stock-2/trial.json": "eff56cbb34ddc9676e5d9c1a801251497d423b96fc8f87162325f1010d8f332c"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 2,
+              "sequence": 3,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 132.319,
+              "copyback_seconds": null,
+              "execution_seconds": 136.485,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 0,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 994952,
+                "minor_page_faults": 1902326,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.611,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 4038578176,
+                  "MemAvailable": 13900308480,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1469747200,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 3993747456,
+                  "MemAvailable": 13844217856,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1424941056,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-04-ram-2/gnu-time.txt": "44b44a8c9e46a26f3df2e2887f53f681897a611e8c771697cdc0e96191d3f639",
+                "ram-volume/repo/build/ramfirst-evidence/trial-04-ram-2/original/performance.jsonl": "98e494f39f28db7694f712ba790ee578261b0c875bbeddf67086494342ff07f3",
+                "ram-volume/repo/build/ramfirst-evidence/trial-04-ram-2/trial.json": "eb072f880ec01f88b883a3c083e8839d52dc0efa35ad47887657e61f9c9a12bc"
+              },
+              "readback_seconds": 0.215,
+              "repeat": 2,
+              "sequence": 4,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 133.525,
+              "copyback_seconds": null,
+              "execution_seconds": 137.761,
+              "filesystem": "tmpfs",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 0,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 961448,
+                "minor_page_faults": 2118766,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.713,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 4083359744,
+                  "MemAvailable": 13785538560,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1514524672,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 4038578176,
+                  "MemAvailable": 13900095488,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1469747200,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "ram",
+              "original_members": {
+                "ram-volume/repo/build/ramfirst-evidence/trial-05-ram-3/gnu-time.txt": "805ae1921fc03306dfb39575bfaadacce8ab2e8672de8f51b4d121e729926789",
+                "ram-volume/repo/build/ramfirst-evidence/trial-05-ram-3/original/performance.jsonl": "4ba0d342de9fac11ced2d4cd73b4ef79e82d7845628e55ea211124923c1fbfc6",
+                "ram-volume/repo/build/ramfirst-evidence/trial-05-ram-3/trial.json": "4f455e29331d69ce03c93a7289a873b794ff2bdc700615e7592a7651f4a4d615"
+              },
+              "readback_seconds": 0.214,
+              "repeat": 3,
+              "sequence": 5,
+              "stage_seconds": null,
+              "status": "passed"
+            },
+            {
+              "case_count": 16,
+              "case_process_seconds": 133.217,
+              "copyback_seconds": null,
+              "execution_seconds": 137.503,
+              "filesystem": "ext2/ext3",
+              "gnu_time": {
+                "exit_status": 0,
+                "filesystem_inputs": 0,
+                "filesystem_outputs": 113064,
+                "major_page_faults": 0,
+                "max_process_rss_kib": 990912,
+                "minor_page_faults": 1993644,
+                "reported_swaps": 0
+              },
+              "import_seconds": 2.714,
+              "memory_snapshot": {
+                "end": {
+                  "Cached": 4128260096,
+                  "MemAvailable": 13685886976,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1514647552,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                },
+                "start": {
+                  "Cached": 4083359744,
+                  "MemAvailable": 13785739264,
+                  "MemTotal": 16464306176,
+                  "Shmem": 1514524672,
+                  "SwapFree": 3221221376,
+                  "SwapTotal": 3221221376
+                }
+              },
+              "mode": "stock",
+              "original_members": {
+                "stock-volume/repo/build/ramfirst-evidence/trial-06-stock-3/gnu-time.txt": "d3743e5fd500b4ed4034118bd49c0a4da57b3bf3b7a7589488731b2c9df3fc06",
+                "stock-volume/repo/build/ramfirst-evidence/trial-06-stock-3/original/performance.jsonl": "c7b75c93d517846c465f851a041e563f02c36ab891eba7144a85e8350bc0d8c1",
+                "stock-volume/repo/build/ramfirst-evidence/trial-06-stock-3/trial.json": "2bab70af9d2ff005ca949c20994ae13bd80b5f8a6d3f018863dd3cd49e9ec889"
+              },
+              "readback_seconds": 0.164,
+              "repeat": 3,
+              "sequence": 6,
+              "stage_seconds": null,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "job_records": 5,
+      "natural_successful_case_executions": 336,
+      "original_artifacts": [
+        {
+          "digest": "sha256:8cb035094bfa3ff1ab9c86e19de3877e47fcff73c7cf47b87a8b3bb05d11c8ed",
+          "download_verified": true,
+          "id": 14737320711,
+          "name": "ramfirst-shard-2-44976706404-1",
+          "size_in_bytes": 635692
+        },
+        {
+          "digest": "sha256:084f764e571bf0e50a53f6792baeabe5b021f5c41a0526c3485a39de68299057",
+          "download_verified": true,
+          "id": 14736299708,
+          "name": "ramfirst-shard-6-44976706404-1",
+          "size_in_bytes": 1159716
+        },
+        {
+          "digest": "sha256:9ed2bd13dc2ab2d266962b2040dea333734cce2483641da3386dfd94e414dd81",
+          "download_verified": true,
+          "id": 14737077528,
+          "name": "ramfirst-shard-12-44976706404-1",
+          "size_in_bytes": 1516540
+        },
+        {
+          "digest": "sha256:f7a0a9c6886b6b04ecfa57cbf70bc5c6c2090df9f0c7018ce02b27ecbade69aa",
+          "download_verified": true,
+          "id": 14736681530,
+          "name": "ramfirst-shard-19-44976706404-1",
+          "size_in_bytes": 2087738
+        },
+        {
+          "digest": "sha256:ac81c8174e3e6cb7eac8d85e60f9747434b5ed47ccf70ce2c6b03a3e0504cf63",
+          "download_verified": true,
+          "id": 14736828523,
+          "name": "ramfirst-four-final-44976706404-1",
+          "size_in_bytes": 3443
+        }
+      ],
+      "pr": 733,
+      "production_disposition": "PERFORMANCE HOLD",
+      "run_id": 44976706404,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/44976706404",
+      "runner_seconds": 6911.0,
+      "source_commit": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+      "trials": 24,
+      "unique_selected_cases": 56,
+      "workflow_conclusion": "success",
+      "workflow_created_to_updated_seconds": 2217.0
+    }
+  ],
+  "schema": "ci-ram-historical-recovery-v1",
+  "status": "historical-observations-not-modern-qualification"
+}
