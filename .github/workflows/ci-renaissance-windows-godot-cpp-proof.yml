@@ -1,0 +1,101 @@
+name: CI Renaissance Windows godot-cpp format and build experiment
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qualification/ci-renaissance-windows-godot-cpp-proof-001]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-renaissance-windows-godot-cpp-proof-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  CYBERSAND_CI_WATCHDOG_SCALE: "1"
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+
+jobs:
+  paired-build:
+    name: ${{ matrix.target }} same-worker fresh godot-cpp ABBA builds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        target: [windows]
+    env:
+      SCONS_JOBS: "2"
+      CYBERSAND_REAL_CXX: /usr/bin/g++-13
+      LINUX_CXX: /usr/bin/g++-13
+    steps:
+      - name: Check out exact experimental source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Register worker-local dependency paths
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          paths = {"GODOT_CPP_ROOT": root / "godot-cpp",
+                   "SCONS_PYTHON": root / "scons/bin/python",
+                   "LLVM_MINGW_ROOT": root / "llvm-mingw",
+                   "WINDOWS_CXX": root / "llvm-mingw/bin/x86_64-w64-mingw32-g++"}
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+              for name, path in paths.items():
+                  output.write(f"{name}={path}\n")
+          PY
+
+      - name: Prove compilation and experiment failure sensitivity
+        timeout-minutes: 20
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 tools/ci/test_native_compile_pair.py
+          python3 tools/ci/test_godot_cpp_compile_pair.py
+
+      - name: Install exact SCons
+        run: |
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+
+      - name: Acquire exact godot-cpp source
+        run: |
+          mkdir "$GODOT_CPP_ROOT"
+          git -C "$GODOT_CPP_ROOT" init
+          git -C "$GODOT_CPP_ROOT" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout "$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)" git -C "$GODOT_CPP_ROOT" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$GODOT_CPP_ROOT" checkout --detach FETCH_HEAD
+          test "$(git -C "$GODOT_CPP_ROOT" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+
+      - name: Acquire exact LLVM-MinGW for Windows cross-build
+        if: matrix.target == 'windows'
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)" curl --fail --location --retry 3 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$LLVM_MINGW_ROOT"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$LLVM_MINGW_ROOT" --strip-components=1
+          test -x "$WINDOWS_CXX"
+          if test ! -e "$LLVM_MINGW_ROOT/bin/x86_64-w64-mingw32-gcc-ar"; then
+            ln -s llvm-ar "$LLVM_MINGW_ROOT/bin/x86_64-w64-mingw32-gcc-ar"
+          fi
+
+      - name: Prove actual archive format and execute fresh-source dependency ABBA population
+        run: |
+          python3 tools/ci/godot_cpp_compile_pair.py --target ${{ matrix.target }} --expected-source "$GITHUB_SHA" --seed-source "$GODOT_CPP_ROOT" --workspace-root "$RUNNER_TEMP/godot-cpp-pairs" --output-dir build/godot-cpp-proof
+
+      - name: Retain original attempts, logs, identities, resources and runtimes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: godot-cpp-compile-proof-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/godot-cpp-proof/
+          if-no-files-found: warn
+          retention-days: 90

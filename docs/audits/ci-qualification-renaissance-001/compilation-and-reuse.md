@@ -98,8 +98,9 @@ and compiler-wrapper controls also pass. `bash -n`, provider policy and
 `git diff --check` pass.
 
 These controls validate orchestration; they do not replace production scientific
-fixtures or Windows runtime execution. The mechanism remains opt-in and has no
-demonstrated hosted turnaround or runner-minute claim.
+fixtures or Windows runtime execution. The mechanism remains opt-in. Subsequent
+pinned Linux observations below establish a build-command benefit; they do not
+establish the full workflow critical-path reduction or production admission.
 
 Independent review of developmental commit `95e372bf88be57a17198c6a4f264599dc06e448f`
 found that waiting only for a compiler driver could leave a TERM-ignoring child
@@ -165,6 +166,53 @@ identities or runtime bytes, nonzero/nonnatural exits, incomplete sixteen-unit
 compile evidence and invalid memory observations. Its workflow is not part of
 the production admission recommendation.
 
+## Pinned hosted Linux observation
+
+The Linux population in [run 46994186488](https://github.com/techrote/cybersand/actions/runs/46994186488),
+attempt 1, independently passed on published source
+`598fee78337703965a68debdb2335954e8cabbc3`. Its tree is exactly the locally reviewed
+proof tree; API publication changed the commit identifier, not the measured tree.
+Artifact `15665954256` retains the complete original ABBA records, four runtimes,
+raw command logs and sampled resources. Principal and independent custody review
+authenticated the original ZIP, every runtime and all original command hashes.
+
+| Driver bound | Arm times | Mean extension wall time | Mean child CPU |
+|---|---|---:|---:|
+| Original serial | 87.143363, 87.029862 s | 87.086612 s | 86.810671 CPU-s |
+| Bounded two drivers | 47.343166, 47.954821 s | 47.648994 s | 100.795384 CPU-s |
+
+The observed extension-command reduction is **39.437619 seconds (45.2855%)**,
+or **0.657294 unweighted runner-minutes per extension build** on that worker.
+All four fresh runtimes have identical SHA-256
+`c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d`.
+The worker reported four logical CPUs, Intel Xeon 6975P-C, and Ubuntu image
+`20261122.23.1`, using the required pinned compiler configuration.
+
+This exchanges more concurrent resources for lower elapsed time: measured child
+CPU increased **16.1094%**. Peak sampled tree RSS increased from approximately
+0.767 GB to 1.397 GB; the minimum sampled available host memory remained 13.968 GB.
+Those are decimal GB and sampled RSS sums, not a physical high-water guarantee.
+Full observations and limits are in
+[linux-hosted-compilation-comparison.json](linux-hosted-compilation-comparison.json).
+
+The numerical saving excludes common dependency preparation, runner queueing and
+artifact transfer. One same-worker counterbalanced population does not establish
+a population-wide or complete-workflow speedup. The enclosing experiment workflow
+failed because its independent Windows byte-equality gate failed; the original
+Windows failure is retained in
+[windows-output-reproducibility.md](windows-output-reproducibility.md). Fresh full
+applicable qualification remains mandatory for any production enablement.
+
+The separately corrected Windows-only proof subsequently passed in
+[run 46997812612](https://github.com/techrote/cybersand/actions/runs/46997812612),
+using the routine DLL basename and unique private atomic-output directories.
+Its full original DLLs are byte-identical across all four arms. On its four-CPU
+AMD EPYC 7763 worker, serial 72.844119 seconds became 43.723722 seconds with two
+drivers: **39.9763% lower extension wall time**, **0.485340 runner-minutes saved**,
+and **37.2465% higher waited-child CPU**. These are independent same-worker
+build-command observations, not a combined Linux/Windows workflow speedup.
+The final candidate still requires complete applicable behavioural qualification.
+
 ## Historical worldgen compiler experiment
 
 Both original ZIPs from [run 44959131042](https://github.com/techrote/cybersand/actions/runs/44959131042)
@@ -212,6 +260,13 @@ speed estimate. [#718](https://github.com/techrote/cybersand/pull/718) remains
 **SAFETY GO / PERFORMANCE HOLD**. No seventh routine Native family is imported.
 
 ## Rollback and admission
+
+The follow-up [remaining Native reuse audit](remaining-native-reuse.md) expands
+all six existing family graphs: 181 C++ translation units, no remaining identical
+source/flag repeats inside a single family, and twenty-two recipe-compatible
+extra compilations across separate jobs that are not yet authenticated reusable
+artifacts. It also records the Linux proof's measured user/system CPU increase
+and the limits of attributing it from elapsed-only per-TU records.
 
 Admit the optional helper separately from any workflow enabling two-way builds.
 Disable the explicit environment setting to restore the original serial driver

@@ -93,11 +93,30 @@ def prepare_source(seed: Path, destination: Path, log: Path) -> dict:
             "source": source, "log_sha256": pair.digest(log), "fresh_build_root": True}
 
 
+def archive_long_name(table: bytes, offset_text: str) -> str:
+    """Decode a GNU or COFF long name only at a registered entry boundary."""
+    if not offset_text.isdigit() or int(offset_text) >= len(table):
+        raise ValueError("Unknown ar long-name reference")
+    offset = int(offset_text)
+    # COFF uses NUL-terminated names; GNU uses slash/newline. Treating a
+    # reference into the middle of a name as another name would lose identity.
+    delimiter = b"\0" if b"\0" in table else b"/\n"
+    if delimiter == b"\0" and b"/\n" in table:
+        raise ValueError("Mixed ar long-name table delimiters")
+    if offset and (offset < len(delimiter) or table[offset - len(delimiter):offset] != delimiter):
+        raise ValueError("Ar long-name reference is not an entry boundary")
+    end = table.find(delimiter, offset)
+    if end < 0:
+        raise ValueError("Unterminated ar long name")
+    return table[offset:end].decode("utf-8")
+
+
 def archive_member_contents(path: Path) -> list[dict]:
     """Hash every ordinary ar member without losing duplicate basenames.
 
-    GNU/LLVM long-name tables and BSD extended names are explicit; thin archives
-    and malformed/truncated members fail closed. No member is extracted.
+    GNU slash/newline and COFF NUL-terminated long-name tables and BSD extended
+    names are explicit; thin archives and malformed/truncated members fail
+    closed. No member is extracted.
     """
     members = []
     long_names = b""
@@ -130,13 +149,7 @@ def archive_member_contents(path: Path) -> list[dict]:
                 name = stream.read(int(name_bytes)).rstrip(b"\0").decode("utf-8")
                 remaining -= int(name_bytes)
             elif raw_name.startswith("/"):
-                offset = raw_name[1:]
-                if not offset.isdigit() or int(offset) >= len(long_names):
-                    raise ValueError("Unknown ar long-name reference")
-                end = long_names.find(b"/\n", int(offset))
-                if end < 0:
-                    raise ValueError("Unterminated ar long name")
-                name = long_names[int(offset):end].decode("utf-8")
+                name = archive_long_name(long_names, raw_name[1:])
             else:
                 name = raw_name.removesuffix("/")
             digest = hashlib.sha256()
@@ -148,7 +161,8 @@ def archive_member_contents(path: Path) -> list[dict]:
                 digest.update(chunk)
                 remaining -= len(chunk)
             if name is not None:
-                if not name or Path(name).name != name:
+                if (not name or Path(name).name != name or "\\" in name
+                        or any(ord(character) < 32 or ord(character) == 127 for character in name)):
                     raise ValueError("Unexpected ar member pathname")
                 members.append({"name": name, "bytes": payload_size, "sha256": digest.hexdigest()})
             if size % 2 and stream.read(1) != b"\n":
@@ -161,8 +175,8 @@ def member_content_matches(objects: dict, members: list[dict]) -> bool:
         (row.get("name"), row.get("sha256")) for row in members)
 
 
-def inventory(root: Path, target: str) -> dict:
-    archive = root / f"bin/libgodot-cpp.{target}.template_debug.x86_64.a"
+def inventory(root: Path, target: str, *, archive: Path | None = None) -> dict:
+    archive = archive or root / f"bin/libgodot-cpp.{target}.template_debug.x86_64.a"
     if not archive.is_file() or not archive.stat().st_size:
         raise ValueError("Successful dependency command produced no nonempty archive")
     objects = {str(path.relative_to(root)): pair.digest(path) for path in sorted(root.rglob("*.o"))}
@@ -180,6 +194,100 @@ def inventory(root: Path, target: str) -> dict:
         raise ValueError("Archive membership does not exactly cover compiled object multiplicity")
     return {"archive_sha256": pair.digest(archive), "archive_size": archive.stat().st_size,
             "objects": objects, "archive_members": members, "archive_member_contents": contents, "generated_inputs": generated}
+
+
+def preserve_and_inventory(root: Path, target: str, output: Path, arm: Path, row: dict) -> None:
+    """Retain the completed original before any archive-format interpretation."""
+    archive = root / f"bin/libgodot-cpp.{target}.template_debug.x86_64.a"
+    if not archive.is_file() or not archive.stat().st_size:
+        raise ValueError("Successful dependency command produced no nonempty archive")
+    original_digest = pair.digest(archive)
+    payload = output / "archives" / (original_digest + ".a")
+    if not payload.exists():
+        shutil.copyfile(archive, payload)
+    if pair.digest(payload) != original_digest:
+        raise ValueError("Retained archive payload differs from the original build")
+    row.update(retained_archive=str(payload.relative_to(output)),
+               retained_archive_sha256=original_digest, retained_archive_size=payload.stat().st_size)
+    preservation = {"schema": "ci-renaissance-original-archive-preservation-v1",
+                    "source": row["receipt"]["source"], "index": row["index"], "jobs": row["jobs"],
+                    "archive": row["retained_archive"], "sha256": original_digest,
+                    "bytes": payload.stat().st_size, "inventory_complete": False,
+                    "status": "preserved_unverified"}
+    pair.write(arm / "archive-preservation.json", preservation)
+    # Parse the already-retained bytes. A decoder/adjudication failure must not
+    # erase either this payload or the original command outcome in comparison.
+    row["inventory"] = inventory(root, target, archive=payload)
+    if row["inventory"]["archive_sha256"] != original_digest:
+        raise ValueError("Retained archive changed during inventory")
+    pair.write(arm / "build-inventory.json", row["inventory"])
+    preservation.update(status="preserved_verified", inventory_complete=True)
+    pair.write(arm / "archive-preservation.json", preservation)
+
+
+def archive_format_preflight(target: str, output: Path, baseline: dict) -> dict:
+    """Check the actual compiler/archiver format before any expensive arm."""
+    directory = output / "archive-format-preflight"
+    directory.mkdir()
+    compiler = os.environ["LINUX_CXX" if target == "linux" else "WINDOWS_CXX"]
+    archiver = (shutil.which("ar") if target == "linux" else
+                str(Path(os.environ["LLVM_MINGW_ROOT"]) / "bin/x86_64-w64-mingw32-gcc-ar"))
+    if not archiver:
+        raise ValueError("Actual preflight archiver is unavailable")
+    record = {"schema": "ci-renaissance-actual-archive-format-preflight-v1",
+              "status": "incomplete", "complete": False, "source": baseline["execution_source"],
+              "compiler": pair.file_identity(Path(compiler)), "archiver": pair.file_identity(Path(archiver)),
+              "commands": [], "source_files": {}, "objects": {}}
+    pair.write(directory / "preflight.json", record)
+
+    def command(arguments: list[str], label: str) -> None:
+        receipt = run_timed_command.run(arguments, label=label, output_dir=directory / label,
+                    timeout_seconds=execution_policy.watchdog_seconds("operation_seconds"), root=ROOT)
+        record["commands"].append(receipt)
+        pair.write(directory / "preflight.json", record)
+        if (not pair.natural_success(receipt) or receipt.get("source") != baseline["execution_source"]
+                or receipt.get("log_sha256") != pair.digest(directory / label / "command.log")):
+            raise ValueError("Actual archive-format preflight command did not pass naturally")
+
+    try:
+        components = baseline["compiler"]["components"]
+        if (record["compiler"]["sha256"] != components["driver"]["sha256"]
+                or record["archiver"]["sha256"] != components["ar" if target == "linux" else "llvm-ar"]["sha256"]):
+            raise ValueError("Archive-format preflight tool identity differs from registration")
+        objects = []
+        for index in range(3):
+            child = directory / str(index)
+            child.mkdir()
+            source = child / "archive_format_fixture.cpp"
+            source.write_text(f"extern \"C\" int archive_fixture_{index}() {{ return {index + 1}; }}\n", encoding="utf-8")
+            name = "duplicate_long_translation_unit_name.o" if index < 2 else "distinct_long_translation_unit_name.o"
+            obj = child / name
+            record["source_files"][str(source.relative_to(directory))] = pair.digest(source)
+            command([compiler, "-c", "-O0", str(source), "-o", str(obj)], f"compile-{index}")
+            objects.append(obj)
+            record["objects"][str(obj.relative_to(directory))] = pair.digest(obj)
+        archive = directory / "actual-compiler-archive.a"
+        command([archiver, "rcs", str(archive), *map(str, objects)], "archive-positive")
+        record.update(archive_sha256=pair.digest(archive), archive_bytes=archive.stat().st_size)
+        pair.write(directory / "preflight.json", record)
+        contents = archive_member_contents(archive)
+        names = pair.query(archiver, "t", str(archive)).splitlines()
+        if ([row["name"] for row in contents] != names
+                or not member_content_matches(record["objects"], contents)):
+            raise ValueError("Actual archiver fixture member content does not match its original objects")
+        record["archive_member_contents"] = contents
+        wrong = directory / "duplicate-first-object.a"
+        command([archiver, "qc", str(wrong), str(objects[0]), str(objects[0]), str(objects[2])], "archive-negative")
+        record.update(negative_archive_sha256=pair.digest(wrong), negative_archive_bytes=wrong.stat().st_size)
+        if member_content_matches(record["objects"], archive_member_contents(wrong)):
+            raise ValueError("Archive fixture failed to reject replacement of the second object's bytes")
+        record.update(status="passed", complete=True, duplicate_content_rejected=True)
+        return record
+    except (KeyError, OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        record.update(status="invalid_apparatus", complete=False, error=f"{type(error).__name__}: {error}")
+        raise
+    finally:
+        pair.write(directory / "preflight.json", record)
 
 
 def adjudicate(arms: list[dict], baseline: dict) -> dict:
@@ -210,7 +318,8 @@ def adjudicate(arms: list[dict], baseline: dict) -> dict:
                 or sorted(result.get("archive_members", [])) != sorted(Path(name).name for name in result.get("objects", {}))
                 or not member_content_matches(result.get("objects", {}), result.get("archive_member_contents", []))
                 or [row.get("name") for row in result.get("archive_member_contents", [])] != result.get("archive_members")
-                or arm.get("retained_archive_sha256") != result.get("archive_sha256")):
+                or arm.get("retained_archive_sha256") != result.get("archive_sha256")
+                or arm.get("retained_archive_size") != result.get("archive_size")):
             failures.append(f"Arm {arm['index']} archive/object/generated-input identity differs")
         if not arm.get("memory", {}).get("samples") or arm["memory"].get("error"):
             failures.append(f"Arm {arm['index']} memory observations are incomplete")
@@ -243,6 +352,7 @@ def main() -> int:
             raise ValueError("Seed source must be the exact clean pinned godot-cpp source")
         record.update(configuration=baseline, seed_source=seed_source)
         pair.write(output / "registration.json", record)
+        record["archive_format_preflight"] = archive_format_preflight(args.target, output, baseline)
         args.workspace_root.mkdir(parents=True, exist_ok=False)
         (output / "archives").mkdir()
         for index, jobs in enumerate(ORDER, 1):
@@ -272,18 +382,10 @@ def main() -> int:
                    "user_cpu_seconds": usage_after.ru_utime - usage_before.ru_utime,
                    "system_cpu_seconds": usage_after.ru_stime - usage_before.ru_stime,
                    "cpu_scope": "waited child processes including descendants; apparatus queries may contribute"}
-            if receipt["status"] == "passed":
-                row["inventory"] = inventory(source_root, args.target)
-                pair.write(arm / "build-inventory.json", row["inventory"])
-                archive = source_root / f"bin/libgodot-cpp.{args.target}.template_debug.x86_64.a"
-                payload = output / "archives" / (row["inventory"]["archive_sha256"] + ".a")
-                if not payload.exists():
-                    shutil.copyfile(archive, payload)
-                if pair.digest(payload) != row["inventory"]["archive_sha256"]:
-                    raise ValueError("Retained archive payload differs from the original build")
-                row["retained_archive"] = str(payload.relative_to(output))
-                row["retained_archive_sha256"] = pair.digest(payload)
             record["arms"].append(row)
+            pair.write(output / "comparison.json", record)
+            if receipt["status"] == "passed":
+                preserve_and_inventory(source_root, args.target, output, arm, row)
             pair.write(output / "comparison.json", record)
             if receipt["status"] != "passed":
                 break
