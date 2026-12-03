@@ -1,0 +1,230 @@
+{
+  "schema": "cybersand-cumulative-qualification-v1",
+  "status": "NOT_RUN",
+  "qualification_scope": "New cumulative source must execute original applicable gates; donor observations never transfer automatically.",
+  "apparatus_controls": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "scope": "Synthetic Git repositories only",
+    "git": "2.47.3",
+    "script_blob": "06aa767dfb096763fd6a60e19b9280bd7b0a73da",
+    "test_blob": "64656e8099795938cfc3cf82578f4741b1d48abc"
+  },
+  "specimens": [
+    {
+      "id": "mixed-material-world",
+      "owners": "native/material",
+      "entry": "make -j2 test",
+      "existing_fixture": "native/tests/test_world.cpp",
+      "fixture_in_selected_trees": [
+        "native",
+        "mechanical",
+        "material",
+        "workbench",
+        "session",
+        "ci"
+      ],
+      "witness": "Exact protected states and worker parity; retain actual original native suites.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "active-liquid",
+      "owners": "native/material",
+      "entry": "make -j2 wave-flow-test wave-spill-test task-completion-world-test",
+      "existing_fixture": "native/tests/test_liquid_solver_policy.cpp",
+      "fixture_in_selected_trees": [
+        "native",
+        "mechanical",
+        "material",
+        "workbench",
+        "session",
+        "ci"
+      ],
+      "witness": "Existing pressure/inertial/Wave contracts; no solver default change.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "mature-botanical",
+      "owners": "material/native",
+      "entry": "make -j2 material-renaissance-test botanical-noop-storage-test",
+      "existing_fixture": "native/tests/test_botanical_noop_cache.cpp",
+      "fixture_in_selected_trees": [
+        "material"
+      ],
+      "witness": "Original maturity and performance contracts separate; full registered ABBA campaigns still mandatory.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "botanical-damage-restore",
+      "owners": "material/native",
+      "entry": "original material campaign driver",
+      "existing_fixture": "native/tests/test_botanical_cache_mutations.cpp",
+      "fixture_in_selected_trees": [
+        "material"
+      ],
+      "witness": "Actual damage, invalidation, nutrient and Restore continuity; add combined fixture after integration.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "mechanical-population",
+      "owners": "mechanical/native",
+      "entry": "original mechanical-consumer candidate workflow",
+      "existing_fixture": "godot/tests/test_mechanical_member_roster.gd",
+      "fixture_in_selected_trees": [
+        "mechanical"
+      ],
+      "witness": "0/1/4/16/64/256 body populations; matched 1/2/4/6 native workers.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "coherent-corrosion",
+      "owners": "mechanical/material",
+      "entry": "make -j2 objectshard-test",
+      "existing_fixture": "godot/tests/test_object_shard_owned_session.gd",
+      "fixture_in_selected_trees": [
+        "mechanical"
+      ],
+      "witness": "Original and repeated actual Acid separation, inventory/geometry continuity; expanded unsupported materials explicit.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "fragment-interaction",
+      "owners": "mechanical/material",
+      "entry": "original mechanical-consumer candidate workflow",
+      "existing_fixture": "godot/tests/test_mechanical_consumer_specimens.gd",
+      "fixture_in_selected_trees": [
+        "mechanical"
+      ],
+      "witness": "Actual detached fragment motion, subsequent corrosion and native reabsorption.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "mechanical-fluid",
+      "owners": "mechanical/native",
+      "entry": "original mechanical-consumer candidate workflow",
+      "existing_fixture": "godot/tests/test_native_mechanical_interval.gd",
+      "fixture_in_selected_trees": [
+        "mechanical"
+      ],
+      "witness": "Separate native and mechanical consumed time, reaction force, no unsupported buoyancy claims.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "creative-construction",
+      "owners": "workbench/material",
+      "entry": "original Workbench production 002 workflow",
+      "existing_fixture": "godot/tests/run_art_workbench_final.gd",
+      "fixture_in_selected_trees": [
+        "native",
+        "mechanical",
+        "material",
+        "workbench",
+        "session",
+        "ci"
+      ],
+      "witness": "Original complete creative and architecture populations plus new material IDs.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "repeated-replacement",
+      "owners": "session/mechanical",
+      "entry": "original session S01-S10 and production owner workflows",
+      "existing_fixture": "godot/tests/test_workbench_engine_lab_sessions.gd",
+      "fixture_in_selected_trees": [
+        "session"
+      ],
+      "witness": "Cancel outstanding work, retire actual owners, repeated generation and natural exits.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "save-reopen",
+      "owners": "workbench/material",
+      "entry": "original Workbench save qualification driver",
+      "existing_fixture": "godot/tests/test_workbench_canvas_reopen.gd",
+      "fixture_in_selected_trees": [
+        "workbench"
+      ],
+      "witness": "Seven writers, actual native material preservation; evolved mechanical reconstruction separate.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    },
+    {
+      "id": "ordinary-shutdown",
+      "owners": "session/mechanical",
+      "entry": "original session and process owner controls",
+      "existing_fixture": "godot/tests/test_workbench_session_navigation.gd",
+      "fixture_in_selected_trees": [
+        "session"
+      ],
+      "witness": "Natural zero exit and exact process lifetime; distinguish manual title-bar control.",
+      "status": "NOT_RUN",
+      "limitation": "Existing donor fixture is an intake reference, not a new integrated cross-programme implementation."
+    }
+  ],
+  "mandatory": [
+    {
+      "id": "native-full-law-TSan-spill",
+      "status": "FAIL_DONOR",
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "run": 47027779666
+    },
+    {
+      "id": "ordinary-material-tail",
+      "status": "FAIL_DONOR",
+      "minimum_median_retention": 0.95,
+      "maximum_p99_ratio": 1.1,
+      "adverse_p99": [
+        1.1949106114,
+        1.5214945958
+      ]
+    },
+    {
+      "id": "original-early-cut-rest-precondition",
+      "status": "FAIL_DONOR_OWNER_ADJUDICATION_REQUIRED"
+    },
+    {
+      "id": "botanical-original-costs",
+      "status": "FAIL_DONOR_RETAINED"
+    },
+    {
+      "id": "matched-botanical-forest-8192x1024",
+      "status": "PENDING_DONOR"
+    },
+    {
+      "id": "CCD-thin-circle-thin-wall",
+      "status": "FAIL_DONOR",
+      "maximum_penetration_px": 0.25
+    },
+    {
+      "id": "final-runtime-lfs-publication",
+      "status": "HOLD"
+    },
+    {
+      "id": "cumulative-source-native-linux-windows",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "full-cumulative-original-application-and-negative-controls",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "independent-extracted-Windows-evaluator",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "physical-owner-Windows-acceptance",
+      "status": "NOT_RUN"
+    }
+  ]
+}

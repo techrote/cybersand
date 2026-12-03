@@ -25,6 +25,7 @@ const PlayerCourse = preload("res://scripts/player_playground_course.gd")
 const PlayableCourseLap = preload("res://scripts/playable_course_lap.gd")
 const PlayableCourseOverlay = preload("res://scripts/playable_course_overlay.gd")
 const SnapshotPublicationCounter = preload("res://scripts/snapshot_publication_counter.gd")
+const CaptureFileTransaction = preload("res://scripts/workbench_file_transaction.gd")
 const FACE_TUNING := ["workbench_face_budget","workbench_face_speed","workbench_face_period","workbench_face_min_height"]
 const WAVE_TUNING := [
 	"workbench_wave_substeps","workbench_wave_active_rows","workbench_wave_gain",
@@ -407,6 +408,7 @@ var pending_water_apply: Dictionary = {}
 var pending_water_exit: Dictionary = {}
 var _water_exit_request_serial: int = 0
 var water_policy_available: bool = true
+var water_policy_save_status: String = ""
 
 var brush_shape: String = "circle"
 var brush_size_px: int = 9
@@ -1484,10 +1486,20 @@ func water_lab_reset() -> void:
 func water_lab_save_profile() -> bool:
 	if (not water_policy_available or not water_policy_resolved.get("ok",false)
 		or not water_blind_set.is_empty()
-		or not water_active_blind_label.is_empty()): return false
-	var file: FileAccess=FileAccess.open(WATER_POLICY_PATH,FileAccess.WRITE)
-	if file==null: return false
-	file.store_string(str(water_policy_resolved.canonical_json)+"\n")
+		or not water_active_blind_label.is_empty()):
+		water_policy_save_status="Water policy save refused: no validated unblinded policy is available."
+		return false
+	var encoded: String=str(water_policy_resolved.get("canonical_json",""))+"\n"
+	var checked: Dictionary=CyberWaterExperimentProfiles.parse_profile(encoded)
+	if not checked.get("ok",false):
+		water_policy_save_status="Water policy save refused: "+str(checked.get("error","invalid policy"))
+		return false
+	var saved := CaptureFileTransaction.write_text(WATER_POLICY_PATH,encoded,
+		CyberWaterExperimentProfiles.MAX_PROFILE_BYTES)
+	if not saved.ok:
+		water_policy_save_status="Water policy save: "+str(saved.error)
+		return false
+	water_policy_save_status="Water policy saved to "+WATER_POLICY_PATH
 	return true
 
 func _water_blind_application_allowed(result: Dictionary, blind_label: String) -> bool:
@@ -2586,6 +2598,9 @@ func _physics_process(_delta: float) -> void:
 			_workbench_wait_sample = -1
 			_cadence_physics_hold("paused",physics_snapshot)
 			return
+		if _refresh_retired_workbench_sample(physics_snapshot):
+			_cadence_physics_hold("retired_native_response",physics_snapshot)
+			return
 		# A single step can restart a previously unpublished paused frame.
 		if engine_lab_wait_native_sample and _workbench_wait_sample >= 0 and physics_snapshot.lab_context.get("workbench_completed_sample",-1) != _workbench_wait_sample and not single_step:
 			if _workbench_native_rendezvous_enabled and _workbench_native_rendezvous.callback_count > 1 \
@@ -2628,6 +2643,41 @@ func _physics_process(_delta: float) -> void:
 				_cadence_physics_hold("native_sample",physics_snapshot)
 				return
 	_complete_physics_callback(_delta, single_step, physics_snapshot)
+
+
+func _refresh_retired_workbench_sample(snapshot: CyberSimulationSnapshot) -> bool:
+	if snapshot == null: return false
+	var receipt: Variant = snapshot.lab_context.get("workbench_retired_response")
+	if not receipt is Dictionary or receipt.is_empty(): return false
+	# Refresh an outstanding observation only. Pause/cancellation and every
+	# ordinary owner-replacement fence retain their existing authority.
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or paused \
+		or shared_workbench == null or physical_actor_session == null \
+		or not physical_actor_session.active() or physical_actor_session._suspended \
+		or not physical_actor_session.bridge is WorkbenchBridge \
+		or physical_actor_session.bridge != rapier_bridge or not rapier_bridge.is_initialized() \
+		or _workbench_wait_sample < 0 or not _workbench_frame_error.is_empty() \
+		or _pending_physical_candidate != null or _actor_reset_receipt != 0 \
+		or not pending_microscenario_apply.is_empty() or worker_start_error != OK \
+		or not _physical_terrain_ready or latest_snapshot == null or snapshot.simulation_failed \
+		or not str(snapshot.lab_context.get("workbench_refusal","")).is_empty(): return false
+	for key: String in ["session","epoch","world_generation","sample","prepared_revision","retired_revision"]:
+		if not receipt.get(key) is int: return false
+	if receipt.get("status") != "fresh_observation_required" \
+		or receipt.session != physical_actor_session.bridge._session \
+		or receipt.epoch != _body_owner_epoch() or receipt.epoch != snapshot.rigid_body_epoch \
+		or receipt.world_generation != snapshot.physics_world_generation \
+		or receipt.world_generation != latest_snapshot.physics_world_generation \
+		or receipt.sample != _workbench_wait_sample or receipt.sample != physical_actor_session.bridge._serial \
+		or receipt.prepared_revision > receipt.retired_revision \
+		or receipt.retired_revision > snapshot.simulation_world_revision \
+		or not simulation_worker.workbench_retired_sample_current(receipt): return false
+	# Packing reads current RIDs through the existing physical owner and normal
+	# equipment/effect admission. It neither advances Rapier nor reuses forces.
+	_clear_held_flight()
+	_workbench_same_frame.discard()
+	_publish_physical_body_state()
+	return true
 
 
 # The same sole Main owner completes a callback using its original admission
@@ -2975,7 +3025,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if shared_workbench != null:
-		if event is InputEventKey and event.pressed and not event.echo and not get_viewport().gui_get_focus_owner() is LineEdit:
+		var focused: Control = get_viewport().gui_get_focus_owner()
+		if event is InputEventKey and event.pressed and not event.echo \
+				and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed or event.shift_pressed) \
+				and not (focused is LineEdit or focused is TextEdit) and not shared_workbench.modal_input_blocked():
 			match event.keycode:
 				KEY_P,KEY_ESCAPE: shared_workbench.toggle_pause()
 				KEY_R: shared_workbench.reset_selected()

@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Draft/HOLD collaborative Art, source-specific evaluator and physical owner acceptance
 canonical-for: [art-workbench-collaborative-evaluation]
-last-reviewed: 2026-11-26
+last-reviewed: 2026-12-01
 related-documents: [art-workbench-final-evaluation.md, ../systems/workbench-art-providers.md, ../systems/workbench-direct-art-batches.md, ../systems/art-native-context-proposals.md]
 ---
 
@@ -15,9 +15,150 @@ reviewable proposals, a session creative brief, bounded World context and explic
 native stage approval. It remains **Draft/HOLD**. Native construction and history
 remain owned by CyberSand's existing authoring system.
 
+The **ART-WORKBENCH-WORKFLOW-003** successor in issue #789 adds the controls below
+on the accepted #780 integration. It is a separate Draft/HOLD candidate; use its
+own source-matched evaluator and qualification receipt for these controls. Earlier
+package identities in this guide retain their original scope.
+
+## First use in the workflow successor
+
+Choose **Guided**, pause the World, choose a bounded focus and apply the brief.
+Write the desired construction, then click **Review context**. Check the endpoint,
+model, selected region, included native observations, optional imagery and
+omissions. **Approve and send** authorizes exactly one request. Cancel sends
+nothing before dispatch; Stop after dispatch cancels the owned request and retains
+the admitted proposal and any acknowledged native prefix.
+
+A returned construction proposal opens **Proposal** and lights **View proposal**.
+Conversation prose alone is not an admitted proposal. Read the whole-plan summary
+and zero-write preview; **Inspect individual stages** opens optional detail. Select a stage and choose
+**Preview selected stage** to see only its predicted changes after its ordered
+predecessors. **Inspect next stage** returns to the applicable execution stage;
+**Whole-plan preview** restores the original full projection. These controls do
+not move the execution cursor, approve work or turn predictions into native
+results.
+**Approve next stage** writes only that stage. Actual native material readback
+then offers the next approval automatically. In Rapid or Guided you may instead
+choose **Review remaining plan**, inspect its finite ordered stages and bounds,
+then explicitly **Approve N remaining stages**. This separate approval lasts at
+most two minutes and stops on any native mismatch. Every stage still receives
+its own actual material readback before continuation. After stage 1, do not refresh the
+original preview or send another model request just to continue. Completion says
+**Native result verified**; **Undo** and **Redo** use the ordinary native history.
+
+| Workflow | Initial presentation | Approval contract |
+| --- | --- | --- |
+| Rapid prototype | Construction intent, concise next-stage summary; full proposal remains available | Reviewed request; separate native approval for one stage or an explicitly reviewed finite plan |
+| Guided (default) | Whole proposal/preview; optional individual-stage inspection | Same |
+| Structured collaborative | Discuss/Propose/Develop/Review selector and visible stages | Reviewed request and separate approval of every stage |
+| Advanced | Conversation intents, stage details and specialist Skip/disclosure controls | Same per-stage route |
+
+The profiles change navigation and detail. None automatically sends a model
+request, grants construction authority, spends credits or turns a model judgment
+into native evidence. The optional finite Art approval must be reviewed and
+explicitly granted; it covers only the listed immutable stages. Architecture
+continues to require its own per-stage native approval. Live creator/judge
+operation and the separate #790 wizard remain deferred.
+
 The predecessor's physical Windows/NVIDIA no-listener report remains an owner
 acceptance item. Passing the deterministic demonstrations does not establish a
 real model's creativity, model availability or a fix on the owner's hardware.
+
+## Reuse a saved local proposal
+
+Open **Saved proposals** beside **View proposal**. An admitted current or earlier
+displayed revision can be saved under a local name with **Save displayed
+proposal**. The notebook holds 24 entries and persists across Workbench sessions.
+It stores authored text and typed geometry only; it does not save the World,
+native verification, conversation, provider details, images or any permission.
+
+Select an entry and inspect its original region and stages. Choose **Use original
+coordinates**, or explicitly **Align original region to selected region** when
+placing the same footprint elsewhere. Alignment translates only; the complete
+saved region must fit the current authorization region. Click **Reuse with fresh
+preview**. The session observes actual native materials and recompiles against
+the current palette, protected rectangles, destructive setting and brief.
+
+This action performs no model request and writes no native material. Already
+installed geometry may correctly preview zero changed cells, but is still a new,
+unapproved proposal. A material or region refusal identifies the problem without
+discarding the earlier admitted geometry. Actual native conflicts remain hard
+preview refusals; a saved entry cannot remove them. Existing construction is not
+rolled back. Use the ordinary Undo/Redo actions for native history.
+
+If the notebook file is malformed or cannot be completely read, its original
+bytes are preserved and saves stop with an explanation. The entry limit can be
+managed with **Remove saved entry**, which removes only the local reusable
+geometry, not the active proposal or native World.
+
+## Review and approve a finite Art sequence
+
+In **Guided** or **Rapid**, start from a conflict-free proposal preview and choose
+**Review remaining plan**. The dialog lists the remaining stage order, requested
+and predicted changed cells, maximum raster work, scope, permitted materials,
+protected regions and destructive setting, with material names and IDs. Exact
+source/hash detail remains available under **Show exact source, hashes and stage
+identities**; expanding it does not change the reviewed plan. Inspect the bounds before clicking
+the separate **Approve N remaining stages** action. Closing the review approves
+nothing.
+
+The sequence uses the same guarded native executor as individual-stage approval.
+It revalidates native source, owner policy and the immutable geometry before
+each stage, then reads the actual materials back before proceeding to the next.
+The whole approval expires after two minutes. It cannot be replayed for a new
+proposal, a changed source or another session, and it grants no model access.
+
+Construction remains incremental. **Stop** retires the unexecuted remainder and
+retains only acknowledged native work. A refused, interrupted or mismatched stage
+stops continuation and clearly separates the actual prefix from a verified
+result. A mode switch to Structured/Advanced retires the finite sequence as well.
+Do not infer rollback or atomic completion from a single approval. Native
+Undo/Redo still operates through the existing authoring history.
+
+For a complete offline first use, pause the World and choose **Guided**. Select
+an empty authorization region at least 128 by 128 and no more than 262,144 cells,
+with **Hard Wall (58)** in the owner palette. Keep the current destructive and
+protected-region constraints. The qualification fixture uses the explicit region
+x=512, y=0, width=192, height=160; this is a fixture placement, not a universal
+default for an owner's World.
+
+Choose **Offline examples… → Terraced arcology study**. This actual menu action
+captures the selected native region and prepares three local proposal stages:
+terraces, supports and crown. It does not send a model request or install a
+hidden baseline. Open **Saved proposals…**, name it, click **Save displayed
+proposal**, and close the notebook. Select **Review remaining plan…** and inspect
+all three stage titles, cell counts, material and region bounds. Click the separate
+**Approve 3 remaining stages** action and wait for three individual native
+receipts and **Readback: verified**.
+
+Use **Undo** and **Redo** to inspect the final crown stage through ordinary native
+history. Open **Saved proposals…** again, select the saved arcology, retain
+**Use original coordinates**, and click **Reuse with fresh preview**. Installed
+matching geometry should predict zero changed cells. It is a fresh admission:
+old receipts and approvals must not appear as its verification. The actual
+acknowledged cell counts vary with the selected region and native starting
+materials; compare them with that proposal's displayed prediction rather than
+assuming the fixture's count for a different size. Genuine-model quality and
+physical Windows appearance/interaction remain separate owner evaluation gates.
+
+
+### Recover after a changed source or local correction
+
+Changing only the native-summary or knowledge options for a later model request
+does not change an admitted proposal's private capture or geometry. Review the
+existing proposal and continue its native route without another inference call.
+A real native edit, changed owner constraints or changed executable geometry
+retires the affected preview/approval instead. **Refresh preview** cannot approve
+changed commands against old predicted material. Use **Edit / revalidate locally**
+to compile a corrected typed proposal, then inspect its fresh zero-write preview
+and give a new construction approval.
+
+After Undo/Redo, the original receipts remain evidence of work that actually
+occurred. The current-source header says **Readback: not verified** until current
+material is freshly established; a matching-looking redo does not restore an
+old source identity or approval. Receipt counts describe acknowledged changes,
+not current occupied cells. Cancelling as a preview finishes keeps **Cancelled**
+and clears its overlay; a replacement proposal presents its own projection.
 
 ## Open the portable evaluator
 
@@ -63,8 +204,8 @@ brief and its pinned constraints. **Review** asks about observed completed work
 and possible improvements. A review response does not automatically approve a
 new construction.
 
-Write in the shared prompt and press the mode's Send button. Each collaborative
-Send is one explicit request. Preparing a request, waiting for a response,
+Write in the shared prompt and use **Review context → Approve and send**. Each
+collaborative send is one explicit request. Preparing a request, waiting for a response,
 preparing its result and executing an approved stage have visible states. Stop
 is explicit cancellation; ordinary Art X continues to mean Hide.
 
@@ -126,9 +267,12 @@ reference, execution approval or past audit is silently restored.
 ## Inspect what will be sent
 
 The Context page separates native material observations, approved knowledge,
-session decisions and optional rendered images. **Inspect next context** captures
+session decisions and optional rendered images. **Review context** captures
 the bounded information and describes included data, omissions, source identity
-and provenance. It does not call a model.
+and provenance. It does not call a model. The endpoint and model are shown in the
+disclosure. **Part 1/N** is pagination of that single disclosure, not N approvals.
+Native cells is initially enabled for construction; disabling it is visible and
+omits material details from transmission while retaining private native preview.
 
 An image preview shows only the explicitly selected canvas capture. Rendered
 appearance is distinct from authoritative native material data. The application
@@ -139,6 +283,12 @@ authorization applies to the next explicit request and is invalidated when the
 admitted context changes. A configured local/custom endpoint is not evidence of
 image support or model availability. Capabilities describe what the adapter can
 send and identify unverified model-specific features.
+
+Automatic preparation of future context after a reply or verified stage does not
+count as review. The next request first opens Context and only a later explicit
+Approve and send can dispatch it. Context reinspection changes future disclosure
+without discarding an otherwise fresh admitted proposal. A real World, region,
+palette, protection or brief change still requires revision.
 
 Retrieved documentation is bounded reference material. It cannot grant
 permission to execute commands or override the owner's brief. Omitted knowledge
@@ -151,9 +301,25 @@ materials, host-computed scope and warnings. Select a stage for its details.
 Preview predictions are labelled as predictions. Actual changed-cell counts
 appear only in confirmed native receipts.
 
-**Refresh preview** performs no native write. **Approve next stage** authorizes
+Cyan indicates additions, amber replacements and red removals. The current
+approval stage is identified separately from the selected inspection stage.
+Status updates preserve that selection, its scroll/page and the inspected
+historical revision. Disabled approval shows its current reason.
+
+An invalid response offers **Edit / revalidate locally**. Correct the bounded
+typed JSON and revalidate without paying for another request; failed correction
+retains the prior valid proposal. Errors identify the offending stage, operation
+or material where available. A conflict-free preview with model questions offers
+an explicit **Accept listed questions as assumptions** action. Use it only for
+uncertainty you choose to retain as an assumption: it preserves the wording and
+creates a new previewed revision, not a claim of verified traversal, stability or
+appearance. Native conflicts remain hard blockers and cannot be dismissed this
+way. Local correction and assumption acceptance still need fresh stage approval.
+
+**Refresh preview** performs no native write and is available before stage 1 on
+its proposal-bound capture. **Approve next stage** authorizes
 the current applicable stage. It does not approve every later stage. **Revise**
-switches the shared prompt to Develop without sending it automatically. **Skip**
+switches the shared prompt to Develop without sending it automatically. Advanced **Skip**
 retires the residual proposal and preview. It does not carry later stages
 forward or treat a skipped dependency as completed. Continuing the remaining
 idea requires fresh planning, validation and approval. Already acknowledged

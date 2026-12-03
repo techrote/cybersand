@@ -1,0 +1,2381 @@
+{
+  "schema": "cybersand-cumulative-overlap-register-v1",
+  "baseline": "7b991938a2b66e3d82e062873eac654eada02282",
+  "source_trees": {
+    "main": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+    "native": "ef23bb86c929cb7e8dd02ffaf7d4a8dcd45da6fd",
+    "mechanical": "f1729572433a52b48d9c5d3e66ca8508622f42e5",
+    "material": "f9745042e1265f872dff588be047026f87e3a548",
+    "workbench": "de6c5f9b68b389ebe9f488ddd98cfec533727d88",
+    "session": "25e35dba7d9323bd1add7e2a10c29a8ebd2f00dd",
+    "ci": "872a12562e6bbe7749a3e180b9ad407815046397"
+  },
+  "method": "Full recursive Git trees, compare leaf mode/type/blob SHA including deletions. Shared divergent paths are review candidates, not proven line conflicts.",
+  "pairs": [
+    {
+      "a": "ci",
+      "b": "material",
+      "shared": 0,
+      "divergent": 0,
+      "paths": []
+    },
+    {
+      "a": "ci",
+      "b": "mechanical",
+      "shared": 3,
+      "divergent": 3,
+      "paths": [
+        {
+          "path": ".github/workflows/gdextension.yml",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b8549108d32b5ef99685afc6d37b554cf4851a09"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "443cd7b552fdb3cc1b02a3e67302dd19f1850dc9"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "579e1fac0b3f63903fa283258a784285d7f7e8c0"
+          }
+        },
+        {
+          "path": "tools/build_native_extension.sh",
+          "classification": "manual-review",
+          "baseline": {
+            "mode": "100755",
+            "type": "blob",
+            "sha": "ee083d56d966afb9b7e0448e3394afbe64bf9737"
+          },
+          "a_entry": {
+            "mode": "100755",
+            "type": "blob",
+            "sha": "a6b655c3b15399134d9d04eb496751597732757d"
+          },
+          "b_entry": {
+            "mode": "100755",
+            "type": "blob",
+            "sha": "a2097695cf21507f5ef6f385c730ea22ff774dc2"
+          }
+        },
+        {
+          "path": "tools/build_native_extension_windows.sh",
+          "classification": "manual-review",
+          "baseline": {
+            "mode": "100755",
+            "type": "blob",
+            "sha": "4749eb6294dfabed35bc270116f046b3cb684656"
+          },
+          "a_entry": {
+            "mode": "100755",
+            "type": "blob",
+            "sha": "955bce198dce94b526648327217c3fb308c8bdb7"
+          },
+          "b_entry": {
+            "mode": "100755",
+            "type": "blob",
+            "sha": "72b3a642632243a6411c6059de7b40c89e029192"
+          }
+        }
+      ]
+    },
+    {
+      "a": "ci",
+      "b": "native",
+      "shared": 4,
+      "divergent": 4,
+      "paths": [
+        {
+          "path": ".github/workflows/gdextension.yml",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b8549108d32b5ef99685afc6d37b554cf4851a09"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "443cd7b552fdb3cc1b02a3e67302dd19f1850dc9"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "767e9cbc5d0ebd7a848dcc48362dcb7dda031cdf"
+          }
+        },
+        {
+          "path": ".github/workflows/native.yml",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "54558e632057165eb410b1e61562fc499a9b9a67"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "33af3709ad31c80bed124b1659c603c108ea62c0"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e28b982e9fb03bb25c812608468a381e190afe79"
+          }
+        },
+        {
+          "path": "tools/ci/godot_attempt_custody.py",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "01d34047385064530a0d8b7655c3c9f2d2d316df"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5542e7597f6666bb5c47ccccb2077b6263096753"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e8be27b7e3ebf6a4178328142609da76c5a71a87"
+          }
+        },
+        {
+          "path": "tools/ci/test_godot_attempt_custody.py",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3f0be836a1c12074c51453e8669560fda89336d1"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ef786a9ff456d564f8e4659c73dabad82c2d1d40"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "043f4192a21385961a68d36d226f6d2dd69af9e7"
+          }
+        }
+      ]
+    },
+    {
+      "a": "ci",
+      "b": "session",
+      "shared": 0,
+      "divergent": 0,
+      "paths": []
+    },
+    {
+      "a": "ci",
+      "b": "workbench",
+      "shared": 0,
+      "divergent": 0,
+      "paths": []
+    },
+    {
+      "a": "material",
+      "b": "mechanical",
+      "shared": 13,
+      "divergent": 13,
+      "paths": [
+        {
+          "path": "Makefile",
+          "classification": "manual-review",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b41f560cd4727ccd8980f214c4291a7162081a25"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5d383e8b5379f933aaad639d73e56dd05c6c207f"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23704f1e1874009edb52c7fcfddb4bb9efc79068"
+          }
+        },
+        {
+          "path": "docs/README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "03e2d0e03c4d213c16a6bde0445d30dcc7e67a10"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "66833a25c8aee04f1a366128febbbdf21c6550f8"
+          }
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ae65857a9079ea38afc402b02eb9ad944d38fa09"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8a5a7fc302e91f558bf91b4074e290be85f17724"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8a1f72dfc00f97ebaf041db6f2880657e80abe51"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c1f425c84dc9c030d863e505e848375559b1b5d0"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "82b6f04789eaf111f4735d9a3167c81a94625224"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5f292f7fcaa77af5e7a8012be425d3a7a50a9bd"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "11725f251644e4bb116342f98742b14bd4cccc2c"
+          }
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab40bbd40d5e181337a592fd70845c7996898f08"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3aaa30dacea6161d926d8546a85052d46ae4089e"
+          }
+        },
+        {
+          "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a83ba70c9e3402a09a66e5c617f5549f9d95753d"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2ec41f11fa06e24ade4dddf697ce0fc9b92dbd2a"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9ac8de565dbe35c4fa93d8ad7e97ef72733c7ff2"
+          }
+        },
+        {
+          "path": "godot/native_extension/material_audition_adapter.inc",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ea791e393d6ce6674ed3cdf1682655ad8095da43"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b5a65df66dcee55f584ecb61eeb18ab2978f3a37"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "507d4c8bef23ec0396afa10c90cfe74b073eaca2"
+          }
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "08570462a1486b40bd8c1053e5cce1790880c71e"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bac01868fd80e19fbe2ef8596128d5c2140b072e"
+          }
+        },
+        {
+          "path": "native/include/cybersand/world.hpp",
+          "classification": "semantic/performance",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "675ddf61648466340595effa620d9ae25dd23c21"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8c2e3eb05febe9f920b23329e56a14864c49d1d"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "08cf9b42074dd5d7ec5efe8155f1e5813f94a691"
+          }
+        },
+        {
+          "path": "native/src/world.cpp",
+          "classification": "semantic/performance",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bfb31bea0bc5262a8e77ccbcddd4d2fd3a91047c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d2492a315e04901eff1018171940503fd3027839"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b5cd503654123ea384cb2af3d854dde75e1c0cae"
+          }
+        },
+        {
+          "path": "native/tests/test_pressure_setup_capacity.cpp",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5b16ac04b2a67d37a61f51f8faff5b6e82b462b5"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9a5f2fd8e79eac0375a58b6a5f0f7603ef509016"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02dbed63ae6527ed69fe517e8bef2d3cfeecd9a5"
+          }
+        },
+        {
+          "path": "tools/material_catalogue/compatibility.py",
+          "classification": "manual-review",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1c24cfabeddbe15d61f5d80b1836f1b826dbc8da"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6b46bf1b7df833bfe259a807c4a7fbb29f000603"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f1a66b2dfe2ee203437ccf79c20948d551389740"
+          }
+        }
+      ]
+    },
+    {
+      "a": "material",
+      "b": "native",
+      "shared": 22,
+      "divergent": 22,
+      "paths": [
+        {
+          "path": "Makefile",
+          "classification": "manual-review",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b41f560cd4727ccd8980f214c4291a7162081a25"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5d383e8b5379f933aaad639d73e56dd05c6c207f"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0ffa274922066bd79c925ba5c58d2d3a8acb8e59"
+          }
+        },
+        {
+          "path": "docs/README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "03e2d0e03c4d213c16a6bde0445d30dcc7e67a10"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "94ebc5b0ac019ea298b3f220ddcc8b1d49bebe82"
+          }
+        },
+        {
+          "path": "docs/architecture/liquid-prepared-setup-and-receipts.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9dd771439223d01714f2248cb67bfc5415de23f3"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "edf65529f5420592a871ad2f7fd21e841d922243"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "582792884a4d31464fdae3aa8f1224751e3d0d59"
+          }
+        },
+        {
+          "path": "docs/architecture/simulation-tick-and-threading.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "66a51145b99d91206ddb0b7b0be6cc4d60eb66ce"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3384943f768c11228c4eeb16b6751e3eb019a389"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6a8ee58c9e683dabc08489b19100be553ed9fb47"
+          }
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ae65857a9079ea38afc402b02eb9ad944d38fa09"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "81ba5d081d4f3b61b6e6dd5eea90893b02daf568"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8a1f72dfc00f97ebaf041db6f2880657e80abe51"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fca6f0ffd7e946310b9116d7df69a15c0065caea"
+          }
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab40bbd40d5e181337a592fd70845c7996898f08"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "76bc4121045123277e7340f651c8d3602fd52eeb"
+          }
+        },
+        {
+          "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a83ba70c9e3402a09a66e5c617f5549f9d95753d"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2ec41f11fa06e24ade4dddf697ce0fc9b92dbd2a"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "769f760a7d5e65632c844fbc76d14aeca5008b42"
+          }
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "08570462a1486b40bd8c1053e5cce1790880c71e"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "687faa95b79fed5791aa15f1efcccf9ca573831c"
+          }
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "95ef297bc7cc115b47666a9f04127f9fa83c7ce4"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6953434c545336cc5fc0a9b16cfd48012f7f204c"
+          }
+        },
+        {
+          "path": "godot/scripts/workbench_setup.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fc71f383b283bd228315d181832d533b821488b2"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "893f28ed0a2a7b4e08ea0854bb56ebe5657469de"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "00f4c4b875d93d86e5dbb4e3ccf23b3d5f944c15"
+          }
+        },
+        {
+          "path": "native/include/cybersand/water_normalization.hpp",
+          "classification": "semantic/performance",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cc63976e3de99cd4589ad471929c0f487dc9df97"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "900af6ab8ce2df3c3218d952a292a126464e9d09"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "36a1b9641c0543e13cb33548082d70e44b54c472"
+          }
+        },
+        {
+          "path": "native/include/cybersand/world.hpp",
+          "classification": "semantic/performance",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "675ddf61648466340595effa620d9ae25dd23c21"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8c2e3eb05febe9f920b23329e56a14864c49d1d"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "531a497ef7d00f6b28c3fd5f7ae4df9d3b7fa1de"
+          }
+        },
+        {
+          "path": "native/src/world.cpp",
+          "classification": "semantic/performance",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bfb31bea0bc5262a8e77ccbcddd4d2fd3a91047c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d2492a315e04901eff1018171940503fd3027839"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "763b097b6020948b20d174ed48fb7cdbe5d5c81b"
+          }
+        },
+        {
+          "path": "native/src/world_pressure.inc",
+          "classification": "semantic/performance",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fee930949698c2b208fa95cb4d58f4231bcd35cb"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4f942975dddb9d376be053b72ede636efc2967fd"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e2b8793251947c80d9069b73bf9c3c2c8e1e04be"
+          }
+        },
+        {
+          "path": "native/src/world_wave.inc",
+          "classification": "semantic/performance",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5f1d0e47e3d59594dbd5ea5f259225754e22d36b"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "55501dda6a1667ab081cec1a8ff5f0cfeca73ba6"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e148616fb4c183a1f45aacd0dec67342616aa3dc"
+          }
+        },
+        {
+          "path": "native/tests/test_liquid_run_receipt.cpp",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3b9d0ed73c4ce2d7fedd13b481f97cbfac9254d2"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c4067fd2d8f4c34d05274da26c057dd4448186b7"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2ca0a7b649d703eaddf53d4997e8bc35fa5960d0"
+          }
+        },
+        {
+          "path": "native/tests/test_liquid_solver_policy.cpp",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b5f63c85d18b6f6d648163f814d1b06b691c07e1"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c97c3202fccf21da431b3d8c532fd113e2b14f5"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "57fd9ffc43c03525ab1a38581f7a87081052f395"
+          }
+        },
+        {
+          "path": "native/tests/test_pressure_setup_capacity.cpp",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5b16ac04b2a67d37a61f51f8faff5b6e82b462b5"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9a5f2fd8e79eac0375a58b6a5f0f7603ef509016"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23a4323c8d4583b142951d96fab8a2976993a3a1"
+          }
+        },
+        {
+          "path": "native/tests/test_world.cpp",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e855d2baf91812b77bcfe0ef6066f523b418a75"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1369bfd8f5d2469669405a321862c57e333c2b9f"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1094c5bded06a9eef8b4c77c918f817532bf8ce1"
+          }
+        },
+        {
+          "path": "tools/ci/test_worldgen_build_inventory.py",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "eda80d8184c5cba40816d90249ef7709fffb022e"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b87a157ef20b2d3d612d6f90cb0875fa5ed15053"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "742af1277540e535baa4d9ed5b031772a96d2f00"
+          }
+        },
+        {
+          "path": "tools/material_catalogue/compatibility.py",
+          "classification": "manual-review",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1c24cfabeddbe15d61f5d80b1836f1b826dbc8da"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6b46bf1b7df833bfe259a807c4a7fbb29f000603"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "987bd7a82ede3a2a85850eee8620a8c482b7486a"
+          }
+        }
+      ]
+    },
+    {
+      "a": "material",
+      "b": "session",
+      "shared": 6,
+      "divergent": 6,
+      "paths": [
+        {
+          "path": "docs/README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "03e2d0e03c4d213c16a6bde0445d30dcc7e67a10"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "edb95fc015799cf9ca831333e32c28c034741b6f"
+          }
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ae65857a9079ea38afc402b02eb9ad944d38fa09"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5ed3e3889525117802669c7ebeeb41b3bdeb056"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8a1f72dfc00f97ebaf041db6f2880657e80abe51"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "14da7ff7243af87944d25d7d960a1903a2dfe416"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "82b6f04789eaf111f4735d9a3167c81a94625224"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5f292f7fcaa77af5e7a8012be425d3a7a50a9bd"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "921cbafce64a1701cbb88301098d07c7469290b1"
+          }
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab40bbd40d5e181337a592fd70845c7996898f08"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "00543a4d33b718d068049a4f098fcc7714d154f6"
+          }
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "95ef297bc7cc115b47666a9f04127f9fa83c7ce4"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3d689c85d94be57d6de1db300c19ce23934df11a"
+          }
+        }
+      ]
+    },
+    {
+      "a": "material",
+      "b": "workbench",
+      "shared": 11,
+      "divergent": 11,
+      "paths": [
+        {
+          "path": "README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5e632b5b90515dd7f9eb86896c22b05112fc9be7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9d7162b4590f55c97260e8f890fc3a4207b6493f"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cc254bc4f69fd33f5f6bb9ef7a54a966d0cc9f69"
+          }
+        },
+        {
+          "path": "docs/README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "03e2d0e03c4d213c16a6bde0445d30dcc7e67a10"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5e9e2c818a896271a2d93fe3da3bd37abbf0aaff"
+          }
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ae65857a9079ea38afc402b02eb9ad944d38fa09"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d0fd603f8e04c564128f1a0f3aad8be2096c6c2c"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8a1f72dfc00f97ebaf041db6f2880657e80abe51"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "488db5d55e1dc02e774eab95bc4759df7ce1f251"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "82b6f04789eaf111f4735d9a3167c81a94625224"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5f292f7fcaa77af5e7a8012be425d3a7a50a9bd"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "16d4c98b2404277408bbac61399a7278cf89715a"
+          }
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab40bbd40d5e181337a592fd70845c7996898f08"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8614ec2cfa30909dc991c443d6aedf4ab3bd12f9"
+          }
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "08570462a1486b40bd8c1053e5cce1790880c71e"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b274659abea984908c585c0859674e6a0b80fe47"
+          }
+        },
+        {
+          "path": "godot/scripts/material_lab_panel.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3902b2e01f4ff330755397b1db91a690ab654316"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "92f69ccb2b20e8529c1b48dee36c8100a6e1a08c"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bd70afdd6a7b589394fbb0418bb920867326705a"
+          }
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "95ef297bc7cc115b47666a9f04127f9fa83c7ce4"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "90991cb17d4c60cfd92b4af4241edce9a691d1d8"
+          }
+        },
+        {
+          "path": "godot/scripts/workbench_setup.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fc71f383b283bd228315d181832d533b821488b2"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "893f28ed0a2a7b4e08ea0854bb56ebe5657469de"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c6bdad160bf714db5446e654283a1c13198da063"
+          }
+        },
+        {
+          "path": "godot/tests/test_art_collaboration_authority.gd",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c700c1f51a295f9bad362bfda39c57f93691164c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b174b0260354c7e73e4872d01bfabf7c0f59a554"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a86f309fd4783adabe3ccdafaf000d3dca714631"
+          }
+        }
+      ]
+    },
+    {
+      "a": "mechanical",
+      "b": "native",
+      "shared": 25,
+      "divergent": 24,
+      "paths": [
+        {
+          "path": ".github/workflows/gdextension.yml",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b8549108d32b5ef99685afc6d37b554cf4851a09"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "579e1fac0b3f63903fa283258a784285d7f7e8c0"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "767e9cbc5d0ebd7a848dcc48362dcb7dda031cdf"
+          }
+        },
+        {
+          "path": "Makefile",
+          "classification": "manual-review",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b41f560cd4727ccd8980f214c4291a7162081a25"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23704f1e1874009edb52c7fcfddb4bb9efc79068"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0ffa274922066bd79c925ba5c58d2d3a8acb8e59"
+          }
+        },
+        {
+          "path": "build_windows_msvc.bat",
+          "classification": "manual-review",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c9f521f001296ccd780ec9ac27db57e88c58959a"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0f28d3dabdececc3a502a8637151cd2c0b44bc92"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e27ae973f5717d16e4a11f4a7411dc529f9ead0c"
+          }
+        },
+        {
+          "path": "docs/README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "66833a25c8aee04f1a366128febbbdf21c6550f8"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "94ebc5b0ac019ea298b3f220ddcc8b1d49bebe82"
+          }
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8a5a7fc302e91f558bf91b4074e290be85f17724"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "81ba5d081d4f3b61b6e6dd5eea90893b02daf568"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c1f425c84dc9c030d863e505e848375559b1b5d0"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fca6f0ffd7e946310b9116d7df69a15c0065caea"
+          }
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3aaa30dacea6161d926d8546a85052d46ae4089e"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "76bc4121045123277e7340f651c8d3602fd52eeb"
+          }
+        },
+        {
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "classification": "runtime",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e376af0d92d0b726d349b94775c0dcc9f7d2f153"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e1ef01b3a3e456d020f1b80bb4f018b4d4ab0c7c"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "feecc0213626c13968d42e62393b3dfe58558dd9"
+          }
+        },
+        {
+          "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "classification": "runtime",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b0de366051c7b8f9cc1f4ed440b0deab1af21dae"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6a57d347cf109039b4c4b14255740d07ef9b582d"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "da8a3257f8b9b907bc294fee379cbc7cb9526139"
+          }
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.json",
+          "classification": "runtime",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "53ebb255da009055e507cbd886a9320d7e4a0f03"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "42f82bffe145030a4c6ee845eea2b0c6137db456"
+          }
+        },
+        {
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "classification": "runtime",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d826897c9067d8ae5e38477af73715b2e06cab56"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab4ae32988ad139ab145d1b25e62b388840d0835"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "49031528575f9a88e3b27e4ec63322aebc45de1a"
+          }
+        },
+        {
+          "path": "godot/native_extension/cyber_demo_bridge.hpp",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f52e5eecebe33f3682e9fa34d9d09704d048d541"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fe851d388841e1b382fce11838107007ae90f16f"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cdb20621284ada0959936a0a007a5b5d3738c31f"
+          }
+        },
+        {
+          "path": "godot/native_extension/cyber_native_cell_world.cpp",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f186c95fc353addd2068cca28f5c101859c329cc"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "963d5232f8014c314ff14241fd901b4c1a06e589"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "30574748ee1acc3ab7c54abaaace353e82aeeb1d"
+          }
+        },
+        {
+          "path": "godot/native_extension/cyber_native_cell_world.hpp",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4a6c1c742a31ea1938f2829a17fb9e61ad1e0e2a"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "72676706ea835ac7cd5c1fb246bae047b60e82ce"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e35980257fadff2df415e1ec76dfe9f297210816"
+          }
+        },
+        {
+          "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a83ba70c9e3402a09a66e5c617f5549f9d95753d"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9ac8de565dbe35c4fa93d8ad7e97ef72733c7ff2"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "769f760a7d5e65632c844fbc76d14aeca5008b42"
+          }
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bac01868fd80e19fbe2ef8596128d5c2140b072e"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "687faa95b79fed5791aa15f1efcccf9ca573831c"
+          }
+        },
+        {
+          "path": "godot/scripts/prepared_physical_session.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "305ad5ed2d8a43cf8696cb73bf30aef82dd97b17"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5c7192b6586bfad5882fe84b2267e2fc4a402b1b"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "221b27c996a88de3e2fe26952ec59b1e67ed63aa"
+          }
+        },
+        {
+          "path": "godot/scripts/simulation_worker.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8d9d647375dda50095e930566593b5bde34ceeb1"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c9e02d6fc612ea94abbdd4653d772351b2b06762"
+          }
+        },
+        {
+          "path": "godot/tests/fixtures/wb800_native_only_runtime_provenance.json",
+          "classification": "duplicate-identical",
+          "baseline": null,
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d826897c9067d8ae5e38477af73715b2e06cab56"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d826897c9067d8ae5e38477af73715b2e06cab56"
+          }
+        },
+        {
+          "path": "godot/tests/test_liquid_host_evidence.gd",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a3878c096ebfa8a56387ba129747a04f42df6dfe"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1dcd7c000f073a6a6e7a8fecd607d2a735ab39d6"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3e85099f2782294906d222075789dabcfd85f38d"
+          }
+        },
+        {
+          "path": "native/include/cybersand/world.hpp",
+          "classification": "semantic/performance",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "675ddf61648466340595effa620d9ae25dd23c21"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "08cf9b42074dd5d7ec5efe8155f1e5813f94a691"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "531a497ef7d00f6b28c3fd5f7ae4df9d3b7fa1de"
+          }
+        },
+        {
+          "path": "native/src/world.cpp",
+          "classification": "semantic/performance",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bfb31bea0bc5262a8e77ccbcddd4d2fd3a91047c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b5cd503654123ea384cb2af3d854dde75e1c0cae"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "763b097b6020948b20d174ed48fb7cdbe5d5c81b"
+          }
+        },
+        {
+          "path": "native/src/world_quantity.inc",
+          "classification": "semantic/performance",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "60125b4b2f987755dd1e81bade2c66761a700c84"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0a19a54a6efb86f6cbadfb722f747f30e99fbfc9"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2daec56a88b4fe815d4518f74391657ab1436517"
+          }
+        },
+        {
+          "path": "native/tests/test_pressure_setup_capacity.cpp",
+          "classification": "qualification",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5b16ac04b2a67d37a61f51f8faff5b6e82b462b5"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02dbed63ae6527ed69fe517e8bef2d3cfeecd9a5"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23a4323c8d4583b142951d96fab8a2976993a3a1"
+          }
+        },
+        {
+          "path": "tools/material_catalogue/compatibility.py",
+          "classification": "manual-review",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1c24cfabeddbe15d61f5d80b1836f1b826dbc8da"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f1a66b2dfe2ee203437ccf79c20948d551389740"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "987bd7a82ede3a2a85850eee8620a8c482b7486a"
+          }
+        }
+      ]
+    },
+    {
+      "a": "mechanical",
+      "b": "session",
+      "shared": 5,
+      "divergent": 5,
+      "paths": [
+        {
+          "path": "docs/README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "66833a25c8aee04f1a366128febbbdf21c6550f8"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "edb95fc015799cf9ca831333e32c28c034741b6f"
+          }
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8a5a7fc302e91f558bf91b4074e290be85f17724"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5ed3e3889525117802669c7ebeeb41b3bdeb056"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c1f425c84dc9c030d863e505e848375559b1b5d0"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "14da7ff7243af87944d25d7d960a1903a2dfe416"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "82b6f04789eaf111f4735d9a3167c81a94625224"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "11725f251644e4bb116342f98742b14bd4cccc2c"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "921cbafce64a1701cbb88301098d07c7469290b1"
+          }
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3aaa30dacea6161d926d8546a85052d46ae4089e"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "00543a4d33b718d068049a4f098fcc7714d154f6"
+          }
+        }
+      ]
+    },
+    {
+      "a": "mechanical",
+      "b": "workbench",
+      "shared": 8,
+      "divergent": 8,
+      "paths": [
+        {
+          "path": "docs/README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "66833a25c8aee04f1a366128febbbdf21c6550f8"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5e9e2c818a896271a2d93fe3da3bd37abbf0aaff"
+          }
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8a5a7fc302e91f558bf91b4074e290be85f17724"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d0fd603f8e04c564128f1a0f3aad8be2096c6c2c"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c1f425c84dc9c030d863e505e848375559b1b5d0"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "488db5d55e1dc02e774eab95bc4759df7ce1f251"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "82b6f04789eaf111f4735d9a3167c81a94625224"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "11725f251644e4bb116342f98742b14bd4cccc2c"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "16d4c98b2404277408bbac61399a7278cf89715a"
+          }
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3aaa30dacea6161d926d8546a85052d46ae4089e"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8614ec2cfa30909dc991c443d6aedf4ab3bd12f9"
+          }
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bac01868fd80e19fbe2ef8596128d5c2140b072e"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b274659abea984908c585c0859674e6a0b80fe47"
+          }
+        },
+        {
+          "path": "godot/scripts/simulation_worker.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8d9d647375dda50095e930566593b5bde34ceeb1"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fc52e0c2f682defa1c31fd078ff6387d95be43da"
+          }
+        },
+        {
+          "path": "godot/tests/test_workbench_response_retirement.gd",
+          "classification": "qualification",
+          "baseline": null,
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "00cb54f3698f2fc90c1a5918675ce771fe34d2d6"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "80df5792fc82457ed9156bbbe3d1440015f15fbe"
+          }
+        }
+      ]
+    },
+    {
+      "a": "native",
+      "b": "session",
+      "shared": 5,
+      "divergent": 5,
+      "paths": [
+        {
+          "path": "docs/README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "94ebc5b0ac019ea298b3f220ddcc8b1d49bebe82"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "edb95fc015799cf9ca831333e32c28c034741b6f"
+          }
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "81ba5d081d4f3b61b6e6dd5eea90893b02daf568"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5ed3e3889525117802669c7ebeeb41b3bdeb056"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fca6f0ffd7e946310b9116d7df69a15c0065caea"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "14da7ff7243af87944d25d7d960a1903a2dfe416"
+          }
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "76bc4121045123277e7340f651c8d3602fd52eeb"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "00543a4d33b718d068049a4f098fcc7714d154f6"
+          }
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6953434c545336cc5fc0a9b16cfd48012f7f204c"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3d689c85d94be57d6de1db300c19ce23934df11a"
+          }
+        }
+      ]
+    },
+    {
+      "a": "native",
+      "b": "workbench",
+      "shared": 8,
+      "divergent": 8,
+      "paths": [
+        {
+          "path": "docs/README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "94ebc5b0ac019ea298b3f220ddcc8b1d49bebe82"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5e9e2c818a896271a2d93fe3da3bd37abbf0aaff"
+          }
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "81ba5d081d4f3b61b6e6dd5eea90893b02daf568"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d0fd603f8e04c564128f1a0f3aad8be2096c6c2c"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fca6f0ffd7e946310b9116d7df69a15c0065caea"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "488db5d55e1dc02e774eab95bc4759df7ce1f251"
+          }
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "76bc4121045123277e7340f651c8d3602fd52eeb"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8614ec2cfa30909dc991c443d6aedf4ab3bd12f9"
+          }
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "687faa95b79fed5791aa15f1efcccf9ca573831c"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b274659abea984908c585c0859674e6a0b80fe47"
+          }
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6953434c545336cc5fc0a9b16cfd48012f7f204c"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "90991cb17d4c60cfd92b4af4241edce9a691d1d8"
+          }
+        },
+        {
+          "path": "godot/scripts/simulation_worker.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c9e02d6fc612ea94abbdd4653d772351b2b06762"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fc52e0c2f682defa1c31fd078ff6387d95be43da"
+          }
+        },
+        {
+          "path": "godot/scripts/workbench_setup.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fc71f383b283bd228315d181832d533b821488b2"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "00f4c4b875d93d86e5dbb4e3ccf23b3d5f944c15"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c6bdad160bf714db5446e654283a1c13198da063"
+          }
+        }
+      ]
+    },
+    {
+      "a": "session",
+      "b": "workbench",
+      "shared": 8,
+      "divergent": 8,
+      "paths": [
+        {
+          "path": "docs/README.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "edb95fc015799cf9ca831333e32c28c034741b6f"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5e9e2c818a896271a2d93fe3da3bd37abbf0aaff"
+          }
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5ed3e3889525117802669c7ebeeb41b3bdeb056"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d0fd603f8e04c564128f1a0f3aad8be2096c6c2c"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "14da7ff7243af87944d25d7d960a1903a2dfe416"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "488db5d55e1dc02e774eab95bc4759df7ce1f251"
+          }
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "82b6f04789eaf111f4735d9a3167c81a94625224"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "921cbafce64a1701cbb88301098d07c7469290b1"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "16d4c98b2404277408bbac61399a7278cf89715a"
+          }
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "classification": "documentation",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "00543a4d33b718d068049a4f098fcc7714d154f6"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8614ec2cfa30909dc991c443d6aedf4ab3bd12f9"
+          }
+        },
+        {
+          "path": "godot/scripts/feature_navigation.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1f0125e8ed8bf1a117b80cab3bf5e8e417dc685c"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "99798f29156a2f63aee9dfafa2706b07aa15786f"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "58fcb1af1640e03697bb5e5c9cda809c04b3b208"
+          }
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3d689c85d94be57d6de1db300c19ce23934df11a"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "90991cb17d4c60cfd92b4af4241edce9a691d1d8"
+          }
+        },
+        {
+          "path": "godot/scripts/workbench_engine_lab.gd",
+          "classification": "architecture/persistence",
+          "baseline": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2650b54f2d28a0606c92293cb588762cd1d74387"
+          },
+          "a_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bd3e82fb447d88dad6d17d8b774f8c0e84402ad8"
+          },
+          "b_entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "74adc447f7dc1444ab15b95f7bd411e52d246b5a"
+          }
+        }
+      ]
+    }
+  ],
+  "first_union": {
+    "a": "ci",
+    "b": "workbench",
+    "shared_paths": 0,
+    "tree": "ed5515242a5a1c880b0c7c784c66c0c36990f7eb",
+    "readback_mismatches": 0
+  },
+  "native_ci_reconciliation": {
+    "path": "tools/ci/godot_attempt_custody.py",
+    "base": "01d34047385064530a0d8b7655c3c9f2d2d316df",
+    "native": "e8be27b7e3ebf6a4178328142609da76c5a71a87",
+    "ci": "5542e7597f6666bb5c47ccccb2077b6263096753",
+    "finding": "Native introduces exact reusable workflow prefix, CI introduces classified failure/incomplete receipts and retries. Preserve both; no source patch selected without execution. Workflow branch lists and workflow_call, bounded dependency scheduling, and independent explicit downloader all need combined original tests."
+  }
+}

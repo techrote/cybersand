@@ -1,0 +1,320 @@
+{
+  "schema": "workbench-production-002-command-inventory-v1",
+  "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+  "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+  "scope": "Complete source-derived final labels and identifiers; generated pan identifiers retain the literal GDScript expression. This extraction does not execute the engine. Existing source-bound graphical receipts establish the actual 54-command count.",
+  "source_blobs": {
+    "godot/scripts/workbench_actions.gd": "25b561e254516c1881cf654891770fa988de4bd3",
+    "godot/scripts/workbench_camera_navigation.gd": "60cf0a2bde73f2d692dd287cd057950fe0e0a63c",
+    "godot/scripts/workbench_workspace_layout.gd": "3004acc154688a76b84de802e2cfd677230e4c09",
+    "godot/scripts/workbench_workspace_preferences.gd": "d3695eee575d898eba1a1caa1d3dd3625c388c99"
+  },
+  "unique_commands": 54,
+  "group_counts": {
+    "Camera": 22,
+    "Simulation": 2,
+    "Authored World": 2,
+    "Existing tools and Stop": 10,
+    "Workspace": 10,
+    "Paint": 8
+  },
+  "registration_notes": [
+    "workspace.controls is registered twice; mount registers workspace actions after core actions, replacing the same dictionary entry. Its final label is recorded once.",
+    "Button registrations require the existing corresponding control. Original source-bound graphical qualification records all 54 final entries.",
+    "The five NetGraph donor commands are excluded. A Diagnostics presentation preset does not install their implementation.",
+    "Availability is rechecked by existing tool, World, modal and gesture owners. A listed command does not grant construction or external-disclosure permission."
+  ],
+  "entries": [
+    {
+      "group": "Camera",
+      "id": "camera.fit_world",
+      "label": "Fit World",
+      "shortcut": "Home"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.fit_selection",
+      "label": "Fit Selection",
+      "shortcut": "Shift+Home"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.previous",
+      "label": "Previous camera view",
+      "shortcut": "Alt+Left"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.focus",
+      "label": "Focus inspected actor"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.free",
+      "label": "Free camera"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.follow",
+      "label": "Follow selected actor"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.zoom_discrete",
+      "label": "Navigation: discrete zoom"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.zoom_fine",
+      "label": "Navigation: fine zoom"
+    },
+    {
+      "group": "Camera",
+      "id_expression": "\"camera.pan_\" + str(sensitivity)",
+      "sensitivity": 0.5,
+      "label": "Navigation: pan sensitivity 0.5×"
+    },
+    {
+      "group": "Camera",
+      "id_expression": "\"camera.pan_\" + str(sensitivity)",
+      "sensitivity": 1,
+      "label": "Navigation: pan sensitivity 1.0×"
+    },
+    {
+      "group": "Camera",
+      "id_expression": "\"camera.pan_\" + str(sensitivity)",
+      "sensitivity": 1.5,
+      "label": "Navigation: pan sensitivity 1.5×"
+    },
+    {
+      "group": "Camera",
+      "id_expression": "\"camera.pan_\" + str(sensitivity)",
+      "sensitivity": 2,
+      "label": "Navigation: pan sensitivity 2.0×"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.save_1",
+      "label": "Store camera bookmark 1",
+      "shortcut": "Ctrl+Alt+1"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.recall_1",
+      "label": "Recall camera bookmark 1",
+      "shortcut": "Alt+1"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.save_2",
+      "label": "Store camera bookmark 2",
+      "shortcut": "Ctrl+Alt+2"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.recall_2",
+      "label": "Recall camera bookmark 2",
+      "shortcut": "Alt+2"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.save_3",
+      "label": "Store camera bookmark 3",
+      "shortcut": "Ctrl+Alt+3"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.recall_3",
+      "label": "Recall camera bookmark 3",
+      "shortcut": "Alt+3"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.save_4",
+      "label": "Store camera bookmark 4",
+      "shortcut": "Ctrl+Alt+4"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.recall_4",
+      "label": "Recall camera bookmark 4",
+      "shortcut": "Alt+4"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.save_5",
+      "label": "Store camera bookmark 5",
+      "shortcut": "Ctrl+Alt+5"
+    },
+    {
+      "group": "Camera",
+      "id": "camera.recall_5",
+      "label": "Recall camera bookmark 5",
+      "shortcut": "Alt+5"
+    },
+    {
+      "group": "Simulation",
+      "id": "simulation.pause",
+      "label": "Play / Pause [P]",
+      "shortcut": "P"
+    },
+    {
+      "group": "Simulation",
+      "id": "simulation.step",
+      "label": "Step [.]",
+      "shortcut": "."
+    },
+    {
+      "group": "Authored World",
+      "id": "world.save",
+      "label": "Save start [Ctrl+S]",
+      "shortcut": "Ctrl+S"
+    },
+    {
+      "group": "Authored World",
+      "id": "world.load",
+      "label": "Load start"
+    },
+    {
+      "group": "Existing tools and Stop",
+      "id": "tools.art",
+      "label": "Art batches"
+    },
+    {
+      "group": "Existing tools and Stop",
+      "id": "tools.architecture",
+      "label": "Architecture…"
+    },
+    {
+      "group": "Existing tools and Stop",
+      "id": "tools.materials",
+      "label": "Materials Lab…"
+    },
+    {
+      "group": "Existing tools and Stop",
+      "id": "tools.strata",
+      "label": "Strata Theatre…"
+    },
+    {
+      "group": "Existing tools and Stop",
+      "id": "tools.water",
+      "label": "Water Lab…"
+    },
+    {
+      "group": "Existing tools and Stop",
+      "id": "tools.engine",
+      "label": "Engine Lab…"
+    },
+    {
+      "group": "Existing tools and Stop",
+      "id": "tools.batch",
+      "label": "Batch Lab…"
+    },
+    {
+      "group": "Existing tools and Stop",
+      "id": "tools.actors",
+      "label": "Configuration…"
+    },
+    {
+      "group": "Existing tools and Stop",
+      "id": "tools.generator",
+      "label": "New from generator…"
+    },
+    {
+      "group": "Existing tools and Stop",
+      "id": "tools.stop",
+      "label": "Stop / Cancel"
+    },
+    {
+      "group": "Workspace",
+      "id": "workspace.classic",
+      "label": "Workspace · Classic"
+    },
+    {
+      "group": "Workspace",
+      "id": "workspace.creative",
+      "label": "Workspace · Creative"
+    },
+    {
+      "group": "Workspace",
+      "id": "workspace.engineering",
+      "label": "Workspace · Engineering"
+    },
+    {
+      "group": "Workspace",
+      "id": "workspace.architecture",
+      "label": "Workspace · Architecture"
+    },
+    {
+      "group": "Workspace",
+      "id": "workspace.play",
+      "label": "Workspace · Play"
+    },
+    {
+      "group": "Workspace",
+      "id": "workspace.diagnostics",
+      "label": "Workspace · Diagnostics"
+    },
+    {
+      "group": "Workspace",
+      "id": "workspace.controls",
+      "label": "Show / hide control shelf",
+      "shortcut": "Ctrl+F1"
+    },
+    {
+      "group": "Workspace",
+      "id": "workspace.save",
+      "label": "Save interface preferences"
+    },
+    {
+      "group": "Workspace",
+      "id": "workspace.defaults",
+      "label": "Restore default interface"
+    },
+    {
+      "group": "Workspace",
+      "id": "workspace.blueprint",
+      "label": "Toggle blueprint guides"
+    },
+    {
+      "group": "Paint",
+      "id": "paint.brush",
+      "label": "Paint tool: Brush"
+    },
+    {
+      "group": "Paint",
+      "id": "paint.eraser",
+      "label": "Paint tool: Eraser"
+    },
+    {
+      "group": "Paint",
+      "id": "paint.line",
+      "label": "Paint tool: Line"
+    },
+    {
+      "group": "Paint",
+      "id": "paint.rectangle",
+      "label": "Paint tool: Rectangle"
+    },
+    {
+      "group": "Paint",
+      "id": "paint.outline",
+      "label": "Paint tool: Outline"
+    },
+    {
+      "group": "Paint",
+      "id": "paint.select",
+      "label": "Paint tool: Select"
+    },
+    {
+      "group": "Paint",
+      "id": "paint.fill",
+      "label": "Paint tool: Fill"
+    },
+    {
+      "group": "Paint",
+      "id": "paint.paste",
+      "label": "Paint tool: Paste"
+    }
+  ]
+}

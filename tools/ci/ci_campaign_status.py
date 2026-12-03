@@ -19,6 +19,7 @@ import subprocess
 from typing import Any
 
 from ci_run_metrics import elapsed, flatten_pages, stamp
+from ci_json import MAX_JSON_BYTES, loads_json, read_json_pinned
 
 SNAPSHOT_SCHEMA = "cybersand-ci-status-snapshot-v1"
 LEDGER_SCHEMA = "cybersand-ci-campaign-ledger-v1"
@@ -28,32 +29,10 @@ CONCLUSIONS = {"success", "failure", "cancelled", "timed_out", "action_required"
                "neutral", "skipped", "stale", "startup_failure"}
 REPOSITORY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*\Z")
 SHA = re.compile(r"[a-f0-9]{40}\Z")
-MAX_JSON_BYTES = 32 * 1024 * 1024
 
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-
-
-def unique_object(pairs):
-    value = {}
-    for key, item in pairs:
-        if key in value:
-            raise ValueError(f"duplicate JSON key: {key}")
-        value[key] = item
-    return value
-
-
-def read_json_pinned(path: Path) -> tuple[Any, str]:
-    # Hash the same captured bytes that are parsed. Reopening the path after
-    # summarizing could attribute a concurrently replaced input to this report.
-    with path.open("rb") as stream:
-        raw = stream.read(MAX_JSON_BYTES + 1)
-    if len(raw) > MAX_JSON_BYTES:
-        raise ValueError("JSON input exceeds 32 MiB bound")
-    value = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_object,
-                       parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite JSON")))
-    return value, hashlib.sha256(raw).hexdigest()
 
 
 def read_json(path: Path) -> Any:
@@ -336,7 +315,7 @@ def gh_get(endpoint: str) -> dict:
         raise RuntimeError(f"read-only GitHub query failed (exit {result.returncode}); authenticate gh separately")
     if len(result.stdout) > MAX_JSON_BYTES:
         raise ValueError("GitHub response exceeds bound")
-    return json.loads(result.stdout, object_pairs_hook=unique_object)
+    return loads_json(result.stdout)
 
 
 def collect(repository: str, *, max_runs: int = 20, max_pages: int = 2,

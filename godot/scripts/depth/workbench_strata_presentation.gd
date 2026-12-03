@@ -518,7 +518,15 @@ func _plane(id: String) -> Dictionary:
 	return {}
 
 func _transparent_empty_lut() -> ImageTexture:
-	var image: Image = Appearance.create_texture().get_image()
+	return transparent_empty_lut()
+
+
+static func transparent_empty_lut(source: Texture2D = null) -> ImageTexture:
+	# Shared presentation seam for optional rear scenery and the Workbench's
+	# blueprint preference. Preserve every non-Empty texel in a supplied palette.
+	var image: Image = (source if source != null else Appearance.create_texture()).get_image()
+	if image == null or image.is_empty() or image.get_width() != Appearance.ATLAS_WIDTH \
+			or image.get_height() != Appearance.ATLAS_HEIGHT: return null
 	for x: int in range(Appearance.ATLAS_WIDTH):
 		var colour: Color = image.get_pixel(x, 0)
 		colour.a = 0.0

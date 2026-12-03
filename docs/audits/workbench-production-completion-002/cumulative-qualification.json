@@ -1,0 +1,734 @@
+{
+  "schema": "workbench-production-002-cumulative-qualification-ledger-v1",
+  "disposition": "READY FOR OWNER REVIEW; ACCEPTABLE FOR PHYSICAL OWNER EVALUATION",
+  "successor_source": {
+    "commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "run": 47023753750,
+    "attempt": 1,
+    "all_three_original_jobs": "passed",
+    "independent_original_archive_replay": "passed"
+  },
+  "linux_source": {
+    "status": "passed",
+    "run": 47023753750,
+    "attempt": 1,
+    "job": 143971535996,
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "original_populations": "passed; original A, B and C reports/logs independently replayed",
+    "additive_retirement_checks": 117,
+    "additive_retirement_failures": 0,
+    "natural_completion": true,
+    "artifact": {
+      "id": 15681498307,
+      "bytes": 29504962,
+      "sha256": "1d03414fa44f676417abab27604e347db3a30e549856a143e2fb1f9bb96d917c"
+    },
+    "creative_gallery_receipt": "evidence/q5-linux-creative-gallery-replay.json"
+  },
+  "windows_source": {
+    "status": "passed",
+    "run": 47023753750,
+    "attempt": 1,
+    "job": 143971536376,
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "original_populations": "All original A+B+C passed",
+    "additive_retirement_checks": 117,
+    "additive_retirement_failures": 0,
+    "actual_gallery_frames": 10,
+    "artifact": {
+      "id": 15683107060,
+      "bytes": 37024422,
+      "sha256": "5e7afcfc5b84c94f395bb839328d03f70c28c777bfcec0a964db5d2c21bd6204"
+    },
+    "independent_creative_replay": "passed before executor interruption",
+    "additional_independent_ab_replay": "passed in47035840630 through unchanged original readers"
+  },
+  "independent_windows": {
+    "status": "passed",
+    "run": 47023753750,
+    "attempt": 1,
+    "job": 143992634486,
+    "actual_producer_artifact": 15682949186,
+    "archive_verification": "passed",
+    "shipped_cmd_step": "passed",
+    "full_original_populations": "all four original A+B+C lanes passed",
+    "additive_retirement_checks": 117,
+    "additive_retirement_failures": 0,
+    "actual_gallery_frames": 10,
+    "original_receipt_and_frame_recheck": "passed in original installed job",
+    "artifact": {
+      "id": 15685756288,
+      "bytes": 37032685,
+      "sha256": "c5c2e8acac2a1f81cc3c46afc9e9040d1b860f95377f4c65dab071b263fbae4b"
+    },
+    "additional_independent_archive_replay": "passed in47035840630 through unchanged original readers",
+    "creative_original_log_readback": {
+      "headless": {
+        "cases": 32,
+        "checks": 4505,
+        "artifact_count": 319,
+        "summary_sha256": "03ac632f6fd4bae9041b34aac26afd8a092ee3fbdf26604f7cc60843139ad7aa"
+      },
+      "displayed": {
+        "cases": 11,
+        "checks": 1834,
+        "artifact_count": 57,
+        "summary_sha256": "f5d2dda6d44900fc649cfdd73591f779d6a564ef26b6f06d3f676c307a2bb116"
+      },
+      "scope": "Original installed job emitted unchanged-reader results; the later independent artifact audit separately downloads and replays original bytes."
+    },
+    "additive_original_process": {
+      "seconds": 3.984,
+      "exit_code": 0,
+      "timed_out": false,
+      "cleanup_confirmed": true,
+      "log_sha256": "9c6edaa0e237716b48ef06d2ef278d66b79b1383383d2eb7d6c75edb08a68945"
+    }
+  },
+  "physical_owner_acceptance": {
+    "status": "pending",
+    "target": "Windows 11; Ryzen 5 5600X; TITAN RTX; 1920x1080; Compatibility"
+  },
+  "netgraph": {
+    "included": false,
+    "disposition": "HOLD — PERFORMANCE QUALIFICATION",
+    "evidence": "netgraph-measurements.json",
+    "matched_successor": "netgraph-windows-successor-qualification.json",
+    "continuous": "netgraph-continuous-qualification.json",
+    "continuous_run": 47015075067,
+    "continuous_seconds": 1200.195157,
+    "continuous_status": "completed and unchanged original reader independently replayed",
+    "matched_admission": "HOLD — PERFORMANCE QUALIFICATION",
+    "final_numerical_table": "netgraph-windows-results-table.json"
+  },
+  "historical_results": {
+    "persistence_871": {
+      "run": 46977152361,
+      "status": "passed Linux and Windows"
+    },
+    "ergonomics_873": {
+      "run": 46973997921,
+      "status": "all three jobs passed"
+    },
+    "creative_872": {
+      "run": 46972219577,
+      "status": "source platforms passed; extracted displayed drift witness failed"
+    },
+    "persistence_874": {
+      "run": 46975307055,
+      "status": "Linux passed; Windows concurrent replacement failed"
+    },
+    "ergonomics_874": {
+      "run": 46975307060,
+      "status": "passed"
+    },
+    "creative_874": {
+      "run": 46975307140,
+      "status": "all three jobs passed"
+    }
+  },
+  "note": "Exact Q5 source, installed execution and separate actual-archive original-reader replay passed. Prior unsuccessful source, fixture, packaging and audit-preparation attempts remain explicit. Owner approval and physical acceptance are separate.",
+  "recorded_at": "2026-12-03 04:34:12 UTC",
+  "selected_source": {
+    "commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "run": 47023753750,
+    "attempt": 1
+  },
+  "mission_campaigns": [
+    {
+      "label": "Q1",
+      "source": "f71163f2bc88f0ecdf6f82010048ceda9eb57688",
+      "tree": "35b604def8bc1bf4c5e6276c4d2660ff04e22162",
+      "run": 47001736132,
+      "attempt": 1,
+      "status": "setup failed before Godot populations",
+      "reason": "Linux companion documentation missing; Windows canonical temporary-path alias comparison. No archive."
+    },
+    {
+      "label": "Q2",
+      "source": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+      "tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def",
+      "run": 47002546392,
+      "attempt": 1,
+      "linux_original_populations": "passed",
+      "windows_original_populations": "passed",
+      "packaging": "failed strict source-clean check after raw LFS copy",
+      "independent_extraction": "skipped; no archive",
+      "artifacts": [
+        15671797401,
+        15674061507
+      ]
+    },
+    {
+      "label": "Q3",
+      "source": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+      "tree": "6770e483bc8b65ff565d7bf6ebbcc07c30fafed6",
+      "run": 47010605505,
+      "attempt": 1,
+      "linux_original_populations": "passed",
+      "windows_original_populations": "passed",
+      "packaging": "failed same strict source-clean check after raw LFS copy",
+      "independent_extraction": "skipped; no archive",
+      "artifacts": [
+        15675982722,
+        15677322188
+      ]
+    },
+    {
+      "label": "Q4",
+      "source": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+      "tree": "2a372a9a9b4158b177fca0349c5b7dec8c51ac7e",
+      "run": 47021301269,
+      "attempt": 1,
+      "linux_original_populations": "passed",
+      "linux_additive": "failed initial fixture:102 checks,18 failures,natural exit1,engine leaks",
+      "windows_original_populations": "passed; original A/B/C independently replayed",
+      "artifacts": [
+        15680831665,
+        15682890256
+      ],
+      "windows_additive": "102 checks,18 failures,natural exit1,no timeout,eight engine leak diagnostics",
+      "independent_extraction": "skipped; no archive",
+      "windows_receipt": "evidence/q4-windows-creative-replay.json"
+    },
+    {
+      "label": "Q5",
+      "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+      "run": 47023753750,
+      "attempt": 1,
+      "status": "all three original jobs passed",
+      "linux_original_populations": "passed",
+      "linux_additive": "117 checks, zero failures; natural completion, strict engine-log cleanup passed",
+      "linux_gallery": "ten actual frames exported and independently replayed",
+      "artifacts": [
+        15681498307,
+        15683107060,
+        15682949186,
+        15685756288
+      ],
+      "windows_original_populations": "passed",
+      "windows_additive": "117 checks,zero failures,clean natural completion",
+      "packaging": "passed",
+      "independent_extraction": "passed"
+    }
+  ],
+  "registered_population": {
+    "persistence": {
+      "linux": {
+        "authored_rows": 13,
+        "helper_assertions": 162,
+        "profile_rows": 16,
+        "ordinary_regressions": 9,
+        "accepted_main_negative_control": true
+      },
+      "windows": {
+        "authored_rows": 10,
+        "helper_assertions": 153,
+        "profile_rows": 12,
+        "ordinary_regressions": 9
+      }
+    },
+    "ergonomics": {
+      "cases": 21,
+      "command_checks": 141,
+      "cumulative_windows_source_and_installed_executed_assertions": 4059
+    },
+    "creative_headless": {
+      "cases": 32,
+      "cumulative_checks_after_feedback_correction": 4505
+    },
+    "creative_displayed": {
+      "cases": 11,
+      "checks": 1834
+    },
+    "additive_retirement": {
+      "checks": 117,
+      "original_intended_checks_retained": 115,
+      "added_cancellation_checks": 2,
+      "threaded_schedule_reproduction": false
+    }
+  },
+  "retirement_pair": {
+    "first_run": 47021666592,
+    "first_disposition": "failed additive fixture on both platforms; originals retained",
+    "artifacts": [
+      15680431768,
+      15679358143
+    ],
+    "corrected_fixture_blob": "80df5792fc82457ed9156bbbe3d1440015f15fbe",
+    "production_before": "3268316c8e4b971b65d6526596b5a47d53647481",
+    "production_after": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+    "local_cumulative_strict_receipt": "evidence/q5-local-cumulative-retirement.json",
+    "followup_dispatcher": "c0d2d1cfeb3929d8e9244e466e0a1f8dae901bbc",
+    "followup_run": 47024528355,
+    "followup_status": "passed Linux and Windows; original controls and artifacts independently replayed",
+    "followup_artifacts": [
+      15680873099,
+      15680893420
+    ],
+    "audit": "response-retirement-paired-qualification.json"
+  },
+  "independent_creative": {
+    "pr": 881,
+    "run": 47002580544,
+    "source": "7e9581411b35542f5e124fb74fb3cd19b7544cae",
+    "tree": "8eb78d52a7a563307c87d870b0deb87d0af6367b",
+    "all_three_jobs": "passed",
+    "receipt": "evidence/independent-creative-admission-recovered.json",
+    "physical_acceptance": false
+  },
+  "independent_ergonomics": {
+    "pr": 883,
+    "selected_source": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "selected_tree": "2bee3484bb8f1f71e76b031c2dc45cfadc865657",
+    "dispatcher": "771c2a3508ea887a4f90959accd2c60fb268a442",
+    "run": 47025680632,
+    "status": "passed; all three jobs and both original-artifact replays",
+    "original_three_job_population": "unchanged",
+    "admission": "passed",
+    "linux": "21 cases,4057 executed assertions,78 payloads,139 Commands assertions,92 actor assertions",
+    "windows": "21 cases,4060 executed assertions,78 payloads,139 Commands assertions,92 actor assertions",
+    "disposition": "READY FOR OWNER REVIEW",
+    "draft": true,
+    "merged": false,
+    "artifacts": [
+      15680319932,
+      15682871956
+    ]
+  },
+  "gallery": {
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "run": 47023753750,
+    "platform": "Linux hosted software rendering",
+    "actual_png_frames": 10,
+    "png_bytes": 1108502,
+    "html_sha256": "2c7ded63bbd3b9244e89364e55df55db37f0f8a2f90e5d16799740d93c52d985",
+    "json_sha256": "8e66d85e9707addc67b0bde5fb8ccc3e357e509323544b156d5de9bdfffa7605",
+    "exporter_rerun_byte_identical": true,
+    "specialist_directly_inspected_frames": 10,
+    "principal_directly_inspected_frames": 6,
+    "physical_owner_acceptance": false
+  },
+  "portable_evaluator": {
+    "artifact_id": 15682949186,
+    "url": "https://github.com/techrote/cybersand/actions/runs/47023753750/artifacts/15682949186",
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "outer_archive": {
+      "bytes": 99363484,
+      "sha256": "d5a0aaa678add4be3a6b6c46a9391fa3db2f5171445ae7110ef61dfd84a1eec9"
+    },
+    "inner_archive": {
+      "filename": "CyberSand-Workbench-Production-002-Windows.zip",
+      "bytes": 99362347,
+      "sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e"
+    },
+    "manifest_sha256": "c0370a1f4123e8b7eb67f4bf7ced9ecceb9b3a338b71007d1353c27177666ab8",
+    "immutable_files": 2054,
+    "independent_download_and_inventory": "passed",
+    "receipt": "evidence/q5-independent-download-receipt.json",
+    "complete_installed_qualification": "passed",
+    "physical_owner_acceptance": false,
+    "independent_original_archive_replay": "passed in47035840630"
+  },
+  "standard_documentation": {
+    "run": 47023758989,
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "status": "passed",
+    "scope": "Original standard Documentation and provenance on Q5; later audit publication receives separate input/documentation proof"
+  },
+  "documentation_custody_preflight": {
+    "run": 47031903045,
+    "job": 143998555277,
+    "dispatcher": "5f8fd12a6a4fc27c803c2f13d08ae10ce8b3b65a",
+    "selected_audit_source": "9aebaa3f51319d729e067b81ac3365d134b8ec96",
+    "selected_audit_tree": "d29a9c3d423768009bf5a0d4e2be0b90972a0b5e",
+    "status": "passed",
+    "scope": "Selected audit-only preflight: required records and JSON, original provider/docs/M11/repository checks, four retrieval scopes, whitespace/clean source, exact eight application/input trees. This is not a new application or native execution, nor a substitute for the complete standard Q5 Documentation workflow.",
+    "artifact": {
+      "id": 15684366868,
+      "bytes": 1598776,
+      "sha256": "c2fbfa1a4e1aac7a6155b070dbcffae5982816bc0ff7dbcdf041f1c3872b7125"
+    },
+    "retrieval": [
+      {
+        "file": "retrieval-challenges.json",
+        "summary": {
+          "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+          "canonical_hit_at_1": 127,
+          "canonical_hit_at_k": 163,
+          "mrr_at_k": 0.8642,
+          "questions": 165
+        }
+      },
+      {
+        "file": "retrieval-creative.json",
+        "summary": {
+          "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+          "canonical_hit_at_1": 3,
+          "canonical_hit_at_k": 6,
+          "mrr_at_k": 0.6944,
+          "questions": 6
+        }
+      },
+      {
+        "file": "retrieval-current.json",
+        "summary": {
+          "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+          "canonical_hit_at_1": 19,
+          "canonical_hit_at_k": 31,
+          "mrr_at_k": 0.7348,
+          "questions": 33
+        }
+      },
+      {
+        "file": "retrieval-workbench.json",
+        "summary": {
+          "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+          "canonical_hit_at_1": 4,
+          "canonical_hit_at_k": 4,
+          "mrr_at_k": 1,
+          "questions": 4
+        }
+      }
+    ],
+    "final_delivered_audit_gate": "See the PR handover for the subsequent source-bound gate selecting the actual delivered audit commit."
+  },
+  "installed_gallery": {
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "run": 47023753750,
+    "job": 143992634486,
+    "artifact": 15685756288,
+    "frames": 10,
+    "principal_directly_inspected_frames": 6,
+    "inspection_scope": "Actual original job-log PNG images; separate actual-archive replay authenticates bytes and original receipts.",
+    "original_manifest": {
+      "component_receipts_sha256": {
+        "creative-displayed/summary.json": "f5d2dda6d44900fc649cfdd73591f779d6a564ef26b6f06d3f676c307a2bb116",
+        "creative-headless/summary.json": "03ac632f6fd4bae9041b34aac26afd8a092ee3fbdf26604f7cc60843139ad7aa",
+        "ergonomics/qualification.json": "d1125f310f68c1c4291c2248bcd6d3dfca286c8df97fe824c6eeb3d3472e321f",
+        "persistence/qualification.json": "2c23be3b2639038b148cc5ebee3529894b7d4a5abe0e05cbe046cd160bed3221"
+      },
+      "cumulative_receipt_sha256": "1cc9f30f7b0698e17de95bb3fdec83e49d5d811bb1d0456e746937a47a3e3c4e",
+      "frame_count": 10,
+      "frames": [
+        {
+          "bytes": 112844,
+          "caption": "Ordinary material and camera controls. A still image does not certify a gesture or material edit.",
+          "file": "professional-workspace/workspace-after-normal.png",
+          "height": 900,
+          "lane": "ergonomics",
+          "mime": "image/png",
+          "sha256": "02e7220b691330d359fc42a3b38a08a6aaf00b8647167ce5f95115cba7216241",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+          "title": "Classic Workbench",
+          "width": 1440
+        },
+        {
+          "bytes": 95320,
+          "caption": "The presentation preset exposes the existing creative controls; it grants no construction permission.",
+          "file": "professional-workspace/workspace-professional-creative.png",
+          "height": 900,
+          "lane": "ergonomics",
+          "mime": "image/png",
+          "sha256": "ec4bfc0425ec63cb6c432482b7b1592938f66aa4bf162970192d934f46c56fc1",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+          "title": "Creative workspace",
+          "width": 1440
+        },
+        {
+          "bytes": 123868,
+          "caption": "The 1920-pixel-wide layout from the actual graphical fixture.",
+          "file": "professional-workspace/workspace-professional-architecture-1920.png",
+          "height": 1080,
+          "lane": "ergonomics",
+          "mime": "image/png",
+          "sha256": "95f2a81102cdf234f9cad358443e99439e9050ade63db8342e20885ddc1f38eb",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+          "title": "Architecture workspace",
+          "width": 1920
+        },
+        {
+          "bytes": 56250,
+          "caption": "The actual Ctrl+K Workbench palette. Available commands belong to the ordinary application.",
+          "file": "commands/command-palette.png",
+          "height": 440,
+          "lane": "ergonomics",
+          "mime": "image/png",
+          "sha256": "d6bd656565396cea059dd25b3b97b30b8c8283668d33aa02d2e9799cdb094214",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+          "title": "Command palette",
+          "width": 680
+        },
+        {
+          "bytes": 41710,
+          "caption": "The separate-process preference reopen at 130% text scale and a 1280 by 720 window.",
+          "file": "preferences-reopen/workspace-preferences-reopen.png",
+          "height": 720,
+          "lane": "ergonomics",
+          "mime": "image/png",
+          "sha256": "a89fb57246cd429b0a5e215d8087a59bd8c555dc71e84c8de8206e77db4ba705",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+          "title": "Restored text scale",
+          "width": 1280
+        },
+        {
+          "bytes": 137649,
+          "caption": "The finite-plan preview before its separately approved native construction.",
+          "case": "test_art_workflow_extension",
+          "file": "test_art_workflow_extension/05-art-menu-arcology-review.png",
+          "height": 800,
+          "lane": "creative-displayed",
+          "mime": "image/png",
+          "sha256": "01ed4969cfb90d1874ac20795bdc6cc409f4cc798698c74bf4a0f4ac5b4fca4d",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+          "title": "Staged Art review",
+          "width": 1280
+        },
+        {
+          "bytes": 148148,
+          "caption": "The displayed result accompanies the original native readback receipt; appearance alone is not verification.",
+          "case": "test_art_workflow_extension",
+          "file": "test_art_workflow_extension/06-art-menu-arcology-verified.png",
+          "height": 800,
+          "lane": "creative-displayed",
+          "mime": "image/png",
+          "sha256": "646393a55bea0cd7cad069621be41cc363cb28e05392c9ed63d66558b11963ef",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+          "title": "Verified arcology",
+          "width": 1280
+        },
+        {
+          "bytes": 152685,
+          "caption": "The five-stage twin-pier crossing after individual stage approvals. Construction does not prove structural strength.",
+          "case": "test_architecture_assembly_workflow",
+          "file": "test_architecture_assembly_workflow/05-native-twin-bearing-span.png",
+          "height": 780,
+          "lane": "creative-displayed",
+          "mime": "image/png",
+          "sha256": "0713fd389e496789b36ea859ed3291a5865b18626f23ee4455d25ae978f32567",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+          "title": "Multipart Architecture",
+          "width": 1160
+        },
+        {
+          "bytes": 137290,
+          "caption": "Recoverable local geometry remains subject to fresh context, preview and construction admission.",
+          "case": "test_art_workflow_extension",
+          "file": "test_art_workflow_extension/04-art-notebook-compact.png",
+          "height": 800,
+          "lane": "creative-displayed",
+          "mime": "image/png",
+          "sha256": "97155c30bcdcf0c2a018d4cdad0d14dc4f87623c825ba12e009a269d289f322a",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+          "title": "Geometry notebook",
+          "width": 1280
+        },
+        {
+          "bytes": 106631,
+          "caption": "The actual 960-pixel-wide layout. Physical display scaling and human usability remain owner observations.",
+          "file": "professional-workspace/workspace-professional-architecture-960.png",
+          "height": 640,
+          "lane": "ergonomics",
+          "mime": "image/png",
+          "sha256": "5b0b7cf4c2900542cda7e8749a4da5172c40eb86e7408ee687d19771f45b5f22",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+          "title": "Compact Architecture layout",
+          "width": 960
+        }
+      ],
+      "generated_images": false,
+      "original_png_bytes": 1112395,
+      "physical_owner_acceptance": false,
+      "platform": "windows",
+      "schema": "workbench-production-002-actual-gallery-v1",
+      "scope": "independent-extracted",
+      "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+    },
+    "receipt": "evidence/q5-installed-creative-gallery-review.json"
+  },
+  "independent_original_archive_audit": {
+    "run": 47035840630,
+    "attempt": 1,
+    "job": 144011673152,
+    "dispatcher": "f6f4de840f37fb971fd9ab13e0c915ba324aeb02",
+    "dispatcher_tree": "700c7f5b941f93e0fc9b2e50694911e6c29bd2fa",
+    "status": "passed",
+    "engine_processes_started": 0,
+    "artifact": {
+      "id": 15686305597,
+      "bytes": 6682248,
+      "sha256": "42e7217494fcb34e85a9d7eac43a50bff63837980483407ae7083f1550697cae"
+    },
+    "actual_source_and_installed_replays": [
+      {
+        "components": [
+          {
+            "authored_cases": 10,
+            "case_count": 9,
+            "helper_checks": 153,
+            "name": "persistence",
+            "original_verifier_replay": "passed",
+            "outer_process_log_sha256": "a4e392b442e791818f9d9b63ff67b30bc27363e6614bd68e28ece287904b35a3",
+            "profile_cases": 12,
+            "receipt_sha256": "0e325984e0801db102041ea651f2f1602c00f56e00e2bea7f825b1402e359180"
+          },
+          {
+            "case_count": 21,
+            "checks": 4059,
+            "commands_checks": 141,
+            "name": "ergonomics",
+            "original_verifier_replay": "passed",
+            "outer_process_log_sha256": "4c23d129f4f5aae1979f810e66dc63df56e535106dd34a6ecc3bbd3c137521e2",
+            "payload_count": 80,
+            "receipt_sha256": "3d3380fdb578a897647e6990ecdf73d45821785f526f3b4c3937ea178829688b"
+          },
+          {
+            "case_count": 32,
+            "checks": 4505,
+            "decoded_case_count": 32,
+            "name": "creative-headless",
+            "original_verifier_replay": "passed",
+            "outer_process_log_sha256": "5ed5887838bbba7897712bd6d05590e13d3112d0fd69b0ed377a65fc9a8f48bd",
+            "receipt_sha256": "de20ec0423eb6e6a4ecb647cde303c92a9c517142a16c75a3471bd50189d97a0"
+          },
+          {
+            "case_count": 11,
+            "checks": 1834,
+            "decoded_case_count": 11,
+            "name": "creative-displayed",
+            "original_verifier_replay": "passed",
+            "outer_process_log_sha256": "40ddb933ef2fb76e7dd426786e4c911b69ee64185b7d9e9bf0d759440c39a402",
+            "receipt_sha256": "052881a53e19e2c5ffa51b6212076e0aa0138fd08842947140307fd1bda42cdf"
+          }
+        ],
+        "engine_processes_started": 0,
+        "passed": true,
+        "projection_scope": "Compact summary of the unchanged full original-reader replay receipt",
+        "replay_receipt_bytes": 3283,
+        "replay_receipt_sha256": "cf420a909febf0031465fca5116d33b16904c04bff191d41d5d7dcc365e442f5",
+        "retirement": {
+          "checks": 117,
+          "failures": [],
+          "log_sha256": "e43aeaa2d854e1a682fec008d6a9f7cba7f948222f8d404082a155dcc8bc33df",
+          "normal_cleanup": true,
+          "qualification_sha256": "2ce05da12ad5e97d3c43b05f2b4cad3433e3022d778270a898d4f021b1d85910"
+        },
+        "scope": "source",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+      },
+      {
+        "components": [
+          {
+            "authored_cases": 10,
+            "case_count": 9,
+            "helper_checks": 153,
+            "name": "persistence",
+            "original_verifier_replay": "passed",
+            "outer_process_log_sha256": "7068e66f1a5e9035d865694c9232c46f7a5a959cee77583691f375c8a3b23550",
+            "profile_cases": 12,
+            "receipt_sha256": "2c23be3b2639038b148cc5ebee3529894b7d4a5abe0e05cbe046cd160bed3221"
+          },
+          {
+            "case_count": 21,
+            "checks": 4059,
+            "commands_checks": 141,
+            "name": "ergonomics",
+            "original_verifier_replay": "passed",
+            "outer_process_log_sha256": "4c23d129f4f5aae1979f810e66dc63df56e535106dd34a6ecc3bbd3c137521e2",
+            "payload_count": 80,
+            "receipt_sha256": "d1125f310f68c1c4291c2248bcd6d3dfca286c8df97fe824c6eeb3d3472e321f"
+          },
+          {
+            "case_count": 32,
+            "checks": 4505,
+            "decoded_case_count": 32,
+            "name": "creative-headless",
+            "original_verifier_replay": "passed",
+            "outer_process_log_sha256": "3ab9edd622b0ff1c24d25e48d19f390a470482616082360b4e3526faffda748a",
+            "receipt_sha256": "03ac632f6fd4bae9041b34aac26afd8a092ee3fbdf26604f7cc60843139ad7aa"
+          },
+          {
+            "case_count": 11,
+            "checks": 1834,
+            "decoded_case_count": 11,
+            "name": "creative-displayed",
+            "original_verifier_replay": "passed",
+            "outer_process_log_sha256": "020b6598bb2bfb6f728d42fb815c4c9fa50afb0adfa13a0dce52146024210b47",
+            "receipt_sha256": "f5d2dda6d44900fc649cfdd73591f779d6a564ef26b6f06d3f676c307a2bb116"
+          }
+        ],
+        "engine_processes_started": 0,
+        "passed": true,
+        "projection_scope": "Compact summary of the unchanged full original-reader replay receipt",
+        "replay_receipt_bytes": 3298,
+        "replay_receipt_sha256": "011d3ff3e06f1e286bea8870e888bbe3697240b105660ed51859b16c963ce4c6",
+        "retirement": {
+          "checks": 117,
+          "failures": [],
+          "log_sha256": "9c6edaa0e237716b48ef06d2ef278d66b79b1383383d2eb7d6c75edb08a68945",
+          "normal_cleanup": true,
+          "qualification_sha256": "c0a025e2e1c7f738fa3a68c916b342eb2d3c28d6b71e44b8a6b87d79ed75ffa2"
+        },
+        "scope": "independent-extracted",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+      }
+    ],
+    "supplemental_custody_full_report": {
+      "bytes": 550100,
+      "path": "package-original-custody.json",
+      "sha256": "b6d236ee2f9599f18e82ce68dcbfbce12e3ee3430eee086a4a7b975e4b86cb2b"
+    },
+    "supplemental_custody_receipt": "evidence/q5-package-source-runtime-review.json",
+    "scope": "Independent actual-archive authentication and unchanged-reader replay on hosted Linux; original Windows engine execution remains the Q5 source and installed jobs.",
+    "preparation_failures": [
+      {
+        "run": 47035030215,
+        "audit_source": "99ed1d4a3e70dffe4606abfd71fab09502b6568f",
+        "conclusion": "failure",
+        "jobs": 0,
+        "created_at": "2026-12-03T04:24:36Z"
+      },
+      {
+        "run": 47034113048,
+        "audit_source": "f58dd8d1b925d0b7c612e49716c6b9aae04e22de",
+        "conclusion": "failure",
+        "jobs": 0,
+        "created_at": "2026-12-03T04:17:20Z"
+      },
+      {
+        "run": 47033177158,
+        "audit_source": "56db21384e08c64e860819adc8e1a7894da1c238",
+        "conclusion": "failure",
+        "jobs": 0,
+        "created_at": "2026-12-03T04:10:01Z"
+      },
+      {
+        "run": 47032948549,
+        "audit_source": "fc9ceac2c975e265d802cf20db26c747d7dd8235",
+        "conclusion": "failure",
+        "jobs": 0,
+        "created_at": "2026-12-03T04:08:10Z"
+      }
+    ],
+    "preparation_correction": "Moved unavailable runner.temp job-level environment initialization into the first allocated runner step; same artifact IDs, hashes, original requirements and frozen application source."
+  }
+}
