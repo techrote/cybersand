@@ -45,7 +45,6 @@ var emission_credit := 0.0
 var status: Label
 var message: Label
 var pause_button: Button
-var last_click_tick := -1
 var probe_count := -1
 var probe_wheel := false
 var probe_graphical := false
@@ -102,11 +101,15 @@ func _build_ui() -> void:
 	controls.custom_minimum_size.x = 270
 	row.add_child(controls)
 	_add_label(controls, "Environment (reset)")
-	_options(controls, SCENES, func(i: int): selected_scene = i; _reset())
+	_options(controls, SCENES, func(i: int):
+		selected_scene = i
+		_reset())
 	_add_label(controls, "Fluid preset (reset)")
-	_options(controls, PRESETS, func(i: int): selected_preset = i; _reset())
-	pause_button = _button(controls, "Resume", func(): running = not running and fault.is_empty(); _status())
-	_button(controls, "Single step (paused)", func(): if not running: _step())
+	_options(controls, PRESETS, func(i: int):
+		selected_preset = i
+		_reset())
+	pause_button = _button(controls, "Resume", _toggle_running)
+	_button(controls, "Single step (paused)", _single_step)
 	_button(controls, "Reset / discard external liquid", _reset)
 	_add_label(controls, "Click action")
 	_options(controls, ["Paint liquid", "Erase liquid (next step)", "Place movable box", "Place static obstacle", "Move faucet"], func(i: int): action = i)
@@ -115,7 +118,7 @@ func _build_ui() -> void:
 	controls.add_child(toggle)
 	toggle.toggled.connect(func(on: bool): faucet = on)
 	_add_label(controls, "Particles per second")
-	_spin(controls, 1, 120, emission_rate, func(v: float): emission_rate = v)
+	_spin(controls, 1, 60, emission_rate, func(v: float): emission_rate = v)
 	_add_label(controls, "Emission speed (px/s)")
 	_spin(controls, 0, 600, emitter_velocity, func(v: float): emitter_velocity = v)
 	_add_label(controls, "Particle cap (never deletes)")
@@ -135,6 +138,14 @@ func _build_ui() -> void:
 	container.gui_input.connect(_author_input)
 	row.add_child(container)
 	_add_label(layout, "Blue = authoritative particle readback. Ochre = bodies. Liquid is externally created/removed, not native Water. No saving in this scene.")
+
+func _toggle_running() -> void:
+	running = not running and fault.is_empty()
+	_status()
+
+func _single_step() -> void:
+	if not running:
+		_step()
 
 func _add_label(parent: Node, value: String) -> void:
 	var label := Label.new()
@@ -202,7 +213,6 @@ func _reset() -> void:
 	last_step_us = 0
 	last_observe_us = 0
 	last_render_us = 0
-	last_click_tick = -1
 	emission_credit = 0
 	generation += 1
 	fault = ""
@@ -285,7 +295,7 @@ func _make_body(center: Vector2, rectangles: Array, dynamic: bool, mass_value: f
 		collision.position = rect.get_center()
 		body.add_child(collision)
 	board.add_child(body)
-	bodies.append({"body": body, "rects": rectangles, "dynamic": dynamic})
+	bodies.append({"body": body, "rects": rectangles, "dynamic": dynamic, "pose": Transform2D(0.0, center)})
 	return body
 
 func _make_wheel() -> void:
@@ -386,7 +396,7 @@ func _add(batch: PackedVector2Array, velocity: Vector2) -> bool:
 	fluid.call("add_points_and_velocities", batch, velocities)
 	var before := expected_count
 	_observe()
-	if points.size() != before + batch.size():
+	if not fault.is_empty() or points.size() != before + batch.size():
 		_fail("Admission count mismatch: material disposition unknown")
 		return false
 	expected_count = points.size()
@@ -481,6 +491,9 @@ func _render() -> void:
 		buffer[k + 3] = roundf(points[i].x)
 		buffer[k + 5] = 1.0
 		buffer[k + 7] = roundf(points[i].y)
+	for item in bodies:
+		var body: PhysicsBody2D = item.body
+		item.pose = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
 	if mesh.instance_count != points.size():
 		mesh.instance_count = points.size()
 	if not buffer.is_empty():
@@ -491,9 +504,7 @@ func _render() -> void:
 func _draw_board() -> void:
 	board.draw_rect(Rect2(Vector2.ZERO, Vector2(SIZE)), Color("#111e2a"))
 	for item in bodies:
-		var body: PhysicsBody2D = item.body
-		var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
-		board.draw_set_transform_matrix(pose)
+		board.draw_set_transform_matrix(item.pose)
 		for rect: Rect2 in item.rects:
 			board.draw_rect(rect, Color("#d9aa62") if item.dynamic else Color("#637888"))
 	board.draw_set_transform_matrix(Transform2D.IDENTITY)
@@ -582,15 +593,16 @@ func _run_probe() -> void:
 		var deferred_ok := points.size() == probe_count
 		_step()
 		ledger_ok = ledger_ok and deferred_ok and external_removed == 1 and points.size() == probe_count - 1
+	var prior_fault := fault
 	var first_generation := generation
 	_reset()
 	var reset_ok := generation == first_generation + 1 and points.is_empty() and not is_instance_valid(fluid)
 	times.sort()
 	reads.sort()
-	var ok := pause_ok and gravity_ok and ledger_ok and reset_ok and measured_steps == 60 and fault.is_empty()
+	var ok := pause_ok and gravity_ok and ledger_ok and reset_ok and measured_steps == 60 and prior_fault.is_empty() and fault.is_empty()
 	var receipt := {"status": "PASS" if ok else "FAIL", "particles": probe_count, "wheel": probe_wheel,
 		"graphical": probe_graphical, "pause_ok": pause_ok, "gravity_ok": gravity_ok,
-		"ledger_ok": ledger_ok, "reset_ok": reset_ok, "steps": measured_steps,
+		"ledger_ok": ledger_ok, "reset_ok": reset_ok, "steps": measured_steps, "fault": prior_fault,
 		"simulated_seconds": measured_steps * DT, "mean_y_before": initial_y,
 		"mean_y_after": motion_sample, "wheel_angular_velocity": angular_speed,
 		"step_us_p50": _percentile(times, 0.5) if not times.is_empty() else -1,
