@@ -1,0 +1,23 @@
+{
+  "actual_windows_execution_repeated": false,
+  "all_observed_zip_members_hashed": true,
+  "artifact_id": 15683704197,
+  "complete_frozen_validator_replayed": false,
+  "inner_archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+  "original_execution_receipt_sha256": "5e95c8603efd43f31ff7ef7be3e6211825c5d748e2af82ef86cdb086ad13e95f",
+  "original_execution_status": "passed",
+  "outer_archive_bytes": 37673834,
+  "outer_archive_sha256": "f2d1649ffffc8d916dad52dd8962f06c2ba8f1e34e316ac140c9fe415a2fe346",
+  "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+  "payload_bytes": 95873309,
+  "payload_files": 664,
+  "physical_owner_acceptance": false,
+  "producer_job_id": 143965664230,
+  "run_attempt": 1,
+  "run_id": 47004333542,
+  "schema": "cybersand.material-convergence.relocated-provider-byte-review.v1",
+  "scope": "Original provider ZIP and every observed member independently rehashed locally. Original Windows execution receipt retained unchanged. Complete frozen validation against the sealed owner archive remains the separate pending two-consumer hosted replay.",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "status": "provider_archive_and_payload_verified"
+}
