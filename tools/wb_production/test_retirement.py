@@ -10,13 +10,14 @@ class RetirementEvidence(unittest.TestCase):
     def setUp(self):
         self.process = {"exit_code": 0, "timed_out": False, "cleanup_confirmed": True}
         self.receipt = {
-            "schema": "workbench-response-retirement-v1", "checks": 115,
+            "schema": "workbench-response-retirement-v1", "checks": 117,
             "failures": [], "normal_cleanup": True, "headless": True,
             "observations": {
                 "constructed_ordering": True, "threaded_reproduction": False,
                 "same_native_sample_refused": True,
                 **{name: {"recorded": True} for name in
-                   ("retired", "receipt", "fresh_observation", "actions", "resumed", "single_step")},
+                   ("retired", "receipt", "fresh_observation", "actions", "resumed",
+                    "cancellation_consumption", "single_step")},
             },
         }
 
@@ -35,13 +36,15 @@ class RetirementEvidence(unittest.TestCase):
     def test_success_footer_cannot_hide_engine_or_cleanup_errors(self):
         for diagnostic in ("ERROR: Native failure", "SCRIPT ERROR: parse failed",
                            "Failed to load script", "ObjectDB instances leaked at exit",
+                           "ObjectDB instances were leaked at exit",
+                           'WARNING: 1 RIDs of type "Canvas" were leaked.',
                            "2 resources still in use at exit", "RID allocations of type body",
                            "WB_RESPONSE_RETIREMENT_CHECK refused"):
             with self.subTest(diagnostic=diagnostic), self.assertRaises(ValueError):
                 retirement.read_original(diagnostic + "\n" + self.log(), self.process)
 
     def test_complete_actual_observation_population_remains_required(self):
-        for field, value in (("checks", 114), ("checks", True), ("failures", ["failed"]),
+        for field, value in (("checks", 115), ("checks", 116), ("checks", True), ("failures", ["failed"]),
                              ("normal_cleanup", False), ("headless", False)):
             receipt = copy.deepcopy(self.receipt)
             receipt[field] = value

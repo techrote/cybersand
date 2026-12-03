@@ -188,17 +188,30 @@ func retire_next(label: String, cell: Vector2i) -> CyberSimulationSnapshot:
 func fresh(snapshot: CyberSimulationSnapshot) -> bool:
 	return bool(host.call("_refresh_retired_workbench_sample",snapshot))
 
+func current_body_state() -> Array[Dictionary]:
+	# pack_body_states is a publication operation: it advances its legacy
+	# sample serial on every call. Read the actual RID state without issuing
+	# another observation, while checking Workbench serial/ticks separately.
+	var result: Array[Dictionary] = []
+	for body: RigidBody2D in session.bodies():
+		var rid: RID = body.get_rid()
+		result.append({"rid":rid,
+			"transform":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM),
+			"linear_velocity":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY),
+			"angular_velocity":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)})
+	return result
+
 func unchanged_rejection(snapshot: CyberSimulationSnapshot, label: String) -> void:
 	var serial: int = session.bridge._serial
 	var tick: int = session.tick
-	var pose: PackedFloat32Array = session.bridge.pack_body_states()
+	var pose: Array[Dictionary] = current_body_state()
 	var equipment: Array = owner._pending_physical_usables.duplicate(true)
 	var effects: Array = owner._pending_physical_effects.duplicate(true)
 	var source_effects: Array = session._effects.duplicate(true)
 	var source_requests: Array = session._equipment[0]._requests.duplicate(true)
 	check(not fresh(snapshot),label+"_refuses")
 	check(session.bridge._serial==serial and session.tick==tick
-		and session.bridge.pack_body_states()==pose
+		and current_body_state()==pose
 		and owner._pending_physical_usables==equipment and owner._pending_physical_effects==effects
 		and session._effects==source_effects and session._equipment[0]._requests==source_requests,
 		label+"_preserves_pose_and_queued_work")
@@ -314,7 +327,7 @@ func positive(snapshot: CyberSimulationSnapshot) -> void:
 	var serial: int = session.bridge._serial
 	var native_tick: int = owner._world.tick_index
 	var mechanical_tick: int = session.tick
-	var poses: PackedFloat32Array = session.bridge.pack_body_states()
+	var poses: Array[Dictionary] = current_body_state()
 	var accepted: PackedInt64Array = session.bridge._accepted_samples.duplicate()
 	var result_count: int = host.observed_samples.size()
 	check(fresh(snapshot),"matching_retirement_requests_fresh_main_observation")
@@ -324,7 +337,7 @@ func positive(snapshot: CyberSimulationSnapshot) -> void:
 		"refresh_advances_only_actual_sample_identity_once")
 	check(int(owner._world.tick_index)==native_tick and session.tick==mechanical_tick
 		and session.bridge.manual_step_count()==mechanical_tick
-		and session.bridge.pack_body_states()==poses and session.bridge._accepted_samples==accepted,
+		and current_body_state()==poses and session.bridge._accepted_samples==accepted,
 		"refresh_adds_no_step_pose_change_or_force_application")
 	check(owner._workbench_result.is_empty() and owner._workbench_display.is_empty(),
 		"fresh_observation_does_not_relabel_retired_forces")
@@ -349,7 +362,7 @@ func lifecycle() -> void:
 	check(install_terrain(snapshot),"real_native_terrain_installs_for_lifecycle")
 	var tick: int = session.tick
 	var serial: int = session.bridge._serial
-	var pose: PackedFloat32Array = session.bridge.pack_body_states()
+	var pose: Array[Dictionary] = current_body_state()
 	check(ui.toggle_pause() and host.paused and session._suspended,"ordinary_pause_retires_control_lease")
 	host._physics_process(DT)
 	check(host._workbench_wait_sample==-1 and session.tick==tick
@@ -362,13 +375,34 @@ func lifecycle() -> void:
 	check(session.bridge._serial==serial+1 and host._workbench_wait_sample==serial+1
 		and int(resumed.states[10])==serial+1,"ordinary_resume_publishes_new_current_rid_observation")
 	check(session.tick==tick and session.bridge.manual_step_count()==tick
-		and session.bridge.pack_body_states()==pose,"resume_observation_has_no_hidden_mechanical_step")
+		and current_body_state()==pose,"resume_observation_has_no_hidden_mechanical_step")
 	check(session._commands[0].is_empty() and owner._pending_physical_usables.is_empty()
 		and owner._pending_physical_effects.is_empty(),"cancelled_actions_are_not_revived_on_resume")
 	check(prepare(resumed),"ordinary_resume_sample_passes_unchanged_native_freshness")
 	check(not fresh(snapshot) and session.bridge._serial==serial+1,
 		"pre_pause_retirement_cannot_republish_after_resume")
 	observe("resumed")
+
+	# The actual Pause and Resume routes enqueue stop commands. This exclusive
+	# fixture has no worker Thread to consume them between its controlled
+	# owner turns. Use the ordinary paused/coupling-only command consumer;
+	# do not clear a queue or bypass the subsequent interstitial gate.
+	var commands: Array = owner._workbench_source_commands.duplicate(true)
+	var native_tick: int = owner._world.tick_index
+	var revision: int = owner._world.revision
+	check(not commands.is_empty() and commands.all(func(command: Dictionary) -> bool:
+		return str(command.get("command",""))=="stop")
+		and owner._workbench_emitters.is_empty() and owner._workbench_equipment_commands.is_empty()
+		and owner._water_spray_requests.is_empty(),"lifecycle_has_only_real_cancellation_commands")
+	owner._consume_workbench_emissions(true,resumed)
+	check(owner._workbench_source_commands.is_empty() and int(owner._world.tick_index)==native_tick
+		and int(owner._world.revision)==revision and session.tick==tick
+		and session.bridge.manual_step_count()==tick and current_body_state()==pose,
+		"ordinary_cancellation_consumer_adds_no_write_or_step")
+	observations["cancellation_consumption"] = {"commands":commands,
+		"remaining":owner._workbench_source_commands.duplicate(true),
+		"native_tick":int(owner._world.tick_index),"revision":int(owner._world.revision),
+		"physical_tick":session.tick,"sample":session.bridge._serial}
 
 	snapshot = retire_next("step_retirement",Vector2i(202,200))
 	if snapshot==null: return
@@ -442,14 +476,23 @@ func run() -> void:
 
 # Detached Main/Shared controllers allocate controls as script members. Retire
 # those ordinary owned nodes too; no background engine process is abandoned.
-func free_member_nodes(object: Object, excluded: Array) -> void:
+func free_member_nodes(object: Object, excluded: Array, seen: Dictionary) -> void:
+	if not is_instance_valid(object) or seen.has(object.get_instance_id()): return
+	seen[object.get_instance_id()] = true
 	var nodes: Array[Node] = []
 	for property: Dictionary in object.get_property_list():
 		if (int(property.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE)==0: continue
 		var value: Variant = object.get(property.name)
-		if value is Node and is_instance_valid(value) and value not in excluded \
-				and value.get_parent()==null and value not in nodes:
-			nodes.append(value)
+		if not value is Object or not is_instance_valid(value) or value in excluded: continue
+		if value is Node and value.get_parent()==null:
+			free_member_nodes(value,excluded,seen)
+			if value not in nodes: nodes.append(value)
+		elif value is RefCounted and value.get_script()!=null:
+			# Detached RefCounted panels also construct unparented Controls.
+			free_member_nodes(value,excluded,seen)
+	if object is Node:
+		for child: Node in object.get_children():
+			if child not in excluded: free_member_nodes(child,excluded,seen)
 	for node: Node in nodes:
 		if is_instance_valid(node) and node.get_parent()==null: node.free()
 
@@ -462,12 +505,13 @@ func finish() -> void:
 	if session!=null and is_instance_valid(session):
 		session.close()
 		closed = not session.active() and not session.bridge.is_initialized()
+	var seen: Dictionary = {}
 	if ui!=null and is_instance_valid(ui):
-		free_member_nodes(ui,[host,session,stage])
+		free_member_nodes(ui,[host,session,stage,owner],seen)
 	if host!=null and is_instance_valid(host):
 		host.shared_workbench = null
 		host.physical_actor_session = null
-		free_member_nodes(host,[ui,session,stage])
+		free_member_nodes(host,[ui,session,stage,owner],seen)
 	if ui!=null and is_instance_valid(ui): ui.free()
 	if host!=null and is_instance_valid(host): host.free()
 	if stage!=null and is_instance_valid(stage): stage.free()

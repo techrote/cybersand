@@ -71,7 +71,10 @@ in for a full displayed scene or the unchanged threaded actor population.
 
 The registered predecessor control expects natural exit 1, 23 checks and exactly
 the two missing-retirement requirements. The repaired fixture expects natural
-exit 0, 115 checks, no failures and completed native/physical cleanup. Startup,
+exit 0, 117 checks, no failures and completed native/physical cleanup. The
+[first paired failure and fixture correction](response-retirement-fixture-correction.md)
+preserve all original 115 checks and add two explicit cancellation-consumer
+checks; the original failed attempt remains separate. Startup,
 parser, native or resource-leak diagnostics cannot count as those expected
 negative-control results. Actual hosted outcomes are recorded separately.
 

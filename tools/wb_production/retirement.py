@@ -17,7 +17,7 @@ c = owner.custody
 SCHEMA = "workbench-response-retirement-qualification-v1"
 SCRIPT = "godot/tests/test_workbench_response_retirement.gd"
 MARKER = "WB_RESPONSE_RETIREMENT "
-CHECKS = 115
+CHECKS = 117
 ENGINES = {
     "linux": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
     "windows": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
@@ -31,7 +31,8 @@ def read_original(text: str, process: dict) -> dict:
            and process.get("cleanup_confirmed") is True,
            "Witness did not complete naturally with confirmed process ownership")
     c.need(not any(term in text for term in ("ERROR:", "Parse Error:", "Failed to load script",
-                                             "ObjectDB instances leaked", "resources still in use at exit",
+                                             "ObjectDB instances leaked", "were leaked",
+                                             "resources still in use at exit",
                                              "RID allocations of type", "WB_RESPONSE_RETIREMENT_CHECK ")),
            "Original witness log contains a script or assertion error")
     lines = [line[len(MARKER):] for line in text.splitlines() if line.startswith(MARKER)]
@@ -48,7 +49,7 @@ def read_original(text: str, process: dict) -> dict:
            "The original native duplicate-refusal control is missing")
     c.need(all(isinstance(observations.get(name), dict) and bool(observations[name])
                for name in ("retired", "receipt", "fresh_observation", "actions",
-                            "resumed", "single_step")),
+                            "resumed", "cancellation_consumption", "single_step")),
            "Required owner, action and lifecycle observations are missing")
     return result
 
