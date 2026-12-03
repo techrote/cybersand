@@ -1,0 +1,32 @@
+[
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/maturity-15700394171-independent-review.json"
+    ],
+    "id": "original-early-cut-rest-precondition",
+    "reason": "Fresh unchanged control and final candidate one/four-worker executables refuse the original tick-8192 precondition. The separate cut before tick 8550 cannot replace it without owner adjudication.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "failed"
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/residency-15701101501-independent-review.json"
+    ],
+    "id": "renewed-native-world-residency",
+    "reason": "Fresh final source completes all 112 original World lifetimes and eight natural processes, actual one/four workers, exact physical state and all native retirement observations; process RSS and retained free allocator capacity remain separate.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/monumental-15700529049-independent-review.json"
+    ],
+    "id": "renewed-monumental-native-preservation",
+    "reason": "Fresh final source preserves all four woody 32768-tick specimens and complete 8192x1024/16384-tick Megatransect: ten native processes, 84+21 exact image/tuple/CYPS pairs and 24+7 complete non-timing censuses.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
+  }
+]

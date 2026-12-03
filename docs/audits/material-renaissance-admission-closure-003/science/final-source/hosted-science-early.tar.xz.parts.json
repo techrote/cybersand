@@ -1,0 +1,35 @@
+{
+  "original_bytes": 20286444,
+  "original_name": "hosted-science-early.tar.xz",
+  "original_sha256": "cc6f0dcdd5055629a3408a523bdf72e8629f52fe3d22cdd122b9dc9aaf6b62f2",
+  "part_bytes": 4194304,
+  "parts": [
+    {
+      "bytes": 4194304,
+      "file": "hosted-science-early.tar.xz.part-0001",
+      "sha256": "39727ddb3aa1b3f79a21942a4f3c2ea5c828a8501569bc8100c49947ad2fbf30"
+    },
+    {
+      "bytes": 4194304,
+      "file": "hosted-science-early.tar.xz.part-0002",
+      "sha256": "927dc67fd4b026cff44b11297866a313486bda0f903a9075eb736901c9deeef3"
+    },
+    {
+      "bytes": 4194304,
+      "file": "hosted-science-early.tar.xz.part-0003",
+      "sha256": "84f6ffd4924e6344ee99bde82138e041c1a911af40a256574858335a747656b7"
+    },
+    {
+      "bytes": 4194304,
+      "file": "hosted-science-early.tar.xz.part-0004",
+      "sha256": "866b29ec82ecc411026657b7a24581e85854d8271819017bd1d15d6376380ebb"
+    },
+    {
+      "bytes": 3509228,
+      "file": "hosted-science-early.tar.xz.part-0005",
+      "sha256": "ae0de04e806187e2051b23f89395576a6fb5e931732db72d320b4ae4bc5bdec8"
+    }
+  ],
+  "schema": "cybersand.megaflora-performance.multipart-archive.v1",
+  "scope": "Transport representation only; concatenated original archive bytes are unchanged."
+}
