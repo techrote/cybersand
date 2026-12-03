@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-12-03T02:45:23.863590+00:00",
+  "material_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "native_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "authenticated_merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+  "command": [
+    "git",
+    "--git-dir=/tmp/cybersand-mrc002/native-compat.git",
+    "merge-tree",
+    "--write-tree",
+    "--merge-base=7b991938a2b66e3d82e062873eac654eada02282",
+    "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "20f7486413eae49c62dc81b59a6f006b1daac6d9"
+  ],
+  "exit_code": 1,
+  "result_tree": "be9714a20ed5349b47f44816d78f0fe715b38c61",
+  "conflicts": [
+    "CONFLICT (content): Merge conflict in Makefile",
+    "CONFLICT (content): Merge conflict in docs/operations/cybersand-codex-development-handover.md",
+    "CONFLICT (content): Merge conflict in docs/reference/retrieval-corpus.json",
+    "CONFLICT (content): Merge conflict in docs/reference/status-and-roadmap.md",
+    "CONFLICT (content): Merge conflict in native/src/world.cpp"
+  ],
+  "selected_primary_modified": false,
+  "combined_execution": false
+}

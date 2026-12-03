@@ -1,0 +1,41 @@
+{
+  "scope": "Standalone worker-pool lifetime test with TEST_HOOKS; no normal World objects linked. Corrects invalid mixed-layout link apparatus.",
+  "world_source_sha256": "78e00cdf246c330731737eff6dedfb0270c1ce8784387181e5fe5f54fd1fc291",
+  "source_sha256": "ab66a299eca36911ccf1bc569589c9fd87a79a16c11b611f4134edc07b43f3b1",
+  "header_sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+  "commands": [
+    {
+      "name": "build",
+      "command": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "/tmp/cybersand-mrc002/native-compat-work/native/tests/test_persistent_worker_pool.cpp",
+        "-o",
+        "/tmp/cybersand-mrc002/native-compat-work/build/test_persistent_worker_pool_standalone"
+      ],
+      "started_utc": "2026-12-03T03:07:08.249318+00:00",
+      "watchdog_seconds": 120,
+      "returncode": 0,
+      "status": "passed",
+      "completed_utc": "2026-12-03T03:07:09.867747+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "run",
+      "command": [
+        "/tmp/cybersand-mrc002/native-compat-work/build/test_persistent_worker_pool_standalone"
+      ],
+      "started_utc": "2026-12-03T03:07:09.868154+00:00",
+      "watchdog_seconds": 120,
+      "returncode": 0,
+      "status": "passed",
+      "completed_utc": "2026-12-03T03:07:10.082777+00:00",
+      "log_sha256": "fa14f8de7e22b9feef904038fcee1628d7da95c84edb2ab158a027f2b5257410"
+    }
+  ],
+  "status": "passed",
+  "binary_sha256": "002ac6a658594d64902db0102342f705d7af6190fb088073ba3a08e70f931b13"
+}

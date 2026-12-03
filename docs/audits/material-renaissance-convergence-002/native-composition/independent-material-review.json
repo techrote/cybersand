@@ -1,0 +1,36 @@
+{
+  "schema": "cybersand.material-convergence.native-composition-independent-review.v1",
+  "reviewed_utc": "2026-12-03T03:06:06.399238+00:00",
+  "reviewer": "Specialist A, Material Architecture and Semantic Integrity",
+  "material_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "native_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "world_cpp_sha256": "78e00cdf246c330731737eff6dedfb0270c1ce8784387181e5fe5f54fd1fc291",
+  "resolver_sha256": "168c8842116a680afa1650d36ee613d0575a77606d684bdb1f8b5e78935b1190",
+  "disposition": "No new static semantic or race blocker found in the reviewed auxiliary composition; focused execution is scoped separately.",
+  "checks": [
+    "Epoch counter remains unique. Zero-epoch proofs are checked before skipping literal clears; normal tick entry harvests mutation before sleeping-summary shortcuts.",
+    "Worker pool dispatch returns only after all tasks complete under the completion mutex. Epoch slices own disjoint directory entries; the coordinator clears outliers after the join.",
+    "The earliest-deadline lower bound and no-deadline resting proof remain distinct. Direct and merged worker deadline writes invalidate the material proof and maintain the native lower bound.",
+    "Restored chunks begin with uncertified epochs and resting metadata; earliest_interaction_tick=1 forces authoritative deadline reconstruction at first tick.",
+    "Wave bulk changed rectangles invalidate botanical certificates before both the chunk mutation marker and the low-peak early continue.",
+    "Serial optional-cache preparation remains intact. Phased preparation/publication occurs after worker drain and before any phase mutation invalidation.",
+    "Resident traversal remains a derived view of map order, invalidated on insertion, reservation/rehash and clear; growth precedes pointer publication.",
+    "Clear retires both resident traversal and botanical request/population summaries; reservation accounts for both traversal capacity and packed or byte fallback cache allocation.",
+    "198 material slots, all 31 species and full 16-bit state_a authority remain in the merged source; scalar authored tuple installation retains mutation hooks."
+  ],
+  "limitations": [
+    "No production branch changes or admission claim.",
+    "Static review does not establish combined performance, Windows execution, application behavior or full catalogue trajectories.",
+    "Prepared authored payload equality is not a claim of exact live-state restoration.",
+    "The original resolver compiler failure and missing standalone fingerprint-link macro remain separate retained apparatus failures."
+  ],
+  "reviewed_files": {
+    "native/src/world.cpp": "78e00cdf246c330731737eff6dedfb0270c1ce8784387181e5fe5f54fd1fc291",
+    "native/src/world_wave.inc": "b76e05837703c5d1977ad0dcfe7105e938db3974fdda5c551a7e4beffdc408dd",
+    "native/src/world_pressure.inc": "e7c7980c490ccf1bbc9019b2be45dbff3bcf16e3670412d458710438c4c58ec6",
+    "native/src/persistent_worker_pool.hpp": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+    "native/include/cybersand/world.hpp": "caf853e5d3ff961bbdf4617e9145247bc4740f3d4e4857898f931bfea770b3b0",
+    "native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+    "native/include/cybersand/prepared_world.hpp": "01e7e2fe73b9d1b981ea50606d11ba86a32346eecda113095e34a0770b444311"
+  }
+}

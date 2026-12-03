@@ -1,0 +1,3 @@
+physical hash oracle: 426 direct World comparisons, 3702 oracle-checked production hashes so far
+[pass] exact fingerprint and cumulative capture witnesses
+physical hash oracle: 3702 production hashes compared with the per-byte oracle in this run, 0 differences

@@ -1,0 +1,446 @@
+{
+  "schema": "cybersand.material-convergence.native-composition-qualified-checks.v1",
+  "reviewed_utc": "2026-12-03T03:15:01.573315+00:00",
+  "auxiliary_source": "0900f6088d95d213681f99d895604fb66e18e87b",
+  "source_tree": "cc3107fbf8dbe668488c02958bd1d20825059719",
+  "native_tree": "5f6cdbf9cf1f152f7a2850778bb89f03f8e98a29",
+  "parents": [
+    "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "20f7486413eae49c62dc81b59a6f006b1daac6d9"
+  ],
+  "all_native_files_rehashed": 336,
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "flags": [
+    "-std=c++20",
+    "-O2",
+    "-g0",
+    "-pthread",
+    "-I",
+    "/tmp/cybersand-mrc002/native-compat-work/native/include",
+    "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+    "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+    "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+    "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+    "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+    "-DCYBERSAND_NATIVE_WORK_PROFILE",
+    "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+    "-DCYBERSAND_VERIFY_RESIDENT_ORDER"
+  ],
+  "status": "passed",
+  "tests": [
+    {
+      "test": "test_material_convergence_prepared",
+      "status": "passed",
+      "commands": [
+        {
+          "name": "link-test_material_convergence_prepared",
+          "command": [
+            "c++",
+            "-std=c++20",
+            "-O2",
+            "-g0",
+            "-pthread",
+            "-I",
+            "/tmp/cybersand-mrc002/native-compat-work/native/include",
+            "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+            "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+            "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+            "-DCYBERSAND_NATIVE_WORK_PROFILE",
+            "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+            "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+            "/tmp/cybersand-mrc002/native-compat-work/build/world.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/material_rules.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/scheduler_geometry.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/settled_world_discovery.o",
+            "/tmp/cybersand-mrc002/native-compat-work/native/tests/test_material_convergence_prepared.cpp",
+            "-o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_material_convergence_prepared"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:01:42.345620+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:01:47.829021+00:00",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "run-test_material_convergence_prepared",
+          "command": [
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_material_convergence_prepared"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:01:47.830421+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:01:52.659282+00:00",
+          "log_sha256": "8e5c6a512596b6fb84ec4d147a89dc0426b76c1b71bafdc764bfbbfc88c5689b"
+        }
+      ],
+      "binary_sha256": "9ebec52113f4e812a907f37fdcb67f32fdda26909d554d22965c34e2c6b7f91f"
+    },
+    {
+      "test": "test_botanical_cache_mutations",
+      "status": "passed",
+      "commands": [
+        {
+          "name": "link-test_botanical_cache_mutations",
+          "command": [
+            "c++",
+            "-std=c++20",
+            "-O2",
+            "-g0",
+            "-pthread",
+            "-I",
+            "/tmp/cybersand-mrc002/native-compat-work/native/include",
+            "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+            "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+            "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+            "-DCYBERSAND_NATIVE_WORK_PROFILE",
+            "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+            "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+            "/tmp/cybersand-mrc002/native-compat-work/build/world.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/material_rules.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/scheduler_geometry.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/settled_world_discovery.o",
+            "/tmp/cybersand-mrc002/native-compat-work/native/tests/test_botanical_cache_mutations.cpp",
+            "-o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_botanical_cache_mutations"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:01:52.660507+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:01:55.232702+00:00",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "run-test_botanical_cache_mutations",
+          "command": [
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_botanical_cache_mutations"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:01:55.233724+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:02:14.364297+00:00",
+          "log_sha256": "cabb916e47675d068b1cf6ac6676ea3e7994e7e46e1bd248ff36ef1af39d0199"
+        }
+      ],
+      "binary_sha256": "f268ab6d1eef62cb64ef0f96b4e78e0bbb2ebe947837cfe8f9ad1e5e980e9d1c"
+    },
+    {
+      "test": "test_botanical_cache_residency",
+      "status": "passed",
+      "commands": [
+        {
+          "name": "link-test_botanical_cache_residency",
+          "command": [
+            "c++",
+            "-std=c++20",
+            "-O2",
+            "-g0",
+            "-pthread",
+            "-I",
+            "/tmp/cybersand-mrc002/native-compat-work/native/include",
+            "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+            "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+            "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+            "-DCYBERSAND_NATIVE_WORK_PROFILE",
+            "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+            "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+            "/tmp/cybersand-mrc002/native-compat-work/build/world.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/material_rules.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/scheduler_geometry.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/settled_world_discovery.o",
+            "/tmp/cybersand-mrc002/native-compat-work/native/tests/test_botanical_cache_residency.cpp",
+            "-o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_botanical_cache_residency"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:02:14.369511+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:02:17.544942+00:00",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "run-test_botanical_cache_residency",
+          "command": [
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_botanical_cache_residency"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:02:17.545420+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:02:21.670979+00:00",
+          "log_sha256": "e47a7bca36b95d16c601909c5399e3b82ce2e75c76ef797c79151012e8db576a"
+        }
+      ],
+      "binary_sha256": "595f7ac7cc3ea2f2b27820712fff3d9dfd7f3856af0b85661c12f1ad7627c911"
+    },
+    {
+      "test": "test_epoch_clear_certificate",
+      "status": "passed",
+      "commands": [
+        {
+          "name": "link-test_epoch_clear_certificate",
+          "command": [
+            "c++",
+            "-std=c++20",
+            "-O2",
+            "-g0",
+            "-pthread",
+            "-I",
+            "/tmp/cybersand-mrc002/native-compat-work/native/include",
+            "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+            "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+            "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+            "-DCYBERSAND_NATIVE_WORK_PROFILE",
+            "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+            "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+            "/tmp/cybersand-mrc002/native-compat-work/build/world.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/material_rules.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/scheduler_geometry.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/settled_world_discovery.o",
+            "/tmp/cybersand-mrc002/native-compat-work/native/tests/test_epoch_clear_certificate.cpp",
+            "-o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_epoch_clear_certificate"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:02:21.672945+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:02:25.207156+00:00",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "run-test_epoch_clear_certificate",
+          "command": [
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_epoch_clear_certificate"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:02:25.207958+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:02:45.632054+00:00",
+          "log_sha256": "eadc7c2d5f4f87c3bc4c57500073271da05e45456026cb8a10f3205e71940187"
+        }
+      ],
+      "binary_sha256": "9e8cc2be731cb5fef59320995a6990523ddc92b8aa2f8b28e05af70f27317ed5"
+    },
+    {
+      "test": "test_epoch_wrap",
+      "status": "passed",
+      "commands": [
+        {
+          "name": "link-test_epoch_wrap",
+          "command": [
+            "c++",
+            "-std=c++20",
+            "-O2",
+            "-g0",
+            "-pthread",
+            "-I",
+            "/tmp/cybersand-mrc002/native-compat-work/native/include",
+            "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+            "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+            "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+            "-DCYBERSAND_NATIVE_WORK_PROFILE",
+            "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+            "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+            "/tmp/cybersand-mrc002/native-compat-work/build/world.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/material_rules.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/scheduler_geometry.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/settled_world_discovery.o",
+            "/tmp/cybersand-mrc002/native-compat-work/native/tests/test_epoch_wrap.cpp",
+            "-o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_epoch_wrap"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:02:45.635538+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:02:48.862725+00:00",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "run-test_epoch_wrap",
+          "command": [
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_epoch_wrap"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:02:48.863620+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:03:02.565106+00:00",
+          "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"
+        }
+      ],
+      "binary_sha256": "77ebdff4085a38814b49468a8190e2697d216547f2219317c9647f6bbf02efa9"
+    },
+    {
+      "test": "test_physical_hash_oracle",
+      "status": "passed",
+      "commands": [
+        {
+          "name": "link-test_physical_hash_oracle",
+          "command": [
+            "c++",
+            "-std=c++20",
+            "-O2",
+            "-g0",
+            "-pthread",
+            "-I",
+            "/tmp/cybersand-mrc002/native-compat-work/native/include",
+            "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+            "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+            "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+            "-DCYBERSAND_NATIVE_WORK_PROFILE",
+            "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+            "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+            "-DCYBERSAND_PHYSICAL_HASH_ORACLE_STANDALONE",
+            "/tmp/cybersand-mrc002/native-compat-work/build/world.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/material_rules.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/scheduler_geometry.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/settled_world_discovery.o",
+            "/tmp/cybersand-mrc002/native-compat-work/native/tests/test_physical_hash_oracle.cpp",
+            "-o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_physical_hash_oracle"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:03:02.567590+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:03:07.845609+00:00",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "run-test_physical_hash_oracle",
+          "command": [
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_physical_hash_oracle"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:03:07.846359+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:03:18.697124+00:00",
+          "log_sha256": "dc0ddf6b6b8505c4f3103fa0e31ce16bbe2a18e20f0a12aa2294cf24809e9a11"
+        }
+      ],
+      "binary_sha256": "91b2a1b8d6383c4a618f096f76391bb32ca4f919a28287aca82a455d720910fe"
+    },
+    {
+      "test": "test_wave_mask_extremes",
+      "status": "passed",
+      "commands": [
+        {
+          "name": "link-test_wave_mask_extremes",
+          "command": [
+            "c++",
+            "-std=c++20",
+            "-O2",
+            "-g0",
+            "-pthread",
+            "-I",
+            "/tmp/cybersand-mrc002/native-compat-work/native/include",
+            "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+            "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+            "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+            "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+            "-DCYBERSAND_NATIVE_WORK_PROFILE",
+            "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+            "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+            "/tmp/cybersand-mrc002/native-compat-work/build/world.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/material_rules.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/scheduler_geometry.o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/settled_world_discovery.o",
+            "/tmp/cybersand-mrc002/native-compat-work/native/tests/test_wave_mask_extremes.cpp",
+            "-o",
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_wave_mask_extremes"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:03:18.704631+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:03:21.427950+00:00",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "run-test_wave_mask_extremes",
+          "command": [
+            "/tmp/cybersand-mrc002/native-compat-work/build/test_wave_mask_extremes"
+          ],
+          "cwd": "/tmp/cybersand-mrc002/native-compat-work",
+          "watchdog_seconds": 600,
+          "started_utc": "2026-12-03T03:03:21.428493+00:00",
+          "status": "passed",
+          "returncode": 0,
+          "completed_utc": "2026-12-03T03:03:23.149499+00:00",
+          "log_sha256": "e5f9999e576078f6346a3ac8ca7af0fe004f6f9623f90823cc987991145b7658"
+        }
+      ],
+      "binary_sha256": "85c445f984e5eff522c9cdb81de2e6e594d4c1bf3ec594fa40abd0c1a09c8822"
+    },
+    {
+      "test": "test_persistent_worker_pool",
+      "status": "passed",
+      "scope": "Standalone TEST_HOOKS lifetime test; normal World objects intentionally excluded.",
+      "receipt": "standalone-pool-check.json",
+      "checks": 509,
+      "binary_sha256": "002ac6a658594d64902db0102342f705d7af6190fb088073ba3a08e70f931b13"
+    }
+  ],
+  "boundaries": [
+    "Auxiliary native-only composition; every non-native path is unchanged6571.",
+    "No combined Windows, full native suite, performance, runtime, application or production selection claim.",
+    "Successful independent standalone pool test does not relabel the invalid mixed-layout linked invocation."
+  ],
+  "apparatus_adverse_evidence": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "stage": "compile",
+      "reason": "Resolver split the inner cache loop and omitted closing preprocessor scope. Fixed with anchored last-loop split.",
+      "raw_availability": "Original full compiler log was overwritten after ENOSPC prevented attempted retention. Initial compiler failure and source SHA were observed and disclosed; no native process ran.",
+      "world_source_sha256": "07d7d4a80816dbad8cd9724008cc0f2b82bf4c3b48fb5db8b65d006851851e5f"
+    },
+    {
+      "attempt": 2,
+      "status": "invalid",
+      "reason": "Physical-hash standalone link omitted required standalone main macro. Prior successful native checks and link failure retained in attempt-2-standalone-link-configuration."
+    },
+    {
+      "attempt": 3,
+      "status": "invalid",
+      "process_status": "incomplete",
+      "reason": "Pool TEST_HOOKS changes inline class layout; linking normal World objects violated the one-definition rule. Its600-second timeout remains incomplete process evidence. Correct standalone build passed509 checks.",
+      "raw_receipt": "focused-checks.json"
+    }
+  ]
+}

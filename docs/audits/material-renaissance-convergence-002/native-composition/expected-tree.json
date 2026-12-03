@@ -1,0 +1,8 @@
+{
+  "scope": "Auxiliary native-only composition; every non-native path remains exact6571.",
+  "expected_source_tree": "cc3107fbf8dbe668488c02958bd1d20825059719",
+  "native_tree": "5f6cdbf9cf1f152f7a2850778bb89f03f8e98a29",
+  "parent_material": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "parent_native": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "delta_paths": 27
+}

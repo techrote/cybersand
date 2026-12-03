@@ -1,0 +1,43 @@
+be9714a20ed5349b47f44816d78f0fe715b38c61
+100644 b41f560cd4727ccd8980f214c4291a7162081a25 1	Makefile
+100644 5d383e8b5379f933aaad639d73e56dd05c6c207f 2	Makefile
+100644 0ffa274922066bd79c925ba5c58d2d3a8acb8e59 3	Makefile
+100644 70b14f549a2aef01dbd87d62c31c90846e7c5421 1	docs/operations/cybersand-codex-development-handover.md
+100644 a7f54f3eef5ce0445000dc288571d36e3dd34802 2	docs/operations/cybersand-codex-development-handover.md
+100644 81ba5d081d4f3b61b6e6dd5eea90893b02daf568 3	docs/operations/cybersand-codex-development-handover.md
+100644 c8df58ca0ccbd94530002253b3473959ca15d79c 1	docs/reference/retrieval-corpus.json
+100644 3f6d356d7011b30983310075067ed540e9272d56 2	docs/reference/retrieval-corpus.json
+100644 fca6f0ffd7e946310b9116d7df69a15c0065caea 3	docs/reference/retrieval-corpus.json
+100644 7146360a31a18b1034a851e3be8e73a8a179ebc7 1	docs/reference/status-and-roadmap.md
+100644 3715b894f81f8d061143c1e2f1914593214c1769 2	docs/reference/status-and-roadmap.md
+100644 76bc4121045123277e7340f651c8d3602fd52eeb 3	docs/reference/status-and-roadmap.md
+100644 bfb31bea0bc5262a8e77ccbcddd4d2fd3a91047c 1	native/src/world.cpp
+100644 355af0c6a5b7ac3f21dab7ad910ab7400183558e 2	native/src/world.cpp
+100644 763b097b6020948b20d174ed48fb7cdbe5d5c81b 3	native/src/world.cpp
+
+Auto-merging Makefile
+CONFLICT (content): Merge conflict in Makefile
+Auto-merging docs/README.md
+Auto-merging docs/architecture/liquid-prepared-setup-and-receipts.md
+Auto-merging docs/architecture/simulation-tick-and-threading.md
+Auto-merging docs/operations/cybersand-codex-development-handover.md
+CONFLICT (content): Merge conflict in docs/operations/cybersand-codex-development-handover.md
+Auto-merging docs/reference/retrieval-corpus.json
+CONFLICT (content): Merge conflict in docs/reference/retrieval-corpus.json
+Auto-merging docs/reference/status-and-roadmap.md
+CONFLICT (content): Merge conflict in docs/reference/status-and-roadmap.md
+Auto-merging godot/native_extension/cyber_prepared_liquid_world.hpp
+Auto-merging godot/scripts/main.gd
+Auto-merging godot/scripts/shared_workbench.gd
+Auto-merging godot/scripts/workbench_setup.gd
+Auto-merging native/include/cybersand/water_normalization.hpp
+Auto-merging native/include/cybersand/world.hpp
+Auto-merging native/src/world.cpp
+CONFLICT (content): Merge conflict in native/src/world.cpp
+Auto-merging native/src/world_pressure.inc
+Auto-merging native/src/world_wave.inc
+Auto-merging native/tests/test_liquid_run_receipt.cpp
+Auto-merging native/tests/test_liquid_solver_policy.cpp
+Auto-merging native/tests/test_world.cpp
+Auto-merging tools/ci/test_worldgen_build_inventory.py
+Auto-merging tools/material_catalogue/compatibility.py

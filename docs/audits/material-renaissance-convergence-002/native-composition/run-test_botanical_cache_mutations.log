@@ -1,0 +1,35 @@
+BOTANICAL_MUTATION family=phased chunk=18 workers=1 content=4166364272518595624 physical=11670302143155017721
+BOTANICAL_MUTATION_WORKERS family=phased chunk=18 configured=1 observed=1
+BOTANICAL_MUTATION family=phased chunk=18 workers=2 content=4166364272518595624 physical=11670302143155017721
+BOTANICAL_MUTATION_WORKERS family=phased chunk=18 configured=2 observed=2
+BOTANICAL_MUTATION family=phased chunk=18 workers=4 content=4166364272518595624 physical=11670302143155017721
+BOTANICAL_MUTATION_WORKERS family=phased chunk=18 configured=4 observed=4
+BOTANICAL_MUTATION family=phased chunk=18 workers=6 content=4166364272518595624 physical=11670302143155017721
+BOTANICAL_MUTATION_WORKERS family=phased chunk=18 configured=6 observed=6
+BOTANICAL_MUTATION family=phased chunk=32 workers=1 content=4094128590093120807 physical=11598565733243398394
+BOTANICAL_MUTATION_WORKERS family=phased chunk=32 configured=1 observed=1
+BOTANICAL_MUTATION family=phased chunk=32 workers=2 content=4094128590093120807 physical=11598565733243398394
+BOTANICAL_MUTATION_WORKERS family=phased chunk=32 configured=2 observed=2
+BOTANICAL_MUTATION family=phased chunk=32 workers=4 content=4094128590093120807 physical=11598565733243398394
+BOTANICAL_MUTATION_WORKERS family=phased chunk=32 configured=4 observed=4
+BOTANICAL_MUTATION family=phased chunk=32 workers=6 content=4094128590093120807 physical=11598565733243398394
+BOTANICAL_MUTATION_WORKERS family=phased chunk=32 configured=6 observed=6
+BOTANICAL_MUTATION family=phased chunk=48 workers=1 content=3268457615555291999 physical=717918672775211668
+BOTANICAL_MUTATION_WORKERS family=phased chunk=48 configured=1 observed=1
+BOTANICAL_MUTATION family=phased chunk=48 workers=2 content=3268457615555291999 physical=717918672775211668
+BOTANICAL_MUTATION_WORKERS family=phased chunk=48 configured=2 observed=2
+BOTANICAL_MUTATION family=phased chunk=48 workers=4 content=3268457615555291999 physical=717918672775211668
+BOTANICAL_MUTATION_WORKERS family=phased chunk=48 configured=4 observed=4
+BOTANICAL_MUTATION family=phased chunk=48 workers=6 content=3268457615555291999 physical=717918672775211668
+BOTANICAL_MUTATION_WORKERS family=phased chunk=48 configured=6 observed=6
+BOTANICAL_MUTATION family=phased chunk=128 workers=1 content=5324023467183042635 physical=15262830631927067730
+BOTANICAL_MUTATION_WORKERS family=phased chunk=128 configured=1 observed=1
+BOTANICAL_MUTATION family=phased chunk=128 workers=2 content=5324023467183042635 physical=15262830631927067730
+BOTANICAL_MUTATION_WORKERS family=phased chunk=128 configured=2 observed=2
+BOTANICAL_MUTATION family=phased chunk=128 workers=4 content=5324023467183042635 physical=15262830631927067730
+BOTANICAL_MUTATION_WORKERS family=phased chunk=128 configured=4 observed=4
+BOTANICAL_MUTATION family=phased chunk=128 workers=6 content=5324023467183042635 physical=15262830631927067730
+BOTANICAL_MUTATION_WORKERS family=phased chunk=128 configured=6 observed=6
+BOTANICAL_MUTATION family=serial chunk=48 workers=1 content=7850444665474220684 physical=1133741529298831485
+BOTANICAL_MUTATION_WORKERS family=serial chunk=48 configured=1 observed=0
+BOTANICAL_MUTATION PASS checks=22996 cache_hits=0 certificates=0
