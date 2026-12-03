@@ -450,10 +450,12 @@ func _refresh_status() -> void:
 	elif _mode == 4:
 		var contacts: int = 0
 		var displaced: int = 0
+		var unresolved: int = 0
 		for row: Dictionary in last.get("native_contact", []):
 			contacts += int(row.get("contacts", 0))
 			displaced += int(row.get("displaced", 0))
-		_status.text += "   Native contacts %d   Displaced %d" % [contacts, displaced]
+			unresolved += int(row.get("unresolved", 0))
+		_status.text += "   Native contacts %d   Displaced %d   Unresolved %d" % [contacts, displaced, unresolved]
 	elif _mode == 5:
 		_status.text += "   Bodies %d   Wood removed %d   Segments/interval %d   Terrain responses %d" % [
 			_observation.body_ids.size(), last.get("erased_cells", 0), last.get("segment_count", 4), last.get("terrain_response_observations", 0)]
