@@ -1,0 +1,597 @@
+{
+  "schema": "mainline-admission-sequence3-independent-review-v1",
+  "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+  "tree": "c06912202c8f03b495f446e6eec7f553a87fadd7",
+  "run": 47027779621,
+  "status": "focused_runtime_and_published_manifest_review_passed",
+  "publication": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+  "focus": [
+    "test_liquid_host_evidence",
+    "test_prepared_admission_diagnostics",
+    "test_native_runtime_file_observation",
+    "test_native_sha256_paths",
+    "test_workbench_rectangles_memo",
+    "test_liquid_physical_transaction",
+    "test_hard_surface_incremental_packet",
+    "test_lcb_inertial_adapter",
+    "test_lcb_pressure_reference"
+  ],
+  "sourceEquivalence": {
+    "baseline": "1d92833f4429a88b2e798f54a9c3758193657da2",
+    "candidate": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+    "productionSourceChanges": [],
+    "files": [
+      ".github/mainline-convergence-qualification-request.json",
+      ".github/workflows/gdextension.yml",
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "godot/addons/cybersand_native/runtime-provenance.json",
+      "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "tools/ci/download_godot_custody.py",
+      "tools/ci/mainline_runtime_publication.py",
+      "tools/ci/mainline_runtime_publish_request.json",
+      "tools/ci/test_download_godot_custody.py",
+      "tools/ci/test_godot_attempt_custody.py"
+    ],
+    "status": "unchanged-native-and-godot-source"
+  },
+  "focused_status": "all_22_cases_per_os_passed",
+  "publication_tree": "ef23bb86c929cb7e8dd02ffaf7d4a8dcd45da6fd",
+  "publication_parent": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+  "focused": {
+    "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+    "scope": "Independent direct runtime shard log and artifact metadata review",
+    "status": "passed",
+    "platforms": {
+      "linux": {
+        "caseCount": 22,
+        "shards": [
+          {
+            "job": 143988400616,
+            "index": 0,
+            "artifact": {
+              "id": 15683130956,
+              "name": "mainline-runtime-shard-linux-0-47027779621-1",
+              "bytes": 9522,
+              "sha256": "dd3ac98164e5a3e74551ef92ecf5075e3bd446fecb32b035e59c732a8633cff5",
+              "run": 47027779621,
+              "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+            }
+          },
+          {
+            "job": 143988400688,
+            "index": 1,
+            "artifact": {
+              "id": 15682549428,
+              "name": "mainline-runtime-shard-linux-1-47027779621-1",
+              "bytes": 14206,
+              "sha256": "e056f8f0386ccd60f85374fc84bbbe156cd9fc43dd9f7cf74ef0349707ac9641",
+              "run": 47027779621,
+              "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+            }
+          },
+          {
+            "job": 143988400654,
+            "index": 2,
+            "artifact": {
+              "id": 15682732384,
+              "name": "mainline-runtime-shard-linux-2-47027779621-1",
+              "bytes": 19289,
+              "sha256": "c2f1ac5d823eccbc562af381fe1e07bca92768cb2a7001fb88cdba6eaf7aa0f9",
+              "run": 47027779621,
+              "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+            }
+          },
+          {
+            "job": 143988400656,
+            "index": 3,
+            "artifact": {
+              "id": 15683340711,
+              "name": "mainline-runtime-shard-linux-3-47027779621-1",
+              "bytes": 14365,
+              "sha256": "e181d5d4f943fc3d7b6468ce968b291cb86635d66dd0b28dc093f23e221d0c5f",
+              "run": 47027779621,
+              "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+            }
+          }
+        ],
+        "witnesses": {
+          "host": {
+            "assertions": 58,
+            "failures": 0
+          },
+          "runtime_file": {
+            "assertions": 215,
+            "failures": 0
+          },
+          "prepared": {
+            "assertions": 189,
+            "failures": 0
+          },
+          "sha": {
+            "assertions": 75,
+            "failures": 0
+          },
+          "memo": {
+            "assertions": 22,
+            "failures": 0
+          },
+          "transaction": {
+            "assertions": 119,
+            "failures": 0
+          },
+          "inertial": {
+            "assertions": 10192,
+            "failures": 0,
+            "completed": {
+              "cyps_continuation": true,
+              "default_preservation": true,
+              "instance_readback": true,
+              "mixed_workers": true,
+              "oracle_parameters": true,
+              "radius_transaction": true
+            }
+          },
+          "pressure": {
+            "assertions": 1934,
+            "failures": 0,
+            "completed": {
+              "default_goldens": true,
+              "empty_only_gas": true,
+              "gas_identity": true,
+              "gas_merge_split": true,
+              "native_dispatch": true,
+              "no_fallback": true,
+              "physical_state_hash": true,
+              "quantity_ledger": true,
+              "refusal_isolation": true,
+              "save_roundtrip": true,
+              "vent_reseal": true,
+              "worker_parity": true
+            }
+          },
+          "hard_surface": {
+            "assertions": 477,
+            "failures": 0
+          }
+        },
+        "sha_paths": "NATIVE_SHA256_PATHS: compression=x86_sha_extensions qualification=accelerated_and_portable lengths=37"
+      },
+      "windows": {
+        "caseCount": 22,
+        "shards": [
+          {
+            "job": 143987290973,
+            "index": 0,
+            "artifact": {
+              "id": 15681659279,
+              "name": "mainline-runtime-shard-windows-0-47027779621-1",
+              "bytes": 9506,
+              "sha256": "026b39cba28fcc35a6abc58dd8ab43d7e288971798e6df5db2abe2ed89a5b5f5",
+              "run": 47027779621,
+              "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+            }
+          },
+          {
+            "job": 143987290985,
+            "index": 1,
+            "artifact": {
+              "id": 15681534652,
+              "name": "mainline-runtime-shard-windows-1-47027779621-1",
+              "bytes": 14160,
+              "sha256": "af6421b1927c98f858a956dcd3d2ac82c25303d072ac0167a88326a1d19c49ba",
+              "run": 47027779621,
+              "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+            }
+          },
+          {
+            "job": 143987291044,
+            "index": 2,
+            "artifact": {
+              "id": 15682863114,
+              "name": "mainline-runtime-shard-windows-2-47027779621-1",
+              "bytes": 19231,
+              "sha256": "70464cd0e181eb52d03444d0000b698dece80d05b8fc970a02b9983d45e387de",
+              "run": 47027779621,
+              "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+            }
+          },
+          {
+            "job": 143987290952,
+            "index": 3,
+            "artifact": {
+              "id": 15683325538,
+              "name": "mainline-runtime-shard-windows-3-47027779621-1",
+              "bytes": 14264,
+              "sha256": "3f842e4906f5eb9e8799ac337ae5340c46cdbc3564014417903f91d610ada400",
+              "run": 47027779621,
+              "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+            }
+          }
+        ],
+        "witnesses": {
+          "host": {
+            "assertions": 58,
+            "failures": 0
+          },
+          "runtime_file": {
+            "assertions": 215,
+            "failures": 0
+          },
+          "prepared": {
+            "assertions": 194,
+            "failures": 0
+          },
+          "sha": {
+            "assertions": 75,
+            "failures": 0
+          },
+          "memo": {
+            "assertions": 22,
+            "failures": 0
+          },
+          "transaction": {
+            "assertions": 119,
+            "failures": 0
+          },
+          "inertial": {
+            "assertions": 10192,
+            "failures": 0,
+            "completed": {
+              "cyps_continuation": true,
+              "default_preservation": true,
+              "instance_readback": true,
+              "mixed_workers": true,
+              "oracle_parameters": true,
+              "radius_transaction": true
+            }
+          },
+          "pressure": {
+            "assertions": 1934,
+            "failures": 0,
+            "completed": {
+              "default_goldens": true,
+              "empty_only_gas": true,
+              "gas_identity": true,
+              "gas_merge_split": true,
+              "native_dispatch": true,
+              "no_fallback": true,
+              "physical_state_hash": true,
+              "quantity_ledger": true,
+              "refusal_isolation": true,
+              "save_roundtrip": true,
+              "vent_reseal": true,
+              "worker_parity": true
+            }
+          },
+          "hard_surface": {
+            "assertions": 477,
+            "failures": 0
+          }
+        },
+        "sha_paths": "NATIVE_SHA256_PATHS: compression=x86_sha_extensions qualification=accelerated_and_portable lengths=37"
+      }
+    }
+  },
+  "execution_rows": [
+    {
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "run": 47027779621,
+      "job": 143987290973,
+      "platform": "windows",
+      "cases": [
+        "test_coupling_lockstep_desktop",
+        "test_liquid_host_evidence",
+        "test_native_runtime_file_observation",
+        "test_lcb_pressure_reference"
+      ],
+      "markers": [
+        "LIQUID_HOST_EVIDENCE: 58 assertions, 0 failures",
+        "NATIVE_RUNTIME_FILE_OBSERVATION: 215 assertions; 0 failures",
+        "LCB_PRESSURE_REFERENCE: 1934 assertions; 0 failures; completed={\"default_goldens\":true,\"empty_only_gas\":true,\"gas_identity\":true,\"gas_merge_split\":true,\"native_dispatch\":true,\"no_fallback\":true,\"physical_state_hash\":true,\"quantity_ledger\":true,\"refusal_isolation\":true,\"save_roundtrip\":true,\"vent_reseal\":true,\"worker_parity\":true}"
+      ],
+      "artifactId": "15681659279",
+      "artifactSha256": "026b39cba28fcc35a6abc58dd8ab43d7e288971798e6df5db2abe2ed89a5b5f5",
+      "shard": 0,
+      "checkoutSourceSeen": true,
+      "artifact": {
+        "id": 15681659279,
+        "name": "mainline-runtime-shard-windows-0-47027779621-1",
+        "bytes": 9506,
+        "sha256": "026b39cba28fcc35a6abc58dd8ab43d7e288971798e6df5db2abe2ed89a5b5f5",
+        "run": 47027779621,
+        "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+      }
+    },
+    {
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "run": 47027779621,
+      "job": 143987290985,
+      "platform": "windows",
+      "cases": [
+        "test_coupling_lockstep_semantics",
+        "test_workbench_physics_publication",
+        "test_workbench_failure_recovery",
+        "test_wave_flow",
+        "test_prepared_admission_diagnostics",
+        "test_native_sha256_paths"
+      ],
+      "markers": [
+        "PREPARED_ADMISSION_DIAGNOSTICS: 194 assertions; 0 failures",
+        "NATIVE_SHA256_PATHS: compression=x86_sha_extensions qualification=accelerated_and_portable lengths=37",
+        "NATIVE_SHA256_PATHS: 75 assertions; 0 failures"
+      ],
+      "artifactId": "15681534652",
+      "artifactSha256": "af6421b1927c98f858a956dcd3d2ac82c25303d072ac0167a88326a1d19c49ba",
+      "shard": 1,
+      "checkoutSourceSeen": true,
+      "artifact": {
+        "id": 15681534652,
+        "name": "mainline-runtime-shard-windows-1-47027779621-1",
+        "bytes": 14160,
+        "sha256": "af6421b1927c98f858a956dcd3d2ac82c25303d072ac0167a88326a1d19c49ba",
+        "run": 47027779621,
+        "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+      }
+    },
+    {
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "run": 47027779621,
+      "job": 143987291044,
+      "platform": "windows",
+      "cases": [
+        "test_simulation_worker_interest_ownership",
+        "test_workbench_native_rendezvous_integration",
+        "test_workbench_wave",
+        "test_persistent_area_native_bridge",
+        "test_workbench_rectangles_memo",
+        "test_liquid_physical_transaction"
+      ],
+      "markers": [
+        "WORKBENCH_RECTANGLES_MEMO checks=22 failures=0 cold_us=148670 warm_us=27",
+        "LIQUID_PHYSICAL_TRANSACTION: 119 assertions; 0 failures"
+      ],
+      "artifactId": "15682863114",
+      "artifactSha256": "70464cd0e181eb52d03444d0000b698dece80d05b8fc970a02b9983d45e387de",
+      "shard": 2,
+      "checkoutSourceSeen": true,
+      "artifact": {
+        "id": 15682863114,
+        "name": "mainline-runtime-shard-windows-2-47027779621-1",
+        "bytes": 19231,
+        "sha256": "70464cd0e181eb52d03444d0000b698dece80d05b8fc970a02b9983d45e387de",
+        "run": 47027779621,
+        "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+      }
+    },
+    {
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "run": 47027779621,
+      "job": 143987290952,
+      "platform": "windows",
+      "shard": 3,
+      "cases": [
+        "test_workbench_owner_deadline",
+        "test_workbench_physics_pacing",
+        "test_workbench_wave_spill",
+        "test_persistent_area_residency_native",
+        "test_hard_surface_incremental_packet",
+        "test_lcb_inertial_adapter"
+      ],
+      "markers": [
+        "HARD_SURFACE_INCREMENTAL stress stats {\"chunks_rebuilt\":685,\"chunks_reused\":22611,\"full_mask_copies\":1,\"last_changed_tiles\":3,\"last_invalidated_tiles\":3,\"recovery_full_refreshes\":0,\"tile_mask_copies\":429}",
+        "HARD_SURFACE_INCREMENTAL 477 checks passed",
+        "LCB_INERTIAL_ADAPTER: 10192 assertions; 0 failures; completed={\"cyps_continuation\":true,\"default_preservation\":true,\"instance_readback\":true,\"mixed_workers\":true,\"oracle_parameters\":true,\"radius_transaction\":true}"
+      ],
+      "artifactId": "15683325538",
+      "artifactSha256": "3f842e4906f5eb9e8799ac337ae5340c46cdbc3564014417903f91d610ada400",
+      "checkoutSourceSeen": true,
+      "artifact": {
+        "id": 15683325538,
+        "name": "mainline-runtime-shard-windows-3-47027779621-1",
+        "bytes": 14264,
+        "sha256": "3f842e4906f5eb9e8799ac337ae5340c46cdbc3564014417903f91d610ada400",
+        "run": 47027779621,
+        "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+      }
+    },
+    {
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "run": 47027779621,
+      "job": 143988400616,
+      "platform": "linux",
+      "shard": 0,
+      "cases": [
+        "test_coupling_lockstep_desktop",
+        "test_liquid_host_evidence",
+        "test_native_runtime_file_observation",
+        "test_lcb_pressure_reference"
+      ],
+      "markers": [
+        "LIQUID_HOST_EVIDENCE: 58 assertions, 0 failures",
+        "NATIVE_RUNTIME_FILE_OBSERVATION: 215 assertions; 0 failures",
+        "LCB_PRESSURE_REFERENCE: 1934 assertions; 0 failures; completed={\"default_goldens\":true,\"empty_only_gas\":true,\"gas_identity\":true,\"gas_merge_split\":true,\"native_dispatch\":true,\"no_fallback\":true,\"physical_state_hash\":true,\"quantity_ledger\":true,\"refusal_isolation\":true,\"save_roundtrip\":true,\"vent_reseal\":true,\"worker_parity\":true}"
+      ],
+      "artifactId": "15683130956",
+      "artifactSha256": "dd3ac98164e5a3e74551ef92ecf5075e3bd446fecb32b035e59c732a8633cff5",
+      "checkoutSourceSeen": true,
+      "artifact": {
+        "id": 15683130956,
+        "name": "mainline-runtime-shard-linux-0-47027779621-1",
+        "bytes": 9522,
+        "sha256": "dd3ac98164e5a3e74551ef92ecf5075e3bd446fecb32b035e59c732a8633cff5",
+        "run": 47027779621,
+        "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+      }
+    },
+    {
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "run": 47027779621,
+      "job": 143988400654,
+      "platform": "linux",
+      "shard": 2,
+      "cases": [
+        "test_simulation_worker_interest_ownership",
+        "test_workbench_native_rendezvous_integration",
+        "test_workbench_wave",
+        "test_persistent_area_native_bridge",
+        "test_workbench_rectangles_memo",
+        "test_liquid_physical_transaction"
+      ],
+      "markers": [
+        "WORKBENCH_RECTANGLES_MEMO checks=22 failures=0 cold_us=161698 warm_us=20",
+        "LIQUID_PHYSICAL_TRANSACTION: 119 assertions; 0 failures"
+      ],
+      "artifactId": "15682732384",
+      "artifactSha256": "c2f1ac5d823eccbc562af381fe1e07bca92768cb2a7001fb88cdba6eaf7aa0f9",
+      "checkoutSourceSeen": true,
+      "artifact": {
+        "id": 15682732384,
+        "name": "mainline-runtime-shard-linux-2-47027779621-1",
+        "bytes": 19289,
+        "sha256": "c2f1ac5d823eccbc562af381fe1e07bca92768cb2a7001fb88cdba6eaf7aa0f9",
+        "run": 47027779621,
+        "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+      }
+    },
+    {
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "run": 47027779621,
+      "job": 143988400656,
+      "platform": "linux",
+      "shard": 3,
+      "cases": [
+        "test_workbench_owner_deadline",
+        "test_workbench_physics_pacing",
+        "test_workbench_wave_spill",
+        "test_persistent_area_residency_native",
+        "test_hard_surface_incremental_packet",
+        "test_lcb_inertial_adapter"
+      ],
+      "markers": [
+        "HARD_SURFACE_INCREMENTAL stress stats {\"chunks_rebuilt\":685,\"chunks_reused\":22611,\"full_mask_copies\":1,\"last_changed_tiles\":3,\"last_invalidated_tiles\":3,\"recovery_full_refreshes\":0,\"tile_mask_copies\":429}",
+        "HARD_SURFACE_INCREMENTAL 477 checks passed",
+        "LCB_INERTIAL_ADAPTER: 10192 assertions; 0 failures; completed={\"cyps_continuation\":true,\"default_preservation\":true,\"instance_readback\":true,\"mixed_workers\":true,\"oracle_parameters\":true,\"radius_transaction\":true}"
+      ],
+      "artifactId": "15683340711",
+      "artifactSha256": "e181d5d4f943fc3d7b6468ce968b291cb86635d66dd0b28dc093f23e221d0c5f",
+      "checkoutSourceSeen": true,
+      "artifact": {
+        "id": 15683340711,
+        "name": "mainline-runtime-shard-linux-3-47027779621-1",
+        "bytes": 14365,
+        "sha256": "e181d5d4f943fc3d7b6468ce968b291cb86635d66dd0b28dc093f23e221d0c5f",
+        "run": 47027779621,
+        "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+      }
+    },
+    {
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "run": 47027779621,
+      "job": 143988400688,
+      "platform": "linux",
+      "shard": 1,
+      "cases": [
+        "test_coupling_lockstep_semantics",
+        "test_workbench_physics_publication",
+        "test_workbench_failure_recovery",
+        "test_wave_flow",
+        "test_prepared_admission_diagnostics",
+        "test_native_sha256_paths"
+      ],
+      "markers": [
+        "PREPARED_ADMISSION_DIAGNOSTICS: 189 assertions; 0 failures",
+        "NATIVE_SHA256_PATHS: compression=x86_sha_extensions qualification=accelerated_and_portable lengths=37",
+        "NATIVE_SHA256_PATHS: 75 assertions; 0 failures"
+      ],
+      "artifactId": "15682549428",
+      "artifactSha256": "e056f8f0386ccd60f85374fc84bbbe156cd9fc43dd9f7cf74ef0349707ac9641",
+      "checkoutSourceSeen": true,
+      "artifact": {
+        "id": 15682549428,
+        "name": "mainline-runtime-shard-linux-1-47027779621-1",
+        "bytes": 14206,
+        "sha256": "e056f8f0386ccd60f85374fc84bbbe156cd9fc43dd9f7cf74ef0349707ac9641",
+        "run": 47027779621,
+        "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+      }
+    }
+  ],
+  "published_view_readback": [
+    {
+      "status": "passed",
+      "errors": [],
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "tree": "c06912202c8f03b495f446e6eec7f553a87fadd7",
+      "nativeInputs": 119,
+      "buildInputs": 1489,
+      "nativeBinding": 504,
+      "fullGdInputs": 1104,
+      "godotGdInputs": 1102,
+      "originalManifestSha256": "20ccb5bbbea679da17059738e6c5c15070a9ca8c007d7747b7b32ecb79ef1285",
+      "originalManifestBytes": 195896,
+      "binarySha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f",
+      "binaryBytes": 5703728,
+      "viewManifestSha256": "ae1b82e88561d680428fefe9f072bfbf9d697b5dbc042daf7b4b8ca0e0de1763",
+      "validationSha256": "3b859c9507f24a90925e4acd8cd7925b0a44ce4924223a2063e4fcbe9c6744b4",
+      "platform": "linux",
+      "publication": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+      "gitBlob": "49031528575f9a88e3b27e4ec63322aebc45de1a",
+      "actualPublishedManifestSha256": "ae1b82e88561d680428fefe9f072bfbf9d697b5dbc042daf7b4b8ca0e0de1763",
+      "actualCanonicalPublishedBytes": true
+    },
+    {
+      "status": "passed",
+      "errors": [],
+      "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "tree": "c06912202c8f03b495f446e6eec7f553a87fadd7",
+      "nativeInputs": 119,
+      "buildInputs": 1489,
+      "nativeBinding": 504,
+      "fullGdInputs": 1104,
+      "godotGdInputs": 1102,
+      "originalManifestSha256": "9f3f01fd4641a8e9e29a8d23a201f93f6b6d9883789e64a46eb129f54f4ffc6d",
+      "originalManifestBytes": 196159,
+      "binarySha256": "6d5f40342796784e5e755d149045409b9f7f3f6bad65f100252ff9ca9cdd6e0a",
+      "binaryBytes": 6995968,
+      "viewManifestSha256": "58898abd3eec97caa64724e9cbd521a9da0b7f02d4efa59f08fe4e55239689d7",
+      "validationSha256": "485f169a53ceb831b569f95280447e088f6bc3edda8d896bbeb3124913a2574c",
+      "platform": "windows",
+      "publication": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+      "gitBlob": "42f82bffe145030a4c6ee845eea2b0c6137db456",
+      "actualPublishedManifestSha256": "58898abd3eec97caa64724e9cbd521a9da0b7f02d4efa59f08fe4e55239689d7",
+      "actualCanonicalPublishedBytes": true
+    }
+  ],
+  "input_map_delta": {
+    "added": [
+      "tools/ci/download_godot_custody.py",
+      "tools/ci/test_download_godot_custody.py",
+      "tools/ci/test_godot_attempt_custody.py"
+    ],
+    "removed": [],
+    "changed": [
+      ".github/mainline-convergence-qualification-request.json",
+      ".github/workflows/gdextension.yml",
+      "tools/ci/mainline_runtime_publication.py",
+      "tools/ci/mainline_runtime_publish_request.json"
+    ],
+    "nativeChanged": []
+  },
+  "host_observation_scope": {
+    "base_assertions_per_os": 58,
+    "script_status": "not_declared_native_only",
+    "declared_current_scripts": 0,
+    "observed_current_scripts": 0,
+    "full_application_build_custody": "Complete original validated manifest remains embedded; canonical bytes and complete native/non-script map independently reconstructed.",
+    "mapped_module_binding": "unverified",
+    "fresh_runtime_file_checks": "Production collector unchanged; actual file observation case passed215 assertions per OS."
+  },
+  "limitations": [
+    "Focused runtime logs and committed manifests do not replace complete application, package, fresh-checkout or graphical gates.",
+    "The 96-observation phase/cadence/memory campaign remains source1d928/publication6235, not source6639/ac0c0.",
+    "No physical owner acceptance or 250 ms Mixed2048 result is established.",
+    "Actual full-suite Windows8907bede… differs from published6d5f4034…; separate binary metadata comparison remains distinct."
+  ],
+  "physical_owner_acceptance": false,
+  "owner_250ms_target_met": null
+}
