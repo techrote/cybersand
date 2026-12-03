@@ -44,3 +44,70 @@ an AST selector that first chose a different function's five launcher files;
 the corrected reader scopes the lookup to the existing `verified_execution`
 function's unchanged seven-frame contract. No evidence or registered population
 changed to resolve that reader error.
+
+## Independently downloaded full engineering consumer
+
+The [independent-consumer peer review](independent-peer-review.json) authenticates
+actual artifact 15716342504 from run 47066389080, attempt 1, job 144193471474.
+Its original ZIP is 32,931,763 bytes, SHA-256
+`527fe643f4d6c4c4c25f33efc8c42ea3fc5eb18d3cebafb43e1cbe437062e51b`.
+All 344 regular members were reread, totaling 48,745,627 bytes. The source, tree,
+Windows native runtime and pinned Godot are exactly the final producer identities.
+The artifact's original complete member inventory is retained in the peer report.
+
+The [reader](review_independent_science.py) actually reran all three unchanged
+frozen graphical validators against the original extracted receipts, logs and
+PNGs. These are the ten original landscapes with their exact 20 frames, the
+thirteen additional landscapes with their exact 26 frames, and the separate
+five-frame mature-cut exercise. Both landscape routes grow all 31 species in their
+96-tick native adapter checks and conserve Water. Their complete registered Play
+windows, native readbacks, authored replacement acknowledgements, source hashes,
+child and parent natural exits, and original watchdogs pass. The reader executes
+no new application or native processes.
+
+| Actual independent-consumer observation | Recorded result |
+| --- | --- |
+| Tropical Megaforest Play | 4,098 ticks / 235.787239 seconds / original 600-second watchdog |
+| Botanical Megatransect Play | 2,048 ticks / 333.446459 seconds / original 1,200-second watchdog |
+| Original forest succession Play | 4,109 ticks / 98.861273 seconds / original 480-second watchdog |
+| Mature fixture initial growth | 32,780 observed ticks / 713.073599 seconds / original 1,800-second watchdog |
+| Mature fixture quiet pre-cut samples | 257, ticks 32,781–33,037 |
+| Graphical cut tick | 33,037 |
+| Cut-plane coordinates / erased botanical cells | 4,608 / 2,670 |
+| Former botanical coordinates occupied at recovery | 2,005 |
+| Response observations | 723, ticks 33,038–33,760; final 32 idle |
+| Separate complete post-response rest window | 257 samples, ticks 33,761–34,017 |
+| Botanical census, mature → recovered | 130,711 → 58,232 |
+| Authored reopening | Tick zero, 62 seed cells and 13 recorded Sand edits |
+
+The 2,005 occupied coordinates are a direct recomputation from all three original
+4,608-entry arrays. They establish local positional recolonisation in this
+graphical fixture. They do not establish organism lineage, a reconciled birth or
+resource ledger, or whole-forest regeneration. The separately registered native
+cut before tick 32,768 also ends with 2,005 occupied sites, but uses a different
+cut tick, response timeline and endpoint census. That numerical coincidence is
+not a same-tick parity result. The historical zero-result statements and their
+unresolved raw attribution remain preserved in the scientific adjudication.
+
+The actual independent consumer uses the same final source, runtime, scripts,
+registered recipe and five-frame population as the separately qualified final
+Windows desktop producer. Its actual cut and response observations are not
+required to equal another graphical process's observations. Save Setup/Reopen
+reconstructs the authored starting state and supported recorded edits; no exact
+live mature-World or Wave continuation is claimed.
+
+The original hosted `publication-consumer-review.json` is joined to this exact
+independent execution receipt and the successful job step. It records the complete
+frozen `verify_independent` replay against the actual 2,196,721,808-byte engineering
+archive, SHA-256
+`b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451`.
+That hosted replay is distinct from this peer's local science review, which did
+not reconstruct the complete engineering archive or reduce the native benchmark
+subset. The receipt explicitly records no runtime publication and no physical
+owner acceptance.
+
+The [initial reader refusal](independent-initial-frame-reader-refusal.json)
+preserves a development assertion that assumed current and before frames shared
+one array. The actual original readback stores `frames` and `comparison_frames`
+separately. The final summary checks both complete arrays and their exact scene
+names; no archive byte, frozen validator or frame population changed.
