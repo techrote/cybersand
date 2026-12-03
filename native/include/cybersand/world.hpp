@@ -835,6 +835,10 @@ private:
     void merge_pressure_effects(const JobEffects& effects) noexcept;
     [[nodiscard]] bool rule_is_active(Material material, std::uint16_t state_a_value,
                                       std::uint8_t state_b_value) const noexcept;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    [[nodiscard]] bool update_botanical_cell(Chunk& source_chunk, Material material,
+                                             JobEffects* effects, const KernelReadCursor& cursor);
+#endif
     [[nodiscard]] bool update_rule_kernel(RuleKernel kernel, Material source_material,
                                           std::int64_t x, std::int64_t y,
                                           JobEffects* effects, const KernelReadCursor& cursor
