@@ -157,6 +157,34 @@ replacement and application close retire the affected sessions and observations.
 Reset/replacement/equipment Apply use explicit authored preparation and may
 restart controller and resource state; they are distinct from live handoff.
 
+
+### Retired native response and fresh physical observation
+
+An interstitial coupling response belongs to its physical session, epoch, body
+sample, native World generation and exact material revision. A later authoring
+publication can invalidate that response while the offered body sample remains
+unchanged. The worker retires the obsolete result and completion while retaining
+the identity of the sample already prepared by native code. The native serial
+freshness rule continues to reject a second preparation of that same observation.
+
+The copied physics mailbox carries a bounded retirement receipt containing the
+owner, sample and prepared/retired revisions. Main checks the current physical
+owner, current mailbox, outstanding wait and lifecycle fences before asking its
+existing physical session to pack a fresh observation of the actual RIDs.
+This operation advances the observation serial without advancing Rapier or
+applying an obsolete force packet. Existing equipment/effect queues and emitter
+cadence retain their normal admission and consumption rules.
+
+Pause, cancellation, stopped workers, persistent capture, prepared replacement
+and pending reset continue to block this refresh. An explicit Resume follows the
+existing fresh neutral publication path. Step retains its existing one-request
+mechanical/native command boundary. Old receipts cannot republish after a newer
+sample, a completed owner replacement or a retired session.
+
+The implementation is in Main's `_refresh_retired_workbench_sample()` and the
+worker's copied `workbench_retired_sample_current()` gate. The worker never reads
+a main-thread RID, and this repair adds no native build input or runtime change.
+
 ## Paused placement and live physical grabbing
 
 The existing toolbar tool selector has **Live grab** and **Place / rotate**
@@ -445,3 +473,17 @@ qualification evidence must identify the tested source and matching runtime.
 The native response-owner capacity change requires rebuilt Windows and Linux
 runtime candidates. A schema or headless pass does not constitute graphical
 playfeel acceptance, a Windows execution, or a broad performance result.
+
+
+The additive
+[test_workbench_response_retirement.gd](../../godot/tests/test_workbench_response_retirement.gd)
+constructs an exact retirement ordering using a real native World and physical
+RIDs with an unstarted worker thread. Its negative control retains the native
+duplicate-refusal rule; the repaired path checks fresh pose publication, queued
+action consumption, pause/resume, single-step and natural cleanup.
+The ordinary threaded
+[test_workbench_actor_interaction.gd](../../godot/tests/test_workbench_actor_interaction.gd)
+remains a separate requirement. A constructed ordering does not identify the
+exact cause of an earlier hosted failure whose refused packet was not retained.
+[Response-retirement qualification](../audits/workbench-production-completion-002/response-retirement-qualification.md)
+keeps those scopes and their actual executed results distinct.

@@ -10,6 +10,29 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Ordinary Workbench production 002
+
+Use the [portable Workbench owner routes](../operations/workbench-production-002-evaluation.md)
+for camera and command discovery, six workspace presets, independent text scaling,
+Save/Reopen, preference recovery, offline Art and multipart Architecture. The
+[admission register](../audits/workbench-production-completion-002/admission-register.md)
+owns qualification dispositions and the independent component sequence. New
+[focused questions](retrieval-questions-workbench-production-002.json) supplement
+the original creative and general question populations. NetGraph is absent from
+this ordinary candidate; its separate measurements do not qualify enabled modes.
+
+## Creative Art and Architecture workflow 003
+
+Use the [first-use and recovery route](../operations/art-architecture-workflow-003-evaluation.md)
+for Review context, Approve and send, local correction, saved proposal reuse,
+connected assembly recipes, inspected next-part suggestions and native results.
+The [mode and approval contract](../systems/creative-workflow-modes.md) owns
+presentation, finite Art approval, individual-stage Architecture authority,
+evidence states and mock-only AutoArt boundaries.
+[Focused questions](retrieval-questions-creative-workflow.json) are additive to
+the unchanged general retrieval set. Draft/HOLD and physical acceptance remain
+distinct from native fixture execution.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

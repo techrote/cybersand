@@ -1,0 +1,132 @@
+{
+  "schema": "workbench-production-002-adjacent-head-review-v1",
+  "reviewed_at": "2026-12-03T03:30:34.526373+00:00",
+  "review_scope": "Read-only bounded source/interface delta review; no imported application/native code, no runtime build, no engine execution, no performance or merged compatibility claim.",
+  "selected_frozen_application": {
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+  },
+  "records": [
+    {
+      "pr": 878,
+      "previous_source": "0451766d23443672800745337ff701d35cc2e523",
+      "previous_tree": "b5a22f6a5ed3ab3425c42f89f48ac59c7669e7f7",
+      "reviewed_source": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+      "reviewed_tree": "911c0150beef50be6540728470789084ba6fcae3",
+      "old_is_ancestor": true,
+      "changed_paths_count": 26,
+      "production_application_changes": [],
+      "native_production_changes": [],
+      "selected_path_blobs": {
+        "godot/scripts/main.gd": {
+          "before": "687faa95b79fed5791aa15f1efcccf9ca573831c",
+          "after": "687faa95b79fed5791aa15f1efcccf9ca573831c"
+        },
+        "godot/scripts/simulation_worker.gd": {
+          "before": "c9e02d6fc612ea94abbdd4653d772351b2b06762",
+          "after": "c9e02d6fc612ea94abbdd4653d772351b2b06762"
+        },
+        "native/src/world.cpp": {
+          "before": "763b097b6020948b20d174ed48fb7cdbe5d5c81b",
+          "after": "763b097b6020948b20d174ed48fb7cdbe5d5c81b"
+        }
+      },
+      "findings": [
+        "No changed application script, native production source or native public/binding interface in the reviewed delta; Q5 requires no application port.",
+        "The unchanged worker still clears _workbench_prepared_sample on stale coupling-response retirement. Future convergence must preserve the Q5 owner-matched retirement/fresh-RID-observation correction while reconciling the newer owner/wait paths.",
+        "New native publication view replaces top-level build_inputs with a non-script native_input_binding and hash-bound complete embedded full_build_custody. Packaging/manifest admission explicitly verifies that projection. Future runtime adoption must handle this schema without treating it as the Q5 retained runtime family.",
+        "Host-observation fixture now retains the bounded sorted script prefix and capacity-refused status; its historical native-only branch reads a separately identified #800 fixture. Production observation acquisition is unchanged."
+      ],
+      "runtime_metadata": [
+        {
+          "source": "0451766d23443672800745337ff701d35cc2e523",
+          "path": "godot/addons/cybersand_native/runtime-provenance.json",
+          "manifest_blob": "f0ca61c2eb111e1b35ffc837f67060d495843aca",
+          "build_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+          "platform": "windows",
+          "runtime_sha256": "9a7601ce1ef38c0a1236fada9bf3c5cd92b52778abf24c4af0e6b568b172e2cf",
+          "bytes": 6995968,
+          "kind": null,
+          "native_input_count": 119,
+          "top_level_build_input_count": 1483,
+          "embedded_full_custody": false
+        },
+        {
+          "source": "0451766d23443672800745337ff701d35cc2e523",
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "manifest_blob": "0acfcd0c3a479ec15d70748fd46dcff0e82c4df9",
+          "build_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+          "platform": "linux",
+          "runtime_sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f",
+          "bytes": 5703728,
+          "kind": null,
+          "native_input_count": 119,
+          "top_level_build_input_count": 1483,
+          "embedded_full_custody": false
+        },
+        {
+          "source": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+          "path": "godot/addons/cybersand_native/runtime-provenance.json",
+          "manifest_blob": "6e7fdbfabd86b7c3ef2708a21a1ecdf01db9216f",
+          "build_commit": "1d92833f4429a88b2e798f54a9c3758193657da2",
+          "platform": "windows",
+          "runtime_sha256": "ad3def739d3c50f00eae0525cbab6b060d03db68faaad344582471db7b300c13",
+          "bytes": 6995968,
+          "kind": "source-matched-pubpres-mainline-draft-runtime",
+          "native_input_count": 119,
+          "top_level_build_input_count": 0,
+          "embedded_full_custody": true
+        },
+        {
+          "source": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "manifest_blob": "64a8710b3fe6d4f79811fa5a7ceada2e1b1d61c4",
+          "build_commit": "1d92833f4429a88b2e798f54a9c3758193657da2",
+          "platform": "linux",
+          "runtime_sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f",
+          "bytes": 5703728,
+          "kind": "source-matched-pubpres-mainline-draft-runtime",
+          "native_input_count": 119,
+          "top_level_build_input_count": 0,
+          "embedded_full_custody": true
+        }
+      ]
+    },
+    {
+      "pr": 876,
+      "previous_source": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+      "previous_tree": "2a2339a8498e0f8f724e9fd99cda013cddfc97a9",
+      "reviewed_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "reviewed_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+      "old_is_ancestor": true,
+      "changed_paths_count": 132,
+      "production_application_changes": [],
+      "native_production_changes": [
+        "native/src/world.cpp"
+      ],
+      "selected_path_blobs": {
+        "godot/scripts/main.gd": {
+          "before": "08570462a1486b40bd8c1053e5cce1790880c71e",
+          "after": "08570462a1486b40bd8c1053e5cce1790880c71e"
+        },
+        "godot/scripts/simulation_worker.gd": {
+          "before": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e",
+          "after": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e"
+        },
+        "native/src/world.cpp": {
+          "before": "91cec33d796bf77473780b5b936b4e0994bb0f65",
+          "after": "355af0c6a5b7ac3f21dab7ad910ab7400183558e"
+        }
+      },
+      "findings": [
+        "Only production native delta is a 256-entry constexpr RuleKernel projection in world.cpp and three lookup replacements in update_cell. Material is uint8_t; MaterialRules::descriptor delegates to the same material_definition used by every projected byte, including reserved/out-of-range fallback.",
+        "Existing transient physical-occupancy refusal remains ahead of dispatch. Prepared/capture/Restore interfaces, public headers, application scripts, owner observation paths, cell layout and persistence formats are unchanged across the reviewed delta.",
+        "Prepared/persistence native tests and ten-scene legacy botanical qualification are evidence additions; they were read but not executed in this review. No application port is required for frozen Q5; a future native adoption requires its own exact build inputs and qualification."
+      ]
+    }
+  ],
+  "application_port_required_for_frozen_q5": false,
+  "runtime_imported": false,
+  "engine_executions": 0,
+  "shared_runtime_publications": 0
+}

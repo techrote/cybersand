@@ -380,7 +380,9 @@ func launch_test_it() -> void:
 		return
 	var test_file: String = ProjectSettings.globalize_path("res://../Run-Test-It.ps1")
 	if not FileAccess.file_exists(test_file):
-		_status.text = "Missing packaged Run-Test-It.ps1; extract the complete current ZIP."
+		_status.text = "Test It requires the separate engineering component (Run-Test-It.ps1)." \
+			if OS.get_environment("WB_WORKBENCH_EVALUATOR") == "1" else \
+			"Missing packaged Run-Test-It.ps1; extract the complete current ZIP."
 		return
 	var process: int = OS.create_process("powershell.exe",
 		PackedStringArray(["-NoProfile","-ExecutionPolicy","Bypass","-File",test_file,"-Publication"]),true)
