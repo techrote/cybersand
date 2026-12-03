@@ -19,7 +19,7 @@ DEFINES=["CYBERSAND_EPOCH_CLEAR_VERIFY","CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICAT
 FLAGS=["-std=c++20","-O2","-pthread"]+["-D"+x for x in DEFINES]
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/"build/material-native-seam-review"
-REPORT={"schema":"cybersand.material-native-seam.independent-review.v1","status":"incomplete",
+REPORT={"schema":"cybersand.material-native-seam.reconstructed-review.v1","status":"incomplete",
 "original_observer":OBSERVER,"original_run_id":RUN,"original_run_attempt":ATTEMPT,"original_job_id":JOB,
 "original_artifact":ARTIFACT,"sources":SOURCES,"native_execution_repeated":False,"performance_qualification":False,
 "actual_worker_participation_measured":False,"exact_wave_live_state_continuation_claim":False,"physical_owner_acceptance":False}
@@ -100,6 +100,77 @@ def refusal(name,call,expected):
         return {"name":name,"status":"passed","refusal":str(error)}
     raise RuntimeError("Negative control accepted: "+name)
 
+MISSING_WORKFLOW="observer/.github/workflows/material-native-seam-trace.yml"
+MISSING_BLOB="8e2470e473934abffa8d7c89b053cfdf6d1cceba"
+UPLOAD_FIX="d43d23257342ff3f7892448b62b74b11671fffff"
+REFUSALS_EVIDENCE="9bee0d2d85d24f49fdf1097faefb59048f3445ef"
+
+def reconstruction_difference(actual,inventory):
+    difference={"missing":sorted(set(inventory)-actual),
+                "unlisted":sorted(actual-set(inventory)-{"payload-inventory.json"})}
+    require(difference=={"missing":[MISSING_WORKFLOW],"unlisted":[]},
+            "Reconstruction is limited to the one authenticated hidden workflow")
+    return difference
+
+def reconstruct(original):
+    directory=OUT/"separately-reconstructed-evidence"
+    directory.mkdir(exist_ok=False)
+    target=directory/"reconstructed.zip"
+    with zipfile.ZipFile(original) as archived:
+        infos={}
+        for item in archived.infolist():
+            path=PurePosixPath(item.filename)
+            require(not path.is_absolute() and ".." not in path.parts and "\\" not in item.filename
+            and ":" not in item.filename and not stat.S_ISLNK(item.external_attr>>16),"Unsafe original ZIP member")
+            if item.is_dir(): continue
+            require(str(path)==item.filename and item.filename not in infos,"Duplicate original ZIP member")
+            require(item.file_size<=64*1024**2,"Oversized original member")
+            infos[item.filename]=item
+        require(len(infos)<=10000 and sum(x.file_size for x in infos.values())<=512*1024**2,"Unbounded original ZIP")
+        inventory=json.loads(archived.read("payload-inventory.json"))
+        difference=reconstruction_difference(set(infos),inventory)
+        REPORT["original_inventory_difference"]=difference
+        REPORT["original_artifact_inventory_status"]="failed"
+        REPORT["original_archive_complete"]=False
+        REPORT["prior_refusal_evidence"]={"commit":REFUSALS_EVIDENCE,
+        "runs":[47034629529,47034891547],"disposition":"Original strict refusals remain failed"}
+        data,blob=immutable_file(OBSERVER,".github/workflows/material-native-seam-trace.yml")
+        require(blob==MISSING_BLOB,"Unexpected reconstruction Git object")
+        require(inventory[MISSING_WORKFLOW]=={"bytes":len(data),"sha256":sha(data)},
+                "Reconstruction bytes differ from the original inventoried bytes")
+        with zipfile.ZipFile(target,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as corrected:
+            for name,item in infos.items():
+                corrected.writestr(item,archived.read(name))
+            item=zipfile.ZipInfo(MISSING_WORKFLOW,date_time=(1980,1,1,0,0,0))
+            item.external_attr=0o100644<<16;item.compress_type=zipfile.ZIP_DEFLATED
+            corrected.writestr(item,data)
+        EXTRA["review/restored-observer-workflow.yml"]=data
+        existing="sources/material/native/src/world.cpp"
+        require(existing in infos,"Missing existing native source for refusal control")
+        REPORT["reconstruction_refusal_controls"]=[
+        refusal("another missing native source",lambda:reconstruction_difference(set(infos)-{existing},inventory),
+                "limited to the one authenticated"),
+        refusal("unlisted original payload",lambda:reconstruction_difference(set(infos)|{"unlisted.bin"},inventory),
+                "limited to the one authenticated")]
+    require(sha(original.read_bytes())==ARTIFACT["sha256"],"Original ZIP changed during reconstruction")
+    fixed,fix_blob=immutable_file(UPLOAD_FIX,".github/workflows/material-native-seam-trace.yml")
+    added=b"          include-hidden-files: true\n"
+    require(fixed.count(added)==1 and fixed.replace(added,b"")==data,"Future producer fix changed more than hidden-file admission")
+    REPORT["future_upload_correction"]={"commit":UPLOAD_FIX,"git_blob":fix_blob,"sha256":sha(fixed),
+    "scope":"One-line include-hidden-files setting for the isolated inventoried output",
+    "executed":False,"original_producer_retroactively_passed":False}
+    EXTRA["review/future-upload-correction.yml"]=fixed
+    reconstruction={"schema":"cybersand.material-native-seam.exact-source-reconstruction.v1",
+    "original_artifact":ARTIFACT,"original_inventory_status":"failed","original_inventory_difference":difference,
+    "restored_files":[{"path":MISSING_WORKFLOW,"source_commit":OBSERVER,"git_blob":blob,
+    "bytes":len(data),"sha256":sha(data),"matches_original_inventory":True}],
+    "reconstructed_archive":str(target.relative_to(OUT)),"reconstructed_bytes":target.stat().st_size,
+    "reconstructed_sha256":sha(target.read_bytes()),"original_zip_unchanged":True,
+    "native_execution_repeated":False}
+    write("reconstruction.json",reconstruction);EXTRA["review/reconstruction.json"]=encoded(reconstruction)
+    REPORT["reconstruction"]=reconstruction
+    return target
+
 def main():
     OUT.mkdir(parents=True,exist_ok=False)
     REPORT.update(review_source=os.environ["GITHUB_SHA"],review_run_id=os.environ["GITHUB_RUN_ID"],
@@ -117,7 +188,8 @@ def main():
     metadata={"run":run,"job":job,"artifact":artifact}
     write("provider-metadata.json",metadata);EXTRA["review/provider-metadata.json"]=encoded(metadata)
     original=OUT/"original.zip";download(original)
-    with zipfile.ZipFile(original) as zipped:
+    reconstructed=reconstruct(original)
+    with zipfile.ZipFile(reconstructed) as zipped:
         members={}
         for info in zipped.infolist():
             path=PurePosixPath(info.filename)
@@ -134,16 +206,18 @@ def main():
         inventory=json.loads(read("payload-inventory.json"))
         difference={"missing":sorted(set(inventory)-set(members)),
         "unlisted":sorted(set(members)-set(inventory)-{"payload-inventory.json"})}
-        REPORT["original_inventory_difference"]=difference
+        REPORT["reconstructed_inventory_difference"]=difference
         require(not difference["missing"] and not difference["unlisted"],
-        "Complete original inventory differs: "+json.dumps(difference,sort_keys=True))
+        "Complete reconstructed inventory differs: "+json.dumps(difference,sort_keys=True))
         logical=0
         for name,row in inventory.items():
             with zipped.open(name) as stream: digest=hashlib.file_digest(stream,"sha256").hexdigest()
             require(row=={"bytes":members[name].file_size,"sha256":digest},"Original payload differs: "+name)
             logical+=members[name].file_size
-        REPORT["complete_artifact"]={**ARTIFACT,"members":len(members),"declared_members":len(inventory),
-        "logical_payload_bytes":logical,"every_original_member_rehashed":True}
+        REPORT["complete_reconstructed_evidence"]={"archive":str(reconstructed.relative_to(OUT)),
+        "bytes":reconstructed.stat().st_size,"sha256":sha(reconstructed.read_bytes()),
+        "members":len(members),"declared_members":len(inventory),
+        "logical_payload_bytes":logical,"every_reconstructed_member_rehashed":True}
         observed=json.loads(read("report.json"))
         require(observed["status"]=="passed" and observed["sources"]==SOURCES
         and observed["fixture_ref"]==SOURCES["composition"] and observed["observer_source"]==OBSERVER,"Report source differs")
@@ -250,7 +324,7 @@ def main():
         physical_hash_trace_rows_per_role=6640,raw_trace_rows=13280,
         all_process_logs_and_binary_command_bindings_verified=True,
         observed_at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        scope="Independent full-artifact read-only replay of original Wave extreme-coordinate and epoch physical-hash traces; configured workers 1/4. No new native execution, literal CYPS equivalence, timing admission, actual worker participation or exact Wave live-state continuation claim.")
+        scope="Independent strict replay of separately reconstructed original native evidence, with exactly one omitted observer workflow restored from its immutable original Git object and inventoried SHA. Original ZIP completeness remains failed. Original Wave extreme-coordinate and epoch physical-hash traces, configured workers 1/4; no new native execution, literal CYPS equivalence, timing admission, actual worker participation or exact Wave live-state continuation claim.")
         for name in members:
             if name.startswith("logs/") or name in ("report.json","payload-inventory.json"):
                 EXTRA["original/"+name]=read(name)
