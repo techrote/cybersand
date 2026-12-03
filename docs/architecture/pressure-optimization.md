@@ -311,3 +311,44 @@ Static, FreeMass, inertial and no-camera gas-free controls were within about
 0.4–2.0% of baseline. These data do not claim Windows/Godot performance,
 universal speedup or cross-platform gameplay replay exactness.
 See the [current-source transition audit](../audits/2026-11-07-pr405-current-main-reconciliation.md).
+
+## PF renaissance candidate (PRESSUREFLOW-PERFORMANCE-RENAISSANCE-001, 2026-12-03)
+
+**Source state:** Draft/HOLD branch `claude/pressureflow-performance-renaissance-001`;
+not Current on main. The [dated evidence and optimization register](../audits/2026-12-03-pf-renaissance-001.md)
+owns measurements, rejected experiments and gaps.
+
+Exact changes (physical hash streams equal to main for default configuration):
+
+- **O1/O1b head-repair selection (execution version 5).** The default
+  `head_repair_cell_budget` is now 2^28 cells. A complete cached repair is
+  estimated at about twice the resident cells; with the old 4 Mi default every
+  World above 2048×1024 (C128) fell back to the reference operator on its
+  warm-up rebuild, went cold and repeated that every tick, even when settled.
+  Estimates at or below `kDenseRepairFloorCells` (4 Mi) keep the v4 choice.
+  Above it, a dense repair (dirty columns ≥ 3/4 of indexed cells) uses the
+  reference operator, except an admitted warm-up after an index rebuild; a
+  dense tick right after a warm-up backs further warm-ups off for 8–256 ticks.
+  Budget 0 still forces the reference fallback. Identity digests change.
+- **O2 inline lookups.** `address`, `find_chunk` and private
+  `material_at`/`obstacle_at` are inline in `world.cpp`; the public
+  `stored_material`/`transient_obstacle_at` forward to them.
+- **P2a warm fixed-point gas.** A gas pass that is a fixed point (no
+  compartment, label or chunk-allocation change) no longer marks every column
+  dirty, resets every wake bit or colds dormant certificates. Mask and producer
+  edits keep their own precise invalidation. This narrows the Planned P2 above
+  only for the unchanged-result case.
+
+Approximate gas modes (owner direction 2026-12-03: gas only needs rough
+air-pocket preservation). All default off; each non-default value enters the
+physical hash domain and is not serialized (restore with the same execution
+configuration):
+
+| `WorldConfig` field | Range (default) | Effect |
+|---|---|---|
+| `pressure_gas_cadence` | 1..16 (1) | Gas topology passes run only when `tick_index % cadence == 0`; labels and gauges persist between passes. |
+| `pressure_gas_atmosphere_cells` | 256..16384 (16384) | Empty regions larger than this are open atmosphere (~STP). |
+| `pressure_gas_atmosphere_recheck` | 0..64 (0) | With N ≥ 2, a region reaching a cell still labelled atmosphere is atmosphere at once; every N-th pass floods completely. |
+
+The desktop Workbench exposes **Fast PF gas** (cadence 4, recheck 8) as a staged
+construction option; the adapter also accepts the three integers individually.

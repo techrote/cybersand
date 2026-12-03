@@ -600,6 +600,13 @@ members and `gas_invalidation_pair_budget` 4,194,304 classification pairs.
 Incomplete head/index or gas discovery selects the complete admitted reference
 operator, with explicit status and charged fallback work.
 
+**PF renaissance Draft/HOLD candidate (2026-12-03, not on main).** Approximate
+gas execution fields, all default off and outside the save format:
+`pressure_gas_cadence` 1..16 (default 1), `pressure_gas_atmosphere_cells`
+256..16384 (default 16384) and `pressure_gas_atmosphere_recheck` 0..64
+(default 0). Workbench option keys use the same names; **Fast PF gas** stages
+cadence 4 with recheck 8. See [pressure optimization](../architecture/pressure-optimization.md#pf-renaissance-candidate-pressureflow-performance-renaissance-001-2026-12-03).
+
 Execution3 uses one eligible ordinary warmup visit and eight deferred eligible
 visits after failed proof. Whole-layer admission requires usable heads and prior
 Water work. Eight eligible-tick trials charge each invalidated/reset cell1,

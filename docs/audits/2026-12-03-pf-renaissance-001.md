@@ -1,0 +1,164 @@
+---
+title: PRESSUREFLOW-PERFORMANCE-RENAISSANCE-001 — PressureFlow performance candidate
+status: Planned
+document-kind: evidence
+scope: Draft/HOLD PressureFlow performance candidate on 2026-12-03 main; current-source bottleneck analysis, exact optimizations O1/O2/P2a, owner-directed approximate gas modes G2/G3/G4, optimization register with rejected experiments, local Windows/Linux qualification and gaps
+canonical-for: []
+last-reviewed: 2026-12-03
+related-documents: [../architecture/pressure-optimization.md, ../architecture/pressure-flow-v1.md, ../reference/configuration-reference.md, 2026-11-06-workbench-pf-tick-cost.md, 2026-11-04-lcb201-pressure-idle-cost.md]
+---
+
+# PF renaissance 001 — PressureFlow performance candidate (Draft/HOLD)
+
+## Disposition
+
+Draft/HOLD branch `claude/pressureflow-performance-renaissance-001` from main
+`7b991938a` (#845). No default physics changes, no runtime publication and no
+merge. Exact changes keep the physical hash stream identical for the default
+configuration. The approximate gas modes are opt-in and owner-directed
+(2026-12-03: gas only needs rough trapped-air preservation; volumes above a
+size may be treated as ~STP; open air need not be re-flooded every tick).
+Owner physical acceptance and the ready-PR Native/GDExtension/Godot/
+documentation gates remain required.
+
+## Commits
+
+| Commit | Kind | Change |
+|---|---|---|
+| `ffe827891` | bench | `native/bench/pf_renaissance_bench.cpp` and Godot-exported canvases (`native/bench/data/pf_renaissance`) |
+| `e8e60a5f0` | exact | O2 inline hot cell-lookup path |
+| `094b0e677` | exact | O1 head-repair budget 4 Mi → 2^28 cells (identity digests change) |
+| `b2daf62bf` | exact | O1b execution v5 dense-repair rule (identity digests change again) |
+| `233a652bb` | exact | P2a warm cache across fixed-point gas passes |
+| `83dd1380f` | approximate, opt-in | G2 `pressure_gas_cadence` |
+| `9b4e75390` | approximate, opt-in | G3 `pressure_gas_atmosphere_cells`, G4 `pressure_gas_atmosphere_recheck` |
+| `c9a265a31` | wiring/tests | Workbench **Fast PF gas** (cadence 4, recheck 8), adapter options, native regression |
+
+## Method and identities
+
+- Host: Windows 11, Ryzen 5 5600X (6C/12T), 6 native workers unless stated.
+  The host was shared with other interactive work (browser, another session's
+  builds), so single runs varied by up to ±10%; an identical-code A/A pair
+  measured −9.6%…+0.4%. Decisions use same-host ABBA ordering at high process
+  priority with medians of per-run means (n = 4 per arm) unless stated.
+- Compiler: pinned LLVM-MinGW 20260826 / Clang 23.1.0, `-O3 -DNDEBUG`, no LTO
+  (the shipped GDExtension flags). Profiles: Linux g++-13 `-O3 -g` under WSL2
+  with an `ITIMER_PROF` sampler (gprofng under WSL2 under-sampled) and scratch
+  stage timers that are not committed.
+- Baseline binary: main `7b991938a` sources with the same bench driver built
+  `-DPF_RENAISSANCE_BASELINE`. Candidate: branch sources at `c9a265a31`.
+- Workloads: actual `my-canvas`, `bench-canvas`, `stress-canvas` (2048×1024)
+  and `reservoir-lab` exported from `WorkbenchSetup.rectangles()` with headless
+  Godot 4.7, plus synthetic reservoir, communicating vessels, deep column,
+  rain and sealed rooms. Body masks are a scripted native approximation of
+  eight barrels, not Rapier; this is not a graphical FPS measurement.
+- Exactness: per-checkpoint physical hash plus gas digest stream; the gas
+  ledger must close at every checkpoint.
+
+## Bottleneck analysis (current main)
+
+1. **Settled large Worlds ran reference preparation every tick.** A complete
+   cached repair is estimated as dirty column cells plus the resident row
+   closure (≈2× resident cells). Above 2048×1024 (C128) the warm-up estimate
+   exceeded the 4 Mi `head_repair_cell_budget`; the tick fell back to
+   reference, colded the cache, rebuilt the index and repeated forever. A
+   settled 2048² reservoir cost 30–37 ms/tick, all in head preparation.
+2. **Gas-off Workbench canvases are kernel-dominated.** stress-canvas at 6
+   workers: kernel dispatch 12.7 ms, pressure preparation 4.7 ms, ballistic
+   face release 0.8 ms, merges 0.4 ms (per tick). Worker scaling 1→6 is
+   4.76× (93 → 19.6 ms); SMT beyond 6 adds nothing. ~2020 of 2048 columns are
+   recomputed every tick because any Water change dirties its whole column.
+3. **Gas-on cost is one serial flood fill.** stress-canvas C2048: of a
+   12.1 ms gas pass, 9.7 ms is the serial seed/BFS loop (prefilter 1.2 ms and
+   relabel 1.0 ms are already pooled). Per pass 3,207 fills cover 196 k cells,
+   of which nine open-air regions explored to the 16,385-cell limit are ~75%.
+4. **Moving bodies made settled gas-on water expensive.** Each mask edit forces
+   a gas pass; every gas pass marked all columns dirty and reset all wake bits
+   even when the pass changed nothing (1024² reservoir + 8 bodies: 26 ms).
+
+## Results
+
+Final matrix: main `7b991938a` vs branch `b2daf62bf` (Windows, 6 workers, ABBA
+n = 4 per arm, medians of run means; native tick only, scripted masks). "Exact"
+means the per-checkpoint physical hash + gas digest streams were identical.
+
+| Workload | Baseline mean (p95) ms | Candidate mean (p95) ms | Change | Correctness |
+|---|---:|---:|---:|---|
+| Settled reservoir 2048², gas off | 28.14 (29.98) | 0.27 (0.34) | −99.0% | exact PASS |
+| Reservoir 2048² + periodic barrier edits | 67.92 (104.9) | 59.00 (105.2) | −13.1% | exact PASS |
+| Active communicating vessels 2048×1024 | 104.82 (118.5) | 99.24 (112.6) | −5.3% | exact PASS |
+| Deep column 1024×8192 | 247.50 (336.6) | 220.95 (330.7) | −10.7% | exact PASS |
+| stress-canvas, gas off | 26.48 (28.28) | 26.51 (28.62) | +0.1% (noise) | exact PASS |
+| stress-canvas, moving region + bodies | 17.71 (20.70) | 17.12 (20.14) | −3.3% | exact PASS |
+| bench-canvas, gas off | 8.35 (9.64) | 8.37 (9.56) | +0.3% (noise) | exact PASS |
+| my-canvas + bodies + edits, gas off | 5.61 (6.94) | 5.29 (6.37) | −5.7% | exact PASS |
+| stress-canvas C2048, gas on | 39.43 (43.49) | 39.02 (43.92) | −1.1% | exact PASS |
+| my-canvas + bodies + edits, gas on | 8.85 (10.23) | 8.52 (9.71) | −3.7% | exact PASS |
+| Reservoir 1024² + bodies, gas on | 14.70 (18.63) | 9.19 (13.56) | −37.5% | exact PASS |
+| stress-canvas C2048, gas on, **Fast PF gas** | 41.89 (44.68) | 27.56 (32.43) | −34.2% | approximate (opt-in) |
+| my-canvas + bodies + edits, **Fast PF gas** | 8.38 (10.16) | 5.62 (6.94) | −33.0% | approximate (opt-in) |
+| Reservoir 1024² + bodies, **Fast PF gas** | 14.59 (18.46) | 4.13 (10.23) | −71.7% | approximate (opt-in) |
+| Sealed rooms 1024² + bodies, **Fast PF gas** | 27.41 (31.03) | 10.08 (28.74) | −63.2% | approximate (opt-in) |
+
+Solver-specific: O1/O1b, P2a and G2–G4. Shared infrastructure: O2 (every
+material kernel and Wave use the inlined lookups; measured −2…−7% kernel time).
+The host was busier during this matrix than during development runs, so
+absolute times are higher than earlier single runs; the per-row ABBA pairs are
+the comparison. Earlier development runs that showed O2 at −10.6% on
+stress-canvas were not reproduced under ABBA bisection (stress neutral,
+vessels −3.9%); the register uses the bisection figure.
+
+Approximate gas behaviour (cadence 1 → 4, recheck 0 → 8; 600 ticks): the
+reservoir-lab sealed tank keeps its 600-cell pocket; 64 sealed rooms keep all
+compartments (~241 k cells); stress-canvas keeps comparable live pocket gas
+while fewer transient splash bubbles become compartments (533 → 168–234). A
+smaller atmosphere threshold (G3) alone treats pockets above it as open air
+(stress-canvas pocket volume 9,979 → 7,756 cells at 2,048).
+
+## Optimization register
+
+| ID | Hypothesis | Result | Correctness | Disposition |
+|---|---|---|---|---|
+| O1 | Budget fallback is never cheaper than a cached full rebuild | Settled 2048² −98.8%; but dense large repairs pay cached bookkeeping | exact | **Superseded by O1b** |
+| O1b | Above 4 Mi cells: cached unless dense (≥3/4 columns dirty); admitted warm-up with backoff | Settled 2048² −99.0%; edits −13.1%; deep −10.7%; ≤2048×1024 unchanged from v4 | exact | **Selected** |
+| O2 | Inline address/directory/material/mask lookups | ABBA bisection: stress neutral, vessels −3.9%, kernel −2…−7% across matrix | exact | **Selected** (modest) |
+| P2a | Fixed-point gas pass need not revoke derived state | 1024² reservoir + bodies gas-on −34.6%; others neutral | exact | **Selected** |
+| G2 | Run gas topology every K ticks | mean −20…−64% gas-on; p95 improves less (periodic pass) | approximate | **Opt-in** |
+| G3 | Treat regions > N cells as atmosphere | stress −12% at 2,048; drops large pockets | approximate | **Opt-in, not in Fast PF gas** |
+| G4 | Reuse known open-air labels; full flood every N passes | stress gas 11.1 → 4.5 ms; with G2 p95 also falls | approximate | **Opt-in (Fast PF gas)** |
+| O3 | Same-chunk neighbour cursor inside the Water kernel | vessels +14.5%, deep +10% | exact | **Rejected** (branches/captures cost more than O2-cheap lookups) |
+| O3g | Same-chunk samples in `pressure_lateral_gradient` only | −0.3% / −4% (noise) | exact | **Rejected** (no measurable gain) |
+| G1 | Local BFS counters to avoid aliasing stores | no gain (+5…6%, noise) | exact | **Rejected** |
+| — | Finer column tasks for head preparation | 16 equal-ish tasks on 6 workers already ~89% efficient; ≤0.4 ms available | — | Not implemented |
+| — | Narrowed revocation for changing gas passes (full P2) | Needs per-compartment cell sets; gas-on head cost equals gas-off on stress | — | Deferred |
+| — | Exact parallel/bounded atmosphere BFS | Labels depend on BFS order and region indices allocate compartment ids | — | Rejected as exact; replaced by owner-approved G4 |
+
+Historical #476 (incremental run repair) remains a valid negative: the
+column-dirty pattern on active canvases leaves little to repair cheaply.
+
+## Qualification
+
+- Native suite (Linux g++-13 `-O2`, WSL2): 193/193 pass at `b2daf62bf`
+  sources, including the new `PF renaissance warm fixed-point gas and
+  approximate gas modes`. Debug suite on O1+O2: 192/192.
+- Godot 4.7 Windows (local DLL `e61f50308b46ca6fee601fa1b2e54434051c9d9ed665081517906fc1db5278ed` at `b2daf62bf`; earlier `837e384d…` at `c9a265a31`,
+  `rebuild_and_test.sh`): `test_lcb_pressure_optimization` (4152 assertions),
+  `test_pf_c2048_prepared`, `test_liquid_pressure_rapier` (3589),
+  `test_lcb_pressure_reference` (1934), `test_liquid_solver_policy` (642),
+  `test_microscenario_workbench` — all 0 failures.
+- Every exact candidate run in this record matched the baseline hash stream.
+
+## Gaps for review and integration
+
+- Not run: ASan/UBSan, TSan, Windows MSVC build, Linux GDExtension, Web, full
+  Godot suite, Water apparatus, hosted CI. The retained LFS runtimes are stale
+  relative to this source; publication is left to the integrator.
+- No graphical FPS was measured; the owner Workbench copy carries the
+  candidate DLL for physical evaluation (toggle **Fast PF gas**).
+- O1/O1b change the optimization identity digests and execution version 4 → 5
+  (native, Godot and PLAY-LIFE-011 verifier pins updated);
+  downstream receipts that pin them need the new values.
+- Approximate gas values enter the physical hash but are not serialized; a
+  save made with them must be restored with the same execution configuration.
+- Integration with #815/#878/#864/#876/#863 is untested; O2 touches shared
+  lookup helpers used by every material kernel and Wave.
