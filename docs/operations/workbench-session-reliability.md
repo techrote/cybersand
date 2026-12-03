@@ -87,8 +87,12 @@ clock capture uses a reporting-only path that launches no Godot process. Local
 execution uses the existing local policy envelope.
 
 The canonical hosted limit remains 180 minutes. Individual fixture watchdogs and
-scientific measurement windows are unchanged. This source-scoped follow-on still
-needs its own execution evidence; the earlier 90-minute campaign is not relabelled.
+scientific measurement windows are unchanged. Its exact-source Linux and Windows
+apparatus qualification passed 79 unit tests per platform, the reporting-only CLI
+control and live current-attempt clock replay. A complete application cohort under
+this guard remains pending; earlier 90-minute campaigns are not relabelled.
+The [qualification receipt](../audits/workbench-session-reliability-001/B-review/parent-budget-qualification.json)
+retains the successful source and the original provider-policy setup failure.
 The independent reader checks campaign completeness but does not yet independently
 authenticate all budget arithmetic. Package and delivery stage budgets remain
 separate. See the [budget proposal](../audits/workbench-session-reliability-001/B-review/parent-budget-proposal.md)
