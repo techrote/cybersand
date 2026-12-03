@@ -49,6 +49,21 @@ selected native archive is fetched and authenticated for every corpus overlay.
 
 ## Executed and planned evidence
 
+The first Windows attempt at source `88ea23960b2e151503c80969a564ea919f9265ca`
+(run `47072449632`, attempt 1) built the original baseline, then refused the
+new Rust fixture's worktree bytes before candidate compilation. Its original
+artifact `15702507486` is retained with SHA-256
+`ccffc579f27f70765c8f22fa9a8c31175a378020627873d4b3e92c60e4320153`.
+An independent checkout with `core.autocrlf=true` reproduces the refusal:
+99 LF lines become 99 CRLF lines. The same explicit local `*.rs text eol=lf`
+attribute already used by the original backend apparatus preserves all 5,344
+committed bytes. The exact byte-equality check remains mandatory; the new
+attribute is itself a frozen source input. A preflight now runs this check
+before either build. This unsuccessful attempt supplies no candidate physical
+result. The exact hosted worktree bytes were not captured, so the line-ending
+mechanism is identified by the controlled checkout reproduction, rather than
+by a recovered copy of that failed checkout.
+
 The local apparatus pilot has executed four processes on the authentic selected
 `ec375537` Linux backend `e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e`
 and pinned Godot. The ordinary box passes, the ordinary ball retains the exact

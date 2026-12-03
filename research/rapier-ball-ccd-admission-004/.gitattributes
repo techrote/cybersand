@@ -1,0 +1,2 @@
+# The experimental source verifier compares these exact Git blob bytes.
+*.rs text eol=lf

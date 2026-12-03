@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 
-from admission import HERE, ROOT, production, require, sha
+from admission import HERE, ROOT, production, require, sha, source_inputs
 
 BASE = ROOT / "research/rapier-backend-repair-001"
 TOOLS = ROOT / "tools/rapier_production"
@@ -54,6 +54,9 @@ def main():
                       "--workspace", new, "--manifest", candidate / "rapier-build.json", "--godot", a.godot]
     campaigns = []
     try:
+        save()
+        # Refuse altered checkout bytes before spending time on either build.
+        report["experiment_source_inputs"] = source_inputs()
         save()
         require(run("baseline-build", BASE / "build.py", "--variant", "production-repair", "--workspace", old,
                     "--output", baseline, "--godot", a.godot, "--target-cache", cache, timeout=3600) == 0,
@@ -108,8 +111,12 @@ def main():
                 shutil.rmtree(campaign / "project")
     finally:
         report["protected_inputs_unchanged"] = all(sha(ROOT / path) == value for path, value in before.items())
+        report["experiment_source_inputs_unchanged"] = (
+            "experiment_source_inputs" in report
+            and all(sha(ROOT / path) == value for path, value in report["experiment_source_inputs"].items()))
         report["finished_utc"] = datetime.now(timezone.utc).isoformat()
-        report["execution_complete"] = report["execution_complete"] and report["protected_inputs_unchanged"]
+        report["execution_complete"] = (report["execution_complete"] and report["protected_inputs_unchanged"]
+                                        and report["experiment_source_inputs_unchanged"])
         save()
     return 0 if report["execution_complete"] else 1
 

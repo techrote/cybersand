@@ -30,11 +30,14 @@ def source_inputs():
     source = production.git(ROOT, "rev-parse", "HEAD")
     paths = production.source_inputs(ROOT, source, True)
     paths += [p.relative_to(ROOT).as_posix() for p in HERE.iterdir()
-              if p.is_file() and p.suffix in (".py", ".gd", ".rs", ".json", ".patch", ".md")]
+              if p.is_file() and (p.name == ".gitattributes"
+                  or p.suffix in (".py", ".gd", ".rs", ".json", ".patch", ".md"))]
     result = {}
     for relative in sorted(paths):
-        require((ROOT / relative).read_bytes() == production.blob(ROOT, source, relative),
-                "Uncommitted experiment/build input: " + relative)
+        actual = (ROOT / relative).read_bytes()
+        committed = production.blob(ROOT, source, relative)
+        require(actual == committed, "Uncommitted experiment/build input: " + relative
+                + " (worktree " + production.sha(actual) + ", committed " + production.sha(committed) + ")")
         result[relative] = sha(ROOT / relative)
     return result
 
