@@ -203,6 +203,16 @@ Windows failure is retained in
 [windows-output-reproducibility.md](windows-output-reproducibility.md). Fresh full
 applicable qualification remains mandatory for any production enablement.
 
+The separately corrected Windows-only proof subsequently passed in
+[run 46997812612](https://github.com/techrote/cybersand/actions/runs/46997812612),
+using the routine DLL basename and unique private atomic-output directories.
+Its full original DLLs are byte-identical across all four arms. On its four-CPU
+AMD EPYC 7763 worker, serial 72.844119 seconds became 43.723722 seconds with two
+drivers: **39.9763% lower extension wall time**, **0.485340 runner-minutes saved**,
+and **37.2465% higher waited-child CPU**. These are independent same-worker
+build-command observations, not a combined Linux/Windows workflow speedup.
+The final candidate still requires complete applicable behavioural qualification.
+
 ## Historical worldgen compiler experiment
 
 Both original ZIPs from [run 44959131042](https://github.com/techrote/cybersand/actions/runs/44959131042)
