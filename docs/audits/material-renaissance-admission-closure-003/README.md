@@ -11,19 +11,11 @@ This is recorded evidence for the owner-authorized 3 December 2026 mission,
 not repository instructions. Exactly three specialists worked on native
 performance, botanical science and delivery, with principal integration and review.
 
-## Current complete admission checkpoint
+## Final admission handover
 
-At **11:13:11 UTC**, [campaign 47066389080, attempt 1](https://github.com/techrote/cybersand/actions/runs/47066389080)
-has 24 instantiated jobs: 20 successful, two failed and two running. Both full
-Windows archive consumers are running; compact consumers, final controller and
-publisher have not completed. This is an interim snapshot.
+At **12:46:35 UTC on 3 December 2026**, the principal campaign has 28 jobs: 22 successful, three failed, one skipped and two compact consumers running. Both original full Windows consumers, complete publication-consumer replay and the distinct full-archive observer passed. The actual admission controller failed; the guarded publisher was skipped.
 
-The [45-record checkpoint](qualification/closure-checkpoint-1113.json) retains
-all 37 mandatory and eight optional records: **30 passed, four failed, seven
-incomplete, one invalid, one skipped and two unsupported**. Nine mandatory
-records remain blocked. The [bare 22-gate register](qualification/principal-execution-register-1113.json)
-is independently reproduced from actual exact-attempt API receipts. It is not
-annotated or replaced with a smaller favorable population.
+The [final 45-record register](final-qualification-register.json) preserves all 37 mandatory scopes: **34 passed, four failed, three incomplete, one invalid, one skipped and two unsupported**. Five mandatory blockers remain. All original rows and seven historical blockers are retained. The [bare 22-gate register](qualification/principal-execution-register-final.json) records 20 passed and two failed; its [original hosted archive](qualification/controller-581865/README.md) reproduces exactly with the unchanged frozen reducer. Review annotations are not publisher input or waivers.
 
 | Original mandatory identity | Original | Current disposition |
 | --- | --- | --- |
@@ -31,9 +23,9 @@ annotated or replaced with a smaller favorable population.
 | `matched-botanical-forest-8192x1024` | Failed | Failed: all eight candidates and four/six-worker Intel controls complete; one/two-worker controls remain censored. |
 | `ordinary-material-tail` | Failed | Failed: fresh AMD EPYC 7763 p99 ratio 1.11289273209581 exceeds 1.10. |
 | `original-early-cut-rest-precondition` | Failed | Failed: unchanged M2 control and final candidate refuse the original guard. A separately observed successor remains unapproved. |
-| `final-runtime-lfs-publication` | Incomplete | Incomplete: fresh candidates are built and application-tested; inherited branch runtime pointers remain distinct. |
+| `final-runtime-lfs-publication` | Incomplete | Incomplete: the actual publisher was skipped. Fresh executed candidates remain distinct from inherited branch runtime pointers. |
 | `documentation-and-provenance` | Failed | Passed: the recovered correction passes all four original checks at the exact principal source. |
-| `frozen-publication-source-contract` | Failed | Incomplete: correction integrated; complete actual final-archive consumer replay is pending. |
+| `frozen-publication-source-contract` | Failed | Passed: actual complete final-archive replay and the distinct observer verify all 2,926 inputs and 35 registered normalization differences. |
 
 [The original register](historical-admission-register.json) remains byte-identical
 to cb6359aa, SHA-256
@@ -78,9 +70,9 @@ bound. No material, species or biological-law expansion is selected.
 | [Exactness](botanical-exactness.md) | Fresh 40 source/60 worker comparisons, 2,700 literal/27,400 trace pairs; actual ASan/UBSan and MSVC populations retained. |
 | [Memory](memory-and-residency.md) | 112 World lifetimes; 7.35–8.33 MB measured RSS reduction in recorded fixtures. Requested bytes, reservations, native live bytes and retained allocator capacity remain separate. |
 | [Documentation](documentation-correction.md) | Exact principal source passes four original checks; no synthetic-merge result transfer. |
-| [Publication contract](publication-source-contract.md) | Raw member identity precedes canonical source normalization; full actual replay remains pending. The unchanged tail guard refuses the real artifact in an explicitly isolated diagnostic, not a hosted publication transaction. |
+| [Publication contract](publication-source-contract.md) | Raw member identity precedes canonical source normalization; full actual replay and the distinct archive observer passed. The unchanged tail guard refuses the real artifact in an explicitly isolated diagnostic, not a hosted publication transaction. |
 | [Runtime publication](runtime-publication.json) | Fresh source-bound candidates remain distinct from inherited b7c79f07 LFS pointers. |
-| [Owner evaluator](owner-evaluator.md) | Exact full and compact archive identities, actual launchers, practical Workbench routes and pending independent consumer states. |
+| [Owner evaluator](owner-evaluator.md) | Full engineering delivery independently qualified; compact producer, resource and static dependency reviews passed, while both compact Windows consumers remain running. |
 | [Native compatibility](cumulative-native-compatibility.md) | Separate auxiliary native composition, restored 85-assertion capacity coverage, exactness witnesses and concrete downstream merge seams. |
 | [Integration handover](INTEGRATION-HANDOVER.md) | Source selection, remaining corrective work, owner decisions and cumulative integration requirements. |
 

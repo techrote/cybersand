@@ -33,6 +33,8 @@ and compact packaging/consumers. No new material IDs, species, persistent cell
 bytes or biological-law changes are selected. No native performance experiment
 was adopted merely because one timing condition improved.
 
+At the 12:46:35 UTC handover snapshot on 3 December 2026, the [final 45-record register](final-qualification-register.json) contains 34 passed, four failed, three incomplete, one invalid, one skipped and two unsupported records. All 37 mandatory scopes and seven historical blockers remain preserved; five mandatory requirements are blocked. The original 22 gates finish at 20 passed/two failed. The actual admission controller fails and publisher is skipped. Two optional compact consumers remain running.
+
 ## Remaining ordinary-material engineering
 
 The fresh original AMD EPYC 7763/GCC 13 campaign passes the 95% median floor:
@@ -133,6 +135,8 @@ OID `0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8`
 and Linux OID `c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d`.
 Those old bytes were not materialized and represented as final-source execution.
 
+The actual original admission controller failed on original costs and largest matched-control execution. The guarded publisher was skipped: no runtime stage, four-path publication commit or guarded push occurred. The post-outcome source lease and all four inherited pointer/provenance blobs remain unchanged. The [original controller archive](qualification/controller-581865/README.md) independently reproduces exactly.
+
 The original guarded publisher requires scientific admission, ordinary median/tail,
 all matched families, source-bound builds, actual archive consumers, source lease
 and provenance. A read-only isolated diagnostic with preceding checks explicitly
@@ -150,10 +154,35 @@ observed ticks/540.295 seconds against 1,200. Hosted Compatibility execution use
 Microsoft Basic Render Driver, not the owner's TITAN RTX. Original source-based
 build/application qualification and downloaded package execution remain distinct.
 
-| Delivered artifact | Verified producer facts | Qualification at 11:13 UTC |
+Both original full Windows consumers pass under their unchanged 150-minute
+job bounds. The relocated route records Tropical 4,099 ticks in 215.510866 seconds
+and Megatransect 2,051 ticks in 309.433073 seconds. The independent route records
+Tropical 4,098/235.787239 seconds and Megatransect 2,048/333.446459 seconds. These
+remain separate executions under the original 600/1,200-second application
+watchdogs, with complete raw inventories, shipped commands, natural exits and
+post-execution immutable checks. Independent scientific reviews reproduce both
+original consumer populations.
+
+The complete actual publication-consumer replay passes on Windows. Distinct
+read-only observer `8767c0604e1567a0237c9ae0e9a030d6a90386e8`, run `47105952265`,
+attempt 1, also downloads and verifies the original full engineering archive
+against both original consumer artifacts. All 2,926 execution inputs and
+44,670,429 source bytes pass. The 35 raw/canonical differences comprise 31
+PowerShell files and the four original CRLF fixtures; added `compact_owner.ps1`
+accounts for the extra PowerShell input relative to predecessor 6571. Raw archive
+identity is checked before canonical source comparison. This source-contract
+pass preserves the original failure and does not authorize runtime publication.
+
+The actual shipped Windows native comparison also completes all 12 ABBA processes
+and 294,912 raw work/phase rows, with exact control/candidate work and natural
+completion. Its host is AMD EPYC 9V45 with four logical processors. These are
+actual Windows botanical delivery observations; they do not replace the original
+EPYC 7763 ordinary-liquid tail condition.
+
+| Delivered artifact | Verified producer facts | Qualification at 12:46 UTC |
 | --- | --- | --- |
-| [Full engineering evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15709387705) | Outer 2,187,677,370 bytes; inner 2,196,721,808;31,413 payload files; longest relative path 242. Inner SHA-256 `b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451`. | Both original Windows consumers running; independent full replay and distinct owner-byte observer pending. |
-| [Compact ordinary evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15710202344) | Outer 97,041,314 bytes; inner 97,455,689; 1,657 payload files; longest relative path 82. Inner SHA-256 `b2ec84d1a7f03ed0aaa686514306a448473b43252e19cf46af81190e9d5dbc74`. | Full producer inventory/canonical included-input verification passed; both actual Windows consumers pending. |
+| [Full engineering evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15709387705) | Outer 2,187,677,370 bytes; inner 2,196,721,808;31,413 payload files; longest relative path 242. Inner SHA-256 `b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451`. | Both original Windows consumers, complete publication-consumer replay and distinct full-archive byte observer passed. Delivery scope qualified; principal admission remains HOLD. |
+| [Compact ordinary evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15710202344) | Outer 97,041,314 bytes; inner 97,455,689; 1,657 payload files; longest relative path 82. Inner SHA-256 `b2ec84d1a7f03ed0aaa686514306a448473b43252e19cf46af81190e9d5dbc74`. | Producer, ordinary-resource and static PE dependency reviews pass; both actual Windows consumers remain running. Compact delivery is not yet qualified. |
 
 [The owner guide](owner-evaluator.md) is the authoritative current package status,
 launch instructions and physical evaluation route. The compact package does not
@@ -163,9 +192,9 @@ Do not call either independently executed merely because its producer succeeded.
 Retain both original full consumer routes. Each actual package must be downloaded,
 raw-inventoried, freshly extracted and launched from unrelated working directories,
 with meaningful workloads, natural exits and post-execution immutable checks.
-Once both original consumer routes and the distinct byte review pass, the full
-engineering package is an allowed fallback if compact execution has not completed;
-any pending compact result must remain explicit.
+Both original consumer routes and the distinct byte review have passed. The full
+engineering package is the permitted owner-evaluation fallback while compact
+execution remains pending in its [separate three-record register](compact-delivery-register.json).
 
 Source changes needed for an adopted native correction or approved scientific
 successor require a new explicit freeze and applicable full source-bound evidence.

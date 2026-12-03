@@ -220,18 +220,46 @@
     }
   },
   "current_review_checkpoint": {
-    "observed_at": "2026-12-03T11:13:11Z",
+    "observed_at": "2026-12-03T12:46:35Z",
+    "review_stage": "handover",
     "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
     "pr_draft": true,
     "pr_merged": false,
-    "review": "qualification/closure-checkpoint-1113.json",
+    "review": "final-qualification-register.json",
+    "review_sha256": "720a591afdfc25639c4c19fd870eac8f3458b78454b8d4ead7993633e2badd4c",
     "historical_requirement_count": 45,
     "mandatory_requirement_count": 37,
+    "status_counts": {
+      "failed": 4,
+      "incomplete": 3,
+      "invalid": 1,
+      "passed": 34,
+      "skipped": 1,
+      "unsupported": 2
+    },
+    "blocking_requirements": [
+      "botanical-original-costs",
+      "matched-botanical-forest-8192x1024",
+      "ordinary-material-tail",
+      "original-early-cut-rest-precondition",
+      "final-runtime-lfs-publication"
+    ],
+    "all_seven_original_blockers_preserved": true,
     "canonical_owner_proposal": "science/final-source/owner-adjudication-proposal.json",
     "evidence_transport_maps": [
       "qualification/evidence-integration-map-03.json",
-      "qualification/evidence-integration-map-04.json"
+      "qualification/evidence-integration-map-04.json",
+      "qualification/evidence-integration-map-05.json",
+      "qualification/evidence-integration-map-06.json",
+      "qualification/evidence-integration-map-07.json"
     ],
-    "source_lease_preserved": true
+    "source_lease_preserved": true,
+    "source_lease_review": "qualification/principal-lease-final.json",
+    "actual_publisher_conclusion": "skipped",
+    "runtime_publication_completed": false,
+    "full_engineering_delivery_qualified": true,
+    "compact_delivery_qualified": false,
+    "compact_register": "compact-delivery-register.json",
+    "physical_owner_acceptance": false
   }
 }
