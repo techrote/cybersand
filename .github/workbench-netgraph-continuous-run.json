@@ -1,0 +1,13 @@
+{
+  "schema": "workbench-production-002-netgraph-continuous-run-v1",
+  "run_epoch": 1,
+  "phases": [
+    {"mode": "laboratory", "seconds": 720},
+    {"mode": "off", "seconds": 120},
+    {"mode": "compact", "seconds": 360}
+  ],
+  "minimum_memavailable_bytes": 2147483648,
+  "scope": "new-full-1200-second-continuous-actor-workshop",
+  "historical_driver_byte_equivalence": false,
+  "disposition": "Draft/HOLD"
+}
