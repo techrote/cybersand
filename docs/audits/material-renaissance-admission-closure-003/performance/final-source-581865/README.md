@@ -47,7 +47,7 @@ For requested six workers, the monument and 512×512 fungal populations record a
 
 The original rested-cut case completes 49,152 ticks and cuts before tick 32,768, after 24,474 consecutive pre-cut resting ticks. Its native response returns to rest at tick 33,459. Those observations belong to this separately registered rested-cut workload. They do not satisfy the original tick-8,192 maturity precondition and do not, by themselves, establish biological regeneration or recolonisation.
 
-All completed matched jobs in this record are Intel. They therefore do not renew the separate mandatory `amd-mature-rest-coverage` population. The original EPYC 7763 ordinary-tail failure is also unaffected by these botanical results.
+All six completed matched jobs in this original main campaign are Intel. The separately preregistered [AMD mature-rest renewal](../amd-mature-rest/README.md) subsequently completed the same original rested-cut population on AMD EPYC 7763 against exact final native source581865, with all 16 processes and all work rows verified. That separate renewal supplies `amd-mature-rest-coverage`; it leaves the reproduced original EPYC 7763 ordinary-tail failure unchanged.
 
 ## Original ordinary-material performance on AMD EPYC 7763
 
