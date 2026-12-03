@@ -11,8 +11,10 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import struct
 import sys
 import zipfile
+import zlib
 import run_candidate_adversarial as admission
 import qualify_application as application
 
@@ -34,6 +36,65 @@ def strict_payload(data):
     def nonfinite(value):
         raise ValueError('Nonfinite packaged JSON: ' + value)
     return json.loads(data, object_pairs_hook=pairs, parse_constant=nonfinite)
+
+
+def png_identity(path):
+    """Read actual encoded dimensions, complete chunks, CRCs and content hash."""
+    raw = path.read_bytes()
+    admission.require(8 < len(raw) <= 32 * 1024**2 and raw[:8] == b'\x89PNG\r\n\x1a\n',
+                      'Invalid captured PNG signature or size')
+    offset, dimensions, data_chunks, ended = 8, None, 0, False
+    while offset < len(raw):
+        admission.require(offset + 12 <= len(raw), 'Truncated captured PNG chunk')
+        length, kind = struct.unpack_from('>I4s', raw, offset)
+        end = offset + 12 + length
+        admission.require(end <= len(raw), 'Truncated captured PNG payload')
+        chunk = raw[offset + 8:offset + 8 + length]
+        checksum = struct.unpack_from('>I', raw, offset + 8 + length)[0]
+        admission.require(zlib.crc32(kind + chunk) & 0xffffffff == checksum, 'Captured PNG CRC mismatch')
+        if dimensions is None:
+            admission.require(kind == b'IHDR' and length == 13, 'Captured PNG missing initial IHDR')
+            dimensions = struct.unpack_from('>II', chunk)
+        elif kind == b'IHDR':
+            admission.require(False, 'Captured PNG has duplicate IHDR')
+        if kind == b'IDAT':
+            data_chunks += 1
+        if kind == b'IEND':
+            admission.require(length == 0 and end == len(raw) and data_chunks > 0,
+                              'Captured PNG missing data or has trailing payload')
+            ended = True
+            break
+        offset = end
+    admission.require(ended and dimensions == (1920, 1080), 'Captured PNG must complete at 1920x1080')
+    return {'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw),
+            'width': dimensions[0], 'height': dimensions[1]}
+
+
+def verify_consumer_captures(terminal, directory, field, prefix, expected):
+    """Validate the exact independent graphical specimen set, not a count alone."""
+    admission.require(terminal.get('ok') is True and terminal.get('failures') == []
+        and terminal.get('platform') == 'Windows' and terminal.get('display') == 'Windows'
+        and terminal.get('renderer') == 'gl_compatibility',
+        'Consumer graphical execution must affirm Windows Compatibility rendering')
+    captures = terminal.get('captures')
+    admission.require(isinstance(captures, list) and len(captures) == len(expected)
+        and all(isinstance(row, dict) and isinstance(row.get(field), str) for row in captures)
+        and sorted(row.get(field, '') for row in captures) == sorted(expected),
+        'Extracted consumer omitted, duplicated or replaced graphical specimens')
+    directory = directory.resolve(strict=True)
+    hashes = {}
+    for row in captures:
+        admission.require(row.get('saved') is True and row.get('width') == 1920 and row.get('height') == 1080,
+                          'Consumer reported incomplete or wrong-size capture')
+        declared = Path(row.get('path', ''))
+        admission.require(not declared.is_symlink(), 'Consumer capture must be a regular local file')
+        path = declared.resolve(strict=True)
+        admission.require(path.is_file() and path.parent == directory
+            and path.name == prefix + row[field] + '.png', 'Consumer capture is outside its fresh evidence directory')
+        hashes[path.name] = dict(png_identity(path), specimen=row[field])
+    admission.require({path.name for path in directory.iterdir()} == set(hashes),
+                      'Unexpected or stale consumer capture products')
+    return hashes
 
 
 def validate_archive(archive, delivery, expected_source, expected_tree):
@@ -204,6 +265,55 @@ def main():
         admission.require(collision_owner['ok'] or (collision_owner['unsupported_renderer_reported'] and collision_owner['joined']),
             'Fresh no-argument collision bench failed READY/window-close')
         packaging.clean_generated_products(extracted, manifest['files_sha256'])
+        # Run the shipped scripts with the extracted engine, actual renderer,
+        # fresh user data and unrelated CWD. Their scene witnesses verify
+        # retirement after launcher return and terminate naturally.
+        consumer_cases = [
+            ('fresh-zip-mechanical-consumers', 'test_mechanical_consumer_workshop.gd',
+             'MECHANICAL_CONSUMER_WORKSHOP_SMOKE', 'family', 'mechanical-consumer-',
+             ['water', 'traction', 'flight', 'rotary', 'sand_boom', 'material_glider']),
+            ('fresh-zip-objectshard', 'test_object_shard_workshop.gd',
+             'OBJECT_SHARD_WORKSHOP_SMOKE', 'case', 'object-shard-',
+             ['fall-contact-fragments', 'actual-acid-fragments', 'actual-lava-ignition']),
+        ]
+        for label, script, marker, field, prefix, specimens in consumer_cases:
+            images = evidence / (label + '-images')
+            images.mkdir(exist_ok=False)
+            profile = evidence / (label + '-user')
+            (profile / 'Roaming').mkdir(parents=True, exist_ok=False)
+            (profile / 'Local').mkdir()
+            settings = {'CYBERSAND_PRODUCTION_CAPTURE': str(images),
+                        'APPDATA': str(profile / 'Roaming'), 'LOCALAPPDATA': str(profile / 'Local')}
+            previous = {key: os.environ.get(key) for key in settings}
+            try:
+                os.environ.update(settings)
+                command = [str(extracted / 'Godot_v4.7-stable_win64_console.exe'), '--audio-driver', 'Dummy',
+                           '--path', str(extracted / 'godot'), '--rendering-method', 'gl_compatibility',
+                           '--resolution', '1920x1080', '--script', 'res://tests/' + script]
+                result = qualify.execute(label, command, evidence, 600, marker,
+                                         cwd=Path(review['unrelated_cwd']))
+                record[label] = {'process': result, 'qualified': False, 'fresh_user_data': str(profile),
+                                 'scope': 'Extracted actual graphical scene, controls, retirement and natural process completion'}
+                save()
+                admission.require(result['status'] == 'pass' and result.get('joined') is True
+                    and result.get('returncode') == 0 and not result.get('timed_out'),
+                    'Extracted consumer did not complete naturally: ' + label)
+                log = (evidence / (label + '.log')).read_text(errors='replace')
+                terminal = qualify.terminal_report(log, marker)
+                record[label]['terminal_report'] = terminal
+                record[label]['captures'] = verify_consumer_captures(terminal, images, field, prefix, specimens)
+                record[label]['qualified'] = True
+                save()
+            finally:
+                for key, value in previous.items():
+                    if value is None:
+                        os.environ.pop(key, None)
+                    else:
+                        os.environ[key] = value
+            packaging.clean_generated_products(extracted, manifest['files_sha256'])
+            admission.require(all(admission.digest(extracted / name) == digest
+                for name, digest in review['extracted_file_sha256'].items()),
+                'Sealed payload changed during extracted consumer execution: ' + label)
         admission.require(all(admission.digest(extracted / name) == digest
             for name, digest in review['extracted_file_sha256'].items()), 'Fresh extracted package changed after ordinary Workbench')
         admission.require(admission.digest(archive) == record['archive_sha256'], 'Original downloaded archive changed')
@@ -212,7 +322,9 @@ def main():
             'ordinary_workbench': record['ordinary_workbench_graphical']['qualified'],
             'compatibility_workbench': record['compatibility_workbench_graphical']['qualified'],
             'collision_smoke': record['fresh-zip-collision-graphical']['qualified'],
-            'collision_default': record['collision_default']['qualified']}
+            'collision_default': record['collision_default']['qualified'],
+            'mechanical_consumers': record['fresh-zip-mechanical-consumers']['qualified'],
+            'destructible_material': record['fresh-zip-objectshard']['qualified']}
         record.update(ok=True, restored_pristine=True, graphical_routes=graphical_routes,
             all_graphical_routes_qualified=all(graphical_routes.values()),
             graphical_scope='All hosted graphical entry points qualified; physical owner acceptance pending'
