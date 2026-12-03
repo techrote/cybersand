@@ -1,0 +1,8 @@
+{
+  "expected_parent": "ede58ff54ce584d24dea9e7a1d5831efe11ab887",
+  "family": "mainline-convergence-002",
+  "intent": "qualify-cumulative-source",
+  "request_sequence": 1,
+  "schema": "mainline-convergence-qualification-request-v1",
+  "scope": "full-native-godot-invariants-differential-msvc-performance"
+}
