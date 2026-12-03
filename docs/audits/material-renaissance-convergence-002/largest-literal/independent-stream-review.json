@@ -1,0 +1,253 @@
+{
+  "schema": "cybersand.material-convergence.largest-literal-independent-stream.v1",
+  "status": "passed",
+  "run_id": 47020868305,
+  "attempt": 1,
+  "observer_commit": "1dd86bcf14e8c57e41be533d204eeb6a5c940650",
+  "sources": {
+    "control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+    "candidate": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  "roles": {
+    "control": {
+      "archive_bytes": 21756574,
+      "archive_sha256": "22a82898cc9e94ac19d5a07bedbb0c772be89fcd7a6f57d31afdcddc6b380bfa",
+      "members": 275,
+      "native_input_count": 95,
+      "native_digest": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "binary_sha256": "1e040b4cd109052dd8e88a1805cb155476ab300006431e1c219f72e248d91751",
+      "natural_exit": true,
+      "observer_wall_seconds_not_native_timing": 1869.8565717679999
+    },
+    "candidate": {
+      "archive_bytes": 21768210,
+      "archive_sha256": "35bc517ffff2fdf0ebcf172387ead0838379a18a319fef5c300fbbccbb614cbe",
+      "members": 275,
+      "native_input_count": 98,
+      "native_digest": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "binary_sha256": "6d473e8b502ea69a63ea0628b6497c016dbd85b2898fdf721d4fe43c1fb67348",
+      "natural_exit": true,
+      "observer_wall_seconds_not_native_timing": 380.11883118500003
+    }
+  },
+  "literal_pairs": 26,
+  "logical_bytes_compared_per_role": 1312594694,
+  "pairs": [
+    {
+      "name": "captures/tick-0.cells",
+      "bytes": 50331686,
+      "sha256": "6b264418103fa4b3cd0a708b473dc026068ea6825f8867df2cde8639118bcc30",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-0.cyps",
+      "bytes": 50455200,
+      "sha256": "6a9b22154118c273606f951355e0a5cda60ea239e221cae202381a893c1f3d31",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-1024.cells",
+      "bytes": 50331686,
+      "sha256": "67e5d31e2fcd8289b13aeaf9d6a0a784e2737bb24e885139f86076086cf03653",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-1024.cyps",
+      "bytes": 50652298,
+      "sha256": "aa1f279519d815e1b826330d25655f9bd5cf6676f4151fbdb226b6c0b2633ab5",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-16384.cells",
+      "bytes": 50331686,
+      "sha256": "925f6e25ced4cd20c691c7ef865e168b540d30b887d09a672026eba12f4995f8",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-16384.cyps",
+      "bytes": 50652298,
+      "sha256": "86e7429daaef4c16e3911ed861e4aef9a6d09b3575467d6fe945fb8fdfa6977e",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-21246.cells",
+      "bytes": 50331686,
+      "sha256": "d66a96da589a86a2c768e6cebca6a37cf54518c3250dc783b8cc7b0570315153",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-21246.cyps",
+      "bytes": 50652298,
+      "sha256": "3d9365c5d5a77703ce7259c26b932c38c2ef3fc6afd0570127e60af2e1998f50",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-21247.cells",
+      "bytes": 50331686,
+      "sha256": "d66a96da589a86a2c768e6cebca6a37cf54518c3250dc783b8cc7b0570315153",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-21247.cyps",
+      "bytes": 50652298,
+      "sha256": "545f87b9eea0fd340f430dee39bfe1785ee0ebab996c82e152bc905f68b04085",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-254.cells",
+      "bytes": 50331686,
+      "sha256": "67a0b0602040a5483ada512dd47ffb228c1148b3ce1e852e4b13a505066d8d71",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-254.cyps",
+      "bytes": 50652298,
+      "sha256": "e0c7c45a777de4257328e3a81736ca234ee30f5682ab865d5f1052d867cba5ef",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-255.cells",
+      "bytes": 50331686,
+      "sha256": "c1adebf7ab6621ade51ea8d409c9089dff9e530d14223ebd982be2a8cb0eb81a",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-255.cyps",
+      "bytes": 50652298,
+      "sha256": "72bc5c9ebaa3726841651e1cadea9c3ee2bb5e22d57c746b05406fd74b50279c",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-256.cells",
+      "bytes": 50331686,
+      "sha256": "332c80c3e5370c3835916307a11f8af40fc09e65a568cca9356b381013091d30",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-256.cyps",
+      "bytes": 50652298,
+      "sha256": "b6b4c17a00da84bc0cb9fb58842cb27e698282941a1dda24ed30eac43591b7bb",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-257.cells",
+      "bytes": 50331686,
+      "sha256": "d3c9ede38cdbd22c7b6824889ae3206c5a2ece4f3030566a51e94136bf0e2f24",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-257.cyps",
+      "bytes": 50652298,
+      "sha256": "cd77d35b518d9b0d64da008ac5f2cf4feb9982d35ea8357413c541236eed8326",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-32768.cells",
+      "bytes": 50331686,
+      "sha256": "d66a96da589a86a2c768e6cebca6a37cf54518c3250dc783b8cc7b0570315153",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-32768.cyps",
+      "bytes": 50652298,
+      "sha256": "776f4eeee38403b488f557826d5722187046c7d7e26686f012e70aa948310a6d",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-4096.cells",
+      "bytes": 50331686,
+      "sha256": "dbdeb4f2003101905c762f26e4d39c3ed0f75329a2127f50059f37c061c5801c",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-4096.cyps",
+      "bytes": 50652298,
+      "sha256": "c24da4510814337a2a422bf088ab811532621e117e9c8f30ca3b473e8849f3dd",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-64.cells",
+      "bytes": 50331686,
+      "sha256": "04589915a17659b295e9eefeb3749a00926db4698622437d1dae6c67a4985b2b",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-64.cyps",
+      "bytes": 50652298,
+      "sha256": "bada55ef8678d69df241bb73fb7a1a9b5110a1d8f2ffd9978cd8393e7eb77267",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-8192.cells",
+      "bytes": 50331686,
+      "sha256": "8399dc7ce19b4e1159c595ec427fe0db54bae020ca9d76e5880bd570f082a19f",
+      "literal_bytes_equal": true
+    },
+    {
+      "name": "captures/tick-8192.cyps",
+      "bytes": 50652298,
+      "sha256": "bca0f96dade843c234db66619b9f8e5117ede3fca3bd5187f03cd7c66c64eee8",
+      "literal_bytes_equal": true
+    }
+  ],
+  "state_hash_checkpoints": 13,
+  "semantic_work_rows": 32768,
+  "all_census_fields_except_derived_memory_equal": true,
+  "final_summary": {
+    "schema": 1,
+    "status": "passed",
+    "case": "botanical-forest-8192x1024",
+    "width": 8192,
+    "height": 1024,
+    "requested_ticks": 32768,
+    "completed_original_ticks": 32768,
+    "configured_workers": 1,
+    "observed_workers": 1,
+    "checkpoints": [
+      0,
+      64,
+      254,
+      255,
+      256,
+      257,
+      1024,
+      4096,
+      8192,
+      16384,
+      21246,
+      21247,
+      32768
+    ],
+    "active_ticks": 21246,
+    "rest_ticks": 11522,
+    "final_consecutive_rest_ticks": 11522,
+    "visited_cells": 4555558449,
+    "moved_cells": 78863415,
+    "final_flora": 812661,
+    "post_window_replay_ticks": 64,
+    "native_timing_measured": false,
+    "original_600_second_performance_gate_executed": false,
+    "scope": "FUNCTIONAL_LITERAL_STATE_ONLY_NOT_PERFORMANCE_OR_ADMISSION"
+  },
+  "final_state": {
+    "tick": 32768,
+    "physical_hash_version": 2,
+    "physical_hash": "8ea5dd1f5e0c076f",
+    "state_hash": "2104c6a17af9e1e7",
+    "content_hash": "417c0de03731a2d1",
+    "dense_tuple_cells": 8388608,
+    "dense_tuple_bytes": 50331686,
+    "saved_state_bytes": 50652298,
+    "save_format_version": 2,
+    "observed_workers_last_tick": 0
+  },
+  "supported_restore_replay": {
+    "save_bytes": 50652298,
+    "continuation_ticks": 64,
+    "initial_physical_equal": true,
+    "continued_physical_equal": true
+  },
+  "native_timing_measured": false,
+  "original_600_second_performance_gate_executed": false,
+  "scope": "Functional literal-state equality only; no native performance ratio, production admission or physical-owner acceptance."
+}
