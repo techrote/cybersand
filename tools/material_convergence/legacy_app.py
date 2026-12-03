@@ -96,7 +96,9 @@ def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path) 
     try:
         report["cases"].append(custody.run_process(command + ["--headless", "--editor", "--import", "--quit"],
                                evidence / "import.log", environment, 900))
-        graphical = ["--rendering-method", "gl_compatibility", "--max-fps", "30"]
+        # The original ten-scene invocation had no artificial frame cap.
+        # Keep its presentation cadence while selecting the supported renderer.
+        graphical = ["--rendering-method", "gl_compatibility"]
         if target == "windows":
             graphical += ["--rendering-driver", "opengl3_angle"]
         result = custody.run_process(command + graphical + ["--script", "res://" + SCRIPT.removeprefix("godot/")],

@@ -39,6 +39,8 @@ as the corresponding thirteen-scene job.
 The original whole-application limit remains 1800 seconds. The independent
 portable runner's 3000-second parent bound also accommodates the separately
 bounded 900-second engine import. It does not extend either application limit.
+The original playback invocation remains uncapped; the adapter does not import
+the newer thirteen-scene route's thirty-frame-per-second presentation cap.
 
 ## Separate exact capture contract
 
