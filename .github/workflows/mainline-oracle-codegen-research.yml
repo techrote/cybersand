@@ -1,0 +1,113 @@
+name: Isolated oracle release emission research
+
+on:
+  push:
+    branches: [research/mainline-convergence-002-oracle-codegen-b]
+    paths:
+      - '.github/workflows/mainline-oracle-codegen-research.yml'
+      - 'tools/mainline_convergence/oracle_codegen_research.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: oracle-codegen-research-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  build:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/research/mainline-convergence-002-oracle-codegen-b'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        platform: [linux, windows]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Verify request and syntax
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile tools/mainline_convergence/oracle_codegen_research.py
+      - name: Prepare identical pinned Windows release compiler
+        if: matrix.platform == 'windows'
+        env:
+          LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+          LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+        run: |
+          set -euo pipefail
+          timeout 600 curl --fail --location --retry 3 --output "$RUNNER_TEMP/oracle-llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/oracle-llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/oracle-llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/oracle-llvm-mingw.tar.xz" -C "$RUNNER_TEMP/oracle-llvm-mingw" --strip-components=1
+      - name: Build and inspect three frozen release sources
+        env:
+          RESEARCH_PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          if test "$RESEARCH_PLATFORM" = windows; then
+            research_cxx="$RUNNER_TEMP/oracle-llvm-mingw/bin/x86_64-w64-mingw32-g++"
+            research_nm="$RUNNER_TEMP/oracle-llvm-mingw/bin/llvm-nm"
+            research_objdump="$RUNNER_TEMP/oracle-llvm-mingw/bin/llvm-objdump"
+          else
+            research_cxx=g++-13
+            research_nm=nm
+            research_objdump=objdump
+          fi
+          python3 tools/mainline_convergence/oracle_codegen_research.py build \
+            --platform "$RESEARCH_PLATFORM" --cxx "$research_cxx" --nm "$research_nm" --objdump "$research_objdump" \
+            --worktrees "$RUNNER_TEMP/oracle-codegen-sources" --out "build/oracle-$RESEARCH_PLATFORM"
+      - name: Execute Linux exact witnesses and balanced observations
+        if: matrix.platform == 'linux'
+        run: |
+          set -euo pipefail
+          python3 tools/mainline_convergence/oracle_codegen_research.py run \
+            --platform linux --inputs build/oracle-linux --out build/oracle-linux-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: oracle-codegen-${{ matrix.platform }}-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/oracle-${{ matrix.platform }}/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && matrix.platform == 'linux'
+        with:
+          name: oracle-codegen-linux-results-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/oracle-linux-results/
+          if-no-files-found: warn
+          retention-days: 90
+
+  windows:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Download exact source-bound Windows release artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: oracle-codegen-windows-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/oracle-windows
+      - name: Verify binaries and execute complete native observations
+        shell: pwsh
+        run: |
+          python tools/mainline_convergence/oracle_codegen_research.py run --platform windows --inputs build/oracle-windows --out build/oracle-windows-results
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: oracle-codegen-windows-results-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/oracle-windows-results/
+          if-no-files-found: error
+          retention-days: 90
