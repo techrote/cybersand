@@ -291,6 +291,20 @@ qualified runs intentionally report insufficient history.
 
 ### Complete attempt-history cost accounting
 
+The accounting readers capture each bounded input once, then parse and hash
+those same bytes. Duplicate JSON keys, nonfinite numeric values and inputs above
+32 MiB are refused. This includes API snapshots, source plans, consolidated
+telemetry and original coverage receipts; changing a file during reduction
+cannot attach replacement bytes to previously parsed evidence.
+
+Job execution cost and step timing have separate completeness fields. Step
+timestamps outside their enclosing job, missing clocks or reversed clocks make
+the affected step metrics unavailable with explicit limitations. They do not
+erase a valid job duration. A skipped job containing an executed step is a
+contradictory inventory and is refused. If any original failed step has an
+invalid clock envelope, the first-failure interval is unavailable; a later valid
+failure is not silently substituted for the unknown first one.
+
 [`ci_run_metrics.py`](../../tools/ci/ci_run_metrics.py) binds both run metadata and
 complete paginated job inventories to the selected attempt. It recognizes the
 current and historical Windows shard names and leaves total cost unknown when
