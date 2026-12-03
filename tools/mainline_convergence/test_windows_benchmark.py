@@ -8,6 +8,10 @@ import unittest
 import verify_windows_results as results
 import windows_native_benchmark as package
 
+NATIVE_METRICS = dict(tick_mean_ms=2., tick_p50_ms=1., tick_p95_ms=2., tick_p99_ms=3., tick_max_ms=4.,
+    ticks_per_s=500., process_cpu_seconds=1., measured_elapsed_seconds=1.1, build_ms=2., destroy_ms=3.,
+    rss_before_mb=10., rss_mb=20., peak_mb=25., rss_after_destroy_mb=12.)
+
 
 class CompleteObservationTests(unittest.TestCase):
     def setUp(self):
@@ -18,7 +22,7 @@ class CompleteObservationTests(unittest.TestCase):
                 environment=json.loads(environment), repeat=repeat, variant=variant,
                 passed=True, exit=0, executable_sha256=self.binaries[variant], workload=arguments[0],
                 side=int(arguments[1]), workers=int(arguments[2]), warmup=int(arguments[3]), ticks=int(arguments[4]),
-                completed_ticks=int(arguments[3])+int(arguments[4]), tick_p50_ms=1., tick_p95_ms=2., tick_p99_ms=3., tick_max_ms=4.))
+                completed_ticks=int(arguments[3])+int(arguments[4]), **NATIVE_METRICS))
 
     def test_complete_inventory(self):
         self.assertEqual(results.check_timing(self.rows, self.binaries), len(self.rows))
@@ -31,7 +35,8 @@ class CompleteObservationTests(unittest.TestCase):
     def test_incomplete_foreign_failed_or_nonfinite_observation_fails(self):
         for key, value in (("completed_ticks", 0), ("executable_sha256", "f"*64),
                            ("passed", False), ("exit", 1), ("tick_p99_ms", float("nan")),
-                           ("tick_max_ms", 0.1), ("workers", 12)):
+                           ("tick_max_ms", 0.1), ("workers", 12), ("process_cpu_seconds", None),
+                           ("rss_mb", None), ("ticks_per_s", None)):
             rows = copy.deepcopy(self.rows)
             rows[0][key] = value
             with self.subTest(field=key), self.assertRaises(ValueError):
@@ -50,13 +55,44 @@ class CompleteObservationTests(unittest.TestCase):
                         for variant in self.binaries:
                             rows.append(dict(command=command, repeat=repeat, variant=variant, passed=True, exit=0,
                                 executable_sha256=self.binaries[variant], source_commit=sources[variant],
-                                requested_ticks=32, completed_ticks=32))
+                                requested_ticks=32, completed_ticks=32, schema=1, side=side, workers=4,
+                                temperature=thermal, active_island=active, diagnostics=True, parallel_job_threshold=2,
+                                core_capacity=8192, rss_available=True, rss_peak_method="max_reported_hwm_and_observed_rss",
+                                construct_ms=1., reserve_ms=2., temperature_ms=3., paint_ms=4., destroy_ms=5.,
+                                tick_mean_ms=2., tick_p50_ms=1., tick_p95_ms=2., tick_max_ms=3., chunks=1,
+                                owned_estimate_bytes=100, rss_before_bytes=10, rss_reserved_bytes=100,
+                                rss_temperature_bytes=100, rss_live_bytes=100, rss_retired_bytes=10,
+                                rss_peak_bytes=100, rss_reported_peak_bytes=100))
         self.assertEqual(results.check_lifecycle(rows, self.binaries, sources), 72)
         with self.assertRaises(ValueError):
             results.check_lifecycle(rows[:-1], self.binaries, sources)
-        rows[0]["completed_ticks"] = 31
+        for key, value in (("completed_ticks", 31), ("side", 128), ("workers", 1),
+                           ("temperature", None), ("active_island", None), ("rss_available", False),
+                           ("rss_live_bytes", None), ("tick_p95_ms", None)):
+            changed = copy.deepcopy(rows)
+            changed[0][key] = value
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                results.check_lifecycle(changed, self.binaries, sources)
+
+    def test_extracted_completion_needs_four_observed_source_bound_measurements(self):
+        source = "a"*40
+        controls = {role: dict(source_commit="b"*40, executables={"engine_bench": "c"*64})
+                    for role in ("accepted_main", "native_donor", "admission_donor", "cumulative")}
+        rows = [dict(role=role, source_sha=control["source_commit"], harness_sha=source,
+                    executable_sha256=control["executables"]["engine_bench"], repeat=0, native_transient_masks=0,
+                    smoke_only=True, fixture="package smoke only", measurement=dict(
+                        workload="wave_dam", side=128, workers=1, warmup=0, ticks=4, completed_ticks=4, **NATIVE_METRICS))
+                for role, control in controls.items()]
+        results.check_smoke(rows, source, controls)
         with self.assertRaises(ValueError):
-            results.check_lifecycle(rows, self.binaries, sources)
+            results.check_smoke(rows[:-1], source, controls)
+        for scope, key, value in (("row", "executable_sha256", "d"*64),
+                                 ("row", "source_sha", "e"*40), ("measurement", "completed_ticks", 3),
+                                 ("measurement", "side", 512), ("measurement", "rss_mb", None)):
+            changed = copy.deepcopy(rows)
+            (changed[0] if scope == "row" else changed[0]["measurement"])[key] = value
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                results.check_smoke(changed, source, controls)
 
 
 class PackageInventoryTests(unittest.TestCase):
