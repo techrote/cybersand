@@ -14,18 +14,23 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Authenticate and export selected original Windows evidence
+      - name: Authenticate and export selected original Linux evidence
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
           import base64, hashlib, io, json, os, urllib.error, urllib.parse, urllib.request, zipfile
           
-          REPO, RUN, ATTEMPT, ARTIFACT = "techrote/cybersand", 47009608375, 1, 15676448868
-          SOURCE = "2d12b471d28ef473c22a791f070fa128dd3f0316"
-          TREE = "32f665f43b9525b4a41b82345f9a02f73f346c6c"
-          EXPECTED_SIZE = 20633833
-          EXPECTED_SHA = "464cf5cd3dbc49841d30aca68a02135691ac6c501ab019c49ccffda7b4d46216"
+          REPO, RUN, ATTEMPT, ARTIFACT = "techrote/cybersand", 47025000305, 1, 15681498934
+          SOURCE = "cc27cc9926cf9129b7dca7b4d1038da07cc77be1"
+          TREE = "fdafc563b3c87eedf4478e7860a852d9b4ca4395"
+          EXPECTED_SIZE = 15341252
+          EXPECTED_SHA = "6b1bb08d9e8e4b6f588b29e079e300edc9655ada7ba47b99deaddad0eeb8118e"
+          PLATFORM = "linux"
+          JOB = 143975615124
+          EXPECTED_JOB_NAME = "Linux ordinary sessions with Compatibility rendering"
+          EXPECTED_JOB_CONCLUSION = "success"
+          EXPECTED_RESULTS_STATUS = "passed"
           API = "https://api.github.com/repos/" + REPO
           HEADERS = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
                      "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
@@ -39,11 +44,16 @@ jobs:
               print("WBS_EXPORT_" + kind + " " + json.dumps(value, sort_keys=True, separators=(",", ":")), flush=True)
           run = api("/actions/runs/" + str(RUN))
           meta = api("/actions/artifacts/" + str(ARTIFACT))
+          job = api("/actions/jobs/" + str(JOB))
           assert run["head_sha"] == SOURCE and run["run_attempt"] == ATTEMPT
-          assert run["status"] == "completed" and run["conclusion"] == "failure"
+          assert run["status"] in {"in_progress", "completed"}
+          assert job["run_id"] == RUN and job["run_attempt"] == ATTEMPT and job["head_sha"] == SOURCE
+          assert job["status"] == "completed" and job["conclusion"] == EXPECTED_JOB_CONCLUSION
+          assert job["name"] == EXPECTED_JOB_NAME
           assert meta["workflow_run"]["id"] == RUN and meta["workflow_run"]["head_sha"] == SOURCE
           assert meta["name"].endswith(SOURCE + "-" + str(RUN) + "-" + str(ATTEMPT))
-          assert "windows" in meta["name"] and not meta["expired"]
+          assert meta["name"] == "workbench-sessions-" + PLATFORM + "-" + SOURCE + "-" + str(RUN) + "-" + str(ATTEMPT)
+          assert not meta["expired"]
           assert meta["size_in_bytes"] == EXPECTED_SIZE
           assert meta["digest"] == "sha256:" + EXPECTED_SHA
           request = urllib.request.Request(API + "/actions/artifacts/" + str(ARTIFACT) + "/zip", headers=HEADERS)
@@ -69,7 +79,7 @@ jobs:
               data = z.read(info)
               assert len(data) == info.file_size
               return data
-          matches = [name for name in names if name.endswith("windows-sessions/session-results.json")]
+          matches = [name for name in names if name.endswith(PLATFORM + "-sessions/session-results.json")]
           assert len(matches) == 1, matches
           results_name = matches[0]
           prefix = results_name[:-len("session-results.json")]
@@ -81,7 +91,7 @@ jobs:
           assert results["campaign_id"] == identity["campaign_id"]
           assert len(identity["tested_inputs"]) == 2849
           assert results["planned_processes"] == 45 and len(results["results"]) == 45
-          assert results["completed"] and results["status"] == "failed"
+          assert results["completed"] and results["status"] == EXPECTED_RESULTS_STATUS
           assert all(row["executed"] for row in results["results"])
           errors, outcomes = [], []
           def check(condition, reason):
@@ -105,6 +115,7 @@ jobs:
                    ["returncode", "natural_completion", "seconds", "timeout_seconds", "timeout_kind",
                     "log_sha256", "diagnostic_error", "capture_error", "launch_error", "skip_messages"]}})
           emit("SUMMARY", {"run_id": RUN, "run_attempt": ATTEMPT, "artifact_id": ARTIFACT,
+              "source_job_id": JOB, "source_job_name": EXPECTED_JOB_NAME, "source_job_conclusion": EXPECTED_JOB_CONCLUSION,
               "artifact_name": meta["name"], "artifact_bytes": len(archive), "artifact_sha256": EXPECTED_SHA,
               "archive_member_count": len(names), "source_commit": SOURCE, "source_tree": TREE,
               "exporter_commit": os.environ["GITHUB_SHA"], "application_executions": 0,
@@ -132,7 +143,7 @@ jobs:
                   emit("CHUNK", {"name": name, "index": index, "count": len(chunks), "base64": chunk})
           native = [row for row in results["results"] if row["case"] == "test_workbench_engine_lab_session_native"]
           assert len(native) == 3 and {row["repeat"] for row in native} == {1, 2, 3}
-          native.sort(key=lambda row: (row["repeat"] != 2, row["repeat"]))
+          native.sort(key=lambda row: (row["status"] == "passed", row["repeat"]))
           for row in native:
               directory = prefix + row["evidence_directory"] + "/"
               export(directory + row["process"]["log"], row["process"]["log_sha256"])
