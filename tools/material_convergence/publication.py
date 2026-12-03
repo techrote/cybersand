@@ -226,7 +226,8 @@ def input_ledgers(source: str) -> dict:
     return engine.input_ledgers(source)
 
 
-def retained_manifest(source: str, platform: str, candidate_directory: Path, evidence: Path) -> tuple[dict, dict]:
+def retained_manifest(source: str, platform: str, candidate_directory: Path, evidence: Path,
+                      legacy_evidence: Path) -> tuple[dict, dict]:
     candidate = custody.verify(ROOT, candidate_directory, platform)
     base.validate_candidate_context(candidate, source, platform)
     scenes = evidence / ("windows" if platform == "windows" else "headless")
@@ -243,6 +244,7 @@ def retained_manifest(source: str, platform: str, candidate_directory: Path, evi
     botanical_directory = evidence / ("windows-botanical" if platform == "windows" else "botanical")
     application_directory = evidence / ("windows-performance-app" if platform == "windows" else "performance-app")
     botanical.verify_execution(botanical_directory, candidate, engine_sha)
+    evaluator.legacy_app.verify_execution(legacy_evidence, candidate, engine_sha)
     app.verify_execution(ROOT, application_directory, candidate, engine_sha)
     binary = candidate_directory / Path(engine.RUNTIMES[platform]).name
     identity, inputs = engine.runtime_identity(binary, platform), input_ledgers(source)
@@ -258,6 +260,8 @@ def retained_manifest(source: str, platform: str, candidate_directory: Path, evi
         "audition_validation_sha256": custody.sha(graphical / "audition/execution.json"),
         "presentation_validation_sha256": custody.sha(graphical / "presentation/presentation.json"),
         "botanical_validation_sha256": custody.sha(botanical_directory / "execution.json"),
+        "original_botanical_validation_sha256": custody.sha(legacy_evidence / "execution.json"),
+        "original_botanical_scene_identities": list(evaluator.legacy_app.SCENES),
         "mature_application_validation_sha256": custody.sha(application_directory / "execution.json"),
         "material_catalogue_slots": 198, "reserved_invalid_material_id": 10,
         "botanical_species": 31, "botanical_scene_identities": [name for name in captures.AUDITION_SCENES if name.startswith("megaflora")],
@@ -376,6 +380,10 @@ def verify_shipped_commands(report: dict) -> None:
                       str(package / "source/tools/megaflora002/qualification.py"), "run", "--root", str(package / "source"),
                       "--candidate", str(package / "qualification/candidate"), "--godot",
                       str(package / "Godot_v4.7-stable_win64_console.exe"), "--evidence", str(evidence / "botanical")],
+        "legacy_botanical": [str(package / "dependencies/python/python.exe"), "-B",
+                      str(package / "source/tools/material_convergence/legacy_app.py"), "run", "--root", str(package / "source"),
+                      "--candidate", str(package / "qualification/candidate"), "--godot",
+                      str(package / "Godot_v4.7-stable_win64_console.exe"), "--evidence", str(evidence / "legacy-botanical")],
     }
     custody.require(set(processes) == set(expected), "Independent execution omitted or added shipped commands")
     for key, wanted in expected.items():
@@ -424,6 +432,7 @@ def verify_independent(directory: Path, archive: Path, candidate: dict) -> dict:
     custody.require(bundled == candidate and all(identity.get(key) == candidate[key] for key in
                     ("source_commit", "source_tree", "native_sha256")), "Executed archive has another runtime candidate")
     expected = {"verify": ("verify", 1200), "diagnostics": ("diagnostics", 1200), "botanical": ("botanical", 7800),
+                "legacy_botanical": ("legacy-botanical", 3000),
                 "native_comparison": ("native-comparison", 7800), "mature_application": ("mature-application", 4500)}
     custody.require(set(report.get("processes", {})) == set(expected), "Independent execution omitted or added shipped commands")
     for key, (stem, timeout) in expected.items():
@@ -441,6 +450,7 @@ def verify_independent(directory: Path, archive: Path, candidate: dict) -> dict:
                     str(diagnostics.get("platform", "")).startswith("Windows"),
                     "Extracted diagnostics did not describe this actual Windows package")
     botanical.verify_execution(directory / "botanical", candidate, engine_sha)
+    evaluator.legacy_app.verify_execution(directory / "legacy-botanical", candidate, engine_sha)
     app.verify_execution(ROOT, directory / "mature-application", candidate, engine_sha)
     native_path = directory / "native-comparison/report.json"
     native = read(native_path)
@@ -451,6 +461,7 @@ def verify_independent(directory: Path, archive: Path, candidate: dict) -> dict:
     custody.require(all(group["qualified_comparison"] for group in reduced["groups"]),
                     "Extracted shipped native comparison contains an incomplete window")
     for key, path in (("botanical_execution_sha256", "botanical/execution.json"),
+                      ("legacy_execution_sha256", "legacy-botanical/execution.json"),
                       ("native_comparison_sha256", "native-comparison/report.json"),
                       ("mature_application_sha256", "mature-application/execution.json")):
         custody.require(report.get(key) == custody.sha(directory / path), "Independent execution receipt changed: " + key)
@@ -489,10 +500,11 @@ def stage(args: argparse.Namespace) -> None:
                     "Registered ordinary-material retention or tail review remains HOLD")
     matched = verify_matched(args.matched, args.source_sha)
     linux_directory, linux_evidence = args.linux_bundle / "build/renaissance-linux", args.linux_bundle / "evidence"
-    linux_manifest, linux = retained_manifest(args.source_sha, "linux", linux_directory, linux_evidence)
-    windows_manifest, windows = retained_manifest(args.source_sha, "windows", args.windows_candidate, args.windows_evidence)
+    linux_manifest, linux = retained_manifest(args.source_sha, "linux", linux_directory, linux_evidence, args.linux_legacy_evidence)
+    windows_manifest, windows = retained_manifest(args.source_sha, "windows", args.windows_candidate, args.windows_evidence,
+                                                  args.windows_legacy_evidence)
     selected = {row["id"]: row.get("selected_observation") for row in admission["requirements"]}
-    for candidate, gate in ((linux, "linux-application"), (windows, "windows-build")):
+    for candidate, gate in ((linux, "linux-build"), (windows, "windows-build")):
         custody.require(int(candidate["run_attempt"]) == selected[gate]["run_attempt"],
                         "Candidate build does not match the selected producer-attempt artifact: " + gate)
     base.native_completion(linux_evidence / "native-profile.log")
@@ -532,6 +544,7 @@ def main() -> int:
     parser.add_argument("command", choices=("request-enabled", "check-source", "stage", "check-index"))
     parser.add_argument("--source-sha", required=True)
     for name in ("linux-bundle", "source-bundle", "windows-candidate", "windows-evidence", "windows-archive",
+                 "linux-legacy-evidence", "windows-legacy-evidence",
                  "relocated-evidence", "independent-evidence", "performance", "admission", "findings"):
         parser.add_argument("--" + name, type=Path)
     for name in ("snapshot", "matched"):
@@ -543,6 +556,7 @@ def main() -> int:
     if args.command == "stage":
         custody.require(all(getattr(args, key) is not None for key in (
             "linux_bundle", "source_bundle", "windows_candidate", "windows_evidence", "windows_archive",
+            "linux_legacy_evidence", "windows_legacy_evidence",
             "relocated_evidence", "independent_evidence", "performance", "admission")) and args.snapshot and args.matched,
             "Complete cumulative evidence is required before staging runtime publication")
         stage(args)

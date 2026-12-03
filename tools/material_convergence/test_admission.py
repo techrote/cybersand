@@ -30,6 +30,21 @@ class Admission(unittest.TestCase):
             with self.subTest(gate=gate.key):
                 self.assertEqual('passed', self.observe(snapshot(gate), gate)['status'])
 
+    def test_current_thirteen_scenes_cannot_substitute_for_original_ten(self):
+        by_key = {gate.key: gate for gate in admission.GATES}
+        for platform in ('linux', 'windows'):
+            current = by_key[platform + '-application']
+            original = by_key[platform + '-legacy-application']
+            register = admission.build_register(SOURCE, [snapshot(current)])
+            rows = {row['id']: row for row in register['requirements']}
+            self.assertEqual('passed', rows[current.key]['status'])
+            self.assertEqual('incomplete', rows[original.key]['status'])
+            self.assertTrue(rows[original.key]['required_for_hosted_admission'])
+            self.assertFalse(register['hosted_execution_gates_passed'])
+            substituted = snapshot(original)
+            substituted['artifacts']['artifacts'][0]['name'] = snapshot(current)['artifacts']['artifacts'][0]['name']
+            self.assertEqual('invalid', self.observe(substituted, original)['status'])
+
     def test_unsuccessful_work_never_passes(self):
         for conclusion, status in (('failure','failed'),('timed_out','failed'),('skipped','skipped'),
                                    ('cancelled','incomplete'),('neutral','incomplete'),(None,'incomplete')):

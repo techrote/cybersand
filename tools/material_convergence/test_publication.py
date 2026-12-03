@@ -67,6 +67,9 @@ def shipped_commands():
         "botanical": {"command": [str(package / "dependencies/python/python.exe"), "-B", str(package / "source/tools/megaflora002/qualification.py"),
             "run", "--root", str(package / "source"), "--candidate", str(package / "qualification/candidate"),
             "--godot", str(package / "Godot_v4.7-stable_win64_console.exe"), "--evidence", str(evidence / "botanical")]},
+        "legacy_botanical": {"command": [str(package / "dependencies/python/python.exe"), "-B", str(package / "source/tools/material_convergence/legacy_app.py"),
+            "run", "--root", str(package / "source"), "--candidate", str(package / "qualification/candidate"),
+            "--godot", str(package / "Godot_v4.7-stable_win64_console.exe"), "--evidence", str(evidence / "legacy-botanical")]},
     }}
 
 
@@ -74,6 +77,9 @@ class PublicationGuards(unittest.TestCase):
     def test_private_validators_keep_the_complete_cumulative_scope(self):
         self.assertEqual(pub.renaissance_package.renaissance.__file__, pub.renaissance.__file__)
         self.assertEqual(len(pub.NATIVE_MARKERS), 6)
+        self.assertEqual(len(pub.evaluator.legacy_app.SCENES), 10)
+        self.assertEqual(len(pub.evaluator.legacy_app.FRAMES), 20)
+        self.assertEqual(len(pub.botanical.SCENES), 13)
         self.assertEqual(len(pub.captures.AUDITION_SCENES), 33)
         self.assertEqual(len([name for name in pub.captures.AUDITION_SCENES if name.startswith("megaflora")]), 23)
         self.assertEqual(pub.renaissance.legacy.PRESENTATION_SIZE, (576, 408))
