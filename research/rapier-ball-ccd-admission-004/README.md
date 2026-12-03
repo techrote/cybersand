@@ -64,6 +64,17 @@ result. The exact hosted worktree bytes were not captured, so the line-ending
 mechanism is identified by the controlled checkout reproduction, rather than
 by a recovered copy of that failed checkout.
 
+The successor Windows run `47075615416` attempt 1 then correctly refused the
+attribute file's own converted bytes in the new preflight, before either build.
+The reported worktree SHA-256 `ba2d47934275f5b5f0f8676995c5464d769d2052899ab8507d8eabfaf73ab3d4`
+matches its independently reproduced CRLF form. Its original archive
+`15703836833` has SHA-256
+`867376f229aa5d83648670b2e202bc690cc8a0ea11edee2b320ffe72bd0b92fc`.
+The local attribute file now declares its own LF contract as well. The follow-up
+checkout control materializes and compares every frozen input, including the
+attribute file, under `core.autocrlf=true`; no normalization is added to the
+admission verifier and both unsuccessful Windows attempts remain preserved.
+
 The local apparatus pilot has executed four processes on the authentic selected
 `ec375537` Linux backend `e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e`
 and pinned Godot. The ordinary box passes, the ordinary ball retains the exact
