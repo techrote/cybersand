@@ -1,0 +1,23 @@
+{
+  "archive_bytes": 2196277725,
+  "archive_revalidation": {
+    "all_original_members_rehashed": true,
+    "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+    "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+    "payload_bytes": 3260552848,
+    "payload_files": 31363,
+    "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "status": "passed"
+  },
+  "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+  "botanical_execution_sha256": "79f6f88a083bd4688d5cee5ca71a94a6582678b2bcf0a005f3904e6de1f5fd22",
+  "inherited_execution_sha256": "9e67e273a2b7a1ce5b7894454758f6ecfde9da929b086f9a54af210085ab8d63",
+  "owner_acceptance": "PENDING",
+  "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+  "relocated_zip_executed": true,
+  "schema": "cybersand.megaflora002.package-execution.v1",
+  "sealed_archive_consumed": true,
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "passed"
+}

@@ -1,0 +1,488 @@
+{
+  "actual_target_execution_repeated": false,
+  "archive_bytes": 2196277725,
+  "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+  "bundled_candidate_manifest_sha256": "6648a8db6959ba6ba0113d7e8398dc415d1df0a4f1507ece8cef1847f99aaa7f",
+  "canonical_source_comparison": {
+    "canonical_input_equality": true,
+    "checked_inputs": 2907,
+    "normalization_rule": "Exactly custody.TEXT_SUFFIXES/TEXT_FILENAMES and CRLF-to-LF; no whitespace, BOM or bare-CR normalization.",
+    "normalizations": [
+      {
+        "canonical_bytes": 22398,
+        "canonical_sha256": "b2ac2e883c5fa1bd012039ac2defe84cd5701a8605a3f2008b47397ec571f8df",
+        "crlf_pairs": 384,
+        "path": "tools/acceptance/gentek80_owner.ps1",
+        "raw_bytes": 22782,
+        "raw_sha256": "35f7e4946e15dd55de920539b2b8b34dc6b43e385595c923b2c786bf085f05bd"
+      },
+      {
+        "canonical_bytes": 8191,
+        "canonical_sha256": "f57902b03cab67ed29e8e4696ff9630dd90800256fde3d97e5bc5f9ba6cf2c71",
+        "crlf_pairs": 145,
+        "path": "tools/ci/actor_results_collector.ps1",
+        "raw_bytes": 8336,
+        "raw_sha256": "92e882fde97bb8dcdddda47fe7452b64c6c327692e1d889018308cdb37610983"
+      },
+      {
+        "canonical_bytes": 11909,
+        "canonical_sha256": "a8085ba53a456b14fa08e6b10bbf1a3c03c6242f43525894ed9bffec264b39f7",
+        "crlf_pairs": 245,
+        "path": "tools/ci/check_windows_package_modules.ps1",
+        "raw_bytes": 12154,
+        "raw_sha256": "a7d88a2309c66a699114a51f99f9a6b2127eb727615ae3c0b121ca83d5f260ee"
+      },
+      {
+        "canonical_bytes": 9552,
+        "canonical_sha256": "1195f51010a12ef91177b2f1c4de01e96265084a0c0ad1771db9520b9ae9d8ef",
+        "crlf_pairs": 197,
+        "path": "tools/ci/stage_windows_vc_runtime.ps1",
+        "raw_bytes": 9749,
+        "raw_sha256": "8b953e58bdd909a47c0f5ce9966c5843bfc0af2dc7b90436676d51c7062910d7"
+      },
+      {
+        "canonical_bytes": 14781,
+        "canonical_sha256": "3e2888dd6c0c6851e8425313eefc5a62beab3a036a5eff35f9a3dbd71d314f40",
+        "crlf_pairs": 250,
+        "path": "tools/ci/test_gen006_packaged_smoke.ps1",
+        "raw_bytes": 15031,
+        "raw_sha256": "249cfb8e47e19b3ec61a982e5aa181a822030c9b414f849b9c398f5716f4c438"
+      },
+      {
+        "canonical_bytes": 22312,
+        "canonical_sha256": "100e3ca75c3e57607c87a82d09322b4d9d79f20c3130dcb42d1a130da25e8b3c",
+        "crlf_pairs": 327,
+        "path": "tools/ci/test_gen006_ramcache_packaged_smoke.ps1",
+        "raw_bytes": 22639,
+        "raw_sha256": "67ead5824c52117ebcf01d4e92198e21ef3a40bb01d53356ee726fb630645a82"
+      },
+      {
+        "canonical_bytes": 28244,
+        "canonical_sha256": "2840e70bbf729dcdb3d6adabfa40d9b1d22a8f6a2b3cce5c6568c1215a8f8dbc",
+        "crlf_pairs": 420,
+        "path": "tools/gip014/Open-goblin.ps1",
+        "raw_bytes": 28664,
+        "raw_sha256": "b535b472810dff406451524d0d2400ae273bf202f2c22c6bbf3b1505272b5a20"
+      },
+      {
+        "canonical_bytes": 8210,
+        "canonical_sha256": "7b4828cb5ceb8630a3b4fba361c8b5cd3e5de697b49f9c94e0053c8144499ca2",
+        "crlf_pairs": 92,
+        "path": "tools/gip014/qualify_windows.ps1",
+        "raw_bytes": 8302,
+        "raw_sha256": "1f7d229edd6337d16fa2d19dc68c0e05c6eecad311a199ccf64e1b025f36e2a7"
+      },
+      {
+        "canonical_bytes": 6832,
+        "canonical_sha256": "48ef1027a257b0639954e3b6a17c4f67555b8b3cdddcd91a7d553ca513de7f29",
+        "crlf_pairs": 167,
+        "path": "tools/launch_desktop.ps1",
+        "raw_bytes": 6999,
+        "raw_sha256": "396f63f54b23e38b6b2b87d0dfb5fb887e96adca0950b11ad946c1b73357b570"
+      },
+      {
+        "canonical_bytes": 11649,
+        "canonical_sha256": "8586c518bb20e018797708857122f065420c58b8340f3ebcd059df30b4e806fa",
+        "crlf_pairs": 197,
+        "path": "tools/pubpres_completion/Collect-PUBPRES-Results.ps1",
+        "raw_bytes": 11846,
+        "raw_sha256": "4bb3c714134748a4b6f65c87665e20785d99ca49979d452d675011e93db59f32"
+      },
+      {
+        "canonical_bytes": 11651,
+        "canonical_sha256": "98ab1b0de764ef74b79beddc62ca773ba7aefa52168683fe68520f0c69b369d4",
+        "crlf_pairs": 197,
+        "path": "tools/pubpres_final_windows/Collect-Results.ps1",
+        "raw_bytes": 11848,
+        "raw_sha256": "ae3a4e31185bc54f1310fa628bc6d7d63fa51c978fd9bc62a5c67292f58cfbca"
+      },
+      {
+        "canonical_bytes": 31046,
+        "canonical_sha256": "da21b14c2ced6d82e5fbad1bfda1dd3bdda7bcb055e64967125792f5a42614ef",
+        "crlf_pairs": 352,
+        "path": "tools/pubpres_final_windows/Start-PUBPRES-Final.ps1",
+        "raw_bytes": 31398,
+        "raw_sha256": "228c95fb1c4f7febfca6b6df270394fbd47583dfd36db69910d2ec5a49460bd5"
+      },
+      {
+        "canonical_bytes": 12594,
+        "canonical_sha256": "024d836296b5ac9ce69a1c44c0335f61273c3582be21ceb65b852742fd94ddfa",
+        "crlf_pairs": 174,
+        "path": "tools/pubpres_final_windows/Test-Evaluator.ps1",
+        "raw_bytes": 12768,
+        "raw_sha256": "9ce548b245ea5ced418ad14d48a4878111ca77181b950d6ec7da954459027104"
+      },
+      {
+        "canonical_bytes": 3696,
+        "canonical_sha256": "9d68e1ab8cd6b03b3ff4347fcdb9a74bc0f74b6c5cfbe6a9b78659725a69ef2c",
+        "crlf_pairs": 60,
+        "path": "tools/pubpres_integration/Pack-Results.ps1",
+        "raw_bytes": 3756,
+        "raw_sha256": "9390343c0e2d0b25b8fe7c789d9317eaf6f8fc2938c6315e8018a10803b72df0"
+      },
+      {
+        "canonical_bytes": 18766,
+        "canonical_sha256": "6695748466e13868bade88f3998a8f2312bebfd0467fbbdb0bbe2d60d8e868f9",
+        "crlf_pairs": 231,
+        "path": "tools/pubpres_integration/Read-Results.ps1",
+        "raw_bytes": 18997,
+        "raw_sha256": "7add99b25406bfbf09d67936cf6e53d5c8f5be8dfceb3239326b7fd23c07d9a1"
+      },
+      {
+        "canonical_bytes": 25564,
+        "canonical_sha256": "17da92f3670ae2f811c1fcae1aea8cfa6918c8ed4d1b15ee605945ff830a3933",
+        "crlf_pairs": 309,
+        "path": "tools/pubpres_integration/Read-Source-Results.ps1",
+        "raw_bytes": 25873,
+        "raw_sha256": "cec1ae464d5bce18fb6e7b34379db47230db86d9694fc6d09237a8e3f5f927f1"
+      },
+      {
+        "canonical_bytes": 5711,
+        "canonical_sha256": "ecb610978aae4d409fd184ae5bb48726a209d1d9104066b43e505bb62aa1fc18",
+        "crlf_pairs": 67,
+        "path": "tools/pubpres_integration/Read-Source-Transition.ps1",
+        "raw_bytes": 5778,
+        "raw_sha256": "3d03b31df1cf3fa5d826436d6b4b9f005270958401ecf42be67889918cf1c8bd"
+      },
+      {
+        "canonical_bytes": 19977,
+        "canonical_sha256": "02db96dfe354443a02632fc470d4c8082404856de9ec1cd7fee4fc1962a018ec",
+        "crlf_pairs": 295,
+        "path": "tools/pubpres_integration/Run-Source-Comparison.ps1",
+        "raw_bytes": 20272,
+        "raw_sha256": "9169acc628bc1be8420d50a4f8f1cd0e05bc91a68eecc167d574e7c914e06127"
+      },
+      {
+        "canonical_bytes": 15076,
+        "canonical_sha256": "eedc980a3e8b8b52b8c379358f8f87a7ec30f6f01a165fe989c57e7c6b4d27bb",
+        "crlf_pairs": 238,
+        "path": "tools/pubpres_integration/Run-Test-It.ps1",
+        "raw_bytes": 15314,
+        "raw_sha256": "c4ab5b80e753bb6c5206d599c0f90b99e135a85f796e2efe1de7bbb8c589c6bd"
+      },
+      {
+        "canonical_bytes": 15283,
+        "canonical_sha256": "d9d462baf82158f99f9961eaa310a0a052bbc4e7d1880f768ecbc3e4cc37c2ac",
+        "crlf_pairs": 194,
+        "path": "tools/pubpres_integration/Test-Source-Results-Replay.ps1",
+        "raw_bytes": 15477,
+        "raw_sha256": "88b576c26ba53a777a461d48380cb24805bdf8f9221665702aef43d5b8be1398"
+      },
+      {
+        "canonical_bytes": 1124,
+        "canonical_sha256": "80b88dbfb793ba0366004073dbe0865e0e8395d99f2b22022edd86ee534da9ee",
+        "crlf_pairs": 18,
+        "path": "tools/pubpres_integration/Verify-Package.ps1",
+        "raw_bytes": 1142,
+        "raw_sha256": "04bfce9ea268324bd702731fc4415d28ab9715927264dbbf5fe456c7c756ea3a"
+      },
+      {
+        "canonical_bytes": 51221,
+        "canonical_sha256": "f586a142942e681c431a8be3ea0d276e936fe0eabd28b75350976d7933ee8ef6",
+        "crlf_pairs": 650,
+        "path": "tools/pubpres_playability_windows/Start-PUBPRES-Playability.ps1",
+        "raw_bytes": 51871,
+        "raw_sha256": "a453cf9401a75e86cd022461c410ecb801fd1750cfca4971d9142b73f2e87b8c"
+      },
+      {
+        "canonical_bytes": 16719,
+        "canonical_sha256": "0d40272ea120b3c8dabf9d738e47d351e3d5b98d69ebc71c19f8b4ea4c362b7b",
+        "crlf_pairs": 230,
+        "path": "tools/pubpres_playability_windows/Test-Package.ps1",
+        "raw_bytes": 16949,
+        "raw_sha256": "42edeaa5905e3f089efedf44f9bfd607d891f233fab0ea135c9b3079386998fd"
+      },
+      {
+        "canonical_bytes": 8510,
+        "canonical_sha256": "cdadc892562dc1c3f3314b57ea2f6afe28ff8e1cb71ecf198fb49bf9feff95b6",
+        "crlf_pairs": 116,
+        "path": "tools/pubpres_playability_windows/Test-ProcessOwner.ps1",
+        "raw_bytes": 8626,
+        "raw_sha256": "e443c4d7fa0644169c01a52d8a5dd1767c15764faf6d26c96ab021754ae971c5"
+      },
+      {
+        "canonical_bytes": 4284,
+        "canonical_sha256": "7ae55b1a3f906f160dbbd96237e294f2adc6797324b2b049476a76f5f4775d02",
+        "crlf_pairs": 61,
+        "path": "tools/pubpres_playability_windows/Test-ResultsCollection.ps1",
+        "raw_bytes": 4345,
+        "raw_sha256": "fba30426c229866e4cfaa73d7dd10e5e9e876802038045ab8cff784fde6c2967"
+      },
+      {
+        "canonical_bytes": 3439,
+        "canonical_sha256": "02f5c656ff50f7ee006497d1dcb04ab8759ddcf8224822f1c7abf5098e2b2ffc",
+        "crlf_pairs": 53,
+        "path": "tools/pubpres_playability_windows/Test-WorkbenchCommand.ps1",
+        "raw_bytes": 3492,
+        "raw_sha256": "c6777c013c3af29160387625de00a7c783f07dfdd30259ea7cacdade1fffb9aa"
+      },
+      {
+        "canonical_bytes": 2555,
+        "canonical_sha256": "14b258dd521b114334245656564af1e63926582211b44656c8248ff2e55d8006",
+        "crlf_pairs": 46,
+        "path": "tools/pubpres_playability_windows/process_owner_fixture.ps1",
+        "raw_bytes": 2601,
+        "raw_sha256": "ab048bf0ba2c90b4c01fe81ca76dd7fb64fce9f64f8c616a749a99c12aecbce3"
+      },
+      {
+        "canonical_bytes": 14209,
+        "canonical_sha256": "e36c37e04c11fc6fbc1f3d84c1ca41d06c58e0e4c1b1abcc528ea3e4fee38fc0",
+        "crlf_pairs": 252,
+        "path": "tools/swarm006/compare_saved_setup.ps1",
+        "raw_bytes": 14461,
+        "raw_sha256": "433a42a97f735519fc91d13ef6d42fd78bcc0245f15bf263adc229bdb02ce7c4"
+      },
+      {
+        "canonical_bytes": 786,
+        "canonical_sha256": "497aeeb3a8ca2e7db331443858f251f24384d2931d3c4cfd9c40512aee3c9b9f",
+        "crlf_pairs": 29,
+        "path": "tools/swarm45/fixtures/ui_process_q5/windows-create.process.json",
+        "raw_bytes": 815,
+        "raw_sha256": "3def83ab5ef85bfe6d47163c0cc99b57ca4223348731ba397e7b676cbdbf4f4b"
+      },
+      {
+        "canonical_bytes": 6004,
+        "canonical_sha256": "462024794185774fb6332d88701d890edf7ba182eb12682db7e482e8eaf8fc6b",
+        "crlf_pairs": 5,
+        "path": "tools/swarm45/fixtures/ui_process_q5/windows-create.stdout.txt",
+        "raw_bytes": 6009,
+        "raw_sha256": "e625004f00e90f5ef4017bb8474145cc70abadb06185b0498b69c104a36d1bcd"
+      },
+      {
+        "canonical_bytes": 786,
+        "canonical_sha256": "31da0e0ba20b4b2c82d2846e16f6f52a5dbd4e3d45241b26b215251346db3879",
+        "crlf_pairs": 29,
+        "path": "tools/swarm45/fixtures/ui_process_q5/windows-reopen.process.json",
+        "raw_bytes": 815,
+        "raw_sha256": "a1922a7c083cfceff2f9325eff4a353c909913d2677b2c535c604576cd55f04d"
+      },
+      {
+        "canonical_bytes": 4978,
+        "canonical_sha256": "5d03922b10f012fdd5ed3e7b4fe1e7c6248466b3789061cd9d1c87246dfab4cc",
+        "crlf_pairs": 5,
+        "path": "tools/swarm45/fixtures/ui_process_q5/windows-reopen.stdout.txt",
+        "raw_bytes": 4983,
+        "raw_sha256": "5cabad7eaa8e5247e2ebd491d6ec77697a23399af22870a849879c000a163589"
+      },
+      {
+        "canonical_bytes": 5105,
+        "canonical_sha256": "66473304dc2a1f0a60f21ef0b977e286929c672e880fbb20d8974dca8a24bc2f",
+        "crlf_pairs": 59,
+        "path": "tools/swarm45/prepare_windows.ps1",
+        "raw_bytes": 5164,
+        "raw_sha256": "f5cad859aa82c3450abc06a8da96b3921a0a249964b7361725537268732a1d54"
+      },
+      {
+        "canonical_bytes": 24803,
+        "canonical_sha256": "f38e465f052589665979606839bd6b67152527b70d68f3e3b82e46660ac2e997",
+        "crlf_pairs": 382,
+        "path": "tools/windows/CyberSand-World-Art-NVIDIA-Acceptance.ps1",
+        "raw_bytes": 25185,
+        "raw_sha256": "2f4e7349dbca0f5e45cfc8a33104bf39ae5b2899154fbd71406d1a8d37c14951"
+      }
+    ],
+    "raw_member_manifest_equality": true,
+    "scope": "Separately qualified canonical source-ledger successor; does not change or pass the frozen 6571 publication validator.",
+    "source_bytes": 44519014,
+    "status": "passed"
+  },
+  "disposition": "Draft/HOLD",
+  "frozen_publication_failure_job": 144026307457,
+  "frozen_publication_failure_run": 47040170858,
+  "frozen_publication_status": "failed",
+  "frozen_raw_guard_mismatches": [
+    {
+      "canonical_execution_sha256": "b2ac2e883c5fa1bd012039ac2defe84cd5701a8605a3f2008b47397ec571f8df",
+      "path": "tools/acceptance/gentek80_owner.ps1",
+      "raw_manifest_sha256": "35f7e4946e15dd55de920539b2b8b34dc6b43e385595c923b2c786bf085f05bd"
+    },
+    {
+      "canonical_execution_sha256": "f57902b03cab67ed29e8e4696ff9630dd90800256fde3d97e5bc5f9ba6cf2c71",
+      "path": "tools/ci/actor_results_collector.ps1",
+      "raw_manifest_sha256": "92e882fde97bb8dcdddda47fe7452b64c6c327692e1d889018308cdb37610983"
+    },
+    {
+      "canonical_execution_sha256": "a8085ba53a456b14fa08e6b10bbf1a3c03c6242f43525894ed9bffec264b39f7",
+      "path": "tools/ci/check_windows_package_modules.ps1",
+      "raw_manifest_sha256": "a7d88a2309c66a699114a51f99f9a6b2127eb727615ae3c0b121ca83d5f260ee"
+    },
+    {
+      "canonical_execution_sha256": "1195f51010a12ef91177b2f1c4de01e96265084a0c0ad1771db9520b9ae9d8ef",
+      "path": "tools/ci/stage_windows_vc_runtime.ps1",
+      "raw_manifest_sha256": "8b953e58bdd909a47c0f5ce9966c5843bfc0af2dc7b90436676d51c7062910d7"
+    },
+    {
+      "canonical_execution_sha256": "3e2888dd6c0c6851e8425313eefc5a62beab3a036a5eff35f9a3dbd71d314f40",
+      "path": "tools/ci/test_gen006_packaged_smoke.ps1",
+      "raw_manifest_sha256": "249cfb8e47e19b3ec61a982e5aa181a822030c9b414f849b9c398f5716f4c438"
+    },
+    {
+      "canonical_execution_sha256": "100e3ca75c3e57607c87a82d09322b4d9d79f20c3130dcb42d1a130da25e8b3c",
+      "path": "tools/ci/test_gen006_ramcache_packaged_smoke.ps1",
+      "raw_manifest_sha256": "67ead5824c52117ebcf01d4e92198e21ef3a40bb01d53356ee726fb630645a82"
+    },
+    {
+      "canonical_execution_sha256": "2840e70bbf729dcdb3d6adabfa40d9b1d22a8f6a2b3cce5c6568c1215a8f8dbc",
+      "path": "tools/gip014/Open-goblin.ps1",
+      "raw_manifest_sha256": "b535b472810dff406451524d0d2400ae273bf202f2c22c6bbf3b1505272b5a20"
+    },
+    {
+      "canonical_execution_sha256": "7b4828cb5ceb8630a3b4fba361c8b5cd3e5de697b49f9c94e0053c8144499ca2",
+      "path": "tools/gip014/qualify_windows.ps1",
+      "raw_manifest_sha256": "1f7d229edd6337d16fa2d19dc68c0e05c6eecad311a199ccf64e1b025f36e2a7"
+    },
+    {
+      "canonical_execution_sha256": "48ef1027a257b0639954e3b6a17c4f67555b8b3cdddcd91a7d553ca513de7f29",
+      "path": "tools/launch_desktop.ps1",
+      "raw_manifest_sha256": "396f63f54b23e38b6b2b87d0dfb5fb887e96adca0950b11ad946c1b73357b570"
+    },
+    {
+      "canonical_execution_sha256": "8586c518bb20e018797708857122f065420c58b8340f3ebcd059df30b4e806fa",
+      "path": "tools/pubpres_completion/Collect-PUBPRES-Results.ps1",
+      "raw_manifest_sha256": "4bb3c714134748a4b6f65c87665e20785d99ca49979d452d675011e93db59f32"
+    },
+    {
+      "canonical_execution_sha256": "98ab1b0de764ef74b79beddc62ca773ba7aefa52168683fe68520f0c69b369d4",
+      "path": "tools/pubpres_final_windows/Collect-Results.ps1",
+      "raw_manifest_sha256": "ae3a4e31185bc54f1310fa628bc6d7d63fa51c978fd9bc62a5c67292f58cfbca"
+    },
+    {
+      "canonical_execution_sha256": "da21b14c2ced6d82e5fbad1bfda1dd3bdda7bcb055e64967125792f5a42614ef",
+      "path": "tools/pubpres_final_windows/Start-PUBPRES-Final.ps1",
+      "raw_manifest_sha256": "228c95fb1c4f7febfca6b6df270394fbd47583dfd36db69910d2ec5a49460bd5"
+    },
+    {
+      "canonical_execution_sha256": "024d836296b5ac9ce69a1c44c0335f61273c3582be21ceb65b852742fd94ddfa",
+      "path": "tools/pubpres_final_windows/Test-Evaluator.ps1",
+      "raw_manifest_sha256": "9ce548b245ea5ced418ad14d48a4878111ca77181b950d6ec7da954459027104"
+    },
+    {
+      "canonical_execution_sha256": "9d68e1ab8cd6b03b3ff4347fcdb9a74bc0f74b6c5cfbe6a9b78659725a69ef2c",
+      "path": "tools/pubpres_integration/Pack-Results.ps1",
+      "raw_manifest_sha256": "9390343c0e2d0b25b8fe7c789d9317eaf6f8fc2938c6315e8018a10803b72df0"
+    },
+    {
+      "canonical_execution_sha256": "6695748466e13868bade88f3998a8f2312bebfd0467fbbdb0bbe2d60d8e868f9",
+      "path": "tools/pubpres_integration/Read-Results.ps1",
+      "raw_manifest_sha256": "7add99b25406bfbf09d67936cf6e53d5c8f5be8dfceb3239326b7fd23c07d9a1"
+    },
+    {
+      "canonical_execution_sha256": "17da92f3670ae2f811c1fcae1aea8cfa6918c8ed4d1b15ee605945ff830a3933",
+      "path": "tools/pubpres_integration/Read-Source-Results.ps1",
+      "raw_manifest_sha256": "cec1ae464d5bce18fb6e7b34379db47230db86d9694fc6d09237a8e3f5f927f1"
+    },
+    {
+      "canonical_execution_sha256": "ecb610978aae4d409fd184ae5bb48726a209d1d9104066b43e505bb62aa1fc18",
+      "path": "tools/pubpres_integration/Read-Source-Transition.ps1",
+      "raw_manifest_sha256": "3d03b31df1cf3fa5d826436d6b4b9f005270958401ecf42be67889918cf1c8bd"
+    },
+    {
+      "canonical_execution_sha256": "02db96dfe354443a02632fc470d4c8082404856de9ec1cd7fee4fc1962a018ec",
+      "path": "tools/pubpres_integration/Run-Source-Comparison.ps1",
+      "raw_manifest_sha256": "9169acc628bc1be8420d50a4f8f1cd0e05bc91a68eecc167d574e7c914e06127"
+    },
+    {
+      "canonical_execution_sha256": "eedc980a3e8b8b52b8c379358f8f87a7ec30f6f01a165fe989c57e7c6b4d27bb",
+      "path": "tools/pubpres_integration/Run-Test-It.ps1",
+      "raw_manifest_sha256": "c4ab5b80e753bb6c5206d599c0f90b99e135a85f796e2efe1de7bbb8c589c6bd"
+    },
+    {
+      "canonical_execution_sha256": "d9d462baf82158f99f9961eaa310a0a052bbc4e7d1880f768ecbc3e4cc37c2ac",
+      "path": "tools/pubpres_integration/Test-Source-Results-Replay.ps1",
+      "raw_manifest_sha256": "88b576c26ba53a777a461d48380cb24805bdf8f9221665702aef43d5b8be1398"
+    },
+    {
+      "canonical_execution_sha256": "80b88dbfb793ba0366004073dbe0865e0e8395d99f2b22022edd86ee534da9ee",
+      "path": "tools/pubpres_integration/Verify-Package.ps1",
+      "raw_manifest_sha256": "04bfce9ea268324bd702731fc4415d28ab9715927264dbbf5fe456c7c756ea3a"
+    },
+    {
+      "canonical_execution_sha256": "f586a142942e681c431a8be3ea0d276e936fe0eabd28b75350976d7933ee8ef6",
+      "path": "tools/pubpres_playability_windows/Start-PUBPRES-Playability.ps1",
+      "raw_manifest_sha256": "a453cf9401a75e86cd022461c410ecb801fd1750cfca4971d9142b73f2e87b8c"
+    },
+    {
+      "canonical_execution_sha256": "0d40272ea120b3c8dabf9d738e47d351e3d5b98d69ebc71c19f8b4ea4c362b7b",
+      "path": "tools/pubpres_playability_windows/Test-Package.ps1",
+      "raw_manifest_sha256": "42edeaa5905e3f089efedf44f9bfd607d891f233fab0ea135c9b3079386998fd"
+    },
+    {
+      "canonical_execution_sha256": "cdadc892562dc1c3f3314b57ea2f6afe28ff8e1cb71ecf198fb49bf9feff95b6",
+      "path": "tools/pubpres_playability_windows/Test-ProcessOwner.ps1",
+      "raw_manifest_sha256": "e443c4d7fa0644169c01a52d8a5dd1767c15764faf6d26c96ab021754ae971c5"
+    },
+    {
+      "canonical_execution_sha256": "7ae55b1a3f906f160dbbd96237e294f2adc6797324b2b049476a76f5f4775d02",
+      "path": "tools/pubpres_playability_windows/Test-ResultsCollection.ps1",
+      "raw_manifest_sha256": "fba30426c229866e4cfaa73d7dd10e5e9e876802038045ab8cff784fde6c2967"
+    },
+    {
+      "canonical_execution_sha256": "02f5c656ff50f7ee006497d1dcb04ab8759ddcf8224822f1c7abf5098e2b2ffc",
+      "path": "tools/pubpres_playability_windows/Test-WorkbenchCommand.ps1",
+      "raw_manifest_sha256": "c6777c013c3af29160387625de00a7c783f07dfdd30259ea7cacdade1fffb9aa"
+    },
+    {
+      "canonical_execution_sha256": "14b258dd521b114334245656564af1e63926582211b44656c8248ff2e55d8006",
+      "path": "tools/pubpres_playability_windows/process_owner_fixture.ps1",
+      "raw_manifest_sha256": "ab048bf0ba2c90b4c01fe81ca76dd7fb64fce9f64f8c616a749a99c12aecbce3"
+    },
+    {
+      "canonical_execution_sha256": "e36c37e04c11fc6fbc1f3d84c1ca41d06c58e0e4c1b1abcc528ea3e4fee38fc0",
+      "path": "tools/swarm006/compare_saved_setup.ps1",
+      "raw_manifest_sha256": "433a42a97f735519fc91d13ef6d42fd78bcc0245f15bf263adc229bdb02ce7c4"
+    },
+    {
+      "canonical_execution_sha256": "497aeeb3a8ca2e7db331443858f251f24384d2931d3c4cfd9c40512aee3c9b9f",
+      "path": "tools/swarm45/fixtures/ui_process_q5/windows-create.process.json",
+      "raw_manifest_sha256": "3def83ab5ef85bfe6d47163c0cc99b57ca4223348731ba397e7b676cbdbf4f4b"
+    },
+    {
+      "canonical_execution_sha256": "462024794185774fb6332d88701d890edf7ba182eb12682db7e482e8eaf8fc6b",
+      "path": "tools/swarm45/fixtures/ui_process_q5/windows-create.stdout.txt",
+      "raw_manifest_sha256": "e625004f00e90f5ef4017bb8474145cc70abadb06185b0498b69c104a36d1bcd"
+    },
+    {
+      "canonical_execution_sha256": "31da0e0ba20b4b2c82d2846e16f6f52a5dbd4e3d45241b26b215251346db3879",
+      "path": "tools/swarm45/fixtures/ui_process_q5/windows-reopen.process.json",
+      "raw_manifest_sha256": "a1922a7c083cfceff2f9325eff4a353c909913d2677b2c535c604576cd55f04d"
+    },
+    {
+      "canonical_execution_sha256": "5d03922b10f012fdd5ed3e7b4fe1e7c6248466b3789061cd9d1c87246dfab4cc",
+      "path": "tools/swarm45/fixtures/ui_process_q5/windows-reopen.stdout.txt",
+      "raw_manifest_sha256": "5cabad7eaa8e5247e2ebd491d6ec77697a23399af22870a849879c000a163589"
+    },
+    {
+      "canonical_execution_sha256": "66473304dc2a1f0a60f21ef0b977e286929c672e880fbb20d8974dca8a24bc2f",
+      "path": "tools/swarm45/prepare_windows.ps1",
+      "raw_manifest_sha256": "f5cad859aa82c3450abc06a8da96b3921a0a249964b7361725537268732a1d54"
+    },
+    {
+      "canonical_execution_sha256": "f38e465f052589665979606839bd6b67152527b70d68f3e3b82e46660ac2e997",
+      "path": "tools/windows/CyberSand-World-Art-NVIDIA-Acceptance.ps1",
+      "raw_manifest_sha256": "2f4e7349dbca0f5e45cfc8a33104bf39ae5b2899154fbd71406d1a8d37c14951"
+    }
+  ],
+  "helper_sha256": "b88f3e925b1e357a8f44a9d36ce5d216b743fdda3756a96ce192847e2ca0f607",
+  "original_source_member_archive_sha256": "2b39c55f3339f87930825dff8c4a98bcd071ab4bc95308be4b72ea6ccd548f42",
+  "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+  "physical_owner_acceptance": false,
+  "production_patch_applied": false,
+  "reserialized_candidate_manifest_sha256": "6648a8db6959ba6ba0113d7e8398dc415d1df0a4f1507ece8cef1847f99aaa7f",
+  "review_attempt": "1",
+  "review_run_id": "47042668073",
+  "review_source": "a3a21b03eb082c9ed6db2e7cad7b02110528b891",
+  "runtime_publication_eligible": false,
+  "schema": "cybersand.material-convergence.source-contract-successor-diagnostic.v1",
+  "scope": "The standalone successor verifies actual archived raw bytes and the existing canonical source policy. Frozen 6571 publication remains FAILED; this is not a complete modified publication replay, runtime publication, target execution or owner acceptance.",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_identity": {
+    "native_sha256": "0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc",
+    "run_attempt": "1",
+    "run_id": "47004333542",
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc"
+  },
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "status": "passed",
+  "unapplied_patch_sha256": "6b9a2c469eb19e736e0c74264f2d9e5c23ae30cc4786030e84cf2c5a6304bf5d"
+}

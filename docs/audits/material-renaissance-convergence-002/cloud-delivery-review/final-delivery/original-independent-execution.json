@@ -1,0 +1,150 @@
+{
+  "archive_bytes": 2196277725,
+  "archive_revalidation": {
+    "all_original_members_rehashed": true,
+    "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+    "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+    "payload_bytes": 3260552848,
+    "payload_files": 31363,
+    "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "status": "passed"
+  },
+  "archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+  "botanical_execution_sha256": "55264d4bfe34012ad25aa28702326137054c8fb50683ac6eee39d87452d6876c",
+  "disposition": "Draft/HOLD",
+  "fresh_extraction_path_contains_spaces": true,
+  "legacy_execution_sha256": "ced0c8cae78a6c7b629d3a14cf8eaf9a147911f20883db0b337b3d40cbb5d8a4",
+  "mature_application_sha256": "213991fee40b27a85429347271798527cf45f719f222c3dacbaccae7fa4d0d74",
+  "native_comparison_sha256": "4d9a6d4749b99af667a0f7f6b2af11868eaf6f6129d01f5bc3337f670fae8a3a",
+  "native_sha256": "0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc",
+  "package_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+  "physical_owner_acceptance": false,
+  "processes": {
+    "botanical": {
+      "command": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\dependencies\\python\\python.exe",
+        "-B",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\source\\tools\\megaflora002\\qualification.py",
+        "run",
+        "--root",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\source",
+        "--candidate",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\qualification\\candidate",
+        "--godot",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\Godot_v4.7-stable_win64_console.exe",
+        "--evidence",
+        "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\botanical"
+      ],
+      "elapsed_seconds": 3707.9219999999996,
+      "exit_code": 0,
+      "log_sha256": "074737c72c9ec045bd18c0af8dfd046dc7c8002a7385a9d1e1b2871827546854",
+      "process_id": 4824,
+      "status": "passed",
+      "timeout_seconds": 7800
+    },
+    "diagnostics": {
+      "command": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\Collect performance diagnostics.cmd",
+        "--noninteractive",
+        "--output",
+        "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\owner-diagnostics"
+      ],
+      "elapsed_seconds": 6.6099999999999,
+      "exit_code": 0,
+      "log_sha256": "6e2496f6aba2ddf66064d8f9238d647aa5e9afba1e935674d3dd95b16b47f6dc",
+      "process_id": 2248,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    "legacy_botanical": {
+      "command": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\dependencies\\python\\python.exe",
+        "-B",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\source\\tools\\material_convergence\\legacy_app.py",
+        "run",
+        "--root",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\source",
+        "--candidate",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\qualification\\candidate",
+        "--godot",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\Godot_v4.7-stable_win64_console.exe",
+        "--evidence",
+        "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\legacy-botanical"
+      ],
+      "elapsed_seconds": 672.796,
+      "exit_code": 0,
+      "log_sha256": "970d3b18bcea8a93d1e8a1426722366e3ee89e2e8c9db72ba1aee812f9a6cfb4",
+      "process_id": 7852,
+      "status": "passed",
+      "timeout_seconds": 3000
+    },
+    "mature_application": {
+      "command": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\Exercise mature forest.cmd",
+        "--noninteractive",
+        "--output",
+        "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\mature-application"
+      ],
+      "elapsed_seconds": 2650.219000000001,
+      "exit_code": 0,
+      "log_sha256": "8ab30a392cc930b78d2fc5cea0c6f37347dba94735710b6bc8cb99ae91fe0bee",
+      "process_id": 7236,
+      "status": "passed",
+      "timeout_seconds": 4500
+    },
+    "native_comparison": {
+      "command": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\Compare native performance.cmd",
+        "--noninteractive",
+        "--output",
+        "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\native-comparison",
+        "--workers",
+        "1"
+      ],
+      "elapsed_seconds": 468.95300000000043,
+      "exit_code": 0,
+      "log_sha256": "a38185e4c0e28282bb7e2c17dfee03983e3d56be92fee9c99a39c9d7b05d6106",
+      "process_id": 788,
+      "status": "passed",
+      "timeout_seconds": 7800
+    },
+    "verify": {
+      "command": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\Verify performance package.cmd",
+        "--noninteractive"
+      ],
+      "elapsed_seconds": 45.375,
+      "exit_code": 0,
+      "log_sha256": "87dbe101a022081afcb6d1abed429768bfbb2662d9e49f32c1dc4ef6da79614b",
+      "process_id": 3176,
+      "status": "passed",
+      "timeout_seconds": 1200
+    }
+  },
+  "schema": "cybersand.megaflora-performance.independent-package.v1",
+  "shipped_launcher": {
+    "nonce": "38b1a833899785e9ac948220db2232d6",
+    "process": {
+      "command": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download nx8wdpuq\\Fresh extraction with spaces\\Open Workbench.cmd",
+        "--quit-after",
+        "1800",
+        "--max-fps",
+        "30",
+        "--log-file",
+        "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\shipped-launcher-engine.log"
+      ],
+      "elapsed_seconds": 86.59400000000005,
+      "exit_code": 0,
+      "log_sha256": "8b6e6e395d5fbfbef0bcfec208eb103f2cb0671efbb21390a97cd1db027643ee",
+      "process_id": 4020,
+      "status": "passed",
+      "timeout_seconds": 300
+    }
+  },
+  "shipped_launcher_natural_shutdown": true,
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "passed",
+  "unrelated_working_directory": true
+}
