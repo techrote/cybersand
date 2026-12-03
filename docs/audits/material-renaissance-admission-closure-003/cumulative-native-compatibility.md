@@ -80,3 +80,38 @@ requirements for later WASM work. Linux native execution does not qualify browse
 compatibility. Optional NetGraph research remains outside scope. For the cumulative
 mergedown rehearsal, retain the independently identified native-only composition,
 reconcile the shared deadline function, then qualify the actual cumulative source.
+
+## Current programme seams and actionable merge requirements
+
+The read-only [related programme snapshot](native-compatibility/related-programmes.json)
+records the current heads, including the newer Rapier admission publication
+`44a31859e10d270505d17a78d099d6088328581c`. Its implementation parent is
+`8f1ffb77d05aeddfd006a948cf1e08eeafdc1e2d`. Relative to the earlier Rapier
+publication `f041acc599ef20703e899c8d0a70b0dff75dde1b`, its new native changes
+are in six extension/bridge/prepared-World files, rather than `native/src` or
+`native/include`. They remain outside this material candidate. A successful
+runtime publication is not a statement that all programme admission requirements
+have passed.
+
+| Integration seam | Required treatment in the cumulative rehearsal |
+| --- | --- |
+| `World::schedule_pending_reaction_wake` | Combine ObjectShard's `is_acid`/`acid_pending` branch with the material `is_molten_glass`/`molten_heat` branch. Preserve visible-neighbour authority, mutable-shard-mask eligibility, the two-tick Acid lane, the original four-tick MoltenGlass countdown lane, and the earliest coalesced deadline. Preserve Hot-180 rest and exclude Spark/stored temperature from MoltenGlass heat eligibility. Do not replace the whole function with either donor. |
+| Prepared replacement and retirement | Retain the latest bridge ownership/retirement fixes together with the #878 prepared payload capture. Re-run native installation, restoration, source identity, support removal, mask changes and botanical wake witnesses on the actual union. |
+| Mechanical progression | Preserve one production stepping owner. The #865 segmented-interval and changing-RID observations are not interchangeable with a fixed-roster, single-step production receipt. Native material and certificate invalidation must occur at the authoritative mutation boundary. |
+| Workbench material lab | #880 still carries the earlier compile-only powder-132 wording and boundary; this material source uses the compile-only sentinel 198. Preserve the material branch's lab/catalogue/compiler changes while adopting Workbench interaction fixes. That sentinel is a definition-test route, not an added or activated production identity. The production catalogue remains IDs 0–197 with ID 10 reserved. |
+| Workbench settings and reopening | Preserve #879's owned navigation/request lifecycle and next-launch worker preferences. Keep the material source's generated landscapes, deterministic authored geometry and current picker/capability contracts. Save Setup/Reopen remains authored-start reconstruction plus supported recorded edits. |
+| Web picker | Retain #875's exact ordered source-header identity check and native-input digest binding. Never accept the older 131-entry selectable list against the expanded 197-entry source. |
+
+Five unchanged Node test cases from Web scout
+`ddceec3955bbb06f8c70e983e6608e1780d4a7c0` were actually executed against the
+final `581865` material header. All passed, including the source digest and
+malformed/truncated/reordered/reserved-identity refusals. The source header blob
+is `4e008599ca597b8fe4ee2fe093ab54007d09169f`. The exact input identities,
+Node version and original output are retained in
+[web-picker-controls](native-compatibility/web-picker-controls/receipt.json).
+These are qualification-apparatus controls using generated option fixtures;
+they do not observe a browser picker or establish cumulative WASM execution.
+
+The capacity-fixture supplement completed all 83 assertions. It remains an
+additional local Linux witness on the auxiliary composition, not a replacement
+for the pending full cumulative Windows/application/performance programme.
