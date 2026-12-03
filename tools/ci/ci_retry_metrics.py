@@ -53,9 +53,10 @@ def validate_attempt(entry: dict, number: int, base: dict, repository: str) -> t
     repository_info = run.get("repository") or {}
     if not isinstance(repository_info, dict) or repository_info.get("full_name", repository) != repository:
         raise ValueError("Foreign repository")
-    # GitHub's attempt endpoint can rewrite created_at to retry creation, even
-    # a few seconds after run_started_at. Only attempt 1 owns the event clock.
-    if stamp(run.get("created_at")) is None or elapsed(base["created_at"], run.get("run_started_at")) is None:
+    # Even the original attempt endpoint can report created_at a second after
+    # run_started_at. This makes the event origin uncertain, not the complete
+    # per-job execution clocks. Preserve that observation in report().
+    if stamp(run.get("created_at")) is None or stamp(run.get("run_started_at")) is None:
         raise ValueError("Missing or invalid attempt start clock")
     jobs = flatten_pages(entry.get("job_pages", []), "jobs")
     view = summarize_attempt(run, jobs, number)
@@ -112,6 +113,7 @@ def summarize(history: dict) -> dict:
                 new.append(record)
         attempts.append({"attempt": number, "original_conclusion": run["conclusion"],
                          "api_attempt_created_at": run["created_at"],
+                         "api_creation_to_start_seconds": elapsed(run["created_at"], run["run_started_at"]),
                          "run_started_at": run["run_started_at"], "represented_jobs": len(jobs),
                          "new_executions": len(new), "retained_executions": len(retained),
                          "skipped_records": sum(j.get("conclusion") == "skipped" for j in jobs),
@@ -133,29 +135,36 @@ def report(history, base, required, final_jobs, attempts, originals):
                              "completed_at": job.get("completed_at") if job else None})
     reported_success = (bool(required) and attempts[-1]["original_conclusion"] == "success" and
                         all(row["conclusion"] == "success" for row in requirements))
-    failed_clocks = [stamp(step.get("completed_at")) for job in original_jobs
+    failed_clocks = [step["completed_at"] for job in original_jobs
         if job["conclusion"] not in {"success", "neutral"} for step in job.get("steps", [])
         if step.get("conclusion") in {"failure", "timed_out", "cancelled"} and stamp(step.get("completed_at")) is not None]
-    first_failure = min(failed_clocks, default=None)
+    first_failure = min(failed_clocks, key=stamp, default=None)
     last = max((row["completed_at"] for row in records), key=stamp, default=None)
     total = round(sum(row["execution_seconds"] for row in records), 3)
+    event_clock_known = elapsed(base["created_at"], base["run_started_at"]) is not None
+    clock_limitations = [{"code": "api-attempt-creation-after-start", "attempt": row["attempt"],
+                          "created_at": row["api_attempt_created_at"], "run_started_at": row["run_started_at"]}
+                         for row in attempts if row["api_creation_to_start_seconds"] is None]
     return {"schema": SCHEMA, "repository": history["repository"], "run_id": base["id"],
             "api_head_sha": base["head_sha"], "created_at": base["created_at"],
+            "event_clock_status": "consistent-api-observation" if event_clock_known else "unavailable-api-origin-after-start",
+            "clock_limitations": clock_limitations,
             "selected_attempt": len(attempts), "attempts": attempts,
             "actual_executions": len(records), "actual_runner_seconds": total,
             "actual_runner_minutes": round(total / 60, 6),
             "duplicated_representation_seconds": round(sum(row["retained_runner_seconds"] for row in attempts), 3),
             "actual_peak_active_jobs": peak_active(original_jobs),
-            "event_to_last_observed_completion_seconds": elapsed(base["created_at"], last),
-            "event_to_first_failed_step_seconds": round(first_failure - stamp(base["created_at"]), 3) if first_failure is not None else None,
+            "event_to_last_observed_completion_seconds": elapsed(base["created_at"], last) if event_clock_known else None,
+            "event_to_first_failed_step_seconds": elapsed(base["created_at"], first_failure) if event_clock_known else None,
             "required_jobs": requirements,
             "required_metadata_status": "reported-success" if reported_success else "incomplete-or-blocked",
-            "event_to_required_metadata_seconds": elapsed(base["created_at"], max((row["completed_at"] for row in requirements), key=stamp)) if reported_success else None,
+            "event_to_required_metadata_seconds": elapsed(base["created_at"], max((row["completed_at"] for row in requirements), key=stamp)) if reported_success and event_clock_known else None,
             "original_non_success_executions": [row for row in records if row["conclusion"] != "success"],
             "executions": records,
             "qualification": "not-established-by-metadata",
             "limitations": ["Unweighted runner time from one-second API clocks is not billed minutes or money.",
                 "Complete attempt history is mandatory; retention uses accepted #845 execution identity.",
+                "An API event origin after the original attempt start leaves event intervals unavailable; complete per-job execution costs remain countable.",
                 "API trigger SHA is not proof of checked-out source/tree, runtime identity, case coverage or human acceptance.",
                 "First failed step is an observation, not a source/infrastructure failure classification.",
                 "Required job names are caller-registered metadata requirements, not inferred programme acceptance."]}

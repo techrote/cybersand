@@ -55,7 +55,47 @@ class RetryTests(unittest.TestCase):
     def test_attempt_endpoint_rewrites_creation_clock(self):
         data = fixture()
         data["attempts"][1]["run"]["created_at"] = "2026-12-01T00:10:02Z"
-        self.assertEqual(metrics.summarize(data)["event_to_required_metadata_seconds"], 650)
+        result = metrics.summarize(data)
+        self.assertEqual(result["event_to_required_metadata_seconds"], 650)
+        self.assertEqual(result["event_clock_status"], "consistent-api-observation")
+        self.assertIsNone(result["attempts"][1]["api_creation_to_start_seconds"])
+        self.assertEqual(result["clock_limitations"][0]["attempt"], 2)
+
+    def test_original_api_origin_anomaly_preserves_cost_not_event_intervals(self):
+        # Original /runs/44967549040/attempts/1 reports 2026-11-22
+        # created_at 00:37:47Z after run_started_at 00:37:46Z. Reproduce
+        # that exact one-second ordering with this synthetic cost fixture.
+        data = fixture()
+        data["attempts"][0]["run"]["created_at"] = "2026-12-01T00:00:01Z"
+        result = metrics.summarize(data)
+        self.assertEqual(result["actual_runner_seconds"], 130)
+        self.assertEqual(result["actual_executions"], 3)
+        self.assertEqual(result["duplicated_representation_seconds"], 60)
+        self.assertEqual(result["original_non_success_executions"][0]["producer_job_id"], 2)
+        self.assertEqual(result["required_metadata_status"], "reported-success")
+        self.assertEqual(result["qualification"], "not-established-by-metadata")
+        self.assertEqual(result["event_clock_status"], "unavailable-api-origin-after-start")
+        self.assertEqual(result["clock_limitations"][0]["code"], "api-attempt-creation-after-start")
+        for field in ("event_to_first_failed_step_seconds", "event_to_last_observed_completion_seconds",
+                      "event_to_required_metadata_seconds"):
+            self.assertIsNone(result[field])
+
+    def test_origin_anomaly_does_not_relax_other_admission(self):
+        for field, value in (("head_sha", "b" * 40), ("run_attempt", 3),
+                             ("run_started_at", None), ("created_at", "invalid")):
+            with self.subTest(field=field):
+                data = fixture()
+                data["attempts"][0]["run"]["created_at"] = "2026-12-01T00:00:01Z"
+                data["attempts"][1]["run"][field] = value
+                with self.assertRaises(ValueError):
+                    metrics.summarize(data)
+
+    def test_negative_failed_step_event_interval_unavailable(self):
+        data = fixture()
+        data["attempts"][0]["job_pages"][0]["jobs"][1]["steps"][0]["completed_at"] = "2026-11-30T23:59:59Z"
+        result = metrics.summarize(data)
+        self.assertIsNone(result["event_to_first_failed_step_seconds"])
+        self.assertEqual(result["actual_runner_seconds"], 130)
 
     def test_failed_retry_preserves_both_original_failures(self):
         data = fixture()
