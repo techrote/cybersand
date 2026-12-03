@@ -168,6 +168,8 @@ def review(args):
             or (extracted / SEAL).read_text().strip() != candidate["manifest_sha256"]
             or inventory(extracted) != baseline):
         raise ValueError("Extracted inventory differs")
+    # The retained helper includes our two Salva metadata files; bind them too.
+    retained_baseline = retained.inventory(extracted)
     rows = []
     for label, launcher, flags, marker in [
         ("fluid-headless", CMD, ["-Smoke"], MARKER),
@@ -182,7 +184,7 @@ def review(args):
                 raise ValueError("Extracted launcher did not complete real fluid steps")
         elif marker not in text:
             raise ValueError("Ordinary Workbench completion marker absent")
-        retained.clean_generated_products(extracted, baseline)
+        retained.clean_generated_products(extracted, retained_baseline)
         rows.append({"label": label, "process": row})
     if inventory(extracted) != baseline:
         raise ValueError("Payload mutated after execution")
