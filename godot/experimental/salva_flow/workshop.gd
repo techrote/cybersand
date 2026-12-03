@@ -186,7 +186,7 @@ func _status() -> void:
 		return
 	pause_button.text = "Pause" if running else "Resume"
 	status.text = ("Generation %d | steps %d\nTime %.3f s | FPS %d\nParticles %d / %d\nBodies %d | pending erase %d\nExternal +%d / -%d\nRefused %d\nStep %.2f ms | read %.2f ms\nBatch upload %.2f ms" %
-		[generation, steps, steps * DT, points.size(), cap, bodies.size(), pending_remove,
+		[generation, steps, steps * DT, Engine.get_frames_per_second(), points.size(), cap, bodies.size(), pending_remove,
 		external_created, external_removed, refused, last_step_us / 1000.0,
 		last_observe_us / 1000.0, last_render_us / 1000.0])
 	if not fault.is_empty():

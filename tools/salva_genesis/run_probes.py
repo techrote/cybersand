@@ -34,9 +34,14 @@ def identity(engine, engine_info):
         actual = sha(path)
         if actual != data["sha256"] or path.stat().st_size != data["size"]:
             raise ValueError(f"Retained runtime differs from provenance: {path}")
-        actual_engine = engine_info.get("runtime_sha256", engine_info.get("binary_sha256"))
+        actual_engine = engine_info.get("console_sha256") if PLATFORM == "windows" else engine_info.get("binary_sha256")
+        # Published Windows manifests identify the official console launcher;
+        # prepare_godot independently authenticates the whole archive and records
+        # both executable hashes. Verify the actual launched file as well.
+        if sha(engine) != actual_engine:
+            raise ValueError("Launched engine differs from verified archive identity")
         if actual_engine != data["godot_sha256"]:
-            raise ValueError(f"Engine differs from provenance for {name}")
+            raise ValueError(f"Engine differs from provenance for {name}: {actual_engine} != {data['godot_sha256']}")
         result[name] = {"path": data["artifact"], "sha256": actual, "bytes": path.stat().st_size,
                         "build_source": data["source_commit"], "manifest_sha256": sha(manifest)}
     return result
@@ -97,7 +102,9 @@ def main():
                       and rec.get("steps") == 60 and not errors)
             report["cases"].append({"name": name, "status": "PASS" if passed else "FAIL",
                                     "exit": code, "wall_seconds": elapsed, "receipt": rec, "errors": errors})
-            print(name, report["cases"][-1]["status"], flush=True)
+            print(name, report["cases"][-1]["status"], json.dumps(rec, sort_keys=True), flush=True)
+            if errors:
+                print("Engine errors:", list(dict.fromkeys(errors))[:10], flush=True)
         if not args.graphical:
             code, log, elapsed = run(base + ["--headless", "res://experimental/salva_flow/hybrid_probe.tscn"],
                                      out / "hybrid-frozen-exchange.log", 180)
@@ -111,7 +118,18 @@ def main():
                       and rec.get("particle_count_final") == 0 and not errors)
             report["cases"].append({"name": "hybrid-frozen-exchange", "status": "PASS" if passed else "FAIL",
                                     "exit": code, "wall_seconds": elapsed, "receipt": rec, "errors": errors})
-            print("hybrid-frozen-exchange", report["cases"][-1]["status"], flush=True)
+            print("hybrid-frozen-exchange", report["cases"][-1]["status"], json.dumps(rec, sort_keys=True), flush=True)
+        if not args.graphical:
+            # Matched dry rotor is a mechanical control, not an energy balance.
+            by_name = {case["name"]: case for case in report["cases"]}
+            dry = by_name["wheel-0"]["receipt"].get("wheel_angular_velocity")
+            wet = [by_name[f"wheel-{n}"]["receipt"].get("wheel_angular_velocity") for n in (64, 128)]
+            reaction_ok = (all(by_name[f"wheel-{n}"]["status"] == "PASS" for n in (0, 64, 128))
+                           and isinstance(dry, (int, float)) and abs(dry) < 0.05
+                           and all(isinstance(v, (int, float)) and abs(v - dry) > 0.1 for v in wet))
+            report["cases"].append({"name": "paired-rotor-reaction", "status": "PASS" if reaction_ok else "FAIL",
+                                    "dry_rad_s": dry, "wet_rad_s": wet, "scope": "motion contrast, not calibrated torque"})
+            print("paired-rotor-reaction", report["cases"][-1]["status"], flush=True)
         if all(case["status"] == "PASS" for case in report["cases"]) and report["cases"]:
             report["status"] = "PASS"
     except Exception:
