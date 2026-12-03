@@ -17,8 +17,10 @@ retain current-World camera ownership. Blueprint remains presentation-only.
 
 ## Session-reliability coordination
 
-The observed WORKBENCH-SESSION-RELIABILITY-001 head is
-`728ead0665a0cb89726603875ed67f4e1c38f2ef`. It owns launcher cleanup,
+The initial observed WORKBENCH-SESSION-RELIABILITY-001 head was
+`728ead0665a0cb89726603875ed67f4e1c38f2ef`; the reviewed later checkpoint is
+`abed743f898a41c9c7c912efae9bb38010bf3ffe`. Its eight intervening commits change
+no `godot/scripts` paths. It owns launcher cleanup,
 Engineering Lab cancellation, worker-setting refresh and timing restoration;
 those application changes are not duplicated here.
 
@@ -28,6 +30,14 @@ reconcile `_leave_scene` / `_complete_workbench_exit`, preserving the existing
 `already_deferred` path. Wholesale replacement would discard current behavior.
 Session-specific qualification belongs to that mission; original cumulative
 transition/refusal cases still execute here.
+
+Future reconciliation also needs the workspace's launcher command, the
+`_select_camera_mode(2)` ownership path after Water completion and independent
+preference files. Session fixtures that assumed immediate Menu/F2 exit must
+exercise the already implemented confirmation/deferred-close path when combined.
+The context-capture feedback correction in this mission is limited to the Paint
+owner's terminal message before returning its callback; it does not alter those
+session transitions.
 
 ## Adjacent programme boundary
 
@@ -42,6 +52,27 @@ records exact prepared-owner, polling and Restore seams. The
 replacement from browser storage acknowledgement, DOM focus from embedded
 popups, and current creative permissions from the older Web session. Source
 review does not qualify those programmes.
+
+The [exact function comparisons](adjacent-application-review.json) record 20
+selected `main.gd` functions and 14 shared Workbench functions for each of the six
+physics, material and vehicle candidates. Native picking, coordinate transforms,
+brush-slot selection and ordinary painting in that selected main-file population
+remain byte-identical. The concrete reconciliation points are:
+
+| Adjacent source | Selected differences and implication |
+| --- | --- |
+| Production Rapier #863 | Preserve the current camera ownership, gesture/modal input and persistent-camera restoration while joining its installed-session changes. |
+| ObjectShard #851 | Preserve its explicitly enabled probe retirement on Reset and its Apply/paint hooks without discarding present interaction routing. |
+| Material Renaissance #876 | Its material-name fallback separates building and Renaissance ranges. Adopt that naming seam together with its registered identities; this Workbench retains its current material catalogue. |
+| PixelBoats #816 | Its main camera call supplies `delta` to the shared owner. Reconcile that signature with current history, Follow and magnification behavior, plus its Apply/installed hooks. |
+| PixelTanks #860 | Keep current command/camera/input ownership when joining installed-session behavior. |
+| PixelFlyers #861 | Review Apply, Restore and Focus hooks together with the same current camera and input ownership. |
+
+All six compared shared Workbench sources lack this candidate's
+`_select_camera_mode` helper and gesture-routing helpers. Their older `set_camera`
+path must not replace the current history/magnification-preserving behavior.
+These are selected textual and source-semantic observations, not full feature
+compatibility or a joint runtime qualification.
 
 ## Retained qualification populations
 

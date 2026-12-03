@@ -18,7 +18,7 @@
   "principal_and_independent_sources": [
     {
       "number": 871,
-      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 A \u2014 verified save integrity",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 A — verified save integrity",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -29,7 +29,7 @@
     },
     {
       "number": 873,
-      "title": "WORKBENCH-MAINTENANCE-CONVERGENCE-001 B \u2014 independent ergonomics, no NetGraph dependency",
+      "title": "WORKBENCH-MAINTENANCE-CONVERGENCE-001 B — independent ergonomics, no NetGraph dependency",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -40,7 +40,7 @@
     },
     {
       "number": 872,
-      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 C \u2014 recoverable creative authoring",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 C — recoverable creative authoring",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -51,7 +51,7 @@
     },
     {
       "number": 874,
-      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 \u2014 cumulative A+B+C qualification",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 — cumulative A+B+C qualification",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -62,7 +62,7 @@
     },
     {
       "number": 848,
-      "title": "SAVE-INTEGRITY-CLOSURE-001 \u2014 verified authored JSON and profile replacement",
+      "title": "SAVE-INTEGRITY-CLOSURE-001 — verified authored JSON and profile replacement",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -73,7 +73,7 @@
     },
     {
       "number": 796,
-      "title": "[Draft/HOLD] WB-ERGONOMICS-NETGRAPH-002 \u2014 Professional Workbench, bounded diagnostics and interaction",
+      "title": "[Draft/HOLD] WB-ERGONOMICS-NETGRAPH-002 — Professional Workbench, bounded diagnostics and interaction",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -108,7 +108,7 @@
   "accepted_maintenance": [
     {
       "number": 821,
-      "title": "[Draft] GARDENING-001 \u2014 incremental repository repairs",
+      "title": "[Draft] GARDENING-001 — incremental repository repairs",
       "state": "closed",
       "draft": false,
       "merged_at": "2026-12-01T22:09:26Z",
@@ -121,7 +121,7 @@
     },
     {
       "number": 822,
-      "title": "[Draft] DEVCRUFT-CLOSURE-001 \u2014 runtime and qualification truth repairs",
+      "title": "[Draft] DEVCRUFT-CLOSURE-001 — runtime and qualification truth repairs",
       "state": "closed",
       "draft": false,
       "merged_at": "2026-12-01T22:08:57Z",
@@ -134,7 +134,7 @@
     },
     {
       "number": 845,
-      "title": "CI-RERUN-ARTIFACT-CUSTODY-001 \u2014 reconstruct exact artifacts through failed-job retries",
+      "title": "CI-RERUN-ARTIFACT-CUSTODY-001 — reconstruct exact artifacts through failed-job retries",
       "state": "closed",
       "draft": false,
       "merged_at": "2026-12-01T23:43:15Z",
@@ -175,7 +175,7 @@
     },
     {
       "number": 863,
-      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 \u2014 selected backend and production-owned mechanics",
+      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 — selected backend and production-owned mechanics",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -188,7 +188,7 @@
     },
     {
       "number": 851,
-      "title": "CYBERSAND \u2014 OBJECTSHARD-M4-ADMISSION-CLOSURE-001: cumulative destructible matter candidate [Draft/HOLD]",
+      "title": "CYBERSAND — OBJECTSHARD-M4-ADMISSION-CLOSURE-001: cumulative destructible matter candidate [Draft/HOLD]",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -201,7 +201,7 @@
     },
     {
       "number": 876,
-      "title": "[Draft/HOLD] MATERIAL-RENAISSANCE-CONVERGENCE-002 \u2014 cumulative ecosystem and production qualification",
+      "title": "[Draft/HOLD] MATERIAL-RENAISSANCE-CONVERGENCE-002 — cumulative ecosystem and production qualification",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -214,7 +214,7 @@
     },
     {
       "number": 816,
-      "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 \u2014 large worlds, hydromechanics and Physics Lab",
+      "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 — large worlds, hydromechanics and Physics Lab",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -227,7 +227,7 @@
     },
     {
       "number": 860,
-      "title": "PIXELTANKS-MECHANOGENESIS-001 \u2014 playable environmental machinery [Draft/HOLD]",
+      "title": "PIXELTANKS-MECHANOGENESIS-001 — playable environmental machinery [Draft/HOLD]",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -240,7 +240,7 @@
     },
     {
       "number": 861,
-      "title": "PIXELFLYERS-AEROGENESIS-002 \u2014 shared atmosphere, cellular flight and progressive destruction [DRAFT/HOLD]",
+      "title": "PIXELFLYERS-AEROGENESIS-002 — shared atmosphere, cellular flight and progressive destruction [DRAFT/HOLD]",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -253,7 +253,7 @@
     },
     {
       "number": 875,
-      "title": "[Draft/HOLD] WEB-DESKTOP-COMPATIBILITY-SCOUT-001 \u2014 source-bound compatibility seams",
+      "title": "[Draft/HOLD] WEB-DESKTOP-COMPATIBILITY-SCOUT-001 — source-bound compatibility seams",
       "state": "open",
       "draft": true,
       "merged_at": null,
@@ -270,14 +270,14 @@
     "creative_798": "50374724d6deca8ddcefa7c1a3bd15d715286494"
   },
   "application_checkpoints": {
-    "cumulative_retry": "fb4c7e5bd7c029e66dc6fabc899081a4c04c4e3f",
-    "menu_sync": "5e17b1c990d883e2629daaca51cc00c71acc3ac5",
-    "creative_drift_fixture": "d1922243dc6f5cf0504073ad7298facdda1687d9",
-    "installed_qualification": "fdb11d2ded51c66a118136df98a606cc89bf9cc8",
-    "portable_packager": "7691813454b9fb9133b4e5d5c37aa1ce5ddfaefa",
-    "strict_package_proofs": "092913d6a4778010c6eb164af434e9733859669b",
-    "qualification_receipt_replay_and_owned_cleanup": "5714e94a598148531db5b579015c296faf971475",
-    "windows_cleanup_witness": "cf6692fa7c21a476b839a268cd8e90c233d65c15"
+    "cumulative_retry": "1e9d7f89ad38174ae9ac5db85e6ca43bdf824163",
+    "menu_sync": "b5d823707b3e4c93a9bb003d155bbf42aa93b9ff",
+    "creative_drift_fixture": "07afeb621c235de5eed361c4e05079c1ed14be83",
+    "installed_qualification": "8d4ce9b0ff1f206b7774fc490a4ce2b3e4674def",
+    "portable_packager": "bb26236f7eb76946d60c3ee5b1286a054cf98eb8",
+    "strict_package_proofs": "b60d7a062634f533635346e14935ed37409b1a4e",
+    "qualification_receipt_replay_and_owned_cleanup": "3218c8cc8cf11599b8c7145fcb3ce3738725c421",
+    "windows_cleanup_witness": "c0d95337dfc1e541416b6aabb648be334d131de8"
   },
   "exact_qualified_successor": null,
   "restrictions": {
@@ -288,5 +288,62 @@
     "physical_owner_acceptance": false
   },
   "historical_scope": "Original campaign results retain their original source identities. A new source is not qualified by ancestry alone.",
-  "accepted_maintenance_ancestry_verified": true
+  "accepted_maintenance_ancestry_verified": true,
+  "application_local_checkpoints": {
+    "cumulative_retry": "fb4c7e5bd7c029e66dc6fabc899081a4c04c4e3f",
+    "menu_sync": "5e17b1c990d883e2629daaca51cc00c71acc3ac5",
+    "creative_drift_fixture": "d1922243dc6f5cf0504073ad7298facdda1687d9",
+    "installed_qualification": "fdb11d2ded51c66a118136df98a606cc89bf9cc8",
+    "portable_packager": "7691813454b9fb9133b4e5d5c37aa1ce5ddfaefa",
+    "strict_package_proofs": "092913d6a4778010c6eb164af434e9733859669b",
+    "qualification_receipt_replay_and_owned_cleanup": "5714e94a598148531db5b579015c296faf971475",
+    "windows_cleanup_witness": "cf6692fa7c21a476b839a268cd8e90c233d65c15"
+  },
+  "publication_map": "git-publication-map.json",
+  "published_principal": {
+    "pull_request": 880,
+    "url": "https://github.com/techrote/cybersand/pull/880",
+    "state": "Draft/HOLD",
+    "source_commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+    "source_tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def",
+    "qualification_run": 47002546392,
+    "linux": "passed",
+    "windows": "in_progress",
+    "independent_package": "pending"
+  },
+  "independent_successors": [
+    {
+      "pull_request": 883,
+      "source_commit": "da13045e3519c9178bd121c00a998f33a5c6c89b",
+      "source_tree": "ff251bc8579b6c26b9234ac80b2f6651b05ff301",
+      "run": 47002691704,
+      "disposition": "HOLD — FUNCTIONAL QUALIFICATION",
+      "reason": "One original Linux actor-interaction case stalled; 20/21 passed. Windows pending.",
+      "base_pr": 873
+    },
+    {
+      "pull_request": 881,
+      "source_commit": "7e9581411b35542f5e124fb74fb3cd19b7544cae",
+      "source_tree": "8eb78d52a7a563307c87d870b0deb87d0af6367b",
+      "run": 47002580544,
+      "disposition": "HOLD — FUNCTIONAL QUALIFICATION",
+      "reason": "Linux and Windows source passed; independent extracted Windows still running.",
+      "base_pr": 872
+    },
+    {
+      "pull_request": 882,
+      "source_commit": "2ea6f12fd5fd6b80a9a3a36192e53ddaedcc09c7",
+      "source_tree": "58440adbcb5d52c6c2b6c471b1c88d2d0ac48726",
+      "run": 47004034640,
+      "disposition": "HOLD — PERFORMANCE QUALIFICATION",
+      "reason": "Isolated Linux/Windows model tests passed; original Windows Micro/Laboratory performance campaigns running.",
+      "base_pr": 849
+    }
+  ],
+  "execution_environment_recovery": {
+    "published_sources_retained": true,
+    "unpublished_local_docs_lost": true,
+    "method": "Restore published exact trees and runtime inputs; reacquire original Actions artifacts; preserve recreated local patches separately.",
+    "qualification_claim": "No interrupted local process or vanished unpublished checkpoint is counted as a new executed pass."
+  }
 }
