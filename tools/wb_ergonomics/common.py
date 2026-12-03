@@ -56,14 +56,25 @@ def platform():
     return "windows" if os.name == "nt" else "linux"
 
 
-def identity(source=ROOT):
+def installed_identity():
+    # Explicit opt-in only; a source checkout never falls back from Git.
+    sys.path.insert(0, str(ROOT / "tools"))
+    from wb_production import package_identity
+    return package_identity
+
+
+def identity(source=ROOT, *, installed=False):
+    if installed:
+        return installed_identity().source_identity(source)
     return {"source_commit": git(source, "rev-parse", "HEAD").decode().strip(),
             "source_tree": git(source, "rev-parse", "HEAD^{tree}").decode().strip()}
 
 
-def runtime(source=ROOT, target=None):
+def runtime(source=ROOT, target=None, *, installed=False):
     """Retain original manifests; scripts do not mint a new native build claim."""
     target = target or platform()
+    if installed:
+        return installed_identity().runtime(source, target)
     manifests = [NATIVE_MANIFEST[target], "godot/addons/godot-rapier2d/runtime-provenance." + target + ".json"]
     records = {}
     for name in manifests:

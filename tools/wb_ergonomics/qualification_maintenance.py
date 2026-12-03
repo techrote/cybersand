@@ -235,16 +235,22 @@ def files(location):
 
 
 def run(args):
-    source, engine, output = args.source.resolve(), args.engine.resolve(), args.output.resolve()
+    installed = getattr(args, "package_root", None) is not None
+    source = (args.package_root if installed else args.source).resolve()
+    engine, output = args.engine.resolve(), args.output.resolve()
+    if installed:
+        c.need(source == c.ROOT.resolve() and args.scope == "independent-extracted",
+               "Installed qualification must execute its shipped runner in the extracted scope")
+        c.installed_identity().engine_identity(source, engine)
     c.need(not output.exists(), "Use a fresh qualification evidence directory")
     output.mkdir(parents=True)
-    who = c.identity(source)
+    who = c.identity(source, installed=installed)
     version = subprocess.check_output([str(engine), "--version"], text=True, timeout=30).strip()
     c.need(version == c.VERSION, "Pinned Godot 4.7 is required")
-    native = c.runtime(source)
+    native = c.runtime(source, installed=installed)
     record = {"schema": SCHEMA, "mission": MISSION, **who, "platform": c.platform(),
               "engine": {"version": version, "sha256": c.digest(engine)}, "runtime": native,
-              "population": [row[0] for row in CASES], "scope": args.scope,
+              "population": [row[0] for row in CASES], "scope": args.scope, "installed_package": installed,
               "physical_owner_evaluation": "HOLD", "cases": [], "passed": False}
     c.write_json(output / "qualification.json", record)
     profile = output / "profiles/import"
@@ -310,18 +316,19 @@ def run(args):
     record["files_sha256"] = files(output)
     c.write_json(output / "qualification.json", record)
     if record["passed"]:
-        verify(source, engine, output)
+        verify(source, engine, output, installed=installed)
     return int(not record["passed"])
 
 
-def verify(source, engine, output):
+def verify(source, engine, output, *, installed=False):
     record = json.loads((output / "qualification.json").read_bytes())
     c.need(record.get("schema") == SCHEMA and record.get("mission") == MISSION and record.get("passed") is True,
            "Incomplete or foreign qualification")
-    c.need({k: record[k] for k in ("source_commit", "source_tree")} == c.identity(source), "Qualification source differs")
+    c.need(record.get("installed_package", False) == installed, "Qualification installation scope differs")
+    c.need({k: record[k] for k in ("source_commit", "source_tree")} == c.identity(source, installed=installed), "Qualification source differs")
     c.need(record["engine"]["sha256"] == c.digest(engine) and record["engine"]["version"] == c.VERSION,
            "Qualification engine differs")
-    c.need(record["runtime"] == c.runtime(source, record["platform"]), "Qualification runtime differs")
+    c.need(record["runtime"] == c.runtime(source, record["platform"], installed=installed), "Qualification runtime differs")
     c.need(record["population"] == [row[0] for row in CASES] and len(record["cases"]) == len(CASES), "Changed population")
     for row, case in zip(record["cases"], CASES):
         name, script, marker, receipt = case
@@ -359,13 +366,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("run", "verify"))
     parser.add_argument("--source", type=Path, default=c.ROOT)
+    parser.add_argument("--package-root", type=Path,
+                        help="Explicit installed evaluator; use its shipped runner and engine, without Git")
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--scope", choices=("source", "independent-extracted"), default="source")
     args = parser.parse_args()
     if args.action == "run":
         return run(args)
-    verify(args.source.resolve(), args.engine.resolve(), args.output.resolve())
+    installed = args.package_root is not None
+    source = (args.package_root if installed else args.source).resolve()
+    if installed:
+        c.need(source == c.ROOT.resolve() and args.scope == "independent-extracted", "Wrong installed verification scope")
+        c.installed_identity().engine_identity(source, args.engine.resolve())
+    verify(source, args.engine.resolve(), args.output.resolve(), installed=installed)
     return 0
 
 

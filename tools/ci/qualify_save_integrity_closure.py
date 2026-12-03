@@ -38,11 +38,18 @@ def profile_env(profile):
         ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
 
 
-def runtime(root):
+def runtime(root, *, installed=False):
     host = "windows" if sys.platform == "win32" else "linux"
     manifest_path = root / "godot/addons/cybersand_native" / (
         "runtime-provenance.json" if host == "windows" else "runtime-provenance.linux.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if installed:
+        sys.path.insert(0, str(root / "tools"))
+        from wb_production import package_identity
+        records = package_identity.runtime(root, host)
+        rapier_record = records["godot/addons/godot-rapier2d/runtime-provenance.windows.json"]
+        return {"native_sha256": manifest["sha256"], "native_source_commit": manifest["source_commit"],
+                "native_source_inputs": manifest["source_inputs"], "rapier_sha256": rapier_record["sha256"]}
     require(set(manifest["source_inputs"]) == windows.native_input_paths(root),
             "Retained native provenance does not cover the exact native source perimeter")
     require(not check_repository.verify_runtime(root, manifest),
@@ -146,7 +153,10 @@ def reproduce(engine, baseline, evidence, native_identity):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--archive", type=Path, required=True)
+    engine_inputs = parser.add_mutually_exclusive_group(required=True)
+    engine_inputs.add_argument("--archive", type=Path)
+    engine_inputs.add_argument("--engine", type=Path, help="Only for the explicit installed evaluator")
+    parser.add_argument("--package-root", type=Path, help="Execute the shipped Windows qualification without Git")
     parser.add_argument("--source", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--baseline", type=Path)
@@ -154,14 +164,30 @@ def main():
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     report = {"source_commit": args.source, "host": sys.platform, "status": "failed",
+              "scope": "independent-extracted" if args.package_root else "source",
               "completed": False, "cases": [], "errors": []}
     try:
-        require(git(ROOT, "rev-parse", "HEAD").decode().strip() == args.source,
-                "Candidate checkout differs from requested revision")
-        git(ROOT, "diff", "--exit-code", "HEAD", "--", ".", ":!godot/.godot")
-        report["source_tree"] = git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
-        report["runtime"] = runtime(ROOT)
-        engine, report["engine"] = engine_for(args.archive.resolve())
+        installed = args.package_root is not None
+        if installed:
+            require(args.package_root.resolve() == ROOT and args.engine is not None and args.baseline is None,
+                    "Installed qualification requires its shipped runner/engine and no source baseline")
+            sys.path.insert(0, str(ROOT / "tools"))
+            from wb_production import package_identity
+            identity = package_identity.engine_identity(ROOT, args.engine)
+            require(identity["source_commit"] == args.source, "Installed application source differs")
+            report["source_tree"] = identity["source_tree"]
+            engine = args.engine.resolve()
+            version = subprocess.check_output([str(engine), "--version"], text=True, timeout=30).strip()
+            require(version == windows.GODOT_VERSION, "Wrong shipped engine version")
+            report["engine"] = {"version": version, "runtime_sha256": sha(engine), "custody": "immutable-package"}
+        else:
+            require(args.archive is not None, "Source qualification requires the authenticated engine archive")
+            require(git(ROOT, "rev-parse", "HEAD").decode().strip() == args.source,
+                    "Candidate checkout differs from requested revision")
+            git(ROOT, "diff", "--exit-code", "HEAD", "--", ".", ":!godot/.godot")
+            report["source_tree"] = git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
+            engine, report["engine"] = engine_for(args.archive.resolve())
+        report["runtime"] = runtime(ROOT, installed=installed)
         profile = Path(tempfile.mkdtemp(prefix="save-qualification-", dir=out))
         env = profile_env(profile / "import") | {"CYBERSAND_SOURCE_REVISION": args.source}
         report["import"] = run_import(engine, ROOT / "godot", out, env)
@@ -169,9 +195,11 @@ def main():
             report["baseline"] = reproduce(engine, args.baseline.resolve(), out / "baseline", report["runtime"])
         for script, directory in (("run_workbench_save_qualification.py", "authored"),
                                   ("run_profile_save_qualification.py", "profiles")):
-            proc = subprocess.run([sys.executable, str(ROOT / "tools/ci" / script), "--godot", str(engine),
-                       "--project", str(ROOT / "godot"), "--evidence", str(out / directory)],
-                       env=env, timeout=900)
+            command = [sys.executable, str(ROOT / "tools/ci" / script), "--godot", str(engine),
+                       "--project", str(ROOT / "godot"), "--evidence", str(out / directory)]
+            if installed:
+                command += ["--package-root", str(ROOT)]
+            proc = subprocess.run(command, env=env, timeout=900)
             receipt = json.loads((out / directory / "report.json").read_text(encoding="utf-8"))
             require(receipt["source_head"] == args.source and proc.returncode == 0
                     and receipt["status"] == "passed" and receipt["completed"], directory + " matrix failed")
@@ -197,6 +225,8 @@ def main():
             record, failed = regression.run_case(str(engine), case, out, "authored-workflow", env=case_env)
             report["cases"].append(record)
             require(not failed, "Authored workflow failed: " + case.name)
+        if installed:
+            package_identity.verify(ROOT)
         report.update(status="passed", completed=True)
         print("SAVE_INTEGRITY_QUALIFICATION PASS " + args.source, flush=True)
         return 0

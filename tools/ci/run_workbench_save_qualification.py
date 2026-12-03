@@ -35,6 +35,19 @@ def require(condition: bool, message: str) -> None:
         raise RuntimeError(message)
 
 
+def qualification_source(root: Path, package_root: Path | None, engine: Path) -> str:
+    """Use Git normally; an explicit installation must attest all shipped bytes."""
+    if package_root is None:
+        return subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    require(package_root.resolve() == root.resolve() == Path(__file__).resolve().parents[2],
+            "Installed save qualification must execute its shipped runner")
+    sys.path.insert(0, str(root / "tools"))
+    from wb_production import package_identity
+    identity = package_identity.engine_identity(root, engine)
+    package_identity.runtime(root)
+    return identity["source_commit"]
+
+
 @contextmanager
 def windows_lock(path: Path, *, source: bool = False):
     """An actual READ handle; omit DELETE sharing for the selected endpoint."""
@@ -299,6 +312,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", type=Path, required=True)
     parser.add_argument("--project", type=Path, default=Path("godot"))
+    parser.add_argument("--package-root", type=Path, help="Explicit Git-free production evaluator")
     parser.add_argument("--evidence", type=Path, default=Path("build/workbench-save-qualification"))
     args = parser.parse_args()
     runner = Runner(args)
@@ -312,7 +326,8 @@ def main() -> int:
     require(version == "4.7.stable.official.5b4e0cb0f", f"Pinned Godot 4.7 required, got {version}")
     report = {"schema":"workbench-save-qualification-v1", "authority":"historical-non-authoritative",
               "platform":sys.platform, "engine_version":version, "engine_sha256":sha(runner.engine),
-              "source_head":subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip(),
+              "source_head":qualification_source(root, args.package_root, runner.engine),
+              "scope":"independent-extracted" if args.package_root else "source",
               "input_sha256":{path:sha(root / path) for path in inputs},
               "native_sha256":sha(runner.project / "addons/cybersand_native/bin" /
                                    ("cybersand_native.windows.x86_64.dll" if sys.platform == "win32" else "libcybersand_native.linux.x86_64.so")),

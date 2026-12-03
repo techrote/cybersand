@@ -17,7 +17,7 @@ import subprocess
 import sys
 import tempfile
 
-from run_workbench_save_qualification import require, sha, windows_lock
+from run_workbench_save_qualification import require, sha, windows_lock, qualification_source
 
 ENGINE_ERRORS = re.compile(r"SCRIPT ERROR|Parse Error|Failed to load script|Invalid call|Invalid access|^ERROR:", re.MULTILINE)
 KINDS = ("worldgen", "material-lab", "transport", "water")
@@ -151,6 +151,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", type=Path, required=True)
     parser.add_argument("--project", type=Path, default=Path("godot"))
+    parser.add_argument("--package-root", type=Path, help="Explicit Git-free production evaluator")
     parser.add_argument("--evidence", type=Path, required=True)
     args = parser.parse_args()
     runner = Runner(args)
@@ -165,7 +166,8 @@ def main():
     version = subprocess.check_output([str(runner.engine), "--version"], text=True, timeout=30).strip()
     require(version == "4.7.stable.official.5b4e0cb0f", "Pinned Godot 4.7 required")
     report = {"schema":"profile-save-qualification-v1", "authority":"historical-non-authoritative",
-              "source_head":subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip(),
+              "source_head":qualification_source(root, args.package_root, runner.engine),
+              "scope":"independent-extracted" if args.package_root else "source",
               "platform":sys.platform, "engine_version":version, "engine_sha256":sha(runner.engine),
               "input_sha256":{path:sha(root / path) for path in inputs}, "status":"running", "completed":False,
               "cases":runner.rows,
