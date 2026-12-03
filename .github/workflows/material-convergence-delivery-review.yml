@@ -126,17 +126,39 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           sparse-checkout: |
-            tools
+            .github
             native
+            godot
+            tools
             materials
-            godot/scripts
-            godot/tests/support
+            examples/worldgen
             third_party
       - name: Exercise strict immutable owner-archive controls
         run: |
           python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_review_owner_archive.py' -v
           python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_review_consumers.py' -v
           python3 frozen/tools/ci/check_ci_provider_policy.py --root review-code
+      - name: Authenticate the complete frozen execution-input inventory
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import json, sys
+          folder = Path('review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review').resolve()
+          sys.path.insert(0, str(folder))
+          import review
+          root = Path('frozen').resolve()
+          custody = review.private_module('frozen_consumer_source_inventory', root / 'tools/ci/run_material_audition_qualification.py')
+          identity = custody.source_identity(root)
+          review.require(identity['source_commit'] == review.SOURCE and identity['source_tree'] == review.TREE,
+              'Frozen complete source inventory has another source')
+          review.require(len(identity['execution_inputs']) == 2907 and len(identity['native_inputs']) == 128,
+              'The complete registered final-source execution/native inventory is required')
+          path = Path('evidence/frozen-source-inputs.json')
+          review.write(path, identity)
+          print('MATERIAL_COMPLETE_FROZEN_SOURCE ' + json.dumps({'source_commit': review.SOURCE,
+              'source_tree': review.TREE, 'execution_inputs': len(identity['execution_inputs']),
+              'native_inputs': len(identity['native_inputs']), 'receipt_sha256': review.sha(path)}, sort_keys=True))
+          PY
       - name: Download and rehash the complete original outer and inner archives
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -150,6 +172,7 @@ jobs:
           name: material-convergence-002-independent-owner-identity-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             evidence/owner-archive/*.json
+            evidence/frozen-source-inputs.json
           if-no-files-found: error
           retention-days: 90
       - name: Replay both successful original Windows consumers with frozen validators

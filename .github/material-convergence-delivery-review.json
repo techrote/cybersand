@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.material-convergence.auxiliary-review-request.v1",
-  "revision": "complete-original-windows-consumer-byte-replay-07",
+  "revision": "complete-consumer-replay-all-frozen-execution-inputs-08",
   "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
   "applications_enabled": false,
   "causal_enabled": false,

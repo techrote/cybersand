@@ -1,0 +1,27 @@
+{
+  "schema": "cybersand.material-convergence.consumer-observer-correction.v1",
+  "status": "original_failure_retained",
+  "implementation_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "failed_observer_source": "291ecf9783ef6f4eab89a396eb3096d3109b03ae",
+  "run_id": 47039439886,
+  "job_id": 144023877001,
+  "original_consumer_statuses": "both passed",
+  "owner_archive_bytes_status": "passed",
+  "failure_stage": "strict frozen source_identity, before complete consumer validation",
+  "error": "[Errno 2] No such file or directory: '/home/runner/work/cybersand/cybersand/frozen/examples/worldgen/architectural-three-style.json'",
+  "original_failed_review_sha256": "33de8fd362bca32bcfec445c52e2ae720a1c4bfa1d07bc6c9bef5317dfb90a25",
+  "retained_artifact": {
+    "id": 15688182264,
+    "bytes": 81708514,
+    "sha256": "33ae45deff42ad6fa805bc3ca3ad43d73c95daf4ea2f470e44249f3da193bb7a"
+  },
+  "correction": "Use the already-qualified application observer's complete frozen checkout roots; execute unchanged source_identity before large downloads and require all 2907 execution and 128 native inputs. Preserve all frozen validators, original archives, targets, budgets and both original consumer runs.",
+  "runtime_publication": false,
+  "physical_owner_acceptance": false,
+  "corrected_registered_input_coverage": {
+    "registered_execution_inputs": 2907,
+    "omitted_by_corrected_roots": [],
+    "status": "passed"
+  },
+  "accepted_ci_provider_policy_status": "passed"
+}
