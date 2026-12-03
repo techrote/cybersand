@@ -37,9 +37,13 @@ GitHub `metadata` object. The runtime/desktop observer additionally takes a
 Failures produce a failed review receipt before propagating. No source or
 archive mismatch is downgraded to a warning. The scripts refuse a changed
 checkout, changed original archive, another producer attempt, incomplete scene
-population or modified declared evidence. Full artifact ZIPs stay outside this
-audit directory; their retained byte identities and hosted URLs identify the
-originals without duplicating large payloads in Git.
+population or modified declared evidence. Original artifact metadata, complete
+member inventories and hosted URLs retain the source/run boundary. The complete
+final Linux runtime, application and original-landscape ZIPs are also preserved
+as ordered lossless binary parts under `final-581865/linux-desktop/`; its part
+inventory reconstructs the exact original archives without recompression. A
+large engineering ZIP requires the separate hosted observer and must not be
+described as locally reread merely because its consumer receipt is available.
 
 The development controls deliberately use the already downloaded historical
 6571 Windows build. They exercise the raw inventory and four refusal cases.
