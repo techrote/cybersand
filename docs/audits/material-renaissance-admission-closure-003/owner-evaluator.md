@@ -1,6 +1,46 @@
 # Owner evaluator — delivery review for admission closure 003
 
-## Current available package
+## Final-source archive availability
+
+The final-source archives for `58186571629d0eba0cd9616b14b04b60921c77a5`
+(tree `ded21457c3c6dbdee19a1c0c52032825272bafb5`) are built and hosted.
+Both final-source Linux and Windows desktop producer populations passed all 23
+landscapes, the 198-slot presentation and the original graphical contracts.
+At the 10:52 UTC observation on 3 December 2026, both full engineering archive
+consumers were still executing and both compact Windows consumers were pending.
+**These downloads are candidates awaiting their actual archive qualification.**
+Runtime LFS publication and physical owner acceptance remain separate and
+incomplete.
+
+| Actual final-source download | Outer artifact bytes | Inner application ZIP bytes | Qualification at this observation |
+|---|---:|---:|---|
+| [Compact ordinary evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15710202344) | 97,041,314 | 97,455,689 | Independently verified actual producer bytes; both Windows archive consumers pending |
+| [Complete engineering evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15709387705) | 2,187,677,370 | 2,196,721,808 | Producer passed; relocated and independently downloaded Windows consumers executing |
+
+The compact inner ZIP SHA-256 is
+`b2ec84d1a7f03ed0aaa686514306a448473b43252e19cf46af81190e9d5dbc74`;
+its outer artifact SHA-256 is
+`a8610c39ce893906a33fe8b0335b088cde3ee1e21ca647659f9b5cae63317b07`.
+The complete engineering inner ZIP SHA-256 is
+`b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451`;
+its outer artifact SHA-256 is
+`3c6e8497f9cee408c6960cd636ffc6cc46bee8b72860150cf70c68a890424893`.
+Both contain the final-source Windows DLL
+`aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40`.
+
+The actual compact payload contains 1,657 files and 222,206,602 bytes, with an
+82-character longest relative path. The full engineering manifest retains
+31,413 files, 3,261,585,679 payload bytes and its 242-character maximum path.
+The compact download is 95.56% smaller. Every actual compact raw archive member,
+the exact frozen dependency layout and all 1,530 included canonical execution
+inputs passed independent byte verification. That producer review does not
+replace the pending Windows executions or the complete engineering package.
+
+See the [actual compact producer review](independent-delivery-review/final-581865/compact-producer/README.md)
+for original identities and precise scope. A fully qualified engineering
+evaluator remains the permitted fallback if the compact route is still pending.
+
+## Preserved predecessor package
 
 The existing [frozen 6571 Windows evaluator](https://github.com/techrote/cybersand/actions/runs/47004333542/artifacts/15680430930)
 remains a predecessor package. It is not a final-source delivery for this mission.
@@ -20,9 +60,10 @@ is 242 characters, in historical benchmark evidence. Counts and path lengths
 are direct manifest observations; the full owner ZIP was not downloaded during
 this local review.
 
-## Practical packaging assessment
+## Historical packaging assessment and selected correction
 
-The package is a complete offline engineering environment. Its manifest includes:
+The predecessor package is a complete offline engineering environment. Its
+original manifest includes:
 
 | Group | Payload files | Existing role |
 |---|---:|---|
@@ -53,13 +94,14 @@ material candidate and parent manifest, Godot, native and Rapier runtime bytes,
 all Godot project resources, world-generation examples, material catalogue and
 required notices. It preserves the full engineering archive and its launchers.
 
-Applying its layout rule to the authenticated original manifest plus the two
+Before final assembly, applying its layout rule to the authenticated original manifest plus the two
 new required source files selects 1,651 parent members; the longest selected
 relative path is 82 characters. These are a manifest projection, not an actual
 assembled archive or compressed-size measurement. The final compact manifest,
 launcher and guide copies add a small declared member population.
 
-No compact replacement is declared qualified by local controls. The supplied
+No compact replacement is declared qualified by local controls or the actual
+producer byte review alone. The supplied
 `compact_execution.py` must run on both actual Windows archive consumers. It
 executes the delivered launcher from an unrelated working directory with the
 existing nonce-bound native/frame witness, and then the original ordinary
