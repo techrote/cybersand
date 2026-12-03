@@ -1,0 +1,18 @@
+{
+  "schema": "mainline-msvc-recovery-request/v2",
+  "production_source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "diagnostic_run": 47010401525,
+  "diagnostic_source": "e5d09b10bdece186a4d943c277c218902ccbd03c",
+  "diagnostic_exit": "0xC00000FD",
+  "permitted_native_delta": [
+    "native/tests/test_pressure_setup_capacity.cpp"
+  ],
+  "architectures": [
+    "x64",
+    "x86"
+  ],
+  "stack_reserve_bytes": 1048576,
+  "windows_joined_lifetimes": 2000,
+  "windows_simultaneous_workers": 12,
+  "request": "fixture-recovery-002"
+}
