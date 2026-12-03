@@ -13,6 +13,7 @@ from pathlib import Path
 import platform
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tarfile
@@ -55,20 +56,66 @@ def command(name, argv, cwd=ROOT, timeout=300):
     logs.mkdir(parents=True, exist_ok=True)
     stdout_path, stderr_path = logs / (name + ".stdout"), logs / (name + ".stderr")
     record = {"name": name, "argv": list(map(str, argv)), "cwd": str(cwd),
-              "timeout_seconds": timeout, "natural_exit": False}
+              "timeout_seconds": timeout, "natural_exit": False,
+              "returncode": None, "termination_kind": "not_started"}
+    REPORT["processes"].append(record)
+    save_report()
     started = time.monotonic()
+    error = None
+    process = None
+
+    def terminate_group():
+        if process is None:
+            return
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait(timeout=5)
+        # The compiler driver may exit before a descendant; close the owned group too.
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+
     with stdout_path.open("wb") as stdout, stderr_path.open("wb") as stderr:
         try:
-            result = subprocess.run(record["argv"], cwd=cwd, stdout=stdout, stderr=stderr, timeout=timeout)
-            record.update(returncode=result.returncode, natural_exit=True)
-        except subprocess.TimeoutExpired:
-            record.update(returncode=None, timed_out=True)
+            process = subprocess.Popen(record["argv"], cwd=cwd, stdout=stdout, stderr=stderr,
+                                       start_new_session=True)
+            record.update(pid=process.pid, termination_kind="running")
+            save_report()
+            try:
+                returncode = process.wait(timeout=timeout)
+                record.update(returncode=returncode, natural_exit=returncode >= 0,
+                              termination_kind="exited" if returncode >= 0 else "signal",
+                              signal_number=-returncode if returncode < 0 else None)
+            except subprocess.TimeoutExpired:
+                record.update(timed_out=True, termination_kind="timeout")
+                terminate_group()
+                record["returncode"] = process.returncode
+        except BaseException as exc:
+            record.update(termination_kind="observer_exception", exception=repr(exc))
+            try:
+                terminate_group()
+            except Exception as cleanup:
+                record["cleanup_exception"] = repr(cleanup)
+            if process is not None:
+                record["returncode"] = process.returncode
+            error = exc
     record["elapsed_wall_seconds_not_a_performance_measure"] = time.monotonic() - started
     for label, path in [("stdout", stdout_path), ("stderr", stderr_path)]:
         data = path.read_bytes()
         record[label] = {"path": str(path.relative_to(OUT)), "bytes": len(data), "sha256": digest(data)}
-    REPORT["processes"].append(record)
     save_report()
+    if error is not None:
+        raise error
     if not record["natural_exit"] or record["returncode"] != 0:
         raise RuntimeError("Command failed or incomplete: " + name)
     return stdout_path.read_bytes(), stderr_path.read_bytes()
