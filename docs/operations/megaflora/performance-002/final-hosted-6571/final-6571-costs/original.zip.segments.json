@@ -1,0 +1,24 @@
+{
+  "original_bytes": 14735883,
+  "original_file": "original.zip",
+  "original_sha256": "97f1d73dd20be25a12791988062fc25652895281563be92079fde69510a191c9",
+  "reason": "Transparent byte partition solely for publication transport request size; the original hosted archive is unchanged.",
+  "schema": "cybersand.original-hosted-archive-segments.v1",
+  "segments": [
+    {
+      "bytes": 5242880,
+      "file": "original.zip.part-001",
+      "sha256": "fa8b02eeccfeb59ebe58be7074dc93c19b0fdcc7a663d300d7d07791c62553d5"
+    },
+    {
+      "bytes": 5242880,
+      "file": "original.zip.part-002",
+      "sha256": "1b54322b7bcfb496e49bc7eb0d3fca48ce6c26aa1fe66176ed6b504d70107593"
+    },
+    {
+      "bytes": 4250123,
+      "file": "original.zip.part-003",
+      "sha256": "96eda5e21f1cda0b528403cce3220670d34e946fed01d476affac6195d116045"
+    }
+  ]
+}
