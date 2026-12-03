@@ -1,0 +1,45 @@
+name: Isolated native publication view checks
+on:
+  push:
+    branches: [research/mainline-convergence-002-native-view-b]
+    paths:
+      - tools/ci/mainline_native_publication_view.py
+      - tools/ci/test_mainline_native_publication_view.py
+      - .github/workflows/mainline-native-publication-view-research.yml
+permissions:
+  contents: read
+jobs:
+  pure-view:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Adversarial pure construction and verification
+        run: python -m unittest discover -s tools/ci -p test_mainline_native_publication_view.py -v
+      - name: Actual committed full-manifest projection
+        shell: python
+        run: |
+          import hashlib, json, pathlib, sys
+          sys.path.insert(0, 'tools/ci')
+          from mainline_native_publication_view import make_native_publication_view, verify_native_publication_view, canonical_bytes
+          rows = []
+          for platform in ('linux', 'windows'):
+              path = pathlib.Path('godot/addons/cybersand_native/runtime-provenance' + ('.linux' if platform == 'linux' else '') + '.json')
+              raw = path.read_bytes()
+              view = make_native_publication_view(raw)
+              full = verify_native_publication_view(view, raw)
+              assert canonical_bytes(full) == raw
+              assert 'build_inputs' not in view
+              assert all(not p.endswith('.gd') for p in view['native_input_binding']['build_inputs_sha256'])
+              rows.append({'platform':platform, 'original_manifest_sha256':hashlib.sha256(raw).hexdigest(),
+                  'original_source':full['source_commit'], 'runtime_sha256':full['sha256'],
+                  'native_inputs':len(full['source_inputs']), 'complete_original_build_inputs':len(full['build_inputs']),
+                  'complete_non_script_binding':len(view['native_input_binding']['build_inputs_sha256']),
+                  'view_bytes':len(canonical_bytes(view)), 'complete':True})
+          print('NATIVE_PUBLICATION_VIEW_CHECK ' + json.dumps({'schema':'mainline-native-view-check-v1','rows':rows,'complete':True},sort_keys=True))
