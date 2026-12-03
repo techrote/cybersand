@@ -4,7 +4,7 @@ status: Current
 document-kind: evidence
 scope: Selected GDScript path comparison with eight active native, material, physics, vehicle and Web candidates
 canonical-for: []
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-03
 ---
 
 # Frozen programme source overlap
@@ -52,7 +52,7 @@ Recompute against the actual integration base before adoption.
 ## Adoption boundaries and required checks
 
 **Native performance and material programmes.** Reconcile SharedWorkbench's
-small Menu/error connection and Water completion-status hunks wherever the table
+small Menu/error connection, Water completion-status and Instance-refusal hunks wherever the table
 shows overlap. Preserve each programme's native admission, construction and
 World replacement implementation. This mission changes the worker request for
 the next constructor through the existing application interface; it adds no
@@ -86,3 +86,54 @@ integration checks, with **combined compatibility unqualified** until the
 corresponding source and runtime combination actually executes. No main merge,
 Ready promotion, shared runtime publication or physical-owner acceptance follows
 from this source review.
+
+## Instance and Engine Lab follow-ons
+
+The [follow-on register](session-follow-on-adoption.json) binds this addition to
+principal checkpoint `35ace09ef0a37cd602c0fd17d56eab1f25b42ca3` and immutable
+source reads at the same frozen #800/#874 heads. Their head observations above
+remain historical snapshots; neither programme was imported or executed here.
+
+Frozen #800's SharedWorkbench blob is
+`6953434c545336cc5fc0a9b16cfd48012f7f204c`. Its small delta from its declared
+base adds `authored_runs_memo_hit_flag` to the existing admission-phase record
+and uses `Setup.compile_rectangles` for a transient brush-capacity probe, so the
+probe does not evict the installed start's Restore memo. Preserve both changes.
+The Instance callback and `select_instance` admission check retain the original
+form; the new callback can restore the displayed admitted item on refusal
+without changing preparation, compiling rectangles or submitting another request.
+Do not replace the whole file with either donor or maintenance source.
+
+Both frozen #800 and #874 Engine Lab blobs equal accepted main
+(`2650b54f2d28a0606c92293cb588762cd1d74387`). Adopt the explicit-action label and
+separate periodic-counter label along with the existing session ownership fixes;
+retain the successful texture-retry acknowledgement. No direct file overlap is
+observed there, but a source-matched native application must still supply the
+Lab's current counter/session interfaces. The later status correction does not
+retroactively qualify the frozen hosted campaign or explain an incomplete
+earlier execution. #874's exact confirmation and Free/Follow camera requirements
+remain in the [specific adoption review](workbench-maintenance-adoption.md).
+
+## Broader cancellation and reopening corpus
+
+Retain the applicable existing corpus below before claiming full authoring and
+cancellation admission on a reconciled branch. These are exact existing case
+names and phase selectors, not new thresholds or replacements for either
+programme's other gates. This source review ran none of them.
+
+| Existing case | Required route and acceptance observation |
+| --- | --- |
+| `test_paint_editor_workbench` | Author phase plus a new process with `PAINT_REOPEN=1` and the same isolated profile. Cancel a Fill after its capture receipt is ready: no later writes or history loss; Escape cancels preview without unpausing; preserved material reads survive Save/Reopen. |
+| `test_workbench_deferred_paint` | Retain ordinary asynchronous completed/refused/cancelled outcomes, source invalidation and the failed-replacement check that leaves the prior native edit savable. A queued request alone is not completion. |
+| `test_architectural_generator` | Preserve the existing `CYBERSAND_ARCHITECTURE_PHASE` values `native`, `author`, `reopen`, `multistyle-author` and `multistyle-reopen`. The authoring phases cancel actual proposals, retain the installed World and restore the preceding verified preview; the default `native` phase alone does not cover those UI routes. |
+| `test_paint_editor_generated_workbench` | Author plus fresh-process `PAINT_GENERATED_REOPEN=1` on the same isolated saved profile. Retain the combined generated-baseline, paint-history and native material-readback checks. This persistence coverage complements cancellation tests. |
+| `test_workbench_flatten` | Keep the existing author/reopen workload matrix and `FLATTEN_REOPEN=1` readback. The `FLATTEN_SIDE=512` author route includes preparation cancellation and exact history/material retention; larger extents do not replace that route. Preserve original extent/worker obligations. |
+| `test_workbench_actor_composition` | When adopting the cumulative actor/panel interfaces, preserve held-input cancellation on Details, Generator, Water Lab and Flatten confirmation, autonomous-actor continuity, and neutral rearm after closing panels. |
+| `test_art_collaboration_authority` | When claiming cumulative creative-authoring compatibility, preserve scoped context cancellation, exactly one completion callback and unchanged native source; this fixture sends no model request. |
+
+The already-selected `test_workbench_canvas` and
+`test_workbench_generator_installed` author/reopen phases remain required in the
+focused matrix. They establish ordinary authored/generated persistence, but do
+not replace the cancellation-sensitive broader cases above. For #874, retain
+the donor's own confirmation and ergonomics corpus as well; adapt ordinary F2
+interactions to Stay/confirm while keeping the original acceptance assertions.

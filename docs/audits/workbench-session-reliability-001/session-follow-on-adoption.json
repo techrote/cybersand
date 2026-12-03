@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "reviewer": "Specialist A",
+  "reviewed_utc": "2026-12-03 00:39:02 UTC",
+  "scope": "Read-only follow-on adoption of Instance refusal display and Engine Lab action feedback, with exact broader cancellation/persistence case routes.",
+  "principal_checkpoint": "35ace09ef0a37cd602c0fd17d56eab1f25b42ca3",
+  "principal_source_sha256": {
+    "godot/scripts/shared_workbench.gd": "f939ce1a5eaa0c6681fd9081157b61349533389d16b4dd920a503762442fcb29",
+    "godot/scripts/feature_navigation.gd": "44af652494eb89888475c821d9e47eef52590c160aa91910c240e5d1c46f1f93",
+    "godot/scripts/workbench_engine_lab.gd": "aad6b5ce3587889d154de4062d2bfc0a13ceb155dc862af32f627e7d8b75fcbc",
+    "godot/tests/test_workbench_engine_lab_session_native.gd": "598961f12917651578fe31e41c55b2f6a2cc8a9e12a292e2339ba9733f386d3c",
+    "godot/tests/test_workbench_session_preferences.gd": "3b95a34b1f1f94ccb6cec865e88d6c5cee1acb61ece7428ce684e17ee8c9fee7"
+  },
+  "independently_reviewable_increments": {
+    "instance_refusal": {
+      "specialist_commit": "745e3e024a848d9340f550ff812190e9b7eb991d",
+      "principal_commit": "4eef6a11e"
+    },
+    "persistent_action_feedback": "593183ebd7cb85dc0e32ecb661465b43872b2295",
+    "successful_texture_retry_feedback": "e93eb319d5710393b5ac1c939c124481182523cf",
+    "active_capture_native_fixture": "ddace956fcf0f0d969acd3788db4469432f1ac1c"
+  },
+  "frozen_blobs": {
+    "800_shared": {
+      "commit": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+      "path": "godot/scripts/shared_workbench.gd",
+      "git_blob": "6953434c545336cc5fc0a9b16cfd48012f7f204c"
+    },
+    "800_base_shared": {
+      "commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "path": "godot/scripts/shared_workbench.gd",
+      "git_blob": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+    },
+    "874_shared": {
+      "commit": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "path": "godot/scripts/shared_workbench.gd",
+      "git_blob": "90991cb17d4c60cfd92b4af4241edce9a691d1d8"
+    },
+    "874_navigation": {
+      "commit": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "path": "godot/scripts/feature_navigation.gd",
+      "git_blob": "58fcb1af1640e03697bb5e5c9cda809c04b3b208"
+    },
+    "874_layout": {
+      "commit": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "path": "godot/scripts/workbench_workspace_layout.gd",
+      "git_blob": "4d151fd5acab16b10a3ad51c3a5526d773a39a75"
+    },
+    "800_lab": {
+      "commit": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+      "path": "godot/scripts/workbench_engine_lab.gd",
+      "git_blob": "2650b54f2d28a0606c92293cb588762cd1d74387"
+    },
+    "874_lab": {
+      "commit": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "path": "godot/scripts/workbench_engine_lab.gd",
+      "git_blob": "2650b54f2d28a0606c92293cb588762cd1d74387"
+    }
+  },
+  "programme_head_currentness_rechecked": false,
+  "source_read_note": "Exact immutable commit contents were fetched again. This does not refresh the original PR-head observation dates or claim branch currency.",
+  "exact_800_shared_delta": [
+    {
+      "action": "+",
+      "line": 1146,
+      "text": "\t\t\t{\"retained_cells\":preserve,\"authored_runs\":runs.size()/5,"
+    },
+    {
+      "action": "+",
+      "line": 1147,
+      "text": "\t\t\t\"authored_runs_memo_hit_flag\":Setup.last_rectangles_memo_hit if not runs.is_empty() else -1},request_serial,host)"
+    },
+    {
+      "action": "-",
+      "line": 1146,
+      "text": "\t\t\t{\"retained_cells\":preserve,\"authored_runs\":runs.size()/5},request_serial,host)"
+    },
+    {
+      "action": "+",
+      "line": 1890,
+      "text": "\t\t# Transient capacity probe: compile directly so it neither copies the"
+    },
+    {
+      "action": "+",
+      "line": 1891,
+      "text": "\t\t# stamps into nor evicts the installed start's Restore memo."
+    },
+    {
+      "action": "+",
+      "line": 1892,
+      "text": "\t\tvar recipe := Setup.compile_rectangles(applied)"
+    },
+    {
+      "action": "-",
+      "line": 1889,
+      "text": "\t\tvar recipe := Setup.rectangles(applied)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "INSTANCE",
+      "requirement": "On select_instance refusal, restore only the displayed Instance item to selected_id; preserve busy admission and actual request. Both frozen donors retain the original callback. Keep #874's successful selection and Free/Follow camera behavior."
+    },
+    {
+      "id": "ADMISSION_MEMO",
+      "requirement": "Preserve #800's authored_runs_memo_hit_flag and uncached Setup.compile_rectangles transient capacity probe. The Instance UI rollback submits no new World request or rectangle compile."
+    },
+    {
+      "id": "CONFIRMATION",
+      "requirement": "Preserve #874 layout host/request permission, pending authoring/native guards and Stay. After consume_exit_permission succeeds, handle the checked scene change and metadata rollback in the same deferred turn; no second deferred gap. A refused transition requires fresh confirmation on retry."
+    },
+    {
+      "id": "ACTION_FEEDBACK",
+      "requirement": "Both frozen Engine Lab blobs equal accepted main. Keep the maintenance _live_status periodic data separate from _status explicit action outcome, including replacing an obsolete texture refusal on successful retry. Keep Workspace status/confirmation and its separate diagnostics independently owned."
+    },
+    {
+      "id": "CANCELLED_EXIT",
+      "requirement": "On a combined #874 branch, adapt F2 in the native fixture for Stay/confirm. Stay preserves the current live session; confirmed exit cancels the exact active request and the successor completes its own interval. Preserve all existing assertions and watchdogs."
+    }
+  ],
+  "broader_existing_cases": [
+    {
+      "case": "test_paint_editor_workbench",
+      "routes": [
+        "author with PAINT_REOPEN unset",
+        "new process PAINT_REOPEN=1, same isolated profile"
+      ],
+      "acceptance": "Cancel after ready Fill capture prevents continuation writes and preserves history; Escape preview, Save and native material readback remain covered."
+    },
+    {
+      "case": "test_workbench_deferred_paint",
+      "routes": [
+        "existing ordinary single-process fixture"
+      ],
+      "acceptance": "Completed/refused/cancelled terminal callbacks, source invalidation and failed-replacement preservation of savable acknowledged native edits."
+    },
+    {
+      "case": "test_architectural_generator",
+      "routes": [
+        "CYBERSAND_ARCHITECTURE_PHASE=native",
+        "CYBERSAND_ARCHITECTURE_PHASE=author",
+        "CYBERSAND_ARCHITECTURE_PHASE=reopen",
+        "CYBERSAND_ARCHITECTURE_PHASE=multistyle-author",
+        "CYBERSAND_ARCHITECTURE_PHASE=multistyle-reopen"
+      ],
+      "acceptance": "Author phases cancel actual proposals without replacing the installed World, restore a verified prior preview and retain source identity through reopening. Default native phase alone does not execute UI cancellation."
+    },
+    {
+      "case": "test_paint_editor_generated_workbench",
+      "routes": [
+        "author with PAINT_GENERATED_REOPEN unset",
+        "new process PAINT_GENERATED_REOPEN=1, same isolated profile"
+      ],
+      "acceptance": "Combined generated baseline, authored paint history and real reopened native material readback."
+    },
+    {
+      "case": "test_workbench_flatten",
+      "routes": [
+        "existing author/reopen extent-worker matrix",
+        "FLATTEN_SIDE=512 author route for cancellation",
+        "new process FLATTEN_REOPEN=1"
+      ],
+      "acceptance": "Cancelled preparation preserves exact live materials, authored baseline, history and supported saved data; preserve all original larger-extent/worker obligations."
+    },
+    {
+      "case": "test_workbench_actor_composition",
+      "routes": [
+        "existing cumulative actor/panel fixture when those interfaces are claimed"
+      ],
+      "acceptance": "Details/Generator/Water Lab/Flatten dialog open-close cancels held human authority, retains autonomous decisions and requires neutral rearm."
+    },
+    {
+      "case": "test_art_collaboration_authority",
+      "routes": [
+        "existing cumulative creative-authoring fixture when that compatibility is claimed"
+      ],
+      "acceptance": "Scoped read-only context cancellation has one terminal callback, preserves the native source and sends no model request."
+    }
+  ],
+  "already_selected_persistence_cases": [
+    "test_workbench_canvas author/reopen",
+    "test_workbench_generator_installed author/reopen"
+  ],
+  "execution": {
+    "local_godot_processes": 0,
+    "feature_imports": 0,
+    "donor_modifications": 0,
+    "external_coordination_messages": 0,
+    "combined_runtime_qualified": false
+  },
+  "disposition": "Draft/HOLD; source reconciliation guidance only. Existing programme qualification authority, source-matched runtimes and complete corpora remain applicable."
+}

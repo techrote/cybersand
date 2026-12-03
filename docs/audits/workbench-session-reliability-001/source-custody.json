@@ -40,5 +40,73 @@
     }
   ],
   "runtime_custody": "Every actual campaign must validate exact engine, native and Rapier binary hashes plus retained native source inputs; see source-specific session receipts.",
-  "physical_owner_acceptance": false
+  "physical_owner_acceptance": false,
+  "subsequent_publications": [
+    {
+      "local": "c3a32019d0336f3b991f9e4274e9b5bc72275466",
+      "remote": "a3f5a14c82ab134e7cfd3592a8d291948f6f6231",
+      "tree": "c5735e844ee5af0e7e033ecf48ea77e0a36efdf7"
+    },
+    {
+      "local": "5f0763f5567701d8355fd0ff23a9a07f3b72097f",
+      "remote": "71774257acc4932455c4a334e77a3d9b245e124a",
+      "tree": "316e69ba555631e5aedc662b341626a6366f5238"
+    },
+    {
+      "local": "02e3fa120e5eae6bbd148df319a68ac0ddfeb6a1",
+      "remote": "78dff543cace4f247b0697cf71351689d819ce47",
+      "tree": "f0f6e7accdc1ed0789fea5c5a127c93ab2f5e135"
+    },
+    {
+      "local": "0b68335b9aad6f75f01cfb8433852e71f03f5b58",
+      "remote": "836de1f213ec7931e0e7593d9fa7ff6d70866783",
+      "tree": "29f6b43d151e758895bec3e0024d334ad077d78c"
+    },
+    {
+      "local": "4efa1e5aee4270c3e4df0eb789eb7ec8dd3cae67",
+      "remote": "33f0ec00bb93ca5cdcf233e3665c242a0cfad34c",
+      "tree": "9e9a3757d746183bee6b9f624bd49538125d9966"
+    },
+    {
+      "local": "eccaf10b2833764701df34dc45b6e4a091424b36",
+      "remote": "e634b9898c854aae63b17a818ad830d685b0953c",
+      "tree": "bad2f0cb362ec5ae166390055f7758600ba55ff5"
+    },
+    {
+      "local": "2e0f9b1a10106d01da982d14050b98606133fdee",
+      "remote": "0b89b84b3e1793a03733953439440210a32f12fa",
+      "tree": "23429f05c61f2a1693019c8b2138382d9d77b85d"
+    },
+    {
+      "local": "7b7615b5c7c6e7b227518e63a44ecbe9ae00f322",
+      "remote": "abed743f898a41c9c7c912efae9bb38010bf3ffe",
+      "tree": "71684fa0a3513201604c2e358ae5b3798cdf1450"
+    },
+    {
+      "local": "a0ca083e1bbae8d329da326cb5f2fbf3e8c91379",
+      "remote": "70e91cd2182198f5c889fe9f1ae9bf69fbbb8f3f",
+      "tree": "7426ec359590afca22f7edc8c52a695501df1046"
+    },
+    {
+      "local": "58651fd0725320e39431c38ab850df463269b1df",
+      "remote": "2d7f25b0fcbde20714765e2fc472a838ff4a8af4",
+      "tree": "9ac0ad629e04a926bbe5e39e3f7ec02a57e047d0"
+    },
+    {
+      "local": "9b4067420c68d97f54b0b0774426160af838b351",
+      "remote": "4bf0350e270e8558b8d3c00d082a237d46343987",
+      "tree": "a572d4285fe9ae61aa9fab98d9fc4c4d906d2690"
+    },
+    {
+      "local": "4eef6a11e1820f5a39d86c9ced920a0acbf98228",
+      "remote": "6feec18f9ec9d7b5ab509e26ebf999b76e407c56",
+      "tree": "92215be26e6cae6e64d24ca8b3cdbcac54a9edc6"
+    },
+    {
+      "local": "ac75ffa769767f27ad4f49383a5b4de557edba93",
+      "remote": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+      "tree": "cc52bbe0d0ebbc628494ebeef68a20dbbdd5c402"
+    }
+  ],
+  "execution_identity_rule": "Local runs retain their actual local commit/tree and measured input hashes. Equal published trees are verified publication mappings, not replacement execution identities. Hosted runs use their actual public head."
 }

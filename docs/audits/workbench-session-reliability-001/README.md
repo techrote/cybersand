@@ -27,6 +27,12 @@ not investigate or claim correction of historical runtime faults.
 | Advanced controls | Existing FPS, physics, material publication and Pixel pacing values above 240 were clipped in the UI. Choose control ranges before assignment and restore the range with an advanced entry baseline. | Focused preference regression; cumulative final-source run pending |
 | Engine Lab request ownership | A stopped trace's old timeout could finish a newer trace early. One scene-owned Timer and request identity now bound completion to the current session; Cancel, Pause and replacement have explicit outcomes. | [B review](specialist-b-review.md), [B original comparisons](specialist-b-results.json) |
 | Session settings | Temporary FPS, physics and VSync overrides survived return to the launcher. Restore the observed entry settings on session exit; Hide retains the active session. | Same B fixtures, including an actual native Workbench return and reopening |
+| Refused instance choice | A busy Reset/Restore refused selection but left OptionButton displaying the unadmitted choice. Restore the visible admitted choice and permit retry after acknowledgement. | [A unchanged two-arm regression](instance-selection-follow-on.md), [C cumulative execution](C/instance-selection-linux-qualification.json) |
+| Action feedback | Periodic counters erased Save/refusal/restoration outcomes. Keep one latest action result beside live counters. | [Principal original comparison](feedback-local.json); same117 assertions, four original failures and zero corrected failures |
+
+The [application session assessment](application-session-review.md) maps these
+changes to the existing application owners and records the retained replacement,
+Save/Reopen, preview and cancellation contracts.
 
 ## Qualification custody
 

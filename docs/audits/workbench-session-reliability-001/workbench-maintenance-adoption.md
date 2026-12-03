@@ -4,7 +4,7 @@ status: Current
 document-kind: evidence
 scope: Read-only compatibility of session maintenance with the active ergonomics and cumulative Workbench candidates
 canonical-for: []
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-03
 ---
 
 # Workbench maintenance overlap and adoption
@@ -42,11 +42,40 @@ Persistent-area exit remains delegated to its own controller first.
 | Duplicate requests and retry | Coalesce an already admitted transition. On a supported scene-change error, release the pending latch, restore feature metadata and show a retry message. A consumed confirmation must require fresh admission on retry. |
 | Visible launcher action | Retain the donor Workspace menu action. Keep one `navigation_failed` connection to the Workbench's existing `refuse` display, without recreating the obsolete standalone Menu button. |
 | Water completion status | Retain this mission's final assignment after generic placement/paint messages. In that moved block use the donor `_select_camera_mode(2)` helper, preserving its admitted camera state. |
+| Instance selection refusal | Both frozen donors still discard `select_instance`'s return from the Instance callback. Add the small display-only rollback on `false`: select the item for the existing `selected_id()`. Keep the donor's successful-selection and Free/Follow camera behaviour. Do not bypass its busy check by calling the installation path to perform rollback. |
 | Session exit cleanup | Keep Engine Lab's mounted-session FPS/physics/VSync restoration and the layout's separate window-reflow release. Hiding either panel does not retire the Workbench. |
 
 These changes should be reconciled explicitly. Choosing either entire
 `feature_navigation.gd` version would discard an independent contract. Applying
 the old Water hunk unchanged would also bypass the donor's camera helper.
+
+## Follow-on source review
+
+The [follow-on register](session-follow-on-adoption.json) extends this review to
+principal source `35ace09ef0a37cd602c0fd17d56eab1f25b42ca3`, including the Instance
+callback, persistent Engine Lab action feedback and the 41-check native-session
+fixture. It re-reads the **original frozen #874 head** above; it does not refresh
+the branch-head claim or establish combined execution.
+
+The frozen #874 Engine Lab blob is still the accepted-main blob
+`2650b54f2d28a0606c92293cb588762cd1d74387`. The maintenance `_live_status` and
+`_status` labels therefore add no direct donor-file conflict. Keep them as
+separate Engine Lab responsibilities: periodic observations update `_live_status`,
+and the latest explicit action owns `_status`. A successful texture retry must
+replace its previous refusal while describing acceptance separately from the
+Requested/Active readback. These labels belong to the existing Engine Lab
+window, independently of SharedWorkbench's status and the Workspace confirmation.
+Preserve the donor layout and its own diagnostics; do not restore an older entire
+Engine Lab file while resolving SharedWorkbench conflicts.
+
+The new Instance regression can exercise real pending Reset/Restore and retry
+without changing the donor's exit policy. The 41-check native capture fixture,
+however, must exercise Stay/confirm at the combined branch's F2 boundary:
+**Stay must leave the current session and its settings alive**, and an admitted
+exit must cancel the active measurement and retire its Timer before reopening.
+The checked scene-change result must still be handled directly after the exact
+host/request permission is consumed. Adding this mission's deferred wrapper at
+that point would recreate the gap the donor explicitly closes.
 
 ## Preferences and qualification handover
 
@@ -76,3 +105,9 @@ removing their assertions or shortening watchdogs. Also repeat Water installatio
 help/camera checks, preference Save/Reopen, Engine Lab Hide and capture completion,
 and actual exit/reopen restoration on Linux and Windows. No combined execution,
 graphical acceptance or portable-package equivalence is claimed by this review.
+
+The focused session matrix does not replace the broader existing cancellation
+and generated-authoring fixtures listed in the
+[cross-programme admission handover](cross-programme-source-overlap.md#broader-cancellation-and-reopening-corpus).
+Keep their original phases, source/runtime bindings, watchdogs and assertions
+when claiming those application routes on the reconciled branch.

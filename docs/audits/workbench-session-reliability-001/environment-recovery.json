@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-03T01:03:47.610314+00:00",
+  "event": "Execution environment restarted; temporary root worktree, Git object database and /dev/shm evidence were cleared.",
+  "published_recovery_commit": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+  "published_recovery_tree": "cc52bbe0d0ebbc628494ebeef68a20dbbdd5c402",
+  "last_pre_restart_local_head_abbreviated": "7e592028b",
+  "new_local_source": "b97138d5a292e1f44529b1dc0ce080c2d2493d27",
+  "retained_archives": [
+    {
+      "file": "workbench-feedback-comparison-evidence.tar.gz",
+      "bytes": 572791,
+      "sha256": "3e209d7e0becbba0307a98d656d25cc8a68b767262ecb21bd4e8400dd740dd14"
+    },
+    {
+      "file": "workbench-feedback-retry-evidence.tar.gz",
+      "bytes": 572782,
+      "sha256": "bdc7cf6847966943ff8c02e08ca12939f7229feee5a7c6871753a94e50a080e8"
+    },
+    {
+      "file": "workbench-instance-selection-linux-4eef6a11e-evidence.tar.gz",
+      "bytes": 284560,
+      "sha256": "61b77e62c3c1d486fac4b6b81fc828adb18cdd3213439f07ca923bfd2967f9ff"
+    },
+    {
+      "file": "workbench-session-linux-fb25592ff-evidence.tar.gz",
+      "bytes": 301909,
+      "sha256": "d7c0383465f7a346cd4f03665cc99210fb843650fafd182e4943e24037066254"
+    }
+  ],
+  "production_and_preference_fixture_parity": [
+    {
+      "path": "godot/scripts/workbench_engine_lab.gd",
+      "recovered_sha256": "aad6b5ce3587889d154de4062d2bfc0a13ceb155dc862af32f627e7d8b75fcbc",
+      "matches_recorded_candidate_input": true
+    },
+    {
+      "path": "godot/tests/test_workbench_session_preferences.gd",
+      "recovered_sha256": "3b95a34b1f1f94ccb6cec865e88d6c5cee1acb61ece7428ce684e17ee8c9fee7",
+      "matches_recorded_candidate_input": true
+    }
+  ],
+  "native_fixture_sha256": "598961f12917651578fe31e41c55b2f6a2cc8a9e12a292e2339ba9733f386d3c",
+  "lost_originals": [
+    "Specialist A active-exit first failed, incomplete and final local raw process logs and input ledgers under /dev/shm; compact original receipts and source survive.",
+    "Specialist B original raw control/process-owner logs and local 8da import log under /dev/shm; compact receipts survive.",
+    "Principal final static-check raw logs under /dev/shm; earlier checked-in observations survive and checks will be rerun.",
+    "Original local commit objects after published a148; recovered file hashes and new commits do not recreate old commit identities."
+  ],
+  "historical_replay_rule": "Preserve actual observed outcomes and original identities. Loss of original logs limits independent replay; never replace them with invented logs or later executions. Hosted original artifacts are re-downloaded and authenticated separately.",
+  "qualification_rule": "All reconstructed cumulative source requires fresh execution at its actual new commit and input hashes. Earlier local runs are not relabelled as reconstructed-head qualification."
+}
