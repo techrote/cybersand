@@ -100,10 +100,19 @@ def verify_campaign(folder: Path, *, source_commit: str, source_tree: str,
         context_file = evidence_path(folder / location, "phase-context.json")
         require(sessions.digest(context_file) == context_binding.get("sha256"), "Phase context identity changed")
         fixture = "godot/tests/" + case["name"] + ".gd"
+        if document.get("graphical") is True and case["name"] == "test_workbench_engine_lab":
+            capture = identity.get("engine_lab_capture")
+            require(isinstance(capture, dict) and set(capture) == {"output_directory"}
+                    and isinstance(capture["output_directory"], str) and bool(capture["output_directory"]),
+                    "Missing graphical Engine Lab capture contract")
+        capture_environment = sessions.capture_environment(identity, case, phase, repeat)
+        require(not capture_environment or document.get("graphical") is True,
+                "Engine Lab capture requires a graphical campaign")
         expected_context = {"schema_version": 1, "campaign_id": campaign_id, "repeat": repeat,
                             "case": case["name"], "phase": phase["id"],
                             "profile_directory": f"repeat-{repeat:03d}/{case['name']}/profile",
-                            "phase_environment": phase["environment"], "source_commit": source_commit, "source_tree": source_tree,
+                            "phase_environment": {**phase["environment"], **capture_environment},
+                            "source_commit": source_commit, "source_tree": source_tree,
                             "fixture": {"path": fixture, "sha256": identity["tested_inputs"][fixture]},
                             "engine_sha256": identity["engine"]["sha256"], "manifest_sha256": identity["manifest_sha256"],
                             "run_id": identity["run_id"], "run_attempt": identity["run_attempt"], "process": process}
@@ -126,6 +135,16 @@ def verify_campaign(folder: Path, *, source_commit: str, source_tree: str,
         receipt = sessions.completion(text, case["marker"], expected_phase=phase.get("receipt_phase"), expected_source=source_commit)
         require(not graphical or receipt.get("display") != "headless", "Fixture reported headless display")
         require(receipt == row.get("completion"), "Stored completion differs from the original process output")
+        if capture_environment:
+            screenshots = row.get("screenshots", {})
+            required = set(sessions.ENGINE_LAB_SCREENSHOT_FILES if receipt.get("render_thread") == "separate"
+                           else sessions.ENGINE_LAB_SCREENSHOT_FILES[:1])
+            require(isinstance(screenshots, dict) and required <= screenshots.keys()
+                    and screenshots.keys() <= set(sessions.ENGINE_LAB_SCREENSHOT_FILES),
+                    "Missing or unexpected Engine Lab framebuffer evidence")
+            for name, expected_hash in screenshots.items():
+                require(sessions.digest(evidence_path(folder / location, name)) == expected_hash,
+                        "Engine Lab framebuffer evidence changed")
     summary = sessions.summarize(document)
     require(summary == document.get("summary") and summary["complete_and_passed"]
             and summary["natural_zero_exits"] == len(expected), "Contradictory session reduction or exit denominator")

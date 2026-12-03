@@ -146,6 +146,8 @@ def copy_evidence(source: Path, destination: Path, campaign: dict) -> None:
     names = {"session-results.json", "identity.json", "preflight/" + campaign["preflight"]["log"]}
     names.update(row["evidence_directory"] + "/" + row["process"]["log"] for row in campaign["results"])
     names.update(row["evidence_directory"] + "/" + row["phase_context"]["file"] for row in campaign["results"])
+    names.update(row["evidence_directory"] + "/" + name
+                 for row in campaign["results"] for name in row.get("screenshots", {}))
     for name in sorted(names):
         original = evidence_path(source, name)
         target = destination / name

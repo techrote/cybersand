@@ -82,6 +82,7 @@ class PackagingTests(unittest.TestCase):
             names = {"session-results.json": "{}", "identity.json": "{}", "preflight/import.log": "original import",
                      "repeat-001/test_case/exercise/test_case.log": "original output",
                      "repeat-001/test_case/exercise/phase-context.json": "{}",
+                     "repeat-001/test_case/exercise/engine-lab.png": "original captured framebuffer",
                      "repeat-001/test_case/profile/private.json": "saved project"}
             for name, value in names.items():
                 path = source / name
@@ -89,11 +90,13 @@ class PackagingTests(unittest.TestCase):
                 path.write_text(value)
             campaign = {"preflight": {"log": "import.log"}, "results": [{"evidence_directory": "repeat-001/test_case/exercise",
                                                                         "process": {"log": "test_case.log"},
-                                                                        "phase_context": {"file": "phase-context.json"}}]}
+                                                                        "phase_context": {"file": "phase-context.json"},
+                                                                        "screenshots": {"engine-lab.png": "verified before copy"}}]}
             subject.copy_evidence(source, destination, campaign)
             self.assertEqual((destination / "repeat-001/test_case/exercise/test_case.log").read_text(), "original output")
             self.assertFalse((destination / "repeat-001/test_case/profile").exists())
-            self.assertEqual(len(subject.snapshot(destination)), 5)
+            self.assertEqual((destination / "repeat-001/test_case/exercise/engine-lab.png").read_text(), "original captured framebuffer")
+            self.assertEqual(len(subject.snapshot(destination)), 6)
 
     def test_original_archive_can_be_verified_and_extracted_to_spaced_path(self):
         with tempfile.TemporaryDirectory() as temporary:

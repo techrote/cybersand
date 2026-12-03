@@ -3,6 +3,7 @@
 import copy
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -55,8 +56,9 @@ class CampaignTests(unittest.TestCase):
 
     def contexts(self):
         for row, phase in zip(self.document["results"], self.spec["phases"]):
-            profile = self.folder / "repeat-001/test_session/profile"
+            profile = self.folder / "repeat-001" / self.spec["name"] / "profile"
             env = subject.sessions.phase_environment(profile, phase, {"cases": [self.spec]}, SOURCE)
+            env.update(subject.sessions.capture_environment(self.identity, self.spec, phase, 1))
             context = subject.sessions.phase_context(self.identity, self.spec, phase, 1, profile, self.folder, env)
             context["process"] = row["process"]
             path = self.folder / row["evidence_directory"] / "phase-context.json"
@@ -68,13 +70,57 @@ class CampaignTests(unittest.TestCase):
             self.contexts()
         (self.folder / "session-results.json").write_text(json.dumps(self.document))
         (self.folder / "identity.json").write_text(json.dumps(self.identity))
-        registered = [subject.sessions.regressions.Case("test_session", (), 1200.0, 1)]
+        registered = [subject.sessions.regressions.Case(self.spec["name"], (), 1200.0, 1)]
         with mock.patch.object(subject.sessions, "load_manifest", return_value=self.manifest), \
                 mock.patch.object(subject.sessions.regressions, "discover_cases", return_value=registered):
-            return subject.verify_campaign(self.folder, source_commit=SOURCE, source_tree=TREE, platform="win32", **options)
+            return subject.verify_campaign(self.folder, source_commit=SOURCE, source_tree=TREE,
+                                          platform=self.identity["platform"], **options)
 
     def test_complete_original_logs_and_phase_pair_pass(self):
         self.assertEqual(self.verify(graphical=True)["summary"]["natural_zero_exits"], 2)
+
+    def test_graphical_capture_context_and_original_images_are_replayed(self):
+        name = "test_workbench_engine_lab"
+        self.spec["name"] = name
+        self.identity["platform"] = sys.platform
+        self.identity["engine_lab_capture"] = {"output_directory": str(self.folder.resolve())}
+        self.identity["tested_inputs"]["godot/tests/" + name + ".gd"] = self.identity["tested_inputs"].pop("godot/tests/test_session.gd")
+        (self.folder / "repeat-001/test_session").rename(self.folder / "repeat-001" / name)
+        for row in self.document["results"]:
+            row["case"] = row["process"]["name"] = name
+            row["evidence_directory"] = row["evidence_directory"].replace("test_session", name)
+            row["process"]["command"][-1] = "res://tests/" + name + ".gd"
+            path = self.folder / row["evidence_directory"] / "engine-lab.png"
+            path.write_bytes(b"synthetic framebuffer identity")
+            row["screenshots"] = {path.name: subject.sessions.digest(path)}
+        self.document["summary"] = subject.sessions.summarize(self.document)
+        self.assertEqual(self.verify(graphical=True)["summary"]["natural_zero_exits"], 2)
+        capture = self.identity["engine_lab_capture"]
+        for invalid in (None, {}):
+            self.identity["engine_lab_capture"] = invalid
+            with self.subTest(capture=invalid), self.assertRaisesRegex(ValueError, "capture contract"):
+                self.verify(graphical=True)
+        self.identity.pop("engine_lab_capture")
+        with self.assertRaisesRegex(ValueError, "capture contract"):
+            self.verify(graphical=True)
+        self.identity["engine_lab_capture"] = capture
+        self.contexts()
+        row = self.document["results"][0]
+        context_path = self.folder / row["evidence_directory"] / "phase-context.json"
+        context = json.loads(context_path.read_text())
+        context["phase_environment"][subject.sessions.ENGINE_LAB_SCREENSHOT_VARIABLE] = "/another-phase.png"
+        context_path.write_text(json.dumps(context))
+        row["phase_context"]["sha256"] = subject.sessions.digest(context_path)
+        with self.assertRaisesRegex(ValueError, "Phase context"):
+            self.verify(sync_contexts=False, graphical=True)
+        self.contexts()
+        image = self.folder / row["evidence_directory"] / "engine-lab.png"
+        image.write_bytes(b"changed framebuffer identity")
+        with self.assertRaisesRegex(ValueError, "framebuffer evidence changed"):
+            self.verify(graphical=True)
+        image.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing evidence file"):
+            self.verify(graphical=True)
 
     def test_missing_or_reordered_phases_fail(self):
         original = copy.deepcopy(self.document)

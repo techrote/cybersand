@@ -137,6 +137,42 @@ class ContextTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     sessions.phase_context(identity, spec, phase, 2, profile, output, environment)
 
+    def test_graphical_capture_is_unique_and_bound_to_phase_profile_and_source(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary).resolve()
+            identity, _, _, _, _ = self.prepare(output)
+            identity.update(platform=sessions.sys.platform, engine_lab_capture={"output_directory": str(output)})
+            spec = {"name": "test_workbench_engine_lab"}
+            phase = {"id": "exercise", "environment": {}}
+            identity["tested_inputs"] = {"godot/tests/test_workbench_engine_lab.gd": "fixture-hash"}
+            destinations = []
+            for repeat in (1, 2):
+                profile = output / f"repeat-{repeat:03d}" / spec["name"] / "profile"
+                with mock.patch.dict(sessions.os.environ, {sessions.ENGINE_LAB_SCREENSHOT_VARIABLE: "unrelated.png"}):
+                    environment = sessions.phase_environment(profile, phase, {"cases": [spec | {"phases": [phase]}]}, "source")
+                self.assertNotIn(sessions.ENGINE_LAB_SCREENSHOT_VARIABLE, environment)
+                environment.update(sessions.capture_environment(identity, spec, phase, repeat))
+                context = sessions.phase_context(identity, spec, phase, repeat, profile, output, environment)
+                destination = str(profile.parent / "exercise" / "engine-lab.png")
+                self.assertEqual(context["phase_environment"], {sessions.ENGINE_LAB_SCREENSHOT_VARIABLE: destination})
+                self.assertEqual(context["profile_directory"], f"repeat-{repeat:03d}/test_workbench_engine_lab/profile")
+                self.assertEqual(context["source_commit"], "source")
+                self.assertEqual(context["fixture"]["sha256"], "fixture-hash")
+                destinations.append(destination)
+                environment[sessions.ENGINE_LAB_SCREENSHOT_VARIABLE] = str(output / "other.png")
+                with self.assertRaisesRegex(ValueError, "Phase environment"):
+                    sessions.phase_context(identity, spec, phase, repeat, profile, output, environment)
+            self.assertNotEqual(*destinations)
+            self.assertEqual(sessions.capture_environment(identity, {"name": "test_other"}, phase, 1), {})
+            identity["engine_lab_capture"] = None
+            self.assertEqual(sessions.capture_environment(identity, spec, phase, 1), {})
+
+    def test_windows_capture_path_is_replayed_without_the_original_host(self):
+        identity = {"platform": "win32", "engine_lab_capture": {"output_directory": r"D:\a\evidence"}}
+        environment = sessions.capture_environment(identity, {"name": "test_workbench_engine_lab"}, {"id": "exercise"}, 3)
+        self.assertEqual(environment[sessions.ENGINE_LAB_SCREENSHOT_VARIABLE],
+                         r"D:\a\evidence\repeat-003\test_workbench_engine_lab\exercise\engine-lab.png")
+
 
 class ProcessTests(unittest.TestCase):
     def process_record(self, **changes):

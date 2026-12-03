@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import statistics
 import subprocess
@@ -30,6 +30,8 @@ import run_godot_regressions as regressions
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = Path(__file__).with_name("workbench_session_cases.json")
 PROFILE_VARIABLES = ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")
+ENGINE_LAB_SCREENSHOT_VARIABLE = "CYBERSAND_ENGINE_LAB_SCREENSHOT"
+ENGINE_LAB_SCREENSHOT_FILES = ("engine-lab.png", "engine-lab-root.png")
 SOURCE_SCOPES = (
     "godot", ":(exclude)godot/addons/cybersand_native/bin",
     ":(exclude)godot/addons/godot-rapier2d/bin", "examples/worldgen",
@@ -132,6 +134,7 @@ def completion(text: str, marker: str, *, expected_phase: str | None = None,
 
 def phase_environment(profile: Path, phase: dict, manifest: dict, source: str) -> dict[str, str]:
     environment = dict(os.environ)
+    environment.pop(ENGINE_LAB_SCREENSHOT_VARIABLE, None)
     for case in manifest["cases"]:
         for entry in case["phases"]:
             for name in entry["environment"]:
@@ -140,6 +143,19 @@ def phase_environment(profile: Path, phase: dict, manifest: dict, source: str) -
     environment.update(phase["environment"])
     environment["CYBERSAND_SOURCE_REVISION"] = source
     return environment
+
+
+def capture_environment(identity: dict, spec: dict, phase: dict, repeat: int) -> dict[str, str]:
+    """Address the existing graphical Engine Lab hook within its own phase."""
+    capture = identity.get("engine_lab_capture")
+    if not capture or spec["name"] != "test_workbench_engine_lab":
+        return {}
+    path_type = PureWindowsPath if identity["platform"] == "win32" else PurePosixPath
+    root = path_type(capture["output_directory"])
+    if not root.is_absolute() or ".." in root.parts:
+        raise ValueError("Engine Lab capture root must be an absolute evidence directory")
+    destination = root / f"repeat-{repeat:03d}" / spec["name"] / phase["id"] / ENGINE_LAB_SCREENSHOT_FILES[0]
+    return {ENGINE_LAB_SCREENSHOT_VARIABLE: str(destination)}
 
 
 def phase_context(identity: dict, spec: dict, phase: dict, repeat: int,
@@ -155,14 +171,19 @@ def phase_context(identity: dict, spec: dict, phase: dict, repeat: int,
         raise ValueError("Phase source environment differs from the campaign")
     if any(environment.get(name) != str(profile.resolve()) for name in PROFILE_VARIABLES):
         raise ValueError("Phase does not use its registered isolated profile")
-    if any(environment.get(name) != value for name, value in phase["environment"].items()):
+    registered_environment = {**phase["environment"], **capture_environment(identity, spec, phase, repeat)}
+    if any(environment.get(name) != value for name, value in registered_environment.items()):
         raise ValueError("Phase environment differs from its registered inputs")
+    if ENGINE_LAB_SCREENSHOT_VARIABLE in registered_environment:
+        destination = profile.parent / phase["id"] / ENGINE_LAB_SCREENSHOT_FILES[0]
+        if Path(registered_environment[ENGINE_LAB_SCREENSHOT_VARIABLE]).resolve() != destination.resolve():
+            raise ValueError("Engine Lab capture does not belong to its phase evidence directory")
     fixture = "godot/tests/" + spec["name"] + ".gd"
     return {
         "schema_version": 1, "campaign_id": identity["campaign_id"],
         "repeat": repeat, "case": spec["name"], "phase": phase["id"],
         "profile_directory": profile.resolve().relative_to(output.resolve()).as_posix(),
-        "phase_environment": {name: environment[name] for name in sorted(phase["environment"])},
+        "phase_environment": {name: environment[name] for name in sorted(registered_environment)},
         "source_commit": identity["source_commit"], "source_tree": identity["source_tree"],
         "fixture": {"path": fixture, "sha256": identity["tested_inputs"][fixture]},
         "engine_sha256": identity["engine"]["sha256"],
@@ -319,7 +340,15 @@ def execute_phase(godot: Path, spec: dict, phase: dict, case: regressions.Case,
         row["completion"] = completion((directory / record["log"]).read_text(
             encoding="utf-8", errors="replace"), spec["marker"],
             expected_phase=phase.get("receipt_phase"), expected_source=context["source_commit"])
-    except (ValueError, TypeError) as error:
+        if environment.get(ENGINE_LAB_SCREENSHOT_VARIABLE):
+            captures = {name: digest(directory / name) for name in ENGINE_LAB_SCREENSHOT_FILES
+                        if (directory / name).is_file()}
+            required = set(ENGINE_LAB_SCREENSHOT_FILES if row["completion"].get("render_thread") == "separate"
+                           else ENGINE_LAB_SCREENSHOT_FILES[:1])
+            if not required <= captures.keys():
+                raise ValueError("Graphical Engine Lab did not retain its requested framebuffer capture")
+            row["screenshots"] = captures
+    except (OSError, ValueError, TypeError) as error:
         row.update(status="failed", reason=str(error))
     return row
 
@@ -345,6 +374,7 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
         identity = identify(args.godot.resolve(), allow_worktree=args.allow_worktree,
                             native_provenance=args.native_provenance)
         identity["campaign_id"] = report["campaign_id"]
+        identity["engine_lab_capture"] = {"output_directory": str(output)} if args.graphical else None
         report["identity"] = identity
         write_json(output / "identity.json", identity)
         preflight = output / "preflight"
@@ -377,6 +407,7 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
                         continue
                     phase_directory = directory / phase["id"]
                     env = phase_environment(profile, phase, manifest, identity["source_commit"])
+                    env.update(capture_environment(identity, spec, phase, repeat))
                     context = phase_context(identity, spec, phase, repeat, profile, output, env)
                     row.update(execute_phase(args.godot.resolve(), spec, phase, cases[spec["name"]],
                                              phase_directory, env, context=context))
