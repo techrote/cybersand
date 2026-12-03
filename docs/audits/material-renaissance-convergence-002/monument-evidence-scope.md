@@ -46,8 +46,8 @@ runtime, or execution of the original simulation horizons.
 | Large forest | 812,661 botanical cells | Actual a569 AMD hosted cost campaign completes the original 8192×1024, 32,768-tick registered windows at workers 1, 2 and 4, with 812,661 cells and final content hash `417c0de03731a2d1` | This closes that completed workload scope, not the separate Megatransect recipe or the failed original early-cut rest precondition. The whole cost job remains failed. |
 
 The a569 native MSVC evidence is workflow run `46993855507`, attempt 1, job
-`143868154072`, artifact `15667053358` (archive SHA-256
-`9553252e8a4f24924472b634bc76fa4482e2626a80c38c7da6051ccf13a6a941`).
+`143868154072`, artifact `15667233057` (archive SHA-256
+`c23f6dc4fa18cc769d297fd8f7ce43190a9ea8be150dcd64d66a4d0debe2edd6`).
 The exact internal log hashes are:
 
 | Artifact member | SHA-256 |

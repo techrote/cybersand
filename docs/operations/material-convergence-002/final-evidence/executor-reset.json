@@ -1,0 +1,114 @@
+{
+  "schema": "cybersand.material-convergence.executor-reset.v1",
+  "observed_reset_utc": "2026-12-03T00:57:46Z",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "selected_native_commit": "e8d49d56440cbfc90f92df480559a403ac2ebcfd",
+  "published_primary_preserved": true,
+  "hosted_campaign_unaffected": 47004333542,
+  "temporary_filesystem_cleared": true,
+  "host_observations": {
+    "oom_kill_counter_before_reset_observations": [
+      41,
+      42
+    ],
+    "oom_kill_counter_after_reset": 45,
+    "post_reset_mem_available_kib": 9427540,
+    "post_reset_shmem_kib": 452,
+    "individual_sigkill_cause_proven": false
+  },
+  "retained_workspace_archives": [
+    {
+      "path": "83c-largest-15671128621.zip",
+      "bytes": 34252816,
+      "sha256": "78bb4137a8fd0acfbc8231b74e63f3ee44035864f5633c729cb2a45d70cb4123"
+    },
+    {
+      "path": "material-a569-exact-15668036239.zip",
+      "bytes": 102780785,
+      "sha256": "0f69d462b59f2af1a2afa3949613c5bc9fac7be3d8dbbc68aa508ad95f0cef8e"
+    },
+    {
+      "path": "material-a569-msvc-15667233057.zip",
+      "bytes": 27320074,
+      "sha256": "c23f6dc4fa18cc769d297fd8f7ce43190a9ea8be150dcd64d66a4d0debe2edd6"
+    },
+    {
+      "path": "original-largest-46967222608.zip",
+      "bytes": 31642693,
+      "sha256": "447641ed629b69df6468d36c247e08e2b4767e2a7b5e3c3e97959a2f5be11e78"
+    }
+  ],
+  "unavailable_raw_payloads": [
+    {
+      "scope": "new four-specimen woody renewal",
+      "reported_completed_processes": 8,
+      "reported_equal_full_file_pairs": 84,
+      "reported_equal_non_timing_censuses": 24,
+      "reported_final_cells": {
+        "oak": 18799,
+        "redwood": 58323,
+        "banyan": 36214,
+        "willow": 17950
+      },
+      "raw_payloads_published": false,
+      "reviewable_qualification": "incomplete pending renewal"
+    },
+    {
+      "scope": "six-level forest512 and18-process liquid context observations",
+      "reported_six_level_complete_windows": 12,
+      "reported_original_ticks_per_window": 32768,
+      "raw_payloads_published": false,
+      "reviewable_qualification": "incomplete pending renewal"
+    },
+    {
+      "scope": "local projected kernel full40-source/60-worker raw checkpoints",
+      "compact_summary_published": true,
+      "raw_payloads_published": false,
+      "reviewable_qualification": "fresh hosted final-source campaign required"
+    },
+    {
+      "scope": "new supplemental bundle of four campaigns/654 payloads",
+      "bytes": 10504296,
+      "sha256": "063e239289586f18bc216dbf9c3ed5ae6905862589d0b1b942c240a0ffeab43e",
+      "available": false,
+      "status": "checksum record without bytes is not retained evidence"
+    },
+    {
+      "scope": "final-source local process-residency renewal",
+      "reported_complete_sparse_processes": 4,
+      "reported_complete_sparse_world_lifetimes": 48,
+      "full_demand_complete": false,
+      "reported_failed_attempts": [
+        "compiler cc1plus SIGKILL",
+        "selected sparse SIGKILL after4 complete lifetimes",
+        "selected full-demand SIGKILL after3 complete lifetimes",
+        "eager full-demand SIGKILL before first complete lifetime"
+      ],
+      "raw_payloads_published": false,
+      "reviewable_qualification": "incomplete; no final-source full-demand residency claim"
+    },
+    {
+      "scope": "original Megatransect renewal",
+      "completion": false,
+      "native_returncode": -9,
+      "reported_last_complete_checkpoint": 4096,
+      "reported_wall_seconds": 167.279,
+      "raw_payloads_published": false,
+      "reviewable_qualification": "incomplete; original conditions must be renewed"
+    }
+  ],
+  "preserved_public_evidence": {
+    "selected_checkpoint": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "supplement_01_commit": "88e670fd92030578ad69ed80f678333217e2ec4e",
+    "supplement_01_raw_sha256": "8e60c9331e29a46bd8e6cba2f4ea185590d1558ee9d0b1b942c240a0ffeab43e",
+    "rejected_inline_alternative": "d08986dc1b8f24bc4dcd5ced4364f427ed246e76"
+  },
+  "recovery_policy": [
+    "Keep primary source frozen; remote history is unchanged.",
+    "Retain transcript-only observations explicitly without promoting unavailable raw evidence.",
+    "Renew required evidence from unchanged fixtures and authenticate current-source hosted artifacts.",
+    "Write new irreplaceable receipts to surviving workspace and publish bounded archives promptly."
+  ],
+  "physical_owner_acceptance": false
+}
