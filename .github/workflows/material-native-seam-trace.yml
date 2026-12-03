@@ -1,0 +1,47 @@
+name: Auxiliary material-native Wave and epoch trace comparison
+
+on:
+  push:
+    branches: [experiments/material-convergence-002-native-seam-traces]
+    paths:
+      - tools/material_convergence/native_seam_trace.py
+      - .github/workflows/material-native-seam-trace.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: material-native-seam-traces-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  trace-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the exact auxiliary observer
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            native
+            .github
+            tools/ci
+            tools/material_convergence
+      - name: Check accepted CI provider policy
+        run: python3 tools/ci/check_ci_provider_policy.py
+      - name: Compile pinned sources and compare the unchanged fixtures
+        timeout-minutes: 18
+        run: python3 tools/material_convergence/native_seam_trace.py
+      - name: Preserve all raw traces, builds, source inputs and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-native-seam-traces-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/material-native-seams/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
