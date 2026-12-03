@@ -1,0 +1,19 @@
+{
+  "control_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "error": "ValueError('Native process used another executable')",
+  "new_native_execution": false,
+  "observer_sha256": "ad2b0f39e8eddef8e7a642c112b38950347ffb78d9db72885a51484fea6dcd61",
+  "ordinary_material_tail_hold_unchanged": true,
+  "original_artifact": {
+    "bytes": 33029320,
+    "id": 15687761134,
+    "sha256": "73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991"
+  },
+  "original_job_id": 143965664130,
+  "original_run_attempt": 1,
+  "original_run_id": 47004333542,
+  "physical_owner_acceptance": false,
+  "schema": "cybersand.material-convergence.shipped-native-assurance.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "failed"
+}

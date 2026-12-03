@@ -1,0 +1,21 @@
+[
+  {
+    "id": 15687761134,
+    "name": "megaflora-performance-001-independent-windows-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+    "size_in_bytes": 33029320,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15687761134",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15687761134/zip",
+    "expired": false,
+    "created_at": "2026-12-03T04:57:39Z",
+    "expires_at": "2027-03-03T00:34:06Z",
+    "updated_at": "2026-12-03T04:57:39Z",
+    "digest": "sha256:73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991",
+    "workflow_run": {
+      "id": 47004333542,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+    }
+  }
+]
