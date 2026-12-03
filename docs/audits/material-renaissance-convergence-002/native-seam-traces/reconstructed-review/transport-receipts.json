@@ -1,0 +1,361 @@
+{
+  "source": "e771ca31946fbf76fceb02a90843223f9fa75c78",
+  "run": 47036439523,
+  "jobs": {
+    "jobs": [
+      {
+        "id": 144013698222,
+        "name": "export (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47036439523,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out exact read-only transport",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Verify accepted CI policy and syntax",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Emit exact authenticated evidence group",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Check out exact read-only transport",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      },
+      {
+        "id": 144013698307,
+        "name": "export (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47036439523,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out exact read-only transport",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Verify accepted CI policy and syntax",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Emit exact authenticated evidence group",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Check out exact read-only transport",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      },
+      {
+        "id": 144013698373,
+        "name": "export (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47036439523,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out exact read-only transport",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Verify accepted CI policy and syntax",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Emit exact authenticated evidence group",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Check out exact read-only transport",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      },
+      {
+        "id": 144013698435,
+        "name": "export (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47036439523,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out exact read-only transport",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Verify accepted CI policy and syntax",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Emit exact authenticated evidence group",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Check out exact read-only transport",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      },
+      {
+        "id": 144013698460,
+        "name": "export (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47036439523,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out exact read-only transport",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Verify accepted CI policy and syntax",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Emit exact authenticated evidence group",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Check out exact read-only transport",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "schema": "cybersand.material-native-seam.bounded-export.v1",
+      "status": "passed",
+      "group": 0,
+      "review_source": "e49ce51c4b9d9832c38f85677f91e5d8461f7bd6",
+      "review_run": 47036032864,
+      "review_job": 144012333225,
+      "review_artifact": {
+        "id": 15685523237,
+        "bytes": 19555992,
+        "sha256": "0f61e749ad5524d49d7c6366e84748d91d8ebd58ecb09a1a8779046396fc5d3b"
+      },
+      "original_artifact": {
+        "id": 15683693800,
+        "bytes": 9971663,
+        "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+      },
+      "export_source": "e771ca31946fbf76fceb02a90843223f9fa75c78",
+      "export_run": "47036439523",
+      "export_attempt": "1",
+      "native_execution_repeated": false,
+      "scope": "Transport only; original strict inventory failure and reconstructed replay pass remain separate."
+    },
+    {
+      "schema": "cybersand.material-native-seam.bounded-export.v1",
+      "status": "passed",
+      "group": 1,
+      "review_source": "e49ce51c4b9d9832c38f85677f91e5d8461f7bd6",
+      "review_run": 47036032864,
+      "review_job": 144012333225,
+      "review_artifact": {
+        "id": 15685523237,
+        "bytes": 19555992,
+        "sha256": "0f61e749ad5524d49d7c6366e84748d91d8ebd58ecb09a1a8779046396fc5d3b"
+      },
+      "original_artifact": {
+        "id": 15683693800,
+        "bytes": 9971663,
+        "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+      },
+      "export_source": "e771ca31946fbf76fceb02a90843223f9fa75c78",
+      "export_run": "47036439523",
+      "export_attempt": "1",
+      "native_execution_repeated": false,
+      "scope": "Transport only; original strict inventory failure and reconstructed replay pass remain separate."
+    },
+    {
+      "schema": "cybersand.material-native-seam.bounded-export.v1",
+      "status": "passed",
+      "group": 2,
+      "review_source": "e49ce51c4b9d9832c38f85677f91e5d8461f7bd6",
+      "review_run": 47036032864,
+      "review_job": 144012333225,
+      "review_artifact": {
+        "id": 15685523237,
+        "bytes": 19555992,
+        "sha256": "0f61e749ad5524d49d7c6366e84748d91d8ebd58ecb09a1a8779046396fc5d3b"
+      },
+      "original_artifact": {
+        "id": 15683693800,
+        "bytes": 9971663,
+        "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+      },
+      "export_source": "e771ca31946fbf76fceb02a90843223f9fa75c78",
+      "export_run": "47036439523",
+      "export_attempt": "1",
+      "native_execution_repeated": false,
+      "scope": "Transport only; original strict inventory failure and reconstructed replay pass remain separate."
+    },
+    {
+      "schema": "cybersand.material-native-seam.bounded-export.v1",
+      "status": "passed",
+      "group": 3,
+      "review_source": "e49ce51c4b9d9832c38f85677f91e5d8461f7bd6",
+      "review_run": 47036032864,
+      "review_job": 144012333225,
+      "review_artifact": {
+        "id": 15685523237,
+        "bytes": 19555992,
+        "sha256": "0f61e749ad5524d49d7c6366e84748d91d8ebd58ecb09a1a8779046396fc5d3b"
+      },
+      "original_artifact": {
+        "id": 15683693800,
+        "bytes": 9971663,
+        "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+      },
+      "export_source": "e771ca31946fbf76fceb02a90843223f9fa75c78",
+      "export_run": "47036439523",
+      "export_attempt": "1",
+      "native_execution_repeated": false,
+      "scope": "Transport only; original strict inventory failure and reconstructed replay pass remain separate."
+    },
+    {
+      "schema": "cybersand.material-native-seam.bounded-export.v1",
+      "status": "passed",
+      "group": 4,
+      "review_source": "e49ce51c4b9d9832c38f85677f91e5d8461f7bd6",
+      "review_run": 47036032864,
+      "review_job": 144012333225,
+      "review_artifact": {
+        "id": 15685523237,
+        "bytes": 19555992,
+        "sha256": "0f61e749ad5524d49d7c6366e84748d91d8ebd58ecb09a1a8779046396fc5d3b"
+      },
+      "original_artifact": {
+        "id": 15683693800,
+        "bytes": 9971663,
+        "sha256": "9103f7d4ab16436d6d2edce06c6d42d07df0fb8ab922fa2d9ab8e799020b22fa"
+      },
+      "export_source": "e771ca31946fbf76fceb02a90843223f9fa75c78",
+      "export_run": "47036439523",
+      "export_attempt": "1",
+      "native_execution_repeated": false,
+      "scope": "Transport only; original strict inventory failure and reconstructed replay pass remain separate."
+    }
+  ],
+  "initial_full_log_transport": {
+    "status": "unavailable",
+    "error": "Transport closed",
+    "job": 144012333225,
+    "native_failure": false
+  }
+}
