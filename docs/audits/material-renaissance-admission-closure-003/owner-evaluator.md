@@ -37,8 +37,12 @@ inputs passed independent byte verification. That producer review does not
 replace the pending Windows executions or the complete engineering package.
 
 See the [actual compact producer review](independent-delivery-review/final-581865/compact-producer/README.md)
-for original identities and precise scope. A fully qualified engineering
-evaluator remains the permitted fallback if the compact route is still pending.
+for original identities and precise scope. The separate
+[ordinary-resource audit](https://github.com/techrote/cybersand/blob/a9230434a23feecdb017edaef04a477569312771/docs/audits/material-renaissance-admission-closure-003/science/compact-scope/README.md)
+confirms the retained catalogue, species, landscapes and ordinary application
+resources in those actual compact bytes; it contains no application execution.
+A fully qualified engineering evaluator remains the permitted fallback if the
+compact route is still pending.
 
 ## Preserved predecessor package
 
@@ -140,6 +144,13 @@ DLL or a Godot executable copied elsewhere.
 | Compact ordinary evaluator | `CyberSand-Material-Renaissance-Windows.zip`; **Open Workbench.cmd** or **Verify and Open Workbench.cmd** | Ordinary Workbench, current-scene material editing, all 31 botanical species and 23 landscapes, retained assets and native/Rapier runtimes. Both launchers verify the sealed payload and open a private working copy. |
 | Complete engineering evaluator | `CyberSand-Megaflora-Performance-001-Windows.zip`; **Verify performance package.cmd**, then **Open Workbench.cmd** | Full application plus bundled Python, compiler, Git history, source authoring, native comparisons and diagnostic tools. This remains separately required engineering qualification. |
 
+These candidate packages retain inherited branch publication metadata only as a
+reference. Optional Water or recording diagnostic exports may consequently show
+`manifest-unavailable` when they look for the legacy publication manifest. That
+publication-identity route remains unqualified. Use the source and runtime hashes
+printed by the shipped package verifier when recording owner observations.
+Ordinary Water and Lava painting are described below.
+
 The complete package also supplies **Collect performance diagnostics.cmd**,
 **Compare native performance.cmd** and **Exercise mature forest.cmd**. Run them
 from the extracted package root; retain their result directories when reporting
@@ -193,10 +204,12 @@ inspecting a thin branch, root connection or crowded canopy.
 A few thousand ticks can show substantial young growth; large specimens may
 need tens of thousands of ticks before all funded growth rests. A screenshot
 at tick 4,096 or 8,192 is not a maturity certificate. The historical fixed-tick
-8,192 early-cut specimen fails its original rest precondition in both the
-unchanged control and candidate. The separately observed rested-cut specimen
-does not revise that original requirement. Active Water in wet landscapes can
-continue after nearby botanical tissue is dormant.
+8,192 early-cut specimen fails its original rest precondition in the registered
+M2 performance control (`867b31f`) and final candidate. The earlier M1 control
+(`19f98ff`) did satisfy that original premise. The separately observed rested-cut specimen
+does not revise that original requirement; the [scientific adjudication](early-cut-scientific-adjudication.md)
+preserves those source distinctions. Active Water in wet landscapes can continue
+after nearby botanical tissue is dormant.
 
 ## Ordinary materials, editing and structural damage
 

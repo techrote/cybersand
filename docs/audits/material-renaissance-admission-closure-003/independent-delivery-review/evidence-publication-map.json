@@ -418,6 +418,45 @@
       ],
       "local_commit_object_base64": "dHJlZSA5NWNjYzJjNDE4MTJiZjQ2OTFkZjRhM2MxYWFiYmEyNjZjNWYzNzY1CnBhcmVudCBlMzdlYzZlMjUyMTYwZGI5OTJiZTBjMWRlYzRhNGU3MTQ3NzdiMDFlCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NjYyNiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTY2MjYgKzAwMDAKClJldGFpbiBpbmRlcGVuZGVudCBmdWxsLXJlZ2lzdGVyIHJlcHJvZHVjdGlvbiBhbmQgaGlzdG9yaWNhbCBhcHBsaWNhdGlvbiBwZWVyIHJldmlldwo=",
       "message": "Retain independent full-register reproduction and historical application peer review\n"
+    },
+    {
+      "local_commit": "94004f5512c90db68340d761cd4e603aa5a43876",
+      "hosted_commit": "21d0ebedce408db936416093575f8bb3cb969fba",
+      "identical_tree": "4ff0e2f16a78fe3d6ee6e0a8ff7e776be8f26a52",
+      "local_parents": [
+        "16a03cc57f345163eb7ea05e1e0cf4a696804fd6"
+      ],
+      "hosted_parents": [
+        "9a05cbda8b69b3ab621f91cd80377cc586e9ac10"
+      ],
+      "local_commit_object_base64": "dHJlZSA0ZmYwZTJmMTZhNzhmZTNkNmVlNmUwYThmZjdlNzc2YmU4ZjI2YTUyCnBhcmVudCAxNmEwM2NjNTdmMzQ1MTYzZWI3ZWEwNWUxZTBjZjRhNjk2ODA0ZmQ2CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NjY2OCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTY2NjggKzAwMDAKCkJpbmQgaW5kZXBlbmRlbnQgYWRtaXNzaW9uIGFuZCBoaXN0b3JpY2FsIHBlZXIgcmV2aWV3cyB0byBleGFjdCBwdWJsaWNhdGlvbiB0cmVlcwo=",
+      "message": "Bind independent admission and historical peer reviews to exact publication trees\n"
+    },
+    {
+      "local_commit": "6b910b335f660c6e944ad73de23e2ed8ccd27c62",
+      "hosted_commit": "8815dae2eadfefa39e88ade062522b5881e5ad80",
+      "identical_tree": "f96245ff76500f3bc2b62c6ff49cc3b8fd291a9b",
+      "local_parents": [
+        "94004f5512c90db68340d761cd4e603aa5a43876"
+      ],
+      "hosted_parents": [
+        "21d0ebedce408db936416093575f8bb3cb969fba"
+      ],
+      "local_commit_object_base64": "dHJlZSBmOTYyNDVmZjc2NTAwZjNiYzJiNjJjNmZmNDljYzNiOGZkMjkxYTliCnBhcmVudCA5NDAwNGY1NTEyYzkwZGI2ODM0MGQ3NjFjZDRlNjAzYWE1YTQzODc2CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NzU0NyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTc1NDcgKzAwMDAKClJlY29yZCBpbmRlcGVuZGVudCBzb3VyY2UgYW5kIGRlbGl2ZXJ5IHJldmlldyBvZiBpbnRlcmltIGhhbmRvdmVyCg==",
+      "message": "Record independent source and delivery review of interim handover\n"
+    },
+    {
+      "local_commit": "130f7c8fd56005a310bcca89453e80188946c8e4",
+      "hosted_commit": "4f4fd6655130454e52af4d785fff9a0f92dcae22",
+      "identical_tree": "703fc619542c7a4116b76d7088b8e6f111e12903",
+      "local_parents": [
+        "6b910b335f660c6e944ad73de23e2ed8ccd27c62"
+      ],
+      "hosted_parents": [
+        "8815dae2eadfefa39e88ade062522b5881e5ad80"
+      ],
+      "local_commit_object_base64": "dHJlZSA3MDNmYzYxOTU0MmM3YTQxMTZiNzZkNzA4OGI4ZTZmMTExZTEyOTAzCnBhcmVudCA2YjkxMGIzMzVmNjYwYzZlOTQ0YWQ3M2RlMjNlMmVkOGNjZDI3YzYyCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5ODM4MyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTgzODMgKzAwMDAKCkNsYXJpZnkgb3duZXIgcGFja2FnZSBkaWFnbm9zdGljIGxpbWl0cyBhbmQgTTEgdmVyc3VzIE0yIGN1dCBzY29wZQo=",
+      "message": "Clarify owner package diagnostic limits and M1 versus M2 cut scope\n"
     }
   ],
   "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the fourteen preceding evidence commits, including earlier mapping checkpoints; its own later commit is intentionally outside its self-referential scope."
