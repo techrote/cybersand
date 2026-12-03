@@ -1,7 +1,7 @@
-name: Creative workflow 003 source and extracted Windows
+name: Independent Workbench creative production 002 pinned source
 on:
   push:
-    branches: ['integration/workbench-maintenance-creative-001']
+    branches: ['qualification/workbench-creative-production-002']
     paths:
       - 'godot/**'
       - 'tools/ci/run_creative_workflow_003.py'
@@ -16,10 +16,17 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  # A push may supersede only another push on this branch. Each explicitly
-  # requested manual qualification keeps an independent, non-cancelling group.
-  group: art-workflow-003-${{ github.event_name }}-${{ github.event_name == 'push' && github.ref || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  group: workbench-creative-production-002-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  # Dispatcher commit and source under test are deliberately distinct.
+  QUALIFIED_SOURCE: '7e9581411b35542f5e124fb74fb3cd19b7544cae'
+  QUALIFIED_TREE: '8eb78d52a7a563307c87d870b0deb87d0af6367b'
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
 
 jobs:
   linux-source:
@@ -31,6 +38,7 @@ jobs:
         run: git config --global core.autocrlf false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: ${{ env.QUALIFIED_SOURCE }}
           fetch-depth: 0
           persist-credentials: false
       - name: Resolve the selected application tree
@@ -38,8 +46,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$QUALIFIED_SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$QUALIFIED_TREE"
           echo "tree=$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+          mkdir -p evidence
+          python - <<'SOURCE_PROOF'
+          import json, os, subprocess
+          from pathlib import Path
+          value = {'scope':'pinned independent C source; dispatcher is not application',
+                   'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+                   'source_tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),
+                   'dispatcher_commit':os.environ['GITHUB_SHA'],
+                   'workflow_commit':os.environ.get('GITHUB_WORKFLOW_SHA'),
+                   'workflow_ref':os.environ.get('GITHUB_WORKFLOW_REF'),
+                   'repository':os.environ['GITHUB_REPOSITORY'],
+                   'run_id':os.environ['GITHUB_RUN_ID'], 'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],
+                   'job':os.environ['GITHUB_JOB']}
+          Path('evidence/dispatcher-source.json').write_text(json.dumps(value,indent=2)+'\n')
+          print('CREATIVE_PINNED_SOURCE '+json.dumps(value,sort_keys=True))
+          SOURCE_PROOF
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -51,6 +76,38 @@ jobs:
           git lfs pull --include='godot/addons/cybersand_native/bin/*,godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal*' --exclude=''
           mkdir -p evidence
           python -c "import sys,json; from pathlib import Path; sys.path.insert(0,'tools/ci'); from check_repository import verify_runtime; root=Path('.').resolve(); errors=[e for p in (root/'godot/addons/cybersand_native').glob('runtime-provenance*.json') for e in verify_runtime(root,json.loads(p.read_text()))]; report={'scope':'native source/runtime identity','errors':errors}; Path('evidence/source-runtime.json').write_text(json.dumps(report,indent=2)); print(report); sys.exit(bool(errors))"
+          python - <<'RUNTIME_PROOF'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          manifests = ['godot/addons/cybersand_native/runtime-provenance.json',
+                       'godot/addons/cybersand_native/runtime-provenance.linux.json',
+                       'godot/addons/godot-rapier2d/runtime-provenance.windows.json',
+                       'godot/addons/godot-rapier2d/runtime-provenance.linux.json']
+          rows = []
+          for name in manifests:
+              raw = Path(name).read_bytes()
+              manifest = json.loads(raw)
+              for rel, expected in manifest['source_inputs'].items():
+                  actual = hashlib.sha256(Path(rel).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+                  if actual != expected:
+                      raise SystemExit('Retained runtime input mismatch: ' + rel)
+              rel = manifest['artifact']
+              payload = Path(rel).read_bytes()
+              if len(payload) != manifest['size'] or hashlib.sha256(payload).hexdigest() != manifest['sha256']:
+                  raise SystemExit('Retained runtime bytes mismatch: ' + rel)
+              pointer = subprocess.check_output(['git', 'show', 'HEAD:' + rel])
+              expected_pointer = ('version https://git-lfs.github.com/spec/v1\n'
+                                  + 'oid sha256:' + manifest['sha256'] + '\n'
+                                  + 'size ' + str(manifest['size']) + '\n').encode('ascii')
+              if pointer != expected_pointer:
+                  raise SystemExit('Committed runtime pointer mismatch: ' + rel)
+              rows.append({'manifest':name, 'manifest_sha256':hashlib.sha256(raw).hexdigest(),
+                           'artifact':rel, 'sha256':manifest['sha256'], 'bytes':len(payload),
+                           'committed_pointer_sha256':hashlib.sha256(pointer).hexdigest(),
+                           'source_input_count':len(manifest['source_inputs'])})
+          Path('evidence/retained-runtime-custody.json').write_text(json.dumps(rows,indent=2)+'\n')
+          print('CREATIVE_RETAINED_RUNTIME '+json.dumps(rows,sort_keys=True))
+          RUNTIME_PROOF
           python tools/ci/check_ci_provider_policy.py
           python tools/ci/test_creative_workflow_003.py
       - name: Evaluate focused creative workflow retrieval routes
@@ -109,11 +166,12 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then
             extra=(--include-logs --frame-limit 8 --frame-file test_art_workflow_extension/05-art-menu-arcology-review.png --frame-file test_art_workflow_extension/06-art-menu-arcology-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_art_workflow_mode_comparison/art-mode-structured-verified.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png)
           fi
-          python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$GITHUB_SHA" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json
+          python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$QUALIFIED_SOURCE" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json
       - name: Checkout pristine packaging source
         if: runner.os == 'Windows'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: ${{ env.QUALIFIED_SOURCE }}
           fetch-depth: 0
           persist-credentials: false
           path: packaging-source
@@ -122,6 +180,8 @@ jobs:
         shell: pwsh
         working-directory: packaging-source
         run: |
+          if ((git rev-parse HEAD).Trim() -ne $env:QUALIFIED_SOURCE) { throw 'Packaging checkout source mismatch' }
+          if ((git rev-parse 'HEAD^{tree}').Trim() -ne $env:QUALIFIED_TREE) { throw 'Packaging checkout tree mismatch' }
           git lfs install --local
           git lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
           if ($LASTEXITCODE -ne 0) { throw 'Packaging runtime acquisition failed' }
@@ -148,21 +208,24 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Archive verification failed' }
           python -c "import hashlib,json; from pathlib import Path; p=Path('build/CyberSand-Creative-Workflow-003-Windows'); m=json.loads((p/'candidate-manifest.json').read_text()); z=p.with_suffix('.zip'); print('WORKFLOW_PORTABLE_PACKAGE ' + json.dumps({'source_commit':m['source_commit'],'source_tree':m['source_tree'],'archive_sha256':z.with_suffix('.zip.sha256').read_text().split()[0],'archive_bytes':z.stat().st_size,'manifest_sha256':hashlib.sha256((p/'candidate-manifest.json').read_bytes()).hexdigest(),'immutable_file_count':len(m['files_sha256'])},sort_keys=True))"
           if ($LASTEXITCODE -ne 0) { throw 'Portable identity recording failed' }
+          python -c "import hashlib,json,os; from pathlib import Path; p=Path('build/CyberSand-Creative-Workflow-003-Windows.zip'); v=json.loads((Path(os.environ['GITHUB_WORKSPACE'])/'evidence/dispatcher-source.json').read_text()); v.update({'schema':'workbench-creative-production-002-producer-v1','archive_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'archive_bytes':p.stat().st_size}); Path('build/producer-custody.json').write_text(json.dumps(v,indent=2)+'\n')"
+          if ($LASTEXITCODE -ne 0) { throw 'Producer custody recording failed' }
       - name: Upload Windows evaluator for independent extraction
         if: runner.os == 'Windows' && success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: creative-workflow-003-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: workbench-creative-production-002-windows-${{ env.QUALIFIED_SOURCE }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             packaging-source/build/CyberSand-Creative-Workflow-003-Windows.zip
             packaging-source/build/CyberSand-Creative-Workflow-003-Windows.zip.sha256
+            packaging-source/build/producer-custody.json
           if-no-files-found: error
           compression-level: 0
       - name: Retain original source evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: creative-workflow-003-${{ runner.os }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: workbench-creative-production-002-${{ runner.os }}-${{ env.QUALIFIED_SOURCE }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
           if-no-files-found: warn
 
@@ -178,6 +241,7 @@ jobs:
         run: git config --global core.autocrlf false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: ${{ env.QUALIFIED_SOURCE }}
           fetch-depth: 0
           persist-credentials: false
       - name: Resolve the selected application tree
@@ -185,8 +249,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$QUALIFIED_SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$QUALIFIED_TREE"
           echo "tree=$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+          mkdir -p evidence
+          python - <<'SOURCE_PROOF'
+          import json, os, subprocess
+          from pathlib import Path
+          value = {'scope':'pinned independent C source; dispatcher is not application',
+                   'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+                   'source_tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),
+                   'dispatcher_commit':os.environ['GITHUB_SHA'],
+                   'workflow_commit':os.environ.get('GITHUB_WORKFLOW_SHA'),
+                   'workflow_ref':os.environ.get('GITHUB_WORKFLOW_REF'),
+                   'repository':os.environ['GITHUB_REPOSITORY'],
+                   'run_id':os.environ['GITHUB_RUN_ID'], 'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],
+                   'job':os.environ['GITHUB_JOB']}
+          Path('evidence/dispatcher-source.json').write_text(json.dumps(value,indent=2)+'\n')
+          print('CREATIVE_PINNED_SOURCE '+json.dumps(value,sort_keys=True))
+          SOURCE_PROOF
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -198,6 +279,38 @@ jobs:
           git lfs pull --include='godot/addons/cybersand_native/bin/*,godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal*' --exclude=''
           mkdir -p evidence
           python -c "import sys,json; from pathlib import Path; sys.path.insert(0,'tools/ci'); from check_repository import verify_runtime; root=Path('.').resolve(); errors=[e for p in (root/'godot/addons/cybersand_native').glob('runtime-provenance*.json') for e in verify_runtime(root,json.loads(p.read_text()))]; report={'scope':'native source/runtime identity','errors':errors}; Path('evidence/source-runtime.json').write_text(json.dumps(report,indent=2)); print(report); sys.exit(bool(errors))"
+          python - <<'RUNTIME_PROOF'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          manifests = ['godot/addons/cybersand_native/runtime-provenance.json',
+                       'godot/addons/cybersand_native/runtime-provenance.linux.json',
+                       'godot/addons/godot-rapier2d/runtime-provenance.windows.json',
+                       'godot/addons/godot-rapier2d/runtime-provenance.linux.json']
+          rows = []
+          for name in manifests:
+              raw = Path(name).read_bytes()
+              manifest = json.loads(raw)
+              for rel, expected in manifest['source_inputs'].items():
+                  actual = hashlib.sha256(Path(rel).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+                  if actual != expected:
+                      raise SystemExit('Retained runtime input mismatch: ' + rel)
+              rel = manifest['artifact']
+              payload = Path(rel).read_bytes()
+              if len(payload) != manifest['size'] or hashlib.sha256(payload).hexdigest() != manifest['sha256']:
+                  raise SystemExit('Retained runtime bytes mismatch: ' + rel)
+              pointer = subprocess.check_output(['git', 'show', 'HEAD:' + rel])
+              expected_pointer = ('version https://git-lfs.github.com/spec/v1\n'
+                                  + 'oid sha256:' + manifest['sha256'] + '\n'
+                                  + 'size ' + str(manifest['size']) + '\n').encode('ascii')
+              if pointer != expected_pointer:
+                  raise SystemExit('Committed runtime pointer mismatch: ' + rel)
+              rows.append({'manifest':name, 'manifest_sha256':hashlib.sha256(raw).hexdigest(),
+                           'artifact':rel, 'sha256':manifest['sha256'], 'bytes':len(payload),
+                           'committed_pointer_sha256':hashlib.sha256(pointer).hexdigest(),
+                           'source_input_count':len(manifest['source_inputs'])})
+          Path('evidence/retained-runtime-custody.json').write_text(json.dumps(rows,indent=2)+'\n')
+          print('CREATIVE_RETAINED_RUNTIME '+json.dumps(rows,sort_keys=True))
+          RUNTIME_PROOF
           python tools/ci/check_ci_provider_policy.py
           python tools/ci/test_creative_workflow_003.py
       - name: Evaluate focused creative workflow retrieval routes
@@ -256,11 +369,12 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then
             extra=(--include-logs --frame-limit 8 --frame-file test_art_workflow_extension/05-art-menu-arcology-review.png --frame-file test_art_workflow_extension/06-art-menu-arcology-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_art_workflow_mode_comparison/art-mode-structured-verified.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png)
           fi
-          python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$GITHUB_SHA" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json
+          python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$QUALIFIED_SOURCE" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json
       - name: Checkout pristine packaging source
         if: runner.os == 'Windows'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: ${{ env.QUALIFIED_SOURCE }}
           fetch-depth: 0
           persist-credentials: false
           path: packaging-source
@@ -269,6 +383,8 @@ jobs:
         shell: pwsh
         working-directory: packaging-source
         run: |
+          if ((git rev-parse HEAD).Trim() -ne $env:QUALIFIED_SOURCE) { throw 'Packaging checkout source mismatch' }
+          if ((git rev-parse 'HEAD^{tree}').Trim() -ne $env:QUALIFIED_TREE) { throw 'Packaging checkout tree mismatch' }
           git lfs install --local
           git lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
           if ($LASTEXITCODE -ne 0) { throw 'Packaging runtime acquisition failed' }
@@ -295,28 +411,32 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Archive verification failed' }
           python -c "import hashlib,json; from pathlib import Path; p=Path('build/CyberSand-Creative-Workflow-003-Windows'); m=json.loads((p/'candidate-manifest.json').read_text()); z=p.with_suffix('.zip'); print('WORKFLOW_PORTABLE_PACKAGE ' + json.dumps({'source_commit':m['source_commit'],'source_tree':m['source_tree'],'archive_sha256':z.with_suffix('.zip.sha256').read_text().split()[0],'archive_bytes':z.stat().st_size,'manifest_sha256':hashlib.sha256((p/'candidate-manifest.json').read_bytes()).hexdigest(),'immutable_file_count':len(m['files_sha256'])},sort_keys=True))"
           if ($LASTEXITCODE -ne 0) { throw 'Portable identity recording failed' }
+          python -c "import hashlib,json,os; from pathlib import Path; p=Path('build/CyberSand-Creative-Workflow-003-Windows.zip'); v=json.loads((Path(os.environ['GITHUB_WORKSPACE'])/'evidence/dispatcher-source.json').read_text()); v.update({'schema':'workbench-creative-production-002-producer-v1','archive_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'archive_bytes':p.stat().st_size}); Path('build/producer-custody.json').write_text(json.dumps(v,indent=2)+'\n')"
+          if ($LASTEXITCODE -ne 0) { throw 'Producer custody recording failed' }
       - name: Upload Windows evaluator for independent extraction
         if: runner.os == 'Windows' && success()
         id: evaluator_artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: creative-workflow-003-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: workbench-creative-production-002-windows-${{ env.QUALIFIED_SOURCE }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             packaging-source/build/CyberSand-Creative-Workflow-003-Windows.zip
             packaging-source/build/CyberSand-Creative-Workflow-003-Windows.zip.sha256
+            packaging-source/build/producer-custody.json
           if-no-files-found: error
           compression-level: 0
       - name: Retain original source evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: creative-workflow-003-${{ runner.os }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: workbench-creative-production-002-${{ runner.os }}-${{ env.QUALIFIED_SOURCE }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
           if-no-files-found: warn
 
   extracted-windows:
     name: Independent extracted Windows execution
     needs: [linux-source, windows-source]
+    if: ${{ always() && needs.windows-source.result == 'success' }}
     runs-on: windows-2022
     timeout-minutes: 360
     steps:
@@ -337,7 +457,15 @@ jobs:
           $expected = ((Get-Content ($zip + '.sha256') -Raw) -split '\s+')[0]
           $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($actual -ne $expected) { throw 'Archive hash mismatch' }
-          Write-Output ('WORKFLOW_EXTRACTED_ARCHIVE ' + (@{sha256=$actual; bytes=(Get-Item $zip).Length; expected_source=$env:GITHUB_SHA} | ConvertTo-Json -Compress))
+          $producer = Get-Content 'downloaded/producer-custody.json' -Raw | ConvertFrom-Json
+          if ($producer.schema -ne 'workbench-creative-production-002-producer-v1' -or $producer.source_commit -ne $env:QUALIFIED_SOURCE -or $producer.source_tree -ne $env:QUALIFIED_TREE -or $producer.repository -ne $env:GITHUB_REPOSITORY -or $producer.run_id -ne $env:GITHUB_RUN_ID -or $producer.dispatcher_commit -ne $env:GITHUB_SHA -or $producer.job -ne 'windows-source') { throw 'Producer source or workflow custody mismatch' }
+          if ([int]$producer.run_attempt -lt 1 -or [int]$producer.run_attempt -gt [int]$env:GITHUB_RUN_ATTEMPT) { throw 'Producer attempt outside this run lineage' }
+          if ($producer.archive_sha256 -ne $actual -or [long]$producer.archive_bytes -ne (Get-Item $zip).Length) { throw 'Producer archive identity mismatch' }
+          $transfer = @{sha256=$actual; bytes=(Get-Item $zip).Length; expected_source=$env:QUALIFIED_SOURCE; expected_tree=$env:QUALIFIED_TREE; producer_artifact_id='${{ needs.windows-source.outputs.evaluator_artifact_id }}'; producer=$producer; consumer_run_attempt=$env:GITHUB_RUN_ATTEMPT; dispatcher_commit=$env:GITHUB_SHA}
+          Write-Output ('WORKFLOW_EXTRACTED_ARCHIVE ' + ($transfer | ConvertTo-Json -Compress))
+          $evidence = Join-Path $env:RUNNER_TEMP 'independent-evidence'
+          New-Item -ItemType Directory -Path $evidence | Out-Null
+          $transfer | ConvertTo-Json | Set-Content (Join-Path $evidence 'archive-transfer.json')
           $destination = Join-Path $env:RUNNER_TEMP 'Independent Workflow Installation'
           Expand-Archive $zip $destination
           'PACKAGE=' + (Join-Path $destination 'CyberSand-Creative-Workflow-003-Windows') | Out-File -Append $env:GITHUB_ENV
@@ -346,6 +474,8 @@ jobs:
         shell: pwsh
         run: |
           Set-Location $env:PACKAGE
+          $manifest = Get-Content 'candidate-manifest.json' -Raw | ConvertFrom-Json
+          if ($manifest.source_commit -ne $env:QUALIFIED_SOURCE -or $manifest.source_tree -ne $env:QUALIFIED_TREE -or $manifest.source_tree -ne '${{ needs.windows-source.outputs.application_tree }}') { throw 'Extracted source/tree mismatch before launcher execution' }
           python tools/package_creative_workflow_003.py verify --output .
           if ($LASTEXITCODE -ne 0) { throw 'Extracted inventory rejected' }
           python tools/package_creative_workflow_003.py smoke --output . --evidence "$env:EVIDENCE/launcher"
@@ -365,12 +495,12 @@ jobs:
         shell: pwsh
         run: |
           Set-Location $env:PACKAGE
-          python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/headless/summary.json" --summary "$env:EVIDENCE/displayed/summary.json" --source "$env:GITHUB_SHA" --tree "${{ needs.windows-source.outputs.application_tree }}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json --include-logs --frame-limit 8 --frame-file test_art_workflow_extension/05-art-menu-arcology-review.png --frame-file test_art_workflow_extension/06-art-menu-arcology-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_architecture_collaborative_ui/collaborative-module-semantics.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png
+          python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/headless/summary.json" --summary "$env:EVIDENCE/displayed/summary.json" --source "$env:QUALIFIED_SOURCE" --tree "${{ needs.windows-source.outputs.application_tree }}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json --include-logs --frame-limit 8 --frame-file test_art_workflow_extension/05-art-menu-arcology-review.png --frame-file test_art_workflow_extension/06-art-menu-arcology-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_architecture_collaborative_ui/collaborative-module-semantics.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png
           if ($LASTEXITCODE -ne 0) { throw 'Independent original evidence replay failed' }
       - name: Retain independent original receipts and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: creative-workflow-003-extracted-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: workbench-creative-production-002-extracted-${{ env.QUALIFIED_SOURCE }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/independent-evidence/
           if-no-files-found: warn
