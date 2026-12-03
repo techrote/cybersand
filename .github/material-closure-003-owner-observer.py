@@ -160,6 +160,23 @@ def one(directory, basename):
     return rows[0]
 
 
+def retain_native_bundle(zipped, manifest, evidence):
+    """Retain bounded raw members after the complete frozen verifier passes."""
+    retained = {}
+    for name in ("manifest.json", "control-megaflora-scale.exe", "candidate-megaflora-scale.exe"):
+        member = "native-comparison/" + name
+        target = evidence / member
+        target.parent.mkdir(parents=True, exist_ok=True)
+        info = zipped.getinfo(member)
+        with zipped.open(info) as original, target.open("xb") as output:
+            shutil.copyfileobj(original, output, 1024 * 1024)
+        digest = sha(target)
+        require(target.stat().st_size == info.file_size and manifest["files_sha256"].get(member) == digest,
+                "Retained raw native bundle member differs from the complete archive manifest: " + member)
+        retained[member] = {"bytes": info.file_size, "sha256": digest}
+    return retained
+
+
 def observe(args):
     root, evidence = args.root.resolve(), args.output.resolve()
     require(re.fullmatch(r"[0-9a-f]{40}", args.source_sha) and args.run_id > 0 and args.attempt > 0 and
@@ -260,6 +277,7 @@ def observe(args):
                 candidate_raw = zipped.read("qualification/candidate/" + pub.custody.MANIFEST)
                 candidate = json.loads(candidate_raw)
                 canonical = pub.verify_archive_source_inputs(zipped, manifest, candidate, pub.custody)
+                report["retained_raw_native_bundle"] = retain_native_bundle(zipped, manifest, evidence)
             relocated_path = one(temporary / "relocated", "relocated-package/package-execution.json")
             relocated = pub.verify_relocated(relocated_path.parent, archive, candidate,
                                               hashlib.sha256(candidate_raw).hexdigest())

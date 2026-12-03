@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import urllib.error
+import zipfile
 
 SPEC = importlib.util.spec_from_file_location("owner_byte_observer", Path(__file__).with_name("material-closure-003-owner-observer.py"))
 observer = importlib.util.module_from_spec(SPEC)
@@ -116,6 +117,32 @@ class Controls(unittest.TestCase):
             opener.return_value.open.return_value = io.BytesIO(payload)
             with self.assertRaises(ValueError):
                 observer.API("synthetic-control-token").download(value, Path(temporary) / "archive.zip")
+
+    def test_retained_native_members_keep_raw_binary_and_text_bytes(self):
+        members = {"native-comparison/manifest.json": b'{"synthetic":true}\r\n',
+            "native-comparison/control-megaflora-scale.exe": b"synthetic-control\x00\r\n\xff",
+            "native-comparison/candidate-megaflora-scale.exe": b"synthetic-candidate\x00\n\xff"}
+        payload = io.BytesIO()
+        with zipfile.ZipFile(payload, "w") as zipped:
+            for name, raw in members.items():
+                zipped.writestr(name, raw)
+        manifest = {"files_sha256": {name: hashlib.sha256(raw).hexdigest() for name, raw in members.items()}}
+        with tempfile.TemporaryDirectory() as temporary, zipfile.ZipFile(payload) as zipped:
+            root = Path(temporary)
+            result = observer.retain_native_bundle(zipped, manifest, root)
+            self.assertEqual(set(result), set(members))
+            for name, raw in members.items():
+                self.assertEqual((root / name).read_bytes(), raw)
+                self.assertEqual(result[name], {"bytes": len(raw), "sha256": manifest["files_sha256"][name]})
+
+    def test_retained_native_member_hash_mismatch_is_refused(self):
+        payload = io.BytesIO()
+        with zipfile.ZipFile(payload, "w") as zipped:
+            zipped.writestr("native-comparison/manifest.json", b"synthetic changed bytes\r\n")
+        manifest = {"files_sha256": {"native-comparison/manifest.json": "0" * 64}}
+        with tempfile.TemporaryDirectory() as temporary, zipfile.ZipFile(payload) as zipped:
+            with self.assertRaisesRegex(ValueError, "Retained raw native bundle member differs"):
+                observer.retain_native_bundle(zipped, manifest, Path(temporary))
 
 
 if __name__ == "__main__":
