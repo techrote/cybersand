@@ -2,7 +2,7 @@
 """Independently reread actual hosted artifacts without running or publishing them.
 
 The JSON spec supplies one exact source/run/attempt, a mode (inventory, runtime,
-or desktop), platform, and artifacts keyed by runtime/application/legacy. Each
+legacy, or desktop), platform, and artifacts keyed by runtime/application/legacy. Each
 artifact has an archive path and its original GitHub artifact metadata object.
 All original ZIP bytes are checked before extraction. The selected checkout's
 existing validators then reread the actual execution and framebuffer evidence.
@@ -204,14 +204,16 @@ def desktop(pub, candidate, candidate_directory, application, legacy):
 
 def review(root, spec, output):
     require(not output.exists(), "Choose a fresh independent review directory")
-    require(spec.get("mode") in ("inventory", "runtime", "desktop") and
+    require(spec.get("mode") in ("inventory", "runtime", "legacy", "desktop") and
             spec.get("platform") in ("linux", "windows") and
             re.fullmatch(r"[0-9a-f]{40}", spec.get("source_commit", "")) and
             type(spec.get("run_id")) is int and spec["run_id"] > 0 and
             type(spec.get("run_attempt")) is int and spec["run_attempt"] > 0,
             "Review spec needs an exact source, run, attempt, mode and platform")
     roles = set(spec.get("artifacts", {}))
-    require(roles == ({"runtime", "application", "legacy"} if spec["mode"] == "desktop" else {"runtime"}),
+    expected_roles = ({"runtime", "application", "legacy"} if spec["mode"] == "desktop" else
+                      {"runtime", "legacy"} if spec["mode"] == "legacy" else {"runtime"})
+    require(roles == expected_roles,
             "Review artifact roles are incomplete or unexpected")
     output.mkdir(parents=True)
     report = {"schema": "cybersand.material-closure.independent-delivery-byte-review.v1",
@@ -232,6 +234,17 @@ def review(root, spec, output):
                 before = pub.custody.source_identity(root)
                 require(before["source_commit"] == spec["source_commit"], "Review checkout is not the exact selected source")
                 candidate, candidate_directory, report["runtime"] = runtime(pub, extracted["runtime"], spec)
+                if spec["mode"] == "legacy":
+                    directory = unique(extracted["legacy"], "legacy-botanical/execution.json").parent
+                    engine_sha = read(directory / "execution.json")["godot_sha256"]
+                    legacy = pub.evaluator.legacy_app.verify_execution(directory, candidate, engine_sha)
+                    for stem, case, timeout in (("import", legacy["cases"][0], 900), ("app", legacy["cases"][1], 1800)):
+                        pub.verify_process(directory, stem, case, timeout)
+                    report["legacy"] = {"status": "passed", "godot_sha256": engine_sha,
+                        "receipt_sha256": sha(directory / "execution.json"),
+                        "exact_20_frame_registry": list(pub.evaluator.legacy_app.FRAMES),
+                        "landscapes": legacy["completion"]["workbench_frame_observations"],
+                        "scope": "All ten original graphical landscapes only; the thirteen later landscapes and other desktop populations remain separate."}
                 if spec["mode"] == "desktop":
                     report["desktop"] = desktop(pub, candidate, candidate_directory,
                                                 extracted["application"], extracted["legacy"])

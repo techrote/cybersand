@@ -29,8 +29,9 @@ pointing to a JSON object, and a fresh `--output` directory. A spec identifies
 `source_commit`, integer `run_id`, integer `run_attempt`, `platform`, and
 `artifacts`. Each artifact role has an `archive` path and the complete original
 GitHub `metadata` object. The runtime/desktop observer additionally takes a
-`mode` of `inventory`, `runtime`, or `desktop` in that object. Artifact roles are
-`runtime` alone, `runtime`/`application`/`legacy` for desktop, and
+`mode` of `inventory`, `runtime`, `legacy`, or `desktop` in that object. Artifact roles are
+`runtime` alone, `runtime`/`legacy` for the separate original-ten-landscape review,
+`runtime`/`application`/`legacy` for desktop, and
 `runtime`/`package`/`consumer` for compact review.
 
 Failures produce a failed review receipt before propagating. No source or
