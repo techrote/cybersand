@@ -6,16 +6,18 @@ The final-source archives for `58186571629d0eba0cd9616b14b04b60921c77a5`
 (tree `ded21457c3c6dbdee19a1c0c52032825272bafb5`) are built and hosted.
 Both final-source Linux and Windows desktop producer populations passed all 23
 landscapes, the 198-slot presentation and the original graphical contracts.
-At the 10:52 UTC observation on 3 December 2026, both full engineering archive
-consumers were still executing and both compact Windows consumers were pending.
+At the 12:04 UTC observation on 3 December 2026, the full engineering relocated
+consumer had passed and the independent consumer was still executing. The first
+compact Windows consumer was executing; its independent companion was pending.
 **These downloads are candidates awaiting their actual archive qualification.**
-Runtime LFS publication and physical owner acceptance remain separate and
-incomplete.
+Registered AMD tail and botanical acceptance requirements still hold principal
+production admission. Runtime LFS publication and physical owner acceptance
+remain separate and incomplete.
 
 | Actual final-source download | Outer artifact bytes | Inner application ZIP bytes | Qualification at this observation |
 |---|---:|---:|---|
-| [Compact ordinary evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15710202344) | 97,041,314 | 97,455,689 | Independently verified actual producer bytes; both Windows archive consumers pending |
-| [Complete engineering evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15709387705) | 2,187,677,370 | 2,196,721,808 | Producer passed; relocated and independently downloaded Windows consumers executing |
+| [Compact ordinary evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15710202344) | 97,041,314 | 97,455,689 | Actual producer bytes verified; relocated Windows consumer executing and independent companion pending |
+| [Complete engineering evaluator](https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15709387705) | 2,187,677,370 | 2,196,721,808 | Relocated consumer passed and original artifact reread; independent consumer executing |
 
 The compact inner ZIP SHA-256 is
 `b2ec84d1a7f03ed0aaa686514306a448473b43252e19cf46af81190e9d5dbc74`;
@@ -41,8 +43,11 @@ for original identities and precise scope. The separate
 [ordinary-resource audit](https://github.com/techrote/cybersand/blob/a9230434a23feecdb017edaef04a477569312771/docs/audits/material-renaissance-admission-closure-003/science/compact-scope/README.md)
 confirms the retained catalogue, species, landscapes and ordinary application
 resources in those actual compact bytes; it contains no application execution.
-A fully qualified engineering evaluator remains the permitted fallback if the
-compact route is still pending.
+The [actual relocated consumer review](independent-delivery-review/final-581865/full-relocated/README.md)
+records its original 40-frame, thirteen-landscape, shipped-launcher and bundled
+authoring execution. The second full consumer and complete archive byte observer
+remain required. A fully qualified engineering evaluator remains the permitted
+fallback if the compact route is still pending.
 
 ## Preserved predecessor package
 
