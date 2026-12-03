@@ -1,0 +1,27 @@
+{
+  "artifact": {
+    "id": 15682466234,
+    "name": "material-convergence-tail-causality-4b442c2cef94cd9b9cfb892ac838e5eaf7965203-47016308236-2-1",
+    "size_in_bytes": 4097190,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15682466234",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15682466234/zip",
+    "expired": false,
+    "created_at": "2026-12-03T03:22:20Z",
+    "expires_at": "2027-03-03T03:18:26Z",
+    "updated_at": "2026-12-03T03:22:20Z",
+    "digest": "sha256:049b78f5f89748d2f5248c638e89a5c4fcc14309ebeb0f181631d2e16f5de2b9",
+    "workflow_run": {
+      "id": 47016308236,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "experiments/material-convergence-002-tail-causality",
+      "head_sha": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203"
+    }
+  },
+  "run_id": 47016308236,
+  "run_attempt": 2,
+  "source": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+  "job_id": 143981004503,
+  "archive_sha256": "049b78f5f89748d2f5248c638e89a5c4fcc14309ebeb0f181631d2e16f5de2b9",
+  "scope": "Exact immutable auxiliary observer attempt; four pinned native sources. Download and replay perform no native benchmark execution."
+}
