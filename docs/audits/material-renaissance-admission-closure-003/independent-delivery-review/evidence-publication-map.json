@@ -158,7 +158,46 @@
       ],
       "message": "Retain separate final documentation receipt and original-log reread",
       "local_commit_object_base64": "dHJlZSBjMWJjOTMyMGM1NTBhZWM2YjY2NmRjMGI1M2RkZjJlZTZiMWM3OGQ4CnBhcmVudCA3YWUxOTQ5NWY0MDBkMjQyNDlkNmIyMzJiNjgxZjg0MDVmMjFkMzZiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MDc1MSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTA3NTEgKzAwMDAKClJldGFpbiBzZXBhcmF0ZSBmaW5hbCBkb2N1bWVudGF0aW9uIHJlY2VpcHQgYW5kIG9yaWdpbmFsLWxvZyByZXJlYWQK"
+    },
+    {
+      "local_commit": "c2574af10537f00797acf3f3113305d1efe4b7f4",
+      "hosted_commit": "4d8155c9dd1641f47e53943514279be96e62a7ed",
+      "identical_tree": "8003452701489d9036d7a20d2fedb38bf75df209",
+      "local_parents": [
+        "588eb9162fceac224bcf3119b56179ca08e73311"
+      ],
+      "hosted_parents": [
+        "229886597dd8edee386a34cee17d66024111e742"
+      ],
+      "message": "Extend exact-tree delivery evidence publication custody",
+      "local_commit_object_base64": "dHJlZSA4MDAzNDUyNzAxNDg5ZDkwMzZkN2EyMGQyZmVkYjM4YmY3NWRmMjA5CnBhcmVudCA1ODhlYjkxNjJmY2VhYzIyNGJjZjMxMTliNTYxNzljYTA4ZTczMzExCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MDk4NCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTA5ODQgKzAwMDAKCkV4dGVuZCBleGFjdC10cmVlIGRlbGl2ZXJ5IGV2aWRlbmNlIHB1YmxpY2F0aW9uIGN1c3RvZHkK"
+    },
+    {
+      "local_commit": "5a606dcdc45a8349b5b88b355e82f3bdd32b8f11",
+      "hosted_commit": "e496cfe85e0972df4e637f0101c3148c25cfba61",
+      "identical_tree": "2628e857a07170c0033315c85fa8090420725efa",
+      "local_parents": [
+        "c2574af10537f00797acf3f3113305d1efe4b7f4"
+      ],
+      "hosted_parents": [
+        "4d8155c9dd1641f47e53943514279be96e62a7ed"
+      ],
+      "message": "Retain independent ordinary-tail interpretation and mature-reader review",
+      "local_commit_object_base64": "dHJlZSAyNjI4ZTg1N2EwNzE3MGMwMDMzMzE1Yzg1ZmE4MDkwNDIwNzI1ZWZhCnBhcmVudCBjMjU3NGFmMTA1MzdmMDA3OTdhY2YzZjMxMTMzMDVkMWVmZTRiN2Y0CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MTA0OCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTEwNDggKzAwMDAKClJldGFpbiBpbmRlcGVuZGVudCBvcmRpbmFyeS10YWlsIGludGVycHJldGF0aW9uIGFuZCBtYXR1cmUtcmVhZGVyIHJldmlldwo="
+    },
+    {
+      "local_commit": "116176131e7a4966d474b52b4443f5fdfc481d3a",
+      "hosted_commit": "41cdd83f8acdd8365a104db82498be07900951cf",
+      "identical_tree": "700d75bf1a5a5076c266df8bf784bc563e8fcb8c",
+      "local_parents": [
+        "5a606dcdc45a8349b5b88b355e82f3bdd32b8f11"
+      ],
+      "hosted_parents": [
+        "e496cfe85e0972df4e637f0101c3148c25cfba61"
+      ],
+      "message": "Retain complete actual Linux desktop artifacts and frozen-source byte review",
+      "local_commit_object_base64": "dHJlZSA3MDBkNzViZjFhNWE1MDc2YzI2NmRmOGJmNzg0YmM1NjNlOGZjYjhjCnBhcmVudCA1YTYwNmRjZGM0NWE4MzQ5YjViODhiMzU1ZTgyZjNiZGQzMmI4ZjExCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5MTc4NiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTE3ODYgKzAwMDAKClJldGFpbiBjb21wbGV0ZSBhY3R1YWwgTGludXggZGVza3RvcCBhcnRpZmFjdHMgYW5kIGZyb3plbi1zb3VyY2UgYnl0ZSByZXZpZXcK"
     }
   ],
-  "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the eleven preceding evidence commits, including its earlier six-commit mapping checkpoint; its own later commit is intentionally outside its self-referential scope."
+  "receipt_scope": "Each receipt retains its actual selected implementation source, run and attempt. Local observer and hosted evidence-donor commits are not substitutes for the implementation source. This map covers the fourteen preceding evidence commits, including earlier mapping checkpoints; its own later commit is intentionally outside its self-referential scope."
 }
