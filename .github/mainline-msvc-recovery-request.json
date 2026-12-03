@@ -1,0 +1,8 @@
+{
+  "schema": "mainline-msvc-recovery-request/v1",
+  "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "original_run": 47003623589,
+  "original_job": 143903862727,
+  "scope": "capture isolated case153 and full x64 exits without source or stack adjustment",
+  "request": "diagnostic-001"
+}

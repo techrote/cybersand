@@ -1,0 +1,55 @@
+name: Mainline frozen MSVC x64 diagnostic recovery
+
+on:
+  push:
+    branches: [research/mainline-convergence-002-msvc-recovery-a]
+    paths:
+      - '.github/workflows/mainline-convergence-msvc-recovery.yml'
+      - 'tools/mainline_convergence/msvc_recovery.py'
+      - '.github/mainline-msvc-recovery-request.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mainline-msvc-diagnostic-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  reproduce:
+    if: github.repository == 'techrote/cybersand'
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - name: Check out the separate diagnostic driver
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: harness
+          persist-credentials: false
+      - name: Check out the unchanged qualified-source candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 20f7486413eae49c62dc81b59a6f006b1daac6d9
+          path: frozen-source
+          persist-credentials: false
+      - name: Capture signed process exits and complete native evidence
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
+          if not "%errorlevel%"=="0" exit /b %errorlevel%
+          python harness\tools\mainline_convergence\msvc_recovery.py --source frozen-source --evidence evidence
+          exit /b %errorlevel%
+      - name: Retain diagnostic receipt, raw process logs and exact executable
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mainline-msvc-diagnostic-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            frozen-source/build/tests.exe
+          if-no-files-found: error
+          retention-days: 90
