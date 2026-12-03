@@ -1,0 +1,100 @@
+name: Sequence 3 exact-source diagnostic spill replay
+
+on:
+  push:
+    branches: [qualification/mainline-convergence-002-sequence3-spill-replay]
+    paths: ['.github/workflows/mainline-sequence3-diagnostic-spill-replay.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CXX: g++-13
+  PYTHONUTF8: '1'
+
+jobs:
+  diagnostic-spill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      TSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: 6639cedf0ba6c357d871d0be56aaf5a8982a2f47, persist-credentials: false}
+      - name: Authenticate the replay source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+          test "$(git rev-parse 'HEAD^{tree}')" = "c06912202c8f03b495f446e6eec7f553a87fadd7"
+          git diff --exit-code HEAD --
+          mkdir -p build/mainline-diagnostic-spill
+          date --utc --iso-8601=ns | tee build/mainline-diagnostic-spill/start.txt
+          lscpu > build/mainline-diagnostic-spill/host.txt
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+      - name: Rebuild and execute the retained full-law TSan spill control
+        run: |
+          set -euo pipefail
+          mkdir -p build/mainline-diagnostic-spill
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx "$CXX" --mode tsan-verify --out build/mainline-diagnostic-spill/bin --targets test_wave_spill > build/mainline-diagnostic-spill/build.log 2>&1
+          python3 tools/simulation_qualification/run_suite.py build/mainline-diagnostic-spill/bin --only test_wave_spill --out build/mainline-diagnostic-spill/results
+      - name: Compare complete build identity with the retained failed execution
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          date --utc --iso-8601=ns | tee build/mainline-diagnostic-spill/end.txt
+          git diff --exit-code HEAD --
+          python3 - <<'PY'
+          import hashlib, io, json, os, sys, zipfile
+          from pathlib import Path
+          sys.path.insert(0, "tools/ci")
+          from performance_history import GitHub
+          repo = "techrote/cybersand"
+          artifact = 15682134067
+          client = GitHub(os.environ["GITHUB_TOKEN"])
+          metadata = client.json(f"/repos/{repo}/actions/artifacts/{artifact}")
+          expected = "947418bf9dcac1f67b91706ed62b4384506239ce58de89038e92d1b13fb6f521"
+          assert metadata["id"] == artifact and metadata["workflow_run"]["id"] == 47027779666
+          assert metadata["workflow_run"]["head_sha"] == "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+          assert metadata["name"] == "mainline-diagnostic-spill-47027779666-1"
+          assert not metadata["expired"] and metadata["digest"] == "sha256:" + expected
+          data = client.request(f"/repos/{repo}/actions/artifacts/{artifact}/zip", limit=1048576)
+          assert len(data) == 7373 == metadata["size_in_bytes"] and hashlib.sha256(data).hexdigest() == expected
+          with zipfile.ZipFile(io.BytesIO(data)) as archive:
+              names = [n for n in archive.namelist() if n.endswith("bin/build.json")]
+              assert len(names) == 1
+              original = json.loads(archive.read(names[0]))
+          root = Path("build/mainline-diagnostic-spill")
+          current = json.loads((root / "bin/build.json").read_bytes())
+          fields = sorted(set(original) | set(current))
+          differences = [key for key in fields if original.get(key) != current.get(key)]
+          receipt = {"original_run": 47027779666, "original_job": 143985223075, "original_artifact": artifact,
+                     "original_archive_sha256": expected, "source": current["source_commit"],
+                     "build_fields": fields, "source_inputs": len(current["source_inputs"]),
+                     "original_executables": original["executables"], "replay_executables": current["executables"],
+                     "different_fields": differences}
+          (root / "comparison.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, sort_keys=True))
+          assert current["source_commit"] == current["harness_commit"] == "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+          assert current["source_worktree_status"] == "" and current["status"] == "passed"
+          assert not differences, "replay build differs from original"
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-diagnostic-spill-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/mainline-diagnostic-spill/start.txt
+            build/mainline-diagnostic-spill/end.txt
+            build/mainline-diagnostic-spill/host.txt
+            build/mainline-diagnostic-spill/comparison.json
+            build/mainline-diagnostic-spill/build.log
+            build/mainline-diagnostic-spill/bin/build.json
+            build/mainline-diagnostic-spill/results/
+          if-no-files-found: error
+          retention-days: 90
