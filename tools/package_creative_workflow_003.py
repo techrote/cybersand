@@ -35,9 +35,9 @@ EXTRA = (
 )
 
 
-def verify(package: Path) -> dict:
+def verify(package: Path, *, expected_programme: str = PROGRAMME) -> dict:
     identity = json.loads((package / retained.MANIFEST).read_text(encoding="utf-8"))
-    if identity.get("programme") != PROGRAMME:
+    if identity.get("programme") != expected_programme:
         raise ValueError("Unexpected evaluator programme")
     if not all("qualification/" + mode + ".json" in identity.get("files_sha256", {})
                for mode in ("headless", "displayed")):

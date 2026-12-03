@@ -74,6 +74,10 @@ def git(*args: str) -> str:
 
 
 def package_identity(package: Path) -> dict:
+    manifest = json.loads((package / "candidate-manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("programme") == "WORKBENCH-PRODUCTION-COMPLETION-002":
+        from package_workbench_production_002 import verify
+        return verify(package)
     from package_creative_workflow_003 import verify
     return verify(package)
 

@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Receipt/package and launcher-harness tests; no native execution claims."""
+from __future__ import annotations
+
+import argparse
+import ast
+from copy import deepcopy
+import hashlib
+import inspect
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import package_workbench_production_002 as package
+import test_creative_workflow_003 as original
+
+SOURCE, TREE = original.SOURCE, original.TREE
+
+
+def persistence(runtime):
+    value = {"source_commit": SOURCE, "source_tree": TREE, "host": "win32",
+             "status": "passed", "completed": True, "errors": [], "import": {"exit_code": 0},
+             "engine": {"version": runtime["version"], "console_sha256": runtime["engine_sha256"],
+                        "runtime_sha256": "a" * 64},
+             "runtime": {"native_sha256": runtime["payloads"][package.NATIVE],
+                         "rapier_sha256": runtime["payloads"][package.RAPIER]},
+             "cases": [{"name": name, "status": "passed", "returncode": 0,
+                        "natural_completion": True, "skip_messages": [], "diagnostic_error": None}
+                       for name in package.PERSISTENCE_CASES]}
+    for name, schema, count in (("authored", "workbench-save-qualification-v1", 10),
+                                ("profiles", "profile-save-qualification-v1", 12)):
+        value[name] = {"schema": schema, "source_head": SOURCE, "platform": "win32",
+                       "status": "passed", "completed": True, "cases": [{} for _ in range(count)],
+                       "engine_version": runtime["version"], "engine_sha256": runtime["engine_sha256"],
+                       "input_sha256": {"fixture.txt": "f" * 64}}
+    value["authored"]["native_sha256"] = runtime["payloads"][package.NATIVE]
+    return value
+
+
+def ergonomics(runtime, gui_sha="a" * 64):
+    return {"schema": "wb-maintenance-ergonomics-graphical-qualification-v1",
+            "mission": "WORKBENCH-MAINTENANCE-CONVERGENCE-001-B", "source_commit": SOURCE,
+            "source_tree": TREE, "platform": "windows", "passed": True,
+            "engine": {"version": runtime["version"], "sha256": gui_sha},
+            "population": list(package.ERGONOMICS_CASES),
+            "cases": [{"name": name, "passed": True, "process": {"exit_code": 0, "timed_out": False}}
+                      for name in package.ERGONOMICS_CASES],
+            "runtime": {name: {"artifact": artifact, "sha256": runtime["payloads"][artifact]}
+                        for name, artifact in zip(package.RUNTIME_MANIFESTS, (package.NATIVE, package.RAPIER))}}
+
+
+def write_fixture(root):
+    """Deliberately synthetic bytes; these files cannot launch a real Workbench."""
+    identity = original.write_package(root)
+    proofs = {name: package.read_json(root / "qualification" / (name + ".json"))
+              for name in ("headless", "displayed")}
+    pointers = {}
+    for artifact in (package.NATIVE, package.RAPIER):
+        target = root / artifact
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(("Synthetic non-executable fixture: " + artifact).encode())
+        digest = package.retained.sha(target)
+        for proof in proofs.values():
+            proof["runtime"]["payloads"][artifact] = digest
+        raw = f"version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {target.stat().st_size}\n"
+        pointers[artifact] = {"pointer_utf8": raw, "pointer_sha256": hashlib.sha256(raw.encode()).hexdigest(),
+                              "oid_sha256": digest, "size": target.stat().st_size}
+    headless = json.dumps(proofs["headless"]).encode()
+    proofs["displayed"]["prerequisites"][0]["summary_sha256"] = hashlib.sha256(headless).hexdigest()
+    (root / "qualification/headless.json").write_bytes(headless)
+    (root / "qualification/displayed.json").write_text(json.dumps(proofs["displayed"]))
+    runtime = proofs["headless"]["runtime"]
+    (root / "qualification/persistence.json").write_text(json.dumps(persistence(runtime)))
+    gui = root / "Godot_v4.7-stable_win64.exe"
+    gui.write_bytes(b"Synthetic non-executable GUI fixture")
+    (root / "qualification/ergonomics.json").write_text(json.dumps(ergonomics(runtime, package.retained.sha(gui))))
+    tool_files = ["tools/wb_production/package_identity.py"]
+    files = set(package.EXTRA) | set(package.RUNTIME_MANIFESTS) | set(tool_files)
+    for relative in files:
+        target = root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps({"source_inputs": {}}) if relative in package.RUNTIME_MANIFESTS else "Synthetic source fixture\n")
+    (root / "Open Workbench.cmd").write_text('@echo off\nset "WB_WORKBENCH_EVALUATOR=1"\n')
+    identity.update(programme=package.PROGRAMME, workbench_package_schema=package.SCHEMA,
+                    committed_runtime_pointers=pointers, qualification_tool_files=tool_files,
+                    source_files_sha256={name: package.retained.sha(root / name) for name in files})
+    identity["files_sha256"] = {p.relative_to(root).as_posix(): package.retained.sha(p)
+        for p in root.rglob("*") if p.is_file() and p.name != "candidate-manifest.json"}
+    (root / "candidate-manifest.json").write_text(json.dumps(identity))
+    return identity
+
+
+class ProofTests(unittest.TestCase):
+    def test_windows_console_wrapper_is_compared_to_console_identity(self):
+        runtime = original.proof()["runtime"]
+        value = persistence(runtime)
+        self.assertNotEqual(value["engine"]["runtime_sha256"], runtime["engine_sha256"])
+        self.assertIs(package.validate_persistence(value, SOURCE, TREE, runtime), value)
+        value["engine"]["console_sha256"] = "f" * 64
+        with self.assertRaises(ValueError): package.validate_persistence(value, SOURCE, TREE, runtime)
+
+    def test_foreign_incomplete_or_failed_receipts_refuse(self):
+        runtime = original.proof()["runtime"]
+        gui_sha = "a" * 64
+        for builder, validator in ((persistence, package.validate_persistence),
+                (ergonomics, lambda value, commit, tree, run: package.validate_ergonomics(value, commit, tree, run, gui_sha))):
+            value = builder(runtime)
+            validator(value, SOURCE, TREE, runtime)
+            for key in ("source_commit", "source_tree"):
+                wrong = deepcopy(value); wrong[key] = "f" * 40
+                with self.assertRaises(ValueError): validator(wrong, SOURCE, TREE, runtime)
+            wrong = deepcopy(value); wrong["cases"] = wrong["cases"][:-1]
+            with self.assertRaises(ValueError): validator(wrong, SOURCE, TREE, runtime)
+            wrong = deepcopy(value); wrong["cases"] = list(reversed(wrong["cases"]))
+            with self.assertRaises(ValueError): validator(wrong, SOURCE, TREE, runtime)
+        wrong = persistence(runtime); wrong["cases"][0]["natural_completion"] = False
+        with self.assertRaises(ValueError): package.validate_persistence(wrong, SOURCE, TREE, runtime)
+        wrong = persistence(runtime); wrong["authored"]["completed"] = False
+        with self.assertRaises(ValueError): package.validate_persistence(wrong, SOURCE, TREE, runtime)
+        wrong = ergonomics(runtime); wrong["cases"][0]["process"]["timed_out"] = True
+        with self.assertRaises(ValueError): package.validate_ergonomics(wrong, SOURCE, TREE, runtime, gui_sha)
+
+    def test_changed_original_log_refuses(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); log = root / "original.log"; log.write_text("original\n")
+            value = {"before": {"log": log.name, "log_sha256": package.retained.sha(log)}}
+            self.assertEqual(package.check_original_logs(value, root), 1)
+            log.write_text("changed\n")
+            with self.assertRaises(ValueError): package.check_original_logs(value, root)
+
+
+class PackageTests(unittest.TestCase):
+    def test_explicit_workbench_dispatch_preserves_creative_default(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); write_fixture(root)
+            self.assertEqual(package.verify(root)["programme"], package.PROGRAMME)
+            self.assertEqual(original.runner.package_identity(root)["programme"], package.PROGRAMME)
+            with self.assertRaises(ValueError): package.creative.verify(root)
+
+    def test_other_source_proof_and_missing_pointer_refuse(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); identity = write_fixture(root)
+            proof_path = root / "qualification/persistence.json"
+            proof = package.read_json(proof_path); proof["source_commit"] = "f" * 40
+            proof_path.write_text(json.dumps(proof))
+            identity["files_sha256"]["qualification/persistence.json"] = package.retained.sha(proof_path)
+            (root / "candidate-manifest.json").write_text(json.dumps(identity))
+            with self.assertRaises(ValueError): package.verify(root)
+            identity = write_fixture(root)
+            del identity["committed_runtime_pointers"][package.RAPIER]
+            (root / "candidate-manifest.json").write_text(json.dumps(identity))
+            with self.assertRaises(ValueError): package.verify(root)
+
+    def test_archive_omits_generated_profile_and_diagnostics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "Portable Workbench"; root.mkdir(); identity = write_fixture(root)
+            (root / "profile").mkdir(); (root / "profile/private.txt").write_text("not payload")
+            (root / "diagnostics").mkdir(); (root / "diagnostics/session.log").write_text("not payload")
+            archive = package.archive(root)
+            import zipfile
+            with zipfile.ZipFile(archive) as bundle:
+                expected = {root.name + "/" + relative for relative in [*identity["files_sha256"], "candidate-manifest.json"]}
+                self.assertEqual(set(bundle.namelist()), expected)
+
+    def test_verifier_imports_from_installation_and_unrelated_cwd(self):
+        declaration = next(node for node in ast.walk(ast.parse(inspect.getsource(package.retained.build)))
+                           if isinstance(node, ast.Assign)
+                           and any(isinstance(target, ast.Name) and target.id == "inputs" for target in node.targets))
+        exported = [getattr(package.retained, item.id) if isinstance(item, ast.Name)
+                    else ast.literal_eval(item) for item in declaration.value.elts]
+        exported += [*package.creative.EXTRA, "tools/package_workbench_production_002.py"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "Standalone evaluator tools"; root.mkdir()
+            caller = Path(directory) / "Unrelated launch directory"; caller.mkdir()
+            for relative in exported:
+                if not relative.startswith("tools/"): continue
+                target = root / relative; target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / relative, target)
+            command = [sys.executable, "-E", "-s", str(root / "tools/package_workbench_production_002.py"), "--help"]
+            completed = subprocess.run(command, cwd=caller, capture_output=True, text=True, timeout=30)
+            self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+            self.assertIn("--persistence", completed.stdout)
+            (root / "tools/ci/native_candidate_identity.py").unlink()
+            missing = subprocess.run(command, cwd=caller, capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(missing.returncode, 0)
+
+
+class LauncherHarnessTests(unittest.TestCase):
+    def test_real_caller_directory_is_separate_and_recorded(self):
+        """Harness unit test; hosted Windows later executes the real CMD."""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "Package with spaces"; root.mkdir()
+            (root / "diagnostics").mkdir()
+            evidence = Path(directory) / "Evidence"
+            identity = {"source_commit": SOURCE, "files_sha256": {}}
+            observed = {}
+            class CompletedLauncher:
+                pid = 123
+                def wait(self, timeout): return 0
+            def start(argv, *, cwd, env, stdout, stderr):
+                caller = Path(cwd).resolve()
+                self.assertTrue(caller.is_dir())
+                self.assertFalse(caller.is_relative_to(root.resolve()))
+                self.assertIn(" ", str(caller))
+                self.assertEqual(argv, ["cmd.exe", "/d", "/c", str(root / "Open Workbench.cmd")])
+                observed["cwd"] = str(caller)
+                (root / "diagnostics/art-responsiveness.json").write_text(json.dumps({
+                    "source_commit": SOURCE, "display": "Windows", "teardown_completed": True,
+                    "events": [{"event": "workbench_ready"}]}))
+                return CompletedLauncher()
+            args = argparse.Namespace(output=root, evidence=evidence)
+            with patch.object(package.retained, "verify", return_value=identity), \
+                 patch.object(package.retained, "import_descriptor_snapshot", return_value={}), \
+                 patch.object(package.retained.subprocess, "Popen", side_effect=start):
+                package.retained.smoke(args)
+            result = package.read_json(evidence / "installed-execution.json")
+            self.assertEqual(result["exit_code"], 0)
+            self.assertTrue(result["launcher_working_directory_outside_package"])
+            self.assertEqual(result["launcher_working_directory"], observed["cwd"])
+            self.assertFalse(Path(observed["cwd"]).exists())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
