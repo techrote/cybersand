@@ -393,7 +393,7 @@ def audit_pe(args):
     log_root = args.output.parent / (args.output.stem + "-pe")
     log_root.mkdir(parents=True, exist_ok=False)
     names = ("Godot_v4.7-stable_win64.exe", "Godot_v4.7-stable_win64_console.exe",
-             NATIVE, RAPIER, "vcruntime140.dll")
+             NATIVE, RAPIER, "godot/tools/gentek_reciprocal.exe", "vcruntime140.dll")
     rows = []
     root_imports = {path.name.casefold(): path.relative_to(args.package_root).as_posix()
                     for path in args.package_root.iterdir() if path.is_file()}
@@ -409,8 +409,10 @@ def audit_pe(args):
             need(64 <= offset <= path.stat().st_size - 24, "Invalid PE offset: " + name)
             stream.seek(offset)
             pe = stream.read(24)
-        need(pe[:4] == b"PE\0\0" and struct.unpack_from("<H", pe, 4)[0] == 0x8664,
-             "PE is not AMD64: " + name)
+        machine = struct.unpack_from("<H", pe, 4)[0]
+        allowed = (0x014c, 0x8664) if name == "godot/tools/gentek_reciprocal.exe" else (0x8664,)
+        need(pe[:4] == b"PE\0\0" and machine in allowed,
+             "Unexpected PE machine for this Windows package image: " + name)
         completed = subprocess.run([executable, "-p", str(path)], stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT, timeout=60, check=False)
         log = log_root / (str(index) + "-" + Path(name).name + ".txt")
@@ -428,7 +430,7 @@ def audit_pe(args):
              "Debug VC dependency is not an ordinary release dependency")
         rows.append({
             "path": name, "sha256": digest(path), "bytes": path.stat().st_size,
-            "pe_machine": "AMD64 (0x8664)", "imports": imports,
+            "pe_machine": {0x8664: "AMD64 (0x8664)", 0x014c: "I386 (0x014c)"}[machine], "imports": imports,
             "application_local_imports": {item: inventory_names[item.casefold()] for item in imports
                                           if item.casefold() in inventory_names},
             "host_imports_not_loader_executed": [item for item in imports
