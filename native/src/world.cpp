@@ -4581,8 +4581,17 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     const auto& definition = MaterialRules::descriptor(material);
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-    const bool botanical = definition.kernel == RuleKernel::Megaflora;
-    const bool cache_resident = botanical && !source_chunk->botanical_noop.empty();
+    // Ordinary kernels have no botanical certificate to inspect or publish.
+    // Keep their kernel and subsequent pending-reaction wake in the original
+    // order, without constructing botanical observation state on this path.
+    if (definition.kernel != RuleKernel::Megaflora) {
+        const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor, nullptr);
+        if (source_chunk->cells[source_address.index].epoch_value() != update_epoch_) {
+            schedule_pending_reaction_wake(material, x, y, effects, cursor);
+        }
+        return changed;
+    }
+    const bool cache_resident = !source_chunk->botanical_noop.empty();
     if (cache_resident && source_chunk->botanical_noop.contains(source_address.index) &&
         botanical_cache_clean(source_address, effects)) {
 #if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
@@ -4601,18 +4610,18 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 #endif
     const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-        , botanical ? &observed : nullptr
+        , &observed
 #endif
         );
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     // The kernel has already classified every radius-one contact. Its result
     // remains fresh only when no botanical write was even attempted. Temporal
     // and aquatic exclusions retain the original literal eligibility rule.
-    const bool cacheable = botanical && !changed && !observed.write_attempted &&
+    const bool cacheable = !changed && !observed.write_attempted &&
         observed.temporal_safe && !megaflora::is_aquatic(material) &&
         material != Material::MarshReed && !MaterialRules::has_pair_reactions(material);
 #if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
-    if (botanical && !changed && !observed.write_attempted &&
+    if (!changed && !observed.write_attempted &&
         cacheable != botanical_cacheable(cursor, material)) std::terminate();
 #endif
     if (cacheable && !source_chunk->botanical_noop.allocation_refused()) {
