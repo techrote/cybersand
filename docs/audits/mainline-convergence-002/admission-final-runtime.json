@@ -1,0 +1,291 @@
+{
+  "schema": "mainline-final-admission-runtime-review-v1",
+  "reviewed_at": "2026-12-03T02:53:00Z",
+  "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+  "tree": "cf017b21a080a15f952a5a74b86c3749fe89d8ee",
+  "run": 47020087514,
+  "attempt": 1,
+  "scope": "Independent direct review of eight final-source focused runtime shard logs; 22 cases per OS. This does not replace complete application inventory, matched admission performance, fresh-checkout publication or physical owner acceptance.",
+  "expected_cases": [
+    "test_coupling_lockstep_semantics",
+    "test_coupling_lockstep_desktop",
+    "test_simulation_worker_interest_ownership",
+    "test_workbench_owner_deadline",
+    "test_workbench_physics_publication",
+    "test_workbench_native_rendezvous_integration",
+    "test_workbench_physics_pacing",
+    "test_workbench_failure_recovery",
+    "test_wave_flow",
+    "test_workbench_wave",
+    "test_workbench_wave_spill",
+    "test_persistent_area_native_bridge",
+    "test_persistent_area_residency_native",
+    "test_liquid_host_evidence",
+    "test_prepared_admission_diagnostics",
+    "test_native_runtime_file_observation",
+    "test_native_sha256_paths",
+    "test_workbench_rectangles_memo",
+    "test_liquid_physical_transaction",
+    "test_hard_surface_incremental_packet",
+    "test_lcb_inertial_adapter",
+    "test_lcb_pressure_reference"
+  ],
+  "execution_rows": [
+    {
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "run": 47020087514,
+      "job": 143961845048,
+      "platform": "windows",
+      "markers": {
+        "prepared": [
+          "194",
+          "0"
+        ],
+        "sha": [
+          "75",
+          "0"
+        ],
+        "sha_paths": [
+          "x86_sha_extensions",
+          "accelerated_and_portable",
+          "37"
+        ]
+      },
+      "cases": [
+        "test_coupling_lockstep_semantics",
+        "test_workbench_physics_publication",
+        "test_workbench_failure_recovery",
+        "test_wave_flow",
+        "test_prepared_admission_diagnostics",
+        "test_native_sha256_paths"
+      ]
+    },
+    {
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "run": 47020087514,
+      "job": 143961845119,
+      "platform": "windows",
+      "markers": [
+        "LIQUID_HOST_EVIDENCE: 58 assertions, 0 failures",
+        "NATIVE_RUNTIME_FILE_OBSERVATION: 215 assertions; 0 failures",
+        "LCB_PRESSURE_REFERENCE: 1934 assertions; 0 failures; completed={\"default_goldens\":true,\"empty_only_gas\":true,\"gas_identity\":true,\"gas_merge_split\":true,\"native_dispatch\":true,\"no_fallback\":true,\"physical_state_hash\":true,\"quantity_ledger\":true,\"refusal_isolation\":true,\"save_roundtrip\":true,\"vent_reseal\":true,\"worker_parity\":true}"
+      ],
+      "cases": [
+        "test_coupling_lockstep_desktop",
+        "test_liquid_host_evidence",
+        "test_native_runtime_file_observation",
+        "test_lcb_pressure_reference"
+      ]
+    },
+    {
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "run": 47020087514,
+      "job": 143961845322,
+      "platform": "windows",
+      "markers": [
+        "WORKBENCH_RECTANGLES_MEMO checks=22 failures=0 cold_us=139160 warm_us=25",
+        "LIQUID_PHYSICAL_TRANSACTION: 119 assertions; 0 failures"
+      ],
+      "cases": [
+        "test_simulation_worker_interest_ownership",
+        "test_workbench_native_rendezvous_integration",
+        "test_workbench_wave",
+        "test_persistent_area_native_bridge",
+        "test_workbench_rectangles_memo",
+        "test_liquid_physical_transaction"
+      ]
+    },
+    {
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "run": 47020087514,
+      "job": 143961845094,
+      "platform": "windows",
+      "markers": [
+        "HARD_SURFACE_INCREMENTAL stress stats {\"chunks_rebuilt\":685,\"chunks_reused\":22611,\"full_mask_copies\":1,\"last_changed_tiles\":3,\"last_invalidated_tiles\":3,\"recovery_full_refreshes\":0,\"tile_mask_copies\":429}",
+        "HARD_SURFACE_INCREMENTAL 477 checks passed",
+        "LCB_INERTIAL_ADAPTER: 10192 assertions; 0 failures; completed={\"cyps_continuation\":true,\"default_preservation\":true,\"instance_readback\":true,\"mixed_workers\":true,\"oracle_parameters\":true,\"radius_transaction\":true}"
+      ],
+      "cases": [
+        "test_workbench_owner_deadline",
+        "test_workbench_physics_pacing",
+        "test_workbench_wave_spill",
+        "test_persistent_area_residency_native",
+        "test_hard_surface_incremental_packet",
+        "test_lcb_inertial_adapter"
+      ]
+    },
+    {
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "run": 47020087514,
+      "job": 143963534279,
+      "platform": "linux",
+      "markers": [
+        "PREPARED_ADMISSION_DIAGNOSTICS: 189 assertions; 0 failures",
+        "NATIVE_SHA256_PATHS: compression=x86_sha_extensions qualification=accelerated_and_portable lengths=37",
+        "NATIVE_SHA256_PATHS: 75 assertions; 0 failures"
+      ],
+      "cases": [
+        "test_coupling_lockstep_semantics",
+        "test_workbench_physics_publication",
+        "test_workbench_failure_recovery",
+        "test_wave_flow",
+        "test_prepared_admission_diagnostics",
+        "test_native_sha256_paths"
+      ]
+    },
+    {
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "run": 47020087514,
+      "job": 143963534368,
+      "platform": "linux",
+      "markers": [
+        "LIQUID_HOST_EVIDENCE: 58 assertions, 0 failures",
+        "NATIVE_RUNTIME_FILE_OBSERVATION: 215 assertions; 0 failures",
+        "LCB_PRESSURE_REFERENCE: 1934 assertions; 0 failures; completed={\"default_goldens\":true,\"empty_only_gas\":true,\"gas_identity\":true,\"gas_merge_split\":true,\"native_dispatch\":true,\"no_fallback\":true,\"physical_state_hash\":true,\"quantity_ledger\":true,\"refusal_isolation\":true,\"save_roundtrip\":true,\"vent_reseal\":true,\"worker_parity\":true}"
+      ],
+      "cases": [
+        "test_coupling_lockstep_desktop",
+        "test_liquid_host_evidence",
+        "test_native_runtime_file_observation",
+        "test_lcb_pressure_reference"
+      ]
+    },
+    {
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "run": 47020087514,
+      "job": 143963534420,
+      "platform": "linux",
+      "markers": [
+        "WORKBENCH_RECTANGLES_MEMO checks=22 failures=0 cold_us=207895 warm_us=36",
+        "LIQUID_PHYSICAL_TRANSACTION: 119 assertions; 0 failures"
+      ],
+      "cases": [
+        "test_simulation_worker_interest_ownership",
+        "test_workbench_native_rendezvous_integration",
+        "test_workbench_wave",
+        "test_persistent_area_native_bridge",
+        "test_workbench_rectangles_memo",
+        "test_liquid_physical_transaction"
+      ]
+    },
+    {
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "run": 47020087514,
+      "job": 143963534329,
+      "platform": "linux",
+      "markers": [
+        "HARD_SURFACE_INCREMENTAL stress stats {\"chunks_rebuilt\":685,\"chunks_reused\":22611,\"full_mask_copies\":1,\"last_changed_tiles\":3,\"last_invalidated_tiles\":3,\"recovery_full_refreshes\":0,\"tile_mask_copies\":429}",
+        "HARD_SURFACE_INCREMENTAL 477 checks passed",
+        "LCB_INERTIAL_ADAPTER: 10192 assertions; 0 failures; completed={\"cyps_continuation\":true,\"default_preservation\":true,\"instance_readback\":true,\"mixed_workers\":true,\"oracle_parameters\":true,\"radius_transaction\":true}"
+      ],
+      "cases": [
+        "test_workbench_owner_deadline",
+        "test_workbench_physics_pacing",
+        "test_workbench_wave_spill",
+        "test_persistent_area_residency_native",
+        "test_hard_surface_incremental_packet",
+        "test_lcb_inertial_adapter"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15680470206,
+      "name": "mainline-runtime-shard-linux-1-47020087514-1",
+      "size_bytes": 14218,
+      "sha256": "46fc124fd679d3a2c1de104fb464b307381c2d34e3dc4b82842e88ca0ae6d1c2",
+      "run": 47020087514,
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+    },
+    {
+      "id": 15680360387,
+      "name": "mainline-runtime-shard-linux-0-47020087514-1",
+      "size_bytes": 9536,
+      "sha256": "988aead610253225d1dafc3579887914a2202f00159460db94eb7daacf4ff0b7",
+      "run": 47020087514,
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+    },
+    {
+      "id": 15679858943,
+      "name": "mainline-runtime-shard-linux-3-47020087514-1",
+      "size_bytes": 14348,
+      "sha256": "0d1f9af6b5c99ad5820c429c303736da1f43e5d545b98e68389b634f9576b378",
+      "run": 47020087514,
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+    },
+    {
+      "id": 15679339315,
+      "name": "mainline-runtime-shard-linux-2-47020087514-1",
+      "size_bytes": 19323,
+      "sha256": "a1164d9bd310f29aaccb2b35d9e9a45fbe4cdb6b43b12443d33208bcb6b354f7",
+      "run": 47020087514,
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+    },
+    {
+      "id": 15679282812,
+      "name": "mainline-runtime-shard-windows-3-47020087514-1",
+      "size_bytes": 14277,
+      "sha256": "e486859f5775afb106ec2535fba9cd0b48106863bb8ad5b3fb77922aae61534b",
+      "run": 47020087514,
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+    },
+    {
+      "id": 15678971428,
+      "name": "mainline-runtime-shard-windows-0-47020087514-1",
+      "size_bytes": 9507,
+      "sha256": "993e7dd35248bf8fa96743f80056a072bf761cc7c6ce4cae0a904ad332100739",
+      "run": 47020087514,
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+    },
+    {
+      "id": 15678746601,
+      "name": "mainline-runtime-shard-windows-1-47020087514-1",
+      "size_bytes": 14218,
+      "sha256": "0fd9963d312fcbf2d7dbda9071a26715574570767cf5aa346083f2e39363a225",
+      "run": 47020087514,
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+    },
+    {
+      "id": 15678614571,
+      "name": "mainline-runtime-shard-windows-2-47020087514-1",
+      "size_bytes": 19229,
+      "sha256": "dbe5465cd3cc477974802f412c390a95d2a196983a54ff840647219475624c96",
+      "run": 47020087514,
+      "source": "1d92833f4429a88b2e798f54a9c3758193657da2"
+    }
+  ],
+  "source_git_blobs": {
+    "native/include/cybersand/liquid_run_receipt_native_capture.hpp": "0023df762ad3b15d763084f718cf1623b54669f1",
+    "native/include/cybersand/prepared_world.hpp": "fcd4026252131fdeeafd89bf92700557f3f6bbee",
+    "godot/native_extension/cyber_prepared_liquid_world.hpp": "769f760a7d5e65632c844fbc76d14aeca5008b42",
+    "godot/native_extension/cyber_prepared_level_payload.hpp": "59354236e87e171d97bdea99ab8aa212db66c8df",
+    "native/src/world.cpp": "763b097b6020948b20d174ed48fb7cdbe5d5c81b",
+    "native/include/cybersand/world.hpp": "531a497ef7d00f6b28c3fd5f7ae4df9d3b7fa1de",
+    "godot/scripts/liquid_host_evidence.gd": "2b5e0656d2da2fa69a36c73bcc1b1d2082c3eb90",
+    "godot/scripts/microscenario_host.gd": "1c083daf585baaac74479688dcd3703dc229d78a",
+    "godot/tests/test_liquid_host_evidence.gd": "3e85099f2782294906d222075789dabcfd85f38d",
+    "tools/ci/mainline_native_publication_view.py": "f27e274cde739f6c7262d126d1fa08bfae053d09"
+  },
+  "windows_shipped_graphical_launcher": {
+    "job": 143964608760,
+    "completed": true,
+    "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+    "native_sha256": "ad3def739d3c50f00eae0525cbab6b060d03db68faaad344582471db7b300c13",
+    "review_basis": "Actual completed job log prints payload verification before and after actual shipped launcher from a fresh extraction directory containing spaces; independent package receipt/inventory verification is recorded by the package campaign.",
+    "artifact": {
+      "id": 15680622041,
+      "size_bytes": 80707,
+      "sha256": "71f859afd248f96c4a9688326d4ce8b41c4dc824fa16d7338efa16c8c4f76a7d"
+    }
+  },
+  "host_evidence_scope": {
+    "assertions_per_os": 58,
+    "reason_for_count_difference": "The full manifest path previously added one assertion per 1024 observed scripts. The native-only view declares no current-script observation and retains the 58 base identity, negative, native-binding and receipt controls.",
+    "script_status": "not_declared_native_only",
+    "declared_current_scripts": 0,
+    "observed_current_scripts": 0,
+    "full_application_build_custody": "Embedded exact original manifest and separately packaged canonical original bytes remain verified by publication/package readers.",
+    "mapped_module_binding": "unverified"
+  },
+  "physical_owner_acceptance": false
+}
