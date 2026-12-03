@@ -1,0 +1,32 @@
+{
+  "full_outline": {
+    "disposition": "Unselected; retain both observations and their distinct source-bound host/compiler contexts.",
+    "gcc13_active_retention": 0.9872152900345201,
+    "gcc13_nonwrap_rest_retention": 1.0169468040195597,
+    "host": "Intel Xeon6973P-C",
+    "prior_local_gcc14_active_retention": 0.9529434455348643,
+    "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5"
+  },
+  "miss_only_outline": {
+    "disposition": "The earlier active-growth penalty did not recur on this GCC13 AMD host. This supplies a useful corrective experiment, without establishing ordinary AMD tail protection or final cumulative admission.",
+    "gcc13_active_retention": 1.0259390719182684,
+    "gcc13_nonwrap_rest_retention": 1.0007607553404616,
+    "gcc13_wrap_retention": 0.9870894369085026,
+    "host": "AMD EPYC7763",
+    "prior_local_gcc14_active_retention": 0.9482157253391454,
+    "prior_local_gcc14_ordinary_p99_over_legacy": 1.139100923193207,
+    "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3"
+  },
+  "native_source_changed": false,
+  "observed_gcc13_run": 47024501484,
+  "observed_gcc13_source": "335d760513a4afa166c7649653bcc4d0fc2b1f57",
+  "ordinary_tail_gate_waived": false,
+  "original_negative_evidence_removed": false,
+  "physical_owner_acceptance": false,
+  "schema": "cybersand.material-convergence.outlined-follow-up-disposition.v1",
+  "scope": "The new fixed-compiler hosted comparisons test transfer of the earlier local observations; compiler and hardware effects are not isolated.",
+  "selected_execution_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "selected_native_source": "e8d49d56440cbfc90f92df480559a403ac2ebcfd",
+  "selection_reason": "Neither outlined alternative has the complete final-source native, sanitizer, MSVC, ordinary retention/tail, full botanical and application qualification. The selected e8 source remains frozen; the original AMD ordinary p99 HOLD remains unresolved.",
+  "status": "AUXILIARY_UNSELECTED"
+}
