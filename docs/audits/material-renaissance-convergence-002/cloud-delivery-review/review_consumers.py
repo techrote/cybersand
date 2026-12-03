@@ -2,11 +2,13 @@
 """Replay complete final Windows-consumer receipts with frozen validators."""
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import shutil
 import subprocess
+import zipfile
 import review
 import review_owner_archive as owner
 
@@ -48,6 +50,35 @@ def validate_producer(key, expected, artifact, job):
         artifact.get("size_in_bytes") == expected["bytes"] and artifact.get("digest") == "sha256:" + expected["sha256"] and
         artifact.get("expired") is False and creator.get("id") == review.RUN and creator.get("head_sha") == review.SOURCE,
         "Consumer/build artifact differs from the registered original bytes: " + key)
+
+
+def verify_shipped_native_bindings(independent, native, bundle):
+    """Supplement frozen raw-row review with both executable and output paths."""
+    package = PureWindowsPath(independent['shipped_launcher']['process']['command'][0]).parent
+    native_out = PureWindowsPath(independent['processes']['native_comparison']['command'][3])
+    review.require(native['source_inputs'] == bundle['source_inputs'] and native['builds'] == bundle['builds'],
+        "Shipped native comparison changed the exact bundle source/build receipts")
+    bindings = []
+    for group in native['groups']:
+        for run in group['runs']:
+            role = run['role']
+            review.require(role in ('control', 'candidate'), "Unknown shipped comparison role")
+            command = run['process']['command']
+            wanted_binary = package / 'native-comparison' / bundle['binaries'][role]['file']
+            wanted_output = native_out / 'runs' / f"{group['case']}-w{group['workers']}" / f"{run['sequence']}-{role}"
+            review.require(len(command) >= 2 and PureWindowsPath(command[0]) == wanted_binary and
+                PureWindowsPath(command[1]) == wanted_output,
+                "Native process did not use the shipped role executable and exact isolated output")
+            build_raw = json.dumps(bundle['builds'][role], sort_keys=True, separators=(',', ':')).encode()
+            bindings.append({'case': group['case'], 'workers': group['workers'], 'role': role,
+                'sequence': run['sequence'], 'binary_path': command[0], 'output_path': command[1],
+                'binary_sha256': bundle['binaries'][role]['sha256'],
+                'source_commit': bundle['source_inputs'][role]['commit'],
+                'native_inputs_sha256': bundle['source_inputs'][role]['native_inputs_sha256'],
+                'build_receipt_canonical_json_sha256': hashlib.sha256(build_raw).hexdigest()})
+    review.require(len(bindings) == 12, "The original complete quick one-worker ABBA needs twelve native processes")
+    return {'status': 'passed', 'process_bindings': bindings,
+        'scope': 'Additional exact shipped executable/output paths and identical bundle source/build objects; frozen native raw-row validation also remains mandatory.'}
 
 
 def main():
@@ -111,6 +142,10 @@ def main():
         independent=publication.verify_independent(independent_directory,archive,candidate)
         relocated=publication.verify_relocated(relocated_directory,archive,candidate,
             review.sha(candidate_directory/publication.custody.MANIFEST))
+        with zipfile.ZipFile(archive) as zipped:
+            bundle = json.loads(zipped.read('native-comparison/manifest.json'))
+        native = review.read_json(independent_directory / 'native-comparison/report.json')
+        result['shipped_native_process_bindings'] = verify_shipped_native_bindings(independent, native, bundle)
         for report in (independent,relocated):
             review.require(report['archive_sha256']==sealed['archive_sha256'] and
                 report['package_manifest_sha256']==sealed['package_manifest_sha256'],

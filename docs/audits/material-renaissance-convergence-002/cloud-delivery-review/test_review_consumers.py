@@ -1,4 +1,5 @@
 import copy
+from pathlib import PureWindowsPath
 import unittest
 import review
 import review_consumers as consumer
@@ -40,6 +41,49 @@ class ConsumerCustodyTests(unittest.TestCase):
             changed=copy.deepcopy(job);changed[key]=value
             with self.subTest(key=key,value=value),self.assertRaises(ValueError):
                 consumer.validate_producer('independent',expected,artifact,changed)
+
+
+class NativeShippedBindingTests(unittest.TestCase):
+    def fixture(self):
+        package = PureWindowsPath(r'C:\Fresh extraction with spaces')
+        output = PureWindowsPath(r'D:\unrelated\native-comparison')
+        independent = {'shipped_launcher': {'process': {'command': [str(package/'Open Workbench.cmd')]}},
+            'processes': {'native_comparison': {'command': [str(package/'Compare native performance.cmd'),
+                '--noninteractive', '--output', str(output), '--workers', '1']}}}
+        bundle = {'source_inputs': {}, 'builds': {}, 'binaries': {}}
+        for index, role in enumerate(('control', 'candidate')):
+            bundle['source_inputs'][role] = {'commit': str(index)*40, 'native_inputs_sha256': str(index)*64}
+            bundle['builds'][role] = {'binary_sha256': str(index)*64, 'compiler': 'registered compiler'}
+            bundle['binaries'][role] = {'file': role+'-megaflora-scale.exe', 'sha256': str(index)*64}
+        native = {'source_inputs': copy.deepcopy(bundle['source_inputs']), 'builds': copy.deepcopy(bundle['builds']), 'groups': []}
+        for case in ('case-a', 'case-b', 'case-c'):
+            runs=[]
+            for sequence, role in enumerate(('control', 'candidate', 'candidate', 'control')):
+                command=[str(package/'native-comparison'/bundle['binaries'][role]['file']),
+                    str(output/'runs'/(case+'-w1')/f'{sequence}-{role}'), 'remaining-frozen-arguments']
+                runs.append({'role':role,'sequence':sequence,'process':{'command':command}})
+            native['groups'].append({'case':case,'workers':1,'runs':runs})
+        return independent, native, bundle
+
+    def test_all_twelve_exact_paths_are_bound(self):
+        result=consumer.verify_shipped_native_bindings(*self.fixture())
+        self.assertEqual(len(result['process_bindings']),12)
+
+    def test_wrong_executable_or_output_refused(self):
+        for index in (0,1):
+            independent,native,bundle=self.fixture()
+            native['groups'][0]['runs'][0]['process']['command'][index]=r'C:\other\substitution'
+            with self.subTest(index=index),self.assertRaises(ValueError):
+                consumer.verify_shipped_native_bindings(independent,native,bundle)
+
+    def test_source_build_and_omitted_process_refused(self):
+        for mode in ('source','build','omitted'):
+            independent,native,bundle=self.fixture()
+            if mode=='source':native['source_inputs']['candidate']['commit']='f'*40
+            elif mode=='build':native['builds']['candidate']['compiler']='another compiler'
+            else:native['groups'][0]['runs'].pop()
+            with self.subTest(mode=mode),self.assertRaises(ValueError):
+                consumer.verify_shipped_native_bindings(independent,native,bundle)
 
 
 if __name__=='__main__':unittest.main()
