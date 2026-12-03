@@ -134,6 +134,39 @@ fresh qualification. They do not establish an application defect or an
 application success rate. The portable build and downloaded-launcher job did not
 execute. Original setup failures and decoded log hashes remain retained.
 
+## Hosted graphical campaign at a14873014
+
+[The second hosted register](hosted-attempt-002.json) retains run `47001643868`,
+attempt 1, and exact application/tool source
+`a14873014fb5912e3749c46e8d7aa70a26a3ffb9`. Both platforms completed all three
+fixed fifteen-phase matrices. Their original imports also exited naturally
+with zero status.
+
+| Platform | Fixture processes | Natural zero exits | Functional checks | Functional failures |
+|---|---:|---:|---:|---:|
+| Linux, graphical X11 | 45 | 43 | 2,172 | 2 |
+| Windows, graphical | 45 | 45 | 2,181 | 0 |
+
+The Linux failures were the original native Engine Lab Pause compound assertion
+in repeats 1 and 2; repeat 3 passed. Those original receipts did not record the
+capture-state and cancellation-text operands separately. The source has a
+status-loss path in which ordinary refresh can replace the cancellation Label,
+but those two logs alone do not identify the false operand. All other registered
+Linux phases passed in all three repeats. Per-case outcomes remain separate
+from any claim about underlying failure probability.
+
+Both downloaded artifact ZIP identities and original log/context hashes were
+replayed. The original source-matched verifier passed the complete Windows
+campaign and continued to refuse the failed Linux campaign. A local environment
+restart cleared temporary copies; the original hosted archives were recovered
+again with the same authenticated hashes and preserved in the workspace.
+
+The cumulative failure correctly prevented portable package construction and
+the downloaded-launcher job. There was no evaluator archive or shipped-launcher
+execution in this run. Later feedback and capture changes are separate source
+and need fresh qualification; this campaign contains no Engine Lab screenshots
+and establishes no physical owner acceptance.
+
 ## Accepted-main baseline
 
 [The reduced original baseline](baseline-qualification.json) records two fixed
