@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 8371,
-    "sha256": "a6555fa920d2b616d79758a5e21556f242cd2c1192756ce437146ee15262c18d"
+    "bytes": 8650,
+    "sha256": "50698c591f16808e02090317f8c0a9f171556a8166db7ac5efe2281b1a9d0ad5"
   },
   "archives.json": {
     "bytes": 6630,
@@ -100,16 +100,16 @@
     "sha256": "c22766afa2f3bcd7b683c42815658b8efa25af1cf2fa796954ec6e9274321620"
   },
   "msvc/original-build-native-comparison-report.json": {
-    "bytes": 61238,
-    "sha256": "9bd1589d48d43caa68446d91da3b2f0384fa8604ca5657ffb540fce3c7b9d678"
+    "bytes": 60549,
+    "sha256": "66ccc11817eda2ecfe9631a469d88a2c70cced6a5e3fbea08c4c6af3f000b197"
   },
   "msvc/original-evidence-exact-report.json": {
-    "bytes": 101404,
-    "sha256": "0768e2832e3940b152578d2ebb2bd146f731187111b313057df773f033d60ddb"
+    "bytes": 99507,
+    "sha256": "13e4e6e9fd73f5c0dc290af8d3d9fd74129a9212dc7f6f1d910a7c2d07b39d82"
   },
   "msvc/original-native-receipt.json": {
-    "bytes": 90830,
-    "sha256": "29ef582c68e4d4d62a054359123d1017a1814364cd6afb8db7082901fc173bf8"
+    "bytes": 89520,
+    "sha256": "1a040e7f4ec47df172dfceaedc93ff98e5f61f42696e537f393058575ecc69ac"
   },
   "native-comparison/download-receipt.json": {
     "bytes": 1836,
@@ -120,12 +120,16 @@
     "sha256": "3b3688036f2c0bbbb227f69fb27fc9ed9244b8dcbe6bdfb417a6437d3f19326f"
   },
   "native-comparison/original-exact-report.json": {
-    "bytes": 101404,
-    "sha256": "0768e2832e3940b152578d2ebb2bd146f731187111b313057df773f033d60ddb"
+    "bytes": 99507,
+    "sha256": "13e4e6e9fd73f5c0dc290af8d3d9fd74129a9212dc7f6f1d910a7c2d07b39d82"
   },
   "native-comparison/original-portable-manifest.json": {
-    "bytes": 60792,
-    "sha256": "73d74d13e399764f8a676311ee2624fb8f721d401ab5a0b782cdd98dd36491dc"
+    "bytes": 60118,
+    "sha256": "07b7642d498e480faf6ba6322720a77384afa18fcf115d34b90c7726e871a8d3"
+  },
+  "report-copy-custody.json": {
+    "bytes": 6660,
+    "sha256": "7122deeb49f8362e3f2d327f456f5eecd781e715a8b596e34dc8bfa0db8f08df"
   },
   "review_final_artifacts.py": {
     "bytes": 34000,
