@@ -1,0 +1,77 @@
+{
+  "schema": "cybersand.material-closure.compact-development-controls.v1",
+  "observed_utc": "2026-12-03T08:05:25.560593+00:00",
+  "local_base_commit": "db3abacf1ec66e77310b5999f922016a53be2240",
+  "scope": "Uncommitted implementation delta on named local base; no actual Godot/native/Windows execution; fixture payloads are explicitly synthetic. Root API-hosted source has separately recorded commit identities.",
+  "implementation_files_sha256": {
+    "tools/material_convergence/compact.py": "bca0d52c95f4ed4146fe80ad3a41b70f973723b4f9cfcaec20af1f74ec962de5",
+    "tools/material_convergence/compact_execution.py": "9053f677821823bb493803670bd29944fbbe06d25fa0ca1aca0689d6bb11a10c",
+    "tools/material_convergence/compact_owner.ps1": "1dee796c4c5de20437a180ce3a26fce60d0bc89f37ee59be1ff8b6625e508e17",
+    "tools/material_convergence/test_compact.py": "154065dd3b63ddf2859bb57f0b5de0f4e52556a84887a5718972783d56ecbd9d",
+    "tools/material_convergence/test_compact_execution.py": "ff06dcdd2a08d4b5bbb71eb9cdf782bacbbf9c361187a2db8fd4d163a41215ce",
+    "tools/ci/run_material_audition_qualification.py": "b7624c2b3b28bf6102f822dd63374c5b47281e46916c72ef4d3c3f635acfc823",
+    "tools/megaflora002/qualification.py": "9c97937c26bb0fe249908aa5361489ddd027a5d6961ed899a0d54a96489b36fb",
+    "tools/megaflora_performance/app.py": "0f938562a6e214b1b13dd6c08e5c601305aa168143f3121b9cc19594fc943375",
+    "tools/material_convergence/legacy_app.py": "1020c6df333579fa0f4114270e86df9dece4f9170021a6fbc29266ecc37ad9bb",
+    "tools/material_renaissance/qualification.py": "56e842915d2af66e7911d9435923f9099a1a7e166cf22fcfcc87c5e75152ce62"
+  },
+  "executed_controls": [
+    {
+      "command": "python3 -B -m unittest discover -s tools/material_convergence -p 'test_*.py' -q",
+      "tests": 74,
+      "status": "passed",
+      "new_compact_controls": 14
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/megaflora002 -p test_qualification.py -q",
+      "tests": 23,
+      "status": "passed"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/megaflora_performance -p test_app.py -q",
+      "tests": 15,
+      "status": "passed"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/material_renaissance -p test_delivery.py -q",
+      "tests": 22,
+      "status": "passed"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/ci -p test_material_audition_evidence.py -q",
+      "tests": 38,
+      "status": "passed"
+    },
+    {
+      "command": "python3 -B tools/ci/check_docs.py",
+      "status": "passed",
+      "documents": 242,
+      "canonical_claims": 403
+    },
+    {
+      "command": "python3 -B tools/ci/check_m11_consistency.py",
+      "status": "passed",
+      "records": 18,
+      "source_hashes": 28
+    }
+  ],
+  "manifest_projection": {
+    "original_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+    "original_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "original_payload_files": 31363,
+    "added_current_source_members": [
+      "tools/material_convergence/compact_owner.ps1",
+      "docs/audits/material-renaissance-admission-closure-003/compact-owner-evaluator.md"
+    ],
+    "selected_original_members": 1651,
+    "generated_payload_members": 6,
+    "longest_relative_path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+    "longest_relative_characters": 82,
+    "compressed_bytes": null,
+    "scope": "Layout projection only, not actual assembly or runtime execution"
+  },
+  "compact_windows_consumer_executions": 0,
+  "runtime_publication_performed": false,
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD"
+}

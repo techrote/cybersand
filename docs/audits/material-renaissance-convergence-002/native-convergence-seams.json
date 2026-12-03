@@ -1,0 +1,98 @@
+{
+  "schema": "cybersand.material-convergence.native-seams.v1",
+  "scope": "Independent source review; no donor integration or combined execution",
+  "material_native_inputs_sha256": "56ac634cc0a128fe46f0120df025edd55c8645f0128d34d0c9da9e1b0140b183",
+  "sources": [
+    {
+      "role": "material",
+      "source": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+      "tree": "2c9c69e242169e3f98cc12499734080000479508",
+      "reviewed_inputs": {
+        "native/src/world.cpp": "23923b61749a263be5d3b55be7e5528299e8a80d901a3afa624138ecf7ba3bdd",
+        "native/include/cybersand/world.hpp": "6665dce0f5fbf6f5e5ab592cce6f47857ff37b5706446a7a3116c66a599b80be",
+        "native/src/world_wave.inc": "9443422d31887449fa69a3f4a2a3c43c4971f892a533642b69e5ebbb5529661f",
+        "native/src/world_pressure.inc": "afebf3acd88b43405e3ab0f858beeb3d31dbc453c6c20a6f3dc86aad075caf04",
+        "native/include/cybersand/prepared_world.hpp": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2",
+        "native/include/cybersand/liquid_run_receipt_native_capture.hpp": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2"
+      }
+    },
+    {
+      "role": "native_performance_pr815",
+      "source": "dcb3d450e14232cea143ff8b2227b9e9f2792c05",
+      "tree": "5bb5475cd7bf20e28648bdb9cb0387983764efb6",
+      "reviewed_inputs": {
+        "native/src/world.cpp": "4f4cd03f8720d31b6c1dd7f989632664df7acb5e3c61acfebb87becc5441df97",
+        "native/include/cybersand/world.hpp": "d32fe207134e25aaf01a4278a5406831a65f0cb4c48203866dfd691f96ffb522",
+        "native/src/world_wave.inc": "1ec3e1350dfbf825d4582d50aaed85d96f5d16e26c69c942475a6ca28518d732",
+        "native/src/world_pressure.inc": "1cb8628740938f4785cfbf41b184463dfab9c4cdba1a35a632664bdb0ea6d485",
+        "native/include/cybersand/prepared_world.hpp": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2",
+        "native/include/cybersand/liquid_run_receipt_native_capture.hpp": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2"
+      }
+    },
+    {
+      "role": "prepared_admission_pr800",
+      "source": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+      "tree": "2a0ae96959135bf607ce13ff424b04fae3de95ed",
+      "reviewed_inputs": {
+        "native/src/world.cpp": "ef6923075e79557dee0d070d75acf6ef2406b12a72c5d4a90152067d7974327a",
+        "native/include/cybersand/world.hpp": "5b05d2636661ffbd1bc94c41f64e471350186333605c81bb81b4dd139ae450fe",
+        "native/src/world_wave.inc": "e881b4f218b4fee45ab98ef560413ce5396bbdf134fd0fa5a54fd58358778fc0",
+        "native/src/world_pressure.inc": "96a5a9b0de19509d0719dfc831131fb515835e0001852d57854ab1a95d022a85",
+        "native/include/cybersand/prepared_world.hpp": "677f61d43fea315161721ad532f18e497993d489c82232408bd44503a62cc839",
+        "native/include/cybersand/liquid_run_receipt_native_capture.hpp": "3c9dcaf7721698bececa1fae243522a52e7167c6693ac8bb5a1605fd3411f800"
+      }
+    }
+  ],
+  "combined_candidate_executed": false,
+  "imported_native_changes": false,
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD",
+  "seams": [
+    {
+      "id": "stored_tuple_copy",
+      "finding": "PR800 bulk copy is read-only; prepared installation still uses native setter routes.",
+      "required": "Retain full 16-bit botanical state and current catalogue validation; quiescent two-pass capture."
+    },
+    {
+      "id": "physical_identity",
+      "finding": "Physical fingerprint and initial legacy hash have distinct domains.",
+      "required": "All-identity/high-byte prepared/capture/Restore plus per-byte hash oracle on the combined source."
+    },
+    {
+      "id": "epoch_authority",
+      "finding": "EP1v2 clearing and material zero proofs share one native epoch.",
+      "required": "Merge proof harvesting and rollover once; retain literal epochs and all exact save/hash checks."
+    },
+    {
+      "id": "deadline_rest_metadata",
+      "finding": "Earliest deadline summary and stronger no-deadline rest proof overlap direct and worker-merge writers.",
+      "required": "Update both summaries and preserve canonical quiet counters, coverage, dirty and active counts."
+    },
+    {
+      "id": "resident_order",
+      "finding": "Owner pointer cache follows membership and native map order.",
+      "required": "Refresh after rehash or event/Wave creation; optional per-chunk allocation does not change membership."
+    },
+    {
+      "id": "wave_commit",
+      "finding": "Material invalidation precedes low-peak/no-transition wake suppression.",
+      "required": "Keep owner invalidation after drain for every actual changed bound; no unproved worker bitset clearing."
+    },
+    {
+      "id": "retirement",
+      "finding": "Chunk-owned certificates retire with native ownership; optional allocation failure stays literal.",
+      "required": "Drain operations, run allocation-refusal and repeated-destruction probes, separate allocator retention."
+    },
+    {
+      "id": "future_bulk_install",
+      "finding": "No reviewed donor supplies an already qualified bulk-write bypass.",
+      "required": "Fresh derived state or complete region/radius-one invalidation, exact owner authority and complete state width."
+    }
+  ],
+  "unsupported_claims": [
+    "Combined native performance/material execution",
+    "Imported Rapier/ObjectShard/vehicle/Web functionality",
+    "Exact Wave live-state continuation",
+    "Physical owner acceptance"
+  ]
+}

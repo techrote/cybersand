@@ -1,0 +1,185 @@
+{
+  "schema": "cybersand.material-admission-closure.source-custody.v1",
+  "mission": "MATERIAL-RENAISSANCE-ADMISSION-CLOSURE-003",
+  "observed_at": "2026-12-03T07:31:53.156282+00:00",
+  "repository": "https://github.com/techrote/cybersand",
+  "primary_branch": "integration/material-renaissance-convergence-002",
+  "intake_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "intake_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "remote_branch_lease_at_intake": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "intake_worktree_clean": true,
+  "anchors": [
+    {
+      "role": "accepted_main",
+      "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "parents": [
+        "164d58671994f3ef797cf9920a4490521cf1bf8f",
+        "2f8380cba228b0d5d131d605c25483ec49787a16"
+      ],
+      "subject": "Merge pull request #845 \u2014 CI-RERUN-ARTIFACT-CUSTODY-001",
+      "ancestor_of_intake": true
+    },
+    {
+      "role": "preflight_843",
+      "commit": "16a333b2544a03347e428602854a86bd004f97c3",
+      "tree": "0cbe22b2ae14ba47d4c91cd5be1a483200ac2631",
+      "parents": [
+        "f45c10249ae892dc1151a6f6172f5695d033c6ed"
+      ],
+      "subject": "CI: admit the isolated material convergence draft to existing Megaflora qualification",
+      "ancestor_of_intake": true
+    },
+    {
+      "role": "predecessor_864",
+      "commit": "bb6134be20232ea3754ba0879decb312113aa7f5",
+      "tree": "9576b8cc239713abd7e298233bf7c7ce70649a85",
+      "parents": [
+        "47b9d28c63dddc7c7b9740707463ef49c2dfbf58"
+      ],
+      "subject": "docs(megaflora): integrate sixth matched family and preserve incomplete large-forest controls",
+      "ancestor_of_intake": true
+    },
+    {
+      "role": "scout_868",
+      "commit": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+      "tree": "bb20068e4223d71cf5e1364d051abb98e757e5a5",
+      "parents": [
+        "38803161df9737f52dbc1219b091d3258a597731"
+      ],
+      "subject": "ci(materials): retain Windows long-path evidence and repair scoped qualification",
+      "ancestor_of_intake": true
+    },
+    {
+      "role": "frozen_876",
+      "commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+      "parents": [
+        "317da2c63b0f554de011db85da00d48de2bee4c6"
+      ],
+      "subject": "ci(materials): freeze complete kernel-projection qualification and immutable delivery",
+      "ancestor_of_intake": true
+    },
+    {
+      "role": "selected_native",
+      "commit": "e8d49d56440cbfc90f92df480559a403ac2ebcfd",
+      "tree": "67134f8e1539df3c9cb709b2a62a062738252f25",
+      "parents": [
+        "d504f3811456e3748bf76a4e4f85edca7b32de17"
+      ],
+      "subject": "Project immutable rule kernels for native dispatch",
+      "ancestor_of_intake": true
+    },
+    {
+      "role": "cumulative_evidence",
+      "commit": "f61556f05881d45bf77b1080b2c68396f1ff3510",
+      "tree": "bbfea6088b33d5c41c5cf68f173789e35a4f0321",
+      "parents": [
+        "52ce91157cc7e47db08eccaf5373ded4f5cedd24",
+        "45bfe9b7a11c9414e447f85bb7dc6739390bab43",
+        "cb6359aaee99c458739925828d6a98c021cb5169"
+      ],
+      "subject": "Complete cumulative material handover with original Windows delivery and explicit HOLD register",
+      "ancestor_of_intake": false
+    },
+    {
+      "role": "admission_evidence",
+      "commit": "cb6359aaee99c458739925828d6a98c021cb5169",
+      "tree": "9db3f6ef0d3528ee56c1b32f0e305037f319ed0b",
+      "parents": [
+        "4db291dc15f42ed6bb566669d1778aea15430ab7"
+      ],
+      "subject": "docs(materials): clarify owner extraction path and original zero-regrowth result",
+      "ancestor_of_intake": false
+    },
+    {
+      "role": "ordinary_control",
+      "commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "tree": "9a4b712956c51bed0d918cc4e8acac57206ab904",
+      "parents": [
+        "ac17b84c269614e161a387eca255b3d8d199de12",
+        "7243086669d41de55892f720ba1792647a45041d"
+      ],
+      "subject": "Merge pull request #799 from techrote/codex/workbench-first-2048-brush",
+      "ancestor_of_intake": true
+    },
+    {
+      "role": "botanical_control",
+      "commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "tree": "c20528bd4118028ee78e3400db7cd049287cbb52",
+      "parents": [
+        "0d0297faba9591f6db69f91f189dfd2685d7725a"
+      ],
+      "subject": "docs(megaflora): deliver pinned Linux gallery and restore complete evidence custody",
+      "ancestor_of_intake": true
+    },
+    {
+      "role": "native_convergence_878",
+      "commit": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+      "tree": "ef23bb86c929cb7e8dd02ffaf7d4a8dcd45da6fd",
+      "parents": [
+        "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+      ],
+      "subject": "build(mainline): publish source-matched Linux and Windows runtimes",
+      "ancestor_of_intake": false
+    },
+    {
+      "role": "documentation_correction",
+      "commit": "ba8df97caebeb1701ebdbc3814bbdfb201f3eeec",
+      "tree": "7583df66d636ab393ab6db3d09c4b68dbb583fd2",
+      "parents": [
+        "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+      ],
+      "subject": "docs: register cumulative material guides and preserve missing-route failure",
+      "ancestor_of_intake": false
+    },
+    {
+      "role": "source_contract_failure_evidence",
+      "commit": "5e1e0653dc45d1c1c8cacc9f690d93910754a3d4",
+      "tree": "f5c7759285d3cccacc0318623b069744bd4e1d7f",
+      "parents": [
+        "92c16b5abb2a4e1dcac47f2476b35120debfbc91"
+      ],
+      "subject": "Retain independent consumer semantics and frozen canonical-source refusal",
+      "ancestor_of_intake": false
+    }
+  ],
+  "historical_register": {
+    "commit": "cb6359aaee99c458739925828d6a98c021cb5169",
+    "path": "docs/audits/material-renaissance-convergence-002/cloud-delivery-review/final-delivery/final-admission-register.json",
+    "bytes": 65037,
+    "sha256": "17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd",
+    "requirements": 45,
+    "blocking_requirements": [
+      "botanical-original-costs",
+      "matched-botanical-forest-8192x1024",
+      "ordinary-material-tail",
+      "original-early-cut-rest-precondition",
+      "final-runtime-lfs-publication",
+      "documentation-and-provenance",
+      "frozen-publication-source-contract"
+    ]
+  },
+  "local_environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "available_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "shared_host": true,
+    "original_adverse_amd_host": false
+  },
+  "runtime_status": "Inherited tracked runtime pointers are not final-source runtime publication. No source attribution is transferred.",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": "incomplete"
+}

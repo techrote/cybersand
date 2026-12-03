@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/megaflora002/test_qualification.py", line 17, in <module>
+    _package_spec.loader.exec_module(package)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/megaflora002/package.py", line 22, in <module>
+    import package_materials_lab_candidate as lab
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/package_materials_lab_candidate.py", line 22, in <module>
+    import materials_lab_runtime_publication as publication
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/ci/materials_lab_runtime_publication.py", line 32, in <module>
+    _spec.loader.exec_module(engine)
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/ci/lcb001_shared_contract_runtime_publication.py", line 21, in <module>
+    import run_godot_regressions as runner
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/ci/run_godot_regressions.py", line 23, in <module>
+    import godot_process_monitor as process_monitor
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/ci/godot_process_monitor.py", line 13, in <module>
+    from physical_progress_watchdog import ProgressWatchdog
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/ci/physical_progress_watchdog.py", line 10, in <module>
+    SNAPSHOT_IDLE_SECONDS = watchdog_seconds("operation_seconds")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/ci/execution_policy.py", line 66, in watchdog_seconds
+    return identity()["watchdogs"][key]
+           ^^^^^^^^^^
+  File "/workspace/scratch/ee877c5686f4/cybersand/tools/ci/execution_policy.py", line 57, in identity
+    data = POLICY_PATH.read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/ee877c5686f4/cybersand/godot/tests/support/ci_execution_policy.json'

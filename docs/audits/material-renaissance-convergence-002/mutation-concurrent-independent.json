@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "pid": 2,
+  "affinity": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "native_source_commit": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+  "native_inputs_sha256": "56ac634cc0a128fe46f0120df025edd55c8645f0128d34d0c9da9e1b0140b183",
+  "test_sha256": "aeafea45d5ec2200bb28c0c1df986da8337d5e9848dfa1ceb4658335a557d352",
+  "flags": [
+    "-std=c++20",
+    "-O2",
+    "-g0",
+    "-pthread",
+    "-Inative/include",
+    "-Wall",
+    "-Wextra",
+    "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+    "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+    "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE"
+  ],
+  "processes": [
+    {
+      "name": "link",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra",
+        "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+        "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+        "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+        "native/tests/test_botanical_cache_mutations.cpp",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/world.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/material_rules.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/scheduler_geometry.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/settled_world_discovery.o",
+        "-o",
+        "/tmp/cybersand-mrc002/material-mutators-concurrent/mutations"
+      ],
+      "returncode": 0,
+      "seconds": 2.2510912969992205,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "mutations",
+      "command": [
+        "/tmp/cybersand-mrc002/material-mutators-concurrent/mutations"
+      ],
+      "returncode": 0,
+      "seconds": 38.11806244499894,
+      "log_sha256": "cabb916e47675d068b1cf6ac6676ea3e7994e7e46e1bd248ff36ef1af39d0199"
+    }
+  ],
+  "binary_sha256": "83a300fc4ce11a65fcf88f7feab0a52965e5b1e08f187b2dc733104aef97499d",
+  "exact_prior_mutation_rows": true,
+  "workers": [
+    {
+      "family": "phased",
+      "chunk": 18,
+      "configured": 1,
+      "observed": 1
+    },
+    {
+      "family": "phased",
+      "chunk": 18,
+      "configured": 2,
+      "observed": 2
+    },
+    {
+      "family": "phased",
+      "chunk": 18,
+      "configured": 4,
+      "observed": 4
+    },
+    {
+      "family": "phased",
+      "chunk": 18,
+      "configured": 6,
+      "observed": 6
+    },
+    {
+      "family": "phased",
+      "chunk": 32,
+      "configured": 1,
+      "observed": 1
+    },
+    {
+      "family": "phased",
+      "chunk": 32,
+      "configured": 2,
+      "observed": 2
+    },
+    {
+      "family": "phased",
+      "chunk": 32,
+      "configured": 4,
+      "observed": 4
+    },
+    {
+      "family": "phased",
+      "chunk": 32,
+      "configured": 6,
+      "observed": 6
+    },
+    {
+      "family": "phased",
+      "chunk": 48,
+      "configured": 1,
+      "observed": 1
+    },
+    {
+      "family": "phased",
+      "chunk": 48,
+      "configured": 2,
+      "observed": 2
+    },
+    {
+      "family": "phased",
+      "chunk": 48,
+      "configured": 4,
+      "observed": 4
+    },
+    {
+      "family": "phased",
+      "chunk": 48,
+      "configured": 6,
+      "observed": 6
+    },
+    {
+      "family": "phased",
+      "chunk": 128,
+      "configured": 1,
+      "observed": 1
+    },
+    {
+      "family": "phased",
+      "chunk": 128,
+      "configured": 2,
+      "observed": 2
+    },
+    {
+      "family": "phased",
+      "chunk": 128,
+      "configured": 4,
+      "observed": 4
+    },
+    {
+      "family": "phased",
+      "chunk": 128,
+      "configured": 6,
+      "observed": 6
+    },
+    {
+      "family": "serial",
+      "chunk": 48,
+      "configured": 1,
+      "observed": 0
+    }
+  ],
+  "actual_worker_coverage": "INCOMPLETE",
+  "checks": 22996,
+  "natural_exit": {
+    "pid": 2,
+    "status": "PASS",
+    "natural_completion": true
+  },
+  "raw_report_sha256": "09448d52c42f17a3c7d70603484dcd8f90ad06240925ed6067cd61cb0da01855",
+  "interpreted_worker_scope": {
+    "phased_status": "PASS",
+    "phased_rows": 16,
+    "actual_configurations": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "serial_native_counter": 0,
+    "serial_scope": "The native SerialInPlace path does not populate worker_threads_observed. The raw all-row equality assessor marked INCOMPLETE; every phased row independently observed its full configured count. The serial path completed naturally in the caller and is not a pool-concurrency assertion."
+  }
+}

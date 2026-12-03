@@ -1,0 +1,24 @@
+MEGAFLORA-001 retained recipes and MEGAFLORA-002 botanical scale workload; Draft/HOLD; no owner physical acceptance.
+Source label supplied by caller: a2. Retain binary/source SHA externally.
+Scale is a nominal tier, not literal clearance or an asserted organism size; physiology does not change with the tier. Actual organism extent is measured.
+Specimen ground is tier+32, seed is (width/2,tier+31), and the top interior row is y=1. Empty rows above the seed are tier+30; the seed-inclusive upward span is tier+31.
+Landscape cases have nominal tier 0 and null specimen placement/clearance fields.
+All initial flora placements are single-cell ordinary painted seeds. Exact rows: seed-recipe.rects.
+Native tick timing excludes setup, CSV, census, captures, save/reload and hashes.
+Native time budget can truncate a case; completed_window=false is not qualification.
+Late window is the final quarter of requested ticks, not the completed subset.
+Active/rest windows are separate. A rest tick requires zero visits and zero remaining active blocks; no late-quarter assumption implies maturity.
+visited_cells counts kernel visits across all materials, not unique active flora cells.
+active_blocks/chunks are World scheduler observations. Exact per-cell sleep/wake counters are unavailable.
+funded/zero_energy tissue are resource observations, not dormancy. dormant_cells/cell_wakeups are null.
+When all resident activity blocks sleep, the final flora-in-sleeping-blocks count equals the full flora census. Otherwise it is null.
+Optional --observe-wakes enables existing PhysicsTotals and reports exact BlockWake/BlockSleep events excluding setup; overflow refuses.
+Observed timings include diagnostic overhead and must remain separate from the default diagnostics-off performance campaign.
+Candidate frontier is a snapshot pure-planner observation: Empty, credited soil Root, or aquatic Water with source-local Empty vacancy.
+It omits contact/thermal timing, masks, support retirement and canopy differentiation; not authoritative admission or scheduler activity.
+Funded subset has positive stored energy. Relay/contact fields are separate observations.
+Owned storage estimate excludes allocator metadata, OS stacks and unsupported backend extensions; it is not RSS.
+All cases retain capacity for 2048 chunks and 8192 cores. Fixed scheduler reserves dominate small-case memory; pre-growth storage is reported separately.
+Default Current/FreeMass laws and scheduler geometry remain. Configured workers differ from observed participation.
+PPM is actual native RGBA, not Godot presentation or owner physical evidence.
+Replay runs64 untimed additional ticks on source and restore and compares physical hash at both boundaries.

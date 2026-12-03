@@ -1,0 +1,616 @@
+{
+  "schema": "cybersand.megaflora002.authoring-help-audit.v1",
+  "date": "2026-12-02",
+  "scope": "Read-only catalogue/admission review and owner-facing help corrections; no native rebuild, simulation, or new graphical qualification",
+  "checkpoint_before_prose": "b108a5b5245ed8e17326d1a511e13c6e4790815c",
+  "checked_out_commit": "b108a5b5245ed8e17326d1a511e13c6e4790815c",
+  "changed_files": [
+    "godot/scripts/megaflora_help.gd",
+    "docs/operations/megaflora/botanical-renaissance-fungi.md"
+  ],
+  "previous_help_sha256": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+  "updated_help_sha256": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+  "identity_count": 31,
+  "appended_identity_count": 12,
+  "changed_help_ids": [
+    168,
+    171,
+    181,
+    184,
+    186,
+    193,
+    194
+  ],
+  "ordinary_selection_route": "Native inspector scans IDs0..255; shared picker iterates admitted native IDs; shape ceiling197; help dispatch167..197; Lab bounds against actual catalogue size; appearance and micro-scenario counts198. No stale ordinary-route bound found.",
+  "prior_graphical_evidence": {
+    "path": "docs/operations/megaflora/images/megaflora002-woody/application/application-readback.json",
+    "sha256": "6ba1e9fb174d531ea4897744cff6c1bad8416826a0cfb5df7d2eddf4246d2eec",
+    "checks": 647,
+    "source_identity": {
+      "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+      "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+      "display": "X11",
+      "expected_native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+      "godot": "4.7.2-stable (official)",
+      "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+      "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+      "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+      "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+      "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+      "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+      "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+      "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+      "megaflora_help.gd": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+      "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+      "native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+      "os": "Linux",
+      "selected_scenes": "megaflora002-redwood-forest,megaflora002-temperate-woodland,megaflora002-tropical-megaforest",
+      "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+      "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+      "source_sha": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+      "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+      "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+      "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+      "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+      "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+    },
+    "scope": "Existing local Godot4.7.2/GCC14 development receipt; all31 native endpoints, PAINT/Undo/Redo/authored save-reopen and mounted Inspect help. Its earlier help bytes remain exactly recorded and are not relabeled as the new prose."
+  },
+  "focused_parse": {
+    "exit_code": 0,
+    "runtime": "Godot4.7.2 local development",
+    "log": "parse-help-verified.log",
+    "log_sha256": "9ca1cb1b16c094aadf681e7460ecaa94992bb690e953ff66f9543f606df30adb",
+    "help_sha256": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193"
+  },
+  "candidate_custody": "No candidate binary or receipt changed. This post-checkpoint prose edit has only the focused parse check above; prior hosted/local qualification stays bound to its own original source and bytes.",
+  "input_sha256": {
+    "godot/scripts/megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+    "docs/operations/megaflora/botanical-renaissance-atlas.json": "fe9e3eb30763d4f64f7616260757e06745a4bc11ca82d831d0e7a5d9fbd708ac",
+    "materials/catalogue/catalogue.json": "d5b359741232c6660858f254a26658545279b1c3f2473e895447a88711d6df0f",
+    "materials/catalogue/generated/inspection.json": "b4ac7e35aa6216f872e51d2d9e84dde330680c92782249477a40cb9f3d8d2097",
+    "godot/scripts/material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+    "godot/scripts/shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+    "godot/scripts/material_lab_panel.gd": "3af594031b360bef5d06b226e181a2534ce5887a5c26b4a8030ac0a8b544af0f",
+    "godot/scripts/material_lab_catalogue.gd": "104f6ad290d225f4cafa431a78a1a57ff54ab4158be1d5c8c19c3a9f57e5b362",
+    "godot/scripts/workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+    "godot/scripts/workbench_paint_editor_shapes.gd": "07dd9f1bb0f4468bbd7837f9b99e1d5c59aed8fb3a483cb8da9c6835ff0c9aac",
+    "godot/scripts/material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+    "godot/scripts/microscenario_contract.gd": "20344aeb51826ba9e100395c209981277da996cda3782b7fe10d1b1cf08cbc47",
+    "native/include/cybersand/megaflora.hpp": "65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d",
+    "native/include/cybersand/megaflora_woody.hpp": "e1caccd738a6d1fce7dd646164d4222bbd249d8d0a46fc7e3ec2aabbf6575085",
+    "native/include/cybersand/megaflora_colonies.hpp": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+    "native/include/cybersand/megaflora_fungal.hpp": "09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5",
+    "native/src/world_megaflora.inc": "22a0fb3bbdd55782c7453043c4054711edc5dad6d6b46c0e070d299b23393ccb"
+  },
+  "species": [
+    {
+      "id": 167,
+      "name": "Broad Oak",
+      "appended": false,
+      "native_catalogue_key": "broad-oak",
+      "help": {
+        "try": "Dab Broad Oak above a deep Packed Earth bed, leaving plenty of space overhead.",
+        "watch": "Roots feed a thick trunk, broad branches, smaller twigs and clustered leaves.",
+        "limit": "Crowding and spent soil stop growth. Cutting support kills the attached upper tissue."
+      },
+      "habitat_review": "Finite Packed Earth bed, attached roots and vacant aerial space; all woody growth excludes replacing Water.",
+      "observed_atlas_ticks": 32768,
+      "atlas_capture": "images/megaflora002-woody/broad-oak-native-32768.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 627,
+      "text_corrected": false
+    },
+    {
+      "id": 168,
+      "name": "Spire Tree",
+      "appended": false,
+      "native_catalogue_key": "spire-tree",
+      "help": {
+        "try": "Plant Spire Tree in a tall open bay with a generous soil bed.",
+        "watch": "A substantial tapered trunk rises through layered branches and irregular foliage masses.",
+        "limit": "Finite supply can leave thin upper leaders even after growth rests; a bare shelf cannot fund a giant tree."
+      },
+      "habitat_review": "Finite Packed Earth bed, attached roots and vacant aerial space; all woody growth excludes replacing Water. Local allocation can leave sparse upper leaders despite scheduler rest.",
+      "observed_atlas_ticks": 32768,
+      "atlas_capture": "images/megaflora002-woody/spire-tree-native-32768.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 470,
+      "text_corrected": true
+    },
+    {
+      "id": 169,
+      "name": "Blue Conifer",
+      "appended": false,
+      "native_catalogue_key": "blue-conifer",
+      "help": {
+        "try": "Space Blue Conifer seeds across a soil bank and run the scene.",
+        "watch": "Tiered sideways branches carry dense blue-green foliage around an upright trunk.",
+        "limit": "Branches compete for space and finite root supply. Fire and corrosives destroy tissue."
+      },
+      "habitat_review": "Finite Packed Earth bed, attached roots and vacant aerial space; all woody growth excludes replacing Water.",
+      "observed_atlas_ticks": 32768,
+      "atlas_capture": "images/megaflora002-woody/blue-conifer-native-32768.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 457,
+      "text_corrected": false
+    },
+    {
+      "id": 170,
+      "name": "Drywood Tree",
+      "appended": false,
+      "native_catalogue_key": "drywood-tree",
+      "help": {
+        "try": "Plant Drywood Tree on a thin soil bed; compare it with Broad Oak.",
+        "watch": "Twisted stems, angled limbs and sparse ochre foliage make an open dry silhouette.",
+        "limit": "The dry appearance is a growth form, not a separate climate or humidity model."
+      },
+      "habitat_review": "Finite Packed Earth bed, attached roots and vacant aerial space; all woody growth excludes replacing Water.",
+      "observed_atlas_ticks": 32768,
+      "atlas_capture": "images/megaflora002-woody/drywood-tree-native-32768.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 435,
+      "text_corrected": false
+    },
+    {
+      "id": 171,
+      "name": "Mangrove Tree",
+      "appended": false,
+      "native_catalogue_key": "mangrove-tree",
+      "help": {
+        "try": "Dab Mangrove Tree on a soil bank beside Water, with room for spreading roots.",
+        "watch": "Several stems, broad roots and green branches form a tangled shoreline stand.",
+        "limit": "Water can guide nearby roots but is not food. Woody tissue needs Empty space and cannot displace Water."
+      },
+      "habitat_review": "Finite Packed Earth bed, attached roots and vacant aerial space; all woody growth excludes replacing Water. Nearby moisture biases roots, but mature props need open space and actual substrate contact.",
+      "observed_atlas_ticks": 32768,
+      "atlas_capture": "images/megaflora002-woody/mangrove-tree-native-32768.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 820,
+      "text_corrected": true
+    },
+    {
+      "id": 172,
+      "name": "Lattice Tree",
+      "appended": false,
+      "native_catalogue_key": "lattice-tree",
+      "help": {
+        "try": "Plant Lattice Tree in soil and leave open space on both sides.",
+        "watch": "Repeated angled limbs form an airy geometric crown with pale cyan foliage.",
+        "limit": "Each cell costs resource; crossing limbs do not create an unlimited growth source."
+      },
+      "habitat_review": "Finite Packed Earth bed, attached roots and vacant aerial space; all woody growth excludes replacing Water.",
+      "observed_atlas_ticks": 32768,
+      "atlas_capture": "images/megaflora002-woody/lattice-tree-native-32768.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 354,
+      "text_corrected": false
+    },
+    {
+      "id": 173,
+      "name": "Meadow Grass",
+      "appended": false,
+      "native_catalogue_key": "meadow-grass",
+      "help": {
+        "try": "Paint a few Meadow Grass seeds along the top of a Packed Earth bank.",
+        "watch": "Shallow runners spread the patch and send up blades of varied height.",
+        "limit": "Thin or exhausted soil limits coverage. Cut a patch and feed surviving tissue to recover."
+      },
+      "habitat_review": "Packed Earth surface; finite rhizomes and paid blades.",
+      "observed_atlas_ticks": 1280,
+      "atlas_capture": "images/megaflora002-colonies/successor-grass.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 185,
+      "text_corrected": false
+    },
+    {
+      "id": 174,
+      "name": "Marsh Reed",
+      "appended": false,
+      "native_catalogue_key": "marsh-reed",
+      "help": {
+        "try": "Plant Marsh Reed at a shallow Water margin over soil.",
+        "watch": "Wet runners establish upright culms, small side leaves and amber seed heads.",
+        "limit": "Submerged growth needs somewhere nearby to move Water; a fully sealed pool can block it."
+      },
+      "habitat_review": "Soil anchor beside actual wet contact; culms are rooted, and Water replacement requires a local vacancy.",
+      "observed_atlas_ticks": 1024,
+      "atlas_capture": "images/megaflora002-colonies/successor-reed.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 189,
+      "text_corrected": false
+    },
+    {
+      "id": 175,
+      "name": "Bramble Shrub",
+      "appended": false,
+      "native_catalogue_key": "bramble-shrub",
+      "help": {
+        "try": "Space Bramble Shrub seeds closely on soil to build a thicket.",
+        "watch": "Several stems branch into a broad green mass with occasional colored accents.",
+        "limit": "Crowded neighbors share available space; branches cannot grow through one another."
+      },
+      "habitat_review": "Finite soil plus clear aerial space; neighboring shrubs compete for occupied cells.",
+      "observed_atlas_ticks": 1280,
+      "atlas_capture": "images/megaflora002-colonies/successor-bramble.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 508,
+      "text_corrected": false
+    },
+    {
+      "id": 176,
+      "name": "Climbing Vine",
+      "appended": false,
+      "native_catalogue_key": "climbing-vine",
+      "help": {
+        "try": "Dab Climbing Vine beside a wall, tree or trellis, with soil at its foot.",
+        "watch": "Attached stems climb surfaces, cross short gaps and grow hanging tails.",
+        "limit": "Unsupported spans stay short. Sever a supporting cell to kill its dependent continuation."
+      },
+      "habitat_review": "Rooted finite soil supply and a nearby hard or woody attachment; unsupported bridges and tails are bounded.",
+      "observed_atlas_ticks": 8192,
+      "atlas_capture": "images/megaflora002-colonies/successor-vine-mature.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 29,
+      "text_corrected": false
+    },
+    {
+      "id": 177,
+      "name": "Carpet Moss",
+      "appended": false,
+      "native_catalogue_key": "carpet-moss",
+      "help": {
+        "try": "Put Carpet Moss at the edge of soil or a rough solid ledge.",
+        "watch": "Low runners and small leaves build a continuous cover along reachable surfaces.",
+        "limit": "It follows local contact and finite resources; it cannot coat a remote disconnected wall."
+      },
+      "habitat_review": "Connected soil or solid surface; bare ledges supply attachment but no renewable nutrients.",
+      "observed_atlas_ticks": 1280,
+      "atlas_capture": "images/megaflora002-colonies/successor-moss.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 75,
+      "text_corrected": false
+    },
+    {
+      "id": 178,
+      "name": "Giant Kelp",
+      "appended": false,
+      "native_catalogue_key": "giant-kelp",
+      "help": {
+        "try": "Plant Giant Kelp on soil below a small, finite Water reservoir with narrow outlets.",
+        "watch": "Wet tips raise tall stipes and side fronds; growth can bridge short dry gaps.",
+        "limit": "Fronds need wet contact. Water needs a nearby Empty cell; a sealed, fully filled pool blocks growth."
+      },
+      "habitat_review": "Rooted finite soil with recurrent wet contact; stipes bridge at most two consecutive dry steps, fronds need wet contact, and Water displacement needs vacancy.",
+      "observed_atlas_ticks": 2048,
+      "atlas_capture": "images/megaflora002-colonies/successor-kelp.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 33,
+      "text_corrected": false
+    },
+    {
+      "id": 179,
+      "name": "Floating Fern",
+      "appended": false,
+      "native_catalogue_key": "floating-fern",
+      "help": {
+        "try": "Dab Floating Fern directly above a Water surface.",
+        "watch": "A low surface mat spreads sideways, with small raised fans and short hanging roots.",
+        "limit": "Sideways spread needs Water beneath it. The growing tissue stays in place; it does not drift with currents."
+      },
+      "habitat_review": "Free Water surface supports sideways daughter runners; short hanging roots do not make a drifting body or supply water-derived food.",
+      "observed_atlas_ticks": 512,
+      "atlas_capture": "images/megaflora002-colonies/successor-floating-fern.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 14,
+      "text_corrected": false
+    },
+    {
+      "id": 180,
+      "name": "Myco Network",
+      "appended": false,
+      "native_catalogue_key": "myco-network",
+      "help": {
+        "try": "Dab Myco Network along a soil shelf beside Wood, Driftwood or Charred Timber.",
+        "watch": "A low network harvests dead matter and soil; exposed sites can raise Tower Fungus fruits.",
+        "limit": "Fruiting spends the network's supply. Soil and dead matter are consumed, not replenished."
+      },
+      "habitat_review": "Finite soil or admitted deadwood; connected network can spend its credit on Tower Fungus fruiting.",
+      "observed_atlas_ticks": 4096,
+      "atlas_capture": "images/megaflora002-fungal/fungal-180-native-tick4096.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 245,
+      "text_corrected": false
+    },
+    {
+      "id": 181,
+      "name": "Tower Fungus",
+      "appended": false,
+      "native_catalogue_key": "tower-fungus",
+      "help": {
+        "try": "Plant Tower Fungus above soil, leaving broad open space around the eventual cap.",
+        "watch": "A thick pale stalk rises into a wide, filled pink cap with a pale underside.",
+        "limit": "A long stalk needs enough food left for its cap. Add Feed beside connected tissue to continue."
+      },
+      "habitat_review": "Finite soil and lateral clearance; thick capped bodies have pale undersides, not a separate gill growth system.",
+      "observed_atlas_ticks": 4096,
+      "atlas_capture": "images/megaflora002-fungal/fungal-181-native-tick4096.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 633,
+      "text_corrected": true
+    },
+    {
+      "id": 182,
+      "name": "Fan Coral",
+      "appended": false,
+      "native_catalogue_key": "fan-coral",
+      "help": {
+        "try": "Plant Fan Coral on a bank, or beside Water with local open space.",
+        "watch": "Broad coral-colored fans diverge from a paid upright spine into branching terminal tissue.",
+        "limit": "Its branching is stylized and resource-limited; underwater growth still preserves Water."
+      },
+      "habitat_review": "Finite substrate and open space; optional Water contact is supported, but wetness is not an obligate growth gate.",
+      "observed_atlas_ticks": 4096,
+      "atlas_capture": "images/megaflora002-fungal/fungal-182-native-tick4096.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 247,
+      "text_corrected": false
+    },
+    {
+      "id": 183,
+      "name": "Prism Flora",
+      "appended": false,
+      "native_catalogue_key": "prism-flora",
+      "help": {
+        "try": "Dab Prism Flora above soil, then add a little Nano Feed beside depleted tissue.",
+        "watch": "Blue facets rise, turn inward and meet around an upright crystalline spine.",
+        "limit": "Occupied joins stop new cells; crystal-like appearance does not grant unlimited mineral supply."
+      },
+      "habitat_review": "Finite substrate; local Nano Feed can refill active depleted fronts without creating new resource.",
+      "observed_atlas_ticks": 4096,
+      "atlas_capture": "images/megaflora002-fungal/fungal-183-native-tick4096.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 119,
+      "text_corrected": false
+    },
+    {
+      "id": 184,
+      "name": "Weave Flora",
+      "appended": false,
+      "native_catalogue_key": "weave-flora",
+      "help": {
+        "try": "Plant Weave Flora above soil with a clear upward bay and small finite Nano Feed deposits nearby.",
+        "watch": "Two diagonal strands repeatedly turn and branch into a geometric woven lattice.",
+        "limit": "A visual crossing does not restore a severed support path. New strands still need resource."
+      },
+      "habitat_review": "Finite substrate below spreading leaders; additional Nano Feed is finite and cannot substitute for unlimited support.",
+      "observed_atlas_ticks": 4096,
+      "atlas_capture": "images/megaflora002-fungal/fungal-184-native-tick4096.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 509,
+      "text_corrected": true
+    },
+    {
+      "id": 185,
+      "name": "Lantern Bloom",
+      "appended": false,
+      "native_catalogue_key": "lantern-bloom",
+      "help": {
+        "try": "Dab Lantern Bloom on soil with space for side arms and hanging growth.",
+        "watch": "A dark upright stem carries short shoulders and closed golden pendant lobes.",
+        "limit": "The pendants are real finite tissue; cutting their shoulder removes their living support."
+      },
+      "habitat_review": "Finite soil; exact-parent shoulder attachment carries paid filled pendants.",
+      "observed_atlas_ticks": 4096,
+      "atlas_capture": "images/megaflora002-fungal/fungal-185-native-tick4096.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 89,
+      "text_corrected": false
+    },
+    {
+      "id": 186,
+      "name": "Giant Redwood",
+      "appended": true,
+      "native_catalogue_key": "giant-redwood",
+      "help": {
+        "try": "Plant Giant Redwood above a deep, broad Packed Earth bed with a tall clear bay.",
+        "watch": "Paid cambium builds a massive tapered bole, layered branches and irregular needle clusters.",
+        "limit": "Large crowns take thousands of native ticks. Limited local supply can leave upper leaders sparse after growth rests."
+      },
+      "habitat_review": "Finite Packed Earth bed, attached roots and vacant aerial space; all woody growth excludes replacing Water. Local allocation can leave sparse upper leaders despite scheduler rest.",
+      "observed_atlas_ticks": 32768,
+      "atlas_capture": "images/megaflora002-woody/giant-redwood-native-32768.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 494,
+      "text_corrected": true
+    },
+    {
+      "id": 187,
+      "name": "Banyan Tree",
+      "appended": true,
+      "native_catalogue_key": "banyan-tree",
+      "help": {
+        "try": "Give Banyan Tree deep soil and broad open ground on both sides.",
+        "watch": "Spreading limbs, substantial collars and secondary axes build a wide multi-layer crown.",
+        "limit": "Every root and branch consumes finite resources; a drawn mature trunk is not required."
+      },
+      "habitat_review": "Finite Packed Earth bed, attached roots and vacant aerial space; all woody growth excludes replacing Water. Paid prop shafts become roots only upon real substrate contact.",
+      "observed_atlas_ticks": 32768,
+      "atlas_capture": "images/megaflora002-woody/banyan-tree-native-32768.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 996,
+      "text_corrected": false
+    },
+    {
+      "id": 188,
+      "name": "Weeping Willow",
+      "appended": true,
+      "native_catalogue_key": "weeping-willow",
+      "help": {
+        "try": "Plant Weeping Willow on a generous soil bank with open space beneath its branches.",
+        "watch": "Wide limbs carry long drooping sprays and overlapping green leaf lobes.",
+        "limit": "Hanging growth depends on its exact supporting branch; severed tissue loses viability."
+      },
+      "habitat_review": "Finite Packed Earth bed, attached roots and vacant aerial space; all woody growth excludes replacing Water.",
+      "observed_atlas_ticks": 32768,
+      "atlas_capture": "images/megaflora002-woody/weeping-willow-native-32768.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 452,
+      "text_corrected": false
+    },
+    {
+      "id": 189,
+      "name": "Umbrella Acacia",
+      "appended": true,
+      "native_catalogue_key": "umbrella-acacia",
+      "help": {
+        "try": "Place Umbrella Acacia above soil in a broad, unobstructed bay.",
+        "watch": "Tapered woody limbs spread into an elevated, flatter umbrella crown.",
+        "limit": "Location and obstacles vary the crown; the dry appearance is not a climate simulation."
+      },
+      "habitat_review": "Finite Packed Earth bed, attached roots and vacant aerial space; all woody growth excludes replacing Water.",
+      "observed_atlas_ticks": 32768,
+      "atlas_capture": "images/megaflora002-woody/umbrella-acacia-native-32768.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 573,
+      "text_corrected": false
+    },
+    {
+      "id": 190,
+      "name": "Fern Bracken",
+      "appended": true,
+      "native_catalogue_key": "fern-bracken",
+      "help": {
+        "try": "Dab Fern Bracken on deep soil with room for a low colony.",
+        "watch": "Rhizomes feed pinnate fronds, broad leaf fans and a layered prehistoric understory.",
+        "limit": "Frond length, soil and occupied space bound growth; roots do not replenish food."
+      },
+      "habitat_review": "Finite soil bank; rhizomes, rachises and pinnae use bounded developmental extents.",
+      "observed_atlas_ticks": 3072,
+      "atlas_capture": "images/megaflora002-colonies/successor-bracken.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 317,
+      "text_corrected": false
+    },
+    {
+      "id": 191,
+      "name": "Bamboo Reed",
+      "appended": true,
+      "native_catalogue_key": "bamboo-reed",
+      "help": {
+        "try": "Plant Bamboo Reed on a deep broad soil bed with tall clear space.",
+        "watch": "Thick canes, distinct nodes and leafy branches form a substantial grove.",
+        "limit": "This is a dry-land bamboo form; its name does not impose the Marsh Reed wet-contact rule."
+      },
+      "habitat_review": "Finite soil bank and tall clearance; no Marsh Reed wet-contact requirement.",
+      "observed_atlas_ticks": 3072,
+      "atlas_capture": "images/megaflora002-colonies/successor-bamboo.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 228,
+      "text_corrected": false
+    },
+    {
+      "id": 192,
+      "name": "Water Lily",
+      "appended": true,
+      "native_catalogue_key": "water-lily",
+      "help": {
+        "try": "Dab Water Lily directly above a real free Water surface.",
+        "watch": "Paid surface runners raise shallow pads and flowers above short hanging roots.",
+        "limit": "Plants remain stationary; growth preserves Water and a sealed filled pool can block it."
+      },
+      "habitat_review": "Free Water surface with nearby growth space; finite surface runners, shallow pads and hanging roots remain stationary.",
+      "observed_atlas_ticks": 2048,
+      "atlas_capture": "images/megaflora002-colonies/successor-lily.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 17,
+      "text_corrected": false
+    },
+    {
+      "id": 193,
+      "name": "Hanging Epiphyte",
+      "appended": true,
+      "native_catalogue_key": "hanging-epiphyte",
+      "help": {
+        "try": "Place Hanging Epiphyte below a supported ledge with adjacent Packed Earth humus or finite Nano Feed, or beside living woody skeleton with food.",
+        "watch": "Finite supplied credit extends a hanging axis with branching leaf fans.",
+        "limit": "The host is never consumed. Cutting the supporting lineage removes the dependent drape."
+      },
+      "habitat_review": "Actual non-flora support or live woody skeleton for attachment; adjacent Packed Earth humus or Nano Feed funds extent; host itself is not food.",
+      "observed_atlas_ticks": 3072,
+      "atlas_capture": "images/megaflora002-colonies/successor-epiphyte.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 211,
+      "text_corrected": true
+    },
+    {
+      "id": 194,
+      "name": "Shelf Fungus",
+      "appended": true,
+      "native_catalogue_key": "shelf-fungus",
+      "help": {
+        "try": "Place Shelf Fungus beside Wood, Driftwood or Charred Timber, or on a finite soil face.",
+        "watch": "Amber brackets climb actual deadwood through paid surface runners; soil-only seeds make low shelves.",
+        "limit": "Admitted deadwood is consumed. Living trees and Oak Timber are not food hosts; depleted cut Wood cannot fund regrowth."
+      },
+      "habitat_review": "Wood, Driftwood, Charred Timber or finite soil face; low soil brackets versus vertical actual-deadwood runners; no live-tree or Oak Timber food uptake.",
+      "observed_atlas_ticks": 4096,
+      "atlas_capture": "images/megaflora002-fungal/fungal-194-native-tick4096.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 99,
+      "text_corrected": true
+    },
+    {
+      "id": 195,
+      "name": "Puffball Colony",
+      "appended": true,
+      "native_catalogue_key": "puffball-colony",
+      "help": {
+        "try": "Plant Puffball Colony on soil with space for rounded fruits.",
+        "watch": "Low networks raise broad pale lobes and irregular clusters of substantial fungal tissue.",
+        "limit": "Each cell is paid; crowded or depleted patches stop without an automatic refill."
+      },
+      "habitat_review": "Finite soil and local clearance for rounded paid fruit bodies.",
+      "observed_atlas_ticks": 4096,
+      "atlas_capture": "images/megaflora002-fungal/fungal-195-native-tick4096.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 185,
+      "text_corrected": false
+    },
+    {
+      "id": 196,
+      "name": "Spiral Coral",
+      "appended": true,
+      "native_catalogue_key": "spiral-coral",
+      "help": {
+        "try": "Dab Spiral Coral above substrate beside Water and nearby open space.",
+        "watch": "Bounded curling arms and fine terminal branches form a strange coral silhouette.",
+        "limit": "Underwater displacement needs capacity; neither Water nor nutrient is invented."
+      },
+      "habitat_review": "Finite substrate and space; optional wet habitat preserves existing Water through capacity-limited displacement.",
+      "observed_atlas_ticks": 4096,
+      "atlas_capture": "images/megaflora002-fungal/fungal-196-native-tick4096.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 189,
+      "text_corrected": false
+    },
+    {
+      "id": 197,
+      "name": "Living Lattice",
+      "appended": true,
+      "native_catalogue_key": "living-lattice",
+      "help": {
+        "try": "Plant Living Lattice above soil with a tall open bay and small finite Feed deposits.",
+        "watch": "Separated leaders support interwoven-looking meshes of real structural and luminous tissue.",
+        "limit": "Crossings do not create new support or credit; repair requires a surviving funded connection."
+      },
+      "habitat_review": "Finite soil and open bay; local finite Feed can support connected lattice development, without electrical circuitry or merged parent authority.",
+      "observed_atlas_ticks": 4096,
+      "atlas_capture": "images/megaflora002-fungal/fungal-197-native-tick4096.png",
+      "previous_native_endpoint_before": 1,
+      "previous_native_endpoint_after": 743,
+      "text_corrected": false
+    }
+  ]
+}

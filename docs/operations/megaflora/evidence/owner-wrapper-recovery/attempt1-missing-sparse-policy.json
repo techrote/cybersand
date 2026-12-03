@@ -1,0 +1,30 @@
+{
+  "schema": "cybersand.megaflora002.owner-wrapper-recovery-check.v1",
+  "scope": "Focused synthetic package guards after workspace-loss reconstruction. This is a new source-scoped rerun, not a replay of the original 0.299-second 23-test output, and not hosted or physical Windows qualification.",
+  "base_commit": "0d0297faba9591f6db69f91f189dfd2685d7725a",
+  "dirty_source": true,
+  "command": [
+    "python3",
+    "tools/megaflora002/test_qualification.py",
+    "-v"
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 1,
+  "checks": null,
+  "elapsed_seconds": 0.12272098899995854,
+  "source_sha256": {
+    "tools/megaflora002/package.py": "c4dc786350c68ccfe8ff72ae5b76b5bf7e16146c56d52c766980e801033a239b",
+    "tools/megaflora002/test_qualification.py": "0eee015b1fb5b0f3f6351dd82c30d992f6b434d12444d484ab9e8f18ad512997",
+    "tools/megaflora002/qualification.py": "8964111ce5babda9f84682161964047df1fc561927294bb3946fff9d32ee62da"
+  },
+  "original_pre_disconnect_source_sha256": {
+    "tools/megaflora002/package.py": "05f95a0809d127822e29d233ad20d689c2ee3a0d843fac677e0242aa4d6c7c65",
+    "tools/megaflora002/test_qualification.py": "bcb660e1936c2bd3365d9223753f403773c7419bd93a4aa97465a487ee3e3704"
+  },
+  "log_sha256": "55ddc36a98eea9acf3585c3d61ac2a9a9787423fbfebf615eac3e2c5e1b2d630",
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD",
+  "recorded_utc": "2026-12-02T06:45:30.197183+00:00"
+}

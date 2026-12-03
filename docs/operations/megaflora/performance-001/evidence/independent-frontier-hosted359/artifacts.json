@@ -1,0 +1,65 @@
+[
+  {
+    "id": 15589815382,
+    "file": "artifact-15589815382.zip",
+    "bytes": 1203205,
+    "sha256": "d9c38e5c47f5fcf8377b1e17807e792f574a29268a578002d17baf5d6c4a5d10",
+    "name": "megaflora-performance-001-matched-botanical-fungal-512x512-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1"
+  },
+  {
+    "id": 15589747302,
+    "file": "artifact-15589747302.zip",
+    "bytes": 4775733,
+    "sha256": "d4140e0f0b6e06b92fe481a5508b585f124b0dca6dfa6792bfa3a596b6efaaa5",
+    "name": "megaflora-performance-001-matched-botanical-forest-512x512-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1"
+  },
+  {
+    "id": 15589401641,
+    "file": "artifact-15589401641.zip",
+    "bytes": 3718885,
+    "sha256": "d681fe638a00ef4cff1e02ec6c92a9c6c1d89ce94608cd3cfc3c2d34c9ec09bb",
+    "name": "megaflora-performance-001-matched-botanical-monument-512x512-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1"
+  },
+  {
+    "id": 15588942797,
+    "file": "artifact-15588942797.zip",
+    "bytes": 7940007,
+    "sha256": "a5c1257e7c0291f1ebc4d445e894226c104ea7fafed314db4bc8217abd37090e",
+    "name": "megaflora-performance-001-matched-botanical-rested-cut-recovery-2048x1024-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1"
+  },
+  {
+    "id": 15588829207,
+    "file": "artifact-15588829207.zip",
+    "bytes": 9985261,
+    "sha256": "48334c90d2586fb540efb5a8d20ecc81d2b2dcf6749404ced774ea5786209122",
+    "name": "megaflora-performance-001-matched-botanical-fungal-8192x1024-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1"
+  },
+  {
+    "id": 15589396940,
+    "file": "artifact-15589396940.zip",
+    "bytes": 27310754,
+    "sha256": "13bb768547d368e3bf5111ef741b3948a03b8ff27d52c7884870f20b2409c395",
+    "name": "megaflora-performance-001-msvc-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1"
+  },
+  {
+    "id": 15590146492,
+    "file": "artifact-15590146492.zip",
+    "bytes": 1069926,
+    "sha256": "01859849ed5892dc40ea2fd8132e9b5d01b27218b3421594f003b75a418a55e2",
+    "name": "megaflora-performance-001-native-comparison-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1"
+  },
+  {
+    "id": 15588594303,
+    "file": "artifact-15588594303.zip",
+    "bytes": 274913,
+    "sha256": "8e634294e88889ffb96ac91eaf80e23fceb01ca2e4c296f7a449497277a68319",
+    "name": "megaflora-performance-001-performance-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1"
+  },
+  {
+    "id": 15588231840,
+    "file": "artifact-15588231840.zip",
+    "bytes": 852,
+    "sha256": "8f281657937e20e56e518094f523f5b0cd6c9cf855f018d16f88aa67661c1ab3",
+    "name": "megaflora-performance-001-registration-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "case": "botanical-forest-512x512",
+    "a1_active_seconds": 79.8660940985,
+    "a2_active_seconds": 76.17842613900001,
+    "incremental_speedup": 1.0484082980760359,
+    "non_timing_ticks_equal": true,
+    "snapshot_jsonl_equal": true,
+    "scope": "concurrent development"
+  },
+  {
+    "case": "botanical-fungal-512x512",
+    "a1_active_seconds": 2.4865895719999997,
+    "a2_active_seconds": 2.1644541155,
+    "incremental_speedup": 1.1488298847238834,
+    "non_timing_ticks_equal": true,
+    "snapshot_jsonl_equal": true,
+    "scope": "concurrent development"
+  }
+]

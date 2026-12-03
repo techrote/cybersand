@@ -17,6 +17,8 @@ const MATERIAL_NAMES := ["Sand","Dust","Rust","Stone","Seed","Salt","Sodium","Gu
 # GEN-008 standalone baselines use a separately bounded raw material payload.
 const MAX_RUNS := 32768
 const MAX_STAMPS := 32768
+const MAX_CANVAS_SIDE := 8192
+const MAX_CANVAS_CELLS := 8192 * 1024
 const DIRECTORY := "user://workbench"
 const BYTE_LIMIT := 1024 * 1024
 const DEFAULT_OPTIONS := {"budget":20.0,"mass_multiplier":1.0,"inertia_multiplier":1.0,
@@ -576,8 +578,10 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if not value.extent is Array or value.extent.size() != 2:
 		return "Invalid canvas extent."
 	for side: Variant in value.extent:
-		if not _integer(side,512,2048) or int(side) % 64 != 0:
-			return "Each canvas side must be 512–2048 cells in multiples of 64."
+		if not _integer(side,512,MAX_CANVAS_SIDE) or int(side) % 64 != 0:
+			return "Each canvas side must be 512–8192 cells in multiples of 64."
+	if int(value.extent[0]) * int(value.extent[1]) > MAX_CANVAS_CELLS:
+		return "The authored canvas exceeds the 8,388,608-cell construction budget."
 	var size := extent_of(value)
 	if value.response not in RESPONSES or not value.normalize is bool or not value.fire is bool:
 		return "Invalid response, normalization or fire setting."

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "Local GCC14.2 Linux sanitizer environment witness; does not qualify leaks or replace the inherited required gate.",
+  "source_commit": "240d56ff07b2a0a57d237ce60183d6eb2123a212",
+  "binary": "test_material_renaissance_quality",
+  "binary_sha256": "cc897f8d182dcbd10900e6a8b3954056a64b408c2927806c913cdf3208d8c165",
+  "required_leak_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "required_leak_exit_code": 1,
+  "detail_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "LSAN_OPTIONS": "verbosity=1:log_threads=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "detail_exit_code": 1,
+  "exact_failure_lines": [
+    "==5==LeakSanitizer: checking for leaks==10==Could not attach to thread 5 (errno 1).",
+    "==10==Failed suspending threads.",
+    "==5==LeakSanitizer has encountered a fatal error.",
+    "==5==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)"
+  ],
+  "partial_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "partial_exit_code": 0,
+  "partial_log": "asan-ubsan-no-leak-quality-smoke.log",
+  "partial_scope": "Address/undefined-behavior instrumentation only; leak detection disabled. The full sanitizer gate is unresolved locally.",
+  "command": [
+    "test_material_renaissance_quality"
+  ],
+  "outputs": {
+    "leak-enabled-environment-failure.log": {
+      "sha256": "a6d55f753cfe63b1b3fbe0062b8500cd80b9960f92ad3ef64bd5fa94b454ad1e",
+      "bytes": 219
+    },
+    "asan-ubsan-no-leak-quality-smoke.log": {
+      "sha256": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+      "bytes": 87
+    },
+    "leak-enabled-environment-detail.log.gz": {
+      "sha256": "d028669a67f70072498025d116e172206eb62302507abdceb0a214fb622d5795",
+      "uncompressed_sha256": "b9d9d47e68309acf94c12e4948e79320e4264a256510d549202bb8bc19f3dd82",
+      "uncompressed_bytes": 480130,
+      "bytes": 6708
+    }
+  }
+}

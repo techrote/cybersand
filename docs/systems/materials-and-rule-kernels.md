@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-runtime-model, material-kernel-cadence, reactive-material-families]
 status: Current
 scope: Native material identity, descriptors, mutable state, kernel execution, current interactions, and extension boundaries
-last-reviewed: 2026-11-04
+last-reviewed: 2026-11-30
 related-documents: [themed-construction-materials.md, material-appearance-and-rendering.md, water-design.md, smoke-heat-pressure-roadmap.md, ../research/sandspiel-performance-and-material-port.md]
 ---
 
@@ -24,9 +24,8 @@ Test executions are scoped in the [evidence ledger](../reference/validation-evid
 [material.hpp](../../native/include/cybersand/material.hpp) defines byte-sized
 `Material`, `MaterialDefinition`, `RuleKernel`, and constexpr descriptor lookup.
 IDs 0–19 preserve the attributed Sandspiel numbering; 10 is invalid and
-`Gas` aliases `Smoke` at 4. Project IDs continue through 131 (`kLastMaterial`;
-building materials start at `kFirstBuildingMaterial` = 81). Excluding Empty and
-invalid 10 leaves 130 paintable materials. UI slots are not serialized IDs.
+`Gas` aliases `Smoke` at 4. On the [Material Renaissance Draft/HOLD candidate](material-renaissance.md),
+the predecessor appends IDs 132–160. The [experimental 002 successor](../operations/material-renaissance-002/mission.md) appends 161–166 (`kLastMaterial` = NutrientVein), retaining all predecessor descriptors. The building range remains 81–131. There are 167 allocated slots: excluding Empty and invalid 10 leaves 165 paintable materials, plus Empty as the eraser. All additions remain Draft/HOLD. UI slots are not serialized IDs.
 Descriptor and pair-rule edits also change the LCB liquid-policy identity; see the
 [regeneration sequence](../architecture/liquid-solver-family-policy.md#regenerating-identity-after-a-material-or-rule-edit).
 
@@ -44,6 +43,11 @@ state. Stone `state_b` distinguishes
 brace-aware Stone from explosion-created granular falling Stone. Temperature
 is a separate optional field; [its current uses](smoke-heat-pressure-roadmap.md)
 do not constitute a heat solver.
+
+The [Renaissance contract](material-renaissance.md) and its
+[living-pixel detail](material-renaissance-living.md) define appended compact
+state, finite resources and new material families. The four new kernel IDs are
+27–30; no old enum, storage carrier or save format is widened.
 
 ## Kernel execution and cadence
 
@@ -69,7 +73,9 @@ identity or completion timing.
 Some waiting rules keep blocks active without a false render write. Persistent
 compact-pair and Ice contacts use a scheduled block wake instead; other specialized
 kernels retain their existing waiting behavior. Activity and contact persistence
-therefore still matter outside that repaired scope.
+therefore still matter outside that repaired scope. Material Renaissance adds
+one narrow Molten Glass cold-deadline wake correction; hot resting glass and
+other liquid scheduling remain unchanged.
 This deterministic cadence is Current approximate runtime behavior; it is not
 a selectable strict-every-contact mode or full replay capture.
 

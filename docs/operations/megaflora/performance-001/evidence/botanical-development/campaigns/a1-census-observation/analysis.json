@@ -1,0 +1,65 @@
+{
+  "scope": "Optional observer instrumentation; no production performance claim. Shared cloud host and compiler layout can affect observed ratio.",
+  "nontiming_tick_columns_identical": true,
+  "snapshot_jsonl_bytes_identical": true,
+  "snapshot_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+  "fungal_ABBA_native_seconds": {
+    "normal": 2.7602419585,
+    "census": 2.3473930875
+  },
+  "observed_census_to_normal_duration_ratio": 0.8504301879302079,
+  "interpretation": "Enabled instrumented binary was faster in this observation. This is not evidence of negative intrinsic observer cost; timings remain observer-bearing and are excluded from production comparisons.",
+  "disabled_world_object_sha256": "ab16641f2dfa6311c543e083f50e04c9859f3775955d3ef087643649025aabea",
+  "disabled_world_object_byte_identical": true,
+  "counts": {
+    "botanical-fungal-512x512": {
+      "scope": "all kernel calls in this process, including replay Worlds",
+      "overflow": false,
+      "fixed_counter_bytes": 120,
+      "counts": {
+        "visits": 8595461,
+        "zero_credit_no_donor": 1790342,
+        "planner_calls": 6805119,
+        "proposed_buds": 7703978,
+        "growth_attempts": 7702612,
+        "growth_writes": 8425,
+        "blocked_growth": 7694187,
+        "nutrient_uptakes": 0,
+        "uptake_credits": 0,
+        "relay_writes": 236026,
+        "relay_credits": 2950909,
+        "dependency_checks": 8593580,
+        "unsupported_retirements": 0,
+        "planned_no_op_calls": 6571280
+      },
+      "zero_credit_skip_fraction": 0.20828923544647576,
+      "blocked_growth_attempt_fraction": 0.9989062151903796,
+      "zero_credit_or_planned_noop_fraction": 0.9727950600904361
+    },
+    "botanical-forest-512x512": {
+      "scope": "all kernel calls in this process, including replay Worlds",
+      "overflow": false,
+      "fixed_counter_bytes": 120,
+      "counts": {
+        "visits": 224316601,
+        "zero_credit_no_donor": 54086726,
+        "planner_calls": 170229875,
+        "proposed_buds": 386993608,
+        "growth_attempts": 386932549,
+        "growth_writes": 50520,
+        "blocked_growth": 386882029,
+        "nutrient_uptakes": 0,
+        "uptake_credits": 0,
+        "relay_writes": 4045320,
+        "relay_credits": 15364790,
+        "dependency_checks": 224291536,
+        "unsupported_retirements": 399,
+        "planned_no_op_calls": 166195390
+      },
+      "zero_credit_skip_fraction": 0.24111780295743693,
+      "blocked_growth_attempt_fraction": 0.9998694346078391,
+      "zero_credit_or_planned_noop_fraction": 0.9820143271518277
+    }
+  },
+  "counting_limit": "The zero-credit/no-donor path can preserve an anchor establishment marker; its counter is not by itself an exact no-write count. Planned no-op calls are exact no-write observations."
+}
