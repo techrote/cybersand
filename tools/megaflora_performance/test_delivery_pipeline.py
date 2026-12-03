@@ -77,6 +77,21 @@ class DeliveryPipeline(unittest.TestCase):
                      "'--relocated-evidence'", "'--independent-evidence'"):
             self.assertIn(text, publication)
 
+    def test_single_artifact_id_downloads_explicitly_use_flat_payload_layout(self):
+        # The pinned download action treats only name-based selection as a
+        # single artifact by default. One artifact ID still nests its payload
+        # unless merge-multiple is explicitly true. Matched families stay apart.
+        count = 0
+        for step in re.split(r"(?m)(?=^      - )", self.text):
+            if "          artifact-ids:" not in step:
+                continue
+            count += 1
+            if "steps.artifacts.outputs.matched_ids" in step:
+                self.assertIn("          merge-multiple: false", step)
+            else:
+                self.assertIn("          merge-multiple: true", step)
+        self.assertEqual(count, 13)
+
 
 if __name__ == "__main__":
     unittest.main()
