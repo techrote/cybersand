@@ -152,8 +152,73 @@ func chronological_history_cases() -> void:
 	check(ring.history().times_usec.is_empty(), "reset exposes no retired ring entries")
 
 
+func scalar_frame_statistics(ring: RefCounted, now: int) -> Dictionary:
+	# Independent full oldest-first scan: do not share the candidate's early
+	# exit or traversal order when deciding which callback values are eligible.
+	var ordered := PackedFloat64Array()
+	var first: int = now
+	var stalls: int = 0
+	for offset: int in range(ring._frame_count):
+		var slot: int = posmod(ring._frame_next - ring._frame_count + offset, Model.FRAME_CAPACITY)
+		if now - ring._frame_times[slot] > Model.FRAME_WINDOW_USEC:
+			continue
+		ordered.append(ring._frame_intervals[slot])
+		first = mini(first, ring._frame_times[slot] - int(ring._frame_intervals[slot] * 1000.0))
+		stalls += int(ring._frame_intervals[slot] > 50.0)
+	ordered.sort()
+	var percentiles := PackedFloat64Array([-1.0, -1.0, -1.0])
+	if not ordered.is_empty():
+		var fractions := PackedFloat64Array([0.5, 0.95, 0.99])
+		for index: int in range(fractions.size()):
+			var position: float = float(ordered.size() - 1) * fractions[index]
+			percentiles[index] = lerpf(ordered[int(floor(position))], ordered[int(ceil(position))], position - floor(position))
+	return {"available":not ordered.is_empty(), "count":ordered.size(),
+		"p50_ms":percentiles[0], "p95_ms":percentiles[1], "p99_ms":percentiles[2],
+		"max_ms":ordered[-1] if not ordered.is_empty() else -1.0,
+		"stalls_over_50ms":stalls, "window_seconds":float(now - first) / 1000000.0, "sample_usec":now}
+
+
+func check_frame_statistics(ring: RefCounted, now: int, label: String) -> void:
+	var expected: Dictionary = scalar_frame_statistics(ring, now)
+	var before_times: PackedInt64Array = ring._frame_times.duplicate()
+	var before_intervals: PackedFloat64Array = ring._frame_intervals.duplicate()
+	var before_count: int = ring._frame_count
+	var before_next: int = ring._frame_next
+	ring._refresh_frame_statistics(now)
+	check(ring.frame_statistics == expected, "statistics match complete scalar population: " + label)
+	check(ring._frame_times == before_times and ring._frame_intervals == before_intervals
+		and ring._frame_count == before_count and ring._frame_next == before_next,
+		"statistics refresh preserves stored callbacks: " + label)
+
+
+func frame_statistics_tail_cases() -> void:
+	var ring := Model.new()
+	var now: int = 1000000
+	ring.reset(now)
+	check_frame_statistics(ring, now, "empty")
+	var deltas := PackedInt64Array([1, 999, 1001, 16667, 33333, 49999, 50000, 50001, 100000, 225000, 1000000])
+	for index: int in range(3200):
+		var interval: int = 16667 if index < 800 else (225000 if index < 1600 else deltas[(index * 7 + index / 11) % deltas.size()])
+		now += interval
+		ring.observe_frame(now)
+		if index < 20 or index % 113 == 0 or index in [510, 511, 512, 1023, 1024, 2047, 2048, 3199]:
+			check_frame_statistics(ring, now, str(index))
+			check_frame_statistics(ring, now + Model.FRAME_WINDOW_USEC, "inclusive cutoff " + str(index))
+			check_frame_statistics(ring, now + Model.FRAME_WINDOW_USEC + 1, "expired " + str(index))
+		if index in [1600, 2300]:
+			now += 2 * Model.FRAME_WINDOW_USEC
+			ring.observe_frame(now)
+			check_frame_statistics(ring, now, "long gap " + str(index))
+		if index == 2700:
+			now -= 5
+			ring.observe_frame(now)
+			check_frame_statistics(ring, now, "clock rollback")
+	check_frame_statistics(ring, now, "final wrapped population")
+
+
 func run() -> void:
 	chronological_history_cases()
+	frame_statistics_tail_cases()
 	var metric := Model.new()
 	var now: int = 1000000
 	metric.reset(now)

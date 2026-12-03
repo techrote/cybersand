@@ -1,0 +1,7 @@
+{
+  "schema": "workbench-production-002-netgraph-model-run-v1",
+  "run_epoch": 1,
+  "model_timing": true,
+  "disposition": "Draft/HOLD",
+  "scope": "isolated-control-model-only"
+}

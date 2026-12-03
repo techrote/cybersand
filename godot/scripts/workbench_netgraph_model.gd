@@ -278,10 +278,14 @@ func _refresh_frame_statistics(now_usec: int) -> void:
 	var count: int = 0
 	var first: int = now_usec
 	var stalls: int = 0
+	# observe_frame records strictly increasing timestamps and resets on rollback.
+	# Begin at the newest callback so the first expired entry ends the scan;
+	# low-cadence windows need not revisit hundreds of already expired entries.
+	# The inclusive cutoff, retained values and sorted percentiles are unchanged.
 	for offset: int in range(_frame_count):
-		var index: int = posmod(_frame_next - _frame_count + offset, FRAME_CAPACITY)
+		var index: int = posmod(_frame_next - 1 - offset, FRAME_CAPACITY)
 		if now_usec - _frame_times[index] > FRAME_WINDOW_USEC:
-			continue
+			break
 		values[count] = _frame_intervals[index]
 		first = mini(first, _frame_times[index] - int(_frame_intervals[index] * 1000.0))
 		if _frame_intervals[index] > 50.0:
