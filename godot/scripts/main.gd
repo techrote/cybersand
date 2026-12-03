@@ -988,7 +988,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	if adopt_authored_law: settings.workbench_wave_flow = false
 	# C2048 belongs to PressureFlow. Keep its staged value for comparison, but
 	# every other law uses the ordinary non-pressure construction capacity.
-	if has_pressure_capacity and water_family == "pressure_flow_v1":
+	if water_options.has("pressure_gas_compartment_capacity") and water_family == "pressure_flow_v1":
 		settings["pressure_gas_compartment_capacity"] = water_options.pressure_gas_compartment_capacity
 	# PF renaissance approximate gas modes (all default-exact when absent).
 	for key: String in ["pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells","pressure_bulk_transport"]:
