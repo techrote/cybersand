@@ -10,13 +10,21 @@ records the actual remote observations.
 | Increment | Adoption and purpose | Independent route |
 | --- | --- | --- |
 | A: seven production writers | Retained #871 projection already present in #874 | Original #871 stays unchanged |
-| A: Windows replacement retry | Exact `a577739b` cherry-pick as `fb4c7e5b`; bounded retry for errors 5/32/33 with the original concurrent-success requirement | Already in independently passing #871 |
+| A: Windows replacement retry | Exact `a577739b` correction, published as `1e9d7f89`; bounded retry for errors 5/32/33 with the original concurrent-success requirement | Already in independently passing #871 |
 | B: Workbench ergonomics | Retained #873 projection, with no NetGraph owner or new Engineering Lab observer | Original #873 stays unchanged |
-| B: menu consistency | `5e17b1c99` refreshes the existing preference menu on opening from current shared command state | Two-file application/witness correction can follow #873 |
+| B: menu consistency | Published `b5d82370` refreshes the existing preference menu on opening from current shared command state | Independently reviewable in #883; original #873 remains unchanged |
+| B: actor response retirement | Published cumulative `f893fb90` adopts only the independent `1abcdaca` Main/worker repair, retaining #874's persistence reconciliation | The two production files and additive native/RID witness remain independently consumable in #883 |
 | C: recoverable authoring | Retained #872/#874 creative implementation, notebook and native Architecture | Original #872 stays unchanged |
-| C: drift synchronization | `d1922243d` waits for native settlement and the ordinary Art retirement poll before original assertions | Test-only corrected successor to #872 |
+| C: drift synchronization | Published `07afeb62` waits for native settlement and the ordinary Art retirement poll before original assertions | #881 at `7e958141` passed both source platforms and independently extracted Windows execution |
+| C: completed context feedback | `f85bca9d` replaces stale queued text with completed cell count or truthful refusal before returning the callback | Cumulative correction with a 54-check native witness; frozen #881 retains the explicitly documented presentation limitation |
 | Cumulative delivery | Explicit installed-package identity, complete A+B+C orchestration and compact ordinary launcher/package | Not required for independent component adoption |
 | Optional diagnostics | #849 numerical evidence and a separate frame-statistics successor | No diagnostic application code is imported |
+
+The [publication map](git-publication-map.json) preserves earlier local commit
+identities alongside their exact published trees. Publication through Git data
+changed commit metadata, not those authenticated source trees. The later
+reconstructed LFS helper is separately identified and qualified; it is not
+claimed to be the vanished local implementation.
 
 ## Correction boundaries
 

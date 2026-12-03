@@ -5,12 +5,27 @@ This directory records source custody, corrections, qualification and admission
 limits. It grants no merge, Ready promotion, shared runtime publication, external
 model request or native construction permission.
 
-**Initial disposition: Draft/HOLD — functional qualification pending.** The
-existing #874 A+B+C application has been retained and corrected; its fresh source
-campaign and produced Windows archive have not yet been qualified in this initial
-record. The machine-readable result ledger is
-[cumulative-qualification.json](cumulative-qualification.json). An older passing
-campaign does not qualify a successor merely because it contains that source.
+**Current disposition: Draft/HOLD — final functional qualification running.**
+The selected Q5 application is `d22128df5ee785d6b08e5515467a26228d8b7da1`,
+tree `589eb82b62f8311a7cb20312a06f3c73a5f9b517`, executing in
+[campaign 47023753750](https://github.com/techrote/cybersand/actions/runs/47023753750).
+The original #874 union remains its base. The result ledger is
+[cumulative-qualification.json](cumulative-qualification.json); exact source
+custody and the actual portable archive remain separately bound.
+
+Q2 and Q3 completed every original Linux and Windows application population,
+but their package steps correctly refused dirty LFS paths. Q4 added the actual
+retirement repair; its initial additive fixture failed and remains preserved.
+The corrected fixture now retains all 115 intended assertions plus two explicit
+cancellation checks. Local before/after execution and the strict source runner
+passed their registered outcomes; fresh hosted and installed gates remain required.
+
+The independent creative successor #881 completed both source platforms and
+actual extracted Windows execution. Original #871 persistence and #873 ergonomics
+remain untouched. The corrected #883 successor requires its own full campaign.
+Optional NetGraph completed all 34 Windows Micro/Laboratory arms and the full
+registered contemporary 1,200-second continuous run, but stays on its separate
+performance hold because adverse tails and uncertainty remain.
 
 ## Implemented completion work
 
@@ -24,9 +39,9 @@ maintenance and unadopted adjacent programme heads are authenticated in
 | --- | --- | --- |
 | Persistence | Adopted the exact later #871 Windows replacement correction omitted from #874; retained all seven production writers | [Persistence qualification](persistence-qualification.md); fresh cumulative execution remains required |
 | Ergonomics | Preserved diagnostic-free #873 and corrected stale Workspace navigation checkmarks after Commands changes | [Ergonomics review](ergonomics-review.md); native failing-before/passing-after witness is distinct from final displayed qualification |
-| Creative authoring | Preserved #874 Art/Architecture; synchronized the original drift witness with the session's separate source-retirement poll | [Creative completion](creative-workflow-completion.md); original assertions and native readbacks remain intact |
+| Creative authoring | Preserved #874 Art/Architecture, corrected drift-fixture synchronization and completed native context feedback before callbacks | [Creative completion](creative-workflow-completion.md); original assertions and native readbacks remain intact |
 | Delivery | Implemented compact cumulative packaging, exact Windows source proofs, Git-free installed qualification and unrelated-directory launcher execution | [Owner evaluator](owner-evaluator.md); no actual successor archive is claimed yet |
-| NetGraph | Recovered original successful and failed measurements; kept the optional statistics correction separate | [Performance disposition](netgraph-performance.md) and [measurements](netgraph-measurements.json); HOLD — PERFORMANCE QUALIFICATION |
+| NetGraph | Recovered original measurements, completed new Micro/Laboratory populations and independently replayed full contemporary continuous use; kept optional code separate | [Performance disposition](netgraph-performance.md) and [measurements](netgraph-measurements.json); HOLD — PERFORMANCE QUALIFICATION |
 | Compatibility | Reviewed shared native/session and adjacent application seams without importing unrelated programmes | [Application compatibility](application-compatibility.md) and [Web review](web-compatibility-review.md); source review does not establish combined runtime qualification |
 
 ## Evidence map
@@ -42,6 +57,8 @@ maintenance and unadopted adjacent programme heads are authenticated in
 | [netgraph-measurements.json](netgraph-measurements.json) | Original per-arm data and custody without changed denominators |
 | [application-compatibility.md](application-compatibility.md) | Ordinary application integration and adjacent programme boundaries |
 | [web-compatibility-review.md](web-compatibility-review.md) | Concrete browser/desktop camera, input, persistence and creative seams |
+| [response-retirement-qualification.md](response-retirement-qualification.md) | Real native prepared-sample retirement, explicit current-RID recovery, controlled witness and original actor limitation |
+| [netgraph-continuous-qualification.md](netgraph-continuous-qualification.md) | Full contemporary 1,200-second execution, actual preconditions and independent unchanged-reader replay |
 | [cumulative-qualification.json](cumulative-qualification.json) | Actual successor source/Linux/Windows/extraction outcomes, including failures |
 | [runtime-custody.json](runtime-custody.json) | Retained runtime payloads and exact input comparison |
 | [owner-evaluator.md](owner-evaluator.md) | Package identity, download and installed/physical acceptance gates |
@@ -56,10 +73,11 @@ the application authorities.
 
 ## Admission boundary
 
-The independently passing #871 persistence and #873 ergonomics candidates remain
-available for owner review. The corrected creative candidate and cumulative
-successor retain their outstanding source/extracted gates. NetGraph is absent
-from the ordinary candidate and cannot block separately qualified maintenance.
+The independently passing #871 persistence and original #873 ergonomics candidates
+remain available for owner review. Corrected creative #881 is qualified with an
+explicit status-text limitation; cumulative feedback is corrected separately.
+Corrected #883 and the cumulative successor retain their own outstanding gates.
+NetGraph is absent and cannot block independently qualified maintenance.
 
 The final owner package must be downloaded by artifact ID, checked against its
 actual archive identity, extracted into a fresh path containing spaces, launched

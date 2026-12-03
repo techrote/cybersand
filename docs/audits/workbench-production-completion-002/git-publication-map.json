@@ -1,7 +1,7 @@
 {
   "schema": "workbench-api-publication-map-v1",
   "method": "Exact trees published with authenticated GitHub Git-data API; commit metadata differs. Recovered from published commit messages after execution environment reset.",
-  "through": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+  "through": "d22128df5ee785d6b08e5515467a26228d8b7da1",
   "mappings": [
     {
       "local_commit": "fb4c7e5bd7c029e66dc6fabc899081a4c04c4e3f",
@@ -134,6 +134,87 @@
       "published_commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
       "tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def",
       "subject": "Provide documented companion inputs and preserve actual package producer attempts"
+    },
+    {
+      "local_commit": "2e01ff64bb3b94bf8b8765fa81c676a08cc0dccb",
+      "published_commit": "f85bca9d21a7a640ce0067d3aca517d9d3acea00",
+      "tree": "8d757278038e2e296dc2a3b91cb5dfc8fe97d514",
+      "subject": "Report native context completion before returning its response owner"
+    },
+    {
+      "local_commit": "f2b6b067aad4bfb09b97d53d2bc6821f631f3cfd",
+      "published_commit": "44bf7af1eb4cccbe1db8197cb6fde6b0cb4052f5",
+      "tree": "7b2f58a9017a8ffa97e043cab483f0fbcc61484e",
+      "subject": "Recover published source custody and record adjacent application seams"
+    },
+    {
+      "local_commit": "f76f9ce689ecbc83747e2dd8a0bcdf863dc10e9c",
+      "published_commit": "34f569b3780b2f17a5300f9a8967c6388b8d04fc",
+      "tree": "342eb32ef716b8653e7ec53b58d1d638106e1b4b",
+      "subject": "Resolve the portable root guide link against its shipped document path"
+    },
+    {
+      "local_commit": "a845b5cf0a2f9965cb0463905c3989a664a1da6b",
+      "published_commit": "452646055487c0e9fe0433917bdaf40d4ce2a294",
+      "tree": "c999fbef15a99ef061c4197c9b38bf3f166a3d02",
+      "subject": "test(workbench): retain bounded actor refusal diagnostics"
+    },
+    {
+      "local_commit": "5e3c5fa6dd2cdc9a57b58a568ed3dcaf8ffaf783",
+      "published_commit": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+      "tree": "6770e483bc8b65ff565d7bf6ebbcc07c30fafed6",
+      "subject": "docs(netgraph): authenticate isolated hosted Linux and Windows model evidence"
+    },
+    {
+      "local_commit": "fe1a8342db058e95699e762346359f9cd9080152",
+      "published_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+      "subject": "Correct retirement witness observation and owned cleanup without changing production repair"
     }
-  ]
+  ],
+  "direct_remote_checkpoints": [
+    {
+      "published_commit": "288613bf13d8b854b260cbfd55df9c776fd61be5",
+      "tree": "91a45dd58d20cd0de55194e03a970d5584078e8f",
+      "subject": "Materialize retained Windows payloads through normal verified LFS checkout",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "0d07629820ce08e04d1023f3bee595ccc7001f97",
+      "tree": "6b78182ab131f7c4f50dee561d576a0d79cca0c4",
+      "subject": "Retain complete Windows Micro and Laboratory successor measurements",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "4a79f21e3b24da5fd5af49f4caa135e9894b26e0",
+      "tree": "fc138c552bf580dc585a3e13f1806846c268d7c0",
+      "subject": "Preserve independently replayed creative delivery and original packaging failure",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "d2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5",
+      "tree": "0bcfdf393bab57a7fa94f01adc1e6efb36985fd3",
+      "subject": "Bind the additive retirement witness to source and installed package identity",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "f893fb90afc4235eb9f62a8b8b9d51eac8e62075",
+      "tree": "1af4c83e6a84983a99a3f64890c0149f67a2d9c5",
+      "subject": "Retire stale coupling responses without reusing a native observation",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "5b8ae2846d19ee6c3776ce9bbcae15d215679821",
+      "tree": "3486cd529d1fb4825d7f02095014730c5b1dfe60",
+      "subject": "Qualify the additive owner repair and retain an actual source-bound gallery",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+      "tree": "2a372a9a9b4158b177fca0349c5b7dec8c51ac7e",
+      "subject": "Document response ownership, recovered qualification and convergence seams",
+      "local_tree_equivalence_claimed": false
+    }
+  ],
+  "remote_checkpoint_scope": "Q4 was assembled through authenticated Git data while the executor was unavailable. Each selected blob and parent was reviewed. These commits have no invented local-tree mapping. The reconstructed LFS helper has a distinct hash and fresh Linux/Windows real-Git tests."
 }

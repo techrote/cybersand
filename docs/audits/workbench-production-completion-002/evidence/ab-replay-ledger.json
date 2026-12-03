@@ -1,0 +1,906 @@
+{
+  "campaigns": {
+    "Q2": {
+      "disposition": "Both source A+B populations passed original strict replay. Windows packaging subsequently failed; independent extraction did not run. Q2 is not final Q3 source.",
+      "linux": {
+        "campaign": {
+          "artifact_id": 15671797401,
+          "job_id": 143898808691,
+          "run_attempt": 1,
+          "run_id": 47002546392,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47002546392/job/143898808691",
+          "zip_bytes": 28396105,
+          "zip_sha256": "097b2f7a21a03962d32e77f834ac22a3d57208be5752b81b66b4a231fad4abe6"
+        },
+        "components": {
+          "ergonomics": {
+            "case_count": 21,
+            "commands_checks": 141,
+            "original_verifier_replay": "passed",
+            "payload_count": 80,
+            "receipt_sha256": "daf6f1f5a6bbd417d24c3c56af566c36cb67056662e0feae253daf0f08d9c4be"
+          },
+          "persistence": {
+            "authored_case_count": 13,
+            "case_count": 9,
+            "helper_checks": 162,
+            "original_verifier_replay": "passed",
+            "profile_case_count": 16,
+            "receipt_sha256": "ac54a3c622fa943bc708c791412c20be8227bb4fed48da6b58cab0a3c2df3d4d"
+          }
+        },
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "purpose": "Independent read-only replay of authenticated original Linux Q2 A+B receipts; no new application execution",
+        "runtime": {
+          "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+            "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+            "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+            "bytes": 5633848,
+            "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+            "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+            "unchanged_source_inputs": 115
+          },
+          "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+            "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+            "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+            "bytes": 117275416,
+            "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+            "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+            "unchanged_source_inputs": 4
+          }
+        },
+        "source": {
+          "source_commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+          "source_tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def"
+        }
+      },
+      "linux_accepted_main_negative_control": {
+        "fault": "RLIMIT_FSIZE=128; SIGXFSZ ignored; disposable profile",
+        "fixture_sha256": "d0c19e3610a3b60a584665ae28ebf33a6eba2cfb99a7701e0ee8a4571d105786",
+        "original_replay": "passed: negative control reproduced",
+        "processes": {
+          "after": {
+            "after_sha256": "848dc86a94a4551f9594941a874fa696371895d4155734ee6f95fe0e541f2e45",
+            "error": "",
+            "exit_code": 0,
+            "file_bytes": 128,
+            "log": "limited-write.log",
+            "log_sha256": "7bd080904978a533195db2b0ff681204b30415667d332ea85f09b3611d6f0b97",
+            "phase": "attempt",
+            "pid": 3473,
+            "read_error": "Invalid setup JSON at line 0.",
+            "readable": false
+          },
+          "before": {
+            "after_sha256": "f456d08154e8a0886e7dfc6aae357ae8ff6d46d7e8b2f5da287a9765028098c0",
+            "error": "",
+            "exit_code": 0,
+            "file_bytes": 475,
+            "log": "ordinary-prepare-1.log",
+            "log_sha256": "fc97dd6cb941f87cd499401581535e0ec577a90f12de76d877baf99221b792f7",
+            "phase": "prepare",
+            "pid": 3463,
+            "read_error": "",
+            "readable": true
+          },
+          "fresh_process_reopen": {
+            "after_sha256": "848dc86a94a4551f9594941a874fa696371895d4155734ee6f95fe0e541f2e45",
+            "error": "",
+            "exit_code": 0,
+            "file_bytes": 128,
+            "log": "ordinary-verify-3.log",
+            "log_sha256": "5aab9bc7e1011393a56254ae79b6d3837895663f51db821c8a484362ea83a6c5",
+            "phase": "verify",
+            "pid": 3483,
+            "read_error": "Invalid setup JSON at line 0.",
+            "readable": false
+          }
+        },
+        "production_writer_sha256": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+        "receipt_sha256": "58ca267696232efad5f1118ac5532f34272068fc7b5a1be3501958c64dbac6f5",
+        "source_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "source_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "schema": "workbench-production-002-original-source-replay-v1",
+      "scope": "Source A+B receipts only; no independent extracted package claim and no physical owner acceptance",
+      "source": {
+        "source_commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+        "source_tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def"
+      },
+      "windows": {
+        "campaign": {
+          "artifact_id": 15674061507,
+          "job_id": 143898809087,
+          "run_attempt": 1,
+          "run_id": 47002546392,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47002546392/job/143898809087",
+          "zip_bytes": 35868164,
+          "zip_sha256": "0e9e6f54b8e6cceae04895176e1b5181781055e08ffa3e5c4c6c05fda9d2de84"
+        },
+        "components": {
+          "ergonomics": {
+            "case_count": 21,
+            "commands_checks": 141,
+            "original_verifier_replay": "passed",
+            "payload_count": 80,
+            "receipt_sha256": "f5a91a9f23f35f05cbb45ce304c05b030cddbc6ca04dad057e0ccb0b17b9ed99"
+          },
+          "persistence": {
+            "authored_case_count": 10,
+            "case_count": 9,
+            "helper_checks": 153,
+            "original_verifier_replay": "passed",
+            "profile_case_count": 12,
+            "receipt_sha256": "cc34988a919fb13a3b8bfc2cf88157cfd8d911e96f0b8f5264a239b1c6e5a909"
+          }
+        },
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "purpose": "Independent read-only replay of authenticated original Windows Q2 A+B receipts; no new application execution",
+        "runtime": {
+          "godot/addons/cybersand_native/runtime-provenance.json": {
+            "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+            "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+            "bytes": 6901760,
+            "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+            "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+            "unchanged_source_inputs": 115
+          },
+          "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+            "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+            "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+            "bytes": 9987072,
+            "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+            "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+            "unchanged_source_inputs": 4
+          }
+        },
+        "source": {
+          "source_commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+          "source_tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def"
+        }
+      }
+    },
+    "Q3": {
+      "a_complete_reader_replay": "pending reusable authenticated Windows engine/runtime bytes",
+      "run_id": 47010605505,
+      "source_commit": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+      "source_execution": "Original A+B+C steps passed on both platforms; later Windows packaging failed",
+      "source_tree": "6770e483bc8b65ff565d7bf6ebbcc07c30fafed6",
+      "windows_artifact": {
+        "authentication": "C independently downloaded, hashed, checked CRC and paths after restoration",
+        "bytes": 35939866,
+        "id": 15677322188,
+        "sha256": "709b4c60cfa4bd78e4740c4a5a4da9fa6a55b4ef0b3ced04520f7e8f4c89e94d"
+      }
+    },
+    "Q4": {
+      "disposition": "Original source A+B passed; later old additive fixture failed.",
+      "linux": {
+        "accepted_main_negative_control": {
+          "fault": "RLIMIT_FSIZE=128; SIGXFSZ ignored; disposable profile",
+          "fixture_sha256": "d0c19e3610a3b60a584665ae28ebf33a6eba2cfb99a7701e0ee8a4571d105786",
+          "original_replay": "passed: negative control reproduced",
+          "processes": {
+            "after": {
+              "after_sha256": "848dc86a94a4551f9594941a874fa696371895d4155734ee6f95fe0e541f2e45",
+              "error": "",
+              "exit_code": 0,
+              "file_bytes": 128,
+              "log": "limited-write.log",
+              "log_sha256": "b71333ca6b90c4f46bef01b9da388ccb7dbbb956e124f6f1cb1ab4c91e75c67a",
+              "phase": "attempt",
+              "pid": 4111,
+              "readable": false
+            },
+            "before": {
+              "after_sha256": "f456d08154e8a0886e7dfc6aae357ae8ff6d46d7e8b2f5da287a9765028098c0",
+              "error": "",
+              "exit_code": 0,
+              "file_bytes": 475,
+              "log": "ordinary-prepare-1.log",
+              "log_sha256": "ba8172afb6af7c1b8b5141ae1d5dac5699d6163d2aa14482efc518ecd8b5828f",
+              "phase": "prepare",
+              "pid": 4101,
+              "readable": true
+            },
+            "fresh_process_reopen": {
+              "after_sha256": "848dc86a94a4551f9594941a874fa696371895d4155734ee6f95fe0e541f2e45",
+              "error": "",
+              "exit_code": 0,
+              "file_bytes": 128,
+              "log": "ordinary-verify-3.log",
+              "log_sha256": "afcd555a752bf08d11565599e4b55e9173837f7006b5fb4ab707a085bd30e0fc",
+              "phase": "verify",
+              "pid": 4121,
+              "readable": false
+            }
+          },
+          "production_writer_sha256": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+          "receipt_sha256": "199b883e03a34a864421300075b0234bf35b4c44e61ed266025dd8d17499a5b6",
+          "source_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+          "source_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+        },
+        "components": {
+          "ergonomics": {
+            "case_count": 21,
+            "commands_checks": 141,
+            "original_verifier_replay": "passed",
+            "payload_count": 80,
+            "receipt_sha256": "8a5ffb7bebe2ee362334205cea0c34157cb6eb01cc13786017ab31325ece442f"
+          },
+          "persistence": {
+            "authored_case_count": 13,
+            "case_count": 9,
+            "helper_checks": 162,
+            "original_verifier_replay": "passed",
+            "profile_case_count": 16,
+            "receipt_sha256": "626fab99808a1783cde03a69560fc140a338e5793139fdf2287d7f24b394017a"
+          }
+        },
+        "console_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "materialized_lfs_representation_changes": [],
+        "platform": "linux",
+        "reader_sha256": "11a4fa6732886e6b0443d9242ac67d046cd9ea9d23728d23faff7024459937c8",
+        "runtime": {
+          "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+            "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+            "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+            "bytes": 5633848,
+            "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+            "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+            "unchanged_source_inputs": 115
+          },
+          "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+            "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+            "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+            "bytes": 117275416,
+            "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+            "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+            "unchanged_source_inputs": 4
+          }
+        },
+        "schema": "workbench-production-002-ab-original-replay-v1",
+        "scope": "complete-source-original-readers-no-new-application-execution",
+        "source": {
+          "source_commit": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+          "source_tree": "2a372a9a9b4158b177fca0349c5b7dec8c51ac7e"
+        }
+      },
+      "linux_artifact": {
+        "bytes": 28468686,
+        "id": 15680831665,
+        "job_id": 143963390215,
+        "sha256": "b296e1eafadd97e4618eb8b978c1a70108aee3f6939b360383181df1deed089b"
+      },
+      "run_id": 47021301269
+    },
+    "Q5": {
+      "required": "All original source populations, strict117 additive witness, actual archive and complete independent extracted execution",
+      "run_id": 47023753750,
+      "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+      "status": "in_progress"
+    }
+  },
+  "earlier_constructed_ordering_recovered": {
+    "checks": 16,
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "failures": [],
+    "normal_cleanup": true,
+    "original_log_sha256": "7dcbbef3e71413352128fc5d18e99f00af7652543412f9d76d1026ed65f14ad1",
+    "original_receipt_sha256": "a1510ed88e0a98aea21b728ae0762bdd6761e0f109f17538994c40afbfec50a3",
+    "process": {
+      "exit_code": 0,
+      "log_sha256": "7dcbbef3e71413352128fc5d18e99f00af7652543412f9d76d1026ed65f14ad1",
+      "seconds": 2.569819323998672,
+      "timed_out": false
+    },
+    "recovery": "Exact original report and log survived in durable scratch; both hashes match the pre-outage recorded identities. This is not a new execution.",
+    "scope": "Constructed exclusive-native ordering; not original hosted schedule reproduction",
+    "script_sha256": "76c1553d85e9d9478415640d2020d25eb55c2a80ffcdf03a26c935ad83a50f5c",
+    "source": {
+      "source_commit": "f0f553eb1e3081036d11eedcaa571301b8ce08fa",
+      "source_tree": "698da26eee7db377b8b8bc7a0fe17ee4d1acc1a3"
+    }
+  },
+  "extracted_cumulative_evaluator_admission": false,
+  "local_fixture_controls": [
+    {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "extra_leak_diagnostics": [
+        "WARNING: 31 RIDs of type \"Canvas\" were leaked.",
+        "WARNING: 449 RIDs of type \"CanvasItem\" were leaked.",
+        "WARNING: 1319 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+        "ERROR: 31 RID allocations of type 'N16RendererViewport8ViewportE' were leaked at exit.",
+        "ERROR: 34 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.",
+        "ERROR: 254 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+        "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit."
+      ],
+      "fixture_sha256": "9be8128e422e78c6e464725c3786ee6c8fe49fe8f3ddd0573ca194a36a54b0c3",
+      "label": "fixture-local-before",
+      "original_terminal": {
+        "checks": 102,
+        "failures": [
+          "paused_host_preserves_pose_and_queued_work",
+          "suspended_session_preserves_pose_and_queued_work",
+          "no_outstanding_wait_preserves_pose_and_queued_work",
+          "pending_actor_reset_preserves_pose_and_queued_work",
+          "pending_world_replacement_preserves_pose_and_queued_work",
+          "frame_refusal_preserves_pose_and_queued_work",
+          "worker_paused_preserves_pose_and_queued_work",
+          "worker_persistent_lease_preserves_pose_and_queued_work",
+          "worker_reset_requested_preserves_pose_and_queued_work",
+          "worker_world_change_inflight_preserves_pose_and_queued_work",
+          "worker_simulation_failed_preserves_pose_and_queued_work",
+          "stopped_worker_preserves_pose_and_queued_work",
+          "prepared_owner_hold_preserves_pose_and_queued_work",
+          "pending_lab_operation_preserves_pose_and_queued_work",
+          "wrong_current_world_preserves_pose_and_queued_work",
+          "refresh_adds_no_step_pose_change_or_force_application",
+          "resume_observation_has_no_hidden_mechanical_step",
+          "step_retirement_real_interstitial_response_is_eligible"
+        ],
+        "headless": true,
+        "normal_cleanup": true,
+        "observations": {
+          "actions": {
+            "duplicate_revision": 33,
+            "effects": [
+              {
+                "actor_slot": 0,
+                "attempted_writes": 5,
+                "changed_cells": 5,
+                "consumed": true,
+                "epoch": 23,
+                "reads": 102,
+                "reason": "",
+                "sequence": 1,
+                "status": "applied"
+              }
+            ],
+            "equipment": [
+              {
+                "accepted": true,
+                "actor_id": 0,
+                "body_id": 6,
+                "changed_cells": 25,
+                "charge": 99.2,
+                "consumed": true,
+                "cooldown": 0.08,
+                "epoch": 23,
+                "equipment_epoch": 1,
+                "generation": 0,
+                "instance_id": "c39c45ee231cd3a3ae1dda9044c66d32:23:0:equipment",
+                "operation": "use",
+                "power": 1.0,
+                "reason": "applied",
+                "request_id": "c39c45ee231cd3a3ae1dda9044c66d32:23:0:equipment:1:1",
+                "run_id": "c39c45ee231cd3a3ae1dda9044c66d32",
+                "sequence": 1,
+                "tick": 1,
+                "usable_index": 0,
+                "version": 1
+              }
+            ],
+            "original_revision": 33,
+            "sample_after": 4,
+            "sample_before": 3
+          },
+          "constructed_ordering": true,
+          "fresh_observation": {
+            "bridge_sample": 3,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "fresh_observation",
+            "manual_steps": 0,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 3,
+            "pending_effects": 1,
+            "pending_equipment": 1,
+            "physical_tick": 0,
+            "prepared_sample": 2,
+            "result_valid": false,
+            "revision": 3,
+            "session": 1,
+            "waiting_sample": 3,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "pause_retirement": {
+            "bridge_sample": 5,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "pause_retirement",
+            "manual_steps": 0,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 5,
+            "pending_effects": 0,
+            "pending_equipment": 0,
+            "physical_tick": 0,
+            "prepared_sample": 5,
+            "previous_revision": 33,
+            "response_usec": 4598335,
+            "result_valid": false,
+            "revision": 34,
+            "session": 1,
+            "waiting_sample": 5,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "receipt": {
+            "epoch": 23,
+            "prepared_revision": 2,
+            "retired_revision": 3,
+            "sample": 2,
+            "session": 1,
+            "status": "fresh_observation_required",
+            "world_generation": 1
+          },
+          "resumed": {
+            "bridge_sample": 6,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "resumed",
+            "manual_steps": 0,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 6,
+            "pending_effects": 0,
+            "pending_equipment": 0,
+            "physical_tick": 0,
+            "prepared_sample": 5,
+            "result_valid": false,
+            "revision": 34,
+            "session": 1,
+            "waiting_sample": 6,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "retired": {
+            "bridge_sample": 2,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "retired",
+            "manual_steps": 0,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 2,
+            "pending_effects": 0,
+            "pending_equipment": 0,
+            "physical_tick": 0,
+            "prepared_sample": 2,
+            "previous_revision": 2,
+            "response_usec": 4591721,
+            "result_valid": false,
+            "revision": 3,
+            "session": 1,
+            "waiting_sample": 2,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "same_native_sample_refused": true,
+          "threaded_reproduction": false
+        },
+        "schema": "workbench-response-retirement-v1"
+      },
+      "process": {
+        "argv": [
+          "/home/agent/workbench-godot47/engine/Godot_v4.7-stable_linux.x86_64",
+          "--path",
+          "/home/agent/cybersand-wpc002-a/godot",
+          "--render-thread",
+          "safe",
+          "--audio-driver",
+          "Dummy",
+          "--headless",
+          "--script",
+          "res://tests/test_workbench_response_retirement.gd"
+        ],
+        "cleanup_confirmed": true,
+        "exit_code": 1,
+        "log_sha256": "3944a6e7e6ae94fef04cb0bf718d30caa0a91919d815a950e4f4ad911c1b6d9a",
+        "name": "witness",
+        "pid": 790,
+        "seconds": 4.78,
+        "timed_out": false
+      },
+      "receipt_sha256": "a62efa89120f2b1db91955a83fae5a69527dd526a46133da4b34d6819160f59d",
+      "runtime": {
+        "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+          "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+          "bytes": 5633848,
+          "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+          "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+          "unchanged_source_inputs": 115
+        },
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+          "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+          "bytes": 117275416,
+          "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+          "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "unchanged_source_inputs": 4
+        }
+      },
+      "source": {
+        "source_commit": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+        "source_tree": "2a372a9a9b4158b177fca0349c5b7dec8c51ac7e"
+      },
+      "tracked_changes": []
+    },
+    {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "extra_leak_diagnostics": [],
+      "fixture_sha256": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+      "label": "fixture-local-committed",
+      "original_terminal": {
+        "checks": 117,
+        "failures": [],
+        "headless": true,
+        "normal_cleanup": true,
+        "observations": {
+          "actions": {
+            "duplicate_revision": 33,
+            "effects": [
+              {
+                "actor_slot": 0,
+                "attempted_writes": 5,
+                "changed_cells": 5,
+                "consumed": true,
+                "epoch": 23,
+                "reads": 102,
+                "reason": "",
+                "sequence": 1,
+                "status": "applied"
+              }
+            ],
+            "equipment": [
+              {
+                "accepted": true,
+                "actor_id": 0,
+                "body_id": 6,
+                "changed_cells": 25,
+                "charge": 99.2,
+                "consumed": true,
+                "cooldown": 0.08,
+                "epoch": 23,
+                "equipment_epoch": 1,
+                "generation": 0,
+                "instance_id": "f329bc8f774dee734b424ca0cc197a28:23:0:equipment",
+                "operation": "use",
+                "power": 1.0,
+                "reason": "applied",
+                "request_id": "f329bc8f774dee734b424ca0cc197a28:23:0:equipment:1:1",
+                "run_id": "f329bc8f774dee734b424ca0cc197a28",
+                "sequence": 1,
+                "tick": 1,
+                "usable_index": 0,
+                "version": 1
+              }
+            ],
+            "original_revision": 33,
+            "sample_after": 4,
+            "sample_before": 3
+          },
+          "cancellation_consumption": {
+            "commands": [
+              {
+                "command": "stop",
+                "material": 0,
+                "origin": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "native_tick": 1,
+            "physical_tick": 0,
+            "remaining": [],
+            "revision": 34,
+            "sample": 6
+          },
+          "constructed_ordering": true,
+          "fresh_observation": {
+            "bridge_sample": 3,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "fresh_observation",
+            "manual_steps": 0,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 3,
+            "pending_effects": 1,
+            "pending_equipment": 1,
+            "physical_tick": 0,
+            "prepared_sample": 2,
+            "result_valid": false,
+            "revision": 3,
+            "session": 1,
+            "waiting_sample": 3,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "pause_retirement": {
+            "bridge_sample": 5,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "pause_retirement",
+            "manual_steps": 0,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 5,
+            "pending_effects": 0,
+            "pending_equipment": 0,
+            "physical_tick": 0,
+            "prepared_sample": 5,
+            "previous_revision": 33,
+            "response_usec": 5655699,
+            "result_valid": false,
+            "revision": 34,
+            "session": 1,
+            "waiting_sample": 5,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "receipt": {
+            "epoch": 23,
+            "prepared_revision": 2,
+            "retired_revision": 3,
+            "sample": 2,
+            "session": 1,
+            "status": "fresh_observation_required",
+            "world_generation": 1
+          },
+          "resumed": {
+            "bridge_sample": 6,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "resumed",
+            "manual_steps": 0,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 6,
+            "pending_effects": 0,
+            "pending_equipment": 0,
+            "physical_tick": 0,
+            "prepared_sample": 5,
+            "result_valid": false,
+            "revision": 34,
+            "session": 1,
+            "waiting_sample": 6,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "retired": {
+            "bridge_sample": 2,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "retired",
+            "manual_steps": 0,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 2,
+            "pending_effects": 0,
+            "pending_equipment": 0,
+            "physical_tick": 0,
+            "prepared_sample": 2,
+            "previous_revision": 2,
+            "response_usec": 5647782,
+            "result_valid": false,
+            "revision": 3,
+            "session": 1,
+            "waiting_sample": 2,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "same_native_sample_refused": true,
+          "single_step": {
+            "bridge_sample": 8,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "single_step",
+            "manual_steps": 1,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 8,
+            "pending_effects": 0,
+            "pending_equipment": 0,
+            "physical_tick": 1,
+            "prepared_sample": 7,
+            "result_valid": false,
+            "revision": 35,
+            "session": 1,
+            "waiting_sample": 8,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "step_retirement": {
+            "bridge_sample": 7,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "step_retirement",
+            "manual_steps": 0,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 7,
+            "pending_effects": 0,
+            "pending_equipment": 0,
+            "physical_tick": 0,
+            "prepared_sample": 7,
+            "previous_revision": 34,
+            "response_usec": 5659936,
+            "result_valid": false,
+            "revision": 35,
+            "session": 1,
+            "waiting_sample": 7,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "threaded_reproduction": false
+        },
+        "schema": "workbench-response-retirement-v1"
+      },
+      "process": {
+        "argv": [
+          "/home/agent/workbench-godot47/engine/Godot_v4.7-stable_linux.x86_64",
+          "--path",
+          "/home/agent/cybersand-wpc002-a/godot",
+          "--render-thread",
+          "safe",
+          "--audio-driver",
+          "Dummy",
+          "--headless",
+          "--script",
+          "res://tests/test_workbench_response_retirement.gd"
+        ],
+        "cleanup_confirmed": true,
+        "exit_code": 0,
+        "log_sha256": "c0e59f21d85ca0e4bd304ed1c7e892e68d3b303f954476ef41d3e6f205f0a1d8",
+        "name": "witness",
+        "pid": 25,
+        "seconds": 5.841,
+        "timed_out": false
+      },
+      "receipt_sha256": "b922fbd6eb8b63b8a24615eb1b2f6fa6bc6c655fb86e0e77dda36dfb564c3a84",
+      "runtime": {
+        "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+          "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+          "bytes": 5633848,
+          "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+          "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+          "unchanged_source_inputs": 115
+        },
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+          "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+          "bytes": 117275416,
+          "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+          "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "unchanged_source_inputs": 4
+        }
+      },
+      "source": {
+        "source_commit": "f5dd71ed0b905cc19c3505ebe8066afa8069ab6b",
+        "source_tree": "4beeb865d52deff3c29da6b5a045aa53a422a661"
+      },
+      "tracked_changes": []
+    },
+    {
+      "declared_fixture_overlay": {
+        "blob": "80df5792fc82457ed9156bbbe3d1440015f15fbe",
+        "source": "4239af72e7cbd491e587bed1e407ac63727e4e91"
+      },
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "extra_leak_diagnostics": [],
+      "fixture_sha256": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0",
+      "label": "fixture-predecessor-corrected",
+      "original_terminal": {
+        "checks": 23,
+        "failures": [
+          "retirement_preserves_native_prepared_identity",
+          "retirement_publishes_explicit_fresh_observation_receipt"
+        ],
+        "headless": true,
+        "normal_cleanup": true,
+        "observations": {
+          "constructed_ordering": true,
+          "retired": {
+            "bridge_sample": 2,
+            "completed_sample": -1,
+            "epoch": 23,
+            "label": "retired",
+            "manual_steps": 0,
+            "native_failed": false,
+            "native_tick": 1,
+            "offered_sample": 2,
+            "pending_effects": 0,
+            "pending_equipment": 0,
+            "physical_tick": 0,
+            "prepared_sample": -1,
+            "previous_revision": 2,
+            "response_usec": 4596593,
+            "result_valid": false,
+            "revision": 3,
+            "session": 1,
+            "waiting_sample": 2,
+            "worker_thread_started": false,
+            "world_generation": 1
+          },
+          "same_native_sample_refused": true,
+          "threaded_reproduction": false
+        },
+        "schema": "workbench-response-retirement-v1"
+      },
+      "process": {
+        "argv": [
+          "/home/agent/workbench-godot47/engine/Godot_v4.7-stable_linux.x86_64",
+          "--path",
+          "/home/agent/cybersand-wpc002-a-before/godot",
+          "--render-thread",
+          "safe",
+          "--audio-driver",
+          "Dummy",
+          "--headless",
+          "--script",
+          "res://tests/test_workbench_response_retirement.gd"
+        ],
+        "cleanup_confirmed": true,
+        "exit_code": 1,
+        "log_sha256": "ff6073a28852d07703d7691f346e27c330fcea937fd6afe1bca06b261ab3a34f",
+        "name": "witness",
+        "pid": 832,
+        "seconds": 4.778,
+        "timed_out": false
+      },
+      "receipt_sha256": "f1cd7ffb3a31996fdf91e1d37d7f743168dbecc693747643ffac185c13e3d3e9",
+      "runtime": {
+        "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+          "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+          "bytes": 5633848,
+          "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+          "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+          "unchanged_source_inputs": 115
+        },
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+          "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+          "bytes": 117275416,
+          "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+          "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "unchanged_source_inputs": 4
+        }
+      },
+      "source": {
+        "source_commit": "3268316c8e4b971b65d6526596b5a47d53647481",
+        "source_tree": "f7b4c4934155b24003d18dd02fc16d9dd7d8e849"
+      },
+      "tracked_changes": []
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "prior_original_indexes": [
+    "persistence-intake.json",
+    "ergonomics-intake.json",
+    "application-reliability-recovery.json"
+  ],
+  "schema": "workbench-production-002-ab-replay-ledger-v1",
+  "scope": "Original A+B replay; source, additive and extracted scopes remain distinct",
+  "selected_independent_b": {
+    "disposition": "HOLD — FUNCTIONAL QUALIFICATION",
+    "fixture_blob": "80df5792fc82457ed9156bbbe3d1440015f15fbe",
+    "full_dispatcher_status": "not activated; both paired epoch2 platforms must pass",
+    "paired_epoch2_run": 47024528355,
+    "prepared_full_dispatcher": "771c2a3508ea887a4f90959accd2c60fb268a442",
+    "production_only_repair": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+    "source_commit": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "source_tree": "2bee3484bb8f1f71e76b031c2dc45cfadc865657"
+  }
+}

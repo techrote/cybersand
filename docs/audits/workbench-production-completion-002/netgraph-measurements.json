@@ -21590,5 +21590,27 @@
   "schema": "workbench-production-002-netgraph-recovered-v1",
   "scope": "Read-only verified recovery of original hosted graphical evidence. Counts are distinct evidence inventories, never pooled observations. Historical CPU-named fields measure elapsed wall regions, not operating-system CPU consumption or GPU work.",
   "source_commit": "8f44c4fda235bdf9b845cc4792b37e524d078694",
-  "source_tree": "c62529bdf382bc23ceaf2f39f7815dea38ff8e24"
+  "source_tree": "c62529bdf382bc23ceaf2f39f7815dea38ff8e24",
+  "subsequent_mission_executions": {
+    "scope": "Additional source-bound executions; original recovery fields and measurements retain their historical scope unchanged.",
+    "windows_micro_laboratory": {
+      "run": 47004034640,
+      "report": "netgraph-windows-successor-qualification.json",
+      "arms": 34,
+      "primary_enabled_arms": 16,
+      "observer_mean_budget_failures": 0,
+      "admission": "HOLD — PERFORMANCE QUALIFICATION"
+    },
+    "continuous": {
+      "run": 47015075067,
+      "report": "netgraph-continuous-qualification.json",
+      "registered_seconds": 1200,
+      "actual_seconds": 1200.195157,
+      "checks": 521,
+      "records": 123,
+      "independent_replay": true,
+      "scope_disposition": "ACCEPTABLE WITH EXPLICIT LIMITATIONS"
+    },
+    "ordinary_workbench_adoption": false
+  }
 }

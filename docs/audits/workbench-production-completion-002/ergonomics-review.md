@@ -1,15 +1,16 @@
 # Ergonomics review
 
-Authority: WORKBENCH-PRODUCTION-COMPLETION-002 source review and executed
-headless regression, recorded 2026-12-02. Historical graphical results keep their
+Authority: WORKBENCH-PRODUCTION-COMPLETION-002 source review, original graphical
+replay and executed native regressions. Historical graphical results keep their
 original identities. The final cumulative graphical/package disposition is in
 [`cumulative-qualification.json`](cumulative-qualification.json).
 
 The independent [#873](https://github.com/techrote/cybersand/pull/873) ergonomics
-projection remains intact and separate from NetGraph. This mission found and
-corrected one ordinary interaction defect: navigation preferences changed through
-Commands were not reflected by the Workspace menu when it next opened. The
-underlying camera values were correct; the displayed checkmarks were stale.
+projection remains intact and separate from NetGraph. This mission corrected
+stale Workspace navigation checkmarks after Commands changed preferences. It
+also investigated an original actor qualification refusal and corrected a
+separately demonstrated native-response ownership mismatch. The original
+refusal, constructed ordering and fresh successor gates remain distinct below.
 
 ## Actual command inventory and ownership
 
@@ -141,9 +142,12 @@ these images are not relabeled as successor screenshots.
 
 **Independent original ergonomics: READY FOR OWNER REVIEW** on the actual #873
 Linux/Windows graphical evidence. Its admission remains independent of NetGraph.
-The narrow menu correction is separately consumable and has a reproduced
-headless before/after witness; fresh final-source graphical results are tracked
-by the cumulative register.
+The menu correction and subsequent response-retirement repair are separately
+consumable. Their selected independent successor is
+`4239af72e7cbd491e587bed1e407ac63727e4e91`, tree
+`2bee3484bb8f1f71e76b031c2dc45cfadc865657`. Its original three-job, 21-case
+qualification remains a distinct admission gate; neither a focused actor pass
+nor a cumulative pass substitutes for it. The original #873 branch is unchanged.
 
 Physical Windows 11 acceptance remains outstanding for the owner's 1920×1080
 display, display scaling, actual keyboard/mouse focus, readable contrast and
@@ -164,3 +168,78 @@ also replaces the old Menu button with its Workspace route, so that donor button
 hunk is not directly applicable. If the new Engine Lab cancellation owner is
 adopted, the shared Stop/Cancel route should explicitly delegate to it. No such
 adoption or combined session qualification is claimed by this review.
+
+## Successor execution and actor refusal
+
+The initial menu successor `da13045e3519c9178bd121c00a998f33a5c6c89b`
+was independently exercised in [run 47002691704](https://github.com/techrote/cybersand/actions/runs/47002691704).
+Windows passed all 21 graphical cases, with original-reader, payload,
+fresh-process canvas and preference replay. Linux passed 20 cases and failed
+the actor case: its final phase observed no native or mechanical progress during
+the original 300-second allowance, and the application reported a refused body
+sample. The 92-check fixture completed naturally with two failures. The exact
+refused packet was not recorded, so that report does not by itself identify the
+particular native scheduling path.
+
+A diagnostic-only successor at `3268316c` preserved the 300-second phase,
+12 mechanical/11 native tick requirement, original 92 assertions and the
+900-second process bound. Its focused graphical run
+[47011445999](https://github.com/techrote/cybersand/actions/runs/47011445999)
+passed all six phases with a complete bounded trace. That is a recorded
+non-reproduction, not a diagnosis of variability or proof that the initial
+failure was harmless.
+
+The subsequent controlled native observation demonstrated a reachable mismatch:
+an ordinary material edit retired an interstitial response, the worker forgot
+the retained prepared sample identity, and the unchanged native freshness parser
+correctly refused the same sample when offered again. The two-path application
+repair keeps that identity while an explicit retirement receipt is current;
+Main obtains one new observation from the actual current RIDs. Session, epoch,
+World, sample, cancellation, pause, lease and prepared-owner guards remain in
+force. No stale force is relabeled and no native parser or runtime is changed.
+Full ownership details are in
+[`response-retirement-qualification.md`](response-retirement-qualification.md).
+
+The first paired hosted attempt, [47021666592](https://github.com/techrote/cybersand/actions/runs/47021666592),
+is retained as failed. Both platforms passed both original graphical 92-check
+actor arms, but the new fixture compared a self-incrementing legacy observation
+serial as if it were a pose, skipped the ordinary queued-stop consumer and
+leaked detached fixture controls. Its repaired-product arm reached 102 checks
+with 18 failures. These were investigated from original logs; the success of
+the actor arms did not override the failed fixture.
+
+The fixture-only correction reads actual RID transforms and velocities without
+publishing another legacy sample, runs the existing stop-command consumer and
+recursively retires its detached controls. All 115 original assertions remain;
+two additional assertions require that only actual cancellation commands are
+consumed and that consumption adds no material write, native/mechanical tick or
+pose change. Local pinned-engine execution produced the exact registered
+23-check/two-failure predecessor and a clean 117/0 corrected cumulative result,
+both with natural completion and no leaked-object/RID diagnostics. The identical
+corrected fixture and unchanged before/after production sources are being
+qualified on both hosted platforms in
+[paired epoch 2, 47024528355](https://github.com/techrote/cybersand/actions/runs/47024528355).
+
+The new fixture controls a reachable ordering with an exclusive unstarted
+worker. It does not claim to reproduce the original hosted thread schedule.
+The original threaded actor population and independent full ergonomics campaign
+remain required. The current cumulative Q5 source also executes the additive
+117-check witness separately from the original populations and repeats it in
+the extracted evaluator.
+
+## Fresh cumulative ergonomics replay
+
+Q2 at `3f32af22` passed complete original replay on both platforms: 21 displayed
+cases, all 80 recorded payloads and 141 Commands assertions. Q4 Linux at
+`368a9243` also passed those complete original readers, including exact current
+runtime bytes, all declared case-source and process hashes, canvas reopen and
+preference restart. Q4's later additive-fixture failure remains a cumulative
+failure. The two extra Commands checks in the cumulative population retain the
+actual open-palette framebuffer; the independent menu successor retains its
+139-check case. Neither population drops an original assertion.
+
+[`evidence/ab-replay-ledger.json`](evidence/ab-replay-ledger.json) records exact
+source/platform/artifact identities, fresh replay scope and the pending final
+gates. The final cumulative source is Q5 `d22128df`; its Linux, Windows and
+independent extracted-package results must be read from the final cumulative
+register, not inferred from earlier passing source populations.

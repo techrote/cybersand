@@ -1,10 +1,16 @@
 # Workbench production 002 integration handover
 
-Historical engineering handover. **Draft/HOLD — functional qualification pending**
-is the initial cumulative disposition. No mainline merge, Ready promotion, shared
+Historical engineering handover. **Draft/HOLD — final functional qualification running**
+is the current cumulative disposition. No mainline merge, Ready promotion, shared
 runtime publication or physical owner acceptance is authorized by this record.
 
 ## Source and implemented corrections
+
+Selected Q5 application: `d22128df5ee785d6b08e5515467a26228d8b7da1`; tree
+`589eb82b62f8311a7cb20312a06f3c73a5f9b517`. Complete source and independent
+installed Windows campaign: [47023753750](https://github.com/techrote/cybersand/actions/runs/47023753750).
+The application is frozen while results and audit-only updates are completed.
+Later evidence commits need an explicit unchanged application/input comparison.
 
 The cumulative working branch is
 `integration/workbench-production-completion-002`. It retains the #874 union at
@@ -17,9 +23,13 @@ deliberately unset until its own campaign is authenticated.
 
 | Change | Reason and scope |
 | --- | --- |
-| Adopt #871 correction `a577739b` as cumulative `fb4c7e5bd` | Original cumulative Windows failure preceded this correction. Retry only the specific transient Windows atomic-replacement refusals, using the same verified staging file and existing bounds. |
+| Adopt #871 correction `a577739b` as cumulative `1e9d7f89` | Original cumulative Windows failure preceded this correction. Retry only the specific transient Windows atomic-replacement refusals, using the same verified staging file and existing bounds. |
 | Refresh Workspace menu state when it opens | Commands already changed the camera correctly, but menu checkmarks remained stale. Existing preference synchronization now runs on popup opening, without periodic observation or implicit save. |
 | Synchronize creative drift witness with session retirement | Native publication and Art polling are separate frame consumers. Wait for ordinary settlement and `session.stale` before the unchanged drift assertions. No application permission/admission behavior changed. |
+| Complete context feedback before callback | Replace stale queued text with actual captured-cell count or refusal; preserve callbacks queuing another read. Native witness: five feedback failures before, all 54 checks pass after. |
+| Retain native-prepared identity after response retirement | Require an owner-matched receipt and publish a real fresh RID observation through the existing owner. No stale force relabel, hidden mechanical step or new runtime. |
+| Correct retirement fixture and strict leak rejection | Preserve all 115 original intended checks plus two real cancellation checks. Read actual RID state, consume ordinary stop commands and free detached owned controls. Require 117/0 and normal cleanup. |
+| Restore clean portable LFS handoff | Verify exact pointers and payloads, seed the LFS object store and use normal checkout. Three real Git/LFS cases pass independently on Linux and Windows. |
 | Add complete source/installed A+B+C orchestration | Retain original populations and readers, isolated profiles, native catalogue prerequisites, failure receipts and exact identities. An unsuccessful component does not erase other component evidence. |
 | Extend compact creative packaging for the ordinary Workbench | Validate exact Windows proofs; preserve GUI/console distinction; include source-only installed readers and retained runtime inputs/pointers; run the actual CMD from an unrelated directory. |
 
@@ -44,13 +54,39 @@ native headless witness is not final displayed or physical acceptance.
 [Creative completion](creative-workflow-completion.md) recovers the original #872
 extraction failure and byte-identical relevant source in the later #874 pass.
 The corrected focused Linux fixture completed 274 checks with zero failures and
-zero model requests. The original Relay Nine and arcology native scopes remain
-preserved; no artistic-quality or genuine-model conclusion follows from them.
+zero model requests. Independent creative #881 completed all three scopes in 47002580544 at exact
+`7e9581411b35542f5e124fb74fb3cd19b7544cae`: 32 headless/4,490 checks and
+11 displayed/1,834 checks per scope, with original readers, logs and package
+inventory independently replayed. Its frozen completed-context text limitation
+is corrected separately in this cumulative application. The original Relay Nine
+and arcology native scopes remain preserved; no artistic-quality or genuine-model
+conclusion follows from them.
 
 [NetGraph disposition](netgraph-performance.md) retains successful measured arms,
 Windows input-preparation and startup failures, adverse tails and incomplete
 coverage. Its local model/control tests do not qualify a production mode. Exact
 figures remain in [netgraph-measurements.json](netgraph-measurements.json).
+
+## Preserved unsuccessful campaigns
+
+Q1 stopped during source setup before original Godot populations. Q2 and Q3
+passed every original Linux and Windows A+B+C population, then correctly refused
+packaging: raw LFS copying left three source paths dirty. Neither produced an
+evaluator. The source-clean requirement remains intact.
+
+The first paired retirement campaign failed its additive fixture on both
+platforms. Its pose checks compared changing publication serials; its controlled
+worker skipped ordinary cancellation; detached controls leaked. Original failures
+remain. The corrected identical fixture gives the registered 23/two-failure
+predecessor control and 117/0 repaired local result without leaks. The strict
+cumulative runner independently passed 117/0. This constructs a reachable defect;
+the precise earlier hosted actor schedule is not claimed to be reproduced.
+Original actor populations and full independent B qualification remain separate.
+
+The [qualification ledger](cumulative-qualification.json),
+[retirement audit](response-retirement-qualification.md) and
+[fixture correction](response-retirement-fixture-correction.md) bind these sources,
+failures, controls and requirements.
 
 ## Fresh qualification and archive gates
 
@@ -105,6 +141,21 @@ Hosted software rendering cannot establish physical owner input, display scaling
 NVIDIA rendering behavior or artistic preference. The final guide and gallery
 must label those limits. No paid inference or live external model request belongs
 to this campaign.
+
+## Optional diagnostic disposition
+
+#882 completed 34 new Windows Micro/Laboratory arms; all 16 primary enabled arms
+meet their mean budgets. Micro ordinary p95 remains +29.615% at the pair median.
+Laboratory ordinary p95 is +43.650%, adverse in all four pairs; actor p50 overhead
+is +2.728% with an interval extending to +7.324%, crossing the unchanged 5% target.
+No new Compact/Expanded matched successor campaign is claimed.
+
+The full contemporary continuous run completed 1,200.195157 seconds, 521 checks,
+123 records, full enabled histories and zero scheduled Off work. Its single
+pre-copy memory reading passed the unchanged 2 GiB gate. The original fourteen
+files were independently replayed unchanged. This serial run is not a matched
+overhead comparison. #882 remains **HOLD — PERFORMANCE QUALIFICATION**, excluded
+from the ordinary evaluator.
 
 ## Incremental admission sequence
 

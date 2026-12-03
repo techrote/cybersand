@@ -3,10 +3,10 @@
   "disposition": "HOLD — FUNCTIONAL QUALIFICATION",
   "successor_source": null,
   "linux_source": {
-    "status": "pending"
+    "status": "in_progress"
   },
   "windows_source": {
-    "status": "pending"
+    "status": "in_progress"
   },
   "independent_windows": {
     "status": "pending"
@@ -18,7 +18,13 @@
   "netgraph": {
     "included": false,
     "disposition": "HOLD — PERFORMANCE QUALIFICATION",
-    "evidence": "netgraph-measurements.json"
+    "evidence": "netgraph-measurements.json",
+    "matched_successor": "netgraph-windows-successor-qualification.json",
+    "continuous": "netgraph-continuous-qualification.json",
+    "continuous_run": 47015075067,
+    "continuous_seconds": 1200.195157,
+    "continuous_status": "completed and unchanged original reader independently replayed",
+    "matched_admission": "HOLD — PERFORMANCE QUALIFICATION"
   },
   "historical_results": {
     "persistence_871": {
@@ -46,5 +52,133 @@
       "status": "all three jobs passed"
     }
   },
-  "note": "Pending fields are deliberate until exact successor source, original readers and actual archive execution are authenticated."
+  "note": "Actual source identities, original failed attempts and original readers remain separate. Final successor fields stay pending until its own complete source and installed results are authenticated.",
+  "recorded_at": "2026-12-03T03:03:21.295968+00:00",
+  "selected_source": {
+    "commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "run": 47023753750,
+    "attempt": 1
+  },
+  "mission_campaigns": [
+    {
+      "label": "Q1",
+      "source": "f71163f2bc88f0ecdf6f82010048ceda9eb57688",
+      "tree": "35b604def8bc1bf4c5e6276c4d2660ff04e22162",
+      "run": 47001736132,
+      "attempt": 1,
+      "status": "setup failed before Godot populations",
+      "reason": "Linux companion documentation missing; Windows canonical temporary-path alias comparison. No archive."
+    },
+    {
+      "label": "Q2",
+      "source": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+      "tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def",
+      "run": 47002546392,
+      "attempt": 1,
+      "linux_original_populations": "passed",
+      "windows_original_populations": "passed",
+      "packaging": "failed strict source-clean check after raw LFS copy",
+      "independent_extraction": "skipped; no archive",
+      "artifacts": [
+        15671797401,
+        15674061507
+      ]
+    },
+    {
+      "label": "Q3",
+      "source": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+      "tree": "6770e483bc8b65ff565d7bf6ebbcc07c30fafed6",
+      "run": 47010605505,
+      "attempt": 1,
+      "linux_original_populations": "passed",
+      "windows_original_populations": "passed",
+      "packaging": "failed same strict source-clean check after raw LFS copy",
+      "independent_extraction": "skipped; no archive",
+      "artifacts": [
+        15675982722,
+        15677322188
+      ]
+    },
+    {
+      "label": "Q4",
+      "source": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+      "tree": "2a372a9a9b4158b177fca0349c5b7dec8c51ac7e",
+      "run": 47021301269,
+      "attempt": 1,
+      "linux_original_populations": "passed",
+      "linux_additive": "failed initial fixture:102 checks,18 failures,natural exit1,engine leaks",
+      "windows_original_populations": "in_progress",
+      "artifacts": [
+        15680831665
+      ]
+    },
+    {
+      "label": "Q5",
+      "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+      "run": 47023753750,
+      "attempt": 1,
+      "status": "in_progress"
+    }
+  ],
+  "registered_population": {
+    "persistence": {
+      "linux": {
+        "authored_rows": 13,
+        "helper_assertions": 162,
+        "profile_rows": 16,
+        "ordinary_regressions": 9,
+        "accepted_main_negative_control": true
+      },
+      "windows": {
+        "authored_rows": 10,
+        "helper_assertions": 153,
+        "profile_rows": 12,
+        "ordinary_regressions": 9
+      }
+    },
+    "ergonomics": {
+      "cases": 21,
+      "command_checks": 141
+    },
+    "creative_headless": {
+      "cases": 32,
+      "cumulative_checks_after_feedback_correction": 4505
+    },
+    "creative_displayed": {
+      "cases": 11,
+      "checks": 1834
+    },
+    "additive_retirement": {
+      "checks": 117,
+      "original_intended_checks_retained": 115,
+      "added_cancellation_checks": 2,
+      "threaded_schedule_reproduction": false
+    }
+  },
+  "retirement_pair": {
+    "first_run": 47021666592,
+    "first_disposition": "failed additive fixture on both platforms; originals retained",
+    "artifacts": [
+      15680431768,
+      15679358143
+    ],
+    "corrected_fixture_blob": "80df5792fc82457ed9156bbbe3d1440015f15fbe",
+    "production_before": "3268316c8e4b971b65d6526596b5a47d53647481",
+    "production_after": "1abcdaca57e379736309e2fcfe579dd7d8f58d2c",
+    "local_cumulative_strict_receipt": "evidence/q5-local-cumulative-retirement.json",
+    "followup_dispatcher": "c0d2d1cfeb3929d8e9244e466e0a1f8dae901bbc",
+    "followup_run": 47024528355,
+    "followup_status": "running"
+  },
+  "independent_creative": {
+    "pr": 881,
+    "run": 47002580544,
+    "source": "7e9581411b35542f5e124fb74fb3cd19b7544cae",
+    "tree": "8eb78d52a7a563307c87d870b0deb87d0af6367b",
+    "all_three_jobs": "passed",
+    "receipt": "evidence/independent-creative-admission-recovered.json",
+    "physical_acceptance": false
+  }
 }

@@ -1,14 +1,18 @@
 # Persistence qualification
 
 Authority: mission evidence for WORKBENCH-PRODUCTION-COMPLETION-002. Historical
-results retain their original source identities; they are not fresh qualification
-of the cumulative successor. Recorded 2026-12-02.
+results retain their original source identities. The current Q5 source campaign
+is `d22128df5ee785d6b08e5515467a26228d8b7da1`; its final disposition belongs in
+the cumulative register. Earlier successful source populations remain useful
+evidence even where a later packaging or additive-fixture gate failed.
 
 The outstanding Windows failure was recovered before changing source. The
 cumulative #874 application used the older persistence parent `40784e1b`, while
 the independently passing #871 contained the later three-file correction
-`a577739b`. The cumulative successor adopts that exact correction. The original
-failure remains recorded below; final successor execution belongs in
+`a577739b`. The cumulative successor adopts that exact correction. Fresh Q2
+Windows source execution passed the unchanged requirements, and its original
+child logs, complete matrices and ordinary regressions were independently
+replayed. The original failure remains recorded below; final execution belongs in
 [`cumulative-qualification.json`](cumulative-qualification.json).
 
 ## Recovered failure and causal boundary
@@ -110,6 +114,39 @@ campaign also reproduced the accepted-main negative control. Ordinary regression
 cover material baseline, architectural generator UI/discovery, paint history and
 reopen, authored canvas and reopen, and generated Workbench and reopen. These are
 source-bound original executions, not a numerical estimate of future reliability.
+
+## Fresh cumulative source execution
+
+The fresh Q2 source at `3f32af2215d275d7f2eaf871eefe35f6f0540d43`
+completed both original persistence populations. Independent replay checked the
+original child payloads and log hashes, natural process completion, exact
+platform-specific cases, all eight retry fixtures, both concurrent commits, and
+the nine ordinary regressions. This closes the recorded cumulative Windows
+concurrent-replacement failure for that source. Its later evaluator assembly
+failed a separate Git/LFS representation check, so that run did not qualify an
+extracted cumulative evaluator.
+
+| Campaign and source | Platform | Authored / helper / profiles / regressions | Original execution and independent replay |
+| --- | --- | --- | --- |
+| [Q2, 47002546392](https://github.com/techrote/cybersand/actions/runs/47002546392), `3f32af22` | Linux | 13 / 162 / 16 / 9 | Passed; complete original replay passed |
+| Same Q2 source | Windows | 10 / 153 / 12 / 9 | Passed; complete original replay passed |
+| [Q3, 47010605505](https://github.com/techrote/cybersand/actions/runs/47010605505), `5bff73ff` | Linux and Windows | Retained source populations | Both source jobs completed their A+B+C step; later Windows packaging failed. Original A+B replay is tracked separately in the ledger. |
+| [Q4, 47021301269](https://github.com/techrote/cybersand/actions/runs/47021301269), `368a9243` | Linux | 13 / 162 / 16 / 9 | Passed; complete original replay passed. The later additive retirement fixture failed. |
+| [Q5, 47023753750](https://github.com/techrote/cybersand/actions/runs/47023753750), `d22128df` | Linux and Windows | Original requirements unchanged | Current exact-source qualification; use the final cumulative register for completed results. |
+
+The Q4 Linux replay also independently decoded all three accepted-main negative
+control processes. The original 475-byte valid save became an unreadable
+128-byte file under the registered file-size fault, and a distinct fresh process
+confirmed that outcome. The accepted-main writer, fixture, native input set and
+before/after bytes matched their retained identities. This remains a negative
+control for accepted main, not a failure of the repaired candidate.
+
+Exact campaign/artifact identities and replay scope are in
+[`evidence/ab-replay-ledger.json`](evidence/ab-replay-ledger.json). A source pass
+is not substituted for independently downloaded package execution. Q3/Q4
+failures and the corrected additive fixture retain their own identities in
+[`response-retirement-qualification.md`](response-retirement-qualification.md)
+and the cumulative register.
 
 ## Bounded adjacent review
 
