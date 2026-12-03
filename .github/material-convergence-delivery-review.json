@@ -1,0 +1,10 @@
+{
+  "schema": "cybersand.material-convergence.auxiliary-review-request.v1",
+  "revision": "independent-linux-causal-and-admission-01",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "applications_enabled": true,
+  "causal_enabled": true,
+  "runtime_publication": false,
+  "physical_owner_acceptance": false,
+  "findings_git_blob": "e484fae1aec3a8710de450da5a2a23ff6088f401"
+}
