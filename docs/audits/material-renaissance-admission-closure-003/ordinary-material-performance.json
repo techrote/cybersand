@@ -214,6 +214,440 @@
     "median_throughput_retention_minimum": 0.95,
     "p99_review_ratio_maximum": 1.1
   },
+  "unselected_dispatch_value_experiment": {
+    "code_generation": {
+      "abi": "observed Linux SysV GCC 14",
+      "candidate_update_cell_symbol_bytes": 927,
+      "candidate_update_rule_kernel_prologue_reserved_bytes": 680,
+      "candidate_update_rule_kernel_symbol_bytes": 73278,
+      "frozen_update_cell_symbol_bytes": 918,
+      "frozen_update_rule_kernel_prologue_reserved_bytes": 696,
+      "frozen_update_rule_kernel_symbol_bytes": 73205,
+      "interpretation": "One removed argument push is replaced by eight bytes of alignment padding. Nominal argument count does not establish a lower dispatch cost or an AMD causal benefit.",
+      "ordinary_call_outgoing_stack_adjustment_bytes_both": 16,
+      "update_cell_prologue_reserved_bytes_both": 168
+    },
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "disposition": "UNSELECTED: mixed shared-Intel timing includes worse512/four-worker p99 and worse512/one-worker throughput and p99; no original AMD tail closure.",
+    "evidence_source": "83f1cb50dcae9e4885a733493875860ed5ed824b",
+    "evidence_tree": "764364ddd9ed816cf33765b5fea8afebb2b4eee5",
+    "evidence_url": "https://github.com/techrote/cybersand/blob/83f1cb50dcae9e4885a733493875860ed5ed824b/docs/audits/material-renaissance-admission-closure-003/performance/dispatch-value/README.md",
+    "frozen_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "further_host_allocations_authorized": false,
+    "groups": [
+      {
+        "epoch_wraps": [],
+        "identical_work": {
+          "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+          "maximum_active_blocks": 256,
+          "mean_active_blocks": 256,
+          "moved_cells": 4404848,
+          "scheduled_cores": 8192,
+          "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+          "visited_cells": 7571256,
+          "water_quantity": 7050240
+        },
+        "ratios": {
+          "candidate": {
+            "baseline": {
+              "p50": 1.0085994822092568,
+              "p95": 1.0143489598173676,
+              "p99": 1.1232090318800267,
+              "throughput": 0.9867945872431372
+            },
+            "frozen": {
+              "p50": 0.9850834521741463,
+              "p95": 0.9402775306959366,
+              "p99": 1.0921829082050207,
+              "throughput": 1.0176081188483963
+            }
+          },
+          "frozen": {
+            "baseline": {
+              "p50": 1.023872119649568,
+              "p95": 1.0787761343893942,
+              "p99": 1.0284074429675858,
+              "throughput": 0.9697196484240613
+            },
+            "frozen": {
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "throughput": 1.0
+            }
+          }
+        },
+        "roles": {
+          "baseline": {
+            "median_tick_ms": 4.841338,
+            "p95_tick_ms": 5.5363595,
+            "p99_tick_ms": 6.799116,
+            "per_repeat_p99_ms": [
+              5.923439,
+              8.362342,
+              5.732359,
+              6.594015,
+              5.871446,
+              7.399741,
+              13.949291,
+              6.111678,
+              7.004217,
+              7.211833,
+              5.711239,
+              8.509237
+            ],
+            "ticks_per_second": 203.018201162,
+            "worst_tick_ms": 14.457857
+          },
+          "candidate": {
+            "median_tick_ms": 4.8829709999999995,
+            "p95_tick_ms": 5.615800500000001,
+            "p99_tick_ms": 7.6368285,
+            "per_repeat_p99_ms": [
+              5.9142,
+              10.964147,
+              5.767903,
+              9.40072,
+              6.664299,
+              8.249148,
+              5.905474,
+              9.202343,
+              7.024509,
+              15.784957,
+              5.996634,
+              15.54623
+            ],
+            "ticks_per_second": 200.33726201849998,
+            "worst_tick_ms": 110.454324
+          },
+          "frozen": {
+            "median_tick_ms": 4.956911,
+            "p95_tick_ms": 5.9724924999999995,
+            "p99_tick_ms": 6.9922615,
+            "per_repeat_p99_ms": [
+              5.606787,
+              8.610094,
+              7.12334,
+              6.7246,
+              6.861183,
+              6.662482,
+              19.589636,
+              6.566537,
+              20.758003,
+              6.67365,
+              7.541089,
+              13.910187
+            ],
+            "ticks_per_second": 196.8707386545,
+            "worst_tick_ms": 57.78283
+          }
+        },
+        "size": 512,
+        "workers": 4
+      },
+      {
+        "epoch_wraps": [],
+        "identical_work": {
+          "final_tuple_digest": "199d045a8cfceefb35f4ac0ce00db386f1c7ecdf9f9299ab4030b8c47a545557",
+          "maximum_active_blocks": 1024,
+          "mean_active_blocks": 1024,
+          "moved_cells": 17638109,
+          "scheduled_cores": 32768,
+          "setup_tuple_digest": "5904ade03d98e1f8ad05f8a662e9e48327d59c8b1f5b5fa4761ce2a5e66fc44c",
+          "visited_cells": 30288702,
+          "water_quantity": 28200960
+        },
+        "ratios": {
+          "candidate": {
+            "baseline": {
+              "p50": 0.9994435678661034,
+              "p95": 0.9844772396364848,
+              "p99": 0.9660118109762603,
+              "throughput": 0.9984091653411675
+            },
+            "frozen": {
+              "p50": 0.9879395561757098,
+              "p95": 0.9636784016252995,
+              "p99": 0.8419625697547082,
+              "throughput": 1.0121085678769703
+            }
+          },
+          "frozen": {
+            "baseline": {
+              "p50": 1.011644448912366,
+              "p95": 1.0215827582895982,
+              "p99": 1.14733343936856,
+              "throughput": 0.9864644930686249
+            },
+            "frozen": {
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "throughput": 1.0
+            }
+          }
+        },
+        "roles": {
+          "baseline": {
+            "median_tick_ms": 18.5718965,
+            "p95_tick_ms": 20.5745945,
+            "p99_tick_ms": 25.519821,
+            "per_repeat_p99_ms": [
+              25.653112,
+              36.219485,
+              22.427359,
+              34.356222,
+              39.080085,
+              24.163339,
+              32.915282,
+              22.313975,
+              28.099023,
+              24.114418,
+              24.72572,
+              25.38653
+            ],
+            "ticks_per_second": 53.1447169136,
+            "worst_tick_ms": 45.109482
+          },
+          "candidate": {
+            "median_tick_ms": 18.5615625,
+            "p95_tick_ms": 20.25522,
+            "p99_tick_ms": 24.6524485,
+            "per_repeat_p99_ms": [
+              37.377539,
+              31.781012,
+              36.973334,
+              21.381791,
+              23.947689,
+              24.69427,
+              21.311278,
+              24.610627,
+              23.909068,
+              26.072342,
+              25.316807,
+              21.315676
+            ],
+            "ticks_per_second": 53.060172456000004,
+            "worst_tick_ms": 117.417495
+          },
+          "frozen": {
+            "median_tick_ms": 18.788156,
+            "p95_tick_ms": 21.018651,
+            "p99_tick_ms": 29.279744,
+            "per_repeat_p99_ms": [
+              47.202701,
+              36.099502,
+              34.79518,
+              33.164343,
+              23.017036,
+              50.710919,
+              21.66603,
+              25.395145,
+              25.087625,
+              23.958863,
+              24.561503,
+              33.42727
+            ],
+            "ticks_per_second": 52.42537622945,
+            "worst_tick_ms": 71.33474
+          }
+        },
+        "size": 1024,
+        "workers": 4
+      },
+      {
+        "epoch_wraps": [],
+        "identical_work": {
+          "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+          "maximum_active_blocks": 256,
+          "mean_active_blocks": 256,
+          "moved_cells": 4404848,
+          "scheduled_cores": 8192,
+          "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+          "visited_cells": 7571256,
+          "water_quantity": 7050240
+        },
+        "ratios": {
+          "candidate": {
+            "baseline": {
+              "p50": 1.0231347133114588,
+              "p95": 1.0481286819499214,
+              "p99": 1.0566458560219416,
+              "throughput": 0.9690191256141268
+            },
+            "frozen": {
+              "p50": 1.02504592045672,
+              "p95": 1.0394951877075451,
+              "p99": 1.1343808047437653,
+              "throughput": 0.977314675076494
+            }
+          },
+          "frozen": {
+            "baseline": {
+              "p50": 0.9981354911939851,
+              "p95": 1.0083054682161792,
+              "p99": 0.9314736740988997,
+              "throughput": 0.9915118951204555
+            },
+            "frozen": {
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "throughput": 1.0
+            }
+          }
+        },
+        "roles": {
+          "baseline": {
+            "median_tick_ms": 9.754043500000002,
+            "p95_tick_ms": 10.9170245,
+            "p99_tick_ms": 13.585194999999999,
+            "per_repeat_p99_ms": [
+              13.467381,
+              13.91386,
+              12.226996,
+              11.082004,
+              13.703009,
+              14.207216,
+              19.324616,
+              15.094499,
+              11.025489,
+              11.502808,
+              13.938538,
+              11.948667
+            ],
+            "ticks_per_second": 101.303990196,
+            "worst_tick_ms": 24.496672
+          },
+          "candidate": {
+            "median_tick_ms": 9.9797005,
+            "p95_tick_ms": 11.442446499999999,
+            "p99_tick_ms": 14.35474,
+            "per_repeat_p99_ms": [
+              13.051439,
+              25.591552,
+              11.763649,
+              14.173599,
+              20.174345,
+              14.284293,
+              14.425187,
+              17.463854,
+              12.55342,
+              15.845689,
+              18.613033,
+              13.872812
+            ],
+            "ticks_per_second": 98.16550400095,
+            "worst_tick_ms": 37.447311
+          },
+          "frozen": {
+            "median_tick_ms": 9.735857,
+            "p95_tick_ms": 11.0076955,
+            "p99_tick_ms": 12.6542515,
+            "per_repeat_p99_ms": [
+              20.205273,
+              16.192252,
+              12.182828,
+              11.04272,
+              11.929696,
+              11.03277,
+              11.642695,
+              14.143683,
+              13.087146,
+              15.04493,
+              12.827774,
+              12.480729
+            ],
+            "ticks_per_second": 100.4441113025,
+            "worst_tick_ms": 21.03411
+          }
+        },
+        "size": 512,
+        "workers": 1
+      }
+    ],
+    "hardware": {
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logical_cpus": 9,
+      "shared_host": true,
+      "timing_affinity": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "hosted_native_alias": "1a2bf517de9c411041dd1a1348efbb7d038baa33",
+    "independent_review_files_sha256": {
+      "dispatch-value-independent-codegen.json": "eba172f91126dc56b109e1d33128394657ee9d200d3b2773cd1ebd6dfe3e5dee",
+      "dispatch-value-independent-timing.json": "d1797eacf3674923096737b0e3260c4045ffb3bb5a50b0a16a13b7cb4217349e",
+      "review_dispatch_codegen.py": "77154bd57e83edfc5721a66e2d4278548ddacff6a0198ccf10754d71ad0316b1",
+      "review_dispatch_timing.py": "47a1842ab069c26a2cf1fa4608bb8bba160419c93f48518c85919f6cb6b46230"
+    },
+    "local_native_source": "eec95775ec44283f4aae5f31cf0c01913cc97fef",
+    "mechanism": "Pass existing immutable RuleKernel and Material byte enums together in one private transient RuleDispatch value. Preserve all rule bodies, classification values, explicit Combustible redispatch, cache/literal paths and mutation authority.",
+    "native_tree": "fd0bd2674828b732b3fc1371345619e8de89800f",
+    "ordinary_control": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "original_amd_cause_demonstrated": false,
+    "population": {
+      "all_original_samples_retained": true,
+      "all_state_and_work_equal": true,
+      "cases": [
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 4
+        },
+        {
+          "scene": "active_liquids",
+          "side": 1024,
+          "workers": 4
+        },
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 1
+        }
+      ],
+      "full_registered_ordinary_population": false,
+      "measured_intervals": 13824,
+      "measured_ticks": 128,
+      "original_adverse_cpu_observed": false,
+      "processes": 108,
+      "repeats_per_role_per_case": 12,
+      "seed": 807,
+      "warmup_ticks": 32
+    },
+    "prior_outline_scope": "The historical complete botanical update_cell path outline and miss-only outline remain separate recovered experiments, not a newly repeated or selected mechanism.",
+    "raw_archive": {
+      "bytes": 2145364,
+      "parts": [
+        {
+          "bytes": 2097152,
+          "name": "original-raw.tar.xz.part001",
+          "sha256": "75e19f4dcb4f64b090abb4ae9d13e5b07783f6b3c8d21c94768b195acab2540b"
+        },
+        {
+          "bytes": 48212,
+          "name": "original-raw.tar.xz.part002",
+          "sha256": "cef0e49a4b7ccceac6056f8e56d87bd3b66e625389f2dfa06b398fb1d5e5e9c5"
+        }
+      ],
+      "raw_files": 667,
+      "sha256": "1860a17ed8e55b69279868595761d4cc3fc0bb8e3ae1579afb45893a487c868b"
+    },
+    "selected_for_principal": false,
+    "separate_quick_exactness": {
+      "botanical_performance_qualification": false,
+      "evidence_source": "ee8d0ab5f228d9027b58db1eca17f39b54fd8d63",
+      "literal_pairs": 864,
+      "new_windows_execution": false,
+      "processes": 32,
+      "source_comparisons": 16,
+      "trace_pairs": 2688,
+      "worker_comparisons": 16
+    }
+  },
   "unselected_native_experiment": {
     "additional_exactness": {
       "address_undefined_without_lsan": {
