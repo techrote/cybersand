@@ -155,6 +155,7 @@ func camera_modes() -> void:
 	await process_frame
 	chord(KEY_ESCAPE,false,false,false,actions.palette)
 	check(not actions.palette.visible and host.paused==state_before.pause,"Escape closes Commands without pausing or resuming simulation")
+	await camera_preference_menu()
 	var modal := ConfirmationDialog.new()
 	ui.add_child(modal)
 	modal.popup_centered(Vector2i(280,130))
@@ -179,6 +180,57 @@ func camera_modes() -> void:
 		ui._set_view(Vector2(100+index,100),Vector2i(480,270))
 	check(navigation.history.size()==navigation.HISTORY_LIMIT,"camera history is bounded after repeated distinct views")
 	reset_view()
+
+
+func camera_preference_menu() -> void:
+	# Palette commands change the shared navigation preferences. Opening the
+	# actual Workspace menu must present those values, without another setter
+	# or an explicit Save/Reload repairing stale checkmarks first.
+	var actions: Node = ui.actions
+	var navigation: Node = ui.camera_navigation
+	var layout: Node = ui.workspace_layout
+	var menu: PopupMenu = layout.workspace_menu.get_popup()
+	var camera_menu: PopupMenu = menu.get_node("Navigation")
+	for fixture: Dictionary in [
+			{"query":"camera.zoom_fine", "fine":true, "pan":1.0},
+			{"query":"pan sensitivity 2.0", "fine":true, "pan":2.0},
+			{"query":"camera.zoom_discrete", "fine":false, "pan":2.0},
+			{"query":"pan sensitivity 1.0", "fine":false, "pan":1.0}]:
+		root.grab_focus()
+		await process_frame
+		chord(KEY_K,true)
+		await process_frame
+		if not check(actions.palette.visible and actions.search.has_focus(), "camera preference command opens focused palette"): return
+		type_query(actions.palette,fixture.query)
+		await process_frame
+		if not check(actions._visible_ids.size()==1,"camera preference query resolves one command: " + fixture.query):
+			actions.palette.hide()
+			return
+		chord(KEY_ENTER,false,false,false,actions.palette)
+		await process_frame
+		await process_frame
+		check(not actions.palette.visible and navigation.fine_zoom==fixture.fine \
+			and is_equal_approx(navigation.pan_sensitivity,fixture.pan),"selected palette command updates navigation: " + fixture.query)
+		var point: Vector2 = layout.workspace_menu.get_global_rect().get_center()
+		event_motion(root,point,Vector2.ZERO,0)
+		event_mouse(root,point,MOUSE_BUTTON_LEFT,true)
+		event_mouse(root,point,MOUSE_BUTTON_LEFT,false)
+		await process_frame
+		await process_frame
+		check(menu.visible,"actual Workspace pointer opens menu after navigation command")
+		var fine_checked: bool = camera_menu.is_item_checked(camera_menu.get_item_index(layout.MENU_FINE_ZOOM))
+		var pan_checks: Array[bool] = []
+		for index: int in 3:
+			var marked: bool = camera_menu.is_item_checked(camera_menu.get_item_index(layout.MENU_PAN + index))
+			pan_checks.append(marked)
+			check(marked==is_equal_approx(fixture.pan,[0.5,1.0,2.0][index]),"camera menu pan checkmark reflects command: " + fixture.query)
+		check(fine_checked==fixture.fine,"camera menu fine-zoom checkmark reflects command: " + fixture.query)
+		command_receipts.append({"case":"camera-preference-menu", "query":fixture.query,
+			"fine_zoom":navigation.fine_zoom,"fine_checked":fine_checked,
+			"pan_sensitivity":navigation.pan_sensitivity,"pan_checks":pan_checks})
+		menu.hide()
+		root.grab_focus()
+		await process_frame
 
 
 func finish() -> void:
