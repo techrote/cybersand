@@ -1,0 +1,151 @@
+{
+  "schema": "mainline-evaluator-execution-expected-v1",
+  "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+  "source_tree": "cf017b21a080a15f952a5a74b86c3749fe89d8ee",
+  "native_sha256": "ad3def739d3c50f00eae0525cbab6b060d03db68faaad344582471db7b300c13",
+  "manifest_sha256": "814fb191cc435eb660b8c11428cf1517d2f177ebc27e8628de0346775a2c9aa4",
+  "inner_archive": {
+    "name": "CyberSand-Mainline-Convergence-Windows-1d92833f4429.zip",
+    "sha256": "f1ef771930ae1cbc3a2960b6de7102781cf14d244860edbd1d225cd9ca841cbd",
+    "bytes": 99582317
+  },
+  "execution_run": {
+    "id": 47020087514,
+    "run_attempt": 1,
+    "head_sha": "1d92833f4429a88b2e798f54a9c3758193657da2",
+    "head_branch": "integration/mainline-convergence-002",
+    "event": "push",
+    "path": ".github/workflows/mainline-runtime-publication.yml",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "executions": {
+    "headless": {
+      "artifact": 15680175495,
+      "job": 143964608738,
+      "bytes": 18387,
+      "sha256": "ea3d2f72d2bcbf239aacc9f9722c59b34785341e03708a0b0bdd5ee5ebe56e54",
+      "cases": [
+        "import",
+        "test_wave_flow",
+        "test_workbench_canvas",
+        "test_workbench_wave",
+        "launcher"
+      ],
+      "provider_artifact": {
+        "id": 15680175495,
+        "node_id": "MDg6QXJ0aWZhY3QxNTY4MDE3NTQ5NQ==",
+        "name": "mainline-owner-execution-headless-47020087514-1",
+        "size_in_bytes": 18387,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680175495",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680175495/zip",
+        "expired": false,
+        "digest": "sha256:ea3d2f72d2bcbf239aacc9f9722c59b34785341e03708a0b0bdd5ee5ebe56e54",
+        "created_at": "2026-12-03T02:43:32Z",
+        "updated_at": "2026-12-03T02:43:32Z",
+        "expires_at": "2027-03-03T02:29:19Z",
+        "workflow_run": {
+          "id": 47020087514,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/mainline-convergence-002",
+          "head_sha": "1d92833f4429a88b2e798f54a9c3758193657da2"
+        }
+      },
+      "provider_job": {
+        "id": 143964608738,
+        "name": "execute cumulative evaluator headless",
+        "run_id": 47020087514,
+        "run_attempt": 1,
+        "head_sha": "1d92833f4429a88b2e798f54a9c3758193657da2",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-03T02:41:43Z",
+        "completed_at": "2026-12-03T02:43:36Z"
+      }
+    },
+    "graphical": {
+      "artifact": 15680622041,
+      "job": 143964608760,
+      "bytes": 80707,
+      "sha256": "71f859afd248f96c4a9688326d4ce8b41c4dc824fa16d7338efa16c8c4f76a7d",
+      "cases": [
+        "import",
+        "test_workbench_canvas_graphical",
+        "launcher_graphical"
+      ],
+      "provider_artifact": {
+        "id": 15680622041,
+        "node_id": "MDg6QXJ0aWZhY3QxNTY4MDYyMjA0MQ==",
+        "name": "mainline-owner-execution-graphical-47020087514-1",
+        "size_in_bytes": 80707,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680622041",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680622041/zip",
+        "expired": false,
+        "digest": "sha256:71f859afd248f96c4a9688326d4ce8b41c4dc824fa16d7338efa16c8c4f76a7d",
+        "created_at": "2026-12-03T02:49:55Z",
+        "updated_at": "2026-12-03T02:49:55Z",
+        "expires_at": "2027-03-03T02:29:19Z",
+        "workflow_run": {
+          "id": 47020087514,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/mainline-convergence-002",
+          "head_sha": "1d92833f4429a88b2e798f54a9c3758193657da2"
+        }
+      },
+      "provider_job": {
+        "id": 143964608760,
+        "name": "execute cumulative evaluator graphical",
+        "run_id": 47020087514,
+        "run_attempt": 1,
+        "head_sha": "1d92833f4429a88b2e798f54a9c3758193657da2",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-03T02:42:48Z",
+        "completed_at": "2026-12-03T02:49:59Z"
+      }
+    }
+  },
+  "package_provider": {
+    "artifact": 15678189560,
+    "job": 143964016412,
+    "provider_artifact": {
+      "id": 15678189560,
+      "node_id": "MDg6QXJ0aWZhY3QxNTY3ODE4OTU2MA==",
+      "name": "mainline-convergence-owner-windows-1d92833f4429a88b2e798f54a9c3758193657da2-1",
+      "size_in_bytes": 99175131,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15678189560",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15678189560/zip",
+      "expired": false,
+      "digest": "sha256:2e18b42fdc277bef86fc78fa46585226adbc870daed0870aa1c844833bec0711",
+      "created_at": "2026-12-03T02:40:52Z",
+      "updated_at": "2026-12-03T02:40:52Z",
+      "expires_at": "2027-03-03T02:29:19Z",
+      "workflow_run": {
+        "id": 47020087514,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-convergence-002",
+        "head_sha": "1d92833f4429a88b2e798f54a9c3758193657da2"
+      }
+    },
+    "provider_job": {
+      "id": 143964016412,
+      "name": "consolidate complete windows runtime custody",
+      "run_id": 47020087514,
+      "run_attempt": 1,
+      "head_sha": "1d92833f4429a88b2e798f54a9c3758193657da2",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T02:39:53Z",
+      "completed_at": "2026-12-03T02:40:57Z"
+    }
+  },
+  "provenance": {
+    "expected_values_origin": "authenticated provider metadata and independently verified package",
+    "provider_run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47020087514",
+    "package_readback": "Principal actual outer/inner archive and complete payload/provenance verification; sequence-2 source; no values taken from tested execution reports",
+    "authentication_scope": "Actual GitHub run/job/artifact metadata fetched independently; package hash and native/manifest pins independently checked from downloaded sealed evaluator."
+  }
+}
