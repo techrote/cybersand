@@ -72,9 +72,10 @@
         "final_cut_flora": 58255,
         "final_uncut_flora": 130711,
         "first_resumed_zero_work_tick": 9242,
-        "historical_zero_regrowth_statement_scope": "The predecessor handover statement is retained; the fresh original late-cut timing archive emits no erased-site counter and does not independently renew that numerical claim",
+        "historical_zero_regrowth_statement_scope": "Original documentary claims remain preserved; the timed native archive has no positional counter. The separately registered final-source native observer measures 2005 endpoint occupied erased sites. The original zero raw receipt remains unattributed.",
         "independent_dense_interpretation": "erased-site-interpretation-6571.json",
         "interpretation_source_scope": "Dense interpretation executed on retained 6571 witness; final 581865 witness independently matches its native source and scientific outcomes",
+        "later_rested_cut_zero_raw_attribution_authenticated": false,
         "later_rested_cut_zero_regrowth_superseded": false,
         "local_paid_placement_supported_by_unchanged_native_rules": true,
         "original_organism_lineage_established": false,
@@ -159,6 +160,7 @@
       },
       "run_attempt": 1,
       "run_id": 47066389080,
+      "separate_final_source_late_cut_positional_review": "../late-cut-functional/independent-review.json",
       "separate_final_source_late_cut_review": "amd-late-cut-scientific-review.json"
     },
     {
@@ -544,6 +546,111 @@
   ],
   "schema": "cybersand.material-closure-003.owner-adjudication-proposal.v1",
   "scope": "Three scientific acceptance-contract findings; this is not a replacement for the complete 45-requirement register",
+  "separate_final_source_late_cut_positional_observation": {
+    "actual_original_amd_comparator_archive_sha256": "ab920b5833189596cd376e486a8f96b013db84509e6c3ed1e3b354d9939e71d8",
+    "admission_changed": false,
+    "candidate_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "complete_internal_birth_or_debit_ledger_established": false,
+    "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+    "cut_before_tick": 32768,
+    "final_flora_cells": 58227,
+    "final_funded_geometric_frontier_cells": 0,
+    "final_stored_resource": 1215245,
+    "functional_wall_watchdog_seconds": 900,
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2
+      ],
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logical_cpus": 9,
+      "machine": "x86_64",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "historical_documentary_claims_preserved": true,
+    "historical_zero_raw_attribution_authenticated": false,
+    "independent_review": "../late-cut-functional/independent-review.json",
+    "independent_review_sha256": "eb2fa95fbd3a0283c40c1d8f74121d25dd9c703dc17f53207037906fce1ad8e0",
+    "literal_pairs": 72,
+    "native_processes": 4,
+    "native_tick_timing_measured": false,
+    "observed_arrivals": 2064,
+    "observer_source": "38289a6dd5bddd971526e8b1118c642f97b0b4ee",
+    "observer_tree": "09d1664f6770bef54ba05f8cd254d89d6985da4a",
+    "original_early_cut_requirement_satisfied": false,
+    "original_native_performance_budget_seconds": 600,
+    "original_non_time_work_rows_equal": 196608,
+    "original_recipe_and_guard_unchanged": true,
+    "performance_gate_replaced": false,
+    "physical_owner_acceptance": false,
+    "post_cut_site_rows_reconstructed": 65540,
+    "published_observer_source": "edab20ee2be63fd824251c189bdde858443fc2b2",
+    "raw_custody": "../late-cut-functional/raw-evidence-custody.json",
+    "relocated_extraction_reread": "../late-cut-functional/relocated-reread.json",
+    "separate_specialist_reread": "../late-cut-functional/late-cut-peer-reread-receipt.json",
+    "site_observation": {
+      "checkpoint_observations": [
+        {
+          "different_original_species": 9,
+          "occupied_flora": 471,
+          "stored_credit": 3113,
+          "tick": 32768
+        },
+        {
+          "different_original_species": 18,
+          "occupied_flora": 861,
+          "stored_credit": 2710,
+          "tick": 32769
+        },
+        {
+          "different_original_species": 55,
+          "occupied_flora": 2005,
+          "stored_credit": 9536,
+          "tick": 33458
+        },
+        {
+          "different_original_species": 55,
+          "occupied_flora": 2005,
+          "stored_credit": 9536,
+          "tick": 33459
+        },
+        {
+          "different_original_species": 55,
+          "occupied_flora": 2005,
+          "stored_credit": 9536,
+          "tick": 49152
+        }
+      ],
+      "empty_to_flora_boundary_transitions": 2057,
+      "endpoint_sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400",
+      "erased_flora_sites": 2670,
+      "erased_sites_sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d",
+      "erased_stored_credit": 10900,
+      "final_different_original_species": 55,
+      "final_occupied_sites": 2005,
+      "final_site_stored_credit": 9536,
+      "first_post_cut_occupied_sites": 471,
+      "flora_species_replacement_boundary_transitions": 0,
+      "flora_to_empty_boundary_transitions": 0,
+      "material_transitions_sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274",
+      "occupancy_sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b",
+      "other_material_boundary_transitions": 1980,
+      "peak_occupied_sites": 2005,
+      "post_mutation_update_rows": 16385,
+      "tick_label_span_after_cut": 16384,
+      "total_material_transition_rows": 4037,
+      "unique_sites_observed_occupied": 2064
+    },
+    "status": "supplementary-functional-population-independently-verified",
+    "subsequent_observed_tissue_retirements": 59,
+    "total_ticks": 49152,
+    "whole_forest_regeneration_established": false,
+    "workers": [
+      1,
+      4
+    ]
+  },
   "separate_fresh_amd_late_cut_science": {
     "artifact_id": 15705426562,
     "erased_site_regrowth_count_in_original_native_apparatus": null,

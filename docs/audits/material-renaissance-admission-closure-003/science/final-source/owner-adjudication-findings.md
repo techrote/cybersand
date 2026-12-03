@@ -84,8 +84,9 @@ flora after the first post-cut tick and 2,010 at the endpoint. Final flora is
 58,255 versus 130,711 uncut. Static native-rule analysis supports local paid
 botanical placement, but these data provide neither a reconciled birth-event
 ledger nor original organism lineage, restored morphology or whole-forest
-regeneration. The distinct later rested-cut zero-regrowth observation and
-fixture-specific graphical recolonisation retain their original meaning.
+regeneration. Historical later-cut zero-regrowth wording and its unresolved
+raw attribution are preserved; they are not promoted to a freshly measured
+native zero counter. Fixture-specific graphical observations remain separate.
 
 **Requested decision:** approve or decline the proposed explicit change of
 premise. Preserve the failed original identity and attach the owner's decision
@@ -213,3 +214,41 @@ engineering requirement. Guarded publication, exact final source identity,
 full material semantics and physical owner acceptance retain their own
 admission conditions. Original ZIPs, complete raw member inventories and
 executable independent readers are retained in this directory.
+
+
+## Separately measured original late-cut positional recovery
+
+The newly preregistered observer preserves final native source `581865`, control
+`867b31f`, the original recipe, guard, cut before 32,768 and all 49,152 updates.
+All four one/four-worker processes complete under their separate 900-second
+functional watchdog. Native tick timers are zero. The shared Intel8573C/GCC14.2
+execution is not an AMD performance comparison. Every original non-time work
+row and common census matches the actual AMD native archive.
+
+Complete pre-cut tuples identify exactly 2,670 erased cells and 10,900 removed
+credits. All four populations have 471 occupied erased coordinates after the
+first cut-labelled update and 2,005 at the endpoint. The complete material
+ledger records 2,064 arrivals, including 2,057 Empty-to-flora and seven
+Dust-to-flora changes, then 59 tissue retirements. The endpoint contains 55
+occupants of a different original species and 9,536 stored credits at occupied
+erased sites. It retains the original final 58,227 botanical cells, 1,215,245
+stored resource, zero funded frontier and hash `28e225130487df24`.
+
+There are 72 complete tuple/CYPS source/worker pairs, 196,608 matching original
+work rows and 65,540 independently reconstructed site rows. Specialist A's
+separate full reread and a fresh archive extraction produce the identical
+report SHA256 `eb2fa95fbd3a0283c40c1d8f74121d25dd9c703dc17f53207037906fce1ad8e0`.
+[Complete raw evidence and interpretation](../late-cut-functional/README.md)
+retain the separate observer source, actual binaries, logs, states and six
+semantic negative controls.
+
+These observations establish bounded positional recovery under unchanged paid
+placement laws. They do not establish restored forest structure, original
+organism lineage or a reconciled internal birth/debit ledger. Historical
+atlas/native-zero documentary statements remain preserved; the original zero
+raw receipt is still unattributed. The independently recovered historical
+`359ef65a` Windows receipt instead records 1,968 occupied erased coordinates
+after its different tick-33,026 cut. Neither that application nor the new
+native observation retroactively rewrites an earlier record. The original
+early-cut failure, ordinary-material HOLD and full largest timing failure
+remain unchanged, and the proposed successor still requires owner adjudication.
