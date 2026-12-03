@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 import amd_mature_rest as subject
 
 
@@ -107,6 +108,28 @@ class AMDOriginalPopulation(unittest.TestCase):
         r['prior_receipts'] = [self.prior(i) for i in range(1, 4)]
         self.assertEqual(4, subject.validate_request(r, self.root, self.plan))
         self.assertTrue(subject.classify(self.hardware(), 4)['stop_after_this_allocation'])
+
+    def test_zero_producer_exit_without_report_is_refused_and_recorded(self):
+        screen = self.root / 'screen.json'
+        screen.write_text(json.dumps({'supported_host': True}))
+        output = self.root / 'native'
+        with mock.patch.object(subject, 'receipt', return_value={'supported_host': True}), \
+             mock.patch.object(subject.subprocess, 'run', return_value=mock.Mock(returncode=0)):
+            with self.assertRaisesRegex(ValueError, 'omitted its original report'):
+                subject.execute_original(screen, self.root / 'request.json', output)
+        actual = json.loads((self.root / 'execution-result.json').read_text())
+        self.assertEqual('original-report-validation-failed', actual['status'])
+        self.assertEqual(0, actual['returncode'])
+        self.assertIn('omitted its original report', actual['error'])
+
+    def test_nonzero_producer_exit_without_report_retains_failure(self):
+        screen = self.root / 'screen.json'
+        screen.write_text(json.dumps({'supported_host': True}))
+        with mock.patch.object(subject, 'receipt', return_value={'supported_host': True}), \
+             mock.patch.object(subject.subprocess, 'run', return_value=mock.Mock(returncode=1)):
+            self.assertEqual(1, subject.execute_original(screen, self.root / 'request.json', self.root / 'native'))
+        self.assertEqual('original-population-failed',
+                         json.loads((self.root / 'execution-result.json').read_text())['status'])
 
 
 if __name__ == '__main__':

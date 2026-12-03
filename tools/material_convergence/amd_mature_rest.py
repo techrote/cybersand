@@ -162,27 +162,35 @@ def execute_original(screen, request, output):
     started = time.monotonic()
     process = subprocess.run(command, cwd=ROOT)
     binding.update(returncode=process.returncode, wall_seconds=time.monotonic() - started,
-                   status='completed-original-population' if process.returncode == 0 else 'original-population-failed')
-    if (output / 'report.json').is_file():
-        report = json.loads((output / 'report.json').read_text())
-        binding['report_sha256'] = sha((output / 'report.json').read_bytes())
-        require(report['source_inputs']['candidate']['commit'] == SOURCE and
-                report['source_inputs']['control']['commit'] == CONTROL and report['hardware'] == saved['hardware'] and
-                report['cases'] == [CASE] and report['workers'] == [1, 2, 4, 6] and
-                report['abba_blocks'] == 1 and report['native_budget_seconds'] == 600,
-                'executed source, hardware or original population changed')
-        if process.returncode == 0:
-            require(report['status'] == 'passed' and len(report['groups']) == 4, 'complete original matrix missing')
-            for group in report['groups']:
-                require(group['qualified_comparison'] and [(r['sequence'], r['role']) for r in group['runs']] ==
-                        list(enumerate(('control', 'candidate', 'candidate', 'control'))), 'ABBA population changed')
-                for run in group['runs']:
-                    result = run['result']
-                    require(result['complete'] and run['process']['returncode'] == 0 and
-                            run['process']['timeout_seconds'] == 1800 and result['summary']['planned_ticks'] == 49152 and
-                            result['summary']['completed_ticks'] == 49152 and result['damage']['cut_tick'] == 32768 and
-                            result['rest_nonwrap']['ticks'] > 0, 'original complete growth/rest/cut window changed')
-    destination.write_text(json.dumps(binding, indent=2) + '\n')
+                   status='original-population-failed')
+    try:
+        report_path = output / 'report.json'
+        require(process.returncode != 0 or report_path.is_file(), 'successful producer omitted its original report')
+        if report_path.is_file():
+            report = json.loads(report_path.read_text())
+            binding['report_sha256'] = sha(report_path.read_bytes())
+            require(report['source_inputs']['candidate']['commit'] == SOURCE and
+                    report['source_inputs']['control']['commit'] == CONTROL and report['hardware'] == saved['hardware'] and
+                    report['cases'] == [CASE] and report['workers'] == [1, 2, 4, 6] and
+                    report['abba_blocks'] == 1 and report['native_budget_seconds'] == 600,
+                    'executed source, hardware or original population changed')
+            if process.returncode == 0:
+                require(report['status'] == 'passed' and len(report['groups']) == 4, 'complete original matrix missing')
+                for group in report['groups']:
+                    require(group['qualified_comparison'] and [(r['sequence'], r['role']) for r in group['runs']] ==
+                            list(enumerate(('control', 'candidate', 'candidate', 'control'))), 'ABBA population changed')
+                    for run in group['runs']:
+                        result = run['result']
+                        require(result['complete'] and run['process']['returncode'] == 0 and
+                                run['process']['timeout_seconds'] == 1800 and result['summary']['planned_ticks'] == 49152 and
+                                result['summary']['completed_ticks'] == 49152 and result['damage']['cut_tick'] == 32768 and
+                                result['rest_nonwrap']['ticks'] > 0, 'original complete growth/rest/cut window changed')
+                binding['status'] = 'completed-original-population'
+    except Exception as error:
+        binding.update(status='original-report-validation-failed', error=str(error))
+        raise
+    finally:
+        destination.write_text(json.dumps(binding, indent=2) + '\n')
     return process.returncode
 
 
