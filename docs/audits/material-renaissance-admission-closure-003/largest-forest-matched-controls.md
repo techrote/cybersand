@@ -1,10 +1,13 @@
 # Largest forest: complete candidate, censored control and supplementary comparison
 
-## Original mandatory disposition
+## Historical original mandatory disposition
 
-`matched-botanical-forest-8192x1024` remains **FAILED**. The original complete
-matched speedup is unestablished because all eight control windows exhausted
-their 600-native-second budget. All eight candidate windows completed. The
+`matched-botanical-forest-8192x1024` remains **FAILED**. In the historical
+AMD campaign, the original complete matched speedup is unestablished because
+all eight control windows exhausted their 600-native-second budget. All eight
+candidate windows completed. The fresh final Intel population, detailed below,
+completes four-/six-worker controls but still fails the full population because
+one-/two-worker controls remain censored. The
 original 600-second bound, 32,768 semantic ticks, worker population and control
 algorithm remain unchanged.
 
@@ -180,3 +183,55 @@ and uses an explicitly registered longer-budget complete control comparison.
 Common-prefix ratios and censored bounds can support that decision but do not
 automatically satisfy the original requirement. No such revision is adopted
 by this document or its tools.
+
+## Final original timed population: complete and censored groups
+
+The original final-source campaign has now completed in
+[run 47066389080, job 144114772613](https://github.com/techrote/cybersand/actions/runs/47066389080/job/144114772613).
+Its exact principal is `58186571629d0eba0cd9616b14b04b60921c77a5`, with the
+unchanged `867b31f` control, original 32,768 ticks, 600 native seconds and
+one ABBA block at each requested worker count 1/2/4/6. The actual host is
+Intel Xeon 6975P-C, four logical processors, affinity 0–3 and GCC 13.3.
+Artifact `15707154768` has 34,208,062 bytes and SHA-256
+`4e54b2fa9ff3861387051a6c56f4b4bb1af99e494aef0f6c464f7d318dc41254`.
+All 190 raw members and the frozen independent source/build/reduction checks
+pass. The historical adverse AMD population remains separate.
+
+All eight candidates complete. Four controls at requested workers four and
+six also complete within the unchanged budget. The four one-/two-worker
+controls remain budget-censored; the overall original requirement therefore
+still **FAILS**. The final result is not an all-controls-timeout population.
+
+| Workers | Candidate native seconds | Control native seconds | Control completed ticks | Complete active / non-wrap-rest ratios |
+|---:|---|---|---|---|
+| 1 | 362.381628223; 361.754522564 | 600.034537259; 600.022285143 | 5,849; 5,815 | Unestablished |
+| 2 | 197.311803846; 197.423391316 | 600.000540597; 600.008515237 | 16,520; 16,513 | Unestablished |
+| 4 | 169.116551405; 169.157717895 | 555.089307028; 553.264412526 | 32,768; 32,768 | 3.275259106× / 2.890637518× |
+| 6 | 167.269304951; 166.494136572 | 549.914018571; 551.527169508 | 32,768; 32,768 | 3.298753052× / 3.132312034× |
+
+Every complete candidate has 812,661 botanical cells and original content
+hash `417c0de03731a2d1`. Complete groups match all original work rows and
+biological censuses. Six native workers are actually observed; that requested
+setting is oversubscribed on a four-logical-processor runner. No worker or
+processor conditions are pooled.
+
+The eight censored pairings at one/two workers retain exact common recipes,
+prefix work and shared censuses. Their exact-prefix ratios are
+2.829013–2.855373 and 3.186784–3.190822, respectively. Conditional complete-window
+lower bounds are ≥1.655775–≥1.658679 and ≥3.039156–≥3.040915. They use the same
+strict uninterrupted-timer continuation condition as the historical
+supplement; they establish no complete control or unseen rest cost.
+
+The original `censored_review.py` requires all control groups to be censored,
+so its actual refusal of this mixed final population is retained. That reader
+is unchanged. The separate source-bound audit reader reexecutes the original
+review, uses its complete-group results at four/six workers, and invokes the
+unchanged strict prefix function only at one/two workers. Its receipt is
+[`science/final-source/largest-15707154768-mixed-independent-review.json`](science/final-source/largest-15707154768-mixed-independent-review.json).
+All p50/p95/p99/worst-tick values and each process remain in that receipt and
+the original performance review. The full-population speedup stays null.
+
+Any owner contract revision can now be scoped to the incomplete controls;
+the newly complete four-/six-worker comparisons need no replacement. The
+separate old-source one-worker long-budget comparison and final-source full
+functional renewal retain the distinct limitations described above.

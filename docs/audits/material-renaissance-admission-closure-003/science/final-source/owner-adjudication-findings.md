@@ -64,7 +64,12 @@ requirement retaining geometry, materials, finite resources, native cutting,
 one/four workers and 16,384 total ticks. Require 256 consecutive ticks with
 zero visited cells and zero active blocks before cutting. At these sources
 the cut occurs immediately before 8,550. This explicitly changes the fixed
-cut time and shortens post-cut observation from 8,193 to 7,835 ticks.
+cut time and shortens the cut-label-to-final-tick span from 8,192 to 7,834
+ticks, a reduction of 358. Both native loops cut before that labelled tick's
+update and include the final update, so their actual post-mutation update-row
+counts are 8,193 and 7,835 respectively. The original reducer includes the
+cut-labelled row in its post-cut phase. Owner review must cover the shorter
+recovery observation as well as the changed rest predicate.
 Scheduler rest is the measured precondition, without a general claim of
 physiological maturity. No semantic growth acceleration is proposed.
 
@@ -90,9 +95,42 @@ automatically satisfies the original named requirement.
 ## Largest original matched forest
 
 **Exact identity:** `matched-botanical-forest-8192x1024`.
-**Historical status: FAILED.** The fresh original timed campaign is awaiting
-complete raw review at this checkpoint. Its final verdict remains open until
-actual evidence is available; the historical verdict is not transferred.
+**Historical status: FAILED. Final executed status: FAILED.** The fresh
+original population has now completed and been independently reread. It is a
+mixed outcome: the four-/six-worker comparisons complete within the unchanged
+budget, while one-/two-worker controls remain censored. The overall original
+requirement therefore still fails; the new complete groups are retained.
+
+The exact final campaign is run 47066389080, job 144114772613, artifact
+15707154768: 34,208,062 bytes, SHA-256
+`4e54b2fa9ff3861387051a6c56f4b4bb1af99e494aef0f6c464f7d318dc41254`.
+Its actual host is Intel Xeon 6975P-C with four logical processors, affinity
+0–3 and GCC 13.3. Every candidate completes 32,768 ticks. All 190 original
+members, exact source/build custody and original reductions were reread.
+
+| Requested workers | Candidate native seconds, both repeats | Control native seconds, both repeats | Control completed ticks | Original group |
+|---:|---|---|---|---|
+| 1 | 362.381628223; 361.754522564 | 600.034537259; 600.022285143 | 5,849; 5,815 | Censored |
+| 2 | 197.311803846; 197.423391316 | 600.000540597; 600.008515237 | 16,520; 16,513 | Censored |
+| 4 | 169.116551405; 169.157717895 | 555.089307028; 553.264412526 | 32,768; 32,768 | Complete |
+| 6 | 167.269304951; 166.494136572 | 549.914018571; 551.527169508 | 32,768; 32,768 | Complete |
+
+Complete original four-worker active-growth/non-wrap-rest ratios are
+3.275259106×/2.890637518×; six-worker ratios are 3.298753052×/3.132312034×.
+Six requested workers are actually observed on the four-processor runner;
+this remains an oversubscribed worker setting. The incomplete one-/two-worker
+groups have no full-window ratios. Eight exact common-prefix pairings agree
+in recipe, all semantic work and shared censuses. Their conditional full-window
+lower bounds range from ≥1.655775 to ≥1.658679 at one worker and ≥3.039156 to
+≥3.040915 at two workers, with the unchanged continuation condition. No missing
+control duration or rest interval is extrapolated.
+
+The strict all-controls-censored v1 supplement correctly refuses this mixed
+population. Its original refusal is retained; the separate audit reader uses
+the same unmodified prefix function only for the two censored groups and the
+original complete-group qualification for the other two. It does not alter
+the original gate. The complete findings are in
+`largest-15707154768-mixed-independent-review.json`.
 
 Historical selected `6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b` and unchanged
 control `867b31fcb3bee9a7b092e74641e30053fe1bb27a` used the exact 8,192×1,024
@@ -127,12 +165,45 @@ Three additional findings remain distinct:
 absolute 600-native-second feasibility requirement and complete registered
 worker population; separately require exact full-window functional equality;
 and permit a distinctly registered longer-budget complete control comparison
-for claimed full-window speedups. Its sources, host, compiler, worker counts
+where the original control remains incomplete. The fresh four-/six-worker
+comparisons need no replacement. Every claimed full-window speedup must have
+an actual complete control. Its sources, host, compiler, worker counts
 and budget must be explicit. Common-prefix ratios and conditional bounds
 remain supplementary when complete controls are absent. The current one-worker
 supplement must not be generalized to unexecuted workers or processors.
 This proposal neither converts an original failure to a pass nor extends the
 original budget in place.
+
+## Fresh AMD late-cut science and measurement limits
+
+The separate original 49,152-tick native fixture has been independently reread
+on final `5818657` and control `867b31f` from AMD EPYC 7763 run 47075696474,
+artifact 15705426562, SHA-256
+`ab920b5833189596cd376e486a8f96b013db84509e6c3ed1e3b354d9939e71d8`.
+All sixteen original processes and 786,432 native tick rows pass. The fresh
+scientific rereading exactly reproduces the retained original independent
+review before deriving damage/resource observations.
+
+The cut before 32,768 follows 24,474 quiet ticks and removes 2,670 cells.
+There are 16,385 post-mutation update rows through 49,152, including the cut
+tick: 691 active-response rows and 15,694 final zero-work rows. Rest resumes
+at 33,459. All sixteen final biological censuses and native image bytes agree.
+Final flora is 58,227; stored resource is 1,215,245 in 47,156 funded tissue
+cells. The census reports 920 geometric frontier cells and zero funded frontier
+cells, zero resource-contact cells, 335 potential relay sources and 2,678,272
+soil-credit potential. These distinct quantities do not establish global
+resource exhaustion or locally eligible repair at an erased coordinate.
+
+The original scale apparatus emits neither an erased-site list nor a positional
+regrowth counter or dense before/after-cut state pair. Its active response,
+remaining resource, zero funded frontier and total biomass do not supply that
+missing metric. This fresh archive therefore does not independently renew a
+numerical zero erased-site regrowth finding, and no early-fixture 2,010-site
+count is imported. The historical handover's zero-regrowth statement remains
+retained in its original evidence scope; this renewal does not replace it
+with a fresh positive or negative positional claim. See
+`amd-late-cut-scientific-review.json` for all actual per-run values and the
+explicit measurement boundary.
 
 ## Scope of the requested decisions
 

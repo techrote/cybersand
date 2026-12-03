@@ -48,5 +48,15 @@
     "required_for_hosted_admission": true,
     "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
     "status": "failed"
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/largest-15707154768-mixed-independent-review.json"
+    ],
+    "id": "matched-botanical-forest-8192x1024",
+    "reason": "Fresh final-source original Intel 6975P-C campaign completes all eight candidates and four/six-worker controls within 600 native seconds, but one/two-worker controls remain censored; original full-population requirement remains failed. Exact partial groups are preserved separately.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "failed"
   }
 ]
