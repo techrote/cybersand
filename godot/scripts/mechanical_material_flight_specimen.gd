@@ -148,6 +148,7 @@ func _material(shard: Dictionary) -> Dictionary:
 		return _material_cache[id].value.duplicate(true)
 	var regions: Array = []
 	var has_control: bool = false
+	var fuselage_cells: int = 0
 	for entry: Array in [["main_wing", WING], ["tail", TAIL]]:
 		var region: Rect2i = entry[1]
 		var count: int = 0
@@ -159,14 +160,16 @@ func _material(shard: Dictionary) -> Dictionary:
 			var provenance: Vector2i = Vector2i(int(shard.origin_x), int(shard.origin_y)) + local - ORIGIN
 			if provenance == CONTROL_CELL:
 				has_control = true
+			if entry[0] == "main_wing" and FUSELAGE.has_point(provenance):
+				fuselage_cells += 1
 			if region.has_point(provenance):
 				count += 1
 				sum += Vector2(local) + Vector2(0.5, 0.5)
 		regions.append({"id": entry[0], "area_fraction": float(count) / (region.size.x * region.size.y),
 			"center": sum / count if count > 0 else Vector2(float(shard.com_x), float(shard.com_y))})
 	var value: Dictionary = {"aerodynamic_surfaces": regions, "control_authority": 1.0 if has_control else 0.0,
-		"propulsion_fraction": 0.0}
-	_material_cache[id] = {"identity": identity, "value": value.duplicate(true)}
+		"propulsion_fraction": 0.0, "body_drag_area": float(fuselage_cells) / FUSELAGE.size.y}
+	_material_cache[id] = {"identity": identity, "value": value.duplicate(true), "profile_current": false}
 	return value
 
 
@@ -217,6 +220,14 @@ func turn(controls: Dictionary) -> Dictionary:
 					"angle": pose.get_rotation(), "angular_velocity": body.omega, "mass": body.mass,
 					"inertia": body.inertia, "center_of_mass": body.com}
 				var controller: RefCounted = _controllers[id]
+				if not _material_cache[id].profile_current:
+					var profile: Dictionary = controller.configuration()
+					if not is_equal_approx(profile.body_drag_area, material.body_drag_area):
+						var continuation: Dictionary = controller.continuation_state()
+						profile.body_drag_area = material.body_drag_area
+						if not controller.configure(profile) or not controller.restore_continuation(continuation):
+							return _fault("material_fuselage_geometry", {})
+					_material_cache[id].profile_current = true
 				var command_time: float = elapsed + float(owner.interval_status().consumed_delta)
 				var air: Dictionary = _air(pose.origin, command_time)
 				air["surface_samples"] = []

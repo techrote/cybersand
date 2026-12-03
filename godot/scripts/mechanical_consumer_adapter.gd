@@ -78,6 +78,8 @@ func _read() -> Dictionary:
 		or not captured.get("state") is Dictionary:
 		return Commands.fail("capture_refused")
 	captured = captured.duplicate(true)
+	if not captured.get("consumer_frontier", {}) is Dictionary:
+		return Commands.fail("consumer_frontier_schema")
 	if not _available():
 		return Commands.fail("binding_changed")
 	var snapshot: Dictionary = _authority.observe()
@@ -94,6 +96,7 @@ func _read() -> Dictionary:
 	return {"ok": true, "reason": "", "snapshot": snapshot.duplicate(true),
 		"status": after.duplicate(true), "configuration": captured.state.duplicate(true),
 		"identity": identity.duplicate(true), "bodies": checked.bodies,
+		"consumer_frontier": captured.get("consumer_frontier", {}).duplicate(true),
 		"segment_delta": checked.segment_delta, "observation_delta": checked.observation_delta}
 
 
@@ -148,6 +151,7 @@ func _same_frontier(current: Dictionary) -> bool:
 	return current.ok and current.snapshot == _sampled.snapshot \
 		and current.status == _sampled.status \
 		and current.configuration == _sampled.configuration \
+		and current.consumer_frontier == _sampled.consumer_frontier \
 		and current.identity == _sampled.identity
 
 

@@ -141,6 +141,15 @@ collider retires is not a force recipient: has_body and the exact active roster
 are required. This planning view is not semantic reconstruction of material,
 complete solver capture, or admission of foreign joints.
 
+The adapter also retains the provider's detached consumer frontier alongside its
+verified mechanical capture. For this owner the frontier contains actual native
+session, body, material and geometry revisions. A real Wood ignition increments
+material revision without changing geometry, mass or mechanical step. The old
+force plan is therefore refused even when its mechanical configuration still
+matches; a fresh sample may plan against the new native state. Wrong native
+session/body generation, attempted damage during a prepared segment, and an old
+prepared force plan across cancellation plus wing damage are qualified controls.
+
 The host mechanical_material_flight_specimen.gd constructs 280 actual Wood cells
 over a native Stone landing surface. The sole material owner promotes the coherent
 glider and accepts one launch impulse. Every subsequent aerodynamic command uses
@@ -158,6 +167,14 @@ provenance identify its retained tail cells. The parent loses that area, while
 the child continues receiving passive aerodynamic forces at its own material
 centroid. Control authority is retained only by the actual native body containing
 the authored control cell. No aircraft root/linkage flags are fabricated.
+
+Fuselage drag area also follows native retained cells. After the representative
+cut, its authored 36-unit area becomes 26 on the parent and 9 on the tail;
+one unit corresponds to the three removed connecting cells. Reconfiguration
+changes only that geometry-derived profile property and preserves the model's
+admitted continuation state. Both fragments never retain the original complete
+fuselage area. Earlier development traces with that duplicated area are retained
+and superseded by the corrected physical sequence.
 
 The representative physical sequence removes four wing cells twice, then
 removes the three-cell tail connection through the established native Workbench
@@ -199,6 +216,8 @@ y=128.312 with vy=3.443. The unchanged original vehicle regression remains
 checks and eleven World admissions with natural launcher return. These are
 development execution results on native SHA f48d6f1df8506e94fca979cc0ec3c513859b023f5b7d880f01e6df1933c7ab06,
 not a physical owner or independently extracted Windows claim.
+
+## Tracked contact seam
 
 The same file expresses #860's bounded virtual spring/friction contact law using
 one completed sample, at most 24 copied contacts and a supplied belt speed. Each

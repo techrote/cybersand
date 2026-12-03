@@ -63,6 +63,7 @@ func capture_for_commands() -> Dictionary:
 		if shard.get("has_body", false):
 			by_id[int(shard.id)] = shard
 	var bodies: Array = []
+	var native_revisions: Array = []
 	var ids: PackedInt64Array = observation.get("body_ids", PackedInt64Array())
 	if ids.is_empty():
 		return _consumer_refuse("empty_material_roster")
@@ -76,6 +77,8 @@ func capture_for_commands() -> Dictionary:
 		for key: String in ["id", "session", "generation", "body_generation"]:
 			if record.native.get(key) != shard.get(key):
 				return _consumer_refuse("material_native_body_generation")
+		native_revisions.append([id, shard.generation, shard.body_generation, shard.material_revision,
+			shard.geometry_revision, shard.applied_physics_revision, shard.pose_serial])
 		if (not record.active or not shard.get("owns_inventory", false)
 			or shard.get("geometry_pending", true) or int(shard.structural) <= 0
 			or int(shard.geometry_revision) != int(record.revision)
@@ -128,4 +131,7 @@ func capture_for_commands() -> Dictionary:
 	_consumer_material_frame = frame.duplicate(true)
 	_consumer_configuration = state.duplicate(true)
 	return {"ok": true, "state": state,
+		"consumer_frontier": {"native_instance_id": _native_instance, "native_generation": _native_generation,
+			"material_session": frame.session, "world_incarnation": frame.world_incarnation,
+			"native_tick": frame.tick, "native_revisions": native_revisions},
 		"scope": "completed public mechanics for force planning; no native inventory reconstruction or foreign joint admission"}

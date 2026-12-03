@@ -121,11 +121,11 @@ func complete_sequence(workers: int, segments: int) -> String:
 			for plan: Dictionary in result.plan.bodies:
 				if int(plan.id) == parent_id:
 					check(is_equal_approx(plan.material.aerodynamic_surfaces[0].area_fraction, 161.0 / 169.0)
-						and plan.material.aerodynamic_surfaces[1].area_fraction == 0.0,
+						and plan.material.aerodynamic_surfaces[1].area_fraction == 0.0 and plan.material.body_drag_area == 26.0,
 						label + ":parent retains exact wing and no detached tail area")
 				else:
 					check(plan.material.control_authority == 0.0 and plan.material.aerodynamic_surfaces[0].area_fraction == 0.0
-						and plan.material.aerodynamic_surfaces[1].area_fraction == 1.0,
+						and plan.material.aerodynamic_surfaces[1].area_fraction == 1.0 and plan.material.body_drag_area == 9.0,
 						label + ":child retains native tail provenance with passive forces")
 	var final: Dictionary = specimen.material_snapshot(false)
 	check(completed == 600, label + ":entire physical sequence completed")
@@ -179,6 +179,14 @@ func boundary_controls() -> void:
 	check(not owner.capture_for_commands().get("ok", false), "out-of-contract mass change refuses planning")
 	node.mass = mass
 	check(owner.capture_for_commands().get("ok", false), "restored native property permits fresh planning")
+	var native_generation: int = owner._material_bodies[id].native.body_generation
+	owner._material_bodies[id].native.body_generation = native_generation + 1
+	check(not owner.capture_for_commands().get("ok", false), "wrong material body generation refuses capture")
+	owner._material_bodies[id].native.body_generation = native_generation
+	var session: int = owner._material_session
+	owner._material_session += 1
+	check(not owner.capture_for_commands().get("ok", false), "wrong native material session refuses capture")
+	owner._material_session = session
 	check(owner.begin_interval(4).get("accepted", false), "boundary interval begin")
 	check(not specimen.adapter.sample().get("ok", false), "ready boundary refuses planning")
 	check(owner.prepare_segment().get("accepted", false), "actual native prepare")
@@ -193,10 +201,44 @@ func boundary_controls() -> void:
 	check(Forces.flight(sample, id, model).get("ok", false), "large native-mass distributed wrench translates")
 	model.total_torque += 1.0
 	check(not Forces.flight(sample, id, model).get("ok", false), "incorrect torque remains refused without tolerance widening")
+	model.total_torque -= 1.0
+	var adapter_before_damage: RefCounted = specimen.adapter
+	check(adapter_before_damage.prepare(sample.ticket, Forces.flight(sample, id, model).intents).get("ok", false),
+		"actual prepared-segment distributed force plan retained")
+	var before_damage: Dictionary = specimen.snapshot()
+	check(not specimen.damage("erode_wing").get("ok", false) and specimen.snapshot() == before_damage,
+		"prepared native phase refuses geometry edits without consuming a step")
 	check(owner.cancel_interval().get("accepted", false), "unconsumed prepared interval cancellation")
+	check(specimen.damage("erode_wing").get("ok", false), "native wing damage after cancellation")
+	check(not adapter_before_damage.submit(sample.ticket).get("ok", false), "prepared force plan cannot cross changed native geometry")
 	check(specimen.turn({}).get("ok", false), "cancellation followed by actual flight interval")
 	actual_steps += 4
 	native_ticks += 1
+	var before_ignition: Dictionary = owner.material_snapshot(false).shards[0]
+	var ignite_cell: int = -1
+	for cell: int in range(before_ignition.roles.size()):
+		if int(before_ignition.roles[cell]) == 1:
+			ignite_cell = cell
+			break
+	sample = specimen.adapter.sample()
+	check(sample.get("ok", false), "fresh native revision sample before material-state mutation")
+	var material_plan: Dictionary = specimen.adapter.prepare(sample.ticket,
+		[{"kind": "central_wrench", "body_id": id, "vector": Vector2(1, 0), "torque": 0.0}])
+	check(material_plan.get("ok", false), "retain force plan before native material-state mutation")
+	var ignition: Dictionary = owner.request_material_action(id, ignite_cell, "ignite")
+	check(ignition.get("ok", false), "actual native Wood ignition changes owned material state")
+	var after_ignition: Dictionary = owner.material_snapshot(false).shards[0]
+	check(after_ignition.material_revision > before_ignition.material_revision, "native material revision advanced")
+	check(after_ignition.geometry_revision == before_ignition.geometry_revision,
+		"material-state-only mutation leaves mechanical geometry revision unchanged")
+	check(not specimen.adapter.submit(sample.ticket).get("ok", false), "material-state revision refuses old force plan")
+	var refreshed: Dictionary = specimen.adapter.sample()
+	check(refreshed.get("ok", false) and refreshed.consumer_frontier != sample.consumer_frontier,
+		"new sample captures authoritative changed material frontier")
+	check(refreshed.snapshot.step == sample.snapshot.step, "refused stale material plan never advances mechanics")
+	measurements.append({"case": "native_material_revision_boundary", "ignition": ignition,
+		"material_revision_before": before_ignition.material_revision, "material_revision_after": after_ignition.material_revision,
+		"geometry_revision_before": before_ignition.geometry_revision, "geometry_revision_after": after_ignition.geometry_revision})
 	check(specimen.retire().get("complete", false), "boundary fixture retires")
 	check(not owner.capture_for_commands().get("ok", false), "retired native owner refuses capture")
 
