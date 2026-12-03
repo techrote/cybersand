@@ -303,7 +303,10 @@ class RuntimeTests(unittest.TestCase):
                                    "files": sessions.engine_files(command, "win32")},
                         "native": {"path": native.name, "sha256": sessions.digest(native)},
                         "rapier": {"path": rapier.name, "sha256": sessions.digest(rapier)}}
-            self.assertEqual(set(identity["engine"]["files"]), {str(command), str(companion)})
+            # Windows temporary roots can use a DOS short-name alias. The
+            # identity deliberately records resolved names for both binaries.
+            self.assertEqual(set(identity["engine"]["files"]),
+                             {str(command.resolve()), str(companion.resolve())})
             with mock.patch.object(sessions, "ROOT", root), \
                     mock.patch.object(sessions, "source_inputs", return_value={}):
                 self.assertTrue(sessions.inputs_unchanged(identity))
