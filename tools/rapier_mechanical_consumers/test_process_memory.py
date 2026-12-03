@@ -60,9 +60,22 @@ class ProcessMemoryTests(unittest.TestCase):
 
     @unittest.skipUnless(os.name == "nt", "Actual Windows PSAPI execution requires Windows")
     def test_live_windows_repeated_queries_and_invalid_process(self):
+        # Count the sampler's own OS handles independently of its close calls.
+        # Prime DLL/function loading before taking the lifetime baseline.
+        probe.windows_api()
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.GetCurrentProcess.argtypes, kernel.GetCurrentProcess.restype = [], ctypes.c_void_p
+        kernel.GetProcessHandleCount.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32)]
+        kernel.GetProcessHandleCount.restype = ctypes.c_int
+        def handles():
+            count = ctypes.c_uint32()
+            self.assertTrue(kernel.GetProcessHandleCount(kernel.GetCurrentProcess(), ctypes.byref(count)))
+            return count.value
+        before = handles()
         for _ in range(100):
             self.assertGreater(probe.sample_windows(os.getpid())["peak_working_set_bytes"], 0)
         self.assertEqual(probe.sample_windows(0), {})
+        self.assertEqual(handles(), before, "Repeated process-memory sampling retains an OS handle")
 
 
 if __name__ == "__main__":
