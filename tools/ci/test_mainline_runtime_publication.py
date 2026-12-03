@@ -213,7 +213,7 @@ class CompleteReceipts(unittest.TestCase):
                     self.write_log(name, SUCCESS_LOGS[name])
 
     def test_ordered_full_coverage_cannot_omit_a_retained_case(self):
-        for index in (1, 13, 14, 21):
+        for index in (1, 13, 14, 21, len(engine.CASE_MARKERS)):
             report = copy.deepcopy(self.report)
             report["results"].pop(index)
             with self.subTest(index=index), self.assertRaisesRegex(RuntimeError, "Incomplete focused"):

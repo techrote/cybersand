@@ -80,6 +80,7 @@ jobs:
           python3 tools/ci/test_mainline_runtime_publication.py
           python3 tools/ci/test_mainline_evaluator.py
           python3 tools/ci/test_mainline_runtime_shards.py
+          python3 tools/mainline_convergence/test_published_runtime.py
           python3 tools/ci/test_production_runtime_publication.py
           python3 tools/ci/test_production_evaluator.py
           python3 tools/ci/check_ci_provider_policy.py
