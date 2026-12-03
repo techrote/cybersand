@@ -288,6 +288,20 @@ def main():
         print("PUBLISHED_WORKBENCH_PLATFORM "+json.dumps({k:v for k,v in view.items() if k not in ("groups","process_resources")},sort_keys=True,allow_nan=False),flush=True)
         for group in view["groups"]:
             print("PUBLISHED_WORKBENCH_GROUP "+json.dumps({"platform":platform,**group},sort_keys=True,allow_nan=False),flush=True)
+        for group in value["groups"]:
+            print("PUBLISHED_WORKBENCH_COMPLETE_GROUP "+json.dumps({"platform":platform,
+              **{k:v for k,v in group.items() if k!="phase_events_by_repeat"}},sort_keys=True,allow_nan=False),flush=True)
+        for process in value["processes"]:
+            print("PUBLISHED_WORKBENCH_WHOLE_CADENCE "+json.dumps({"platform":platform,
+              **{k:process[k] for k in ("repeat","scene","recording","whole_recording_physical_gaps","whole_observer_draw_gaps")}},
+              sort_keys=True,allow_nan=False),flush=True)
+            original_stdout=directory/("repeat-"+str(process["repeat"]))/(process["scene"]+"-"+process["recording"])/"stdout.log"
+            graphics=[line for line in original_stdout.read_text(encoding="utf-8",errors="replace").splitlines()
+              if any(marker in line for marker in ("OpenGL API","ANGLE","llvmpipe","Basic Render","Vulkan API"))]
+            print("PUBLISHED_WORKBENCH_GRAPHICS "+json.dumps({"platform":platform,"repeat":process["repeat"],
+              "scene":process["scene"],"recording":process["recording"],"process_id":process["process_id"],
+              "original_stdout_sha256":sha(original_stdout),"observed_lines":graphics},
+              sort_keys=True,allow_nan=False),flush=True)
         for process in view["process_resources"]:
             print("PUBLISHED_WORKBENCH_RESOURCES "+json.dumps({"platform":platform,**process},sort_keys=True,allow_nan=False),flush=True)
         for case in value["cases"]:
