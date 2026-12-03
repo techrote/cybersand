@@ -86,3 +86,21 @@ after adding the two new required source members, versus its original 31,363
 files. Its selected maximum relative path is 82 characters. The final generated
 manifest and wrapper members are additional. No final compressed byte size or
 actual compact Windows pass is claimed by this implementation record.
+
+## Inherited optional generator limitation
+
+An additional exact-manifest review found that the predecessor's
+`godot/tools/gentek_reciprocal.exe` member is its 132-byte Git LFS pointer,
+SHA-256 `81913a0ed51c9bdcd1ed38822a8e545bdce6ebe5c08c94f78b761d2e91402486`.
+That value agrees across the frozen Git blob, full Windows candidate execution
+ledger and original full package manifest. The Linux reciprocal executable is
+also a 132-byte pointer, SHA-256
+`b1651de48ed909e0589ca746abe016f4c0536ee2b5aa761aa39a00c88483a1e5`.
+
+This is an inherited limitation of a separate architectural-generator route,
+not an actually executed generator runtime. The compact builder deliberately
+preserves those original bytes. Silently materializing them would change the
+registered full execution-input identity. Downstream Workbench composition must
+admit the appropriate source-bound generator runtime separately. No material
+or botanical qualification result is represented as reciprocal-generator
+execution evidence.

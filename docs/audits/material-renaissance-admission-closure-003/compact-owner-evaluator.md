@@ -49,6 +49,10 @@ operations report the existing missing-checkout message. Ordinary catalogue
 selection, current-scene editing and botanical landscapes do not require source
 compilation. The compact package does not replace engineering qualification.
 
+The separate Reciprocal architectural generator is not qualified by this material
+package. Its retained command-line file is an inherited source LFS pointer;
+the material and botanical routes above do not execute that optional tool.
+
 ## Source and archive identity
 
 `candidate-manifest.json` identifies the source, exact native runtime and every

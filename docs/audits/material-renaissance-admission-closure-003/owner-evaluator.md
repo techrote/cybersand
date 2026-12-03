@@ -74,6 +74,12 @@ the ordinary catalogue and current-scene editing routes remain in the compact
 application. File-count reduction alone proves neither runtime completeness nor
 a final download size.
 
+The predecessor's separate Reciprocal architectural-generator CLI is an
+inherited 132-byte LFS pointer in both its source ledger and original package
+manifest. That optional route is not qualified by the material delivery or
+the compact projection. Its exact identities and downstream materialization
+obligation are retained in `compact-delivery-implementation.md`.
+
 ## Physical evaluation route
 
 For the preserved full package, extract the inner ZIP directly into a short
