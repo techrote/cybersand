@@ -1,0 +1,181 @@
+{
+  "schema": "cybersand.material-convergence.remaining-specimen-custody.v1",
+  "status": "passed",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "control_source_for_fixture_identity": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "run_id": 47004333542,
+  "run_attempt": 1,
+  "job_id": 143906277434,
+  "artifact": {
+    "id": 15671333088,
+    "bytes": 27322067,
+    "sha256": "580704d13ea1932b84862d50556f3c43bfcb4dc74bc9228e630a97508181acdd"
+  },
+  "compiler_identity": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\nusage: cl [ option... ] filename... [ /link linkoption... ]\n",
+  "original_native_receipt_sha256": "a81056fb79dd5da4664a54757a87773b4990782e3b12f7b71a707414b3075a4b",
+  "review_script_sha256": "46cb03ff0b914056ca7d89b4f07b88fb19098965a8def43f33cecb7bda4983d7",
+  "original_specimen_figures_directly_verified": true,
+  "native_execution_repeated": false,
+  "scope": "Independent reuse of actual final-source MSVC native fixture census, assertions, natural exits, and original diagnostic pixels. Dedicated pinned-control/final-source full-CYPS specimen comparisons are not claimed. The Myco specimen census includes its locally funded fungal descendants.",
+  "specimens": {
+    "test_megaflora_colonies": {
+      "original_fixture": "native/tests/test_megaflora_colonies.cpp",
+      "original_fixture_sha256": "072190f5da839bca7d8e986ca85e44e5996115cdfa2a89a0e3c96ae9598ed136",
+      "fixture_byte_identical_between_pinned_control_and_final_source": true,
+      "process": {
+        "name": "run-test_megaflora_colonies",
+        "command": [
+          "D:\\a\\cybersand\\cybersand\\build\\botanical-native\\test_megaflora_colonies.exe",
+          "evidence\\botanical-native\\test_megaflora_colonies"
+        ],
+        "timeout_seconds": 600,
+        "returncode": 0,
+        "seconds": 70.01599999999996,
+        "log_sha256": "4e70607236793f83d7f59004e7422bc70470a0858414dd4d663b585c8b07fb1e"
+      },
+      "link_process": {
+        "name": "link-test_megaflora_colonies",
+        "command": [
+          "cl",
+          "/nologo",
+          "/std:c++20",
+          "/EHsc",
+          "/O2",
+          "/bigobj",
+          "/DNOMINMAX",
+          "/Inative/include",
+          "native/tests/test_megaflora_colonies.cpp",
+          "build\\botanical-native\\world.obj",
+          "build\\botanical-native\\material_rules.obj",
+          "build\\botanical-native\\scheduler_geometry.obj",
+          "build\\botanical-native\\settled_world_discovery.obj",
+          "/Febuild\\botanical-native\\test_megaflora_colonies.exe"
+        ],
+        "timeout_seconds": 420,
+        "returncode": 0,
+        "seconds": 4.25,
+        "log_sha256": "bceef071fa44f9fdaaa2a36fd970adfc1206ca62a70d829412cd3e9011db7afb"
+      },
+      "observation": "MEGAFLORA_COLONY humus-fed-epiphyte cells=2774 stored_energy=3720 aerial_width=50 aerial_height=262 roots=98 stems=261 branches=53 foliage=2184 water=0",
+      "captures": [
+        {
+          "archive_member": "evidence/botanical-native/test_megaflora_colonies/epiphyte-humus-3072.png",
+          "file": "epiphyte-humus-3072.png",
+          "bytes": 8669,
+          "sha256": "0c3c5adf8d626947ade7c38e0f5217f4d5dc47035a389b24936972a2dbcba41d",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ],
+      "full_log_sha256": "4e70607236793f83d7f59004e7422bc70470a0858414dd4d663b585c8b07fb1e",
+      "original_executable": {
+        "recorded_sha256": "f851d469503aa61a5cdfc49ad69aad7eb1f190417c107ea069b162ae0505d21b",
+        "retained_in_this_artifact": false,
+        "fresh_binary_byte_rehash": false,
+        "binding": "Original source-input, link-process, native-run and binary-hash receipts"
+      }
+    },
+    "test_megaflora_fungal": {
+      "original_fixture": "native/tests/test_megaflora_fungal.cpp",
+      "original_fixture_sha256": "e6c3cbeb8e9b4f09db3f5e4df33919b0509c2379b131d292b6519f20eeb754ec",
+      "fixture_byte_identical_between_pinned_control_and_final_source": true,
+      "process": {
+        "name": "run-test_megaflora_fungal",
+        "command": [
+          "D:\\a\\cybersand\\cybersand\\build\\botanical-native\\test_megaflora_fungal.exe",
+          "evidence\\botanical-native\\test_megaflora_fungal"
+        ],
+        "timeout_seconds": 600,
+        "returncode": 0,
+        "seconds": 39.031999999999925,
+        "log_sha256": "47e9b9a649a7428b022e412e660ea1c0f5a8853304e982e02449578c5947a9ea"
+      },
+      "link_process": {
+        "name": "link-test_megaflora_fungal",
+        "command": [
+          "cl",
+          "/nologo",
+          "/std:c++20",
+          "/EHsc",
+          "/O2",
+          "/bigobj",
+          "/DNOMINMAX",
+          "/Inative/include",
+          "native/tests/test_megaflora_fungal.cpp",
+          "build\\botanical-native\\world.obj",
+          "build\\botanical-native\\material_rules.obj",
+          "build\\botanical-native\\scheduler_geometry.obj",
+          "build\\botanical-native\\settled_world_discovery.obj",
+          "/Febuild\\botanical-native\\test_megaflora_fungal.exe"
+        ],
+        "timeout_seconds": 420,
+        "returncode": 0,
+        "seconds": 4.468000000000075,
+        "log_sha256": "e4857b361e9fbcab86d53042143fc4ba54ff9ac3a157efa2e54b29df866e11fc"
+      },
+      "observation": "FUNGAL_SPECIMEN id=180 ticks=4096 cells=21846 width=510 height=200 aerial_width=498 aerial_height=174 resource=80415 roots=1600 stems=1477 branches=864 twigs=14782 foliage=3122 late64_visits=0 physical_hash=c5e799367ea400ee",
+      "captures": [
+        {
+          "archive_member": "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick0000.png",
+          "file": "fungal-180-tick0000.png",
+          "bytes": 1909,
+          "sha256": "682ffffa50d7746816cb1fb1b1a3246143d03de7b2787e105743cab5b7171c64",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "archive_member": "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick128.png",
+          "file": "fungal-180-tick128.png",
+          "bytes": 6466,
+          "sha256": "304cdd9e9c9f5a0a2fc97f0fc13f7ee75028d0c1549d559f8e5fa4d6dfcc32e3",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "archive_member": "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick512.png",
+          "file": "fungal-180-tick512.png",
+          "bytes": 20552,
+          "sha256": "d18cc53673855ce1c0766affe7e27f542a112d35cd081186f4708bb124e90eeb",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "archive_member": "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick1536.png",
+          "file": "fungal-180-tick1536.png",
+          "bytes": 31177,
+          "sha256": "7a11ae5707cdbc235097540a9c706435d38837dfdb097c32ac6076833f15f90c",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "archive_member": "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick4096.png",
+          "file": "fungal-180-tick4096.png",
+          "bytes": 31510,
+          "sha256": "6e0000556036ecc255d1066dd3208bf12152b5b2df665cfa8b321dfdadb4e755",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ],
+      "full_log_sha256": "47e9b9a649a7428b022e412e660ea1c0f5a8853304e982e02449578c5947a9ea",
+      "original_executable": {
+        "recorded_sha256": "55eb259c684d7c52dde99ada84231d3aeb76d763f07f5bcf0d5e1c997a3b2cde",
+        "retained_in_this_artifact": false,
+        "fresh_binary_byte_rehash": false,
+        "binding": "Original source-input, link-process, native-run and binary-hash receipts"
+      }
+    }
+  }
+}
