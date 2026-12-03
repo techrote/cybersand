@@ -287,5 +287,65 @@
     "full_application_build_custody": "Embedded exact original manifest and separately packaged canonical original bytes remain verified by publication/package readers.",
     "mapped_module_binding": "unverified"
   },
-  "physical_owner_acceptance": false
+  "physical_owner_acceptance": false,
+  "published_manifest_readback": {
+    "publication": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+    "tree": "911c0150beef50be6540728470789084ba6fcae3",
+    "parent": "1d92833f4429a88b2e798f54a9c3758193657da2",
+    "records": [
+      {
+        "os": "linux",
+        "publication": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+        "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+        "tree": "cf017b21a080a15f952a5a74b86c3749fe89d8ee",
+        "build_commit": "1d92833f4429a88b2e798f54a9c3758193657da2",
+        "native_sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f",
+        "size": 5703728,
+        "validation_sha256": "94cd57171caea7c9b9efbe0e1da6aae40955fdc5ab071b7ed4e4ecedd2013161",
+        "full_manifest_sha256": "d16dfb493e77aec510916c0f94d61c2d47f4af5d5b497f3cfb2caeac61398955",
+        "full_manifest_size": 195557,
+        "source_inputs": 119,
+        "build_inputs": 1486,
+        "native_bound_inputs": 501,
+        "all_non_gd_inputs_preserved": true,
+        "script_leakage": [],
+        "top_level_build_inputs_declared": false
+      },
+      {
+        "os": "windows",
+        "publication": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+        "source": "1d92833f4429a88b2e798f54a9c3758193657da2",
+        "tree": "cf017b21a080a15f952a5a74b86c3749fe89d8ee",
+        "build_commit": "1d92833f4429a88b2e798f54a9c3758193657da2",
+        "native_sha256": "ad3def739d3c50f00eae0525cbab6b060d03db68faaad344582471db7b300c13",
+        "size": 6995968,
+        "validation_sha256": "72f83fec7ab5333c4085351d752c631eb58e7530397da887432501f5a1721280",
+        "full_manifest_sha256": "8bbe13adfe798634e814e8e7dcefc26c516bf8ba7480c356032cae0b3ac3c107",
+        "full_manifest_size": 195820,
+        "source_inputs": 119,
+        "build_inputs": 1486,
+        "native_bound_inputs": 501,
+        "all_non_gd_inputs_preserved": true,
+        "script_leakage": [],
+        "top_level_build_inputs_declared": false
+      }
+    ],
+    "canonical_custody_check": [
+      {
+        "os": "linux",
+        "view_sha256": "f7e050cd4a5a26662a8be18413566106e9e83df86d3416bfa03fd7099ae02f30",
+        "original_sha256": "d16dfb493e77aec510916c0f94d61c2d47f4af5d5b497f3cfb2caeac61398955",
+        "original_bytes": 195557,
+        "canonical_exact": true
+      },
+      {
+        "os": "windows",
+        "view_sha256": "0d331138abbe89096bf885192370d6fd510caabcfe68b7a637248295e95c3833",
+        "original_sha256": "8bbe13adfe798634e814e8e7dcefc26c516bf8ba7480c356032cae0b3ac3c107",
+        "original_bytes": 195820,
+        "canonical_exact": true
+      }
+    ],
+    "scope": "Read actual committed view bytes, reconstructed exact canonical original bytes and SHA-256/size, and independently compared every bound map entry with all native plus non-GDScript original inputs. Actual LFS binary extraction is covered by the publication/package campaign rather than this metadata-only readback."
+  }
 }
