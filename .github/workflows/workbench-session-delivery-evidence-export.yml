@@ -1,0 +1,126 @@
+name: Workbench original delivery evidence export
+on:
+  push:
+    branches: [diagnostics/workbench-session-evidence-export-001]
+    paths: ['.github/workflows/workbench-session-delivery-evidence-export.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: workbench-session-delivery-evidence-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  export-originals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Authenticate and export the eight original delivery records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, os, urllib.error, urllib.parse, urllib.request, zipfile
+          
+          REPO, RUN, ATTEMPT, ARTIFACT = "techrote/cybersand", 47025000305, 1, 15683797697
+          SOURCE = "cc27cc9926cf9129b7dca7b4d1038da07cc77be1"
+          TREE = "fdafc563b3c87eedf4478e7860a852d9b4ca4395"
+          EXPECTED_SIZE = 11883
+          EXPECTED_SHA = "a4bc6c7d91c80a23c15fe0d01d52e0bda0e7263259cbe8301d58da9bc1646053"
+          PLATFORM = "delivery"
+          JOB = 143997542334
+          EXPECTED_JOB_NAME = "Downloaded archive and actual shipped Windows launcher"
+          EXPECTED_JOB_CONCLUSION = "success"
+          EXPECTED_RESULTS_STATUS = "passed"
+          API = "https://api.github.com/repos/" + REPO
+          HEADERS = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          def api(path):
+              with urllib.request.urlopen(urllib.request.Request(API + path, headers=HEADERS), timeout=60) as response:
+                  return json.load(response)
+          def emit(kind, value):
+              print("WBS_DELIVERY_EXPORT_" + kind + " " + json.dumps(value, sort_keys=True, separators=(",", ":")), flush=True)
+          run = api("/actions/runs/" + str(RUN))
+          meta = api("/actions/artifacts/" + str(ARTIFACT))
+          job = api("/actions/jobs/" + str(JOB))
+          assert run["head_sha"] == SOURCE and run["run_attempt"] == ATTEMPT
+          assert run["status"] in {"in_progress", "completed"}
+          assert job["run_id"] == RUN and job["run_attempt"] == ATTEMPT and job["head_sha"] == SOURCE
+          assert job["status"] == "completed" and job["conclusion"] == EXPECTED_JOB_CONCLUSION
+          assert job["name"] == EXPECTED_JOB_NAME
+          assert meta["workflow_run"]["id"] == RUN and meta["workflow_run"]["head_sha"] == SOURCE
+          assert meta["name"].endswith(SOURCE + "-" + str(RUN) + "-" + str(ATTEMPT))
+          assert meta["name"] == "workbench-sessions-" + PLATFORM + "-" + SOURCE + "-" + str(RUN) + "-" + str(ATTEMPT)
+          assert not meta["expired"]
+          assert meta["size_in_bytes"] == EXPECTED_SIZE
+          assert meta["digest"] == "sha256:" + EXPECTED_SHA
+          request = urllib.request.Request(API + "/actions/artifacts/" + str(ARTIFACT) + "/zip", headers=HEADERS)
+          try:
+              urllib.request.build_opener(NoRedirect).open(request, timeout=60)
+          except urllib.error.HTTPError as redirect:
+              assert redirect.code == 302, redirect.code
+              location = redirect.headers["Location"]
+          else:
+              raise RuntimeError("Expected the authenticated artifact redirect")
+          assert urllib.parse.urlparse(location).scheme == "https"
+          # Do not forward the GitHub Authorization header to the signed blob URL.
+          with urllib.request.urlopen(location, timeout=60) as response:
+              archive = response.read(EXPECTED_SIZE + 1)
+          assert len(archive) == EXPECTED_SIZE
+          assert hashlib.sha256(archive).hexdigest() == EXPECTED_SHA
+          z = zipfile.ZipFile(io.BytesIO(archive))
+          names = z.namelist()
+          assert len(names) == len(set(names))
+          def read(name, maximum=4 * 1024 * 1024):
+              info = z.getinfo(name)
+              assert not info.is_dir() and info.file_size <= maximum, name
+              data = z.read(info)
+              assert len(data) == info.file_size
+              return data
+          
+          expected = {"delivered-launcher/launcher-results.json", "delivered-launcher/installed-ready.json"}
+          for phase in ("cold-launch", "navigation"):
+              expected.update("delivered-launcher/" + phase + "/" + leaf
+                              for leaf in ("process.log", "process.json", "process-owner.json"))
+          assert set(names) == expected, names
+          assert sum(z.getinfo(name).file_size for name in names) <= 1024 * 1024
+          files = {name: read(name, 256 * 1024) for name in sorted(names)}
+          for name, data in files.items():
+              data.decode("utf-8", errors="strict")
+          result = json.loads(files["delivered-launcher/launcher-results.json"])
+          assert result["source_commit"] == SOURCE and result["source_tree"] == TREE
+          assert result["status"] == "passed" and len(result["results"]) == 2
+          assert result["manifest_sha256"] == "788e04425eece7a2bc2f3e6d7cef15ad3f3255b1f521f0c7871032f22bf0175c"
+          for phase in ("cold-launch", "navigation"):
+              prefix = "delivered-launcher/" + phase + "/"
+              process = json.loads(files[prefix + "process.json"])
+              owner = json.loads(files[prefix + "process-owner.json"])
+              rows = [row for row in result["results"] if row["phase"] == phase]
+              assert len(rows) == 1 and rows[0]["process"] == process
+              assert process["process_owner"] == owner
+              assert process["process_owner_sha256"] == hashlib.sha256(files[prefix + "process-owner.json"]).hexdigest()
+              assert process["log_sha256"] == hashlib.sha256(files[prefix + "process.log"]).hexdigest()
+          ready = json.loads(files["delivered-launcher/installed-ready.json"])
+          assert result["installed"] == ready and ready["source"] == SOURCE
+          emit("SUMMARY", {"run_id": RUN, "run_attempt": ATTEMPT, "source_commit": SOURCE,
+              "source_tree": TREE, "source_job_id": JOB, "source_job_name": EXPECTED_JOB_NAME,
+              "artifact_id": ARTIFACT, "artifact_name": meta["name"], "artifact_bytes": len(archive),
+              "artifact_sha256": EXPECTED_SHA, "archive_member_count": len(names),
+              "exporter_commit": os.environ["GITHUB_SHA"], "application_executions": 0,
+              "scope": "Complete original delivery receipts and logs; preserved historical retirement limitations."})
+          total = 0
+          for name, data in files.items():
+              encoded = base64.b64encode(data).decode("ascii")
+              chunks = [encoded[index:index + 12000] for index in range(0, len(encoded), 12000)]
+              emit("MEMBER", {"name": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                              "chunks": len(chunks)})
+              for index, chunk in enumerate(chunks):
+                  emit("CHUNK", {"name": name, "index": index, "count": len(chunks), "base64": chunk})
+              total += len(data)
+          emit("COMPLETE", {"artifact_id": ARTIFACT, "artifact_sha256": EXPECTED_SHA,
+              "exported_members": len(files), "exported_bytes": total, "application_executions": 0,
+              "validation_errors": []})
+          
+          PY
