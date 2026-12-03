@@ -1,0 +1,339 @@
+// PRESSUREFLOW-PERFORMANCE-RENAISSANCE-001 native World::tick benchmark.
+// Not part of engine builds. One driver byte stream is compiled against a
+// baseline and a candidate source tree; the per-checkpoint physical hash
+// stream must be identical for an exact optimization.
+//
+// The authored canvases under native/bench/data/pf_renaissance were exported
+// from godot/scripts/workbench_setup.gd (WorkbenchSetup.rectangles) with the
+// headless Godot 4.7 exporter documented in the PF renaissance audit. Body
+// masks are a scripted native-input approximation of barrels, not Rapier.
+//
+// usage: pf_renaissance_bench SCENE [key=value ...]
+//   SCENE: my-canvas | bench-canvas | stress-canvas | reservoir-lab (data files)
+//          reservoir | dambreak | vessels | deep | rain | rooms (synthetic)
+//   data=DIR workers=N ticks=T warmup=W gas=0|1 variant=0|1|2|fm c2048=0|1
+//   bodies=0|1 edits=0|1 camera=0|1 verify=K (hash every K ticks; 0=final only)
+//   w=W h=H (synthetic extent) csv=PATH (per-tick rows) fine=0|1 ballistic=0|1
+#include "cybersand/world.hpp"
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <map>
+#include <optional>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using namespace cybersand;
+using Clock = std::chrono::steady_clock;
+
+namespace {
+void require(bool ok, const std::string& what) {
+    if (!ok) throw std::runtime_error(what);
+}
+std::string hex(std::uint64_t x) {
+    std::ostringstream s; s << std::hex << std::setfill('0') << std::setw(16) << x; return s.str();
+}
+struct Fnv {
+    std::uint64_t v = 14695981039346656037ULL;
+    void add(std::uint64_t x) { for (int i = 0; i < 8; ++i) { v ^= (x >> (i * 8)) & 255U; v *= 1099511628211ULL; } }
+};
+struct Args {
+    std::map<std::string, std::string> kv;
+    std::string get(const std::string& k, const std::string& d) const { auto it = kv.find(k); return it == kv.end() ? d : it->second; }
+    long long num(const std::string& k, long long d) const { auto it = kv.find(k); return it == kv.end() ? d : std::stoll(it->second); }
+};
+constexpr auto kWater = static_cast<Material>(3);
+constexpr auto kWall = static_cast<Material>(58);
+constexpr auto kEmpty = static_cast<Material>(0);
+
+struct Scene {
+    int width = 0, height = 0;
+    std::vector<std::array<int, 5>> rects;
+    std::vector<std::pair<int, int>> actors;
+    std::pair<int, int> edit{-1, -1};
+};
+
+Scene load_canvas(const std::string& path) {
+    std::ifstream in(path);
+    require(static_cast<bool>(in), "canvas file missing: " + path);
+    Scene s;
+    require(static_cast<bool>(in >> s.width >> s.height), "canvas header");
+    std::string line; std::getline(in, line);
+    while (std::getline(in, line)) {
+        if (line.empty()) continue;
+        if (line[0] == 'A') {
+            const auto at = line.find("\"spawn\":[");
+            require(at != std::string::npos, "actor spawn");
+            double x = 0, y = 0;
+            require(std::sscanf(line.c_str() + at + 9, "%lf,%lf", &x, &y) == 2, "actor spawn numbers");
+            s.actors.emplace_back(static_cast<int>(x), static_cast<int>(y));
+            continue;
+        }
+        std::istringstream r(line);
+        std::array<int, 5> rect{};
+        require(static_cast<bool>(r >> rect[0] >> rect[1] >> rect[2] >> rect[3] >> rect[4]), "rect row");
+        s.rects.push_back(rect);
+    }
+    return s;
+}
+
+void box(Scene& s, int x0, int y0, int x1, int y1, int material) {
+    s.rects.push_back({x0, y0, x1 - x0, y1 - y0, material});
+}
+
+Scene synthetic(const std::string& name, int w, int h) {
+    Scene s; s.width = w; s.height = h;
+    const int W = 58, Wt = 3;
+    box(s, 0, h - 8, w, h, W); box(s, 0, 16, 4, h - 8, W); box(s, w - 4, 16, w, h - 8, W);
+    if (name == "reservoir") {
+        // Large settled reservoir with three connected basins under one surface.
+        box(s, 4, h * 2 / 5, w - 4, h - 8, Wt);
+        for (int k = 1; k < 4; ++k) box(s, k * w / 4 - 3, h * 3 / 5, k * w / 4 + 3, h - 40, W);
+        s.edit = {w / 2, h * 3 / 4};
+    } else if (name == "dambreak") {
+        // Tall Water column released into an empty floor; strongly active.
+        box(s, 4, h / 6, w / 3, h - 8, Wt);
+        box(s, w / 3, h / 6, w / 3 + 4, h - 120, W); // gate open below: active release
+        s.edit = {w / 3 + 2, h - 200};
+    } else if (name == "vessels") {
+        // Communicating vessels: chambers joined by narrow bottom channels.
+        const int n = std::max(4, w / 128);
+        const int pitch = (w - 8) / n;
+        for (int k = 0; k < n; ++k) {
+            const int x0 = 4 + k * pitch;
+            const int level = h / 6 + (k * 7919 % 5) * h / 10;
+            box(s, x0 + 4, level, x0 + pitch - 4, h - 8, Wt);
+            if (k + 1 < n) {
+                box(s, x0 + pitch - 4, 32, x0 + pitch, h - 24, W);
+                box(s, x0 + pitch - 4, h - 24 + (k % 3), x0 + pitch, h - 8 - 4, 0);
+            }
+        }
+        s.edit = {4 + pitch, h - 18};
+    } else if (name == "deep") {
+        // Deep narrow liquid columns: long vertical runs.
+        box(s, 4, 64, w / 2, h - 8, Wt);
+        box(s, w / 2, 64, w / 2 + 8, h - 40, W);
+        box(s, w / 2 + 8, h / 2, w - 4, h - 8, Wt);
+        s.edit = {w / 2 + 4, h - 60};
+    } else if (name == "rain") {
+        box(s, 4, h * 3 / 5, w - 4, h - 8, Wt);
+        s.edit = {w / 2, h * 4 / 5};
+    } else if (name == "rooms") {
+        // Sealed rooms with partially filled Water and trapped air (gas lane).
+        const int rw = 96, rh = 96;
+        for (int y0 = 64; y0 + rh < h - 16; y0 += rh + 16)
+            for (int x0 = 16; x0 + rw < w - 16; x0 += rw + 16) {
+                box(s, x0, y0, x0 + rw, y0 + 4, W); box(s, x0, y0 + rh - 4, x0 + rw, y0 + rh, W);
+                box(s, x0, y0, x0 + 4, y0 + rh, W); box(s, x0 + rw - 4, y0, x0 + rw, y0 + rh, W);
+                const int fill = 20 + ((x0 * 31 + y0 * 17) % 50);
+                box(s, x0 + 4, y0 + rh - 4 - fill, x0 + rw - 4, y0 + rh - 4, Wt);
+                box(s, x0 + rw / 2 - 2, y0 + 4, x0 + rw / 2 + 2, y0 + rh - 4 - fill - 8, W);
+            }
+        s.edit = {16 + 96 / 2, 64 + 2};
+    } else {
+        throw std::runtime_error("unknown scene " + name);
+    }
+    for (int k = 0; k < 8; ++k) s.actors.emplace_back(w * (2 * k + 1) / 16, h / 8);
+    return s;
+}
+
+WorldConfig make_config(const Args& a, int w, int h) {
+    WorldConfig cfg;
+    cfg.worker_threads = static_cast<std::uint32_t>(a.num("workers", 6));
+    const auto cols = static_cast<std::size_t>((w + 127) / 128 + 2), rows = static_cast<std::size_t>((h + 127) / 128 + 2);
+    cfg.maximum_chunk_count = std::max<std::size_t>(128, cols * rows);
+    cfg.active_chunk_capacity = cfg.maximum_chunk_count;
+    cfg.active_core_capacity = std::max<std::size_t>(1024, cfg.maximum_chunk_count * 4);
+    cfg.initial_chunk_reserve = cfg.maximum_chunk_count;
+    cfg.parallel_job_threshold = 2;
+    cfg.backend = SimulationBackend::PhasedInPlace;
+    cfg.workbench_parallel_pressure_heads = true;
+    if (a.num("fine", 0) != 0) {
+        cfg.scheduling_core_size = 32;
+        cfg.active_core_capacity = std::max(cfg.active_core_capacity, cols * rows * 16);
+    }
+    if (a.num("ballistic", 1) != 0) {
+        cfg.ballistic_water.enabled = true;
+        cfg.ballistic_water.capacity = 8192;
+        cfg.ballistic_water.face_release = true;
+    }
+    if (a.kv.count("budget")) cfg.pressure_optimization.head_repair_cell_budget = static_cast<std::uint64_t>(std::stoull(a.get("budget", "0")));
+    cfg.pressure_gas_compartment_capacity = static_cast<std::uint16_t>(a.num("c2048", 0) != 0 ? 2048 : 1024);
+    const auto variant = a.get("variant", "2");
+    if (variant != "fm") {
+        auto request = LiquidSolverPolicy::default_request();
+        request[21] = 3;
+        request[22] = std::stoi(variant);
+        const auto family_count_at = request.size() - 2U;
+        request[family_count_at] = 1;
+        request.insert(request.begin() + static_cast<std::ptrdiff_t>(family_count_at) + 1,
+                       {3, 1, 2, a.num("gas", 0) != 0 ? 1 : 0, 32});
+        const auto decoded = LiquidSolverPolicy::decode(std::span<const std::int32_t>(request));
+        require(decoded.accepted(), "pressure policy refused");
+        cfg.liquid_solver_policy = *decoded.policy;
+    }
+    return cfg;
+}
+
+double pct(std::vector<double> v, double p) {
+    if (v.empty()) return 0;
+    std::sort(v.begin(), v.end());
+    const auto i = static_cast<std::size_t>(std::min<double>(static_cast<double>(v.size() - 1), std::ceil(p * static_cast<double>(v.size())) - 1));
+    return v[i];
+}
+
+std::uint64_t gas_digest(const World& w) {
+    Fnv f;
+    const auto gas = w.gas_compartments();
+    f.add(gas.size());
+    for (const auto& c : gas) {
+        f.add(c.id); f.add(c.generation); f.add(c.amount); f.add(c.volume);
+        f.add(static_cast<std::uint64_t>(c.anchor_x)); f.add(static_cast<std::uint64_t>(c.anchor_y)); f.add(c.revision);
+        f.add(static_cast<std::uint64_t>(c.gauge));
+    }
+    return f.v;
+}
+} // namespace
+
+int main(int argc, char** argv) {
+    try {
+        require(argc >= 2, "usage: pf_renaissance_bench SCENE [key=value ...]");
+        const std::string name = argv[1];
+        Args a;
+        for (int i = 2; i < argc; ++i) {
+            const std::string s = argv[i];
+            const auto eq = s.find('=');
+            require(eq != std::string::npos, "bad argument " + s);
+            a.kv[s.substr(0, eq)] = s.substr(eq + 1);
+        }
+        const bool file_scene = name.find("canvas") != std::string::npos || name.find("-lab") != std::string::npos;
+        Scene scene = file_scene ? load_canvas(a.get("data", "native/bench/data/pf_renaissance") + "/" + name + ".txt")
+                                 : synthetic(name, static_cast<int>(a.num("w", 1024)), static_cast<int>(a.num("h", 1024)));
+        if (file_scene && name == "my-canvas") scene.edit = {333, 236};
+        if (file_scene && name == "stress-canvas") scene.edit = {1600, 900};
+        if (file_scene && name == "reservoir-lab") scene.edit = {58, 240};
+        if (file_scene && name == "bench-canvas") scene.edit = {512, 470};
+        const auto cfg = make_config(a, scene.width, scene.height);
+        World world(cfg);
+        const RectI64 extent{0, 0, scene.width, scene.height};
+        world.reserve_region(extent);
+        for (const auto& r : scene.rects)
+            for (int y = r[1]; y < r[1] + r[3]; ++y)
+                for (int x = r[0]; x < r[0] + r[2]; ++x)
+                    world.set(x, y, static_cast<Material>(r[4]));
+        world.configure_transient_obstacles(extent, true);
+        world.set_simulation_region(extent);
+        const bool bodies = a.num("bodies", 0) != 0, edits = a.num("edits", 0) != 0, camera = a.num("camera", 0) != 0;
+        const bool rain = name == "rain";
+        const auto ticks = a.num("ticks", 600), warmup = a.num("warmup", 60), verify = a.num("verify", 0);
+        std::ofstream csv;
+        if (a.kv.count("csv")) {
+            csv.open(a.get("csv", ""));
+            csv << "tick,ns,prep_ns,gas_ns,head_ns,visited,moved,active_chunks,active_blocks,workers\n";
+        }
+        std::vector<double> samples, prep, gas, head;
+        Fnv stream;
+        std::uint64_t lcg = 0x9E3779B97F4A7C15ULL;
+        const auto total = warmup + ticks;
+        const auto wall_start = Clock::now();
+        double measured_wall = 0;
+        for (long long t = 1; t <= total; ++t) {
+            // ---- untimed host inputs at the tick boundary ----
+            if (camera) {
+                const int span = std::max(1, scene.width - 960);
+                const int step = static_cast<int>(t % 240);
+                const int off = (step <= 120 ? step : 240 - step) * span / 120;
+                world.set_simulation_region(RectI64{off, 0, std::min(960, scene.width), scene.height});
+            }
+            if (bodies) {
+                world.clear_transient_obstacles();
+                std::uint16_t id = 1;
+                for (const auto& [ax, ay] : scene.actors) {
+                    const int y = std::min(scene.height - 40, ay + static_cast<int>(std::min<long long>(t, 2000)) * 2);
+                    const int x = std::clamp(ax + static_cast<int>(40.0 * std::sin(static_cast<double>(t) * 0.03 + id)), 12, scene.width - 12);
+                    for (int dy = -12; dy <= 12; ++dy)
+                        for (int dx = -7; dx <= 7; ++dx)
+                            (void)world.set_transient_obstacle(x + dx, y + dy, id);
+                    if (++id > 8) break;
+                }
+            }
+            if (edits && scene.edit.first >= 0 && t % 32 == 0) {
+                const auto m = (t / 32) % 2 == 0 ? kWall : kEmpty;
+                for (int dy = -5; dy <= 5; ++dy)
+                    for (int dx = -5; dx <= 5; ++dx)
+                        if (dx * dx + dy * dy <= 25) world.set(scene.edit.first + dx, scene.edit.second + dy, m);
+            }
+            if (rain) {
+                for (int k = 0; k < 24; ++k) {
+                    lcg = lcg * 6364136223846793005ULL + 1442695040888963407ULL;
+                    const auto x = static_cast<std::int64_t>(8 + (lcg >> 33) % static_cast<std::uint64_t>(scene.width - 16));
+                    if (world.get(x, 40) == kEmpty) world.set(x, 40, kWater);
+                }
+            }
+            const auto before = world.pressure_flow_enabled() ? world.pressure_optimization_snapshot().counters : PressureOptimizationCounters{};
+            const auto t0 = Clock::now();
+            const auto stats = world.tick();
+            const auto t1 = Clock::now();
+            require(!world.has_failed(), "World failed at tick " + std::to_string(t));
+            const auto after = world.pressure_flow_enabled() ? world.pressure_optimization_snapshot().counters : PressureOptimizationCounters{};
+            const double ns = static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count());
+            const double p = static_cast<double>(after.preparation_nanoseconds - before.preparation_nanoseconds);
+            const double g = static_cast<double>(after.gas_nanoseconds - before.gas_nanoseconds);
+            const double hd = static_cast<double>(after.head_nanoseconds - before.head_nanoseconds);
+            if (t > warmup) {
+                samples.push_back(ns); prep.push_back(p); gas.push_back(g); head.push_back(hd);
+                measured_wall += ns;
+            }
+            if (csv.is_open())
+                csv << t << ',' << static_cast<std::uint64_t>(ns) << ',' << static_cast<std::uint64_t>(p) << ','
+                    << static_cast<std::uint64_t>(g) << ',' << static_cast<std::uint64_t>(hd) << ',' << stats.visited_cells << ','
+                    << stats.moved_cells << ',' << stats.active_chunks_after << ',' << stats.active_blocks_after << ','
+                    << stats.worker_threads_observed << '\n';
+            if ((verify > 0 && t % verify == 0) || t == total) {
+                const auto h = world.physical_state_hash();
+                stream.add(h);
+                if (world.pressure_flow_enabled()) stream.add(gas_digest(world));
+                if (verify > 0) std::cerr << "CHECK tick=" << t << " hash=" << hex(h) << '\n';
+            }
+        }
+        const auto wall = std::chrono::duration<double>(Clock::now() - wall_start).count();
+        const auto ms = [](double v) { return v / 1e6; };
+        double mean = 0, mp = 0, mg = 0, mh = 0;
+        for (std::size_t i = 0; i < samples.size(); ++i) { mean += samples[i]; mp += prep[i]; mg += gas[i]; mh += head[i]; }
+        const auto n = static_cast<double>(std::max<std::size_t>(1, samples.size()));
+        std::cout << std::fixed << std::setprecision(3)
+                  << "RESULT scene=" << name << " w=" << scene.width << " h=" << scene.height
+                  << " workers=" << cfg.worker_threads << " variant=" << a.get("variant", "2") << " gas=" << a.num("gas", 0)
+                  << " bodies=" << bodies << " edits=" << edits << " camera=" << camera << " fine=" << a.num("fine", 0)
+                  << " ticks=" << ticks
+                  << " mean_ms=" << ms(mean / n) << " p50_ms=" << ms(pct(samples, 0.5)) << " p95_ms=" << ms(pct(samples, 0.95))
+                  << " p99_ms=" << ms(pct(samples, 0.99)) << " max_ms=" << ms(pct(samples, 1.0))
+                  << " prep_ms=" << ms(mp / n) << " gas_ms=" << ms(mg / n) << " head_ms=" << ms(mh / n)
+                  << " kernel_ms=" << ms((mean - mp) / n)
+                  << " tps=" << (measured_wall > 0 ? static_cast<double>(samples.size()) / (measured_wall / 1e9) : 0)
+                  << " wall_s=" << wall << " stream=" << hex(stream.v)
+                  << " final_hash=" << hex(world.physical_state_hash()) << '\n';
+        if (world.pressure_flow_enabled()) {
+            const auto snap = world.pressure_optimization_snapshot();
+            const auto& c = snap.counters;
+            std::cout << "COUNTERS status=" << static_cast<int>(snap.status) << " budget=" << snap.head_repair_cell_budget
+                      << " fallbacks=" << c.reference_fallbacks << " fallback_cells=" << c.fallback_resident_cells
+                      << " cols=" << c.columns_recomputed << " rows=" << c.rows_recomputed
+                      << " base_w=" << c.base_cells_written << " final_w=" << c.final_cells_written
+                      << " wake_scan=" << snap.wake_segments_scanned << " wake_skip=" << snap.wake_segments_skipped
+                      << " wake_resets=" << snap.wake_resets << " index_rebuilds=" << c.index_rebuilds
+                      << " gas_ref=" << c.gas_reference_passes << " gas_reuse=" << c.gas_reuses
+                      << " water_calls=" << c.water_material_calls << " cert_saved=" << c.certificate_saved_calls << '\n';
+        }
+    } catch (const std::exception& e) {
+        std::cerr << "PF_RENAISSANCE_BENCH_FAIL " << e.what() << '\n';
+        return 1;
+    }
+}
