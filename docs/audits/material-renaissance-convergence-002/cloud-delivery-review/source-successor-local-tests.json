@@ -1,0 +1,14 @@
+{
+  "schema": "cybersand.material-convergence.source-successor-local-tests.v1",
+  "status": "passed",
+  "tests": 48,
+  "exit_code": 0,
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "scope": "Unapplied publication patch in an isolated copy with complete source inputs and original Git index; shared frozen checkout unchanged.",
+  "test_log_sha256": "1909d566b8900e427607b8f6cc25369d4b2dfd80474fc3a3eae8412dbf4a063e",
+  "preliminary_fixture_errors": [
+    "Initial isolated fixture omitted godot/tests/support/ci_execution_policy.json; imports failed.",
+    "After source expansion, isolated fixture lacked Git metadata for tracked catalogue inventory; imports failed."
+  ],
+  "fixture_correction": "Materialized exact native/godot/examples source inputs and attached a separate read-only object alternate with the exact original Git index; reran naturally."
+}

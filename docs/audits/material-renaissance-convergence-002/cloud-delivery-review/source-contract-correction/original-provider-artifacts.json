@@ -1,0 +1,61 @@
+{
+  "artifacts": [
+    {
+      "id": 15688094375,
+      "name": "material-convergence-002-independent-consumers-1de4dd70919ecb3532eac2e0c555d80e69126516-47040170858-1",
+      "size_in_bytes": 81708459,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15688094375",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15688094375/zip",
+      "expired": false,
+      "created_at": "2026-12-03T05:10:24Z",
+      "expires_at": "2027-03-03T05:06:47Z",
+      "updated_at": "2026-12-03T05:10:24Z",
+      "digest": "sha256:f441e80699c3765cca4268c559497d1801e931003136615d888205903f556bc3",
+      "workflow_run": {
+        "id": 47040170858,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "evidence/material-renaissance-convergence-002",
+        "head_sha": "1de4dd70919ecb3532eac2e0c555d80e69126516"
+      }
+    },
+    {
+      "id": 15687458613,
+      "name": "material-convergence-002-independent-owner-identity-1de4dd70919ecb3532eac2e0c555d80e69126516-47040170858-1",
+      "size_in_bytes": 1408731,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15687458613",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15687458613/zip",
+      "expired": false,
+      "created_at": "2026-12-03T05:09:52Z",
+      "expires_at": "2027-03-03T05:06:47Z",
+      "updated_at": "2026-12-03T05:09:52Z",
+      "digest": "sha256:3b895a197b419516daae8a2bde41b08d72035e44f812e923f03674524dda89a9",
+      "workflow_run": {
+        "id": 47040170858,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "evidence/material-renaissance-convergence-002",
+        "head_sha": "1de4dd70919ecb3532eac2e0c555d80e69126516"
+      }
+    },
+    {
+      "id": 15687393582,
+      "name": "material-convergence-002-independent-register-1de4dd70919ecb3532eac2e0c555d80e69126516-47040170858-1",
+      "size_in_bytes": 24297,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15687393582",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15687393582/zip",
+      "expired": false,
+      "created_at": "2026-12-03T05:07:08Z",
+      "expires_at": "2027-03-03T05:06:47Z",
+      "updated_at": "2026-12-03T05:07:08Z",
+      "digest": "sha256:83e7c7d20e60586783e2d4d8b6451cfb9854eeb893f9ea0bba92e5a164d2ca2b",
+      "workflow_run": {
+        "id": 47040170858,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "evidence/material-renaissance-convergence-002",
+        "head_sha": "1de4dd70919ecb3532eac2e0c555d80e69126516"
+      }
+    }
+  ]
+}

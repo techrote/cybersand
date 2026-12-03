@@ -1,0 +1,25 @@
+{
+  "all_24_jobs_do_not_equal_22_execution_gates": true,
+  "artifact_id": 15688026899,
+  "blocking_requirements": [
+    "botanical-original-costs",
+    "matched-botanical-forest-8192x1024"
+  ],
+  "original_cli_exit_code": 1,
+  "original_gate_count": 22,
+  "original_register_recomputed_exactly": true,
+  "outer_bytes": 14273,
+  "outer_sha256": "ccf0a3baddbd0ec037b96261a0e30f29f53f3f7f6c419c50ba5323faa07dcae2",
+  "physical_owner_acceptance": false,
+  "run_attempt": 1,
+  "run_id": 47004333542,
+  "runtime_publication_job_id": 144022793311,
+  "runtime_publication_job_status": "skipped",
+  "schema": "cybersand.material-convergence.original-admission-replay.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "status": "passed",
+  "status_counts": {
+    "failed": 2,
+    "passed": 20
+  }
+}

@@ -22,6 +22,7 @@ jobs:
       causal: ${{ steps.scope.outputs.causal }}
       owner_archive: ${{ steps.scope.outputs.owner_archive }}
       consumers: ${{ steps.scope.outputs.consumers }}
+      source_contract: ${{ steps.scope.outputs.source_contract }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -45,7 +46,9 @@ jobs:
           assert type(metadata_only) is bool
           owner_archive = value.get('owner_archive_enabled', False)
           consumers = value.get('consumers_enabled', False)
-          assert type(owner_archive) is bool and type(consumers) is bool
+          source_contract = value.get('source_contract_enabled', False)
+          assert type(owner_archive) is bool and type(consumers) is bool and type(source_contract) is bool
+          assert not source_contract or (owner_archive and not consumers)
           assert value['applications_enabled'] or value['causal_enabled'] or owner_archive or consumers or metadata_only
           assert not (metadata_only and (value['applications_enabled'] or value['causal_enabled'] or owner_archive or consumers))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
@@ -53,6 +56,7 @@ jobs:
               output.write('causal=' + str(value['causal_enabled']).lower() + '\n')
               output.write('owner_archive=' + str(owner_archive).lower() + '\n')
               output.write('consumers=' + str(consumers).lower() + '\n')
+              output.write('source_contract=' + str(source_contract).lower() + '\n')
           print(json.dumps(value, sort_keys=True))
           PY
   admission:
@@ -137,6 +141,7 @@ jobs:
         run: |
           python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_review_owner_archive.py' -v
           python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_review_consumers.py' -v
+          python3 -B -m unittest discover -s review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review -p 'test_source_identity_successor.py' -v
           python3 frozen/tools/ci/check_ci_provider_policy.py --root review-code
       - name: Authenticate the complete frozen execution-input inventory
         run: |
@@ -173,6 +178,22 @@ jobs:
           path: |
             evidence/owner-archive/*.json
             evidence/frozen-source-inputs.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Separately diagnose raw and canonical source identities without changing frozen publication
+        if: needs.scope.outputs.source_contract == 'true'
+        run: >-
+          python3 -B review-code/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/review_source_contract.py
+          --source-root frozen --owner-evidence evidence/owner-archive
+          --output evidence/source-contract
+      - name: Retain the separate canonical-source diagnostic and original raw members
+        if: always() && needs.scope.outputs.source_contract == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-convergence-002-source-contract-diagnostic-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/source-contract/*.json
+            evidence/source-contract/original-crlf-members.tar.gz
           if-no-files-found: error
           retention-days: 90
       - name: Replay both successful original Windows consumers with frozen validators

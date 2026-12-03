@@ -1,13 +1,14 @@
 {
   "schema": "cybersand.material-convergence.auxiliary-review-request.v1",
-  "revision": "complete-consumer-replay-all-frozen-execution-inputs-08",
+  "revision": "canonical-source-contract-diagnostic-preserve-frozen-refusal-09",
   "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
   "applications_enabled": false,
   "causal_enabled": false,
   "runtime_publication": false,
   "physical_owner_acceptance": false,
-  "findings_git_blob": "d0ebbe46f7b58dfa599998f9b40221a5afbe5c49",
+  "findings_git_blob": "c2262d7a375062f16900187b6bc8f75ce100f849",
   "metadata_only": false,
-  "owner_archive_enabled": false,
-  "consumers_enabled": true
+  "owner_archive_enabled": true,
+  "consumers_enabled": false,
+  "source_contract_enabled": true
 }

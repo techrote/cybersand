@@ -101,7 +101,7 @@
     "id": "final-runtime-lfs-publication",
     "status": "incomplete",
     "required_for_hosted_admission": true,
-    "reason": "Strict final-source runtime LFS publication remains incomplete and ineligible because the original-cost, matched largest-control, ordinary-material tail and documentation/provenance requirements remain failed. No final runtime LFS publication or relabelled predecessor binary is claimed.",
+    "reason": "Strict final-source runtime LFS publication remains incomplete and ineligible because the original-cost, matched largest-control, ordinary-material tail, documentation/provenance and frozen publication source-contract requirements remain failed. The original runtime publication job 144022793311 was skipped after admission refused. Both original Windows consumers passed; no final runtime LFS publication or relabelled predecessor binary is claimed.",
     "evidence": [
       "tools/material_convergence/publication.py",
       "https://github.com/techrote/cybersand/actions/runs/47004333542"
@@ -238,6 +238,18 @@
     "evidence": [
       "https://github.com/techrote/cybersand/actions/runs/47027802282/job/143985076642",
       "https://github.com/techrote/cybersand/blob/c84934ce37b34e88bf4aaa24d128cf552c4b9bec/docs/audits/material-renaissance-convergence-002/cloud-delivery-review/sealed-owner-archive/owner-archive-independent-review.json"
+    ]
+  },
+  {
+    "id": "frozen-publication-source-contract",
+    "status": "failed",
+    "required_for_hosted_admission": true,
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "reason": "Both original Windows consumers and complete owner ZIP byte validation pass, but an additional frozen publication.verify_independent replay fails in run 47040170858/job 144026307457. Its guard directly compares raw package-member hashes with canonical execution-input hashes. Exactly 34 of 2,907 inputs differ only by the already-registered CRLF-to-LF policy (30 PowerShell files and four retained raw-CRLF fixtures); no input is missing. Independent raw-member/Git/candidate proof establishes this validator contract defect. The narrow separately reviewed helper and unapplied patch do not pass or modify frozen 6571, and no complete corrected publication replay or runtime publication is claimed.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/actions/runs/47040170858/job/144026307457",
+      "docs/audits/material-renaissance-convergence-002/cloud-delivery-review/source-contract-correction/README.md",
+      "https://github.com/techrote/cybersand/commit/5e1e0653dc45d1c1c8cacc9f690d93910754a3d4"
     ]
   }
 ]
