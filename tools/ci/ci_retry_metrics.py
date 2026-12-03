@@ -12,8 +12,8 @@ import json
 from pathlib import Path
 import re
 
-from ci_campaign_status import read_json_pinned
-from ci_run_metrics import elapsed, flatten_pages, peak_active, platform_group, stamp
+from ci_json import read_json_pinned
+from ci_run_metrics import elapsed, flatten_pages, peak_active, platform_group, stamp, step_seconds
 from ci_run_metrics import summarize as summarize_attempt
 from godot_attempt_custody import execution_key
 
@@ -120,6 +120,7 @@ def summarize(history: dict) -> dict:
                          "represented_runner_seconds": view["total_runner_execution_seconds"],
                          "new_runner_seconds": round(sum(r["execution_seconds"] for r in new), 3),
                          "retained_runner_seconds": round(sum(r["execution_seconds"] for r in retained), 3)})
+        attempts[-1]["step_clock_limitations"] = view["step_clock_limitations"]
         final_jobs = jobs
     return report(history, base, required, final_jobs, attempts, originals)
 
@@ -135,9 +136,12 @@ def report(history, base, required, final_jobs, attempts, originals):
                              "completed_at": job.get("completed_at") if job else None})
     reported_success = (bool(required) and attempts[-1]["original_conclusion"] == "success" and
                         all(row["conclusion"] == "success" for row in requirements))
-    failed_clocks = [step["completed_at"] for job in original_jobs
+    failed_steps = [(job, step) for job in original_jobs
         if job["conclusion"] not in {"success", "neutral"} for step in job.get("steps", [])
-        if step.get("conclusion") in {"failure", "timed_out", "cancelled"} and stamp(step.get("completed_at")) is not None]
+        if step.get("conclusion") in {"failure", "timed_out", "cancelled"}]
+    failure_clocks_complete = all(step_seconds(job, step) is not None for job, step in failed_steps)
+    failed_clocks = [step["completed_at"] for job, step in failed_steps
+                     if step_seconds(job, step) is not None]
     first_failure = min(failed_clocks, key=stamp, default=None)
     last = max((row["completed_at"] for row in records), key=stamp, default=None)
     total = round(sum(row["execution_seconds"] for row in records), 3)
@@ -145,6 +149,8 @@ def report(history, base, required, final_jobs, attempts, originals):
     clock_limitations = [{"code": "api-attempt-creation-after-start", "attempt": row["attempt"],
                           "created_at": row["api_attempt_created_at"], "run_started_at": row["run_started_at"]}
                          for row in attempts if row["api_creation_to_start_seconds"] is None]
+    clock_limitations.extend({**item, "attempt": row["attempt"]}
+                             for row in attempts for item in row["step_clock_limitations"])
     return {"schema": SCHEMA, "repository": history["repository"], "run_id": base["id"],
             "api_head_sha": base["head_sha"], "created_at": base["created_at"],
             "event_clock_status": "consistent-api-observation" if event_clock_known else "unavailable-api-origin-after-start",
@@ -155,7 +161,9 @@ def report(history, base, required, final_jobs, attempts, originals):
             "duplicated_representation_seconds": round(sum(row["retained_runner_seconds"] for row in attempts), 3),
             "actual_peak_active_jobs": peak_active(original_jobs),
             "event_to_last_observed_completion_seconds": elapsed(base["created_at"], last) if event_clock_known else None,
-            "event_to_first_failed_step_seconds": elapsed(base["created_at"], first_failure) if event_clock_known else None,
+            "failed_step_clock_status": ("unavailable-invalid-step-envelope" if not failure_clocks_complete else
+                                         "consistent-api-observation" if failed_steps else "no-failed-step-observed"),
+            "event_to_first_failed_step_seconds": elapsed(base["created_at"], first_failure) if event_clock_known and failure_clocks_complete else None,
             "required_jobs": requirements,
             "required_metadata_status": "reported-success" if reported_success else "incomplete-or-blocked",
             "event_to_required_metadata_seconds": elapsed(base["created_at"], max((row["completed_at"] for row in requirements), key=stamp)) if reported_success and event_clock_known else None,

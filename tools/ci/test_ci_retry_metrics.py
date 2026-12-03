@@ -39,6 +39,27 @@ def fixture():
 
 
 class RetryTests(unittest.TestCase):
+    def test_failed_step_outside_job_does_not_invent_first_failure_time(self):
+        data = fixture()
+        data["attempts"][0]["job_pages"][0]["jobs"][1]["steps"][0]["completed_at"] = "2026-12-01T00:15:00Z"
+        result = metrics.summarize(data)
+        self.assertEqual(result["actual_runner_seconds"], 130)
+        self.assertEqual(result["event_to_last_observed_completion_seconds"], 650)
+        self.assertIsNone(result["event_to_first_failed_step_seconds"])
+        self.assertEqual(result["failed_step_clock_status"], "unavailable-invalid-step-envelope")
+        self.assertEqual(result["clock_limitations"][0]["job_id"], 2)
+        self.assertEqual(result["qualification"], "not-established-by-metadata")
+
+    def test_skipped_execution_contradiction_refuses_cost_accounting(self):
+        data = fixture()
+        page = data["attempts"][1]["job_pages"][0]
+        row = job(5, "contradictory-skip", "2026-12-01T00:10:00Z", "2026-12-01T00:11:00Z", attempt=2, conclusion="skipped")
+        row["steps"][0]["conclusion"] = "success"
+        page["jobs"].append(row)
+        page["total_count"] += 1
+        with self.assertRaisesRegex(ValueError, "Skipped job contradicts"):
+            metrics.summarize(data)
+
     def test_actual_cost_not_retained_representation(self):
         result = metrics.summarize(fixture())
         self.assertEqual(result["actual_runner_seconds"], 130)
