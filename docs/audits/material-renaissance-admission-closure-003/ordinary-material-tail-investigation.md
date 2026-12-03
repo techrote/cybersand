@@ -198,7 +198,7 @@ are retained. An initial separate address/undefined replay with leak detection
 disabled was interrupted by shared filesystem ENOSPC. Neither incomplete
 execution is marked passed by this record.
 
-## Source custody and bounded hosted next step
+## Source custody and completed bounded hosted observation
 
 The GitHub API authored `c6ec40d9608d5dcac75b21d959b0288a495e746f` from parent
 `6571`, with the same complete tree `c690e8667b27a50f8904c6e77215a1154f7e8827`
@@ -218,8 +218,122 @@ missing interval, incorrect percentile, wrong observed workers or changed source
 is refused. Every result explicitly keeps full registered qualification and
 physical owner acceptance false. No publication is part of that experiment.
 
-The remaining decision is whether an actual AMD adverse-host population supports
-the candidate while preserving the applicable botanical matrix and ordinary
-median floor. A non-AMD hosted result is supplementary. Until applicable evidence
-and the independent full admission population exist, the original requirement
-continues to block production admission.
+The actual hosted observation completed on **AMD EPYC 9V74**, four logical
+processors, GCC 13.3, run [47062397189](https://github.com/techrote/cybersand/actions/runs/47062397189),
+attempt 1, job 144100872592. Its execution source is
+`b75dfced6705b7db602bc5cd18392c8f8ecaf74f`, with candidate native source
+`c6ec40d9608d5dcac75b21d959b0288a495e746f`. The local driver checkpoint
+`13ed11486c7b8fee38310e1c91b711286c4254a6` and the hosted execution source
+share tree `b9ee1355ee5d87c4dd5b10c11d9a110382ca6b29`; their commit
+identities remain separate.
+
+All 108 original processes and 13,824 measured tick intervals completed.
+The actual downloaded [artifact 15698231003](https://github.com/techrote/cybersand/actions/runs/47062397189/artifacts/15698231003)
+has 3,199,995 bytes and SHA-256
+`82fd215ade511028670ccb2e197557fe58c8663bb73395acbf6be8e8383c2c68`.
+All 624 declared members were verified, the source inventories were checked
+against their exact Git commits, and the reducer was independently rerun over
+the archived original observations. The raw intervals, execution record,
+inventory and independent reread are retained under
+[hosted-9v74](performance/hosted-9v74/independent-reduction.json).
+
+| Hosted condition | Candidate / ordinary-control throughput | Candidate / ordinary-control p99 | Candidate / frozen-source throughput | Candidate / frozen-source p99 |
+|---|---:|---:|---:|---:|
+| 512×512, four workers | 0.9806006861 | 1.0041528930 | 1.0010152705 | 0.9888474165 |
+| 1024×1024, four workers | 0.9710112989 | 1.0167057806 | 1.0025733884 | 0.9985975985 |
+| 512×512, one worker | 0.9931963094 | 1.0018182494 | 1.0081851432 | 1.0050294240 |
+
+Every numeric criterion in this bounded population passes, with equal physical
+tuples and counted work. The frozen source's 512/four-worker p99 ratio against
+the ordinary control is 1.0154780973: the original 7763 regression was not
+reproduced on this 9V74. The one-worker candidate p99 against frozen source also
+worsens slightly. Every individual p50, p95, p99 and worst tick remains in the
+raw archive and committed rows. The existing reducer explicitly marks this as a
+bounded experiment with full registered population and admission closure false.
+
+Actual GCC 13 production disassembly also reduces the ordinary rule-dispatcher
+prologue reservation by 320 bytes, from 792 to 472. The dispatcher symbol
+changes from 47,494 to 37,021 bytes; the separate botanical helper is 9,291 bytes
+with a 568-byte reservation. These are observations from the actual hosted
+binaries in [gcc13-dispatch-machine-code.json](performance/hosted-9v74/gcc13-dispatch-machine-code.json).
+They support the proposed code-generation mechanism but do not establish the
+cause of the original 7763 tail failure.
+
+## Completed original-host screen
+
+The preregistered [host-screen protocol](performance/original-amd-host-screen-registration.md)
+allowed exactly four further sequential standard GitHub-hosted allocations.
+It accepted only the original `AMD EPYC 7763 64-Core Processor` model and
+would execute the unchanged full counterbalanced experiment on the first match,
+then stop regardless of the timing result. There was no custom runner routing,
+alternative provider, result-based host selection or fifth allocation.
+
+| Allocation | Actual processor | Workflow run | Disposition |
+|---|---|---:|---|
+| 1 | AMD EPYC 9V74 80-Core Processor | 47064593196 | Unsupported original-host population; timing skipped |
+| 2 | AMD EPYC 9V45 96-Core Processor | 47065295241 | Unsupported original-host population; timing skipped |
+| 3 | Intel Xeon 6975P-C | 47065586882 | Unsupported original-host population; timing skipped |
+| 4 | Intel Xeon 6975P-C | 47065862522 | Unsupported original-host population; timing skipped |
+
+All four actual archives, raw receipt identities, execution sources and ordered
+local-to-hosted commit/tree mappings are retained in
+[final-host-screen.json](performance/host-screen/final-host-screen.json) and
+its adjacent individual receipts. The registered cap was reached, and zero
+timing processes ran under that screen. This is an observed host-availability
+limitation, not a passing original-AMD comparison.
+
+An independent reviewer identified a missing consistency check between the
+screen's pinned candidate and the separately consumed timing request. Before
+allocation 2, the controller was tightened to validate that request through the
+existing timing validator, compare its candidate to the preregistration, and
+bind its bytes to execution HEAD and the receipt. Allocation 1 had skipped
+timing on an unsupported CPU; no differently sourced timing preceded the fix.
+
+## Additional exactness and diagnostic observations
+
+The cache-disabled quick matrix completed 32 processes, 16 source comparisons,
+16 worker comparisons, 864 literal pairs and 2,688 trace pairs, all passing.
+The actual candidate is `c6ec40d`, control `6571`; the explicit
+`CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE` mode and every source/build identity
+are retained in [local-cache-disabled-quick.json](performance/local-cache-disabled-quick.json).
+
+The separate completed sanitizer replay used the exact originally compiled
+ASan+UBSan binaries with `ASAN_OPTIONS=detect_leaks=0`. All 32 processes,
+16 source and 16 worker comparisons, 864 literal pairs and 2,688 trace pairs
+passed. This establishes address and undefined-behaviour observations for that
+local population. **Leak detection remains unqualified** in the ptrace
+environment. The original default-environment failure, the first replay's
+ENOSPC interruption, wrapper source/hash, binary identities and completed
+replay remain separate in
+[sanitizer-supplement-custody.json](performance/sanitizer-supplement-custody.json)
+and [local-sanitizer-without-lsan-quick.json](performance/local-sanitizer-without-lsan-quick.json).
+
+Eight additional local ABBA observations used the existing native work-profile
+counters in an explicitly modified benchmark observer. All states and counted
+work match, with zero botanical visits and zero epoch-clear cells. Median
+execution-phase fractions are 96.234% for frozen source and 96.161% for the
+candidate; prepare is approximately 1.62%/1.53% and merge approximately
+2.00%/2.08%. The complete per-tick phase rows, worst samples, apparatus,
+generator and build identities are retained under
+[local-phase-profile](performance/local-phase-profile/report.json).
+Worker job timers overlap; they are not summed as elapsed time or interpreted
+as CPU utilization. These instrumented observations locate most elapsed time
+in rule execution on the shared Intel host. They are not uninstrumented
+production throughput or causal attribution for the original AMD result.
+
+## Principal selection recommendation
+
+Keep the kernel-boundary extraction as a separately qualified experiment.
+Its literal-state preservation is well supported, and its generated ordinary
+dispatcher frame is smaller under both tested GCC versions. Its local and
+newer-AMD timing effects are modest and mixed; none of the executed populations
+reproduces or resolves the original adverse EPYC 7763 result. Selecting this
+experiment solely to claim tail closure would not follow the evidence.
+
+The principal frozen source remains independently identifiable as
+`58186571629d0eba0cd9616b14b04b60921c77a5`, tree
+`ded21457c3c6dbdee19a1c0c52032825272bafb5`, with the established selected
+native implementation retained. Its fresh full campaign is separate from all
+supplementary results above. The historical `ordinary-material-tail` failure
+remains HOLD pending an applicable adverse-host resolution or explicit owner
+adjudication; no predecessor or experimental pass is transferred to that source.

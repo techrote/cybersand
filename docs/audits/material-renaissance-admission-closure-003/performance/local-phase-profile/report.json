@@ -1,0 +1,978 @@
+{
+  "schema": "cybersand.material-closure-003.ordinary-phase-attribution.v1",
+  "sources": {
+    "frozen": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "candidate": "c6ec40d9608d5dcac75b21d959b0288a495e746f"
+  },
+  "host": "Intel Xeon Platinum8573C / shared host / GCC14.2",
+  "scope": "Existing diagnostic instrumentation only, including worker profile counters. Not uninstrumented production performance, exclusive hardware or original AMD attribution.",
+  "equal_state_and_work": true,
+  "botanical_visits": 0,
+  "epoch_clear_cells": 0,
+  "records": [
+    {
+      "role": "frozen",
+      "sequence": 0,
+      "raw": "0-frozen.json",
+      "elapsed_ns": 703658311.0,
+      "totals": {
+        "begin_ns": 151413,
+        "epoch_clear_ns": 0,
+        "events_ns": 34251,
+        "pressure_ns": 0,
+        "wave_ns": 0,
+        "gather_ns": 907858,
+        "prepare_ns": 11162095,
+        "execute_ns": 678584007,
+        "merge_ns": 12027313,
+        "finish_ns": 693530,
+        "job_sum_ns": 1991888577,
+        "job_max_ns": 93099778,
+        "scanned_cells": 33554432,
+        "botanical_visits": 0,
+        "epoch_clear_cells": 0,
+        "epoch_clear_chunks": 0,
+        "epoch_skip_chunks": 0,
+        "metadata_chunks": 10202
+      },
+      "three_slowest_ticks": [
+        {
+          "tick": 125,
+          "tick_ms": 8.938198,
+          "profile": {
+            "begin_ns": 1319,
+            "epoch_clear_ns": 0,
+            "events_ns": 306,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 7008,
+            "prepare_ns": 73368,
+            "execute_ns": 8642275,
+            "merge_ns": 207584,
+            "finish_ns": 5155,
+            "job_sum_ns": 16539128,
+            "job_max_ns": 724488,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 84
+          },
+          "phase_execute_ns": [
+            3760136,
+            309137,
+            2421608,
+            2151394
+          ]
+        },
+        {
+          "tick": 52,
+          "tick_ms": 8.501978,
+          "profile": {
+            "begin_ns": 1119,
+            "epoch_clear_ns": 0,
+            "events_ns": 295,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 5531,
+            "prepare_ns": 55337,
+            "execute_ns": 8358808,
+            "merge_ns": 75406,
+            "finish_ns": 4839,
+            "job_sum_ns": 13893474,
+            "job_max_ns": 473058,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 72
+          },
+          "phase_execute_ns": [
+            2182785,
+            2565889,
+            2512089,
+            1098045
+          ]
+        },
+        {
+          "tick": 36,
+          "tick_ms": 7.847735,
+          "profile": {
+            "begin_ns": 1212,
+            "epoch_clear_ns": 0,
+            "events_ns": 255,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 6827,
+            "prepare_ns": 2165754,
+            "execute_ns": 5599376,
+            "merge_ns": 67901,
+            "finish_ns": 5622,
+            "job_sum_ns": 17711528,
+            "job_max_ns": 2478782,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 64
+          },
+          "phase_execute_ns": [
+            2521734,
+            1682424,
+            612338,
+            782880
+          ]
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "sequence": 1,
+      "raw": "1-candidate.json",
+      "elapsed_ns": 689322741.0,
+      "totals": {
+        "begin_ns": 158296,
+        "epoch_clear_ns": 0,
+        "events_ns": 47668,
+        "pressure_ns": 0,
+        "wave_ns": 0,
+        "gather_ns": 884509,
+        "prepare_ns": 12334607,
+        "execute_ns": 662175854,
+        "merge_ns": 12881632,
+        "finish_ns": 726348,
+        "job_sum_ns": 1817738989,
+        "job_max_ns": 78982615,
+        "scanned_cells": 33554432,
+        "botanical_visits": 0,
+        "epoch_clear_cells": 0,
+        "epoch_clear_chunks": 0,
+        "epoch_skip_chunks": 0,
+        "metadata_chunks": 10202
+      },
+      "three_slowest_ticks": [
+        {
+          "tick": 74,
+          "tick_ms": 12.674683,
+          "profile": {
+            "begin_ns": 792,
+            "epoch_clear_ns": 0,
+            "events_ns": 102,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 5096,
+            "prepare_ns": 177500,
+            "execute_ns": 12262853,
+            "merge_ns": 220393,
+            "finish_ns": 6856,
+            "job_sum_ns": 24935315,
+            "job_max_ns": 1994114,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 75
+          },
+          "phase_execute_ns": [
+            1833700,
+            2041450,
+            4221049,
+            4166654
+          ]
+        },
+        {
+          "tick": 75,
+          "tick_ms": 8.600513,
+          "profile": {
+            "begin_ns": 1101,
+            "epoch_clear_ns": 0,
+            "events_ns": 352,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 8492,
+            "prepare_ns": 2269051,
+            "execute_ns": 6199469,
+            "merge_ns": 102344,
+            "finish_ns": 5495,
+            "job_sum_ns": 17187220,
+            "job_max_ns": 1318102,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 78
+          },
+          "phase_execute_ns": [
+            2728628,
+            622819,
+            1166290,
+            1681732
+          ]
+        },
+        {
+          "tick": 36,
+          "tick_ms": 6.828264,
+          "profile": {
+            "begin_ns": 934,
+            "epoch_clear_ns": 0,
+            "events_ns": 149,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 6527,
+            "prepare_ns": 1720075,
+            "execute_ns": 5011808,
+            "merge_ns": 81240,
+            "finish_ns": 6380,
+            "job_sum_ns": 13551502,
+            "job_max_ns": 606558,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 64
+          },
+          "phase_execute_ns": [
+            2561798,
+            1224834,
+            561323,
+            663853
+          ]
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "sequence": 2,
+      "raw": "2-candidate.json",
+      "elapsed_ns": 705368245.0,
+      "totals": {
+        "begin_ns": 170363,
+        "epoch_clear_ns": 0,
+        "events_ns": 39010,
+        "pressure_ns": 0,
+        "wave_ns": 0,
+        "gather_ns": 897246,
+        "prepare_ns": 10087503,
+        "execute_ns": 678991509,
+        "merge_ns": 14276684,
+        "finish_ns": 733969,
+        "job_sum_ns": 1979128060,
+        "job_max_ns": 89100626,
+        "scanned_cells": 33554432,
+        "botanical_visits": 0,
+        "epoch_clear_cells": 0,
+        "epoch_clear_chunks": 0,
+        "epoch_skip_chunks": 0,
+        "metadata_chunks": 10202
+      },
+      "three_slowest_ticks": [
+        {
+          "tick": 81,
+          "tick_ms": 11.749042,
+          "profile": {
+            "begin_ns": 1358,
+            "epoch_clear_ns": 0,
+            "events_ns": 313,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 7504,
+            "prepare_ns": 49030,
+            "execute_ns": 11584432,
+            "merge_ns": 99132,
+            "finish_ns": 6089,
+            "job_sum_ns": 24125222,
+            "job_max_ns": 5394735,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 84
+          },
+          "phase_execute_ns": [
+            1536211,
+            5510368,
+            2705571,
+            1832282
+          ]
+        },
+        {
+          "tick": 113,
+          "tick_ms": 10.597989,
+          "profile": {
+            "begin_ns": 1086,
+            "epoch_clear_ns": 0,
+            "events_ns": 337,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 5413,
+            "prepare_ns": 38913,
+            "execute_ns": 10451872,
+            "merge_ns": 94677,
+            "finish_ns": 4885,
+            "job_sum_ns": 20357473,
+            "job_max_ns": 4187945,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 84
+          },
+          "phase_execute_ns": [
+            2110401,
+            729318,
+            2102826,
+            5509327
+          ]
+        },
+        {
+          "tick": 83,
+          "tick_ms": 9.756329,
+          "profile": {
+            "begin_ns": 1226,
+            "epoch_clear_ns": 0,
+            "events_ns": 311,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 8016,
+            "prepare_ns": 42496,
+            "execute_ns": 9610753,
+            "merge_ns": 87633,
+            "finish_ns": 4900,
+            "job_sum_ns": 17568360,
+            "job_max_ns": 2315634,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 84
+          },
+          "phase_execute_ns": [
+            1955669,
+            2004614,
+            1373124,
+            4277346
+          ]
+        }
+      ]
+    },
+    {
+      "role": "frozen",
+      "sequence": 3,
+      "raw": "3-frozen.json",
+      "elapsed_ns": 658564650.0,
+      "totals": {
+        "begin_ns": 144434,
+        "epoch_clear_ns": 0,
+        "events_ns": 30614,
+        "pressure_ns": 0,
+        "wave_ns": 0,
+        "gather_ns": 903483,
+        "prepare_ns": 10838366,
+        "execute_ns": 632810615,
+        "merge_ns": 13006391,
+        "finish_ns": 722812,
+        "job_sum_ns": 2303084396,
+        "job_max_ns": 78517505,
+        "scanned_cells": 33554432,
+        "botanical_visits": 0,
+        "epoch_clear_cells": 0,
+        "epoch_clear_chunks": 0,
+        "epoch_skip_chunks": 0,
+        "metadata_chunks": 10202
+      },
+      "three_slowest_ticks": [
+        {
+          "tick": 65,
+          "tick_ms": 9.916444,
+          "profile": {
+            "begin_ns": 1524,
+            "epoch_clear_ns": 0,
+            "events_ns": 289,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 7259,
+            "prepare_ns": 110889,
+            "execute_ns": 9717826,
+            "merge_ns": 73058,
+            "finish_ns": 4869,
+            "job_sum_ns": 22973200,
+            "job_max_ns": 2348216,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 72
+          },
+          "phase_execute_ns": [
+            1832791,
+            1291043,
+            1195347,
+            5398645
+          ]
+        },
+        {
+          "tick": 63,
+          "tick_ms": 7.426771,
+          "profile": {
+            "begin_ns": 934,
+            "epoch_clear_ns": 0,
+            "events_ns": 145,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 6159,
+            "prepare_ns": 122211,
+            "execute_ns": 7181330,
+            "merge_ns": 109044,
+            "finish_ns": 5858,
+            "job_sum_ns": 20372828,
+            "job_max_ns": 2171407,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 72
+          },
+          "phase_execute_ns": [
+            2069221,
+            2672311,
+            1202033,
+            1237765
+          ]
+        },
+        {
+          "tick": 36,
+          "tick_ms": 6.871329,
+          "profile": {
+            "begin_ns": 1113,
+            "epoch_clear_ns": 0,
+            "events_ns": 253,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 7288,
+            "prepare_ns": 1779162,
+            "execute_ns": 4990575,
+            "merge_ns": 86755,
+            "finish_ns": 5285,
+            "job_sum_ns": 17899420,
+            "job_max_ns": 591618,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 64
+          },
+          "phase_execute_ns": [
+            2210002,
+            1400235,
+            483608,
+            896730
+          ]
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "sequence": 4,
+      "raw": "4-candidate.json",
+      "elapsed_ns": 657084589.0,
+      "totals": {
+        "begin_ns": 169116,
+        "epoch_clear_ns": 0,
+        "events_ns": 34051,
+        "pressure_ns": 0,
+        "wave_ns": 0,
+        "gather_ns": 930957,
+        "prepare_ns": 8368430,
+        "execute_ns": 632653640,
+        "merge_ns": 14074263,
+        "finish_ns": 722400,
+        "job_sum_ns": 2295231023,
+        "job_max_ns": 81188145,
+        "scanned_cells": 33554432,
+        "botanical_visits": 0,
+        "epoch_clear_cells": 0,
+        "epoch_clear_chunks": 0,
+        "epoch_skip_chunks": 0,
+        "metadata_chunks": 10202
+      },
+      "three_slowest_ticks": [
+        {
+          "tick": 118,
+          "tick_ms": 7.776255,
+          "profile": {
+            "begin_ns": 1324,
+            "epoch_clear_ns": 0,
+            "events_ns": 278,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 7159,
+            "prepare_ns": 51247,
+            "execute_ns": 7607885,
+            "merge_ns": 101273,
+            "finish_ns": 6009,
+            "job_sum_ns": 21064318,
+            "job_max_ns": 2025294,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 84
+          },
+          "phase_execute_ns": [
+            958118,
+            623353,
+            2494859,
+            3531555
+          ]
+        },
+        {
+          "tick": 40,
+          "tick_ms": 6.856376,
+          "profile": {
+            "begin_ns": 907,
+            "epoch_clear_ns": 0,
+            "events_ns": 261,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 5107,
+            "prepare_ns": 66540,
+            "execute_ns": 6678615,
+            "merge_ns": 98003,
+            "finish_ns": 5964,
+            "job_sum_ns": 21377282,
+            "job_max_ns": 2454291,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 72
+          },
+          "phase_execute_ns": [
+            4090967,
+            1150885,
+            589308,
+            847455
+          ]
+        },
+        {
+          "tick": 142,
+          "tick_ms": 6.107744,
+          "profile": {
+            "begin_ns": 1040,
+            "epoch_clear_ns": 0,
+            "events_ns": 301,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 26150,
+            "prepare_ns": 109441,
+            "execute_ns": 5857149,
+            "merge_ns": 107001,
+            "finish_ns": 5942,
+            "job_sum_ns": 21250785,
+            "job_max_ns": 873001,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 84
+          },
+          "phase_execute_ns": [
+            834380,
+            265644,
+            2579277,
+            2177848
+          ]
+        }
+      ]
+    },
+    {
+      "role": "frozen",
+      "sequence": 5,
+      "raw": "5-frozen.json",
+      "elapsed_ns": 664605112.0,
+      "totals": {
+        "begin_ns": 188246,
+        "epoch_clear_ns": 0,
+        "events_ns": 59542,
+        "pressure_ns": 0,
+        "wave_ns": 0,
+        "gather_ns": 921648,
+        "prepare_ns": 14403517,
+        "execute_ns": 633464562,
+        "merge_ns": 14636108,
+        "finish_ns": 808000,
+        "job_sum_ns": 2291239001,
+        "job_max_ns": 80589554,
+        "scanned_cells": 33554432,
+        "botanical_visits": 0,
+        "epoch_clear_cells": 0,
+        "epoch_clear_chunks": 0,
+        "epoch_skip_chunks": 0,
+        "metadata_chunks": 10202
+      },
+      "three_slowest_ticks": [
+        {
+          "tick": 36,
+          "tick_ms": 9.858287,
+          "profile": {
+            "begin_ns": 1182,
+            "epoch_clear_ns": 0,
+            "events_ns": 244,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 6907,
+            "prepare_ns": 3668325,
+            "execute_ns": 6090264,
+            "merge_ns": 84859,
+            "finish_ns": 5374,
+            "job_sum_ns": 15340447,
+            "job_max_ns": 825452,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 64
+          },
+          "phase_execute_ns": [
+            2603527,
+            1482885,
+            1232050,
+            771802
+          ]
+        },
+        {
+          "tick": 67,
+          "tick_ms": 9.580928,
+          "profile": {
+            "begin_ns": 1076,
+            "epoch_clear_ns": 0,
+            "events_ns": 248,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 7184,
+            "prepare_ns": 75124,
+            "execute_ns": 9343316,
+            "merge_ns": 147939,
+            "finish_ns": 5006,
+            "job_sum_ns": 22260800,
+            "job_max_ns": 2386536,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 72
+          },
+          "phase_execute_ns": [
+            1764871,
+            2300116,
+            2557642,
+            2720687
+          ]
+        },
+        {
+          "tick": 158,
+          "tick_ms": 8.180983,
+          "profile": {
+            "begin_ns": 1084,
+            "epoch_clear_ns": 0,
+            "events_ns": 214,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 7459,
+            "prepare_ns": 455626,
+            "execute_ns": 7158425,
+            "merge_ns": 479227,
+            "finish_ns": 55930,
+            "job_sum_ns": 23756037,
+            "job_max_ns": 963981,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 84
+          },
+          "phase_execute_ns": [
+            1963856,
+            303063,
+            2877408,
+            2014098
+          ]
+        }
+      ]
+    },
+    {
+      "role": "frozen",
+      "sequence": 6,
+      "raw": "6-frozen.json",
+      "elapsed_ns": 656460056.0,
+      "totals": {
+        "begin_ns": 153517,
+        "epoch_clear_ns": 0,
+        "events_ns": 34449,
+        "pressure_ns": 0,
+        "wave_ns": 0,
+        "gather_ns": 1013535,
+        "prepare_ns": 8361044,
+        "execute_ns": 632685151,
+        "merge_ns": 13275516,
+        "finish_ns": 793054,
+        "job_sum_ns": 2250202471,
+        "job_max_ns": 79505496,
+        "scanned_cells": 33554432,
+        "botanical_visits": 0,
+        "epoch_clear_cells": 0,
+        "epoch_clear_chunks": 0,
+        "epoch_skip_chunks": 0,
+        "metadata_chunks": 10202
+      },
+      "three_slowest_ticks": [
+        {
+          "tick": 149,
+          "tick_ms": 8.833722,
+          "profile": {
+            "begin_ns": 1114,
+            "epoch_clear_ns": 0,
+            "events_ns": 211,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 6126,
+            "prepare_ns": 44308,
+            "execute_ns": 8696146,
+            "merge_ns": 78813,
+            "finish_ns": 6213,
+            "job_sum_ns": 26982982,
+            "job_max_ns": 2717036,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 84
+          },
+          "phase_execute_ns": [
+            674095,
+            182753,
+            3907925,
+            3931373
+          ]
+        },
+        {
+          "tick": 41,
+          "tick_ms": 6.269859,
+          "profile": {
+            "begin_ns": 1188,
+            "epoch_clear_ns": 0,
+            "events_ns": 283,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 7288,
+            "prepare_ns": 79619,
+            "execute_ns": 5633539,
+            "merge_ns": 542018,
+            "finish_ns": 4945,
+            "job_sum_ns": 15442336,
+            "job_max_ns": 746411,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 72
+          },
+          "phase_execute_ns": [
+            2890060,
+            1167590,
+            777126,
+            798763
+          ]
+        },
+        {
+          "tick": 105,
+          "tick_ms": 6.057772,
+          "profile": {
+            "begin_ns": 962,
+            "epoch_clear_ns": 0,
+            "events_ns": 267,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 5871,
+            "prepare_ns": 43280,
+            "execute_ns": 5923166,
+            "merge_ns": 78116,
+            "finish_ns": 5081,
+            "job_sum_ns": 18981599,
+            "job_max_ns": 729256,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 84
+          },
+          "phase_execute_ns": [
+            1056070,
+            459925,
+            2421659,
+            1985512
+          ]
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "sequence": 7,
+      "raw": "7-candidate.json",
+      "elapsed_ns": 648586033.0,
+      "totals": {
+        "begin_ns": 138065,
+        "epoch_clear_ns": 0,
+        "events_ns": 25536,
+        "pressure_ns": 0,
+        "wave_ns": 0,
+        "gather_ns": 811657,
+        "prepare_ns": 10560919,
+        "execute_ns": 622377014,
+        "merge_ns": 13835689,
+        "finish_ns": 719901,
+        "job_sum_ns": 2255067619,
+        "job_max_ns": 72450953,
+        "scanned_cells": 33554432,
+        "botanical_visits": 0,
+        "epoch_clear_cells": 0,
+        "epoch_clear_chunks": 0,
+        "epoch_skip_chunks": 0,
+        "metadata_chunks": 10202
+      },
+      "three_slowest_ticks": [
+        {
+          "tick": 36,
+          "tick_ms": 7.149962,
+          "profile": {
+            "begin_ns": 1180,
+            "epoch_clear_ns": 0,
+            "events_ns": 309,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 6915,
+            "prepare_ns": 1817103,
+            "execute_ns": 5227688,
+            "merge_ns": 90222,
+            "finish_ns": 5198,
+            "job_sum_ns": 13787821,
+            "job_max_ns": 586532,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 64
+          },
+          "phase_execute_ns": [
+            2532969,
+            1290299,
+            599869,
+            804551
+          ]
+        },
+        {
+          "tick": 111,
+          "tick_ms": 6.305417,
+          "profile": {
+            "begin_ns": 1246,
+            "epoch_clear_ns": 0,
+            "events_ns": 242,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 7968,
+            "prepare_ns": 43064,
+            "execute_ns": 5577376,
+            "merge_ns": 668353,
+            "finish_ns": 6130,
+            "job_sum_ns": 19866361,
+            "job_max_ns": 677801,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 84
+          },
+          "phase_execute_ns": [
+            1305624,
+            309039,
+            1897586,
+            2065127
+          ]
+        },
+        {
+          "tick": 75,
+          "tick_ms": 6.143077,
+          "profile": {
+            "begin_ns": 1086,
+            "epoch_clear_ns": 0,
+            "events_ns": 219,
+            "pressure_ns": 0,
+            "wave_ns": 0,
+            "gather_ns": 6209,
+            "prepare_ns": 1316580,
+            "execute_ns": 4717329,
+            "merge_ns": 94133,
+            "finish_ns": 6525,
+            "job_sum_ns": 17219516,
+            "job_max_ns": 438989,
+            "scanned_cells": 262144,
+            "botanical_visits": 0,
+            "epoch_clear_cells": 0,
+            "epoch_clear_chunks": 0,
+            "epoch_skip_chunks": 0,
+            "metadata_chunks": 78
+          },
+          "phase_execute_ns": [
+            1601919,
+            566680,
+            1207781,
+            1340949
+          ]
+        }
+      ]
+    }
+  ],
+  "roles": {
+    "frozen": {
+      "begin_ns": 0.00022658608501123696,
+      "gather_ns": 0.0013793287621525485,
+      "prepare_ns": 0.016160252917509575,
+      "execute_ns": 0.9623384266586935,
+      "merge_ns": 0.019986244297905846,
+      "finish_ns": 0.001152816591856049,
+      "overlap_caution": "begin includes nested preparation timers; worker job sums overlap and are not wall time or CPU utilization."
+    },
+    "candidate": {
+      "begin_ns": 0.00023558169095802236,
+      "gather_ns": 0.0012775907524617,
+      "prepare_ns": 0.015292016804854942,
+      "execute_ns": 0.96161187654161,
+      "merge_ns": 0.02078606166659499,
+      "finish_ns": 0.0010765571734733207,
+      "overlap_caution": "begin includes nested preparation timers; worker job sums overlap and are not wall time or CPU utilization."
+    }
+  }
+}

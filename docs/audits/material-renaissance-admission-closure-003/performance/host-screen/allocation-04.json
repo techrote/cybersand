@@ -1,0 +1,36 @@
+{
+  "schema": "cybersand.material-tail-host-screen.receipt.v1",
+  "protocol": "MATERIAL-CLOSURE-003-ORIGINAL-AMD-SCREEN-001",
+  "allocation": 4,
+  "maximum_allocations": 4,
+  "target_cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "candidate_source": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
+  "execution_source": "3691e56891f7a1780565fe4326a42fcdfeaf24ae",
+  "execution_tree": "503c856af58da20881a091018ba2ff8c82b161bb",
+  "run_id": 47065862522,
+  "run_attempt": 1,
+  "job": "original-amd",
+  "plan_sha256": "84fbafcfdb261bcd0145b6ddcda779ed3d982ff01385b95b0f94e29feabcc96c",
+  "request_sha256": "1e1458365ef65295e67459164b0856ef8bf1902b20c56247604c203e93549b89",
+  "timing_request_sha256": "fb7ab6057423286d9a6225dc19e5f730ae28fe8db33161f66afb835268317455",
+  "driver_sha256": "e607c1a99ddcb9efc2dd4c365f8006f6852d72da108554ece95b588309728ae5",
+  "logical_cpus": 4,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "runner_environment": {
+    "RUNNER_OS": "Linux",
+    "RUNNER_ARCH": "X64",
+    "ImageOS": "ubuntu24",
+    "ImageVersion": "20261122.23.1"
+  },
+  "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+  "supported_host": false,
+  "status": "unsupported-host",
+  "stop_after_this_allocation": true,
+  "admission_requirement_closed": false,
+  "physical_owner_acceptance": false
+}

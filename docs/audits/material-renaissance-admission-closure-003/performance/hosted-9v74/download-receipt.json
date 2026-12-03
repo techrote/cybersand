@@ -1,0 +1,11 @@
+{
+  "artifact_id": 15698231003,
+  "run_id": 47062397189,
+  "job_id": 144100872592,
+  "run_attempt": 1,
+  "source_commit": "b75dfced6705b7db602bc5cd18392c8f8ecaf74f",
+  "archive_bytes": 3199995,
+  "archive_sha256": "82fd215ade511028670ccb2e197557fe58c8663bb73395acbf6be8e8383c2c68",
+  "complete_inventory_members": 624,
+  "complete_inventory_verified": true
+}

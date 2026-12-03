@@ -1,0 +1,372 @@
+{
+  "kernel-cache-disabled/build/candidate/link.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-cache-disabled/build/candidate/material_rules.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-cache-disabled/build/candidate/scheduler_geometry.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-cache-disabled/build/candidate/settled_world_discovery.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-cache-disabled/build/candidate/world.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-cache-disabled/build/control/link.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-cache-disabled/build/control/material_rules.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-cache-disabled/build/control/scheduler_geometry.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-cache-disabled/build/control/settled_world_discovery.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-cache-disabled/build/control/world.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "kernel-cache-disabled/candidate-dormant-wake-c128-w1.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-dormant-wake-c128-w4.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-dormant-wake-c48-w1.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-dormant-wake-c48-w4.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-fungal-c128-w1.log": {
+    "bytes": 69,
+    "sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-fungal-c128-w4.log": {
+    "bytes": 69,
+    "sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-mixed-c128-w1.log": {
+    "bytes": 68,
+    "sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-mixed-c128-w4.log": {
+    "bytes": 68,
+    "sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-species-c128-w1.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-species-c128-w4.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-species-c48-w1.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-species-c48-w4.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-wetland-c128-w1.log": {
+    "bytes": 70,
+    "sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-wetland-c128-w4.log": {
+    "bytes": 70,
+    "sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-woody-c128-w1.log": {
+    "bytes": 68,
+    "sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/candidate-woody-c128-w4.log": {
+    "bytes": 68,
+    "sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-dormant-wake-c128-w1.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-dormant-wake-c128-w4.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-dormant-wake-c48-w1.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-dormant-wake-c48-w4.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-fungal-c128-w1.log": {
+    "bytes": 69,
+    "sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-fungal-c128-w4.log": {
+    "bytes": 69,
+    "sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-mixed-c128-w1.log": {
+    "bytes": 68,
+    "sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-mixed-c128-w4.log": {
+    "bytes": 68,
+    "sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-species-c128-w1.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-species-c128-w4.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-species-c48-w1.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-species-c48-w4.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-wetland-c128-w1.log": {
+    "bytes": 70,
+    "sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-wetland-c128-w4.log": {
+    "bytes": 70,
+    "sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-woody-c128-w1.log": {
+    "bytes": 68,
+    "sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=84\n"
+  },
+  "kernel-cache-disabled/control-woody-c128-w4.log": {
+    "bytes": 68,
+    "sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-dormant-wake-c128-w1.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-dormant-wake-c128-w4.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-dormant-wake-c48-w1.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-dormant-wake-c48-w4.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-fungal-c128-w1.log": {
+    "bytes": 69,
+    "sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-fungal-c128-w4.log": {
+    "bytes": 69,
+    "sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-mixed-c128-w1.log": {
+    "bytes": 68,
+    "sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-mixed-c128-w4.log": {
+    "bytes": 68,
+    "sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-species-c128-w1.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-species-c128-w4.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-species-c48-w1.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-species-c48-w4.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-wetland-c128-w1.log": {
+    "bytes": 70,
+    "sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-wetland-c128-w4.log": {
+    "bytes": 70,
+    "sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-woody-c128-w1.log": {
+    "bytes": 68,
+    "sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/candidate-woody-c128-w4.log": {
+    "bytes": 68,
+    "sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-dormant-wake-c128-w1.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-dormant-wake-c128-w4.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-dormant-wake-c48-w1.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-dormant-wake-c48-w4.log": {
+    "bytes": 75,
+    "sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=dormant-wake ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-fungal-c128-w1.log": {
+    "bytes": 69,
+    "sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-fungal-c128-w4.log": {
+    "bytes": 69,
+    "sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=fungal ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-mixed-c128-w1.log": {
+    "bytes": 68,
+    "sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-mixed-c128-w4.log": {
+    "bytes": 68,
+    "sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=mixed ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-species-c128-w1.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-species-c128-w4.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-species-c48-w1.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-species-c48-w4.log": {
+    "bytes": 70,
+    "sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=species ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-wetland-c128-w1.log": {
+    "bytes": 70,
+    "sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-wetland-c128-w4.log": {
+    "bytes": 70,
+    "sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=wetland ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-woody-c128-w1.log": {
+    "bytes": 68,
+    "sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=84\n"
+  },
+  "kernel-exactness-sanitizers-no-lsan-02/control-woody-c128-w4.log": {
+    "bytes": 68,
+    "sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e",
+    "text": "MEGAFLORA_TRAJECTORY_PASS scenario=woody ticks=1024 observations=84\n"
+  }
+}

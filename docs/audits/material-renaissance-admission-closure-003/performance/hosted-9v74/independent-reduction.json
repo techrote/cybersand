@@ -1,0 +1,30 @@
+{
+  "schema": "cybersand.material-closure-003.hosted-independent-reduction.v1",
+  "source_commit": "b75dfced6705b7db602bc5cd18392c8f8ecaf74f",
+  "candidate_source": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
+  "all_raw_rows_reduced_identically": true,
+  "processes": 108,
+  "measured_intervals": 13824,
+  "source_inputs": [
+    {
+      "role": "candidate",
+      "source": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
+      "verified_native_and_apparatus_inputs": 99
+    },
+    {
+      "role": "frozen",
+      "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "verified_native_and_apparatus_inputs": 99
+    },
+    {
+      "role": "legacy",
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "verified_native_and_apparatus_inputs": 87
+    }
+  ],
+  "native_binaries_match_complete_archive_inventory": true,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "original_adverse_cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "original_adverse_cpu_population_completed": false,
+  "original_requirement_closed": false
+}
