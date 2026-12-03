@@ -17,6 +17,7 @@ var _logical_slots: Dictionary = {}
 var _queued_commands: Array[Dictionary] = []
 var _accepted_sequence: int = 0
 var _applied_sequence: int = 0
+var _cancelled_sequence: int = 0
 var _queued_at_usec: int = 0
 var _stepping: bool = false
 var _retire_requested: bool = false
@@ -151,6 +152,7 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 	_queued_commands.clear()
 	_accepted_sequence = 0
 	_applied_sequence = 0
+	_cancelled_sequence = 0
 	_queued_at_usec = 0
 	_retire_requested = false
 	_compatibility_mode = false
@@ -428,11 +430,19 @@ func command_status() -> Dictionary:
 	if not _on_owner_thread():
 		return {}
 	return {"generation": _generation, "accepted_sequence": _accepted_sequence,
+		"cancelled_sequence": _cancelled_sequence, "settled_sequence": maxi(_applied_sequence, _cancelled_sequence),
 		"roster_revision": _roster_revision, "dynamic_roster": _dynamic_roster,
 		"retained_count": _queued_commands.size(), "dispatched_sequence": _applied_sequence,
 		"published_sequence": _published_sequence, "completed_step": _manual_step_count,
 		"published_step": int(_publication.get("step", -1)), "retired": not _initialized,
 		"effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness"}
+
+
+func _cancel_retained_commands() -> void:
+	if not _queued_commands.is_empty():
+		_cancelled_sequence = _accepted_sequence
+	_queued_commands.clear()
+	_queued_at_usec = 0
 
 
 func capture_frontier(host_boundary: Dictionary = {}) -> Dictionary:

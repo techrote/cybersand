@@ -6,7 +6,7 @@ extends "res://scripts/rapier_owned_session.gd"
 const MAX_SEGMENTS: int = 16
 const NATIVE_METHODS: Array[String] = ["mechanical_interval_begin", "mechanical_segment_prepare",
 	"mechanical_segment_commit", "mechanical_interval_complete", "mechanical_interval_cancel",
-	"mechanical_interval_status", "get_liquid_policy_session_generation"]
+	"mechanical_interval_status", "get_liquid_policy_session_generation", "mechanical_owner_bind", "mechanical_owner_retire"]
 
 var _native_world: Object
 var _native_instance: int = 0
@@ -29,6 +29,26 @@ var _cancelled_loads: int = 0
 var _interval_fault: String = ""
 var _last_interval: Dictionary = {}
 var _last_native_receipt: Dictionary = {}
+var _native_retirement_pending: bool = false
+var _native_retirement_receipt: Dictionary = {}
+
+
+func initialize_cohort(space: RID, bodies: Array[RigidBody2D], sizes: PackedVector2Array,
+		ids: PackedInt64Array) -> Error:
+	if not _on_owner_thread():
+		return ERR_UNAUTHORIZED
+	if _native_world != null:
+		return ERR_ALREADY_IN_USE
+	var error: Error = super.initialize_cohort(space, bodies, sizes, ids)
+	if error == OK:
+		_interval_phase = "idle"
+		_interval_id = 0
+		_interval_fault = ""
+		_interval_dispatch = false
+		_native_retirement_pending = false
+		_native_retirement_receipt = {}
+		_last_interval = {}
+	return error
 
 
 func bind_native_world(world: Object) -> Dictionary:
@@ -41,6 +61,9 @@ func bind_native_world(world: Object) -> Dictionary:
 	for method: String in NATIVE_METHODS:
 		if not world.has_method(method):
 			return _interval_refuse("native_capability_" + method)
+	var binding: Dictionary = world.call("mechanical_owner_bind", {"generation": _generation})
+	if not binding.get("accepted", false):
+		return _interval_refuse("native_owner_" + str(binding.get("reason", "refused")))
 	_native_world = world
 	_native_instance = world.get_instance_id()
 	_native_generation = int(world.call("get_liquid_policy_session_generation"))
@@ -188,9 +211,14 @@ func advance_segment() -> Dictionary:
 		_completed_segments += advanced_steps
 		_consumed_delta += _segment_delta * advanced_steps
 	if advanced_steps != 1 or not outcome.get("accepted", false):
-		return _interval_quarantine("unproved_mechanical_segment")
+		var failure: Dictionary = _interval_quarantine("unproved_mechanical_segment")
+		if _native_retirement_pending:
+			_retire_native_owner()
+		return failure
 	if outcome.get("retired", false) or not _initialized:
-		return _interval_quarantine("retired_after_consumed_segment")
+		_interval_quarantine("retired_after_consumed_segment")
+		_retire_native_owner()
+		return {"accepted": false, "reason": _interval_fault, "partial": true, "status": interval_status()}
 	_publication["interval_id"] = _interval_id
 	_publication["segment_index"] = _completed_segments - 1
 	_publication["segment_count"] = _segment_count
@@ -284,8 +312,7 @@ func cancel_interval() -> Dictionary:
 	var receipt: Dictionary = {}
 	if _native_is_current():
 		receipt = _native_world.call("mechanical_interval_cancel", _lease_request())
-	_queued_commands.clear()
-	_queued_at_usec = 0
+	_cancel_retained_commands()
 	_sustained_commands.clear()
 	_last_native_receipt = receipt.duplicate(true)
 	if _consumed_delta > 0.0 or not receipt.get("accepted", false):
@@ -306,7 +333,8 @@ func interval_status() -> Dictionary:
 		"remaining_delta": maxf(0.0, _interval_delta - _consumed_delta), "native_lease": _native_lease,
 		"native_instance_id": _native_instance, "native_generation": _native_generation,
 		"native_tick_before": _native_tick_before, "cancelled_sustained_loads": _cancelled_loads,
-		"fault": _interval_fault, "last_native_receipt": _last_native_receipt.duplicate(true)}
+		"fault": _interval_fault, "last_native_receipt": _last_native_receipt.duplicate(true),
+		"native_reference_held": _native_world != null, "native_retirement": _native_retirement_receipt.duplicate(true)}
 
 
 func shutdown() -> void:
@@ -314,12 +342,29 @@ func shutdown() -> void:
 		return
 	if _stepping:
 		_retire_requested = true
+		_native_retirement_pending = true
 		return
 	# Query-callback retirement returns through advance_segment, which records
 	# consumed time even when no completed observation survives that retirement.
-	if not _interval_dispatch and _interval_phase != "idle" and _native_world != null:
+	if _interval_dispatch:
+		_native_retirement_pending = true
+		super.shutdown()
+		return
+	if _interval_phase != "idle" and _native_world != null:
 		cancel_interval()
+	_retire_native_owner()
 	super.shutdown()
+
+
+func _retire_native_owner() -> void:
+	if _native_world == null:
+		return
+	if _native_is_current():
+		_native_retirement_receipt = _native_world.call("mechanical_owner_retire", {"generation": _generation})
+	else:
+		_native_retirement_receipt = {"accepted": false, "reason": "native_generation_replaced"}
+	_native_world = null
+	_native_retirement_pending = false
 
 
 func _lease_request() -> Dictionary:
