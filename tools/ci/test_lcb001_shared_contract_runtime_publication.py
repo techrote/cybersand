@@ -2,6 +2,7 @@
 """Adversarial checks for the requested LCB-001 residual shared-contract runtime publisher."""
 
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -415,16 +416,48 @@ class FocusedExecutionTests(unittest.TestCase):
                     subject.execute(argparse.Namespace(platform=platform))
                 verify.assert_not_called()
 
-    def test_selected_rapier_backport_pins_match_the_current_provenance(self):
+    def test_selected_rapier_repair_pins_bind_original_build_and_canonical_selection(self):
         expected = {
-            "linux":"e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
-            "windows":"8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf",
+            "linux":"e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+            "windows":"8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
         }
+        selection = json.loads((subject.ROOT / subject.RAPIER_SELECTION).read_text(encoding="utf-8"))
         for platform, digest in expected.items():
             with self.subTest(platform=platform):
                 self.assertEqual(subject.RAPIER[platform][1], digest)
                 path = subject.ROOT / "godot/addons/godot-rapier2d" / ("runtime-provenance." + platform + ".json")
-                self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["sha256"], digest)
+                manifest = json.loads(path.read_text(encoding="utf-8"))
+                subject.verify_selected_rapier_provenance(platform, manifest, selection)
+
+    def test_selected_rapier_refuses_stale_pins_and_unbound_original_artifacts(self):
+        selection = json.loads((subject.ROOT / subject.RAPIER_SELECTION).read_text(encoding="utf-8"))
+        stale = {"linux":"e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
+                 "windows":"8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf"}
+        for platform in ("linux", "windows"):
+            path = subject.ROOT / "godot/addons/godot-rapier2d" / ("runtime-provenance." + platform + ".json")
+            original = json.loads(path.read_text(encoding="utf-8"))
+            mutations = [
+                ("sha256", stale[platform]), ("source_commit", "0" * 40),
+                ("build_record.variant", "experimental-ball-fixed-ccd"),
+                ("build_record.source_sha", "0" * 40),
+                ("build_custody.original_artifact.id", -1),
+                ("build_custody.original_artifact.digest", "sha256:" + "0" * 64),
+                ("build_custody.original_artifact.workflow_run.head_sha", "0" * 40),
+                ("build_custody.original_manifest_member", "unselected/rapier-build.json"),
+                ("build_custody.original_manifest_text", "{}"),
+            ]
+            for keys, value in mutations:
+                manifest = copy.deepcopy(original)
+                target = manifest
+                parts = keys.split(".")
+                for part in parts[:-1]: target = target[part]
+                target[parts[-1]] = value
+                with self.subTest(platform=platform, changed=keys), self.assertRaises(RuntimeError):
+                    subject.verify_selected_rapier_provenance(platform, manifest, selection)
+            other = copy.deepcopy(selection)
+            other["platforms"][platform]["backend"]["artifact_id"] += 1
+            with self.subTest(platform=platform, changed="canonical-selection"), self.assertRaises(RuntimeError):
+                subject.verify_selected_rapier_provenance(platform, original, other)
 
 
 class PublicationIndexTests(RepositoryFixture):
