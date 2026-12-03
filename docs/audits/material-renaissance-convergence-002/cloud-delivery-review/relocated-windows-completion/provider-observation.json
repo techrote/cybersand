@@ -1,0 +1,113 @@
+{
+  "schema": "cybersand.material-convergence.relocated-producer-observation.v1",
+  "status": "producer-completed",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "run_id": 47004333542,
+  "run_attempt": 1,
+  "job": {
+    "id": 143965664230,
+    "name": "Qualified Windows assembly and relocated offline evaluator",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47004333542,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Retain scoped long-path checkout support",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Record target-OS artifact attempt",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Download the exact sealed owner artifact",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Verify the immutable archive in a relocated directory",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Retain original relocated execution and failures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15683704197,
+    "name": "megaflora-performance-001-windows-evidence-6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b-47004333542-1",
+    "size_in_bytes": 37673834,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15683704197",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15683704197/zip",
+    "expired": false,
+    "created_at": "2026-12-03T04:08:52Z",
+    "expires_at": "2027-03-03T00:34:06Z",
+    "updated_at": "2026-12-03T04:08:52Z",
+    "digest": "sha256:f2d1649ffffc8d916dad52dd8962f06c2ba8f1e34e316ac140c9fe415a2fe346",
+    "workflow_run": {
+      "id": 47004333542,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+    }
+  },
+  "decoded_log_characters": 175191,
+  "final_cli_completion": "2026-12-03T04:08:49.4005192Z: passed / relocated / source6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "inner_archive_sha256": "0f59789b6d2cff923a89e82d057353b8b7f8d4a0f7aacbfebd0144e7b8fdb0bf",
+  "archive_identity_scope": "The exact sealed owner ZIP was independently rehashed in run47027802282; this completion observation retains producer metadata and the decoded original log. Independent replay of this new37,673,834-byte receipt artifact is pending the complete two-consumer review.",
+  "receipt_archive_bytes_rehashed_here": false,
+  "independent_consumer_job_id": 143965664130,
+  "independent_consumer_status_at_observation": "in_progress",
+  "runtime_publication_performed": false,
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD"
+}
