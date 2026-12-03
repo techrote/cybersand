@@ -25,9 +25,9 @@ jobs:
       PRIMARY_ATTEMPT: '1'
       # Fill the actual authenticated producer IDs only after the original
       # independent Windows execution and complete consumer replay succeeded.
-      OWNER_ARCHIVE_ARTIFACT_ID: '0'
-      INDEPENDENT_CONSUMER_ARTIFACT_ID: '0'
-      RELOCATED_CONSUMER_ARTIFACT_ID: '0'
+      OWNER_ARCHIVE_ARTIFACT_ID: '15709387705'
+      INDEPENDENT_CONSUMER_ARTIFACT_ID: '15716342504'
+      RELOCATED_CONSUMER_ARTIFACT_ID: '15715182027'
     steps:
       - name: Check out the unchanged frozen candidate verifier and complete history
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
