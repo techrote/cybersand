@@ -287,8 +287,21 @@ def main():
             previous = {key: os.environ.get(key) for key in settings}
             try:
                 os.environ.update(settings)
-                command = [str(extracted / 'Godot_v4.7-stable_win64_console.exe'), '--audio-driver', 'Dummy',
-                           '--path', str(extracted / 'godot'), '--rendering-method', 'gl_compatibility',
+                engine = str(extracted / 'Godot_v4.7-stable_win64_console.exe')
+                project = str(extracted / 'godot')
+                # clean_generated_products deliberately removes the class and
+                # extension caches. Match the shipped launcher's cold import
+                # before executing a script directly from this pristine ZIP.
+                imported = qualify.execute(label + '-import',
+                    [engine, '--headless', '--audio-driver', 'Dummy', '--path', project, '--editor', '--quit'],
+                    evidence, 600, cwd=Path(review['unrelated_cwd']))
+                record[label + '_import'] = imported
+                save()
+                admission.require(imported['status'] == 'pass' and imported.get('joined') is True
+                    and imported.get('returncode') == 0 and not imported.get('timed_out'),
+                    'Extracted consumer cold import failed: ' + label)
+                command = [engine, '--audio-driver', 'Dummy',
+                           '--path', project, '--rendering-method', 'gl_compatibility',
                            '--resolution', '1920x1080', '--script', 'res://tests/' + script]
                 result = qualify.execute(label, command, evidence, 600, marker,
                                          cwd=Path(review['unrelated_cwd']))
