@@ -68,6 +68,7 @@ SOURCE_FILES = tuple(dict.fromkeys((
     "native/include/cybersand/world.hpp",
     "native/include/cybersand/megaflora_work_census.hpp",
     "native/include/cybersand/native_work_profile.hpp",
+    "native/include/cybersand/botanical_noop_cache.hpp",
     "native/src/world_wave.inc",
     "native/src/material_rules.cpp",
     "tools/material_catalogue/compiler.py",

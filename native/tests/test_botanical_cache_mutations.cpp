@@ -19,6 +19,7 @@ using namespace cybersand;
 namespace mf = megaflora;
 unsigned checks = 0;
 std::uint64_t hits = 0, certifications = 0;
+unsigned observed_workers = 0;
 
 void require(bool value, const char* reason) {
     ++checks;
@@ -26,6 +27,7 @@ void require(bool value, const char* reason) {
 }
 
 void census(const TickStats& stats) {
+    observed_workers = std::max(observed_workers, stats.worker_threads_observed);
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
     hits += stats.botanical_cache_hits;
     certifications += stats.botanical_cache_certifications;
@@ -114,6 +116,7 @@ void unchanged(World& world, const WorldConfig& config, unsigned count) {
 }
 
 std::array<std::uint64_t, 2> mutations(int chunk_size, unsigned workers, bool serial) {
+    observed_workers = 0;
     const auto config = configuration(chunk_size, workers, serial);
     World world(config);
     fixture(world);
@@ -172,6 +175,9 @@ std::array<std::uint64_t, 2> mutations(int chunk_size, unsigned workers, bool se
     std::cout << "BOTANICAL_MUTATION family=" << (serial ? "serial" : "phased")
               << " chunk=" << chunk_size << " workers=" << workers
               << " content=" << world.content_hash() << " physical=" << world.physical_state_hash() << '\n';
+    std::cout << "BOTANICAL_MUTATION_WORKERS family=" << (serial ? "serial" : "phased")
+              << " chunk=" << chunk_size << " configured=" << workers
+              << " observed=" << observed_workers << '\n';
     return {world.content_hash(), world.physical_state_hash()};
 }
 
