@@ -64,6 +64,14 @@ class CompleteObservationTests(unittest.TestCase):
                                 rss_temperature_bytes=100, rss_live_bytes=100, rss_retired_bytes=10,
                                 rss_peak_bytes=100, rss_reported_peak_bytes=100))
         self.assertEqual(results.check_lifecycle(rows, self.binaries, sources), 72)
+        linux = [row for row in rows if row["side"] <= 8192]
+        self.assertEqual(results.check_lifecycle(linux, self.binaries, sources, sides=(4096, 8192)), 48)
+        with self.assertRaises(ValueError):
+            results.check_lifecycle(linux[:-1], self.binaries, sources, sides=(4096, 8192))
+        with self.assertRaises(ValueError):
+            results.check_lifecycle(linux, self.binaries, sources)
+        with self.assertRaisesRegex(ValueError, "Unregistered"):
+            results.check_lifecycle(linux, self.binaries, sources, sides=(4096,))
         with self.assertRaises(ValueError):
             results.check_lifecycle(rows[:-1], self.binaries, sources)
         for key, value in (("completed_ticks", 31), ("side", 128), ("workers", 1),
@@ -73,6 +81,25 @@ class CompleteObservationTests(unittest.TestCase):
             changed[0][key] = value
             with self.subTest(field=key), self.assertRaises(ValueError):
                 results.check_lifecycle(changed, self.binaries, sources)
+
+    def test_control_source_mode_platform_and_binary_identity_are_exact(self):
+        source = "a" * 40
+        sources = dict(results.REQUIRED_ANCESTORS, cumulative=source)
+        controls = {role: {"source_commit": commit, "mode": "release",
+                          "executables": {"engine_bench": "b" * 64, "world_lifecycle": "c" * 64}}
+                    for role, commit in sources.items()}
+        for platform in ("windows", "linux"):
+            fixture = dict(source_sha=source, platform=platform, status="verified", controls=copy.deepcopy(controls))
+            if platform == "linux":
+                fixture["controls"]["cumulative_verify"] = {"source_commit": source, "mode": "verify", "executables": {"engine_bench": "d" * 64}}
+            self.assertEqual(results.validate_identity(fixture, source, platform), fixture["controls"])
+            for key, value in (("source_commit", "f" * 40), ("mode", "verify"), ("executables", {})):
+                changed = copy.deepcopy(fixture)
+                changed["controls"]["native_donor"][key] = value
+                with self.subTest(platform=platform, field=key), self.assertRaisesRegex(ValueError, "Foreign"):
+                    results.validate_identity(changed, source, platform)
+            with self.assertRaises(ValueError):
+                results.validate_identity(fixture, source, "linux" if platform == "windows" else "windows")
 
     def test_extracted_completion_needs_four_observed_source_bound_measurements(self):
         source = "a"*40

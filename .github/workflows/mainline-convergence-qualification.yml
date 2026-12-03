@@ -143,6 +143,8 @@ jobs:
             timeout 3600 python3 tools/simulation_qualification/performance.py "build/mainline-controls/$control/engine_bench" build/mainline-controls/cumulative/engine_bench --plan all --reps 3 --max-side 4096 --out "build/mainline-performance/$control.jsonl"
           done
           timeout 3600 python3 tools/simulation_qualification/lifecycle.py build/mainline-controls/accepted_main/world_lifecycle build/mainline-controls/cumulative/world_lifecycle --max-side 8192 --reps 3 --out build/mainline-performance/lifecycle.jsonl
+          python3 tools/mainline_convergence/verify_windows_results.py --platform linux --directory build/mainline-performance --source-sha "$GITHUB_SHA"
+          python3 tools/mainline_convergence/native_worker_scaling.py --controls build/mainline-controls --identity build/mainline-performance/identity.json --source-sha "$GITHUB_SHA" --out build/mainline-performance/worker-scaling.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
